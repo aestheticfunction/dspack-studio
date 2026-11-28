@@ -61,7 +61,8 @@ test.describe("the Composition Library", () => {
     // Since the Interactive Playground, what is not available yet is publishing; the Playground is a destination.
     await expect(scope.locator(".cl-head__pop")).toContainText("Publish is not available yet: nothing is published");
     await expect(page.getByTestId("dest-playground")).toBeVisible();
-    await expect(scope.locator("button, a")).toHaveCount(0);
+    // The only controls there are the two destinations; nothing is a control for an unavailable capability.
+    await expect(scope.locator("button, a")).toHaveText(["Library", "Playground"]);
     await expect(page.getByRole("navigation", { name: "Workspace" })).toHaveCount(0);
   });
 

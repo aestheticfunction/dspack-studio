@@ -796,6 +796,8 @@ const PG_CSS = `
 .pg-tech { margin-top: 8px; }
 .pg-sim-details summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: 14px; color: var(--fg-body); }
 .pg-sim-details[open] { padding-bottom: 6px; }
+.pg-sim-details summary::after { content: " ▾"; margin-left: 4px; color: var(--fg-dim); }
+.pg-sim-details[open] summary::after { content: " ▴"; }
 .pg-pre { max-width: 100%; min-width: 0; overflow: auto; max-height: 280px; font-size: 12px; line-height: 1.4; background: var(--bg-2); padding: 8px; border-radius: 4px; white-space: pre; }
 .pg-tech details { margin: 6px 0; }
 .cl[data-layout="narrow"] .pg-facts div { grid-template-columns: 1fr; gap: 0; }

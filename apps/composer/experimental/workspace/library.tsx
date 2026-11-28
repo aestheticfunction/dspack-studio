@@ -1023,14 +1023,15 @@ export function LibraryWorkspace() {
     slot &&
     createPortal(
       <span className="cl-head" data-testid="library-scope">
-        <nav className="cl-dest" aria-label="Workspace">
+        {/* One header row (D0): a group of two destinations, not a second navigation landmark. */}
+        <div className="cl-dest" role="group" aria-label="Workspace destination">
           <button className={`cl-dest__opt${destination === "library" ? " cl-dest__opt--on" : ""}`} aria-current={destination === "library" ? "page" : undefined} onClick={() => go("library")} data-testid="dest-library">
             Library
           </button>
           <button className={`cl-dest__opt${destination === "playground" ? " cl-dest__opt--on" : ""}`} aria-current={destination === "playground" ? "page" : undefined} onClick={() => go("playground")} data-testid="dest-playground">
             Playground
           </button>
-        </nav>
+        </div>
         <span className="cl-head__scope">Astryx sample</span>
         <details className="cl-head__next">
           <summary>Coming next</summary>
@@ -2827,6 +2828,8 @@ const CSS = withWorkspaceChoices(`
 .cl-dest__opt:hover { color: var(--fg); }
 .cl-dest__opt--on { background: var(--bg-2); color: var(--fg); font-weight: 600; }
 .cl-test-pg { margin-left: 6px; }
+/* On a phone the canvas comes first: the Playground is reached from the header and the Agents view instead. */
+.cl[data-layout="narrow"] .cl-test-pg { display: none; }
 .cl-head__scope { font-size: 12px; color: var(--fg-dim); border: 1px solid var(--line); border-radius: 4px; padding: 2px 8px; white-space: nowrap; }
 .cl-head__next summary { list-style: none; cursor: pointer; font-size: 12px; color: var(--fg-dim); white-space: nowrap; padding: 4px 2px; }
 .cl-head__next summary:hover { color: var(--fg-body); }
@@ -3117,12 +3120,13 @@ p.cl-ok, p.cl-bad, p.cl-warn { font-size: 14px; line-height: 1.5; margin: 0 0 8p
 .cl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 899px) {
   .cl-head__next { display: none; }
-  .cl-dest__opt { min-height: 44px; padding: 0 12px; }
+  .cl-dest__opt { min-height: 32px; padding: 0 12px; }
   .cl-head__scope { display: none; }
 }
 /* On a phone the header keeps two rows: the brand and Settings, then the primary nav with the workspace's own
    Library and Playground switch beside it, where it fits. */
 @media (max-width: 720px) {
+  .af-top__in:has(.cl-header-slot) { row-gap: 4px; }
   .af-top__in:has(.cl-header-slot) .af-nav { width: auto; flex: 1 1 auto; }
   .cl-header-slot { order: 4; margin-left: auto; }
   .cl-head { margin-left: 0; }
