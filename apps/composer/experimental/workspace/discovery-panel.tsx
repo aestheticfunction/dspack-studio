@@ -12,7 +12,7 @@ const short = (sha: string) => `${sha.slice(0, 8)}…`;
 
 export type LastResolution = { ref: CompositionReference; title: string; resolution: Resolution } | null;
 
-export function DiscoveryPanel({ context, revision, open, last, setLast }: { context: () => DiscoveryContext | null; revision: unknown; open: (composition: string, version: number) => void; last: LastResolution; setLast: (l: LastResolution) => void }) {
+export function DiscoveryPanel({ context, revision, open, test, last, setLast }: { context: () => DiscoveryContext | null; revision: unknown; open: (composition: string, version: number) => void; test?: (composition: string, version: number) => void; last: LastResolution; setLast: (l: LastResolution) => void }) {
   const [result, setResult] = useState<DiscoveryResult | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -64,6 +64,11 @@ export function DiscoveryPanel({ context, revision, open, last, setLast }: { con
                 <button className="cl-tool" onClick={() => void run(e.reference, e.title)} data-testid={`discovery-resolve-${e.reference.composition}-${e.reference.version}`}>
                   Resolve as a local agent
                 </button>
+                {test && (
+                  <button className="cl-tool" onClick={() => test(e.reference.composition, e.reference.version)} data-testid={`discovery-test-${e.reference.composition}-${e.reference.version}`}>
+                    Test in Playground
+                  </button>
+                )}
                 <button className="cl-link" onClick={() => open(e.reference.composition, e.reference.version)}>
                   Open
                 </button>

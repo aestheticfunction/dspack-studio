@@ -110,6 +110,42 @@ export async function discover(ctx: DiscoveryContext, options: { examples?: bool
   return result;
 }
 
+/**
+ * What an agent is given (Interactive Playground): the eligible exact versions only, in the minimum form above.
+ * The excluded versions and why each is excluded are designer diagnostics; they are never part of what an agent
+ * selects from, and nothing an agent is given names a draft, a withdrawal or an authoring record.
+ */
+export interface AgentCatalog {
+  schema: typeof DISCOVERY_SCHEMA;
+  scope: "local-synthetic";
+  published: false;
+  authorizationGeneration: number;
+  compositions: DiscoveredComposition[];
+}
+
+export function agentCatalog(result: DiscoveryResult): AgentCatalog {
+  return { schema: result.schema, scope: result.scope, published: false, authorizationGeneration: result.authorizationGeneration, compositions: structuredClone(result.eligible) };
+}
+
+/** Whether an exact reference is usable by an agent now: the same checks resolve() makes before it renders. */
+export type ReferenceAuthorization =
+  | { ok: true; definition: CompositionDefinition; generation: number }
+  | { ok: false; code: "unknown" | "altered" | "ineligible"; reason: string; reasons?: EligibilityReason[]; generation?: number };
+
+/**
+ * Read the authority now and evaluate an exact reference: it must name a version here (never another in its
+ * place), its definition must still hash as referenced, and it must be eligible at this moment.
+ */
+export async function authorizeReference(ctx: DiscoveryContext, ref: CompositionReference): Promise<ReferenceAuthorization> {
+  const c = ctx.loaded.library.get(ref.composition, ref.version);
+  if (!c) return { ok: false, code: "unknown", reason: `there is no ${ref.composition} v${ref.version} here; no other version is used in its place` };
+  if ((await shaOf(c)) !== ref.definitionSha256) return { ok: false, code: "altered", reason: `${ref.composition} v${ref.version} here is not the definition this reference names` };
+  const record = await ctx.authority.read();
+  const e = await eligibilityOf(ctx, c, record);
+  if (!e.eligible) return { ok: false, code: "ineligible", reason: `${c.name} v${c.version} is not eligible for agents now`, reasons: e.reasons, generation: record.generation };
+  return { ok: true, definition: c, generation: record.generation };
+}
+
 export type Resolution =
   | { ok: true; reference: CompositionReference; state: string; surfaceId: string; components: number; messages: Json[] }
   | { ok: false; code: "unknown" | "altered" | "ineligible" | "refused"; reason: string; reasons?: EligibilityReason[] };
@@ -119,12 +155,9 @@ export type Resolution =
  * definition still hashes as referenced and it is eligible now, rendered through the governed pipeline.
  */
 export async function resolve(ctx: DiscoveryContext, ref: CompositionReference, input: { data: Json; state?: string }): Promise<Resolution> {
-  const c = ctx.loaded.library.get(ref.composition, ref.version);
-  if (!c) return { ok: false, code: "unknown", reason: `there is no ${ref.composition} v${ref.version} here; no other version is used in its place` };
-  if ((await shaOf(c)) !== ref.definitionSha256) return { ok: false, code: "altered", reason: `${ref.composition} v${ref.version} here is not the definition this reference names` };
-  const record = await ctx.authority.read();
-  const e = await eligibilityOf(ctx, c, record);
-  if (!e.eligible) return { ok: false, code: "ineligible", reason: `${c.name} v${c.version} is not eligible for agents now`, reasons: e.reasons };
+  const auth = await authorizeReference(ctx, ref);
+  if (!auth.ok) return { ok: false, code: auth.code, reason: auth.reason, ...(auth.reasons ? { reasons: auth.reasons } : {}) };
+  const c = auth.definition;
   // A host of its own for this resolution, approved with the version's current check: the Library's canvas is
   // left as it is, and nothing outlives the call.
   const host = await createHost({ governor: ctx.governor, compositions: [c] });

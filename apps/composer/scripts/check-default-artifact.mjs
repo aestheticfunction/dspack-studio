@@ -81,6 +81,9 @@ const markers = new Set([
   // Local agent-facing discovery is experimental only.
   "composer.local-discovery/",
   "discovery-resolution",
+  // The Interactive Playground is experimental only.
+  "composer.playground-trace/",
+  "pg-agent-says",
   // State, transition and dialog authoring are experimental only.
   "states-editor",
   "action-flow",

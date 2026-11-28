@@ -58,8 +58,9 @@ test.describe("the Composition Library", () => {
     // for an unavailable capability.
     const scope = page.locator("header.af-top").getByTestId("library-scope");
     await expect(scope).toContainText("Astryx sample");
-    // Since interaction authoring, what is not available yet is changing the layout, the Playground and publishing.
-    await expect(scope.locator(".cl-head__pop")).toContainText("Changing a composition’s layout (adding, removing or moving elements), Playground and Publish are not available yet");
+    // Since the Interactive Playground, what is not available yet is publishing; the Playground is a destination.
+    await expect(scope.locator(".cl-head__pop")).toContainText("Publish is not available yet: nothing is published");
+    await expect(page.getByTestId("dest-playground")).toBeVisible();
     await expect(scope.locator("button, a")).toHaveCount(0);
     await expect(page.getByRole("navigation", { name: "Workspace" })).toHaveCount(0);
   });
