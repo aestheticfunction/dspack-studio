@@ -18,6 +18,7 @@ import { useState } from "react";
  */
 import { enumLabel } from "../contract-enums";
 import { useComposer } from "../state";
+import { saveIssue } from "../save-outcome";
 import { ViewMessage } from "../ui";
 
 const field = {
@@ -46,8 +47,8 @@ export function MapperView() {
     const draft = structuredClone(profile);
     mutate(draft);
     const result = await saveProfile(draft);
-    setIssue(Array.isArray(result) && result.length > 0 ? result[0].message : null);
-    if (mode === "agent") void runEmit();
+    setIssue(result.saved ? null : saveIssue(result));
+    if (mode === "agent" && result.saved) void runEmit();
   };
 
   const relevantFindings = (emit?.findings ?? []).filter(

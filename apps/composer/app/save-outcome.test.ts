@@ -3,10 +3,10 @@ import { canonicalJson, classifyAgentSave, notSavedNotice, reconcileSave, saveIs
 
 describe("classifyAgentSave", () => {
   it("saved only when the agent says it wrote the document", () => {
-    expect(classifyAgentSave({ ok: true, value: { ok: true, findings: [], ledger: { v: 2 } } })).toEqual({ kind: "saved", ledger: { v: 2 } });
+    expect(classifyAgentSave({ ok: true, value: { ok: true, findings: [], ledger: { v: 2 } } })).toEqual({ kind: "saved", value: { ok: true, findings: [], ledger: { v: 2 } } });
   });
   it("refused when the agent answered with findings, which writes nothing", () => {
-    expect(classifyAgentSave({ ok: true, value: { ok: false, findings: [{ message: "ledger dropped" }] } })).toEqual({ kind: "refused", messages: ["ledger dropped"] });
+    expect(classifyAgentSave({ ok: true, value: { ok: false, findings: [{ message: "ledger dropped" }] } })).toMatchObject({ kind: "refused", messages: ["ledger dropped"] });
   });
   it("failed when the agent rejected the request before writing (4xx)", () => {
     expect(classifyAgentSave({ ok: false, status: 400, error: "kind is required" })).toEqual({ kind: "failed", message: "kind is required" });

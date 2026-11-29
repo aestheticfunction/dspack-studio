@@ -634,3 +634,106 @@ describe("flows in the manifest + /project/save-flow (P4 Phase B)", () => {
     expect("flows" in readManifest()).toBe(false);
   });
 });
+
+/**
+ * Settling a write whose answer was lost (operations.ts). The browser sends an opId with each write; settle answers
+ * whether it was applied and, if not, fences it, so the read-back that follows is conclusive.
+ */
+describe("write operations: settle, fencing and duplicate deliveries", () => {
+  const contractFile = () => join(root, "acme-ui.dspack.json");
+  const readContract = () => JSON.parse(readFileSync(contractFile(), "utf8"));
+  let n = 0;
+  const op = () => `test-op-${Date.now()}-${++n}`;
+  const surfaceOf = () => structuredClone(readContract().examples[0].surface);
+
+  it("settle reports an applied save as applied", async () => {
+    const id = op();
+    const doc = readContract();
+    doc.description = `settled ${id}`;
+    expect((await call("save", { path: root, kind: "contract", document: doc, opId: id })).payload.ok).toBe(true);
+    expect((await call("settle", { path: root, opId: id })).payload).toEqual({ applied: true });
+  });
+
+  it("an operation settled before it arrives is fenced: a late delivery writes nothing", async () => {
+    const id = op();
+    expect((await call("settle", { path: root, opId: id })).payload).toEqual({ applied: false });
+    const before = readFileSync(contractFile(), "utf8");
+    const doc = readContract();
+    doc.description = "a late delivery";
+    const late = await call("save", { path: root, kind: "contract", document: doc, opId: id });
+    expect(late.status).toBe(409);
+    expect(late.payload.error).toMatch(/settled as not applied/);
+    expect(readFileSync(contractFile(), "utf8")).toBe(before);
+  });
+
+  it("a duplicate delivery of an applied save does not write again, so it cannot undo a later save", async () => {
+    const first = op();
+    const a = readContract();
+    a.description = "first";
+    await call("save", { path: root, kind: "contract", document: a, opId: first });
+    const b = readContract();
+    b.description = "second";
+    await call("save", { path: root, kind: "contract", document: b, opId: op() });
+    const replay = await call("save", { path: root, kind: "contract", document: a, opId: first });
+    expect(replay.payload).toMatchObject({ ok: true, replayed: true });
+    expect(readContract().description).toBe("second");
+  });
+
+  it("a profile save is fenced the same way", async () => {
+    const id = op();
+    await call("settle", { path: root, opId: id });
+    const before = readFileSync(join(root, "acme.profile.json"), "utf8");
+    const late = await call("save", { path: root, kind: "profile", document: JSON.parse(before), opId: id });
+    expect(late.status).toBe(409);
+    expect(readFileSync(join(root, "acme.profile.json"), "utf8")).toBe(before);
+  });
+
+  it("a flow save is fenced the same way, and a duplicate delivery does not write again", async () => {
+    const manifestFile = join(root, "project.json");
+    const fencedOp = op();
+    await call("settle", { path: root, opId: fencedOp });
+    const before = readFileSync(manifestFile, "utf8");
+    const flow = { id: "flow.fenced", name: "Fenced", steps: [{ id: "step.a", title: "A", surfaceId: "ex.status-report-basic" }] };
+    expect((await call("save-flow", { path: root, flows: [flow], opId: fencedOp })).status).toBe(409);
+    expect(readFileSync(manifestFile, "utf8")).toBe(before);
+
+    const id = op();
+    expect((await call("save-flow", { path: root, flows: [flow], opId: id })).payload.ok).toBe(true);
+    const written = readFileSync(manifestFile, "utf8");
+    expect((await call("save-flow", { path: root, flows: [], opId: id })).payload.replayed).toBe(true);
+    expect(readFileSync(manifestFile, "utf8")).toBe(written);
+  });
+
+  it("an acceptance under a stable id is made once: retrying it with identical content is answered as made", async () => {
+    const example = { id: "ex.chat-stable-1", intent: "status-report", prompt: "a stable ask", surface: surfaceOf() };
+    const first = await call("save-example", { path: root, example, opId: op() });
+    expect(first.status).toBe(200);
+    // A retry after a lost answer: a new opId, the same identity and content.
+    const retry = await call("save-example", { path: root, example, opId: op() });
+    expect(retry.status).toBe(200);
+    expect(retry.payload).toMatchObject({ ok: true, replayed: true });
+    expect(readContract().examples.filter((e: any) => e.id === "ex.chat-stable-1")).toHaveLength(1);
+  });
+
+  it("a different example under an existing id is refused, never overwritten", async () => {
+    const before = readContract().examples.find((e: any) => e.id === "ex.chat-stable-1");
+    const other = { id: "ex.chat-stable-1", intent: "status-report", prompt: "a different ask", surface: surfaceOf() };
+    const refused = await call("save-example", { path: root, example: other, opId: op() });
+    expect(refused.status).toBe(409);
+    expect(refused.payload.findings[0].code).toBe("example-exists");
+    expect(readContract().examples.find((e: any) => e.id === "ex.chat-stable-1")).toEqual(before);
+  });
+
+  it("an acceptance settled before it arrives writes nothing", async () => {
+    const id = op();
+    await call("settle", { path: root, opId: id });
+    const example = { id: "ex.chat-fenced-1", intent: "status-report", prompt: "fenced", surface: surfaceOf() };
+    expect((await call("save-example", { path: root, example, opId: id })).status).toBe(409);
+    expect(readContract().examples.some((e: any) => e.id === "ex.chat-fenced-1")).toBe(false);
+  });
+
+  it("settle needs a well-formed opId", async () => {
+    expect((await call("settle", { path: root })).status).toBe(400);
+    expect((await call("settle", { path: root, opId: "bad id!" })).status).toBe(400);
+  });
+});

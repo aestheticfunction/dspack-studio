@@ -106,19 +106,24 @@ export interface RediscoverReport {
 
 export const agentConnect = (path: string) => post<ConnectPayload>("/project/connect", { path });
 export const agentDiscover = (path: string) => post<{ ok: boolean; log: string; contract: Record<string, unknown>; ledger: LedgerStatus }>("/project/discover", { path });
-export const agentRediscover = (path: string, restoreTopLevel?: string[]) =>
+export const agentRediscover = (path: string, restoreTopLevel?: string[], opId?: string) =>
   post<{ ok: boolean; contract: Record<string, unknown>; ledger: LedgerStatus; report: RediscoverReport }>(
     "/project/rediscover",
-    restoreTopLevel ? { path, restoreTopLevel } : { path },
+    { path, ...(restoreTopLevel ? { restoreTopLevel } : {}), ...(opId ? { opId } : {}) },
   );
 export const agentEmit = (path: string) => post<EmitPayload>("/project/emit", { path });
 export const agentValidate = (path: string) => post<ValidatePayload>("/project/validate", { path });
-export const agentSave = (path: string, kind: "contract" | "profile", document: unknown) =>
-  post<{ ok: boolean; findings: Array<{ path?: string; target?: string; message: string }>; ledger?: LedgerStatus }>("/project/save", { path, kind, document });
+export const agentSave = (path: string, kind: "contract" | "profile", document: unknown, opId?: string) =>
+  post<{ ok: boolean; findings: Array<{ path?: string; target?: string; message: string }>; ledger?: LedgerStatus }>("/project/save", { path, kind, document, ...(opId ? { opId } : {}) });
 /** Write the project's flows into project.json (P4; schema-gated, every other
  *  manifest field preserved verbatim by the agent). */
-export const agentSaveFlows = (path: string, flows: Flow[]) =>
-  post<{ ok: boolean; manifest?: ProjectManifest }>("/project/save-flow", { path, flows });
+export const agentSaveFlows = (path: string, flows: Flow[], opId?: string) =>
+  post<{ ok: boolean; manifest?: ProjectManifest }>("/project/save-flow", { path, flows, ...(opId ? { opId } : {}) });
+/**
+ * Settle a write whose answer was lost: whether the operation was applied, and if it was not, a guarantee that it
+ * never will be (the agent fences it). Reading the project back afterwards is then conclusive.
+ */
+export const agentSettle = (path: string, opId: string) => post<{ applied: boolean }>("/project/settle", { path, opId });
 
 /** Model refs the local agent can run right now ("scripted" + local Ollama tags). */
 export async function agentModels(): Promise<string[]> {
@@ -260,5 +265,5 @@ export interface AcceptedExample {
 }
 
 /** Server-side fail-closed acceptance of a build result as a worked example. */
-export const agentSaveExample = (path: string, example: AcceptedExample) =>
-  post<{ ok: boolean; findings: ComposerFinding[]; example?: AcceptedExample; ledger?: LedgerStatus }>("/project/save-example", { path, example });
+export const agentSaveExample = (path: string, example: AcceptedExample, opId?: string) =>
+  post<{ ok: boolean; findings: ComposerFinding[]; example?: AcceptedExample; ledger?: LedgerStatus }>("/project/save-example", { path, example, ...(opId ? { opId } : {}) });

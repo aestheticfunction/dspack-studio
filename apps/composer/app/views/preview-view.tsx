@@ -20,6 +20,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { A2uiCanvas, type A2uiClientAction, type Registry } from "@dspack-studio/a2ui-ingest";
 import { catalogBundle, downloadCatalog } from "../catalog-export";
 import { useComposer } from "../state";
+import { saveIssue } from "../save-outcome";
 import { ViewHeader } from "../ui";
 import { isPendingStep, mintStepId, missingSurfaceMessage, nextFlowId, pendingStepMessage, type Flow, type FlowStep } from "../flows";
 import { partitionSurfaces, surfaceEntriesById, surfaceTitle } from "../surface-identity";
@@ -84,6 +85,8 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
   const [canvasMode, setCanvasMode] = useState<"light" | "dark">("light");
   const [surfaceName, setSurfaceName] = useState<string | null>(null);
   const [actions, setActions] = useState<A2uiClientAction[]>([]);
+  const [flowSaving, setFlowSaving] = useState(false);
+  const [flowIssue, setFlowIssue] = useState<string | null>(null);
   // Flow mode is VIEW STATE: which flow is being walked and where. stepIndex
   // may sit one past the end — the quiet "flow complete" state.
   const [flowPos, setFlowPos] = useState<{ flowId: string; stepIndex: number } | null>(null);
@@ -275,8 +278,8 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
   /** All writes go through the ONE save funnel. Ids: existing steps keep
    *  theirs; new steps mint step.<slug> collision-safe; a new flow mints the
    *  next flow.flow-N. */
-  const saveDraft = () => {
-    if (!draft) return;
+  const saveDraft = async () => {
+    if (!draft || flowSaving) return;
     const id = draft.id ?? nextFlowId(flows.map((f) => f.id));
     const taken = new Set(draft.steps.map((s) => s.id).filter((v): v is string => Boolean(v)));
     const steps: FlowStep[] = draft.steps.map((s) => {
@@ -305,13 +308,22 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
       steps,
     };
     const editing = flows.some((f) => f.id === id);
-    saveFlows(editing ? flows.map((f) => (f.id === id ? flow : f)) : [...flows, flow]);
+    setFlowSaving(true);
+    const saved = await saveFlows(editing ? flows.map((f) => (f.id === id ? flow : f)) : [...flows, flow]);
+    setFlowSaving(false);
+    // Not saved: the editor keeps the draft, marked as unsaved, so nothing typed is lost and nothing reads as kept.
+    if (!saved.saved) {
+      setFlowIssue(saveIssue(saved));
+      return;
+    }
+    setFlowIssue(null);
     setDraft(null);
     setFlowPos({ flowId: id, stepIndex: 0 });
   };
 
-  const deleteFlow = (id: string) => {
-    saveFlows(flows.filter((f) => f.id !== id));
+  const deleteFlow = async (id: string) => {
+    const saved = await saveFlows(flows.filter((f) => f.id !== id));
+    if (!saved.saved) return; // the flow stays, as it does in the project; the notice says why
     setFlowPos((pos) => (pos?.flowId === id ? null : pos));
     setDraft((d) => (d?.id === id ? null : d));
   };
@@ -589,13 +601,25 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
               + add step
             </button>
             <span style={{ flex: 1 }} />
-            <button className="st-btn st-btn--primary" onClick={saveDraft} data-testid="flow-save">
-              save flow
+            <button className="st-btn st-btn--primary" onClick={() => void saveDraft()} disabled={flowSaving} data-testid="flow-save">
+              {flowSaving ? "saving…" : "save flow"}
             </button>
-            <button className="st-link" onClick={() => setDraft(null)} data-testid="flow-cancel">
+            <button
+              className="st-link"
+              onClick={() => {
+                setFlowIssue(null);
+                setDraft(null);
+              }}
+              data-testid="flow-cancel"
+            >
               cancel
             </button>
           </div>
+          {flowIssue && (
+            <p role="alert" data-testid="flow-save-issue" style={{ fontSize: 12, color: "var(--err, var(--fg-body))", margin: "8px 0 0" }}>
+              This draft is not saved: {flowIssue}
+            </p>
+          )}
         </div>
       )}
 

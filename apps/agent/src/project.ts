@@ -31,6 +31,7 @@ import { loadProfile, ProfileLoadError, type Profile } from "@aestheticfunction/
 import { lintSurface } from "@aestheticfunction/dspack-gen/core";
 import { runPipeline, ScriptedAdapter, adapterFor, OllamaAdapter } from "@aestheticfunction/dspack-gen";
 import { adapterForProvider } from "./providers.js";
+import { alreadyApplied, canonicalJson, claimWrite, operationId, settle } from "./operations.js";
 import { parseProviderConfig } from "./adapters/openai-compat.js";
 import { exportProject, regenerateSections } from "@aestheticfunction/dspack-export";
 import { compileSchemaSet, documentReport, type ValidatorMap } from "@aestheticfunction/dspack-spec/lib/validate.mjs";
@@ -88,6 +89,20 @@ class ProjectError extends Error {
     message: string,
   ) {
     super(message);
+  }
+}
+
+/** A write's operation id (see operations.ts), refused when malformed. */
+function writeOperation(body: Record<string, unknown>): string | undefined {
+  const opId = operationId(body);
+  if (opId === null) throw new ProjectError(400, "opId must be 8-64 letters, digits or hyphens");
+  return opId;
+}
+
+/** Claim the operation in the same synchronous run as the write that follows. */
+function claimOrRefuse(opId: string | undefined) {
+  if (!claimWrite(opId)) {
+    throw new ProjectError(409, "this operation was already settled as not applied, so it was not written; nothing changed");
   }
 }
 
@@ -241,6 +256,8 @@ async function discover(ctx: ProjectContext) {
  * returned verbatim.
  */
 async function rediscover(ctx: ProjectContext, body: Record<string, unknown>) {
+  const opId = writeOperation(body);
+  if (alreadyApplied(opId)) throw new ProjectError(409, "this rediscovery operation was already applied; it is not run twice");
   const config = exportConfig(ctx);
   if (!existsSync(ctx.contractPath)) {
     throw new ProjectError(409, "no contract exists yet; run discovery first");
@@ -265,6 +282,7 @@ async function rediscover(ctx: ProjectContext, body: Record<string, unknown>) {
   if (!report.valid) {
     throw new ProjectError(409, `rediscovery produced a document the harness rejects; nothing was written: ${report.errors.join("; ")}`);
   }
+  claimOrRefuse(opId);
   atomicWriteJson(ctx.contractPath, result.document);
   const contract = result.document as unknown as Record<string, unknown>;
   return { ok: true, contract, ledger: await ledgerStatus(contract), report: result.report };
@@ -344,6 +362,14 @@ async function save(ctx: ProjectContext, body: Record<string, unknown>) {
   if ((kind !== "contract" && kind !== "profile") || document === undefined) {
     throw new ProjectError(400, "kind ('contract' | 'profile') and document are required");
   }
+  const opId = writeOperation(body);
+  // A duplicate delivery of a write that already happened: answer as the first one did, and write nothing again
+  // (writing the same document now could undo a later save).
+  if (alreadyApplied(opId)) {
+    if (kind === "profile") return { ok: true, findings: [], replayed: true };
+    const current = readJson(ctx.contractPath) as Record<string, unknown>;
+    return { ok: true, findings: [], ledger: await ledgerStatus(current), replayed: true };
+  }
   if (kind === "profile") {
     try {
       loadProfile(document);
@@ -353,6 +379,7 @@ async function save(ctx: ProjectContext, body: Record<string, unknown>) {
       }
       throw e;
     }
+    claimOrRefuse(opId);
     atomicWriteJson(ctx.profilePath, document);
     return { ok: true, findings: [] };
   }
@@ -368,6 +395,7 @@ async function save(ctx: ProjectContext, body: Record<string, unknown>) {
   if (!report.valid) {
     return { ok: false, findings: report.errors.map((e) => finding("document", "harness", "error", "", e)) };
   }
+  claimOrRefuse(opId);
   atomicWriteJson(ctx.contractPath, document);
   return { ok: true, findings: [], ledger: await ledgerStatus(document) };
 }
@@ -623,6 +651,7 @@ async function saveExample(ctx: ProjectContext, body: Record<string, unknown>) {
   const prompt = String(raw.prompt ?? "");
   if (!prompt) throw new ProjectError(400, "example.prompt is required (the ask that produced this surface)");
 
+  const opId = writeOperation(body);
   const contract = readJson(ctx.contractPath) as Record<string, unknown>;
   const existing = ((contract.examples as Array<{ id?: unknown }> | undefined) ?? []).map((e) => String(e?.id ?? ""));
 
@@ -635,7 +664,14 @@ async function saveExample(ctx: ProjectContext, body: Record<string, unknown>) {
   if (requested && !/^ex\.[a-z0-9][a-z0-9-]*$/.test(requested)) {
     throw new ProjectError(400, "example.id must be kebab-case with the 'ex.' prefix");
   }
+  // The same acceptance arriving again (a retry after a lost answer, or a duplicate delivery) finds its own example:
+  // the same id with the same content is that acceptance, already made, and is answered as made. Anything else under
+  // that id is a different example, and is refused.
   if (requested && existing.includes(requested)) {
+    const stored = ((contract.examples as Array<Record<string, unknown>> | undefined) ?? []).find((e) => e.id === requested);
+    if (stored && canonicalJson(stored) === canonicalJson(exampleEntry(requested, raw, prompt))) {
+      return { status: 200, payload: { ok: true, findings: [], example: stored, ledger: await ledgerStatus(contract), replayed: true } };
+    }
     return {
       status: 409,
       payload: {
@@ -686,14 +722,7 @@ async function saveExample(ctx: ProjectContext, body: Record<string, unknown>) {
     }
   }
 
-  const entry = {
-    id,
-    intent,
-    ...(raw.name ? { name: String(raw.name) } : {}),
-    prompt,
-    ...(raw.description ? { description: String(raw.description) } : {}),
-    surface: raw.surface,
-  };
+  const entry = exampleEntry(id, raw, prompt);
   const document = structuredClone(contract);
   const examples = ((document.examples as unknown[] | undefined) ?? []) as Array<{ id: string }>;
   examples.push(entry as never); // append-only: the id was proven free above
@@ -707,8 +736,24 @@ async function saveExample(ctx: ProjectContext, body: Record<string, unknown>) {
   if (!report.valid) {
     return { status: 422, payload: { ok: false, findings: report.errors.map((e) => finding("document", "harness", "error", "", e)) } };
   }
+  if (alreadyApplied(opId)) {
+    return { status: 409, payload: { ok: false, findings: [finding("document", "operation-applied", "error", "example.id", "this acceptance was already applied under another id; it is not written twice")] } };
+  }
+  claimOrRefuse(opId);
   atomicWriteJson(ctx.contractPath, document);
   return { status: 200, payload: { ok: true, findings: [], example: entry, ledger: await ledgerStatus(document) } };
+}
+
+/** The worked example an acceptance writes: the same fields, in the same order, every time. */
+function exampleEntry(id: string, raw: Record<string, unknown>, prompt: string) {
+  return {
+    id,
+    intent: String(raw.intent ?? ""),
+    ...(raw.name ? { name: String(raw.name) } : {}),
+    prompt,
+    ...(raw.description ? { description: String(raw.description) } : {}),
+    surface: raw.surface,
+  };
 }
 
 /**
@@ -731,13 +776,19 @@ function saveFlowsRoute(ctx: ProjectContext, body: Record<string, unknown>) {
   if (!parsed.ok) {
     throw new ProjectError(422, `flows invalid: ${parsed.issues.map((i) => `${i.path || "(root)"}: ${i.message}`).join("; ")}`);
   }
+  const opId = writeOperation(body);
   const manifestPath = join(ctx.root, "project.json");
+  if (alreadyApplied(opId)) {
+    const current = parseProjectManifest(readJson(manifestPath));
+    return { ok: true, manifest: current.ok ? current.manifest : ctx.manifest, replayed: true };
+  }
   // openProject already proved this file parses; merge over the RAW JSON so
   // no defaulted or normalized field is ever written back.
   const raw = readJson(manifestPath) as Record<string, unknown>;
   const next: Record<string, unknown> = { ...raw };
   if (parsed.flows.length === 0) delete next.flows;
   else next.flows = parsed.flows;
+  claimOrRefuse(opId);
   atomicWriteJson(manifestPath, next);
   // Reply with the re-parsed manifest so client state mirrors the gate's view.
   const reparsed = parseProjectManifest(next);
@@ -784,6 +835,13 @@ export async function handleProjectRoute(
       case "save-example": {
         const result = await saveExample(ctx, body);
         json(res, result.status, result.payload, cors);
+        return true;
+      }
+      case "settle": {
+        // Read-only on the project: answers whether a write operation was applied, and fences it if not.
+        const opId = writeOperation(body);
+        if (!opId) throw new ProjectError(400, "opId is required");
+        json(res, 200, settle(opId), cors);
         return true;
       }
       case "save-flow":
