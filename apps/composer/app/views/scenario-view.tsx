@@ -15,7 +15,7 @@
 import { useMemo, useState } from "react";
 import { buildVocabulary } from "@aestheticfunction/dspack-spec/lib/validate.mjs";
 import { A2uiCanvas } from "@dspack-studio/a2ui-ingest";
-import { wireframeRegistryFor } from "@dspack-studio/wireframe-renderers";
+import { registryFor } from "../registries";
 import { enumMembers } from "../contract-enums";
 import { useComposer } from "../state";
 import { Eyebrow, ViewHeader, ViewMessage } from "../ui";
@@ -178,7 +178,7 @@ export function ScenarioView() {
     const result = browserEmit(contract, profile, [{ name: "draft", surface: draftSurface }]);
     const emitted = result.surfaces[0];
     if (!emitted?.messages || !result.catalog) return { error: emitted?.error ?? "no catalog", registry: null, catalog: null, messages: null };
-    return { error: null, catalog: result.catalog, registry: wireframeRegistryFor(result.catalog), messages: emitted.messages };
+    return { error: null, catalog: result.catalog, registry: registryFor("wireframe", result.catalog), messages: emitted.messages };
   }, [contract, profile, draftSurface]);
 
   if (!contract || !vocab) return <ViewMessage title="Surfaces">No contract loaded.</ViewMessage>;
