@@ -10,23 +10,30 @@
  * The last two are uncertain. Composer never presents an uncertain save as made or as failed. It first reads the
  * project back and compares it with what it tried to write.
  */
-import type { AgentResult } from "./agent-client";
+import type { ComposerFinding } from "@dspack-studio/composer-core";
+import type { AgentResult, ConnectPayload } from "./agent-client";
 
-export type AgentSaveClass =
-  | { kind: "saved"; ledger?: unknown }
-  | { kind: "refused"; messages: string[] }
-  | { kind: "failed"; message: string }
+export type AgentSaveClass<V> =
+  | { kind: "saved"; value: V }
+  | { kind: "refused"; messages: string[]; findings: ComposerFinding[] }
+  | { kind: "failed"; message: string; findings?: ComposerFinding[] }
   | { kind: "uncertain"; message: string };
 
-export function classifyAgentSave(
-  result: AgentResult<{ ok: boolean; findings: Array<{ message: string }>; ledger?: unknown }>,
-): AgentSaveClass {
+export function classifyAgentSave<V extends { ok: boolean; findings?: Array<{ message: string }> }>(result: AgentResult<V>): AgentSaveClass<V> {
   if (result.ok) {
-    if (result.value.ok) return { kind: "saved", ledger: result.value.ledger };
-    return { kind: "refused", messages: result.value.findings.map((f) => f.message) };
+    if (result.value.ok) return { kind: "saved", value: result.value };
+    const findings = (result.value.findings ?? []) as ComposerFinding[];
+    return { kind: "refused", messages: findings.map((f) => f.message), findings };
   }
-  if (result.status !== undefined && result.status >= 400 && result.status < 500) return { kind: "failed", message: result.error };
+  if (result.status !== undefined && result.status >= 400 && result.status < 500) {
+    return { kind: "failed", message: result.error, ...(result.findings?.length ? { findings: result.findings } : {}) };
+  }
   return { kind: "uncertain", message: result.error };
+}
+
+/** A fresh identity for one write operation (see apps/agent/src/operations.ts). */
+export function newOperationId(): string {
+  return crypto.randomUUID();
 }
 
 /** JSON with object keys in a fixed order, so two equal documents compare equal however they were built. */
@@ -49,21 +56,28 @@ export function reconcileSave(persisted: unknown, intended: unknown, previous: u
   return "changed";
 }
 
-/** A save Composer could not confirm. Saves stay paused until the project is read back. */
+export type Verdict = "saved" | "not-saved" | "changed";
+
+/** A save Composer could not confirm. Saves stay paused until the operation is settled and the project read back. */
 export interface UnconfirmedSave {
   /** What was being saved, in words: "tombstoning 'spark-line'". */
   label: string;
-  /** Read the project's document and say whether this save landed. */
-  judge: (persisted: Record<string, unknown>) => "saved" | "not-saved" | "changed";
+  /** The write operation to settle. */
+  opId: string;
+  /** Read the project and say whether this save landed. */
+  judge: (persisted: ConnectPayload) => Verdict;
+  /** Show what the project holds, whatever the verdict. */
+  adopt: (persisted: ConnectPayload) => void;
   /** Runs once the save is found to have landed (for example, to retire the decided row). */
-  onConfirmed?: () => void;
+  onConfirmed?: () => void | Promise<void>;
 }
 
 /** The outcome a caller acts on. Only `saved: true` may be described as done. */
 export type SaveOutcome =
-  | { saved: true; inMemory?: true }
-  | { saved: false; reason: "refused"; messages: string[] }
-  | { saved: false; reason: "failed"; message: string }
+  | { saved: true; inMemory?: true; reconciled?: true }
+  | { saved: false; reason: "refused"; messages: string[]; findings?: ComposerFinding[] }
+  /** `answered`: the agent itself answered that it did not write (rather than Composer finding so afterwards). */
+  | { saved: false; reason: "failed"; message: string; answered?: true; findings?: ComposerFinding[] }
   | { saved: false; reason: "unconfirmed"; message: string };
 
 /** The notice for a decision that was not saved. It never reads as success. */

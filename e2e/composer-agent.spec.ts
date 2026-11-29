@@ -624,3 +624,224 @@ test.describe("persistence integrity", () => {
     expect(JSON.stringify(project.contract())).toBe(onDisk);
   });
 });
+
+/**
+ * Persistence closeout: the profile, the flows and Build-loop Accept follow the same confirmed-save rule, and an
+ * answer lost in flight is settled with the agent before anything is said. Settling fences an operation that was
+ * not applied, so a delayed copy of the request can never land after Composer has said "not saved".
+ */
+test.describe("persistence closeout", () => {
+  const SYNTHETIC = JSON.stringify({ error: "synthetic save failure" });
+  const AGENT = "http://localhost:8787";
+  const fail = (page: Page, route: string, status = 400) =>
+    page.route(`**/project/${route}`, (r) => r.fulfill({ status, contentType: "application/json", body: SYNTHETIC }));
+  const loseAfterWrite = (page: Page, route: string) =>
+    page.route(`**/project/${route}`, async (r) => {
+      await r.fetch();
+      await r.abort("failed");
+    });
+  /** Hold the request back (it never reaches the agent now) and keep its body, to deliver it late. */
+  const captureAndDrop = async (page: Page, route: string) => {
+    const bodies: string[] = [];
+    await page.route(`**/project/${route}`, (r) => {
+      bodies.push(r.request().postData() ?? "");
+      return r.abort("failed");
+    });
+    return bodies;
+  };
+  const readJson = async (file: string) => {
+    const { readFileSync } = await import("node:fs");
+    return JSON.parse(readFileSync(file, "utf8"));
+  };
+
+  async function openMapper(page: Page) {
+    await page.getByTestId("nav-inventory").click();
+    await page.getByTestId("inventory-action-button").click(); // a component the fixture profile maps
+    await page.getByTestId("nav-repository").click();
+    await page.getByTestId("progress-mapper-mapping").click();
+    return page.locator('[data-testid^="map-"]').first();
+  }
+
+  test("profile: a failed save is not saved, nothing is written, and the draft value is marked as such", async ({ page }) => {
+    const project = await migrated(page);
+    const profileFile = `${project.root}/acme.profile.json`;
+    const before = JSON.stringify(await readJson(profileFile));
+    const field = await openMapper(page);
+    await fail(page, "save");
+    await field.fill("syntheticProp");
+    await field.blur();
+    await expect(page.getByTestId("notice")).toContainText(/not saved/i);
+    await expect(page.getByText(/^Not saved: synthetic save failure/)).toBeVisible();
+    expect(JSON.stringify(await readJson(profileFile))).toBe(before);
+  });
+
+  test("profile: an answer lost after the write is settled and confirmed, written once", async ({ page }) => {
+    const project = await migrated(page);
+    const field = await openMapper(page);
+    await loseAfterWrite(page, "save");
+    await field.fill("syntheticProp");
+    await field.blur();
+    await expect(page.getByTestId("notice")).toContainText("Profile saved.");
+    expect(JSON.stringify(await readJson(`${project.root}/acme.profile.json`))).toContain("syntheticProp");
+  });
+
+  async function startFlow(page: Page) {
+    await page.getByTestId("nav-preview").click();
+    await page.getByTestId("new-flow").click();
+    await page.getByTestId("flow-name").fill("Status walk");
+    await page.getByTestId("flow-step-surface").selectOption("ex.status-report-basic");
+    await page.getByTestId("flow-add-step").click();
+    await page.getByTestId("flow-step-title-0").fill("The status");
+  }
+
+  test("flows: a failed save keeps the draft open and marked unsaved; trying again saves it once", async ({ page }) => {
+    const project = demoProject();
+    await connect(page, project.root);
+    const manifestFile = `${project.root}/project.json`;
+    const before = JSON.stringify(await readJson(manifestFile));
+    await startFlow(page);
+    await fail(page, "save-flow");
+    await page.getByTestId("flow-save").click();
+    await expect(page.getByTestId("flow-save-issue")).toContainText(/not saved/i);
+    await expect(page.getByTestId("flow-editor")).toBeVisible(); // the draft is still there
+    await expect(page.getByTestId("flow-name")).toHaveValue("Status walk");
+    expect(JSON.stringify(await readJson(manifestFile))).toBe(before);
+
+    await page.unroute("**/project/save-flow");
+    await page.getByTestId("flow-save").click();
+    await expect(page.getByTestId("flow-editor")).toHaveCount(0);
+    await expect(page.getByTestId("notice")).toContainText("Flows saved.");
+    expect((await readJson(manifestFile)).flows).toHaveLength(1);
+  });
+
+  test("flows: an answer lost after the write is settled and confirmed; the flow exists once", async ({ page }) => {
+    const project = demoProject();
+    await connect(page, project.root);
+    await startFlow(page);
+    await loseAfterWrite(page, "save-flow");
+    await page.getByTestId("flow-save").click();
+    await expect(page.getByTestId("notice")).toContainText("Flows saved.");
+    await expect(page.getByTestId("flow-editor")).toHaveCount(0);
+    expect((await readJson(`${project.root}/project.json`)).flows).toHaveLength(1);
+  });
+
+  test("safeguard: once Composer says not saved, a delayed copy of that request can no longer write", async ({ page }) => {
+    const project = demoProject();
+    await connect(page, project.root);
+    const manifestFile = `${project.root}/project.json`;
+    const before = JSON.stringify(await readJson(manifestFile));
+    await startFlow(page);
+    const held = await captureAndDrop(page, "save-flow");
+    await page.getByTestId("flow-save").click();
+    await expect(page.getByTestId("flow-save-issue")).toContainText(/not saved/i);
+    await expect(page.getByTestId("flow-save-issue")).toContainText(/not applied/i);
+    expect(held).toHaveLength(1);
+
+    // The same request reaches the agent late, after the outcome was settled.
+    const late = await page.request.post(`${AGENT}/project/save-flow`, { data: JSON.parse(held[0]!) });
+    expect(late.status()).toBe(409);
+    expect(JSON.stringify(await readJson(manifestFile))).toBe(before);
+  });
+
+  test("safeguard: when the outcome cannot be settled, saves stay paused until it can", async ({ page }) => {
+    const project = demoProject();
+    await connect(page, project.root);
+    await startFlow(page);
+    await captureAndDrop(page, "save-flow");
+    await page.route("**/project/settle", (r) => r.abort("failed"));
+    await page.getByTestId("flow-save").click();
+    await expect(page.getByTestId("flow-save-issue")).toContainText(/not confirmed/i);
+    await expect(page.getByTestId("decision-unconfirmed")).toBeVisible();
+
+    await page.unroute("**/project/settle");
+    await page.getByTestId("decision-unconfirmed").getByRole("button", { name: "Check what was saved" }).click();
+    await expect(page.getByTestId("notice")).toContainText(/was not saved, and it can no longer be applied/);
+    await expect(page.getByTestId("decision-unconfirmed")).toHaveCount(0);
+    expect((await readJson(`${project.root}/project.json`)).flows ?? []).toHaveLength(0);
+  });
+
+  // Build-loop Accept.
+  async function builtTurn(page: Page) {
+    const project = demoProject();
+    await connect(page, project.root);
+    await page.getByTestId("nav-build").click();
+    await expect(page.getByTestId("build-prompt")).toBeVisible({ timeout: 20_000 });
+    await page.getByTestId("build-prompt").fill("a deployment status screen");
+    await page.getByTestId("build-run").click();
+    await expect(page.getByTestId("build-status")).toContainText(/latest outcome/, { timeout: 30_000 });
+    await page.getByTestId("build-prompt").fill("make the title clearer");
+    await page.getByTestId("build-refine").click();
+    await expect(page.getByTestId("build-canvas-2")).toContainText("(refined", { timeout: 30_000 });
+    return project;
+  }
+  const chatIds = (doc: any) => ((doc.examples ?? []) as Array<{ id: string }>).map((e) => e.id).filter((id) => /^ex\.chat-\d+$/.test(id));
+
+  test("accept: an answer lost after the write is settled and confirmed, and creates exactly one surface", async ({ page }) => {
+    const project = await builtTurn(page);
+    const before = chatIds(project.contract());
+    await loseAfterWrite(page, "save-example");
+    await page.getByTestId("build-accept-2").click();
+    await expect(page.getByTestId("build-accepted-2")).toContainText(/ex\.chat-\d+/);
+    const after = chatIds(project.contract());
+    expect(after).toHaveLength(before.length + 1);
+  });
+
+  test("accept: retrying after a lost answer reuses the same identity, so exactly one surface is created", async ({ page }) => {
+    const project = await builtTurn(page);
+    const before = chatIds(project.contract());
+    const held = await captureAndDrop(page, "save-example");
+    await page.getByTestId("build-accept-2").click();
+    await expect(page.getByTestId("notice")).toContainText(/not saved/i);
+    expect(chatIds(project.contract())).toEqual(before);
+    const firstIdentity = JSON.parse(held[0]!).example.id;
+
+    await page.unroute("**/project/save-example");
+    const sent: string[] = [];
+    page.on("request", (r) => r.url().endsWith("/project/save-example") && sent.push(r.postData() ?? ""));
+    await page.getByTestId("build-accept-2").click();
+    await expect(page.getByTestId("build-accepted-2")).toContainText(firstIdentity);
+    expect(JSON.parse(sent[0]!).example.id).toBe(firstIdentity);
+    expect(chatIds(project.contract())).toEqual([...before, firstIdentity]);
+  });
+
+  test("accept: a different surface already holding the identity is refused, never overwritten; the next Accept is a new one", async ({ page }) => {
+    const project = await builtTurn(page);
+    // Another window saves a different surface under the id this acceptance will be given.
+    const doc = project.contract();
+    const next = `ex.chat-${Math.max(0, ...chatIds(doc).map((id) => Number(id.split("-")[1]))) + 1}`;
+    const other = { ...structuredClone(doc.examples[0]), id: next, prompt: "saved by another window" };
+    doc.examples.push(other);
+    project.writeContract(doc);
+
+    await page.getByTestId("build-accept-2").click();
+    await expect(page.getByTestId("notice")).toContainText(/already holds a different surface/);
+    expect(project.contract().examples.find((e: any) => e.id === next)).toEqual(other);
+
+    await page.getByTestId("build-accept-2").click();
+    await expect(page.getByTestId("build-accepted-2")).toContainText(/ex\.chat-\d+/);
+    const accepted = (await page.getByTestId("build-accepted-2").innerText()).match(/ex\.chat-\d+/)![0];
+    expect(accepted).not.toBe(next);
+    expect(project.contract().examples.find((e: any) => e.id === next)).toEqual(other);
+  });
+
+  test("accept: a held save is announced as saving and a second activation sends nothing more", async ({ page }) => {
+    const project = await builtTurn(page);
+    const before = chatIds(project.contract());
+    let saves = 0;
+    let release!: () => void;
+    const held = new Promise<void>((r) => (release = r));
+    await page.route("**/project/save-example", async (r) => {
+      saves += 1;
+      await held;
+      await r.continue();
+    });
+    const accept = page.getByTestId("build-accept-2");
+    await accept.click();
+    await expect(page.getByTestId("notice")).toContainText(/saving: accepting/i);
+    await accept.dispatchEvent("click");
+    release();
+    await expect(page.getByTestId("build-accepted-2")).toContainText(/ex\.chat-\d+/);
+    expect(saves).toBe(1);
+    expect(chatIds(project.contract())).toHaveLength(before.length + 1);
+  });
+});

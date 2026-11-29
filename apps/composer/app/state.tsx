@@ -35,6 +35,7 @@ import {
   type ReplaySource,
   foldBuildEvents,
   ledgerStatus,
+  parseFlows,
   refinementConversation,
   removeTombstone,
   restoreComponent,
@@ -61,15 +62,18 @@ import {
   agentSave,
   agentSaveExample,
   agentSaveFlows,
+  agentSettle,
   probeAgent,
   streamProjectRun,
   streamAgentInline,
+  type AgentResult,
+  type ConnectPayload,
   type EmitPayload,
   type RediscoverReport,
   type ValidatePayload,
 } from "./agent-client";
 import { browserEmit, contractSurfaces, lintOneSurface, validateContract } from "./validation";
-import { classifyAgentSave, notSavedNotice, reconcileSave, type SaveOutcome, type UnconfirmedSave } from "./save-outcome";
+import { canonicalJson, classifyAgentSave, newOperationId, notSavedNotice, reconcileSave, type SaveOutcome, type UnconfirmedSave, type Verdict } from "./save-outcome";
 import { streamHostedBuild } from "./hosted-build";
 import {
   loadStoredProviders,
@@ -185,6 +189,10 @@ export interface BuildTurn {
   flowStepHint?: { flowId: string; stepId: string; title: string };
   /** Structured findings from a refused Accept, rendered in place (#41). */
   acceptFindings?: ComposerFinding[];
+  /** The example id this turn's acceptance was given before it was first sent. A retry of the same acceptance
+   *  reuses it, so a lost answer can never lead to a second surface; cleared only when a different surface turns
+   *  out to hold it, so that the next Accept is a new acceptance under a new id. */
+  acceptIdentity?: string;
   /** The inferred governed context + feasibility for this turn (goal-first). */
   plan?: GoalPlan;
   /** While the goal is being routed to a governed context. */
@@ -275,7 +283,7 @@ export interface ComposerState {
   unconfirmedSave: string | null;
   /** Read the project back to resolve an unconfirmed save. */
   checkSavedState: () => Promise<void>;
-  saveProfile: (doc: Record<string, any>) => Promise<ComposerFinding[] | { savedInMemory: true }>;
+  saveProfile: (doc: Record<string, any>) => Promise<SaveOutcome>;
   /** Explicit deletion decisions (ledger v2): restore or tombstone an id. */
   resolveDeletion: (id: string, decision: "restore" | "tombstone") => Promise<void>;
   /** Explicit restoredConflict decisions, phrased as intent (ratified). */
@@ -293,7 +301,8 @@ export interface ComposerState {
   /** The single save funnel: sets state and persists — browser projects
    *  through the quota-honest store, repository projects through the
    *  agent's schema-gated save-flow route. */
-  saveFlows: (next: Flow[]) => void;
+  /** Persist the flows (in agent mode, under the confirmed-save rule). Only `saved: true` may be described as done. */
+  saveFlows: (next: Flow[]) => Promise<SaveOutcome>;
   /* ---- Build (chat-driven creation) ---- */
   buildTurns: BuildTurn[];
   buildBusy: boolean;
@@ -401,6 +410,14 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     contractRef.current = contract;
   }, [contract]);
+  const profileRef = useRef<Record<string, any> | null>(null);
+  useEffect(() => {
+    profileRef.current = profile;
+  }, [profile]);
+  const flowsRef = useRef<Flow[]>([]);
+  useEffect(() => {
+    flowsRef.current = flows;
+  }, [flows]);
   // A save whose answer was lost and could not be checked. Every further save waits for it (a ref, for the same
   // reason as decisionLock); the state renders the pause and the way out.
   const unconfirmedRef = useRef<UnconfirmedSave | null>(null);
@@ -791,6 +808,61 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
   );
 
   /**
+   * Settle an operation whose answer was lost, then read the project back. Settling fences the operation if it was
+   * not applied, so it can no longer write, and the read-back that follows is conclusive. Null when the agent cannot
+   * be reached for either step: the outcome stays unknown.
+   */
+  const settleAndRead = useCallback(
+    async (pending: Pick<UnconfirmedSave, "opId" | "judge" | "adopt">): Promise<Verdict | null> => {
+      const settled = await agentSettle(projectPath, pending.opId);
+      if (!settled.ok) return null;
+      const persisted = await agentConnect(projectPath);
+      if (!persisted.ok) return null;
+      pending.adopt(persisted.value);
+      return pending.judge(persisted.value);
+    },
+    [projectPath],
+  );
+
+  /**
+   * One write through the agent, under the confirmed-save rule shared by every project write: nothing is shown until
+   * the agent confirms it; a refusal or a rejected request leaves the confirmed state; an answer that never arrived is
+   * settled and read back before anything is said, and is never resent. While a write is unresolved, no other write
+   * starts, since it would be computed from a state that may be stale.
+   */
+  const persistThroughAgent = useCallback(
+    async <V extends { ok: boolean; findings?: Array<{ message: string }> }>(spec: {
+      label: string;
+      send: (opId: string) => Promise<AgentResult<V>>;
+      onSaved: (value: V) => void;
+      judge: (persisted: ConnectPayload) => Verdict;
+      adopt: (persisted: ConnectPayload) => void;
+      onConfirmed?: () => void | Promise<void>;
+    }): Promise<SaveOutcome> => {
+      if (unconfirmedRef.current) {
+        return { saved: false, reason: "failed", message: `saves are paused until Composer checks whether ${unconfirmedRef.current.label} was saved` };
+      }
+      const opId = newOperationId();
+      const outcome = classifyAgentSave(await spec.send(opId));
+      if (outcome.kind === "saved") {
+        spec.onSaved(outcome.value);
+        return { saved: true };
+      }
+      if (outcome.kind === "refused") return { saved: false, reason: "refused", messages: outcome.messages, findings: outcome.findings };
+      if (outcome.kind === "failed") return { saved: false, reason: "failed", message: outcome.message, answered: true, ...(outcome.findings ? { findings: outcome.findings } : {}) };
+      const pending: UnconfirmedSave = { label: spec.label, opId, judge: spec.judge, adopt: spec.adopt, onConfirmed: spec.onConfirmed };
+      const found = await settleAndRead(pending);
+      if (found === "saved") return { saved: true, reconciled: true };
+      if (found === "not-saved") return { saved: false, reason: "failed", message: `${outcome.message}; the agent confirmed the operation was not applied, and the project is unchanged` };
+      if (found === "changed") return { saved: false, reason: "failed", message: `${outcome.message}; the project changed meanwhile, and Composer now shows what is saved there` };
+      unconfirmedRef.current = pending;
+      setUnconfirmed(pending);
+      return { saved: false, reason: "unconfirmed", message: outcome.message };
+    },
+    [settleAndRead],
+  );
+
+  /**
    * The single flows save funnel (P4): state first (the session always keeps
    * working), then persistence per execution mode — browser projects through
    * the per-project store (the same quota-honest pattern as the examples
@@ -799,24 +871,46 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
    * project.json field and echoes the re-parsed manifest back.
    */
   const saveFlows = useCallback(
-    (next: Flow[]) => {
-      setFlows(next);
+    async (next: Flow[]): Promise<SaveOutcome> => {
       if (mode === "agent") {
-        if (!projectPath) return;
-        void agentSaveFlows(projectPath, next).then((result) => {
-          if (!result.ok) setNotice(`Saving flows failed: ${result.error}`);
-          else if (result.value.manifest) setManifest(result.value.manifest);
+        if (!projectPath) return { saved: false, reason: "failed", message: "no project is connected" };
+        // The agent writes the parsed flows, so compare in that form.
+        const normalized = (value: unknown) => {
+          const parsed = parseFlows(value ?? []);
+          return parsed.ok ? parsed.flows : value;
+        };
+        const previous = flowsRef.current;
+        setNotice("Saving: the flows…");
+        const saved = await persistThroughAgent({
+          label: "saving the flows",
+          send: (opId) => agentSaveFlows(projectPath, next, opId),
+          onSaved: (value) => {
+            const confirmed = (value.manifest?.flows ?? next) as Flow[];
+            flowsRef.current = confirmed;
+            setFlows(confirmed);
+            if (value.manifest) setManifest(value.manifest);
+          },
+          judge: (disk) => reconcileSave(normalized(disk.manifest.flows), normalized(next), normalized(previous)),
+          adopt: (disk) => {
+            const confirmed = (disk.manifest.flows ?? []) as Flow[];
+            flowsRef.current = confirmed;
+            setFlows(confirmed);
+            setManifest(disk.manifest);
+          },
         });
-        return;
+        setNotice(saved.saved ? "Flows saved." : notSavedNotice("saving the flows", saved));
+        return saved;
       }
+      setFlows(next);
       const p = activeProjectId ? getProject(activeProjectId) : null;
       if (p && p.source.kind !== "agent") {
         if (!saveFlowsStore(p.id, next)) {
           setNotice("Saved for this session, but this browser's storage is full — your flows won't survive a reload. Export the project to keep them.");
         }
       }
+      return { saved: true, inMemory: true };
     },
-    [mode, projectPath, activeProjectId],
+    [mode, projectPath, activeProjectId, persistThroughAgent],
   );
 
   /** Entry point: reopen the last project if there is one; otherwise land on
@@ -831,6 +925,10 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
   }, [openProject]);
 
   const discover = useCallback(async () => {
+    if (unconfirmedRef.current) {
+      setNotice(`Discovery writes the contract, so it waits until Composer checks whether ${unconfirmedRef.current.label} was saved.`);
+      return;
+    }
     if (mode !== "agent") {
       setNotice("Discovery runs dspack-export on your machine — connect a project through the local agent first.");
       return;
@@ -856,6 +954,10 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
    * discovered components. Refusals are the tool's own words.
    */
   const rediscover = useCallback(async () => {
+    if (unconfirmedRef.current) {
+      setNotice(`Rediscovery writes the contract, so it waits until Composer checks whether ${unconfirmedRef.current.label} was saved.`);
+      return;
+    }
     if (mode !== "agent") {
       setNotice("Rediscovery re-runs dspack-export on your machine; connect through the local agent first.");
       return;
@@ -939,64 +1041,54 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
         }
         return { saved: true, inMemory: true };
       }
-      // A save that may have landed is unresolved: anything computed from the document on screen could overwrite it.
-      if (unconfirmedRef.current) {
-        return { saved: false, reason: "failed", message: `saves are paused until Composer checks whether ${unconfirmedRef.current.label} was saved` };
-      }
       const previous = contractRef.current;
-      const outcome = classifyAgentSave(await agentSave(projectPath, "contract", doc));
-      if (outcome.kind === "saved") {
-        showConfirmed(doc, outcome.ledger);
-        setNotice("Contract saved.");
-        return { saved: true };
-      }
-      if (outcome.kind === "refused") return { saved: false, reason: "refused", messages: outcome.messages };
-      if (outcome.kind === "failed") return { saved: false, reason: "failed", message: outcome.message };
-      // Uncertain: read the project back before saying anything, and never resend.
-      const judge = (persisted: Record<string, unknown>) => reconcileSave(persisted, doc, previous);
-      const persisted = await agentConnect(projectPath);
-      if (persisted.ok && persisted.value.contract) {
-        const disk = persisted.value.contract as Record<string, any>;
-        const found = judge(disk);
-        if (found === "saved") {
-          showConfirmed(disk, persisted.value.ledger);
-          return { saved: true };
-        }
-        if (found === "not-saved") return { saved: false, reason: "failed", message: `${outcome.message}; the project on disk is unchanged` };
-        showConfirmed(disk, persisted.value.ledger);
-        return { saved: false, reason: "failed", message: `${outcome.message}; the project changed on disk meanwhile, and Composer now shows what is saved there` };
-      }
-      const pending: UnconfirmedSave = { label: intent?.label ?? "this change", judge, onConfirmed: intent?.onConfirmed };
-      unconfirmedRef.current = pending;
-      setUnconfirmed(pending);
-      return { saved: false, reason: "unconfirmed", message: outcome.message };
+      const saved = await persistThroughAgent({
+        label: intent?.label ?? "this change",
+        send: (opId) => agentSave(projectPath, "contract", doc, opId),
+        onSaved: (value) => {
+          showConfirmed(doc, value.ledger);
+          setNotice("Contract saved.");
+        },
+        judge: (disk) => reconcileSave(disk.contract, doc, previous),
+        adopt: (disk) => {
+          if (disk.contract) showConfirmed(disk.contract as Record<string, any>, disk.ledger);
+        },
+        onConfirmed: intent?.onConfirmed,
+      });
+      return saved;
     },
-    [mode, projectPath, refreshLedger, recomputeEmit, profile, activeProjectId, showConfirmed],
+    [mode, projectPath, refreshLedger, recomputeEmit, profile, activeProjectId, showConfirmed, persistThroughAgent],
   );
 
+  /** Persist the emit profile, under the same confirmed-save rule as the contract. */
   const saveProfile = useCallback(
-    async (doc: Record<string, any>) => {
-      setProfile(doc);
-      recomputeEmit(contract, doc);
-      if (mode !== "agent") return { savedInMemory: true as const };
-      const result = await agentSave(projectPath, "profile", doc);
-      if (!result.ok) {
-        setNotice(`Save failed: ${result.error}`);
-        return [];
+    async (doc: Record<string, any>): Promise<SaveOutcome> => {
+      if (mode !== "agent") {
+        setProfile(doc);
+        recomputeEmit(contract, doc);
+        return { saved: true, inMemory: true };
       }
-      if (!result.value.ok) {
-        return result.value.findings.map((f) => ({
-          gate: "profile" as const,
-          code: "save",
-          severity: "error" as const,
-          target: f.target ?? f.path ?? "",
-          message: f.message,
-        }));
-      }
-      setNotice("Profile saved.");
-      return [];
+      const previous = profileRef.current;
+      setNotice("Saving: the profile…");
+      const saved = await persistThroughAgent({
+        label: "saving the profile",
+        send: (opId) => agentSave(projectPath, "profile", doc, opId),
+        onSaved: () => {
+          profileRef.current = doc;
+          setProfile(doc);
+          recomputeEmit(contractRef.current, doc);
+        },
+        judge: (disk) => reconcileSave(disk.profile, doc, previous),
+        adopt: (disk) => {
+          profileRef.current = disk.profile as Record<string, any> | null;
+          setProfile(disk.profile as Record<string, any> | null);
+          recomputeEmit(contractRef.current, disk.profile as Record<string, any> | null);
+        },
+      });
+      setNotice(saved.saved ? "Profile saved." : notSavedNotice("saving the profile", saved));
+      return saved;
     },
-    [mode, projectPath],
+    [mode, projectPath, contract, recomputeEmit, persistThroughAgent],
   );
 
   /**
@@ -1100,55 +1192,41 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
         setNotice("Restoring the top-level entry re-runs dspack-export on your machine; connect through the local agent first.");
         return;
       }
-      if (unconfirmedRef.current) {
-        setNotice(notSavedNotice(`restoring '${id}' top-level`, { saved: false, reason: "failed", message: `paused until Composer checks whether ${unconfirmedRef.current.label} was saved` }));
+      const label = `restoring '${id}' top-level`;
+      const retire = () =>
+        setRediscovery((r) => (r ? { ...r, components: { ...r.components, restoredConflict: r.components.restoredConflict.filter((c) => c.id !== id) } } : r));
+      setNotice(`Saving: ${label}…`);
+      const restored = await persistThroughAgent({
+        label,
+        send: (opId) => agentRediscover(projectPath, [id], opId),
+        onSaved: (v) => {
+          showConfirmed(v.contract as Record<string, any>, v.ledger);
+          setRediscovery(v.report);
+        },
+        // The tool merged from source, so the only claim to check is the one the person made: the entry is top-level.
+        judge: (disk) => (((disk.contract?.components as Record<string, unknown> | undefined) ?? {})[id] !== undefined ? "saved" : "not-saved"),
+        adopt: (disk) => {
+          if (disk.contract) showConfirmed(disk.contract as Record<string, any>, disk.ledger);
+        },
+        onConfirmed: retire,
+      });
+      if (!restored.saved) {
+        // The tool's refusal is its own words; anything else is a save that did not complete.
+        setNotice(restored.reason === "failed" && restored.answered ? `Restore refused: ${restored.message}` : notSavedNotice(label, restored));
         return;
       }
-      setNotice(`Saving: restoring '${id}' top-level…`);
-      const result = await agentRediscover(projectPath, [id]);
-      if (!result.ok) {
-        // The tool's refusal is its own words; an answer that never arrived is not a refusal, since the run may
-        // have written. Check the project before saying either.
-        if (result.status !== undefined && result.status < 500) {
-          setNotice(`Restore refused: ${result.error}`);
-          return;
-        }
-        const label = `restoring '${id}' top-level`;
-        const judge = (persisted: Record<string, unknown>) =>
-          ((persisted.components as Record<string, unknown> | undefined) ?? {})[id] !== undefined ? ("saved" as const) : ("not-saved" as const);
-        const persisted = await agentConnect(projectPath);
-        if (persisted.ok && persisted.value.contract) {
-          showConfirmed(persisted.value.contract as Record<string, any>, persisted.value.ledger);
-          if (judge(persisted.value.contract as Record<string, unknown>) === "saved") {
-            setRediscovery((r) => (r ? { ...r, components: { ...r.components, restoredConflict: r.components.restoredConflict.filter((c) => c.id !== id) } } : r));
-            setNotice(`'${id}' restored as a top-level component (confirmed from the project after the agent's answer was lost).`);
-          } else {
-            setNotice(notSavedNotice(label, { saved: false, reason: "failed", message: `${result.error}; the project on disk has no top-level '${id}'` }));
-          }
-          return;
-        }
-        const pending: UnconfirmedSave = {
-          label,
-          judge,
-          onConfirmed: () => setRediscovery((r) => (r ? { ...r, components: { ...r.components, restoredConflict: r.components.restoredConflict.filter((c) => c.id !== id) } } : r)),
-        };
-        unconfirmedRef.current = pending;
-        setUnconfirmed(pending);
-        setNotice(notSavedNotice(label, { saved: false, reason: "unconfirmed", message: result.error }));
+      if (restored.reconciled) {
+        retire();
+        setNotice(`'${id}' restored as a top-level component (confirmed from the project after the agent's answer was lost).`);
         return;
       }
-      const v = result.value;
-      setContract(v.contract as Record<string, any>);
-      setLedger(v.ledger);
-      setRediscovery(v.report);
-      recomputeEmit(v.contract as Record<string, any>, profile);
       setNotice(`'${id}' restored as a top-level component (tool-owned); your nested representation is untouched — both now exist.`);
       } finally {
         decisionLock.current = false;
         setBusy(null);
       }
     },
-    [contract, mode, projectPath, profile, recomputeEmit, saveContract, showConfirmed],
+    [contract, mode, projectPath, saveContract, showConfirmed, persistThroughAgent],
   );
 
   const clearTombstone = useCallback(
@@ -1178,36 +1256,33 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
     [contract, saveContract],
   );
 
-  /** Resolve an unconfirmed save by reading the project back. Saves resume only once the project has answered. */
+  /** Resolve an unconfirmed save: settle its operation, then read the project back. Saves resume only then. */
   const checkSavedState = useCallback(async () => {
     const pending = unconfirmedRef.current;
     if (!pending || decisionLock.current) return;
     decisionLock.current = true;
     setBusy("checking");
     try {
-      const persisted = await agentConnect(projectPath);
-      if (!persisted.ok || !persisted.value.contract) {
-        setNotice(`Composer still cannot reach the project to check whether ${pending.label} was saved (${persisted.ok ? "no contract on disk" : persisted.error}). Decisions stay paused; check again once the agent is running.`);
+      const found = await settleAndRead(pending);
+      if (found === null) {
+        setNotice(`Composer still cannot reach the project to check whether ${pending.label} was saved. Saves stay paused; check again once the agent is running.`);
         return;
       }
-      const disk = persisted.value.contract as Record<string, any>;
-      const found = pending.judge(disk);
       unconfirmedRef.current = null;
       setUnconfirmed(null);
-      showConfirmed(disk, persisted.value.ledger);
       if (found === "saved") {
-        pending.onConfirmed?.();
+        await pending.onConfirmed?.();
         setNotice(`Checked: ${pending.label} was saved.`);
       } else if (found === "not-saved") {
-        setNotice(`Checked: ${pending.label} was not saved. Nothing changed in the project; you can decide again.`);
+        setNotice(`Checked: ${pending.label} was not saved, and it can no longer be applied. Nothing changed in the project; you can try again.`);
       } else {
-        setNotice(`Checked: the project changed on disk while saving, and Composer now shows what is saved there. Review ${pending.label} and decide again if it is still needed.`);
+        setNotice(`Checked: the project changed while saving, and Composer now shows what is saved there. Review ${pending.label} and try again if it is still needed.`);
       }
     } finally {
       decisionLock.current = false;
       setBusy(null);
     }
-  }, [projectPath, showConfirmed]);
+  }, [settleAndRead]);
 
   const acceptFreshFact = useCallback(
     async (componentId: string, fact: FreshFact) => {
@@ -1700,11 +1775,14 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
          * since the build started) binds nothing and only annotates the
          * notice — an accept never fails for it.
          */
-        const bindStep = (savedId: string): { note: string; stepTitle?: string } => {
+        const bindStep = async (savedId: string): Promise<{ note: string; stepTitle?: string }> => {
           if (!intoFlowStep) return { note: "" };
-          const bound = bindStepSurface(flows, intoFlowStep, savedId);
+          const bound = bindStepSurface(flowsRef.current, intoFlowStep, savedId);
           if (!bound.step) return { note: " The chosen flow step no longer exists, so nothing was re-bound." };
-          saveFlows(bound.flows);
+          const saved = await saveFlows(bound.flows);
+          if (!saved.saved) {
+            return { note: ` The surface is saved, but binding it into flow step '${bound.step.title}' was not saved (${saved.reason === "refused" ? saved.messages.join("; ") : saved.message}); bind it again from the flow editor.` };
+          }
           return { note: ` Flow step '${bound.step.title}' now shows this surface.`, stepTitle: bound.step.title };
         };
 
@@ -1720,7 +1798,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
               setNotice(`Nothing added: this demo replay is already in your project as ${label}.`);
               return;
             }
-            const bound = bindStep(already.id);
+            const bound = await bindStep(already.id);
             setBuildTurns((prev) =>
               prev.map((t) =>
                 t.id === turnId
@@ -1794,7 +1872,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
               })
               .catch(() => undefined);
           }
-          const bound = bindStep(id);
+          const bound = await bindStep(id);
           setBuildTurns((prev) =>
             prev.map((t) =>
               t.id === turnId ? { ...t, accepted: id, acceptFindings: undefined, ...(bound.stepTitle ? { acceptedIntoStep: bound.stepTitle } : {}) } : t,
@@ -1808,46 +1886,79 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
           return;
         }
 
-        const { id: _unused, ...fields } = recorded(exampleId ?? "");
-        const result = await agentSaveExample(projectPath, {
-          ...(exampleId ? { id: exampleId } : {}), // omitted ⇒ the agent mints a collision-free id
-          ...fields, // the goal IS the surface's title (B7); a replay is named for its source
-          surface: turn.progress.surface as Record<string, unknown>,
+        // A stable identity for this acceptance, fixed before anything is sent: the id the person chose, else the id an
+        // earlier attempt of this same acceptance was given, else the next free id in the confirmed contract.
+        const examplesOf = (doc: Record<string, any> | null) => ((doc?.examples as Array<Record<string, unknown>> | undefined) ?? []);
+        const chosen = exampleId?.trim() ?? "";
+        const identity = chosen || turn.acceptIdentity || nextChatExampleId(examplesOf(contractRef.current).map((e) => String(e.id)));
+        setBuildTurns((prev) => prev.map((t) => (t.id === turnId ? { ...t, acceptIdentity: identity } : t)));
+        const { id: _unused, ...fields } = recorded(identity);
+        const sent = { id: identity, ...fields, surface: turn.progress.surface as Record<string, unknown> }; // the goal IS the surface's title (B7)
+        // The example exactly as the agent writes it (apps/agent/src/project.ts exampleEntry).
+        const intended: Record<string, unknown> = {
+          id: identity,
+          intent: String(sent.intent ?? ""),
+          ...(sent.name ? { name: String(sent.name) } : {}),
+          prompt: String(sent.prompt ?? ""),
+          ...(sent.description ? { description: String(sent.description) } : {}),
+          surface: sent.surface,
+        };
+        const label = `accepting '${identity}'`;
+        const finish = async (savedName: string | undefined) => {
+          const bound = await bindStep(identity);
+          setBuildTurns((prev) =>
+            prev.map((t) =>
+              t.id === turnId ? { ...t, accepted: identity, acceptFindings: undefined, ...(bound.stepTitle ? { acceptedIntoStep: bound.stepTitle } : {}) } : t,
+            ),
+          );
+          setNotice(
+            `Saved “${savedName ?? identity}” (${identity}) to your repository — it is one of your surfaces now, and context the next '${turn.intent}' build learns from.` +
+              bound.note,
+          );
+        };
+        setNotice(`Saving: ${label}…`);
+        const accepted = await persistThroughAgent({
+          label,
+          send: (opId) => agentSaveExample(projectPath, sent as never, opId),
+          onSaved: (v) => {
+            const doc = structuredClone(contractRef.current ?? contract);
+            doc.examples = [...examplesOf(doc).filter((e) => e.id !== identity), (v.example ?? intended) as Record<string, unknown>];
+            showConfirmed(doc, v.ledger);
+          },
+          judge: (disk) => {
+            const found = examplesOf(disk.contract as Record<string, any> | null).find((e) => e.id === identity);
+            if (!found) return "not-saved";
+            return canonicalJson(found) === canonicalJson(intended) ? "saved" : "changed";
+          },
+          adopt: (disk) => {
+            if (disk.contract) showConfirmed(disk.contract as Record<string, any>, disk.ledger);
+          },
+          onConfirmed: () => finish(intended.name as string | undefined),
         });
-        if (!result.ok) {
-          // Structured gate reasons, never a bare HTTP status (#41).
-          const detail = result.findings?.length
-            ? result.findings.map((f) => `${f.gate} ${f.code}: ${f.message}`).join(" · ")
-            : result.error;
-          setNotice(`Accept refused: ${detail}`);
-          setBuildTurns((prev) => prev.map((t) => (t.id === turnId ? { ...t, acceptFindings: result.findings ?? [] } : t)));
+        if (!accepted.saved) {
+          const findings = accepted.reason === "refused" || accepted.reason === "failed" ? accepted.findings : undefined;
+          // A different surface already holds the identity Composer gave this acceptance (another window, or work not
+          // yet seen here). Nothing was written; the next Accept is a new acceptance under a new id.
+          const heldElsewhere = !chosen && (findings?.some((f) => f.code === "example-exists") || (accepted.reason === "failed" && !accepted.answered && examplesOf(contractRef.current).some((e) => e.id === identity)));
+          if (heldElsewhere) {
+            if (findings?.length) {
+              const disk = await agentConnect(projectPath);
+              if (disk.ok && disk.value.contract) showConfirmed(disk.value.contract as Record<string, any>, disk.value.ledger);
+            }
+            setBuildTurns((prev) => prev.map((t) => (t.id === turnId ? { ...t, acceptIdentity: undefined, acceptFindings: findings ?? [] } : t)));
+            setNotice(`Accept refused: '${identity}' already holds a different surface in this project, so nothing was written. Accept again to save this surface under a new id.`);
+            return;
+          }
+          if (findings?.length) {
+            // Structured gate reasons, never a bare HTTP status (#41).
+            setNotice(`Accept refused: ${findings.map((f) => `${f.gate} ${f.code}: ${f.message}`).join(" · ").slice(0, 400)}`);
+            setBuildTurns((prev) => prev.map((t) => (t.id === turnId ? { ...t, acceptFindings: findings } : t)));
+            return;
+          }
+          setNotice(accepted.reason === "refused" ? `Accept refused: ${accepted.messages.join("; ")}` : notSavedNotice(label, accepted));
           return;
         }
-        if (!result.value.ok) {
-          setNotice(`Accept refused: ${result.value.findings.map((f) => `${f.gate} ${f.code}: ${f.message}`).join(" · ").slice(0, 400)}`);
-          setBuildTurns((prev) => prev.map((t) => (t.id === turnId ? { ...t, acceptFindings: result.value.findings } : t)));
-          return;
-        }
-        if (result.value.ledger) setLedger(result.value.ledger);
-        const doc = structuredClone(contract);
-        const examples = ((doc.examples as unknown[] | undefined) ?? []) as Array<{ id: string }>;
-        const at = examples.findIndex((e) => e.id === exampleId);
-        if (at >= 0) examples[at] = result.value.example as never;
-        else examples.push(result.value.example as never);
-        doc.examples = examples;
-        setContract(doc);
-        recomputeEmit(doc, profile);
-        const savedId = result.value.example?.id ?? exampleId ?? "";
-        const bound = bindStep(savedId);
-        setBuildTurns((prev) =>
-          prev.map((t) =>
-            t.id === turnId ? { ...t, accepted: savedId, acceptFindings: undefined, ...(bound.stepTitle ? { acceptedIntoStep: bound.stepTitle } : {}) } : t,
-          ),
-        );
-        setNotice(
-          `Saved “${(result.value.example as { name?: string } | undefined)?.name ?? savedId}” (${savedId}) to your repository — it is one of your surfaces now, and context the next '${turn.intent}' build learns from.` +
-            bound.note,
-        );
+        await finish(intended.name as string | undefined);
       } finally {
         decisionLock.current = false;
         setBusy(null);

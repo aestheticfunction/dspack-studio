@@ -746,7 +746,9 @@ export function BuildView({ onNavigate }: { onNavigate?: (view: "surfaces" | "va
       taken.add(stepId);
       return { id: stepId, title: s.title, surfaceId: "" };
     });
-    saveFlows([...flows, { id: flowId, name: plan.name.trim() || "Untitled flow", description: flowGoal.trim().slice(0, 240), steps: flowSteps }]);
+    // The flow must exist in the project before its steps are built into it.
+    const created = await saveFlows([...flows, { id: flowId, name: plan.name.trim() || "Untitled flow", description: flowGoal.trim().slice(0, 240), steps: flowSteps }]);
+    if (!created.saved) return; // the notice says why; nothing was built
     const stepIds = flowSteps.map((s) => s.id);
     setFlowBuild({ flowId, stepIds, running: true, at: 0 });
     for (let i = 0; i < plan.steps.length; i++) {
