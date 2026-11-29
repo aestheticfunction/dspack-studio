@@ -129,3 +129,4 @@ export {
 // Interface blocks (experimental) are a separate subpath,
 // "@dspack-studio/composer-core/blocks", so the default Composer bundle
 // carries none of their code.
+export { messageProtocol, instancesFor } from "./protocol";

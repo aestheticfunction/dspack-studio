@@ -1,0 +1,1868 @@
+{
+ "schema": "composer.protocol-p0-baseline/1",
+ "upstreamCommit": "36725eee042da90c526f469f94246f96e16fdc35",
+ "checks": {
+  "catalog-schema": {
+   "trustworthy": true,
+   "controls": [
+    {
+     "name": "upstream basic v1 catalog",
+     "trustworthy": true
+    },
+    {
+     "name": "upstream basic v1 catalog without catalogId",
+     "trustworthy": true
+    },
+    {
+     "name": "basic v1 catalog with a Unicode identifier extension key (dspack_t\u00f6kens)",
+     "trustworthy": true
+    },
+    {
+     "name": "basic v1 catalog with a hyphenated extension key (dspack-tokens)",
+     "trustworthy": true
+    },
+    {
+     "name": "basic v1 catalog with a digit-led extension key (9tokens)",
+     "trustworthy": true
+    },
+    {
+     "name": "ajv agrees on all 7 documents",
+     "trustworthy": true
+    }
+   ],
+   "results": [
+    {
+     "subject": "catalog astryx 0.9.1",
+     "expected": "n/a",
+     "outcome": "n/a",
+     "detail": "the specification publishes no catalog definition schema for 0.9.1"
+    },
+    {
+     "subject": "catalog astryx 1.0",
+     "expected": "valid final 1.0 catalog",
+     "outcome": "pass",
+     "detail": "valid"
+    },
+    {
+     "subject": "catalog shadcn-v3 0.9.1",
+     "expected": "n/a",
+     "outcome": "n/a",
+     "detail": "the specification publishes no catalog definition schema for 0.9.1"
+    },
+    {
+     "subject": "catalog shadcn-v3 1.0",
+     "expected": "valid final 1.0 catalog",
+     "outcome": "pass",
+     "detail": "valid"
+    }
+   ]
+  },
+  "spec-runner": {
+   "trustworthy": true,
+   "controls": [
+    {
+     "name": "upstream v1_0 runner on its own suite",
+     "trustworthy": true
+    },
+    {
+     "name": "upstream v0_9_1 runner on its own suite",
+     "trustworthy": true
+    }
+   ],
+   "results": [
+    {
+     "subject": "hotel-search-private message 0 createSurface as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-search-private message 1 updateComponents as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-search-private message 2 updateDataModel as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-search-private action search as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-results-repeated message 0 createSurface as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-results-repeated message 1 updateComponents as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-results-repeated action choose as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-results-repeated action choose as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-results-repeated action choose as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-results-repeated action new_search as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-results-confirm message 0 createSurface as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-results-confirm message 1 updateComponents as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-results-confirm action reserve as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-results-confirm action back as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "estimate-review-repeated message 0 createSurface as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "estimate-review-repeated message 1 updateComponents as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "estimate-review-repeated action choose as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "estimate-review-repeated action choose as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "estimate-review-repeated action choose as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "estimate-review-repeated action choose as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "estimate-review-blocked message 0 createSurface as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "estimate-review-blocked message 1 updateComponents as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "estimate-review-blocked action back as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "project-setup-inputs message 0 createSurface as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "project-setup-inputs message 1 updateComponents as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "project-setup-inputs message 2 updateDataModel as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "project-setup-inputs action review as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "project-setup-inputs action back as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "conversion-review-confirm message 0 createSurface as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "conversion-review-confirm message 1 updateComponents as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "conversion-review-confirm action convert as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "conversion-review-confirm action edit as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "conversion-review-confirm action cancel as 0.9.1",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-search-private message 0 createSurface as 1.0",
+     "expected": "invalid until P1 (Composer emits 0.9 messages)",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "hotel-search-private message 1 updateComponents as 1.0",
+     "expected": "invalid until P1 (Composer emits 0.9 messages)",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "hotel-search-private message 2 updateDataModel as 1.0",
+     "expected": "invalid until P1 (Composer emits 0.9 messages)",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "hotel-search-private action search as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "1 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "hotel-results-repeated message 0 createSurface as 1.0",
+     "expected": "invalid until P1 (Composer emits 0.9 messages)",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "hotel-results-repeated message 1 updateComponents as 1.0",
+     "expected": "invalid until P1 (Composer emits 0.9 messages)",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "hotel-results-repeated action choose as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "1 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "hotel-results-repeated action choose as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "1 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "hotel-results-repeated action choose as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "1 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "hotel-results-repeated action new_search as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "1 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "hotel-results-confirm message 0 createSurface as 1.0",
+     "expected": "invalid until P1 (Composer emits 0.9 messages)",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "hotel-results-confirm message 1 updateComponents as 1.0",
+     "expected": "invalid until P1 (Composer emits 0.9 messages)",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "hotel-results-confirm action reserve as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "1 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "hotel-results-confirm action back as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "1 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "estimate-review-repeated message 0 createSurface as 1.0",
+     "expected": "invalid until P1 (Composer emits 0.9 messages)",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "estimate-review-repeated message 1 updateComponents as 1.0",
+     "expected": "invalid until P1 (Composer emits 0.9 messages)",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "estimate-review-repeated action choose as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "1 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "estimate-review-repeated action choose as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "1 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "estimate-review-repeated action choose as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "1 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "estimate-review-repeated action choose as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "1 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "estimate-review-blocked message 0 createSurface as 1.0",
+     "expected": "invalid until P1 (Composer emits 0.9 messages)",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "estimate-review-blocked message 1 updateComponents as 1.0",
+     "expected": "invalid until P1 (Composer emits 0.9 messages)",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "estimate-review-blocked action back as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "1 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "project-setup-inputs message 0 createSurface as 1.0",
+     "expected": "invalid until P1 (Composer emits 0.9 messages)",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "project-setup-inputs message 1 updateComponents as 1.0",
+     "expected": "invalid until P1 (Composer emits 0.9 messages)",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "project-setup-inputs message 2 updateDataModel as 1.0",
+     "expected": "invalid until P1 (Composer emits 0.9 messages)",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "project-setup-inputs action review as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "1 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "project-setup-inputs action back as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "1 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "conversion-review-confirm message 0 createSurface as 1.0",
+     "expected": "invalid until P1 (Composer emits 0.9 messages)",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "conversion-review-confirm message 1 updateComponents as 1.0",
+     "expected": "invalid until P1 (Composer emits 0.9 messages)",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "conversion-review-confirm action convert as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "1 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "conversion-review-confirm action edit as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "1 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "conversion-review-confirm action cancel as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "1 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "1.0 case hotel-search-private message 0 createSurface",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "1.0 case hotel-search-private message 1 updateComponents",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "1.0 case hotel-search-private message 2 updateDataModel",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "1.0 case hotel-results-repeated message 0 createSurface",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "1.0 case hotel-results-repeated message 1 updateComponents",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "1.0 case hotel-results-confirm message 0 createSurface",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "1.0 case hotel-results-confirm message 1 updateComponents",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "1.0 case estimate-review-repeated message 0 createSurface",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "1.0 case estimate-review-repeated message 1 updateComponents",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "1.0 case estimate-review-blocked message 0 createSurface",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "1.0 case estimate-review-blocked message 1 updateComponents",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "1.0 case project-setup-inputs message 0 createSurface",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "1.0 case project-setup-inputs message 1 updateComponents",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "1.0 case project-setup-inputs message 2 updateDataModel",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "1.0 case conversion-review-confirm message 0 createSurface",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "1.0 case conversion-review-confirm message 1 updateComponents",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "diagnostic hotel-search-private message 0 createSurface as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "diagnostic hotel-search-private message 1 updateComponents as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "diagnostic hotel-search-private message 2 updateDataModel as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "diagnostic hotel-search-private action search as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "1 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "diagnostic hotel-results-repeated message 0 createSurface as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "diagnostic hotel-results-repeated message 1 updateComponents as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "diagnostic hotel-results-repeated action choose as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "1 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "diagnostic hotel-results-confirm message 0 createSurface as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "diagnostic hotel-results-confirm message 1 updateComponents as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "diagnostic hotel-results-confirm action reserve as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "1 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "diagnostic estimate-review-repeated message 0 createSurface as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "diagnostic estimate-review-repeated message 1 updateComponents as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "diagnostic estimate-review-repeated action choose as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "1 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "diagnostic estimate-review-blocked message 0 createSurface as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "diagnostic estimate-review-blocked message 1 updateComponents as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "diagnostic estimate-review-blocked action back as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "1 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "diagnostic project-setup-inputs message 0 createSurface as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "diagnostic project-setup-inputs message 1 updateComponents as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "diagnostic project-setup-inputs message 2 updateDataModel as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "diagnostic project-setup-inputs action review as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "1 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "diagnostic conversion-review-confirm message 0 createSurface as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "diagnostic conversion-review-confirm message 1 updateComponents as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "diagnostic conversion-review-confirm action convert as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "1 raw error(s); distinct: /version const: must be equal to constant { allowedValue: '1.0' }"
+    },
+    {
+     "subject": "diagnostic+version hotel-search-private message 0 createSurface as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /createSurface additionalProperties: must NOT have additional properties { additionalProperty: 'theme' }"
+    },
+    {
+     "subject": "diagnostic+version hotel-search-private message 1 updateComponents as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "22 raw error(s); distinct: /updateComponents/components/2 required: must have required property 'action' { missingProperty: 'action' } | /updateComponents/components/2 required: must have required property 'child' { missingProperty: 'child' } | /updateComponents/components/2/value type: must be string { type: 'string' } | /updateComponents/components/2/value required: must have required property '@path' { missingProperty: '@path' } | /updateComponents/components/2/value required: must have required property '@call' { missingProperty: '@call' } | /updateComponents/components/2/component const: "
+    },
+    {
+     "subject": "diagnostic+version hotel-search-private message 2 updateDataModel as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "diagnostic+version hotel-search-private action search as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "diagnostic+version hotel-results-repeated message 0 createSurface as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /createSurface additionalProperties: must NOT have additional properties { additionalProperty: 'theme' }"
+    },
+    {
+     "subject": "diagnostic+version hotel-results-repeated message 1 updateComponents as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "diagnostic+version hotel-results-repeated action choose as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "diagnostic+version hotel-results-confirm message 0 createSurface as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /createSurface additionalProperties: must NOT have additional properties { additionalProperty: 'theme' }"
+    },
+    {
+     "subject": "diagnostic+version hotel-results-confirm message 1 updateComponents as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "diagnostic+version hotel-results-confirm action reserve as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "diagnostic+version estimate-review-repeated message 0 createSurface as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /createSurface additionalProperties: must NOT have additional properties { additionalProperty: 'theme' }"
+    },
+    {
+     "subject": "diagnostic+version estimate-review-repeated message 1 updateComponents as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "diagnostic+version estimate-review-repeated action choose as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "diagnostic+version estimate-review-blocked message 0 createSurface as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /createSurface additionalProperties: must NOT have additional properties { additionalProperty: 'theme' }"
+    },
+    {
+     "subject": "diagnostic+version estimate-review-blocked message 1 updateComponents as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "diagnostic+version estimate-review-blocked action back as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "diagnostic+version project-setup-inputs message 0 createSurface as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /createSurface additionalProperties: must NOT have additional properties { additionalProperty: 'theme' }"
+    },
+    {
+     "subject": "diagnostic+version project-setup-inputs message 1 updateComponents as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "22 raw error(s); distinct: /updateComponents/components/3 required: must have required property 'action' { missingProperty: 'action' } | /updateComponents/components/3 required: must have required property 'child' { missingProperty: 'child' } | /updateComponents/components/3/value type: must be string { type: 'string' } | /updateComponents/components/3/value required: must have required property '@path' { missingProperty: '@path' } | /updateComponents/components/3/value required: must have required property '@call' { missingProperty: '@call' } | /updateComponents/components/3/component const: "
+    },
+    {
+     "subject": "diagnostic+version project-setup-inputs message 2 updateDataModel as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "diagnostic+version project-setup-inputs action review as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "diagnostic+version conversion-review-confirm message 0 createSurface as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "fail",
+     "detail": "7 raw error(s); distinct: /createSurface additionalProperties: must NOT have additional properties { additionalProperty: 'theme' }"
+    },
+    {
+     "subject": "diagnostic+version conversion-review-confirm message 1 updateComponents as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "diagnostic+version conversion-review-confirm action convert as 1.0",
+     "expected": "diagnostic only",
+     "outcome": "pass",
+     "detail": ""
+    }
+   ]
+  },
+  "python-a2ui-core": {
+   "trustworthy": true,
+   "controls": [
+    {
+     "name": "upstream basic 0.9.1 catalog, minimal surface",
+     "trustworthy": true
+    },
+    {
+     "name": "the same surface with an unknown component property",
+     "trustworthy": true
+    },
+    {
+     "name": "a minimal 0.9 action message",
+     "trustworthy": true
+    },
+    {
+     "name": "a 0.9 action message without its surface",
+     "trustworthy": true
+    },
+    {
+     "name": "upstream basic v1 catalog, minimal 1.0 surface",
+     "trustworthy": true
+    },
+    {
+     "name": "the same 1.0 surface with a type mismatch",
+     "trustworthy": true
+    }
+   ],
+   "results": [
+    {
+     "subject": "catalog astryx 0.9.1 loads",
+     "expected": "loads",
+     "outcome": "pass",
+     "detail": "declares no protocolVersion: read as 0.9"
+    },
+    {
+     "subject": "catalog astryx 1.0 loads",
+     "expected": "loads",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "catalog shadcn-v3 0.9.1 loads",
+     "expected": "loads",
+     "outcome": "pass",
+     "detail": "declares no protocolVersion: read as 0.9"
+    },
+    {
+     "subject": "catalog shadcn-v3 1.0 loads",
+     "expected": "loads",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "limitation: a 1.0 instance with an unknown property, upstream basic v1 catalog",
+     "expected": "documented limitation: accepted here; refused by the envelope (spec runner)",
+     "outcome": "n/a",
+     "detail": "accepted by strict processing, as documented"
+    },
+    {
+     "subject": "hotel-search-private creation batch as 0.9.1",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-search-private action search as 0.9",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-search-private action search as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "ValidationError: 10 validation errors for union[function-after[_check_required_any_of(), A2uiRendererActionMessage],function-after[_check_required_any_of(), CallAgentFunctionMessage],function-after[_check_required_any_of(), RendererFunctionResponseMessage],function-after[_check_required_any_of(), A2uiRendererErrorMessage]] function-after[_check_required_any_of(), A2uiRendererActionMessage].version Input should be "
+    },
+    {
+     "subject": "hotel-search-private creation batch as 1.0",
+     "expected": "n/a",
+     "outcome": "n/a",
+     "detail": "Composer emits no 1.0 surface messages (emitSurface has no version parameter); P1"
+    },
+    {
+     "subject": "hotel-results-repeated creation batch as 0.9.1",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-results-repeated action choose as 0.9",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-results-repeated action choose as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "ValidationError: 10 validation errors for union[function-after[_check_required_any_of(), A2uiRendererActionMessage],function-after[_check_required_any_of(), CallAgentFunctionMessage],function-after[_check_required_any_of(), RendererFunctionResponseMessage],function-after[_check_required_any_of(), A2uiRendererErrorMessage]] function-after[_check_required_any_of(), A2uiRendererActionMessage].version Input should be "
+    },
+    {
+     "subject": "hotel-results-repeated action choose as 0.9",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-results-repeated action choose as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "ValidationError: 10 validation errors for union[function-after[_check_required_any_of(), A2uiRendererActionMessage],function-after[_check_required_any_of(), CallAgentFunctionMessage],function-after[_check_required_any_of(), RendererFunctionResponseMessage],function-after[_check_required_any_of(), A2uiRendererErrorMessage]] function-after[_check_required_any_of(), A2uiRendererActionMessage].version Input should be "
+    },
+    {
+     "subject": "hotel-results-repeated action choose as 0.9",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-results-repeated action choose as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "ValidationError: 10 validation errors for union[function-after[_check_required_any_of(), A2uiRendererActionMessage],function-after[_check_required_any_of(), CallAgentFunctionMessage],function-after[_check_required_any_of(), RendererFunctionResponseMessage],function-after[_check_required_any_of(), A2uiRendererErrorMessage]] function-after[_check_required_any_of(), A2uiRendererActionMessage].version Input should be "
+    },
+    {
+     "subject": "hotel-results-repeated action new_search as 0.9",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-results-repeated action new_search as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "ValidationError: 10 validation errors for union[function-after[_check_required_any_of(), A2uiRendererActionMessage],function-after[_check_required_any_of(), CallAgentFunctionMessage],function-after[_check_required_any_of(), RendererFunctionResponseMessage],function-after[_check_required_any_of(), A2uiRendererErrorMessage]] function-after[_check_required_any_of(), A2uiRendererActionMessage].version Input should be "
+    },
+    {
+     "subject": "hotel-results-repeated creation batch as 1.0",
+     "expected": "n/a",
+     "outcome": "n/a",
+     "detail": "Composer emits no 1.0 surface messages (emitSurface has no version parameter); P1"
+    },
+    {
+     "subject": "hotel-results-confirm creation batch as 0.9.1",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-results-confirm action reserve as 0.9",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-results-confirm action reserve as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "ValidationError: 10 validation errors for union[function-after[_check_required_any_of(), A2uiRendererActionMessage],function-after[_check_required_any_of(), CallAgentFunctionMessage],function-after[_check_required_any_of(), RendererFunctionResponseMessage],function-after[_check_required_any_of(), A2uiRendererErrorMessage]] function-after[_check_required_any_of(), A2uiRendererActionMessage].version Input should be "
+    },
+    {
+     "subject": "hotel-results-confirm action back as 0.9",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-results-confirm action back as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "ValidationError: 10 validation errors for union[function-after[_check_required_any_of(), A2uiRendererActionMessage],function-after[_check_required_any_of(), CallAgentFunctionMessage],function-after[_check_required_any_of(), RendererFunctionResponseMessage],function-after[_check_required_any_of(), A2uiRendererErrorMessage]] function-after[_check_required_any_of(), A2uiRendererActionMessage].version Input should be "
+    },
+    {
+     "subject": "hotel-results-confirm creation batch as 1.0",
+     "expected": "n/a",
+     "outcome": "n/a",
+     "detail": "Composer emits no 1.0 surface messages (emitSurface has no version parameter); P1"
+    },
+    {
+     "subject": "estimate-review-repeated creation batch as 0.9.1",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "estimate-review-repeated action choose as 0.9",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "estimate-review-repeated action choose as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "ValidationError: 10 validation errors for union[function-after[_check_required_any_of(), A2uiRendererActionMessage],function-after[_check_required_any_of(), CallAgentFunctionMessage],function-after[_check_required_any_of(), RendererFunctionResponseMessage],function-after[_check_required_any_of(), A2uiRendererErrorMessage]] function-after[_check_required_any_of(), A2uiRendererActionMessage].version Input should be "
+    },
+    {
+     "subject": "estimate-review-repeated action choose as 0.9",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "estimate-review-repeated action choose as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "ValidationError: 10 validation errors for union[function-after[_check_required_any_of(), A2uiRendererActionMessage],function-after[_check_required_any_of(), CallAgentFunctionMessage],function-after[_check_required_any_of(), RendererFunctionResponseMessage],function-after[_check_required_any_of(), A2uiRendererErrorMessage]] function-after[_check_required_any_of(), A2uiRendererActionMessage].version Input should be "
+    },
+    {
+     "subject": "estimate-review-repeated action choose as 0.9",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "estimate-review-repeated action choose as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "ValidationError: 10 validation errors for union[function-after[_check_required_any_of(), A2uiRendererActionMessage],function-after[_check_required_any_of(), CallAgentFunctionMessage],function-after[_check_required_any_of(), RendererFunctionResponseMessage],function-after[_check_required_any_of(), A2uiRendererErrorMessage]] function-after[_check_required_any_of(), A2uiRendererActionMessage].version Input should be "
+    },
+    {
+     "subject": "estimate-review-repeated action choose as 0.9",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "estimate-review-repeated action choose as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "ValidationError: 10 validation errors for union[function-after[_check_required_any_of(), A2uiRendererActionMessage],function-after[_check_required_any_of(), CallAgentFunctionMessage],function-after[_check_required_any_of(), RendererFunctionResponseMessage],function-after[_check_required_any_of(), A2uiRendererErrorMessage]] function-after[_check_required_any_of(), A2uiRendererActionMessage].version Input should be "
+    },
+    {
+     "subject": "estimate-review-repeated creation batch as 1.0",
+     "expected": "n/a",
+     "outcome": "n/a",
+     "detail": "Composer emits no 1.0 surface messages (emitSurface has no version parameter); P1"
+    },
+    {
+     "subject": "estimate-review-blocked creation batch as 0.9.1",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "estimate-review-blocked action back as 0.9",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "estimate-review-blocked action back as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "ValidationError: 10 validation errors for union[function-after[_check_required_any_of(), A2uiRendererActionMessage],function-after[_check_required_any_of(), CallAgentFunctionMessage],function-after[_check_required_any_of(), RendererFunctionResponseMessage],function-after[_check_required_any_of(), A2uiRendererErrorMessage]] function-after[_check_required_any_of(), A2uiRendererActionMessage].version Input should be "
+    },
+    {
+     "subject": "estimate-review-blocked creation batch as 1.0",
+     "expected": "n/a",
+     "outcome": "n/a",
+     "detail": "Composer emits no 1.0 surface messages (emitSurface has no version parameter); P1"
+    },
+    {
+     "subject": "project-setup-inputs creation batch as 0.9.1",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "project-setup-inputs action review as 0.9",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "project-setup-inputs action review as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "ValidationError: 10 validation errors for union[function-after[_check_required_any_of(), A2uiRendererActionMessage],function-after[_check_required_any_of(), CallAgentFunctionMessage],function-after[_check_required_any_of(), RendererFunctionResponseMessage],function-after[_check_required_any_of(), A2uiRendererErrorMessage]] function-after[_check_required_any_of(), A2uiRendererActionMessage].version Input should be "
+    },
+    {
+     "subject": "project-setup-inputs action back as 0.9",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "project-setup-inputs action back as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "ValidationError: 10 validation errors for union[function-after[_check_required_any_of(), A2uiRendererActionMessage],function-after[_check_required_any_of(), CallAgentFunctionMessage],function-after[_check_required_any_of(), RendererFunctionResponseMessage],function-after[_check_required_any_of(), A2uiRendererErrorMessage]] function-after[_check_required_any_of(), A2uiRendererActionMessage].version Input should be "
+    },
+    {
+     "subject": "project-setup-inputs creation batch as 1.0",
+     "expected": "n/a",
+     "outcome": "n/a",
+     "detail": "Composer emits no 1.0 surface messages (emitSurface has no version parameter); P1"
+    },
+    {
+     "subject": "conversion-review-confirm creation batch as 0.9.1",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "conversion-review-confirm action convert as 0.9",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "conversion-review-confirm action convert as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "ValidationError: 10 validation errors for union[function-after[_check_required_any_of(), A2uiRendererActionMessage],function-after[_check_required_any_of(), CallAgentFunctionMessage],function-after[_check_required_any_of(), RendererFunctionResponseMessage],function-after[_check_required_any_of(), A2uiRendererErrorMessage]] function-after[_check_required_any_of(), A2uiRendererActionMessage].version Input should be "
+    },
+    {
+     "subject": "conversion-review-confirm action edit as 0.9",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "conversion-review-confirm action edit as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "ValidationError: 10 validation errors for union[function-after[_check_required_any_of(), A2uiRendererActionMessage],function-after[_check_required_any_of(), CallAgentFunctionMessage],function-after[_check_required_any_of(), RendererFunctionResponseMessage],function-after[_check_required_any_of(), A2uiRendererErrorMessage]] function-after[_check_required_any_of(), A2uiRendererActionMessage].version Input should be "
+    },
+    {
+     "subject": "conversion-review-confirm action cancel as 0.9",
+     "expected": "valid",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "conversion-review-confirm action cancel as 1.0",
+     "expected": "invalid until P2 (the renderer sends 0.9 actions)",
+     "outcome": "fail",
+     "detail": "ValidationError: 10 validation errors for union[function-after[_check_required_any_of(), A2uiRendererActionMessage],function-after[_check_required_any_of(), CallAgentFunctionMessage],function-after[_check_required_any_of(), RendererFunctionResponseMessage],function-after[_check_required_any_of(), A2uiRendererErrorMessage]] function-after[_check_required_any_of(), A2uiRendererActionMessage].version Input should be "
+    },
+    {
+     "subject": "conversion-review-confirm creation batch as 1.0",
+     "expected": "n/a",
+     "outcome": "n/a",
+     "detail": "Composer emits no 1.0 surface messages (emitSurface has no version parameter); P1"
+    },
+    {
+     "subject": "1.0 case hotel-search-private creation batch",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "1.0 case hotel-results-repeated creation batch",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "1.0 case hotel-results-confirm creation batch",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "1.0 case estimate-review-repeated creation batch",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "1.0 case estimate-review-blocked creation batch",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "1.0 case project-setup-inputs creation batch",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "1.0 case conversion-review-confirm creation batch",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    }
+   ]
+  },
+  "web-core": {
+   "trustworthy": true,
+   "controls": [
+    {
+     "name": "upstream basic 0.9.1 catalog, minimal surface",
+     "trustworthy": true
+    },
+    {
+     "name": "the same surface with an unknown component property",
+     "trustworthy": true
+    },
+    {
+     "name": "upstream basic v1 catalog, minimal 1.0 surface",
+     "trustworthy": true
+    },
+    {
+     "name": "the same 1.0 surface with an unknown component property",
+     "trustworthy": true
+    },
+    {
+     "name": "the same surface under a 0.9 envelope, against a 1.0 catalog",
+     "trustworthy": true
+    }
+   ],
+   "results": [
+    {
+     "subject": "catalog astryx 0.9.1 loads",
+     "expected": "loads",
+     "outcome": "pass",
+     "detail": "declares no protocolVersion; loaded as 0.9.1 because the loader was told so"
+    },
+    {
+     "subject": "catalog astryx 1.0 loads",
+     "expected": "loads",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "catalog shadcn-v3 0.9.1 loads",
+     "expected": "loads",
+     "outcome": "pass",
+     "detail": "declares no protocolVersion; loaded as 0.9.1 because the loader was told so"
+    },
+    {
+     "subject": "catalog shadcn-v3 1.0 loads",
+     "expected": "loads",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-search-private creation batch as 0.9.1",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-search-private surface identity",
+     "expected": "one surface with the case's id",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-search-private action search resolved by web_core",
+     "expected": "payload matches Composer's",
+     "outcome": "pass",
+     "detail": "context {\"destination\":\"Lisbon\",\"checkIn\":\"2027-03-10\",\"checkOut\":\"2027-03-13\",\"guests\":\"2\",\"memberNumber\":\"<typed private value>\"}; the private value is on the wire as typed and redacted only in Composer's record"
+    },
+    {
+     "subject": "hotel-results-repeated creation batch as 0.9.1",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-results-repeated surface identity",
+     "expected": "one surface with the case's id",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-results-repeated action choose resolved by web_core",
+     "expected": "payload matches Composer's",
+     "outcome": "pass",
+     "detail": "context {\"hotelId\":\"h-101\"}"
+    },
+    {
+     "subject": "hotel-results-repeated action choose resolved by web_core",
+     "expected": "payload matches Composer's",
+     "outcome": "pass",
+     "detail": "context {\"hotelId\":\"h-102\"}"
+    },
+    {
+     "subject": "hotel-results-repeated action choose resolved by web_core",
+     "expected": "payload matches Composer's",
+     "outcome": "pass",
+     "detail": "context {\"hotelId\":\"h-103\"}"
+    },
+    {
+     "subject": "hotel-results-repeated action new_search resolved by web_core",
+     "expected": "payload matches Composer's",
+     "outcome": "pass",
+     "detail": "context {}"
+    },
+    {
+     "subject": "hotel-results-confirm creation batch as 0.9.1",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-results-confirm surface identity",
+     "expected": "one surface with the case's id",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "hotel-results-confirm action reserve resolved by web_core",
+     "expected": "payload matches Composer's",
+     "outcome": "pass",
+     "detail": "context {\"hotelId\":\"h-102\"}"
+    },
+    {
+     "subject": "hotel-results-confirm action back resolved by web_core",
+     "expected": "payload matches Composer's",
+     "outcome": "pass",
+     "detail": "context {}"
+    },
+    {
+     "subject": "estimate-review-repeated creation batch as 0.9.1",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "estimate-review-repeated surface identity",
+     "expected": "one surface with the case's id",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "estimate-review-repeated action choose resolved by web_core",
+     "expected": "payload matches Composer's",
+     "outcome": "pass",
+     "detail": "context {\"estimateId\":\"E-1042\"}"
+    },
+    {
+     "subject": "estimate-review-repeated action choose resolved by web_core",
+     "expected": "payload matches Composer's",
+     "outcome": "pass",
+     "detail": "context {\"estimateId\":\"E-1043\"}"
+    },
+    {
+     "subject": "estimate-review-repeated action choose resolved by web_core",
+     "expected": "payload matches Composer's",
+     "outcome": "pass",
+     "detail": "context {\"estimateId\":\"E-1051\"}"
+    },
+    {
+     "subject": "estimate-review-repeated action choose resolved by web_core",
+     "expected": "payload matches Composer's",
+     "outcome": "pass",
+     "detail": "context {\"estimateId\":\"E-1060\"}"
+    },
+    {
+     "subject": "estimate-review-blocked creation batch as 0.9.1",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "estimate-review-blocked surface identity",
+     "expected": "one surface with the case's id",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "estimate-review-blocked action back resolved by web_core",
+     "expected": "payload matches Composer's",
+     "outcome": "pass",
+     "detail": "context {}"
+    },
+    {
+     "subject": "project-setup-inputs creation batch as 0.9.1",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "project-setup-inputs surface identity",
+     "expected": "one surface with the case's id",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "project-setup-inputs action review resolved by web_core",
+     "expected": "payload matches Composer's",
+     "outcome": "pass",
+     "detail": "context {\"projectName\":\"Harbor Clinic fit-out 2027\",\"owner\":\"Avery Lindqvist\",\"startDate\":\"2027-02-01\"}"
+    },
+    {
+     "subject": "project-setup-inputs action back resolved by web_core",
+     "expected": "payload matches Composer's",
+     "outcome": "pass",
+     "detail": "context {}"
+    },
+    {
+     "subject": "conversion-review-confirm creation batch as 0.9.1",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "conversion-review-confirm surface identity",
+     "expected": "one surface with the case's id",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "conversion-review-confirm action convert resolved by web_core",
+     "expected": "payload matches Composer's",
+     "outcome": "pass",
+     "detail": "context {\"estimateId\":\"E-1042\"}"
+    },
+    {
+     "subject": "conversion-review-confirm action edit resolved by web_core",
+     "expected": "payload matches Composer's",
+     "outcome": "pass",
+     "detail": "context {}"
+    },
+    {
+     "subject": "conversion-review-confirm action cancel resolved by web_core",
+     "expected": "payload matches Composer's",
+     "outcome": "pass",
+     "detail": "context {}"
+    },
+    {
+     "subject": "1.0 case hotel-search-private creation batch",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "1.0 case hotel-results-repeated creation batch",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "1.0 case hotel-results-confirm creation batch",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "1.0 case estimate-review-repeated creation batch",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "1.0 case estimate-review-blocked creation batch",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "1.0 case project-setup-inputs creation batch",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "1.0 case conversion-review-confirm creation batch",
+     "expected": "processed",
+     "outcome": "pass",
+     "detail": ""
+    }
+   ]
+  },
+  "dart-a2ui-lint": {
+   "trustworthy": true,
+   "controls": [
+    {
+     "name": "upstream basic v1 catalog",
+     "trustworthy": true
+    },
+    {
+     "name": "the same catalog with one component renamed to a non-identifier ('Bad Name')",
+     "trustworthy": true
+    }
+   ],
+   "results": [
+    {
+     "subject": "catalog astryx 0.9.1",
+     "expected": "no errors or warnings",
+     "outcome": "pass",
+     "detail": "no output"
+    },
+    {
+     "subject": "catalog astryx 1.0",
+     "expected": "no errors or warnings",
+     "outcome": "pass",
+     "detail": "no output"
+    },
+    {
+     "subject": "catalog shadcn-v3 0.9.1",
+     "expected": "no errors or warnings",
+     "outcome": "pass",
+     "detail": "no output"
+    },
+    {
+     "subject": "catalog shadcn-v3 1.0",
+     "expected": "no errors or warnings",
+     "outcome": "pass",
+     "detail": "no output"
+    },
+    {
+     "subject": "diagnostic catalog astryx 1.0 with protocolVersion 1.0 declared",
+     "expected": "diagnostic only",
+     "outcome": "pass",
+     "detail": "no output"
+    },
+    {
+     "subject": "diagnostic catalog shadcn-v3 1.0 with protocolVersion 1.0 declared",
+     "expected": "diagnostic only",
+     "outcome": "pass",
+     "detail": "no output"
+    }
+   ]
+  },
+  "mcp-transport": {
+   "trustworthy": true,
+   "controls": [
+    {
+     "name": "a minimal tools/list response",
+     "trustworthy": true
+    },
+    {
+     "name": "the same response with a tool missing its inputSchema",
+     "trustworthy": true
+    }
+   ],
+   "results": [
+    {
+     "subject": "exchange 1 server/discover request",
+     "expected": "valid DiscoverRequest",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 1 server/discover response",
+     "expected": "valid DiscoverResultResponse",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 2 tools/list request (negative: request deliberately sent without its protocol version)",
+     "expected": "invalid ListToolsRequest, refused",
+     "outcome": "pass",
+     "detail": "params: '_meta' is a required property"
+    },
+    {
+     "subject": "exchange 2 tools/list response",
+     "expected": "valid UnsupportedProtocolVersionError",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 3 tools/list request",
+     "expected": "valid ListToolsRequest",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 3 tools/list response",
+     "expected": "valid ListToolsResultResponse",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 4 tools/call request",
+     "expected": "valid CallToolRequest",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 4 tools/call response",
+     "expected": "valid CallToolResultResponse",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 4 list_compositions structuredContent",
+     "expected": "matches the tool's own outputSchema",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 5 tools/call request",
+     "expected": "valid CallToolRequest",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 5 tools/call response",
+     "expected": "valid CallToolResultResponse",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 5 list_compositions structuredContent",
+     "expected": "matches the tool's own outputSchema",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 6 tools/call request",
+     "expected": "valid CallToolRequest",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 6 tools/call response",
+     "expected": "valid CallToolResultResponse",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 6 get_composition structuredContent",
+     "expected": "matches the tool's own outputSchema",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 7 tools/call request",
+     "expected": "valid CallToolRequest",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 7 tools/call response",
+     "expected": "valid CallToolResultResponse",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 7 get_composition structuredContent",
+     "expected": "matches the tool's own outputSchema",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 8 tools/call request",
+     "expected": "valid CallToolRequest",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 8 tools/call response",
+     "expected": "valid CallToolResultResponse",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 8 get_composition structuredContent",
+     "expected": "matches the tool's own outputSchema",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 9 tools/call request",
+     "expected": "valid CallToolRequest",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 9 tools/call response",
+     "expected": "valid CallToolResultResponse",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 9 list_tasks structuredContent",
+     "expected": "matches the tool's own outputSchema",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 10 tools/call request",
+     "expected": "valid CallToolRequest",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 10 tools/call response",
+     "expected": "valid CallToolResultResponse",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 10 check_task structuredContent",
+     "expected": "matches the tool's own outputSchema",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 11 tools/call request",
+     "expected": "valid CallToolRequest",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 11 tools/call response",
+     "expected": "valid CallToolResultResponse",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 11 get_task_completeness structuredContent",
+     "expected": "matches the tool's own outputSchema",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 12 tools/call request",
+     "expected": "valid CallToolRequest",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 12 tools/call response",
+     "expected": "valid JSONRPCErrorResponse",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 13 tools/call request",
+     "expected": "valid CallToolRequest",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 13 tools/call response",
+     "expected": "valid CallToolResultResponse",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 13 get_task_completeness structuredContent",
+     "expected": "matches the tool's own outputSchema",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 14 tools/call request",
+     "expected": "valid CallToolRequest",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 14 tools/call response",
+     "expected": "valid CallToolResultResponse",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 14 list_compositions structuredContent",
+     "expected": "matches the tool's own outputSchema",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 15 tools/call request",
+     "expected": "valid CallToolRequest",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 15 tools/call response",
+     "expected": "valid CallToolResultResponse",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 15 get_composition structuredContent",
+     "expected": "matches the tool's own outputSchema",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 16 tools/call request",
+     "expected": "valid CallToolRequest",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 16 tools/call response",
+     "expected": "valid CallToolResultResponse",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 16 check_task structuredContent",
+     "expected": "matches the tool's own outputSchema",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 17 resources/list request",
+     "expected": "valid JSONRPCRequest",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 17 resources/list response",
+     "expected": "valid JSONRPCErrorResponse",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 18 tools/call request",
+     "expected": "valid CallToolRequest",
+     "outcome": "pass",
+     "detail": ""
+    },
+    {
+     "subject": "exchange 18 tools/call response",
+     "expected": "valid JSONRPCErrorResponse",
+     "outcome": "pass",
+     "detail": ""
+    }
+   ]
+  }
+ }
+}

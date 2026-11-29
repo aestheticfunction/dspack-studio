@@ -20,8 +20,8 @@ export const TOOLCHAIN = {
   emit: readJson("packages/composer-core/node_modules/@aestheticfunction/dspack-emit/package.json").version as string,
 };
 
-export async function governorFor(c = contract()) {
-  return createGovernor({ contract: c, profileJson: profileJson(), lintSurface: lint, toolchain: TOOLCHAIN });
+export async function governorFor(c = contract(), messageVersion?: "0.9.1" | "1.0") {
+  return createGovernor({ contract: c, profileJson: profileJson(), lintSurface: lint, toolchain: TOOLCHAIN, ...(messageVersion ? { messageVersion } : {}) });
 }
 
 export async function compositions(c = contract()): Promise<Record<string, CompositionDefinition>> {

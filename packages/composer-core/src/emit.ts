@@ -33,13 +33,14 @@
  */
 import {
   loadProfile,
-  transformFromJson,
+  transform,
   emitSurface,
   EmitSurfaceError,
   ProfileLoadError,
   type A2uiVersion,
   type Profile,
 } from "@aestheticfunction/dspack-emit";
+import { instancesFor, messageProtocol } from "./protocol";
 import {
   finding,
   catalogGateFindings,
@@ -76,6 +77,11 @@ export interface EmittedSurface {
 export interface EmitVersionRun {
   version: A2uiVersion;
   pass: boolean;
+  /**
+   * Whether this version's instance gate (A3) ran on the emitted messages: only for the protocol version they are in.
+   * Every version's catalog gates (A1, A2) always run.
+   */
+  instancesGated: boolean;
   catalog: Record<string, any>;
   report: unknown;
 }
@@ -135,23 +141,25 @@ export function projectEmit(
   }
 
   // One transform per version. The emitter's gate and mapping handles stay
-  // local — the published result is data, not an emitter session.
-  const transformed = A2UI_VERSIONS.map((version) => ({
-    version,
-    out: transformFromJson(contract as never, {
-      a2uiVersion: version,
-      surface: { messages: allMessages },
-      profile,
-    }),
-  }));
-  const runs: EmitVersionRun[] = transformed.map(({ version, out }) => ({
+  // local — the published result is data, not an emitter session. Each
+  // version's catalog is gated; the emitted messages are gated as instances
+  // only against the catalog of the protocol version they are in (protocol.ts).
+  const protocol = allMessages.length > 0 ? messageProtocol(allMessages) : null;
+  const transformed = A2UI_VERSIONS.map((version) => {
+    const surface = instancesFor(version, allMessages);
+    return { version, instancesGated: surface !== undefined, out: transform(contract as never, version, surface, profile) };
+  });
+  const runs: EmitVersionRun[] = transformed.map(({ version, instancesGated, out }) => ({
     version,
     pass: out.validation.pass,
+    instancesGated,
     catalog: out.catalog as Record<string, any>,
     report: out.report.json,
   }));
 
   const findings: ComposerFinding[] = [];
+  // A batch whose protocol version is missing, unknown or mixed is gated against no catalog: refuse it, never guess.
+  if (protocol && "refused" in protocol) findings.push(finding("A3", "message-protocol", "error", "a2ui", protocol.refused));
   // CATALOG GATES: reported per version, because a gate that fails under one
   // A2UI version and passes under another is exactly the information the
   // single-version reading destroyed. The `a2ui@<version>` target is what
@@ -199,7 +207,7 @@ export function projectEmit(
   return {
     // Every version, not the first one: a project is only clean when the whole
     // set of versions it claims to satisfy actually gates clean.
-    ok: runs.every((r) => r.pass),
+    ok: runs.every((r) => r.pass) && !(protocol && "refused" in protocol),
     catalog: runs[0]?.catalog,
     report: runs[0]?.report,
     runs,

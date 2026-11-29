@@ -16,7 +16,7 @@
     "r1a:evidence": "tsx src/compositions/spike/evidence.ts"
   },
   "dependencies": {
-    "@aestheticfunction/dspack-emit": "^0.7.0",
+    "@aestheticfunction/dspack-emit": "^0.9.0",
     "zod": "3.25.76",
     "ajv": "^8.17.1",
     "ajv-formats": "^3.0.1"

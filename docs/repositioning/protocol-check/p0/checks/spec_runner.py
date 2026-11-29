@@ -12,7 +12,7 @@ needs the whole upstream monorepo installed) is replaced by the same ajv-cli 5.0
 import contextlib, importlib.util, io, json, os, re, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import CASES, Results, catalogs, first_line  # noqa: E402
+from common import CASES_V1_0, CASES, Results, catalogs, first_line  # noqa: E402
 
 work = sys.argv[1]
 AJV = os.path.join(work, "npm", "node_modules", "ajv-cli", "dist", "index.js")
@@ -142,6 +142,12 @@ try:
         for a in c["actions"]:
             ok, output = validate(mod, "renderer_to_agent.json", a["message"])
             r.add(f"{c['id']} action {a['name']} as 1.0", "invalid until P2 (the renderer sends 0.9 actions)", *judge(ok, output))
+    # P1b: the governed cases as Composer emits them in 1.0 (cases/instances.v1_0.json), with the same catalog.
+    for c in CASES_V1_0:
+        for i, m in enumerate(c["messages"]):
+            kind = next(k for k in m if k != "version")
+            ok, output = validate(mod, "agent_to_renderer.json", m)
+            r.add(f"1.0 case {c['id']} message {i} {kind}", "valid", *judge(ok, output))
 finally:
     mod.cleanup_catalog_alias()
 

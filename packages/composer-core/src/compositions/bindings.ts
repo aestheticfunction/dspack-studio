@@ -18,7 +18,18 @@
  * subtree holds the values the template rendered for item k and none that
  * belong only to another item. Any mismatch is a refusal, never a guess.
  */
-import { slug } from "@aestheticfunction/dspack-emit";
+import { a2uiDialect, a2uiVersionOfEnvelope, slug, type A2uiDialect } from "@aestheticfunction/dspack-emit";
+
+/**
+ * The dialect of a batch of emitted messages, from their envelope: bindings are written and read in the protocol
+ * version the messages are in (dspack-emit's dialect), never spelled here. A batch with no known version is refused.
+ */
+function dialectOf(messages: Json[]): A2uiDialect {
+  const declared = [...new Set(messages.map((m) => m?.version))];
+  const version = declared.length === 1 ? a2uiVersionOfEnvelope(declared[0]) : undefined;
+  if (!version) throw new Error(`the messages declare no single known A2UI protocol version: ${JSON.stringify(declared)}`);
+  return a2uiDialect(version);
+}
 import { itemPayloads, evaluatePayload } from "./expand";
 import type { ActionSpec, CompositionDefinition, CompositionState } from "./schema";
 
@@ -109,6 +120,7 @@ function eventName(component: Json): string | undefined {
  */
 export function attach(c: CompositionDefinition, state: CompositionState, messages: Json[], scope: Json): AttachResult {
   const out = structuredClone(messages) as Json[];
+  const dialect = dialectOf(out);
   const components = componentsOf(out);
   const actions: BoundAction[] = [];
   const inputs: BoundInput[] = [];
@@ -123,7 +135,7 @@ export function attach(c: CompositionDefinition, state: CompositionState, messag
     }
     if (field.component !== "TextField") return { ok: false, reason: `input '${input.name}': component '${componentId}' is a ${String(field.component)}, not a TextField` };
     if (field.value !== undefined) return { ok: false, reason: `input '${input.name}': the emitter already wrote a value on '${componentId}'` };
-    field.value = { path: inputPath(input.name) };
+    field.value = dialect.binding(inputPath(input.name));
     inputs.push({ name: input.name, componentId, path: inputPath(input.name), sensitive: !!input.sensitive });
   }
 
@@ -142,7 +154,7 @@ export function attach(c: CompositionDefinition, state: CompositionState, messag
       if (!payload.ok) return { ok: false, reason: `action '${action.name}': ${payload.reason}` };
       const carries = (action.carries ?? []).filter((name) => inputs.some((i) => i.name === name));
       if (carries.length !== (action.carries ?? []).length) return { ok: false, reason: `action '${action.name}' carries an input this state does not show` };
-      target.action.event.context = { ...payload.value, ...Object.fromEntries(carries.map((name) => [name, { path: inputPath(name) }])) };
+      target.action.event.context = { ...payload.value, ...Object.fromEntries(carries.map((name) => [name, dialect.binding(inputPath(name))])) };
       claimed.add(String(target.id));
       actions.push({ name: action.name, componentId: String(target.id), payload: payload.value, carries, consequential: !!action.consequential });
     }
@@ -210,13 +222,27 @@ function attachRepeated(action: ActionSpec, components: Map<string, Json>, scope
  */
 export function bindingLayoutIssues(messages: Json[]): string[] {
   const issues: string[] = [];
+  let dialect: A2uiDialect;
+  try {
+    dialect = dialectOf(messages);
+  } catch (e) {
+    return [(e as Error).message];
+  }
+  // Both spellings are looked for, so a binding written in the other version's form is never missed: it is not a
+  // binding the renderer would honour, and it is refused as one.
+  const other = a2uiDialect(dialect.a2uiVersion === "1.0" ? "0.9.1" : "1.0");
   const visit = (v: unknown, where: string, allowed: boolean) => {
     if (Array.isArray(v)) return v.forEach((x, i) => visit(x, `${where}[${i}]`, allowed));
     if (!v || typeof v !== "object") return;
     const o = v as Json;
-    if (typeof o.path === "string" && Object.keys(o).length === 1) {
+    if (other.bindingPath(o) !== undefined) {
+      issues.push(`${where}: a data binding in the A2UI ${other.a2uiVersion} form inside ${dialect.a2uiVersion} messages`);
+      return;
+    }
+    const path = dialect.bindingPath(o);
+    if (path !== undefined) {
       if (!allowed) issues.push(`${where}: a data binding outside an input value or action context`);
-      else if (!/^\/input\/[a-z][a-zA-Z0-9]*$/.test(o.path)) issues.push(`${where}: '${o.path}' is not an input leaf path`);
+      else if (!/^\/input\/[a-z][a-zA-Z0-9]*$/.test(path)) issues.push(`${where}: '${path}' is not an input leaf path`);
       return;
     }
     for (const [k, x] of Object.entries(o)) visit(x, `${where}.${k}`, allowed);

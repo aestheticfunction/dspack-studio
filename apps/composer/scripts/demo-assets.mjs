@@ -13,7 +13,21 @@
 import { mkdirSync, readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadProfile, transformFromJson, emitSurface, EmitSurfaceError } from "@aestheticfunction/dspack-emit";
+import { loadProfile, transform, emitSurface, EmitSurfaceError } from "@aestheticfunction/dspack-emit";
+
+/**
+ * The surface to gate against one catalog version: the messages where they are in that version, none (no instance
+ * gate) where they are not; every catalog version is still gated. The rule of composer-core's protocol.ts (this
+ * build script runs before composer-core is built, so it states the rule rather than importing it).
+ */
+const MESSAGE_PROTOCOL = { "v0.9": "0.9.1", "1.0": "1.0" };
+function instancesFor(version, messages) {
+  if (messages.length === 0) return { messages: [] };
+  const declared = [...new Set(messages.map((m) => m?.version))];
+  const own = declared.length === 1 ? MESSAGE_PROTOCOL[declared[0]] : undefined;
+  if (!own) throw new Error(`messages declare no single known A2UI protocol version: ${JSON.stringify(declared)}`);
+  return own === version ? { messages } : undefined;
+}
 
 const here = dirname(fileURLToPath(import.meta.url));
 const outDir = join(here, "..", "app", "demo", "generated");
@@ -62,7 +76,7 @@ function bakeProject(projectDir) {
 
   const findings = [];
   const runs = ["0.9.1", "1.0"].map((version) => {
-    const out = transformFromJson(contract, { a2uiVersion: version, surface: { messages: allMessages }, profile });
+    const out = transform(contract, version, instancesFor(version, allMessages), profile);
     for (const gate of out.validation.gates) {
       if (!gate.pass) findings.push({ gate: "A1", code: gate.name, severity: "error", target: `a2ui@${version}`, message: gate.name });
     }

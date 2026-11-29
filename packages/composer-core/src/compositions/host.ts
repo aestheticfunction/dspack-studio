@@ -526,7 +526,8 @@ export async function createHost(options: { session?: string; governor: Governor
       return { ok: false, refusal: r, kept: current };
     }
     const instance = r.instance;
-    const batch = deepFreeze([...(previous ? [{ version: "v0.9", deleteSurface: { surfaceId: previous.surfaceId } }] : []), ...instance.messages]);
+    // The deletion is written in the protocol version of the surface it deletes.
+    const batch = deepFreeze([...(previous ? [{ version: (previous.messages[0] as { version?: string } | undefined)?.version ?? "v0.9", deleteSurface: { surfaceId: previous.surfaceId } }] : []), ...instance.messages]);
     current = instance;
     entered = { ...instance.inputValues };
     open = null;

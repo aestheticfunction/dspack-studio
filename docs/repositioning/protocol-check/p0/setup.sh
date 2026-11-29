@@ -44,7 +44,8 @@ PYEOF
 # 2. Python a2ui-core (strict), built from the pinned checkout, with the schema engine.
 if [ ! -x venv/bin/python ]; then python3 -m venv venv; fi
 venv/bin/pip -q install --upgrade pip >/dev/null
-venv/bin/pip -q install ./a2ui/python/a2ui_core "jsonschema==4.26.0" "referencing==0.37.0" "pyyaml==6.0.4"
+# regex: Unicode-property patterns (UAX #31 extension keys) for jsonschema; checks/unicode_regex.py.
+venv/bin/pip -q install ./a2ui/python/a2ui_core "jsonschema==4.26.0" "referencing==0.37.0" "pyyaml==6.0.4" "regex==2026.9.29"
 
 # 3. Node validators: web_core at the pinned version, and the spec runner's ajv.
 mkdir -p npm

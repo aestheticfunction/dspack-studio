@@ -56,8 +56,8 @@ export function contractFor(whatIf: "none" | "four-options"): Json {
   return doc;
 }
 
-export async function governorFor(whatIf: "none" | "four-options" = "none", toolchain: Toolchain = buildToolchain()): Promise<Governor> {
-  return createGovernor({ contract: contractFor(whatIf), profileJson: profileDoc as Json, lintSurface: lint, toolchain });
+export async function governorFor(whatIf: "none" | "four-options" = "none", toolchain: Toolchain = buildToolchain(), messageVersion?: "0.9.1" | "1.0"): Promise<Governor> {
+  return createGovernor({ contract: contractFor(whatIf), profileJson: profileDoc as Json, lintSurface: lint, toolchain, ...(messageVersion ? { messageVersion } : {}) });
 }
 
 export interface LoadedLibrary {

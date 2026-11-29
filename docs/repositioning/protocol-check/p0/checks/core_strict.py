@@ -10,7 +10,7 @@ references, orphans and a missing root are errors).
 import copy, json, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import CASES, Results, catalogs, short  # noqa: E402
+from common import CASES, CASES_V1_0, Results, catalogs, short  # noqa: E402
 
 from pydantic import TypeAdapter  # a2ui-core's own dependency
 from a2ui.core.catalog import Catalog
@@ -62,6 +62,19 @@ for (ref, v), doc in sorted(catalogs(work).items()):
     ok, detail = attempt(lambda: loaded.__setitem__((ref, v), Catalog.from_json(doc, protocol_version="1.0" if v == "1.0" else "0.9")))
     r.add(f"catalog {ref} {v} loads", "loads", "pass" if ok else "fail", detail or ("declares no protocolVersion: read as " + ("1.0 only because the loader was told so" if v == "1.0" else "0.9")) if not doc.get("protocolVersion") else detail)
 
+# A documented limitation, recorded rather than worked around: a2ui-core checks a 1.0 component against the catalog
+# component's own schema, and 1.0 component schemas are open (the message envelope closes them), so an unknown
+# property passes its strict processing even with upstream's own basic v1 catalog. Its pass on 1.0 instances is
+# therefore never taken as envelope validation; the spec runner (ajv, agent_to_renderer.json) is.
+basic_v1 = json.load(open(os.path.join(work, "a2ui", "catalogs", "basic", "v1", "catalog.json")))
+probe = [
+    {"version": "1.0", "createSurface": {"surfaceId": "limitation", "catalogId": basic_v1["catalogId"]}},
+    {"version": "1.0", "updateComponents": {"surfaceId": "limitation", "components": [{"id": "root", "component": "Text", "text": "Hello", "notAProperty": True}]}},
+]
+ok, detail = attempt(lambda: process(Catalog.from_json(basic_v1, protocol_version="1.0"), probe))
+r.add("limitation: a 1.0 instance with an unknown property, upstream basic v1 catalog", "documented limitation: accepted here; refused by the envelope (spec runner)", "n/a",
+      ("accepted by strict processing, as documented" if ok else f"now refused: {detail} (the limitation may be fixed upstream)"))
+
 astryx = loaded.get(("astryx", "0.9.1"))
 for c in CASES:
     if astryx is None:
@@ -75,5 +88,28 @@ for c in CASES:
         ok, detail = attempt(lambda: action_10.validate_python(a["message"]))
         r.add(f"{c['id']} action {a['name']} as 1.0", "invalid until P2 (the renderer sends 0.9 actions)", "pass" if ok else "fail", detail)
     r.add(f"{c['id']} creation batch as 1.0", "n/a", "n/a", "Composer emits no 1.0 surface messages (emitSurface has no version parameter); P1")
+
+# P1b: the governed cases as Composer emits them in 1.0, processed strictly with the 1.0 Astryx catalog. Controls on
+# upstream's basic v1 catalog: a minimal 1.0 surface is processed; a type mismatch is refused. (An unknown property is
+# the documented limitation above, so it is not a control.)
+if CASES_V1_0:
+    bv1 = Catalog.from_json(basic_v1, protocol_version="1.0")
+    good_v1 = [
+        {"version": "1.0", "createSurface": {"surfaceId": "control-v1", "catalogId": basic_v1["catalogId"]}},
+        {"version": "1.0", "updateComponents": {"surfaceId": "control-v1", "components": [{"id": "root", "component": "Text", "text": {"@path": "/name"}}]}},
+    ]
+    wrong_v1 = copy.deepcopy(good_v1)
+    wrong_v1[1]["updateComponents"]["components"][0]["text"] = 5
+    ok, detail = attempt(lambda: process(bv1, good_v1))
+    r.control("upstream basic v1 catalog, minimal 1.0 surface", True, ok, detail)
+    ok, detail = attempt(lambda: process(bv1, wrong_v1))
+    r.control("the same 1.0 surface with a type mismatch", False, ok, detail)
+    astryx_v1 = loaded.get(("astryx", "1.0"))
+    for c in CASES_V1_0:
+        if astryx_v1 is None:
+            r.add(f"1.0 case {c['id']} creation batch", "processed", "error", "the 1.0 Astryx catalog did not load")
+            continue
+        ok, detail = attempt(lambda: process(astryx_v1, c["messages"]))
+        r.add(f"1.0 case {c['id']} creation batch", "processed", "pass" if ok else "fail", detail)
 
 r.write(work)
