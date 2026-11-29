@@ -116,12 +116,12 @@ The existing suites cover what the owner listed, and they ran unchanged on 0.16.
 | Behaviour | Where it is exercised | Result |
 |---|---|---|
 | The 7 P0 cases, typed bindings, repeated-item identity, private redaction | `apps/composer` `protocol-cases.test.ts`; the independent host (§3) | Pass |
-| Typed input, private masking and clearing, confirmation dialogs, focus after replacement (including the fixed race), hotel and Convert Estimate journeys, governance refusals, stale and duplicate actions, pending, unknown and reconciled outcomes, withdrawal | `composer-playground.spec.ts`, `composer-tasks.spec.ts`, `composer-authority.spec.ts` | See §5 |
+| Typed input, private masking and clearing, confirmation dialogs, focus after replacement (including the fixed race), hotel and Convert Estimate journeys, governance refusals, stale and duplicate actions, pending, unknown and reconciled outcomes, withdrawal | `composer-playground.spec.ts`, `composer-tasks.spec.ts`, `composer-authority.spec.ts` | Pass (experimental suite) |
 | Default-app samples | the smoke suite | 49 / 49 |
-| Astryx and shadcn/ui, axe WCAG 2.2 AA in rendered surfaces | `composer-blocks-a11y.spec.ts`, the fidelity spec | See §5 |
-| The six appearances, canvas isolation | `composer-appearance.spec.ts` | See §5 |
-| Responsive and keyboard | the 390 px and keyboard cases in the Playground, Library and authoring suites | See §5 |
-| Interaction screenshots | the Playground and task walkthroughs re-recorded on 0.16.1 against the committed (0.10) images | See §5 |
+| Astryx and shadcn/ui, axe WCAG 2.2 AA in rendered surfaces | `composer-blocks-a11y.spec.ts`, the fidelity spec | Pass (experimental suite) |
+| The six appearances, canvas isolation | `composer-appearance.spec.ts` | Pass, after the `catalogFor` fix. Before it, canvas isolation failed on tag names alone |
+| Responsive and keyboard | the 390 px and keyboard cases in the Playground, Library and authoring suites | Pass (experimental suite) |
+| Interaction screenshots | the Playground and task walkthroughs (`PLAYGROUND_SHOTS=1`), recorded the same day on 0.10 (a clean worktree of `main`) and on 0.16.1 | **43 of 43 identical** (0.000% of pixels). 22 of them differ from the images committed earlier, by up to 7%, in the same way on 0.10 and 0.16.1: content that changed after they were recorded, not the renderer. The committed images were left as they are |
 
 ### 3. An independent upstream rendering host
 
@@ -165,11 +165,31 @@ A screenshot is in `shots/independent-host.png`.
 
 ### 4. The P0 conformance baseline, re-run
 
-`bash docs/repositioning/protocol-check/p0/run.sh WORK` at the same upstream pin. See §5 for the output. The checks validate what Composer emits, which P2a does not change. They are headless, so they say nothing about visual fidelity; §1 and §3 cover that.
+`bash docs/repositioning/protocol-check/p0/run.sh WORK` at the same upstream pin. The checks validate what Composer emits, which P2a does not change. They are headless, so they say nothing about visual fidelity; §1 and §3 cover that.
 
 ### 5. Results
 
-(Filled from the runs on this branch; see the PR for the CI run.)
+All on this branch's final code, with every app rebuilt from it.
+
+| Check | Result |
+|---|---|
+| Unit tests | 1 812 pass across 12 packages, including `a2ui-ingest` (10), `composer-core` (622) and `apps/composer` (762) |
+| Typecheck, contracts sync and drift | Clean |
+| Default build, artifact check | Builds; 29 files clean of all 56 experimental markers |
+| Smoke (`composer-smoke`) | 49 / 49 |
+| Agent mode (`composer-agent`) | 49 / 49 |
+| Root suite (`apps/web`) | 106 passed; 4 skipped, which are manual by design (`BENCH`, `RECORD_*`) |
+| Experimental suite | 227 / 227, including the fidelity spec |
+| Fidelity, 0.10 → 0.16.1 | 26 / 26 screenshots byte-identical; 26 / 26 accessibility trees identical |
+| Interaction screenshots, 0.10 → 0.16.1 | 43 / 43 identical |
+| Independent upstream host | 7 / 7 rendered; 17 / 17 actions match; no errors |
+| P0 baseline | **baseline unchanged**: every check's controls trustworthy; conformance as committed (catalog-schema fail 2 and n/a 2; spec-runner pass 33 and error 33; python-a2ui-core pass 28, fail 17 and n/a 7; web-core pass 35; dart-a2ui-lint pass 4; mcp-transport pass 48) |
+
+**One intermittent agent-mode failure.** The test "decisions are operable by keyboard, and focus is never dropped to the body" failed once while other suites shared the machine. It has a timing gap: it reads focus once, while the view moves focus after the decision's promise resolves. The view contains no renderer code. It then passed:
+- 49 / 49 in the full agent suite;
+- 10 / 10 on a quiet machine, and 20 / 20 under CPU load, on each of 0.10 and 0.16.1.
+
+Polling in the test would remove the gap. That is a test change outside this PR.
 
 ## Limitations
 
