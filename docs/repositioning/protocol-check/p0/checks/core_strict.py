@@ -62,6 +62,19 @@ for (ref, v), doc in sorted(catalogs(work).items()):
     ok, detail = attempt(lambda: loaded.__setitem__((ref, v), Catalog.from_json(doc, protocol_version="1.0" if v == "1.0" else "0.9")))
     r.add(f"catalog {ref} {v} loads", "loads", "pass" if ok else "fail", detail or ("declares no protocolVersion: read as " + ("1.0 only because the loader was told so" if v == "1.0" else "0.9")) if not doc.get("protocolVersion") else detail)
 
+# A documented limitation, recorded rather than worked around: a2ui-core checks a 1.0 component against the catalog
+# component's own schema, and 1.0 component schemas are open (the message envelope closes them), so an unknown
+# property passes its strict processing even with upstream's own basic v1 catalog. Its pass on 1.0 instances is
+# therefore never taken as envelope validation; the spec runner (ajv, agent_to_renderer.json) is.
+basic_v1 = json.load(open(os.path.join(work, "a2ui", "catalogs", "basic", "v1", "catalog.json")))
+probe = [
+    {"version": "1.0", "createSurface": {"surfaceId": "limitation", "catalogId": basic_v1["catalogId"]}},
+    {"version": "1.0", "updateComponents": {"surfaceId": "limitation", "components": [{"id": "root", "component": "Text", "text": "Hello", "notAProperty": True}]}},
+]
+ok, detail = attempt(lambda: process(Catalog.from_json(basic_v1, protocol_version="1.0"), probe))
+r.add("limitation: a 1.0 instance with an unknown property, upstream basic v1 catalog", "documented limitation: accepted here; refused by the envelope (spec runner)", "n/a",
+      ("accepted by strict processing, as documented" if ok else f"now refused: {detail} (the limitation may be fixed upstream)"))
+
 astryx = loaded.get(("astryx", "0.9.1"))
 for c in CASES:
     if astryx is None:

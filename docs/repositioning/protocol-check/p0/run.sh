@@ -25,8 +25,11 @@ node "$HERE/checks/webcore.mjs" "$W"
 # Transport (a separate category): the local agent interface's messages against the pinned MCP schema.
 "$PY" -I "$HERE/checks/mcp_transport.py" "$W"
 
+# Two baselines: baseline.json is the original P0 record (dspack-emit 0.7.0), kept unchanged as historical evidence;
+# baseline.p1a.json is the current one (dspack-emit 0.8.0, the P1a 1.0 catalog). A run is compared with the current
+# baseline, and its distance from P0 is counted. --write-baseline records the current baseline, never P0's.
 if [ "${2:-}" = "--write-baseline" ]; then
-  python3 "$HERE/summarize.py" "$W" "$HERE/baseline.json" --write
+  python3 "$HERE/summarize.py" "$W" "$HERE/baseline.p1a.json" --write
 else
-  python3 "$HERE/summarize.py" "$W" "$HERE/baseline.json"
+  python3 "$HERE/summarize.py" "$W" "$HERE/baseline.p1a.json" --history "$HERE/baseline.json"
 fi

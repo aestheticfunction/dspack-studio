@@ -1,7 +1,8 @@
 """Collect the six checks' results (five A2UI, one transport) into one baseline, and compare a run with the committed baseline.
 
-    python3 summarize.py WORK baseline.json            # print the summary; report changes against the baseline
-    python3 summarize.py WORK baseline.json --write    # record this run as the baseline
+    python3 summarize.py WORK baseline.p1a.json                               # summary; changes against the baseline
+    python3 summarize.py WORK baseline.p1a.json --history baseline.json       # also count the rows changed since P0
+    python3 summarize.py WORK baseline.p1a.json --write                       # record this run as the baseline
 
 Non-blocking by design: it exits 0 whatever the results are, and 1 only when a check could not run or its controls
 show it cannot be trusted (then nothing it says counts). A change from the baseline is printed, not failed.
@@ -10,6 +11,7 @@ import json, os, sys
 
 work, baseline_path = sys.argv[1], sys.argv[2]
 write = "--write" in sys.argv
+history_path = sys.argv[sys.argv.index("--history") + 1] if "--history" in sys.argv else None
 CHECKS = ["catalog-schema", "spec-runner", "python-a2ui-core", "web-core", "dart-a2ui-lint", "mcp-transport"]
 
 
@@ -44,6 +46,18 @@ for c, d in run.items():
     counts = lambda rows: ", ".join(f"{k} {sum(1 for x in rows if x['outcome'] == k)}" for k in ("pass", "fail", "error", "n/a") if any(x["outcome"] == k for x in rows))
     print(f"  {c}: controls {'ok' if d['trustworthy'] else 'NOT TRUSTWORTHY'}; conformance: {counts(conf) or 'none'}" + (f"; diagnostic: {counts(diag)}" if diag else ""))
 
+def changed_rows(base):
+    rows = []
+    for c in CHECKS:
+        before = {x["subject"]: x["outcome"] for x in base.get("checks", {}).get(c, {}).get("results", [])}
+        now = {x["subject"]: x["outcome"] for x in run.get(c, {}).get("results", [])}
+        rows += [f"{c}: {s}: {before.get(s, 'absent')} -> {now.get(s, 'absent')}" for s in sorted(set(before) | set(now)) if before.get(s) != now.get(s)]
+    return rows
+
+
+if history_path and os.path.exists(history_path):
+    print(f"since the historical P0 baseline ({os.path.basename(history_path)}): {len(changed_rows(json.load(open(history_path))))} rows changed")
+
 if write:
     with open(baseline_path, "w") as f:
         json.dump(doc, f, indent=1)
@@ -54,12 +68,7 @@ elif os.path.exists(baseline_path):
     changes = []
     if base.get("upstreamCommit") != doc["upstreamCommit"]:
         changes.append(f"upstream commit {base.get('upstreamCommit', '')[:12]} -> {doc['upstreamCommit'][:12]}")
-    for c in CHECKS:
-        before = {x["subject"]: x["outcome"] for x in base.get("checks", {}).get(c, {}).get("results", [])}
-        now = {x["subject"]: x["outcome"] for x in run.get(c, {}).get("results", [])}
-        for s in sorted(set(before) | set(now)):
-            if before.get(s) != now.get(s):
-                changes.append(f"{c}: {s}: {before.get(s, 'absent')} -> {now.get(s, 'absent')}")
+    changes += changed_rows(base)
     print("baseline unchanged" if not changes else "BASELINE CHANGED:\n  " + "\n  ".join(changes[:60]))
 
 for b in broken:
