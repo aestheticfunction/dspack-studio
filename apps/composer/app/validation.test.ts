@@ -38,14 +38,24 @@ describe("browserEmit — the same emit seam the agent runs", () => {
     expect(result.ok).toBe(result.runs.every((r) => r.pass));
     // Not just a label: the 1.0 catalog is really compiled and gated. The two
     // A2UI versions are distinguishable in the catalog shape itself — 0.9.1
-    // requires `$defs.theme` and forbids `$defs.surfaceProperties`; 1.0 is the
-    // exact inverse — so this is proof the second run happened, not a claim.
+    // carries `$defs.theme`; the final 1.0 catalog (dspack-emit >= 0.8)
+    // declares `protocolVersion: "1.0"`, has no theme or surfaceProperties,
+    // and carries the tokens as metadata — so this is proof the second run
+    // happened, not a claim.
     const v0_9_1 = result.runs.find((r) => r.version === "0.9.1")!;
     const v1_0 = result.runs.find((r) => r.version === "1.0")!;
     expect(v0_9_1.catalog.$defs.theme).toBeTruthy();
     expect(v0_9_1.catalog.$defs.surfaceProperties).toBeUndefined();
-    expect(v1_0.catalog.$defs.surfaceProperties).toBeTruthy();
+    expect(v0_9_1.catalog.protocolVersion).toBeUndefined();
+    expect(v1_0.catalog.protocolVersion).toBe("1.0");
     expect(v1_0.catalog.$defs.theme).toBeUndefined();
+    expect(v1_0.catalog.$defs.surfaceProperties).toBeUndefined();
+    expect(v1_0.catalog.$defs.anyFunction).toBeDefined();
+    expect(v1_0.catalog.metadata.extensions.dspack_tokens).toBeDefined();
+    // The emitted messages are 0.9: gated as instances against 0.9.1 only; the
+    // 1.0 catalog is gated as a catalog.
+    expect(v0_9_1.instancesGated).toBe(true);
+    expect(v1_0.instancesGated).toBe(false);
   });
 
   it("is projectEmit plus surface selection: same verdict, same finding set, same catalog", () => {

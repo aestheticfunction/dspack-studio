@@ -11,8 +11,15 @@
  *   A3        every emitted component instance against its own catalog
  *             branch, the algorithm of dspack-emit's gate 3 (validate/ajv.js)
  *             with the validator compiled once instead of on every call.
- *             governance.test.ts checks it gives the same verdict, instance by
+ *             instantiate.test.ts checks it gives the same verdict, instance by
  *             instance, as dspack-emit's own validateCatalog.
+ *
+ * A3 runs against the catalog of the protocol version the messages are in
+ * (their `version` field), never another: a 0.9 message is not a 1.0 instance.
+ * Every version's catalog still passes A1 and A2. A 1.0 instance is checked as
+ * the 1.0 envelope composes it (ComponentCommon with the catalog component,
+ * closed), with common_types.json registered locally beside the catalog
+ * (dspack-emit's catalogCompanionSchemas; nothing is fetched).
  *
  * Caching is what R0-REVIEW A12 asks for: without it the A gates dominate an
  * instantiation (about 27 ms for 0.9.1 and 50 ms more for 1.0, measured).
@@ -20,6 +27,7 @@
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import {
+  catalogCompanionSchemas,
   emitSurface,
   extractInstances,
   loadProfile,
@@ -29,6 +37,9 @@ import {
   type Profile,
 } from "@aestheticfunction/dspack-emit";
 import { sha256Hex } from "../blocks/digest";
+import { messageProtocol } from "../protocol";
+
+export { messageProtocol } from "../protocol";
 
 type Json = Record<string, any>;
 
@@ -51,7 +62,7 @@ export interface GateFailure {
  * and the host's checks. Raise it with any change to what an instance is accepted as, so approvals made
  * under the old behaviour need a re-check (R1A-REVIEW L2).
  */
-export const COMPOSITIONS_RUNTIME_VERSION = "r1a-2";
+export const COMPOSITIONS_RUNTIME_VERSION = "r1a-3";
 
 /**
  * What a governor runs: the lint and the emitter by version, as the caller installed them, and this runtime.
@@ -89,10 +100,11 @@ function fmt(e: { instancePath?: string; message?: string }): string {
 }
 
 /**
- * The A2UI versions instances are gated against: the same set production's
- * emit seam uses (emit.ts A2UI_VERSIONS), so an instance is governed exactly
- * as a generated surface is. Messages travel in the v0.9 envelope; the spike
- * claims 0.9.1 interoperability only (R0-REVIEW 6.2, PROTOCOL.md).
+ * The A2UI versions whose catalogs a governor prepares and gates (A1, A2): the
+ * same set production's emit seam uses (emit.ts A2UI_VERSIONS). An instance's
+ * own messages are gated (A3) against the one of these its protocol version
+ * names. Today's messages travel in the v0.9 envelope; the spike claims 0.9.1
+ * interoperability only (R0-REVIEW 6.2, PROTOCOL.md).
  */
 export const INSTANCE_A2UI_VERSIONS: readonly A2uiVersion[] = ["0.9.1", "1.0"];
 
@@ -133,12 +145,22 @@ export async function createGovernor(options: {
     const report = validateCatalog(catalog as never, version);
     for (const g of report.gates) if (!g.pass) catalogFailures.push({ gate: g.name.startsWith("schema-compile") ? "A1" : "A2", version, message: g.detail });
     const ajv = ajvFactory();
+    // A 1.0 catalog references common_types.json beside it; the pinned copy is registered there, offline.
+    const companions = catalogCompanionSchemas(catalog as never) as Json[];
+    for (const companion of companions) ajv.addSchema(companion);
     ajv.addSchema(catalog, catalog.$id);
+    const commonTypesId = companions[0]?.$id as string | undefined;
     const cache = new Map<string, any>();
     branchValidators.set(version, {
       admitted: new Set(Object.keys(catalog.components ?? {})),
       branch: (component) => {
-        if (!cache.has(component)) cache.set(component, ajv.getSchema(`${catalog.$id}#/components/${component}`));
+        if (!cache.has(component)) {
+          const ref = `${catalog.$id}#/components/${component}`;
+          // 0.9.1 components carry ComponentCommon and close themselves; a 1.0 component is closed by the envelope.
+          cache.set(component, commonTypesId
+            ? ajv.compile({ allOf: [{ $ref: `${commonTypesId}#/$defs/ComponentCommon` }, { $ref: ref }], unevaluatedProperties: false })
+            : ajv.getSchema(ref));
+        }
         return cache.get(component);
       },
     });
@@ -180,8 +202,14 @@ export async function createGovernor(options: {
     },
     gates(messages) {
       const failures: GateFailure[] = [...catalogFailures];
+      const protocol = messageProtocol(messages);
+      if ("refused" in protocol) return { pass: false, failures: [...failures, { gate: "A3", message: protocol.refused }] };
+      const version = protocol.version;
+      if (!versions.includes(version)) {
+        return { pass: false, failures: [...failures, { gate: "A3", version, message: `the messages are A2UI ${version}, which this governor does not gate` }] };
+      }
       const instances = extractInstances({ messages });
-      for (const version of versions) {
+      {
         const v = branchValidators.get(version)!;
         for (const inst of instances) {
           const comp = String(inst.component);

@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { validateCatalog } from "@aestheticfunction/dspack-emit";
 import { bindingLayoutIssues, childRefs } from "./bindings";
-import type { Governor } from "./governance";
+import { messageProtocol, type Governor } from "./governance";
 import { instantiate, type Instance } from "./instantiate";
 import type { CompositionDefinition } from "./schema";
 import { compositions, datasets, governorFor } from "./spike/fixtures";
@@ -266,38 +266,97 @@ describe("the binding layout (what keeps renderer writes away from governed cont
 
 describe("cached A gates", () => {
   // F2 refinement: a ratchet against drift between the cached gates and dspack-emit's own, over every evidence
-  // data set and a handful of mutations of each.
-  it("agree with dspack-emit's validateCatalog on every data set and on mutations of each", async () => {
-    const mutations: Array<[string, (comps: any[]) => boolean]> = [
-      ["none", () => true],
-      ["a label that is not text", (c) => { const x = c.find((y) => y.component === "SelectableCard" || y.component === "TextField"); if (x) x.label = 42; return !!x; }],
-      ["a variant outside its enum", (c) => { const x = c.find((y) => y.component === "Button"); if (x) x.variant = "loud"; return !!x; }],
-      ["a component the catalog does not have", (c) => { c[c.length - 1] = { ...c[c.length - 1], component: "Marquee" }; return true; }],
-      ["an extra property", (c) => { c[0].onClick = "alert(1)"; return true; }],
-      ["an action event that is not an object", (c) => { const x = c.find((y) => y.action); if (x) x.action = { event: "x" }; return !!x; }],
-    ];
+  // data set and a handful of mutations of each. A3 runs at the protocol version the messages are in; every other
+  // version's catalog is still gated (A1, A2). Each part is counted on its own, so neither can silently shrink.
+  const mutations: Array<[string, (comps: any[]) => boolean]> = [
+    ["none", () => true],
+    ["a label that is not text", (c) => { const x = c.find((y) => y.component === "SelectableCard" || y.component === "TextField"); if (x) x.label = 42; return !!x; }],
+    ["a variant outside its enum", (c) => { const x = c.find((y) => y.component === "Button"); if (x) x.variant = "loud"; return !!x; }],
+    ["a component the catalog does not have", (c) => { c[c.length - 1] = { ...c[c.length - 1], component: "Marquee" }; return true; }],
+    ["an extra property", (c) => { c[0].onClick = "alert(1)"; return true; }],
+    ["an action event that is not an object", (c) => { const x = c.find((y) => y.action); if (x) x.action = { event: "x" }; return !!x; }],
+  ];
+
+  it("agree with dspack-emit's validateCatalog on every data set and on mutations of each, version by version", async () => {
     const sets: Array<[string, Record<string, unknown>]> = [["hotel-search", {}], ["hotel-search", { errors: ["x"] }], ...Object.keys(ds).map((n) => ["hotel-results", ds[n]] as [string, Record<string, unknown>])];
-    let compared = 0;
+    const applied = new Map<string, number>();
+    const instanceCompared = new Map<string, number>();
+    const catalogCompared = new Map<string, number>();
+    let cases = 0;
+    const refused: string[] = [];
     for (const [id, data] of sets) {
       const r = await instantiate(g, cs[id]!, { surfaceId: `${id}-f2-1`, data: data as never });
-      if (!r.ok) continue;
+      if (!r.ok) {
+        refused.push(Object.keys(ds).find((n) => ds[n] === data) ?? id);
+        continue;
+      }
       for (const [label, mutate] of mutations) {
         const messages = structuredClone(r.instance.messages) as any[];
         if (!mutate(messages[1].updateComponents.components)) continue;
+        applied.set(label, (applied.get(label) ?? 0) + 1);
+        cases++;
         const ours = g.gates(messages);
+        const own = messageProtocol(messages);
+        if (!("version" in own)) throw new Error(own.refused);
         for (const version of g.versions) {
-          const theirs = validateCatalog(g.catalog(version) as never, version, { messages });
           const mine = ours.failures.filter((f) => f.version === version);
-          expect(theirs.pass, `${id} ${label} ${version}`).toBe(mine.length === 0);
-          const theirIds = new Set((theirs.gates.find((x) => x.name === "instance")?.errors ?? []).map((e) => e.split(":")[0]));
-          expect([...new Set(mine.map((f) => f.message.split(":")[0]))].sort(), `${id} ${label} ${version}`).toEqual([...theirIds].sort());
-          compared++;
+          if (version === own.version) {
+            // The instance gate, where it applies: the same verdict, instance by instance.
+            const theirs = validateCatalog(g.catalog(version) as never, version, { messages });
+            expect(theirs.pass, `${id} ${label} ${version}`).toBe(mine.length === 0);
+            const theirIds = new Set((theirs.gates.find((x) => x.name === "instance")?.errors ?? []).map((e) => e.split(":")[0]));
+            expect([...new Set(mine.map((f) => f.message.split(":")[0]))].sort(), `${id} ${label} ${version}`).toEqual([...theirIds].sort());
+            instanceCompared.set(version, (instanceCompared.get(version) ?? 0) + 1);
+          } else {
+            // Another version's catalog: gated as a catalog, never against these messages.
+            const theirs = validateCatalog(g.catalog(version) as never, version);
+            expect(theirs.pass, `${id} ${label} ${version} catalog`).toBe(true);
+            expect(mine, `${id} ${label} ${version}`).toEqual([]);
+            catalogCompared.set(version, (catalogCompared.get(version) ?? 0) + 1);
+          }
         }
       }
     }
-    expect(compared).toBeGreaterThanOrEqual(100);
+    // Every data set was compared, under every mutation that applies to it, except the two the evidence refuses by
+    // design ("one" fails the alternatives rule; "duplicate-names" fails at attach); every mutation applied at least once.
+    expect(refused.sort()).toEqual(["duplicate-names", "one"]);
+    for (const [label] of mutations) expect(applied.get(label) ?? 0, label).toBeGreaterThan(0);
+    // Today's messages are 0.9: every case is an instance comparison at 0.9.1 and a catalog comparison at 1.0.
+    expect(instanceCompared.get("0.9.1")).toBe(cases);
+    expect(catalogCompared.get("1.0")).toBe(cases);
     // Each comparison runs dspack-emit's uncached validateCatalog (about 35 ms a version): seconds in all.
   }, 60_000);
+
+  it("agree with dspack-emit's validateCatalog on 1.0 instances, checked as the 1.0 envelope composes them", async () => {
+    // Composer emits no 1.0 messages yet (dspack-emit P1b); until it does, 1.0 instances are written here. They are the
+    // literal-only components of a real instance, in a 1.0 envelope, and variations of them.
+    const r = await instantiate(g, cs["hotel-search"]!, { surfaceId: "hotel-search-v1-1", data: {} as never });
+    if (!r.ok) throw new Error(r.reason);
+    const literal = (r.instance.messages as any[]).flatMap((m) => m.updateComponents?.components ?? []).filter((c: any) => !JSON.stringify(c).includes('"path"'));
+    const text = literal.find((c: any) => c.component === "Text");
+    expect(text, "a literal Text to vary").toBeDefined();
+    const v1 = (components: any[]) => [{ version: "1.0", updateComponents: { surfaceId: "hotel-search-v1-1", components } }];
+    const variants: Array<[string, any[], boolean]> = [
+      ["the literal components", literal, true],
+      ["a 1.0 binding", [{ ...text, text: { "@path": "/input/destination" } }], true],
+      ["an accessibility attribute", [{ ...text, "@accessibility": { label: "Destination" } }], true],
+      ["a 0.9 binding, which 1.0 reads as an object, not a binding", [{ ...text, text: { path: "/input/destination" } }], false],
+      ["an extra property, refused by the envelope", [{ ...text, onClick: "alert(1)" }], false],
+      ["a component the catalog does not have", [{ ...text, component: "Marquee" }], false],
+    ];
+    for (const [label, comps, valid] of variants) {
+      const messages = v1(comps);
+      const ours = g.gates(messages);
+      const theirs = validateCatalog(g.catalog("1.0") as never, "1.0", { messages });
+      const mine = ours.failures.filter((f) => f.version === "1.0");
+      expect(mine.length === 0, label).toBe(valid);
+      expect(theirs.pass, label).toBe(valid);
+      const theirIds = new Set((theirs.gates.find((x) => x.name === "instance")?.errors ?? []).map((e) => e.split(":")[0]));
+      expect([...new Set(mine.map((f) => f.message.split(":")[0]))].sort(), label).toEqual([...theirIds].sort());
+      // A 1.0 batch is never gated against the 0.9.1 catalog.
+      expect(ours.failures.filter((f) => f.version === "0.9.1"), label).toEqual([]);
+    }
+  });
 
   it("give dspack-emit's own validateCatalog verdict, instance by instance, for valid and broken messages", async () => {
     const r = await results(ds.three);
@@ -308,16 +367,32 @@ describe("cached A gates", () => {
     comps.find((c: any) => c.component === "Button").variant = "loud";
     for (const messages of [r.instance.messages, broken]) {
       const ours = g.gates(messages);
-      for (const version of g.versions) {
-        const theirs = validateCatalog(g.catalog(version) as never, version, { messages });
-        const instanceGate = theirs.gates.find((x) => x.name === "instance")!;
-        const theirIds = new Set((instanceGate.errors ?? []).map((e) => e.split(":")[0]));
-        const ourIds = new Set(ours.failures.filter((f) => f.version === version).map((f) => f.message.split(":")[0]));
-        expect([...ourIds].sort()).toEqual([...theirIds].sort());
-        expect(theirs.pass).toBe(ours.failures.filter((f) => f.version === version).length === 0);
-      }
+      const theirs = validateCatalog(g.catalog("0.9.1") as never, "0.9.1", { messages });
+      const instanceGate = theirs.gates.find((x) => x.name === "instance")!;
+      const theirIds = new Set((instanceGate.errors ?? []).map((e) => e.split(":")[0]));
+      const ourIds = new Set(ours.failures.filter((f) => f.version === "0.9.1").map((f) => f.message.split(":")[0]));
+      expect([...ourIds].sort()).toEqual([...theirIds].sort());
+      expect(theirs.pass).toBe(ours.failures.filter((f) => f.version === "0.9.1").length === 0);
+      expect(ours.failures.filter((f) => f.version === "1.0")).toEqual([]);
     }
     expect(g.gates(broken).pass).toBe(false);
+  });
+
+  it("refuse messages whose protocol version is missing, unknown or mixed, before any instance gate", async () => {
+    const r = await results(ds.three);
+    if (!r.ok) throw new Error(r.reason);
+    const withVersion = (v: unknown) => (r.instance.messages as any[]).map((m) => ({ ...m, version: v }));
+    const mixed = (r.instance.messages as any[]).map((m, i) => ({ ...m, version: i === 0 ? "v0.9" : "1.0" }));
+    for (const [label, messages, reason] of [
+      ["unknown", withVersion("v0.8"), /unsupported message protocol version "v0.8"/],
+      ["missing", withVersion(undefined), /unsupported message protocol version null/],
+      ["mixed", mixed, /mix protocol versions/],
+    ] as const) {
+      const out = g.gates(messages);
+      expect(out.pass, label).toBe(false);
+      expect(out.failures.map((f) => f.message).join(" | "), label).toMatch(reason);
+    }
+    expect(messageProtocol(r.instance.messages)).toEqual({ version: "0.9.1" });
   });
 
   it("A3 refuses a payload the catalog's Action schema cannot carry", async () => {
