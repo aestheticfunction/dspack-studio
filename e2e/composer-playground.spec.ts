@@ -504,6 +504,28 @@ test.describe("Interactive Playground", () => {
     await expect(frame(page).getByRole("button", { name: /^Choose / })).toHaveCount(3);
   });
 
+  test("after a replacement, the focus hint moves focus into the new screen, but never takes it from a field the person has already moved to", async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await openLibrary(page);
+    await correctHotelSearch(page);
+    await playground(page);
+    await startHotel(page);
+    // Without interaction: the new screen receives focus once it renders.
+    let before = await surfaceOf(page);
+    await page.getByTestId("pg-restart").click();
+    await expect(frame(page)).not.toHaveAttribute("data-surface", before!);
+    await expect.poll(() => page.evaluate(() => !!document.activeElement?.closest('[data-testid="pg-frame"]'))).toBe(true);
+    // Typing at once into the replaced screen: every keystroke stays in the field (it used to lose the rest when the
+    // hint moved focus about 60 ms after the screen appeared).
+    before = await surfaceOf(page);
+    await page.getByTestId("pg-restart").click();
+    await expect(frame(page)).not.toHaveAttribute("data-surface", before!);
+    await frame(page).getByLabel("Destination").pressSequentially("Lisbon", { delay: 25 });
+    await expect(frame(page).getByLabel("Destination")).toHaveValue("Lisbon");
+    await expect(frame(page).getByLabel("Destination")).toBeFocused();
+  });
+
   test("the experimental Projects page leads to the Playground (T13)", async ({ page }) => {
     await page.route("**/api/**", (route) => route.fulfill({ status: 503, contentType: "application/json", body: "{}" }));
     await page.addInitScript((v) => localStorage.setItem("composer.experimental.workspace.onboarding", v), DISMISSED);

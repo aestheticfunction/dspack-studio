@@ -333,6 +333,10 @@ export function PlaygroundView(props: PlaygroundProps) {
     const t = setTimeout(() => {
       const frame = frameRef.current;
       if (!frame) return;
+      // The hint never takes focus from something the person has already moved to on the new screen (typing into a
+      // field there would otherwise lose its remaining keystrokes).
+      const active = document.activeElement;
+      if (active && active !== frame && frame.contains(active)) return;
       const hint = display.focus;
       const host = hint.componentId ? frame.querySelector<HTMLElement>(`[data-a2ui-id="${CSS.escape(hint.componentId)}"]`) : null;
       const target = host ? (host.querySelector<HTMLElement>("input, button, select, textarea, [tabindex]") ?? (host.firstElementChild as HTMLElement | null)) : null;
