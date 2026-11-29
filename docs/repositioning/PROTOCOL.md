@@ -1,5 +1,7 @@
 # Offline protocol check: Composer's A2UI output against the upstream validator
 
+**Superseded for current results by [protocol-check/p0/README.md](protocol-check/p0/README.md) (P0, 2026-11-29)**, which pins upstream `36725ee`, runs five independent validators plus controls, and records the baseline in CI. Corrections to this M0 record, from P0: the 0.9.1 conclusion now rests on four validators, not one; the "1.0" catalog's loader pass in a2ui-core is not conformance (the official schema and, with 1.0 declared, the Dart lint both reject it); and the gap list below is confirmed and extended there (`createSurface.theme`, the `version` field, and AG-UI's toolkit being 0.9-only).
+
 **Status:** M0, 2026-11-25. Offline and deterministic: no model was called. Nothing in the product was changed to make a check pass. Findings are recorded here for M1 and Track 2.
 
 ## What was checked

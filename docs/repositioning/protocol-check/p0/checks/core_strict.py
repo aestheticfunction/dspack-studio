@@ -1,0 +1,79 @@
+"""Check 3: Python a2ui-core, built from the pinned commit, with STRICT_VALIDATION (unknown properties, dangling
+references, orphans and a missing root are errors).
+
+- Catalogs: every derived catalog loaded as its declared version.
+- Messages: each case's creation batch processed against the 0.9.1 Astryx catalog it names.
+- Action payloads: each action message parsed by a2ui-core's own message models, 0.9 and 1.0.
+
+    python -I core_strict.py WORK
+"""
+import copy, json, os, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import CASES, Results, catalogs, short  # noqa: E402
+
+from pydantic import TypeAdapter  # a2ui-core's own dependency
+from a2ui.core.catalog import Catalog
+from a2ui.core.processing import MessageProcessor, MessageProcessorOptions
+from a2ui.core.validation import STRICT_VALIDATION
+from a2ui.core.schema.v0_9.client_to_server import ClientToServerMessage
+from a2ui.core.schema.v1_0.renderer_to_agent import RendererToAgentMessage
+
+work = sys.argv[1]
+r = Results("python-a2ui-core", work)
+action_09 = TypeAdapter(ClientToServerMessage)
+action_10 = TypeAdapter(RendererToAgentMessage)
+
+
+def process(catalog, messages):
+    mp = MessageProcessor([catalog], options=MessageProcessorOptions(validation_config=STRICT_VALIDATION))
+    mp.process_messages(copy.deepcopy(messages))
+
+
+def attempt(fn):
+    try:
+        fn()
+        return True, ""
+    except Exception as e:  # the processor raises its own validation errors
+        return False, short(e)
+
+
+# Controls: upstream's basic 0.9.1 catalog with a minimal valid surface; then the same surface with an unknown
+# property on a component, which strict validation must refuse.
+basic = json.load(open(os.path.join(work, "a2ui", "catalogs", "basic", "v0_9_1", "catalog.json")))
+basic_cat = Catalog.from_json(basic, protocol_version="0.9")
+good = [
+    {"version": "v0.9", "createSurface": {"surfaceId": "control", "catalogId": basic["catalogId"]}},
+    {"version": "v0.9", "updateComponents": {"surfaceId": "control", "components": [{"id": "root", "component": "Text", "text": "Hello"}]}},
+]
+bad = copy.deepcopy(good)
+bad[1]["updateComponents"]["components"][0]["notAProperty"] = True
+ok, detail = attempt(lambda: process(basic_cat, good))
+r.control("upstream basic 0.9.1 catalog, minimal surface", True, ok, detail)
+ok, detail = attempt(lambda: process(basic_cat, bad))
+r.control("the same surface with an unknown component property", False, ok, detail)
+ok, detail = attempt(lambda: action_09.validate_python({"version": "v0.9", "action": {"name": "x", "surfaceId": "s", "sourceComponentId": "c", "timestamp": "2026-11-29T00:00:00Z", "context": {}}}))
+r.control("a minimal 0.9 action message", True, ok, detail)
+ok, detail = attempt(lambda: action_09.validate_python({"version": "v0.9", "action": {"name": "x"}}))
+r.control("a 0.9 action message without its surface", False, ok, detail)
+
+loaded = {}
+for (ref, v), doc in sorted(catalogs(work).items()):
+    ok, detail = attempt(lambda: loaded.__setitem__((ref, v), Catalog.from_json(doc, protocol_version="1.0" if v == "1.0" else "0.9")))
+    r.add(f"catalog {ref} {v} loads", "loads", "pass" if ok else "fail", detail or ("declares no protocolVersion: read as " + ("1.0 only because the loader was told so" if v == "1.0" else "0.9")) if not doc.get("protocolVersion") else detail)
+
+astryx = loaded.get(("astryx", "0.9.1"))
+for c in CASES:
+    if astryx is None:
+        r.add(f"{c['id']} creation batch as 0.9.1", "processed", "error", "the 0.9.1 Astryx catalog did not load")
+        continue
+    ok, detail = attempt(lambda: process(astryx, c["messages"]))
+    r.add(f"{c['id']} creation batch as 0.9.1", "processed", "pass" if ok else "fail", detail)
+    for a in c["actions"]:
+        ok, detail = attempt(lambda: action_09.validate_python(a["message"]))
+        r.add(f"{c['id']} action {a['name']} as 0.9", "valid", "pass" if ok else "fail", detail)
+        ok, detail = attempt(lambda: action_10.validate_python(a["message"]))
+        r.add(f"{c['id']} action {a['name']} as 1.0", "invalid until P2 (the renderer sends 0.9 actions)", "pass" if ok else "fail", detail)
+    r.add(f"{c['id']} creation batch as 1.0", "n/a", "n/a", "Composer emits no 1.0 surface messages (emitSurface has no version parameter); P1")
+
+r.write(work)

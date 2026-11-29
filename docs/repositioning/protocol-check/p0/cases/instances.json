@@ -1,0 +1,1393 @@
+{
+ "schema": "composer.protocol-p0-cases/1",
+ "generatedBy": "apps/composer/experimental/workspace/protocol-cases.test.ts",
+ "cases": [
+  {
+   "id": "hotel-search-private",
+   "shows": [
+    "inputs",
+    "private-input-redaction"
+   ],
+   "reference": {
+    "composition": "hotel-search",
+    "version": 1,
+    "definitionSha256": "856b491b237bb451b422ff33d04af2cdd04b71f9de08b4f16b27ecd3c130e4f8"
+   },
+   "scenario": "ready",
+   "state": "ready",
+   "surfaceId": "hotel-search-p0conformancecase1-1",
+   "sensitiveInputs": [
+    "memberNumber"
+   ],
+   "messages": [
+    {
+     "version": "v0.9",
+     "createSurface": {
+      "surfaceId": "hotel-search-p0conformancecase1-1",
+      "catalogId": "https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json",
+      "theme": {
+       "agentDisplayName": "Astryx via dspack"
+      }
+     }
+    },
+    {
+     "version": "v0.9",
+     "updateComponents": {
+      "surfaceId": "hotel-search-p0conformancecase1-1",
+      "components": [
+       {
+        "id": "root",
+        "component": "Card",
+        "child": "root_col"
+       },
+       {
+        "id": "text",
+        "component": "Text",
+        "variant": "h1",
+        "text": "Find a hotel"
+       },
+       {
+        "id": "destination",
+        "component": "TextField",
+        "label": "Destination",
+        "placeholder": "City or area",
+        "value": {
+         "path": "/input/destination"
+        }
+       },
+       {
+        "id": "check_in",
+        "component": "TextField",
+        "label": "Check-in date",
+        "placeholder": "YYYY-MM-DD",
+        "value": {
+         "path": "/input/checkIn"
+        }
+       },
+       {
+        "id": "check_out",
+        "component": "TextField",
+        "label": "Check-out date",
+        "placeholder": "YYYY-MM-DD",
+        "value": {
+         "path": "/input/checkOut"
+        }
+       },
+       {
+        "id": "guests",
+        "component": "TextField",
+        "label": "Guests",
+        "placeholder": "1 to 8",
+        "value": {
+         "path": "/input/guests"
+        }
+       },
+       {
+        "id": "member_number",
+        "component": "TextField",
+        "label": "Loyalty number (optional)",
+        "placeholder": "Not kept after this step",
+        "value": {
+         "path": "/input/memberNumber"
+        }
+       },
+       {
+        "id": "search",
+        "component": "Button",
+        "label": "Search hotels",
+        "variant": "primary",
+        "action": {
+         "event": {
+          "name": "search",
+          "context": {
+           "destination": {
+            "path": "/input/destination"
+           },
+           "checkIn": {
+            "path": "/input/checkIn"
+           },
+           "checkOut": {
+            "path": "/input/checkOut"
+           },
+           "guests": {
+            "path": "/input/guests"
+           },
+           "memberNumber": {
+            "path": "/input/memberNumber"
+           }
+          }
+         }
+        }
+       },
+       {
+        "id": "root_col",
+        "component": "Column",
+        "children": [
+         "text",
+         "destination",
+         "check_in",
+         "check_out",
+         "guests",
+         "member_number",
+         "search"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "version": "v0.9",
+     "updateDataModel": {
+      "surfaceId": "hotel-search-p0conformancecase1-1",
+      "path": "/input",
+      "value": {
+       "destination": "",
+       "checkIn": "",
+       "checkOut": "",
+       "guests": "",
+       "memberNumber": ""
+      }
+     }
+    }
+   ],
+   "actions": [
+    {
+     "name": "search",
+     "componentId": "search",
+     "consequential": false,
+     "carries": [
+      "destination",
+      "checkIn",
+      "checkOut",
+      "guests",
+      "memberNumber"
+     ],
+     "redacted": true,
+     "message": {
+      "version": "v0.9",
+      "action": {
+       "name": "search",
+       "surfaceId": "hotel-search-p0conformancecase1-1",
+       "sourceComponentId": "search",
+       "context": {
+        "destination": "Lisbon",
+        "checkIn": "2027-03-10",
+        "checkOut": "2027-03-13",
+        "guests": "2",
+        "memberNumber": "[sensitive]"
+       },
+       "timestamp": "2026-11-29T00:00:00.000Z"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hotel-results-repeated",
+   "shows": [
+    "repeated-items",
+    "item-payloads"
+   ],
+   "reference": {
+    "composition": "hotel-results",
+    "version": 1,
+    "definitionSha256": "232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913"
+   },
+   "scenario": "three",
+   "state": "ready",
+   "surfaceId": "hotel-results-p0conformancecase2-1",
+   "sensitiveInputs": [],
+   "messages": [
+    {
+     "version": "v0.9",
+     "createSurface": {
+      "surfaceId": "hotel-results-p0conformancecase2-1",
+      "catalogId": "https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json",
+      "theme": {
+       "agentDisplayName": "Astryx via dspack"
+      }
+     }
+    },
+    {
+     "version": "v0.9",
+     "updateComponents": {
+      "surfaceId": "hotel-results-p0conformancecase2-1",
+      "components": [
+       {
+        "id": "root",
+        "component": "Card",
+        "child": "root_col"
+       },
+       {
+        "id": "text",
+        "component": "Text",
+        "variant": "h1",
+        "text": "Hotels in Lisbon"
+       },
+       {
+        "id": "text_2",
+        "component": "Text",
+        "variant": "caption",
+        "text": "3 nights. Compare and choose one."
+       },
+       {
+        "id": "results",
+        "component": "List",
+        "children": [
+         "selectablecard",
+         "selectablecard_2",
+         "selectablecard_3"
+        ]
+       },
+       {
+        "id": "selectablecard",
+        "component": "SelectableCard",
+        "label": "Casa do Rio",
+        "children": [
+         "metadatalist",
+         "choose"
+        ]
+       },
+       {
+        "id": "metadatalist",
+        "component": "MetadataList",
+        "items": [
+         {
+          "label": "Area",
+          "value": "Alfama"
+         },
+         {
+          "label": "Price per night",
+          "value": "$142"
+         },
+         {
+          "label": "Guest rating",
+          "value": "8.9 / 10"
+         }
+        ]
+       },
+       {
+        "id": "choose",
+        "component": "Button",
+        "label": "Choose Casa do Rio",
+        "variant": "secondary",
+        "action": {
+         "event": {
+          "name": "choose",
+          "context": {
+           "hotelId": "h-101"
+          }
+         }
+        }
+       },
+       {
+        "id": "selectablecard_2",
+        "component": "SelectableCard",
+        "label": "Hotel Miradouro",
+        "children": [
+         "metadatalist_2",
+         "choose_2"
+        ]
+       },
+       {
+        "id": "metadatalist_2",
+        "component": "MetadataList",
+        "items": [
+         {
+          "label": "Area",
+          "value": "Graça"
+         },
+         {
+          "label": "Price per night",
+          "value": "$188"
+         },
+         {
+          "label": "Guest rating",
+          "value": "9.2 / 10"
+         }
+        ]
+       },
+       {
+        "id": "choose_2",
+        "component": "Button",
+        "label": "Choose Hotel Miradouro",
+        "variant": "secondary",
+        "action": {
+         "event": {
+          "name": "choose",
+          "context": {
+           "hotelId": "h-102"
+          }
+         }
+        }
+       },
+       {
+        "id": "selectablecard_3",
+        "component": "SelectableCard",
+        "label": "Lumen Chiado",
+        "children": [
+         "metadatalist_3",
+         "choose_3"
+        ]
+       },
+       {
+        "id": "metadatalist_3",
+        "component": "MetadataList",
+        "items": [
+         {
+          "label": "Area",
+          "value": "Chiado"
+         },
+         {
+          "label": "Price per night",
+          "value": "$231"
+         },
+         {
+          "label": "Guest rating",
+          "value": "9.0 / 10"
+         }
+        ]
+       },
+       {
+        "id": "choose_3",
+        "component": "Button",
+        "label": "Choose Lumen Chiado",
+        "variant": "secondary",
+        "action": {
+         "event": {
+          "name": "choose",
+          "context": {
+           "hotelId": "h-103"
+          }
+         }
+        }
+       },
+       {
+        "id": "new_search",
+        "component": "Button",
+        "label": "New search",
+        "variant": "ghost",
+        "action": {
+         "event": {
+          "name": "new_search",
+          "context": {}
+         }
+        }
+       },
+       {
+        "id": "root_col",
+        "component": "Column",
+        "children": [
+         "text",
+         "text_2",
+         "results",
+         "new_search"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "actions": [
+    {
+     "name": "choose",
+     "componentId": "choose",
+     "consequential": false,
+     "carries": [],
+     "redacted": false,
+     "message": {
+      "version": "v0.9",
+      "action": {
+       "name": "choose",
+       "surfaceId": "hotel-results-p0conformancecase2-1",
+       "sourceComponentId": "choose",
+       "context": {
+        "hotelId": "h-101"
+       },
+       "timestamp": "2026-11-29T00:00:00.000Z"
+      }
+     }
+    },
+    {
+     "name": "choose",
+     "componentId": "choose_2",
+     "consequential": false,
+     "carries": [],
+     "redacted": false,
+     "message": {
+      "version": "v0.9",
+      "action": {
+       "name": "choose",
+       "surfaceId": "hotel-results-p0conformancecase2-1",
+       "sourceComponentId": "choose_2",
+       "context": {
+        "hotelId": "h-102"
+       },
+       "timestamp": "2026-11-29T00:00:00.000Z"
+      }
+     }
+    },
+    {
+     "name": "choose",
+     "componentId": "choose_3",
+     "consequential": false,
+     "carries": [],
+     "redacted": false,
+     "message": {
+      "version": "v0.9",
+      "action": {
+       "name": "choose",
+       "surfaceId": "hotel-results-p0conformancecase2-1",
+       "sourceComponentId": "choose_3",
+       "context": {
+        "hotelId": "h-103"
+       },
+       "timestamp": "2026-11-29T00:00:00.000Z"
+      }
+     }
+    },
+    {
+     "name": "new_search",
+     "componentId": "new_search",
+     "consequential": false,
+     "carries": [],
+     "redacted": false,
+     "message": {
+      "version": "v0.9",
+      "action": {
+       "name": "new_search",
+       "surfaceId": "hotel-results-p0conformancecase2-1",
+       "sourceComponentId": "new_search",
+       "context": {},
+       "timestamp": "2026-11-29T00:00:00.000Z"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hotel-results-confirm",
+   "shows": [
+    "consequential-confirmation"
+   ],
+   "reference": {
+    "composition": "hotel-results",
+    "version": 1,
+    "definitionSha256": "232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913"
+   },
+   "scenario": "confirm",
+   "state": "confirm",
+   "surfaceId": "hotel-results-p0conformancecase3-1",
+   "sensitiveInputs": [],
+   "messages": [
+    {
+     "version": "v0.9",
+     "createSurface": {
+      "surfaceId": "hotel-results-p0conformancecase3-1",
+      "catalogId": "https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json",
+      "theme": {
+       "agentDisplayName": "Astryx via dspack"
+      }
+     }
+    },
+    {
+     "version": "v0.9",
+     "updateComponents": {
+      "surfaceId": "hotel-results-p0conformancecase3-1",
+      "components": [
+       {
+        "id": "root",
+        "component": "Card",
+        "child": "root_col"
+       },
+       {
+        "id": "text",
+        "component": "Text",
+        "variant": "h1",
+        "text": "Review your reservation"
+       },
+       {
+        "id": "reserve",
+        "component": "AlertDialog",
+        "title": "Reserve Hotel Miradouro?",
+        "description": "3 nights in Lisbon for $564. Payment is taken when you reserve.",
+        "actionLabel": "Reserve Hotel Miradouro",
+        "cancelLabel": "Not now",
+        "action": {
+         "event": {
+          "name": "reserve",
+          "context": {
+           "hotelId": "h-102"
+          }
+         }
+        }
+       },
+       {
+        "id": "back",
+        "component": "Button",
+        "label": "Back to results",
+        "variant": "secondary",
+        "action": {
+         "event": {
+          "name": "back",
+          "context": {}
+         }
+        }
+       },
+       {
+        "id": "root_col",
+        "component": "Column",
+        "children": [
+         "text",
+         "reserve",
+         "back"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "actions": [
+    {
+     "name": "reserve",
+     "componentId": "reserve",
+     "consequential": true,
+     "carries": [],
+     "redacted": false,
+     "message": {
+      "version": "v0.9",
+      "action": {
+       "name": "reserve",
+       "surfaceId": "hotel-results-p0conformancecase3-1",
+       "sourceComponentId": "reserve",
+       "context": {
+        "hotelId": "h-102"
+       },
+       "timestamp": "2026-11-29T00:00:00.000Z"
+      }
+     }
+    },
+    {
+     "name": "back",
+     "componentId": "back",
+     "consequential": false,
+     "carries": [],
+     "redacted": false,
+     "message": {
+      "version": "v0.9",
+      "action": {
+       "name": "back",
+       "surfaceId": "hotel-results-p0conformancecase3-1",
+       "sourceComponentId": "back",
+       "context": {},
+       "timestamp": "2026-11-29T00:00:00.000Z"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "estimate-review-repeated",
+   "shows": [
+    "repeated-items",
+    "item-payloads"
+   ],
+   "reference": {
+    "composition": "estimate-review",
+    "version": 1,
+    "definitionSha256": "0ba225299af90e4864bab879759e5992790f86256fe862f6cb0c4d3c2f591a9c"
+   },
+   "scenario": "estimates",
+   "state": "list",
+   "surfaceId": "estimate-review-p0conformancecase4-1",
+   "sensitiveInputs": [],
+   "messages": [
+    {
+     "version": "v0.9",
+     "createSurface": {
+      "surfaceId": "estimate-review-p0conformancecase4-1",
+      "catalogId": "https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json",
+      "theme": {
+       "agentDisplayName": "Astryx via dspack"
+      }
+     }
+    },
+    {
+     "version": "v0.9",
+     "updateComponents": {
+      "surfaceId": "estimate-review-p0conformancecase4-1",
+      "components": [
+       {
+        "id": "root",
+        "component": "Card",
+        "child": "root_col"
+       },
+       {
+        "id": "text",
+        "component": "Text",
+        "variant": "h1",
+        "text": "Estimates"
+       },
+       {
+        "id": "text_2",
+        "component": "Text",
+        "variant": "caption",
+        "text": "Choose an estimate to review before converting it to a project."
+       },
+       {
+        "id": "estimate_options",
+        "component": "List",
+        "children": [
+         "selectablecard",
+         "selectablecard_2",
+         "selectablecard_3",
+         "selectablecard_4"
+        ]
+       },
+       {
+        "id": "selectablecard",
+        "component": "SelectableCard",
+        "label": "Harbor Clinic fit-out",
+        "children": [
+         "metadatalist",
+         "choose"
+        ]
+       },
+       {
+        "id": "metadatalist",
+        "component": "MetadataList",
+        "items": [
+         {
+          "label": "Estimate",
+          "value": "E-1042"
+         },
+         {
+          "label": "Client",
+          "value": "Harbor Clinic"
+         },
+         {
+          "label": "Total",
+          "value": "€48,200"
+         },
+         {
+          "label": "Status",
+          "value": "Approved"
+         }
+        ]
+       },
+       {
+        "id": "choose",
+        "component": "Button",
+        "label": "Review E-1042",
+        "variant": "secondary",
+        "action": {
+         "event": {
+          "name": "choose",
+          "context": {
+           "estimateId": "E-1042"
+          }
+         }
+        }
+       },
+       {
+        "id": "selectablecard_2",
+        "component": "SelectableCard",
+        "label": "Riverside office move",
+        "children": [
+         "metadatalist_2",
+         "choose_2"
+        ]
+       },
+       {
+        "id": "metadatalist_2",
+        "component": "MetadataList",
+        "items": [
+         {
+          "label": "Estimate",
+          "value": "E-1043"
+         },
+         {
+          "label": "Client",
+          "value": "Riverside Partners"
+         },
+         {
+          "label": "Total",
+          "value": "€12,900"
+         },
+         {
+          "label": "Status",
+          "value": "Approved"
+         }
+        ]
+       },
+       {
+        "id": "choose_2",
+        "component": "Button",
+        "label": "Review E-1043",
+        "variant": "secondary",
+        "action": {
+         "event": {
+          "name": "choose",
+          "context": {
+           "estimateId": "E-1043"
+          }
+         }
+        }
+       },
+       {
+        "id": "selectablecard_3",
+        "component": "SelectableCard",
+        "label": "Warehouse lighting retrofit",
+        "children": [
+         "metadatalist_3",
+         "choose_3"
+        ]
+       },
+       {
+        "id": "metadatalist_3",
+        "component": "MetadataList",
+        "items": [
+         {
+          "label": "Estimate",
+          "value": "E-1051"
+         },
+         {
+          "label": "Client",
+          "value": "Northgate Logistics"
+         },
+         {
+          "label": "Total",
+          "value": "€31,450"
+         },
+         {
+          "label": "Status",
+          "value": "Awaiting approval"
+         }
+        ]
+       },
+       {
+        "id": "choose_3",
+        "component": "Button",
+        "label": "Review E-1051",
+        "variant": "secondary",
+        "action": {
+         "event": {
+          "name": "choose",
+          "context": {
+           "estimateId": "E-1051"
+          }
+         }
+        }
+       },
+       {
+        "id": "selectablecard_4",
+        "component": "SelectableCard",
+        "label": "Café terrace extension",
+        "children": [
+         "metadatalist_4",
+         "choose_4"
+        ]
+       },
+       {
+        "id": "metadatalist_4",
+        "component": "MetadataList",
+        "items": [
+         {
+          "label": "Estimate",
+          "value": "E-1060"
+         },
+         {
+          "label": "Client",
+          "value": "Mill Street Café"
+         },
+         {
+          "label": "Total",
+          "value": "€9,800"
+         },
+         {
+          "label": "Status",
+          "value": "Converted"
+         }
+        ]
+       },
+       {
+        "id": "choose_4",
+        "component": "Button",
+        "label": "Review E-1060",
+        "variant": "secondary",
+        "action": {
+         "event": {
+          "name": "choose",
+          "context": {
+           "estimateId": "E-1060"
+          }
+         }
+        }
+       },
+       {
+        "id": "root_col",
+        "component": "Column",
+        "children": [
+         "text",
+         "text_2",
+         "estimate_options"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "actions": [
+    {
+     "name": "choose",
+     "componentId": "choose",
+     "consequential": false,
+     "carries": [],
+     "redacted": false,
+     "message": {
+      "version": "v0.9",
+      "action": {
+       "name": "choose",
+       "surfaceId": "estimate-review-p0conformancecase4-1",
+       "sourceComponentId": "choose",
+       "context": {
+        "estimateId": "E-1042"
+       },
+       "timestamp": "2026-11-29T00:00:00.000Z"
+      }
+     }
+    },
+    {
+     "name": "choose",
+     "componentId": "choose_2",
+     "consequential": false,
+     "carries": [],
+     "redacted": false,
+     "message": {
+      "version": "v0.9",
+      "action": {
+       "name": "choose",
+       "surfaceId": "estimate-review-p0conformancecase4-1",
+       "sourceComponentId": "choose_2",
+       "context": {
+        "estimateId": "E-1043"
+       },
+       "timestamp": "2026-11-29T00:00:00.000Z"
+      }
+     }
+    },
+    {
+     "name": "choose",
+     "componentId": "choose_3",
+     "consequential": false,
+     "carries": [],
+     "redacted": false,
+     "message": {
+      "version": "v0.9",
+      "action": {
+       "name": "choose",
+       "surfaceId": "estimate-review-p0conformancecase4-1",
+       "sourceComponentId": "choose_3",
+       "context": {
+        "estimateId": "E-1051"
+       },
+       "timestamp": "2026-11-29T00:00:00.000Z"
+      }
+     }
+    },
+    {
+     "name": "choose",
+     "componentId": "choose_4",
+     "consequential": false,
+     "carries": [],
+     "redacted": false,
+     "message": {
+      "version": "v0.9",
+      "action": {
+       "name": "choose",
+       "surfaceId": "estimate-review-p0conformancecase4-1",
+       "sourceComponentId": "choose_4",
+       "context": {
+        "estimateId": "E-1060"
+       },
+       "timestamp": "2026-11-29T00:00:00.000Z"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "estimate-review-blocked",
+   "shows": [
+    "conditional-state"
+   ],
+   "reference": {
+    "composition": "estimate-review",
+    "version": 1,
+    "definitionSha256": "0ba225299af90e4864bab879759e5992790f86256fe862f6cb0c4d3c2f591a9c"
+   },
+   "scenario": "blocked",
+   "state": "blocked",
+   "surfaceId": "estimate-review-p0conformancecase5-1",
+   "sensitiveInputs": [],
+   "messages": [
+    {
+     "version": "v0.9",
+     "createSurface": {
+      "surfaceId": "estimate-review-p0conformancecase5-1",
+      "catalogId": "https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json",
+      "theme": {
+       "agentDisplayName": "Astryx via dspack"
+      }
+     }
+    },
+    {
+     "version": "v0.9",
+     "updateComponents": {
+      "surfaceId": "estimate-review-p0conformancecase5-1",
+      "components": [
+       {
+        "id": "root",
+        "component": "Card",
+        "child": "root_col"
+       },
+       {
+        "id": "text",
+        "component": "Text",
+        "variant": "h1",
+        "text": "E-1051 cannot be converted"
+       },
+       {
+        "id": "text_2",
+        "component": "Text",
+        "variant": "body",
+        "text": "Only an approved estimate can be converted. This one is awaiting approval."
+       },
+       {
+        "id": "metadatalist",
+        "component": "MetadataList",
+        "items": [
+         {
+          "label": "Estimate",
+          "value": "Warehouse lighting retrofit"
+         },
+         {
+          "label": "Client",
+          "value": "Northgate Logistics"
+         },
+         {
+          "label": "Status",
+          "value": "Awaiting approval"
+         }
+        ]
+       },
+       {
+        "id": "back",
+        "component": "Button",
+        "label": "Back to estimates",
+        "variant": "secondary",
+        "action": {
+         "event": {
+          "name": "back",
+          "context": {}
+         }
+        }
+       },
+       {
+        "id": "root_col",
+        "component": "Column",
+        "children": [
+         "text",
+         "text_2",
+         "metadatalist",
+         "back"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "actions": [
+    {
+     "name": "back",
+     "componentId": "back",
+     "consequential": false,
+     "carries": [],
+     "redacted": false,
+     "message": {
+      "version": "v0.9",
+      "action": {
+       "name": "back",
+       "surfaceId": "estimate-review-p0conformancecase5-1",
+       "sourceComponentId": "back",
+       "context": {},
+       "timestamp": "2026-11-29T00:00:00.000Z"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "project-setup-inputs",
+   "shows": [
+    "inputs",
+    "carried-inputs"
+   ],
+   "reference": {
+    "composition": "project-setup",
+    "version": 1,
+    "definitionSha256": "ac24d2c77adaa7ecae0d48f98d496cff277ebaba29a959c3aa13a7220a0ce844"
+   },
+   "scenario": "ready",
+   "state": "ready",
+   "surfaceId": "project-setup-p0conformancecase6-1",
+   "sensitiveInputs": [],
+   "messages": [
+    {
+     "version": "v0.9",
+     "createSurface": {
+      "surfaceId": "project-setup-p0conformancecase6-1",
+      "catalogId": "https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json",
+      "theme": {
+       "agentDisplayName": "Astryx via dspack"
+      }
+     }
+    },
+    {
+     "version": "v0.9",
+     "updateComponents": {
+      "surfaceId": "project-setup-p0conformancecase6-1",
+      "components": [
+       {
+        "id": "root",
+        "component": "Card",
+        "child": "root_col"
+       },
+       {
+        "id": "text",
+        "component": "Text",
+        "variant": "h1",
+        "text": "Set up the project"
+       },
+       {
+        "id": "text_2",
+        "component": "Text",
+        "variant": "caption",
+        "text": "From E-1042, Harbor Clinic fit-out (€48,200)"
+       },
+       {
+        "id": "project_name",
+        "component": "TextField",
+        "label": "Project name",
+        "placeholder": "At least 3 characters",
+        "value": {
+         "path": "/input/projectName"
+        }
+       },
+       {
+        "id": "owner",
+        "component": "TextField",
+        "label": "Project owner",
+        "placeholder": "Who leads the project",
+        "value": {
+         "path": "/input/owner"
+        }
+       },
+       {
+        "id": "start_date",
+        "component": "TextField",
+        "label": "Start date",
+        "placeholder": "YYYY-MM-DD",
+        "value": {
+         "path": "/input/startDate"
+        }
+       },
+       {
+        "id": "review",
+        "component": "Button",
+        "label": "Review the conversion",
+        "variant": "primary",
+        "action": {
+         "event": {
+          "name": "review",
+          "context": {
+           "projectName": {
+            "path": "/input/projectName"
+           },
+           "owner": {
+            "path": "/input/owner"
+           },
+           "startDate": {
+            "path": "/input/startDate"
+           }
+          }
+         }
+        }
+       },
+       {
+        "id": "back",
+        "component": "Button",
+        "label": "Back to the estimate",
+        "variant": "secondary",
+        "action": {
+         "event": {
+          "name": "back",
+          "context": {}
+         }
+        }
+       },
+       {
+        "id": "root_col",
+        "component": "Column",
+        "children": [
+         "text",
+         "text_2",
+         "project_name",
+         "owner",
+         "start_date",
+         "review",
+         "back"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "version": "v0.9",
+     "updateDataModel": {
+      "surfaceId": "project-setup-p0conformancecase6-1",
+      "path": "/input",
+      "value": {
+       "projectName": "",
+       "owner": "",
+       "startDate": ""
+      }
+     }
+    }
+   ],
+   "actions": [
+    {
+     "name": "review",
+     "componentId": "review",
+     "consequential": false,
+     "carries": [
+      "projectName",
+      "owner",
+      "startDate"
+     ],
+     "redacted": false,
+     "message": {
+      "version": "v0.9",
+      "action": {
+       "name": "review",
+       "surfaceId": "project-setup-p0conformancecase6-1",
+       "sourceComponentId": "review",
+       "context": {
+        "projectName": "Harbor Clinic fit-out 2027",
+        "owner": "Avery Lindqvist",
+        "startDate": "2027-02-01"
+       },
+       "timestamp": "2026-11-29T00:00:00.000Z"
+      }
+     }
+    },
+    {
+     "name": "back",
+     "componentId": "back",
+     "consequential": false,
+     "carries": [],
+     "redacted": false,
+     "message": {
+      "version": "v0.9",
+      "action": {
+       "name": "back",
+       "surfaceId": "project-setup-p0conformancecase6-1",
+       "sourceComponentId": "back",
+       "context": {},
+       "timestamp": "2026-11-29T00:00:00.000Z"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "conversion-review-confirm",
+   "shows": [
+    "consequential-confirmation",
+    "alert-dialog"
+   ],
+   "reference": {
+    "composition": "conversion-review",
+    "version": 1,
+    "definitionSha256": "99998a95744e220d99a00e15239a9d3c348712f3b59237b34ddc004d34046739"
+   },
+   "scenario": "confirm",
+   "state": "confirm",
+   "surfaceId": "conversion-review-p0conformancecase7-1",
+   "sensitiveInputs": [],
+   "messages": [
+    {
+     "version": "v0.9",
+     "createSurface": {
+      "surfaceId": "conversion-review-p0conformancecase7-1",
+      "catalogId": "https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json",
+      "theme": {
+       "agentDisplayName": "Astryx via dspack"
+      }
+     }
+    },
+    {
+     "version": "v0.9",
+     "updateComponents": {
+      "surfaceId": "conversion-review-p0conformancecase7-1",
+      "components": [
+       {
+        "id": "root",
+        "component": "Card",
+        "child": "root_col"
+       },
+       {
+        "id": "text",
+        "component": "Text",
+        "variant": "h1",
+        "text": "Review the conversion"
+       },
+       {
+        "id": "metadatalist",
+        "component": "MetadataList",
+        "items": [
+         {
+          "label": "Estimate",
+          "value": "E-1042, Harbor Clinic fit-out"
+         },
+         {
+          "label": "Client",
+          "value": "Harbor Clinic"
+         },
+         {
+          "label": "Project name",
+          "value": "Harbor Clinic fit-out 2027"
+         },
+         {
+          "label": "Project owner",
+          "value": "Avery Lindqvist"
+         },
+         {
+          "label": "Start date",
+          "value": "2027-02-01"
+         }
+        ]
+       },
+       {
+        "id": "convert",
+        "component": "AlertDialog",
+        "title": "Convert E-1042 to a project?",
+        "description": "“Harbor Clinic fit-out 2027” is created for Harbor Clinic, and the estimate is marked converted. This cannot be undone.",
+        "actionLabel": "Convert to project",
+        "cancelLabel": "Not now",
+        "action": {
+         "event": {
+          "name": "convert",
+          "context": {
+           "estimateId": "E-1042"
+          }
+         }
+        }
+       },
+       {
+        "id": "edit",
+        "component": "Button",
+        "label": "Change project details",
+        "variant": "secondary",
+        "action": {
+         "event": {
+          "name": "edit",
+          "context": {}
+         }
+        }
+       },
+       {
+        "id": "cancel",
+        "component": "Button",
+        "label": "Cancel the conversion",
+        "variant": "ghost",
+        "action": {
+         "event": {
+          "name": "cancel",
+          "context": {}
+         }
+        }
+       },
+       {
+        "id": "root_col",
+        "component": "Column",
+        "children": [
+         "text",
+         "metadatalist",
+         "convert",
+         "edit",
+         "cancel"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "actions": [
+    {
+     "name": "convert",
+     "componentId": "convert",
+     "consequential": true,
+     "carries": [],
+     "redacted": false,
+     "message": {
+      "version": "v0.9",
+      "action": {
+       "name": "convert",
+       "surfaceId": "conversion-review-p0conformancecase7-1",
+       "sourceComponentId": "convert",
+       "context": {
+        "estimateId": "E-1042"
+       },
+       "timestamp": "2026-11-29T00:00:00.000Z"
+      }
+     }
+    },
+    {
+     "name": "edit",
+     "componentId": "edit",
+     "consequential": false,
+     "carries": [],
+     "redacted": false,
+     "message": {
+      "version": "v0.9",
+      "action": {
+       "name": "edit",
+       "surfaceId": "conversion-review-p0conformancecase7-1",
+       "sourceComponentId": "edit",
+       "context": {},
+       "timestamp": "2026-11-29T00:00:00.000Z"
+      }
+     }
+    },
+    {
+     "name": "cancel",
+     "componentId": "cancel",
+     "consequential": false,
+     "carries": [],
+     "redacted": false,
+     "message": {
+      "version": "v0.9",
+      "action": {
+       "name": "cancel",
+       "surfaceId": "conversion-review-p0conformancecase7-1",
+       "sourceComponentId": "cancel",
+       "context": {},
+       "timestamp": "2026-11-29T00:00:00.000Z"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

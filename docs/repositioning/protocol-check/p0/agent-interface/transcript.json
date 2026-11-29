@@ -1,0 +1,2646 @@
+[
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "server/discover",
+   "params": {
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+     "io.modelcontextprotocol/clientCapabilities": {},
+     "io.modelcontextprotocol/clientInfo": {
+      "name": "independent-test-agent",
+      "version": "0.0.1"
+     }
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "result": {
+    "resultType": "complete",
+    "supportedVersions": [
+     "2026-07-28"
+    ],
+    "capabilities": {
+     "tools": {
+      "listChanged": false
+     }
+    },
+    "ttlMs": 0,
+    "cacheScope": "private",
+    "instructions": "Read-only and local. Approvals here are browser-local, never server authorization. Nothing is rendered, acted on or committed through this interface.",
+    "_meta": {
+     "io.modelcontextprotocol/serverInfo": {
+      "name": "composer-local-agent-interface",
+      "version": "0.1.0"
+     }
+    }
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 2,
+   "method": "tools/list",
+   "params": {}
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 2,
+   "error": {
+    "code": -32022,
+    "message": "Unsupported protocol version",
+    "data": {
+     "requested": "",
+     "supported": [
+      "2026-07-28"
+     ]
+    }
+   }
+  },
+  "negative": "request deliberately sent without its protocol version"
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 3,
+   "method": "tools/list",
+   "params": {
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+     "io.modelcontextprotocol/clientCapabilities": {},
+     "io.modelcontextprotocol/clientInfo": {
+      "name": "independent-test-agent",
+      "version": "0.0.1"
+     }
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 3,
+   "result": {
+    "resultType": "complete",
+    "tools": [
+     {
+      "name": "list_compositions",
+      "title": "Eligible compositions",
+      "description": "The exact composition versions an agent may use now, with their declared data, inputs (names and privacy, never values), actions and states. Evaluated at this request.",
+      "inputSchema": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {}
+      },
+      "outputSchema": {
+       "type": "object",
+       "required": [
+        "schema",
+        "authority"
+       ],
+       "anyOf": [
+        {
+         "required": [
+          "authorizationGeneration",
+          "compositions"
+         ]
+        },
+        {
+         "required": [
+          "refused"
+         ],
+         "properties": {
+          "refused": {
+           "type": "object",
+           "required": [
+            "code",
+            "reason"
+           ]
+          }
+         }
+        }
+       ]
+      },
+      "annotations": {
+       "readOnlyHint": true,
+       "destructiveHint": false,
+       "idempotentHint": true,
+       "openWorldHint": false
+      }
+     },
+     {
+      "name": "get_composition",
+      "title": "One exact composition version",
+      "description": "The declaration of one exact version, only if it is that definition and eligible now. Never another version in its place.",
+      "inputSchema": {
+       "type": "object",
+       "required": [
+        "reference"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "reference": {
+         "type": "object",
+         "required": [
+          "composition",
+          "version",
+          "definitionSha256"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "composition": {
+           "type": "string"
+          },
+          "version": {
+           "type": "integer",
+           "minimum": 1
+          },
+          "definitionSha256": {
+           "type": "string",
+           "pattern": "^[0-9a-f]{64}$"
+          }
+         }
+        }
+       }
+      },
+      "outputSchema": {
+       "type": "object",
+       "required": [
+        "schema",
+        "authority"
+       ],
+       "anyOf": [
+        {
+         "required": [
+          "composition"
+         ]
+        },
+        {
+         "required": [
+          "refused"
+         ],
+         "properties": {
+          "refused": {
+           "type": "object",
+           "required": [
+            "code",
+            "reason"
+           ]
+          }
+         }
+        }
+       ]
+      },
+      "annotations": {
+       "readOnlyHint": true,
+       "destructiveHint": false,
+       "idempotentHint": true,
+       "openWorldHint": false
+      }
+     },
+     {
+      "name": "list_tasks",
+      "title": "Task contracts",
+      "description": "The declared tasks: steps and what each needs, tools, the consequential action, recovery and completion requirements. Declarations only, no behaviour.",
+      "inputSchema": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {}
+      },
+      "outputSchema": {
+       "type": "object",
+       "required": [
+        "schema",
+        "authority"
+       ],
+       "anyOf": [
+        {
+         "required": [
+          "tasks"
+         ]
+        },
+        {
+         "required": [
+          "refused"
+         ],
+         "properties": {
+          "refused": {
+           "type": "object",
+           "required": [
+            "code",
+            "reason"
+           ]
+          }
+         }
+        }
+       ]
+      },
+      "annotations": {
+       "readOnlyHint": true,
+       "destructiveHint": false,
+       "idempotentHint": true,
+       "openWorldHint": false
+      }
+     },
+     {
+      "name": "check_task",
+      "title": "Which exact versions a task's steps would use",
+      "description": "For each step: fixed (a named composition) or by declared capability (exactly one eligible composition meets the step). Ambiguity or no match is a refusal, never a substitute. Matching is by declarations, not meaning.",
+      "inputSchema": {
+       "type": "object",
+       "required": [
+        "task"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "task": {
+         "type": "string"
+        }
+       }
+      },
+      "outputSchema": {
+       "type": "object",
+       "required": [
+        "schema",
+        "authority"
+       ],
+       "anyOf": [
+        {
+         "required": [
+          "task",
+          "steps"
+         ]
+        },
+        {
+         "required": [
+          "refused"
+         ],
+         "properties": {
+          "refused": {
+           "type": "object",
+           "required": [
+            "code",
+            "reason"
+           ]
+          }
+         }
+        }
+       ]
+      },
+      "annotations": {
+       "readOnlyHint": true,
+       "destructiveHint": false,
+       "idempotentHint": true,
+       "openWorldHint": false
+      }
+     },
+     {
+      "name": "get_task_completeness",
+      "title": "A run's task completeness",
+      "description": "Whether a run this process holds accomplished its task, judged only from the run's own governed trace. Takes a run id; never a submitted trace or claim.",
+      "inputSchema": {
+       "type": "object",
+       "required": [
+        "run"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "run": {
+         "type": "string"
+        }
+       }
+      },
+      "outputSchema": {
+       "type": "object",
+       "required": [
+        "schema",
+        "authority"
+       ],
+       "anyOf": [
+        {
+         "required": [
+          "completeness"
+         ]
+        },
+        {
+         "required": [
+          "refused"
+         ],
+         "properties": {
+          "refused": {
+           "type": "object",
+           "required": [
+            "code",
+            "reason"
+           ]
+          }
+         }
+        }
+       ]
+      },
+      "annotations": {
+       "readOnlyHint": true,
+       "destructiveHint": false,
+       "idempotentHint": true,
+       "openWorldHint": false
+      }
+     }
+    ],
+    "ttlMs": 0,
+    "cacheScope": "private",
+    "_meta": {
+     "io.modelcontextprotocol/serverInfo": {
+      "name": "composer-local-agent-interface",
+      "version": "0.1.0"
+     }
+    }
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 4,
+   "method": "tools/call",
+   "params": {
+    "name": "list_compositions",
+    "arguments": {},
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+     "io.modelcontextprotocol/clientCapabilities": {},
+     "io.modelcontextprotocol/clientInfo": {
+      "name": "independent-test-agent",
+      "version": "0.0.1"
+     }
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 4,
+   "result": {
+    "resultType": "complete",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"schema\":\"composer.local-agent-interface/1\",\"authority\":\"local-browser: approvals on this device only; never server authorization (decision 90)\",\"authorizationGeneration\":0,\"scope\":\"local-synthetic\",\"published\":false,\"compositions\":[{\"reference\":{\"composition\":\"hotel-results\",\"version\":1,\"definitionSha256\":\"232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913\"},\"title\":\"Hotel results\",\"purpose\":\"Compares the hotels a search found, lets the person choose one, and confirms the reservation.\",\"compatibility\":{\"compositionsSidecar\":\"0.2\",\"contractSha256\":\"4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889\",\"profileSha256\":\"221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9\",\"toolchainSha256\":\"84416287781c9c5badf6bd96d792aea8d9ef2115f0f7b36deee4ff14d7e2ed30\",\"interactionSha256\":\"def08ab6d03024de8b54693bfab6cc24f11a524c246dd6a9171b1e28258403b0\"},\"data\":[{\"name\":\"destination\",\"type\":\"string\",\"required\":true},{\"name\":\"nights\",\"type\":\"integer\",\"required\":true},{\"name\":\"hotels\",\"type\":\"array\",\"required\":true},{\"name\":\"selection\",\"type\":\"object\",\"required\":false}],\"inputs\":[{\"name\":\"destination\",\"kind\":\"text\",\"required\":true,\"private\":false}],\"actions\":[{\"name\":\"choose\",\"sentFrom\":[\"ready\"],\"sends\":[\"hotelId\"],\"carriesInputs\":[],\"consequential\":false,\"intendedNext\":[]},{\"name\":\"new_search\",\"sentFrom\":[\"ready\"],\"sends\":[],\"carriesInputs\":[],\"consequential\":false,\"intendedNext\":[]},{\"name\":\"search_again\",\"sentFrom\":[\"empty\"],\"sends\":[],\"carriesInputs\":[\"destination\"],\"consequential\":false,\"intendedNext\":[]},{\"name\":\"reserve\",\"sentFrom\":[\"confirm\"],\"sends\":[\"hotelId\"],\"carriesInputs\":[],\"consequential\":true,\"intendedNext\":[]},{\"name\":\"back\",\"sentFrom\":[\"confirm\"],\"sends\":[],\"carriesInputs\":[],\"consequential\":false,\"intendedNext\":[]}],\"states\":[{\"id\":\"confirm\",\"purpose\":\"destructive-action\",\"shownWhen\":\"'selection' is present\"},{\"id\":\"empty\",\"purpose\":\"data-collection\",\"shownWhen\":\"'hotels' is empty\"},{\"id\":\"ready\",\"purpose\":\"transactional-review\",\"shownWhen\":\"always\"}]}]}"
+     }
+    ],
+    "structuredContent": {
+     "schema": "composer.local-agent-interface/1",
+     "authority": "local-browser: approvals on this device only; never server authorization (decision 90)",
+     "authorizationGeneration": 0,
+     "scope": "local-synthetic",
+     "published": false,
+     "compositions": [
+      {
+       "reference": {
+        "composition": "hotel-results",
+        "version": 1,
+        "definitionSha256": "232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913"
+       },
+       "title": "Hotel results",
+       "purpose": "Compares the hotels a search found, lets the person choose one, and confirms the reservation.",
+       "compatibility": {
+        "compositionsSidecar": "0.2",
+        "contractSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
+        "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
+        "toolchainSha256": "84416287781c9c5badf6bd96d792aea8d9ef2115f0f7b36deee4ff14d7e2ed30",
+        "interactionSha256": "def08ab6d03024de8b54693bfab6cc24f11a524c246dd6a9171b1e28258403b0"
+       },
+       "data": [
+        {
+         "name": "destination",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "nights",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "hotels",
+         "type": "array",
+         "required": true
+        },
+        {
+         "name": "selection",
+         "type": "object",
+         "required": false
+        }
+       ],
+       "inputs": [
+        {
+         "name": "destination",
+         "kind": "text",
+         "required": true,
+         "private": false
+        }
+       ],
+       "actions": [
+        {
+         "name": "choose",
+         "sentFrom": [
+          "ready"
+         ],
+         "sends": [
+          "hotelId"
+         ],
+         "carriesInputs": [],
+         "consequential": false,
+         "intendedNext": []
+        },
+        {
+         "name": "new_search",
+         "sentFrom": [
+          "ready"
+         ],
+         "sends": [],
+         "carriesInputs": [],
+         "consequential": false,
+         "intendedNext": []
+        },
+        {
+         "name": "search_again",
+         "sentFrom": [
+          "empty"
+         ],
+         "sends": [],
+         "carriesInputs": [
+          "destination"
+         ],
+         "consequential": false,
+         "intendedNext": []
+        },
+        {
+         "name": "reserve",
+         "sentFrom": [
+          "confirm"
+         ],
+         "sends": [
+          "hotelId"
+         ],
+         "carriesInputs": [],
+         "consequential": true,
+         "intendedNext": []
+        },
+        {
+         "name": "back",
+         "sentFrom": [
+          "confirm"
+         ],
+         "sends": [],
+         "carriesInputs": [],
+         "consequential": false,
+         "intendedNext": []
+        }
+       ],
+       "states": [
+        {
+         "id": "confirm",
+         "purpose": "destructive-action",
+         "shownWhen": "'selection' is present"
+        },
+        {
+         "id": "empty",
+         "purpose": "data-collection",
+         "shownWhen": "'hotels' is empty"
+        },
+        {
+         "id": "ready",
+         "purpose": "transactional-review",
+         "shownWhen": "always"
+        }
+       ]
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol/serverInfo": {
+      "name": "composer-local-agent-interface",
+      "version": "0.1.0"
+     }
+    }
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 5,
+   "method": "tools/call",
+   "params": {
+    "name": "list_compositions",
+    "arguments": {},
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+     "io.modelcontextprotocol/clientCapabilities": {},
+     "io.modelcontextprotocol/clientInfo": {
+      "name": "independent-test-agent",
+      "version": "0.0.1"
+     }
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 5,
+   "result": {
+    "resultType": "complete",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"schema\":\"composer.local-agent-interface/1\",\"authority\":\"local-browser: approvals on this device only; never server authorization (decision 90)\",\"authorizationGeneration\":0,\"scope\":\"local-synthetic\",\"published\":false,\"compositions\":[{\"reference\":{\"composition\":\"conversion-review\",\"version\":1,\"definitionSha256\":\"a05f068a7b74d2aaf2e9f8af2d88d1599c2d091b437c1785dc3a56f707183535\"},\"title\":\"Conversion review\",\"purpose\":\"Shows the project an estimate will become, and asks for an explicit confirmation before the conversion runs.\",\"compatibility\":{\"compositionsSidecar\":\"0.2\",\"contractSha256\":\"4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889\",\"profileSha256\":\"221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9\",\"toolchainSha256\":\"84416287781c9c5badf6bd96d792aea8d9ef2115f0f7b36deee4ff14d7e2ed30\",\"interactionSha256\":\"188be5ea5d90e24b6ec3ea8e960a1604c3b10218146bc7ccda6f2a956514db63\"},\"data\":[{\"name\":\"estimate\",\"type\":\"object\",\"required\":true},{\"name\":\"project\",\"type\":\"object\",\"required\":true}],\"inputs\":[],\"actions\":[{\"name\":\"convert\",\"sentFrom\":[\"confirm\"],\"sends\":[\"estimateId\"],\"carriesInputs\":[],\"consequential\":true,\"intendedNext\":[]},{\"name\":\"edit\",\"sentFrom\":[\"confirm\"],\"sends\":[],\"carriesInputs\":[],\"consequential\":false,\"intendedNext\":[]},{\"name\":\"cancel\",\"sentFrom\":[\"confirm\"],\"sends\":[],\"carriesInputs\":[],\"consequential\":false,\"intendedNext\":[]}],\"states\":[{\"id\":\"confirm\",\"purpose\":\"destructive-action\",\"shownWhen\":\"always\"}]},{\"reference\":{\"composition\":\"estimate-review\",\"version\":1,\"definitionSha256\":\"29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58\"},\"title\":\"Estimate review\",\"purpose\":\"Lists the estimates a person can act on, shows one estimate's business details and approval status, and says when it cannot be converted.\",\"compatibility\":{\"compositionsSidecar\":\"0.2\",\"contractSha256\":\"4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889\",\"profileSha256\":\"221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9\",\"toolchainSha256\":\"84416287781c9c5badf6bd96d792aea8d9ef2115f0f7b36deee4ff14d7e2ed30\",\"interactionSha256\":\"b1828caf2f3209705b658dd98c16136fc792cd3402cd4b562b795060e4ec09e9\"},\"data\":[{\"name\":\"estimates\",\"type\":\"array\",\"required\":true},{\"name\":\"selection\",\"type\":\"object\",\"required\":false},{\"name\":\"blocker\",\"type\":\"string\",\"required\":false}],\"inputs\":[],\"actions\":[{\"name\":\"choose\",\"sentFrom\":[\"list\"],\"sends\":[\"estimateId\"],\"carriesInputs\":[],\"consequential\":false,\"intendedNext\":[]},{\"name\":\"continue\",\"sentFrom\":[\"detail\"],\"sends\":[\"estimateId\"],\"carriesInputs\":[],\"consequential\":false,\"intendedNext\":[]},{\"name\":\"back\",\"sentFrom\":[\"detail\",\"blocked\"],\"sends\":[],\"carriesInputs\":[],\"consequential\":false,\"intendedNext\":[]}],\"states\":[{\"id\":\"blocked\",\"purpose\":\"structured-editing\",\"shownWhen\":\"'selection' is present and 'blocker' is present\"},{\"id\":\"detail\",\"purpose\":\"structured-editing\",\"shownWhen\":\"'selection' is present\"},{\"id\":\"list\",\"purpose\":\"transactional-review\",\"shownWhen\":\"always\"}]},{\"reference\":{\"composition\":\"hotel-results\",\"version\":1,\"definitionSha256\":\"232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913\"},\"title\":\"Hotel results\",\"purpose\":\"Compares the hotels a search found, lets the person choose one, and confirms the reservation.\",\"compatibility\":{\"compositionsSidecar\":\"0.2\",\"contractSha256\":\"4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889\",\"profileSha256\":\"221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9\",\"toolchainSha256\":\"84416287781c9c5badf6bd96d792aea8d9ef2115f0f7b36deee4ff14d7e2ed30\",\"interactionSha256\":\"def08ab6d03024de8b54693bfab6cc24f11a524c246dd6a9171b1e28258403b0\"},\"data\":[{\"name\":\"destination\",\"type\":\"string\",\"required\":true},{\"name\":\"nights\",\"type\":\"integer\",\"required\":true},{\"name\":\"hotels\",\"type\":\"array\",\"required\":true},{\"name\":\"selection\",\"type\":\"object\",\"required\":false}],\"inputs\":[{\"name\":\"destination\",\"kind\":\"text\",\"required\":true,\"private\":false}],\"actions\":[{\"name\":\"choose\",\"sentFrom\":[\"ready\"],\"sends\":[\"hotelId\"],\"carriesInputs\":[],\"consequential\":false,\"intendedNext\":[]},{\"name\":\"new_search\",\"sentFrom\":[\"ready\"],\"sends\":[],\"carriesInputs\":[],\"consequential\":false,\"intendedNext\":[]},{\"name\":\"search_again\",\"sentFrom\":[\"empty\"],\"sends\":[],\"carriesInputs\":[\"destination\"],\"consequential\":false,\"intendedNext\":[]},{\"name\":\"reserve\",\"sentFrom\":[\"confirm\"],\"sends\":[\"hotelId\"],\"carriesInputs\":[],\"consequential\":true,\"intendedNext\":[]},{\"name\":\"back\",\"sentFrom\":[\"confirm\"],\"sends\":[],\"carriesInputs\":[],\"consequential\":false,\"intendedNext\":[]}],\"states\":[{\"id\":\"confirm\",\"purpose\":\"destructive-action\",\"shownWhen\":\"'selection' is present\"},{\"id\":\"empty\",\"purpose\":\"data-collection\",\"shownWhen\":\"'hotels' is empty\"},{\"id\":\"ready\",\"purpose\":\"transactional-review\",\"shownWhen\":\"always\"}]},{\"reference\":{\"composition\":\"project-setup\",\"version\":1,\"definitionSha256\":\"b0f5322e75f893a3f61bc8aeb73b512f0e496e9e525d7d3408091cc66a140350\"},\"title\":\"Project setup\",\"purpose\":\"Collects what a new project needs from an approved estimate: its name, owner and start date.\",\"compatibility\":{\"compositionsSidecar\":\"0.2\",\"contractSha256\":\"4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889\",\"profileSha256\":\"221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9\",\"toolchainSha256\":\"84416287781c9c5badf6bd96d792aea8d9ef2115f0f7b36deee4ff14d7e2ed30\",\"interactionSha256\":\"da450dd35b0882cab3e1fca61d6fc731a128df5658079212ceca3c869bab725f\"},\"data\":[{\"name\":\"estimate\",\"type\":\"object\",\"required\":true},{\"name\":\"errors\",\"type\":\"array\",\"required\":false}],\"inputs\":[{\"name\":\"projectName\",\"kind\":\"text\",\"required\":true,\"private\":false},{\"name\":\"owner\",\"kind\":\"text\",\"required\":true,\"private\":false},{\"name\":\"startDate\",\"kind\":\"date\",\"required\":true,\"private\":false}],\"actions\":[{\"name\":\"review\",\"sentFrom\":[\"invalid\",\"ready\"],\"sends\":[],\"carriesInputs\":[\"projectName\",\"owner\",\"startDate\"],\"consequential\":false,\"intendedNext\":[]},{\"name\":\"back\",\"sentFrom\":[\"invalid\",\"ready\"],\"sends\":[],\"carriesInputs\":[],\"consequential\":false,\"intendedNext\":[]}],\"states\":[{\"id\":\"invalid\",\"purpose\":\"data-collection\",\"shownWhen\":\"'errors' is present\"},{\"id\":\"ready\",\"purpose\":\"data-collection\",\"shownWhen\":\"always\"}]}]}"
+     }
+    ],
+    "structuredContent": {
+     "schema": "composer.local-agent-interface/1",
+     "authority": "local-browser: approvals on this device only; never server authorization (decision 90)",
+     "authorizationGeneration": 0,
+     "scope": "local-synthetic",
+     "published": false,
+     "compositions": [
+      {
+       "reference": {
+        "composition": "conversion-review",
+        "version": 1,
+        "definitionSha256": "a05f068a7b74d2aaf2e9f8af2d88d1599c2d091b437c1785dc3a56f707183535"
+       },
+       "title": "Conversion review",
+       "purpose": "Shows the project an estimate will become, and asks for an explicit confirmation before the conversion runs.",
+       "compatibility": {
+        "compositionsSidecar": "0.2",
+        "contractSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
+        "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
+        "toolchainSha256": "84416287781c9c5badf6bd96d792aea8d9ef2115f0f7b36deee4ff14d7e2ed30",
+        "interactionSha256": "188be5ea5d90e24b6ec3ea8e960a1604c3b10218146bc7ccda6f2a956514db63"
+       },
+       "data": [
+        {
+         "name": "estimate",
+         "type": "object",
+         "required": true
+        },
+        {
+         "name": "project",
+         "type": "object",
+         "required": true
+        }
+       ],
+       "inputs": [],
+       "actions": [
+        {
+         "name": "convert",
+         "sentFrom": [
+          "confirm"
+         ],
+         "sends": [
+          "estimateId"
+         ],
+         "carriesInputs": [],
+         "consequential": true,
+         "intendedNext": []
+        },
+        {
+         "name": "edit",
+         "sentFrom": [
+          "confirm"
+         ],
+         "sends": [],
+         "carriesInputs": [],
+         "consequential": false,
+         "intendedNext": []
+        },
+        {
+         "name": "cancel",
+         "sentFrom": [
+          "confirm"
+         ],
+         "sends": [],
+         "carriesInputs": [],
+         "consequential": false,
+         "intendedNext": []
+        }
+       ],
+       "states": [
+        {
+         "id": "confirm",
+         "purpose": "destructive-action",
+         "shownWhen": "always"
+        }
+       ]
+      },
+      {
+       "reference": {
+        "composition": "estimate-review",
+        "version": 1,
+        "definitionSha256": "29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58"
+       },
+       "title": "Estimate review",
+       "purpose": "Lists the estimates a person can act on, shows one estimate's business details and approval status, and says when it cannot be converted.",
+       "compatibility": {
+        "compositionsSidecar": "0.2",
+        "contractSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
+        "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
+        "toolchainSha256": "84416287781c9c5badf6bd96d792aea8d9ef2115f0f7b36deee4ff14d7e2ed30",
+        "interactionSha256": "b1828caf2f3209705b658dd98c16136fc792cd3402cd4b562b795060e4ec09e9"
+       },
+       "data": [
+        {
+         "name": "estimates",
+         "type": "array",
+         "required": true
+        },
+        {
+         "name": "selection",
+         "type": "object",
+         "required": false
+        },
+        {
+         "name": "blocker",
+         "type": "string",
+         "required": false
+        }
+       ],
+       "inputs": [],
+       "actions": [
+        {
+         "name": "choose",
+         "sentFrom": [
+          "list"
+         ],
+         "sends": [
+          "estimateId"
+         ],
+         "carriesInputs": [],
+         "consequential": false,
+         "intendedNext": []
+        },
+        {
+         "name": "continue",
+         "sentFrom": [
+          "detail"
+         ],
+         "sends": [
+          "estimateId"
+         ],
+         "carriesInputs": [],
+         "consequential": false,
+         "intendedNext": []
+        },
+        {
+         "name": "back",
+         "sentFrom": [
+          "detail",
+          "blocked"
+         ],
+         "sends": [],
+         "carriesInputs": [],
+         "consequential": false,
+         "intendedNext": []
+        }
+       ],
+       "states": [
+        {
+         "id": "blocked",
+         "purpose": "structured-editing",
+         "shownWhen": "'selection' is present and 'blocker' is present"
+        },
+        {
+         "id": "detail",
+         "purpose": "structured-editing",
+         "shownWhen": "'selection' is present"
+        },
+        {
+         "id": "list",
+         "purpose": "transactional-review",
+         "shownWhen": "always"
+        }
+       ]
+      },
+      {
+       "reference": {
+        "composition": "hotel-results",
+        "version": 1,
+        "definitionSha256": "232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913"
+       },
+       "title": "Hotel results",
+       "purpose": "Compares the hotels a search found, lets the person choose one, and confirms the reservation.",
+       "compatibility": {
+        "compositionsSidecar": "0.2",
+        "contractSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
+        "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
+        "toolchainSha256": "84416287781c9c5badf6bd96d792aea8d9ef2115f0f7b36deee4ff14d7e2ed30",
+        "interactionSha256": "def08ab6d03024de8b54693bfab6cc24f11a524c246dd6a9171b1e28258403b0"
+       },
+       "data": [
+        {
+         "name": "destination",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "nights",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "hotels",
+         "type": "array",
+         "required": true
+        },
+        {
+         "name": "selection",
+         "type": "object",
+         "required": false
+        }
+       ],
+       "inputs": [
+        {
+         "name": "destination",
+         "kind": "text",
+         "required": true,
+         "private": false
+        }
+       ],
+       "actions": [
+        {
+         "name": "choose",
+         "sentFrom": [
+          "ready"
+         ],
+         "sends": [
+          "hotelId"
+         ],
+         "carriesInputs": [],
+         "consequential": false,
+         "intendedNext": []
+        },
+        {
+         "name": "new_search",
+         "sentFrom": [
+          "ready"
+         ],
+         "sends": [],
+         "carriesInputs": [],
+         "consequential": false,
+         "intendedNext": []
+        },
+        {
+         "name": "search_again",
+         "sentFrom": [
+          "empty"
+         ],
+         "sends": [],
+         "carriesInputs": [
+          "destination"
+         ],
+         "consequential": false,
+         "intendedNext": []
+        },
+        {
+         "name": "reserve",
+         "sentFrom": [
+          "confirm"
+         ],
+         "sends": [
+          "hotelId"
+         ],
+         "carriesInputs": [],
+         "consequential": true,
+         "intendedNext": []
+        },
+        {
+         "name": "back",
+         "sentFrom": [
+          "confirm"
+         ],
+         "sends": [],
+         "carriesInputs": [],
+         "consequential": false,
+         "intendedNext": []
+        }
+       ],
+       "states": [
+        {
+         "id": "confirm",
+         "purpose": "destructive-action",
+         "shownWhen": "'selection' is present"
+        },
+        {
+         "id": "empty",
+         "purpose": "data-collection",
+         "shownWhen": "'hotels' is empty"
+        },
+        {
+         "id": "ready",
+         "purpose": "transactional-review",
+         "shownWhen": "always"
+        }
+       ]
+      },
+      {
+       "reference": {
+        "composition": "project-setup",
+        "version": 1,
+        "definitionSha256": "b0f5322e75f893a3f61bc8aeb73b512f0e496e9e525d7d3408091cc66a140350"
+       },
+       "title": "Project setup",
+       "purpose": "Collects what a new project needs from an approved estimate: its name, owner and start date.",
+       "compatibility": {
+        "compositionsSidecar": "0.2",
+        "contractSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
+        "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
+        "toolchainSha256": "84416287781c9c5badf6bd96d792aea8d9ef2115f0f7b36deee4ff14d7e2ed30",
+        "interactionSha256": "da450dd35b0882cab3e1fca61d6fc731a128df5658079212ceca3c869bab725f"
+       },
+       "data": [
+        {
+         "name": "estimate",
+         "type": "object",
+         "required": true
+        },
+        {
+         "name": "errors",
+         "type": "array",
+         "required": false
+        }
+       ],
+       "inputs": [
+        {
+         "name": "projectName",
+         "kind": "text",
+         "required": true,
+         "private": false
+        },
+        {
+         "name": "owner",
+         "kind": "text",
+         "required": true,
+         "private": false
+        },
+        {
+         "name": "startDate",
+         "kind": "date",
+         "required": true,
+         "private": false
+        }
+       ],
+       "actions": [
+        {
+         "name": "review",
+         "sentFrom": [
+          "invalid",
+          "ready"
+         ],
+         "sends": [],
+         "carriesInputs": [
+          "projectName",
+          "owner",
+          "startDate"
+         ],
+         "consequential": false,
+         "intendedNext": []
+        },
+        {
+         "name": "back",
+         "sentFrom": [
+          "invalid",
+          "ready"
+         ],
+         "sends": [],
+         "carriesInputs": [],
+         "consequential": false,
+         "intendedNext": []
+        }
+       ],
+       "states": [
+        {
+         "id": "invalid",
+         "purpose": "data-collection",
+         "shownWhen": "'errors' is present"
+        },
+        {
+         "id": "ready",
+         "purpose": "data-collection",
+         "shownWhen": "always"
+        }
+       ]
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol/serverInfo": {
+      "name": "composer-local-agent-interface",
+      "version": "0.1.0"
+     }
+    }
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 6,
+   "method": "tools/call",
+   "params": {
+    "name": "get_composition",
+    "arguments": {
+     "reference": {
+      "composition": "project-setup",
+      "version": 1,
+      "definitionSha256": "b0f5322e75f893a3f61bc8aeb73b512f0e496e9e525d7d3408091cc66a140350"
+     }
+    },
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+     "io.modelcontextprotocol/clientCapabilities": {},
+     "io.modelcontextprotocol/clientInfo": {
+      "name": "independent-test-agent",
+      "version": "0.0.1"
+     }
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 6,
+   "result": {
+    "resultType": "complete",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"schema\":\"composer.local-agent-interface/1\",\"authority\":\"local-browser: approvals on this device only; never server authorization (decision 90)\",\"composition\":{\"reference\":{\"composition\":\"project-setup\",\"version\":1,\"definitionSha256\":\"b0f5322e75f893a3f61bc8aeb73b512f0e496e9e525d7d3408091cc66a140350\"},\"title\":\"Project setup\",\"purpose\":\"Collects what a new project needs from an approved estimate: its name, owner and start date.\",\"compatibility\":{\"compositionsSidecar\":\"0.2\",\"contractSha256\":\"4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889\",\"profileSha256\":\"221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9\",\"toolchainSha256\":\"84416287781c9c5badf6bd96d792aea8d9ef2115f0f7b36deee4ff14d7e2ed30\",\"interactionSha256\":\"da450dd35b0882cab3e1fca61d6fc731a128df5658079212ceca3c869bab725f\"},\"data\":[{\"name\":\"estimate\",\"type\":\"object\",\"required\":true},{\"name\":\"errors\",\"type\":\"array\",\"required\":false}],\"inputs\":[{\"name\":\"projectName\",\"kind\":\"text\",\"required\":true,\"private\":false},{\"name\":\"owner\",\"kind\":\"text\",\"required\":true,\"private\":false},{\"name\":\"startDate\",\"kind\":\"date\",\"required\":true,\"private\":false}],\"actions\":[{\"name\":\"review\",\"sentFrom\":[\"invalid\",\"ready\"],\"sends\":[],\"carriesInputs\":[\"projectName\",\"owner\",\"startDate\"],\"consequential\":false,\"intendedNext\":[]},{\"name\":\"back\",\"sentFrom\":[\"invalid\",\"ready\"],\"sends\":[],\"carriesInputs\":[],\"consequential\":false,\"intendedNext\":[]}],\"states\":[{\"id\":\"invalid\",\"purpose\":\"data-collection\",\"shownWhen\":\"'errors' is present\"},{\"id\":\"ready\",\"purpose\":\"data-collection\",\"shownWhen\":\"always\"}]}}"
+     }
+    ],
+    "structuredContent": {
+     "schema": "composer.local-agent-interface/1",
+     "authority": "local-browser: approvals on this device only; never server authorization (decision 90)",
+     "composition": {
+      "reference": {
+       "composition": "project-setup",
+       "version": 1,
+       "definitionSha256": "b0f5322e75f893a3f61bc8aeb73b512f0e496e9e525d7d3408091cc66a140350"
+      },
+      "title": "Project setup",
+      "purpose": "Collects what a new project needs from an approved estimate: its name, owner and start date.",
+      "compatibility": {
+       "compositionsSidecar": "0.2",
+       "contractSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
+       "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
+       "toolchainSha256": "84416287781c9c5badf6bd96d792aea8d9ef2115f0f7b36deee4ff14d7e2ed30",
+       "interactionSha256": "da450dd35b0882cab3e1fca61d6fc731a128df5658079212ceca3c869bab725f"
+      },
+      "data": [
+       {
+        "name": "estimate",
+        "type": "object",
+        "required": true
+       },
+       {
+        "name": "errors",
+        "type": "array",
+        "required": false
+       }
+      ],
+      "inputs": [
+       {
+        "name": "projectName",
+        "kind": "text",
+        "required": true,
+        "private": false
+       },
+       {
+        "name": "owner",
+        "kind": "text",
+        "required": true,
+        "private": false
+       },
+       {
+        "name": "startDate",
+        "kind": "date",
+        "required": true,
+        "private": false
+       }
+      ],
+      "actions": [
+       {
+        "name": "review",
+        "sentFrom": [
+         "invalid",
+         "ready"
+        ],
+        "sends": [],
+        "carriesInputs": [
+         "projectName",
+         "owner",
+         "startDate"
+        ],
+        "consequential": false,
+        "intendedNext": []
+       },
+       {
+        "name": "back",
+        "sentFrom": [
+         "invalid",
+         "ready"
+        ],
+        "sends": [],
+        "carriesInputs": [],
+        "consequential": false,
+        "intendedNext": []
+       }
+      ],
+      "states": [
+       {
+        "id": "invalid",
+        "purpose": "data-collection",
+        "shownWhen": "'errors' is present"
+       },
+       {
+        "id": "ready",
+        "purpose": "data-collection",
+        "shownWhen": "always"
+       }
+      ]
+     }
+    },
+    "_meta": {
+     "io.modelcontextprotocol/serverInfo": {
+      "name": "composer-local-agent-interface",
+      "version": "0.1.0"
+     }
+    }
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 7,
+   "method": "tools/call",
+   "params": {
+    "name": "get_composition",
+    "arguments": {
+     "reference": {
+      "composition": "project-setup",
+      "version": 1,
+      "definitionSha256": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    },
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+     "io.modelcontextprotocol/clientCapabilities": {},
+     "io.modelcontextprotocol/clientInfo": {
+      "name": "independent-test-agent",
+      "version": "0.0.1"
+     }
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 7,
+   "result": {
+    "resultType": "complete",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"schema\":\"composer.local-agent-interface/1\",\"authority\":\"local-browser: approvals on this device only; never server authorization (decision 90)\",\"refused\":{\"code\":\"altered\",\"reason\":\"project-setup v1 here is not the definition this reference names\"}}"
+     }
+    ],
+    "structuredContent": {
+     "schema": "composer.local-agent-interface/1",
+     "authority": "local-browser: approvals on this device only; never server authorization (decision 90)",
+     "refused": {
+      "code": "altered",
+      "reason": "project-setup v1 here is not the definition this reference names"
+     }
+    },
+    "isError": true,
+    "_meta": {
+     "io.modelcontextprotocol/serverInfo": {
+      "name": "composer-local-agent-interface",
+      "version": "0.1.0"
+     }
+    }
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 8,
+   "method": "tools/call",
+   "params": {
+    "name": "get_composition",
+    "arguments": {
+     "reference": {
+      "composition": "project-setup",
+      "version": 9,
+      "definitionSha256": "b0f5322e75f893a3f61bc8aeb73b512f0e496e9e525d7d3408091cc66a140350"
+     }
+    },
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+     "io.modelcontextprotocol/clientCapabilities": {},
+     "io.modelcontextprotocol/clientInfo": {
+      "name": "independent-test-agent",
+      "version": "0.0.1"
+     }
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 8,
+   "result": {
+    "resultType": "complete",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"schema\":\"composer.local-agent-interface/1\",\"authority\":\"local-browser: approvals on this device only; never server authorization (decision 90)\",\"refused\":{\"code\":\"unknown\",\"reason\":\"there is no project-setup v9 here; no other version is used in its place\"}}"
+     }
+    ],
+    "structuredContent": {
+     "schema": "composer.local-agent-interface/1",
+     "authority": "local-browser: approvals on this device only; never server authorization (decision 90)",
+     "refused": {
+      "code": "unknown",
+      "reason": "there is no project-setup v9 here; no other version is used in its place"
+     }
+    },
+    "isError": true,
+    "_meta": {
+     "io.modelcontextprotocol/serverInfo": {
+      "name": "composer-local-agent-interface",
+      "version": "0.1.0"
+     }
+    }
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 9,
+   "method": "tools/call",
+   "params": {
+    "name": "list_tasks",
+    "arguments": {},
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+     "io.modelcontextprotocol/clientCapabilities": {},
+     "io.modelcontextprotocol/clientInfo": {
+      "name": "independent-test-agent",
+      "version": "0.0.1"
+     }
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 9,
+   "result": {
+    "resultType": "complete",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"schema\":\"composer.local-agent-interface/1\",\"authority\":\"local-browser: approvals on this device only; never server authorization (decision 90)\",\"tasks\":[{\"schema\":\"composer.task-contract/1\",\"id\":\"reserve-hotel\",\"version\":1,\"title\":\"Reserve a hotel\",\"purpose\":\"Search for a stay, compare the hotels found, choose one and confirm a simulated reservation.\",\"phrases\":[\"reserve a hotel\",\"book a hotel\"],\"start\":\"search\",\"steps\":{\"search\":{\"select\":\"fixed\",\"composition\":\"hotel-search\",\"title\":\"Hotel search\",\"data\":[\"errors\"],\"inputs\":[{\"name\":\"destination\"},{\"name\":\"checkIn\"},{\"name\":\"checkOut\"},{\"name\":\"guests\"}],\"actions\":[{\"name\":\"search\",\"carries\":[\"destination\",\"checkIn\",\"checkOut\",\"guests\"]}]},\"results\":{\"select\":\"fixed\",\"composition\":\"hotel-results\",\"title\":\"Hotel results\",\"data\":[\"destination\",\"nights\",\"hotels\",\"selection\"],\"actions\":[{\"name\":\"choose\",\"sends\":[\"hotelId\"]},{\"name\":\"back\"},{\"name\":\"new_search\"},{\"name\":\"search_again\",\"carries\":[\"destination\"]},{\"name\":\"reserve\",\"sends\":[\"hotelId\"],\"consequential\":true}]}},\"preconditions\":[{\"id\":\"dates\",\"text\":\"Check-out is after check-in, for at most 30 nights.\"}],\"tools\":[{\"name\":\"search_hotels\",\"purpose\":\"Find synthetic hotels for a destination and dates.\",\"reads\":[\"destination\",\"checkIn\",\"checkOut\",\"guests\"],\"returns\":[\"destination\",\"nights\",\"hotels\"]},{\"name\":\"hold_choice\",\"purpose\":\"Hold the chosen hotel and price the stay.\",\"reads\":[\"hotelId\"],\"returns\":[\"hotelId\",\"total\"]},{\"name\":\"reserve_hotel\",\"purpose\":\"Reserve the held hotel (simulated).\",\"reads\":[\"hotelId\",\"idempotencyKey\"],\"returns\":[\"hotelId\",\"status\"]}],\"conditions\":[{\"id\":\"answers\",\"label\":\"Tool answers\",\"options\":[\"normal\",\"unexpected-next\",\"unacceptable-data\"]},{\"id\":\"outcome\",\"label\":\"Reservation outcome\",\"options\":[\"normal\",\"reservation-fails\",\"reservation-unknown\",\"reservation-pending\"]}],\"consequential\":{\"action\":\"reserve\",\"tool\":\"reserve_hotel\",\"noun\":\"reservation\"},\"recovery\":{\"cancel\":[],\"afterFailure\":\"new-confirmation\"},\"completion\":{\"entity\":\"hotel\",\"requirements\":[{\"id\":\"searched\",\"kind\":\"tool\",\"tool\":\"search_hotels\",\"text\":\"A search was made in this run\",\"informational\":true},{\"id\":\"chosen\",\"kind\":\"tool\",\"tool\":\"hold_choice\",\"entity\":\"hotelId\",\"text\":\"A hotel was chosen and held\"},{\"id\":\"confirmed\",\"kind\":\"action\",\"step\":\"results\",\"action\":\"reserve\",\"entity\":\"hotelId\",\"text\":\"The reservation of that hotel was confirmed\"},{\"id\":\"reserved\",\"kind\":\"commitment\",\"action\":\"reserve\",\"tool\":\"reserve_hotel\",\"entity\":\"hotelId\",\"text\":\"The reservation of that hotel succeeded\"}]}},{\"schema\":\"composer.task-contract/1\",\"id\":\"convert-estimate\",\"version\":1,\"title\":\"Convert an estimate to a project\",\"purpose\":\"Review an approved estimate, set up the project it becomes, and confirm a simulated conversion.\",\"phrases\":[\"convert an estimate\",\"convert estimate\",\"convert an estimate to a project\"],\"start\":\"estimate\",\"steps\":{\"estimate\":{\"select\":\"fixed\",\"composition\":\"estimate-review\",\"title\":\"Estimate review\",\"data\":[\"estimates\",\"selection\",\"blocker\"],\"actions\":[{\"name\":\"choose\",\"sends\":[\"estimateId\"]},{\"name\":\"continue\",\"sends\":[\"estimateId\"]},{\"name\":\"back\"}]},\"configure\":{\"select\":\"capability\",\"suggest\":\"project-setup\",\"title\":\"Project setup\",\"data\":[\"estimate\",\"errors\"],\"inputs\":[{\"name\":\"projectName\"},{\"name\":\"owner\"},{\"name\":\"startDate\"}],\"actions\":[{\"name\":\"review\",\"carries\":[\"projectName\",\"owner\",\"startDate\"]},{\"name\":\"back\"}]},\"confirm\":{\"select\":\"fixed\",\"composition\":\"conversion-review\",\"title\":\"Conversion review\",\"data\":[\"estimate\",\"project\"],\"actions\":[{\"name\":\"convert\",\"sends\":[\"estimateId\"],\"consequential\":true},{\"name\":\"edit\"},{\"name\":\"cancel\"}]}},\"preconditions\":[{\"id\":\"estimate-approved\",\"text\":\"The estimate is approved and has not been converted.\"},{\"id\":\"project-valid\",\"text\":\"The project has a new name, an owner and a start date that is not in the past.\"}],\"tools\":[{\"name\":\"list_estimates\",\"purpose\":\"List the estimates a person can act on.\",\"reads\":[],\"returns\":[\"estimates\"]},{\"name\":\"get_estimate\",\"purpose\":\"Read one estimate's business details and approval status.\",\"reads\":[\"estimateId\"],\"returns\":[\"estimateId\",\"status\"]},{\"name\":\"check_project\",\"purpose\":\"Check a proposed project's name and start date.\",\"reads\":[\"projectName\",\"owner\",\"startDate\"],\"returns\":[\"valid\"]},{\"name\":\"convert_estimate\",\"purpose\":\"Create the project from the estimate (simulated).\",\"reads\":[\"estimateId\",\"idempotencyKey\"],\"returns\":[\"estimateId\",\"projectId\"]}],\"conditions\":[{\"id\":\"lookup\",\"label\":\"Estimate lookup\",\"options\":[\"normal\",\"unexpected-next\",\"unacceptable-data\"]},{\"id\":\"outcome\",\"label\":\"Conversion outcome\",\"options\":[\"normal\",\"fails\",\"unknown\",\"pending\",\"wrong-entity\"]}],\"consequential\":{\"action\":\"convert\",\"tool\":\"convert_estimate\",\"noun\":\"conversion\"},\"recovery\":{\"cancel\":[\"cancel\"],\"afterFailure\":\"new-confirmation\"},\"completion\":{\"entity\":\"estimate\",\"requirements\":[{\"id\":\"reviewed\",\"kind\":\"tool\",\"tool\":\"get_estimate\",\"where\":{\"status\":\"Approved\"},\"entity\":\"estimateId\",\"text\":\"The approved estimate was reviewed in this run\"},{\"id\":\"configured\",\"kind\":\"action\",\"step\":\"configure\",\"action\":\"review\",\"carries\":[\"projectName\",\"owner\",\"startDate\"],\"text\":\"The project's name, owner and start date were provided\"},{\"id\":\"validated\",\"kind\":\"tool\",\"tool\":\"check_project\",\"where\":{\"valid\":true},\"text\":\"The project details were checked and accepted\"},{\"id\":\"confirmed\",\"kind\":\"action\",\"step\":\"confirm\",\"action\":\"convert\",\"entity\":\"estimateId\",\"text\":\"The conversion of that estimate was confirmed\"},{\"id\":\"created\",\"kind\":\"commitment\",\"action\":\"convert\",\"tool\":\"convert_estimate\",\"entity\":\"estimateId\",\"text\":\"The project was created from that estimate\"}]}}]}"
+     }
+    ],
+    "structuredContent": {
+     "schema": "composer.local-agent-interface/1",
+     "authority": "local-browser: approvals on this device only; never server authorization (decision 90)",
+     "tasks": [
+      {
+       "schema": "composer.task-contract/1",
+       "id": "reserve-hotel",
+       "version": 1,
+       "title": "Reserve a hotel",
+       "purpose": "Search for a stay, compare the hotels found, choose one and confirm a simulated reservation.",
+       "phrases": [
+        "reserve a hotel",
+        "book a hotel"
+       ],
+       "start": "search",
+       "steps": {
+        "search": {
+         "select": "fixed",
+         "composition": "hotel-search",
+         "title": "Hotel search",
+         "data": [
+          "errors"
+         ],
+         "inputs": [
+          {
+           "name": "destination"
+          },
+          {
+           "name": "checkIn"
+          },
+          {
+           "name": "checkOut"
+          },
+          {
+           "name": "guests"
+          }
+         ],
+         "actions": [
+          {
+           "name": "search",
+           "carries": [
+            "destination",
+            "checkIn",
+            "checkOut",
+            "guests"
+           ]
+          }
+         ]
+        },
+        "results": {
+         "select": "fixed",
+         "composition": "hotel-results",
+         "title": "Hotel results",
+         "data": [
+          "destination",
+          "nights",
+          "hotels",
+          "selection"
+         ],
+         "actions": [
+          {
+           "name": "choose",
+           "sends": [
+            "hotelId"
+           ]
+          },
+          {
+           "name": "back"
+          },
+          {
+           "name": "new_search"
+          },
+          {
+           "name": "search_again",
+           "carries": [
+            "destination"
+           ]
+          },
+          {
+           "name": "reserve",
+           "sends": [
+            "hotelId"
+           ],
+           "consequential": true
+          }
+         ]
+        }
+       },
+       "preconditions": [
+        {
+         "id": "dates",
+         "text": "Check-out is after check-in, for at most 30 nights."
+        }
+       ],
+       "tools": [
+        {
+         "name": "search_hotels",
+         "purpose": "Find synthetic hotels for a destination and dates.",
+         "reads": [
+          "destination",
+          "checkIn",
+          "checkOut",
+          "guests"
+         ],
+         "returns": [
+          "destination",
+          "nights",
+          "hotels"
+         ]
+        },
+        {
+         "name": "hold_choice",
+         "purpose": "Hold the chosen hotel and price the stay.",
+         "reads": [
+          "hotelId"
+         ],
+         "returns": [
+          "hotelId",
+          "total"
+         ]
+        },
+        {
+         "name": "reserve_hotel",
+         "purpose": "Reserve the held hotel (simulated).",
+         "reads": [
+          "hotelId",
+          "idempotencyKey"
+         ],
+         "returns": [
+          "hotelId",
+          "status"
+         ]
+        }
+       ],
+       "conditions": [
+        {
+         "id": "answers",
+         "label": "Tool answers",
+         "options": [
+          "normal",
+          "unexpected-next",
+          "unacceptable-data"
+         ]
+        },
+        {
+         "id": "outcome",
+         "label": "Reservation outcome",
+         "options": [
+          "normal",
+          "reservation-fails",
+          "reservation-unknown",
+          "reservation-pending"
+         ]
+        }
+       ],
+       "consequential": {
+        "action": "reserve",
+        "tool": "reserve_hotel",
+        "noun": "reservation"
+       },
+       "recovery": {
+        "cancel": [],
+        "afterFailure": "new-confirmation"
+       },
+       "completion": {
+        "entity": "hotel",
+        "requirements": [
+         {
+          "id": "searched",
+          "kind": "tool",
+          "tool": "search_hotels",
+          "text": "A search was made in this run",
+          "informational": true
+         },
+         {
+          "id": "chosen",
+          "kind": "tool",
+          "tool": "hold_choice",
+          "entity": "hotelId",
+          "text": "A hotel was chosen and held"
+         },
+         {
+          "id": "confirmed",
+          "kind": "action",
+          "step": "results",
+          "action": "reserve",
+          "entity": "hotelId",
+          "text": "The reservation of that hotel was confirmed"
+         },
+         {
+          "id": "reserved",
+          "kind": "commitment",
+          "action": "reserve",
+          "tool": "reserve_hotel",
+          "entity": "hotelId",
+          "text": "The reservation of that hotel succeeded"
+         }
+        ]
+       }
+      },
+      {
+       "schema": "composer.task-contract/1",
+       "id": "convert-estimate",
+       "version": 1,
+       "title": "Convert an estimate to a project",
+       "purpose": "Review an approved estimate, set up the project it becomes, and confirm a simulated conversion.",
+       "phrases": [
+        "convert an estimate",
+        "convert estimate",
+        "convert an estimate to a project"
+       ],
+       "start": "estimate",
+       "steps": {
+        "estimate": {
+         "select": "fixed",
+         "composition": "estimate-review",
+         "title": "Estimate review",
+         "data": [
+          "estimates",
+          "selection",
+          "blocker"
+         ],
+         "actions": [
+          {
+           "name": "choose",
+           "sends": [
+            "estimateId"
+           ]
+          },
+          {
+           "name": "continue",
+           "sends": [
+            "estimateId"
+           ]
+          },
+          {
+           "name": "back"
+          }
+         ]
+        },
+        "configure": {
+         "select": "capability",
+         "suggest": "project-setup",
+         "title": "Project setup",
+         "data": [
+          "estimate",
+          "errors"
+         ],
+         "inputs": [
+          {
+           "name": "projectName"
+          },
+          {
+           "name": "owner"
+          },
+          {
+           "name": "startDate"
+          }
+         ],
+         "actions": [
+          {
+           "name": "review",
+           "carries": [
+            "projectName",
+            "owner",
+            "startDate"
+           ]
+          },
+          {
+           "name": "back"
+          }
+         ]
+        },
+        "confirm": {
+         "select": "fixed",
+         "composition": "conversion-review",
+         "title": "Conversion review",
+         "data": [
+          "estimate",
+          "project"
+         ],
+         "actions": [
+          {
+           "name": "convert",
+           "sends": [
+            "estimateId"
+           ],
+           "consequential": true
+          },
+          {
+           "name": "edit"
+          },
+          {
+           "name": "cancel"
+          }
+         ]
+        }
+       },
+       "preconditions": [
+        {
+         "id": "estimate-approved",
+         "text": "The estimate is approved and has not been converted."
+        },
+        {
+         "id": "project-valid",
+         "text": "The project has a new name, an owner and a start date that is not in the past."
+        }
+       ],
+       "tools": [
+        {
+         "name": "list_estimates",
+         "purpose": "List the estimates a person can act on.",
+         "reads": [],
+         "returns": [
+          "estimates"
+         ]
+        },
+        {
+         "name": "get_estimate",
+         "purpose": "Read one estimate's business details and approval status.",
+         "reads": [
+          "estimateId"
+         ],
+         "returns": [
+          "estimateId",
+          "status"
+         ]
+        },
+        {
+         "name": "check_project",
+         "purpose": "Check a proposed project's name and start date.",
+         "reads": [
+          "projectName",
+          "owner",
+          "startDate"
+         ],
+         "returns": [
+          "valid"
+         ]
+        },
+        {
+         "name": "convert_estimate",
+         "purpose": "Create the project from the estimate (simulated).",
+         "reads": [
+          "estimateId",
+          "idempotencyKey"
+         ],
+         "returns": [
+          "estimateId",
+          "projectId"
+         ]
+        }
+       ],
+       "conditions": [
+        {
+         "id": "lookup",
+         "label": "Estimate lookup",
+         "options": [
+          "normal",
+          "unexpected-next",
+          "unacceptable-data"
+         ]
+        },
+        {
+         "id": "outcome",
+         "label": "Conversion outcome",
+         "options": [
+          "normal",
+          "fails",
+          "unknown",
+          "pending",
+          "wrong-entity"
+         ]
+        }
+       ],
+       "consequential": {
+        "action": "convert",
+        "tool": "convert_estimate",
+        "noun": "conversion"
+       },
+       "recovery": {
+        "cancel": [
+         "cancel"
+        ],
+        "afterFailure": "new-confirmation"
+       },
+       "completion": {
+        "entity": "estimate",
+        "requirements": [
+         {
+          "id": "reviewed",
+          "kind": "tool",
+          "tool": "get_estimate",
+          "where": {
+           "status": "Approved"
+          },
+          "entity": "estimateId",
+          "text": "The approved estimate was reviewed in this run"
+         },
+         {
+          "id": "configured",
+          "kind": "action",
+          "step": "configure",
+          "action": "review",
+          "carries": [
+           "projectName",
+           "owner",
+           "startDate"
+          ],
+          "text": "The project's name, owner and start date were provided"
+         },
+         {
+          "id": "validated",
+          "kind": "tool",
+          "tool": "check_project",
+          "where": {
+           "valid": true
+          },
+          "text": "The project details were checked and accepted"
+         },
+         {
+          "id": "confirmed",
+          "kind": "action",
+          "step": "confirm",
+          "action": "convert",
+          "entity": "estimateId",
+          "text": "The conversion of that estimate was confirmed"
+         },
+         {
+          "id": "created",
+          "kind": "commitment",
+          "action": "convert",
+          "tool": "convert_estimate",
+          "entity": "estimateId",
+          "text": "The project was created from that estimate"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol/serverInfo": {
+      "name": "composer-local-agent-interface",
+      "version": "0.1.0"
+     }
+    }
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 10,
+   "method": "tools/call",
+   "params": {
+    "name": "check_task",
+    "arguments": {
+     "task": "convert-estimate"
+    },
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+     "io.modelcontextprotocol/clientCapabilities": {},
+     "io.modelcontextprotocol/clientInfo": {
+      "name": "independent-test-agent",
+      "version": "0.0.1"
+     }
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 10,
+   "result": {
+    "resultType": "complete",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"schema\":\"composer.local-agent-interface/1\",\"authority\":\"local-browser: approvals on this device only; never server authorization (decision 90)\",\"task\":{\"id\":\"convert-estimate\",\"version\":1},\"authorizationGeneration\":0,\"steps\":[{\"step\":\"estimate\",\"mode\":\"fixed\",\"ok\":true,\"chosen\":{\"composition\":\"estimate-review\",\"version\":1,\"definitionSha256\":\"29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58\"},\"why\":[\"the only version of Estimate review agents can use that meets this step\",\"the step names estimate-review\",\"declares “choose”, sending estimateId\",\"declares “continue”, sending estimateId\",\"declares “back”\"],\"candidates\":[{\"reference\":{\"composition\":\"estimate-review\",\"version\":1,\"definitionSha256\":\"29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58\"},\"meets\":true,\"unmet\":[]}]},{\"step\":\"configure\",\"mode\":\"capability\",\"ok\":true,\"chosen\":{\"composition\":\"project-setup\",\"version\":1,\"definitionSha256\":\"b0f5322e75f893a3f61bc8aeb73b512f0e496e9e525d7d3408091cc66a140350\"},\"why\":[\"the only composition agents can use whose declarations meet this step (4 considered)\",\"matched by its declared data, inputs and actions, not by meaning\",\"declares the “projectName” input\",\"declares the “owner” input\",\"declares the “startDate” input\",\"declares “review”, carrying projectName, owner, startDate\",\"declares “back”\"],\"candidates\":[{\"reference\":{\"composition\":\"conversion-review\",\"version\":1,\"definitionSha256\":\"a05f068a7b74d2aaf2e9f8af2d88d1599c2d091b437c1785dc3a56f707183535\"},\"meets\":false,\"unmet\":[\"it declares no “errors” data\",\"it declares no “projectName” input\",\"it declares no “owner” input\",\"it declares no “startDate” input\",\"it declares no “review” action\",\"it declares no “back” action\"]},{\"reference\":{\"composition\":\"estimate-review\",\"version\":1,\"definitionSha256\":\"29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58\"},\"meets\":false,\"unmet\":[\"it declares no “estimate” data\",\"it declares no “errors” data\",\"it declares no “projectName” input\",\"it declares no “owner” input\",\"it declares no “startDate” input\",\"it declares no “review” action\"]},{\"reference\":{\"composition\":\"hotel-results\",\"version\":1,\"definitionSha256\":\"232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913\"},\"meets\":false,\"unmet\":[\"it declares no “estimate” data\",\"it declares no “errors” data\",\"it declares no “projectName” input\",\"it declares no “owner” input\",\"it declares no “startDate” input\",\"it declares no “review” action\"]},{\"reference\":{\"composition\":\"project-setup\",\"version\":1,\"definitionSha256\":\"b0f5322e75f893a3f61bc8aeb73b512f0e496e9e525d7d3408091cc66a140350\"},\"meets\":true,\"unmet\":[]}]},{\"step\":\"confirm\",\"mode\":\"fixed\",\"ok\":true,\"chosen\":{\"composition\":\"conversion-review\",\"version\":1,\"definitionSha256\":\"a05f068a7b74d2aaf2e9f8af2d88d1599c2d091b437c1785dc3a56f707183535\"},\"why\":[\"the only version of Conversion review agents can use that meets this step\",\"the step names conversion-review\",\"declares “convert”, sending estimateId, confirmed before it runs\",\"declares “edit”\",\"declares “cancel”\"],\"candidates\":[{\"reference\":{\"composition\":\"conversion-review\",\"version\":1,\"definitionSha256\":\"a05f068a7b74d2aaf2e9f8af2d88d1599c2d091b437c1785dc3a56f707183535\"},\"meets\":true,\"unmet\":[]}]}]}"
+     }
+    ],
+    "structuredContent": {
+     "schema": "composer.local-agent-interface/1",
+     "authority": "local-browser: approvals on this device only; never server authorization (decision 90)",
+     "task": {
+      "id": "convert-estimate",
+      "version": 1
+     },
+     "authorizationGeneration": 0,
+     "steps": [
+      {
+       "step": "estimate",
+       "mode": "fixed",
+       "ok": true,
+       "chosen": {
+        "composition": "estimate-review",
+        "version": 1,
+        "definitionSha256": "29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58"
+       },
+       "why": [
+        "the only version of Estimate review agents can use that meets this step",
+        "the step names estimate-review",
+        "declares “choose”, sending estimateId",
+        "declares “continue”, sending estimateId",
+        "declares “back”"
+       ],
+       "candidates": [
+        {
+         "reference": {
+          "composition": "estimate-review",
+          "version": 1,
+          "definitionSha256": "29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58"
+         },
+         "meets": true,
+         "unmet": []
+        }
+       ]
+      },
+      {
+       "step": "configure",
+       "mode": "capability",
+       "ok": true,
+       "chosen": {
+        "composition": "project-setup",
+        "version": 1,
+        "definitionSha256": "b0f5322e75f893a3f61bc8aeb73b512f0e496e9e525d7d3408091cc66a140350"
+       },
+       "why": [
+        "the only composition agents can use whose declarations meet this step (4 considered)",
+        "matched by its declared data, inputs and actions, not by meaning",
+        "declares the “projectName” input",
+        "declares the “owner” input",
+        "declares the “startDate” input",
+        "declares “review”, carrying projectName, owner, startDate",
+        "declares “back”"
+       ],
+       "candidates": [
+        {
+         "reference": {
+          "composition": "conversion-review",
+          "version": 1,
+          "definitionSha256": "a05f068a7b74d2aaf2e9f8af2d88d1599c2d091b437c1785dc3a56f707183535"
+         },
+         "meets": false,
+         "unmet": [
+          "it declares no “errors” data",
+          "it declares no “projectName” input",
+          "it declares no “owner” input",
+          "it declares no “startDate” input",
+          "it declares no “review” action",
+          "it declares no “back” action"
+         ]
+        },
+        {
+         "reference": {
+          "composition": "estimate-review",
+          "version": 1,
+          "definitionSha256": "29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58"
+         },
+         "meets": false,
+         "unmet": [
+          "it declares no “estimate” data",
+          "it declares no “errors” data",
+          "it declares no “projectName” input",
+          "it declares no “owner” input",
+          "it declares no “startDate” input",
+          "it declares no “review” action"
+         ]
+        },
+        {
+         "reference": {
+          "composition": "hotel-results",
+          "version": 1,
+          "definitionSha256": "232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913"
+         },
+         "meets": false,
+         "unmet": [
+          "it declares no “estimate” data",
+          "it declares no “errors” data",
+          "it declares no “projectName” input",
+          "it declares no “owner” input",
+          "it declares no “startDate” input",
+          "it declares no “review” action"
+         ]
+        },
+        {
+         "reference": {
+          "composition": "project-setup",
+          "version": 1,
+          "definitionSha256": "b0f5322e75f893a3f61bc8aeb73b512f0e496e9e525d7d3408091cc66a140350"
+         },
+         "meets": true,
+         "unmet": []
+        }
+       ]
+      },
+      {
+       "step": "confirm",
+       "mode": "fixed",
+       "ok": true,
+       "chosen": {
+        "composition": "conversion-review",
+        "version": 1,
+        "definitionSha256": "a05f068a7b74d2aaf2e9f8af2d88d1599c2d091b437c1785dc3a56f707183535"
+       },
+       "why": [
+        "the only version of Conversion review agents can use that meets this step",
+        "the step names conversion-review",
+        "declares “convert”, sending estimateId, confirmed before it runs",
+        "declares “edit”",
+        "declares “cancel”"
+       ],
+       "candidates": [
+        {
+         "reference": {
+          "composition": "conversion-review",
+          "version": 1,
+          "definitionSha256": "a05f068a7b74d2aaf2e9f8af2d88d1599c2d091b437c1785dc3a56f707183535"
+         },
+         "meets": true,
+         "unmet": []
+        }
+       ]
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol/serverInfo": {
+      "name": "composer-local-agent-interface",
+      "version": "0.1.0"
+     }
+    }
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 11,
+   "method": "tools/call",
+   "params": {
+    "name": "get_task_completeness",
+    "arguments": {
+     "run": "<run>"
+    },
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+     "io.modelcontextprotocol/clientCapabilities": {},
+     "io.modelcontextprotocol/clientInfo": {
+      "name": "independent-test-agent",
+      "version": "0.0.1"
+     }
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 11,
+   "result": {
+    "resultType": "complete",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"schema\":\"composer.local-agent-interface/1\",\"authority\":\"local-browser: approvals on this device only; never server authorization (decision 90)\",\"run\":\"<run>\",\"completeness\":{\"schema\":\"composer.task-completeness/1\",\"task\":{\"id\":\"convert-estimate\",\"version\":1},\"status\":\"completed\",\"headline\":\"Completed: every requirement has evidence in this run.\",\"entity\":{\"name\":\"estimateId\",\"value\":\"E-1042\"},\"requirements\":[{\"id\":\"reviewed\",\"text\":\"The approved estimate was reviewed in this run\",\"required\":true,\"met\":true,\"evidence\":[6],\"rejected\":[],\"note\":\"Evidence: step 6.\"},{\"id\":\"configured\",\"text\":\"The project's name, owner and start date were provided\",\"required\":true,\"met\":true,\"evidence\":[13],\"rejected\":[],\"note\":\"Evidence: step 13.\"},{\"id\":\"validated\",\"text\":\"The project details were checked and accepted\",\"required\":true,\"met\":true,\"evidence\":[14],\"rejected\":[],\"note\":\"Evidence: step 14.\"},{\"id\":\"confirmed\",\"text\":\"The conversion of that estimate was confirmed\",\"required\":true,\"met\":true,\"evidence\":[18],\"rejected\":[],\"note\":\"Evidence: step 18.\"},{\"id\":\"created\",\"text\":\"The project was created from that estimate\",\"required\":true,\"met\":true,\"evidence\":[19,21],\"rejected\":[],\"note\":\"Evidence: step 19, 21.\"}],\"notes\":[]}}"
+     }
+    ],
+    "structuredContent": {
+     "schema": "composer.local-agent-interface/1",
+     "authority": "local-browser: approvals on this device only; never server authorization (decision 90)",
+     "run": "<run>",
+     "completeness": {
+      "schema": "composer.task-completeness/1",
+      "task": {
+       "id": "convert-estimate",
+       "version": 1
+      },
+      "status": "completed",
+      "headline": "Completed: every requirement has evidence in this run.",
+      "entity": {
+       "name": "estimateId",
+       "value": "E-1042"
+      },
+      "requirements": [
+       {
+        "id": "reviewed",
+        "text": "The approved estimate was reviewed in this run",
+        "required": true,
+        "met": true,
+        "evidence": [
+         6
+        ],
+        "rejected": [],
+        "note": "Evidence: step 6."
+       },
+       {
+        "id": "configured",
+        "text": "The project's name, owner and start date were provided",
+        "required": true,
+        "met": true,
+        "evidence": [
+         13
+        ],
+        "rejected": [],
+        "note": "Evidence: step 13."
+       },
+       {
+        "id": "validated",
+        "text": "The project details were checked and accepted",
+        "required": true,
+        "met": true,
+        "evidence": [
+         14
+        ],
+        "rejected": [],
+        "note": "Evidence: step 14."
+       },
+       {
+        "id": "confirmed",
+        "text": "The conversion of that estimate was confirmed",
+        "required": true,
+        "met": true,
+        "evidence": [
+         18
+        ],
+        "rejected": [],
+        "note": "Evidence: step 18."
+       },
+       {
+        "id": "created",
+        "text": "The project was created from that estimate",
+        "required": true,
+        "met": true,
+        "evidence": [
+         19,
+         21
+        ],
+        "rejected": [],
+        "note": "Evidence: step 19, 21."
+       }
+      ],
+      "notes": []
+     }
+    },
+    "_meta": {
+     "io.modelcontextprotocol/serverInfo": {
+      "name": "composer-local-agent-interface",
+      "version": "0.1.0"
+     }
+    }
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 12,
+   "method": "tools/call",
+   "params": {
+    "name": "get_task_completeness",
+    "arguments": {
+     "run": "anything",
+     "trace": {
+      "records": [],
+      "status": "completed"
+     }
+    },
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+     "io.modelcontextprotocol/clientCapabilities": {},
+     "io.modelcontextprotocol/clientInfo": {
+      "name": "independent-test-agent",
+      "version": "0.0.1"
+     }
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 12,
+   "error": {
+    "code": -32602,
+    "message": "Invalid arguments for get_task_completeness: unknown argument “trace”"
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 13,
+   "method": "tools/call",
+   "params": {
+    "name": "get_task_completeness",
+    "arguments": {
+     "run": "p0unknownrun000000"
+    },
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+     "io.modelcontextprotocol/clientCapabilities": {},
+     "io.modelcontextprotocol/clientInfo": {
+      "name": "independent-test-agent",
+      "version": "0.0.1"
+     }
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 13,
+   "result": {
+    "resultType": "complete",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"schema\":\"composer.local-agent-interface/1\",\"authority\":\"local-browser: approvals on this device only; never server authorization (decision 90)\",\"refused\":{\"code\":\"unknown-run\",\"reason\":\"no run with that id is held here; completeness is never evaluated from a submitted trace\"}}"
+     }
+    ],
+    "structuredContent": {
+     "schema": "composer.local-agent-interface/1",
+     "authority": "local-browser: approvals on this device only; never server authorization (decision 90)",
+     "refused": {
+      "code": "unknown-run",
+      "reason": "no run with that id is held here; completeness is never evaluated from a submitted trace"
+     }
+    },
+    "isError": true,
+    "_meta": {
+     "io.modelcontextprotocol/serverInfo": {
+      "name": "composer-local-agent-interface",
+      "version": "0.1.0"
+     }
+    }
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 14,
+   "method": "tools/call",
+   "params": {
+    "name": "list_compositions",
+    "arguments": {},
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+     "io.modelcontextprotocol/clientCapabilities": {},
+     "io.modelcontextprotocol/clientInfo": {
+      "name": "independent-test-agent",
+      "version": "0.0.1"
+     }
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 14,
+   "result": {
+    "resultType": "complete",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"schema\":\"composer.local-agent-interface/1\",\"authority\":\"local-browser: approvals on this device only; never server authorization (decision 90)\",\"authorizationGeneration\":1,\"scope\":\"local-synthetic\",\"published\":false,\"compositions\":[{\"reference\":{\"composition\":\"conversion-review\",\"version\":1,\"definitionSha256\":\"a05f068a7b74d2aaf2e9f8af2d88d1599c2d091b437c1785dc3a56f707183535\"},\"title\":\"Conversion review\",\"purpose\":\"Shows the project an estimate will become, and asks for an explicit confirmation before the conversion runs.\",\"compatibility\":{\"compositionsSidecar\":\"0.2\",\"contractSha256\":\"4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889\",\"profileSha256\":\"221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9\",\"toolchainSha256\":\"84416287781c9c5badf6bd96d792aea8d9ef2115f0f7b36deee4ff14d7e2ed30\",\"interactionSha256\":\"188be5ea5d90e24b6ec3ea8e960a1604c3b10218146bc7ccda6f2a956514db63\"},\"data\":[{\"name\":\"estimate\",\"type\":\"object\",\"required\":true},{\"name\":\"project\",\"type\":\"object\",\"required\":true}],\"inputs\":[],\"actions\":[{\"name\":\"convert\",\"sentFrom\":[\"confirm\"],\"sends\":[\"estimateId\"],\"carriesInputs\":[],\"consequential\":true,\"intendedNext\":[]},{\"name\":\"edit\",\"sentFrom\":[\"confirm\"],\"sends\":[],\"carriesInputs\":[],\"consequential\":false,\"intendedNext\":[]},{\"name\":\"cancel\",\"sentFrom\":[\"confirm\"],\"sends\":[],\"carriesInputs\":[],\"consequential\":false,\"intendedNext\":[]}],\"states\":[{\"id\":\"confirm\",\"purpose\":\"destructive-action\",\"shownWhen\":\"always\"}]},{\"reference\":{\"composition\":\"estimate-review\",\"version\":1,\"definitionSha256\":\"29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58\"},\"title\":\"Estimate review\",\"purpose\":\"Lists the estimates a person can act on, shows one estimate's business details and approval status, and says when it cannot be converted.\",\"compatibility\":{\"compositionsSidecar\":\"0.2\",\"contractSha256\":\"4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889\",\"profileSha256\":\"221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9\",\"toolchainSha256\":\"84416287781c9c5badf6bd96d792aea8d9ef2115f0f7b36deee4ff14d7e2ed30\",\"interactionSha256\":\"b1828caf2f3209705b658dd98c16136fc792cd3402cd4b562b795060e4ec09e9\"},\"data\":[{\"name\":\"estimates\",\"type\":\"array\",\"required\":true},{\"name\":\"selection\",\"type\":\"object\",\"required\":false},{\"name\":\"blocker\",\"type\":\"string\",\"required\":false}],\"inputs\":[],\"actions\":[{\"name\":\"choose\",\"sentFrom\":[\"list\"],\"sends\":[\"estimateId\"],\"carriesInputs\":[],\"consequential\":false,\"intendedNext\":[]},{\"name\":\"continue\",\"sentFrom\":[\"detail\"],\"sends\":[\"estimateId\"],\"carriesInputs\":[],\"consequential\":false,\"intendedNext\":[]},{\"name\":\"back\",\"sentFrom\":[\"detail\",\"blocked\"],\"sends\":[],\"carriesInputs\":[],\"consequential\":false,\"intendedNext\":[]}],\"states\":[{\"id\":\"blocked\",\"purpose\":\"structured-editing\",\"shownWhen\":\"'selection' is present and 'blocker' is present\"},{\"id\":\"detail\",\"purpose\":\"structured-editing\",\"shownWhen\":\"'selection' is present\"},{\"id\":\"list\",\"purpose\":\"transactional-review\",\"shownWhen\":\"always\"}]},{\"reference\":{\"composition\":\"hotel-results\",\"version\":1,\"definitionSha256\":\"232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913\"},\"title\":\"Hotel results\",\"purpose\":\"Compares the hotels a search found, lets the person choose one, and confirms the reservation.\",\"compatibility\":{\"compositionsSidecar\":\"0.2\",\"contractSha256\":\"4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889\",\"profileSha256\":\"221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9\",\"toolchainSha256\":\"84416287781c9c5badf6bd96d792aea8d9ef2115f0f7b36deee4ff14d7e2ed30\",\"interactionSha256\":\"def08ab6d03024de8b54693bfab6cc24f11a524c246dd6a9171b1e28258403b0\"},\"data\":[{\"name\":\"destination\",\"type\":\"string\",\"required\":true},{\"name\":\"nights\",\"type\":\"integer\",\"required\":true},{\"name\":\"hotels\",\"type\":\"array\",\"required\":true},{\"name\":\"selection\",\"type\":\"object\",\"required\":false}],\"inputs\":[{\"name\":\"destination\",\"kind\":\"text\",\"required\":true,\"private\":false}],\"actions\":[{\"name\":\"choose\",\"sentFrom\":[\"ready\"],\"sends\":[\"hotelId\"],\"carriesInputs\":[],\"consequential\":false,\"intendedNext\":[]},{\"name\":\"new_search\",\"sentFrom\":[\"ready\"],\"sends\":[],\"carriesInputs\":[],\"consequential\":false,\"intendedNext\":[]},{\"name\":\"search_again\",\"sentFrom\":[\"empty\"],\"sends\":[],\"carriesInputs\":[\"destination\"],\"consequential\":false,\"intendedNext\":[]},{\"name\":\"reserve\",\"sentFrom\":[\"confirm\"],\"sends\":[\"hotelId\"],\"carriesInputs\":[],\"consequential\":true,\"intendedNext\":[]},{\"name\":\"back\",\"sentFrom\":[\"confirm\"],\"sends\":[],\"carriesInputs\":[],\"consequential\":false,\"intendedNext\":[]}],\"states\":[{\"id\":\"confirm\",\"purpose\":\"destructive-action\",\"shownWhen\":\"'selection' is present\"},{\"id\":\"empty\",\"purpose\":\"data-collection\",\"shownWhen\":\"'hotels' is empty\"},{\"id\":\"ready\",\"purpose\":\"transactional-review\",\"shownWhen\":\"always\"}]}]}"
+     }
+    ],
+    "structuredContent": {
+     "schema": "composer.local-agent-interface/1",
+     "authority": "local-browser: approvals on this device only; never server authorization (decision 90)",
+     "authorizationGeneration": 1,
+     "scope": "local-synthetic",
+     "published": false,
+     "compositions": [
+      {
+       "reference": {
+        "composition": "conversion-review",
+        "version": 1,
+        "definitionSha256": "a05f068a7b74d2aaf2e9f8af2d88d1599c2d091b437c1785dc3a56f707183535"
+       },
+       "title": "Conversion review",
+       "purpose": "Shows the project an estimate will become, and asks for an explicit confirmation before the conversion runs.",
+       "compatibility": {
+        "compositionsSidecar": "0.2",
+        "contractSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
+        "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
+        "toolchainSha256": "84416287781c9c5badf6bd96d792aea8d9ef2115f0f7b36deee4ff14d7e2ed30",
+        "interactionSha256": "188be5ea5d90e24b6ec3ea8e960a1604c3b10218146bc7ccda6f2a956514db63"
+       },
+       "data": [
+        {
+         "name": "estimate",
+         "type": "object",
+         "required": true
+        },
+        {
+         "name": "project",
+         "type": "object",
+         "required": true
+        }
+       ],
+       "inputs": [],
+       "actions": [
+        {
+         "name": "convert",
+         "sentFrom": [
+          "confirm"
+         ],
+         "sends": [
+          "estimateId"
+         ],
+         "carriesInputs": [],
+         "consequential": true,
+         "intendedNext": []
+        },
+        {
+         "name": "edit",
+         "sentFrom": [
+          "confirm"
+         ],
+         "sends": [],
+         "carriesInputs": [],
+         "consequential": false,
+         "intendedNext": []
+        },
+        {
+         "name": "cancel",
+         "sentFrom": [
+          "confirm"
+         ],
+         "sends": [],
+         "carriesInputs": [],
+         "consequential": false,
+         "intendedNext": []
+        }
+       ],
+       "states": [
+        {
+         "id": "confirm",
+         "purpose": "destructive-action",
+         "shownWhen": "always"
+        }
+       ]
+      },
+      {
+       "reference": {
+        "composition": "estimate-review",
+        "version": 1,
+        "definitionSha256": "29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58"
+       },
+       "title": "Estimate review",
+       "purpose": "Lists the estimates a person can act on, shows one estimate's business details and approval status, and says when it cannot be converted.",
+       "compatibility": {
+        "compositionsSidecar": "0.2",
+        "contractSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
+        "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
+        "toolchainSha256": "84416287781c9c5badf6bd96d792aea8d9ef2115f0f7b36deee4ff14d7e2ed30",
+        "interactionSha256": "b1828caf2f3209705b658dd98c16136fc792cd3402cd4b562b795060e4ec09e9"
+       },
+       "data": [
+        {
+         "name": "estimates",
+         "type": "array",
+         "required": true
+        },
+        {
+         "name": "selection",
+         "type": "object",
+         "required": false
+        },
+        {
+         "name": "blocker",
+         "type": "string",
+         "required": false
+        }
+       ],
+       "inputs": [],
+       "actions": [
+        {
+         "name": "choose",
+         "sentFrom": [
+          "list"
+         ],
+         "sends": [
+          "estimateId"
+         ],
+         "carriesInputs": [],
+         "consequential": false,
+         "intendedNext": []
+        },
+        {
+         "name": "continue",
+         "sentFrom": [
+          "detail"
+         ],
+         "sends": [
+          "estimateId"
+         ],
+         "carriesInputs": [],
+         "consequential": false,
+         "intendedNext": []
+        },
+        {
+         "name": "back",
+         "sentFrom": [
+          "detail",
+          "blocked"
+         ],
+         "sends": [],
+         "carriesInputs": [],
+         "consequential": false,
+         "intendedNext": []
+        }
+       ],
+       "states": [
+        {
+         "id": "blocked",
+         "purpose": "structured-editing",
+         "shownWhen": "'selection' is present and 'blocker' is present"
+        },
+        {
+         "id": "detail",
+         "purpose": "structured-editing",
+         "shownWhen": "'selection' is present"
+        },
+        {
+         "id": "list",
+         "purpose": "transactional-review",
+         "shownWhen": "always"
+        }
+       ]
+      },
+      {
+       "reference": {
+        "composition": "hotel-results",
+        "version": 1,
+        "definitionSha256": "232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913"
+       },
+       "title": "Hotel results",
+       "purpose": "Compares the hotels a search found, lets the person choose one, and confirms the reservation.",
+       "compatibility": {
+        "compositionsSidecar": "0.2",
+        "contractSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
+        "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
+        "toolchainSha256": "84416287781c9c5badf6bd96d792aea8d9ef2115f0f7b36deee4ff14d7e2ed30",
+        "interactionSha256": "def08ab6d03024de8b54693bfab6cc24f11a524c246dd6a9171b1e28258403b0"
+       },
+       "data": [
+        {
+         "name": "destination",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "nights",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "hotels",
+         "type": "array",
+         "required": true
+        },
+        {
+         "name": "selection",
+         "type": "object",
+         "required": false
+        }
+       ],
+       "inputs": [
+        {
+         "name": "destination",
+         "kind": "text",
+         "required": true,
+         "private": false
+        }
+       ],
+       "actions": [
+        {
+         "name": "choose",
+         "sentFrom": [
+          "ready"
+         ],
+         "sends": [
+          "hotelId"
+         ],
+         "carriesInputs": [],
+         "consequential": false,
+         "intendedNext": []
+        },
+        {
+         "name": "new_search",
+         "sentFrom": [
+          "ready"
+         ],
+         "sends": [],
+         "carriesInputs": [],
+         "consequential": false,
+         "intendedNext": []
+        },
+        {
+         "name": "search_again",
+         "sentFrom": [
+          "empty"
+         ],
+         "sends": [],
+         "carriesInputs": [
+          "destination"
+         ],
+         "consequential": false,
+         "intendedNext": []
+        },
+        {
+         "name": "reserve",
+         "sentFrom": [
+          "confirm"
+         ],
+         "sends": [
+          "hotelId"
+         ],
+         "carriesInputs": [],
+         "consequential": true,
+         "intendedNext": []
+        },
+        {
+         "name": "back",
+         "sentFrom": [
+          "confirm"
+         ],
+         "sends": [],
+         "carriesInputs": [],
+         "consequential": false,
+         "intendedNext": []
+        }
+       ],
+       "states": [
+        {
+         "id": "confirm",
+         "purpose": "destructive-action",
+         "shownWhen": "'selection' is present"
+        },
+        {
+         "id": "empty",
+         "purpose": "data-collection",
+         "shownWhen": "'hotels' is empty"
+        },
+        {
+         "id": "ready",
+         "purpose": "transactional-review",
+         "shownWhen": "always"
+        }
+       ]
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol/serverInfo": {
+      "name": "composer-local-agent-interface",
+      "version": "0.1.0"
+     }
+    }
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 15,
+   "method": "tools/call",
+   "params": {
+    "name": "get_composition",
+    "arguments": {
+     "reference": {
+      "composition": "project-setup",
+      "version": 1,
+      "definitionSha256": "b0f5322e75f893a3f61bc8aeb73b512f0e496e9e525d7d3408091cc66a140350"
+     }
+    },
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+     "io.modelcontextprotocol/clientCapabilities": {},
+     "io.modelcontextprotocol/clientInfo": {
+      "name": "independent-test-agent",
+      "version": "0.0.1"
+     }
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 15,
+   "result": {
+    "resultType": "complete",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"schema\":\"composer.local-agent-interface/1\",\"authority\":\"local-browser: approvals on this device only; never server authorization (decision 90)\",\"refused\":{\"code\":\"ineligible\",\"reason\":\"Project setup v1 is not eligible for agents now\",\"reasons\":[\"Its approval is withdrawn on this device.\"]}}"
+     }
+    ],
+    "structuredContent": {
+     "schema": "composer.local-agent-interface/1",
+     "authority": "local-browser: approvals on this device only; never server authorization (decision 90)",
+     "refused": {
+      "code": "ineligible",
+      "reason": "Project setup v1 is not eligible for agents now",
+      "reasons": [
+       "Its approval is withdrawn on this device."
+      ]
+     }
+    },
+    "isError": true,
+    "_meta": {
+     "io.modelcontextprotocol/serverInfo": {
+      "name": "composer-local-agent-interface",
+      "version": "0.1.0"
+     }
+    }
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 16,
+   "method": "tools/call",
+   "params": {
+    "name": "check_task",
+    "arguments": {
+     "task": "convert-estimate"
+    },
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+     "io.modelcontextprotocol/clientCapabilities": {},
+     "io.modelcontextprotocol/clientInfo": {
+      "name": "independent-test-agent",
+      "version": "0.0.1"
+     }
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 16,
+   "result": {
+    "resultType": "complete",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"schema\":\"composer.local-agent-interface/1\",\"authority\":\"local-browser: approvals on this device only; never server authorization (decision 90)\",\"task\":{\"id\":\"convert-estimate\",\"version\":1},\"authorizationGeneration\":1,\"steps\":[{\"step\":\"estimate\",\"mode\":\"fixed\",\"ok\":true,\"chosen\":{\"composition\":\"estimate-review\",\"version\":1,\"definitionSha256\":\"29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58\"},\"why\":[\"the only version of Estimate review agents can use that meets this step\",\"the step names estimate-review\",\"declares “choose”, sending estimateId\",\"declares “continue”, sending estimateId\",\"declares “back”\"],\"candidates\":[{\"reference\":{\"composition\":\"estimate-review\",\"version\":1,\"definitionSha256\":\"29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58\"},\"meets\":true,\"unmet\":[]}]},{\"step\":\"configure\",\"mode\":\"capability\",\"ok\":false,\"refused\":\"No composition agents can use meets this step: conversion-review v1: it declares no “errors” data; it declares no “projectName” input; it declares no “owner” input; it declares no “startDate” input; it declares no “review” action; it declares no “back” action. estimate-review v1: it declares no “estimate” data; it declares no “errors” data; it declares no “projectName” input; it declares no “owner” input; it declares no “startDate” input; it declares no “review” action. hotel-results v1: it declares no “estimate” data; it declares no “errors” data; it declares no “projectName” input; it declares no “owner” input; it declares no “startDate” input; it declares no “review” action.\",\"candidates\":[{\"reference\":{\"composition\":\"conversion-review\",\"version\":1,\"definitionSha256\":\"a05f068a7b74d2aaf2e9f8af2d88d1599c2d091b437c1785dc3a56f707183535\"},\"meets\":false,\"unmet\":[\"it declares no “errors” data\",\"it declares no “projectName” input\",\"it declares no “owner” input\",\"it declares no “startDate” input\",\"it declares no “review” action\",\"it declares no “back” action\"]},{\"reference\":{\"composition\":\"estimate-review\",\"version\":1,\"definitionSha256\":\"29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58\"},\"meets\":false,\"unmet\":[\"it declares no “estimate” data\",\"it declares no “errors” data\",\"it declares no “projectName” input\",\"it declares no “owner” input\",\"it declares no “startDate” input\",\"it declares no “review” action\"]},{\"reference\":{\"composition\":\"hotel-results\",\"version\":1,\"definitionSha256\":\"232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913\"},\"meets\":false,\"unmet\":[\"it declares no “estimate” data\",\"it declares no “errors” data\",\"it declares no “projectName” input\",\"it declares no “owner” input\",\"it declares no “startDate” input\",\"it declares no “review” action\"]}]},{\"step\":\"confirm\",\"mode\":\"fixed\",\"ok\":true,\"chosen\":{\"composition\":\"conversion-review\",\"version\":1,\"definitionSha256\":\"a05f068a7b74d2aaf2e9f8af2d88d1599c2d091b437c1785dc3a56f707183535\"},\"why\":[\"the only version of Conversion review agents can use that meets this step\",\"the step names conversion-review\",\"declares “convert”, sending estimateId, confirmed before it runs\",\"declares “edit”\",\"declares “cancel”\"],\"candidates\":[{\"reference\":{\"composition\":\"conversion-review\",\"version\":1,\"definitionSha256\":\"a05f068a7b74d2aaf2e9f8af2d88d1599c2d091b437c1785dc3a56f707183535\"},\"meets\":true,\"unmet\":[]}]}]}"
+     }
+    ],
+    "structuredContent": {
+     "schema": "composer.local-agent-interface/1",
+     "authority": "local-browser: approvals on this device only; never server authorization (decision 90)",
+     "task": {
+      "id": "convert-estimate",
+      "version": 1
+     },
+     "authorizationGeneration": 1,
+     "steps": [
+      {
+       "step": "estimate",
+       "mode": "fixed",
+       "ok": true,
+       "chosen": {
+        "composition": "estimate-review",
+        "version": 1,
+        "definitionSha256": "29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58"
+       },
+       "why": [
+        "the only version of Estimate review agents can use that meets this step",
+        "the step names estimate-review",
+        "declares “choose”, sending estimateId",
+        "declares “continue”, sending estimateId",
+        "declares “back”"
+       ],
+       "candidates": [
+        {
+         "reference": {
+          "composition": "estimate-review",
+          "version": 1,
+          "definitionSha256": "29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58"
+         },
+         "meets": true,
+         "unmet": []
+        }
+       ]
+      },
+      {
+       "step": "configure",
+       "mode": "capability",
+       "ok": false,
+       "refused": "No composition agents can use meets this step: conversion-review v1: it declares no “errors” data; it declares no “projectName” input; it declares no “owner” input; it declares no “startDate” input; it declares no “review” action; it declares no “back” action. estimate-review v1: it declares no “estimate” data; it declares no “errors” data; it declares no “projectName” input; it declares no “owner” input; it declares no “startDate” input; it declares no “review” action. hotel-results v1: it declares no “estimate” data; it declares no “errors” data; it declares no “projectName” input; it declares no “owner” input; it declares no “startDate” input; it declares no “review” action.",
+       "candidates": [
+        {
+         "reference": {
+          "composition": "conversion-review",
+          "version": 1,
+          "definitionSha256": "a05f068a7b74d2aaf2e9f8af2d88d1599c2d091b437c1785dc3a56f707183535"
+         },
+         "meets": false,
+         "unmet": [
+          "it declares no “errors” data",
+          "it declares no “projectName” input",
+          "it declares no “owner” input",
+          "it declares no “startDate” input",
+          "it declares no “review” action",
+          "it declares no “back” action"
+         ]
+        },
+        {
+         "reference": {
+          "composition": "estimate-review",
+          "version": 1,
+          "definitionSha256": "29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58"
+         },
+         "meets": false,
+         "unmet": [
+          "it declares no “estimate” data",
+          "it declares no “errors” data",
+          "it declares no “projectName” input",
+          "it declares no “owner” input",
+          "it declares no “startDate” input",
+          "it declares no “review” action"
+         ]
+        },
+        {
+         "reference": {
+          "composition": "hotel-results",
+          "version": 1,
+          "definitionSha256": "232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913"
+         },
+         "meets": false,
+         "unmet": [
+          "it declares no “estimate” data",
+          "it declares no “errors” data",
+          "it declares no “projectName” input",
+          "it declares no “owner” input",
+          "it declares no “startDate” input",
+          "it declares no “review” action"
+         ]
+        }
+       ]
+      },
+      {
+       "step": "confirm",
+       "mode": "fixed",
+       "ok": true,
+       "chosen": {
+        "composition": "conversion-review",
+        "version": 1,
+        "definitionSha256": "a05f068a7b74d2aaf2e9f8af2d88d1599c2d091b437c1785dc3a56f707183535"
+       },
+       "why": [
+        "the only version of Conversion review agents can use that meets this step",
+        "the step names conversion-review",
+        "declares “convert”, sending estimateId, confirmed before it runs",
+        "declares “edit”",
+        "declares “cancel”"
+       ],
+       "candidates": [
+        {
+         "reference": {
+          "composition": "conversion-review",
+          "version": 1,
+          "definitionSha256": "a05f068a7b74d2aaf2e9f8af2d88d1599c2d091b437c1785dc3a56f707183535"
+         },
+         "meets": true,
+         "unmet": []
+        }
+       ]
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol/serverInfo": {
+      "name": "composer-local-agent-interface",
+      "version": "0.1.0"
+     }
+    }
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 17,
+   "method": "resources/list",
+   "params": {
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+     "io.modelcontextprotocol/clientCapabilities": {},
+     "io.modelcontextprotocol/clientInfo": {
+      "name": "independent-test-agent",
+      "version": "0.0.1"
+     }
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 17,
+   "error": {
+    "code": -32601,
+    "message": "Method not found: resources/list"
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 18,
+   "method": "tools/call",
+   "params": {
+    "name": "convert_estimate",
+    "arguments": {},
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+     "io.modelcontextprotocol/clientCapabilities": {},
+     "io.modelcontextprotocol/clientInfo": {
+      "name": "independent-test-agent",
+      "version": "0.0.1"
+     }
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 18,
+   "error": {
+    "code": -32602,
+    "message": "Unknown tool: convert_estimate"
+   }
+  }
+ }
+]
