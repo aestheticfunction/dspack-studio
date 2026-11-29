@@ -229,18 +229,22 @@ test("double activation cannot submit the same decision twice", async ({ page })
   await expect.poll(() => project.ledger().doNotRediscover).toEqual([PENDING]); // exactly once
 });
 
-test("decisions are operable by keyboard, and focus is never dropped to the body", async ({ page }) => {
+test("decisions are operable by keyboard, and focus returns to the report heading after the decided row disappears", async ({ page }) => {
   const project = await migrated(page, { newComponentInSource: true });
 
   await page.getByTestId(`tombstone-${PENDING}`).focus();
   await expect(page.getByTestId(`tombstone-${PENDING}`)).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.getByTestId(`entry-${PENDING}`)).toContainText("tombstoned");
-  expect(project.ledger().doNotRediscover).toEqual([PENDING]);
+  // The entry updates before the agent's save completes, so the file is read until the decision lands, exactly once.
+  await expect.poll(() => project.ledger().doNotRediscover).toEqual([PENDING]);
 
-  // The row that held focus is gone; focus must land somewhere meaningful.
-  const active = await page.evaluate(() => document.activeElement?.tagName.toLowerCase() ?? "");
-  expect(active, "focus fell to the document body after the decided row disappeared").not.toBe("body");
+  // The row that held focus is gone. The view moves focus to the report heading, beside the status message that
+  // says what happened, once the decision has settled. This asserts that focus is restored there; it does not assert
+  // that focus is never on the body at any instant. Between the row's removal and the decision settling, the browser
+  // puts focus on the body, and the heading takes it back. A single read of activeElement could land in that interval.
+  const heading = page.getByTestId("rediscovery-report").getByRole("heading", { name: "Last rediscovery" });
+  await expect(heading, "focus did not return to the report heading after the decided row disappeared").toBeFocused();
 });
 
 test("an acknowledged casualty reads as a decision, not unfinished work (#30)", async ({ page }) => {
