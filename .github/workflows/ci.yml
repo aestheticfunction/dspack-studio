@@ -104,3 +104,28 @@ jobs:
           node-version: 22
       - name: Hosted generation stays off while Workers Builds deploys this merge (public API, 10 minutes)
         run: node apps/composer/scripts/verify-hosted-ai-off.mjs --public-only --watch 600
+
+  # Protocol P0 (docs/repositioning/protocol-check/p0): Composer's A2UI output through five independent validators at
+  # a pinned upstream commit. Non-blocking by design: it reports the conformance baseline and any change from it, and
+  # never gates a merge. It needs network access to GitHub, PyPI, npm and the Dart SDK archive, only in this job.
+  protocol-p0:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Frozen-lockfile install
+        run: pnpm install --frozen-lockfile
+      - name: Pinned upstream A2UI and validators (outside the workspace)
+        run: bash docs/repositioning/protocol-check/p0/setup.sh "$RUNNER_TEMP/p0"
+      - name: Conformance against the recorded baseline (reports, never fails the build)
+        run: bash docs/repositioning/protocol-check/p0/run.sh "$RUNNER_TEMP/p0"

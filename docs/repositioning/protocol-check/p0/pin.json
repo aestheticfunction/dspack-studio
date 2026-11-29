@@ -1,0 +1,83 @@
+{
+  "schema": "composer.protocol-p0-pin/1",
+  "upstream": {
+    "repository": "https://github.com/a2ui-project/a2ui",
+    "commit": "36725eee042da90c526f469f94246f96e16fdc35",
+    "committed": "2026-11-26T03:10:42+00:00",
+    "note": "Upstream has no release tags for the specification; v1.0 is 'current' in specification/versions.json at this commit. specification/v1_0 is byte-identical to the M0 pin 1dbe86a."
+  },
+  "files": {
+    "catalogs/basic/v0_9_1/catalog.json": "8cc94d0a482e67048f9fc989964ca5da56fe42f531d919315a508989fb22e13e",
+    "catalogs/basic/v1/catalog.json": "d4ce11f8fff2da8d5fd0b2793db524f6aa7eef541eefb6fe2b71f0efc17cbfa9",
+    "specification/v0_9_1/json/client_capabilities.json": "fdc1cb07fface742ac6d94c83cec4fbaab311b68770076199312319e0bf71de8",
+    "specification/v0_9_1/json/client_data_model.json": "f7d2ba7aa7599071c1c08a48cf5d5393c41579ea6df253dc4130996b24053a75",
+    "specification/v0_9_1/json/client_to_server.json": "f7150348ba69d6c7e3d5903b9bec770c2e2c5668d4cbb887d20f455b13f270e6",
+    "specification/v0_9_1/json/client_to_server_list.json": "6039f7ce3c5b3f93a0c6348982c5806eb5c857ac8d3aa0824da033d894c2a61b",
+    "specification/v0_9_1/json/client_to_server_list_wrapper.json": "81f281603bf3daecd08b5b836d540874d359e60ede215f1230d968a6a5f2d060",
+    "specification/v0_9_1/json/common_types.json": "a13897d7dbe14c37512c5cbc9b8561782fc3b01e3a6ff114c1f12c82275b5884",
+    "specification/v0_9_1/json/sample.json": "fc2b5398877949aa544300f53822654e3fa547d7c5e335b0a398291c807a4b70",
+    "specification/v0_9_1/json/server_capabilities.json": "0731aadd608b7273a5abfd0aa74a54e0933de5963441f16788d3ee95efef84d8",
+    "specification/v0_9_1/json/server_to_client.json": "8af507228344f5737ae8a7027bc557f7acabfba85be9728e2b0196c35b0fc47d",
+    "specification/v0_9_1/json/server_to_client_list.json": "5f98d24329ee7122d061f0c21cb0e88c09af6e162cf5a4998e486f3ada77771c",
+    "specification/v0_9_1/json/server_to_client_list_wrapper.json": "56eb1a8ada57be87d76663200156bc014f362667ca61d6bb827530cceb117290",
+    "specification/v0_9_1/test/run_tests.py": "81d3e7fc7f10ca778e039c402bf511dde6d483940824ef569d4f304e1e87975b",
+    "specification/v1_0/json/agent_capabilities.json": "6a4282dfb26af95a73d960572a31b91c5d5c89d1f9e54cbb8d24c599afcbc3a2",
+    "specification/v1_0/json/agent_to_renderer.json": "2f575f783fdda0e4d175fe5d331661655e4a4901613262322792dae7e823761d",
+    "specification/v1_0/json/agent_to_renderer_list.json": "3d3fef882fe5cc22932d3a91713defaeeb329126200954c06bf9f2c56df51c56",
+    "specification/v1_0/json/agent_to_renderer_list_wrapper.json": "e306af2521e731db673415115d55b3d0e66453945c071e34298b4cb1dff88014",
+    "specification/v1_0/json/catalog_definition.json": "836a48b2deb7ae76c3b68cb4e79c2faa24cba36d4d5396474894796797364d44",
+    "specification/v1_0/json/common_types.json": "c4e78305be1de73eecb37f8179ba169730250611703683af291b18135a6430dc",
+    "specification/v1_0/json/renderer_capabilities.json": "3ebd2889764d892df16d034643ecd9e3a3fc02f298fa05577b95d9e287e703de",
+    "specification/v1_0/json/renderer_data_model.json": "16f7d6a9aa31fed6fd3a1deb924db14a759ff6514bfe386a0dca8c48389cdbc8",
+    "specification/v1_0/json/renderer_to_agent.json": "58ecde02101f0f37566b5e238dc6ef6af628c3ff312fce0e17ab7670b7215465",
+    "specification/v1_0/json/renderer_to_agent_list.json": "98899d7d16222207af3bfd9aab12aa7b8f68dc8b5267dcf76d867236235ec5d8",
+    "specification/v1_0/json/renderer_to_agent_list_wrapper.json": "a0dbcaf2340def4485c287c19888aa81041ddee75e5717129457d4a39fbcc593",
+    "specification/v1_0/json/sample.json": "7df58a955dfcd5241bfd5631df8fd291eb02d66f2f9a12304d5395517d64202f",
+    "specification/v1_0/test/run_tests.py": "55ef512eee9cc3c9034ebfd3c730adcff3ede7538affdce2bc696c36da79f260",
+    "specification/versions.json": "63897fe18965642d9f056093d65e44fc3c0f8fa862103b929670315514e88842"
+  },
+  "validators": {
+    "official-catalog-schema": {
+      "what": "specification/v1_0/json/catalog_definition.json with common_types.json",
+      "engine": "python jsonschema 4.26.0 (Draft 2020-12) with referencing 0.37.0"
+    },
+    "spec-runner": {
+      "what": "specification/v1_0/test/run_tests.py and specification/v0_9_1/test/run_tests.py, imported unmodified",
+      "engine": "ajv-cli 5.0.0 (ajv 8.20.0) with ajv-formats 3.0.1, the runner's own flags",
+      "deviation": "the runner launches ajv through 'yarn workspace' in the upstream monorepo; P0 runs the same ajv-cli version and flags directly"
+    },
+    "python-a2ui-core": {
+      "what": "python/a2ui_core built from the pinned commit",
+      "version": "0.7.2.dev24",
+      "mode": "STRICT_VALIDATION"
+    },
+    "dart-a2ui-lint": {
+      "what": "dart/a2ui_cli 0.5.0 with dart/a2ui_core 0.9.0 from the pinned commit, resolved outside the Flutter workspace",
+      "sdk": "Dart 3.14.1 stable",
+      "sdkSha256": "759bed01e0aeb50e1a0b0a19474ba5c80c6087ce1d37b3214e475c81a44430e8",
+      "command": "a2ui lint --fatal-warnings --catalog"
+    },
+    "web-core": {
+      "what": "@a2ui/web_core 0.16.1 from npm (the version at the pinned commit's typescript/core/web_core)",
+      "uses": [
+        "Catalog.fromJson",
+        "MessageProcessor with STRICT_VALIDATION",
+        "PayloadValidator"
+      ]
+    }
+  },
+  "composer": {
+    "emitter": "@aestheticfunction/dspack-emit 0.7.0 (as pinned by composer-core)",
+    "renderer": "@a2ui/web_core 0.10.3 with @a2ui/react 0.10.1 (packages/a2ui-ingest)",
+    "bridge": "@ag-ui/a2ui-toolkit 0.0.4 (packages/agui-bridge)"
+  },
+  "transport": {
+    "mcp": {
+      "repository": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "commit": "1f91d4918d3ac1bcba1ecfa06832c2ef1429994c",
+      "schema": "schema/2026-07-28/schema.json",
+      "schemaSha256": "2e3a8972df2154523045cd33e388f8856b3505cbcd7d38d048f3cd3cf6c5d937",
+      "note": "2026-07-28 is LATEST_PROTOCOL_VERSION at this commit. Used only to check the shape of the local agent interface's messages; no MCP SDK, server or client is used."
+    }
+  }
+}

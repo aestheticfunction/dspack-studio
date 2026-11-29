@@ -275,3 +275,15 @@ Authorized after the Playground acceptance and the #144 merge, within the experi
 | 110 | Presentation | A task chooser with each task's preflight; per-task test conditions; an Inspect "Task" tab: objective, status, requirements with evidence links, what did not count, notes, machine-readable contract and evaluation | No governance dashboard; Experience unchanged except the chooser |
 | 111 | Trace export | `composer.playground-trace/2`: version 1 plus task records, selection mode and candidates, tool outputs, synthetic markers and the commitment key in tool input | Version 1 fields keep their meaning; redaction unchanged |
 | 112 | A run that stops | When a run stops before its end (nothing meets the next step, or a proposal is refused), the screen still shown becomes an inert record, "Screen as it was when the run stopped" | Nothing on it is sent any more |
+
+## Protocol P0 and the local agent interface (2026-11-29)
+
+Authorized after #145. Records: [protocol-check/p0/README.md](protocol-check/p0/README.md), [protocol-check/p0/agent-interface/README.md](protocol-check/p0/agent-interface/README.md), [m1/discovery/SERVER-AUTHORIZATION-RECOMMENDATION.md](m1/discovery/SERVER-AUTHORIZATION-RECOMMENDATION.md).
+
+| # | Decision | Answer | Condition or limit |
+|---|---|---|---|
+| 113 | P0 pin | A2UI upstream `36725ee` (v1.0 "current"; `specification/v1_0` unchanged since M0's `1dbe86a`), 28 file hashes, exact validator versions | Re-pinned and re-run before any release claim; no tags exist upstream |
+| 114 | P0 baseline | Five A2UI validators with positive and negative controls, on the hotel and enterprise compositions; a non-blocking CI job that reports changes from the committed baseline | A check whose controls fail counts for nothing; diagnostic rows are never conformance |
+| 115 | Result categories | Schema conformance, renderer processing fidelity, transport and authorization evidence are reported separately | Visual rendering in an upstream renderer is not evidenced by P0 |
+| 116 | Local agent interface | Read-only, MCP-shaped (2026-07-28, stateless) over the existing discovery, eligibility, exact-reference, contract and completeness interfaces; a function, not an endpoint | No credentials, endpoint, rendering, actions or commitments; never accepts a submitted trace; browser-local authority said in every answer |
+| 117 | Recommended protocol sequence | Proposed for the owner, not decided: P2a renderer upgrade first (web_core 0.16.x reads today's 0.9.1 correctly), then P1a catalogs, P1b messages, P2b dual-version rendering and actions | Each step separately authorized; 0.9.1 output byte-identical throughout |
