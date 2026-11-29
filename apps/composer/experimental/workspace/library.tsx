@@ -220,7 +220,7 @@ const GUIDE: Array<{ id: string; title: string; detail: string; composition: str
   { id: "confirm", title: "Try a confirmation step", detail: "Press Reserve: Composer shows what it would send. Nothing is booked.", composition: "hotel-results", version: 1, scenario: "confirm" },
 ];
 
-export function LibraryWorkspace() {
+export function LibraryWorkspace({ start = "library" }: { start?: "library" | "playground" } = {}) {
   const layout = useLayout();
   const headerHeight = useHeaderHeight();
   const tall = useTallEnough();
@@ -267,7 +267,7 @@ export function LibraryWorkspace() {
   const [selection, setSelection] = useState<{ key: string; item: number | null } | null>(null);
   const [leftView, setLeftView] = useState<"compositions" | "structure" | "agents">("compositions");
   // The workspace destination (Interactive Playground): the Library, or the Playground, in the same frame.
-  const [destination, setDestination] = useState<"library" | "playground">("library");
+  const [destination, setDestination] = useState<"library" | "playground">(start);
   const [launch, setLaunch] = useState<PlaygroundLaunch>(null);
   const launchN = useRef(0);
   // The Playground's session outlives a visit to the Library, until the designer starts another.
@@ -325,17 +325,6 @@ export function LibraryWorkspace() {
   }, []);
 
   useEffect(() => setSlot(document.getElementById("cl-header-slot")), []);
-  // Opened from the experimental Projects page's Playground entry (T13): the request is read once.
-  useEffect(() => {
-    try {
-      if (sessionStorage.getItem("composer.experimental.workspace.destination") === "playground") {
-        sessionStorage.removeItem("composer.experimental.workspace.destination");
-        setDestination("playground");
-      }
-    } catch {
-      /* storage unavailable: the Library opens as usual */
-    }
-  }, []);
   // A notice is about the composition it was said for (T10).
   useEffect(() => setNotice(null), [prefs.composition]);
 

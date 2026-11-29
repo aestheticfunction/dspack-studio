@@ -85,7 +85,6 @@ const markers = new Set([
   "composer.playground-trace/",
   "pg-agent-says",
   "projects-playground-entry",
-  "composer.experimental.workspace.destination",
   // State, transition and dialog authoring are experimental only.
   "states-editor",
   "action-flow",
