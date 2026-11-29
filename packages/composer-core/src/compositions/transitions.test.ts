@@ -35,6 +35,12 @@ const BEFORE_03 = [
   "hotel-results@1 232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913",
   "hotel-results@2 29fef68ba0a29981731caf765be49babef5c31433c6cbd16c5f9005c0270038c",
 ];
+/** Drafts added to the packaged file after 0.3 (task planning): insertions only, every earlier definition unchanged. */
+const ADDED_LATER = [
+  "estimate-review@1 0ba225299af90e4864bab879759e5992790f86256fe862f6cb0c4d3c2f591a9c",
+  "project-setup@1 ac24d2c77adaa7ecae0d48f98d496cff277ebaba29a959c3aa13a7220a0ce844",
+  "conversion-review@1 99998a95744e220d99a00e15239a9d3c348712f3b59237b34ddc004d34046739",
+];
 
 describe("compatibility", () => {
   it("every packaged definition is still 0.2, loads as before, and keeps its hash whether read as 0.2 or 0.3", async () => {
@@ -45,12 +51,15 @@ describe("compatibility", () => {
     expect(as02.from).toBe("0.2");
     expect(as03.from).toBe("0.3");
     expect(as02.usable.length).toBe(packaged.compositions.length);
+    const hashes: string[] = [];
     for (const [i, c] of as02.usable.entries()) {
       expect(requiredSidecarVersion(c)).toBe("0.2");
       expect((await compositionPins(as03.usable[i]!)).compositionSha256).toBe((await compositionPins(c)).compositionSha256);
-      // Each hash is exactly what it was before 0.3 existed (computed on the base of this change).
-      expect(`${c.id}@${c.version} ${(await compositionPins(c)).compositionSha256}`).toBe(BEFORE_03[i]);
+      hashes.push(`${c.id}@${c.version} ${(await compositionPins(c)).compositionSha256}`);
     }
+    // Each historical hash is exactly what it was before 0.3 existed (computed on the base of this change); the drafts
+    // added later are pinned too, so neither can drift.
+    expect(hashes.sort()).toEqual([...BEFORE_03, ...ADDED_LATER].sort());
   });
 
   it("the new fields need a 0.3 document: a 0.2 reader refuses them rather than misreading them; an unknown version is refused", () => {

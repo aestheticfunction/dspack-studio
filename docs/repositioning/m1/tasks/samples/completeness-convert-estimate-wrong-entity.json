@@ -1,0 +1,76 @@
+{
+  "schema": "composer.task-completeness/1",
+  "task": {
+    "id": "convert-estimate",
+    "version": 1
+  },
+  "status": "incomplete",
+  "headline": "Incomplete: the confirmed action succeeded, but not every requirement has evidence.",
+  "entity": {
+    "name": "estimateId",
+    "value": "E-1042"
+  },
+  "requirements": [
+    {
+      "id": "reviewed",
+      "text": "The approved estimate was reviewed in this run",
+      "required": true,
+      "met": true,
+      "evidence": [
+        6
+      ],
+      "rejected": [],
+      "note": "Evidence: step 6."
+    },
+    {
+      "id": "configured",
+      "text": "The project's name, owner and start date were provided",
+      "required": true,
+      "met": true,
+      "evidence": [
+        13
+      ],
+      "rejected": [],
+      "note": "Evidence: step 13."
+    },
+    {
+      "id": "validated",
+      "text": "The project details were checked and accepted",
+      "required": true,
+      "met": true,
+      "evidence": [
+        14
+      ],
+      "rejected": [],
+      "note": "Evidence: step 14."
+    },
+    {
+      "id": "confirmed",
+      "text": "The conversion of that estimate was confirmed",
+      "required": true,
+      "met": true,
+      "evidence": [
+        18
+      ],
+      "rejected": [],
+      "note": "Evidence: step 18."
+    },
+    {
+      "id": "created",
+      "text": "The project was created from that estimate",
+      "required": true,
+      "met": false,
+      "evidence": [],
+      "rejected": [
+        {
+          "n": 21,
+          "why": "it succeeded for E-1043, not E-1042"
+        }
+      ],
+      "note": "No evidence: step 21, it succeeded for E-1043, not E-1042."
+    }
+  ],
+  "notes": [
+    "The confirmed action succeeded, but the evidence does not show that the task's own requirements were met. A success alone does not complete it."
+  ]
+}

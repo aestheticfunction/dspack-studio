@@ -27,21 +27,21 @@ import type { Authority } from "./authority";
 import type { CompositionReference } from "./discovery";
 import { Icon } from "./icons";
 import { PlaygroundSession, preflight, type DisplayKind, type Preflight, type PlaygroundContext, type SessionRecord, type SessionSnapshot, type Verdict } from "./session";
-import { FIXTURES, matchGoal, OUTCOMES, taskFor, TASKS, TOOL_ANSWERS, type ScriptedTask, type ToolBehaviour } from "./simulator";
+import { contractOf, defaultConditions, matchGoal, taskFor, TASKS, type Conditions, type ScriptedTask } from "./simulator";
+import type { CompletionStatus, Completeness } from "./completeness";
 
 type Json = Record<string, any>;
 type Panel = "library" | "inspector";
 type Mode = "experience" | "inspect";
-type InspectorTab = "trace" | "screen" | "version";
+type InspectorTab = "trace" | "task" | "screen" | "version";
 export type PlaygroundLaunch = { reference: CompositionReference; title: string; n: number } | null;
 type Launch = { task: string; request: string; pinned?: { reference: CompositionReference; title: string } };
 
 /** What outlives the view while the designer visits the Library: the run, its conditions, its mode and its launch. */
 export interface PlaygroundKeep {
   session: PlaygroundSession | null;
-  /** The tool answers condition, and the commitment outcome condition. */
-  answers: ToolBehaviour;
-  outcome: ToolBehaviour;
+  /** Each task's test conditions, as declared by its contract (tool answers, commitment outcome, …). */
+  conditions: Record<string, Conditions>;
   mode: Mode;
   /** The last launch from the Library already started, so returning to the Playground does not start it again. */
   launched: number | null;
@@ -50,7 +50,8 @@ export interface PlaygroundKeep {
   /** Non-private values typed into the current screen, kept across a visit to the Library (T10). */
   typed: { surfaceId: string; epoch: number; values: Record<string, string> } | null;
 }
-export const newKeep = (): PlaygroundKeep => ({ session: null, answers: "normal", outcome: "normal", mode: "experience", launched: null, run: null, typed: null });
+export const newKeep = (): PlaygroundKeep => ({ session: null, conditions: {}, mode: "experience", launched: null, run: null, typed: null });
+const conditionsOf = (keep: PlaygroundKeep, task: ScriptedTask): Conditions => ({ ...defaultConditions(task), ...keep.conditions[task.id] });
 
 export interface PlaygroundProps {
   layout: "wide" | "medium" | "narrow";
@@ -103,6 +104,29 @@ const RECORD_HEAD: Record<Exclude<DisplayKind, "live">, string> = {
   waiting: "Waiting for the outcome",
   withdrawn: "Screen as it was",
   preview: "Preview of one state",
+  cancelled: "Screen as it was when you cancelled",
+  stopped: "Screen as it was when the run stopped",
+};
+
+const STATUS_TONE: Record<CompletionStatus, "ok" | "warn" | "bad" | "neutral"> = {
+  "not-started": "neutral",
+  "in-progress": "neutral",
+  completed: "ok",
+  incomplete: "warn",
+  pending: "warn",
+  unknown: "warn",
+  failed: "bad",
+  cancelled: "neutral",
+};
+const STATUS_LABEL: Record<CompletionStatus, string> = {
+  "not-started": "Not started",
+  "in-progress": "In progress",
+  completed: "Completed",
+  incomplete: "Incomplete",
+  pending: "Pending",
+  unknown: "Outcome unknown",
+  failed: "Failed",
+  cancelled: "Cancelled",
 };
 
 const sentence = (s: string) => (s ? s[0]!.toUpperCase() + s.slice(1) : s);
@@ -135,6 +159,8 @@ function traceLine(r: SessionRecord): { kind: string; text: string; tone?: "warn
       return { kind: r.diagnostic ? "Test" : "Outcome", text: r.refused ? `${sentence(r.status)} kept; a conflicting outcome was refused` : sentence(r.status), ...(r.refused ? { tone: "warn" as const } : r.status === "succeeded" ? { tone: "ok" as const } : {}) };
     case "authorization":
       return { kind: "Approval", text: r.text, tone: "bad" };
+    case "task":
+      return { kind: r.event === "cancelled" ? "Cancelled" : r.event === "precondition" ? "Not met" : "Refused", text: r.text, tone: r.event === "proposal-refused" ? "bad" : r.event === "precondition" ? "warn" : undefined };
   }
 }
 
@@ -142,8 +168,7 @@ export function PlaygroundView(props: PlaygroundProps) {
   const { layout, open, context, authority, launch, announce, keep } = props;
   const [session, setSession] = useState<PlaygroundSession | null>(keep.session);
   const [snap, setSnap] = useState<SessionSnapshot | null>(() => keep.session?.snapshot() ?? null);
-  const [answers, setAnswersState] = useState<ToolBehaviour>(keep.answers);
-  const [outcome, setOutcomeState] = useState<ToolBehaviour>(keep.outcome);
+  const [conditionState, setConditionState] = useState<Record<string, Conditions>>(keep.conditions);
   const [mode, setModeState] = useState<Mode>(keep.mode);
   const [tab, setTab] = useState<InspectorTab>("trace");
   const [goal, setGoal] = useState("");
@@ -152,20 +177,16 @@ export function PlaygroundView(props: PlaygroundProps) {
   const [withdrawNote, setWithdrawNote] = useState<string | null>(null);
   const [testNote, setTestNote] = useState<string | null>(null);
   const [example, setExample] = useState("");
-  const [check, setCheck] = useState<Preflight | null>(null);
+  const [check, setCheck] = useState<Record<string, Preflight>>({});
   const [newer, setNewer] = useState<string | null>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const logRef = useRef<HTMLOListElement>(null);
   const sessionRef = useRef<PlaygroundSession | null>(keep.session);
   const conditionsRef = useRef<HTMLDetailsElement>(null);
-  const setAnswers = (b: ToolBehaviour) => {
-    keep.answers = b;
-    setAnswersState(b);
-  };
-  const setOutcome = (b: ToolBehaviour) => {
-    keep.outcome = b;
-    setOutcomeState(b);
+  const setCondition = (task: ScriptedTask, group: string, option: string) => {
+    keep.conditions = { ...keep.conditions, [task.id]: { ...conditionsOf(keep, task), [group]: option } };
+    setConditionState(keep.conditions);
   };
 
   // A run kept while the designer visited the Library: follow it again.
@@ -176,13 +197,14 @@ export function PlaygroundView(props: PlaygroundProps) {
     return s.subscribe(() => setSnap(s.snapshot()));
   }, [keep]);
 
-  const effective = () => (keep.answers !== "normal" ? keep.answers : keep.outcome);
-
   const begin = useCallback(
     async (start: Launch | { text: string }) => {
       const ctx = context();
       if (!ctx) return;
-      const next = await PlaygroundSession.create(() => context() ?? ctx, { behaviour: effective });
+      // The conditions are read at each step from what the designer set for this run's task (read through keep).
+      const holder: { s: PlaygroundSession | null } = { s: null };
+      const next = await PlaygroundSession.create(() => context() ?? ctx, { conditions: () => (holder.s?.task ? conditionsOf(keep, holder.s.task) : {}) });
+      holder.s = next;
       sessionRef.current = next;
       keep.session = next;
       keep.typed = null;
@@ -216,7 +238,7 @@ export function PlaygroundView(props: PlaygroundProps) {
       if (r && r.kind === "agent") announce(r.text);
       setTimeout(() => headingRef.current?.focus(), 0);
     },
-    // effective reads keep; context and announce are stable.
+    // conditions are read through keep; context and announce are stable.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [context, announce, keep],
   );
@@ -247,9 +269,9 @@ export function PlaygroundView(props: PlaygroundProps) {
     if (!ctx) return;
     let live = true;
     void (async () => {
-      const startTask = TASKS[0]!;
-      const p = await preflight(ctx, startTask);
-      if (live) setCheck(p);
+      const all: Record<string, Preflight> = {};
+      for (const t of TASKS) all[t.id] = await preflight(ctx, t);
+      if (live) setCheck(all);
       const s = sessionRef.current?.snapshot();
       const runTask = s?.task;
       if (!s || !runTask) return void (live && setNewer(null));
@@ -396,10 +418,12 @@ export function PlaygroundView(props: PlaygroundProps) {
 
   // ---- Modes (J3) ---------------------------------------------------------------------------------------------
   const setMode = (m: Mode) => {
+    const again = m === mode;
     keep.mode = m;
     setModeState(m);
     if (m === "inspect") {
-      setTab("trace");
+      // Entering Inspect shows the Trace; pressing Inspect again only brings the inspector back, on the same tab.
+      if (!again) setTab("trace");
       props.setPanels(layout === "wide" ? { library: open.library, inspector: true } : { library: false, inspector: true });
     } else props.setPanels(layout === "narrow" ? { library: false, inspector: false } : { library: true, inspector: false });
     announce(m === "inspect" ? "Inspect: the trace and test conditions are shown. The run is unchanged." : "Experience: the conversation and the screen. The run is unchanged.");
@@ -422,7 +446,7 @@ export function PlaygroundView(props: PlaygroundProps) {
   const lastTool = lastOf("tool");
   const lastCommitment = [...records].reverse().find((r) => r.kind === "commitment" && !r.diagnostic) as Extract<SessionRecord, { kind: "commitment" }> | undefined;
   const refusedNow = lastScreen?.kind === "refused-surface" ? lastScreen : undefined;
-  const blocked = !display && snap?.ended ? ([...records].reverse().find((r) => r.kind === "discovered" && !r.chosen) as Extract<SessionRecord, { kind: "discovered" }> | undefined) : undefined;
+  const blocked = snap?.ended && (!display || display.kind === "stopped") ? ([...records].reverse().find((r) => r.kind === "discovered" && !r.chosen) as Extract<SessionRecord, { kind: "discovered" }> | undefined) : undefined;
   const lineIsCurrent = !!lastAgent && (!lastScreen || lastAgent.n > lastScreen.n);
   const fields = lastAction && !lastAction.accepted && lastAction.fields && lastAction.n > (lastScreen?.n ?? 0) ? lastAction.fields : null;
   const definitionNow = display ? context()?.loaded.library.get(display.reference.composition, display.reference.version) : undefined;
@@ -438,7 +462,9 @@ export function PlaygroundView(props: PlaygroundProps) {
       Open {title} v{ref.version} in the Library
     </button>
   );
-  const runTitle = (ref: CompositionReference) => task?.steps[Object.keys(task.steps).find((k) => task.steps[k]!.composition === ref.composition) ?? ""]?.title ?? ref.composition;
+  const stepComposition = (step: string) => task?.steps[step]?.composition ?? task?.steps[step]?.suggest ?? "";
+  const runTitle = (ref: CompositionReference) => task?.steps[Object.keys(task.steps).find((k) => stepComposition(k) === ref.composition) ?? ""]?.title ?? ref.composition;
+  const completeness: Completeness | null = useMemo(() => (snap && session ? session.completeness() : null), [snap, session]);
 
   // ---- Conversation panel (concept 1) ------------------------------------------------------------------------
   const conversationPanel = (
@@ -482,7 +508,7 @@ export function PlaygroundView(props: PlaygroundProps) {
       >
         <label className="cl-label" htmlFor="pg-goal">Ask the simulated agent</label>
         <div className="pg-ask__row">
-          <input id="pg-goal" className="af-input cl-input" value={goal} onChange={(e) => setGoal(e.target.value)} placeholder="Reserve a hotel" data-testid="pg-goal" autoComplete="off" />
+          <input id="pg-goal" className="af-input cl-input" value={goal} onChange={(e) => setGoal(e.target.value)} placeholder={TASKS[0]!.title} data-testid="pg-goal" autoComplete="off" />
           <button className="cl-tool" type="submit" data-testid="pg-ask">Send</button>
         </div>
         <p className="pg-hint">It runs scripted tasks only, named by how a request begins: {TASKS.map((t) => `“${t.title}”`).join(", ")}. Nothing else is interpreted.</p>
@@ -497,7 +523,8 @@ export function PlaygroundView(props: PlaygroundProps) {
     setTestNote(text);
     announce(text);
   };
-  const conditionSummary = [TOOL_ANSWERS.find((b) => b.id === answers)!.label, `${sentence(task?.wording.commitment ?? "outcome")} ${OUTCOMES.find((b) => b.id === outcome)!.label.toLowerCase()}`].join(" · ");
+  const current = task ? { ...defaultConditions(task), ...conditionState[task.id] } : {};
+  const conditionSummary = task ? task.conditions.map((g) => { const o = g.options.find((x) => x.id === current[g.id]) ?? g.options[0]!; return g.id === "outcome" ? `${sentence(task.consequential.noun)} ${o.label.toLowerCase()}` : o.label; }).join(" · ") : "";
   const conditions = session && task && (
     <details className="pg-conditions" ref={conditionsRef} data-testid="pg-conditions">
       <summary data-testid="pg-conditions-toggle">
@@ -505,29 +532,26 @@ export function PlaygroundView(props: PlaygroundProps) {
       </summary>
       <div className="pg-conditions__pop" role="group" aria-label="Test conditions">
         <section className="pg-cgroup">
-          <h3 className="pg-ch">Destinations (type one)</h3>
-          <p className="pg-cnote">{Object.values(FIXTURES).map((f) => `${f.name} ${f.note}`).join(" · ")}</p>
+          <h3 className="pg-ch">Synthetic data</h3>
+          <p className="pg-cnote" data-testid="pg-fixtures">{task.wording.fixtures}</p>
         </section>
+        {task.conditions.map((g) => (
+          <fieldset key={g.id} className="pg-cgroup">
+            <legend className="pg-ch">{g.label}</legend>
+            {g.options.map((b) => (
+              <label key={b.id} className="pg-radio" title={b.detail}>
+                <input type="radio" name={`pg-${g.id}`} checked={current[g.id] === b.id} onChange={() => setCondition(task, g.id, b.id)} data-testid={`pg-${g.id}-${b.id}`} />
+                <span>{b.label}</span>
+              </label>
+            ))}
+          </fieldset>
+        ))}
         <fieldset className="pg-cgroup">
-          <legend className="pg-ch">Tool answers</legend>
-          {TOOL_ANSWERS.map((b) => (
-            <label key={b.id} className="pg-radio">
-              <input type="radio" name="pg-answers" checked={answers === b.id} onChange={() => setAnswers(b.id)} data-testid={`pg-answers-${b.id}`} />
-              <span>{b.label}</span>
-            </label>
-          ))}
-        </fieldset>
-        <fieldset className="pg-cgroup">
-          <legend className="pg-ch">{sentence(task.wording.commitment)} outcome</legend>
-          {OUTCOMES.map((b) => (
-            <label key={b.id} className="pg-radio">
-              <input type="radio" name="pg-outcome" checked={outcome === b.id} onChange={() => setOutcome(b.id)} data-testid={`pg-outcome-${b.id}`} />
-              <span>{b.label}</span>
-            </label>
-          ))}
+          <legend className="pg-ch">Open {task.consequential.noun}</legend>
+          {!snap?.open && <p className="pg-cnote">None open.</p>}
           {snap?.open && (
             <div className="pg-cactions" data-testid="pg-reconcile">
-              <span className="pg-cnote">The {task.wording.commitment} is {snap.open.status}{snap.open.reattached ? " (kept from an earlier run on this device)" : ""}. Report its outcome:</span>
+              <span className="pg-cnote">The {task.consequential.noun} is {snap.open.status}{snap.open.reattached ? " (kept from an earlier run on this device)" : ""}. Report its outcome:</span>
               <button className="cl-tool" onClick={() => void session.settle(snap.open!.key, "succeeded", "reconcile")} data-testid="pg-reconcile-succeeded">Tool reports: succeeded</button>
               <button className="cl-tool" onClick={() => void session.settle(snap.open!.key, "failed", "reconcile")} data-testid="pg-reconcile-failed">Tool reports: failed</button>
             </div>
@@ -619,33 +643,42 @@ export function PlaygroundView(props: PlaygroundProps) {
   // ---- Canvas ------------------------------------------------------------------------------------------------
   const startCard = (
     <div className="pg-start" data-testid="pg-start">
-      <p className="pg-start__lead">Experience a journey the way a person would meet it. A simulated agent finds approved screens, fills them with data, and responds to what you type and press.</p>
-      <p className="pg-real-note">Real: the screens are the approved compositions, checked against the design rules as they are shown. Simulated: the agent and its tools. Nothing is booked, paid or sent.</p>
+      <p className="pg-start__lead">Choose a task to experience the way a person would meet it. A simulated agent finds approved screens, fills them with data, and responds to what you type and press.</p>
+      <p className="pg-real-note">Real: the screens are the approved compositions, checked against the design rules as they are shown. Simulated: the agent and its tools. Nothing is booked, created, paid or sent.</p>
       {TASKS.map((t) => {
-        const p = check && check.task === t.id ? check : null;
-        const entry = p?.steps[0];
+        const p = check[t.id] ?? null;
+        // The first step that cannot run (to open in the Library), and every later step that cannot either.
+        const entry = p ? (p.steps.find((x) => !x.ok) ?? p.steps[0]) : undefined;
+        const later = p ? p.steps.filter((x) => !x.ok && x.role === "later") : [];
         return (
           <div key={t.id} className="pg-task" data-testid={`pg-task-${t.id}`} data-ready={p ? String(p.canStart) : undefined}>
             <h3 className="pg-task__title">{t.title}</h3>
-            <p className="pg-task__text">{t.summary}</p>
+            <p className="pg-task__text">{t.purpose}</p>
             {!p ? (
               <p className="pg-hint">Checking which compositions agents can use…</p>
-            ) : p.canStart ? (
+            ) : p.canStart && later.length === 0 ? (
               <p className="pg-ready" data-testid="pg-preflight">
-                Ready: {p.steps.map((s) => (s.chosen ? `${s.title} v${s.chosen.version}` : `${s.title} (not available yet)`)).join(" · ")}
+                Ready: {p.steps.map((s) => `${s.title}${s.chosen ? ` v${s.chosen.version}` : ""}${s.mode === "capability" ? " (by capability)" : ""}`).join(" · ")}
               </p>
             ) : (
               <div className="pg-blocked" data-testid="pg-preflight">
-                <p><strong>Cannot run yet.</strong> {entry!.title} has no version agents can use.</p>
+                {p.canStart ? (
+                  <p><strong>Can start, but cannot finish yet.</strong> A later step has nothing agents can use.</p>
+                ) : (
+                  <p><strong>Cannot run yet.</strong> {entry!.mode === "capability" ? `No composition agents can use meets “${entry!.title}”.` : `${entry!.title} has no version agents can use.`}</p>
+                )}
                 <ul className="pg-reasons">
-                  {entry!.excluded.map((x) => (
+                  {(p.canStart ? [] : entry!.excluded).map((x) => (
                     <li key={x.reference.version}>v{x.reference.version}: {x.reasons.map((r) => r.text).join(" ")}</li>
+                  ))}
+                  {later.map((x) => (
+                    <li key={x.step}>Later: {x.title} {x.mode === "capability" ? "(chosen by capability) has no composition that meets it" : "has no version agents can use"}{x.excluded[0] ? `: ${x.excluded[0].reasons.map((r) => r.text).join(" ")}` : "."}</li>
                   ))}
                 </ul>
               </div>
             )}
             <div className="pg-task__actions">
-              {p && !p.canStart && entry?.open ? (
+              {p && !(p.canStart && later.length === 0) && entry?.open ? (
                 <>
                   <button className="cl-tool cl-tool--primary" onClick={() => props.openInLibrary(entry.open!)} data-testid="pg-fix-in-library">
                     Open {entry.title} v{entry.open.version} in the Library
@@ -668,7 +701,7 @@ export function PlaygroundView(props: PlaygroundProps) {
 
   const blockedPanel = blocked && (
     <div className="pg-state pg-state--bad" role="status" data-testid="pg-blocked">
-      <p className="pg-state__title">{blocked.title} has no version agents can use, so this run stopped.</p>
+      <p className="pg-state__title">{blocked.mode === "capability" ? `No composition agents can use meets “${blocked.title}”, so this run stopped.` : `${blocked.title} has no version agents can use, so this run stopped.`}</p>
       {blocked.excluded.length > 0 && (
         <ul className="pg-reasons">
           {blocked.excluded.map((x) => (
@@ -678,7 +711,7 @@ export function PlaygroundView(props: PlaygroundProps) {
       )}
       <div className="pg-state__actions">
         {(() => {
-          const versions = context()?.loaded.library.entry(task?.steps[blocked.step]?.composition ?? "")?.versions ?? [];
+          const versions = context()?.loaded.library.entry(stepComposition(blocked.step))?.versions ?? [];
           const v = versions[versions.length - 1];
           return v ? (
             <button className="cl-tool cl-tool--primary" onClick={() => props.openInLibrary({ composition: v.id, version: v.version })} data-testid="pg-fix-in-library">
@@ -701,9 +734,36 @@ export function PlaygroundView(props: PlaygroundProps) {
           {display.outcome.lines.map((l) => (
             <p key={l} className="pg-state__line">{l}</p>
           ))}
+          {mode === "inspect" && completeness && completeness.status !== "completed" && (
+            <p className="pg-state__line" data-testid="pg-outcome-task">
+              The tool reported success, but the task is {STATUS_LABEL[completeness.status].toLowerCase()}. <button className="cl-link" onClick={() => setTab("task")}>See why</button>
+            </p>
+          )}
           <div className="pg-state__actions">
             <button className="cl-tool cl-tool--primary" onClick={restart} data-testid="pg-new-run">Start a new run</button>
             {openRef(display.reference, vTitle(title), "pg-outcome-open")}
+          </div>
+        </div>
+      );
+    if (display.kind === "stopped" && !blocked)
+      return (
+        <div className="pg-state pg-state--bad" role="status" data-testid="pg-stopped">
+          <p className="pg-state__title">The run stopped.</p>
+          <p className="pg-state__line">{snap?.ended}</p>
+          <div className="pg-state__actions">
+            <button className="cl-tool" onClick={restart}>{restartLabel}</button>
+          </div>
+        </div>
+      );
+    if (display.kind === "cancelled")
+      return (
+        <div className="pg-state pg-state--neutral" role="status" data-testid="pg-cancelled">
+          <p className="pg-state__title">{display.outcome?.title ?? "Cancelled"}</p>
+          {(display.outcome?.lines ?? []).map((l) => (
+            <p key={l} className="pg-state__line">{l}</p>
+          ))}
+          <div className="pg-state__actions">
+            <button className="cl-tool cl-tool--primary" onClick={restart} data-testid="pg-new-run">Start a new run</button>
           </div>
         </div>
       );
@@ -711,7 +771,7 @@ export function PlaygroundView(props: PlaygroundProps) {
       return (
         <div className="pg-state pg-state--warn" role="status" data-testid="pg-waiting" data-status={snap?.open?.status}>
           <p className="pg-state__title">Waiting for the outcome. Nothing will be sent twice.</p>
-          {mode === "inspect" && <p className="pg-state__line">The {task?.wording.commitment} is {snap?.open?.status ?? "open"}. Report its outcome under Test conditions.</p>}
+          {mode === "inspect" && <p className="pg-state__line">The {task?.consequential.noun} is {snap?.open?.status ?? "open"}. Report its outcome under Test conditions.</p>}
         </div>
       );
     if (display.kind === "withdrawn")
@@ -906,7 +966,7 @@ export function PlaygroundView(props: PlaygroundProps) {
         ...(lastAction ? ([["Last action", <>{lastAction.label ?? lastAction.event.name}: {lastAction.accepted ? "accepted" : (CODE[lastAction.code ?? ""] ?? lastAction.code)}</>]] as Array<[string, ReactNode]>) : []),
         ...(transitionOf(lastJourneySurface) && transitionOf(lastJourneySurface)!.verdict !== "none-declared" ? ([["Transition", <span className={`pg-chip pg-chip--${VERDICT[transitionOf(lastJourneySurface)!.verdict].tone}`}>{VERDICT[transitionOf(lastJourneySurface)!.verdict].label}</span>]] as Array<[string, ReactNode]>) : []),
         ...(lastTool ? ([["Simulated tool", lastTool.summary]] as Array<[string, ReactNode]>) : []),
-        ...(snap?.open || lastCommitment ? ([[sentence(task?.wording.commitment ?? "Commitment"), snap?.open ? `${snap.open.status}: nothing is sent again until it is settled` : `${lastCommitment!.status}`]] as Array<[string, ReactNode]>) : []),
+        ...(snap?.open || lastCommitment ? ([[sentence(task?.consequential.noun ?? "Commitment"), snap?.open ? `${snap.open.status}: nothing is sent again until it is settled` : `${lastCommitment!.status}`]] as Array<[string, ReactNode]>) : []),
       ]
     : [];
 
@@ -916,6 +976,19 @@ export function PlaygroundView(props: PlaygroundProps) {
         return (
           <>
             <p>When this step was reached: {r.chosen ? `the agent chose ${r.title} v${r.chosen.version}, ${r.why[0]}.` : r.refused}</p>
+            <p className="pg-dim">{r.mode === "capability" ? "Chosen by capability: every composition agents can use was compared with what the step declares it needs, by declared data, inputs and actions, not by meaning." : "Fixed: the task names this composition; only its eligible versions were considered."}</p>
+            {r.candidates && r.candidates.length > 0 && r.mode === "capability" && (
+              <details data-testid="pg-candidates">
+                <summary>Candidates ({r.candidates.length})</summary>
+                <ul className="cl-plain">
+                  {r.candidates.map((c) => (
+                    <li key={`${c.reference.composition}@${c.reference.version}`}>
+                      {c.title} v{c.reference.version}: {c.meets ? "meets the step" : `does not meet it: ${c.unmet.join("; ")}`}.
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
             {r.excluded.length > 0 && (
               <ul className="cl-plain">
                 {r.excluded.map((x) => (
@@ -963,15 +1036,15 @@ export function PlaygroundView(props: PlaygroundProps) {
       case "tool":
         return (
           <>
-            <p>{r.summary} It is a synthetic fixture: nothing ran anywhere.</p>
+            <p>{r.summary} {r.synthetic ? "A synthetic prerequisite for a run started midway: shown, never counted as evidence." : "It is a synthetic fixture: nothing ran anywhere."}</p>
             <details className="cl-tech">
-              <summary>Tool input</summary>
-              <pre className="pg-pre">{JSON.stringify(r.input, null, 2)}</pre>
+              <summary>Tool input and answer</summary>
+              <pre className="pg-pre">{JSON.stringify({ input: r.input, ...(r.output ? { output: r.output } : {}) }, null, 2)}</pre>
             </details>
           </>
         );
       case "commitment":
-        return <p>{sentence(task?.wording.commitment ?? "commitment")} {r.status}. {r.note}</p>;
+        return <p>{sentence(task?.consequential.noun ?? "commitment")} {r.status}. {r.note}</p>;
       case "authorization":
         return (
           <>
@@ -1025,6 +1098,63 @@ export function PlaygroundView(props: PlaygroundProps) {
               <pre className="pg-pre" data-testid="pg-trace-json">{JSON.stringify(session.trace(), null, 2)}</pre>
             </details>
           )}
+        </>
+      )}
+    </div>
+  );
+
+  const taskTab = (
+    <div role="tabpanel" id="pg-tab-task" aria-labelledby="pg-tabbtn-task" data-testid="pg-task-tab">
+      {!task || !completeness ? (
+        <p className="pg-empty">Start a task to see what it must accomplish.</p>
+      ) : (
+        <>
+          <p className="pg-asof">Objective</p>
+          <p className="pg-objective" data-testid="pg-objective"><strong>{task.title}.</strong> {task.purpose}</p>
+          <p className={`pg-verdict pg-verdict--${STATUS_TONE[completeness.status]}`} data-testid="pg-completeness" data-status={completeness.status}>
+            <strong>{STATUS_LABEL[completeness.status]}.</strong> {sentence(completeness.headline.replace(/^[^:]+: ?/, ""))}
+            {completeness.entity && <span className="pg-dim"> For {completeness.entity.value}.</span>}
+          </p>
+          <ul className="pg-reqs" data-testid="pg-requirements">
+            {completeness.requirements.map((q) => (
+              <li key={q.id} className={`pg-req${q.met ? " pg-req--met" : ""}`} data-requirement={q.id} data-met={String(q.met)}>
+                <span className="pg-req__mark" aria-hidden="true">{q.met ? "✓" : "○"}</span>
+                <span className="pg-req__body">
+                  <span>{q.text}{q.required ? "" : " (informational)"}</span>
+                  <span className="pg-req__note">
+                    <span className="cl-sr">{q.met ? "Met. " : "Outstanding. "}</span>
+                    {q.met ? "Evidence: " : q.rejected.length ? "Not yet: nothing that counts. " : "Not yet."}
+                    {q.evidence.map((n, i) => (
+                      <span key={n}>{i > 0 ? ", " : ""}<button className="cl-link" onClick={() => inspect(n)} data-testid={`pg-evidence-${q.id}-${n}`}>step {n}</button></span>
+                    ))}
+                  </span>
+                  {q.rejected.length > 0 && (
+                    <details className="pg-req__rejected" data-testid={`pg-rejected-${q.id}`}>
+                      <summary>Did not count ({q.rejected.length})</summary>
+                      <ul className="cl-plain">
+                        {q.rejected.map((x) => (
+                          <li key={`${x.n}-${x.why}`}><button className="cl-link" onClick={() => inspect(x.n)}>Step {x.n}</button>: {x.why}.</li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+          {completeness.notes.length > 0 && (
+            <ul className="cl-plain pg-notes" data-testid="pg-completeness-notes">
+              {completeness.notes.map((n) => <li key={n}>{n}</li>)}
+            </ul>
+          )}
+          <p className="pg-real-note">Judged only from this run's trace: what the tools answered, what the host accepted, and the outcome of what was confirmed. Separate from approval: a screen can pass every design check while the task is incomplete.</p>
+          <details className="cl-tech pg-tech" data-testid="pg-contract">
+            <summary>Task contract and evaluation (machine-readable)</summary>
+            <p className="cl-label">Contract</p>
+            <pre className="pg-pre" data-testid="pg-contract-json">{JSON.stringify(contractOf(task), null, 2)}</pre>
+            <p className="cl-label">Evaluation</p>
+            <pre className="pg-pre" data-testid="pg-completeness-json">{JSON.stringify(completeness, null, 2)}</pre>
+          </details>
         </>
       )}
     </div>
@@ -1106,7 +1236,7 @@ export function PlaygroundView(props: PlaygroundProps) {
     </div>
   );
 
-  const tabs: InspectorTab[] = ["trace", "screen", "version"];
+  const tabs: InspectorTab[] = ["trace", "task", "screen", "version"];
   const inspector = (
     <aside id="cl-inspector" className={`cl-panel cl-panel--inspector pg-panel${open.inspector ? " cl-panel--open" : ""}`} {...props.drawerProps("inspector")} hidden={!open.inspector} tabIndex={-1} ref={(el) => props.panelRef("inspector", el)} data-testid="pg-inspector">
       <div className="cl-panel__head">
@@ -1137,11 +1267,11 @@ export function PlaygroundView(props: PlaygroundProps) {
             }}
             data-testid={`pg-tab-${t}`}
           >
-            {t === "trace" ? "Trace" : t === "screen" ? "Screen" : "Version"}
+            {t === "trace" ? "Trace" : t === "task" ? "Task" : t === "screen" ? "Screen" : "Version"}
           </button>
         ))}
       </div>
-      {tab === "trace" ? traceTab : tab === "screen" ? screenTab : versionTab}
+      {tab === "trace" ? traceTab : tab === "task" ? taskTab : tab === "screen" ? screenTab : versionTab}
     </aside>
   );
 
@@ -1267,6 +1397,15 @@ const PG_CSS = `
 .pg-verdict--warn { border-left-color: var(--warn, #c9a227); }
 .pg-verdict--bad { border-left-color: var(--err, #d9826b); }
 .pg-tech { margin-top: 8px; }
+.pg-objective { margin: 0 0 10px; font-size: 14px; line-height: 1.5; color: var(--fg-body); }
+.pg-reqs { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 8px; }
+.pg-req { display: grid; grid-template-columns: 1.4em minmax(0, 1fr); gap: 6px; font-size: 14px; line-height: 1.45; color: var(--fg-body); }
+.pg-req__mark { color: var(--fg-dim); text-align: center; }
+.pg-req--met .pg-req__mark { color: var(--green-bright); }
+.pg-req__body { display: grid; gap: 2px; min-width: 0; }
+.pg-req__note { font-size: 13px; color: var(--fg-dim); }
+.pg-req__rejected summary { font-size: 13px; color: var(--fg-dim); cursor: pointer; }
+.pg-notes { font-size: 13px; color: var(--fg-body); }
 .pg-pre { max-width: 100%; min-width: 0; overflow: auto; max-height: 280px; font-size: 12px; line-height: 1.4; background: var(--bg-2); padding: 8px; border-radius: 4px; white-space: pre; }
 .pg-tech details { margin: 6px 0; }
 .cl[data-layout="narrow"] .pg-facts div { grid-template-columns: 1fr; gap: 0; }

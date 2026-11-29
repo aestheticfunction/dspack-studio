@@ -1314,6 +1314,1100 @@
           "expect": "ok"
         }
       ]
+    },
+    {
+      "id": "estimate-review",
+      "version": 1,
+      "status": "draft",
+      "name": "Estimate review",
+      "summary": "Lists the estimates a person can act on, shows one estimate's business details and approval status, and says when it cannot be converted.",
+      "parameters": [],
+      "data": [
+        {
+          "name": "estimates",
+          "type": "array",
+          "required": true,
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "props": [
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "minLength": 1,
+                "maxLength": 20
+              },
+              {
+                "name": "title",
+                "type": "string",
+                "required": true,
+                "minLength": 1,
+                "maxLength": 80
+              },
+              {
+                "name": "client",
+                "type": "string",
+                "required": true,
+                "minLength": 1,
+                "maxLength": 60
+              },
+              {
+                "name": "total",
+                "type": "string",
+                "required": true,
+                "minLength": 1,
+                "maxLength": 20
+              },
+              {
+                "name": "status",
+                "type": "string",
+                "required": true,
+                "minLength": 1,
+                "maxLength": 30
+              }
+            ]
+          }
+        },
+        {
+          "name": "selection",
+          "type": "object",
+          "props": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true,
+              "minLength": 1,
+              "maxLength": 20
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "required": true,
+              "minLength": 1,
+              "maxLength": 80
+            },
+            {
+              "name": "client",
+              "type": "string",
+              "required": true,
+              "minLength": 1,
+              "maxLength": 60
+            },
+            {
+              "name": "total",
+              "type": "string",
+              "required": true,
+              "minLength": 1,
+              "maxLength": 20
+            },
+            {
+              "name": "status",
+              "type": "string",
+              "required": true,
+              "minLength": 1,
+              "maxLength": 30
+            },
+            {
+              "name": "validUntil",
+              "type": "string",
+              "required": true,
+              "minLength": 1,
+              "maxLength": 20
+            },
+            {
+              "name": "preparedBy",
+              "type": "string",
+              "required": true,
+              "minLength": 1,
+              "maxLength": 60
+            }
+          ]
+        },
+        {
+          "name": "blocker",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      ],
+      "inputs": [],
+      "actions": [
+        {
+          "name": "choose",
+          "node": "choose",
+          "states": [
+            "list"
+          ],
+          "repeat": {
+            "list": "estimate-options",
+            "each": "estimates",
+            "as": "estimate",
+            "witness": [
+              "estimate.title"
+            ]
+          },
+          "payload": {
+            "estimateId": {
+              "$prop": "estimate.id"
+            }
+          }
+        },
+        {
+          "name": "continue",
+          "node": "continue",
+          "states": [
+            "detail"
+          ],
+          "payload": {
+            "estimateId": {
+              "$prop": "selection.id"
+            }
+          }
+        },
+        {
+          "name": "back",
+          "node": "back",
+          "states": [
+            "detail",
+            "blocked"
+          ]
+        }
+      ],
+      "states": [
+        {
+          "id": "blocked",
+          "purpose": "structured-editing",
+          "guard": {
+            "all": [
+              {
+                "present": "selection"
+              },
+              {
+                "present": "blocker"
+              }
+            ]
+          },
+          "template": {
+            "component": "card",
+            "children": [
+              {
+                "component": "text",
+                "props": {
+                  "type": "display-2"
+                },
+                "text": {
+                  "$concat": [
+                    {
+                      "$prop": "selection.id"
+                    },
+                    " cannot be converted"
+                  ]
+                }
+              },
+              {
+                "component": "text",
+                "props": {
+                  "type": "body"
+                },
+                "text": {
+                  "$prop": "blocker"
+                }
+              },
+              {
+                "component": "metadata-list",
+                "props": {
+                  "items": [
+                    {
+                      "label": "Estimate",
+                      "value": {
+                        "$prop": "selection.title"
+                      }
+                    },
+                    {
+                      "label": "Client",
+                      "value": {
+                        "$prop": "selection.client"
+                      }
+                    },
+                    {
+                      "label": "Status",
+                      "value": {
+                        "$prop": "selection.status"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "component": "button",
+                "id": "back",
+                "props": {
+                  "label": "Back to estimates",
+                  "variant": "secondary"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "detail",
+          "purpose": "structured-editing",
+          "guard": {
+            "present": "selection"
+          },
+          "template": {
+            "component": "card",
+            "children": [
+              {
+                "component": "text",
+                "props": {
+                  "type": "display-2"
+                },
+                "text": {
+                  "$prop": "selection.title"
+                }
+              },
+              {
+                "component": "text",
+                "props": {
+                  "type": "supporting"
+                },
+                "text": {
+                  "$concat": [
+                    "Estimate ",
+                    {
+                      "$prop": "selection.id"
+                    },
+                    " for ",
+                    {
+                      "$prop": "selection.client"
+                    }
+                  ]
+                }
+              },
+              {
+                "component": "metadata-list",
+                "props": {
+                  "items": [
+                    {
+                      "label": "Total",
+                      "value": {
+                        "$prop": "selection.total"
+                      }
+                    },
+                    {
+                      "label": "Approval status",
+                      "value": {
+                        "$prop": "selection.status"
+                      }
+                    },
+                    {
+                      "label": "Valid until",
+                      "value": {
+                        "$prop": "selection.validUntil"
+                      }
+                    },
+                    {
+                      "label": "Prepared by",
+                      "value": {
+                        "$prop": "selection.preparedBy"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "component": "button",
+                "id": "continue",
+                "props": {
+                  "label": "Set up the project",
+                  "variant": "primary"
+                }
+              },
+              {
+                "component": "button",
+                "id": "back",
+                "props": {
+                  "label": "Back to estimates",
+                  "variant": "secondary"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "list",
+          "purpose": "transactional-review",
+          "guard": {
+            "always": true
+          },
+          "template": {
+            "component": "card",
+            "children": [
+              {
+                "component": "text",
+                "props": {
+                  "type": "display-2"
+                },
+                "text": "Estimates"
+              },
+              {
+                "component": "text",
+                "props": {
+                  "type": "supporting"
+                },
+                "text": "Choose an estimate to review before converting it to a project."
+              },
+              {
+                "component": "list",
+                "id": "estimate-options",
+                "children": [
+                  {
+                    "$each": "estimates",
+                    "as": "estimate",
+                    "children": [
+                      {
+                        "component": "selectable-card",
+                        "props": {
+                          "label": {
+                            "$prop": "estimate.title"
+                          }
+                        },
+                        "children": [
+                          {
+                            "component": "metadata-list",
+                            "props": {
+                              "items": [
+                                {
+                                  "label": "Estimate",
+                                  "value": {
+                                    "$prop": "estimate.id"
+                                  }
+                                },
+                                {
+                                  "label": "Client",
+                                  "value": {
+                                    "$prop": "estimate.client"
+                                  }
+                                },
+                                {
+                                  "label": "Total",
+                                  "value": {
+                                    "$prop": "estimate.total"
+                                  }
+                                },
+                                {
+                                  "label": "Status",
+                                  "value": {
+                                    "$prop": "estimate.status"
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "component": "button",
+                            "id": "choose",
+                            "props": {
+                              "label": {
+                                "$concat": [
+                                  "Review ",
+                                  {
+                                    "$prop": "estimate.id"
+                                  }
+                                ]
+                              },
+                              "variant": "secondary"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "estimates",
+          "title": "Four estimates",
+          "expect": "ok",
+          "data": {
+            "estimates": [
+              {
+                "id": "E-1042",
+                "title": "Harbor Clinic fit-out",
+                "client": "Harbor Clinic",
+                "total": "€48,200",
+                "status": "Approved"
+              },
+              {
+                "id": "E-1043",
+                "title": "Riverside office move",
+                "client": "Riverside Partners",
+                "total": "€12,900",
+                "status": "Approved"
+              },
+              {
+                "id": "E-1051",
+                "title": "Warehouse lighting retrofit",
+                "client": "Northgate Logistics",
+                "total": "€31,450",
+                "status": "Awaiting approval"
+              },
+              {
+                "id": "E-1060",
+                "title": "Café terrace extension",
+                "client": "Mill Street Café",
+                "total": "€9,800",
+                "status": "Converted"
+              }
+            ]
+          }
+        },
+        {
+          "id": "detail",
+          "title": "An approved estimate",
+          "expect": "ok",
+          "data": {
+            "estimates": [
+              {
+                "id": "E-1042",
+                "title": "Harbor Clinic fit-out",
+                "client": "Harbor Clinic",
+                "total": "€48,200",
+                "status": "Approved"
+              },
+              {
+                "id": "E-1043",
+                "title": "Riverside office move",
+                "client": "Riverside Partners",
+                "total": "€12,900",
+                "status": "Approved"
+              }
+            ],
+            "selection": {
+              "id": "E-1042",
+              "title": "Harbor Clinic fit-out",
+              "client": "Harbor Clinic",
+              "total": "€48,200",
+              "status": "Approved",
+              "validUntil": "2027-02-28",
+              "preparedBy": "Estimating team"
+            }
+          }
+        },
+        {
+          "id": "blocked",
+          "title": "An estimate awaiting approval",
+          "expect": "ok",
+          "data": {
+            "estimates": [
+              {
+                "id": "E-1042",
+                "title": "Harbor Clinic fit-out",
+                "client": "Harbor Clinic",
+                "total": "€48,200",
+                "status": "Approved"
+              },
+              {
+                "id": "E-1051",
+                "title": "Warehouse lighting retrofit",
+                "client": "Northgate Logistics",
+                "total": "€31,450",
+                "status": "Awaiting approval"
+              }
+            ],
+            "selection": {
+              "id": "E-1051",
+              "title": "Warehouse lighting retrofit",
+              "client": "Northgate Logistics",
+              "total": "€31,450",
+              "status": "Awaiting approval",
+              "validUntil": "2027-01-31",
+              "preparedBy": "Estimating team"
+            },
+            "blocker": "Only an approved estimate can be converted. This one is awaiting approval."
+          }
+        },
+        {
+          "id": "one",
+          "title": "Only one estimate",
+          "expect": "refused",
+          "refusedBy": "rule.review-offers-alternatives",
+          "data": {
+            "estimates": [
+              {
+                "id": "E-1042",
+                "title": "Harbor Clinic fit-out",
+                "client": "Harbor Clinic",
+                "total": "€48,200",
+                "status": "Approved"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "project-setup",
+      "version": 1,
+      "status": "draft",
+      "name": "Project setup",
+      "summary": "Collects what a new project needs from an approved estimate: its name, owner and start date.",
+      "parameters": [],
+      "data": [
+        {
+          "name": "estimate",
+          "type": "object",
+          "required": true,
+          "props": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true,
+              "minLength": 1,
+              "maxLength": 20
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "required": true,
+              "minLength": 1,
+              "maxLength": 80
+            },
+            {
+              "name": "client",
+              "type": "string",
+              "required": true,
+              "minLength": 1,
+              "maxLength": 60
+            },
+            {
+              "name": "total",
+              "type": "string",
+              "required": true,
+              "minLength": 1,
+              "maxLength": 20
+            }
+          ]
+        },
+        {
+          "name": "errors",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        }
+      ],
+      "inputs": [
+        {
+          "name": "projectName",
+          "node": "project-name",
+          "kind": "text",
+          "required": true,
+          "minLength": 3,
+          "maxLength": 80
+        },
+        {
+          "name": "owner",
+          "node": "owner",
+          "kind": "text",
+          "required": true,
+          "minLength": 2,
+          "maxLength": 60
+        },
+        {
+          "name": "startDate",
+          "node": "start-date",
+          "kind": "date",
+          "required": true,
+          "maxLength": 10
+        }
+      ],
+      "actions": [
+        {
+          "name": "review",
+          "node": "review",
+          "states": [
+            "invalid",
+            "ready"
+          ],
+          "carries": [
+            "projectName",
+            "owner",
+            "startDate"
+          ]
+        },
+        {
+          "name": "back",
+          "node": "back",
+          "states": [
+            "invalid",
+            "ready"
+          ]
+        }
+      ],
+      "states": [
+        {
+          "id": "invalid",
+          "purpose": "data-collection",
+          "guard": {
+            "present": "errors"
+          },
+          "template": {
+            "component": "card",
+            "children": [
+              {
+                "component": "text",
+                "props": {
+                  "type": "display-2"
+                },
+                "text": "Set up the project"
+              },
+              {
+                "component": "text",
+                "props": {
+                  "type": "supporting"
+                },
+                "text": {
+                  "$concat": [
+                    "From ",
+                    {
+                      "$prop": "estimate.id"
+                    },
+                    ", ",
+                    {
+                      "$prop": "estimate.title"
+                    },
+                    " (",
+                    {
+                      "$prop": "estimate.total"
+                    },
+                    ")"
+                  ]
+                }
+              },
+              {
+                "component": "text",
+                "props": {
+                  "type": "supporting"
+                },
+                "text": "Some details need another look:"
+              },
+              {
+                "$each": "errors",
+                "as": "error",
+                "children": [
+                  {
+                    "component": "text",
+                    "props": {
+                      "type": "body"
+                    },
+                    "text": {
+                      "$prop": "error"
+                    }
+                  }
+                ]
+              },
+              {
+                "component": "text-input",
+                "id": "project-name",
+                "props": {
+                  "label": "Project name",
+                  "placeholder": "At least 3 characters"
+                }
+              },
+              {
+                "component": "text-input",
+                "id": "owner",
+                "props": {
+                  "label": "Project owner",
+                  "placeholder": "Who leads the project"
+                }
+              },
+              {
+                "component": "text-input",
+                "id": "start-date",
+                "props": {
+                  "label": "Start date",
+                  "placeholder": "YYYY-MM-DD"
+                }
+              },
+              {
+                "component": "button",
+                "id": "review",
+                "props": {
+                  "label": "Review the conversion",
+                  "variant": "primary"
+                }
+              },
+              {
+                "component": "button",
+                "id": "back",
+                "props": {
+                  "label": "Back to the estimate",
+                  "variant": "secondary"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "ready",
+          "purpose": "data-collection",
+          "guard": {
+            "always": true
+          },
+          "template": {
+            "component": "card",
+            "children": [
+              {
+                "component": "text",
+                "props": {
+                  "type": "display-2"
+                },
+                "text": "Set up the project"
+              },
+              {
+                "component": "text",
+                "props": {
+                  "type": "supporting"
+                },
+                "text": {
+                  "$concat": [
+                    "From ",
+                    {
+                      "$prop": "estimate.id"
+                    },
+                    ", ",
+                    {
+                      "$prop": "estimate.title"
+                    },
+                    " (",
+                    {
+                      "$prop": "estimate.total"
+                    },
+                    ")"
+                  ]
+                }
+              },
+              {
+                "component": "text-input",
+                "id": "project-name",
+                "props": {
+                  "label": "Project name",
+                  "placeholder": "At least 3 characters"
+                }
+              },
+              {
+                "component": "text-input",
+                "id": "owner",
+                "props": {
+                  "label": "Project owner",
+                  "placeholder": "Who leads the project"
+                }
+              },
+              {
+                "component": "text-input",
+                "id": "start-date",
+                "props": {
+                  "label": "Start date",
+                  "placeholder": "YYYY-MM-DD"
+                }
+              },
+              {
+                "component": "button",
+                "id": "review",
+                "props": {
+                  "label": "Review the conversion",
+                  "variant": "primary"
+                }
+              },
+              {
+                "component": "button",
+                "id": "back",
+                "props": {
+                  "label": "Back to the estimate",
+                  "variant": "secondary"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "ready",
+          "title": "From an approved estimate",
+          "expect": "ok",
+          "data": {
+            "estimate": {
+              "id": "E-1042",
+              "title": "Harbor Clinic fit-out",
+              "client": "Harbor Clinic",
+              "total": "€48,200"
+            }
+          }
+        },
+        {
+          "id": "invalid",
+          "title": "A start date in the past",
+          "expect": "ok",
+          "data": {
+            "estimate": {
+              "id": "E-1042",
+              "title": "Harbor Clinic fit-out",
+              "client": "Harbor Clinic",
+              "total": "€48,200"
+            },
+            "errors": [
+              "The start date cannot be in the past."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "conversion-review",
+      "version": 1,
+      "status": "draft",
+      "name": "Conversion review",
+      "summary": "Shows the project an estimate will become, and asks for an explicit confirmation before the conversion runs.",
+      "parameters": [],
+      "data": [
+        {
+          "name": "estimate",
+          "type": "object",
+          "required": true,
+          "props": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true,
+              "minLength": 1,
+              "maxLength": 20
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "required": true,
+              "minLength": 1,
+              "maxLength": 80
+            },
+            {
+              "name": "client",
+              "type": "string",
+              "required": true,
+              "minLength": 1,
+              "maxLength": 60
+            },
+            {
+              "name": "total",
+              "type": "string",
+              "required": true,
+              "minLength": 1,
+              "maxLength": 20
+            }
+          ]
+        },
+        {
+          "name": "project",
+          "type": "object",
+          "required": true,
+          "props": [
+            {
+              "name": "name",
+              "type": "string",
+              "required": true,
+              "minLength": 1,
+              "maxLength": 80
+            },
+            {
+              "name": "owner",
+              "type": "string",
+              "required": true,
+              "minLength": 1,
+              "maxLength": 60
+            },
+            {
+              "name": "startDate",
+              "type": "string",
+              "required": true,
+              "minLength": 1,
+              "maxLength": 10
+            }
+          ]
+        }
+      ],
+      "inputs": [],
+      "actions": [
+        {
+          "name": "convert",
+          "node": "convert",
+          "states": [
+            "confirm"
+          ],
+          "payload": {
+            "estimateId": {
+              "$prop": "estimate.id"
+            }
+          },
+          "consequential": true
+        },
+        {
+          "name": "edit",
+          "node": "edit",
+          "states": [
+            "confirm"
+          ]
+        },
+        {
+          "name": "cancel",
+          "node": "cancel",
+          "states": [
+            "confirm"
+          ]
+        }
+      ],
+      "states": [
+        {
+          "id": "confirm",
+          "purpose": "destructive-action",
+          "guard": {
+            "always": true
+          },
+          "template": {
+            "component": "card",
+            "children": [
+              {
+                "component": "text",
+                "props": {
+                  "type": "display-2"
+                },
+                "text": "Review the conversion"
+              },
+              {
+                "component": "metadata-list",
+                "props": {
+                  "items": [
+                    {
+                      "label": "Estimate",
+                      "value": {
+                        "$concat": [
+                          {
+                            "$prop": "estimate.id"
+                          },
+                          ", ",
+                          {
+                            "$prop": "estimate.title"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "label": "Client",
+                      "value": {
+                        "$prop": "estimate.client"
+                      }
+                    },
+                    {
+                      "label": "Project name",
+                      "value": {
+                        "$prop": "project.name"
+                      }
+                    },
+                    {
+                      "label": "Project owner",
+                      "value": {
+                        "$prop": "project.owner"
+                      }
+                    },
+                    {
+                      "label": "Start date",
+                      "value": {
+                        "$prop": "project.startDate"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "component": "alert-dialog",
+                "id": "convert",
+                "props": {
+                  "title": {
+                    "$concat": [
+                      "Convert ",
+                      {
+                        "$prop": "estimate.id"
+                      },
+                      " to a project?"
+                    ]
+                  },
+                  "description": {
+                    "$concat": [
+                      "“",
+                      {
+                        "$prop": "project.name"
+                      },
+                      "” is created for ",
+                      {
+                        "$prop": "estimate.client"
+                      },
+                      ", and the estimate is marked converted. This cannot be undone."
+                    ]
+                  },
+                  "actionLabel": "Convert to project",
+                  "cancelLabel": "Not now"
+                }
+              },
+              {
+                "component": "button",
+                "id": "edit",
+                "props": {
+                  "label": "Change project details",
+                  "variant": "secondary"
+                }
+              },
+              {
+                "component": "button",
+                "id": "cancel",
+                "props": {
+                  "label": "Cancel the conversion",
+                  "variant": "ghost"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "confirm",
+          "title": "Ready to convert",
+          "expect": "ok",
+          "data": {
+            "estimate": {
+              "id": "E-1042",
+              "title": "Harbor Clinic fit-out",
+              "client": "Harbor Clinic",
+              "total": "€48,200"
+            },
+            "project": {
+              "name": "Harbor Clinic fit-out 2027",
+              "owner": "Avery Lindqvist",
+              "startDate": "2027-02-01"
+            }
+          }
+        }
+      ]
     }
   ]
 }

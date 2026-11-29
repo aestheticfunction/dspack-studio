@@ -40,7 +40,7 @@ describe("discovery", () => {
     const d = await discover(ctx);
     expect(d).toMatchObject({ schema: "composer.local-discovery/1", scope: "local-synthetic", published: false });
     expect(refs(d.eligible)).toEqual(["hotel-results@1"]);
-    expect(refs(d.excluded)).toEqual(["hotel-results@2", "hotel-search@1"]);
+    expect(refs(d.excluded)).toEqual(["conversion-review@1", "estimate-review@1", "hotel-results@2", "hotel-search@1", "project-setup@1"]);
     expect(d.excluded.find((x) => x.reference.composition === "hotel-search")!.reasons).toEqual([{ kind: "safety", text: "Member number is private, but its field shows what is typed." }]);
     expect(d.excluded.find((x) => x.reference.version === 2)!.reasons.map((r) => r.kind)).toContain("status");
   });

@@ -34,12 +34,15 @@ describe("the packaged Library", () => {
     expect(v2.status).toBe("draft");
   });
 
-  it("loads with no issue: two compositions, three versions", async () => {
+  it("loads with no issue: five compositions; the three enterprise ones packaged as drafts, never approved", async () => {
     const { library, issues } = await loadLibrary();
     expect(issues).toEqual([]);
     expect(library.entries.map((e) => [e.id, e.approved?.version ?? null, e.draft?.version ?? null])).toEqual([
+      ["conversion-review", null, 1],
+      ["estimate-review", null, 1],
       ["hotel-results", 1, 2],
       ["hotel-search", 1, null],
+      ["project-setup", null, 1],
     ]);
   });
 

@@ -1,0 +1,65 @@
+{
+  "schema": "composer.task-completeness/1",
+  "task": {
+    "id": "convert-estimate",
+    "version": 1
+  },
+  "status": "incomplete",
+  "headline": "Incomplete: the run stopped before every requirement had evidence.",
+  "entity": null,
+  "requirements": [
+    {
+      "id": "reviewed",
+      "text": "The approved estimate was reviewed in this run",
+      "required": true,
+      "met": false,
+      "evidence": [],
+      "rejected": [],
+      "note": "No evidence yet."
+    },
+    {
+      "id": "configured",
+      "text": "The project's name, owner and start date were provided",
+      "required": true,
+      "met": false,
+      "evidence": [],
+      "rejected": [],
+      "note": "No evidence yet."
+    },
+    {
+      "id": "validated",
+      "text": "The project details were checked and accepted",
+      "required": true,
+      "met": false,
+      "evidence": [],
+      "rejected": [],
+      "note": "No evidence yet."
+    },
+    {
+      "id": "confirmed",
+      "text": "The conversion of that estimate was confirmed",
+      "required": true,
+      "met": false,
+      "evidence": [],
+      "rejected": [],
+      "note": "No evidence yet."
+    },
+    {
+      "id": "created",
+      "text": "The project was created from that estimate",
+      "required": true,
+      "met": false,
+      "evidence": [],
+      "rejected": [
+        {
+          "n": 5,
+          "why": "a commitment this run did not accept (recovered from an earlier run)"
+        }
+      ],
+      "note": "No evidence: step 5, a commitment this run did not accept (recovered from an earlier run)."
+    }
+  ],
+  "notes": [
+    "Step 5: a commitment accepted in an earlier run was settled here. It is not evidence for this run."
+  ]
+}
