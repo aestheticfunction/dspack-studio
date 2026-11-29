@@ -96,9 +96,11 @@ async function review(page: Page, estimate = "E-1042") {
 }
 async function configure(page: Page, p: { name?: string; owner?: string; start?: string } = {}) {
   const f = frame(page);
+  await expect(f).not.toHaveAttribute("aria-busy", "true");
   await f.getByLabel("Project name").fill(p.name ?? "Harbor Clinic fit-out 2027");
   await f.getByLabel("Project owner").fill(p.owner ?? "Avery Lindqvist");
   await f.getByLabel("Start date").fill(p.start ?? "2027-02-01");
+  await expect(f.getByLabel("Project name")).toHaveValue(p.name ?? "Harbor Clinic fit-out 2027");
   await f.getByRole("button", { name: "Review the conversion" }).click();
 }
 async function toConfirm(page: Page) {

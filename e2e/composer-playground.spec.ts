@@ -92,12 +92,16 @@ async function startHotel(page: Page) {
 async function search(page: Page, trip: Partial<Record<"destination" | "checkIn" | "checkOut" | "guests" | "member", string>> = {}) {
   const f = frame(page);
   const t = { destination: "Lisbon", checkIn: "2027-03-10", checkOut: "2027-03-13", guests: "2", member: PRIVATE, ...trip };
+  // Type only into a settled screen, and check what was typed before sending it.
+  await expect(f).not.toHaveAttribute("aria-busy", "true");
   await f.getByLabel("Destination").fill("");
   await f.getByLabel("Destination").pressSequentially(t.destination);
   await f.getByLabel("Check-in date").fill(t.checkIn);
   await f.getByLabel("Check-out date").fill(t.checkOut);
   await f.getByLabel("Guests").fill(t.guests);
   await f.getByLabel("Loyalty number (optional)").fill(t.member);
+  await expect(f.getByLabel("Destination")).toHaveValue(t.destination);
+  await expect(f.getByLabel("Check-out date")).toHaveValue(t.checkOut);
   await f.getByRole("button", { name: "Search hotels" }).click();
 }
 async function mode(page: Page, m: "experience" | "inspect") {
