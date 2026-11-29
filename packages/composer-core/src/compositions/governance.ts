@@ -27,6 +27,7 @@
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import {
+  a2uiDialect,
   catalogCompanionSchemas,
   emitSurface,
   extractInstances,
@@ -83,6 +84,8 @@ export interface Governor {
   readonly toolchain: Readonly<Toolchain & { runtime: string }>;
   readonly toolchainSha256: string;
   readonly versions: readonly A2uiVersion[];
+  /** The A2UI protocol version this governor emits instances in: 0.9.1 unless created otherwise. */
+  readonly messageVersion: A2uiVersion;
   lint(surface: unknown): { pass: boolean; failures: GateFailure[]; report: LintReport };
   emit(surface: unknown, surfaceId: string): { ok: true; messages: Json[]; warnings: unknown[] } | { ok: false; failure: GateFailure };
   gates(messages: unknown[]): { pass: boolean; failures: GateFailure[] };
@@ -124,6 +127,11 @@ export async function createGovernor(options: {
   /** The versions of the injected lint and of the emitter (R1A-REVIEW L2). Required. */
   toolchain: Toolchain;
   versions?: readonly A2uiVersion[];
+  /**
+   * The A2UI protocol version instances are emitted in (dspack-emit's emitSurface({ a2uiVersion })): "0.9.1", the
+   * default and what every renderer here reads, or "1.0". It must be one of the gated versions.
+   */
+  messageVersion?: A2uiVersion;
 }): Promise<Governor> {
   const given = options.toolchain as Partial<Toolchain> | undefined;
   for (const part of ["lint", "emit"] as const) {
@@ -135,6 +143,8 @@ export async function createGovernor(options: {
   const contract = deepFreeze(structuredClone(options.contract));
   const profileJson = deepFreeze(structuredClone(options.profileJson));
   const versions = options.versions ?? INSTANCE_A2UI_VERSIONS;
+  const messageVersion = a2uiDialect(options.messageVersion ?? "0.9.1").a2uiVersion;
+  if (!versions.includes(messageVersion)) throw new Error(`createGovernor: messages in A2UI ${messageVersion} would be gated by no catalog (${versions.join(", ")})`);
   const profile = loadProfile(profileJson as never);
   const catalogs = new Map<A2uiVersion, Json>();
   const catalogFailures: GateFailure[] = [];
@@ -177,6 +187,7 @@ export async function createGovernor(options: {
     toolchain,
     toolchainSha256,
     versions,
+    messageVersion,
     catalog: (version) => catalogs.get(version)!,
     lint(surface) {
       const report = options.lintSurface(surface, contract);
@@ -194,7 +205,7 @@ export async function createGovernor(options: {
     },
     emit(surface, surfaceId) {
       try {
-        const r = emitSurface(surface as never, contract as never, { profile, surfaceId });
+        const r = emitSurface(surface as never, contract as never, { profile, surfaceId, a2uiVersion: messageVersion });
         return { ok: true, messages: r.messages as Json[], warnings: r.warnings };
       } catch (error) {
         return { ok: false, failure: { gate: "emit", message: (error instanceof Error ? error.message : String(error)).trim().slice(0, 600) || "refused" } };

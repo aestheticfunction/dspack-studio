@@ -17,7 +17,7 @@
 import { sha256Hex } from "../blocks/digest";
 import type { ExpandedSurface } from "../blocks/expand";
 import { attach, bindingLayoutIssues, INPUT_ROOT, type BoundAction, type BoundInput } from "./bindings";
-import { slug } from "@aestheticfunction/dspack-emit";
+import { a2uiDialect, slug } from "@aestheticfunction/dspack-emit";
 import { templateSites } from "./load";
 import { expandInstance } from "./expand";
 import { deepFreeze, type GateFailure, type Governor } from "./governance";
@@ -187,7 +187,7 @@ async function instantiateOrThrow(governor: Governor, c: CompositionDefinition, 
   const inputValues: Record<string, string> = {};
   for (const i of attached.inputs) inputValues[i.name] = input.inputValues?.[i.name] ?? "";
   const messages = attached.inputs.length > 0
-    ? [...attached.messages, { version: "v0.9", updateDataModel: { surfaceId: input.surfaceId, path: INPUT_ROOT, value: inputValues } }]
+    ? [...attached.messages, { version: a2uiDialect(governor.messageVersion).envelope, updateDataModel: { surfaceId: input.surfaceId, path: INPUT_ROOT, value: inputValues } }]
     : attached.messages;
   const layout = bindingLayoutIssues(messages);
   const t4 = now();

@@ -14,6 +14,8 @@ import { checkVersion, governorFor, loadLibrary } from "./runtime";
 process.env.NEXT_PUBLIC_COMPOSER_TOOLCHAIN ??= JSON.stringify({ lint: "0.0.0-test", emit: "0.0.0-test", runtime: "test" });
 
 const OUT = new URL("../../../../docs/repositioning/protocol-check/p0/cases/instances.json", import.meta.url);
+/** The same cases emitted as A2UI 1.0 (P1b): messages only. Renderer-generated 1.0 action messages are P2b. */
+const OUT_V1_0 = new URL("../../../../docs/repositioning/protocol-check/p0/cases/instances.v1_0.json", import.meta.url);
 /** A synthetic private value: it must never appear in the fixtures, only its redaction. */
 const PRIVATE = "SYNTH-PRIVATE-0000";
 const TIMESTAMP = "2026-11-29T00:00:00.000Z";
@@ -30,9 +32,9 @@ const CASES: Array<{ id: string; composition: string; version: number; scenario:
   { id: "conversion-review-confirm", composition: "conversion-review", version: 1, scenario: "confirm", shows: ["consequential-confirmation", "alert-dialog"] },
 ];
 
-async function build() {
+async function build(messageVersion: "0.9.1" | "1.0" = "0.9.1") {
   const loaded = await loadLibrary();
-  const governor = await governorFor();
+  const governor = await governorFor("none", undefined, messageVersion === "1.0" ? "1.0" : undefined);
   const out: Array<Record<string, unknown>> = [];
   let n = 0;
   for (const c of CASES) {
@@ -68,6 +70,10 @@ async function build() {
       actions,
     });
   }
+  if (messageVersion === "1.0") {
+    for (const c of out) delete c.actions; // renderer-generated 1.0 actions are P2b; the 0.9 action payloads above do not change
+    return { schema: "composer.protocol-p0-cases/1", generatedBy: "apps/composer/experimental/workspace/protocol-cases.test.ts", a2uiVersion: "1.0", cases: out };
+  }
   return { schema: "composer.protocol-p0-cases/1", generatedBy: "apps/composer/experimental/workspace/protocol-cases.test.ts", cases: out };
 }
 
@@ -87,5 +93,22 @@ describe("protocol P0 cases", () => {
     if (process.env.P0_WRITE) writeFileSync(OUT, text);
     expect(existsSync(OUT), "run with P0_WRITE=1 to write the fixtures").toBe(true);
     expect(readFileSync(OUT, "utf8")).toBe(text);
+  });
+
+  it("in A2UI 1.0: the same cases, surfaces and components, written in 1.0, holding no private value", async () => {
+    const v09 = await build();
+    const doc = await build("1.0");
+    const text = JSON.stringify(doc, null, 1) + "\n";
+    expect(text).not.toContain(PRIVATE);
+    expect(doc.cases.map((c) => [c.id, c.surfaceId, c.state, c.reference])).toEqual(v09.cases.map((c) => [c.id, c.surfaceId, c.state, c.reference]));
+    for (const c of doc.cases) {
+      expect(new Set((c.messages as Array<{ version: string }>).map((m) => m.version))).toEqual(new Set(["1.0"]));
+      const ids = (x: typeof c) => (x.messages as any[]).flatMap((m) => m.updateComponents?.components ?? []).map((k: any) => k.id);
+      expect(ids(c)).toEqual(ids(v09.cases.find((y) => y.id === c.id)!));
+      expect(JSON.stringify(c.messages)).not.toMatch(/\{"path":"[^"]*"\}/); // no 0.9 binding object; every binding is {"@path"}
+    }
+    if (process.env.P0_WRITE) writeFileSync(OUT_V1_0, text);
+    expect(existsSync(OUT_V1_0), "run with P0_WRITE=1 to write the fixtures").toBe(true);
+    expect(readFileSync(OUT_V1_0, "utf8")).toBe(text);
   });
 });
