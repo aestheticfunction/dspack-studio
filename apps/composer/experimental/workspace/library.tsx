@@ -66,7 +66,7 @@ import { browserAuthority, type Authority, type AuthorityRecord } from "./author
 import { agentEligibility, type Eligibility } from "./eligibility";
 import { DiscoveryPanel, type LastResolution } from "./discovery-panel";
 import type { CompositionReference } from "./discovery";
-import { PlaygroundView, type PlaygroundKeep, type PlaygroundLaunch } from "./playground";
+import { newKeep, PlaygroundView, type PlaygroundKeep, type PlaygroundLaunch } from "./playground";
 import { acceptedBeforeWithdrawal, keptCommitments, type ListableStore } from "./commitments";
 import { applyAuthority, restoreApproval, shaOf, withdrawApproval } from "./withdrawal";
 
@@ -271,10 +271,15 @@ export function LibraryWorkspace() {
   const [launch, setLaunch] = useState<PlaygroundLaunch>(null);
   const launchN = useRef(0);
   // The Playground's session outlives a visit to the Library, until the designer starts another.
-  const playgroundKeep = useRef<PlaygroundKeep>({ session: null, behaviour: "normal", launched: null });
+  const playgroundKeep = useRef<PlaygroundKeep>(newKeep());
   /** Change destination; on a phone, an open sheet belongs to the destination left behind, so it closes. */
   const go = (to: "library" | "playground") => {
     if (layout === "narrow") setOpen({ library: false, inspector: false });
+    // A notice belongs to what the designer just did in the Library; it is not carried into another destination
+    // or back, where the state it describes may since have changed (T10).
+    setNotice(null);
+    // The Playground opens in Experience on a first run: the conversation beside the screen (J3).
+    if (to === "playground" && destination !== "playground" && layout !== "narrow") setOpen(playgroundKeep.current.mode === "inspect" ? { library: layout === "wide", inspector: true } : { library: true, inspector: false });
     setDestination(to);
   };
   // The last reference a simulated agent resolved: kept while the designer works elsewhere, so it can be asked again.
@@ -320,6 +325,19 @@ export function LibraryWorkspace() {
   }, []);
 
   useEffect(() => setSlot(document.getElementById("cl-header-slot")), []);
+  // Opened from the experimental Projects page's Playground entry (T13): the request is read once.
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem("composer.experimental.workspace.destination") === "playground") {
+        sessionStorage.removeItem("composer.experimental.workspace.destination");
+        setDestination("playground");
+      }
+    } catch {
+      /* storage unavailable: the Library opens as usual */
+    }
+  }, []);
+  // A notice is about the composition it was said for (T10).
+  useEffect(() => setNotice(null), [prefs.composition]);
 
   // Load: the packaged versions, each checked under the packaged rules, a host per version.
   useEffect(() => {
@@ -1299,6 +1317,12 @@ export function LibraryWorkspace() {
             persist({ ...prefs, composition, version, scenario: null, state: null });
             setLeftView("compositions");
           }}
+          openAny={(composition, version) => {
+            persist({ ...prefs, composition, version, scenario: null, state: null, panel: "inspector" });
+            setLeftView("compositions");
+            setTab("design");
+            setOpen(layout === "wide" ? { library: true, inspector: true } : { library: false, inspector: true });
+          }}
           test={(composition, version) => {
             const v = ready.loaded.library.get(composition, version);
             if (v) void testInPlayground(v);
@@ -2210,6 +2234,9 @@ export function LibraryWorkspace() {
           open={open}
           togglePanel={togglePanel}
           showInspector={showInspector}
+          setPanels={setOpen}
+          closeDrawer={closeDrawer}
+          revision={ready}
           drawerProps={drawerProps as (p: Panel) => Record<string, unknown>}
           panelRef={(p, el) => void (panels.current[p] = el)}
           toggleRef={(p, el) => void (toggles.current[p] = el)}
@@ -2222,10 +2249,14 @@ export function LibraryWorkspace() {
           launch={launch}
           keep={playgroundKeep.current}
           withdraw={withdrawExact}
-          openInLibrary={(ref) => {
-            persist({ ...prefs, composition: ref.composition, version: ref.version, scenario: null, state: null });
+          openInLibrary={(target) => {
+            // The exact composition and version, with its inspector open, where its state and fixes are (T2, T10).
+            persist({ ...prefs, composition: target.composition, version: target.version, scenario: null, state: null, panel: "inspector" });
             setLeftView("compositions");
-            go("library");
+            setTab("design");
+            setDestination("library");
+            setOpen(layout === "wide" ? { library: true, inspector: true } : { library: false, inspector: true });
+            setTimeout(() => panels.current.inspector?.focus(), 0);
           }}
           catalog={ready.governors.get("none")!.catalog("0.9.1")}
           announce={setAnnounce}
@@ -2828,8 +2859,7 @@ const CSS = withWorkspaceChoices(`
 .cl-dest__opt:hover { color: var(--fg); }
 .cl-dest__opt--on { background: var(--bg-2); color: var(--fg); font-weight: 600; }
 .cl-test-pg { margin-left: 6px; }
-/* On a phone the canvas comes first: the Playground is reached from the header and the Agents view instead. */
-.cl[data-layout="narrow"] .cl-test-pg { display: none; }
+/* On a phone, Test in Playground stays beside the status, at the phone's 44 px target (T11). */
 .cl-head__scope { font-size: 12px; color: var(--fg-dim); border: 1px solid var(--line); border-radius: 4px; padding: 2px 8px; white-space: nowrap; }
 .cl-head__next summary { list-style: none; cursor: pointer; font-size: 12px; color: var(--fg-dim); white-space: nowrap; padding: 4px 2px; }
 .cl-head__next summary:hover { color: var(--fg-body); }
@@ -3120,16 +3150,16 @@ p.cl-ok, p.cl-bad, p.cl-warn { font-size: 14px; line-height: 1.5; margin: 0 0 8p
 .cl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 899px) {
   .cl-head__next { display: none; }
-  .cl-dest__opt { min-height: 32px; padding: 0 12px; }
+  .cl-dest__opt { min-height: 44px; padding: 0 12px; flex: 1; }
   .cl-head__scope { display: none; }
 }
 /* On a phone the header keeps two rows: the brand and Settings, then the primary nav with the workspace's own
    Library and Playground switch beside it, where it fits. */
 @media (max-width: 720px) {
-  .af-top__in:has(.cl-header-slot) { row-gap: 4px; }
-  .af-top__in:has(.cl-header-slot) .af-nav { width: auto; flex: 1 1 auto; }
-  .cl-header-slot { order: 4; margin-left: auto; }
-  .cl-head { margin-left: 0; }
+  /* J5: the Library and Playground switch keeps 44 px targets on its own row; the header is taller for it. */
+  .cl-header-slot { order: 4; width: 100%; }
+  .cl-head { margin-left: 0; width: 100%; }
+  .cl-dest { display: flex; width: 100%; }
   .cl-toolbar { padding: 8px 0 8px; gap: 6px; margin-bottom: 10px; }
   .cl-title { font-size: 18px; }
   .cl-toolbar__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

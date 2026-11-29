@@ -12,7 +12,7 @@ const short = (sha: string) => `${sha.slice(0, 8)}…`;
 
 export type LastResolution = { ref: CompositionReference; title: string; resolution: Resolution } | null;
 
-export function DiscoveryPanel({ context, revision, open, test, last, setLast }: { context: () => DiscoveryContext | null; revision: unknown; open: (composition: string, version: number) => void; test?: (composition: string, version: number) => void; last: LastResolution; setLast: (l: LastResolution) => void }) {
+export function DiscoveryPanel({ context, revision, open, openAny, test, last, setLast }: { context: () => DiscoveryContext | null; revision: unknown; open: (composition: string, version: number) => void; openAny?: (composition: string, version: number) => void; test?: (composition: string, version: number) => void; last: LastResolution; setLast: (l: LastResolution) => void }) {
   const [result, setResult] = useState<DiscoveryResult | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -92,6 +92,10 @@ export function DiscoveryPanel({ context, revision, open, test, last, setLast }:
                 </li>
               ))}
             </ul>
+            {/* T10: a version that is not eligible opens where its reasons can be addressed. */}
+            <button className="cl-link" onClick={() => (openAny ?? open)(x.reference.composition, x.reference.version)} data-testid={`discovery-open-${x.reference.composition}-${x.reference.version}`}>
+              Open v{x.reference.version} in the Library
+            </button>
           </li>
         ))}
       </ul>

@@ -295,6 +295,24 @@ function Shell() {
               <button className="st-link" onClick={() => setView("library")} style={{ font: "inherit", minHeight: 24 }}>
                 Open the Library
               </button>
+              {" "}or{" "}
+              <button
+                className="st-link"
+                onClick={() => {
+                  // The Library workspace reads this once and opens on its Playground destination (T13).
+                  try {
+                    sessionStorage.setItem("composer.experimental.workspace.destination", "playground");
+                  } catch {
+                    /* storage unavailable: the Library opens as usual */
+                  }
+                  setView("library");
+                }}
+                style={{ font: "inherit", minHeight: 24 }}
+                data-testid="projects-playground-entry"
+              >
+                try a journey in the Playground
+              </button>
+              .
             </p>
           </div>
         )}
