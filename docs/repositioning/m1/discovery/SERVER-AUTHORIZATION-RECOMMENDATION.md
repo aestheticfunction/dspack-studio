@@ -58,3 +58,33 @@ Composer already deploys to Cloudflare Workers. The recommendation stays there a
 4. **Agent credentials.** Who may issue them, their lifetime, and whether MCP clients use Access managed OAuth from the start.
 5. **Tool adapters.** Which real tools, if any, would ever be connected. Real external execution stays out of scope until separately authorized.
 6. **Sequencing.** Recommended: build this service against synthetic tools first, behind Access, with no public agent credentials. Then turn on publication for a single internal agent.
+
+## Refinements after owner review (2026-11-29)
+
+The architecture above is accepted in principle (decision 121). The following refine it for the later implementation authorization. Nothing is provisioned.
+
+| Concern | Refinement |
+|---|---|
+| **Identity is not authorization** | A Cloudflare Access identity only says who a person is. Approving, withdrawing and publishing each require a **project role** held in D1 (`viewer`, `author`, `approver`, `publisher`), checked inside the project's Durable Object on every write. The Worker verifies the Access JWT itself (signature, audience, issuer), rather than trusting a header. A person with no role in a project can do nothing in it |
+| **Tenant and project isolation** | Every entry point (admin API, agent API, alarms, migrations) resolves `(tenant, project)` from the authenticated principal, never from the request body. The object for a project is addressed only by that resolved id. A cross-project test suite sends every route with another project's ids and expects refusal |
+| **Agent credentials** | Issued by a `publisher`, scoped to one project and the published versions only, with a mandatory expiry (90 days at most). Rotation keeps two active secrets during an overlap; revocation takes effect at the next request. Secrets are shown once and stored as SHA-256 hashes, and every use is logged with the credential id, never the secret |
+| **Request-time authorization** | Discover, resolve and act each re-read publication, withdrawal generation and approval in the object, in the same transaction that serves the request. Nothing is cached across requests |
+| **Atomic acceptance and withdrawal ordering** | A consequential action is accepted only in a transaction that also reads the current withdrawal generation. A withdrawal committed first refuses the action; an action committed first is kept and settles normally. Both outcomes are recorded with the generation they saw |
+| **Accepted but not yet invoked** | Use an outbox. The transaction that accepts a commitment writes `accepted`. An alarm then invokes the tool with the idempotency key and records `invoked`, then the outcome. A crash between the two leaves `accepted`, and the alarm retries with the same key. A tool that cannot honour idempotency keys is not eligible to be an adapter |
+| **Durable reconciliation** | `pending` and `unknown` commitments are re-queried by key on an alarm with backoff, up to a ceiling. They then stay `unknown`, visible for a person to settle. Terminal outcomes are final |
+| **Authoritative completeness** | Completeness is computed only from server records: issued surfaces, accepted actions, adapter-reported tool results and commitments, as `evaluateCompletion` does locally. A client never submits evidence |
+| **Retention, residency, deletion** | The pilot uses synthetic data only. Defaults: action records and commitments for 90 days, audit for 1 year, deletion of a project removes its object storage. A residency jurisdiction is chosen before any customer data (outside this authorization) |
+| **Cost and abuse bounds** | Per-credential and per-person rate limits in the Worker; request size limits; a Durable Objects spending limit; alarms bounded per project |
+
+### Private-input transport (decision 119)
+
+P0 showed that an A2UI action payload carries the value typed into a private field. Composer's trace stores only `[sensitive]`, but the protocol carries the real value. Before any external consumption, the whole path must be verified with synthetic values. Composer's local trace redaction is not end-to-end privacy:
+
+- **Renderer to host:** the action message carries the value. It must reach only the host that issued the surface, over TLS.
+- **Transport and infrastructure logs:** Worker logs, Logpush, AG-UI event streams and any proxy must not record action payloads. Log names and redactions only.
+- **Model and agent context:** a private value must never be placed in a model prompt or an agent's tool result. The host passes the redacted form, or a handle the tool adapter resolves server-side.
+- **Diagnostics and audit:** record the redacted event only, as the host's `redact` does today.
+- **Tool adapters:** receive the value only when the declared tool needs it, and never echo it in their results.
+- **Commitments and persisted evidence:** store names and redactions only.
+
+Each point needs a test that sends a synthetic private value and asserts it appears nowhere but the one intended destination.

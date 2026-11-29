@@ -6,23 +6,21 @@
  * catalog JSON (via `buildComponentApi`): this function iterates `catalog.components` and
  * has no hardcoded component-name list. The registry supplies only the hand-authored
  * visual layer:
- *   - `reuseBasic`: delegate the visual to the published Basic Catalog implementation.
  *   - `custom`: a hand-authored React render function.
+ *   - `reuseBasic`: must be empty. `@a2ui/react` 0.13 and later publish no React implementation of the basic
+ *     catalog (it became W3C custom elements in `@a2ui/web_core`), so there is nothing to delegate to. Every registry
+ *     in this repository draws every component itself; a non-empty set is refused rather than rendered as nothing.
  * A catalog component with neither still enters the Catalog (so it is part of the accepted
  * vocabulary) but renders a visible "unimplemented" placeholder, which is distinct from the
  * renderer's "Unknown component" state (a name absent from the Catalog entirely).
  */
 import { createElement, type FC } from "react";
 import { Catalog } from "@a2ui/web_core/v0_9";
-import {
-  basicCatalog,
-  createComponentImplementation,
-  type ReactComponentImplementation,
-} from "@a2ui/react/v0_9";
+import { createComponentImplementation, type ReactComponentImplementation } from "@a2ui/react/v0_9";
 import { buildComponentApi } from "./buildComponentApi";
 
 export interface Registry {
-  /** Component names whose visual is delegated to the Basic Catalog implementation. */
+  /** Must be empty: no React basic catalog is published any more (see above). Kept so registries keep their shape. */
   reuseBasic: Set<string>;
   /** Component name to hand-authored React render function. */
   custom: Record<string, FC<any>>;
@@ -84,6 +82,11 @@ function withBoundSetters(Render: FC<any>): FC<any> {
 }
 
 export function buildCatalog(catalog: Record<string, any>, registry: Registry): BuiltCatalog {
+  if (registry.reuseBasic.size > 0) {
+    throw new Error(
+      `reuseBasic is not supported: @a2ui/react publishes no React basic catalog (since 0.13), so ${[...registry.reuseBasic].join(", ")} would have no visual. Give each a custom render.`,
+    );
+  }
   const names = Object.keys(catalog.components ?? {});
   const impls: ReactComponentImplementation[] = [];
   const unimplemented: string[] = [];
@@ -91,15 +94,6 @@ export function buildCatalog(catalog: Record<string, any>, registry: Registry): 
   for (const name of names) {
     // Accepted schema is derived from the catalog, regardless of how it is rendered.
     const api = buildComponentApi(catalog, name);
-
-    if (registry.reuseBasic.has(name)) {
-      const basic = basicCatalog.components.get(name);
-      if (basic) {
-        // Advertise the catalog-derived schema; reuse the published visual + binder.
-        impls.push({ name, schema: api.schema, render: basic.render });
-        continue;
-      }
-    }
 
     const customRender = registry.custom[name];
     if (customRender) {
@@ -112,4 +106,25 @@ export function buildCatalog(catalog: Record<string, any>, registry: Registry): 
   }
 
   return { catalog: new Catalog(catalog.catalogId, impls), unimplemented, names };
+}
+
+const built = new WeakMap<Registry, Map<string, BuiltCatalog>>();
+
+/**
+ * The renderable Catalog for this catalog and registry, built once per page for each registry and catalog content.
+ *
+ * `@a2ui/react` (0.13 and later) gives every component implementation its own custom element, and custom elements
+ * can never be undefined, so each fresh build defines a new element per component (`a2ui-react-card-2`, `-3`, ...).
+ * The canvas remounts on every surface replacement and every return to a view, and some views derive a new but equal
+ * catalog object on every edit. Building per mount, or per object, would grow the page's element registry without
+ * bound. A Catalog is an immutable definition and the registry's renders hold no per-mount state, so one build is
+ * shared by every surface that uses the same registry and the same catalog content.
+ */
+export function catalogFor(catalog: Record<string, any>, registry: Registry): BuiltCatalog {
+  let byContent = built.get(registry);
+  if (!byContent) built.set(registry, (byContent = new Map()));
+  const key = JSON.stringify(catalog);
+  let entry = byContent.get(key);
+  if (!entry) byContent.set(key, (entry = buildCatalog(catalog, registry)));
+  return entry;
 }

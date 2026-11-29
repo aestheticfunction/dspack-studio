@@ -29,13 +29,14 @@ export function nativeRegistryFor(id: string | undefined): Registry | null {
 }
 
 /**
- * Per-catalog registry cache. A2uiCanvas memoizes catalog ingestion on the
- * registry OBJECT IDENTITY, and the Build canvas calls registryFor in its
- * render body — so repeated calls for the same (id, catalog) must return the
- * SAME object or every render re-ingests the catalog. Keyed by catalog object
- * (stable per emit) then registry id.
+ * Per-catalog registry cache. Catalog ingestion (catalogFor) is shared per
+ * registry OBJECT, and the Build canvas calls registryFor in its render body —
+ * so repeated calls for the same (id, catalog) must return the SAME object.
+ * Keyed by catalog CONTENT, then registry id: the surface editor derives a new
+ * but equal catalog object on every edit, and each new registry would make the
+ * renderer define a new custom element per component for the page's lifetime.
  */
-const registryCache = new WeakMap<object, Map<string, Registry>>();
+const registryCache = new Map<string, Map<string, Registry>>();
 
 /**
  * The registry that draws a catalog's components for a design system.
@@ -48,9 +49,9 @@ const registryCache = new WeakMap<object, Map<string, Registry>>();
  */
 export function registryFor(id: string | undefined, catalog: unknown): Registry {
   const key = id === "shadcn" || id === "astryx" ? id : "wireframe";
-  const cacheable = !!catalog && typeof catalog === "object";
-  if (cacheable) {
-    const hit = registryCache.get(catalog as object)?.get(key);
+  const content = catalog && typeof catalog === "object" ? JSON.stringify(catalog) : null;
+  if (content !== null) {
+    const hit = registryCache.get(content)?.get(key);
     if (hit) return hit;
   }
   const wireframe = wireframeRegistryFor(catalog as never);
@@ -58,10 +59,10 @@ export function registryFor(id: string | undefined, catalog: unknown): Registry 
   // Native wins name-by-name; wireframe supplies the rest. Both native
   // registries have an empty reuseBasic, so precedence is purely the spread.
   const registry: Registry = native ? { reuseBasic: native.reuseBasic, custom: { ...wireframe.custom, ...native.custom } } : wireframe;
-  if (cacheable) {
-    const perCatalog = registryCache.get(catalog as object) ?? new Map<string, Registry>();
+  if (content !== null) {
+    const perCatalog = registryCache.get(content) ?? new Map<string, Registry>();
     perCatalog.set(key, registry);
-    registryCache.set(catalog as object, perCatalog);
+    registryCache.set(content, perCatalog);
   }
   return registry;
 }

@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useState, type FC } from "react";
 import { MessageProcessor, type A2uiClientAction } from "@a2ui/web_core/v0_9";
 import { A2uiSurface, type ReactComponentImplementation } from "@a2ui/react/v0_9";
-import { buildCatalog, type Registry } from "./buildCatalog";
+import { catalogFor, type Registry } from "./buildCatalog";
 
 export type { A2uiClientAction };
 
@@ -23,7 +23,8 @@ export interface A2uiCanvasProps {
 }
 
 export const A2uiCanvas: FC<A2uiCanvasProps> = ({ catalog, registry, messages, onAction }) => {
-  const ingested = useMemo(() => buildCatalog(catalog, registry), [catalog, registry]);
+  // One build per catalog and registry for the page (see catalogFor): the canvas remounts on every replacement.
+  const ingested = useMemo(() => catalogFor(catalog, registry), [catalog, registry]);
   const [surfaces, setSurfaces] = useState<Array<{ id: string; surface: any }>>([]);
 
   useEffect(() => {
