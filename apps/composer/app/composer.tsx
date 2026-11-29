@@ -291,6 +291,23 @@ function Shell() {
             </p>
           </div>
         )}
+        {state.unconfirmedSave && (
+          // Shown wherever the person is: every save is paused until the project is read back.
+          <div style={{ maxWidth: "var(--maxw,1180px)", margin: "0 auto", padding: "8px var(--gut,24px) 0" }}>
+            <div
+              data-testid="decision-unconfirmed"
+              style={{ fontSize: 13, color: "var(--fg-body)", border: "1px solid color-mix(in srgb, var(--warn) 50%, var(--line))", borderRadius: 3, padding: "8px 12px" }}
+            >
+              <p style={{ margin: "0 0 8px" }}>
+                Composer could not confirm whether {state.unconfirmedSave} was saved. Saves are paused, so nothing is written
+                on top of a project that may have changed. Checking reads the project back; it writes nothing.
+              </p>
+              <button className="st-btn" disabled={state.busy !== null} onClick={() => void state.checkSavedState()}>
+                Check what was saved
+              </button>
+            </div>
+          </div>
+        )}
 
         {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && view === "projects" && (
           // Experimental only: one contextual line pointing to the Library from the hub (D0.1).

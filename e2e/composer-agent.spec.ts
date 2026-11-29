@@ -119,7 +119,8 @@ test("Keep nested tombstones the restructured id and the conflict stops being re
   const nestedBefore = JSON.stringify(project.contract().components[CONFLICT_PARENT]);
 
   await page.getByTestId(`keep-nested-${CONFLICT}`).click();
-  await expect(page.getByTestId("notice")).toContainText(/nested/i);
+  // The success sentence, not the "Saving: keeping … nested…" that precedes it.
+  await expect(page.getByTestId("notice")).toContainText(/rediscovery will never re-add the top-level entry/);
   await expect(page.getByTestId(`conflict-${CONFLICT}`)).toHaveCount(0);
   expect(project.ledger().doNotRediscover).toContain(CONFLICT);
 
@@ -135,7 +136,8 @@ test("Restore top-level adds the fresh entry tool-owned and preserves the nested
   const nestedBefore = JSON.stringify(project.contract().components[CONFLICT_PARENT]);
 
   await page.getByTestId(`restore-top-level-${CONFLICT}`).click();
-  await expect(page.getByTestId("notice")).toContainText(/top-level/i);
+  // The success sentence, not the "Saving: restoring … top-level…" that precedes it.
+  await expect(page.getByTestId("notice")).toContainText(/restored as a top-level component/);
 
   const doc = project.contract();
   expect(doc.components[CONFLICT]).toBeDefined();
@@ -329,4 +331,296 @@ test("flows live in project.json: author in Preview, the FILE carries them, reco
   await page.reload();
   await page.getByTestId("nav-preview").click();
   await expect(page.getByTestId("flow-flow.flow-1")).toBeVisible();
+});
+
+/**
+ * Persistence integrity: Composer never says a decision was made when the project did not save it.
+ *
+ * Every decision is a whole-document save through the agent's /project/save. The agent answers in one of four ways:
+ *   - saved (200, ok);
+ *   - refused (200 with findings), which writes nothing;
+ *   - failed (4xx), which writes nothing;
+ *   - an answer lost, or a 5xx, after which the write may or may not have landed.
+ * The tests below drive each decision through each of them against the real agent and real files, and compare what
+ * the screen says with what is on disk.
+ */
+test.describe("persistence integrity", () => {
+  const SYNTHETIC = JSON.stringify({ error: "synthetic save failure" });
+  const failSaves = (page: Page, status = 400) =>
+    page.route("**/project/save", (route) => route.fulfill({ status, contentType: "application/json", body: SYNTHETIC }));
+  /** The request reaches the agent and is written, but the browser never sees the answer. */
+  const loseAnswersAfterWrite = (page: Page) =>
+    page.route("**/project/save", async (route) => {
+      await route.fetch();
+      await route.abort("failed");
+    });
+  const loseAnswersBeforeWrite = (page: Page) => page.route("**/project/save", (route) => route.abort("failed"));
+  const blockConnect = (page: Page) => page.route("**/project/connect", (route) => route.abort("failed"));
+  // Phrases only the success notices use.
+  const SUCCESS = /rediscovery will never re-add|rediscovery may re-add|will be restored from source|stays human-owned/;
+
+  // Each decision handler, as a person reaches it.
+  const decisions: Array<{
+    name: string;
+    options: DemoOptions;
+    before?: (page: Page) => Promise<void>;
+    control: string;
+    /** What the screen shows while the decision is still open. */
+    open: (page: Page) => Promise<void>;
+    /** What the screen shows once it is made. */
+    made: (page: Page) => Promise<void>;
+  }> = [
+    {
+      name: "tombstone a deleted component",
+      options: { newComponentInSource: true },
+      control: `tombstone-${PENDING}`,
+      open: async (page) => {
+        await expect(page.getByTestId(`deletion-${PENDING}`)).toBeVisible();
+        await expect(page.getByTestId(`entry-${PENDING}`)).not.toContainText("tombstoned");
+      },
+      made: async (page) => {
+        await expect(page.getByTestId(`deletion-${PENDING}`)).toHaveCount(0);
+        await expect(page.getByTestId(`entry-${PENDING}`)).toContainText("tombstoned");
+      },
+    },
+    {
+      name: "restore a deleted component",
+      options: { newComponentInSource: true },
+      control: `restore-${PENDING}`,
+      open: async (page) => {
+        await expect(page.getByTestId(`deletion-${PENDING}`)).toBeVisible();
+      },
+      made: async (page) => {
+        await expect(page.getByTestId(`deletion-${PENDING}`)).toHaveCount(0);
+      },
+    },
+    {
+      name: "keep a restructured component nested",
+      options: {},
+      control: `keep-nested-${CONFLICT}`,
+      open: async (page) => {
+        await expect(page.getByTestId(`conflict-${CONFLICT}`)).toBeVisible();
+      },
+      made: async (page) => {
+        await expect(page.getByTestId(`conflict-${CONFLICT}`)).toHaveCount(0);
+      },
+    },
+    {
+      name: "remove a tombstone",
+      options: { newComponentInSource: true },
+      before: async (page) => {
+        await page.getByTestId(`tombstone-${PENDING}`).click();
+        await expect(page.getByTestId(`entry-${PENDING}`)).toContainText("tombstoned");
+      },
+      control: `ownership-untombstone-${PENDING}`,
+      open: async (page) => {
+        await expect(page.getByTestId(`entry-${PENDING}`)).toContainText("tombstoned");
+      },
+      made: async (page) => {
+        await expect(page.getByTestId(`ownership-untombstone-${PENDING}`)).toHaveCount(0);
+      },
+    },
+    {
+      name: "accept a fresh fact",
+      options: { sourceEvolved: true },
+      control: `accept-${ENRICHED}-description`,
+      open: async (page) => {
+        await expect(page.getByTestId(`accept-${ENRICHED}-description`)).toBeVisible();
+      },
+      made: async (page) => {
+        await expect(page.getByTestId(`accept-${ENRICHED}-description`)).toHaveCount(0);
+      },
+    },
+  ];
+
+  for (const d of decisions) {
+    test(`${d.name}: a failed save is reported as not saved, and nothing is shown as decided`, async ({ page }) => {
+      const project = await migrated(page, d.options);
+      await d.before?.(page);
+      const onDisk = JSON.stringify(project.contract());
+      await failSaves(page);
+
+      await page.getByTestId(d.control).click();
+      await expect(page.getByTestId("notice")).toContainText(/not saved/i);
+      await expect(page.getByTestId("notice")).toContainText("synthetic save failure");
+      await expect(page.getByTestId("notice")).not.toContainText(SUCCESS);
+      await d.open(page); // the last confirmed state, not the attempted one
+      expect(JSON.stringify(project.contract())).toBe(onDisk);
+    });
+
+    test(`${d.name}: after a failed save, trying again saves it once`, async ({ page }) => {
+      const project = await migrated(page, d.options);
+      await d.before?.(page);
+      await failSaves(page);
+      await page.getByTestId(d.control).click();
+      await expect(page.getByTestId("notice")).toContainText(/not saved/i);
+
+      await page.unroute("**/project/save");
+      await page.getByTestId(d.control).click();
+      await expect(page.getByTestId("notice")).toContainText(SUCCESS);
+      await d.made(page);
+    });
+
+    test(`${d.name}: an answer lost after the write is reconciled from disk, not retried`, async ({ page }) => {
+      const project = await migrated(page, d.options);
+      await d.before?.(page);
+      const writes: number[] = [];
+      page.on("request", (r) => r.url().endsWith("/project/save") && writes.push(1));
+      await loseAnswersAfterWrite(page);
+
+      await page.getByTestId(d.control).click();
+      await expect(page.getByTestId("notice")).toContainText(SUCCESS);
+      await d.made(page);
+      expect(writes).toHaveLength(1);
+      void project;
+    });
+  }
+
+  test("restore top-level: an answer lost after the tool ran is confirmed from disk, never reported as refused", async ({ page }) => {
+    const project = await migrated(page);
+    await page.route("**/project/rediscover", async (route) => {
+      await route.fetch();
+      await route.abort("failed");
+    });
+    await page.getByTestId(`restore-top-level-${CONFLICT}`).click();
+    await expect(page.getByTestId("notice")).toContainText(/restored as a top-level component \(confirmed from the project/);
+    await expect(page.getByTestId("notice")).not.toContainText(/refused/i);
+    await expect(page.getByTestId(`conflict-${CONFLICT}`)).toHaveCount(0);
+    expect(project.contract().components[CONFLICT]).toBeDefined();
+  });
+
+  test("a 5xx is treated as uncertain and reconciled: here the write did not land", async ({ page }) => {
+    const project = await migrated(page, { newComponentInSource: true });
+    const onDisk = JSON.stringify(project.contract());
+    await failSaves(page, 500);
+    await page.getByTestId(`tombstone-${PENDING}`).click();
+    await expect(page.getByTestId("notice")).toContainText(/not saved/i);
+    await expect(page.getByTestId("notice")).toContainText(/unchanged/i);
+    await expect(page.getByTestId(`deletion-${PENDING}`)).toBeVisible();
+    expect(JSON.stringify(project.contract())).toBe(onDisk);
+  });
+
+  test("a lost answer that cannot be checked pauses decisions until the project is checked", async ({ page }) => {
+    const project = await migrated(page, { newComponentInSource: true });
+    await loseAnswersBeforeWrite(page);
+    await blockConnect(page);
+
+    await page.getByTestId(`tombstone-${PENDING}`).click();
+    await expect(page.getByTestId("notice")).toContainText(/not confirmed/i);
+    await expect(page.getByTestId("notice")).not.toContainText(SUCCESS);
+    const unconfirmed = page.getByTestId("decision-unconfirmed");
+    await expect(unconfirmed).toBeVisible();
+    // Nothing else can be decided on top of a state that may be stale.
+    await expect(page.getByTestId(`tombstone-${PENDING}`)).toBeDisabled();
+    await expect(page.getByTestId(`restore-${PENDING}`)).toBeDisabled();
+    await expect(page.getByTestId(`entry-${PENDING}`)).not.toContainText("tombstoned");
+
+    // Still unreachable: checking says so and stays paused.
+    await unconfirmed.getByRole("button", { name: "Check what was saved" }).click();
+    await expect(page.getByTestId("notice")).toContainText(/cannot reach/i);
+    await expect(unconfirmed).toBeVisible();
+
+    await page.unroute("**/project/connect");
+    await unconfirmed.getByRole("button", { name: "Check what was saved" }).click();
+    await expect(page.getByTestId("notice")).toContainText(/was not saved/i);
+    await expect(unconfirmed).toHaveCount(0);
+    await expect(page.getByTestId(`tombstone-${PENDING}`)).toBeEnabled();
+    expect(project.ledger().doNotRediscover).toEqual([]);
+  });
+
+  test("a lost answer whose write did land is confirmed by checking, and shown as decided", async ({ page }) => {
+    const project = await migrated(page, { newComponentInSource: true });
+    await loseAnswersAfterWrite(page);
+    await blockConnect(page);
+    await page.getByTestId(`tombstone-${PENDING}`).click();
+    await expect(page.getByTestId("decision-unconfirmed")).toBeVisible();
+    await expect(page.getByTestId(`entry-${PENDING}`)).not.toContainText("tombstoned");
+
+    await page.unroute("**/project/connect");
+    await page.getByTestId("decision-unconfirmed").getByRole("button", { name: "Check what was saved" }).click();
+    await expect(page.getByTestId("notice")).toContainText(/was saved/i);
+    await expect(page.getByTestId(`entry-${PENDING}`)).toContainText("tombstoned");
+    await expect(page.getByTestId(`deletion-${PENDING}`)).toHaveCount(0);
+    expect(project.ledger().doNotRediscover).toEqual([PENDING]);
+  });
+
+  test("while a save is in flight the decision is announced as saving, not as made, and cannot be submitted twice", async ({ page }) => {
+    const project = await migrated(page, { newComponentInSource: true });
+    let saves = 0;
+    let release!: () => void;
+    const held = new Promise<void>((r) => (release = r));
+    await page.route("**/project/save", async (route) => {
+      saves += 1;
+      await held;
+      await route.continue();
+    });
+    const button = page.getByTestId(`tombstone-${PENDING}`);
+    await button.click();
+    await expect(page.getByTestId("notice")).toContainText(/saving/i);
+    await expect(page.getByTestId("notice")).not.toContainText(SUCCESS);
+    await expect(page.getByTestId(`entry-${PENDING}`)).not.toContainText("tombstoned");
+    await expect(button).toBeDisabled();
+    await button.dispatchEvent("click");
+    await page.getByTestId(`restore-${PENDING}`).dispatchEvent("click");
+
+    release();
+    await expect(page.getByTestId("notice")).toContainText(/never re-add/i);
+    await expect(page.getByTestId(`entry-${PENDING}`)).toContainText("tombstoned");
+    expect(saves).toBe(1);
+    await expect.poll(() => project.ledger().doNotRediscover).toEqual([PENDING]);
+  });
+
+  test("a failed decision survives a reload as undecided, and the keyboard path keeps focus on the report", async ({ page }) => {
+    const project = await migrated(page, { newComponentInSource: true });
+    await failSaves(page);
+    await page.getByTestId(`tombstone-${PENDING}`).focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByTestId("notice")).toContainText(/not saved/i);
+    await expect(page.getByTestId("notice")).toHaveAttribute("role", "status");
+    await expect(page.getByTestId("rediscovery-report").getByRole("heading", { name: "Last rediscovery" })).toBeFocused();
+
+    await page.unroute("**/project/save");
+    await page.reload();
+    await connect(page, project.root);
+    await page.getByTestId("nav-repository").click();
+    await expect(page.getByTestId(`entry-${PENDING}`)).not.toContainText("tombstoned");
+    expect(project.ledger().doNotRediscover).toEqual([]);
+  });
+
+  test("a component edit whose answer is lost and cannot be checked is not confirmed, and pauses saves where the person is", async ({ page }) => {
+    const project = await migrated(page);
+    const onDisk = JSON.stringify(project.contract());
+    await loseAnswersBeforeWrite(page);
+    await blockConnect(page);
+    await page.getByTestId("nav-inventory").click();
+    await page.getByTestId("inventory-info-card").click();
+    await page.getByTestId("new-prop-name").fill("synthetic");
+    await page.getByTestId("add-prop").click();
+    await expect(page.getByTestId("save-state")).toContainText(/not confirmed/i);
+    // The way out is on this view, not only on the Repository view.
+    await expect(page.getByTestId("decision-unconfirmed").getByRole("button", { name: "Check what was saved" })).toBeVisible();
+    await page.getByTestId("new-prop-name").fill("second");
+    await page.getByTestId("add-prop").click();
+    await expect(page.getByTestId("save-state")).toContainText(/paused/i);
+
+    await page.unroute("**/project/connect");
+    await page.getByTestId("decision-unconfirmed").getByRole("button", { name: "Check what was saved" }).click();
+    await expect(page.getByTestId("notice")).toContainText(/was not saved/i);
+    await expect(page.getByTestId("decision-unconfirmed")).toHaveCount(0);
+    expect(JSON.stringify(project.contract())).toBe(onDisk);
+  });
+
+  test("a component edit whose save fails is never shown as saved", async ({ page }) => {
+    const project = await migrated(page);
+    const onDisk = JSON.stringify(project.contract());
+    await failSaves(page);
+    await page.getByTestId("nav-inventory").click();
+    await page.getByTestId("inventory-info-card").click();
+    await page.getByTestId("new-prop-name").fill("synthetic");
+    await page.getByTestId("add-prop").click();
+    await expect(page.getByTestId("save-state")).toContainText(/not saved/i);
+    await expect(page.getByTestId("save-state")).not.toHaveText(/^saved$/);
+    await expect(page.getByTestId("prop-synthetic")).toHaveCount(0);
+    expect(JSON.stringify(project.contract())).toBe(onDisk);
+  });
 });

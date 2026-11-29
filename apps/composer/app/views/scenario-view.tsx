@@ -18,6 +18,7 @@ import { A2uiCanvas } from "@dspack-studio/a2ui-ingest";
 import { registryFor } from "../registries";
 import { enumMembers } from "../contract-enums";
 import { useComposer } from "../state";
+import { saveIssue } from "../save-outcome";
 import { Eyebrow, ViewHeader, ViewMessage } from "../ui";
 import { surfaceTitle } from "../surface-identity";
 import { browserEmit, lintOneSurface } from "../validation";
@@ -226,9 +227,9 @@ export function ScenarioView() {
       surface: { ...draftSurface },
     };
     doc.examples = [...(doc.examples ?? []).filter((e: any) => e.id !== id && e.id !== editing), entry];
-    const result = await saveContract(doc);
-    if (Array.isArray(result) && result.length > 0) {
-      setIssue(result.map((f) => f.message).join("; "));
+    const result = await saveContract(doc, { label: `saving the surface '${id}'` });
+    if (!result.saved) {
+      setIssue(saveIssue(result));
       return;
     }
     setIssue(null);

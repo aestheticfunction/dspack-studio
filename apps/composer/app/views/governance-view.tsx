@@ -14,6 +14,7 @@
 import { useMemo, useState } from "react";
 import { buildVocabulary } from "@aestheticfunction/dspack-spec/lib/validate.mjs";
 import { useComposer } from "../state";
+import { saveIssue } from "../save-outcome";
 import { ViewHeader, ViewMessage } from "../ui";
 import { contractSurfaces, lintOneSurface } from "../validation";
 
@@ -156,9 +157,9 @@ export function GovernanceView() {
   const commit = async (mutate: (doc: any) => void) => {
     const doc = structuredClone(contract);
     mutate(doc);
-    const result = await saveContract(doc);
-    if (Array.isArray(result) && result.length > 0) {
-      setIssue(result.map((f) => f.message).join("; "));
+    const result = await saveContract(doc, { label: "this rule change" });
+    if (!result.saved) {
+      setIssue(saveIssue(result));
       return false;
     }
     setIssue(null);

@@ -69,6 +69,7 @@ import {
   type ValidatePayload,
 } from "./agent-client";
 import { browserEmit, contractSurfaces, lintOneSurface, validateContract } from "./validation";
+import { classifyAgentSave, notSavedNotice, reconcileSave, type SaveOutcome, type UnconfirmedSave } from "./save-outcome";
 import { streamHostedBuild } from "./hosted-build";
 import {
   loadStoredProviders,
@@ -268,7 +269,12 @@ export interface ComposerState {
   duplicateExample: () => StoredProject | null;
   discover: () => Promise<void>;
   rediscover: () => Promise<void>;
-  saveContract: (doc: Record<string, any>) => Promise<ComposerFinding[] | { savedInMemory: true }>;
+  /** Persist the contract. Only `saved: true` may be described as done (see save-outcome.ts). */
+  saveContract: (doc: Record<string, any>, intent?: { label: string; onConfirmed?: () => void }) => Promise<SaveOutcome>;
+  /** A save whose answer was lost and could not be checked: what it was, while saves are paused. */
+  unconfirmedSave: string | null;
+  /** Read the project back to resolve an unconfirmed save. */
+  checkSavedState: () => Promise<void>;
   saveProfile: (doc: Record<string, any>) => Promise<ComposerFinding[] | { savedInMemory: true }>;
   /** Explicit deletion decisions (ledger v2): restore or tombstone an id. */
   resolveDeletion: (id: string, decision: "restore" | "tombstone") => Promise<void>;
@@ -390,6 +396,15 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
   // would silently drop the first decision. A ref, not state — the guard
   // must hold before React re-renders the disabled buttons.
   const decisionLock = useRef(false);
+  // The contract the project last confirmed, read by a save to tell "not saved" from "saved" after a lost answer.
+  const contractRef = useRef<Record<string, any> | null>(null);
+  useEffect(() => {
+    contractRef.current = contract;
+  }, [contract]);
+  // A save whose answer was lost and could not be checked. Every further save waits for it (a ref, for the same
+  // reason as decisionLock); the state renders the pause and the way out.
+  const unconfirmedRef = useRef<UnconfirmedSave | null>(null);
+  const [unconfirmed, setUnconfirmed] = useState<UnconfirmedSave | null>(null);
 
   useEffect(() => {
     void probeAgent().then((up) => {
@@ -867,12 +882,30 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
     );
   }, [mode, projectPath, profile, recomputeEmit]);
 
-  const saveContract = useCallback(
-    async (doc: Record<string, any>) => {
+  /** Show a contract the project has confirmed: the document, its ledger, and the live emit. */
+  const showConfirmed = useCallback(
+    (doc: Record<string, any>, confirmedLedger?: unknown) => {
+      contractRef.current = doc;
       setContract(doc);
-      void refreshLedger(doc);
+      if (confirmedLedger) setLedger(confirmedLedger as LedgerStatus);
+      else void refreshLedger(doc);
       recomputeEmit(doc, profile);
+    },
+    [refreshLedger, recomputeEmit, profile],
+  );
+
+  /**
+   * Persist the contract. In a browser project the document is the session's own (and its examples delta is stored
+   * per project), so it applies at once. Through the agent, nothing is shown until the project confirms the write:
+   * a refusal or a rejected request leaves the last confirmed document on screen, and an answer that never arrived is
+   * reconciled against the file before anything is said. Only `saved: true` may be described as done.
+   */
+  const saveContract = useCallback(
+    async (doc: Record<string, any>, intent?: { label: string; onConfirmed?: () => void }): Promise<SaveOutcome> => {
       if (mode !== "agent") {
+        setContract(doc);
+        void refreshLedger(doc);
+        recomputeEmit(doc, profile);
         // The project's authored delta — worked examples added or edited on
         // top of its base vocabulary — persists per project id. Recomputed
         // fresh from live-vs-base on every save; the canonical reference (or
@@ -904,27 +937,41 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
             .then((runtime) => runtime.gcProvenance(runtime.memoryProvenanceStore(sessionProvenance), live))
             .catch(() => undefined);
         }
-        return { savedInMemory: true as const };
+        return { saved: true, inMemory: true };
       }
-      const result = await agentSave(projectPath, "contract", doc);
-      if (!result.ok) {
-        setNotice(`Save failed: ${result.error}`);
-        return [];
+      // A save that may have landed is unresolved: anything computed from the document on screen could overwrite it.
+      if (unconfirmedRef.current) {
+        return { saved: false, reason: "failed", message: `saves are paused until Composer checks whether ${unconfirmedRef.current.label} was saved` };
       }
-      if (!result.value.ok) {
-        return result.value.findings.map((f) => ({
-          gate: "document" as const,
-          code: "save",
-          severity: "error" as const,
-          target: f.target ?? f.path ?? "",
-          message: f.message,
-        }));
+      const previous = contractRef.current;
+      const outcome = classifyAgentSave(await agentSave(projectPath, "contract", doc));
+      if (outcome.kind === "saved") {
+        showConfirmed(doc, outcome.ledger);
+        setNotice("Contract saved.");
+        return { saved: true };
       }
-      if (result.value.ledger) setLedger(result.value.ledger);
-      setNotice("Contract saved.");
-      return [];
+      if (outcome.kind === "refused") return { saved: false, reason: "refused", messages: outcome.messages };
+      if (outcome.kind === "failed") return { saved: false, reason: "failed", message: outcome.message };
+      // Uncertain: read the project back before saying anything, and never resend.
+      const judge = (persisted: Record<string, unknown>) => reconcileSave(persisted, doc, previous);
+      const persisted = await agentConnect(projectPath);
+      if (persisted.ok && persisted.value.contract) {
+        const disk = persisted.value.contract as Record<string, any>;
+        const found = judge(disk);
+        if (found === "saved") {
+          showConfirmed(disk, persisted.value.ledger);
+          return { saved: true };
+        }
+        if (found === "not-saved") return { saved: false, reason: "failed", message: `${outcome.message}; the project on disk is unchanged` };
+        showConfirmed(disk, persisted.value.ledger);
+        return { saved: false, reason: "failed", message: `${outcome.message}; the project changed on disk meanwhile, and Composer now shows what is saved there` };
+      }
+      const pending: UnconfirmedSave = { label: intent?.label ?? "this change", judge, onConfirmed: intent?.onConfirmed };
+      unconfirmedRef.current = pending;
+      setUnconfirmed(pending);
+      return { saved: false, reason: "unconfirmed", message: outcome.message };
     },
-    [mode, projectPath, refreshLedger, recomputeEmit, profile, activeProjectId],
+    [mode, projectPath, refreshLedger, recomputeEmit, profile, activeProjectId, showConfirmed],
   );
 
   const saveProfile = useCallback(
@@ -968,19 +1015,27 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
         setNotice(`Cannot ${decision} '${id}': ${result.reason}`);
         return;
       }
-      await saveContract(result.document);
-      setRediscovery((r) =>
-        r
-          ? {
-              ...r,
-              components: {
-                ...r.components,
-                deletedAwaitingDecision: r.components.deletedAwaitingDecision.filter((d) => d !== id),
-                ...(decision === "tombstone" ? { suppressed: [...r.components.suppressed, id] } : {}),
-              },
-            }
-          : r,
-      );
+      const label = decision === "restore" ? `restoring '${id}'` : `tombstoning '${id}'`;
+      const retire = () =>
+        setRediscovery((r) =>
+          r
+            ? {
+                ...r,
+                components: {
+                  ...r.components,
+                  deletedAwaitingDecision: r.components.deletedAwaitingDecision.filter((d) => d !== id),
+                  ...(decision === "tombstone" ? { suppressed: [...r.components.suppressed, id] } : {}),
+                },
+              }
+            : r,
+        );
+      setNotice(`Saving: ${label}…`);
+      const saved = await saveContract(result.document, { label, onConfirmed: retire });
+      if (!saved.saved) {
+        setNotice(notSavedNotice(label, saved));
+        return;
+      }
+      retire();
       setNotice(
         decision === "restore"
           ? `'${id}' will be restored from source on the next rediscovery (deletion memory cleared).`
@@ -1017,19 +1072,27 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
           setNotice(`Cannot keep '${id}' nested: ${result.reason}`);
           return;
         }
-        await saveContract(result.document);
-        setRediscovery((r) =>
-          r
-            ? {
-                ...r,
-                components: {
-                  ...r.components,
-                  restoredConflict: r.components.restoredConflict.filter((c) => c.id !== id),
-                  suppressed: [...r.components.suppressed, id],
-                },
-              }
-            : r,
-        );
+        const label = `keeping '${id}' nested`;
+        const retire = () =>
+          setRediscovery((r) =>
+            r
+              ? {
+                  ...r,
+                  components: {
+                    ...r.components,
+                    restoredConflict: r.components.restoredConflict.filter((c) => c.id !== id),
+                    suppressed: [...r.components.suppressed, id],
+                  },
+                }
+              : r,
+          );
+        setNotice(`Saving: ${label}…`);
+        const saved = await saveContract(result.document, { label, onConfirmed: retire });
+        if (!saved.saved) {
+          setNotice(notSavedNotice(label, saved));
+          return;
+        }
+        retire();
         setNotice(`Keeping '${id}' nested: rediscovery will never re-add the top-level entry (tombstoned; removable in the Repository view).`);
         return;
       }
@@ -1037,9 +1100,41 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
         setNotice("Restoring the top-level entry re-runs dspack-export on your machine; connect through the local agent first.");
         return;
       }
+      if (unconfirmedRef.current) {
+        setNotice(notSavedNotice(`restoring '${id}' top-level`, { saved: false, reason: "failed", message: `paused until Composer checks whether ${unconfirmedRef.current.label} was saved` }));
+        return;
+      }
+      setNotice(`Saving: restoring '${id}' top-level…`);
       const result = await agentRediscover(projectPath, [id]);
       if (!result.ok) {
-        setNotice(`Restore refused: ${result.error}`);
+        // The tool's refusal is its own words; an answer that never arrived is not a refusal, since the run may
+        // have written. Check the project before saying either.
+        if (result.status !== undefined && result.status < 500) {
+          setNotice(`Restore refused: ${result.error}`);
+          return;
+        }
+        const label = `restoring '${id}' top-level`;
+        const judge = (persisted: Record<string, unknown>) =>
+          ((persisted.components as Record<string, unknown> | undefined) ?? {})[id] !== undefined ? ("saved" as const) : ("not-saved" as const);
+        const persisted = await agentConnect(projectPath);
+        if (persisted.ok && persisted.value.contract) {
+          showConfirmed(persisted.value.contract as Record<string, any>, persisted.value.ledger);
+          if (judge(persisted.value.contract as Record<string, unknown>) === "saved") {
+            setRediscovery((r) => (r ? { ...r, components: { ...r.components, restoredConflict: r.components.restoredConflict.filter((c) => c.id !== id) } } : r));
+            setNotice(`'${id}' restored as a top-level component (confirmed from the project after the agent's answer was lost).`);
+          } else {
+            setNotice(notSavedNotice(label, { saved: false, reason: "failed", message: `${result.error}; the project on disk has no top-level '${id}'` }));
+          }
+          return;
+        }
+        const pending: UnconfirmedSave = {
+          label,
+          judge,
+          onConfirmed: () => setRediscovery((r) => (r ? { ...r, components: { ...r.components, restoredConflict: r.components.restoredConflict.filter((c) => c.id !== id) } } : r)),
+        };
+        unconfirmedRef.current = pending;
+        setUnconfirmed(pending);
+        setNotice(notSavedNotice(label, { saved: false, reason: "unconfirmed", message: result.error }));
         return;
       }
       const v = result.value;
@@ -1053,7 +1148,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
         setBusy(null);
       }
     },
-    [contract, mode, projectPath, profile, recomputeEmit, saveContract],
+    [contract, mode, projectPath, profile, recomputeEmit, saveContract, showConfirmed],
   );
 
   const clearTombstone = useCallback(
@@ -1067,7 +1162,13 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
         setNotice(`Cannot remove tombstone '${id}': ${result.reason}`);
         return;
       }
-      await saveContract(result.document);
+      const label = `removing the tombstone on '${id}'`;
+      setNotice(`Saving: ${label}…`);
+      const saved = await saveContract(result.document, { label });
+      if (!saved.saved) {
+        setNotice(notSavedNotice(label, saved));
+        return;
+      }
       setNotice(`Tombstone removed: the next rediscovery may re-add '${id}'.`);
       } finally {
         decisionLock.current = false;
@@ -1076,6 +1177,37 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
     },
     [contract, saveContract],
   );
+
+  /** Resolve an unconfirmed save by reading the project back. Saves resume only once the project has answered. */
+  const checkSavedState = useCallback(async () => {
+    const pending = unconfirmedRef.current;
+    if (!pending || decisionLock.current) return;
+    decisionLock.current = true;
+    setBusy("checking");
+    try {
+      const persisted = await agentConnect(projectPath);
+      if (!persisted.ok || !persisted.value.contract) {
+        setNotice(`Composer still cannot reach the project to check whether ${pending.label} was saved (${persisted.ok ? "no contract on disk" : persisted.error}). Decisions stay paused; check again once the agent is running.`);
+        return;
+      }
+      const disk = persisted.value.contract as Record<string, any>;
+      const found = pending.judge(disk);
+      unconfirmedRef.current = null;
+      setUnconfirmed(null);
+      showConfirmed(disk, persisted.value.ledger);
+      if (found === "saved") {
+        pending.onConfirmed?.();
+        setNotice(`Checked: ${pending.label} was saved.`);
+      } else if (found === "not-saved") {
+        setNotice(`Checked: ${pending.label} was not saved. Nothing changed in the project; you can decide again.`);
+      } else {
+        setNotice(`Checked: the project changed on disk while saving, and Composer now shows what is saved there. Review ${pending.label} and decide again if it is still needed.`);
+      }
+    } finally {
+      decisionLock.current = false;
+      setBusy(null);
+    }
+  }, [projectPath, showConfirmed]);
 
   const acceptFreshFact = useCallback(
     async (componentId: string, fact: FreshFact) => {
@@ -1088,20 +1220,28 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
         setNotice(`Cannot accept ${fact.path} on '${componentId}': ${result.reason}`);
         return;
       }
-      await saveContract(result.document);
-      setRediscovery((r) =>
-        r
-          ? {
-              ...r,
-              components: {
-                ...r.components,
-                preservedEnriched: r.components.preservedEnriched.map((p) =>
-                  p.id === componentId ? { ...p, freshDelta: p.freshDelta.filter((f) => f.path !== fact.path) } : p,
-                ),
-              },
-            }
-          : r,
-      );
+      const label = `accepting ${fact.path} into '${componentId}'`;
+      const retire = () =>
+        setRediscovery((r) =>
+          r
+            ? {
+                ...r,
+                components: {
+                  ...r.components,
+                  preservedEnriched: r.components.preservedEnriched.map((p) =>
+                    p.id === componentId ? { ...p, freshDelta: p.freshDelta.filter((f) => f.path !== fact.path) } : p,
+                  ),
+                },
+              }
+            : r,
+        );
+      setNotice(`Saving: ${label}…`);
+      const saved = await saveContract(result.document, { label, onConfirmed: retire });
+      if (!saved.saved) {
+        setNotice(notSavedNotice(label, saved));
+        return;
+      }
+      retire();
       setNotice(`Accepted ${fact.path} into '${componentId}' (the entry stays human-owned).`);
       } finally {
         decisionLock.current = false;
@@ -1800,6 +1940,8 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
       discover,
       rediscover,
       saveContract,
+      unconfirmedSave: unconfirmed?.label ?? null,
+      checkSavedState,
       saveProfile,
       resolveDeletion,
       resolveConflict,
@@ -1830,7 +1972,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
       experimental,
       setExperimental,
     }),
-    [mode, agentUp, projectPath, manifest, contract, profile, ledger, rediscovery, emit, validate, busy, notice, selected, connect, referenceId, loadReference, referenceExampleIds, projects, activeProject, newProject, openProject, closeProject, renameProject, duplicateProject, deleteProject, importProject, exportProject, blockProvenanceFor, openExample, exampleProject, duplicateExample, discover, rediscover, saveContract, saveProfile, resolveDeletion, resolveConflict, clearTombstone, acceptFreshFact, runEmit, runValidate, flows, saveFlows, buildTurns, buildBusy, buildModels, selectableModels, generationAvailability, activeModel, setActiveModel, providerConfig, storedProviders, openaiKey, configureLocalProvider, readiness, runBuild, acceptBuildTurn, clearBuildThread, flowComposition, experimental, setExperimental],
+    [mode, agentUp, projectPath, manifest, contract, profile, ledger, rediscovery, emit, validate, busy, notice, selected, connect, referenceId, loadReference, referenceExampleIds, projects, activeProject, newProject, openProject, closeProject, renameProject, duplicateProject, deleteProject, importProject, exportProject, blockProvenanceFor, openExample, exampleProject, duplicateExample, discover, rediscover, saveContract, unconfirmed, checkSavedState, saveProfile, resolveDeletion, resolveConflict, clearTombstone, acceptFreshFact, runEmit, runValidate, flows, saveFlows, buildTurns, buildBusy, buildModels, selectableModels, generationAvailability, activeModel, setActiveModel, providerConfig, storedProviders, openaiKey, configureLocalProvider, readiness, runBuild, acceptBuildTurn, clearBuildThread, flowComposition, experimental, setExperimental],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

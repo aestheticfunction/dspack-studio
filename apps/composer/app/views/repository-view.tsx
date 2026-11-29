@@ -57,7 +57,9 @@ function progressRows(state: ReturnType<typeof useComposer>): Array<{ label: str
  * its own — the buttons ARE the acceptance.
  */
 function RediscoveryReport() {
-  const { rediscovery, resolveDeletion, resolveConflict, acceptFreshFact, busy } = useComposer();
+  const { rediscovery, resolveDeletion, resolveConflict, acceptFreshFact, busy, unconfirmedSave } = useComposer();
+  // Nothing is decided on top of a save that may or may not have landed.
+  const locked = busy !== null || unconfirmedSave !== null;
   // A decided row disappears from under the pointer; keyboard users would
   // otherwise be dropped to the document body. Focus returns to the report
   // heading, next to the status message that says what happened.
@@ -109,7 +111,7 @@ function RediscoveryReport() {
               <span style={{ fontFamily: "var(--mono)", fontSize: 12, flex: 1 }}>{id}</span>
               <button
                 className="st-btn"
-                disabled={busy !== null}
+                disabled={locked}
                 aria-label={`Restore ${id}`}
                 onClick={decide(() => resolveDeletion(id, "restore"))}
                 data-testid={`restore-${id}`}
@@ -118,7 +120,7 @@ function RediscoveryReport() {
               </button>
               <button
                 className="st-btn st-btn--dashed"
-                disabled={busy !== null}
+                disabled={locked}
                 aria-label={`Never rediscover ${id}`}
                 onClick={decide(() => resolveDeletion(id, "tombstone"))}
                 data-testid={`tombstone-${id}`}
@@ -145,7 +147,7 @@ function RediscoveryReport() {
               </span>
               <button
                 className="st-btn"
-                disabled={busy !== null}
+                disabled={locked}
                 aria-label={`Keep ${id} nested`}
                 onClick={decide(() => resolveConflict(id, "keep-nested"))}
                 data-testid={`keep-nested-${id}`}
@@ -154,7 +156,7 @@ function RediscoveryReport() {
               </button>
               <button
                 className="st-btn st-btn--dashed"
-                disabled={busy !== null}
+                disabled={locked}
                 aria-label={`Restore ${id} as a top-level component`}
                 onClick={decide(() => resolveConflict(id, "restore-top-level"))}
                 data-testid={`restore-top-level-${id}`}
@@ -183,7 +185,7 @@ function RediscoveryReport() {
                 </span>
                 <button
                   className="st-btn"
-                  disabled={busy !== null}
+                  disabled={locked}
                   aria-label={`Accept ${fact.path} for ${p.id}`}
                   onClick={decide(() => acceptFreshFact(p.id, fact))}
                   data-testid={`accept-${p.id}${fact.path.replaceAll("/", "-")}`}
@@ -201,7 +203,8 @@ function RediscoveryReport() {
 
 export function RepositoryView({ onNavigate }: { onNavigate: (view: View) => void }) {
   const state = useComposer();
-  const { mode, manifest, ledger, discover, rediscover, clearTombstone, resolveDeletion, busy } = state;
+  const { mode, manifest, ledger, discover, rediscover, clearTombstone, resolveDeletion, busy, unconfirmedSave } = state;
+  const locked = busy !== null || unconfirmedSave !== null;
   const rows = progressRows(state);
 
   return (
@@ -215,10 +218,10 @@ export function RepositoryView({ onNavigate }: { onNavigate: (view: View) => voi
         </p>
         {mode === "agent" && manifest?.exportConfigPath && (
           <div style={{ marginTop: 14, display: "flex", gap: 8, alignItems: "baseline", flexWrap: "wrap" }}>
-            <button className="st-btn" disabled={busy !== null} onClick={() => void rediscover()} data-testid="rediscover">
+            <button className="st-btn" disabled={locked} onClick={() => void rediscover()} data-testid="rediscover">
               Rediscover
             </button>
-            <button className="st-btn st-btn--dashed" disabled={busy !== null} onClick={() => void discover()} data-testid="discover">
+            <button className="st-btn st-btn--dashed" disabled={locked} onClick={() => void discover()} data-testid="discover">
               First bootstrap
             </button>
             <p style={{ fontSize: 12, color: "var(--fg-dim)", flexBasis: "100%" }}>
@@ -298,7 +301,7 @@ export function RepositoryView({ onNavigate }: { onNavigate: (view: View) => voi
                             <>
                               <button
                                 className="st-btn"
-                                disabled={busy !== null}
+                                disabled={locked}
                                 aria-label={`Restore ${e.id} from the ownership panel`}
                                 onClick={() => void resolveDeletion(e.id, "restore")}
                                 data-testid={`ownership-restore-${e.id}`}
@@ -307,7 +310,7 @@ export function RepositoryView({ onNavigate }: { onNavigate: (view: View) => voi
                               </button>{" "}
                               <button
                                 className="st-btn st-btn--dashed"
-                                disabled={busy !== null}
+                                disabled={locked}
                                 aria-label={`Never rediscover ${e.id}, from the ownership panel`}
                                 onClick={() => void resolveDeletion(e.id, "tombstone")}
                                 data-testid={`ownership-tombstone-${e.id}`}
@@ -319,7 +322,7 @@ export function RepositoryView({ onNavigate }: { onNavigate: (view: View) => voi
                           {(e.state === "tombstoned" || e.alsoTombstoned) && (
                             <button
                               className="st-btn st-btn--dashed"
-                              disabled={busy !== null}
+                              disabled={locked}
                               aria-label={`Remove the tombstone from ${e.id}`}
                               onClick={() => void clearTombstone(e.id)}
                               data-testid={`ownership-untombstone-${e.id}`}

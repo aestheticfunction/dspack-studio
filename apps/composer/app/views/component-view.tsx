@@ -10,6 +10,7 @@
 import { useState } from "react";
 import { enumMembers, parseEnumValues } from "../contract-enums";
 import { useComposer } from "../state";
+import { saveIssue } from "../save-outcome";
 import { ViewMessage } from "../ui";
 
 const field = {
@@ -37,8 +38,16 @@ export function ComponentView() {
   const update = async (mutate: (draft: any) => void) => {
     const draft = structuredClone(contract);
     mutate(draft.components[selected]);
-    const result = await saveContract(draft);
-    setSaved(Array.isArray(result) && result.length > 0 ? result[0].message : mode === "demo" ? "saved for this session (browser)" : "saved");
+    const result = await saveContract(draft, { label: `the change to '${selected}'` });
+    setSaved(
+      result.saved
+        ? result.inMemory
+          ? "saved for this session (browser)"
+          : "saved"
+        : result.reason === "refused"
+          ? `not saved: ${result.messages[0]}`
+          : saveIssue(result),
+    );
   };
 
   const addProp = () =>
