@@ -1,0 +1,28 @@
+Failing-first evidence, Playground refinement (review of #144 at adc40bf), 2026-11-29.
+
+T1: the old matcher (adc40bf simulator.ts) and the new one, on the review's twenty requests:
+Reserve a restaurant                   old:STARTS   new:refused
+Book a meeting room                    old:STARTS   new:refused
+I do not want to reserve a hotel       old:STARTS   new:refused
+Cancel my hotel reservation            old:STARTS   new:refused
+Book a flight                          old:refused  new:refused
+Reserve a hotel in Lisbon              old:STARTS   new:STARTS 
+Do not book a hotel                    old:STARTS   new:refused
+What is a hotel?                       old:STARTS   new:refused
+Where should I stay calm?              old:STARTS   new:refused
+Is there room for improvement?         old:STARTS   new:refused
+Show me the hotels I already booked    old:STARTS   new:refused
+motel room                             old:STARTS   new:refused
+reserve                                old:STARTS   new:refused
+HOTEL                                  old:STARTS   new:refused
+Reserve a hotel                        old:STARTS   new:STARTS 
+Reserve a hotel in Faro                old:STARTS   new:STARTS 
+I have reservations about this         old:refused  new:refused
+hostel                                 old:refused  new:refused
+book                                   old:refused  new:refused
+Plan a trip to Lisbon                  old:refused  new:refused
+old starts: 15 new starts: 3
+
+F4: the conversation log's distance from its end after Reserve: 168 px at adc40bf (scrollTop short of the end, measured the same way); 0 px now.
+A3 / J6: at adc40bf, after an accepted Search whose next screen was refused (Sintra), the masked field still held the value and the next press sent it again (review appendix B). Now the step is shown again through the host and the field is empty (session.test.ts, composer-playground.spec.ts).
+Authorization while pending: the strengthened unit test failed on the first implementation (re-evaluation skipped an inactive screen) and passes now.
