@@ -16,7 +16,11 @@ import { agentCatalog, discover } from "./discovery";
 import { applyInputChange, interactionIssues } from "./interaction";
 import { checkVersion, governorFor, hostFor, loadLibrary, type LoadedLibrary, type VersionCheck } from "./runtime";
 import { PlaygroundSession, preflight, type PlaygroundContext, type SessionRecord } from "./session";
-import { defaultQuery, HOTEL_TASK, matchGoal, selectFor, type ToolBehaviour } from "./simulator";
+import { defaultQuery, HOTEL_TASK, matchGoal, selectFor, type Conditions } from "./simulator";
+
+/** The hotel's test conditions, by the behaviour names its tests have always used. */
+type ToolBehaviour = "normal" | "unexpected-next" | "unacceptable-data" | "reservation-fails" | "reservation-unknown" | "reservation-pending";
+const hotelConditions = (b: ToolBehaviour): Conditions => (b.startsWith("reservation-") ? { answers: "normal", outcome: b } : { answers: b, outcome: "normal" });
 import { restoreApproval, withdrawApproval } from "./withdrawal";
 
 process.env.NEXT_PUBLIC_COMPOSER_TOOLCHAIN ??= JSON.stringify({ lint: "0.0.0-test", emit: "0.0.0-test", runtime: "test" });
@@ -84,7 +88,7 @@ function press(instance: Instance, name: string, k = 0, typed: Record<string, st
 const TRIP = { destination: "Lisbon", checkIn: "2026-03-10", checkOut: "2026-03-13", guests: "2", memberNumber: PRIVATE };
 
 async function started(ctx: PlaygroundContext, behaviour: { current: ToolBehaviour } = { current: "normal" }, toolDelay?: () => Promise<void>) {
-  const s = await PlaygroundSession.create(() => ctx, { behaviour: () => behaviour.current, ...(toolDelay ? { toolDelay } : {}) });
+  const s = await PlaygroundSession.create(() => ctx, { conditions: () => hotelConditions(behaviour.current), ...(toolDelay ? { toolDelay } : {}) });
   const goal = matchGoal("Reserve a hotel in Lisbon");
   if (!goal.ok) throw new Error(goal.reason);
   await s.start(goal.task, "Reserve a hotel in Lisbon", { remainder: goal.remainder });
@@ -502,7 +506,7 @@ describe("authorization throughout the session", () => {
     const store = memory();
     const ctx = await contextFor(await corrected(store), store);
     const blocked: PlaygroundContext = { ...ctx, authority: { ...ctx.authority, available: false, reason: "storage is unavailable" } };
-    const s2 = await PlaygroundSession.create(() => blocked, { behaviour: () => "normal" });
+    const s2 = await PlaygroundSession.create(() => blocked);
     await s2.start(HOTEL_TASK, "Reserve a hotel");
     expect(s2.snapshot().display).toBeNull();
     expect(last(s2, "discovered")).toMatchObject({ chosen: null });

@@ -1,0 +1,77 @@
+{
+  "schema": "composer.task-completeness/1",
+  "task": {
+    "id": "convert-estimate",
+    "version": 1
+  },
+  "status": "completed",
+  "headline": "Completed: every requirement has evidence in this run.",
+  "entity": {
+    "name": "estimateId",
+    "value": "E-1042"
+  },
+  "requirements": [
+    {
+      "id": "reviewed",
+      "text": "The approved estimate was reviewed in this run",
+      "required": true,
+      "met": true,
+      "evidence": [
+        6
+      ],
+      "rejected": [],
+      "note": "Evidence: step 6."
+    },
+    {
+      "id": "configured",
+      "text": "The project's name, owner and start date were provided",
+      "required": true,
+      "met": true,
+      "evidence": [
+        13
+      ],
+      "rejected": [],
+      "note": "Evidence: step 13."
+    },
+    {
+      "id": "validated",
+      "text": "The project details were checked and accepted",
+      "required": true,
+      "met": true,
+      "evidence": [
+        14
+      ],
+      "rejected": [],
+      "note": "Evidence: step 14."
+    },
+    {
+      "id": "confirmed",
+      "text": "The conversion of that estimate was confirmed",
+      "required": true,
+      "met": true,
+      "evidence": [
+        18
+      ],
+      "rejected": [
+        {
+          "n": 23,
+          "why": "a negative test, not part of the journey"
+        }
+      ],
+      "note": "Evidence: step 18."
+    },
+    {
+      "id": "created",
+      "text": "The project was created from that estimate",
+      "required": true,
+      "met": true,
+      "evidence": [
+        19,
+        21
+      ],
+      "rejected": [],
+      "note": "Evidence: step 19, 21."
+    }
+  ],
+  "notes": []
+}

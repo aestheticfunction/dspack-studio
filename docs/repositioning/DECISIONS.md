@@ -259,3 +259,19 @@ The independent product-design review of #144 is accepted as the reference for t
 | 101 | J6 Private values | Cleared once accepted for use, including when the next screen is refused, and when a screen stops being usable; kept on a validation refusal before acceptance | Never recorded, persisted or exposed anywhere |
 | 102 | J7 Projects entry | One contextual line in the experimental Projects page | No change to the default application |
 | 103 | J8 Second reference task | Convert Estimate to Project, after the hotel behaviour is lifted out of the session | The lift is done here (task declarations); the second task and task planning are not begun |
+
+## Task planning and completeness (2026-11-29)
+
+Authorized after the Playground acceptance and the #144 merge, within the experimental workspace and the local synthetic boundary. Record: [m1/tasks/README.md](m1/tasks/README.md).
+
+| # | Decision | Answer | Condition or limit |
+|---|---|---|---|
+| 104 | Task declarations | A task is a bounded, developer-authored contract (`composer.task-contract/1`): steps and their requirements, tools, preconditions, conditions, the consequential action, recovery and completion. Behaviour is separate, scripted per task | No second engine, renderer, authorization or governance path; no workflow builder; no designer task authoring implied |
+| 105 | Planner interface | A planner proposes selections and next steps from the agent catalog and the run's non-private memory; the scripted planner is the one implementation | A planner is never an authority: the session validates every proposal and refuses, applying nothing, what leaves the contract |
+| 106 | Selection modes | Fixed (a named composition) or by capability (exactly one composition whose declared data, inputs and actions meet the step) | Not semantic selection. Ambiguity or no match stops the step; nothing is substituted; a pinned run uses its exact version |
+| 107 | Second reference task | Convert an estimate to a project, on three new packaged drafts authored and checked through the existing lifecycle | Synthetic records and outcomes only; approved by a person on each device; no rule weakened, no historical definition changed |
+| 108 | Completeness | Declared, machine-checkable requirements (tool, action, commitment) evaluated read-only over the run's own redacted trace (`composer.task-completeness/1`), correlated to one entity | Independent of authorization. Synthetic prerequisites, diagnostic, refused, stale, duplicate and recovered evidence never counts; a success alone never completes a task |
+| 109 | Statuses | Not started, in progress, completed, incomplete, pending, unknown, failed, cancelled | Completion stays valid after a later withdrawal, with a note |
+| 110 | Presentation | A task chooser with each task's preflight; per-task test conditions; an Inspect "Task" tab: objective, status, requirements with evidence links, what did not count, notes, machine-readable contract and evaluation | No governance dashboard; Experience unchanged except the chooser |
+| 111 | Trace export | `composer.playground-trace/2`: version 1 plus task records, selection mode and candidates, tool outputs, synthetic markers and the commitment key in tool input | Version 1 fields keep their meaning; redaction unchanged |
+| 112 | A run that stops | When a run stops before its end (nothing meets the next step, or a proposal is refused), the screen still shown becomes an inert record, "Screen as it was when the run stopped" | Nothing on it is sent any more |

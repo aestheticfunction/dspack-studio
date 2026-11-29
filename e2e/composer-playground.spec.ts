@@ -128,8 +128,8 @@ test.describe("Interactive Playground", () => {
     await playground(page);
     const card = page.getByTestId("pg-task-reserve-hotel");
     await expect(card).toHaveAttribute("data-ready", "false");
-    await expect(page.getByTestId("pg-preflight")).toContainText("Cannot run yet. Hotel search has no version agents can use.");
-    await expect(page.getByTestId("pg-preflight")).toContainText("v1: Member number is private, but its field shows what is typed.");
+    await expect(card.getByTestId("pg-preflight")).toContainText("Cannot run yet. Hotel search has no version agents can use.");
+    await expect(card.getByTestId("pg-preflight")).toContainText("v1: Member number is private, but its field shows what is typed.");
     await shot(page, "01-fresh-blocked");
     // Start anyway: the run stops at the block, with the same reason and the same route, on the canvas.
     await page.getByTestId("pg-start-reserve-hotel").click();
@@ -137,7 +137,7 @@ test.describe("Interactive Playground", () => {
     await expect(page.getByTestId("pg-blocked")).toContainText("v1: Member number is private");
     await expect(page.locator('[data-testid="pg-blocked"]')).toHaveCount(1);
     // The route: the exact composition, with its inspector open on the reason.
-    await page.getByTestId("pg-fix-in-library").click();
+    await page.getByTestId("pg-blocked").getByTestId("pg-fix-in-library").click();
     await expect(page.getByTestId("library-item-hotel-search")).toHaveAttribute("aria-current", "true");
     await expect(lib(page)).toHaveAttribute("data-inspector", "open");
     await expect(page.getByTestId("inspector")).toContainText("Needs a safety update");
@@ -269,7 +269,7 @@ test.describe("Interactive Playground", () => {
     // Trace completeness: every record of the machine-readable trace is a trace row, and nothing private anywhere.
     await page.getByTestId("pg-trace").locator("summary").click();
     const trace = JSON.parse((await page.getByTestId("pg-trace-json").textContent())!);
-    expect(trace).toMatchObject({ schema: "composer.playground-trace/1", scope: "local-synthetic" });
+    expect(trace).toMatchObject({ schema: "composer.playground-trace/2", scope: "local-synthetic" });
     expect(await page.getByTestId("pg-trace-list").locator("> li").count()).toBe(trace.records.length);
     expect(JSON.stringify(trace)).toContain("[sensitive]");
     expect(await page.content()).not.toContain(PRIVATE);

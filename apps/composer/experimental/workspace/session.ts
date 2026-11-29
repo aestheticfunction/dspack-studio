@@ -38,7 +38,9 @@ import { createHost, describeGuard, REDACTED, type ActionEvent, type ActResult, 
 import { commitmentJournal, keptCommitments, pendingFor, type ListableStore } from "./commitments";
 import { agentCatalog, authorizeReference, discover, type CompositionReference, type DiscoveryContext, type DiscoveryResult } from "./discovery";
 import type { EligibilityReason } from "./eligibility";
-import { selectFor, stepFor, type Plan, type ScriptedTask, type Tone, type ToolBehaviour } from "./simulator";
+import { evaluateCompletion, type Completeness } from "./completeness";
+import { defaultConditions, scriptedPlanner, validatePlan, validateSelection, type Conditions, type Plan, type Planner, type ScriptedTask, type ToolRecord } from "./planner";
+import { stepFor, type Candidate, type Tone } from "./task-contract";
 
 type Json = Record<string, any>;
 
@@ -77,17 +79,25 @@ export type SessionRecord = { n: number } & (
       generation: number;
       /** Designer diagnostics only: versions discovery excluded, and why. Never given to the agent. */
       excluded: Array<{ reference: CompositionReference; reasons: EligibilityReason[] }>;
+      /** (v2) How the step selects: a named composition, or by declared capability; each eligible candidate, and why it met the step or not. */
+      mode?: "fixed" | "capability";
+      candidates?: Candidate[];
     }
   | { kind: "surface"; reference: CompositionReference; title: string; state: string; stateTitle: string; surfaceId: string; cause: "start" | "transition" | "preview" | "retry"; transition?: TransitionEvaluation; components: number; shownWhen: string; messages: Json[]; step?: string; cleared?: boolean }
   | { kind: "refused-surface"; reference: CompositionReference; title: string; stage: string; reason: string; plain: string; transition?: TransitionEvaluation; rule?: string }
   | { kind: "action"; reference: CompositionReference; label: string | null; event: ActionEvent; accepted: boolean; code?: string; reason?: string; fields?: Record<string, string>; consequential: boolean; key?: string; summary?: string; diagnostic?: boolean }
-  | { kind: "tool"; tool: string; input: Json; summary: string; ok: boolean }
+  | { kind: "tool"; tool: string; input: Json; summary: string; ok: boolean; output?: Json; synthetic?: boolean }
   | { kind: "commitment"; key: string; action: string; reference: CompositionReference; status: Outcome; note: string; refused?: { code: string; reason: string }; diagnostic?: boolean }
   | { kind: "authorization"; reference: CompositionReference; title: string; text: string; reasons?: EligibilityReason[] }
+  /** (v2) Task-level events: a precondition that did not hold, a cancellation, a planner proposal the session refused. */
+  | { kind: "task"; event: "precondition" | "cancelled" | "proposal-refused"; text: string; id?: string }
 );
 
+/** The trace's version. v2 is v1 plus the "task" record kind and optional fields; no v1 field changed meaning. */
+export const TRACE_SCHEMA = "composer.playground-trace/2";
+
 /** What a screen on the canvas is now: usable, or a record of how it was. */
-export type DisplayKind = "live" | "waiting" | "completed" | "withdrawn" | "preview";
+export type DisplayKind = "live" | "waiting" | "completed" | "withdrawn" | "preview" | "cancelled" | "stopped";
 
 /** What the canvas shows: the current surface, and whether it still accepts anything. */
 export interface Display {
@@ -147,7 +157,7 @@ export class PlaygroundSession {
   /** What the task holds between actions (never a private value: tasks are never given one). */
   private memory: Json = {};
   private settledLast: SessionSnapshot["settled"] = null;
-  private task: ScriptedTask | null = null;
+  task: ScriptedTask | null = null;
   /** The last accepted consequential action, as recorded (literal payload only), for "Send the confirming action again". */
   private confirming: { event: ActionEvent; reference: CompositionReference; label: string | null; key: string } | null = null;
   /** The screen the current one replaced, for "Press an action on a replaced screen". */
@@ -156,15 +166,17 @@ export class PlaygroundSession {
   private constructor(
     private readonly ctx: () => PlaygroundContext,
     host: Host,
-    private readonly behaviour: () => ToolBehaviour,
+    /** The test conditions in force for the run's task (a designer's choice; never authority). */
+    private readonly conditions: () => Conditions,
     /** Awaited by each simulated tool call (tests interleave a withdrawal here). */
     private readonly toolDelay: () => Promise<void>,
     private readonly today: () => Date,
+    readonly planner: Planner,
   ) {
     this.host = host;
   }
 
-  static async create(ctx: () => PlaygroundContext, options: { behaviour: () => ToolBehaviour; toolDelay?: () => Promise<void>; today?: () => Date }): Promise<PlaygroundSession> {
+  static async create(ctx: () => PlaygroundContext, options: { conditions?: () => Conditions; toolDelay?: () => Promise<void>; today?: () => Date; planner?: Planner } = {}): Promise<PlaygroundSession> {
     const c = ctx();
     // The journal records, with each commitment, the authorization generation of the version it was accepted on.
     let session: PlaygroundSession | null = null;
@@ -173,7 +185,8 @@ export class PlaygroundSession {
       return d ? (ctx().approvalGen.get(`${d.reference.composition}@${d.reference.version}`) ?? 0) : 0;
     };
     const host = await createHost({ governor: c.governor, compositions: [], ...(c.store ? { journal: commitmentJournal(c.store, generation) } : {}) });
-    session = new PlaygroundSession(ctx, host, options.behaviour, options.toolDelay ?? (() => Promise.resolve()), options.today ?? (() => new Date()));
+    const conditions = options.conditions ?? (() => (session?.task ? defaultConditions(session.task) : {}));
+    session = new PlaygroundSession(ctx, host, conditions, options.toolDelay ?? (() => Promise.resolve()), options.today ?? (() => new Date()), options.planner ?? scriptedPlanner);
     // A commitment kept by an earlier session (a reload) is re-attached settle-only, for exactly its definition.
     const kept = keptCommitments(c.store);
     for (const k of kept.filter((x) => x.status === "pending" || x.status === "unknown")) {
@@ -206,7 +219,12 @@ export class PlaygroundSession {
 
   /** The machine-readable trace: what is recorded, and nothing else. */
   trace(): Json {
-    return { schema: "composer.playground-trace/1", scope: "local-synthetic", task: this.task?.id ?? null, session: this.host.session, records: structuredClone(this.records) };
+    return { schema: TRACE_SCHEMA, scope: "local-synthetic", task: this.task?.id ?? null, taskVersion: this.task?.version ?? null, planner: this.planner.kind, session: this.host.session, records: structuredClone(this.records) };
+  }
+
+  /** Whether the run accomplished its task, from its own trace only (read-only; completeness.ts). */
+  completeness(): Completeness | null {
+    return this.task ? evaluateCompletion(this.task, { session: this.host.session, records: this.records }, { ended: this.ended }) : null;
   }
 
   private add(r: Omit<SessionRecord, "n"> & Record<string, unknown>) {
@@ -243,12 +261,14 @@ export class PlaygroundSession {
     if (options.remainder) this.say(`I run the scripted task “${task.title}”. I did not read the rest of your request (“${options.remainder}”); type the details on the screen.`);
     const pinned = options.pinned;
     const step = pinned ? (stepFor(task, pinned.composition) ?? task.start) : task.start;
-    const entry = task.entry(step, this.memory, this.today());
+    const entry = this.planner.entry(task, step, this.memory, this.today());
     if (!entry) {
       this.say(`I cannot start “${task.title}” there.`, "bad");
       this.end("The task has no start at that step.");
       return;
     }
+    // What a run started midway takes as given is recorded as a synthetic prerequisite, never as evidence.
+    for (const t of entry.prerequisites ?? []) this.recordTool(t, true);
     if (await this.present(step, entry.data, { cause: "start", ...(pinned ? { pinned } : {}) })) this.say(entry.say);
   }
 
@@ -265,15 +285,19 @@ export class PlaygroundSession {
       const result: DiscoveryResult = await discover(ctx, { examples: true });
       const catalog = agentCatalog(result);
       const title = req.title;
-      const pick = selectFor(catalog, req, title, how.pinned);
-      const excluded = result.excluded.filter((x) => x.reference.composition === req.composition).map((x) => ({ reference: x.reference, reasons: x.reasons }));
+      const pick = this.planner.select(task, stepId, catalog, how.pinned);
+      // The planner proposes a version; the session checks it independently against the catalog and the step.
+      const invalid = validateSelection(task, stepId, catalog, pick, how.pinned);
+      if (invalid) return this.refuseProposal(`I could not use the version proposed for ${title}: ${invalid}.`);
+      const named = req.composition ?? req.suggest;
+      const excluded = result.excluded.filter((x) => (named ? x.reference.composition === named : false)).map((x) => ({ reference: x.reference, reasons: x.reasons }));
       if (!pick.ok) {
-        this.add({ kind: "discovered", step: stepId, title, chosen: null, why: [], refused: pick.reason, considered: pick.considered, generation: catalog.authorizationGeneration, excluded });
-        this.say(`I cannot continue: ${title} has no version agents can use right now.`, "bad");
+        this.add({ kind: "discovered", step: stepId, title, chosen: null, why: [], refused: pick.reason, considered: pick.considered, generation: catalog.authorizationGeneration, excluded, mode: pick.mode, candidates: pick.candidates });
+        this.say(pick.mode === "capability" ? `I cannot continue: no composition agents can use meets ${title} right now.` : `I cannot continue: ${title} has no version agents can use right now.`, "bad");
         this.end(`${title} has no version agents can use, so the task stopped here.`);
         return false;
       }
-      this.add({ kind: "discovered", step: stepId, title, chosen: pick.chosen.reference, why: pick.why, considered: pick.considered, generation: catalog.authorizationGeneration, excluded });
+      this.add({ kind: "discovered", step: stepId, title, chosen: pick.chosen.reference, why: pick.why, considered: pick.considered, generation: catalog.authorizationGeneration, excluded, mode: pick.mode, candidates: pick.candidates });
       const definition = ctx.loaded.library.get(pick.chosen.reference.composition, pick.chosen.reference.version)!;
       step = { id: stepId, reference: pick.chosen.reference, title: `${titleOf(definition)} v${definition.version}`, definition };
       // Join the session's host, with the version's own current check, after authorizing the exact reference.
@@ -346,7 +370,21 @@ export class PlaygroundSession {
 
   private end(reason: string) {
     this.ended = reason;
+    // A screen still usable when the run stops becomes a record: nothing on it is sent any more.
+    if (this.display?.kind === "live") this.deactivate("stopped", "The run stopped here: this screen accepts nothing more.");
     this.notify();
+  }
+
+  private recordTool(t: ToolRecord, synthetic = false, key?: string) {
+    this.add({ kind: "tool", tool: t.name, input: { ...t.input, ...(key ? { idempotencyKey: key } : {}) }, summary: t.summary, ok: t.ok, ...(t.output ? { output: structuredClone(t.output) } : {}), ...(synthetic ? { synthetic: true } : {}) });
+  }
+
+  /** A planner proposal the session will not apply: recorded, said, and the run stops. Nothing it proposed happens. */
+  private refuseProposal(text: string): false {
+    this.add({ kind: "task", event: "proposal-refused", text });
+    this.say("I could not continue: what I was about to do is not allowed by this task.", "bad");
+    this.end("A planner proposal was refused.");
+    return false;
   }
 
   /**
@@ -452,8 +490,24 @@ export class PlaygroundSession {
     // A task is never given a private value.
     const values = Object.fromEntries(Object.entries(result.values).filter(([k]) => !sensitive.has(k)));
     await this.toolDelay();
-    const plan: Plan = task.respond({ action: event.name, values, payload: result.action.payload }, this.memory, this.behaviour());
-    if (plan.tool) this.add({ kind: "tool", tool: plan.tool.name, input: { ...plan.tool.input, ...(result.commitment ? { idempotencyKey: result.commitment.key } : {}) }, summary: plan.tool.summary, ok: plan.tool.ok });
+    const taskEvent = { step: d.step, action: event.name, values, payload: result.action.payload };
+    const plan: Plan = this.planner.respond(task, taskEvent, this.memory, this.conditions(), this.today());
+    // The session checks the proposal against the contract before anything is applied.
+    const privateNames = new Set([...this.steps.values()].flatMap((s) => s.definition.inputs.filter((i) => i.sensitive).map((i) => i.name)));
+    const invalid = validatePlan(task, taskEvent, plan, { consequential: !!result.commitment }, privateNames);
+    if (invalid) {
+      this.refuseProposal(`The proposed next step was refused: ${invalid}.`);
+      return;
+    }
+    if (plan.tool) this.recordTool(plan.tool, false, result.commitment?.key);
+    if (plan.precondition) this.add({ kind: "task", event: "precondition", id: plan.precondition.id, text: plan.precondition.text });
+    if (plan.cancel) {
+      this.add({ kind: "task", event: "cancelled", text: plan.cancel.text });
+      this.deactivate("cancelled", `Cancelled before the ${task.consequential.noun}: nothing was committed. This screen accepts nothing more.`, { outcome: { title: "Cancelled", lines: [plan.cancel.text] } });
+      this.say(plan.cancel.text);
+      this.end("The task was cancelled before anything was committed.");
+      return;
+    }
     if (plan.commit && result.commitment) {
       const c = result.commitment;
       this.add({ kind: "commitment", key: c.key, action: c.action, reference: d.reference, status: "pending", note: "Accepted once, from its confirmation step, and kept on this device before anything ran." });
@@ -492,7 +546,7 @@ export class PlaygroundSession {
     const task = this.task;
     const c = this.host.commitments().find((x) => x.key === key);
     if (!c) return;
-    const noun = task?.wording.commitment ?? "commitment";
+    const noun = task?.consequential.noun ?? "commitment";
     const reference: CompositionReference = { composition: c.composition, version: c.version, definitionSha256: c.compositionSha256 };
     const r = this.host.settle(key, outcome);
     if (!r.ok) {
@@ -505,14 +559,14 @@ export class PlaygroundSession {
     this.add({ kind: "commitment", key, action: c.action, reference, status: outcome, note: `${how === "reconcile" ? "Reconciled by its key" : "Reported by the simulated tool"}: ${outcome}.${afterWithdrawal ? " Settled after its approval stopped being current: reconciling an accepted commitment stays allowed, and nothing new runs." : ""}` });
     this.settledLast = { key, status: outcome, action: c.action };
     if (outcome === "succeeded") {
-      const summary = task?.outcome(this.memory) ?? { title: "Completed (simulated)", lines: [] };
+      const summary = task ? this.planner.outcome(task, this.memory) : { title: "Completed (simulated)", lines: [] };
       this.say(`${summary.title}. ${summary.lines.map((l) => (/[.!?]$/.test(l) ? l : `${l}.`)).join(" ")}`, "ok");
       if (this.display && this.display.instance.surfaceId === c.surfaceId) this.deactivate(this.display.kind === "withdrawn" ? "withdrawn" : "completed", this.display.kind === "withdrawn" ? this.display.inactive! : "Completed: this screen accepts nothing more.", { outcome: summary });
       else if (this.display) this.display = { ...this.display, outcome: summary };
       this.end(`${summary.title}.`);
     } else if (outcome === "failed") {
       this.say("That did not go through. You can try again.", "warn");
-      const next = task?.retry(this.memory);
+      const next = task ? this.planner.retry(task, this.memory) : null;
       const step = next ? this.steps.get(next.step) : undefined;
       if (step && next && !afterWithdrawal) await this.showStep(step, next.data, { cause: "retry" });
     } else {
@@ -580,7 +634,7 @@ export class PlaygroundSession {
     const last = [...this.records].reverse().find((r) => r.kind === "surface" && r.cause !== "preview");
     if (!last || last.kind !== "surface") return false;
     const step = [...this.steps.values()].find((s) => s.reference.composition === last.reference.composition)!;
-    return this.showStep(step, this.task!.resume(step.id, last.state, this.memory), { cause: "retry" });
+    return this.showStep(step, this.planner.resume(this.task!, step.id, last.state, this.memory), { cause: "retry" });
   }
 }
 
@@ -589,7 +643,10 @@ export class PlaygroundSession {
 export interface PreflightStep {
   step: string;
   title: string;
+  /** The named composition (fixed), or the one suggested for a capability step; "" when none. */
   composition: string;
+  mode: "fixed" | "capability";
+  candidates: Candidate[];
   /** The step the run starts on, or one it needs later. */
   role: "entry" | "later";
   ok: boolean;
@@ -612,19 +669,20 @@ export interface Preflight {
  * Whether a task can run now, step by step, read-only: the same discovery and selection a run uses, recording and
  * showing nothing. It is advice. A run still discovers, selects and authorizes at each step when it gets there.
  */
-export async function preflight(ctx: PlaygroundContext, task: ScriptedTask, pinned?: CompositionReference): Promise<Preflight> {
+export async function preflight(ctx: PlaygroundContext, task: ScriptedTask, pinned?: CompositionReference, planner: Planner = scriptedPlanner): Promise<Preflight> {
   const result = await discover(ctx);
   const catalog = agentCatalog(result);
   const entry = pinned ? (stepFor(task, pinned.composition) ?? task.start) : task.start;
   const order = [entry, ...Object.keys(task.steps).filter((s) => s !== entry)];
   const steps = order.map((id): PreflightStep => {
     const req = task.steps[id]!;
-    const pick = selectFor(catalog, req, req.title, id === entry ? pinned : undefined);
-    const excluded = result.excluded.filter((x) => x.reference.composition === req.composition).map((x) => ({ reference: x.reference, reasons: x.reasons }));
-    const versions = ctx.loaded.library.entry(req.composition)?.versions ?? [];
+    const pick = planner.select(task, id, catalog, id === entry ? pinned : undefined);
+    const named = req.composition ?? req.suggest;
+    const excluded = result.excluded.filter((x) => (named ? x.reference.composition === named : false)).map((x) => ({ reference: x.reference, reasons: x.reasons }));
+    const versions = named ? (ctx.loaded.library.entry(named)?.versions ?? []) : [];
     const newest = versions.length ? versions[versions.length - 1]! : null;
-    const open = pick.ok ? { composition: req.composition, version: pick.chosen.reference.version } : id === entry && pinned ? { composition: pinned.composition, version: pinned.version } : newest ? { composition: req.composition, version: newest.version } : null;
-    return { step: id, title: req.title, composition: req.composition, role: id === entry ? "entry" : "later", ok: pick.ok, chosen: pick.ok ? pick.chosen.reference : null, reason: pick.ok ? null : pick.reason, excluded, open };
+    const open = pick.ok ? { composition: pick.chosen.reference.composition, version: pick.chosen.reference.version } : id === entry && pinned ? { composition: pinned.composition, version: pinned.version } : newest && named ? { composition: named, version: newest.version } : null;
+    return { step: id, title: req.title, composition: named ?? "", mode: req.select, role: id === entry ? "entry" : "later", ok: pick.ok, chosen: pick.ok ? pick.chosen.reference : null, reason: pick.ok ? null : pick.reason, excluded, candidates: pick.candidates, open };
   });
   return { task: task.id, canStart: steps[0]!.ok, steps, generation: catalog.authorizationGeneration };
 }

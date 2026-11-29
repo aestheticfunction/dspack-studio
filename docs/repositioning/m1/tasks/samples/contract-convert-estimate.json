@@ -1,0 +1,239 @@
+{
+  "schema": "composer.task-contract/1",
+  "id": "convert-estimate",
+  "version": 1,
+  "title": "Convert an estimate to a project",
+  "purpose": "Review an approved estimate, set up the project it becomes, and confirm a simulated conversion.",
+  "phrases": [
+    "convert an estimate",
+    "convert estimate",
+    "convert an estimate to a project"
+  ],
+  "start": "estimate",
+  "steps": {
+    "estimate": {
+      "select": "fixed",
+      "composition": "estimate-review",
+      "title": "Estimate review",
+      "data": [
+        "estimates",
+        "selection",
+        "blocker"
+      ],
+      "actions": [
+        {
+          "name": "choose",
+          "sends": [
+            "estimateId"
+          ]
+        },
+        {
+          "name": "continue",
+          "sends": [
+            "estimateId"
+          ]
+        },
+        {
+          "name": "back"
+        }
+      ]
+    },
+    "configure": {
+      "select": "capability",
+      "suggest": "project-setup",
+      "title": "Project setup",
+      "data": [
+        "estimate",
+        "errors"
+      ],
+      "inputs": [
+        {
+          "name": "projectName"
+        },
+        {
+          "name": "owner"
+        },
+        {
+          "name": "startDate"
+        }
+      ],
+      "actions": [
+        {
+          "name": "review",
+          "carries": [
+            "projectName",
+            "owner",
+            "startDate"
+          ]
+        },
+        {
+          "name": "back"
+        }
+      ]
+    },
+    "confirm": {
+      "select": "fixed",
+      "composition": "conversion-review",
+      "title": "Conversion review",
+      "data": [
+        "estimate",
+        "project"
+      ],
+      "actions": [
+        {
+          "name": "convert",
+          "sends": [
+            "estimateId"
+          ],
+          "consequential": true
+        },
+        {
+          "name": "edit"
+        },
+        {
+          "name": "cancel"
+        }
+      ]
+    }
+  },
+  "preconditions": [
+    {
+      "id": "estimate-approved",
+      "text": "The estimate is approved and has not been converted."
+    },
+    {
+      "id": "project-valid",
+      "text": "The project has a new name, an owner and a start date that is not in the past."
+    }
+  ],
+  "tools": [
+    {
+      "name": "list_estimates",
+      "purpose": "List the estimates a person can act on.",
+      "reads": [],
+      "returns": [
+        "estimates"
+      ]
+    },
+    {
+      "name": "get_estimate",
+      "purpose": "Read one estimate's business details and approval status.",
+      "reads": [
+        "estimateId"
+      ],
+      "returns": [
+        "estimateId",
+        "status"
+      ]
+    },
+    {
+      "name": "check_project",
+      "purpose": "Check a proposed project's name and start date.",
+      "reads": [
+        "projectName",
+        "owner",
+        "startDate"
+      ],
+      "returns": [
+        "valid"
+      ]
+    },
+    {
+      "name": "convert_estimate",
+      "purpose": "Create the project from the estimate (simulated).",
+      "reads": [
+        "estimateId",
+        "idempotencyKey"
+      ],
+      "returns": [
+        "estimateId",
+        "projectId"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "lookup",
+      "label": "Estimate lookup",
+      "options": [
+        "normal",
+        "unexpected-next",
+        "unacceptable-data"
+      ]
+    },
+    {
+      "id": "outcome",
+      "label": "Conversion outcome",
+      "options": [
+        "normal",
+        "fails",
+        "unknown",
+        "pending",
+        "wrong-entity"
+      ]
+    }
+  ],
+  "consequential": {
+    "action": "convert",
+    "tool": "convert_estimate",
+    "noun": "conversion"
+  },
+  "recovery": {
+    "cancel": [
+      "cancel"
+    ],
+    "afterFailure": "new-confirmation"
+  },
+  "completion": {
+    "entity": "estimate",
+    "requirements": [
+      {
+        "id": "reviewed",
+        "kind": "tool",
+        "tool": "get_estimate",
+        "where": {
+          "status": "Approved"
+        },
+        "entity": "estimateId",
+        "text": "The approved estimate was reviewed in this run"
+      },
+      {
+        "id": "configured",
+        "kind": "action",
+        "step": "configure",
+        "action": "review",
+        "carries": [
+          "projectName",
+          "owner",
+          "startDate"
+        ],
+        "text": "The project's name, owner and start date were provided"
+      },
+      {
+        "id": "validated",
+        "kind": "tool",
+        "tool": "check_project",
+        "where": {
+          "valid": true
+        },
+        "text": "The project details were checked and accepted"
+      },
+      {
+        "id": "confirmed",
+        "kind": "action",
+        "step": "confirm",
+        "action": "convert",
+        "entity": "estimateId",
+        "text": "The conversion of that estimate was confirmed"
+      },
+      {
+        "id": "created",
+        "kind": "commitment",
+        "action": "convert",
+        "tool": "convert_estimate",
+        "entity": "estimateId",
+        "text": "The project was created from that estimate"
+      }
+    ]
+  }
+}

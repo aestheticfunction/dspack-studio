@@ -1,0 +1,1051 @@
+{
+  "schema": "composer.playground-trace/2",
+  "scope": "local-synthetic",
+  "task": "convert-estimate",
+  "taskVersion": 1,
+  "planner": "scripted",
+  "session": "u6i56ruef76gzp4pwag4a5jhm4",
+  "records": [
+    {
+      "kind": "request",
+      "text": "Convert an estimate to a project",
+      "n": 1
+    },
+    {
+      "kind": "discovered",
+      "step": "estimate",
+      "title": "Estimate review",
+      "chosen": {
+        "composition": "estimate-review",
+        "version": 1,
+        "definitionSha256": "29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58"
+      },
+      "why": [
+        "the only version of Estimate review agents can use that meets this step",
+        "the step names estimate-review",
+        "declares “choose”, sending estimateId",
+        "declares “continue”, sending estimateId",
+        "declares “back”"
+      ],
+      "considered": 1,
+      "generation": 0,
+      "excluded": [],
+      "mode": "fixed",
+      "candidates": [
+        {
+          "reference": {
+            "composition": "estimate-review",
+            "version": 1,
+            "definitionSha256": "29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58"
+          },
+          "title": "Estimate review",
+          "meets": true,
+          "unmet": []
+        }
+      ],
+      "n": 2
+    },
+    {
+      "kind": "surface",
+      "reference": {
+        "composition": "estimate-review",
+        "version": 1,
+        "definitionSha256": "29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58"
+      },
+      "title": "Estimate review v1",
+      "state": "list",
+      "stateTitle": "List",
+      "surfaceId": "estimate-review-u6i56ruef76gzp4pwag4a5jhm4-1",
+      "cause": "start",
+      "step": "estimate",
+      "components": 17,
+      "shownWhen": "always",
+      "messages": [
+        {
+          "version": "v0.9",
+          "createSurface": {
+            "surfaceId": "estimate-review-u6i56ruef76gzp4pwag4a5jhm4-1",
+            "catalogId": "https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json",
+            "theme": {
+              "agentDisplayName": "Astryx via dspack"
+            }
+          }
+        },
+        {
+          "version": "v0.9",
+          "updateComponents": {
+            "surfaceId": "estimate-review-u6i56ruef76gzp4pwag4a5jhm4-1",
+            "components": [
+              {
+                "id": "root",
+                "component": "Card",
+                "child": "root_col"
+              },
+              {
+                "id": "text",
+                "component": "Text",
+                "variant": "h1",
+                "text": "Estimates"
+              },
+              {
+                "id": "text_2",
+                "component": "Text",
+                "variant": "caption",
+                "text": "Choose an estimate to review before converting it to a project."
+              },
+              {
+                "id": "estimate_options",
+                "component": "List",
+                "children": [
+                  "selectablecard",
+                  "selectablecard_2",
+                  "selectablecard_3",
+                  "selectablecard_4"
+                ]
+              },
+              {
+                "id": "selectablecard",
+                "component": "SelectableCard",
+                "label": "Harbor Clinic fit-out",
+                "children": [
+                  "metadatalist",
+                  "choose"
+                ]
+              },
+              {
+                "id": "metadatalist",
+                "component": "MetadataList",
+                "items": [
+                  {
+                    "label": "Estimate",
+                    "value": "E-1042"
+                  },
+                  {
+                    "label": "Client",
+                    "value": "Harbor Clinic"
+                  },
+                  {
+                    "label": "Total",
+                    "value": "€48,200"
+                  },
+                  {
+                    "label": "Status",
+                    "value": "Approved"
+                  }
+                ]
+              },
+              {
+                "id": "choose",
+                "component": "Button",
+                "label": "Review E-1042",
+                "variant": "secondary",
+                "action": {
+                  "event": {
+                    "name": "choose",
+                    "context": {
+                      "estimateId": "E-1042"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "selectablecard_2",
+                "component": "SelectableCard",
+                "label": "Riverside office move",
+                "children": [
+                  "metadatalist_2",
+                  "choose_2"
+                ]
+              },
+              {
+                "id": "metadatalist_2",
+                "component": "MetadataList",
+                "items": [
+                  {
+                    "label": "Estimate",
+                    "value": "E-1043"
+                  },
+                  {
+                    "label": "Client",
+                    "value": "Riverside Partners"
+                  },
+                  {
+                    "label": "Total",
+                    "value": "€12,900"
+                  },
+                  {
+                    "label": "Status",
+                    "value": "Approved"
+                  }
+                ]
+              },
+              {
+                "id": "choose_2",
+                "component": "Button",
+                "label": "Review E-1043",
+                "variant": "secondary",
+                "action": {
+                  "event": {
+                    "name": "choose",
+                    "context": {
+                      "estimateId": "E-1043"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "selectablecard_3",
+                "component": "SelectableCard",
+                "label": "Warehouse lighting retrofit",
+                "children": [
+                  "metadatalist_3",
+                  "choose_3"
+                ]
+              },
+              {
+                "id": "metadatalist_3",
+                "component": "MetadataList",
+                "items": [
+                  {
+                    "label": "Estimate",
+                    "value": "E-1051"
+                  },
+                  {
+                    "label": "Client",
+                    "value": "Northgate Logistics"
+                  },
+                  {
+                    "label": "Total",
+                    "value": "€31,450"
+                  },
+                  {
+                    "label": "Status",
+                    "value": "Awaiting approval"
+                  }
+                ]
+              },
+              {
+                "id": "choose_3",
+                "component": "Button",
+                "label": "Review E-1051",
+                "variant": "secondary",
+                "action": {
+                  "event": {
+                    "name": "choose",
+                    "context": {
+                      "estimateId": "E-1051"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "selectablecard_4",
+                "component": "SelectableCard",
+                "label": "Café terrace extension",
+                "children": [
+                  "metadatalist_4",
+                  "choose_4"
+                ]
+              },
+              {
+                "id": "metadatalist_4",
+                "component": "MetadataList",
+                "items": [
+                  {
+                    "label": "Estimate",
+                    "value": "E-1060"
+                  },
+                  {
+                    "label": "Client",
+                    "value": "Mill Street Café"
+                  },
+                  {
+                    "label": "Total",
+                    "value": "€9,800"
+                  },
+                  {
+                    "label": "Status",
+                    "value": "Converted"
+                  }
+                ]
+              },
+              {
+                "id": "choose_4",
+                "component": "Button",
+                "label": "Review E-1060",
+                "variant": "secondary",
+                "action": {
+                  "event": {
+                    "name": "choose",
+                    "context": {
+                      "estimateId": "E-1060"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "root_col",
+                "component": "Column",
+                "children": [
+                  "text",
+                  "text_2",
+                  "estimate_options"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "n": 3
+    },
+    {
+      "kind": "agent",
+      "text": "Which estimate should become a project? Review one to see its details.",
+      "n": 4
+    },
+    {
+      "kind": "action",
+      "reference": {
+        "composition": "estimate-review",
+        "version": 1,
+        "definitionSha256": "29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58"
+      },
+      "label": "Review",
+      "event": {
+        "name": "choose",
+        "surfaceId": "estimate-review-u6i56ruef76gzp4pwag4a5jhm4-1",
+        "sourceComponentId": "choose",
+        "context": {
+          "estimateId": "E-1042"
+        }
+      },
+      "accepted": true,
+      "consequential": false,
+      "summary": "You pressed Review.",
+      "n": 5
+    },
+    {
+      "kind": "tool",
+      "tool": "get_estimate",
+      "input": {
+        "estimateId": "E-1042"
+      },
+      "summary": "get_estimate returned E-1042, approved.",
+      "ok": true,
+      "output": {
+        "estimateId": "E-1042",
+        "status": "Approved"
+      },
+      "n": 6
+    },
+    {
+      "kind": "surface",
+      "reference": {
+        "composition": "estimate-review",
+        "version": 1,
+        "definitionSha256": "29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58"
+      },
+      "title": "Estimate review v1",
+      "state": "detail",
+      "stateTitle": "Detail",
+      "surfaceId": "estimate-review-u6i56ruef76gzp4pwag4a5jhm4-2",
+      "cause": "transition",
+      "step": "estimate",
+      "components": 7,
+      "shownWhen": "'selection' is present",
+      "messages": [
+        {
+          "version": "v0.9",
+          "createSurface": {
+            "surfaceId": "estimate-review-u6i56ruef76gzp4pwag4a5jhm4-2",
+            "catalogId": "https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json",
+            "theme": {
+              "agentDisplayName": "Astryx via dspack"
+            }
+          }
+        },
+        {
+          "version": "v0.9",
+          "updateComponents": {
+            "surfaceId": "estimate-review-u6i56ruef76gzp4pwag4a5jhm4-2",
+            "components": [
+              {
+                "id": "root",
+                "component": "Card",
+                "child": "root_col"
+              },
+              {
+                "id": "text",
+                "component": "Text",
+                "variant": "h1",
+                "text": "Harbor Clinic fit-out"
+              },
+              {
+                "id": "text_2",
+                "component": "Text",
+                "variant": "caption",
+                "text": "Estimate E-1042 for Harbor Clinic"
+              },
+              {
+                "id": "metadatalist",
+                "component": "MetadataList",
+                "items": [
+                  {
+                    "label": "Total",
+                    "value": "€48,200"
+                  },
+                  {
+                    "label": "Approval status",
+                    "value": "Approved"
+                  },
+                  {
+                    "label": "Valid until",
+                    "value": "2027-02-28"
+                  },
+                  {
+                    "label": "Prepared by",
+                    "value": "Estimating team"
+                  }
+                ]
+              },
+              {
+                "id": "continue",
+                "component": "Button",
+                "label": "Set up the project",
+                "variant": "primary",
+                "action": {
+                  "event": {
+                    "name": "continue",
+                    "context": {
+                      "estimateId": "E-1042"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "back",
+                "component": "Button",
+                "label": "Back to estimates",
+                "variant": "secondary",
+                "action": {
+                  "event": {
+                    "name": "back",
+                    "context": {}
+                  }
+                }
+              },
+              {
+                "id": "root_col",
+                "component": "Column",
+                "children": [
+                  "text",
+                  "text_2",
+                  "metadatalist",
+                  "continue",
+                  "back"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "transition": {
+        "action": "choose",
+        "from": {
+          "composition": "estimate-review",
+          "state": "list"
+        },
+        "intended": [],
+        "verdict": "none-declared",
+        "observed": {
+          "composition": "estimate-review",
+          "state": "detail"
+        },
+        "text": "No intended next state is declared for “choose”. The data chose detail."
+      },
+      "n": 7
+    },
+    {
+      "kind": "agent",
+      "text": "Check the details of E-1042, then set up the project.",
+      "n": 8
+    },
+    {
+      "kind": "action",
+      "reference": {
+        "composition": "estimate-review",
+        "version": 1,
+        "definitionSha256": "29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58"
+      },
+      "label": "Set up the project",
+      "event": {
+        "name": "continue",
+        "surfaceId": "estimate-review-u6i56ruef76gzp4pwag4a5jhm4-2",
+        "sourceComponentId": "continue",
+        "context": {
+          "estimateId": "E-1042"
+        }
+      },
+      "accepted": true,
+      "consequential": false,
+      "summary": "You pressed Set up the project.",
+      "n": 9
+    },
+    {
+      "kind": "discovered",
+      "step": "configure",
+      "title": "Project setup",
+      "chosen": {
+        "composition": "project-setup",
+        "version": 1,
+        "definitionSha256": "b0f5322e75f893a3f61bc8aeb73b512f0e496e9e525d7d3408091cc66a140350"
+      },
+      "why": [
+        "the only composition agents can use whose declarations meet this step (4 considered)",
+        "matched by its declared data, inputs and actions, not by meaning",
+        "declares the “projectName” input",
+        "declares the “owner” input",
+        "declares the “startDate” input",
+        "declares “review”, carrying projectName, owner, startDate",
+        "declares “back”"
+      ],
+      "considered": 4,
+      "generation": 0,
+      "excluded": [],
+      "mode": "capability",
+      "candidates": [
+        {
+          "reference": {
+            "composition": "conversion-review",
+            "version": 1,
+            "definitionSha256": "a05f068a7b74d2aaf2e9f8af2d88d1599c2d091b437c1785dc3a56f707183535"
+          },
+          "title": "Conversion review",
+          "meets": false,
+          "unmet": [
+            "it declares no “errors” data",
+            "it declares no “projectName” input",
+            "it declares no “owner” input",
+            "it declares no “startDate” input",
+            "it declares no “review” action",
+            "it declares no “back” action"
+          ]
+        },
+        {
+          "reference": {
+            "composition": "estimate-review",
+            "version": 1,
+            "definitionSha256": "29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58"
+          },
+          "title": "Estimate review",
+          "meets": false,
+          "unmet": [
+            "it declares no “estimate” data",
+            "it declares no “errors” data",
+            "it declares no “projectName” input",
+            "it declares no “owner” input",
+            "it declares no “startDate” input",
+            "it declares no “review” action"
+          ]
+        },
+        {
+          "reference": {
+            "composition": "hotel-results",
+            "version": 1,
+            "definitionSha256": "232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913"
+          },
+          "title": "Hotel results",
+          "meets": false,
+          "unmet": [
+            "it declares no “estimate” data",
+            "it declares no “errors” data",
+            "it declares no “projectName” input",
+            "it declares no “owner” input",
+            "it declares no “startDate” input",
+            "it declares no “review” action"
+          ]
+        },
+        {
+          "reference": {
+            "composition": "project-setup",
+            "version": 1,
+            "definitionSha256": "b0f5322e75f893a3f61bc8aeb73b512f0e496e9e525d7d3408091cc66a140350"
+          },
+          "title": "Project setup",
+          "meets": true,
+          "unmet": []
+        }
+      ],
+      "n": 10
+    },
+    {
+      "kind": "surface",
+      "reference": {
+        "composition": "project-setup",
+        "version": 1,
+        "definitionSha256": "b0f5322e75f893a3f61bc8aeb73b512f0e496e9e525d7d3408091cc66a140350"
+      },
+      "title": "Project setup v1",
+      "state": "ready",
+      "stateTitle": "Ready",
+      "surfaceId": "project-setup-u6i56ruef76gzp4pwag4a5jhm4-3",
+      "cause": "transition",
+      "step": "configure",
+      "components": 9,
+      "shownWhen": "always",
+      "messages": [
+        {
+          "version": "v0.9",
+          "createSurface": {
+            "surfaceId": "project-setup-u6i56ruef76gzp4pwag4a5jhm4-3",
+            "catalogId": "https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json",
+            "theme": {
+              "agentDisplayName": "Astryx via dspack"
+            }
+          }
+        },
+        {
+          "version": "v0.9",
+          "updateComponents": {
+            "surfaceId": "project-setup-u6i56ruef76gzp4pwag4a5jhm4-3",
+            "components": [
+              {
+                "id": "root",
+                "component": "Card",
+                "child": "root_col"
+              },
+              {
+                "id": "text",
+                "component": "Text",
+                "variant": "h1",
+                "text": "Set up the project"
+              },
+              {
+                "id": "text_2",
+                "component": "Text",
+                "variant": "caption",
+                "text": "From E-1042, Harbor Clinic fit-out (€48,200)"
+              },
+              {
+                "id": "project_name",
+                "component": "TextField",
+                "label": "Project name",
+                "placeholder": "At least 3 characters",
+                "value": {
+                  "path": "/input/projectName"
+                }
+              },
+              {
+                "id": "owner",
+                "component": "TextField",
+                "label": "Project owner",
+                "placeholder": "Who leads the project",
+                "value": {
+                  "path": "/input/owner"
+                }
+              },
+              {
+                "id": "start_date",
+                "component": "TextField",
+                "label": "Start date",
+                "placeholder": "YYYY-MM-DD",
+                "value": {
+                  "path": "/input/startDate"
+                }
+              },
+              {
+                "id": "review",
+                "component": "Button",
+                "label": "Review the conversion",
+                "variant": "primary",
+                "action": {
+                  "event": {
+                    "name": "review",
+                    "context": {
+                      "projectName": {
+                        "path": "/input/projectName"
+                      },
+                      "owner": {
+                        "path": "/input/owner"
+                      },
+                      "startDate": {
+                        "path": "/input/startDate"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "id": "back",
+                "component": "Button",
+                "label": "Back to the estimate",
+                "variant": "secondary",
+                "action": {
+                  "event": {
+                    "name": "back",
+                    "context": {}
+                  }
+                }
+              },
+              {
+                "id": "root_col",
+                "component": "Column",
+                "children": [
+                  "text",
+                  "text_2",
+                  "project_name",
+                  "owner",
+                  "start_date",
+                  "review",
+                  "back"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "version": "v0.9",
+          "updateDataModel": {
+            "surfaceId": "project-setup-u6i56ruef76gzp4pwag4a5jhm4-3",
+            "path": "/input",
+            "value": {
+              "projectName": "",
+              "owner": "",
+              "startDate": ""
+            }
+          }
+        }
+      ],
+      "transition": {
+        "action": "continue",
+        "from": {
+          "composition": "estimate-review",
+          "state": "detail"
+        },
+        "intended": [],
+        "verdict": "none-declared",
+        "observed": {
+          "composition": "project-setup",
+          "state": "ready"
+        },
+        "text": "No intended next state is declared for “continue”. It led to another composition (project-setup, ready); intent names states within one composition."
+      },
+      "n": 11
+    },
+    {
+      "kind": "agent",
+      "text": "Name the project, then choose its owner and start date.",
+      "n": 12
+    },
+    {
+      "kind": "action",
+      "reference": {
+        "composition": "project-setup",
+        "version": 1,
+        "definitionSha256": "b0f5322e75f893a3f61bc8aeb73b512f0e496e9e525d7d3408091cc66a140350"
+      },
+      "label": "Review the conversion",
+      "event": {
+        "name": "review",
+        "surfaceId": "project-setup-u6i56ruef76gzp4pwag4a5jhm4-3",
+        "sourceComponentId": "review",
+        "context": {
+          "projectName": "Harbor Clinic fit-out 2027",
+          "owner": "Avery Lindqvist",
+          "startDate": "2027-02-01"
+        }
+      },
+      "accepted": true,
+      "consequential": false,
+      "summary": "You pressed Review the conversion: Project name Harbor Clinic fit-out 2027, Project owner Avery Lindqvist, Start date 2027-02-01.",
+      "n": 13
+    },
+    {
+      "kind": "tool",
+      "tool": "check_project",
+      "input": {
+        "name": "Harbor Clinic fit-out 2027",
+        "owner": "Avery Lindqvist",
+        "startDate": "2027-02-01"
+      },
+      "summary": "check_project accepted the project.",
+      "ok": true,
+      "output": {
+        "valid": true
+      },
+      "n": 14
+    },
+    {
+      "kind": "discovered",
+      "step": "confirm",
+      "title": "Conversion review",
+      "chosen": {
+        "composition": "conversion-review",
+        "version": 1,
+        "definitionSha256": "a05f068a7b74d2aaf2e9f8af2d88d1599c2d091b437c1785dc3a56f707183535"
+      },
+      "why": [
+        "the only version of Conversion review agents can use that meets this step",
+        "the step names conversion-review",
+        "declares “convert”, sending estimateId, confirmed before it runs",
+        "declares “edit”",
+        "declares “cancel”"
+      ],
+      "considered": 1,
+      "generation": 0,
+      "excluded": [],
+      "mode": "fixed",
+      "candidates": [
+        {
+          "reference": {
+            "composition": "conversion-review",
+            "version": 1,
+            "definitionSha256": "a05f068a7b74d2aaf2e9f8af2d88d1599c2d091b437c1785dc3a56f707183535"
+          },
+          "title": "Conversion review",
+          "meets": true,
+          "unmet": []
+        }
+      ],
+      "n": 15
+    },
+    {
+      "kind": "surface",
+      "reference": {
+        "composition": "conversion-review",
+        "version": 1,
+        "definitionSha256": "a05f068a7b74d2aaf2e9f8af2d88d1599c2d091b437c1785dc3a56f707183535"
+      },
+      "title": "Conversion review v1",
+      "state": "confirm",
+      "stateTitle": "Confirm",
+      "surfaceId": "conversion-review-u6i56ruef76gzp4pwag4a5jhm4-4",
+      "cause": "transition",
+      "step": "confirm",
+      "components": 7,
+      "shownWhen": "always",
+      "messages": [
+        {
+          "version": "v0.9",
+          "createSurface": {
+            "surfaceId": "conversion-review-u6i56ruef76gzp4pwag4a5jhm4-4",
+            "catalogId": "https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json",
+            "theme": {
+              "agentDisplayName": "Astryx via dspack"
+            }
+          }
+        },
+        {
+          "version": "v0.9",
+          "updateComponents": {
+            "surfaceId": "conversion-review-u6i56ruef76gzp4pwag4a5jhm4-4",
+            "components": [
+              {
+                "id": "root",
+                "component": "Card",
+                "child": "root_col"
+              },
+              {
+                "id": "text",
+                "component": "Text",
+                "variant": "h1",
+                "text": "Review the conversion"
+              },
+              {
+                "id": "metadatalist",
+                "component": "MetadataList",
+                "items": [
+                  {
+                    "label": "Estimate",
+                    "value": "E-1042, Harbor Clinic fit-out"
+                  },
+                  {
+                    "label": "Client",
+                    "value": "Harbor Clinic"
+                  },
+                  {
+                    "label": "Project name",
+                    "value": "Harbor Clinic fit-out 2027"
+                  },
+                  {
+                    "label": "Project owner",
+                    "value": "Avery Lindqvist"
+                  },
+                  {
+                    "label": "Start date",
+                    "value": "2027-02-01"
+                  }
+                ]
+              },
+              {
+                "id": "convert",
+                "component": "AlertDialog",
+                "title": "Convert E-1042 to a project?",
+                "description": "“Harbor Clinic fit-out 2027” is created for Harbor Clinic, and the estimate is marked converted. This cannot be undone.",
+                "actionLabel": "Convert to project",
+                "cancelLabel": "Not now",
+                "action": {
+                  "event": {
+                    "name": "convert",
+                    "context": {
+                      "estimateId": "E-1042"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "edit",
+                "component": "Button",
+                "label": "Change project details",
+                "variant": "secondary",
+                "action": {
+                  "event": {
+                    "name": "edit",
+                    "context": {}
+                  }
+                }
+              },
+              {
+                "id": "cancel",
+                "component": "Button",
+                "label": "Cancel the conversion",
+                "variant": "ghost",
+                "action": {
+                  "event": {
+                    "name": "cancel",
+                    "context": {}
+                  }
+                }
+              },
+              {
+                "id": "root_col",
+                "component": "Column",
+                "children": [
+                  "text",
+                  "metadatalist",
+                  "convert",
+                  "edit",
+                  "cancel"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "transition": {
+        "action": "review",
+        "from": {
+          "composition": "project-setup",
+          "state": "ready"
+        },
+        "intended": [],
+        "verdict": "none-declared",
+        "observed": {
+          "composition": "conversion-review",
+          "state": "confirm"
+        },
+        "text": "No intended next state is declared for “review”. It led to another composition (conversion-review, confirm); intent names states within one composition."
+      },
+      "n": 16
+    },
+    {
+      "kind": "agent",
+      "text": "Check the conversion, then convert, change the details or cancel.",
+      "n": 17
+    },
+    {
+      "kind": "action",
+      "reference": {
+        "composition": "conversion-review",
+        "version": 1,
+        "definitionSha256": "a05f068a7b74d2aaf2e9f8af2d88d1599c2d091b437c1785dc3a56f707183535"
+      },
+      "label": "Convert to project",
+      "event": {
+        "name": "convert",
+        "surfaceId": "conversion-review-u6i56ruef76gzp4pwag4a5jhm4-4",
+        "sourceComponentId": "convert",
+        "context": {
+          "estimateId": "E-1042"
+        }
+      },
+      "accepted": true,
+      "consequential": true,
+      "summary": "You pressed Convert to project.",
+      "key": "conversion-review-u6i56ruef76gzp4pwag4a5jhm4-4/convert/convert",
+      "n": 18
+    },
+    {
+      "kind": "tool",
+      "tool": "convert_estimate",
+      "input": {
+        "estimateId": "E-1042",
+        "idempotencyKey": "conversion-review-u6i56ruef76gzp4pwag4a5jhm4-4/convert/convert"
+      },
+      "summary": "convert_estimate created project P-2201 from E-1042 (simulated; nothing was created).",
+      "ok": true,
+      "output": {
+        "estimateId": "E-1042",
+        "projectId": "P-2201"
+      },
+      "n": 19
+    },
+    {
+      "kind": "commitment",
+      "key": "conversion-review-u6i56ruef76gzp4pwag4a5jhm4-4/convert/convert",
+      "action": "convert",
+      "reference": {
+        "composition": "conversion-review",
+        "version": 1,
+        "definitionSha256": "a05f068a7b74d2aaf2e9f8af2d88d1599c2d091b437c1785dc3a56f707183535"
+      },
+      "status": "pending",
+      "note": "Accepted once, from its confirmation step, and kept on this device before anything ran.",
+      "n": 20
+    },
+    {
+      "kind": "commitment",
+      "key": "conversion-review-u6i56ruef76gzp4pwag4a5jhm4-4/convert/convert",
+      "action": "convert",
+      "reference": {
+        "composition": "conversion-review",
+        "version": 1,
+        "definitionSha256": "a05f068a7b74d2aaf2e9f8af2d88d1599c2d091b437c1785dc3a56f707183535"
+      },
+      "status": "succeeded",
+      "note": "Reported by the simulated tool: succeeded.",
+      "n": 21
+    },
+    {
+      "kind": "agent",
+      "text": "Project created (simulated). Harbor Clinic fit-out 2027 · owner Avery Lindqvist · starts 2027-02-01. From estimate E-1042, project P-2201. Nothing was created anywhere.",
+      "tone": "ok",
+      "n": 22
+    },
+    {
+      "kind": "action",
+      "reference": {
+        "composition": "conversion-review",
+        "version": 1,
+        "definitionSha256": "a05f068a7b74d2aaf2e9f8af2d88d1599c2d091b437c1785dc3a56f707183535"
+      },
+      "label": "Convert to project",
+      "event": {
+        "name": "convert",
+        "surfaceId": "conversion-review-u6i56ruef76gzp4pwag4a5jhm4-4",
+        "sourceComponentId": "convert",
+        "context": {
+          "estimateId": "E-1042"
+        }
+      },
+      "accepted": false,
+      "consequential": true,
+      "summary": "You pressed Convert to project.",
+      "diagnostic": true,
+      "code": "duplicate",
+      "reason": "'convert' was already accepted on surface 'conversion-review-u6i56ruef76gzp4pwag4a5jhm4-4' (key conversion-review-u6i56ruef76gzp4pwag4a5jhm4-4/convert/convert, succeeded); it is not dispatched again",
+      "key": "conversion-review-u6i56ruef76gzp4pwag4a5jhm4-4/convert/convert",
+      "n": 23
+    }
+  ]
+}

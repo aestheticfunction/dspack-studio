@@ -4,6 +4,8 @@
 
 The Playground is where a designer experiences an agent-driven journey on the approved compositions, the way a person would meet it, and inspects what happened when they want to. This increment carries out the independent product-design review of PR #144: its findings register, its three bounded concepts and its T1 to T13 handoff, as the owner decided (J1 to J8). Human usability validation is still outstanding.
 
+Task planning and completeness, the second reference task (Convert an estimate to a project) and the Inspect Task tab are described in [../tasks/README.md](../tasks/README.md).
+
 ## What a designer meets
 
 - **A truthful start.** The start card runs a read-only preflight, the same discovery and selection a run uses, recording nothing.

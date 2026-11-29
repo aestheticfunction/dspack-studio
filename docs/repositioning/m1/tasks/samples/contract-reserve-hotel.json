@@ -1,0 +1,196 @@
+{
+  "schema": "composer.task-contract/1",
+  "id": "reserve-hotel",
+  "version": 1,
+  "title": "Reserve a hotel",
+  "purpose": "Search for a stay, compare the hotels found, choose one and confirm a simulated reservation.",
+  "phrases": [
+    "reserve a hotel",
+    "book a hotel"
+  ],
+  "start": "search",
+  "steps": {
+    "search": {
+      "select": "fixed",
+      "composition": "hotel-search",
+      "title": "Hotel search",
+      "data": [
+        "errors"
+      ],
+      "inputs": [
+        {
+          "name": "destination"
+        },
+        {
+          "name": "checkIn"
+        },
+        {
+          "name": "checkOut"
+        },
+        {
+          "name": "guests"
+        }
+      ],
+      "actions": [
+        {
+          "name": "search",
+          "carries": [
+            "destination",
+            "checkIn",
+            "checkOut",
+            "guests"
+          ]
+        }
+      ]
+    },
+    "results": {
+      "select": "fixed",
+      "composition": "hotel-results",
+      "title": "Hotel results",
+      "data": [
+        "destination",
+        "nights",
+        "hotels",
+        "selection"
+      ],
+      "actions": [
+        {
+          "name": "choose",
+          "sends": [
+            "hotelId"
+          ]
+        },
+        {
+          "name": "back"
+        },
+        {
+          "name": "new_search"
+        },
+        {
+          "name": "search_again",
+          "carries": [
+            "destination"
+          ]
+        },
+        {
+          "name": "reserve",
+          "sends": [
+            "hotelId"
+          ],
+          "consequential": true
+        }
+      ]
+    }
+  },
+  "preconditions": [
+    {
+      "id": "dates",
+      "text": "Check-out is after check-in, for at most 30 nights."
+    }
+  ],
+  "tools": [
+    {
+      "name": "search_hotels",
+      "purpose": "Find synthetic hotels for a destination and dates.",
+      "reads": [
+        "destination",
+        "checkIn",
+        "checkOut",
+        "guests"
+      ],
+      "returns": [
+        "destination",
+        "nights",
+        "hotels"
+      ]
+    },
+    {
+      "name": "hold_choice",
+      "purpose": "Hold the chosen hotel and price the stay.",
+      "reads": [
+        "hotelId"
+      ],
+      "returns": [
+        "hotelId",
+        "total"
+      ]
+    },
+    {
+      "name": "reserve_hotel",
+      "purpose": "Reserve the held hotel (simulated).",
+      "reads": [
+        "hotelId",
+        "idempotencyKey"
+      ],
+      "returns": [
+        "hotelId",
+        "status"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "answers",
+      "label": "Tool answers",
+      "options": [
+        "normal",
+        "unexpected-next",
+        "unacceptable-data"
+      ]
+    },
+    {
+      "id": "outcome",
+      "label": "Reservation outcome",
+      "options": [
+        "normal",
+        "reservation-fails",
+        "reservation-unknown",
+        "reservation-pending"
+      ]
+    }
+  ],
+  "consequential": {
+    "action": "reserve",
+    "tool": "reserve_hotel",
+    "noun": "reservation"
+  },
+  "recovery": {
+    "cancel": [],
+    "afterFailure": "new-confirmation"
+  },
+  "completion": {
+    "entity": "hotel",
+    "requirements": [
+      {
+        "id": "searched",
+        "kind": "tool",
+        "tool": "search_hotels",
+        "text": "A search was made in this run",
+        "informational": true
+      },
+      {
+        "id": "chosen",
+        "kind": "tool",
+        "tool": "hold_choice",
+        "entity": "hotelId",
+        "text": "A hotel was chosen and held"
+      },
+      {
+        "id": "confirmed",
+        "kind": "action",
+        "step": "results",
+        "action": "reserve",
+        "entity": "hotelId",
+        "text": "The reservation of that hotel was confirmed"
+      },
+      {
+        "id": "reserved",
+        "kind": "commitment",
+        "action": "reserve",
+        "tool": "reserve_hotel",
+        "entity": "hotelId",
+        "text": "The reservation of that hotel succeeded"
+      }
+    ]
+  }
+}
