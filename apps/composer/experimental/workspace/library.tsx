@@ -16,8 +16,8 @@
  * canvas shows, rendering through Composer's own canvas and Astryx registry (the Preview path), the
  * refusal and needs-a-new-check states as the host reports them, and the selection and first-run guide kept
  * in experimental storage (storage.ts).
- * Not here: structure editing (templates, states, inputs, actions), running flows and actions (Playground),
- * publishing. They are named in the header as not yet available, never offered as controls.
+ * Running a journey and its actions is the Playground (playground.tsx), the other destination of this frame.
+ * Not here: publishing, named in the header as not yet available, never offered as a control.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -65,8 +65,10 @@ import { browserStore, DEFAULT_PREFS, KEYS, readRecord, writeRecord, type Librar
 import { browserAuthority, type Authority, type AuthorityRecord } from "./authority";
 import { agentEligibility, type Eligibility } from "./eligibility";
 import { DiscoveryPanel, type LastResolution } from "./discovery-panel";
+import type { CompositionReference } from "./discovery";
+import { newKeep, PlaygroundView, type PlaygroundKeep, type PlaygroundLaunch } from "./playground";
 import { acceptedBeforeWithdrawal, keptCommitments, type ListableStore } from "./commitments";
-import { applyAuthority, restoreApproval, withdrawApproval } from "./withdrawal";
+import { applyAuthority, restoreApproval, shaOf, withdrawApproval } from "./withdrawal";
 
 type Json = Record<string, any>;
 type WhatIf = "none" | "four-options";
@@ -218,7 +220,7 @@ const GUIDE: Array<{ id: string; title: string; detail: string; composition: str
   { id: "confirm", title: "Try a confirmation step", detail: "Press Reserve: Composer shows what it would send. Nothing is booked.", composition: "hotel-results", version: 1, scenario: "confirm" },
 ];
 
-export function LibraryWorkspace() {
+export function LibraryWorkspace({ start = "library" }: { start?: "library" | "playground" } = {}) {
   const layout = useLayout();
   const headerHeight = useHeaderHeight();
   const tall = useTallEnough();
@@ -264,6 +266,22 @@ export function LibraryWorkspace() {
   // element (definition-level, never a rendered id), and the item picked on the canvas when the element repeats.
   const [selection, setSelection] = useState<{ key: string; item: number | null } | null>(null);
   const [leftView, setLeftView] = useState<"compositions" | "structure" | "agents">("compositions");
+  // The workspace destination (Interactive Playground): the Library, or the Playground, in the same frame.
+  const [destination, setDestination] = useState<"library" | "playground">(start);
+  const [launch, setLaunch] = useState<PlaygroundLaunch>(null);
+  const launchN = useRef(0);
+  // The Playground's session outlives a visit to the Library, until the designer starts another.
+  const playgroundKeep = useRef<PlaygroundKeep>(newKeep());
+  /** Change destination; on a phone, an open sheet belongs to the destination left behind, so it closes. */
+  const go = (to: "library" | "playground") => {
+    if (layout === "narrow") setOpen({ library: false, inspector: false });
+    // A notice belongs to what the designer just did in the Library; it is not carried into another destination
+    // or back, where the state it describes may since have changed (T10).
+    setNotice(null);
+    // The Playground opens in Experience on a first run: the conversation beside the screen (J3).
+    if (to === "playground" && destination !== "playground" && layout !== "narrow") setOpen(playgroundKeep.current.mode === "inspect" ? { library: layout === "wide", inspector: true } : { library: true, inspector: false });
+    setDestination(to);
+  };
   // The last reference a simulated agent resolved: kept while the designer works elsewhere, so it can be asked again.
   const [discoveryLast, setDiscoveryLast] = useState<LastResolution>(null);
   const [selectMode, setSelectMode] = useState(false);
@@ -307,6 +325,8 @@ export function LibraryWorkspace() {
   }, []);
 
   useEffect(() => setSlot(document.getElementById("cl-header-slot")), []);
+  // A notice is about the composition it was said for (T10).
+  useEffect(() => setNotice(null), [prefs.composition]);
 
   // Load: the packaged versions, each checked under the packaged rules, a host per version.
   useEffect(() => {
@@ -809,6 +829,30 @@ export function LibraryWorkspace() {
     setAnnounce(`Approval of version ${definition.version} withdrawn.`);
   };
 
+  /** The Playground's authorization test: withdraw an exact version's approval exactly as withdrawNow does. */
+  const withdrawExact = async (ref: CompositionReference): Promise<string | null> => {
+    const current = readyRef.current ?? ready;
+    const authority = authorityRef.current;
+    if (!current || !authority) return "the Library is not ready";
+    const v = current.loaded.library.get(ref.composition, ref.version);
+    const k = versionKey(ref.composition, ref.version);
+    const host = current.hosts.get(k);
+    if (!v || !host || (await shaOf(v)) !== ref.definitionSha256) return "that exact version is not here";
+    const r = await withdrawApproval({ definition: v, host, authority, origin: current.loaded.origin.get(k) === "device" ? "device" : "packaged" });
+    if (!r.ok) return r.reason;
+    const next = { ...(readyRef.current ?? current), authority: r.record };
+    readyRef.current = next;
+    setReady(next);
+    setAnnounce(`Approval of ${v.name} version ${v.version} withdrawn.`);
+    return null;
+  };
+  /** Open the Playground on an exact eligible version ("Test in Playground"). */
+  const testInPlayground = async (v: CompositionDefinition) => {
+    launchN.current += 1;
+    setLaunch({ reference: { composition: v.id, version: v.version, definitionSha256: await shaOf(v) }, title: v.name, n: launchN.current });
+    go("playground");
+  };
+
   /** Restore a withdrawn approval: a person's decision and a check that passes now. */
   const restoreNow = async () => {
     if (!ready || !definition) return;
@@ -986,14 +1030,23 @@ export function LibraryWorkspace() {
     slot &&
     createPortal(
       <span className="cl-head" data-testid="library-scope">
+        {/* One header row (D0): a group of two destinations, not a second navigation landmark. */}
+        <div className="cl-dest" role="group" aria-label="Workspace destination">
+          <button className={`cl-dest__opt${destination === "library" ? " cl-dest__opt--on" : ""}`} aria-current={destination === "library" ? "page" : undefined} onClick={() => go("library")} data-testid="dest-library">
+            Library
+          </button>
+          <button className={`cl-dest__opt${destination === "playground" ? " cl-dest__opt--on" : ""}`} aria-current={destination === "playground" ? "page" : undefined} onClick={() => go("playground")} data-testid="dest-playground">
+            Playground
+          </button>
+        </div>
         <span className="cl-head__scope">Astryx sample</span>
         <details className="cl-head__next">
           <summary>Coming next</summary>
           <div className="cl-head__pop" role="note">
             <p>
-              <strong>Changing a composition&rsquo;s layout</strong> (adding, removing or moving elements), <strong>Playground</strong> and <strong>Publish</strong> are not available yet.
+              <strong>Publish</strong> is not available yet: nothing is published, and no agent outside this page can find a composition.
             </p>
-            <p>Today you can look at compositions, try them with different data, and make a draft: change its details and examples, select an element to set what a person types into it or what pressing it sends, run its checks and approve it on this device.</p>
+            <p>In the Library you can look at compositions, try them with different data, author drafts, run their checks and approve them on this device. In the <strong>Playground</strong> a simulated agent runs a scripted journey on the approved versions, and you type and press as a person would. Everything there is simulated and local.</p>
           </div>
         </details>
       </span>,
@@ -1253,6 +1306,16 @@ export function LibraryWorkspace() {
             persist({ ...prefs, composition, version, scenario: null, state: null });
             setLeftView("compositions");
           }}
+          openAny={(composition, version) => {
+            persist({ ...prefs, composition, version, scenario: null, state: null, panel: "inspector" });
+            setLeftView("compositions");
+            setTab("design");
+            setOpen(layout === "wide" ? { library: true, inspector: true } : { library: false, inspector: true });
+          }}
+          test={(composition, version) => {
+            const v = ready.loaded.library.get(composition, version);
+            if (v) void testInPlayground(v);
+          }}
         />
       ) : leftView === "structure" && definition && structure && listedState ? (
         <StructurePanel
@@ -1345,7 +1408,7 @@ export function LibraryWorkspace() {
       )}
       {layout === "narrow" && (
         <p className="cl-dim" data-testid="coming-next-narrow">
-          Coming next: changing the layout, Playground and Publish are not available yet.
+          Coming next: Publish is not available yet.
         </p>
       )}
       </>
@@ -1417,6 +1480,11 @@ export function LibraryWorkspace() {
             {outcome.pill}
             {showing ? " · updating…" : ""}
           </span>
+          {eligibility?.key === key && eligibility.value.eligible && governed && (
+            <button className="cl-tool cl-test-pg" onClick={() => void testInPlayground(definition)} data-testid="test-in-playground" title="Run a simulated agent journey on this exact approved version">
+              Test in Playground
+            </button>
+          )}
           {definition.status === "draft" && (
             <details className="cl-draft" data-testid="draft-note" data-draft={draftState ?? undefined}>
               <summary>
@@ -2144,6 +2212,50 @@ export function LibraryWorkspace() {
     </aside>
   );
 
+  if (destination === "playground")
+    return (
+      <Frame layout={layout} mode={frameMode} top={headerHeight} open={open}>
+        {header}
+        <h1 className="cl-sr">Interactive Playground</h1>
+        {layout === "narrow" && (open.library || open.inspector) && <div className="cl-scrim" aria-hidden="true" onClick={() => closeDrawer(open.library ? "library" : "inspector")} />}
+        <PlaygroundView
+          layout={layout}
+          open={open}
+          togglePanel={togglePanel}
+          showInspector={showInspector}
+          setPanels={setOpen}
+          closeDrawer={closeDrawer}
+          revision={ready}
+          drawerProps={drawerProps as (p: Panel) => Record<string, unknown>}
+          panelRef={(p, el) => void (panels.current[p] = el)}
+          toggleRef={(p, el) => void (toggles.current[p] = el)}
+          context={() => {
+            const current = readyRef.current ?? ready;
+            const authority = authorityRef.current;
+            return current && authority ? { loaded: current.loaded, hosts: current.hosts, checks: current.checks.get("none")!, governor: current.governors.get("none")!, authority, approvalGen: current.approvalGen, store: browserStore() as ListableStore | null } : null;
+          }}
+          authority={authorityRef.current}
+          launch={launch}
+          keep={playgroundKeep.current}
+          withdraw={withdrawExact}
+          openInLibrary={(target) => {
+            // The exact composition and version, with its inspector open, where its state and fixes are (T2, T10).
+            persist({ ...prefs, composition: target.composition, version: target.version, scenario: null, state: null, panel: "inspector" });
+            setLeftView("compositions");
+            setTab("design");
+            setDestination("library");
+            setOpen(layout === "wide" ? { library: true, inspector: true } : { library: false, inspector: true });
+            setTimeout(() => panels.current.inspector?.focus(), 0);
+          }}
+          catalog={ready.governors.get("none")!.catalog("0.9.1")}
+          announce={setAnnounce}
+        />
+        <div className="cl-sr" aria-live="polite">
+          {announce}
+        </div>
+      </Frame>
+    );
+
   return (
     <Frame layout={layout} mode={frameMode} top={headerHeight} open={open} paired={paired}>
       {header}
@@ -2730,6 +2842,13 @@ const CSS = withWorkspaceChoices(`
 .cl :focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
 .cl-header-slot { display: flex; align-items: center; min-width: 0; }
 .cl-head { display: inline-flex; align-items: center; gap: 10px; margin-left: 4px; position: relative; font-family: var(--sans); }
+.cl-dest { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.cl-dest__opt { font: inherit; font-size: 13px; padding: 3px 10px; min-height: 28px; background: transparent; border: 0; color: var(--fg-dim); cursor: pointer; }
+.cl-dest__opt + .cl-dest__opt { border-left: 1px solid var(--line); }
+.cl-dest__opt:hover { color: var(--fg); }
+.cl-dest__opt--on { background: var(--bg-2); color: var(--fg); font-weight: 600; }
+.cl-test-pg { margin-left: 6px; }
+/* On a phone, Test in Playground stays beside the status, at the phone's 44 px target (T11). */
 .cl-head__scope { font-size: 12px; color: var(--fg-dim); border: 1px solid var(--line); border-radius: 4px; padding: 2px 8px; white-space: nowrap; }
 .cl-head__next summary { list-style: none; cursor: pointer; font-size: 12px; color: var(--fg-dim); white-space: nowrap; padding: 4px 2px; }
 .cl-head__next summary:hover { color: var(--fg-body); }
@@ -3020,6 +3139,16 @@ p.cl-ok, p.cl-bad, p.cl-warn { font-size: 14px; line-height: 1.5; margin: 0 0 8p
 .cl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 899px) {
   .cl-head__next { display: none; }
+  .cl-dest__opt { min-height: 44px; padding: 0 12px; flex: 1; }
+  .cl-head__scope { display: none; }
+}
+/* On a phone the header keeps two rows: the brand and Settings, then the primary nav with the workspace's own
+   Library and Playground switch beside it, where it fits. */
+@media (max-width: 720px) {
+  /* J5: the Library and Playground switch keeps 44 px targets on its own row; the header is taller for it. */
+  .cl-header-slot { order: 4; width: 100%; }
+  .cl-head { margin-left: 0; width: 100%; }
+  .cl-dest { display: flex; width: 100%; }
   .cl-toolbar { padding: 8px 0 8px; gap: 6px; margin-bottom: 10px; }
   .cl-title { font-size: 18px; }
   .cl-toolbar__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

@@ -247,6 +247,8 @@ export type ApproveResult = { approved: true } | { approved: false; reason: stri
 
 export type WithdrawResult = { withdrawn: true } | { withdrawn: false; reason: string };
 
+export type IncludeResult = { included: true } | { included: false; reason: string };
+
 export type FocusHint = { kind: "component"; componentId: string } | { kind: "heading"; componentId: string | null };
 
 export type ShowResult =
@@ -286,6 +288,14 @@ export interface Host {
   commitment(): Commitment | null;
   /** Every commitment this host opened, oldest first. */
   commitments(): Commitment[];
+  /**
+   * Govern one more composition in this session: an agent resolved it after the session began (the Playground's
+   * second screen). It is unapproved until approve() is given its check, like any other. The same exact
+   * definition again is a no-op; another version or definition under an id already governed is refused, so a
+   * session never swaps the definition behind a surface. Commitments a journal kept for exactly this definition
+   * are re-attached settle-only, as at creation.
+   */
+  include(composition: CompositionDefinition, pending?: PersistedCommitment[]): Promise<IncludeResult>;
   /** Replace the governor (a contract, rule or toolchain change). Approvals are judged against its pins at once. */
   setGovernor(governor: Governor): void;
   /** Accepts only an approval recheck issued, for that composition. Refused while its approval is withdrawn. */
@@ -331,6 +341,9 @@ export async function createHost(options: { session?: string; governor: Governor
   const own = new Map<string, CompositionPins>();
   for (const c of compositions.values()) own.set(c.id, await compositionPins(c));
   const sensitiveNames = { inputs: [...compositions.values()].flatMap((c) => c.inputs.filter((i) => i.sensitive)) };
+  const governedSensitive = () => {
+    sensitiveNames.inputs = [...compositions.values()].flatMap((c) => c.inputs.filter((i) => i.sensitive));
+  };
 
   const approvals = new Map<string, Approval>();
   /** Withdrawn compositions, with the latest issue at the moment of withdrawal. */
@@ -346,11 +359,14 @@ export async function createHost(options: { session?: string; governor: Governor
   let seq = 0;
   const journal = options.journal;
   // Commitments a journal kept for exactly the definitions this host governs (R3): re-attached settle-only.
-  for (const p of options.pending ?? []) {
-    const c = compositions.get(p.composition);
-    if (!c || c.version !== p.version || own.get(c.id)!.compositionSha256 !== p.compositionSha256 || history.some((h) => h.key === p.key)) continue;
-    history.push(deepFreeze({ key: p.key, surfaceId: "", composition: p.composition, version: p.version, compositionSha256: p.compositionSha256, approvalIssue: 0, reattached: true, action: p.action, componentId: p.componentId, payload: {}, status: p.status, history: [{ status: p.status, at: ++seq }] }));
-  }
+  const reattach = (pending: PersistedCommitment[]) => {
+    for (const p of pending) {
+      const c = compositions.get(p.composition);
+      if (!c || c.version !== p.version || own.get(c.id)!.compositionSha256 !== p.compositionSha256 || history.some((h) => h.key === p.key)) continue;
+      history.push(deepFreeze({ key: p.key, surfaceId: "", composition: p.composition, version: p.version, compositionSha256: p.compositionSha256, approvalIssue: 0, reattached: true, action: p.action, componentId: p.componentId, payload: {}, status: p.status, history: [{ status: p.status, at: ++seq }] }));
+    }
+  };
+  reattach(options.pending ?? []);
 
   const approvalCurrent = (id: string) => {
     const approval = approvals.get(id);
@@ -366,6 +382,20 @@ export async function createHost(options: { session?: string; governor: Governor
     log: () => log.map((e) => ({ ...e })),
     commitment: () => open,
     commitments: () => [...history],
+    async include(composition, pending = []) {
+      const frozen = deepFreeze(structuredClone(composition));
+      const pins = await compositionPins(frozen);
+      const was = compositions.get(frozen.id);
+      if (was) {
+        if (was.version === frozen.version && own.get(frozen.id)!.compositionSha256 === pins.compositionSha256) return { included: true };
+        return { included: false, reason: `this session already governs ${frozen.id} v${was.version}; it never uses another version or definition in its place` };
+      }
+      compositions.set(frozen.id, frozen);
+      own.set(frozen.id, pins);
+      governedSensitive();
+      reattach(pending);
+      return { included: true };
+    },
     setGovernor(next) {
       governor = next;
     },

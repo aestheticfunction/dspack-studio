@@ -246,3 +246,38 @@ describe("identity and transcripts", () => {
     }
   });
 });
+
+describe("include: one session governs a composition resolved after it began (Playground)", () => {
+  it("a second composition joins the session: a surface of the first goes stale once the second is shown", async () => {
+    const host = await createHost({ governor: g, compositions: [cs["hotel-search"]!] });
+    host.approve("hotel-search", approvals["hotel-search"]!);
+    const search = shown(await host.show("hotel-search", { data: {} }));
+    // Not governed yet: nothing from it can be shown, and approving it is refused.
+    expect(host.approve("hotel-results", approvals["hotel-results"]!)).toMatchObject({ approved: false });
+    expect(await host.include(cs["hotel-results"]!)).toEqual({ included: true });
+    // Included, not approved: it needs its own check, like any other composition.
+    expect(await host.show("hotel-results", { data: ds.three })).toMatchObject({ ok: false, refusal: { stage: "needs-recheck" } });
+    expect(host.approve("hotel-results", approvals["hotel-results"]!)).toEqual({ approved: true });
+    const results = shown(await host.show("hotel-results", { data: ds.three }));
+    // The batch deletes the search surface the session showed before.
+    expect(results.batch[0]).toEqual({ version: "v0.9", deleteSurface: { surfaceId: search.instance.surfaceId } });
+    expect(host.act(press(search.instance, "search", 0, { destination: "Lisbon", checkIn: "2026-03-10", checkOut: "2026-03-13", guests: "2" }))).toMatchObject({ accepted: false, code: "stale" });
+  });
+
+  it("the same exact definition again is a no-op; another version or definition under the same id is refused", async () => {
+    const host = await createHost({ governor: g, compositions: [cs["hotel-results"]!] });
+    expect(await host.include(cs["hotel-results"]!)).toEqual({ included: true });
+    const other = structuredClone(cs["hotel-results"]!);
+    other.summary = "Edited";
+    expect(await host.include(other)).toMatchObject({ included: false, reason: expect.stringContaining("never uses another version or definition") });
+    const v2 = { ...structuredClone(cs["hotel-results"]!), version: 2 };
+    expect(await host.include(v2)).toMatchObject({ included: false });
+  });
+
+  it("a sensitive input of an included composition is redacted in what is recorded", async () => {
+    const host = await createHost({ governor: g, compositions: [cs["hotel-results"]!] });
+    await host.include(cs["hotel-search"]!);
+    const event = { name: "search", surfaceId: "x", sourceComponentId: "search", context: { destination: "Lisbon", memberNumber: "LOYAL-0001" } };
+    expect(host.redact(event).context).toEqual({ destination: "Lisbon", memberNumber: "[sensitive]" });
+  });
+});

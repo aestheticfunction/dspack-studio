@@ -25,7 +25,7 @@ import { getStoredTheme, applyTheme } from "./appearance";
  */
 const LibraryWorkspace =
   process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1"
-    ? dynamic(() => import("../experimental/workspace/library").then((m) => m.LibraryWorkspace), { ssr: false })
+    ? dynamic<{ start?: "library" | "playground" }>(() => import("../experimental/workspace/library").then((m) => m.LibraryWorkspace), { ssr: false })
     : null;
 
 export type View =
@@ -63,6 +63,8 @@ const WORK_NAV: Array<{ id: View; label: string }> = [
 function Shell() {
   const state = useComposer();
   const [view, setView] = useState<View>("projects");
+  // Experimental only: which destination the Library workspace opens on (its Projects entry opens the Playground).
+  const [libraryStart, setLibraryStart] = useState<"library" | "playground">("library");
   const hasProject = !!state.activeProject;
 
   // Apply the persisted appearance once on mount. An experimental build then applies the workspace appearance
@@ -178,7 +180,10 @@ function Shell() {
               <button
                 className={`af-nav__link${view === "library" ? " af-nav__link--active" : ""}`}
                 aria-current={view === "library" ? "page" : undefined}
-                onClick={() => setView("library")}
+                onClick={() => {
+                  setLibraryStart("library");
+                  setView("library");
+                }}
                 data-testid="nav-library"
               >
                 Library
@@ -295,13 +300,27 @@ function Shell() {
               <button className="st-link" onClick={() => setView("library")} style={{ font: "inherit", minHeight: 24 }}>
                 Open the Library
               </button>
+              {" "}or{" "}
+              <button
+                className="st-link"
+                onClick={() => {
+                  // The Library workspace opens on its Playground destination (T13).
+                  setLibraryStart("playground");
+                  setView("library");
+                }}
+                style={{ font: "inherit", minHeight: 24 }}
+                data-testid="projects-playground-entry"
+              >
+                try a journey in the Playground
+              </button>
+              .
             </p>
           </div>
         )}
         {view === "projects" && <ProjectsView onOpen={() => setView("build")} onConnect={() => setView("connect")} />}
         {view === "connect" && <ProjectView onNavigate={(v) => setView(v as View)} />}
         {view === "settings" && <SettingsView />}
-        {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && view === "library" && LibraryWorkspace && <LibraryWorkspace />}
+        {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && view === "library" && LibraryWorkspace && <LibraryWorkspace start={libraryStart} />}
 
         {/* Working views require a project; EVERY working route falls back to
             the hub otherwise — never a blank page. */}
