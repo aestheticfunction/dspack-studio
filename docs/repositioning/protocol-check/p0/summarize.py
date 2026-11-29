@@ -1,8 +1,8 @@
 """Collect the six checks' results (five A2UI, one transport) into one baseline, and compare a run with the committed baseline.
 
-    python3 summarize.py WORK baseline.p1a.json                               # summary; changes against the baseline
-    python3 summarize.py WORK baseline.p1a.json --history baseline.json       # also count the rows changed since P0
-    python3 summarize.py WORK baseline.p1a.json --write                       # record this run as the baseline
+    python3 summarize.py WORK baseline.p1b.json                               # summary; changes against the baseline
+    python3 summarize.py WORK baseline.p1b.json --history baseline.json --history baseline.p1a.json   # rows changed since each
+    python3 summarize.py WORK baseline.p1b.json --write                                              # record the current baseline
 
 Non-blocking by design: it exits 0 whatever the results are, and 1 only when a check could not run or its controls
 show it cannot be trusted (then nothing it says counts). A change from the baseline is printed, not failed.
@@ -11,7 +11,7 @@ import json, os, sys
 
 work, baseline_path = sys.argv[1], sys.argv[2]
 write = "--write" in sys.argv
-history_path = sys.argv[sys.argv.index("--history") + 1] if "--history" in sys.argv else None
+history_paths = [sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == "--history" and i + 1 < len(sys.argv)]
 CHECKS = ["catalog-schema", "spec-runner", "python-a2ui-core", "web-core", "dart-a2ui-lint", "mcp-transport"]
 
 
@@ -55,8 +55,9 @@ def changed_rows(base):
     return rows
 
 
-if history_path and os.path.exists(history_path):
-    print(f"since the historical P0 baseline ({os.path.basename(history_path)}): {len(changed_rows(json.load(open(history_path))))} rows changed")
+for history_path in history_paths:
+    if os.path.exists(history_path):
+        print(f"since the historical baseline {os.path.basename(history_path)}: {len(changed_rows(json.load(open(history_path))))} rows changed")
 
 if write:
     with open(baseline_path, "w") as f:

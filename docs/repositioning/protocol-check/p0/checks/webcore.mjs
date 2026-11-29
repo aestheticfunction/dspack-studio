@@ -128,6 +128,36 @@ for (const c of cases) {
   }
 }
 
+// P1b: the governed cases as Composer emits them in 1.0 (cases/instances.v1_0.json), processed strictly at protocol 1.0
+// with the 1.0 Astryx catalog. Controls on upstream's basic v1 catalog: a minimal 1.0 surface is processed, and an
+// unknown property and a 0.9 envelope are refused. (web_core accepts a 0.9 `{path}` binding in 1.0 on purpose, so the
+// binding form is the schema check's, not a control here.) Renderer-generated 1.0 actions are P2b: none is counted.
+let casesV1_0 = [];
+try { casesV1_0 = JSON.parse(readFileSync(join(here, "..", "cases", "instances.v1_0.json"), "utf8")).cases; } catch {}
+if (casesV1_0.length > 0) {
+  const basicV1 = JSON.parse(readFileSync(join(work, "a2ui", "catalogs", "basic", "v1", "catalog.json"), "utf8"));
+  const runV1 = (catalog, messages) => {
+    const mp = new MessageProcessor([catalog], () => {}, { validationConfig: STRICT_VALIDATION, version: "1.0" });
+    try { return mp.processMessagesWithErrors(structuredClone(messages)) ?? []; } catch (e) { return [{ thrown: short(e) }]; }
+  };
+  const bv1 = Catalog.fromJson(basicV1, "1.0");
+  const goodV1 = [
+    { version: "1.0", createSurface: { surfaceId: "control-v1", catalogId: basicV1.catalogId } },
+    { version: "1.0", updateComponents: { surfaceId: "control-v1", components: [{ id: "root", component: "Text", text: { "@path": "/name" } }] } },
+  ];
+  const unknownV1 = structuredClone(goodV1); unknownV1[1].updateComponents.components[0].notAProperty = true;
+  const envelopeV09 = structuredClone(goodV1); envelopeV09[0].version = envelopeV09[1].version = "v0.9";
+  let e = runV1(bv1, goodV1); control("upstream basic v1 catalog, minimal 1.0 surface", true, e.length === 0, describe(e));
+  e = runV1(bv1, unknownV1); control("the same 1.0 surface with an unknown component property", false, e.length === 0, describe(e));
+  e = runV1(bv1, envelopeV09); control("the same surface under a 0.9 envelope, against a 1.0 catalog", false, e.length === 0, describe(e));
+  const astryxV1 = catalogs["astryx 1.0"];
+  for (const c of casesV1_0) {
+    if (!astryxV1) { add(`1.0 case ${c.id} creation batch`, "processed", "error", "the 1.0 Astryx catalog did not load"); continue; }
+    e = runV1(astryxV1, c.messages);
+    add(`1.0 case ${c.id} creation batch`, "processed", e.length === 0 ? "pass" : "fail", describe(e));
+  }
+}
+
 const trustworthy = out.controls.length > 0 && out.controls.every((x) => x.trustworthy);
 writeFileSync(join(work, "result-web-core.json"), JSON.stringify({ ...out, trustworthy }, null, 1));
 const counts = {};

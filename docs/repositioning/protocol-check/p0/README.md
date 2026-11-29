@@ -6,7 +6,15 @@ This work is read-only. It changes no emitter, renderer, composition definition,
 
 The baseline is reproducible from an empty directory, and it runs as a non-blocking CI job (`protocol-p0`). Verified final A2UI 1.0 remains a public-release requirement, and **nothing here claims it**.
 
-**Two baselines.** The results below are the original P0 record, kept unchanged as historical evidence in [baseline.json](baseline.json) (dspack-emit 0.7.0). The current baseline is [baseline.p1a.json](baseline.p1a.json), recorded with dspack-emit 0.8.0 (P1a, the conformant 1.0 catalog). See [P1a results](#p1a-results-dspack-emit-080) below. `run.sh` compares a run with the current baseline, and counts how many rows have changed since P0.
+**Three baselines.** None is ever rewritten by a later one:
+
+| Baseline | Recorded with | Covers |
+|---|---|---|
+| [baseline.json](baseline.json) | dspack-emit 0.7.0 | the original P0 record (the results below) |
+| [baseline.p1a.json](baseline.p1a.json) | dspack-emit 0.8.0 | the conformant 1.0 catalog ([P1a results](#p1a-results-dspack-emit-080)) |
+| [baseline.p1b.json](baseline.p1b.json) | dspack-emit 0.9.0 | governed 1.0 messages ([P1b results](#p1b-results-dspack-emit-090)); the current baseline |
+
+`run.sh` compares a run with the current baseline, and counts how many rows have changed since each historical one.
 
 ## Pinned references
 
@@ -184,6 +192,26 @@ These are recorded in [baseline.p1a.json](baseline.p1a.json). The subjects and t
 - **Cross-check.** Every catalog-schema verdict, controls included, is cross-checked against ajv ([checks/catalog_schema_ajv.mjs](checks/catalog_schema_ajv.mjs)). If they disagree, the check is not trustworthy.
 - **a2ui-core limitation**, recorded as a row (`limitation: …`), not a control. a2ui-core's strict processing accepts a 1.0 instance with an unknown property, even with upstream's basic v1 catalog, because 1.0 component schemas are open and the message envelope closes them. A processor pass on 1.0 instances is therefore never taken as envelope validation; the spec runner's validation against `agent_to_renderer.json` is.
 
+## P1b results (dspack-emit 0.9.0)
+
+These are recorded in [baseline.p1b.json](baseline.p1b.json).
+
+- **New input:** the seven governed cases, emitted in A2UI 1.0 by Composer's real pipeline (`createGovernor({ messageVersion: "1.0" })`), in [cases/instances.v1_0.json](cases/instances.v1_0.json). The file holds messages only.
+- **Results:** every 1.0 message and batch passes, and every check's controls hold.
+- **Against P1a:** 30 new rows, every one passing, and no other change.
+
+| Check | 1.0 governed rows | 1.0 controls |
+|---|---|---|
+| Spec runner, `agent_to_renderer.json` with the 1.0 Astryx catalog | 16/16 messages | the runner's own suites |
+| Python a2ui-core, strict | 7/7 batches | basic v1 minimal surface processed; type mismatch refused |
+| web_core 0.16.1, strict, protocol 1.0 | 7/7 batches | basic v1 minimal surface processed; unknown property and 0.9 envelope refused |
+
+**What does not count as 1.0:**
+- **Renderer actions:** the 0.9 action messages are not counted as 1.0 actions. Their "as 1.0" rows stay failing by design until the renderer sends 1.0 actions (P2b).
+- **Known validator leniency:** a2ui-core accepts unknown 1.0 properties, and web_core accepts a 0.9 `{path}` in 1.0. These are recorded, not counted; the specification's schema enforces both.
+
+The 0.9.1 rows, the catalogs and the transport rows are unchanged.
+
 ## Reproduce
 
 ```bash
@@ -198,7 +226,7 @@ bash docs/repositioning/protocol-check/p0/setup.sh /tmp/p0
 bash docs/repositioning/protocol-check/p0/run.sh /tmp/p0
 ```
 
-`run.sh` prints the summary, the number of rows changed since the historical P0 baseline, and compares the run with the current baseline, [baseline.p1a.json](baseline.p1a.json): "baseline unchanged", or each changed row. Append `--write-baseline` to record a new current baseline; [baseline.json](baseline.json) is never rewritten.
+`run.sh` prints the summary and the number of rows changed since each historical baseline. It then compares the run with the current baseline, [baseline.p1b.json](baseline.p1b.json): "baseline unchanged", or each changed row. Append `--write-baseline` to record a new current baseline; the historical baselines are never rewritten.
 
 To regenerate the case fixtures, from `apps/composer`:
 

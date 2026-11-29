@@ -10,6 +10,10 @@ import copy, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CASES = json.load(open(os.path.join(HERE, "..", "cases", "instances.json")))["cases"]
+# P1b: the same governed cases emitted in A2UI 1.0 by Composer's pipeline (messages only; renderer-generated 1.0 actions
+# are P2b, so the 0.9 action messages above are never counted as 1.0 actions).
+_V1_0 = os.path.join(HERE, "..", "cases", "instances.v1_0.json")
+CASES_V1_0 = json.load(open(_V1_0))["cases"] if os.path.exists(_V1_0) else []
 
 
 def catalogs(work):
