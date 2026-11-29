@@ -361,7 +361,8 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
           if (loaded.library.get(id!, Number(k.split("@")[1]))?.status === "approved" && !h.isWithdrawn(id!)) h.withdraw(id!);
         }
         if (cancelled) return;
-        const first = loaded.library.entries[0];
+        // Open on the first composition agents could use (one with an approved version), not on a packaged draft.
+        const first = loaded.library.entries.find((e) => e.approved) ?? loaded.library.entries[0];
         const known = stored.value.composition ? loaded.library.get(stored.value.composition, stored.value.version ?? 0) : undefined;
         const start: LibraryPrefs = known
           ? stored.value
