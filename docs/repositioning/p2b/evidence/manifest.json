@@ -1,0 +1,178 @@
+{
+ "schema": "composer.p2b-evidence/1",
+ "date": "2026-11-30",
+ "categories": "Each category is evidence of its own kind and is never counted as another: schema conformance is not rendering, headless processing is not rendering, rendering is not transport, and transport is not authorization.",
+ "corpus": {
+  "byReferenceAndVersion": {
+   "shadcn@0.9.1": {
+    "attempted": 14,
+    "emitted": 11,
+    "refused": 3,
+    "refusedNames": [
+     "ex.docs-article-trail",
+     "ex.usage-help-affordances",
+     "ex.workspace-members-directory"
+    ]
+   },
+   "shadcn@1.0": {
+    "attempted": 14,
+    "emitted": 11,
+    "refused": 3,
+    "refusedNames": [
+     "ex.docs-article-trail",
+     "ex.usage-help-affordances",
+     "ex.workspace-members-directory"
+    ]
+   },
+   "astryx@0.9.1": {
+    "attempted": 6,
+    "emitted": 6,
+    "refused": 0,
+    "refusedNames": []
+   },
+   "astryx@1.0": {
+    "attempted": 6,
+    "emitted": 6,
+    "refused": 0,
+    "refusedNames": []
+   }
+  },
+  "totals": {
+   "attemptedPerVersion": 20,
+   "emittedPerVersion": 17,
+   "refusedPerVersion": 3,
+   "note": "the same 3 declared casualties at both versions (shadcn/ui v3: pagination, breadcrumb and tooltip examples); no surface is refused at one version only"
+  },
+  "governedCases": 7,
+  "accessibilityProbes": {
+   "count": 5,
+   "note": "synthetic, labelled probe.*, emitted from the real shadcn/ui v3 contract; experimental corpus only; not part of the reference corpus counts"
+  }
+ },
+ "schemaConformance": {
+  "pinnedUpstream": "36725eee042da90c526f469f94246f96e16fdc35",
+  "baseline": "docs/repositioning/protocol-check/p0/baseline.p2b.json (current); baseline.json, baseline.p1a.json, baseline.p1b.json kept unchanged as history",
+  "rowsChanged": {
+   "sinceP0": 99,
+   "sinceP1a": 64,
+   "sinceP1b": 34
+  },
+  "rendererGenerated1_0Actions": {
+   "cases": 7,
+   "messages": 17,
+   "specRunner": "17 pass (pinned renderer_to_agent.json)",
+   "webCore": "17 pass (RendererToAgentMessageSchema)",
+   "controls": "each validator: the first message as sent is valid, and the same message in a 0.9 envelope is refused; both trustworthy"
+  },
+  "notCountedAs1_0": "the hand-built 0.9 action messages of cases/instances.json stay invalid as 1.0 (33 conformance failures unchanged): a 0.9 action is never counted as a 1.0 one",
+  "results": {
+   "catalog-schema": {
+    "controlsTrustworthy": true,
+    "outcomes": {
+     "n/a": 2,
+     "pass": 2
+    }
+   },
+   "spec-runner": {
+    "controlsTrustworthy": true,
+    "outcomes": {
+     "pass": 80,
+     "fail": 65
+    }
+   },
+   "python-a2ui-core": {
+    "controlsTrustworthy": true,
+    "outcomes": {
+     "pass": 35,
+     "n/a": 8,
+     "fail": 17
+    }
+   },
+   "web-core": {
+    "controlsTrustworthy": true,
+    "outcomes": {
+     "pass": 59
+    }
+   },
+   "dart-a2ui-lint": {
+    "controlsTrustworthy": true,
+    "outcomes": {
+     "pass": 6
+    }
+   },
+   "mcp-transport": {
+    "controlsTrustworthy": true,
+    "outcomes": {
+     "pass": 48
+    }
+   }
+  },
+  "limitationsRecorded": [
+   "a2ui-core accepts an unknown 1.0 component property",
+   "web_core accepts a 0.9 {path} binding inside a 1.0 message on purpose"
+  ]
+ },
+ "headlessProcessing": {
+  "a2ui-ingest": "the 7 governed cases at both versions through MessageProcessor; 1.0 catalogs through Catalog.fromJson(doc, '1.0') with companion resolution checked; both 1.0 replays process at 1.0 and are refused by a 0.9.1 canvas",
+  "composer-core": "p2b.test.ts: version-scoped approvals, single-version sessions, actMessage version and shape refusals, stale/duplicate/unauthorized/needs-confirmation/payload-mismatch/invalid-input and sensitive redaction at 1.0"
+ },
+ "rendering": {
+  "browser": "Chromium (Playwright), experimental build",
+  "governedCases": {
+   "widths": [
+    1280,
+    390
+   ],
+   "compared": 14,
+   "identicalDom": 14,
+   "identicalPixels": 14,
+   "axeAt1_0": "no violations (WCAG 2.2 A/AA tags)"
+  },
+  "corpus": {
+   "width": 1280,
+   "compared": 22,
+   "identicalDomAndPixels": 19,
+   "casualtiesAtBoth": 3,
+   "explainedDifferences": [
+    {
+     "surface": "shadcn:ex.project-workspace-panels",
+     "what": "nested child references: the authored id at 0.9.1, the resolved node id at 1.0; printed as text by the wireframe fallback only",
+     "pixels": "not compared: text differs"
+    },
+    {
+     "surface": "shadcn:probe.spinner-hidden",
+     "what": "1.0 also marks the component's host element aria-hidden and inert (web_core host accessibility)",
+     "pixels": 0
+    },
+    {
+     "surface": "shadcn:probe.skeleton-hidden",
+     "what": "1.0 also marks the component's host element aria-hidden and inert (web_core host accessibility)",
+     "pixels": 0
+    }
+   ],
+   "breakdown": {
+    "referenceSurfaces": {
+     "rendered": 17,
+     "identicalDomAndPixels": 16,
+     "explained": 1,
+     "casualtiesAtBoth": 3
+    },
+    "accessibilityProbes": {
+     "rendered": 5,
+     "identicalDomAndPixels": 3,
+     "explained": 2,
+     "explainedPixels": 0
+    }
+   }
+  },
+  "method": "each version in its own fresh browser context, same viewport and fixture; the rendered surface element captured before axe, with CSS animation frozen; DOM compared with per-session surface ids normalized",
+  "comparisonFile": "docs/repositioning/p2b/evidence/visual-comparison.json"
+ },
+ "transport": {
+  "agui": "@ag-ui/core, client, encoder 1.0.5; 0.9.1 replay corpus byte-identical over SSE and in replayed messages; version-aware delivery (one supported version per delivery, error envelope otherwise); two 1.0 replay fixtures round-trip over SSE unchanged",
+  "replay": "a2uiVersionAt reads the declared version, refuses mixed, undeclared and unsupported"
+ },
+ "authorization": {
+  "note": "local and synthetic: the governed host in the browser and in tests, never a server; production server-side authorization is not started"
+ }
+}

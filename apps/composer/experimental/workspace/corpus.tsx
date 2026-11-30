@@ -44,16 +44,18 @@ async function emittedFor(id: Reference, version: "0.9.1" | "1.0"): Promise<Emit
 
 export const CorpusView: FC<{ a2uiVersion: "0.9.1" | "1.0"; announce: (text: string) => void }> = ({ a2uiVersion, announce }) => {
   const [reference, setReference] = useState<Reference>("shadcn");
-  const [emitted, setEmitted] = useState<Emitted | null>(null);
+  const [loaded, setLoaded] = useState<{ key: string; emitted: Emitted } | null>(null);
+  const key = `${reference}:${a2uiVersion}`;
+  // What is shown is always what was loaded for the current reference and version, never the previous one's.
+  const emitted = loaded?.key === key ? loaded.emitted : null;
   const [surfaceName, setSurfaceName] = useState<string | null>(null);
   const [sent, setSent] = useState<{ label: string; message: OutboundActionMessage } | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    setEmitted(null);
     void emittedFor(reference, a2uiVersion).then((e) => {
       if (cancelled) return;
-      setEmitted(e);
+      setLoaded({ key: `${reference}:${a2uiVersion}`, emitted: e });
       setSurfaceName((s) => (s && e.surfaces.some((x) => x.name === s) ? s : e.surfaces[0]?.name ?? null));
     });
     return () => {
@@ -73,7 +75,7 @@ export const CorpusView: FC<{ a2uiVersion: "0.9.1" | "1.0"; announce: (text: str
   };
 
   return (
-    <section className="cl-canvas cl-corpus" aria-labelledby="cl-corpus-title" data-testid="corpus" data-version={a2uiVersion}>
+    <section className="cl-canvas cl-corpus" aria-labelledby="cl-corpus-title" data-testid="corpus" data-version={a2uiVersion} data-loaded={emitted ? reference : ""}>
       <div className="cl-corpus__bar">
         <h2 id="cl-corpus-title" className="cl-corpus__title">
           Reference corpus at A2UI {a2uiVersion}

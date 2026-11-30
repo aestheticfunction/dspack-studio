@@ -1,0 +1,299 @@
+{
+ "schema": "composer.protocol-p0-renderer-actions/1",
+ "generatedBy": "e2e/composer-p2b.spec.ts",
+ "a2uiVersion": "1.0",
+ "note": "Pressed in @a2ui/react 0.16.1 at 1.0; each message as @a2ui/web_core wrote it, context redacted by the governed host, timestamp fixed. Surface ids are per session.",
+ "cases": [
+  {
+   "composition": "hotel-search",
+   "scenario": "ready",
+   "actions": [
+    {
+     "name": "search",
+     "message": {
+      "version": "1.0",
+      "action": {
+       "name": "search",
+       "surfaceId": "hotel-search-cqc77pnilao7vm3kv35cifwfja-1",
+       "sourceComponentId": "search",
+       "timestamp": "2026-11-30T00:00:00.000Z",
+       "context": {
+        "destination": "Lisbon",
+        "checkIn": "2027-03-10",
+        "checkOut": "2027-03-13",
+        "guests": "2",
+        "memberNumber": "[sensitive]"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "composition": "hotel-results",
+   "scenario": "three",
+   "actions": [
+    {
+     "name": "choose",
+     "message": {
+      "version": "1.0",
+      "action": {
+       "name": "choose",
+       "surfaceId": "hotel-results-zypd66aksahgsz6m7obc6lykpa-2",
+       "sourceComponentId": "choose",
+       "timestamp": "2026-11-30T00:00:00.000Z",
+       "context": {
+        "hotelId": "h-101"
+       }
+      }
+     }
+    },
+    {
+     "name": "choose",
+     "message": {
+      "version": "1.0",
+      "action": {
+       "name": "choose",
+       "surfaceId": "hotel-results-zypd66aksahgsz6m7obc6lykpa-2",
+       "sourceComponentId": "choose_2",
+       "timestamp": "2026-11-30T00:00:00.000Z",
+       "context": {
+        "hotelId": "h-102"
+       }
+      }
+     }
+    },
+    {
+     "name": "choose",
+     "message": {
+      "version": "1.0",
+      "action": {
+       "name": "choose",
+       "surfaceId": "hotel-results-zypd66aksahgsz6m7obc6lykpa-2",
+       "sourceComponentId": "choose_3",
+       "timestamp": "2026-11-30T00:00:00.000Z",
+       "context": {
+        "hotelId": "h-103"
+       }
+      }
+     }
+    },
+    {
+     "name": "new_search",
+     "message": {
+      "version": "1.0",
+      "action": {
+       "name": "new_search",
+       "surfaceId": "hotel-results-zypd66aksahgsz6m7obc6lykpa-2",
+       "sourceComponentId": "new_search",
+       "timestamp": "2026-11-30T00:00:00.000Z",
+       "context": {}
+      }
+     }
+    }
+   ]
+  },
+  {
+   "composition": "hotel-results",
+   "scenario": "confirm",
+   "actions": [
+    {
+     "name": "reserve",
+     "message": {
+      "version": "1.0",
+      "action": {
+       "name": "reserve",
+       "surfaceId": "hotel-results-zypd66aksahgsz6m7obc6lykpa-3",
+       "sourceComponentId": "reserve",
+       "timestamp": "2026-11-30T00:00:00.000Z",
+       "context": {
+        "hotelId": "h-102"
+       }
+      }
+     }
+    },
+    {
+     "name": "back",
+     "message": {
+      "version": "1.0",
+      "action": {
+       "name": "back",
+       "surfaceId": "hotel-results-zypd66aksahgsz6m7obc6lykpa-3",
+       "sourceComponentId": "back",
+       "timestamp": "2026-11-30T00:00:00.000Z",
+       "context": {}
+      }
+     }
+    }
+   ]
+  },
+  {
+   "composition": "estimate-review",
+   "scenario": "estimates",
+   "actions": [
+    {
+     "name": "choose",
+     "message": {
+      "version": "1.0",
+      "action": {
+       "name": "choose",
+       "surfaceId": "estimate-review-ka2xt2ijjxqyqev5s3fgschvgm-1",
+       "sourceComponentId": "choose",
+       "timestamp": "2026-11-30T00:00:00.000Z",
+       "context": {
+        "estimateId": "E-1042"
+       }
+      }
+     }
+    },
+    {
+     "name": "choose",
+     "message": {
+      "version": "1.0",
+      "action": {
+       "name": "choose",
+       "surfaceId": "estimate-review-ka2xt2ijjxqyqev5s3fgschvgm-1",
+       "sourceComponentId": "choose_2",
+       "timestamp": "2026-11-30T00:00:00.000Z",
+       "context": {
+        "estimateId": "E-1043"
+       }
+      }
+     }
+    },
+    {
+     "name": "choose",
+     "message": {
+      "version": "1.0",
+      "action": {
+       "name": "choose",
+       "surfaceId": "estimate-review-ka2xt2ijjxqyqev5s3fgschvgm-1",
+       "sourceComponentId": "choose_3",
+       "timestamp": "2026-11-30T00:00:00.000Z",
+       "context": {
+        "estimateId": "E-1051"
+       }
+      }
+     }
+    },
+    {
+     "name": "choose",
+     "message": {
+      "version": "1.0",
+      "action": {
+       "name": "choose",
+       "surfaceId": "estimate-review-ka2xt2ijjxqyqev5s3fgschvgm-1",
+       "sourceComponentId": "choose_4",
+       "timestamp": "2026-11-30T00:00:00.000Z",
+       "context": {
+        "estimateId": "E-1060"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "composition": "estimate-review",
+   "scenario": "blocked",
+   "actions": [
+    {
+     "name": "back",
+     "message": {
+      "version": "1.0",
+      "action": {
+       "name": "back",
+       "surfaceId": "estimate-review-ka2xt2ijjxqyqev5s3fgschvgm-2",
+       "sourceComponentId": "back",
+       "timestamp": "2026-11-30T00:00:00.000Z",
+       "context": {}
+      }
+     }
+    }
+   ]
+  },
+  {
+   "composition": "project-setup",
+   "scenario": "ready",
+   "actions": [
+    {
+     "name": "review",
+     "message": {
+      "version": "1.0",
+      "action": {
+       "name": "review",
+       "surfaceId": "project-setup-ayn7ho35lflhs3mx5p2yoqf6he-1",
+       "sourceComponentId": "review",
+       "timestamp": "2026-11-30T00:00:00.000Z",
+       "context": {
+        "projectName": "Harbor Clinic fit-out 2027",
+        "owner": "Avery Lindqvist",
+        "startDate": "2027-02-01"
+       }
+      }
+     }
+    },
+    {
+     "name": "back",
+     "message": {
+      "version": "1.0",
+      "action": {
+       "name": "back",
+       "surfaceId": "project-setup-ayn7ho35lflhs3mx5p2yoqf6he-1",
+       "sourceComponentId": "back",
+       "timestamp": "2026-11-30T00:00:00.000Z",
+       "context": {}
+      }
+     }
+    }
+   ]
+  },
+  {
+   "composition": "conversion-review",
+   "scenario": "confirm",
+   "actions": [
+    {
+     "name": "convert",
+     "message": {
+      "version": "1.0",
+      "action": {
+       "name": "convert",
+       "surfaceId": "conversion-review-gis5s2tekaw3monwx6ysv4twsq-1",
+       "sourceComponentId": "convert",
+       "timestamp": "2026-11-30T00:00:00.000Z",
+       "context": {
+        "estimateId": "E-1042"
+       }
+      }
+     }
+    },
+    {
+     "name": "edit",
+     "message": {
+      "version": "1.0",
+      "action": {
+       "name": "edit",
+       "surfaceId": "conversion-review-gis5s2tekaw3monwx6ysv4twsq-1",
+       "sourceComponentId": "edit",
+       "timestamp": "2026-11-30T00:00:00.000Z",
+       "context": {}
+      }
+     }
+    },
+    {
+     "name": "cancel",
+     "message": {
+      "version": "1.0",
+      "action": {
+       "name": "cancel",
+       "surfaceId": "conversion-review-gis5s2tekaw3monwx6ysv4twsq-1",
+       "sourceComponentId": "cancel",
+       "timestamp": "2026-11-30T00:00:00.000Z",
+       "context": {}
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -14,8 +14,8 @@
  * comparison to docs/repositioning/p2b/evidence/.
  */
 import AxeBuilder from "@axe-core/playwright";
-import { mkdirSync, writeFileSync } from "node:fs";
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { expect, test, type Browser, type Locator, type Page } from "@playwright/test";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
@@ -56,7 +56,7 @@ const capture = (l: Locator) => l.screenshot({ animations: "disabled", caret: "h
  * Pixels that differ between two screenshots, decoded by the browser itself (no image library is added), or null
  * when their sizes differ. Byte-identical PNGs need no decoding.
  */
-async function differing(page: Page, a: Buffer, b: Buffer): Promise<{ pixels: number; size: string; identicalBytes: boolean } | null> {
+async function differing(page: Page, a: Buffer, b: Buffer): Promise<{ pixels: number; maxChannelDelta?: number; size: string; identicalBytes: boolean } | null> {
   if (a.equals(b)) {
     const size = await page.evaluate(async (x) => {
       const i = await createImageBitmap(await (await fetch(`data:image/png;base64,${x}`)).blob());
@@ -78,11 +78,73 @@ async function differing(page: Page, a: Buffer, b: Buffer): Promise<{ pixels: nu
       const p = read(i);
       const q = read(j);
       let n = 0;
-      for (let k = 0; k < p.length; k += 4) if (p[k] !== q[k] || p[k + 1] !== q[k + 1] || p[k + 2] !== q[k + 2] || p[k + 3] !== q[k + 3]) n++;
-      return { pixels: n, size: `${i.width}x${i.height}`, identicalBytes: false };
+      let max = 0;
+      for (let k = 0; k < p.length; k += 4) {
+        const d = Math.max(Math.abs(p[k]! - q[k]!), Math.abs(p[k + 1]! - q[k + 1]!), Math.abs(p[k + 2]! - q[k + 2]!), Math.abs(p[k + 3]! - q[k + 3]!));
+        if (d > 0) n++;
+        if (d > max) max = d;
+      }
+      return { pixels: n, maxChannelDelta: max, size: `${i.width}x${i.height}`, identicalBytes: false };
     },
     [a.toString("base64"), b.toString("base64")] as const,
   );
+}
+
+/**
+ * One version's capture, in a page of its own (a fresh context): switching versions inside one page remounts the
+ * workspace under a stage already scrolled and sized, which moves the canvas by a fraction of a pixel and changes
+ * the antialiasing of rounded corners by one level. Same viewport, same fixture, nothing carried over.
+ */
+async function fresh(browser: Browser, width: number, v: "0.9.1" | "1.0"): Promise<{ page: Page; close: () => Promise<void> }> {
+  const ctx = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  await open(page, v);
+  return { page, close: () => ctx.close() };
+}
+
+/** The rendered surface's markup, with its per-session surface id replaced: what the renderer drew, as DOM. */
+const surfaceDom = (l: Locator) => l.evaluate((e) => e.innerHTML.replace(/[a-z]+(?:-[a-z]+)*-[a-z0-9]{26}-\d+/g, "SURFACE"));
+
+/**
+ * Choose an example and wait until its instance has replaced the one before: the canvas keeps the previous surface
+ * on screen until the new one is governed, so reading it straight after the click can read the old one.
+ */
+async function chooseExample(page: Page, scenario: string) {
+  const chip = page.getByTestId(`scenario-${scenario}`);
+  const frame = page.locator(".cl-frame:not(.cl-frame--kept)").first();
+  const before = (await chip.getAttribute("aria-pressed")) === "true" ? null : await frame.getAttribute("data-surface");
+  await chip.click();
+  await expect(chip).toHaveAttribute("aria-pressed", "true");
+  if (before !== null) await expect(frame).not.toHaveAttribute("data-surface", before);
+  await expect(frame.locator("[data-a2ui-surface]").first()).toBeVisible();
+}
+
+/**
+ * The one difference between the versions the corpus shows, explained, never hidden. A component reference nested in
+ * a property (shadcn/ui Tabs' `sections[].child`) reaches a render as the authored id at 0.9.1 and, at 1.0, as the
+ * resolved child's node id (`a2ui-nN`): @a2ui/web_core 0.16.1's 1.0 loader knows from the catalog schema that it is
+ * a reference and resolves it. buildChild renders either, so drawing is unaffected; only a render that prints the
+ * value shows it. In this corpus that is the wireframe fallback (shadcn/ui Tabs is not native): it prints each
+ * section's reference as text. Normalized here to CHILD in both versions, so the rest of the DOM must still match.
+ */
+const NESTED_CHILD_REFERENCES = new Set(["shadcn:ex.project-workspace-panels"]);
+
+/**
+ * The second explained difference: a component the surface marks hidden. Both versions put aria-hidden on the
+ * component's own element (the Spinner's status element, the Skeleton's placeholder: this renderer's mapping). At 1.0,
+ * @a2ui/web_core's host accessibility binding also marks the component's host element (a display: contents wrapper)
+ * aria-hidden and inert, from `@accessibility.hidden`. The accessibility tree is the same (hidden), and nothing on
+ * these components is focusable; removed here from the 1.0 DOM, the rest must match, and so must the pixels.
+ */
+const HOST_HIDDEN = new Set(["shadcn:probe.spinner-hidden", "shadcn:probe.skeleton-hidden"]);
+const withoutHostHidden = (dom: string) => dom.replace(/(<a2ui-react-[a-z-]+) aria-hidden="true" inert=""/g, "$1");
+function childIdsOf(reference: string, surface: string): string[] {
+  const emitted = JSON.parse(readFileSync(`apps/composer/app/demo/generated/emit.${reference}.json`, "utf8")) as { surfaces: Array<{ name: string; messages?: Array<{ updateComponents?: { components: Array<{ id: string }> } }> }> };
+  return (emitted.surfaces.find((x) => x.name === surface)?.messages ?? []).flatMap((m) => m.updateComponents?.components ?? []).map((c) => c.id);
+}
+function normalizeChildReferences(dom: string, ids: string[]): string {
+  const alternatives = [...ids.map((i) => i.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), "a2ui-n\\d+"].join("|");
+  return dom.replace(new RegExp(`(title="|>)(${alternatives})(["<])`, "g"), "$1CHILD$3");
 }
 
 const comparisons: Array<Record<string, unknown>> = [];
@@ -131,39 +193,47 @@ test.describe("the A2UI version selector", () => {
 
 test.describe("the seven governed cases, 0.9.1 and 1.0", () => {
   for (const width of [1280, 390]) {
-    test(`at ${width} px: each renders at both versions, pixel for pixel the same, and passes axe at 1.0`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 900 });
-      await open(page);
+    test(`at ${width} px: each renders at both versions, the same DOM and the same pixels, and passes axe at 1.0`, async ({ browser }) => {
+      test.setTimeout(240_000);
       const shots: Record<string, Buffer> = {};
+      const doms: Record<string, string> = {};
+      let compare: Page | null = null;
       for (const v of ["0.9.1", "1.0"] as const) {
-        if (v === "1.0") await switchTo(page, "1.0");
+        const { page, close } = await fresh(browser, width, v);
         for (const [composition, scenario] of CASES) {
           if (width < 900 && (await page.getByTestId("composition-library").getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
-          await page.getByTestId(`library-item-${composition}`).click();
+          const item = page.getByTestId(`library-item-${composition}`);
+          if ((await item.getAttribute("aria-current")) !== "true") await item.click();
           if (width < 900 && (await page.getByTestId("composition-library").getAttribute("data-library")) === "open") await page.keyboard.press("Escape");
           await ready(page);
-          await page.getByTestId(`scenario-${scenario}`).click();
+          await chooseExample(page, scenario);
           const surface = page.locator(".cl-frame:not(.cl-frame--kept) [data-a2ui-surface]").first();
           await expect(surface).toBeVisible();
+          await expect(page.locator("[data-a2ui-refused]")).toHaveCount(0);
+          const k = `${v}|${composition}|${scenario}`;
+          // The rendered surface itself, captured before axe runs (axe scrolls elements into view as it checks).
+          doms[k] = await surfaceDom(surface);
+          shots[k] = await capture(surface);
           if (v === "1.0") {
             await expect(surface).toHaveAttribute("data-a2ui-version", "1.0");
             const r = await new AxeBuilder({ page }).withTags(TAGS).include(".cl-frame:not(.cl-frame--kept)").analyze();
             expect(r.violations.map((x) => `${composition}/${scenario}: ${x.id} ${x.nodes[0]?.target.join(" ")}`)).toEqual([]);
           }
-          await expect(page.locator("[data-a2ui-refused]")).toHaveCount(0);
-          const frame = page.locator(".cl-frame:not(.cl-frame--kept)").first();
-          shots[`${v}|${composition}|${scenario}`] = await capture(frame);
           if (SHOTS) {
             mkdirSync(`${EVIDENCE}/cases`, { recursive: true });
-            writeFileSync(`${EVIDENCE}/cases/${composition}.${scenario}.${width}.${v}.png`, shots[`${v}|${composition}|${scenario}`]!);
+            writeFileSync(`${EVIDENCE}/cases/${composition}.${scenario}.${width}.${v}.png`, shots[k]!);
           }
         }
+        if (v === "1.0") compare = page;
+        else await close();
       }
       for (const [composition, scenario] of CASES) {
-        const d = await differing(page, shots[`0.9.1|${composition}|${scenario}`]!, shots[`1.0|${composition}|${scenario}`]!);
-        comparisons.push({ kind: "governed-case", composition, scenario, width, ...(d ?? { sizes: "differ" }) });
-        expect(d, `${composition}/${scenario} at ${width}`).not.toBeNull();
-        expect(d!.pixels, `${composition}/${scenario} at ${width}`).toBe(0);
+        const what = `${composition}/${scenario} at ${width}`;
+        expect(doms[`1.0|${composition}|${scenario}`], what).toBe(doms[`0.9.1|${composition}|${scenario}`]);
+        const d = await differing(compare!, shots[`0.9.1|${composition}|${scenario}`]!, shots[`1.0|${composition}|${scenario}`]!);
+        comparisons.push({ kind: "governed-case", composition, scenario, width, sameDom: true, ...(d ?? { sizes: "differ" }) });
+        expect(d, what).not.toBeNull();
+        expect(d!.pixels, what).toBe(0);
       }
     });
   }
@@ -171,16 +241,18 @@ test.describe("the seven governed cases, 0.9.1 and 1.0", () => {
 
 test.describe("the reference corpus, 0.9.1 and 1.0", () => {
   for (const reference of ["shadcn", "astryx"] as const) {
-    test(`${reference}: every surface renders at both versions, the same casualties are refused, and the canvases match`, async ({ page }) => {
-      await page.setViewportSize({ width: 1280, height: 900 });
-      await open(page);
-      const result: Record<string, Record<string, Buffer | "casualty">> = { "0.9.1": {}, "1.0": {} };
+    test(`${reference}: every surface renders at both versions, the same casualties are refused, the same DOM and pixels`, async ({ browser }) => {
+      test.setTimeout(240_000);
+      const result: Record<string, Record<string, { shot: Buffer; dom: string } | "casualty">> = { "0.9.1": {}, "1.0": {} };
+      let compare: Page | null = null;
       for (const v of ["0.9.1", "1.0"] as const) {
-        if (v === "1.0") await switchTo(page, "1.0");
+        const { page, close } = await fresh(browser, 1280, v);
         await page.getByTestId("dest-corpus").click();
         await expect(page.getByTestId("corpus")).toHaveAttribute("data-version", v);
         await page.getByTestId("corpus-reference").selectOption(reference);
+        await expect(page.getByTestId("corpus")).toHaveAttribute("data-loaded", reference);
         const names = await page.getByTestId("corpus-surface").locator("option").evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value));
+        expect(names.length).toBeGreaterThan(0);
         for (const name of names) {
           await page.getByTestId("corpus-surface").selectOption(name);
           const casualty = page.getByTestId("corpus-refused");
@@ -193,13 +265,16 @@ test.describe("the reference corpus, 0.9.1 and 1.0", () => {
           await expect(page.locator("[data-a2ui-refused]")).toHaveCount(0);
           if (v === "1.0") await expect(canvas.locator("[data-a2ui-surface]").first()).toHaveAttribute("data-a2ui-version", "1.0");
           await expect(canvas).not.toContainText("[unimplemented");
-          result[v]![name] = await capture(canvas);
+          // The rendered surface itself, not Composer's frame around it (whose rounded corners blend with the page).
+          const shot = await capture(canvas.locator("[data-a2ui-surface]").first());
+          result[v]![name] = { shot, dom: await surfaceDom(canvas.locator("[data-a2ui-surface]").first()) };
           if (SHOTS) {
             mkdirSync(`${EVIDENCE}/corpus`, { recursive: true });
-            writeFileSync(`${EVIDENCE}/corpus/${reference}.${name}.${v}.png`, result[v]![name] as Buffer);
+            writeFileSync(`${EVIDENCE}/corpus/${reference}.${name}.${v}.png`, shot);
           }
         }
-        await page.getByTestId("dest-library").click();
+        if (v === "1.0") compare = page;
+        else await close();
       }
       expect(Object.keys(result["1.0"]!)).toEqual(Object.keys(result["0.9.1"]!));
       for (const name of Object.keys(result["0.9.1"]!)) {
@@ -210,8 +285,22 @@ test.describe("the reference corpus, 0.9.1 and 1.0", () => {
           comparisons.push({ kind: "corpus", reference, surface: name, casualty: true });
           continue;
         }
-        const d = await differing(page, a, b);
-        comparisons.push({ kind: "corpus", reference, surface: name, width: 1280, ...(d ?? { sizes: "differ" }) });
+        if (NESTED_CHILD_REFERENCES.has(`${reference}:${name}`)) {
+          // The explained difference (see NESTED_CHILD_REFERENCES): it exists, and it is the only one.
+          expect(b.dom, name).not.toBe(a.dom);
+          const ids = childIdsOf(reference, name);
+          expect(normalizeChildReferences(b.dom, ids), name).toBe(normalizeChildReferences(a.dom, ids));
+          comparisons.push({ kind: "corpus", reference, surface: name, width: 1280, sameDom: false, explained: "nested child references: the authored id at 0.9.1, the resolved node id at 1.0; printed as text by the wireframe fallback only" });
+          continue;
+        }
+        const hostHidden = HOST_HIDDEN.has(`${reference}:${name}`);
+        if (hostHidden) {
+          expect(b.dom, name).not.toBe(a.dom);
+          expect(b.dom, name).toMatch(/<a2ui-react-[a-z-]+ aria-hidden="true" inert=""/);
+          expect(withoutHostHidden(b.dom), name).toBe(a.dom);
+        } else expect(b.dom, name).toBe(a.dom);
+        const d = await differing(compare!, a.shot, b.shot);
+        comparisons.push({ kind: "corpus", reference, surface: name, width: 1280, sameDom: !hostHidden, ...(hostHidden ? { explained: "1.0 also marks the component's host element aria-hidden and inert (web_core host accessibility)" } : {}), ...(d ?? { sizes: "differ" }) });
         expect(d, name).not.toBeNull();
         expect(d!.pixels, name).toBe(0);
       }
@@ -223,7 +312,8 @@ test.describe("renderer-generated actions", () => {
   test("each version's renderer writes its own action message; repeated items carry their own payload", async ({ page }) => {
     await open(page, "1.0");
     await page.getByTestId("library-item-hotel-results").click();
-    await page.getByTestId("scenario-three").click();
+    await ready(page);
+    await chooseExample(page, "three");
     const buttons = page.locator(".cl-frame:not(.cl-frame--kept) button", { hasText: /^Choose / });
     await expect(buttons).toHaveCount(3);
     for (let k = 0; k < 3; k++) await buttons.nth(k).click();
@@ -237,7 +327,8 @@ test.describe("renderer-generated actions", () => {
     await switchTo(page, "0.9.1");
     await page.evaluate(() => void ((window as unknown as { __a2uiActionMessages?: unknown[] }).__a2uiActionMessages = []));
     await page.getByTestId("library-item-hotel-results").click();
-    await page.getByTestId("scenario-three").click();
+    await ready(page);
+    await chooseExample(page, "three");
     await page.locator(".cl-frame:not(.cl-frame--kept) button", { hasText: /^Choose / }).first().click();
     await expect(page.getByTestId("action-note")).toContainText("would send hotel id h-101");
     await expect(page.getByTestId("action-note-envelope")).toHaveCount(0);
@@ -259,7 +350,7 @@ test.describe("renderer-generated actions", () => {
 test.describe("renderer-generated 1.0 actions of the seven governed cases (the P0 harness's subject)", () => {
   /** Values a person types, including a synthetic private one that must reach the record only redacted. */
   const PRIVATE = "SYNTH-PRIVATE-0000";
-  const TYPED: Record<string, string> = { Destination: "Lisbon", "Check-in": "2027-03-10", "Check-out": "2027-03-13", Guests: "2", "Loyalty number (optional)": PRIVATE, "Project name": "Harbor Clinic fit-out 2027", Owner: "Avery Lindqvist", "Start date": "2027-02-01" };
+  const TYPED: Record<string, string> = { Destination: "Lisbon", "Check-in date": "2027-03-10", "Check-out date": "2027-03-13", Guests: "2", "Loyalty number (optional)": PRIVATE, "Project name": "Harbor Clinic fit-out 2027", "Project owner": "Avery Lindqvist", "Start date": "2027-02-01" };
 
   test("every action button of every case, pressed in the 1.0 renderer: one 1.0 message each, private values redacted", async ({ page }) => {
     await open(page, "1.0");
@@ -267,7 +358,7 @@ test.describe("renderer-generated 1.0 actions of the seven governed cases (the P
     for (const [composition, scenario] of CASES) {
       await page.getByTestId(`library-item-${composition}`).click();
       await ready(page);
-      await page.getByTestId(`scenario-${scenario}`).click();
+      await chooseExample(page, scenario);
       const frame = page.locator(".cl-frame:not(.cl-frame--kept)").first();
       await expect(frame.locator("[data-a2ui-surface]")).toHaveAttribute("data-a2ui-version", "1.0");
       for (const [label, value] of Object.entries(TYPED)) {
@@ -287,6 +378,8 @@ test.describe("renderer-generated 1.0 actions of the seven governed cases (the P
       const messages = (await page.evaluate(() => (window as unknown as { __a2uiActionMessages?: unknown[] }).__a2uiActionMessages ?? [])) as Array<{ version: string; action: Record<string, any> }>;
       expect(messages.length, `${composition}/${scenario}`).toBeGreaterThan(0);
       for (const m of messages) expect(m.version).toBe("1.0");
+      // Every typed value reached the renderer's message (the private one redacted by the host), none left empty.
+      for (const m of messages) for (const [k, v] of Object.entries(m.action.context as Record<string, unknown>)) expect(v, `${composition} ${m.action.name} ${k}`).not.toBe("");
       out.push({ composition, scenario, actions: messages.map((m) => ({ name: m.action.name, message: { version: m.version, action: { ...m.action, timestamp: "2026-11-30T00:00:00.000Z" } } })) });
     }
     const text = JSON.stringify({ schema: "composer.protocol-p0-renderer-actions/1", generatedBy: "e2e/composer-p2b.spec.ts", a2uiVersion: "1.0", note: "Pressed in @a2ui/react 0.16.1 at 1.0; each message as @a2ui/web_core wrote it, context redacted by the governed host, timestamp fixed. Surface ids are per session.", cases: out }, null, 1) + "\n";
@@ -301,6 +394,7 @@ test.describe("Spinner and Skeleton accessibility, 0.9.1 and 1.0", () => {
       await open(page, v);
       await page.getByTestId("dest-corpus").click();
       await page.getByTestId("corpus-reference").selectOption("shadcn");
+      await expect(page.getByTestId("corpus")).toHaveAttribute("data-loaded", "shadcn");
       const canvas = page.getByTestId("corpus-canvas");
       const tree = async (name: string) => {
         await page.getByTestId("corpus-surface").selectOption(name);

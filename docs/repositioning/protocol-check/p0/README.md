@@ -12,7 +12,8 @@ The baseline is reproducible from an empty directory, and it runs as a non-block
 |---|---|---|
 | [baseline.json](baseline.json) | dspack-emit 0.7.0 | the original P0 record (the results below) |
 | [baseline.p1a.json](baseline.p1a.json) | dspack-emit 0.8.0 | the conformant 1.0 catalog ([P1a results](#p1a-results-dspack-emit-080)) |
-| [baseline.p1b.json](baseline.p1b.json) | dspack-emit 0.9.0 | governed 1.0 messages ([P1b results](#p1b-results-dspack-emit-090)); the current baseline |
+| [baseline.p1b.json](baseline.p1b.json) | dspack-emit 0.9.0 | governed 1.0 messages ([P1b results](#p1b-results-dspack-emit-090)) |
+| [baseline.p2b.json](baseline.p2b.json) | dspack-emit 0.9.0, @a2ui/react and web_core 0.16.1 at 1.0 | renderer-generated 1.0 action messages ([P2b results](#p2b-results-renderer-generated-10-actions)); the current baseline |
 
 `run.sh` compares a run with the current baseline, and counts how many rows have changed since each historical one.
 
@@ -212,6 +213,28 @@ These are recorded in [baseline.p1b.json](baseline.p1b.json).
 
 The 0.9.1 rows, the catalogs and the transport rows are unchanged.
 
+## P2b results (renderer-generated 1.0 actions)
+
+These are recorded in [baseline.p2b.json](baseline.p2b.json). P0, P1a and P1b stay unchanged as history.
+
+**New input:** [cases/actions.v1_0.json](cases/actions.v1_0.json). These are the renderer-to-agent messages the 1.0 renderer itself wrote (`@a2ui/react` 0.16.1, `@a2ui/web_core`'s outbound envelope) when every action button of the seven governed cases was pressed in a real browser. They are captured by `e2e/composer-p2b.spec.ts` (`P2B_WRITE=1`):
+- 17 messages;
+- repeated items carry each item's own payload;
+- typed values come from the fields as typed;
+- the private loyalty number appears only redacted;
+- timestamps are fixed. Surface ids are per session.
+
+| Check | Renderer-generated 1.0 actions | Controls |
+|---|---|---|
+| Spec runner, pinned `renderer_to_agent.json` | 17/17 valid | the first message as sent is valid; the same message in a 0.9 envelope is refused |
+| web_core 0.16.1, `RendererToAgentMessageSchema` | 17/17 valid | the same two |
+
+- **Against P1b:** 34 new rows, every one passing (17 per check), and no other change.
+- **Still not counted as 1.0:** the hand-built 0.9 action messages of `cases/instances.json` stay invalid as 1.0, as before. Only messages the 1.0 renderer wrote count as 1.0 actions.
+- **Still recorded as validator leniency, not counted:** a2ui-core accepts unknown 1.0 properties, and web_core accepts a 0.9 `{path}` in 1.0.
+
+Rendering, browser and accessibility evidence for P2b is in [../../p2b/README.md](../../p2b/README.md). It is a different category from schema conformance.
+
 ## Reproduce
 
 ```bash
@@ -226,7 +249,7 @@ bash docs/repositioning/protocol-check/p0/setup.sh /tmp/p0
 bash docs/repositioning/protocol-check/p0/run.sh /tmp/p0
 ```
 
-`run.sh` prints the summary and the number of rows changed since each historical baseline. It then compares the run with the current baseline, [baseline.p1b.json](baseline.p1b.json): "baseline unchanged", or each changed row. Append `--write-baseline` to record a new current baseline; the historical baselines are never rewritten.
+`run.sh` prints the summary and the number of rows changed since each historical baseline. It then compares the run with the current baseline, [baseline.p2b.json](baseline.p2b.json): "baseline unchanged", or each changed row. Append `--write-baseline` to record a new current baseline; the historical baselines are never rewritten.
 
 To regenerate the case fixtures, from `apps/composer`:
 
