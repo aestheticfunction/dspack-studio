@@ -14,6 +14,10 @@ CASES = json.load(open(os.path.join(HERE, "..", "cases", "instances.json")))["ca
 # are P2b, so the 0.9 action messages above are never counted as 1.0 actions).
 _V1_0 = os.path.join(HERE, "..", "cases", "instances.v1_0.json")
 CASES_V1_0 = json.load(open(_V1_0))["cases"] if os.path.exists(_V1_0) else []
+# P2b: the renderer-generated 1.0 action messages of the same cases, pressed in the 1.0 renderer
+# (cases/actions.v1_0.json, written by e2e/composer-p2b.spec.ts). Only these count as 1.0 actions.
+_ACTIONS_V1_0 = os.path.join(HERE, "..", "cases", "actions.v1_0.json")
+RENDERER_ACTIONS_V1_0 = json.load(open(_ACTIONS_V1_0))["cases"] if os.path.exists(_ACTIONS_V1_0) else []
 
 
 def catalogs(work):

@@ -9,7 +9,7 @@
 //   record of it is "[sensitive]" (redaction is the host's, at record time).
 //
 //   node webcore.mjs WORK
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -155,6 +155,23 @@ if (casesV1_0.length > 0) {
     if (!astryxV1) { add(`1.0 case ${c.id} creation batch`, "processed", "error", "the 1.0 Astryx catalog did not load"); continue; }
     e = runV1(astryxV1, c.messages);
     add(`1.0 case ${c.id} creation batch`, "processed", e.length === 0 ? "pass" : "fail", describe(e));
+  }
+  // P2b: the renderer-generated 1.0 action messages, against web_core's own 1.0 renderer-to-agent schema. Control:
+  // the same message in a 0.9 envelope is refused.
+  const actionsFile = join(here, "..", "cases", "actions.v1_0.json");
+  const rendererActions = existsSync(actionsFile) ? JSON.parse(readFileSync(actionsFile, "utf8")).cases : [];
+  if (rendererActions.length > 0) {
+    const { RendererToAgentMessageSchema } = await import(require.resolve("@a2ui/web_core/v1_0"));
+    const check = (m) => RendererToAgentMessageSchema.safeParse(m);
+    const first = rendererActions[0].actions[0].message;
+    let p = check(first); control("a renderer-generated 1.0 action message, as sent", true, p.success, p.success ? "" : p.error.message);
+    p = check({ ...first, version: "v0.9" }); control("the same action message in a 0.9 envelope", false, p.success, p.success ? "" : p.error.message);
+    for (const c of rendererActions) {
+      c.actions.forEach((a, k) => {
+        const r = check(a.message);
+        add(`1.0 renderer action ${c.composition}/${c.scenario} ${a.name} #${k}`, "valid", r.success ? "pass" : "fail", r.success ? "" : r.error.message);
+      });
+    }
   }
 }
 

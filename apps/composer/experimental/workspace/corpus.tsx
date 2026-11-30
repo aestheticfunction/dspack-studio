@@ -7,7 +7,8 @@
  * dspack-emit in 0.9.1 (app/demo/generated/emit.<id>.json, what Preview renders) and in 1.0
  * (emit.<id>.v1_0.json, only ever imported here), drawn on each design system's own canvas in the version the
  * workspace renders. Same fixture, same canvas, same viewport in both versions: the comparison the browser suite
- * screenshots. A surface the emitter refused (a declared casualty) is listed with its reason and not drawn.
+ * screenshots. A surface the emitter refused (a declared casualty) is listed with its reason and not drawn. After
+ * the shadcn/ui corpus come its synthetic accessibility probes (probe.*: one Spinner or Skeleton each).
  *
  * Nothing runs here: an action is shown as the renderer-to-agent message the renderer wrote, never sent anywhere.
  */
@@ -26,8 +27,19 @@ const REFERENCES: Array<{ id: Reference; label: string }> = [
 ];
 
 async function emittedFor(id: Reference, version: "0.9.1" | "1.0"): Promise<Emitted> {
-  if (version === "1.0") return (id === "shadcn" ? await import("../../app/demo/generated/emit.shadcn.v1_0.json") : await import("../../app/demo/generated/emit.astryx.v1_0.json")).default as unknown as Emitted;
-  return (id === "shadcn" ? await import("../../app/demo/generated/emit.shadcn.json") : await import("../../app/demo/generated/emit.astryx.json")).default as unknown as Emitted;
+  const emitted = (
+    version === "1.0"
+      ? id === "shadcn"
+        ? await import("../../app/demo/generated/emit.shadcn.v1_0.json")
+        : await import("../../app/demo/generated/emit.astryx.v1_0.json")
+      : id === "shadcn"
+        ? await import("../../app/demo/generated/emit.shadcn.json")
+        : await import("../../app/demo/generated/emit.astryx.json")
+  ).default as unknown as Emitted;
+  if (id !== "shadcn") return emitted;
+  // The synthetic accessibility probes (scripts/demo-assets.mjs): after the corpus, named "probe.*".
+  const probes = (await import("../../app/demo/generated/emit.shadcn.probes.json")).default as unknown as Record<string, Emitted["surfaces"]>;
+  return { ...emitted, surfaces: [...emitted.surfaces, ...(probes[version] ?? [])] };
 }
 
 export const CorpusView: FC<{ a2uiVersion: "0.9.1" | "1.0"; announce: (text: string) => void }> = ({ a2uiVersion, announce }) => {
@@ -82,7 +94,7 @@ export const CorpusView: FC<{ a2uiVersion: "0.9.1" | "1.0"; announce: (text: str
             {(emitted?.surfaces ?? []).map((s) => (
               <option key={s.name} value={s.name}>
                 {s.name}
-                {s.error ? " (not emitted)" : ""}
+                {s.error ? " (not emitted)" : s.name.startsWith("probe.") ? " (accessibility probe)" : ""}
               </option>
             ))}
           </select>

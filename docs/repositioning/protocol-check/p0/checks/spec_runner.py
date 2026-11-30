@@ -12,7 +12,7 @@ needs the whole upstream monorepo installed) is replaced by the same ajv-cli 5.0
 import contextlib, importlib.util, io, json, os, re, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import CASES_V1_0, CASES, Results, catalogs, first_line  # noqa: E402
+from common import CASES_V1_0, CASES, RENDERER_ACTIONS_V1_0, Results, catalogs, first_line  # noqa: E402
 
 work = sys.argv[1]
 AJV = os.path.join(work, "npm", "node_modules", "ajv-cli", "dist", "index.js")
@@ -148,6 +148,18 @@ try:
             kind = next(k for k in m if k != "version")
             ok, output = validate(mod, "agent_to_renderer.json", m)
             r.add(f"1.0 case {c['id']} message {i} {kind}", "valid", *judge(ok, output))
+    # P2b: the renderer-generated 1.0 action messages (cases/actions.v1_0.json). The control: the first of them, put in
+    # a 0.9 envelope, must be refused, so a 0.9 action is never counted as a 1.0 one.
+    if RENDERER_ACTIONS_V1_0:
+        first = RENDERER_ACTIONS_V1_0[0]["actions"][0]["message"]
+        ok, output = validate(mod, "renderer_to_agent.json", first)
+        r.control("a renderer-generated 1.0 action message, as sent", True, ok, first_line(output))
+        ok, output = validate(mod, "renderer_to_agent.json", {**first, "version": "v0.9"})
+        r.control("the same action message in a 0.9 envelope", False, ok, first_line(output))
+    for c in RENDERER_ACTIONS_V1_0:
+        for k, a in enumerate(c["actions"]):
+            ok, output = validate(mod, "renderer_to_agent.json", a["message"])
+            r.add(f"1.0 renderer action {c['composition']}/{c['scenario']} {a['name']} #{k}", "valid", *judge(ok, output))
 finally:
     mod.cleanup_catalog_alias()
 

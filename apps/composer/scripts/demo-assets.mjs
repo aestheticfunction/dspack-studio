@@ -124,7 +124,36 @@ function bakeProject(projectDir) {
   };
 }
 
+/**
+ * Accessibility probes (P2b, experimental only): synthetic one-component surfaces, emitted by the same dspack-emit
+ * from the real shadcn/ui v3 contract in both A2UI versions, so the browser suite can check what the Spinner and
+ * Skeleton mapping gives assistive technology. The reference corpus draws no Skeleton natively (its Skeletons sit
+ * in table cells) and only one labelled Spinner. Labelled "probe"; no default build reads this file.
+ */
+const PROBES = [
+  { name: "probe.spinner-default", root: { component: "spinner", props: { className: "size-4" } } },
+  { name: "probe.spinner-labelled", root: { component: "spinner", props: { className: "size-4", "aria-label": "Loading results" } } },
+  { name: "probe.spinner-hidden", root: { component: "spinner", props: { className: "size-4", "aria-hidden": true } } },
+  { name: "probe.skeleton-plain", root: { component: "skeleton", props: { className: "h-4 w-40" } } },
+  { name: "probe.skeleton-hidden", root: { component: "skeleton", props: { className: "h-4 w-40", "aria-hidden": true } } },
+];
+function bakeProbes(projectDir) {
+  const manifest = read(join(projectDir, "project.json"));
+  const contract = read(join(projectDir, manifest.contractPath));
+  const profile = loadProfile(read(join(projectDir, manifest.profilePath)));
+  const out = { "0.9.1": [], "1.0": [] };
+  for (const { name, root } of PROBES) {
+    const surface = { dspackSurface: "0.1", system: contract.name, intent: "loading-placeholder", root };
+    for (const a2uiVersion of ["0.9.1", "1.0"]) {
+      const r = emitSurface(surface, contract, { profile, surfaceId: name.replace(/[^a-z0-9]/g, "_"), a2uiVersion });
+      out[a2uiVersion].push({ name, messages: r.messages, warnings: r.warnings });
+    }
+  }
+  return out;
+}
+
 mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "emit.shadcn.probes.json"), JSON.stringify(bakeProbes(join(here, "..", "shadcn-v3-project")), null, 2));
 for (const { id, dir } of PROJECTS) {
   const { v1_0, ...emit } = bakeProject(join(here, "..", dir));
   writeFileSync(join(outDir, `emit.${id}.json`), JSON.stringify(emit, null, 2));

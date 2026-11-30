@@ -11,7 +11,8 @@
  * frame, the phone sheet, keyboard use, and axe at both widths.
  */
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "./a2ui-version";
+import type { Page } from "@playwright/test";
 
 const NS = "composer.experimental.workspace.";
 const SECRET = "SYN-LOYAL-7781";

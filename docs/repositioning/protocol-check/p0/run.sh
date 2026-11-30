@@ -25,12 +25,13 @@ node "$HERE/checks/webcore.mjs" "$W"
 # Transport (a separate category): the local agent interface's messages against the pinned MCP schema.
 "$PY" -I "$HERE/checks/mcp_transport.py" "$W"
 
-# Baselines: baseline.json (P0, dspack-emit 0.7.0) and baseline.p1a.json (P1a, 0.8.0: the 1.0 catalog) are kept
-# unchanged as historical evidence; baseline.p1b.json is the current one (0.9.0: governed 1.0 messages). A run is
-# compared with the current baseline, and its distance from each historical one is counted. --write-baseline records
-# the current baseline only.
+# Baselines: baseline.json (P0, dspack-emit 0.7.0), baseline.p1a.json (P1a, 0.8.0: the 1.0 catalog) and
+# baseline.p1b.json (P1b, 0.9.0: governed 1.0 messages) are kept unchanged as historical evidence; baseline.p2b.json is
+# the current one (P2b: renderer-generated 1.0 action messages, cases/actions.v1_0.json). A run is compared with the
+# current baseline, and its distance from each historical one is counted. --write-baseline records the current
+# baseline only.
 if [ "${2:-}" = "--write-baseline" ]; then
-  python3 "$HERE/summarize.py" "$W" "$HERE/baseline.p1b.json" --write
+  python3 "$HERE/summarize.py" "$W" "$HERE/baseline.p2b.json" --write
 else
-  python3 "$HERE/summarize.py" "$W" "$HERE/baseline.p1b.json" --history "$HERE/baseline.json" --history "$HERE/baseline.p1a.json"
+  python3 "$HERE/summarize.py" "$W" "$HERE/baseline.p2b.json" --history "$HERE/baseline.json" --history "$HERE/baseline.p1a.json" --history "$HERE/baseline.p1b.json"
 fi
