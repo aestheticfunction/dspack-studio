@@ -24,23 +24,13 @@
  * Caching is what R0-REVIEW A12 asks for: without it the A gates dominate an
  * instantiation (about 27 ms for 0.9.1 and 50 ms more for 1.0, measured).
  */
-import Ajv2020 from "ajv/dist/2020.js";
-import addFormats from "ajv-formats";
-import {
-  a2uiDialect,
-  catalogCompanionSchemas,
-  emitSurface,
-  extractInstances,
-  loadProfile,
-  transformFromJson,
-  validateCatalog,
-  type A2uiVersion,
-  type Profile,
-} from "@aestheticfunction/dspack-emit";
+import { a2uiDialect, emitSurface, extractInstances, loadProfile, type A2uiVersion, type Profile } from "@aestheticfunction/dspack-emit";
 import { sha256Hex } from "../blocks/digest";
+import { buildGates, deepFreeze, preparedSets, toolchainHash, type GateSet } from "./gates";
 import { messageProtocol } from "../protocol";
 
 export { messageProtocol } from "../protocol";
+export { deepFreeze };
 
 type Json = Record<string, any>;
 
@@ -92,12 +82,6 @@ export interface Governor {
   catalog(version: A2uiVersion): Json;
 }
 
-const ajvFactory = () => {
-  const ajv = new (Ajv2020 as unknown as new (o: object) => any)({ strict: false, allErrors: true, validateFormats: true });
-  (addFormats as unknown as (a: unknown) => void)(ajv);
-  return ajv;
-};
-
 function fmt(e: { instancePath?: string; message?: string }): string {
   return `${e.instancePath || "/"} ${e.message ?? "invalid"}`;
 }
@@ -110,85 +94,6 @@ function fmt(e: { instancePath?: string; message?: string }): string {
  * interoperability only (R0-REVIEW 6.2, PROTOCOL.md).
  */
 export const INSTANCE_A2UI_VERSIONS: readonly A2uiVersion[] = ["0.9.1", "1.0"];
-
-/** Freeze a JSON-like value and everything in it. */
-export function deepFreeze<T>(value: T): T {
-  if (value && typeof value === "object" && !Object.isFrozen(value)) {
-    Object.freeze(value);
-    for (const v of Object.values(value as Record<string, unknown>)) deepFreeze(v);
-  }
-  return value;
-}
-
-type BranchValidator = ((x: unknown) => boolean) & { errors?: any[] };
-
-/**
- * What a governor gates with, apart from lint: per A2UI version, the catalog the contract and profile give, the
- * catalog gates' failures (A1, A2), and the gate-A3 instance validators, with their companion schemas registered.
- * It holds no authorization state of any kind: no approval, withdrawal, record or result of a check.
- */
-interface GateSet {
-  catalogs: Map<A2uiVersion, Json>;
-  catalogFailures: GateFailure[];
-  branchValidators: Map<A2uiVersion, { admitted: Set<string>; branch(component: string): BranchValidator }>;
-}
-
-function buildGates(contract: Json, profile: Profile, versions: readonly A2uiVersion[], compile: "lazy" | "eager", freeze: boolean): GateSet {
-  const catalogs = new Map<A2uiVersion, Json>();
-  const catalogFailures: GateFailure[] = [];
-  const branchValidators = new Map<A2uiVersion, { admitted: Set<string>; branch(component: string): BranchValidator }>();
-  for (const version of versions) {
-    const catalog = transformFromJson(contract as never, { a2uiVersion: version, profile }).catalog as Json;
-    // Shared between governors, a catalog and its companions are frozen, so that no holder can change them for another.
-    if (freeze) deepFreeze(catalog);
-    catalogs.set(version, catalog);
-    const report = validateCatalog(catalog as never, version);
-    for (const g of report.gates) if (!g.pass) catalogFailures.push({ gate: g.name.startsWith("schema-compile") ? "A1" : "A2", version, message: g.detail });
-    const ajv = ajvFactory();
-    // A 1.0 catalog references common_types.json beside it; the pinned copy is registered there, offline.
-    const companions = catalogCompanionSchemas(catalog as never) as Json[];
-    for (const companion of companions) ajv.addSchema(freeze ? deepFreeze(companion) : companion);
-    ajv.addSchema(catalog, catalog.$id);
-    const commonTypesId = companions[0]?.$id as string | undefined;
-    const cache = new Map<string, any>();
-    const compileBranch = (component: string) => {
-      const ref = `${catalog.$id}#/components/${component}`;
-      // 0.9.1 components carry ComponentCommon and close themselves; a 1.0 component is closed by the envelope.
-      return commonTypesId
-        ? ajv.compile({ allOf: [{ $ref: `${commonTypesId}#/$defs/ComponentCommon` }, { $ref: ref }], unevaluatedProperties: false })
-        : ajv.getSchema(ref);
-    };
-    // Compiled ahead of use (compile: "eager"): what compiling gave, or the error it threw, which is thrown again
-    // where the validator is first used, exactly as a lazy compile would throw it there.
-    const prepared = new Map<string, { validate: any } | { error: unknown }>();
-    const admitted = new Set(Object.keys(catalog.components ?? {}));
-    if (compile === "eager") {
-      for (const component of admitted) {
-        try {
-          prepared.set(component, { validate: compileBranch(component) });
-        } catch (error) {
-          prepared.set(component, { error });
-        }
-      }
-    }
-    branchValidators.set(version, {
-      admitted,
-      branch: (component) => {
-        if (!cache.has(component)) {
-          const ready = prepared.get(component);
-          if (ready && "error" in ready) throw ready.error;
-          cache.set(component, ready ? ready.validate : compileBranch(component));
-        }
-        return cache.get(component);
-      },
-    });
-  }
-  if (freeze) deepFreeze(catalogFailures);
-  return { catalogs, catalogFailures, branchValidators };
-}
-
-const toolchainHash = (toolchain: Toolchain & { runtime: string }) =>
-  sha256Hex(JSON.stringify(Object.fromEntries(Object.entries(toolchain).sort(([a], [b]) => a.localeCompare(b)))));
 
 /**
  * A gate preparation that several governors share (S1a): made once by prepareGates, used by every governor whose
@@ -210,9 +115,12 @@ export interface PreparedGates {
   readonly compile: "lazy" | "eager";
   /** The SHA-256 of each version's catalog, for inspection. */
   readonly catalogSha256: Readonly<Record<string, string>>;
+  /**
+   * Present only on a preparation loaded from a build-time artifact (@dspack-studio/composer-core/prepared): the
+   * artifact's identity, as its trusted lock names it, and as the governor's toolchain must name it too.
+   */
+  readonly artifactSha256?: string;
 }
-
-const preparedSets = new WeakMap<PreparedGates, GateSet>();
 
 /**
  * Prepare, once, the gates several governors share. Its catalogs, companion schemas and catalog-gate results are
