@@ -51,7 +51,21 @@ async function switchTo(page: Page, v: "0.9.1" | "1.0") {
 }
 
 /** A canvas screenshot with every CSS animation frozen at its start (the Spinner turns, the Skeleton pulses). */
-const capture = (l: Locator) => l.screenshot({ animations: "disabled", caret: "hide" });
+/**
+ * Captured once the element has stopped moving: a toolbar that settles after load (an eligibility read, a label)
+ * can move the surface by a fraction of a pixel, which changes antialiasing, not rendering.
+ */
+async function capture(l: Locator) {
+  let last = "";
+  for (let i = 0; i < 40; i++) {
+    const b = await l.boundingBox();
+    const now = b ? `${b.x},${b.y},${b.width},${b.height}` : "";
+    if (now && now === last) break;
+    last = now;
+    await l.page().waitForTimeout(100);
+  }
+  return l.screenshot({ animations: "disabled", caret: "hide" });
+}
 
 /**
  * Pixels that differ between two screenshots, decoded by the browser itself (no image library is added), or null
@@ -110,8 +124,11 @@ async function fresh(browser: Browser, width: number, v: "0.9.1" | "1.0"): Promi
   return { page, close: () => ctx.close() };
 }
 
-/** The rendered surface's markup, with its per-session surface id replaced: what the renderer drew, as DOM. */
-const surfaceDom = (l: Locator) => l.evaluate((e) => e.innerHTML.replace(/[a-z]+(?:-[a-z]+)*-[a-z0-9]{26}-\d+/g, "SURFACE"));
+/**
+ * The rendered surface's markup, with its per-session surface id replaced, and React's useId values (`«r9»`), which
+ * React assigns by render order across the page and not from the surface, replaced too.
+ */
+const surfaceDom = (l: Locator) => l.evaluate((e) => e.innerHTML.replace(/[a-z]+(?:-[a-z]+)*-[a-z0-9]{26}-\d+/g, "SURFACE").replace(/«r[0-9a-z]+»/g, "«ID»"));
 
 /**
  * Choose an example and wait until its instance has replaced the one before: the canvas keeps the previous surface
