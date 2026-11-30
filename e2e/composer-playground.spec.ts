@@ -12,7 +12,8 @@
  * PLAYGROUND_SHOTS=1 writes the screenshots to docs/repositioning/m1/playground/.
  */
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "./a2ui-version";
+import type { Page } from "@playwright/test";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
@@ -563,7 +564,11 @@ test.describe("Interactive Playground", () => {
         await expect(lib(page)).toHaveAttribute("data-library", "open");
         await expect(lib(page)).toHaveAttribute("data-inspector", "open");
       }
-      expect(await top(page)).toBeLessThanOrEqual(target);
+      // At 390 px the A2UI version selector has a row of its own below the destinations (P2b review N2); the target
+      // stays, plus exactly that row.
+      const row = w === 390 ? await page.evaluate(() => Math.max(0, Math.round(document.querySelector('[data-testid="a2ui-version-select"]')!.getBoundingClientRect().bottom - document.querySelector('[data-testid="dest-library"]')!.getBoundingClientRect().bottom))) : 0;
+      expect(row).toBeLessThanOrEqual(56);
+      expect(await top(page)).toBeLessThanOrEqual(target + row);
       if (w === 390) {
         // J5: 44 px targets for the destination switch on a phone.
         for (const id of ["dest-library", "dest-playground"]) expect((await page.getByTestId(id).boundingBox())!.height).toBeGreaterThanOrEqual(44);

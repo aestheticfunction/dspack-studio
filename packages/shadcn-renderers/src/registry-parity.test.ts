@@ -58,6 +58,8 @@ describe("shadcn registry parity (catalog owns vocabulary; registry owns pixels)
     expect(plan.custom).toContain("Alert");
     // The exact covered subset (regression guard: adding a renderer must update this).
     expect(plan.custom.sort()).toEqual(
+      // Spinner and Skeleton are not here: their native renders are activated only by an experimental build
+      // (native-loading.ts, spinner-skeleton.test.tsx), so the default keeps its pre-P2b subset exactly.
       ["Alert", "AlertDialog", "Badge", "Button", "Card", "Column", "Dialog", "Select", "Table", "Text", "TextField"].sort(),
     );
     // Coverage is deliberately partial — the remainder falls back to wireframe,

@@ -17,9 +17,10 @@
   },
   "dependencies": {
     "@aestheticfunction/dspack-emit": "^0.9.0",
-    "zod": "3.25.76",
+    "@dspack-studio/a2ui-versions": "workspace:*",
     "ajv": "^8.17.1",
-    "ajv-formats": "^3.0.1"
+    "ajv-formats": "^3.0.1",
+    "zod": "3.25.76"
   },
   "devDependencies": {
     "typescript": "^5.7.2",

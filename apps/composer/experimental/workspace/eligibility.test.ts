@@ -30,7 +30,7 @@ async function context(id: string, version: number) {
   const shared = sharedMemory();
   const authority = memoryAuthority(shared);
   const ask = async (over: Partial<Parameters<typeof agentEligibility>[0]> = {}) =>
-    agentEligibility({ definition, host, check, governor, authority, record: shared.record, approvalGeneration: 0, promotionBlockers: [], ...over });
+    agentEligibility({ definition, host, check, governor, authority, record: shared.record, approvalGeneration: 0, promotionBlockers: [], origin: "packaged", ...over });
   return { store, governor, loaded, definition, check, host, shared, authority, ask };
 }
 

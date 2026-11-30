@@ -5,7 +5,8 @@
  * and every governance record (drafts, versions, approvals, checks). Agent-free: nothing here calls a model.
  */
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "./a2ui-version";
+import type { Page } from "@playwright/test";
 
 const NS = "composer.experimental.workspace.";
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];

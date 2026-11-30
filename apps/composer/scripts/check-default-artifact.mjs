@@ -89,6 +89,29 @@ const markers = new Set([
   "states-editor",
   "action-flow",
   "edit-states",
+  // P2b (independent review N8): the A2UI version selector, the 1.0 authoring path and its protocol approvals, the
+  // Corpus and its probes, the action-message diagnostics, and the native Spinner and Skeleton (B1) are
+  // experimental only. A default build renders A2UI 0.9.1 alone, and draws those two through wireframe. Each of
+  // these is present in the experimental artifact (a marker that minification would remove proves nothing).
+  "a2ui-version-select",
+  "version-switch-notice",
+  "Reference corpus at A2UI",
+  "corpus-reference",
+  "probe.spinner",
+  "probe.skeleton",
+  "__a2uiActionMessages",
+  "approve-protocol",
+  "approves each A2UI version separately",
+  "ended when it was withdrawn",
+  "does not approve it",
+  "person-here",
+  "Now showing A2UI",
+  '"data-slot":"spinner"',
+  '"data-slot":"skeleton"',
+  // Not "motion-reduce:animate-none": the shadcn/ui contract's own guidance names that class in prose, so the
+  // default artifact carries it as text. The native renders' own class lists are the markers instead.
+  "size-4 animate-spin motion-reduce:animate-none",
+  "bg-accent animate-pulse motion-reduce:animate-none",
 ]);
 for (const file of readdirSync(sidecars).filter((f) => f.endsWith(".blocks.json"))) {
   const doc = JSON.parse(readFileSync(join(sidecars, file), "utf8"));

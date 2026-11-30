@@ -137,6 +137,8 @@ describe("shipped shadcn/ui v3 examples render their real content", () => {
     // is a first-class PARTIAL cover of the production catalog, so the honest
     // statement is which name falls back, not that none does — in the
     // composer, wireframe fills that gap (apps/composer/app/registries.ts).
+    // Spinner has a native render that only an experimental build activates
+    // (native-loading.ts); the default, measured here, falls back as before P2b.
     const fallbacks = new Set<string>();
     for (const id of EXAMPLES) {
       for (const component of emitExample(id).byId.values()) {

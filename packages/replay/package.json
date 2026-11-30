@@ -13,6 +13,9 @@
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json"
   },
+  "dependencies": {
+    "@dspack-studio/a2ui-versions": "workspace:*"
+  },
   "devDependencies": {
     "@dspack-studio/agui-bridge": "workspace:*",
     "typescript": "^5.7.2",

@@ -41,6 +41,8 @@ const renders = {
   Dialog: DialogRender,
   Select: SelectRender,
   Alert: AlertRender,
+  // Spinner and Skeleton have native renders (P2b), activated only by an experimental build until a manual
+  // screen-reader evaluation is done: see native-loading.ts. Here, as before P2b, they fall back to wireframe.
 };
 
 export const shadcnRegistry: Registry = {

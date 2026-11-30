@@ -11,7 +11,8 @@
  * frame, the phone sheet, keyboard use, and axe at both widths.
  */
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "./a2ui-version";
+import type { Page } from "@playwright/test";
 
 const NS = "composer.experimental.workspace.";
 const SECRET = "SYN-LOYAL-7781";
@@ -42,6 +43,16 @@ async function openChecks(page: Page) {
   await page.getByTestId("tab-checks").click();
 }
 /** Where the composition starts: the top of its white canvas frame (the reference used before and after D0.1). */
+/**
+ * The height the A2UI version selector's own row adds to the header on a phone (P2b review N2: it stacks below the
+ * destinations rather than clipping them, the owner's preferred arrangement). Zero where it shares a row.
+ */
+const selectorRow = (page: Page) =>
+  page.evaluate(() => {
+    const sel = document.querySelector('[data-testid="a2ui-version-select"]')?.getBoundingClientRect();
+    const dest = document.querySelector('[data-testid="dest-library"]')?.getBoundingClientRect();
+    return sel && dest ? Math.max(0, Math.round(sel.bottom - dest.bottom)) : 0;
+  });
 const compositionTop = (page: Page) => page.evaluate(() => Math.round(document.querySelector('[data-project-canvas="composer"]:not(.cl-frame--kept)')!.getBoundingClientRect().top));
 
 test.describe("the Composition Library", () => {
@@ -61,8 +72,8 @@ test.describe("the Composition Library", () => {
     // Since the Interactive Playground, what is not available yet is publishing; the Playground is a destination.
     await expect(scope.locator(".cl-head__pop")).toContainText("Publish is not available yet: nothing is published");
     await expect(page.getByTestId("dest-playground")).toBeVisible();
-    // The only controls there are the two destinations; nothing is a control for an unavailable capability.
-    await expect(scope.locator("button, a")).toHaveText(["Library", "Playground"]);
+    // The only controls there are the destinations (P2b adds Corpus); nothing is a control for an unavailable capability.
+    await expect(scope.locator("button, a")).toHaveText(["Library", "Playground", "Corpus"]);
     await expect(page.getByRole("navigation", { name: "Workspace" })).toHaveCount(0);
   });
 
@@ -258,19 +269,24 @@ test.describe("D0: designer-first", () => {
     // D0.1 traded about 60 px for 12 px text and 44 px targets (owner decision): the phone target moved, not the type.
     // J5 (Playground refinement) made the same trade again: the Library and Playground switch keeps 44 px targets on
     // a row of its own (+62 px header), and Test in Playground is reachable on a phone (T11). The targets stay.
+    // The P2b review (N2) made it a third time: the A2UI version selector stacks on its own row below the
+    // destinations, so none is clipped. The targets stay, plus exactly that row, measured.
     await page.setViewportSize({ width: 390, height: 844 });
     await openLibrary(page, { guide: false });
-    expect(await compositionTop(page)).toBeLessThanOrEqual(365);
+    const row = await selectorRow(page);
+    expect(row).toBeGreaterThan(0);
+    expect(row).toBeLessThanOrEqual(56);
+    expect(await compositionTop(page)).toBeLessThanOrEqual(365 + row);
     await page.getByRole("radio", { name: /v2 Draft/i }).check();
     await expect(page.getByTestId("draft-note")).toBeVisible();
-    expect(await compositionTop(page)).toBeLessThanOrEqual(375);
+    expect(await compositionTop(page)).toBeLessThanOrEqual(375 + row);
     await page.getByRole("radio", { name: /v1 Approved/i }).check();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     await page.evaluate(() => localStorage.removeItem("composer.experimental.workspace.onboarding"));
     await page.reload();
     await page.getByTestId("nav-library").click();
     await expect(page.getByTestId("first-run-strip")).toBeVisible();
-    expect(await compositionTop(page)).toBeLessThanOrEqual(415);
+    expect(await compositionTop(page)).toBeLessThanOrEqual(415 + row);
   });
 
   test("fit width widens the centred composition", async ({ page }) => {

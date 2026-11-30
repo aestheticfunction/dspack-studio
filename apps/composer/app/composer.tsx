@@ -25,7 +25,7 @@ import { getStoredTheme, applyTheme } from "./appearance";
  */
 const LibraryWorkspace =
   process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1"
-    ? dynamic<{ start?: "library" | "playground" }>(() => import("../experimental/workspace/library").then((m) => m.LibraryWorkspace), { ssr: false })
+    ? dynamic<{ start?: "library" | "playground" }>(() => import("../experimental/workspace/library").then((m) => m.ProtocolWorkspace), { ssr: false })
     : null;
 
 export type View =

@@ -20,7 +20,8 @@
  * middleware.
  */
 import { EventType, type BaseEvent } from "@ag-ui/core";
-import { GENERATE_A2UI_TOOL_NAME, wrapAsOperationsEnvelope } from "@ag-ui/a2ui-toolkit";
+import { GENERATE_A2UI_TOOL_NAME, wrapAsOperationsEnvelope, wrapErrorEnvelope } from "@ag-ui/a2ui-toolkit";
+import { operationsVersion } from "./a2ui-version";
 import type { PipelineEvent } from "./pipeline-types";
 import { DSPACK_EVENT } from "./custom-events";
 
@@ -110,6 +111,11 @@ export function createPipelineEventMapper(ids: MapperIds) {
  * The A2UI delivery quartet for an arbitrary op list — used by the mapper's
  * `done` branch and by interaction responses (scenario starts, HITL action
  * results), so every A2UI delivery in the stream has the identical shape.
+ *
+ * Version-aware (P2b, ./a2ui-version.ts): every operation must declare the
+ * same supported A2UI version (v0.9, v0.9.1 or 1.0). Otherwise the result
+ * carries the toolkit's error envelope with the reason, and no operation is
+ * delivered.
  */
 export function a2uiDeliveryEvents(ops: Array<Record<string, unknown>>, toolCallId: string): BaseEvent[] {
   const surfaceId =
@@ -117,6 +123,8 @@ export function a2uiDeliveryEvents(ops: Array<Record<string, unknown>>, toolCall
     (ops[0] as any)?.updateComponents?.surfaceId ??
     (ops[0] as any)?.updateDataModel?.surfaceId ??
     "surface";
+  const version = operationsVersion(ops);
+  const content = version && !version.ok ? wrapErrorEnvelope(`A2UI delivery refused: ${version.reason}`) : wrapAsOperationsEnvelope(ops as never);
   return [
     { type: EventType.TOOL_CALL_START, toolCallId, toolCallName: GENERATE_A2UI_TOOL_NAME } as BaseEvent,
     { type: EventType.TOOL_CALL_ARGS, toolCallId, delta: JSON.stringify({ surfaceId }) } as BaseEvent,
@@ -125,7 +133,7 @@ export function a2uiDeliveryEvents(ops: Array<Record<string, unknown>>, toolCall
       type: EventType.TOOL_CALL_RESULT,
       messageId: `${toolCallId}-result`,
       toolCallId,
-      content: wrapAsOperationsEnvelope(ops),
+      content,
     } as BaseEvent,
   ];
 }

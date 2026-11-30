@@ -15,6 +15,11 @@
 @source "./components";
 @source "./registry.tsx";
 @source "./surface-variants.ts";
+/* A Spinner's or Skeleton's className comes from the surface, not from this package's source. Compile exactly the
+   utilities the shadcn/ui v3 contract's own examples give them (ex.orders-table-loading), and nothing more: scanning
+   the whole contract would compile words from its prose as utilities. No other render reads a className from props,
+   so the size these give can only reach those two components. */
+@source inline("size-4 h-4 h-5 w-14 w-16 w-24 w-40 rounded-full");
 
 [data-design-system="shadcn"] {
   --background: oklch(1 0 0);

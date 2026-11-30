@@ -15,7 +15,9 @@
  *                    been replaced since (R1A-REVIEW M3, decision D3);
  *   withdrawn        a person withdrew the composition's approval on this host
  *                    (withdraw); only a check issued after the withdrawal,
- *                    given through restore, authorizes it again;
+ *                    given through restore, authorizes it again, and only for
+ *                    surfaces shown after the restoration: a surface shown
+ *                    before the withdrawal is never actionable again;
  *   needs-recheck    the approval's pins no longer match the contract,
  *                    profile, toolchain or composition being governed, or the
  *                    surface itself was governed under other pins;
@@ -25,7 +27,26 @@
  *                    that component;
  *   payload-mismatch the context is not exactly the instance's literal
  *                    payload plus the inputs it carries;
- *   invalid-input    a carried input value fails its declared type.
+ *   invalid-input    a carried input value fails its declared type;
+ *   wrong-version    (actMessage) the renderer-to-agent message is not in the
+ *                    A2UI line of the surface it names, or declares an
+ *                    unsupported version;
+ *   malformed        (actMessage) the message is not one action envelope, or
+ *                    carries a field no issued surface produces (see
+ *                    ACTION_FIELDS).
+ *
+ * A session is one A2UI version (P2b). Its instances are emitted in the
+ * governor's message version, an approval names the version it was checked
+ * in (Pins.messageVersion), and approve() refuses one checked at another
+ * version (or under other rules or another toolchain) before it can replace a
+ * valid approval. A surface is never replaced by one of another version: that
+ * would mix versions in one stream (show refuses it as mixed-version). A
+ * renderer-generated action reaches the host either as the action (act) or as
+ * the renderer's own renderer-to-agent message (actMessage), which must be
+ * written in the surface's own line: a 0.9 action message is never accepted
+ * from a 1.0 surface, or the other way round. The 0.9.1 line has two envelope
+ * spellings, "v0.9" and "v0.9.1" (@dspack-studio/a2ui-versions); either is
+ * that line.
  *
  * A refusal changes nothing on screen: the current instance stays, and the
  * refusal is recorded with its reason. An invalid-input refusal still keeps
@@ -60,6 +81,8 @@
  * redact() gives the form of an action event that may be recorded.
  */
 import type { BoundAction } from "./bindings";
+import { a2uiDialect } from "@aestheticfunction/dspack-emit";
+import { lineOfEnvelope, sameLine } from "@dspack-studio/a2ui-versions";
 import { deepFreeze, type Governor } from "./governance";
 import {
   checkSessionId,
@@ -188,6 +211,12 @@ export interface Commitment {
   readonly compositionSha256: string;
   /** The order in which the approval it was accepted under was issued (0 for a commitment re-attached after a reload). */
   readonly approvalIssue: number;
+  /**
+   * The A2UI line of the surface it was accepted from (absent for one re-attached after a reload, whose journal
+   * record names none). A record of fact only: duplicate prevention never reads it, so a consequential action
+   * accepted at one protocol version is never accepted again at another.
+   */
+  readonly messageVersion?: string;
   /** Re-attached from a journal after a reload: it can be queried and settled, never dispatched again. */
   readonly reattached?: boolean;
   readonly action: string;
@@ -198,7 +227,7 @@ export interface Commitment {
   readonly history: ReadonlyArray<{ status: Outcome; at: number }>;
 }
 
-export type ActCode = "stale" | "duplicate" | "locked" | "withdrawn" | "needs-recheck" | "needs-confirmation" | "unauthorized" | "payload-mismatch" | "invalid-input" | "unrecorded";
+export type ActCode = "stale" | "duplicate" | "locked" | "withdrawn" | "needs-recheck" | "needs-confirmation" | "unauthorized" | "payload-mismatch" | "invalid-input" | "unrecorded" | "wrong-version" | "malformed";
 
 /**
  * Where a host keeps its commitments beyond its own memory (safeguards R3). Only metadata: never a payload, a
@@ -265,7 +294,7 @@ export type ShowResult =
     }
   | {
       ok: false;
-      refusal: Extract<InstantiateResult, { ok: false }> | { stage: "needs-recheck"; reason: string } | { stage: "withdrawn"; reason: string } | { stage: "outcome-pending"; reason: string; key: string };
+      refusal: Extract<InstantiateResult, { ok: false }> | { stage: "needs-recheck"; reason: string } | { stage: "withdrawn"; reason: string } | { stage: "outcome-pending"; reason: string; key: string } | { stage: "mixed-version"; reason: string };
       kept: Instance | null;
     };
 
@@ -312,6 +341,11 @@ export interface Host {
   restore(compositionId: string, approval: Approval): ApproveResult;
   show(compositionId: string, input: { parameters?: Json; data?: Json; state?: string; focused?: string | null }): Promise<ShowResult>;
   act(event: ActionEvent): ActResult;
+  /**
+   * The same as act, for the renderer's own renderer-to-agent message (`{version, action}`, as `@a2ui/web_core`
+   * writes it). Refused unless it is exactly one action envelope in the A2UI version of the current surface.
+   */
+  actMessage(message: unknown): ActResult;
   /** Report what is known of a commitment's outcome. */
   settle(key: string, outcome: Outcome): SettleResult;
   /** The recordable form of an action event: sensitive values of any composition this host governs replaced. */
@@ -348,6 +382,13 @@ export async function createHost(options: { session?: string; governor: Governor
   const approvals = new Map<string, Approval>();
   /** Withdrawn compositions, with the latest issue at the moment of withdrawal. */
   const withdrawals = new Map<string, number>();
+  /**
+   * How many times each composition's approval has been withdrawn on this host, and the count each surface was
+   * shown under. A surface shown before a withdrawal is never actionable again, even once a person restores the
+   * approval: restoration authorizes fresh surfaces only.
+   */
+  const withdrawnTimes = new Map<string, number>();
+  const shownUnder = new WeakMap<Instance, number>();
   let counter = 0;
   let current: Instance | null = null;
   /** The latest non-sensitive values typed on the current surface: what a replacement can carry. */
@@ -368,6 +409,18 @@ export async function createHost(options: { session?: string; governor: Governor
   };
   reattach(options.pending ?? []);
 
+  /** Why an approval cannot authorize this host's composition under its current governor, or null when it can. */
+  const pinsMismatch = (approval: Approval, id: string): string | null => {
+    const want = pinsWith(governor, own.get(id)!);
+    if (samePins(approval.pins, want)) return null;
+    if (approval.pins.messageVersion !== want.messageVersion) {
+      return `the check was made at A2UI ${String(approval.pins.messageVersion)}; this host governs A2UI ${want.messageVersion}, and an approval never authorizes another protocol version`;
+    }
+    if (approval.pins.compositionSha256 !== want.compositionSha256 || approval.pins.interactionSha256 !== want.interactionSha256) {
+      return "the check was made of another definition than the one this host governs; check this definition";
+    }
+    return "the check was made against other rules or another toolchain; run it again";
+  };
   const approvalCurrent = (id: string) => {
     const approval = approvals.get(id);
     return !!approval && samePins(approval.pins, pinsWith(governor, own.get(id)!));
@@ -410,6 +463,10 @@ export async function createHost(options: { session?: string; governor: Governor
       const governed = compositions.get(compositionId)!;
       if (approval.pins.version !== governed.version) return refuse(`the approval is for v${approval.pins.version} of '${compositionId}'; this host governs v${governed.version}`);
       if (withdrawals.has(compositionId)) return refuse(`the approval of '${compositionId}' was withdrawn; only restore, with a check issued after the withdrawal, authorizes it again`);
+      // Judged before it can replace anything (P2b review N4): a check made at another A2UI version, or under
+      // other rules or another toolchain, never displaces the approval this host holds.
+      const mismatch = pinsMismatch(approval, compositionId);
+      if (mismatch) return refuse(mismatch);
       approvals.set(compositionId, approval);
       log.push({ at: ++seq, kind: "approved", name: compositionId });
       return { approved: true };
@@ -418,6 +475,7 @@ export async function createHost(options: { session?: string; governor: Governor
       if (!compositions.has(compositionId)) return { withdrawn: false, reason: `unknown composition '${compositionId}'` };
       approvals.delete(compositionId);
       withdrawals.set(compositionId, issueSeq);
+      withdrawnTimes.set(compositionId, (withdrawnTimes.get(compositionId) ?? 0) + 1);
       log.push({ at: ++seq, kind: "withdrawn", name: compositionId });
       return { withdrawn: true };
     },
@@ -432,7 +490,8 @@ export async function createHost(options: { session?: string; governor: Governor
       if ((issuedAt.get(approval) ?? 0) <= withdrawals.get(compositionId)!) return refuse("this check was issued before the withdrawal; restoring needs a new check");
       if (approval.pins.composition !== compositionId) return refuse(`the approval is for '${approval.pins.composition}', not '${compositionId}'`);
       if (approval.pins.version !== compositions.get(compositionId)!.version) return refuse(`the approval is for v${approval.pins.version} of '${compositionId}'; this host governs v${compositions.get(compositionId)!.version}`);
-      if (!samePins(approval.pins, pinsWith(governor, own.get(compositionId)!))) return refuse("the check was made against other rules or another toolchain; run it again");
+      const mismatch = pinsMismatch(approval, compositionId);
+      if (mismatch) return refuse(mismatch);
       withdrawals.delete(compositionId);
       approvals.set(compositionId, approval);
       log.push({ at: ++seq, kind: "restored", name: compositionId });
@@ -450,6 +509,14 @@ export async function createHost(options: { session?: string; governor: Governor
     },
     act(event) {
       return actNow(event);
+    },
+    actMessage(message) {
+      const parsed = actionOfMessage(message, current);
+      if (!parsed.ok) {
+        log.push({ at: ++seq, kind: "refused", surfaceId: parsed.surfaceId, name: parsed.name, code: parsed.code, reason: parsed.reason });
+        return { accepted: false, code: parsed.code, reason: parsed.reason };
+      }
+      return actNow(parsed.event);
     },
     settle(key, outcome) {
       const refuse = (code: "unknown-key" | "conflict" | "invalid-outcome" | "unrecorded", reason: string): SettleResult => {
@@ -498,6 +565,14 @@ export async function createHost(options: { session?: string; governor: Governor
       log.push({ at: ++seq, kind: "refused-show", code: "needs-recheck", reason });
       return { ok: false, refusal: { stage: "needs-recheck", reason }, kept: current };
     }
+    // One version per session: a surface is never replaced by one of another A2UI version (P2b).
+    const envelope = a2uiDialect(governor.messageVersion).envelope;
+    const shownIn = current ? envelopeOf(current) : undefined;
+    if (current && !sameLine(shownIn, envelope)) {
+      const reason = `this session shows A2UI ${lineOfEnvelope(shownIn) ?? String(shownIn)} surfaces; a ${governor.messageVersion} surface in their place would mix versions in one stream. Start a new session for ${governor.messageVersion}`;
+      log.push({ at: ++seq, kind: "refused-show", code: "mixed-version", reason });
+      return { ok: false, refusal: { stage: "mixed-version", reason }, kept: current };
+    }
     // Carry entered values to a new instance of the same composition, where name and type still match.
     const previous = current;
     const carried: string[] = [];
@@ -529,6 +604,7 @@ export async function createHost(options: { session?: string; governor: Governor
     // The deletion is written in the protocol version of the surface it deletes.
     const batch = deepFreeze([...(previous ? [{ version: (previous.messages[0] as { version?: string } | undefined)?.version ?? "v0.9", deleteSurface: { surfaceId: previous.surfaceId } }] : []), ...instance.messages]);
     current = instance;
+    shownUnder.set(instance, withdrawnTimes.get(c.id) ?? 0);
     entered = { ...instance.inputValues };
     open = null;
     log.push({ at: ++seq, kind: "show", surfaceId });
@@ -553,6 +629,9 @@ export async function createHost(options: { session?: string; governor: Governor
     }
     const c = compositions.get(current.composition)!;
     if (withdrawals.has(c.id)) return refuse("withdrawn", `the approval of ${c.id} v${c.version} was withdrawn after surface '${current.surfaceId}' was shown; nothing on it runs`);
+    if ((shownUnder.get(current) ?? 0) !== (withdrawnTimes.get(c.id) ?? 0)) {
+      return refuse("withdrawn", `surface '${current.surfaceId}' was shown before its approval was withdrawn; restoring the approval does not make it actionable again. Show a fresh surface`);
+    }
     if (!approvalCurrent(c.id)) return refuse("needs-recheck", `${c.id} needs a re-check against the current rules and toolchain`);
     // The surface itself must have been governed under the current approval's pins (R1A-REVIEW H1): a
     // re-approval under changed rules does not make a surface emitted under the old ones executable again.
@@ -591,7 +670,7 @@ export async function createHost(options: { session?: string; governor: Governor
     const earlier = history.find((h) => h.composition === c.id && h.action === bound.name && (h.status === "pending" || h.status === "unknown"));
     if (earlier) return refuse("duplicate", `an earlier '${bound.name}' (${earlier.key}) is still ${earlier.status}; it is not dispatched again, and a new one waits until it is settled`, { key: earlier.key });
     const key = idempotencyKey(current.surfaceId, bound.name, bound.componentId);
-    const commitment: Commitment = deepFreeze({ key, surfaceId: current.surfaceId, composition: c.id, version: c.version, compositionSha256: own.get(c.id)!.compositionSha256, approvalIssue: issuedAt.get(approvals.get(c.id)!) ?? 0, action: bound.name, componentId: bound.componentId, payload: { ...bound.payload }, status: "pending" as const, history: [{ status: "pending" as const, at: ++seq }] });
+    const commitment: Commitment = deepFreeze({ key, surfaceId: current.surfaceId, composition: c.id, version: c.version, compositionSha256: own.get(c.id)!.compositionSha256, approvalIssue: issuedAt.get(approvals.get(c.id)!) ?? 0, messageVersion: governor.messageVersion, action: bound.name, componentId: bound.componentId, payload: { ...bound.payload }, status: "pending" as const, history: [{ status: "pending" as const, at: ++seq }] });
     // Kept before it is accepted: what cannot be recorded is not represented as accepted (R3).
     if (journal) {
       const kept = journal.accept(commitment);
@@ -605,6 +684,68 @@ export async function createHost(options: { session?: string; governor: Governor
   }
 
   return host;
+}
+
+/** The envelope `version` an instance's messages are written in. */
+function envelopeOf(instance: Instance): string | undefined {
+  const v = (instance.messages[0] as { version?: unknown } | undefined)?.version;
+  return typeof v === "string" ? v : undefined;
+}
+
+/**
+ * The action fields the host accepts (P2b review N6). The specification's action object also allows `userMessage`
+ * and `metadata` (and `catalogId`); `@a2ui/web_core` writes them only when a surface's action names them. No
+ * surface Composer issues does, so a message carrying either did not come from an issued surface as issued, and is
+ * refused as malformed, naming the field and never its value. `catalogId` is accepted only as the current surface's
+ * own catalog. Nothing else of the message is read, kept or passed on: the event handed to act has exactly name,
+ * surfaceId, sourceComponentId, timestamp and context.
+ */
+export const ACTION_FIELDS: readonly string[] = Object.freeze(["name", "surfaceId", "sourceComponentId", "timestamp", "context", "catalogId"]);
+const ACTION_KEYS = new Set(ACTION_FIELDS);
+
+/** The catalog an instance's surface was created with. */
+function catalogOf(instance: Instance): string | undefined {
+  for (const m of instance.messages) {
+    const id = (m as { createSurface?: { catalogId?: unknown } }).createSurface?.catalogId;
+    if (typeof id === "string") return id;
+  }
+  return undefined;
+}
+
+/**
+ * The action event a renderer-to-agent message carries, when it is exactly one action envelope written in the A2UI
+ * line of the current surface (P2b). `@a2ui/web_core` writes `{version: "1.0", action}` for a 1.0 surface and
+ * `{version: "v0.9", action}` (or "v0.9.1") for a 0.9.1 one; the host accepts either spelling of the surface's line.
+ */
+export function actionOfMessage(message: unknown, current: Instance | null):
+  | { ok: true; event: ActionEvent }
+  | { ok: false; code: "wrong-version" | "malformed"; reason: string; surfaceId?: string; name?: string } {
+  if (!message || typeof message !== "object" || Array.isArray(message)) return { ok: false, code: "malformed", reason: "the message is not an object" };
+  const m = message as Record<string, unknown>;
+  const keys = Object.keys(m);
+  const a = m.action as Record<string, unknown> | undefined;
+  const named = a && typeof a === "object" && !Array.isArray(a) ? { surfaceId: typeof a.surfaceId === "string" ? a.surfaceId : undefined, name: typeof a.name === "string" ? a.name : undefined } : {};
+  if (m.version === undefined) return { ok: false, code: "wrong-version", reason: "the message declares no A2UI version", ...named };
+  if (typeof m.version !== "string" || !lineOfEnvelope(m.version)) return { ok: false, code: "wrong-version", reason: `the message declares A2UI version ${JSON.stringify(m.version)}, which is not supported`, ...named };
+  if (keys.length !== 2 || !("action" in m)) return { ok: false, code: "malformed", reason: `a renderer-to-agent action message has exactly version and action; this one has ${keys.join(", ")}`, ...named };
+  if (!a || typeof a !== "object" || Array.isArray(a)) return { ok: false, code: "malformed", reason: "action is not an object" };
+  const extra = Object.keys(a).filter((k) => !ACTION_KEYS.has(k));
+  if (extra.length > 0) return { ok: false, code: "malformed", reason: `unexpected action field(s): ${extra.map((k) => JSON.stringify(k)).join(", ")}; no issued surface produces them, and their values are not read`, ...named };
+  for (const k of ["name", "surfaceId", "sourceComponentId", "timestamp"] as const) {
+    if (typeof a[k] !== "string") return { ok: false, code: "malformed", reason: `action.${k} is not a string`, ...named };
+  }
+  if (!a.context || typeof a.context !== "object" || Array.isArray(a.context)) return { ok: false, code: "malformed", reason: "action.context is not an object", ...named };
+  if ("catalogId" in a) {
+    if (typeof a.catalogId !== "string") return { ok: false, code: "malformed", reason: "action.catalogId is not a string", ...named };
+    if (current && a.surfaceId === current.surfaceId && a.catalogId !== catalogOf(current)) {
+      return { ok: false, code: "malformed", reason: `action.catalogId is not the catalog surface '${current.surfaceId}' was created with`, ...named };
+    }
+  }
+  const shown = current ? envelopeOf(current) : undefined;
+  if (current && a.surfaceId === current.surfaceId && !sameLine(m.version, shown)) {
+    return { ok: false, code: "wrong-version", reason: `surface '${current.surfaceId}' is A2UI ${lineOfEnvelope(shown) ?? String(shown)}; an action message in ${JSON.stringify(m.version)} is not accepted from it`, ...named };
+  }
+  return { ok: true, event: { name: a.name as string, surfaceId: a.surfaceId as string, sourceComponentId: a.sourceComponentId as string, context: a.context as Json, timestamp: a.timestamp as string } };
 }
 
 function describe(instance: Instance): string {

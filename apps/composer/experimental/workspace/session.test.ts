@@ -39,7 +39,19 @@ function memory(): ListableStore {
   };
 }
 
-async function contextFor(loaded: LoadedLibrary, store: ListableStore, shared = sharedMemory()): Promise<PlaygroundContext & { shared: typeof shared }> {
+/**
+ * The device's authority, one per store, as a browser has one per origin: every approval a person records (through
+ * approveVersion, as the Library does) and every context made from that store read the same record (P2b review:
+ * a person's approval is protocol-specific and lives in the authority, never in a check).
+ */
+const devices = new WeakMap<object, ReturnType<typeof sharedMemory>>();
+const deviceOf = (store: object) => {
+  let d = devices.get(store);
+  if (!d) devices.set(store, (d = sharedMemory()));
+  return d;
+};
+
+async function contextFor(loaded: LoadedLibrary, store: ListableStore, shared = deviceOf(store)): Promise<PlaygroundContext & { shared: typeof shared }> {
   const governor = await governorFor();
   const hosts = new Map<string, Host>();
   const checks = new Map<string, VersionCheck>();
@@ -60,7 +72,7 @@ async function corrected(store: ListableStore, also?: (loaded: LoadedLibrary) =>
   if (!made.ok) throw new Error(made.reason);
   const fixed = await editDraft(made.loaded, "hotel-search", 2, (d) => applyInputChange(d, interactionIssues(d)[0]!.fix), store);
   if (!fixed.ok) throw new Error(fixed.reason);
-  const approved = await approveVersion(fixed.loaded, governor, "hotel-search", 2, await checkVersion(governor, fixed.loaded.library.get("hotel-search", 2)!, store), store);
+  const approved = await approveVersion(fixed.loaded, governor, "hotel-search", 2, await checkVersion(governor, fixed.loaded.library.get("hotel-search", 2)!, store), store, memoryAuthority(deviceOf(store)));
   if (!approved.ok) throw new Error(approved.reason);
   loaded = approved.loaded;
   return also ? also(loaded) : loaded;
@@ -74,7 +86,7 @@ async function withIntent(loaded: LoadedLibrary, store: ListableStore): Promise<
     setLeadsTo(d, "back", ["ready"]);
   }, store);
   if (!edited.ok) throw new Error(edited.reason);
-  const approved = await approveVersion(edited.loaded, governor, "hotel-results", 2, await checkVersion(governor, edited.loaded.library.get("hotel-results", 2)!, store), store);
+  const approved = await approveVersion(edited.loaded, governor, "hotel-results", 2, await checkVersion(governor, edited.loaded.library.get("hotel-results", 2)!, store), store, memoryAuthority(deviceOf(store)));
   if (!approved.ok) throw new Error(approved.reason);
   return approved.loaded;
 }
@@ -472,7 +484,7 @@ describe("authorization throughout the session", () => {
   it("stale authorization after a restoration elsewhere: this tab's approval predates it, so the session refuses", async () => {
     const store = memory();
     const loaded = await corrected(store);
-    const shared = sharedMemory();
+    const shared = deviceOf(store);
     const ctx = await contextFor(loaded, store, shared);
     const other = await contextFor(loaded, store, shared);
     const s = await started(ctx);
@@ -558,5 +570,25 @@ describe("sensitive data", () => {
     expect(stored).not.toContain(PRIVATE);
     const action = s.snapshot().records.find((r) => r.kind === "action" && r.accepted && r.event.name === "search") as Extract<SessionRecord, { kind: "action" }>;
     expect(action.event.context.memberNumber).toBe("[sensitive]");
+  });
+
+  it("the renderer's own action message, field by field (P2b review N6): a private value outside context is refused and kept nowhere; one in context reaches the step once", async () => {
+    const OUTSIDE = "SYNTH-PRIV-R0002";
+    const store = memory();
+    const ctx = await contextFor(await corrected(store), store);
+    const s = await started(ctx);
+    const e = press(shownNow(s), "search", 0, TRIP);
+    const message = (action: Record<string, unknown>, version = "v0.9") => ({ version, action: { ...e, timestamp: "2026-11-30T00:00:00.000Z", ...action } });
+    for (const extra of [{ userMessage: OUTSIDE }, { metadata: { note: OUTSIDE } }, { debug: OUTSIDE }, { catalogId: OUTSIDE }]) {
+      const r = await s.act(e, "Search", { message: message(extra) });
+      expect(r, JSON.stringify(Object.keys(extra))).toMatchObject({ accepted: false, code: "malformed" });
+      expect(JSON.stringify(r)).not.toContain(OUTSIDE);
+    }
+    // Still the search screen: the refusals changed nothing. The message the renderer wrote, in either 0.9.1 spelling, is accepted.
+    expect(shownNow(s).composition).toBe("hotel-search");
+    expect(await s.act(e, "Search", { message: message({}, "v0.9.1") })).toMatchObject({ accepted: true });
+    const everything = JSON.stringify({ trace: s.trace(), records: s.snapshot().records, stored: Array.from({ length: store.length }, (_, i) => store.getItem(store.key(i)!) ?? "") });
+    expect(everything).not.toContain(OUTSIDE);
+    expect(everything).not.toContain(PRIVATE);
   });
 });

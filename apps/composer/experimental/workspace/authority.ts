@@ -36,7 +36,23 @@
  *
  * Identity: an entry names one exact definition (composition, version and hash). Two definitions under the same
  * composition and version are distinct, and withdrawing one never erases the other's withdrawal.
+ *
+ * Human approval is protocol-specific (P2b review N1, N1b and N4). A composition's definition, version and hash
+ * are protocol-neutral, but a person approves what it is in one A2UI version: `approvals` names, for an exact
+ * definition, each protocol version a person approved it for, and the generation at which they did. An automatic
+ * check never writes here: it refreshes evidence (storage.ts), and only a person's explicit decision records an
+ * approval. A protocol approval counts only while the definition is not withdrawn and only if it was recorded at
+ * or after the definition's latest withdrawal, so withdrawal stays composition-wide, across every protocol, and a
+ * restoration authorizes only the protocol it was made in. A record without `approvals` (written before this) has
+ * none: the field is optional, and nothing else in the record changes meaning.
+ *
+ * The packaged approved definitions were approved by a person at A2UI 0.9.1, the only version there was
+ * (PACKAGED_APPROVAL_PROTOCOL). That approval counts as recorded at generation 0, so any withdrawal voids it, and
+ * it never stands for 1.0. A version approved on this device before protocol approvals existed has no entry: it
+ * stays readable and approved as a definition, and fails closed for agents until a person approves it for the
+ * protocol in use.
  */
+import { A2UI_LINES, type A2uiLine } from "@dspack-studio/a2ui-versions";
 import { readRecord, type KeyValueStore } from "./storage";
 
 export interface WithdrawalEntry {
@@ -61,12 +77,29 @@ export interface RestoredEntry {
   legacy?: true;
 }
 
+/** A person approved an exact definition for one A2UI version, at a generation. */
+export interface ProtocolApprovalEntry {
+  composition: string;
+  version: number;
+  compositionSha256: string;
+  messageVersion: A2uiLine;
+  /** The record's generation when it was approved: a later withdrawal of the definition voids it. */
+  generation: number;
+  /** When, for people; never used for ordering. */
+  approvedAt: string;
+}
+
 export interface AuthorityRecord {
   version: 2;
   generation: number;
   withdrawn: WithdrawalEntry[];
   history: RestoredEntry[];
+  /** Protocol-specific human approvals (P2b review). Optional: a record written before them has none. */
+  approvals?: ProtocolApprovalEntry[];
 }
+
+/** The A2UI version the packaged approved definitions were approved in by a person. */
+export const PACKAGED_APPROVAL_PROTOCOL: A2uiLine = "0.9.1";
 
 export const EMPTY_AUTHORITY: AuthorityRecord = { version: 2, generation: 0, withdrawn: [], history: [] };
 
@@ -115,6 +148,18 @@ export function validAuthority(raw: unknown): AuthorityRecord | null {
   // One entry per exact definition: composition, version and hash.
   const keys = raw.withdrawn.map((w) => `${(w as WithdrawalEntry).composition}@${(w as WithdrawalEntry).version}#${(w as WithdrawalEntry).compositionSha256}`);
   if (new Set(keys).size !== keys.length) return null;
+  if (raw.approvals !== undefined) {
+    if (!Array.isArray(raw.approvals)) return null;
+    for (const a of raw.approvals) {
+      if (!isObject(a) || Object.keys(a).some((k) => !["composition", "version", "compositionSha256", "messageVersion", "generation", "approvedAt"].includes(k))) return null;
+      if (typeof a.composition !== "string" || !ID.test(a.composition) || !Number.isInteger(a.version) || (a.version as number) < 1) return null;
+      if (typeof a.compositionSha256 !== "string" || !SHA.test(a.compositionSha256) || !(A2UI_LINES as readonly unknown[]).includes(a.messageVersion)) return null;
+      if (!nat(a.generation) || (a.generation as number) > (raw.generation as number) || typeof a.approvedAt !== "string") return null;
+    }
+    // One entry per exact definition and protocol version.
+    const approvalKeys = raw.approvals.map((a) => approvalKey(a as ProtocolApprovalEntry));
+    if (new Set(approvalKeys).size !== approvalKeys.length) return null;
+  }
   return structuredClone(raw) as unknown as AuthorityRecord;
 }
 
@@ -163,6 +208,58 @@ export function approvalStanding(record: AuthorityRecord, c: { id: string; versi
   return approvalGeneration >= lastWithdrawalGeneration(record, c, sha) ? "current" : "stale";
 }
 
+// ---- Protocol-specific human approval --------------------------------------------------------------------------
+
+const approvalKey = (a: { composition: string; version: number; compositionSha256: string; messageVersion: string }) => `${a.composition}@${a.version}#${a.compositionSha256}/${a.messageVersion}`;
+
+/** The identity of a protocol approval, for people and traces: the exact definition, the protocol and the generation. */
+export const approvalIdOf = (a: { composition: string; version: number; compositionSha256: string; messageVersion: string; generation: number }) =>
+  `${a.composition}@${a.version}#${a.compositionSha256.slice(0, 12)} A2UI ${a.messageVersion} g${a.generation}`;
+
+export type ProtocolApproval =
+  | { approved: true; messageVersion: A2uiLine; generation: number; id: string; source: "person-here" | "packaged" }
+  | { approved: false; messageVersion: A2uiLine; why: "withdrawn" | "voided" | "none" };
+
+/**
+ * Whether a person approved this exact definition for this A2UI version, as it stands now. The packaged approval
+ * counts only for a packaged definition, only at PACKAGED_APPROVAL_PROTOCOL, and only until a withdrawal.
+ */
+export function protocolApproval(record: AuthorityRecord, c: { id: string; version: number }, sha: string, messageVersion: A2uiLine, origin: "packaged" | "device"): ProtocolApproval {
+  if (withdrawalFor(record, c, sha)) return { approved: false, messageVersion, why: "withdrawn" };
+  const since = lastWithdrawalGeneration(record, c, sha);
+  const entry = (record.approvals ?? []).find((a) => a.composition === c.id && a.version === c.version && a.compositionSha256 === sha && a.messageVersion === messageVersion);
+  if (entry && entry.generation >= since) return { approved: true, messageVersion, generation: entry.generation, id: approvalIdOf(entry), source: "person-here" };
+  if (origin === "packaged" && messageVersion === PACKAGED_APPROVAL_PROTOCOL && since === 0) {
+    return { approved: true, messageVersion, generation: 0, id: approvalIdOf({ composition: c.id, version: c.version, compositionSha256: sha, messageVersion, generation: 0 }), source: "packaged" };
+  }
+  return { approved: false, messageVersion, why: entry || (origin === "packaged" && messageVersion === PACKAGED_APPROVAL_PROTOCOL) ? "voided" : "none" };
+}
+
+/** Every A2UI version a person has approved this exact definition for, as it stands now. */
+export function approvedProtocols(record: AuthorityRecord, c: { id: string; version: number }, sha: string, origin: "packaged" | "device"): A2uiLine[] {
+  return A2UI_LINES.filter((v) => protocolApproval(record, c, sha, v, origin).approved);
+}
+
+const withProtocolApproval = (r: AuthorityRecord, c: { id: string; version: number }, sha: string, messageVersion: A2uiLine, generation: number, at: string): AuthorityRecord => {
+  const entry: ProtocolApprovalEntry = { composition: c.id, version: c.version, compositionSha256: sha, messageVersion, generation, approvedAt: at };
+  // The entry for exactly this definition and protocol is replaced (a voided one becomes the new one); every
+  // other protocol's approval is kept as it is, valid or not, so checking or approving one never erases another.
+  return { ...r, approvals: [...(r.approvals ?? []).filter((a) => approvalKey(a) !== approvalKey(entry)), entry] };
+};
+
+/**
+ * A person approves an exact, approved definition for one A2UI version. Refused (no change) while the definition
+ * is withdrawn: only a restoration authorizes it again. No change when a current approval for that protocol
+ * already exists. Recorded at the current generation, which a later withdrawal exceeds.
+ */
+export const approveProtocolChange =
+  (c: { id: string; version: number }, sha: string, messageVersion: A2uiLine, origin: "packaged" | "device", at = new Date().toISOString()): AuthorityChange =>
+  (r) => {
+    if (withdrawalFor(r, c, sha)) return null;
+    if (protocolApproval(r, c, sha, messageVersion, origin).approved) return null;
+    return withProtocolApproval(r, c, sha, messageVersion, r.generation, at);
+  };
+
 // ---- Changes ------------------------------------------------------------------------------------------------
 
 /**
@@ -186,12 +283,15 @@ const toHistory = (w: WithdrawalEntry, restoredGeneration: number): RestoredEntr
  * withdrawal it did not see, and never touches another definition's.
  */
 export const restoreChange =
-  (c: { id: string; version: number }, sha: string, seen: WithdrawalEntry[]): AuthorityChange =>
+  (c: { id: string; version: number }, sha: string, seen: WithdrawalEntry[], approveFor?: A2uiLine, at = new Date().toISOString()): AuthorityChange =>
   (r) => {
     const now = withdrawalsFor(r, c, sha);
     if (seen.length === 0 || now.length !== seen.length || !seen.every((s) => now.some((n) => sameEntry(n, s)))) return null;
     const generation = r.generation + 1;
-    return { ...r, generation, withdrawn: r.withdrawn.filter((w) => !now.includes(w)), history: [...r.history, ...now.map((w) => toHistory(w, generation))] };
+    const restored: AuthorityRecord = { ...r, generation, withdrawn: r.withdrawn.filter((w) => !now.includes(w)), history: [...r.history, ...now.map((w) => toHistory(w, generation))] };
+    // The person's restoration is their approval of the protocol version it was made in, in the same transaction,
+    // and of no other: every other protocol's approval stays voided by the withdrawal until approved there.
+    return approveFor ? withProtocolApproval(restored, c, sha, approveFor, generation, at) : restored;
   };
 
 /** Undo exactly one withdrawal this tab just made (its host refused): only if it is still the one it made. */

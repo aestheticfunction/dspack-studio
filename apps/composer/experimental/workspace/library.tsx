@@ -21,7 +21,9 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { A2uiCanvas, type A2uiClientAction } from "@dspack-studio/a2ui-ingest";
+import { type A2uiClientAction, type OutboundActionMessage } from "@dspack-studio/a2ui-ingest";
+import { ProtocolCanvas } from "./protocol-canvas";
+import { CorpusView } from "./corpus";
 import {
   createHost,
   createSessionId,
@@ -44,7 +46,7 @@ import {
   type Scenario,
   type ShowResult,
 } from "@dspack-studio/composer-core/compositions";
-import { canvasScopeFor, registryFor } from "../../app/registries";
+import { canvasScopeFor, registryFor } from "./registries";
 import { checkVersion, definitionIssues, governorFor, hostFor, loadLibrary, promotableBlocks, promotionBlockers, promotionOf, type LoadedLibrary, type VersionCheck } from "./runtime";
 import { approveVersion, createDraft, discardDraftVersion, editDraft, plainDataReason, promoteBlockDraft } from "./authoring";
 import { BlockList, mapEdit, PromotionDetails, removeEdit } from "./promotion-panel";
@@ -62,7 +64,8 @@ import { applyContent, applyInsert, assignId as assignElementId, contentProblem,
 import { promotionIssues, transitionIssues, uniqueId, type Position } from "@dspack-studio/composer-core/compositions";
 import { definitionDifferences, RULE_LEADS, SAMPLE_NAMES, VERSION_CHANGES } from "./presentation";
 import { browserStore, DEFAULT_PREFS, KEYS, readRecord, writeRecord, type LibraryPrefs, type ReadResult } from "./storage";
-import { browserAuthority, type Authority, type AuthorityRecord } from "./authority";
+import { actionDiagnostic } from "./action-diagnostic";
+import { approvedProtocols, approveProtocolChange, browserAuthority, type Authority, type AuthorityRecord } from "./authority";
 import { agentEligibility, type Eligibility } from "./eligibility";
 import { DiscoveryPanel, type LastResolution } from "./discovery-panel";
 import type { CompositionReference } from "./discovery";
@@ -210,6 +213,8 @@ interface Ready {
   approvalGen: Map<string, number>;
   /** Versions another tab restored: this tab uses them only after its own checks pass here. */
   restoredElsewhere: Set<string>;
+  /** Each approved version's definition hash, for reading its protocol approvals (authority.ts) when labelling. */
+  shas: Map<string, string>;
 }
 
 /** The four guided examples of the first-run guide: each changes the selection, nothing else. */
@@ -220,7 +225,64 @@ const GUIDE: Array<{ id: string; title: string; detail: string; composition: str
   { id: "confirm", title: "Try a confirmation step", detail: "Press Reserve: Composer shows what it would send. Nothing is booked.", composition: "hotel-results", version: 1, scenario: "confirm" },
 ];
 
-export function LibraryWorkspace({ start = "library" }: { start?: "library" | "playground" } = {}) {
+/**
+ * The A2UI version this workspace renders (P2b, experimental build only). 0.9.1 is the default and what every
+ * public build renders; 1.0 is an opt-in inside this experimental workspace. The workspace is keyed on it, so a
+ * switch starts new sessions with their own hosts: a session is one version (composer-core host.ts).
+ */
+export function ProtocolWorkspace({ start = "library" }: { start?: Destination } = {}) {
+  const [a2uiVersion, setVersion] = useState<A2uiProtocol>(() => {
+    try {
+      return sessionStorage.getItem(PROTOCOL_KEY) === "1.0" ? "1.0" : "0.9.1";
+    } catch {
+      return "0.9.1";
+    }
+  });
+  // A switch remounts the workspace (new sessions in the new version). It keeps the destination the person was on,
+  // and tells the new workspace it was switched to, so focus returns to the selector and the change is said (N3).
+  const where = useRef<Destination>(start);
+  const [switched, setSwitched] = useState<{ from: A2uiProtocol; to: A2uiProtocol } | null>(null);
+  const choose = (v: A2uiProtocol) => {
+    if (v === a2uiVersion) return;
+    try {
+      sessionStorage.setItem(PROTOCOL_KEY, v);
+    } catch {
+      // Kept for this page only.
+    }
+    setSwitched({ from: a2uiVersion, to: v });
+    setVersion(v);
+  };
+  return <LibraryWorkspace key={a2uiVersion} start={where.current} a2uiVersion={a2uiVersion} onVersion={choose} switched={switched} onDestination={(d) => void (where.current = d)} />;
+}
+
+type Destination = "library" | "playground" | "corpus";
+
+/** What a version switch reset, said once the new workspace is ready (P2b review N3). */
+export const switchedText = (from: string, to: string) =>
+  `Now showing A2UI ${to}. New sessions started: nothing on screen was carried over from ${from}. Agents use a composition only in an A2UI version a person approved it for.`;
+
+type A2uiProtocol = "0.9.1" | "1.0";
+
+const PROTOCOL_KEY = "composer.experimental.workspace.a2uiVersion";
+
+
+/**
+ * Renderer-generated action messages seen in this tab, for the P2b evidence (experimental build only): only the
+ * allowlisted form (action-diagnostic.ts), the context redacted. The raw message is never kept.
+ */
+function noteActionMessage(message: OutboundActionMessage, redacted: { context: Json }) {
+  if (typeof window === "undefined") return;
+  const w = window as unknown as { __a2uiActionMessages?: unknown[] };
+  (w.__a2uiActionMessages ??= []).push(actionDiagnostic(message, redacted.context));
+}
+
+export function LibraryWorkspace({
+  start = "library",
+  a2uiVersion = "0.9.1",
+  onVersion,
+  switched = null,
+  onDestination,
+}: { start?: Destination; a2uiVersion?: A2uiProtocol; onVersion?: (v: A2uiProtocol) => void; switched?: { from: A2uiProtocol; to: A2uiProtocol } | null; onDestination?: (d: Destination) => void } = {}) {
   const layout = useLayout();
   const headerHeight = useHeaderHeight();
   const tall = useTallEnough();
@@ -241,7 +303,7 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
   const [shownKey, setShownKey] = useState<string | null>(null);
   const [showing, setShowing] = useState(false);
   // `name` is null for a button that sends nothing (an Astryx confirmation's "Not now"): the note says so (D0.1).
-  const [lastAction, setLastAction] = useState<{ name: string | null; label: string | null; context: Json; consequential: boolean } | null>(null);
+  const [lastAction, setLastAction] = useState<{ name: string | null; label: string | null; context: Json; consequential: boolean; envelope?: string } | null>(null);
   const [filter, setFilter] = useState("");
   const [announce, setAnnounce] = useState("");
   const [tab, setTab] = useState<Tab>("design");
@@ -267,13 +329,20 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
   const [selection, setSelection] = useState<{ key: string; item: number | null } | null>(null);
   const [leftView, setLeftView] = useState<"compositions" | "structure" | "agents">("compositions");
   // The workspace destination (Interactive Playground): the Library, or the Playground, in the same frame.
-  const [destination, setDestination] = useState<"library" | "playground">(start);
+  const [destination, setDestination] = useState<Destination>(start);
+  useEffect(() => onDestination?.(destination), [destination, onDestination]);
+  // After a version switch (N3): focus goes back to the selector the person used, and the change is shown and said
+  // once the new workspace is ready (a live region that exists before its text changes).
+  const versionSelect = useRef<HTMLSelectElement | null>(null);
+  const [switchNote, setSwitchNote] = useState<string | null>(null);
+  const switchFocused = useRef(false);
+  const switchSaid = useRef(false);
   const [launch, setLaunch] = useState<PlaygroundLaunch>(null);
   const launchN = useRef(0);
   // The Playground's session outlives a visit to the Library, until the designer starts another.
   const playgroundKeep = useRef<PlaygroundKeep>(newKeep());
   /** Change destination; on a phone, an open sheet belongs to the destination left behind, so it closes. */
-  const go = (to: "library" | "playground") => {
+  const go = (to: "library" | "playground" | "corpus") => {
     if (layout === "narrow") setOpen({ library: false, inspector: false });
     // A notice belongs to what the designer just did in the Library; it is not carried into another destination
     // or back, where the state it describes may since have changed (T10).
@@ -336,7 +405,7 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
         const store = browserStore();
         const stored = readRecord("library", store);
         const onboarding = readRecord("onboarding", store);
-        const governor = await governorFor("none");
+        const governor = await governorFor("none", undefined, a2uiVersion);
         const loaded = await loadLibrary(store);
         // The authority is read before any check runs: each approval below is bound to this generation (R2).
         const authority = await browserAuthority(store);
@@ -346,6 +415,8 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
         const hosts = new Map<string, Host>();
         for (const entry of loaded.library.entries) {
           for (const v of entry.versions) {
+            // A check stores its record in either version: the record's pins name the version it gated
+            // (Pins.messageVersion), so a 1.0 check never stands for a 0.9.1 one, and the other way round.
             const check = await checkVersion(governor, v, store);
             checks.set(versionKey(v.id, v.version), check);
             hosts.set(versionKey(v.id, v.version), await hostFor(governor, check));
@@ -374,7 +445,10 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
         // Compositions panel, where the guide is.
         const narrow = !window.matchMedia("(min-width: 900px)").matches;
         setOpen(narrow ? { library: false, inspector: false } : !firstRun && start.panel === "inspector" ? { library: false, inspector: true } : { library: true, inspector: false });
-        setReady({ loaded, governors: new Map([["none", governor]]), checks: new Map([["none", checks]]), hosts, storage: stored.status, authority: record, approvalGen, restoredElsewhere: new Set(standing.restoredElsewhere) });
+        const shas = new Map<string, string>();
+        for (const e of loaded.library.entries) for (const v of e.versions) if (v.status === "approved") shas.set(versionKey(v.id, v.version), await shaOf(v));
+        if (cancelled) return;
+        setReady({ loaded, governors: new Map([["none", governor]]), checks: new Map([["none", checks]]), hosts, storage: stored.status, authority: record, approvalGen, restoredElsewhere: new Set(standing.restoredElsewhere), shas });
       } catch (error) {
         if (!cancelled) setFailed(error instanceof Error ? error.message : String(error));
       }
@@ -403,6 +477,18 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
   }, [layout]);
 
   readyRef.current = ready;
+  useEffect(() => {
+    if (!switched || switchFocused.current || !slot || !versionSelect.current) return;
+    switchFocused.current = true;
+    versionSelect.current.focus();
+  });
+  useEffect(() => {
+    if (!switched || switchSaid.current || (!ready && !failed)) return;
+    switchSaid.current = true;
+    // The visible notice and the header's own live region (the destination's live region is left to the
+    // destination, which may announce its own loading at the same moment).
+    setSwitchNote(switchedText(switched.from, switched.to));
+  }, [switched, ready, failed]);
   const definition: CompositionDefinition | undefined = ready && prefs.composition && prefs.version ? ready.loaded.library.get(prefs.composition, prefs.version) : undefined;
   useEffect(() => {
     const authority = authorityRef.current;
@@ -420,6 +506,7 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
         record,
         approvalGeneration: ready.approvalGen.get(k),
         promotionBlockers: await promotionBlockers(ready.loaded, definition),
+        origin: ready.loaded.origin.get(k) === "device" ? "device" : "packaged",
       });
       if (live) setEligibility({ key: k, value });
     })();
@@ -568,7 +655,7 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
    */
   const changeRules = async (next: WhatIf) => {
     if (!ready) return;
-    const governor = ready.governors.get(next) ?? (await governorFor(next));
+    const governor = ready.governors.get(next) ?? (await governorFor(next, undefined, a2uiVersion));
     ready.governors.set(next, governor);
     for (const e of ready.loaded.library.entries) {
       for (const v of e.versions) {
@@ -685,6 +772,7 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
    */
   const applyEdit = (edit: (draft: CompositionDefinition) => void): Promise<string | null> => {
     if (!definition || definition.status !== "draft") return Promise.resolve("only a draft can be edited");
+
     const { id, version } = definition;
     const run = editQueue.current.then(async () => {
       const current = readyRef.current;
@@ -778,7 +866,7 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
     if (!ready || !definition) return;
     const governor = ready.governors.get("none")!;
     const generation = authorityRef.current ? (await authorityRef.current.read()).generation : 0;
-    const r = await approveVersion(ready.loaded, governor, definition.id, definition.version, ready.checks.get("none")?.get(key), browserStore());
+    const r = await approveVersion(ready.loaded, governor, definition.id, definition.version, ready.checks.get("none")?.get(key), browserStore(), authorityRef.current ?? undefined);
     setConfirm(null);
     if (!r.ok) {
       setNotice({ tone: "bad", text: `Not approved: ${r.reason}.` });
@@ -791,6 +879,8 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
     next.hosts.set(key, await hostFor(governor, result));
     next.checks.get("none")!.set(key, result);
     next.approvalGen.set(key, generation);
+    next.shas = new Map(next.shas).set(key, r.approval.pins.compositionSha256);
+    if (authorityRef.current?.available) next.authority = await authorityRef.current.read();
     setReady({ ...next });
     setNotice({ tone: r.warning ? "warn" : "ok", text: r.warning ?? `v${definition.version} is approved on this device. It cannot change now; v${(ready.loaded.library.entry(definition.id)?.approved?.version ?? 1)} stays available. It is not published.` });
     setAnnounce(`Version ${definition.version} approved on this device.`);
@@ -798,6 +888,56 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
 
   /** Whether this version's approval is withdrawn on this device: its host says so. */
   const isWithdrawn = (v: CompositionDefinition | undefined) => !!v && v.status === "approved" && !!ready?.hosts.get(versionKey(v.id, v.version))?.isWithdrawn(v.id);
+  /** The A2UI versions a person approved this exact approved version for, as the authority's record stands (P2b review). */
+  const protocolsOf = (v: CompositionDefinition): string[] => {
+    if (!ready || v.status !== "approved") return [];
+    const k = versionKey(v.id, v.version);
+    const sha = ready.shas.get(k);
+    return sha ? approvedProtocols(ready.authority, v, sha, ready.loaded.origin.get(k) === "device" ? "device" : "packaged") : [];
+  };
+  /** Approved for the A2UI version in use: the one state labelled plainly "Approved". */
+  const approvedHere = (v: CompositionDefinition | undefined) => !!v && v.status === "approved" && !isWithdrawn(v) && protocolsOf(v).includes(a2uiVersion);
+  /**
+   * A version's status, exact about the protocol: "Approved" only when a person approved it for the A2UI version in
+   * use; otherwise the A2UI versions it is approved for, or that it still needs a person's approval for this one.
+   */
+  const statusLabel = (v: CompositionDefinition, long = false): string => {
+    if (v.status !== "approved") return "Draft";
+    if (isWithdrawn(v)) return "Withdrawn";
+    const p = protocolsOf(v);
+    if (p.includes(a2uiVersion)) return long && ready?.loaded.origin.get(versionKey(v.id, v.version)) === "device" ? "Approved on this device" : "Approved";
+    return p.length ? `Approved for ${p.join(" and ")} only` : `Needs approval for ${a2uiVersion}`;
+  };
+
+  /**
+   * A person approves the selected approved version for the A2UI version in use (P2b review). Everything agents
+   * need except this approval must already hold, judged again now: a current passing check at this version, not
+   * withdrawn, no safety, promotion or intent blocker. Recorded in the authority, for exactly this definition and
+   * this A2UI version; any other version's approval is untouched.
+   */
+  const approveProtocolNow = async () => {
+    const current = readyRef.current ?? ready;
+    const authority = authorityRef.current;
+    if (!current || !definition || definition.status !== "approved" || !authority) return;
+    const k = versionKey(definition.id, definition.version);
+    const origin = current.loaded.origin.get(k) === "device" ? "device" : "packaged";
+    const record = await authority.read();
+    const e = await agentEligibility({ definition, host: current.hosts.get(k), check: current.checks.get("none")?.get(k), governor: current.governors.get("none")!, authority, record, approvalGeneration: current.approvalGen.get(k), promotionBlockers: await promotionBlockers(current.loaded, definition), origin });
+    const blocking = e.reasons.filter((r) => r.kind !== "protocol");
+    const say = (tone: "ok" | "bad", text: string) => {
+      setNotice({ tone, text });
+      setAnnounce(text);
+    };
+    if (blocking.length > 0) return say("bad", `Not approved for A2UI ${a2uiVersion}: ${blocking[0]!.text}`);
+    if (e.protocol?.approved) return say("ok", `v${definition.version} is already approved for A2UI ${a2uiVersion}.`);
+    const u = await authority.update(approveProtocolChange(definition, e.technical.compositionSha256, a2uiVersion, origin));
+    if (!u.ok) return say("bad", `Not approved for A2UI ${a2uiVersion}: it could not be recorded on this device (${u.reason}).`);
+    if (!u.changed) return say("bad", `Not approved for A2UI ${a2uiVersion}: it changed in another tab (withdrawn, or already approved). Nothing was recorded here.`);
+    const next = { ...(readyRef.current ?? current), authority: u.record };
+    readyRef.current = next;
+    setReady(next);
+    say("ok", `v${definition.version} is approved for A2UI ${a2uiVersion} on this device. Its approval in any other A2UI version is unchanged. It is not published.`);
+  };
 
   const versionMenu = useRef<HTMLDetailsElement>(null);
   /** Open the withdrawal or restoration confirmation from the version menu, whatever element is selected (J4). */
@@ -863,7 +1003,7 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
     setAnnounce("Running the checks before restoring…");
     const authority = authorityRef.current;
     if (!authority) return;
-    const r = await restoreApproval({ governor: ready.governors.get("none")!, definition, host, authority });
+    const r = await restoreApproval({ governor: ready.governors.get("none")!, definition, host, authority, origin: ready.loaded.origin.get(key) === "device" ? "device" : "packaged" });
     setLifecycleBusy(false);
     setLifecycle(null);
     if (!r.ok) {
@@ -876,7 +1016,11 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
     const restoredElsewhere = new Set(current.restoredElsewhere);
     restoredElsewhere.delete(key);
     setReady({ ...current, authority: r.record, restoredElsewhere });
-    setNotice({ tone: "ok", text: `Approval of v${definition.version} restored on this device: its checks pass now.` });
+    setNotice(
+      r.warning
+        ? { tone: "warn", text: r.warning }
+        : { tone: "ok", text: `Approval of v${definition.version} restored on this device: its checks pass now. It is approved for A2UI ${a2uiVersion}; any other A2UI version needs a person's approval again, and screens shown before the withdrawal stay unusable.` },
+    );
     setAnnounce(`Approval of version ${definition.version} restored.`);
   };
 
@@ -929,7 +1073,7 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
 
   const instanceForLabels = shown?.ok ? shown.instance : null;
   const onAction = useCallback(
-    (action: A2uiClientAction) => {
+    (action: A2uiClientAction, message?: OutboundActionMessage) => {
       if (!ready || !definition) return;
       actionSeen.current = true;
       const a = action as unknown as { name: string; surfaceId: string; sourceComponentId: string; context?: Json };
@@ -938,9 +1082,10 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
       // host yet; the same redaction applies, from the definition's own sensitive inputs.
       const event = { name: a.name, surfaceId: a.surfaceId, sourceComponentId: a.sourceComponentId, context: a.context ?? {} };
       const recordable = host ? host.redact(event) : redactEvent(event, definition);
+      if (message) noteActionMessage(message, recordable);
       const declared = definition.actions.find((x) => x.name === a.name);
       const label = controlLabel(instanceForLabels, a.sourceComponentId);
-      setLastAction({ name: a.name, label, context: recordable.context, consequential: !!declared?.consequential });
+      setLastAction({ name: a.name, label, context: recordable.context, consequential: !!declared?.consequential, ...(message ? { envelope: message.version } : {}) });
       setAnnounce(`${label ?? sentence(humanize(a.name))}: preview only, nothing runs in the Library.`);
     },
     [ready, key, definition, instanceForLabels],
@@ -1039,8 +1184,43 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
           <button className={`cl-dest__opt${destination === "playground" ? " cl-dest__opt--on" : ""}`} aria-current={destination === "playground" ? "page" : undefined} onClick={() => go("playground")} data-testid="dest-playground">
             Playground
           </button>
+          <button className={`cl-dest__opt${destination === "corpus" ? " cl-dest__opt--on" : ""}`} aria-current={destination === "corpus" ? "page" : undefined} onClick={() => go("corpus")} data-testid="dest-corpus" title="The reference surfaces of both design systems, at the selected A2UI version">
+            Corpus
+          </button>
         </div>
         <span className="cl-head__scope">Astryx sample</span>
+        {/* P2b: the A2UI version this workspace renders. 0.9.1 is every public build's; 1.0 is an opt-in here only.
+            Switching starts new sessions: a session, its hosts and their approvals are one version. */}
+        <label className="cl-head__protocol" title="Switching starts new sessions in that version: nothing on screen is carried over">
+          <span>A2UI</span>
+          <select
+            ref={versionSelect}
+            className="st-input"
+            value={a2uiVersion}
+            onChange={(e) => onVersion?.(e.target.value === "1.0" ? "1.0" : "0.9.1")}
+            disabled={!onVersion}
+            aria-describedby="cl-protocol-help"
+            data-testid="a2ui-version-select"
+          >
+            <option value="0.9.1">0.9.1 (default)</option>
+            <option value="1.0">1.0 (experimental)</option>
+          </select>
+          <span id="cl-protocol-help" className="cl-sr">
+            Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in a version a person approved it for.
+          </span>
+        </label>
+        {/* Said through a live region that exists before its text changes, so it is announced (N3). */}
+        <span className="cl-sr" aria-live="polite" data-testid="version-switch-announce">
+          {switchSaid.current ? switchedText(switched!.from, switched!.to) : ""}
+        </span>
+        {switchNote && (
+          <span className="cl-head__switched" data-testid="version-switch-notice">
+            <span>{switchNote}</span>
+            <button className="cl-tool" onClick={() => setSwitchNote(null)} aria-label="Dismiss the version change notice" data-testid="version-switch-dismiss">
+              Dismiss
+            </button>
+          </span>
+        )}
         <details className="cl-head__next">
           <summary>Coming next</summary>
           <div className="cl-head__pop" role="note">
@@ -1366,8 +1546,8 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
                   <span className="cl-item__summary">{shownVersion.summary}</span>
                   <span className="cl-item__versions">
                     {e.versions.map((v) => (
-                      <span key={v.version} className={`cl-badge${v.status === "approved" && !isWithdrawn(v) ? " cl-badge--ok" : ""}`}>
-                        v{v.version} · {v.status === "approved" ? (isWithdrawn(v) ? "Withdrawn" : "Approved") : "Draft"}
+                      <span key={v.version} className={`cl-badge${approvedHere(v) ? " cl-badge--ok" : ""}`}>
+                        v{v.version} · {statusLabel(v)}
                       </span>
                     ))}
                   </span>
@@ -1451,7 +1631,7 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
               <select className="af-select cl-input" value={definition.version} onChange={(e) => persist({ ...prefs, version: Number(e.target.value), state: null })} data-testid="version-select">
                 {[...entry.versions].reverse().map((v) => (
                   <option key={v.version} value={v.version}>
-                    v{v.version} {v.status === "approved" ? (isWithdrawn(v) ? "Withdrawn" : ready.loaded.origin.get(versionKey(v.id, v.version)) === "device" ? "Approved on this device" : "Approved") : "Draft"}
+                    v{v.version} {statusLabel(v, true)}
                   </option>
                 ))}
               </select>
@@ -1462,13 +1642,13 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
               {entry.versions.map((v) => (
                 <label key={v.version} className={`cl-seg__opt${v.version === definition.version ? " cl-seg__opt--on" : ""}`}>
                   <input type="radio" name="cl-version" checked={v.version === definition.version} onChange={() => persist({ ...prefs, version: v.version, state: null })} />
-                  v{v.version} {v.status === "approved" ? (isWithdrawn(v) ? "Withdrawn" : "Approved") : "Draft"}
+                  v{v.version} {statusLabel(v)}
                 </label>
               ))}
             </fieldset>
           ) : (
-            <span className={`cl-badge${definition.status === "approved" && !isWithdrawn(definition) ? " cl-badge--ok" : ""}`}>
-              v{definition.version} · {definition.status === "approved" ? (isWithdrawn(definition) ? "Withdrawn" : "Approved") : "Draft"}
+            <span className={`cl-badge${approvedHere(definition) ? " cl-badge--ok" : ""}`}>
+              v{definition.version} · {statusLabel(definition)}
             </span>
           )}
         </div>
@@ -1651,7 +1831,8 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
             scenario={scenario}
             outcome={outcome}
             onAction={onAction}
-            catalog={governor.catalog("0.9.1")}
+            catalog={governor.catalog(a2uiVersion)}
+            a2uiVersion={a2uiVersion}
             recheck={recheckNow}
             failing={failing}
             nameOf={nameOf}
@@ -1682,6 +1863,7 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
                     <strong>Preview only, not run.</strong> {lastAction.label ? <>&ldquo;{lastAction.label}&rdquo;</> : sentence(humanize(lastAction.name))} would send{" "}
                     {Object.keys(lastAction.context).length ? Object.entries(lastAction.context).map(([k, v]) => plainValue(k, v)).join(", ") : "nothing else"}.
                     {lastAction.consequential ? " In a running flow, this runs only once, and only from this confirmation." : ""}
+                    {lastAction.envelope ? <span data-testid="action-note-envelope"> As an A2UI {lastAction.envelope} action message.</span> : null}
                   </>
                 )}
               </p>
@@ -1721,13 +1903,17 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
     <ul className="cl-versions" data-testid="versions">
       {entry.versions.map((v) => (
         <li key={v.version} className={v.version === definition.version ? "cl-versions__on" : undefined}>
-          <span className={`cl-badge${v.status === "approved" && !isWithdrawn(v) ? " cl-badge--ok" : ""}`}>v{v.version}</span>{" "}
+          <span className={`cl-badge${approvedHere(v) ? " cl-badge--ok" : ""}`}>v{v.version}</span>{" "}
           {v.status === "approved" && isWithdrawn(v)
-            ? "Approval withdrawn on this device. It is unchanged, and nothing may use it until approval is restored."
+            ? "Approval withdrawn on this device. It is unchanged, and nothing may use it, in any A2UI version, until approval is restored."
             : v.status === "approved"
-            ? ready.loaded.origin.get(versionKey(v.id, v.version)) === "device"
-              ? "Approved on this device: a person approved this exact version here, and it cannot change."
-              : "Approved: a person approved this exact version, and it cannot change."
+            ? `${ready.loaded.origin.get(versionKey(v.id, v.version)) === "device" ? "Approved on this device: a person approved this exact version here, and it cannot change." : "Approved: a person approved this exact version, and it cannot change."} ${
+                protocolsOf(v).includes(a2uiVersion)
+                  ? `Approved for A2UI ${protocolsOf(v).join(" and ")}.`
+                  : protocolsOf(v).length
+                    ? `Approved for A2UI ${protocolsOf(v).join(" and ")} only: not yet for ${a2uiVersion}.`
+                    : `Not yet approved for A2UI ${a2uiVersion}.`
+              }`
             : "Draft: not approved for use by agents."}
           {v.version === definition.version ? " (shown)" : ""}
         </li>
@@ -1903,6 +2089,28 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
                       ))}
                     </ul>
                   )}
+                  {eligibility.value.reasons.some((r) => r.kind === "protocol") && definition.status === "approved" && (
+                    <div className="cl-protocol-approval" data-testid="protocol-approval">
+                      <p className="cl-dim">
+                        A person approves each A2UI version separately.{" "}
+                        {protocolsOf(definition).length ? `v${definition.version} is approved for A2UI ${protocolsOf(definition).join(" and ")}; that approval does not carry over.` : `v${definition.version} has no approval for any A2UI version on this device.`}
+                      </p>
+                      <button
+                        className="cl-tool cl-tool--primary"
+                        onClick={() => void approveProtocolNow()}
+                        disabled={eligibility.value.reasons.some((r) => r.kind !== "protocol")}
+                        aria-describedby={eligibility.value.reasons.some((r) => r.kind !== "protocol") ? "cl-protocol-approval-why" : undefined}
+                        data-testid="approve-protocol"
+                      >
+                        Approve v{definition.version} for A2UI {a2uiVersion}
+                      </button>
+                      {eligibility.value.reasons.some((r) => r.kind !== "protocol") && (
+                        <p className="cl-dim" id="cl-protocol-approval-why">
+                          Resolve the other reasons above first.
+                        </p>
+                      )}
+                    </div>
+                  )}
                   {eligibility.value.reasons.some((r) => r.kind === "safety") && definition.status === "approved" && (
                     <p className="cl-dim">This version stays as it was approved and can still be previewed here. Create a draft to make the update; the draft is approved on its own.</p>
                   )}
@@ -1920,6 +2128,14 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
                       <div>
                         <dt>This tab's approval</dt>
                         <dd>{eligibility.value.technical.approvalGeneration === null ? "none" : `from generation ${eligibility.value.technical.approvalGeneration}`}</dd>
+                      </div>
+                      <div>
+                        <dt>A2UI version</dt>
+                        <dd>{eligibility.value.technical.messageVersion}</dd>
+                      </div>
+                      <div>
+                        <dt>Person's approval at {eligibility.value.technical.messageVersion}</dt>
+                        <dd data-testid="protocol-approval-id">{eligibility.value.technical.protocolApproval ?? "none"}</dd>
                       </div>
                       {eligibility.value.technical.withdrawalGeneration !== null && (
                         <div>
@@ -2087,10 +2303,13 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
               {check && governed && !(definition.status === "draft" && !checkCurrent) && (
                 <p className="cl-dim" data-testid="device-record">
                   {check.previous.status === "none"
-                    ? "On this device: these checks are recorded for the first time."
+                    ? `On this device: these checks at A2UI ${a2uiVersion} are recorded for the first time.`
                     : check.previous.status === "current"
-                      ? "On this device: the same as the checks recorded earlier."
-                      : `On this device: the earlier checks ran under another ${check.previous.changed.join(", ")}; checked again now.`}
+                      ? `On this device: the same as the checks at A2UI ${a2uiVersion} recorded earlier.`
+                      : check.previous.changed.includes("protocol")
+                        ? `On this device: the earlier record names no A2UI version, so it counts for none; checked again now at A2UI ${a2uiVersion}.`
+                        : `On this device: the earlier checks at A2UI ${a2uiVersion} ran under another ${check.previous.changed.join(", ")}; checked again now.`}
+                  {check.otherProtocols?.length ? ` Checks at A2UI ${check.otherProtocols.join(" and ")} are recorded separately.` : ""} Checks are evidence only.
                 </p>
               )}
             </Section>
@@ -2213,6 +2432,18 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
     </aside>
   );
 
+  if (destination === "corpus")
+    return (
+      <Frame layout={layout} mode={frameMode} top={headerHeight} open={{ library: false, inspector: false }}>
+        {header}
+        <h1 className="cl-sr">Reference corpus</h1>
+        <CorpusView a2uiVersion={a2uiVersion} announce={setAnnounce} />
+        <div className="cl-sr" aria-live="polite">
+          {announce}
+        </div>
+      </Frame>
+    );
+
   if (destination === "playground")
     return (
       <Frame layout={layout} mode={frameMode} top={headerHeight} open={open}>
@@ -2248,7 +2479,8 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
             setOpen(layout === "wide" ? { library: true, inspector: true } : { library: false, inspector: true });
             setTimeout(() => panels.current.inspector?.focus(), 0);
           }}
-          catalog={ready.governors.get("none")!.catalog("0.9.1")}
+          catalog={ready.governors.get("none")!.catalog(a2uiVersion)}
+          a2uiVersion={a2uiVersion}
           announce={setAnnounce}
         />
         <div className="cl-sr" aria-live="polite">
@@ -2307,6 +2539,7 @@ function CanvasBody({
   outcome,
   onAction,
   catalog,
+  a2uiVersion,
   recheck,
   failing,
   nameOf,
@@ -2330,8 +2563,9 @@ function CanvasBody({
   definition: CompositionDefinition;
   scenario: Scenario | undefined;
   outcome: Outcome;
-  onAction: (a: A2uiClientAction) => void;
+  onAction: (a: A2uiClientAction, message?: OutboundActionMessage) => void;
   catalog: Json;
+  a2uiVersion: A2uiProtocol;
   recheck: () => void;
   /** Examples that failed the latest check under the current rules, if it failed. */
   failing: string[];
@@ -2362,7 +2596,7 @@ function CanvasBody({
         onClickCapture={dimmed ? undefined : (e) => onCanvasClick(e.target as HTMLElement)}
         ref={dimmed ? undefined : frameRef}
       >
-        <A2uiCanvas key={instance.surfaceId} catalog={catalog} registry={registry} messages={instance.messages as unknown[]} onAction={dimmed ? undefined : onAction} />
+        <ProtocolCanvas key={instance.surfaceId} a2uiVersion={a2uiVersion} catalog={catalog} registry={registry} messages={instance.messages as unknown[]} onAction={dimmed ? undefined : onAction} />
       </div>
       {!dimmed && <SelectionLayer key={instance.surfaceId} stage={stageRef} frame={frameRef} selected={selection.ids} primary={selection.primary} selectMode={selection.selectMode} onPick={selection.onPick} label={selection.label} />}
     </div>
@@ -2842,7 +3076,17 @@ const CSS = withWorkspaceChoices(`
 .cl[data-frame="fixed"] { height: calc(100dvh - var(--cl-top, 60px)); min-height: 0; overflow: hidden; }
 .cl :focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
 .cl-header-slot { display: flex; align-items: center; min-width: 0; }
-.cl-head { display: inline-flex; align-items: center; gap: 10px; margin-left: 4px; position: relative; font-family: var(--sans); }
+.cl-head__protocol { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--fg-body); white-space: nowrap; }
+.cl-head__switched { flex: 1 1 100%; display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.4; color: var(--fg-body); background: var(--bg-1); border: 1px solid var(--line); border-radius: 4px; padding: 4px 4px 4px 8px; white-space: normal; }
+.cl-head__switched > span { flex: 1; min-width: 0; }
+.cl-head__protocol select { font-size: 13px; padding: 2px 6px; min-height: 28px; color: var(--fg-body); background: var(--bg-1); border-color: var(--line); }
+.cl-corpus { grid-column: 1 / -1; }
+.cl-corpus__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 0 4px; }
+.cl-corpus__title { font-size: 16px; margin: 0; margin-right: auto; }
+.cl-corpus__bar label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; max-width: 100%; min-width: 0; }
+.cl-corpus__bar select { min-width: 0; max-width: 100%; }
+.cl-corpus code { overflow-wrap: anywhere; }
+.cl-head { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-left: 4px; position: relative; font-family: var(--sans); }
 .cl-dest { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
 .cl-dest__opt { font: inherit; font-size: 13px; padding: 3px 10px; min-height: 28px; background: transparent; border: 0; color: var(--fg-dim); cursor: pointer; }
 .cl-dest__opt + .cl-dest__opt { border-left: 1px solid var(--line); }
@@ -3141,15 +3385,24 @@ p.cl-ok, p.cl-bad, p.cl-warn { font-size: 14px; line-height: 1.5; margin: 0 0 8p
 @media (max-width: 899px) {
   .cl-head__next { display: none; }
   .cl-dest__opt { min-height: 44px; padding: 0 12px; flex: 1; }
+  .cl-head__protocol select { min-height: 44px; }
   .cl-head__scope { display: none; }
 }
 /* On a phone the header keeps two rows: the brand and Settings, then the primary nav with the workspace's own
    Library and Playground switch beside it, where it fits. */
 @media (max-width: 720px) {
-  /* J5: the Library and Playground switch keeps 44 px targets on its own row; the header is taller for it. */
+  /* J5: the Library and Playground switch keeps 44 px targets on its own row; the header is taller for it. The
+     A2UI version selector stacks on a row of its own below it (P2b review N2): the destinations never share their
+     row with it, so none is clipped, and every label stays whole. */
   .cl-header-slot { order: 4; width: 100%; }
   .cl-head { margin-left: 0; width: 100%; }
-  .cl-dest { display: flex; width: 100%; }
+  .cl-dest { display: flex; width: 100%; flex: 1 1 100%; overflow: visible; }
+  .cl-dest__opt { padding: 0 6px; white-space: nowrap; flex: 1 1 auto; }
+  .cl-head__protocol { flex: 1 1 100%; min-height: 44px; }
+  .cl-head__protocol select { flex: 1; min-height: 44px; }
+  .cl-head__switched .cl-tool { min-height: 44px; }
+  .cl-corpus__bar label { flex: 1 1 100%; }
+  .cl-corpus__bar select { flex: 1; min-height: 44px; }
   .cl-toolbar { padding: 8px 0 8px; gap: 6px; margin-bottom: 10px; }
   .cl-title { font-size: 18px; }
   .cl-toolbar__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

@@ -1,0 +1,384 @@
+{
+ "generatedBy": "e2e/composer-p2b.spec.ts",
+ "animations": "disabled",
+ "comparisons": [
+  {
+   "kind": "governed-case",
+   "composition": "hotel-search",
+   "scenario": "ready",
+   "width": 1280,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "714x462",
+   "identicalBytes": true
+  },
+  {
+   "kind": "governed-case",
+   "composition": "hotel-results",
+   "scenario": "three",
+   "width": 1280,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "714x722",
+   "identicalBytes": true
+  },
+  {
+   "kind": "governed-case",
+   "composition": "hotel-results",
+   "scenario": "confirm",
+   "width": 1280,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "714x284",
+   "identicalBytes": true
+  },
+  {
+   "kind": "governed-case",
+   "composition": "estimate-review",
+   "scenario": "estimates",
+   "width": 1280,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "714x1000",
+   "identicalBytes": true
+  },
+  {
+   "kind": "governed-case",
+   "composition": "estimate-review",
+   "scenario": "blocked",
+   "width": 1280,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "714x260",
+   "identicalBytes": true
+  },
+  {
+   "kind": "governed-case",
+   "composition": "project-setup",
+   "scenario": "ready",
+   "width": 1280,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "714x402",
+   "identicalBytes": true
+  },
+  {
+   "kind": "governed-case",
+   "composition": "conversion-review",
+   "scenario": "confirm",
+   "width": 1280,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "714x523",
+   "identicalBytes": true
+  },
+  {
+   "kind": "governed-case",
+   "composition": "hotel-search",
+   "scenario": "ready",
+   "width": 390,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "336x463",
+   "identicalBytes": true
+  },
+  {
+   "kind": "governed-case",
+   "composition": "hotel-results",
+   "scenario": "three",
+   "width": 390,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "336x723",
+   "identicalBytes": true
+  },
+  {
+   "kind": "governed-case",
+   "composition": "hotel-results",
+   "scenario": "confirm",
+   "width": 390,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "336x329",
+   "identicalBytes": true
+  },
+  {
+   "kind": "governed-case",
+   "composition": "estimate-review",
+   "scenario": "estimates",
+   "width": 390,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "336x1021",
+   "identicalBytes": true
+  },
+  {
+   "kind": "governed-case",
+   "composition": "estimate-review",
+   "scenario": "blocked",
+   "width": 390,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "336x325",
+   "identicalBytes": true
+  },
+  {
+   "kind": "governed-case",
+   "composition": "project-setup",
+   "scenario": "ready",
+   "width": 390,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "336x403",
+   "identicalBytes": true
+  },
+  {
+   "kind": "governed-case",
+   "composition": "conversion-review",
+   "scenario": "confirm",
+   "width": 390,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "336x568",
+   "identicalBytes": true
+  },
+  {
+   "kind": "corpus",
+   "reference": "shadcn",
+   "surface": "ex.delete-account-confirmation",
+   "width": 1280,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "714x238",
+   "identicalBytes": true
+  },
+  {
+   "kind": "corpus",
+   "reference": "shadcn",
+   "surface": "ex.delete-project-confirmation",
+   "width": 1280,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "714x566",
+   "identicalBytes": true
+  },
+  {
+   "kind": "corpus",
+   "reference": "shadcn",
+   "surface": "ex.support-ticket-queue",
+   "width": 1280,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "714x148",
+   "identicalBytes": true
+  },
+  {
+   "kind": "corpus",
+   "reference": "shadcn",
+   "surface": "ex.workspace-members-directory",
+   "casualty": true
+  },
+  {
+   "kind": "corpus",
+   "reference": "shadcn",
+   "surface": "ex.expense-report-form",
+   "width": 1280,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "714x846",
+   "identicalBytes": true
+  },
+  {
+   "kind": "corpus",
+   "reference": "shadcn",
+   "surface": "ex.notification-preferences",
+   "width": 1280,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "714x766",
+   "identicalBytes": true
+  },
+  {
+   "kind": "corpus",
+   "reference": "shadcn",
+   "surface": "ex.order-detail-summary",
+   "width": 1280,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "714x605",
+   "identicalBytes": true
+  },
+  {
+   "kind": "corpus",
+   "reference": "shadcn",
+   "surface": "ex.invite-teammates-dialog",
+   "width": 1280,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "714x327",
+   "identicalBytes": true
+  },
+  {
+   "kind": "corpus",
+   "reference": "shadcn",
+   "surface": "ex.project-workspace-panels",
+   "width": 1280,
+   "sameDom": false,
+   "explained": "nested child references: the authored id at 0.9.1, the resolved node id at 1.0; printed as text by the wireframe fallback only"
+  },
+  {
+   "kind": "corpus",
+   "reference": "shadcn",
+   "surface": "ex.docs-article-trail",
+   "casualty": true
+  },
+  {
+   "kind": "corpus",
+   "reference": "shadcn",
+   "surface": "ex.usage-help-affordances",
+   "casualty": true
+  },
+  {
+   "kind": "corpus",
+   "reference": "shadcn",
+   "surface": "ex.customer-context-sheet",
+   "width": 1280,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "714x500",
+   "identicalBytes": true
+  },
+  {
+   "kind": "corpus",
+   "reference": "shadcn",
+   "surface": "ex.import-run-status",
+   "width": 1280,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "714x515",
+   "identicalBytes": true
+  },
+  {
+   "kind": "corpus",
+   "reference": "shadcn",
+   "surface": "ex.orders-table-loading",
+   "width": 1280,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "714x230",
+   "identicalBytes": true
+  },
+  {
+   "kind": "corpus",
+   "reference": "shadcn",
+   "surface": "probe.spinner-default",
+   "width": 1280,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "714x16",
+   "identicalBytes": true
+  },
+  {
+   "kind": "corpus",
+   "reference": "shadcn",
+   "surface": "probe.spinner-labelled",
+   "width": 1280,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "714x16",
+   "identicalBytes": true
+  },
+  {
+   "kind": "corpus",
+   "reference": "shadcn",
+   "surface": "probe.spinner-hidden",
+   "width": 1280,
+   "sameDom": false,
+   "explained": "1.0 also marks the component's host element aria-hidden and inert (web_core host accessibility)",
+   "pixels": 0,
+   "size": "714x16",
+   "identicalBytes": true
+  },
+  {
+   "kind": "corpus",
+   "reference": "shadcn",
+   "surface": "probe.skeleton-plain",
+   "width": 1280,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "714x16",
+   "identicalBytes": true
+  },
+  {
+   "kind": "corpus",
+   "reference": "shadcn",
+   "surface": "probe.skeleton-hidden",
+   "width": 1280,
+   "sameDom": false,
+   "explained": "1.0 also marks the component's host element aria-hidden and inert (web_core host accessibility)",
+   "pixels": 0,
+   "size": "714x16",
+   "identicalBytes": true
+  },
+  {
+   "kind": "corpus",
+   "reference": "astryx",
+   "surface": "ex.delete-project-confirmation",
+   "width": 1280,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "714x308",
+   "identicalBytes": true
+  },
+  {
+   "kind": "corpus",
+   "reference": "astryx",
+   "surface": "ex.book-consultation",
+   "width": 1280,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "714x422",
+   "identicalBytes": true
+  },
+  {
+   "kind": "corpus",
+   "reference": "astryx",
+   "surface": "ex.recipe-creator",
+   "width": 1280,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "714x571",
+   "identicalBytes": true
+  },
+  {
+   "kind": "corpus",
+   "reference": "astryx",
+   "surface": "ex.support-ticket-triage",
+   "width": 1280,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "714x371",
+   "identicalBytes": true
+  },
+  {
+   "kind": "corpus",
+   "reference": "astryx",
+   "surface": "ex.signup-basic",
+   "width": 1280,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "714x306",
+   "identicalBytes": true
+  },
+  {
+   "kind": "corpus",
+   "reference": "astryx",
+   "surface": "ex.plan-comparison",
+   "width": 1280,
+   "sameDom": true,
+   "pixels": 0,
+   "size": "714x485",
+   "identicalBytes": true
+  }
+ ]
+}

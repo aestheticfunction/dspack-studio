@@ -384,9 +384,10 @@ describe("cached A gates", () => {
     const withVersion = (v: unknown) => (r.instance.messages as any[]).map((m) => ({ ...m, version: v }));
     const mixed = (r.instance.messages as any[]).map((m, i) => ({ ...m, version: i === 0 ? "v0.9" : "1.0" }));
     for (const [label, messages, reason] of [
-      ["unknown", withVersion("v0.8"), /unsupported message protocol version "v0.8"/],
-      ["missing", withVersion(undefined), /unsupported message protocol version null/],
-      ["mixed", mixed, /mix protocol versions/],
+      // Reasons from the shared definition (@dspack-studio/a2ui-versions).
+      ["unknown", withVersion("v0.8"), /A2UI version "v0\.8", which is not supported/],
+      ["missing", withVersion(undefined), /declares no A2UI version/],
+      ["mixed", mixed, /mix A2UI versions/],
     ] as const) {
       const out = g.gates(messages);
       expect(out.pass, label).toBe(false);

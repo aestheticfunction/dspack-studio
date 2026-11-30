@@ -5,7 +5,8 @@
  * authorization record from each tab's in-memory copy, so one tab could erase another tab's withdrawal, which
  * then came back as an approval after a reload.
  */
-import { expect, test, type BrowserContext, type Page } from "@playwright/test";
+import { expect, test } from "./a2ui-version";
+import type { BrowserContext, Page } from "@playwright/test";
 
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
 
@@ -175,6 +176,8 @@ test.describe("agent eligibility (R4)", () => {
 });
 
 test.describe("legacy authorization migration (finding 1)", () => {
+  // A device that has never kept a version-2 authorization record: at 1.0, without the packaged approval's record.
+  test.use({ packagedApproval: false });
   const LEGACY = "composer.experimental.workspace.authorization";
   async function withLegacy(page: Page, value: string) {
     await page.addInitScript(([k, v]) => {

@@ -25,22 +25,22 @@ import {
   type DspackSurface,
 } from "@aestheticfunction/dspack-emit";
 import { astryxProfile } from "./astryx-profile.js";
+import { streamLine } from "@dspack-studio/a2ui-versions";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 /**
  * The surface to gate against one catalog version: the messages where they are in that version, none (no instance
  * gate) where they are not. Every catalog version is still gated (A1, A2); a 0.9 message is not a 1.0 instance. The
- * same rule as packages/composer-core/src/protocol.ts; a missing, unknown or mixed version fails the bake.
+ * same rule as packages/composer-core/src/protocol.ts, from the shared definition (@dspack-studio/a2ui-versions); a
+ * missing, unsupported or mixed version fails the bake.
  */
-const MESSAGE_PROTOCOL: Record<string, A2uiVersion> = { "v0.9": "0.9.1", "1.0": "1.0" };
 function instancesFor(version: A2uiVersion, surface: unknown): unknown {
   const messages = ((surface as { messages?: Array<{ version?: unknown }> }).messages ?? []);
-  if (messages.length === 0) return surface;
-  const declared = [...new Set(messages.map((m) => m?.version))];
-  const own = declared.length === 1 && typeof declared[0] === "string" ? MESSAGE_PROTOCOL[declared[0]] : undefined;
-  if (!own) throw new Error(`messages declare no single known A2UI protocol version: ${JSON.stringify(declared)}`);
-  return own === version ? surface : undefined;
+  const line = streamLine(messages);
+  if (line === null) return surface;
+  if (!line.ok) throw new Error(`messages declare no single supported A2UI protocol version: ${line.reason}`);
+  return line.line === version ? surface : undefined;
 }
 const outDir = join(root, "out");
 mkdirSync(outDir, { recursive: true });

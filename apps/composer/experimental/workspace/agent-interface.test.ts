@@ -24,7 +24,19 @@ function memory(): ListableStore {
   const data = new Map<string, string>();
   return { getItem: (k) => data.get(k) ?? null, setItem: (k, v) => void data.set(k, v), get length() { return data.size; }, key: (i) => [...data.keys()][i] ?? null };
 }
-async function contextFor(loaded: LoadedLibrary, store: ListableStore, shared = sharedMemory()): Promise<PlaygroundContext> {
+
+/**
+ * The device's authority, one per store, as a browser has one per origin: every approval a person records (through
+ * approveVersion, as the Library does) and every context made from that store read the same record (P2b review:
+ * a person's approval is protocol-specific and lives in the authority, never in a check).
+ */
+const devices = new WeakMap<object, ReturnType<typeof sharedMemory>>();
+const deviceOf = (store: object) => {
+  let d = devices.get(store);
+  if (!d) devices.set(store, (d = sharedMemory()));
+  return d;
+};
+async function contextFor(loaded: LoadedLibrary, store: ListableStore, shared = deviceOf(store)): Promise<PlaygroundContext> {
   const governor = await governorFor();
   const hosts = new Map<string, Host>();
   const checks = new Map<string, VersionCheck>();
@@ -38,7 +50,7 @@ async function contextFor(loaded: LoadedLibrary, store: ListableStore, shared = 
 }
 async function approve(loaded: LoadedLibrary, id: string, store: ListableStore) {
   const governor = await governorFor();
-  const r = await approveVersion(loaded, governor, id, 1, await checkVersion(governor, loaded.library.get(id, 1)!, store), store);
+  const r = await approveVersion(loaded, governor, id, 1, await checkVersion(governor, loaded.library.get(id, 1)!, store), store, memoryAuthority(deviceOf(store)));
   if (!r.ok) throw new Error(r.reason);
   return r.loaded;
 }
@@ -67,7 +79,7 @@ describe("local read-only agent interface", () => {
   it("an independent agent obtains exact versions, capabilities, task contracts and completeness; refusals hold; nothing private or authoritative leaks", async () => {
     const transcript: unknown[] = [];
     const store = memory();
-    const shared = sharedMemory();
+    const shared = deviceOf(store);
     let ctx = await contextFor(await loadLibrary(store), store, shared);
     const runs = new Map<string, PlaygroundSession>();
     const iface = createAgentInterface({ discovery: () => ctx, tasks: TASKS, runs });

@@ -1,0 +1,292 @@
+{
+ "replayFixture": "0.1",
+ "id": "v1_0-convert-estimate",
+ "name": "Convert an estimate to a project, A2UI 1.0",
+ "recordedAt": "2026-11-30T00:00:00.000Z",
+ "mode": "scripted",
+ "adapterId": "composer-governed-host-a2ui-1.0",
+ "intent": "transactional-review",
+ "prompt": "Turn the approved Harbor Clinic estimate into a project.",
+ "events": [
+  {
+   "atMs": 40,
+   "event": {
+    "type": "RUN_STARTED",
+    "threadId": "studio",
+    "runId": "v1_0-convert-estimate"
+   }
+  },
+  {
+   "atMs": 80,
+   "event": {
+    "type": "TOOL_CALL_START",
+    "toolCallId": "v1_0-convert-estimate-1",
+    "toolCallName": "generate_a2ui"
+   }
+  },
+  {
+   "atMs": 120,
+   "event": {
+    "type": "TOOL_CALL_ARGS",
+    "toolCallId": "v1_0-convert-estimate-1",
+    "delta": "{\"surfaceId\":\"estimate-review-p2breplayv10convertestimate-1\"}"
+   }
+  },
+  {
+   "atMs": 160,
+   "event": {
+    "type": "TOOL_CALL_END",
+    "toolCallId": "v1_0-convert-estimate-1"
+   }
+  },
+  {
+   "atMs": 200,
+   "event": {
+    "type": "TOOL_CALL_RESULT",
+    "messageId": "v1_0-convert-estimate-1-result",
+    "toolCallId": "v1_0-convert-estimate-1",
+    "content": "{\"a2ui_operations\":[{\"version\":\"1.0\",\"createSurface\":{\"surfaceId\":\"estimate-review-p2breplayv10convertestimate-1\",\"catalogId\":\"https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v1_0/catalog.json\",\"metadata\":{\"extensions\":{\"dspack_surface\":{\"agentDisplayName\":\"Astryx via dspack\"}}}}},{\"version\":\"1.0\",\"updateComponents\":{\"surfaceId\":\"estimate-review-p2breplayv10convertestimate-1\",\"components\":[{\"id\":\"root\",\"component\":\"Card\",\"child\":\"root_col\"},{\"id\":\"text\",\"component\":\"Text\",\"variant\":\"h1\",\"text\":\"Estimates\"},{\"id\":\"text_2\",\"component\":\"Text\",\"variant\":\"caption\",\"text\":\"Choose an estimate to review before converting it to a project.\"},{\"id\":\"estimate_options\",\"component\":\"List\",\"children\":[\"selectablecard\",\"selectablecard_2\",\"selectablecard_3\",\"selectablecard_4\"]},{\"id\":\"selectablecard\",\"component\":\"SelectableCard\",\"label\":\"Harbor Clinic fit-out\",\"children\":[\"metadatalist\",\"choose\"]},{\"id\":\"metadatalist\",\"component\":\"MetadataList\",\"items\":[{\"label\":\"Estimate\",\"value\":\"E-1042\"},{\"label\":\"Client\",\"value\":\"Harbor Clinic\"},{\"label\":\"Total\",\"value\":\"€48,200\"},{\"label\":\"Status\",\"value\":\"Approved\"}]},{\"id\":\"choose\",\"component\":\"Button\",\"label\":\"Review E-1042\",\"variant\":\"secondary\",\"action\":{\"event\":{\"name\":\"choose\",\"context\":{\"estimateId\":\"E-1042\"}}}},{\"id\":\"selectablecard_2\",\"component\":\"SelectableCard\",\"label\":\"Riverside office move\",\"children\":[\"metadatalist_2\",\"choose_2\"]},{\"id\":\"metadatalist_2\",\"component\":\"MetadataList\",\"items\":[{\"label\":\"Estimate\",\"value\":\"E-1043\"},{\"label\":\"Client\",\"value\":\"Riverside Partners\"},{\"label\":\"Total\",\"value\":\"€12,900\"},{\"label\":\"Status\",\"value\":\"Approved\"}]},{\"id\":\"choose_2\",\"component\":\"Button\",\"label\":\"Review E-1043\",\"variant\":\"secondary\",\"action\":{\"event\":{\"name\":\"choose\",\"context\":{\"estimateId\":\"E-1043\"}}}},{\"id\":\"selectablecard_3\",\"component\":\"SelectableCard\",\"label\":\"Warehouse lighting retrofit\",\"children\":[\"metadatalist_3\",\"choose_3\"]},{\"id\":\"metadatalist_3\",\"component\":\"MetadataList\",\"items\":[{\"label\":\"Estimate\",\"value\":\"E-1051\"},{\"label\":\"Client\",\"value\":\"Northgate Logistics\"},{\"label\":\"Total\",\"value\":\"€31,450\"},{\"label\":\"Status\",\"value\":\"Awaiting approval\"}]},{\"id\":\"choose_3\",\"component\":\"Button\",\"label\":\"Review E-1051\",\"variant\":\"secondary\",\"action\":{\"event\":{\"name\":\"choose\",\"context\":{\"estimateId\":\"E-1051\"}}}},{\"id\":\"selectablecard_4\",\"component\":\"SelectableCard\",\"label\":\"Café terrace extension\",\"children\":[\"metadatalist_4\",\"choose_4\"]},{\"id\":\"metadatalist_4\",\"component\":\"MetadataList\",\"items\":[{\"label\":\"Estimate\",\"value\":\"E-1060\"},{\"label\":\"Client\",\"value\":\"Mill Street Café\"},{\"label\":\"Total\",\"value\":\"€9,800\"},{\"label\":\"Status\",\"value\":\"Converted\"}]},{\"id\":\"choose_4\",\"component\":\"Button\",\"label\":\"Review E-1060\",\"variant\":\"secondary\",\"action\":{\"event\":{\"name\":\"choose\",\"context\":{\"estimateId\":\"E-1060\"}}}},{\"id\":\"root_col\",\"component\":\"Column\",\"children\":[\"text\",\"text_2\",\"estimate_options\"]}]}}]}"
+   }
+  },
+  {
+   "atMs": 240,
+   "event": {
+    "type": "CUSTOM",
+    "name": "studio.action.pending",
+    "value": {
+     "actionId": "v1_0-convert-estimate-action-2",
+     "name": "choose",
+     "surfaceId": "estimate-review-p2breplayv10convertestimate-1",
+     "sourceComponentId": "choose",
+     "context": {
+      "estimateId": "E-1042"
+     }
+    }
+   }
+  },
+  {
+   "atMs": 280,
+   "event": {
+    "type": "CUSTOM",
+    "name": "studio.action.accepted",
+    "value": {
+     "actionId": "v1_0-convert-estimate-action-2",
+     "name": "choose",
+     "context": {
+      "estimateId": "E-1042"
+     }
+    }
+   }
+  },
+  {
+   "atMs": 320,
+   "event": {
+    "type": "TOOL_CALL_START",
+    "toolCallId": "v1_0-convert-estimate-3",
+    "toolCallName": "generate_a2ui"
+   }
+  },
+  {
+   "atMs": 360,
+   "event": {
+    "type": "TOOL_CALL_ARGS",
+    "toolCallId": "v1_0-convert-estimate-3",
+    "delta": "{\"surfaceId\":\"surface\"}"
+   }
+  },
+  {
+   "atMs": 400,
+   "event": {
+    "type": "TOOL_CALL_END",
+    "toolCallId": "v1_0-convert-estimate-3"
+   }
+  },
+  {
+   "atMs": 440,
+   "event": {
+    "type": "TOOL_CALL_RESULT",
+    "messageId": "v1_0-convert-estimate-3-result",
+    "toolCallId": "v1_0-convert-estimate-3",
+    "content": "{\"a2ui_operations\":[{\"version\":\"1.0\",\"deleteSurface\":{\"surfaceId\":\"estimate-review-p2breplayv10convertestimate-1\"}},{\"version\":\"1.0\",\"createSurface\":{\"surfaceId\":\"estimate-review-p2breplayv10convertestimate-2\",\"catalogId\":\"https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v1_0/catalog.json\",\"metadata\":{\"extensions\":{\"dspack_surface\":{\"agentDisplayName\":\"Astryx via dspack\"}}}}},{\"version\":\"1.0\",\"updateComponents\":{\"surfaceId\":\"estimate-review-p2breplayv10convertestimate-2\",\"components\":[{\"id\":\"root\",\"component\":\"Card\",\"child\":\"root_col\"},{\"id\":\"text\",\"component\":\"Text\",\"variant\":\"h1\",\"text\":\"Harbor Clinic fit-out\"},{\"id\":\"text_2\",\"component\":\"Text\",\"variant\":\"caption\",\"text\":\"Estimate E-1042 for Harbor Clinic\"},{\"id\":\"metadatalist\",\"component\":\"MetadataList\",\"items\":[{\"label\":\"Total\",\"value\":\"€48,200\"},{\"label\":\"Approval status\",\"value\":\"Approved\"},{\"label\":\"Valid until\",\"value\":\"2027-02-28\"},{\"label\":\"Prepared by\",\"value\":\"Estimating team\"}]},{\"id\":\"continue\",\"component\":\"Button\",\"label\":\"Set up the project\",\"variant\":\"primary\",\"action\":{\"event\":{\"name\":\"continue\",\"context\":{\"estimateId\":\"E-1042\"}}}},{\"id\":\"back\",\"component\":\"Button\",\"label\":\"Back to estimates\",\"variant\":\"secondary\",\"action\":{\"event\":{\"name\":\"back\",\"context\":{}}}},{\"id\":\"root_col\",\"component\":\"Column\",\"children\":[\"text\",\"text_2\",\"metadatalist\",\"continue\",\"back\"]}]}}]}"
+   }
+  },
+  {
+   "atMs": 480,
+   "event": {
+    "type": "CUSTOM",
+    "name": "studio.action.pending",
+    "value": {
+     "actionId": "v1_0-convert-estimate-action-4",
+     "name": "continue",
+     "surfaceId": "estimate-review-p2breplayv10convertestimate-2",
+     "sourceComponentId": "continue",
+     "context": {
+      "estimateId": "E-1042"
+     }
+    }
+   }
+  },
+  {
+   "atMs": 520,
+   "event": {
+    "type": "CUSTOM",
+    "name": "studio.action.accepted",
+    "value": {
+     "actionId": "v1_0-convert-estimate-action-4",
+     "name": "continue",
+     "context": {
+      "estimateId": "E-1042"
+     }
+    }
+   }
+  },
+  {
+   "atMs": 560,
+   "event": {
+    "type": "TOOL_CALL_START",
+    "toolCallId": "v1_0-convert-estimate-5",
+    "toolCallName": "generate_a2ui"
+   }
+  },
+  {
+   "atMs": 600,
+   "event": {
+    "type": "TOOL_CALL_ARGS",
+    "toolCallId": "v1_0-convert-estimate-5",
+    "delta": "{\"surfaceId\":\"surface\"}"
+   }
+  },
+  {
+   "atMs": 640,
+   "event": {
+    "type": "TOOL_CALL_END",
+    "toolCallId": "v1_0-convert-estimate-5"
+   }
+  },
+  {
+   "atMs": 680,
+   "event": {
+    "type": "TOOL_CALL_RESULT",
+    "messageId": "v1_0-convert-estimate-5-result",
+    "toolCallId": "v1_0-convert-estimate-5",
+    "content": "{\"a2ui_operations\":[{\"version\":\"1.0\",\"deleteSurface\":{\"surfaceId\":\"estimate-review-p2breplayv10convertestimate-2\"}},{\"version\":\"1.0\",\"createSurface\":{\"surfaceId\":\"project-setup-p2breplayv10convertestimate-3\",\"catalogId\":\"https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v1_0/catalog.json\",\"metadata\":{\"extensions\":{\"dspack_surface\":{\"agentDisplayName\":\"Astryx via dspack\"}}}}},{\"version\":\"1.0\",\"updateComponents\":{\"surfaceId\":\"project-setup-p2breplayv10convertestimate-3\",\"components\":[{\"id\":\"root\",\"component\":\"Card\",\"child\":\"root_col\"},{\"id\":\"text\",\"component\":\"Text\",\"variant\":\"h1\",\"text\":\"Set up the project\"},{\"id\":\"text_2\",\"component\":\"Text\",\"variant\":\"caption\",\"text\":\"From E-1042, Harbor Clinic fit-out (€48,200)\"},{\"id\":\"project_name\",\"component\":\"TextField\",\"label\":\"Project name\",\"placeholder\":\"At least 3 characters\",\"value\":{\"@path\":\"/input/projectName\"}},{\"id\":\"owner\",\"component\":\"TextField\",\"label\":\"Project owner\",\"placeholder\":\"Who leads the project\",\"value\":{\"@path\":\"/input/owner\"}},{\"id\":\"start_date\",\"component\":\"TextField\",\"label\":\"Start date\",\"placeholder\":\"YYYY-MM-DD\",\"value\":{\"@path\":\"/input/startDate\"}},{\"id\":\"review\",\"component\":\"Button\",\"label\":\"Review the conversion\",\"variant\":\"primary\",\"action\":{\"event\":{\"name\":\"review\",\"context\":{\"projectName\":{\"@path\":\"/input/projectName\"},\"owner\":{\"@path\":\"/input/owner\"},\"startDate\":{\"@path\":\"/input/startDate\"}}}}},{\"id\":\"back\",\"component\":\"Button\",\"label\":\"Back to the estimate\",\"variant\":\"secondary\",\"action\":{\"event\":{\"name\":\"back\",\"context\":{}}}},{\"id\":\"root_col\",\"component\":\"Column\",\"children\":[\"text\",\"text_2\",\"project_name\",\"owner\",\"start_date\",\"review\",\"back\"]}]}},{\"version\":\"1.0\",\"updateDataModel\":{\"surfaceId\":\"project-setup-p2breplayv10convertestimate-3\",\"path\":\"/input\",\"value\":{\"projectName\":\"\",\"owner\":\"\",\"startDate\":\"\"}}}]}"
+   }
+  },
+  {
+   "atMs": 720,
+   "event": {
+    "type": "CUSTOM",
+    "name": "studio.action.pending",
+    "value": {
+     "actionId": "v1_0-convert-estimate-action-6",
+     "name": "review",
+     "surfaceId": "project-setup-p2breplayv10convertestimate-3",
+     "sourceComponentId": "review",
+     "context": {
+      "projectName": "Harbor Clinic fit-out 2027",
+      "owner": "Avery Lindqvist",
+      "startDate": "2027-02-01"
+     }
+    }
+   }
+  },
+  {
+   "atMs": 760,
+   "event": {
+    "type": "CUSTOM",
+    "name": "studio.action.accepted",
+    "value": {
+     "actionId": "v1_0-convert-estimate-action-6",
+     "name": "review",
+     "context": {
+      "projectName": "Harbor Clinic fit-out 2027",
+      "owner": "Avery Lindqvist",
+      "startDate": "2027-02-01"
+     }
+    }
+   }
+  },
+  {
+   "atMs": 800,
+   "event": {
+    "type": "TOOL_CALL_START",
+    "toolCallId": "v1_0-convert-estimate-7",
+    "toolCallName": "generate_a2ui"
+   }
+  },
+  {
+   "atMs": 840,
+   "event": {
+    "type": "TOOL_CALL_ARGS",
+    "toolCallId": "v1_0-convert-estimate-7",
+    "delta": "{\"surfaceId\":\"surface\"}"
+   }
+  },
+  {
+   "atMs": 880,
+   "event": {
+    "type": "TOOL_CALL_END",
+    "toolCallId": "v1_0-convert-estimate-7"
+   }
+  },
+  {
+   "atMs": 920,
+   "event": {
+    "type": "TOOL_CALL_RESULT",
+    "messageId": "v1_0-convert-estimate-7-result",
+    "toolCallId": "v1_0-convert-estimate-7",
+    "content": "{\"a2ui_operations\":[{\"version\":\"1.0\",\"deleteSurface\":{\"surfaceId\":\"project-setup-p2breplayv10convertestimate-3\"}},{\"version\":\"1.0\",\"createSurface\":{\"surfaceId\":\"conversion-review-p2breplayv10convertestimate-4\",\"catalogId\":\"https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v1_0/catalog.json\",\"metadata\":{\"extensions\":{\"dspack_surface\":{\"agentDisplayName\":\"Astryx via dspack\"}}}}},{\"version\":\"1.0\",\"updateComponents\":{\"surfaceId\":\"conversion-review-p2breplayv10convertestimate-4\",\"components\":[{\"id\":\"root\",\"component\":\"Card\",\"child\":\"root_col\"},{\"id\":\"text\",\"component\":\"Text\",\"variant\":\"h1\",\"text\":\"Review the conversion\"},{\"id\":\"metadatalist\",\"component\":\"MetadataList\",\"items\":[{\"label\":\"Estimate\",\"value\":\"E-1042, Harbor Clinic fit-out\"},{\"label\":\"Client\",\"value\":\"Harbor Clinic\"},{\"label\":\"Project name\",\"value\":\"Harbor Clinic fit-out 2027\"},{\"label\":\"Project owner\",\"value\":\"Avery Lindqvist\"},{\"label\":\"Start date\",\"value\":\"2027-02-01\"}]},{\"id\":\"convert\",\"component\":\"AlertDialog\",\"title\":\"Convert E-1042 to a project?\",\"description\":\"“Harbor Clinic fit-out 2027” is created for Harbor Clinic, and the estimate is marked converted. This cannot be undone.\",\"actionLabel\":\"Convert to project\",\"cancelLabel\":\"Not now\",\"action\":{\"event\":{\"name\":\"convert\",\"context\":{\"estimateId\":\"E-1042\"}}}},{\"id\":\"edit\",\"component\":\"Button\",\"label\":\"Change project details\",\"variant\":\"secondary\",\"action\":{\"event\":{\"name\":\"edit\",\"context\":{}}}},{\"id\":\"cancel\",\"component\":\"Button\",\"label\":\"Cancel the conversion\",\"variant\":\"ghost\",\"action\":{\"event\":{\"name\":\"cancel\",\"context\":{}}}},{\"id\":\"root_col\",\"component\":\"Column\",\"children\":[\"text\",\"metadatalist\",\"convert\",\"edit\",\"cancel\"]}]}}]}"
+   }
+  },
+  {
+   "atMs": 960,
+   "event": {
+    "type": "CUSTOM",
+    "name": "studio.action.pending",
+    "value": {
+     "actionId": "v1_0-convert-estimate-action-8",
+     "name": "convert",
+     "surfaceId": "conversion-review-p2breplayv10convertestimate-4",
+     "sourceComponentId": "convert",
+     "context": {
+      "estimateId": "E-1042"
+     }
+    }
+   }
+  },
+  {
+   "atMs": 1000,
+   "event": {
+    "type": "CUSTOM",
+    "name": "studio.action.accepted",
+    "value": {
+     "actionId": "v1_0-convert-estimate-action-8",
+     "name": "convert",
+     "context": {
+      "estimateId": "E-1042"
+     },
+     "detail": "committed under key conversion-review-p2breplayv10convertestimate-4/convert/convert, pending"
+    }
+   }
+  },
+  {
+   "atMs": 1040,
+   "event": {
+    "type": "CUSTOM",
+    "name": "studio.outcome",
+    "value": {
+     "key": "conversion-review-p2breplayv10convertestimate-4/convert/convert",
+     "status": "succeeded"
+    }
+   }
+  },
+  {
+   "atMs": 1080,
+   "event": {
+    "type": "RUN_FINISHED",
+    "threadId": "studio",
+    "runId": "v1_0-convert-estimate"
+   }
+  }
+ ]
+}

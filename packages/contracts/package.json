@@ -22,7 +22,8 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@aestheticfunction/dspack-emit": "^0.9.0"
+    "@aestheticfunction/dspack-emit": "^0.9.0",
+    "@dspack-studio/a2ui-versions": "workspace:*"
   },
   "devDependencies": {
     "@astryxdesign/cli": "0.1.4",
