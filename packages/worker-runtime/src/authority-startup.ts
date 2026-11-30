@@ -1,19 +1,23 @@
 /**
  * The representative authority startup (S1a's startup gate): what a server authority built on this engine does
  * before it serves anything. At module scope, inside the Worker's startup phase:
- *   - both governors (A2UI 0.9.1 and 1.0) from the server-bundled contract and profile, validators compiled eagerly;
+ *   - both governors (A2UI 0.9.1 and 1.0) from the server-bundled contract and profile, sharing one gate
+ *     preparation (prepareGates), its validators compiled eagerly;
  *   - the packaged compositions loaded against that contract;
  *   - the shared authority rules (composer-core/authority) imported and ready.
  * A request then runs every packaged check, and evaluates agent eligibility for each approved packaged version as
  * a server would: with no packaged approval counted and an empty record. Nothing is stored; there is no binding.
  */
+import { countCodeGeneration, startupCounter } from "./codegen-counter";
 import { EMPTY_AUTHORITY, evaluateEligibility } from "@dspack-studio/composer-core/authority";
 import { recheck } from "@dspack-studio/composer-core/compositions";
-import { countCodeGeneration, governors, packaged, runChecks, VERSIONS } from "./engine";
+import { sharedGovernors, packaged, runChecks, VERSIONS } from "./engine";
 
-const govs = await governors("eager");
+const govs = await sharedGovernors("eager");
 const library = await packaged();
-const generated = countCodeGeneration();
+const startupCodeGeneration = startupCounter ? startupCounter.count : null;
+const generated = startupCounter ?? countCodeGeneration();
+const atStartup = generated.count;
 
 export default {
   async fetch(request: Request): Promise<Response> {
@@ -27,6 +31,6 @@ export default {
         eligibility[`${c.id}@${c.version}/${v}`] = { eligible: e.eligible, findings: e.findings };
       }
     }
-    return Response.json({ results, eligibility, codeGenerationDuringRequest: generated.count });
+    return Response.json({ results, eligibility, startupCodeGeneration, codeGenerationDuringRequest: generated.count - atStartup });
   },
 };

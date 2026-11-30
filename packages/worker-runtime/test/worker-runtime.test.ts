@@ -17,8 +17,10 @@ import { join } from "node:path";
 import { Miniflare } from "miniflare";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { EMPTY_AUTHORITY, evaluateEligibility } from "@dspack-studio/composer-core/authority";
-import { recheck } from "@dspack-studio/composer-core/compositions";
-import { governors, packaged, runChecks, TOOLCHAIN, VERSIONS, whatIfContract } from "../src/engine";
+import { prepareGates, recheck } from "@dspack-studio/composer-core/compositions";
+import { countCodeGeneration, governors, packaged, runChecks, TOOLCHAIN, VERSIONS, whatIfContract } from "../src/engine";
+import contractDoc from "../../../apps/composer/astryx-project/astryx.dspack.json";
+import profileDoc from "../../../apps/composer/astryx-project/astryx.profile.json";
 // @ts-expect-error: a plain ES module helper shared with scripts/startup.mjs
 import { bundle, RUNTIME, workerOptions } from "../scripts/bundle.mjs";
 
@@ -46,6 +48,9 @@ beforeAll(async () => {
     bundles[mode] = await bundle("probe.ts", join(out, `probe-${mode}.mjs`), { __MODE__: mode, __WHAT_IF__: false });
   }
   bundles.authority = await bundle("authority-startup.ts", join(out, "authority-startup.mjs"));
+  bundles.independent = await bundle("authority-startup-independent.ts", join(out, "authority-startup-independent.mjs"));
+  bundles.authorityCount = await bundle("authority-startup.ts", join(out, "authority-startup-count.mjs"), { __COUNT_STARTUP__: true });
+  bundles.independentCount = await bundle("authority-startup-independent.ts", join(out, "authority-startup-independent-count.mjs"), { __COUNT_STARTUP__: true });
   bundles.codegen = await bundle("codegen.ts", join(out, "codegen.mjs"));
 }, 120_000);
 
@@ -86,9 +91,10 @@ describe("validators compiled at startup", () => {
     }, 60_000);
   }
 
-  for (const flags of [[], ["nodejs_compat"]]) {
-    it(`the representative authority startup (flags: ${flags.join(",") || "none"}): identical checks, server eligibility as in Node, no code generated`, async () => {
-      const r = await inWorker(bundles.authority!.outfile, flags);
+  for (const [name, flags] of [["authority", []], ["authority", ["nodejs_compat"]], ["independent", []]] as const) {
+    const what = name === "authority" ? "the representative authority startup, one shared gate preparation" : "the original two-governor startup";
+    it(`${what} (flags: ${flags.join(",") || "none"}): identical checks, server eligibility as in Node, no code generated`, async () => {
+      const r = await inWorker(bundles[name]!.outfile, [...flags]);
       expect(canonical(r.results)).toBe(canonical(node));
       expect(r.codeGenerationDuringRequest).toBe(0);
       // The shared authority rules, as a server applies them (no packaged approval counted), agree with Node.
@@ -106,6 +112,32 @@ describe("validators compiled at startup", () => {
       for (const e of Object.values(r.eligibility as Record<string, { eligible: boolean }>)) expect(e.eligible).toBe(false);
     }, 60_000);
   }
+});
+
+describe("compilation at startup, counted in the Worker", () => {
+  it("one shared preparation compiles once what two independent governors compile twice, and nothing is compiled while serving", async () => {
+    // What one eager preparation compiles, counted in Node once the module-level compilations have happened.
+    await governors("eager");
+    const [realFunction, realEval] = [globalThis.Function, globalThis.eval];
+    let onePreparation: number;
+    try {
+      const counter = countCodeGeneration();
+      await prepareGates({ contract: contractDoc as never, profileJson: profileDoc as never, toolchain: { ...TOOLCHAIN }, compile: "eager" });
+      onePreparation = counter.count;
+    } finally {
+      Object.assign(globalThis, { Function: realFunction, eval: realEval });
+    }
+    const shared = await inWorker(bundles.authorityCount!.outfile);
+    const independent = await inWorker(bundles.independentCount!.outfile);
+    expect(onePreparation).toBeGreaterThan(0);
+    expect(shared.startupCodeGeneration).toBeGreaterThan(0);
+    expect(independent.startupCodeGeneration - shared.startupCodeGeneration).toBe(onePreparation);
+    expect(shared.codeGenerationDuringRequest).toBe(0);
+    expect(independent.codeGenerationDuringRequest).toBe(0);
+    // Counting changed nothing: the counted Workers give the same results.
+    expect(canonical(shared.results)).toBe(canonical(node));
+    expect(canonical(independent.results)).toBe(canonical(node));
+  }, 60_000);
 });
 
 describe("the probe's unchanged modes are refused (negative controls)", () => {

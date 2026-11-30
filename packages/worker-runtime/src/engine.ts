@@ -7,7 +7,7 @@
  * scenario emits under a fixed surface id (or its refusal). Two runtimes agree only if these are byte-identical.
  */
 import { lintSurface } from "@aestheticfunction/dspack-gen/core";
-import { createGovernor, instantiate, loadCompositions, recheck, type CompositionDefinition, type Governor, type LintReport } from "@dspack-studio/composer-core/compositions";
+import { createGovernor, instantiate, loadCompositions, prepareGates, recheck, type CompositionDefinition, type Governor, type LintReport } from "@dspack-studio/composer-core/compositions";
 import contractDoc from "../../../apps/composer/astryx-project/astryx.dspack.json";
 import profileDoc from "../../../apps/composer/astryx-project/astryx.profile.json";
 import sidecar from "../../../apps/composer/experimental/compositions/astryx.compositions.json";
@@ -29,6 +29,16 @@ export function governorFor(version: Version, compile: "lazy" | "eager", contrac
 /** Both governors, one after the other. */
 export async function governors(compile: "lazy" | "eager", contract?: Json): Promise<Governors> {
   return { "0.9.1": await governorFor("0.9.1", compile, contract), "1.0": await governorFor("1.0", compile, contract) };
+}
+
+/**
+ * Both governors sharing one gate preparation (S1a's startup optimization): the catalogs, catalog gates and
+ * validators are prepared once, and each governor uses them for its own A2UI version.
+ */
+export async function sharedGovernors(compile: "lazy" | "eager", contract: Json = contractDoc as Json): Promise<Governors> {
+  const gates = await prepareGates({ contract, profileJson: profileDoc as Json, toolchain: { ...TOOLCHAIN }, compile });
+  const make = (messageVersion: Version) => createGovernor({ contract, profileJson: profileDoc as Json, lintSurface: lint, toolchain: { ...TOOLCHAIN }, messageVersion, gates });
+  return { "0.9.1": await make("0.9.1"), "1.0": await make("1.0") };
 }
 
 /** Both governors, with every synchronous part of their creation (all schema compilation) before the first await. */
@@ -88,29 +98,4 @@ export async function runChecks(govs: Governors, cs: CompositionDefinition[]): P
   return out;
 }
 
-/**
- * Counts every attempt to generate code from a string (`new Function`, `Function`, `eval`) from now on, letting
- * each go ahead (where the runtime refuses it, it still throws). Ajv compiles with `new Function`, resolved from the
- * global object when it runs, so this sees every validator compilation.
- */
-export function countCodeGeneration(): { readonly count: number } {
-  const counter = { count: 0 };
-  const RealFunction = globalThis.Function;
-  const realEval = globalThis.eval;
-  const counting: FunctionConstructor = new Proxy(RealFunction, {
-    construct(target, args, newTarget): object {
-      counter.count++;
-      return Reflect.construct(target, args, newTarget === counting ? target : newTarget);
-    },
-    apply(target, self, args): unknown {
-      counter.count++;
-      return Reflect.apply(target, self, args);
-    },
-  });
-  (globalThis as { Function: FunctionConstructor }).Function = counting;
-  (globalThis as { eval: typeof eval }).eval = ((x: string) => {
-    counter.count++;
-    return realEval(x);
-  }) as typeof eval;
-  return counter;
-}
+export { countCodeGeneration } from "./codegen-counter";

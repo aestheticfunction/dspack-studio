@@ -8,7 +8,8 @@
  *   startup-par-eager  the same, both governors before the first await       (must equal Node)
  * The original probe set a global flag in a patched copy of composer-core; here the option is composer-core's own.
  */
-import { countCodeGeneration, governors, governorsTogether, packaged, runChecks, whatIfContract, type Governors } from "./engine";
+import { countCodeGeneration } from "./codegen-counter";
+import { governors, governorsTogether, packaged, runChecks, whatIfContract, type Governors } from "./engine";
 
 declare const __MODE__: "request" | "startup" | "startup-par" | "startup-eager" | "startup-par-eager";
 /** The comparison's control: the same Worker built from the workspace's What-if contract instead. */

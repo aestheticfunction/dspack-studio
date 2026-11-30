@@ -14,7 +14,12 @@
  *   3. A V8 CPU profile of evaluating the same bundle in Node (a separate process per run), for where the time
  *      goes. Another V8 version and another host: an attribution, not a measurement of workerd.
  *
- * Usage: node scripts/startup.mjs [runs=15] [out=docs/repositioning/s1a/startup-results.json]
+ * Two entries are measured, alternating with the control in one session: the representative authority startup (one
+ * gate preparation shared by both governors) and the original two-governor startup it replaced. Each entry's code
+ * generation is also counted, in a separate build that installs the counter before any other module evaluates.
+ *
+ * Usage: node scripts/startup.mjs [runs=15] [out=docs/repositioning/s1a/startup-results-shared.json]
+ * The first measurement (two governors only) is kept as it was, in docs/repositioning/s1a/startup-results.json.
  * Nothing is sent anywhere. Linux only (it reads /proc).
  */
 import { execFileSync, spawnSync } from "node:child_process";
@@ -25,7 +30,7 @@ import { Miniflare } from "miniflare";
 import { bundle, ROOT, RUNTIME, workerOptions } from "./bundle.mjs";
 
 const runs = Number(process.argv[2] ?? 15);
-const outFile = process.argv[3] ?? join(ROOT, "../../docs/repositioning/s1a/startup-results.json");
+const outFile = process.argv[3] ?? join(ROOT, "../../docs/repositioning/s1a/startup-results-shared.json");
 const dir = mkdtempSync(join(tmpdir(), "s1a-startup-"));
 
 /** The workerd processes this process started, with their CPU time so far in milliseconds (all threads). */
@@ -135,37 +140,21 @@ const stats = (xs) => {
   return { n: s.length, min: r(s[0]), median: r(q(0.5)), p90: r(q(0.9)), max: r(s[s.length - 1]) };
 };
 
-try {
-  const authority = await bundle("authority-startup.ts", join(dir, "authority-startup.mjs"));
-  const control = await bundle("control.ts", join(dir, "control.mjs"));
-  const gzipBytes = Number(execFileSync("sh", ["-c", `gzip -9 -c ${JSON.stringify(authority.outfile)} | wc -c`]).toString().trim());
-  // One warm-up of each (file cache, binary load), not recorded.
-  await coldStart(control.outfile);
-  await coldStart(authority.outfile);
-  const a = [], c = [];
-  for (let i = 0; i < runs; i++) {
-    c.push(await coldStart(control.outfile));
-    a.push(await coldStart(authority.outfile));
-  }
-  const diffCpu = a.map((x, i) => x.cpuMs - c[i].cpuMs);
-  const diffWall = a.map((x, i) => x.wallMs - c[i].wallMs);
-  const node = [];
-  const plain = [];
-  for (let i = 0; i < Math.min(runs, 10); i++) {
-    plain.push(nodePlain(authority.outfile));
-    node.push(nodeProfile(authority.outfile, i));
-  }
-  const result = {
-    recorded: new Date().toISOString(),
-    host: { cpu: cpus()[0]?.model, cores: cpus().length, loadavg1m: loadavg()[0], node: process.version },
-    runtime: { miniflare: JSON.parse(readFileSync(join(ROOT, "node_modules/miniflare/package.json"), "utf8")).version, ...RUNTIME },
-    bundle: { bytes: authority.bytes, gzipBytes },
-    runs,
+/** Everything measured for one entry against the control, run by run. */
+function summarizeEntry(xs, c, b, gzipBytes, counts, node, plain) {
+  return {
+    bundle: { bytes: b.bytes, gzipBytes },
+    codeGeneration: counts,
     workerd: {
-      cpuMs: { authority: stats(a.map((x) => x.cpuMs)), control: stats(c.map((x) => x.cpuMs)), authorityMinusControl: stats(diffCpu) },
-      wallClockMs: { authority: stats(a.map((x) => x.wallMs)), control: stats(c.map((x) => x.wallMs)), authorityMinusControl: stats(diffWall) },
-      // The busiest single thread: where the isolate ran the module (the rest is the runtime's own threads).
-      busiestThreadCpuMs: { authority: stats(a.map((x) => x.busiestThreadMs)), control: stats(c.map((x) => x.busiestThreadMs)), authorityMinusControl: stats(a.map((x, i) => x.busiestThreadMs - c[i].busiestThreadMs)), threads: [...new Set(a.map((x) => x.busiestThread))] },
+      cpuMs: { entry: stats(xs.map((x) => x.cpuMs)), minusControl: stats(xs.map((x, i) => x.cpuMs - c[i].cpuMs)) },
+      busiestThreadCpuMs: { entry: stats(xs.map((x) => x.busiestThreadMs)), minusControl: stats(xs.map((x, i) => x.busiestThreadMs - c[i].busiestThreadMs)), threads: [...new Set(xs.map((x) => x.busiestThread))] },
+      wallClockMs: { entry: stats(xs.map((x) => x.wallMs)), minusControl: stats(xs.map((x, i) => x.wallMs - c[i].wallMs)) },
+      // Every run, in order, so the whole distribution can be read, not only its summary.
+      samplesMinusControl: {
+        cpuMs: xs.map((x, i) => Math.round(x.cpuMs - c[i].cpuMs)),
+        busiestThreadCpuMs: xs.map((x, i) => Math.round(x.busiestThreadMs - c[i].busiestThreadMs)),
+        wallClockMs: xs.map((x, i) => Math.round(x.wallMs - c[i].wallMs)),
+      },
     },
     nodeEvaluation: { cpuMs: stats(plain.map((x) => x.cpuMs)), wallMs: stats(plain.map((x) => x.wallMs)) },
     nodeV8Profile: {
@@ -174,6 +163,58 @@ try {
       evaluationWallMs: stats(node.map((x) => x.wallMs)),
       inclusiveMs: Object.fromEntries(Object.keys(node[0].inclusiveMs).map((k) => [k, stats(node.map((x) => x.inclusiveMs[k]))])),
     },
+  };
+}
+
+/** How much code each entry generates at startup and while serving, counted from its first module (a separate build). */
+async function codeGenerationOf(entry, name) {
+  const counted = await bundle(entry, join(dir, `${name}-count.mjs`), { __COUNT_STARTUP__: true });
+  const mf = new Miniflare(workerOptions(counted.outfile, RUNTIME.compatibilityFlags, []));
+  try {
+    const r = JSON.parse(await (await mf.dispatchFetch("http://worker.test/")).text());
+    return { atStartup: r.startupCodeGeneration, whileServing: r.codeGenerationDuringRequest };
+  } finally {
+    await mf.dispose();
+  }
+}
+
+try {
+  // The representative authority startup (one shared gate preparation) and the original two-governor startup it
+  // replaces, measured the same way, alternating with the control, in the same session.
+  const entries = [
+    { name: "shared", entry: "authority-startup.ts" },
+    { name: "independent", entry: "authority-startup-independent.ts" },
+  ];
+  for (const e of entries) {
+    e.bundle = await bundle(e.entry, join(dir, `${e.name}.mjs`));
+    e.gzipBytes = Number(execFileSync("sh", ["-c", `gzip -9 -c ${JSON.stringify(e.bundle.outfile)} | wc -c`]).toString().trim());
+    e.counts = await codeGenerationOf(e.entry, e.name);
+    e.runs = [];
+  }
+  const control = await bundle("control.ts", join(dir, "control.mjs"));
+  // One warm-up of each (file cache, binary load), not recorded.
+  await coldStart(control.outfile);
+  for (const e of entries) await coldStart(e.bundle.outfile);
+  const c = [];
+  for (let i = 0; i < runs; i++) {
+    c.push(await coldStart(control.outfile));
+    for (const e of entries) e.runs.push(await coldStart(e.bundle.outfile));
+  }
+  for (const e of entries) {
+    e.node = [];
+    e.plain = [];
+    for (let i = 0; i < Math.min(runs, 10); i++) {
+      e.plain.push(nodePlain(e.bundle.outfile));
+      e.node.push(nodeProfile(e.bundle.outfile, `${e.name}-${i}`));
+    }
+  }
+  const result = {
+    recorded: new Date().toISOString(),
+    host: { cpu: cpus()[0]?.model, cores: cpus().length, loadavg1m: loadavg()[0], node: process.version },
+    runtime: { miniflare: JSON.parse(readFileSync(join(ROOT, "node_modules/miniflare/package.json"), "utf8")).version, ...RUNTIME },
+    runs,
+    control: { workerd: { cpuMs: stats(c.map((x) => x.cpuMs)), busiestThreadCpuMs: stats(c.map((x) => x.busiestThreadMs)), wallClockMs: stats(c.map((x) => x.wallMs)) } },
+    ...Object.fromEntries(entries.map((e) => [e.name, summarizeEntry(e.runs, c, e.bundle, e.gzipBytes, e.counts, e.node, e.plain)])),
     targetMs: 700,
     platformLimitMs: 1000,
   };
