@@ -15,6 +15,7 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { inflateSync } from "node:zlib";
 import { expect, test, type Browser, type Locator, type Page } from "@playwright/test";
 import { approvePackagedFor } from "./a2ui-version";
 
@@ -52,10 +53,20 @@ async function switchTo(page: Page, v: "0.9.1" | "1.0") {
 
 /** A canvas screenshot with every CSS animation frozen at its start (the Spinner turns, the Skeleton pulses). */
 /**
- * Captured once the element has stopped moving: a toolbar that settles after load (an eligibility read, a label)
- * can move the surface by a fraction of a pixel, which changes antialiasing, not rendering.
+ * Captured with no pointer over it, once it has stopped moving: a toolbar that settles after load (an eligibility
+ * read, a label) can move the surface by a fraction of a pixel, which changes antialiasing, not rendering.
  */
 async function capture(l: Locator) {
+  // No hover: the pointer is left wherever the last click was, which can rest over the surface in one version only.
+  await l.page().mouse.move(0, 0);
+  // No scroll left behind: axe, run after each case at 1.0 only, scrolls what it checks into view, which can leave the
+  // next surface at another offset in one version.
+  await l.page().evaluate(() => {
+    window.scrollTo(0, 0);
+    for (const e of document.querySelectorAll<HTMLElement>("*")) if (e.scrollTop || e.scrollLeft) e.scrollTo(0, 0);
+  });
+  // No transition in flight: a card whose state changes as it mounts (a selected look settling) is captured at rest.
+  await l.page().waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getTiming().iterations === Infinity), undefined, { timeout: 5_000 });
   let last = "";
   for (let i = 0; i < 40; i++) {
     const b = await l.boundingBox();
@@ -64,45 +75,99 @@ async function capture(l: Locator) {
     last = now;
     await l.page().waitForTimeout(100);
   }
-  return l.screenshot({ animations: "disabled", caret: "hide" });
+  // A settled raster, as toHaveScreenshot takes one: two consecutive captures byte-identical. Under load Chromium can
+  // finish rasterizing edges a frame later, one colour level apart.
+  let shot = await l.screenshot({ animations: "disabled", caret: "hide" });
+  for (let i = 0; i < 10; i++) {
+    await l.page().waitForTimeout(150);
+    const again = await l.screenshot({ animations: "disabled", caret: "hide" });
+    if (again.equals(shot)) return again;
+    shot = again;
+  }
+  return shot;
 }
 
 /**
- * Pixels that differ between two screenshots, decoded by the browser itself (no image library is added), or null
- * when their sizes differ. Byte-identical PNGs need no decoding.
+ * A PNG's pixels, decoded here with node:zlib (no image library is added): 8-bit, non-interlaced, greyscale, RGB or
+ * RGBA, as Chromium writes its screenshots, each pixel returned as RGBA. Deterministic, unlike decoding in a page,
+ * where semi-transparent pixels (a rounded surface's antialiased corners) pass through premultiplied alpha and can
+ * round differently from one decode to the next.
  */
-async function differing(page: Page, a: Buffer, b: Buffer): Promise<{ pixels: number; maxChannelDelta?: number; size: string; identicalBytes: boolean } | null> {
-  if (a.equals(b)) {
-    const size = await page.evaluate(async (x) => {
-      const i = await createImageBitmap(await (await fetch(`data:image/png;base64,${x}`)).blob());
-      return `${i.width}x${i.height}`;
-    }, a.toString("base64"));
-    return { pixels: 0, size, identicalBytes: true };
+function pngPixels(buf: Buffer): { width: number; height: number; rgba: Uint8Array } {
+  if (buf.readUInt32BE(0) !== 0x89504e47) throw new Error("not a PNG");
+  let off = 8;
+  let width = 0;
+  let height = 0;
+  let type = 0;
+  const idat: Buffer[] = [];
+  while (off < buf.length) {
+    const len = buf.readUInt32BE(off);
+    const kind = buf.toString("latin1", off + 4, off + 8);
+    const body = buf.subarray(off + 8, off + 8 + len);
+    if (kind === "IHDR") {
+      width = body.readUInt32BE(0);
+      height = body.readUInt32BE(4);
+      if (body[8] !== 8 || body[12] !== 0) throw new Error("only 8-bit, non-interlaced PNGs are read here");
+      type = body[9]!;
+    } else if (kind === "IDAT") idat.push(body);
+    else if (kind === "IEND") break;
+    off += 12 + len;
   }
-  return page.evaluate(
-    async ([x, y]) => {
-      const load = async (b64: string) => createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
-      const [i, j] = await Promise.all([load(x!), load(y!)]);
-      if (i.width !== j.width || i.height !== j.height) return null;
-      const read = (img: ImageBitmap) => {
-        const c = new OffscreenCanvas(img.width, img.height);
-        const g = c.getContext("2d")!;
-        g.drawImage(img, 0, 0);
-        return g.getImageData(0, 0, img.width, img.height).data;
-      };
-      const p = read(i);
-      const q = read(j);
-      let n = 0;
-      let max = 0;
-      for (let k = 0; k < p.length; k += 4) {
-        const d = Math.max(Math.abs(p[k]! - q[k]!), Math.abs(p[k + 1]! - q[k + 1]!), Math.abs(p[k + 2]! - q[k + 2]!), Math.abs(p[k + 3]! - q[k + 3]!));
-        if (d > 0) n++;
-        if (d > max) max = d;
-      }
-      return { pixels: n, maxChannelDelta: max, size: `${i.width}x${i.height}`, identicalBytes: false };
-    },
-    [a.toString("base64"), b.toString("base64")] as const,
-  );
+  const channels = ({ 0: 1, 2: 3, 4: 2, 6: 4 } as Record<number, number>)[type];
+  if (!channels) throw new Error(`PNG colour type ${type} is not read here`);
+  const raw = inflateSync(Buffer.concat(idat));
+  const stride = width * channels;
+  const out = new Uint8Array(width * height * channels);
+  for (let y = 0; y < height; y++) {
+    const filter = raw[y * (stride + 1)]!;
+    const line = raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1));
+    for (let x = 0; x < stride; x++) {
+      const left = x >= channels ? out[y * stride + x - channels]! : 0;
+      const up = y > 0 ? out[(y - 1) * stride + x]! : 0;
+      const corner = y > 0 && x >= channels ? out[(y - 1) * stride + x - channels]! : 0;
+      const p = left + up - corner;
+      const paeth = Math.abs(p - left) <= Math.abs(p - up) && Math.abs(p - left) <= Math.abs(p - corner) ? left : Math.abs(p - up) <= Math.abs(p - corner) ? up : corner;
+      const predictor = [0, left, up, (left + up) >> 1, paeth][filter];
+      if (predictor === undefined) throw new Error(`PNG filter ${filter}`);
+      out[y * stride + x] = (line[x]! + predictor) & 0xff;
+    }
+  }
+  const rgba = new Uint8Array(width * height * 4);
+  for (let k = 0; k < width * height; k++) {
+    const src = out.subarray(k * channels, (k + 1) * channels);
+    const [r, g, b, a] = channels === 1 ? [src[0], src[0], src[0], 255] : channels === 2 ? [src[0], src[0], src[0], src[1]] : channels === 3 ? [src[0], src[1], src[2], 255] : [src[0], src[1], src[2], src[3]];
+    rgba.set([r!, g!, b!, a!], k * 4);
+  }
+  return { width, height, rgba };
+}
+
+/** Pixels that differ between two screenshots, or null when their sizes differ. */
+async function differing(_page: Page, a: Buffer, b: Buffer): Promise<{ pixels: number; maxChannelDelta?: number; size: string; identicalBytes: boolean } | null> {
+  const p = pngPixels(a);
+  const q = pngPixels(b);
+  if (p.width !== q.width || p.height !== q.height) return null;
+  let n = 0;
+  let max = 0;
+  for (let k = 0; k < p.rgba.length; k += 4) {
+    let d = 0;
+    for (let c = 0; c < 4; c++) d = Math.max(d, Math.abs(p.rgba[k + c]! - q.rgba[k + c]!));
+    if (d > 0) n++;
+    if (d > max) max = d;
+  }
+  return { pixels: n, maxChannelDelta: max, size: `${p.width}x${p.height}`, identicalBytes: a.equals(b) };
+}
+
+/**
+ * The same pixels, as Chromium can draw them: identical, or a few antialiased edge pixels at most two colour levels
+ * apart (of 255). Measured (P2b review remediation): with identical geometry, DOM, device pixel ratio and scroll, and
+ * each capture a settled raster (two consecutive captures byte-identical), two browser contexts under parallel load
+ * occasionally rasterize about 100 edge pixels of a rounded card one or two levels apart. A real rendering difference
+ * (text, colour, layout, a component drawn differently) differs by far more: the control below, one character more,
+ * differs by over a hundred levels.
+ */
+function samePixels(d: { pixels: number; maxChannelDelta?: number; size: string }): boolean {
+  const [w, h] = d.size.split("x").map(Number) as [number, number];
+  return d.pixels === 0 || ((d.maxChannelDelta ?? 255) <= 2 && d.pixels <= Math.ceil(w * h * 0.001));
 }
 
 /**
@@ -231,6 +296,9 @@ test.describe("the seven governed cases, 0.9.1 and 1.0", () => {
           const item = page.getByTestId(`library-item-${composition}`);
           if ((await item.getAttribute("aria-current")) !== "true") await item.click();
           if (width < 900 && (await page.getByTestId("composition-library").getAttribute("data-library")) === "open") await page.keyboard.press("Escape");
+          // The pointer leaves the drawer before the surface is drawn, so no card under it is ever hovered: a hover
+          // transition ended just before a capture can round an edge pixel by one level in one version only.
+          await page.mouse.move(0, 0);
           await ready(page);
           await chooseExample(page, scenario);
           const surface = page.locator(".cl-frame:not(.cl-frame--kept) [data-a2ui-surface]").first();
@@ -259,8 +327,18 @@ test.describe("the seven governed cases, 0.9.1 and 1.0", () => {
         const d = await differing(compare!, shots[`0.9.1|${composition}|${scenario}`]!, shots[`1.0|${composition}|${scenario}`]!);
         comparisons.push({ kind: "governed-case", composition, scenario, width, sameDom: true, ...(d ?? { sizes: "differ" }) });
         expect(d, what).not.toBeNull();
-        expect(d!.pixels, what).toBe(0);
+        expect(samePixels(d!), `${what}: ${d!.pixels} pixels, up to ${d!.maxChannelDelta} levels`).toBe(true);
       }
+      // Control: the tolerance never hides a real change. One character more in the surface's first text, on the
+      // surface still on screen, is not "the same pixels".
+      const live = compare!.locator(".cl-frame:not(.cl-frame--kept) [data-a2ui-surface]").first();
+      const before = await capture(live);
+      await live.evaluate((e) => {
+        const t = [...e.querySelectorAll("h1, h2, h3, p, span")].find((x) => x.childElementCount === 0 && (x.textContent ?? "").trim());
+        if (t) t.textContent = `${t.textContent}.`;
+      });
+      const control = await differing(compare!, before, await capture(live));
+      expect(control === null || !samePixels(control), "a one-character change is detected").toBe(true);
     });
   }
 });
@@ -328,7 +406,7 @@ test.describe("the reference corpus, 0.9.1 and 1.0", () => {
         const d = await differing(compare!, a.shot, b.shot);
         comparisons.push({ kind: "corpus", reference, surface: name, width: 1280, sameDom: !hostHidden, ...(hostHidden ? { explained: "1.0 also marks the component's host element aria-hidden and inert (web_core host accessibility)" } : {}), ...(d ?? { sizes: "differ" }) });
         expect(d, name).not.toBeNull();
-        expect(d!.pixels, name).toBe(0);
+        expect(samePixels(d!), `${name}: ${d!.pixels} pixels, up to ${d!.maxChannelDelta} levels`).toBe(true);
       }
     });
   }

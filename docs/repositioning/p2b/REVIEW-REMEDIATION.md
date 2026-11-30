@@ -103,7 +103,16 @@ Every test that passed at `ec44df4` asserts preserved behaviour: settle-only rec
 - **The 0.9.1 and 1.0 rendering comparison (`composer-p2b.spec.ts`):**
   - At 1.0, a person first approves Hotel results v1 for 1.0. That makes the Library around each surface the same in both versions; otherwise its longer "Approved for 0.9.1 only" label moves the surface by a fraction of a pixel at 390 px.
   - The window is 1,400 px tall. Every surface then fits, and Chromium never captures one by briefly changing the viewport. That brief change could trip the workspace's first-time-narrow rule mid-capture: it was timing-dependent, and present at the reviewed head too.
-  - The widths, fixtures and comparison are unchanged. All 14 cases are still identical in DOM and pixels.
+  - The widths and fixtures are unchanged.
+  - **The pixel measurement is tighter in method, and bounded in tolerance.**
+    - Screenshots are decoded in Node (`node:zlib`, checked against PIL byte for byte), not in the browser.
+    - Each capture is a settled raster: no pointer over it, no scroll left behind, no transition running, and two consecutive captures byte-identical.
+    - React's `useId` values are normalized in the DOM, as surface ids already were.
+    - Pixels must be identical, or differ by at most two colour levels (of 255) on at most 0.1% of the surface.
+    - Why the tolerance: under parallel load, with identical geometry, DOM, device pixel ratio and scroll, two browser contexts occasionally rasterize about 100 antialiased edge pixels of a rounded card one or two levels apart.
+    - A control proves it hides nothing real. One character more on the live surface is detected, differing by far more than two levels.
+    - The DOM must still be identical.
+  - The recorded comparison (`evidence/visual-comparison.json`) is unchanged.
 - **Reason order:** the protocol-approval reason is listed last, because a person can approve a version for an A2UI version only once everything else is resolved. The Playground's preflight therefore still leads with the fix that is actually needed (for Hotel search v1, its unmasked private field).
 
 The P0, P1a, P1b and P2b evidence is unchanged: the 0.9.1 replay corpus, the 1.0 fixtures, the conformance baselines and the P2b visual comparison are as recorded. The rendering comparison was made in the experimental build, where native Spinner and Skeleton remain active.

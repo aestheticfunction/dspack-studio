@@ -41,7 +41,8 @@ The mapping is the same in both versions, read from the accessibility tree in Ch
 **Method:**
 - each version in its own fresh browser context, at the same viewport and with the same fixture;
 - the rendered surface element captured before axe runs, with CSS animation frozen;
-- DOM compared with per-session surface ids normalized.
+- DOM compared with per-session surface ids normalized (and, since the review remediation, React's `useId` values).
+- Since the review remediation, pixels are decoded in Node and must be identical or differ by at most two colour levels on at most 0.1% of a surface (antialiased edges rasterized under parallel load), with a control that a one-character change is detected. The table below is the comparison as recorded.
 
 | Subject | Compared | Identical DOM and pixels | Explained differences |
 |---|---|---|---|
