@@ -1,6 +1,6 @@
 # S0: server-side authorization, architecture and implementation plan
 
-**Status:** a plan for decision, 2026-11-30. Nothing here is implemented, provisioned or deployed. No credential was created and Cloudflare is unchanged.
+**Status:** **accepted** by the product owner on 2026-11-30, subject to the refinements in [the owner's decisions](#the-owners-decisions-2026-11-30) (decisions 122 to 137 in [DECISIONS.md](../DECISIONS.md)). Where a refinement differs from the text below, the refinement governs; the places it changes are marked. Nothing here is implemented, provisioned or deployed. No credential was created and Cloudflare is unchanged.
 
 - **Starting point:** `f223ac88340bb4badf6aabc635f8f0ca0ca698ec` (P2b merged; production Worker version `49664371`). P2b is closed and is not reopened here.
 - **Starting architecture:** decisions 90 and 121, [SERVER-AUTHORIZATION-PROPOSAL.md](../m1/discovery/SERVER-AUTHORIZATION-PROPOSAL.md), [SERVER-AUTHORIZATION-RECOMMENDATION.md](../m1/discovery/SERVER-AUTHORIZATION-RECOMMENDATION.md), and the durable requirements at the end of [p2b/REVIEW-REMEDIATION.md](../p2b/REVIEW-REMEDIATION.md).
@@ -219,6 +219,7 @@ tool_records(id PK, session_id, commitment_key, tool, ok, entity_key, output_sha
 - The emitted messages are not kept, only their hash. A lost response is repaired by issuing a new surface.
 - `commitments.payload_json` is the literal payload from the server's own bound action, never the client's copy.
 - A unique partial index on `(credential_id, composition, version, definition_sha256, action) WHERE status IN ('pending','unknown')` is the duplicate guard. It does not include the A2UI version.
+  - **Not the final production guarantee (decision 132).** A new or rotated credential would pass this index. O8 is revisited before S2, where the guard must identify the consequential business operation itself, independently of protocol, session, surface and credential.
 
 ### 4.4 Hashes and pins
 
@@ -345,6 +346,7 @@ So access needs both stores to agree, and one is enough to refuse. A lagging dir
 
 - **A role or credential revoked while a request is in flight.** Both are transactions in one object. If the revocation commits first, the request is refused. If the request commits first, it stands, and the audit shows it earlier in the sequence.
 - **A tenant admin removed while granting a role.** The directory is the authority for tenant admins, and the object cannot check it atomically. One grant already in flight may complete. It is audited and can be revoked. This is the one accepted window.
+  - **Withdrawn by decision 124.** This window is not accepted unexamined. S1b defines the effective ordering of tenant-admin revocation, person disablement and in-flight project grants, tests both orders of each race, and states plainly any limitation that remains across the two stores, with the smallest safe alternative.
 - **A token still valid after the person leaves.** An Access token lasts until its session ends. That is why step 2 reads the directory on every request and nothing is cached.
 
 **Recovery and audit**
@@ -830,6 +832,26 @@ The three requested increments stand, with S1 split in three and S2 led by a ref
 | O12 | Whether and when to build the Composer admin panel | After S1c, experimental build only |
 | O13 | Credential lifetime, scopes and rotation overlap | 90 days at most; `discover`, `session`, `act`; 7 days of overlap |
 | O14 | New dependencies in `apps/authority` only: `wrangler`, `@cloudflare/vitest-plugin`, Vitest 4, `@cloudflare/workers-types`, `jose` | Approve |
+
+### The owner's decisions (2026-11-30)
+
+Recorded in full as decisions 122 to 137 in [DECISIONS.md](../DECISIONS.md).
+
+| # | Outcome |
+|---|---|
+| O1 | **Approved** for the initial synthetic pilot: startup compilation and one server-bundled contract. A pilot constraint, not a permanent one: the direction of customer-provided design systems is kept. No dynamic customer-contract compilation now |
+| O2 | **Approved:** the project's object is the authoritative project store; D1 is the directory, including explicitly defined tenant-level identity facts. Either authority unavailable or refusing refuses. **Refined:** the cross-storage race in [4.7](#47-authentication-and-authorization) is not accepted unexamined (above) |
+| O3 | **Approved:** a pin change suspends eligibility until a person re-approves. Historical approvals and validation evidence are kept, never mutated or carried forward. A future deployment preflight lists the approvals affected |
+| O4 | **Approved:** final-form, immutable candidates; `status` is data only; no local approval or check record is imported; packaged samples take the same lifecycle |
+| O5 | Direction accepted (a publication binds one approval identity; a restoration does not revive it). S1c |
+| O6 | Direction accepted (accepted commitments keep their recovery). Dispatch after a withdrawal is revisited before any real external tool |
+| O7 | Direction accepted (private inputs refused in the initial server execution pilot). S2 |
+| O8 | **To be revisited before S2** (decision 132 and [4.3](#43-the-project-authority-durable-object-sqlite)) |
+| O9 | **For the one-person synthetic pilot,** one person may hold author, approver and publisher, with the operations and permissions kept distinct, so that separation can be enforced later without an identity redesign. Manual settlement is an S2 decision |
+| O10 to O13 | Not decided. No account, hostname, retention, real credential or infrastructure decision is authorized |
+| O14 | **Approved:** the pinned Cloudflare runtime and testing dependencies, confined to the runtime-test or authority package where practical; `jose`; the existing pinned governance dependencies. No unrelated upgrade, methodology-framework installation, telemetry or model call |
+
+**The startup gate, as refined.** S1a's startup measurement uses a realistic bundled entry point and its startup profile, repeated cold starts, and reports the CPU profile and wall-clock time separately. The engineering target is **700 ms** for the representative authority startup profile, against the documented 1 s limit. Work stops, recommending build-time validator compilation, if startup approaches the limit without reasonable margin, not only if it exceeds it. A local measurement is not proof that a production deployment is eligible.
 
 ## 12. Recommended first implementation authorization
 
