@@ -110,7 +110,7 @@ export function buildCatalog(catalog: Record<string, any>, registry: Registry): 
   return { catalog: new Catalog(catalog.catalogId, impls), unimplemented, names };
 }
 
-/** The `$id` of the common types each 1.0 catalog's external references name (the pinned specification's). */
+/** The `$id` of the pinned specification's 1.0 common types, whose definitions the renderer holds. */
 export const COMMON_TYPES_V1_0_ID = "https://a2ui.org/specification/v1_0/common_types.json";
 
 const canonical = (v: unknown): string =>
@@ -132,13 +132,15 @@ function refsOf(node: unknown, out: string[] = []): string[] {
 /**
  * Why a 1.0 catalog's references cannot be resolved by this renderer, or an empty list.
  *
- * A 1.0 catalog refers to the common types by the relative reference `common_types.json#/$defs/…` (the emitter
- * ships them beside it as a companion, dspack-emit's `catalogCompanionSchemas`). The renderer resolves those
- * references against its own copy, `@a2ui/web_core`'s 1.0 standard definitions, and fetches nothing. So it checks:
+ * A 1.0 catalog refers to the common types by the relative reference `common_types.json#/$defs/…`; the emitter
+ * ships that document beside it as a companion (dspack-emit's `catalogCompanionSchemas`), under the `$id` the
+ * reference resolves to from the catalog's own. The renderer resolves those references against its own copy,
+ * `@a2ui/web_core`'s 1.0 standard definitions, and fetches nothing. So it checks:
  *  - every external reference names `common_types.json`, and every definition it names is one the renderer has;
- *  - each companion given is the 1.0 common types (by `$id`), and every definition the catalog uses is the same in
- *    the companion as in the renderer. A catalog emitted against other common types is refused, never rendered
- *    with the renderer's own in their place.
+ *  - each companion given is the document those references resolve to (its `$id` is `common_types.json` beside the
+ *    catalog's `$id`), and every definition the catalog uses is the same in it as in the renderer. A catalog
+ *    emitted against other common types (a 0.9 copy, an edited one) is refused, never rendered with the
+ *    renderer's own in their place.
  */
 export function companionIssues(catalog: Record<string, unknown>, companions?: ReadonlyArray<Record<string, unknown>>): string[] {
   const issues: string[] = [];
@@ -152,15 +154,22 @@ export function companionIssues(catalog: Record<string, unknown>, companions?: R
     else if (!Object.prototype.hasOwnProperty.call(V10_STANDARD_DEFS, m[1]!)) issues.push(`reference ${JSON.stringify(ref)} names a common type this renderer does not have`);
     else used.add(m[1]!);
   }
+  const base = typeof catalog.$id === "string" ? catalog.$id : typeof catalog.catalogId === "string" ? catalog.catalogId : undefined;
+  let resolved: string | undefined;
+  try {
+    resolved = base ? new URL("common_types.json", base).href : undefined;
+  } catch {
+    resolved = undefined;
+  }
   for (const companion of companions ?? []) {
-    if (companion.$id !== COMMON_TYPES_V1_0_ID) {
-      issues.push(`companion ${JSON.stringify(companion.$id)} is not the A2UI 1.0 common types (${COMMON_TYPES_V1_0_ID})`);
+    if (!resolved || companion.$id !== resolved) {
+      issues.push(`companion ${JSON.stringify(companion.$id)} is not the document the catalog's common_types.json references resolve to (${resolved ?? "the catalog has no $id"})`);
       continue;
     }
     const defs = (companion.$defs ?? {}) as Record<string, unknown>;
     for (const name of used) {
       if (canonical(defs[name]) !== canonical((V10_STANDARD_DEFS as Record<string, unknown>)[name])) {
-        issues.push(`the companion's common type ${name} differs from this renderer's`);
+        issues.push(`the companion's common type ${name} differs from this renderer's A2UI 1.0 definition`);
       }
     }
   }

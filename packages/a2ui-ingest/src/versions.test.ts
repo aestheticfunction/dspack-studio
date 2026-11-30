@@ -15,8 +15,10 @@ const catalogs = {
   astryx: { "0.9.1": read("../../contracts/out/catalog.v0_9_1.json"), "1.0": read("../../contracts/out/catalog.v1_0.json") },
   "shadcn-v3": { "0.9.1": read("../../contracts/out/catalog.shadcn-v3.v0_9_1.json"), "1.0": read("../../contracts/out/catalog.shadcn-v3.v1_0.json") },
 };
-/** The pinned 1.0 common types, as @a2ui/web_core 0.16.1 ships them (identical to dspack-emit's companion). */
-const commonTypes = read("../node_modules/@a2ui/web_core/src/v1_0/schemas/common_types.json");
+/** The pinned 1.0 common types, as @a2ui/web_core 0.16.1 ships them (the same definitions as dspack-emit's companion). */
+const upstreamCommonTypes = read("../node_modules/@a2ui/web_core/src/v1_0/schemas/common_types.json");
+/** The companion as dspack-emit ships it: those definitions, under the $id the catalog's relative references name. */
+const companionOf = (doc: any) => ({ ...upstreamCommonTypes, $id: new URL("common_types.json", doc.$id).href });
 const cases = {
   "0.9.1": read("../../../docs/repositioning/protocol-check/p0/cases/instances.json").cases as Array<{ id: string; messages: any[] }>,
   "1.0": read("../../../docs/repositioning/protocol-check/p0/cases/instances.v1_0.json").cases as Array<{ id: string; messages: any[] }>,
@@ -59,7 +61,7 @@ describe("1.0 catalog ingestion", () => {
   for (const ref of ["astryx", "shadcn-v3"] as const) {
     it(`${ref}: every component of the 1.0 catalog is renderable, as at 0.9.1, by the 1.0 loader`, () => {
       const doc = catalogs[ref]["1.0"];
-      const built = buildCatalogV1_0(doc, registryOf(doc), [commonTypes]);
+      const built = buildCatalogV1_0(doc, registryOf(doc), [companionOf(doc)]);
       expect(built.names).toEqual(Object.keys(doc.components));
       expect(built.names).toEqual(buildCatalog(catalogs[ref]["0.9.1"], registryOf(catalogs[ref]["0.9.1"])).names);
       expect(built.unimplemented).toEqual([]);
@@ -71,9 +73,16 @@ describe("1.0 catalog ingestion", () => {
 
   it("resolves the common types against the renderer's own, and refuses a catalog emitted against others", () => {
     const doc = catalogs.astryx["1.0"];
+    const commonTypes = companionOf(doc);
+    expect(commonTypes.$id).toBe("https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v1_0/common_types.json");
     expect(companionIssues(doc, [commonTypes])).toEqual([]);
     expect(companionIssues(doc)).toEqual([]);
-    expect(companionIssues(doc, [{ ...commonTypes, $id: "https://a2ui.org/specification/v0_9/common_types.json" }])).toEqual([expect.stringMatching(/is not the A2UI 1.0 common types/)]);
+    // Not the document the references resolve to: the upstream copy itself, or a 0.9 one.
+    expect(companionIssues(doc, [upstreamCommonTypes])).toEqual([expect.stringMatching(/is not the document the catalog's common_types.json references resolve to/)]);
+    expect(companionIssues(doc, [{ ...commonTypes, $id: "https://a2ui.org/specification/v0_9/common_types.json" }])).toHaveLength(1);
+    // The right place, other definitions: the 0.9 common types, or an edited copy.
+    const v09 = read("../node_modules/@a2ui/web_core/src/v0_9/schemas/common_types.json");
+    expect(companionIssues(doc, [{ ...v09, $id: commonTypes.$id }]).join(" ")).toMatch(/differs from this renderer's A2UI 1.0 definition/);
     const tampered = structuredClone(commonTypes);
     tampered.$defs.DynamicString.description = "changed";
     expect(companionIssues(doc, [tampered]).join(" ")).toMatch(/DynamicString differs from this renderer's/);
@@ -83,13 +92,13 @@ describe("1.0 catalog ingestion", () => {
     expect(companionIssues(unknown).join(" ")).toMatch(/does not have/);
     expect(() => buildCatalogV1_0(doc, registryOf(doc), [tampered])).toThrow(/cannot be resolved/);
     expect(() => buildCatalogV1_0(catalogs.astryx["0.9.1"], registryOf(doc))).toThrow(/not 1\.0/);
-    expect(COMMON_TYPES_V1_0_ID).toBe(commonTypes.$id);
+    expect(COMMON_TYPES_V1_0_ID).toBe(upstreamCommonTypes.$id);
   });
 
   it("catalogFor builds once per version and content, and keys 0.9.1 exactly as before", () => {
     const reg = registryOf(catalogs.astryx["1.0"]);
-    const a = catalogFor(catalogs.astryx["1.0"], reg, "1.0", [commonTypes]);
-    expect(catalogFor(structuredClone(catalogs.astryx["1.0"]), reg, "1.0", [structuredClone(commonTypes)])).toBe(a);
+    const a = catalogFor(catalogs.astryx["1.0"], reg, "1.0", [companionOf(catalogs.astryx["1.0"])]);
+    expect(catalogFor(structuredClone(catalogs.astryx["1.0"]), reg, "1.0", [structuredClone(companionOf(catalogs.astryx["1.0"]))])).toBe(a);
     const b = catalogFor(catalogs.astryx["0.9.1"], reg);
     expect(catalogFor(catalogs.astryx["0.9.1"], reg, "0.9.1")).toBe(b);
     expect(() => catalogFor(catalogs.astryx["0.9.1"], reg, "0.8" as never)).toThrow(/unsupported/);
@@ -100,7 +109,7 @@ describe("processing and renderer-generated actions in both versions", () => {
   for (const v of ["0.9.1", "1.0"] as const) {
     it(`${v}: the seven governed cases process without error, each surface in its own protocol version`, () => {
       const doc = catalogs.astryx[v];
-      const built = catalogFor(doc, registryOf(doc), v, v === "1.0" ? [commonTypes] : undefined);
+      const built = catalogFor(doc, registryOf(doc), v, v === "1.0" ? [companionOf(doc)] : undefined);
       expect(cases[v].map((c) => c.id)).toHaveLength(7);
       for (const c of cases[v]) {
         expect(checkVersions(v, doc, c.messages)).toEqual({ ok: true, version: v });
@@ -115,7 +124,7 @@ describe("processing and renderer-generated actions in both versions", () => {
 
     it(`${v}: an action is sent as the renderer-to-agent message of the surface's version`, async () => {
       const doc = catalogs.astryx[v];
-      const built = catalogFor(doc, registryOf(doc), v, v === "1.0" ? [commonTypes] : undefined);
+      const built = catalogFor(doc, registryOf(doc), v, v === "1.0" ? [companionOf(doc)] : undefined);
       const c = cases[v].find((x) => x.id === "hotel-results-repeated")!;
       const sent: any[] = [];
       const actions: any[] = [];

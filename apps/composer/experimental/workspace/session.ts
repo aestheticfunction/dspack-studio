@@ -425,7 +425,7 @@ export class PlaygroundSession {
   }
 
   /** A real event from the rendered screen: authorized now, then given to the host in the same step. */
-  async act(raw: { name: string; surfaceId: string; sourceComponentId: string; context?: Json }, label: string | null, options: { diagnostic?: boolean } = {}): Promise<ActResult | null> {
+  async act(raw: { name: string; surfaceId: string; sourceComponentId: string; context?: Json }, label: string | null, options: { diagnostic?: boolean; message?: unknown } = {}): Promise<ActResult | null> {
     const d = this.display;
     if (!d) return null;
     const event: ActionEvent = { name: raw.name, surfaceId: raw.surfaceId, sourceComponentId: raw.sourceComponentId, context: raw.context ?? {} };
@@ -440,8 +440,14 @@ export class PlaygroundSession {
     const known = this.host.isWithdrawn(d.reference.composition);
     const auth = await authorizeReference(this.ctx(), d.reference);
     if (!auth.ok) this.host.withdraw(d.reference.composition);
-    // Accepted or refused by the host now, with nothing awaited since the authority was read.
-    const result = this.host.act(event);
+    // Accepted or refused by the host now, with nothing awaited since the authority was read. A renderer-to-agent
+    // message (A2UI 1.0, P2b) is governed as the message itself: in the wrong version it is refused, never re-wrapped.
+    const result = options.message !== undefined ? this.host.actMessage(options.message) : this.host.act(event);
+    if (options.message !== undefined && typeof window !== "undefined") {
+      const w = window as unknown as { __a2uiActionMessages?: unknown[] };
+      const m = options.message as { version?: unknown; action?: Json };
+      (w.__a2uiActionMessages ??= []).push({ version: m.version, action: { ...m.action, context: recordable.context }, accepted: result.accepted, ...(result.accepted ? {} : { code: result.code }) });
+    }
     const summary = this.summary(d.instance, label, event, recordable, result);
     const fields = !result.accepted && result.fields ? Object.fromEntries(Object.entries(result.fields).map(([k, v]) => [k, this.fieldMessage(d.instance, k, v)])) : undefined;
     this.add({ kind: "action", reference: d.reference, label, event: recordable, accepted: result.accepted, consequential, summary, ...diagnostic, ...(result.accepted ? (result.commitment ? { key: result.commitment.key } : {}) : { code: result.code, reason: result.reason, ...(fields ? { fields } : {}), ...(result.key ? { key: result.key } : {}) }) });

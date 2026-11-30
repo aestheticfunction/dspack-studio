@@ -21,7 +21,9 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { A2uiCanvas, type A2uiClientAction } from "@dspack-studio/a2ui-ingest";
+import { type A2uiClientAction, type OutboundActionMessage } from "@dspack-studio/a2ui-ingest";
+import { ProtocolCanvas } from "./protocol-canvas";
+import { CorpusView } from "./corpus";
 import {
   createHost,
   createSessionId,
@@ -220,7 +222,46 @@ const GUIDE: Array<{ id: string; title: string; detail: string; composition: str
   { id: "confirm", title: "Try a confirmation step", detail: "Press Reserve: Composer shows what it would send. Nothing is booked.", composition: "hotel-results", version: 1, scenario: "confirm" },
 ];
 
-export function LibraryWorkspace({ start = "library" }: { start?: "library" | "playground" } = {}) {
+/**
+ * The A2UI version this workspace renders (P2b, experimental build only). 0.9.1 is the default and what every
+ * public build renders; 1.0 is an opt-in inside this experimental workspace. The workspace is keyed on it, so a
+ * switch starts new sessions with their own hosts: a session is one version (composer-core host.ts).
+ */
+export function ProtocolWorkspace({ start = "library" }: { start?: "library" | "playground" } = {}) {
+  const [a2uiVersion, setVersion] = useState<A2uiProtocol>(() => {
+    try {
+      return sessionStorage.getItem(PROTOCOL_KEY) === "1.0" ? "1.0" : "0.9.1";
+    } catch {
+      return "0.9.1";
+    }
+  });
+  const choose = (v: A2uiProtocol) => {
+    try {
+      sessionStorage.setItem(PROTOCOL_KEY, v);
+    } catch {
+      // Kept for this page only.
+    }
+    setVersion(v);
+  };
+  return <LibraryWorkspace key={a2uiVersion} start={start} a2uiVersion={a2uiVersion} onVersion={choose} />;
+}
+
+type A2uiProtocol = "0.9.1" | "1.0";
+/** Why authoring is paused at 1.0: its checks and records are 0.9.1's, and a 1.0 check is never stored. */
+const AUTHORING_AT_0_9_1 = "Authoring is available at A2UI 0.9.1. At 1.0, this workspace renders and checks the library but stores nothing; switch back to 0.9.1 to edit, approve or discard.";
+const PROTOCOL_KEY = "composer.experimental.workspace.a2uiVersion";
+
+/** A 1.0 check is a try-out: like a what-if, it writes no record, so 0.9.1 evidence is never replaced by it. */
+const storeFor = (v: A2uiProtocol) => (v === "0.9.1" ? browserStore() : null);
+
+/** Renderer-generated action messages seen in this tab, redacted, for the P2b evidence (experimental build only). */
+function noteActionMessage(message: OutboundActionMessage, redacted: { context: Json }) {
+  if (typeof window === "undefined") return;
+  const w = window as unknown as { __a2uiActionMessages?: unknown[] };
+  (w.__a2uiActionMessages ??= []).push({ version: message.version, action: { ...message.action, context: redacted.context } });
+}
+
+export function LibraryWorkspace({ start = "library", a2uiVersion = "0.9.1", onVersion }: { start?: "library" | "playground"; a2uiVersion?: A2uiProtocol; onVersion?: (v: A2uiProtocol) => void } = {}) {
   const layout = useLayout();
   const headerHeight = useHeaderHeight();
   const tall = useTallEnough();
@@ -241,7 +282,7 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
   const [shownKey, setShownKey] = useState<string | null>(null);
   const [showing, setShowing] = useState(false);
   // `name` is null for a button that sends nothing (an Astryx confirmation's "Not now"): the note says so (D0.1).
-  const [lastAction, setLastAction] = useState<{ name: string | null; label: string | null; context: Json; consequential: boolean } | null>(null);
+  const [lastAction, setLastAction] = useState<{ name: string | null; label: string | null; context: Json; consequential: boolean; envelope?: string } | null>(null);
   const [filter, setFilter] = useState("");
   const [announce, setAnnounce] = useState("");
   const [tab, setTab] = useState<Tab>("design");
@@ -267,13 +308,13 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
   const [selection, setSelection] = useState<{ key: string; item: number | null } | null>(null);
   const [leftView, setLeftView] = useState<"compositions" | "structure" | "agents">("compositions");
   // The workspace destination (Interactive Playground): the Library, or the Playground, in the same frame.
-  const [destination, setDestination] = useState<"library" | "playground">(start);
+  const [destination, setDestination] = useState<"library" | "playground" | "corpus">(start);
   const [launch, setLaunch] = useState<PlaygroundLaunch>(null);
   const launchN = useRef(0);
   // The Playground's session outlives a visit to the Library, until the designer starts another.
   const playgroundKeep = useRef<PlaygroundKeep>(newKeep());
   /** Change destination; on a phone, an open sheet belongs to the destination left behind, so it closes. */
-  const go = (to: "library" | "playground") => {
+  const go = (to: "library" | "playground" | "corpus") => {
     if (layout === "narrow") setOpen({ library: false, inspector: false });
     // A notice belongs to what the designer just did in the Library; it is not carried into another destination
     // or back, where the state it describes may since have changed (T10).
@@ -336,7 +377,7 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
         const store = browserStore();
         const stored = readRecord("library", store);
         const onboarding = readRecord("onboarding", store);
-        const governor = await governorFor("none");
+        const governor = await governorFor("none", undefined, a2uiVersion);
         const loaded = await loadLibrary(store);
         // The authority is read before any check runs: each approval below is bound to this generation (R2).
         const authority = await browserAuthority(store);
@@ -346,7 +387,7 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
         const hosts = new Map<string, Host>();
         for (const entry of loaded.library.entries) {
           for (const v of entry.versions) {
-            const check = await checkVersion(governor, v, store);
+            const check = await checkVersion(governor, v, a2uiVersion === "0.9.1" ? store : null);
             checks.set(versionKey(v.id, v.version), check);
             hosts.set(versionKey(v.id, v.version), await hostFor(governor, check));
           }
@@ -568,7 +609,7 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
    */
   const changeRules = async (next: WhatIf) => {
     if (!ready) return;
-    const governor = ready.governors.get(next) ?? (await governorFor(next));
+    const governor = ready.governors.get(next) ?? (await governorFor(next, undefined, a2uiVersion));
     ready.governors.set(next, governor);
     for (const e of ready.loaded.library.entries) {
       for (const v of e.versions) {
@@ -594,7 +635,7 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
     setNotice(null);
     setAnnounce("Running the checks…");
     // A try-out is never stored: its check writes no record, and it is kept only for this session.
-    const [result] = await Promise.all([checkVersion(governor, definition, whatIf === "none" ? browserStore() : null), new Promise((r) => setTimeout(r, 250))]);
+    const [result] = await Promise.all([checkVersion(governor, definition, whatIf === "none" ? storeFor(a2uiVersion) : null), new Promise((r) => setTimeout(r, 250))]);
     const latest = readyRef.current ?? ready;
     if (definition.status === "draft") latest.hosts.set(key, await hostFor(governor, result));
     else if (result.approval) latest.hosts.get(key)!.approve(definition.id, result.approval);
@@ -644,6 +685,7 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
 
   const startDraft = async () => {
     if (!ready || !definition) return;
+    if (a2uiVersion !== "0.9.1") return setNotice({ tone: "warn", text: AUTHORING_AT_0_9_1 });
     const r = await createDraft(ready.loaded, definition.id, browserStore());
     if (!r.ok) return setNotice({ tone: "bad", text: sentence(r.reason) });
     forgetHistory(versionKey(definition.id, r.version));
@@ -659,6 +701,7 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
   const promoteNow = async (block: BlockDefinition): Promise<string | null> => {
     const current = readyRef.current ?? ready;
     if (!current) return "The library is not loaded.";
+    if (a2uiVersion !== "0.9.1") return AUTHORING_AT_0_9_1;
     const r = await promoteBlockDraft(current.loaded, block, "Astryx", browserStore());
     if (!r.ok) return sentence(r.reason);
     const next = adopt(current, r.loaded);
@@ -685,6 +728,7 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
    */
   const applyEdit = (edit: (draft: CompositionDefinition) => void): Promise<string | null> => {
     if (!definition || definition.status !== "draft") return Promise.resolve("only a draft can be edited");
+    if (a2uiVersion !== "0.9.1") return Promise.resolve(AUTHORING_AT_0_9_1);
     const { id, version } = definition;
     const run = editQueue.current.then(async () => {
       const current = readyRef.current;
@@ -760,6 +804,7 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
 
   const discardNow = async () => {
     if (!ready || !definition) return;
+    if (a2uiVersion !== "0.9.1") return setNotice({ tone: "warn", text: AUTHORING_AT_0_9_1 });
     const r = await discardDraftVersion(ready.loaded, definition.id, definition.version, browserStore());
     setConfirm(null);
     if (!r.ok) return setNotice({ tone: "bad", text: sentence(r.reason) });
@@ -776,6 +821,7 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
 
   const approveNow = async () => {
     if (!ready || !definition) return;
+    if (a2uiVersion !== "0.9.1") return setNotice({ tone: "warn", text: AUTHORING_AT_0_9_1 });
     const governor = ready.governors.get("none")!;
     const generation = authorityRef.current ? (await authorityRef.current.read()).generation : 0;
     const r = await approveVersion(ready.loaded, governor, definition.id, definition.version, ready.checks.get("none")?.get(key), browserStore());
@@ -929,7 +975,7 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
 
   const instanceForLabels = shown?.ok ? shown.instance : null;
   const onAction = useCallback(
-    (action: A2uiClientAction) => {
+    (action: A2uiClientAction, message?: OutboundActionMessage) => {
       if (!ready || !definition) return;
       actionSeen.current = true;
       const a = action as unknown as { name: string; surfaceId: string; sourceComponentId: string; context?: Json };
@@ -938,9 +984,10 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
       // host yet; the same redaction applies, from the definition's own sensitive inputs.
       const event = { name: a.name, surfaceId: a.surfaceId, sourceComponentId: a.sourceComponentId, context: a.context ?? {} };
       const recordable = host ? host.redact(event) : redactEvent(event, definition);
+      if (message) noteActionMessage(message, recordable);
       const declared = definition.actions.find((x) => x.name === a.name);
       const label = controlLabel(instanceForLabels, a.sourceComponentId);
-      setLastAction({ name: a.name, label, context: recordable.context, consequential: !!declared?.consequential });
+      setLastAction({ name: a.name, label, context: recordable.context, consequential: !!declared?.consequential, ...(message ? { envelope: message.version } : {}) });
       setAnnounce(`${label ?? sentence(humanize(a.name))}: preview only, nothing runs in the Library.`);
     },
     [ready, key, definition, instanceForLabels],
@@ -1039,8 +1086,20 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
           <button className={`cl-dest__opt${destination === "playground" ? " cl-dest__opt--on" : ""}`} aria-current={destination === "playground" ? "page" : undefined} onClick={() => go("playground")} data-testid="dest-playground">
             Playground
           </button>
+          <button className={`cl-dest__opt${destination === "corpus" ? " cl-dest__opt--on" : ""}`} aria-current={destination === "corpus" ? "page" : undefined} onClick={() => go("corpus")} data-testid="dest-corpus" title="The reference surfaces of both design systems, at the selected A2UI version">
+            Corpus
+          </button>
         </div>
         <span className="cl-head__scope">Astryx sample</span>
+        {/* P2b: the A2UI version this workspace renders. 0.9.1 is every public build's; 1.0 is an opt-in here only.
+            Switching starts new sessions: a session, its hosts and their approvals are one version. */}
+        <label className="cl-head__protocol" title="Switching starts new sessions in that version: nothing on screen is carried over">
+          <span>A2UI</span>
+          <select className="st-input" value={a2uiVersion} onChange={(e) => onVersion?.(e.target.value === "1.0" ? "1.0" : "0.9.1")} disabled={!onVersion} data-testid="a2ui-version-select">
+            <option value="0.9.1">0.9.1 (default)</option>
+            <option value="1.0">1.0 (experimental)</option>
+          </select>
+        </label>
         <details className="cl-head__next">
           <summary>Coming next</summary>
           <div className="cl-head__pop" role="note">
@@ -1651,7 +1710,8 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
             scenario={scenario}
             outcome={outcome}
             onAction={onAction}
-            catalog={governor.catalog("0.9.1")}
+            catalog={governor.catalog(a2uiVersion)}
+            a2uiVersion={a2uiVersion}
             recheck={recheckNow}
             failing={failing}
             nameOf={nameOf}
@@ -1682,6 +1742,7 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
                     <strong>Preview only, not run.</strong> {lastAction.label ? <>&ldquo;{lastAction.label}&rdquo;</> : sentence(humanize(lastAction.name))} would send{" "}
                     {Object.keys(lastAction.context).length ? Object.entries(lastAction.context).map(([k, v]) => plainValue(k, v)).join(", ") : "nothing else"}.
                     {lastAction.consequential ? " In a running flow, this runs only once, and only from this confirmation." : ""}
+                    {lastAction.envelope ? <span data-testid="action-note-envelope"> As an A2UI {lastAction.envelope} action message.</span> : null}
                   </>
                 )}
               </p>
@@ -2213,6 +2274,18 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
     </aside>
   );
 
+  if (destination === "corpus")
+    return (
+      <Frame layout={layout} mode={frameMode} top={headerHeight} open={{ library: false, inspector: false }}>
+        {header}
+        <h1 className="cl-sr">Reference corpus</h1>
+        <CorpusView a2uiVersion={a2uiVersion} announce={setAnnounce} />
+        <div className="cl-sr" aria-live="polite">
+          {announce}
+        </div>
+      </Frame>
+    );
+
   if (destination === "playground")
     return (
       <Frame layout={layout} mode={frameMode} top={headerHeight} open={open}>
@@ -2248,7 +2321,8 @@ export function LibraryWorkspace({ start = "library" }: { start?: "library" | "p
             setOpen(layout === "wide" ? { library: true, inspector: true } : { library: false, inspector: true });
             setTimeout(() => panels.current.inspector?.focus(), 0);
           }}
-          catalog={ready.governors.get("none")!.catalog("0.9.1")}
+          catalog={ready.governors.get("none")!.catalog(a2uiVersion)}
+          a2uiVersion={a2uiVersion}
           announce={setAnnounce}
         />
         <div className="cl-sr" aria-live="polite">
@@ -2307,6 +2381,7 @@ function CanvasBody({
   outcome,
   onAction,
   catalog,
+  a2uiVersion,
   recheck,
   failing,
   nameOf,
@@ -2330,8 +2405,9 @@ function CanvasBody({
   definition: CompositionDefinition;
   scenario: Scenario | undefined;
   outcome: Outcome;
-  onAction: (a: A2uiClientAction) => void;
+  onAction: (a: A2uiClientAction, message?: OutboundActionMessage) => void;
   catalog: Json;
+  a2uiVersion: A2uiProtocol;
   recheck: () => void;
   /** Examples that failed the latest check under the current rules, if it failed. */
   failing: string[];
@@ -2362,7 +2438,7 @@ function CanvasBody({
         onClickCapture={dimmed ? undefined : (e) => onCanvasClick(e.target as HTMLElement)}
         ref={dimmed ? undefined : frameRef}
       >
-        <A2uiCanvas key={instance.surfaceId} catalog={catalog} registry={registry} messages={instance.messages as unknown[]} onAction={dimmed ? undefined : onAction} />
+        <ProtocolCanvas key={instance.surfaceId} a2uiVersion={a2uiVersion} catalog={catalog} registry={registry} messages={instance.messages as unknown[]} onAction={dimmed ? undefined : onAction} />
       </div>
       {!dimmed && <SelectionLayer key={instance.surfaceId} stage={stageRef} frame={frameRef} selected={selection.ids} primary={selection.primary} selectMode={selection.selectMode} onPick={selection.onPick} label={selection.label} />}
     </div>
@@ -2842,6 +2918,13 @@ const CSS = withWorkspaceChoices(`
 .cl[data-frame="fixed"] { height: calc(100dvh - var(--cl-top, 60px)); min-height: 0; overflow: hidden; }
 .cl :focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
 .cl-header-slot { display: flex; align-items: center; min-width: 0; }
+.cl-head__protocol { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--fg-dim); white-space: nowrap; }
+.cl-head__protocol select { font-size: 12px; padding: 2px 6px; min-height: 28px; }
+.cl-corpus { grid-column: 1 / -1; }
+.cl-corpus__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 0 4px; }
+.cl-corpus__title { font-size: 16px; margin: 0; margin-right: auto; }
+.cl-corpus__bar label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.cl-corpus code { overflow-wrap: anywhere; }
 .cl-head { display: inline-flex; align-items: center; gap: 10px; margin-left: 4px; position: relative; font-family: var(--sans); }
 .cl-dest { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
 .cl-dest__opt { font: inherit; font-size: 13px; padding: 3px 10px; min-height: 28px; background: transparent; border: 0; color: var(--fg-dim); cursor: pointer; }

@@ -20,7 +20,8 @@
  * Nothing is booked, paid or sent anywhere, and no model is used.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { A2uiCanvas, type A2uiClientAction } from "@dspack-studio/a2ui-ingest";
+import { type A2uiClientAction, type OutboundActionMessage } from "@dspack-studio/a2ui-ingest";
+import { ProtocolCanvas } from "./protocol-canvas";
 import type { Instance } from "@dspack-studio/composer-core/compositions";
 import { canvasScopeFor, registryFor } from "../../app/registries";
 import type { Authority } from "./authority";
@@ -74,6 +75,8 @@ export interface PlaygroundProps {
   /** Open an exact composition version in the Library, with its inspector. */
   openInLibrary: (target: { composition: string; version: number }) => void;
   catalog: Json;
+  /** The A2UI version the run renders in (P2b): its catalog is `catalog`, and its hosts were created for it. */
+  a2uiVersion?: "0.9.1" | "1.0";
   announce: (text: string) => void;
 }
 
@@ -402,14 +405,15 @@ export function PlaygroundView(props: PlaygroundProps) {
   );
 
   const onAction = useCallback(
-    (action: A2uiClientAction) => {
+    (action: A2uiClientAction, message?: OutboundActionMessage) => {
       const s = sessionRef.current;
       const d = s?.snapshot().display;
       if (!s || !d) return;
       actionSeen.current = true;
       setQuiet(null);
       const a = action as unknown as { name: string; surfaceId: string; sourceComponentId: string; context?: Json };
-      void s.act(a, labelOf(d.instance, a.sourceComponentId)).then(() => {
+      // At 1.0 the renderer's own message is what the host governs (Host.actMessage); at 0.9.1, the action, as before.
+      void s.act(a, labelOf(d.instance, a.sourceComponentId), message ? { message } : {}).then(() => {
         const r = [...s.snapshot().records].reverse().find((x) => x.kind === "agent");
         if (r && r.kind === "agent") announce(r.text);
       });
@@ -870,7 +874,7 @@ export function PlaygroundView(props: PlaygroundProps) {
           onInputCapture={(e) => onTyped(e.target as HTMLElement)}
           data-testid="pg-frame"
         >
-          <A2uiCanvas key={canvasKey!} catalog={props.catalog} registry={registry} messages={display.instance.messages as unknown[]} onAction={display.kind === "live" ? onAction : undefined} />
+          <ProtocolCanvas key={canvasKey!} a2uiVersion={props.a2uiVersion ?? "0.9.1"} catalog={props.catalog} registry={registry} messages={display.instance.messages as unknown[]} onAction={display.kind === "live" ? onAction : undefined} />
         </div>
       </div>
     </div>

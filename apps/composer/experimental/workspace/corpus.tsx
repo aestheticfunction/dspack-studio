@@ -1,0 +1,119 @@
+"use client";
+
+/**
+ * The reference corpus at the workspace's A2UI version (P2b, experimental build only).
+ *
+ * Every surface of Composer's two packaged references (shadcn/ui v3 and Astryx), emitted at build time by the same
+ * dspack-emit in 0.9.1 (app/demo/generated/emit.<id>.json, what Preview renders) and in 1.0
+ * (emit.<id>.v1_0.json, only ever imported here), drawn on each design system's own canvas in the version the
+ * workspace renders. Same fixture, same canvas, same viewport in both versions: the comparison the browser suite
+ * screenshots. A surface the emitter refused (a declared casualty) is listed with its reason and not drawn.
+ *
+ * Nothing runs here: an action is shown as the renderer-to-agent message the renderer wrote, never sent anywhere.
+ */
+import { useEffect, useMemo, useState, type FC } from "react";
+import type { A2uiClientAction, OutboundActionMessage } from "@dspack-studio/a2ui-ingest";
+import { canvasScopeFor, registryFor } from "../../app/registries";
+import { ProtocolCanvas } from "./protocol-canvas";
+
+type Json = Record<string, any>;
+type Reference = "shadcn" | "astryx";
+type Emitted = { catalog: Json; surfaces: Array<{ name: string; messages?: unknown[]; error?: string }> };
+
+const REFERENCES: Array<{ id: Reference; label: string }> = [
+  { id: "shadcn", label: "shadcn/ui v3" },
+  { id: "astryx", label: "Astryx" },
+];
+
+async function emittedFor(id: Reference, version: "0.9.1" | "1.0"): Promise<Emitted> {
+  if (version === "1.0") return (id === "shadcn" ? await import("../../app/demo/generated/emit.shadcn.v1_0.json") : await import("../../app/demo/generated/emit.astryx.v1_0.json")).default as unknown as Emitted;
+  return (id === "shadcn" ? await import("../../app/demo/generated/emit.shadcn.json") : await import("../../app/demo/generated/emit.astryx.json")).default as unknown as Emitted;
+}
+
+export const CorpusView: FC<{ a2uiVersion: "0.9.1" | "1.0"; announce: (text: string) => void }> = ({ a2uiVersion, announce }) => {
+  const [reference, setReference] = useState<Reference>("shadcn");
+  const [emitted, setEmitted] = useState<Emitted | null>(null);
+  const [surfaceName, setSurfaceName] = useState<string | null>(null);
+  const [sent, setSent] = useState<{ label: string; message: OutboundActionMessage } | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    setEmitted(null);
+    void emittedFor(reference, a2uiVersion).then((e) => {
+      if (cancelled) return;
+      setEmitted(e);
+      setSurfaceName((s) => (s && e.surfaces.some((x) => x.name === s) ? s : e.surfaces[0]?.name ?? null));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [reference, a2uiVersion]);
+
+  const surface = emitted?.surfaces.find((s) => s.name === surfaceName) ?? null;
+  const registry = useMemo(() => (emitted ? registryFor(reference, emitted.catalog) : null), [reference, emitted]);
+  const scope = canvasScopeFor(reference);
+  const onAction = (action: A2uiClientAction, message?: OutboundActionMessage) => {
+    const label = String((action as { name?: unknown }).name ?? "action");
+    if (message) {
+      setSent({ label, message });
+      announce(`${label}: shown as an A2UI ${message.version} action message, not sent.`);
+    } else announce(`${label}: not sent.`);
+  };
+
+  return (
+    <section className="cl-canvas cl-corpus" aria-labelledby="cl-corpus-title" data-testid="corpus" data-version={a2uiVersion}>
+      <div className="cl-corpus__bar">
+        <h2 id="cl-corpus-title" className="cl-corpus__title">
+          Reference corpus at A2UI {a2uiVersion}
+        </h2>
+        <label>
+          Design system{" "}
+          <select className="st-input" value={reference} onChange={(e) => setReference(e.target.value as Reference)} data-testid="corpus-reference">
+            {REFERENCES.map((r) => (
+              <option key={r.id} value={r.id}>
+                {r.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Surface{" "}
+          <select className="st-input" value={surfaceName ?? ""} onChange={(e) => setSurfaceName(e.target.value)} data-testid="corpus-surface" disabled={!emitted}>
+            {(emitted?.surfaces ?? []).map((s) => (
+              <option key={s.name} value={s.name}>
+                {s.name}
+                {s.error ? " (not emitted)" : ""}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <p className="cl-note">The same surfaces Preview draws, emitted by the same dspack-emit in A2UI {a2uiVersion}. Nothing here is sent anywhere.</p>
+      {!emitted || !registry ? (
+        <p className="cl-loading" role="status">
+          Loading the corpus…
+        </p>
+      ) : !surface ? null : surface.error ? (
+        <p className="cl-note" role="status" data-testid="corpus-refused">
+          Not emitted: {surface.error}
+        </p>
+      ) : (
+        <div className="cl-stage">
+          <div {...scope.attrs} className="cl-frame" style={{ background: scope.background }} data-project-canvas="corpus" data-testid="corpus-canvas">
+            <ProtocolCanvas key={`${reference}:${surface.name}:${a2uiVersion}`} a2uiVersion={a2uiVersion} catalog={emitted.catalog} registry={registry} messages={surface.messages ?? []} onAction={onAction} />
+          </div>
+        </div>
+      )}
+      {sent && (
+        <div className="cl-action" role="status" data-testid="corpus-action">
+          <p>
+            <strong>Not sent.</strong> {sent.label} as the renderer wrote it: <code>{JSON.stringify({ version: sent.message.version, action: { name: sent.message.action.name, context: sent.message.action.context } })}</code>
+          </p>
+          <button className="cl-tool" onClick={() => setSent(null)} aria-label="Dismiss the action message">
+            Dismiss
+          </button>
+        </div>
+      )}
+    </section>
+  );
+};

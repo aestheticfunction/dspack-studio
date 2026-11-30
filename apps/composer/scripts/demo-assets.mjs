@@ -98,19 +98,37 @@ function bakeProject(projectDir) {
     for (const w of warnings ?? []) findings.push({ gate: "A3", code: w.code, severity: "info", target: name, message: w.message });
   }
 
+  // The same surfaces emitted as A2UI 1.0, with the 1.0 catalog (P2b). Written to its own file, which only the
+  // experimental workspace imports: no default build reads it.
+  const v1_0 = [];
+  for (const { name, surface } of surfaces) {
+    try {
+      const r = emitSurface(surface, contract, { profile, a2uiVersion: "1.0" });
+      v1_0.push({ name, messages: r.messages, warnings: r.warnings });
+    } catch (e) {
+      if (e instanceof EmitSurfaceError) {
+        v1_0.push({ name, warnings: [], error: e.message });
+        continue;
+      }
+      throw e;
+    }
+  }
+
   return {
     ok: runs.every((r) => r.out.validation.pass),
     catalog: primary.catalog,
     report: primary.report.json,
     surfaces: emitted,
     findings,
+    v1_0: { catalog: runs[1].out.catalog, surfaces: v1_0 },
   };
 }
 
 mkdirSync(outDir, { recursive: true });
 for (const { id, dir } of PROJECTS) {
-  const emit = bakeProject(join(here, "..", dir));
+  const { v1_0, ...emit } = bakeProject(join(here, "..", dir));
   writeFileSync(join(outDir, `emit.${id}.json`), JSON.stringify(emit, null, 2));
+  writeFileSync(join(outDir, `emit.${id}.v1_0.json`), JSON.stringify(v1_0, null, 2));
   const nComp = Object.keys(emit.catalog.components).length;
   console.log(`[composer reference:${id}] emit.${id}.json: ${nComp} components, ${emit.surfaces.length} surfaces, ${emit.findings.length} findings`);
 }
