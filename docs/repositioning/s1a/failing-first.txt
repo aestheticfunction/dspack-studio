@@ -39,3 +39,21 @@ S1a failing-first evidence, 2026-11-30.
 
 3. With every change in place: composer-core 672 passed (672), composer 821 passed (821), worker-runtime 11 passed
    (11). No existing test file was edited.
+
+4. The shared gate preparation (the owner's option 2), 2026-11-30.
+
+   Against the S1a head before it (7e5a7db), src/compositions/shared-gates.test.ts cannot run: prepareGates does not
+   exist. Mutations of the implementation, each applied alone and restored:
+
+   S1  a governor given shared gates prepares its own anyway         shared-gates: 4 failed | 7 passed (11)
+   S2  the contract check is dropped                                 shared-gates: 1 failed | 10 passed (11)
+   S3  the profile check is dropped                                  shared-gates: 1 failed | 10 passed (11)
+   S4  the toolchain check is dropped                                shared-gates: 1 failed | 10 passed (11)
+   S5  the versions check is dropped                                 shared-gates: 1 failed | 10 passed (11)
+   S6  the compile-mode check is dropped                             shared-gates: 1 failed | 10 passed (11)
+   S7  shared catalogs are not frozen                                shared-gates: 2 failed | 9 passed (11)
+   S8  an unrecognised preparation is quietly replaced, not refused  shared-gates: 1 failed | 10 passed (11)
+   S9  eager compilation is skipped (shared and unshared)            shared-gates and compile: 2 failed | 15 passed (17)
+
+   With the implementation in place: composer-core 683 passed (683), composer 821 passed (821), worker-runtime 13
+   passed (13). No existing test file was edited.

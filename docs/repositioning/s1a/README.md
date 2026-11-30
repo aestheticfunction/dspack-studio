@@ -2,17 +2,22 @@
 
 **Status:** implemented locally on `claude/s1a-engine-portability`, a draft pull request, not merged or deployed. Authorized by decisions 134 and 135 ([DECISIONS.md](../DECISIONS.md)) on the S0 plan ([s0/README.md](../s0/README.md)). Nothing was provisioned, no Cloudflare resource or permission changed, no deployment workflow was added, and hosted AI stays off.
 
+**Since the first measurement.**
+- The owner accepted the functional implementation and its evidence, at `7e5a7db`, and chose option 2: one gate preparation shared by both governors, within this repository.
+- That optimization is now implemented and measured ([below](#startup-optimization-one-shared-gate-preparation)).
+- It cuts startup by about a third, but its slowest runs still pass the 700 ms target. So S1b is still not begun, and a narrowly scoped build-time compilation proposal is [below](#build-time-compilation-a-narrowly-scoped-proposal).
+
 ## The result
 
 | Gate | Result |
 |---|---|
-| Node and Worker identical: 12 packaged checks, 38 scenarios, both A2UI versions | **Met.** Every check, scenario, reason and pin, and the hash of every emitted batch, byte-identical |
+| Node and Worker identical: 12 packaged checks, 38 scenarios, both A2UI versions | **Met**, with and without the shared preparation. Every check, scenario, reason and pin, and the hash of every emitted batch, byte-identical |
 | No validator code generated from a request | **Met.** None generated while serving, counted inside the Worker; the runtime refuses it there anyway |
 | Negative controls | **Met.** Each control fails as it must (below) |
-| Realistic bundled entry point | **Met.** One bundle that builds both governors and loads the packaged library at startup, and evaluates eligibility as a server would |
-| Startup under the 700 ms engineering target with reasonable margin | **Not met** on the conservative measure. Whole-process startup CPU: median 745 ms, p90 871 ms, max 923 ms over 15 cold starts. The main isolate thread alone: median 461 ms, max 610 ms |
+| Realistic bundled entry point | **Met.** One bundle that builds both governors from one shared gate preparation and loads the packaged library at startup, and evaluates eligibility as a server would |
+| Startup under the 700 ms engineering target, with headroom across the whole distribution | **Not met.** With the shared preparation, whole-process startup CPU over two sessions (20 and 30 cold starts) is: median 508 and 471 ms, p90 644 and 628 ms, max 739 and 708 ms. The slowest runs exceed the target in both sessions. The original two-governor startup measured in the same sessions: median 785 and 763 ms, max 1048 and 1001 ms |
 
-**So S1a stops here, as the authorization requires, and S1b is not begun.** The functional result holds, and S1a's changes stand on their own. The startup margin is the open question, and it is the owner's to decide ([what is recommended](#recommendation)).
+**So S1a stops here, as the authorization requires, and S1b is not begun.** The functional result holds, and the optimization stands on its own: it is a third faster and changes no result.
 
 ## What changed
 
@@ -23,6 +28,7 @@
 | `apps/composer` (experimental workspace only) | `authority.ts`, `eligibility.ts` and `interaction.ts` now apply composer-core's rules and keep only the browser's own parts | Identical: the workspace's 410 tests pass with no test edited |
 | `apps/composer` | Three new default-artifact markers: the safety issue codes | The default build stays clean of them |
 | `packages/worker-runtime` (new, test-only) | The permanent Worker-runtime compatibility test, and the startup measurement | Nothing imports it; nothing is deployed from it |
+| `packages/composer-core` (the optimization) | `prepareGates(...)` makes one gate preparation (catalogs, catalog-gate results, A3 validators, companion schemas) that governors share through `createGovernor({ gates })` | None for any existing caller: without `gates`, a governor prepares its own, exactly as before |
 
 **The authority rules that moved, and what did not.**
 - **Moved, unchanged in behaviour:**
@@ -110,7 +116,10 @@ Each governor prepares and compiles **both** A2UI versions' catalogs and validat
 - **A local machine is not Cloudflare's.** These numbers are no proof of either outcome in production, and S1b would add a little more startup work (token verification, the Durable Object class, the router).
 - **The authorization's rule applies.** Startup approaches the platform limit without the margin the 700 ms target asks for, so work stops before S1b, with the recommendation below.
 
-## Recommendation
+## The first recommendation
+
+Made after the first measurement, and kept as it was. The owner chose option 2, which is implemented and measured in [the next section](#startup-optimization-one-shared-gate-preparation).
+
 
 **1. Build-time validator compilation, as the authorization names it.** Compile every validator at build time with Ajv's standalone code generation, and load the generated modules at startup, so that nothing is generated at runtime at all.
 
@@ -132,9 +141,128 @@ Each governor prepares and compiles **both** A2UI versions' catalogs and validat
 
 The owner's decision is needed: option 1, option 2 (with 1 later if needed), or acceptance of the current margin on the main-thread measure. S1b waits for it.
 
+## Startup optimization: one shared gate preparation
+
+### What it is
+
+- **Before.** Each governor prepared both A2UI versions' gates itself, whichever version it emits. The authority's two governors (0.9.1 and 1.0) therefore transformed both catalogs, ran both catalog gates and compiled every validator twice.
+- **Now: `prepareGates({ contract, profileJson, toolchain, versions?, compile? })`** prepares them once, for every gated A2UI version:
+  - the catalogs the contract and profile give;
+  - the catalog gates' results (A1, A2);
+  - the gate-A3 instance validators, with the 1.0 companion schema registered beside them.
+- **Sharing is explicit.** A governor uses the preparation through `createGovernor({ ..., gates })`, and each governor keeps its own `messageVersion`, emitter and profile. There is no process-wide cache: a preparation exists only where a caller made one, for as long as they hold it.
+- **The representative authority startup now does this:** one `prepareGates` call, then two governors that share it (`packages/worker-runtime/src/authority-startup.ts`). The original two-governor startup is kept beside it, for comparison (`authority-startup-independent.ts`).
+
+**What it guarantees, and where each guarantee is tested** (`packages/composer-core/src/compositions/shared-gates.test.ts`):
+
+| Requirement | How |
+|---|---|
+| Validation infrastructure only, never authorization state | The preparation holds catalogs, gate results and validators. The object a caller receives carries only its compatibility metadata: the contract, profile, toolchain and catalog hashes, the versions and the compile mode. The test pins that exact set of keys |
+| Used only where it was made for | `createGovernor` refuses a preparation whose contract hash, profile hash, toolchain hash (lint, emitter and runtime version), A2UI versions or compile mode differ from its own. It also refuses anything `prepareGates` did not make, even an object with identical fields: the catalogs and validators sit in a module-private `WeakMap` keyed by the object it issued. Each refusal is tested |
+| No wrong validators for another contract | A preparation is keyed to its inputs. A governor of another contract uses only its own preparation, and gives exactly what an independently prepared governor gives |
+| No mutation of what is shared | The shared catalogs, companion schemas and catalog-gate results are deeply frozen. Changing them throws, and so does changing the metadata |
+| No leakage through validator error state or reports | A validator's error list is read synchronously where it is used and copied into text. Catalog-gate failures are copied into each report. Interleaved gating through two governors reports exactly what independent governors report, earlier reports never change, and changing a report changes nothing for the next |
+| No cross-version contamination | Validators, catalogs and gate results are kept per A2UI version, as before. Both versions' results are identical to independent preparation |
+| Independent governors | Each governor keeps its own `messageVersion`, profile, emitter, lint and pins. `recheck` issues each governor's approvals with its own pins |
+| Lazy and eager keep their meaning | A lazy shared preparation compiles each validator once, on first use, for every governor that shares it. An eager one compiles everything while it is prepared, and nothing afterwards |
+| Existing callers unchanged | Without `gates`, a governor prepares its own gates from its own profile, unfrozen, exactly as before. The browser workspace does not use `prepareGates` |
+
+**Unchanged:**
+- every definition hash, pin, verdict, reason, refusal meaning and emitted message;
+- every historical fixture;
+- `COMPOSITIONS_RUNTIME_VERSION` (no semantic change was found).
+
+### Compilation
+
+Counted inside the Worker, from its first module (`packages/worker-runtime`, a build with `__COUNT_STARTUP__`):
+
+| Startup | Code generations at startup | While serving |
+|---|---|---|
+| Original: two governors, each preparing its own gates | 454 | 0 |
+| Optimized: one shared preparation | 238 | 0 |
+
+**Where the 238 come from**, counted in Node by stage:
+- dspack-gen's lint, at module scope: 11;
+- dspack-emit's `loadProfile`: 11;
+- dspack-emit's `transformFromJson`: 29 at 0.9.1 and 44 at 1.0;
+- dspack-emit's `validateCatalog` (gates A1, A2): 20 at 0.9.1 and 35 at 1.0;
+- composer-core's gate-A3 validators: 88.
+
+The difference between the two startups, 216, is exactly one preparation. The Worker test asserts it.
+
+### Measurements
+
+Same method as the first measurement, in two sessions on the same host, otherwise idle. The shared and original startups alternate with the control, each in a fresh process. All figures are startup minus control, in milliseconds.
+
+| | Shared, session 1 (20 runs) | Shared, session 2 (30 runs) | Original, session 1 | Original, session 2 |
+|---|---|---|---|---|
+| **Whole-process CPU** median / p90 / max | 508 / 644 / 739 | 471 / 628 / 708 | 785 / 985 / 1048 | 763 / 901 / 1001 |
+| **Main-thread CPU** median / p90 / max | 354 / 505 / 576 | 320 / 467 / 553 | 510 / 706 / 765 | 492 / 634 / 737 |
+| **Wall-clock** median / p90 / max | 372 / 519 / 590 | 349 / 483 / 566 | 531 / 767 / 786 | 508 / 665 / 753 |
+| Node: V8 profile, active main-thread time, median | 532 | | 830 | |
+
+- **Session 2, every run of the shared startup's whole-process CPU, sorted:** 384, 395, 432, 432, 433, 434, 434, 436, 447, 449, 452, 453, 468, 468, 470, 471, 472, 478, 484, 510, 518, 518, 518, 530, 551, 557, 575, 628, 629, 708.
+- **Bundle:** 888,563 bytes (167,240 gzipped), against 887,267 (167,078) for the original.
+- **Records:** [startup-results-shared.json](startup-results-shared.json) (session 2, with every sample) and [startup-results-shared-session1.json](startup-results-shared-session1.json). The first measurement stays in [startup-results.json](startup-results.json), unchanged.
+- **Where the time now goes** (Node's V8 profile, inclusive medians):
+  - the catalog transform: 126 ms;
+  - the catalog gates: 183 ms;
+  - Ajv compiling schemas: 326 ms, overlapping both of the above and the A3 validators;
+  - building the two governors: 2 ms.
+
+### What this means
+
+- **About a third faster, at every point of the distribution.** The shared preparation's startup is 62 to 71% of the original's, at the median, the p90 and the maximum, in both sessions.
+- **The target is met at the median and the p90, but not across the distribution.** Whole-process CPU has about 30% headroom at the median and 10% at the p90. The slowest run exceeds 700 ms in both sessions: one of the 30 runs in session 2, and at least one in session 1, which recorded no per-run samples.
+  - The main thread alone stays under 600 ms in every run. The owner's rule is not to rely on that measure alone.
+- **By the authorization's rule, the gate is not satisfied with reasonable headroom.** Work stops before S1b, with the proposal below. No further optimization was attempted.
+- **Local measurements cannot establish production startup on Cloudflare,** in either direction. Only an upload's `startup_time_ms` can, and that is not authorized.
+
+## Build-time compilation: a narrowly scoped proposal
+
+**Proposal B1: build the shared gate preparation at build time, within this repository. No package release is needed.**
+
+- **A build step,** in the authority's package, makes a prepared-gates artifact from the server-bundled contract and profile, under the pinned dspack-emit and Ajv:
+  - the catalogs, as JSON;
+  - the catalog gates' results (A1, A2), as data;
+  - the gate-A3 validators, as an ES module generated with Ajv's standalone code generation (`ajv/dist/standalone`, part of the Ajv 8 composer-core already pins), with its format validators included.
+- **At startup,** composer-core takes the artifact in place of `prepareGates`, through a new function next to it. Before any governor uses it, it checks:
+  - that the artifact names the governor's contract, profile and toolchain hashes;
+  - that each catalog's bytes match the artifact's catalog hashes.
+
+  It then wraps the generated validators exactly as `prepareGates` wraps compiled ones. The same compatibility checks, refusals, freezing and tests apply.
+- **What it removes from startup:** the catalog transform, the catalog gates and the A3 compilation, which are 216 of the 238 code generations. The profile shows at least 309 ms at the median for the transform and the catalog gates alone, before the A3 compilation.
+- **What it leaves:** module evaluation, about 22 code generations in dspack-gen's lint and dspack-emit's profile loading, loading the packaged library, and hashing. It must be measured, by the same method, before any claim.
+- **What it changes:**
+  - A1 and A2 are computed when the authority is built, not each time it starts. The artifact's catalog hashes, checked at startup, bind what was built to what runs.
+  - The artifact's hash should enter the server's toolchain pin. That suspends every approval when the artifact changes (decision 125), as any toolchain change does.
+  - Startup no longer compiles validators. It still generates the 22 remaining functions, so it still relies on the runtime allowing code generation at startup.
+- **How it is proved:**
+  - the same Worker equivalence test: 12 checks, 38 scenarios, both A2UI versions, every pin, reason and emitted-batch hash identical to Node;
+  - zero code generated while serving;
+  - new controls: a tampered artifact or a wrong catalog hash is refused;
+  - an artifact built from another contract fails the compatibility check.
+- **Package-release implications: none for B1.** It uses dspack-emit and Ajv as they are pinned, and changes only composer-core and the authority's build.
+
+**Proposal B2: only if code generation at startup must reach zero.** This one needs sibling releases, and a separate authorization.
+- **dspack-emit:** a release that ships its profile validator precompiled, or accepts one, so that `loadProfile` generates no code at runtime.
+- **dspack-gen:** a release that ships lint's surface-schema validator precompiled, instead of compiling it when its module loads.
+- **Consequences:**
+  - each release is a toolchain change, which suspends all approvals until people approve again (decision 125);
+  - each needs the usual sibling release sequence: merge, publish, verify, re-pin.
+
+**The owner's decision is needed:** B1 alone, B1 and then B2, or another course. S1b waits for it.
+
 ## Verification
 
 Run on the S1a head locally, and in CI on the pull request.
+
+**With the shared preparation** (the optimization):
+- **Unit:** composer-core 683 (672 + 11 new), composer 821 (unchanged, no test edited), worker-runtime 13 (11 + 2 new: the original two-governor startup, and the startup compilation counts).
+- **Typecheck:** clean in every package.
+- **CI:** the browser suites, exhibit, agent mode, default-artifact isolation and protocol P0 run on the pull request. The default and experimental builds do not use `prepareGates`; the record of that run is on the pull request.
+
+**At the first measurement:**
 
 | Check | Result |
 |---|---|
@@ -151,6 +279,24 @@ Run on the S1a head locally, and in CI on the pull request.
 | Protocol P0 conformance | Controls hold in all six validators; the P2b baseline is unchanged (CI) |
 
 ## Failing first
+
+**The shared preparation.**
+- Against the S1a head before it (`7e5a7db`), the new suite cannot run: `prepareGates` does not exist.
+- Nine mutations of the shared preparation, each made alone, are each caught by its tests:
+
+| Mutation | Tests failing |
+|---|---|
+| A governor given shared gates prepares its own anyway | 4 of 11 |
+| The contract check is dropped | 1 of 11 |
+| The profile check is dropped | 1 of 11 |
+| The toolchain check is dropped | 1 of 11 |
+| The versions check is dropped | 1 of 11 |
+| The compile-mode check is dropped | 1 of 11 |
+| Shared catalogs are not frozen | 2 of 11 |
+| An unrecognised preparation is quietly replaced instead of refused | 1 of 11 |
+| Eager compilation is skipped (with the compile suite) | 2 of 17 |
+
+**At the first measurement:**
 
 Recorded in [failing-first.txt](failing-first.txt).
 
