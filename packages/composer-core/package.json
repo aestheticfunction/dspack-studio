@@ -7,6 +7,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./authority": "./src/authority/index.ts",
     "./blocks": "./src/blocks/index.ts",
     "./compositions": "./src/compositions/index.ts"
   },

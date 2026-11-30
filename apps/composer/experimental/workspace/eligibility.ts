@@ -20,11 +20,11 @@
  * A historical approval never exempts a version. The packaged Hotel search v1 stays byte-identical and usable
  * in the Library's synthetic preview, but it is ineligible while its private field is unmasked (decision 53).
  */
-import { pinsFor, samePins, transitionIssues, type CompositionDefinition, type Governor, type Host } from "@dspack-studio/composer-core/compositions";
-import { approvalStanding, protocolApproval, type Authority, type AuthorityRecord, type ProtocolApproval } from "./authority";
-import { interactionIssues } from "./interaction";
+import { evaluateEligibility, type EligibilityFinding } from "@dspack-studio/composer-core/authority";
+import type { CompositionDefinition, Governor, Host } from "@dspack-studio/composer-core/compositions";
+import { browserPackagedApproval, type Authority, type AuthorityRecord, type ProtocolApproval } from "./authority";
+import { safetyIssueText } from "./interaction";
 import type { VersionCheck } from "./runtime";
-import { shaOf } from "./withdrawal";
 
 export interface EligibilityReason {
   kind: "status" | "authority" | "withdrawn" | "stale" | "protocol" | "checks" | "safety" | "promotion" | "intent";
@@ -42,6 +42,10 @@ export interface Eligibility {
   protocol: ProtocolApproval | null;
 }
 
+/**
+ * The rules are composer-core's (evaluateEligibility, S1a), evaluated with this browser's packaged approval; this
+ * function gives each finding the words a designer reads on this device.
+ */
 export async function agentEligibility(input: {
   definition: CompositionDefinition;
   host: Host | undefined;
@@ -54,42 +58,33 @@ export async function agentEligibility(input: {
   /** Where the version comes from: only a packaged definition carries the packaged approval. */
   origin: "packaged" | "device";
 }): Promise<Eligibility> {
-  const { definition: c, host, check, governor, authority, record, approvalGeneration } = input;
-  const sha = await shaOf(c);
-  const reasons: EligibilityReason[] = [];
-  if (c.status !== "approved") reasons.push({ kind: "status", text: "Only an approved version can be used by agents; this is a draft." });
-  if (!authority.available) reasons.push({ kind: "authority", text: `This browser cannot keep authorization safely (${authority.reason}), so nothing is eligible here.` });
-  // Withdrawal and staleness concern approvals; a draft has none, and says so above.
-  if (c.status === "approved") {
-    const standing = approvalStanding(record, c, sha, approvalGeneration ?? -1);
-    if (standing === "withdrawn") reasons.push({ kind: "withdrawn", text: "Its approval is withdrawn on this device." });
-    // Without an approval generation this tab holds no approval of it: never current (fail closed).
-    else if (approvalGeneration === undefined) reasons.push({ kind: "stale", text: "This tab holds no approval of it. Run its checks here." });
-    // Not withdrawn in the record, but this tab's approval predates a withdrawal (or this tab still refuses it).
-    else if (standing === "stale" || host?.isWithdrawn(c.id)) reasons.push({ kind: "stale", text: "It was withdrawn and restored since this tab checked it. Run its checks here." });
+  const evaluation = await evaluateEligibility({ ...input, packagedApproval: browserPackagedApproval(input.origin) });
+  const reasons = evaluation.findings.map((f): EligibilityReason => ({ kind: f.kind, text: textOf(f) }));
+  const isSafety = reasons.some((r) => r.kind === "safety");
+  const headline = reasons.length === 0 ? "Eligible for agents on this device. Not published: no agent can find it yet." : isSafety ? "Needs a safety update before agents can use it." : input.definition.status !== "approved" ? "Not eligible for agents: it is a draft." : "Not eligible for agents yet.";
+  return { eligible: evaluation.eligible, headline, reasons, technical: evaluation.technical, protocol: evaluation.protocol };
+}
+
+function textOf(f: EligibilityFinding): string {
+  switch (f.kind) {
+    case "status":
+      return "Only an approved version can be used by agents; this is a draft.";
+    case "authority":
+      return `This browser cannot keep authorization safely (${f.reason}), so nothing is eligible here.`;
+    case "withdrawn":
+      return "Its approval is withdrawn on this device.";
+    case "stale":
+      return f.why === "unheld" ? "This tab holds no approval of it. Run its checks here." : "It was withdrawn and restored since this tab checked it. Run its checks here.";
+    case "checks":
+      return "Its checks have not passed under the current rules, profile and toolchain.";
+    case "safety":
+      // The designer's words for the issue, without the fix it names (the inspector offers that).
+      return safetyIssueText(f.issue).replace(/ (Mask|Make|Declare) [^.]*before this version can be approved\.$/, "");
+    case "promotion":
+      return f.blocker;
+    case "intent":
+      return `${f.issue}.`;
+    case "protocol":
+      return f.why === "voided" ? `Its approval for A2UI ${f.messageVersion} ended when it was withdrawn. A person must approve it for A2UI ${f.messageVersion} again.` : `A person has not approved it for A2UI ${f.messageVersion}. Passing checks at ${f.messageVersion} does not approve it.`;
   }
-  const v = governor.messageVersion;
-  const protocol = c.status === "approved" ? protocolApproval(record, c, sha, v, input.origin) : null;
-  const current = !!check?.approval && check.definition === c && samePins(check.approval.pins, await pinsFor(governor, c));
-  if (c.status === "approved" && !current) reasons.push({ kind: "checks", text: "Its checks have not passed under the current rules, profile and toolchain." });
-  for (const i of interactionIssues(c)) reasons.push({ kind: "safety", text: i.text.replace(/ (Mask|Make|Declare) [^.]*before this version can be approved\.$/, "") });
-  for (const p of input.promotionBlockers) reasons.push({ kind: "promotion", text: p });
-  for (const t of transitionIssues(c)) reasons.push({ kind: "intent", text: `${t}.` });
-  // Last: a person can approve it for this A2UI version only once everything above is resolved.
-  if (protocol && !protocol.approved && protocol.why !== "withdrawn") {
-    reasons.push({
-      kind: "protocol",
-      text: protocol.why === "voided" ? `Its approval for A2UI ${v} ended when it was withdrawn. A person must approve it for A2UI ${v} again.` : `A person has not approved it for A2UI ${v}. Passing checks at ${v} does not approve it.`,
-    });
-  }
-  const safety = reasons.some((r) => r.kind === "safety");
-  const headline = reasons.length === 0 ? "Eligible for agents on this device. Not published: no agent can find it yet." : safety ? "Needs a safety update before agents can use it." : c.status !== "approved" ? "Not eligible for agents: it is a draft." : "Not eligible for agents yet.";
-  const w = record.withdrawn.find((x) => x.composition === c.id && x.version === c.version && x.compositionSha256 === sha);
-  return {
-    eligible: reasons.length === 0,
-    headline,
-    reasons,
-    technical: { compositionSha256: sha, authorityGeneration: record.generation, approvalGeneration: approvalGeneration ?? null, withdrawalGeneration: w?.generation ?? null, messageVersion: v, protocolApproval: protocol?.approved ? protocol.id : null },
-    protocol,
-  };
 }

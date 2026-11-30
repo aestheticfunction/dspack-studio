@@ -18,6 +18,7 @@
  * module writes is the bound field's own `type`, and only for that.
  */
 import { actionNameFor, findInStructure, statesWithElement, structureOf, type ActionSpec, type CompositionDefinition, type InputSpec, type PayloadValue, type StructureNode } from "@dspack-studio/composer-core/compositions";
+import { isMasked, safetyIssues, type SafetyIssue } from "@dspack-studio/composer-core/authority";
 
 type Json = Record<string, any>;
 
@@ -115,11 +116,8 @@ function nodesWithId(definition: CompositionDefinition, id: string): Json[] {
   return out;
 }
 
-/** Whether every field bound to this node hides what is typed (the contract's TextInput type "password"). */
-export function isMasked(definition: CompositionDefinition, nodeId: string): boolean {
-  const nodes = nodesWithId(definition, nodeId);
-  return nodes.length > 0 && nodes.every((n) => (n.props as Json | undefined)?.type === "password");
-}
+// Whether a field is masked is a safety rule, shared with any authority (composer-core/authority, S1a).
+export { isMasked };
 
 function setMasked(draft: CompositionDefinition, nodeId: string, masked: boolean) {
   for (const n of nodesWithId(draft, nodeId)) {
@@ -132,30 +130,25 @@ function setMasked(draft: CompositionDefinition, nodeId: string, masked: boolean
 
 /**
  * What a version still needs before it can be approved here, beyond its checks: a private field must be
- * masked on screen. Each problem comes with the change that fixes it.
+ * masked on screen. Each problem comes with the change that fixes it. The rules are composer-core's
+ * (safetyIssues); the words and the fixes are the designer's side of them.
  */
 export function interactionIssues(definition: CompositionDefinition): Array<{ node: string; text: string; fix: InputChange; fixLabel: string }> {
-  const unmasked = definition.inputs
-    .filter((i) => i.sensitive && !isMasked(definition, i.node))
-    .map((i) => ({ node: i.node, text: `${words(i.name)} is private, but its field shows what is typed. Mask it before this version can be approved.`, fix: { op: "update", name: i.name, patch: { sensitive: true } } as InputChange, fixLabel: "Mask the field" }));
-  // Safeguards R4: a field drawn as a password is treated as holding a secret. It must be declared private, so its
-  // value is redacted from everything recorded and never carried into a replacement.
-  const drawn = new Set<string>();
-  const visit = (n: Json) => {
-    if (!n || typeof n !== "object") return;
-    if (n.component === "text-input" && typeof n.id === "string" && (n.props as Json | undefined)?.type === "password") drawn.add(n.id);
-    for (const c of (n.children ?? []) as Json[]) visit(c);
-    for (const c of (n.else ?? []) as Json[]) visit(c);
-  };
-  for (const st of definition.states) visit(st.template as unknown as Json);
-  const notPrivate = [...drawn].flatMap((node) => {
-    const input = definition.inputs.find((i) => i.node === node);
-    if (input?.sensitive) return [];
-    return input
-      ? [{ node, text: `${words(input.name)} is drawn as a password but is not private, so what is typed could be recorded. Make it private before this version can be approved.`, fix: { op: "update", name: input.name, patch: { sensitive: true } } as InputChange, fixLabel: "Make it private" }]
-      : [{ node, text: `The “${node}” field is drawn as a password but takes no declared input. Declare it and make it private before this version can be approved.`, fix: { op: "declare", node } as InputChange, fixLabel: "Declare the field" }];
+  return safetyIssues(definition).map((issue) => {
+    const text = safetyIssueText(issue);
+    if (issue.code === "private-unmasked") return { node: issue.node, text, fix: { op: "update", name: issue.input, patch: { sensitive: true } } as InputChange, fixLabel: "Mask the field" };
+    // Safeguards R4: a field drawn as a password is treated as holding a secret. It must be declared private, so its
+    // value is redacted from everything recorded and never carried into a replacement.
+    if (issue.code === "password-not-private") return { node: issue.node, text, fix: { op: "update", name: issue.input, patch: { sensitive: true } } as InputChange, fixLabel: "Make it private" };
+    return { node: issue.node, text, fix: { op: "declare", node: issue.node } as InputChange, fixLabel: "Declare the field" };
   });
-  return [...unmasked, ...notPrivate];
+}
+
+/** The designer's words for one safety issue, ending with the fix that resolves it. */
+export function safetyIssueText(issue: SafetyIssue): string {
+  if (issue.code === "private-unmasked") return `${words(issue.input)} is private, but its field shows what is typed. Mask it before this version can be approved.`;
+  if (issue.code === "password-not-private") return `${words(issue.input)} is drawn as a password but is not private, so what is typed could be recorded. Make it private before this version can be approved.`;
+  return `The “${issue.node}” field is drawn as a password but takes no declared input. Declare it and make it private before this version can be approved.`;
 }
 
 // ---- Input changes -------------------------------------------------------------------------------------------
