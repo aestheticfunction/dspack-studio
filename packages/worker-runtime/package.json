@@ -1,0 +1,25 @@
+{
+  "name": "@dspack-studio/worker-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "description": "S1a: the permanent Worker-runtime compatibility test. Bundles the governed engine and the authority's shared rules as a Worker, runs them in the local Cloudflare Worker runtime (workerd, through miniflare, with no account and nothing sent to Cloudflare), and requires results identical to Node's for every packaged check at both A2UI versions, with no code generated after startup. Also measures startup (scripts/startup.mjs). Test-only: nothing imports it and nothing is deployed from it.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json",
+    "startup": "node scripts/startup.mjs"
+  },
+  "dependencies": {
+    "@dspack-studio/composer-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@aestheticfunction/dspack-gen": "0.5.0",
+    "@types/node": "^22.0.0",
+    "esbuild": "0.28.1",
+    "miniflare": "5.20261113.0-beta",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0",
+    "zod": "3.25.76"
+  }
+}
