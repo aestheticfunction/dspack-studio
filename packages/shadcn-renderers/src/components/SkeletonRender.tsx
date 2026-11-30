@@ -4,7 +4,10 @@
  *
  * Accessibility, in both A2UI versions (P2b): hidden (0.9.1 `aria-hidden`, 1.0 `@accessibility.hidden`) is set on
  * the placeholder itself, so a screen reader is not walked through empty boxes; the containing region announces the
- * wait once. Nothing is added when the surface does not ask for it (shadcn does not set it either).
+ * wait once. Nothing is added when the surface does not ask for it (shadcn does not set it either). Under reduced
+ * motion it does not pulse: it stays a static muted placeholder (motion-reduce:animate-none).
+ *
+ * Activated only by an experimental build (native-loading.ts), not by `shadcnRegistry`.
  */
 import { type FC } from "react";
 import { cn } from "../cn";
@@ -16,7 +19,7 @@ export const SkeletonRender: FC<any> = ({ props }) => {
     <div
       data-slot="skeleton"
       {...(hidden ? { "aria-hidden": true } : {})}
-      className={cn("bg-accent animate-pulse rounded-md", typeof props.className === "string" ? props.className : undefined)}
+      className={cn("bg-accent animate-pulse motion-reduce:animate-none rounded-md", typeof props.className === "string" ? props.className : undefined)}
     />
   );
 };

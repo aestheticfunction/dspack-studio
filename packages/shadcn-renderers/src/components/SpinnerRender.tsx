@@ -8,7 +8,10 @@
  * - a label the surface gives (0.9.1 `aria-label`, 1.0 `@accessibility.label`) replaces "Loading"; with none,
  *   "Loading" stays, as shadcn ships it;
  * - hidden (0.9.1 `aria-hidden`, 1.0 `@accessibility.hidden`) is set on the same element, so a spinner inside a
- *   control that already announces the wait is announced once, by the control.
+ *   control that already announces the wait is announced once, by the control;
+ * - under reduced motion it does not spin: the arc stays, a static loading indication (motion-reduce:animate-none).
+ *
+ * Activated only by an experimental build (native-loading.ts), not by `shadcnRegistry`.
  */
 import { type FC } from "react";
 import { cn } from "../cn";
@@ -31,7 +34,7 @@ export const SpinnerRender: FC<any> = ({ props, accessibilityRef }) => {
       aria-label={label ?? "Loading"}
       {...(hidden ? { "aria-hidden": true } : {})}
       data-slot="spinner"
-      className={cn("size-4 animate-spin", typeof props.className === "string" ? props.className : undefined)}
+      className={cn("size-4 animate-spin motion-reduce:animate-none", typeof props.className === "string" ? props.className : undefined)}
     >
       <path d="M21 12a9 9 0 1 1-6.219-8.56" />
     </svg>

@@ -11,8 +11,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { emitSurface, loadProfile } from "@aestheticfunction/dspack-emit";
-import { SpinnerRender } from "./components/SpinnerRender";
-import { SkeletonRender } from "./components/SkeletonRender";
+import { nativeLoadingRenders, SkeletonRender, SpinnerRender, withNativeLoading } from "./native-loading";
 import { shadcnRegistry } from "./registry";
 
 const read = (rel: string) => JSON.parse(readFileSync(new URL(rel, import.meta.url), "utf8"));
@@ -35,6 +34,9 @@ describe("Spinner", () => {
     expect(html).toMatch(/^<svg[^>]*role="status"/);
     expect(html).toContain('aria-label="Loading"');
     expect(html).toContain("animate-spin");
+    // Reduced motion: it stops spinning and stays a visible arc with its status name (computed in the browser:
+    // e2e/composer-p2b.spec.ts).
+    expect(html).toContain("motion-reduce:animate-none");
     expect(html).not.toContain("aria-hidden");
   });
 
@@ -66,19 +68,24 @@ describe("Spinner", () => {
 describe("Skeleton", () => {
   it("a sized, pulsing placeholder with no role, and no aria-hidden unless asked for", () => {
     const html = skeleton({ className: "h-4 w-40" });
-    expect(html).toBe('<div data-slot="skeleton" class="bg-accent animate-pulse rounded-md h-4 w-40"></div>');
+    expect(html).toBe('<div data-slot="skeleton" class="bg-accent animate-pulse motion-reduce:animate-none rounded-md h-4 w-40"></div>');
     expect(html).not.toContain("role=");
   });
 
   it("hidden goes on the placeholder itself: 0.9.1 aria-hidden, 1.0 @accessibility.hidden", () => {
     for (const props of [{ className: "h-4 w-16", "aria-hidden": true }, { className: "h-4 w-16", "@accessibility": { hidden: true } }]) {
-      expect(skeleton(props)).toBe('<div data-slot="skeleton" aria-hidden="true" class="bg-accent animate-pulse rounded-md h-4 w-16"></div>');
+      expect(skeleton(props)).toBe('<div data-slot="skeleton" aria-hidden="true" class="bg-accent animate-pulse motion-reduce:animate-none rounded-md h-4 w-16"></div>');
     }
   });
 
-  it("is in the registry beside Spinner, with provenance tagging", () => {
+  it("is activated beside Spinner only through native-loading, with provenance tagging; the default registry has neither (P2b review B1)", () => {
+    expect(shadcnRegistry.custom.Spinner).toBeUndefined();
+    expect(shadcnRegistry.custom.Skeleton).toBeUndefined();
+    const activated = withNativeLoading(shadcnRegistry);
+    expect(activated.custom.Spinner).toBe(nativeLoadingRenders.Spinner);
+    expect(Object.keys(activated.custom).sort()).toEqual([...Object.keys(shadcnRegistry.custom), "Skeleton", "Spinner"].sort());
     for (const name of ["Spinner", "Skeleton"]) {
-      const html = renderToStaticMarkup(createElement((shadcnRegistry.custom as any)[name], { props: {}, context: { componentModel: { id: `x-${name}` } } }));
+      const html = renderToStaticMarkup(createElement((activated.custom as any)[name], { props: {}, context: { componentModel: { id: `x-${name}` } } }));
       expect(html).toContain(`data-a2ui-component="${name}"`);
       expect(html).toContain(`data-a2ui-id="x-${name}"`);
     }

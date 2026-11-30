@@ -23,7 +23,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { type A2uiClientAction, type OutboundActionMessage } from "@dspack-studio/a2ui-ingest";
 import { ProtocolCanvas } from "./protocol-canvas";
 import type { Instance } from "@dspack-studio/composer-core/compositions";
-import { canvasScopeFor, registryFor } from "../../app/registries";
+import { canvasScopeFor, registryFor } from "./registries";
 import type { Authority } from "./authority";
 import type { CompositionReference } from "./discovery";
 import { Icon } from "./icons";

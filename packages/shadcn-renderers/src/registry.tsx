@@ -25,8 +25,6 @@ import { MetadataListRender } from "./components/MetadataListRender";
 import { DialogRender } from "./components/DialogRender";
 import { SelectRender } from "./components/SelectRender";
 import { AlertRender } from "./components/AlertRender";
-import { SpinnerRender } from "./components/SpinnerRender";
-import { SkeletonRender } from "./components/SkeletonRender";
 
 const renders = {
   Text: TextRender,
@@ -43,9 +41,8 @@ const renders = {
   Dialog: DialogRender,
   Select: SelectRender,
   Alert: AlertRender,
-  // P2b: native, with the approved accessibility mapping (see each render).
-  Spinner: SpinnerRender,
-  Skeleton: SkeletonRender,
+  // Spinner and Skeleton have native renders (P2b), activated only by an experimental build until a manual
+  // screen-reader evaluation is done: see native-loading.ts. Here, as before P2b, they fall back to wireframe.
 };
 
 export const shadcnRegistry: Registry = {
