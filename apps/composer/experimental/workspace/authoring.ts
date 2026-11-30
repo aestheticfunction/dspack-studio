@@ -31,6 +31,7 @@ import {
   type Scenario,
   type ScenarioResult,
 } from "@dspack-studio/composer-core/compositions";
+import { approveProtocolChange, type Authority } from "./authority";
 import { interactionIssues } from "./interaction";
 import type { BlockDefinition } from "@dspack-studio/composer-core/blocks";
 import { definitionIssues, promotionBlockers, validated, type LoadedLibrary, type VersionCheck } from "./runtime";
@@ -168,7 +169,7 @@ export type ApproveResult =
  * it written, in one write of the versions record. Only then is it exposed. The leftover draft copy is
  * removed afterwards; if that removal cannot be written, loading ignores the copy (runtime.ts).
  */
-export async function approveVersion(loaded: LoadedLibrary, governor: Governor, id: string, version: number, check: VersionCheck | undefined, store: KeyValueStore | null): Promise<ApproveResult> {
+export async function approveVersion(loaded: LoadedLibrary, governor: Governor, id: string, version: number, check: VersionCheck | undefined, store: KeyValueStore | null, authority?: Authority): Promise<ApproveResult> {
   const draft = loaded.library.get(id, version);
   if (!draft || draft.status !== "draft") return { ok: false, reason: "only a draft can be approved" };
   if (!(await checkIsCurrent(governor, draft, check))) return { ok: false, reason: "run the checks on this exact draft first; approval needs a passing check of the current version" };
@@ -204,13 +205,21 @@ export async function approveVersion(loaded: LoadedLibrary, governor: Governor, 
   const evidence = readRecord("approvals", store);
   if (evidence.status !== "incompatible") writeRecord("approvals", withApproval(evidence.value, approvalRecord(again.approval)), store);
   const origin = new Map(loaded.origin).set(key, "device");
+  // The person approved what they checked: this definition in the A2UI version in use, and no other (P2b review).
+  // The definition's approval is kept above whatever happens here; without this record agents cannot use it.
+  let protocolWarning: string | undefined;
+  if (authority) {
+    const a = authority.available ? await authority.update(approveProtocolChange(r.approved, again.approval.pins.compositionSha256, governor.messageVersion, "device")) : ({ ok: false, reason: authority.reason ?? "unavailable" } as const);
+    if (!a.ok) protocolWarning = `The version is approved, but its approval for A2UI ${governor.messageVersion} could not be recorded (${a.reason}), so agents cannot use it yet.`;
+  }
+  const warning = [cleaned.ok ? null : "The approved version is recorded; the old draft copy could not be removed and will be ignored.", protocolWarning].filter(Boolean).join(" ");
   return {
     ok: true,
     loaded: withLibrary(loaded, r.library, { drafts, approved, retired }, origin),
     approved: r.approved,
     approval: again.approval,
     scenarios: again.scenarios,
-    ...(cleaned.ok ? {} : { warning: "The approved version is recorded; the old draft copy could not be removed and will be ignored." }),
+    ...(warning ? { warning } : {}),
   };
 }
 

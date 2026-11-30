@@ -20,6 +20,18 @@ function memory(): KeyValueStore {
 }
 
 /** A Library-like context: one host and check per version, approvals bound to generation 0. */
+/**
+ * The device's authority, one per store, as a browser has one per origin: every approval a person records (through
+ * approveVersion, as the Library does) and every context made from that store read the same record (P2b review:
+ * a person's approval is protocol-specific and lives in the authority, never in a check).
+ */
+const devices = new WeakMap<object, ReturnType<typeof sharedMemory>>();
+const deviceOf = (store: object) => {
+  let d = devices.get(store);
+  if (!d) devices.set(store, (d = sharedMemory()));
+  return d;
+};
+
 async function contextFor(loaded: LoadedLibrary, shared = sharedMemory()): Promise<DiscoveryContext & { shared: typeof shared }> {
   const governor = await governorFor();
   const hosts = new Map<string, Host>();
@@ -72,10 +84,10 @@ describe("discovery", () => {
     const fixed = await editDraft(made.loaded, "hotel-search", 2, (d) => applyInputChange(d, interactionIssues(d)[0]!.fix), store);
     if (!fixed.ok) throw new Error(fixed.reason);
     const draft = fixed.loaded.library.get("hotel-search", 2)!;
-    const approved = await approveVersion(fixed.loaded, governor, "hotel-search", 2, await checkVersion(governor, draft, store), store);
+    const approved = await approveVersion(fixed.loaded, governor, "hotel-search", 2, await checkVersion(governor, draft, store), store, memoryAuthority(deviceOf(store)));
     if (!approved.ok) throw new Error(approved.reason);
     loaded = approved.loaded;
-    const ctx = await contextFor(loaded);
+    const ctx = await contextFor(loaded, deviceOf(store));
     const entry = (await discover(ctx, { examples: true })).eligible.find((e) => e.reference.composition === "hotel-search")!;
     expect(entry.reference.version).toBe(2);
     expect(entry.inputs.find((i) => i.name === "memberNumber")).toEqual({ name: "memberNumber", kind: "text", required: false, private: true });
@@ -123,7 +135,7 @@ describe("discovery", () => {
     const block = (await promotableBlocks()).find((b) => b.id === "auth-form")!;
     const p = await promoteBlockDraft(await loadLibrary(store), block, "Astryx", store);
     if (!p.ok) throw new Error(p.reason);
-    let ctx = await contextFor(p.loaded);
+    let ctx = await contextFor(p.loaded, deviceOf(store));
     const excluded = (await discover(ctx)).excluded.find((x) => x.reference.composition === "auth-form")!;
     expect(excluded.reasons.map((r) => r.kind)).toEqual(expect.arrayContaining(["status", "promotion"]));
     // Resolve it as the promotion walkthrough does, then approve.
@@ -156,9 +168,9 @@ describe("discovery", () => {
     const pw = loaded.library.get("auth-form", 1)!.inputs.find((i) => i.node === "password")!;
     await edit((d) => applyInputChange(d, { op: "update", name: pw.name, patch: { sensitive: true } }));
     const draft = loaded.library.get("auth-form", 1)!;
-    const approved = await approveVersion(loaded, governor, "auth-form", 1, await checkVersion(governor, draft, store), store);
+    const approved = await approveVersion(loaded, governor, "auth-form", 1, await checkVersion(governor, draft, store), store, memoryAuthority(deviceOf(store)));
     if (!approved.ok) throw new Error(approved.reason);
-    ctx = await contextFor(approved.loaded);
+    ctx = await contextFor(approved.loaded, deviceOf(store));
     const found = (await discover(ctx)).eligible.find((e) => e.reference.composition === "auth-form")!;
     expect(found.inputs.find((i) => i.name === pw.name)).toMatchObject({ private: true });
   });
@@ -170,10 +182,10 @@ describe("discovery", () => {
     const e = await editDraft(loaded, "hotel-results", 2, (d) => void setLeadsTo(d, "choose", ["confirm"]), store);
     if (!e.ok) throw new Error(e.reason);
     const draft = e.loaded.library.get("hotel-results", 2)!;
-    const a = await approveVersion(e.loaded, governor, "hotel-results", 2, await checkVersion(governor, draft, store), store);
+    const a = await approveVersion(e.loaded, governor, "hotel-results", 2, await checkVersion(governor, draft, store), store, memoryAuthority(deviceOf(store)));
     if (!a.ok) throw new Error(a.reason);
     loaded = a.loaded;
-    const ctx = await contextFor(loaded);
+    const ctx = await contextFor(loaded, deviceOf(store));
     const v2 = (await discover(ctx)).eligible.find((x) => x.reference.version === 2)!;
     expect(v2.actions.find((x) => x.name === "choose")!.intendedNext).toEqual(["confirm"]);
     expect(v2.compatibility.compositionsSidecar).toBe("0.3");

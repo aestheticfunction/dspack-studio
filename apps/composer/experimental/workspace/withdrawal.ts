@@ -17,9 +17,14 @@
  *
  * Withdrawal is not supersession: approving a newer version supersedes nothing, and withdrawing one authorizes
  * no other.
+ *
+ * Protocols (P2b review). A withdrawal is composition-wide: it applies to the definition in every A2UI version.
+ * A restoration is a person's approval of the one version it is made in (the governor's message version), recorded
+ * in the same transaction; every other version's approval stays void until a person approves it there. Surfaces
+ * shown before the withdrawal stay unusable after the restoration (host.ts): only fresh ones are issued.
  */
 import { compositionPins, recheck, type CompositionDefinition, type Governor, type Host, type ScenarioResult } from "@dspack-studio/composer-core/compositions";
-import { approvalStanding, EMPTY_AUTHORITY, lastWithdrawalGeneration, reinstateChange, restoreChange, undoWithdrawChange, withdrawalFor, withdrawalsFor, withdrawChange, type Authority, type AuthorityRecord } from "./authority";
+import { approvalStanding, approveProtocolChange, EMPTY_AUTHORITY, lastWithdrawalGeneration, reinstateChange, restoreChange, undoWithdrawChange, withdrawalFor, withdrawalsFor, withdrawChange, type Authority, type AuthorityRecord } from "./authority";
 
 export const shaOf = async (c: CompositionDefinition): Promise<string> => (await compositionPins(c)).compositionSha256;
 
@@ -56,8 +61,9 @@ export async function withdrawApproval(options: { definition: CompositionDefinit
  * Restore a withdrawn approval: a person's decision, and a check that passes now. Also used when another tab
  * restored it: this tab is authorized again only by its own check, run here.
  */
-export async function restoreApproval(options: { governor: Governor; definition: CompositionDefinition; host: Host; authority: Authority }): Promise<LifecycleResult> {
+export async function restoreApproval(options: { governor: Governor; definition: CompositionDefinition; host: Host; authority: Authority; origin?: "packaged" | "device" }): Promise<LifecycleResult> {
   const { governor, definition: c, host, authority } = options;
+  const protocol = governor.messageVersion;
   if (!authority.available) return { ok: false, reason: `nothing can be restored here: ${authority.reason}` };
   const sha = await shaOf(c);
   const before = await authority.read();
@@ -73,7 +79,7 @@ export async function restoreApproval(options: { governor: Governor; definition:
   let record: AuthorityRecord;
   if (seen.length) {
     // Compare and set on exactly the withdrawals the checks began under: any change to them refuses.
-    const u = await authority.update(restoreChange(c, sha, seen));
+    const u = await authority.update(restoreChange(c, sha, seen, protocol));
     if (!u.ok) return { ok: false, reason: `the restoration could not be recorded on this device, so it stays withdrawn: ${u.reason}` };
     if (!u.changed) return { ok: false, reason: "it changed in another tab while the checks ran (withdrawn again, or already restored); nothing was restored here. Run the checks again" };
     record = u.record;
@@ -89,6 +95,13 @@ export async function restoreApproval(options: { governor: Governor; definition:
   if (!r.approved) {
     if (seen.length) await authority.update(reinstateChange(c, sha, seen));
     return { ok: false, reason: r.reason };
+  }
+  if (!seen.length) {
+    // Restored in another tab, perhaps in another A2UI version: this person's restoration here is their approval
+    // of this version, recorded only if no current one exists.
+    const a = await authority.update(approveProtocolChange(c, sha, protocol, options.origin ?? "packaged"));
+    if (!a.ok) return { ok: true, record, scenarios: fresh.scenarios, approvalGeneration: checkedAt, warning: `Restored in this tab, but its approval for A2UI ${protocol} could not be recorded (${a.reason}), so agents cannot use it yet.` };
+    record = a.record;
   }
   return { ok: true, record, scenarios: fresh.scenarios, approvalGeneration: checkedAt };
 }

@@ -16,6 +16,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { expect, test, type Browser, type Locator, type Page } from "@playwright/test";
+import { approvePackagedFor } from "./a2ui-version";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
@@ -96,7 +97,14 @@ async function differing(page: Page, a: Buffer, b: Buffer): Promise<{ pixels: nu
  * the antialiasing of rounded corners by one level. Same viewport, same fixture, nothing carried over.
  */
 async function fresh(browser: Browser, width: number, v: "0.9.1" | "1.0"): Promise<{ page: Page; close: () => Promise<void> }> {
-  const ctx = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+  // Tall enough that every surface fits in the window: a surface taller than the window is captured by briefly
+  // changing Chromium's viewport, which the workspace's layout reacts to mid-capture. Width is what rendering depends on.
+  const ctx = await browser.newContext({ viewport: { width, height: 1400 }, reducedMotion: "reduce" });
+  // Approval is per A2UI version (P2b review). The packaged Hotel results v1 is approved for 0.9.1; at 1.0 a person
+  // approves it first, through the Library, so the Library around each surface is the same in both versions (its
+  // label would otherwise say "Approved for 0.9.1 only", and at 390 px its longer label moves the surface by a
+  // fraction of a pixel). What is compared is the rendering, never the approval.
+  if (v === "1.0") await approvePackagedFor(ctx, v);
   const page = await ctx.newPage();
   await open(page, v);
   return { page, close: () => ctx.close() };
@@ -201,7 +209,8 @@ test.describe("the seven governed cases, 0.9.1 and 1.0", () => {
       for (const v of ["0.9.1", "1.0"] as const) {
         const { page, close } = await fresh(browser, width, v);
         for (const [composition, scenario] of CASES) {
-          if (width < 900 && (await page.getByTestId("composition-library").getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
+          // At every width, so a closed panel never hides the next composition.
+          if ((await page.getByTestId("composition-library").getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
           const item = page.getByTestId(`library-item-${composition}`);
           if ((await item.getAttribute("aria-current")) !== "true") await item.click();
           if (width < 900 && (await page.getByTestId("composition-library").getAttribute("data-library")) === "open") await page.keyboard.press("Escape");

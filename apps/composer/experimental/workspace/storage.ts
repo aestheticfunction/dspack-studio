@@ -337,11 +337,28 @@ export function writeRecord<K extends RecordKind>(kind: K, value: Shapes[K], sto
 }
 
 /**
- * Keep the latest approval record per composition version. A record is replaced only by a newer approval
- * of the same version, which recheck issued and the caller converted with approvalRecord; a failed re-check
- * produces no record, so it never replaces the last valid one.
+ * Keep the latest check record per composition version and A2UI version (P2b review N1). A record is replaced
+ * only by a newer passing check of the same version in the same A2UI version, which recheck issued and the caller
+ * converted with approvalRecord; a failed re-check produces no record, so it never replaces the last valid one.
+ * Records of the same composition version in other A2UI versions coexist: checking one never overwrites
+ * another's. A historical record that names no A2UI version (written before P2b) is kept as evidence and never
+ * replaced. A record is evidence of a check, never a person's approval (authority.ts).
  */
 export function withApproval(stored: StoredApprovals, record: ApprovalRecord): StoredApprovals {
-  const others = stored.records.filter((r) => !(r.composition === record.composition && r.version === record.version));
-  return { records: [...others, record].sort((a, b) => `${a.composition}@${a.version}`.localeCompare(`${b.composition}@${b.version}`)) };
+  const same = (r: ApprovalRecord) => r.composition === record.composition && r.version === record.version && r.pins.messageVersion === record.pins.messageVersion;
+  const others = stored.records.filter((r) => !same(r));
+  const order = (r: ApprovalRecord) => `${r.composition}@${String(r.version).padStart(6, "0")}/${r.pins.messageVersion ?? ""}`;
+  return { records: [...others, record].sort((a, b) => order(a).localeCompare(order(b))) };
+}
+
+/**
+ * The stored check record of a composition version in an A2UI version, and the A2UI versions other records of it
+ * name. Without a record for that version, a historical record naming none is returned (it reads as needing a
+ * re-check, never as current).
+ */
+export function approvalRecordFor(stored: StoredApprovals, c: { id: string; version: number }, messageVersion: string): { record: ApprovalRecord | undefined; others: string[] } {
+  const mine = stored.records.filter((r) => r.composition === c.id && r.version === c.version);
+  const record = mine.find((r) => r.pins.messageVersion === messageVersion) ?? mine.find((r) => r.pins.messageVersion === undefined);
+  const others = [...new Set(mine.map((r) => r.pins.messageVersion).filter((v): v is NonNullable<typeof v> => v !== undefined && v !== messageVersion))].sort();
+  return { record, others };
 }

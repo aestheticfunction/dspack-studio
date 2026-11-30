@@ -71,7 +71,7 @@ const keyOf = (c: { id: string; version: number }) => `${c.id}@${c.version}`;
 
 async function eligibilityOf(ctx: DiscoveryContext, c: CompositionDefinition, record: Awaited<ReturnType<Authority["read"]>>) {
   const k = keyOf(c);
-  return agentEligibility({ definition: c, host: ctx.hosts.get(k), check: ctx.checks.get(k), governor: ctx.governor, authority: ctx.authority, record, approvalGeneration: ctx.approvalGen.get(k), promotionBlockers: await promotionBlockers(ctx.loaded, c) });
+  return agentEligibility({ definition: c, host: ctx.hosts.get(k), check: ctx.checks.get(k), governor: ctx.governor, authority: ctx.authority, record, approvalGeneration: ctx.approvalGen.get(k), promotionBlockers: await promotionBlockers(ctx.loaded, c), origin: ctx.loaded.origin.get(k) === "device" ? "device" : "packaged" });
 }
 
 /** The minimum an agent needs, from the definition alone: names and kinds, never values. */

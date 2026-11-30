@@ -185,17 +185,25 @@ export function approvalRecord(approval: Approval): ApprovalRecord {
   };
 }
 
+/** What differs between a stored record and the current pins. "protocol": another A2UI version, or none named. */
+export type ChangedPin = "protocol" | "contract" | "profile" | "toolchain" | "composition" | "interaction";
+
 export type ApprovalState =
   | { status: "none" }
   | { status: "current" }
-  /** The record was made under other rules, another toolchain or another definition: a re-check is needed. */
-  | { status: "needs-recheck"; changed: Array<"contract" | "profile" | "toolchain" | "composition" | "interaction"> };
+  /** The record was made under other rules, another toolchain, another definition or another A2UI version: a re-check is needed. */
+  | { status: "needs-recheck"; changed: ChangedPin[] };
 
-/** Whether a stored approval record still matches a version under the current governor. */
+/**
+ * Whether a stored check record still matches a version under the current governor. A record is evidence of one
+ * A2UI version (its pins' messageVersion): one of another version, or a historical one that names none (written
+ * before P2b), never reads as current; it reads as needing a re-check, with "protocol" changed.
+ */
 export async function approvalStatus(record: ApprovalRecord | undefined, governor: Governor, c: CompositionDefinition): Promise<ApprovalState> {
   if (!record || record.composition !== c.id || record.version !== c.version) return { status: "none" };
   const now = pinsWith(governor, await compositionPins(c));
-  const changed: Array<"contract" | "profile" | "toolchain" | "composition" | "interaction"> = [];
+  const changed: ChangedPin[] = [];
+  if (record.pins.messageVersion !== now.messageVersion) changed.push("protocol");
   if (record.pins.contractSha256 !== now.contractSha256) changed.push("contract");
   if (record.pins.profileSha256 !== now.profileSha256) changed.push("profile");
   if (record.pins.toolchainSha256 !== now.toolchainSha256) changed.push("toolchain");

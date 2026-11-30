@@ -36,6 +36,7 @@
  */
 import { createHost, describeGuard, REDACTED, type ActionEvent, type ActResult, type CompositionDefinition, type FocusHint, type Host, type Instance, type Outcome, type ShowResult } from "@dspack-studio/composer-core/compositions";
 import { commitmentJournal, keptCommitments, pendingFor, type ListableStore } from "./commitments";
+import { actionDiagnostic } from "./action-diagnostic";
 import { agentCatalog, authorizeReference, discover, type CompositionReference, type DiscoveryContext, type DiscoveryResult } from "./discovery";
 import type { EligibilityReason } from "./eligibility";
 import { evaluateCompletion, type Completeness } from "./completeness";
@@ -445,8 +446,8 @@ export class PlaygroundSession {
     const result = options.message !== undefined ? this.host.actMessage(options.message) : this.host.act(event);
     if (options.message !== undefined && typeof window !== "undefined") {
       const w = window as unknown as { __a2uiActionMessages?: unknown[] };
-      const m = options.message as { version?: unknown; action?: Json };
-      (w.__a2uiActionMessages ??= []).push({ version: m.version, action: { ...m.action, context: recordable.context }, accepted: result.accepted, ...(result.accepted ? {} : { code: result.code }) });
+      // The allowlisted form only (action-diagnostic.ts): the raw message is validated by the host and never kept.
+      (w.__a2uiActionMessages ??= []).push({ ...actionDiagnostic(options.message, recordable.context), accepted: result.accepted, ...(result.accepted ? {} : { code: result.code }) });
     }
     const summary = this.summary(d.instance, label, event, recordable, result);
     const fields = !result.accepted && result.fields ? Object.fromEntries(Object.entries(result.fields).map(([k, v]) => [k, this.fieldMessage(d.instance, k, v)])) : undefined;

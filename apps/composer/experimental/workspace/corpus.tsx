@@ -14,7 +14,8 @@
  */
 import { useEffect, useMemo, useState, type FC } from "react";
 import type { A2uiClientAction, OutboundActionMessage } from "@dspack-studio/a2ui-ingest";
-import { canvasScopeFor, registryFor } from "../../app/registries";
+import { canvasScopeFor, registryFor } from "./registries";
+import { contextKeys } from "./action-diagnostic";
 import { ProtocolCanvas } from "./protocol-canvas";
 
 type Json = Record<string, any>;
@@ -49,7 +50,8 @@ export const CorpusView: FC<{ a2uiVersion: "0.9.1" | "1.0"; announce: (text: str
   // What is shown is always what was loaded for the current reference and version, never the previous one's.
   const emitted = loaded?.key === key ? loaded.emitted : null;
   const [surfaceName, setSurfaceName] = useState<string | null>(null);
-  const [sent, setSent] = useState<{ label: string; message: OutboundActionMessage } | null>(null);
+  // Only what is shown is kept: the version, the action's name and its context's keys, never a value (P2b review N6).
+  const [sent, setSent] = useState<{ label: string; version: string; name: string; keys: string[] } | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -69,7 +71,7 @@ export const CorpusView: FC<{ a2uiVersion: "0.9.1" | "1.0"; announce: (text: str
   const onAction = (action: A2uiClientAction, message?: OutboundActionMessage) => {
     const label = String((action as { name?: unknown }).name ?? "action");
     if (message) {
-      setSent({ label, message });
+      setSent({ label, version: String(message.version), name: String(message.action.name), keys: contextKeys(message.action.context) });
       announce(`${label}: shown as an A2UI ${message.version} action message, not sent.`);
     } else announce(`${label}: not sent.`);
   };
@@ -121,7 +123,7 @@ export const CorpusView: FC<{ a2uiVersion: "0.9.1" | "1.0"; announce: (text: str
       {sent && (
         <div className="cl-action" role="status" data-testid="corpus-action">
           <p>
-            <strong>Not sent.</strong> {sent.label} as the renderer wrote it: <code>{JSON.stringify({ version: sent.message.version, action: { name: sent.message.action.name, context: sent.message.action.context } })}</code>
+            <strong>Not sent.</strong> {sent.label}, as an A2UI {sent.version} action message the renderer wrote, its context's fields named and no value shown: <code>{JSON.stringify({ version: sent.version, action: { name: sent.name, context: sent.keys } })}</code>
           </p>
           <button className="cl-tool" onClick={() => setSent(null)} aria-label="Dismiss the action message">
             Dismiss

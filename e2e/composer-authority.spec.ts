@@ -176,6 +176,8 @@ test.describe("agent eligibility (R4)", () => {
 });
 
 test.describe("legacy authorization migration (finding 1)", () => {
+  // A device that has never kept a version-2 authorization record: at 1.0, without the packaged approval's record.
+  test.use({ packagedApproval: false });
   const LEGACY = "composer.experimental.workspace.authorization";
   async function withLegacy(page: Page, value: string) {
     await page.addInitScript(([k, v]) => {

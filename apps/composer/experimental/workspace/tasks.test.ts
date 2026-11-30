@@ -46,7 +46,19 @@ function memory(): ListableStore {
   };
 }
 
-async function contextFor(loaded: LoadedLibrary, store: ListableStore, shared = sharedMemory()): Promise<PlaygroundContext> {
+/**
+ * The device's authority, one per store, as a browser has one per origin: every approval a person records (through
+ * approveVersion, as the Library does) and every context made from that store read the same record (P2b review:
+ * a person's approval is protocol-specific and lives in the authority, never in a check).
+ */
+const devices = new WeakMap<object, ReturnType<typeof sharedMemory>>();
+const deviceOf = (store: object) => {
+  let d = devices.get(store);
+  if (!d) devices.set(store, (d = sharedMemory()));
+  return d;
+};
+
+async function contextFor(loaded: LoadedLibrary, store: ListableStore, shared = deviceOf(store)): Promise<PlaygroundContext> {
   const governor = await governorFor();
   const hosts = new Map<string, Host>();
   const checks = new Map<string, VersionCheck>();
@@ -62,7 +74,7 @@ async function contextFor(loaded: LoadedLibrary, store: ListableStore, shared = 
 /** Run a packaged draft's checks and approve it through the existing lifecycle (what a person does in the Library). */
 async function approve(loaded: LoadedLibrary, id: string, version: number, store: ListableStore): Promise<LoadedLibrary> {
   const governor = await governorFor();
-  const r = await approveVersion(loaded, governor, id, version, await checkVersion(governor, loaded.library.get(id, version)!, store), store);
+  const r = await approveVersion(loaded, governor, id, version, await checkVersion(governor, loaded.library.get(id, version)!, store), store, memoryAuthority(deviceOf(store)));
   if (!r.ok) throw new Error(r.reason);
   return r.loaded;
 }
@@ -415,7 +427,7 @@ describe("completeness: no false positives", () => {
     if (!made.ok) throw new Error(made.reason);
     const fixed = await editDraft(made.loaded, "hotel-search", 2, (d) => applyInputChange(d, interactionIssues(d)[0]!.fix), store);
     if (!fixed.ok) throw new Error(fixed.reason);
-    const approved = await approveVersion(fixed.loaded, governor, "hotel-search", 2, await checkVersion(governor, fixed.loaded.library.get("hotel-search", 2)!, store), store);
+    const approved = await approveVersion(fixed.loaded, governor, "hotel-search", 2, await checkVersion(governor, fixed.loaded.library.get("hotel-search", 2)!, store), store, memoryAuthority(deviceOf(store)));
     if (!approved.ok) throw new Error(approved.reason);
     loaded = approved.loaded;
     const ctx = await contextFor(loaded, store);
