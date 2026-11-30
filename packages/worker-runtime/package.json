@@ -6,9 +6,10 @@
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
-    "test": "vitest run",
-    "typecheck": "tsc -p tsconfig.json",
-    "startup": "node scripts/startup.mjs"
+    "prepare-gates": "node scripts/prepare-gates.mjs",
+    "test": "node scripts/prepare-gates.mjs && vitest run",
+    "typecheck": "node scripts/prepare-gates.mjs && tsc -p tsconfig.json",
+    "startup": "node scripts/prepare-gates.mjs && node scripts/startup.mjs"
   },
   "dependencies": {
     "@dspack-studio/composer-core": "workspace:*"

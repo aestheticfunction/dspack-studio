@@ -14,12 +14,14 @@
  *   3. A V8 CPU profile of evaluating the same bundle in Node (a separate process per run), for where the time
  *      goes. Another V8 version and another host: an attribution, not a measurement of workerd.
  *
- * Two entries are measured, alternating with the control in one session: the representative authority startup (one
- * gate preparation shared by both governors) and the original two-governor startup it replaced. Each entry's code
- * generation is also counted, in a separate build that installs the counter before any other module evaluates.
+ * Three entries are measured, alternating with the control in one session: the representative authority startup (B1:
+ * the gate preparation built at build time, verified and loaded), the shared-preparation startup it replaced, and
+ * the original two-governor startup. Each entry's code generation is also counted, in a separate build that installs
+ * the counter before any other module evaluates. Run through `pnpm startup`, which builds the artifact first.
  *
- * Usage: node scripts/startup.mjs [runs=15] [out=docs/repositioning/s1a/startup-results-shared.json]
- * The first measurement (two governors only) is kept as it was, in docs/repositioning/s1a/startup-results.json.
+ * Usage: node scripts/startup.mjs [runs=15] [out=docs/repositioning/s1a/startup-results-b1.json]
+ * The earlier measurements are kept as they were: startup-results.json (two governors) and
+ * startup-results-shared.json and startup-results-shared-session1.json (the shared preparation).
  * Nothing is sent anywhere. Linux only (it reads /proc).
  */
 import { execFileSync, spawnSync } from "node:child_process";
@@ -30,7 +32,7 @@ import { Miniflare } from "miniflare";
 import { bundle, ROOT, RUNTIME, workerOptions } from "./bundle.mjs";
 
 const runs = Number(process.argv[2] ?? 15);
-const outFile = process.argv[3] ?? join(ROOT, "../../docs/repositioning/s1a/startup-results-shared.json");
+const outFile = process.argv[3] ?? join(ROOT, "../../docs/repositioning/s1a/startup-results-b1.json");
 const dir = mkdtempSync(join(tmpdir(), "s1a-startup-"));
 
 /** The workerd processes this process started, with their CPU time so far in milliseconds (all threads). */
@@ -150,6 +152,11 @@ function summarizeEntry(xs, c, b, gzipBytes, counts, node, plain) {
       busiestThreadCpuMs: { entry: stats(xs.map((x) => x.busiestThreadMs)), minusControl: stats(xs.map((x, i) => x.busiestThreadMs - c[i].busiestThreadMs)), threads: [...new Set(xs.map((x) => x.busiestThread))] },
       wallClockMs: { entry: stats(xs.map((x) => x.wallMs)), minusControl: stats(xs.map((x, i) => x.wallMs - c[i].wallMs)) },
       // Every run, in order, so the whole distribution can be read, not only its summary.
+      samplesRaw: {
+        cpuMs: xs.map((x) => Math.round(x.cpuMs)),
+        busiestThreadCpuMs: xs.map((x) => Math.round(x.busiestThreadMs)),
+        wallClockMs: xs.map((x) => Math.round(x.wallMs)),
+      },
       samplesMinusControl: {
         cpuMs: xs.map((x, i) => Math.round(x.cpuMs - c[i].cpuMs)),
         busiestThreadCpuMs: xs.map((x, i) => Math.round(x.busiestThreadMs - c[i].busiestThreadMs)),
@@ -182,7 +189,8 @@ try {
   // The representative authority startup (one shared gate preparation) and the original two-governor startup it
   // replaces, measured the same way, alternating with the control, in the same session.
   const entries = [
-    { name: "shared", entry: "authority-startup.ts" },
+    { name: "built", entry: "authority-startup.ts" },
+    { name: "shared", entry: "authority-startup-shared.ts" },
     { name: "independent", entry: "authority-startup-independent.ts" },
   ];
   for (const e of entries) {
@@ -213,7 +221,10 @@ try {
     host: { cpu: cpus()[0]?.model, cores: cpus().length, loadavg1m: loadavg()[0], node: process.version },
     runtime: { miniflare: JSON.parse(readFileSync(join(ROOT, "node_modules/miniflare/package.json"), "utf8")).version, ...RUNTIME },
     runs,
-    control: { workerd: { cpuMs: stats(c.map((x) => x.cpuMs)), busiestThreadCpuMs: stats(c.map((x) => x.busiestThreadMs)), wallClockMs: stats(c.map((x) => x.wallMs)) } },
+    control: {
+      workerd: { cpuMs: stats(c.map((x) => x.cpuMs)), busiestThreadCpuMs: stats(c.map((x) => x.busiestThreadMs)), wallClockMs: stats(c.map((x) => x.wallMs)) },
+      samplesRaw: { cpuMs: c.map((x) => Math.round(x.cpuMs)), busiestThreadCpuMs: c.map((x) => Math.round(x.busiestThreadMs)), wallClockMs: c.map((x) => Math.round(x.wallMs)) },
+    },
     ...Object.fromEntries(entries.map((e) => [e.name, summarizeEntry(e.runs, c, e.bundle, e.gzipBytes, e.counts, e.node, e.plain)])),
     targetMs: 700,
     platformLimitMs: 1000,

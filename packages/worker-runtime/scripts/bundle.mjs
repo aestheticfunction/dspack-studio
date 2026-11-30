@@ -9,8 +9,22 @@ import { fileURLToPath } from "node:url";
 
 export const ROOT = fileURLToPath(new URL("..", import.meta.url));
 
-export async function bundle(entry, outfile, define = {}) {
+/**
+ * `replace` maps an imported file's name to another file, for the controls that bundle an altered artifact in place
+ * of the real one.
+ */
+export async function bundle(entry, outfile, define = {}, replace = {}) {
+  const plugins = Object.keys(replace).length === 0 ? [] : [{
+    name: "replace",
+    setup(b) {
+      b.onResolve({ filter: /.*/ }, (args) => {
+        const name = args.path.split("/").pop();
+        return name in replace ? { path: replace[name] } : undefined;
+      });
+    },
+  }];
   const result = await build({
+    plugins,
     entryPoints: [`${ROOT}src/${entry}`],
     outfile,
     bundle: true,

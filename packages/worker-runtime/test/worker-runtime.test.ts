@@ -11,14 +11,16 @@
  * runtime refuses code generation in a request; the probe's three unchanged modes are refused; and a Worker built
  * from another contract is told apart from the baseline.
  */
-import { readFileSync, mkdtempSync, rmSync } from "node:fs";
+import { readFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Miniflare } from "miniflare";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { EMPTY_AUTHORITY, evaluateEligibility } from "@dspack-studio/composer-core/authority";
 import { prepareGates, recheck } from "@dspack-studio/composer-core/compositions";
-import { countCodeGeneration, governors, packaged, runChecks, TOOLCHAIN, VERSIONS, whatIfContract } from "../src/engine";
+import { countCodeGeneration, governors, governorsUnder, packaged, runChecks, serverToolchain, TOOLCHAIN, VERSIONS, whatIfContract } from "../src/engine";
+import { generate } from "../src/prepared-gates-build";
+import lock from "../prepared-gates.lock.json";
 import contractDoc from "../../../apps/composer/astryx-project/astryx.dspack.json";
 import profileDoc from "../../../apps/composer/astryx-project/astryx.profile.json";
 // @ts-expect-error: a plain ES module helper shared with scripts/startup.mjs
@@ -29,7 +31,7 @@ afterAll(() => rmSync(out, { recursive: true, force: true }));
 
 /** Run one bundled Worker once, in a fresh runtime, and return its JSON answer. */
 async function inWorker(file: string, flags: string[] = RUNTIME.compatibilityFlags, path = "/"): Promise<any> {
-  const mf = new Miniflare(workerOptions(file, flags));
+  const mf = new Miniflare(workerOptions(file, flags, []));
   try {
     const response = await mf.dispatchFetch(`http://worker.test${path}`);
     return JSON.parse(await response.text());
@@ -40,17 +42,21 @@ async function inWorker(file: string, flags: string[] = RUNTIME.compatibilityFla
 
 const canonical = (x: unknown) => JSON.stringify(x);
 let node: Awaited<ReturnType<typeof runChecks>>;
+/** Node, prepared at runtime, under the server's toolchain (which names the artifact): the B1 comparison. */
+let nodeServer: Awaited<ReturnType<typeof runChecks>>;
+const ARTIFACT = new URL("../generated/prepared-gates.json", import.meta.url);
 const bundles: Record<string, { outfile: string; bytes: number; externalImports: string[] }> = {};
 
 beforeAll(async () => {
   node = await runChecks(await governors("lazy"), await packaged());
+  nodeServer = await runChecks(await governorsUnder(serverToolchain(lock)), await packaged());
   for (const mode of ["request", "startup", "startup-par", "startup-eager", "startup-par-eager"]) {
     bundles[mode] = await bundle("probe.ts", join(out, `probe-${mode}.mjs`), { __MODE__: mode, __WHAT_IF__: false });
   }
-  bundles.authority = await bundle("authority-startup.ts", join(out, "authority-startup.mjs"));
-  bundles.independent = await bundle("authority-startup-independent.ts", join(out, "authority-startup-independent.mjs"));
-  bundles.authorityCount = await bundle("authority-startup.ts", join(out, "authority-startup-count.mjs"), { __COUNT_STARTUP__: true });
-  bundles.independentCount = await bundle("authority-startup-independent.ts", join(out, "authority-startup-independent-count.mjs"), { __COUNT_STARTUP__: true });
+  for (const [name, entry] of [["authority", "authority-startup.ts"], ["shared", "authority-startup-shared.ts"], ["independent", "authority-startup-independent.ts"]] as const) {
+    bundles[name] = await bundle(entry, join(out, `${name}.mjs`));
+    bundles[`${name}Count`] = await bundle(entry, join(out, `${name}-count.mjs`), { __COUNT_STARTUP__: true });
+  }
   bundles.codegen = await bundle("codegen.ts", join(out, "codegen.mjs"));
 }, 120_000);
 
@@ -91,31 +97,104 @@ describe("validators compiled at startup", () => {
     }, 60_000);
   }
 
-  for (const [name, flags] of [["authority", []], ["authority", ["nodejs_compat"]], ["independent", []]] as const) {
-    const what = name === "authority" ? "the representative authority startup, one shared gate preparation" : "the original two-governor startup";
-    it(`${what} (flags: ${flags.join(",") || "none"}): identical checks, server eligibility as in Node, no code generated`, async () => {
-      const r = await inWorker(bundles[name]!.outfile, [...flags]);
+  /** Server-style eligibility in Node, under the governors given. */
+  async function eligibilityIn(govs: Awaited<ReturnType<typeof governors>>) {
+    const expected: Record<string, unknown> = {};
+    for (const v of VERSIONS) {
+      for (const c of (await packaged()).filter((d) => d.status === "approved")) {
+        const check = { definition: c, approval: (await recheck(govs[v], c)).approval ?? null };
+        const e = await evaluateEligibility({ definition: c, host: undefined, check, governor: govs[v], authority: { available: true }, record: EMPTY_AUTHORITY, approvalGeneration: 0, promotionBlockers: [], packagedApproval: null });
+        expected[`${c.id}@${c.version}/${v}`] = { eligible: e.eligible, findings: e.findings };
+      }
+    }
+    return expected;
+  }
+
+  for (const flags of [[], ["nodejs_compat"]]) {
+    it(`the representative authority startup, B1 (flags: ${flags.join(",") || "none"}): identical to Node under the server's pins, server eligibility as in Node, no code generated while serving`, async () => {
+      const r = await inWorker(bundles.authority!.outfile, flags);
+      expect(canonical(r.results)).toBe(canonical(nodeServer));
+      expect(r.codeGenerationDuringRequest).toBe(0);
+      expect(canonical(r.eligibility)).toBe(canonical(await eligibilityIn(await governorsUnder(serverToolchain(lock)))));
+      for (const e of Object.values(r.eligibility as Record<string, { eligible: boolean }>)) expect(e.eligible).toBe(false);
+    }, 60_000);
+  }
+
+  it("B1 against the historical baseline: everything identical but the toolchain pin, which names the artifact, by design", async () => {
+    const r = await inWorker(bundles.authority!.outfile);
+    const keys = Object.keys(node);
+    expect(Object.keys(r.results)).toEqual(keys);
+    for (const k of keys) {
+      expect(r.results[k].pins.toolchainSha256, k).not.toBe((node[k] as any).pins.toolchainSha256);
+      const strip = (x: any) => ({ ...x, pins: { ...x.pins, toolchainSha256: "(server-specific)" } });
+      expect(canonical(strip(r.results[k])), k).toBe(canonical(strip(node[k])));
+    }
+  }, 60_000);
+
+  for (const name of ["shared", "independent"] as const) {
+    it(`the ${name === "shared" ? "shared-preparation" : "original two-governor"} startup: identical to the historical baseline, no code generated while serving`, async () => {
+      const r = await inWorker(bundles[name]!.outfile);
       expect(canonical(r.results)).toBe(canonical(node));
       expect(r.codeGenerationDuringRequest).toBe(0);
-      // The shared authority rules, as a server applies them (no packaged approval counted), agree with Node.
-      const govs = await governors("lazy");
-      const expected: Record<string, unknown> = {};
-      for (const v of VERSIONS) {
-        for (const c of (await packaged()).filter((d) => d.status === "approved")) {
-          const check = { definition: c, approval: (await recheck(govs[v], c)).approval ?? null };
-          const e = await evaluateEligibility({ definition: c, host: undefined, check, governor: govs[v], authority: { available: true }, record: EMPTY_AUTHORITY, approvalGeneration: 0, promotionBlockers: [], packagedApproval: null });
-          expected[`${c.id}@${c.version}/${v}`] = { eligible: e.eligible, findings: e.findings };
-        }
-      }
-      expect(canonical(r.eligibility)).toBe(canonical(expected));
-      // And nothing is eligible: on a server, no packaged approval exists until a person records one.
-      for (const e of Object.values(r.eligibility as Record<string, { eligible: boolean }>)) expect(e.eligible).toBe(false);
+      expect(canonical(r.eligibility)).toBe(canonical(await eligibilityIn(await governors("lazy"))));
+    }, 60_000);
+  }
+});
+
+describe("the build-time preparation's integrity, in the Worker", () => {
+  it("is reproducible: built again from the same inputs, it is byte-identical to the bundled artifact and to its lock", async () => {
+    const version = (pkg: string) => JSON.parse(readFileSync(new URL(`../../composer-core/node_modules/${pkg}/package.json`, import.meta.url), "utf8")).version;
+    const compiler = { ajv: version("ajv"), ajvFormats: version("ajv-formats") };
+    const a = await generate(compiler);
+    const b = await generate(compiler);
+    expect(JSON.stringify(a.artifact)).toBe(JSON.stringify(b.artifact));
+    expect(JSON.stringify(a.artifact)).toBe(readFileSync(ARTIFACT, "utf8"));
+    expect(JSON.stringify(a.lock)).toBe(JSON.stringify(lock));
+  });
+
+  /** A Worker bundled with an altered artifact: it must not start, and must say why. */
+  async function startsWith(artifact: unknown): Promise<{ answered: unknown; logs: string }> {
+    const file = join(out, `altered-${Math.random().toString(36).slice(2)}.json`);
+    writeFileSync(file, JSON.stringify(artifact));
+    const b = await bundle("authority-startup.ts", `${file}.mjs`, {}, { "prepared-gates.json": file });
+    const logs: unknown[] = [];
+    let mf: Miniflare | undefined;
+    let answered: unknown = null;
+    let failure = "";
+    try {
+      mf = new Miniflare(workerOptions(b.outfile, RUNTIME.compatibilityFlags, logs));
+      await mf.ready;
+      const response = await mf.dispatchFetch("http://worker.test/");
+      answered = { status: response.status, body: (await response.text()).slice(0, 2000) };
+    } catch (error) {
+      failure = String((error as Error)?.message ?? error);
+    } finally {
+      await mf?.dispose().catch(() => undefined);
+    }
+    return { answered, logs: `${JSON.stringify(logs)} ${failure}` };
+  }
+
+  for (const [what, alter] of [
+    ["validator code made to accept anything", (a: any) => (a.validators.source = a.validators.source.replace(/return errors === 0;/, "return true;"))],
+    ["a catalog-gate failure added", (a: any) => a.gates.catalogFailures.push({ gate: "A2", version: "1.0", message: "x" })],
+    ["a catalog changed", (a: any) => (a.catalogs["1.0"].title = "another")],
+  ] as const) {
+    it(`refuses to start with an altered artifact (${what}), and never compiles in its place`, async () => {
+      const artifact = JSON.parse(readFileSync(ARTIFACT, "utf8"));
+      const before = JSON.stringify(artifact);
+      alter(artifact);
+      expect(JSON.stringify(artifact)).not.toBe(before);
+      const r = await startsWith(artifact);
+      // No checks were served: either nothing answered, or the answer is the runtime's error, not results.
+      const body = (r.answered as { body?: string } | null)?.body ?? "";
+      expect(body).not.toContain("\"results\"");
+      expect(`${body} ${r.logs}`).toMatch(/prepared gates refused: the artifact is not the one its lock names/);
     }, 60_000);
   }
 });
 
 describe("compilation at startup, counted in the Worker", () => {
-  it("one shared preparation compiles once what two independent governors compile twice, and nothing is compiled while serving", async () => {
+  it("one shared preparation compiles once what two independent governors compile twice; B1 compiles none of it; nothing is compiled while serving", async () => {
     // What one eager preparation compiles, counted in Node once the module-level compilations have happened.
     await governors("eager");
     const [realFunction, realEval] = [globalThis.Function, globalThis.eval];
@@ -127,14 +206,17 @@ describe("compilation at startup, counted in the Worker", () => {
     } finally {
       Object.assign(globalThis, { Function: realFunction, eval: realEval });
     }
-    const shared = await inWorker(bundles.authorityCount!.outfile);
+    const built = await inWorker(bundles.authorityCount!.outfile);
+    const shared = await inWorker(bundles.sharedCount!.outfile);
     const independent = await inWorker(bundles.independentCount!.outfile);
     expect(onePreparation).toBeGreaterThan(0);
     expect(shared.startupCodeGeneration).toBeGreaterThan(0);
     expect(independent.startupCodeGeneration - shared.startupCodeGeneration).toBe(onePreparation);
-    expect(shared.codeGenerationDuringRequest).toBe(0);
-    expect(independent.codeGenerationDuringRequest).toBe(0);
+    // B1: no preparation compiled at startup; one evaluation of the verified validator code instead.
+    expect(shared.startupCodeGeneration - built.startupCodeGeneration).toBe(onePreparation - 1);
+    for (const r of [built, shared, independent]) expect(r.codeGenerationDuringRequest).toBe(0);
     // Counting changed nothing: the counted Workers give the same results.
+    expect(canonical(built.results)).toBe(canonical(nodeServer));
     expect(canonical(shared.results)).toBe(canonical(node));
     expect(canonical(independent.results)).toBe(canonical(node));
   }, 60_000);

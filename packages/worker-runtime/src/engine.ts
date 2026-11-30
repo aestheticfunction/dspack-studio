@@ -7,7 +7,8 @@
  * scenario emits under a fixed surface id (or its refusal). Two runtimes agree only if these are byte-identical.
  */
 import { lintSurface } from "@aestheticfunction/dspack-gen/core";
-import { createGovernor, instantiate, loadCompositions, prepareGates, recheck, type CompositionDefinition, type Governor, type LintReport } from "@dspack-studio/composer-core/compositions";
+import { createGovernor, instantiate, loadCompositions, prepareGates, recheck, type CompositionDefinition, type Governor, type LintReport, type Toolchain } from "@dspack-studio/composer-core/compositions";
+import { loadPreparedGates } from "@dspack-studio/composer-core/prepared";
 import contractDoc from "../../../apps/composer/astryx-project/astryx.dspack.json";
 import profileDoc from "../../../apps/composer/astryx-project/astryx.profile.json";
 import sidecar from "../../../apps/composer/experimental/compositions/astryx.compositions.json";
@@ -38,6 +39,28 @@ export async function governors(compile: "lazy" | "eager", contract?: Json): Pro
 export async function sharedGovernors(compile: "lazy" | "eager", contract: Json = contractDoc as Json): Promise<Governors> {
   const gates = await prepareGates({ contract, profileJson: profileDoc as Json, toolchain: { ...TOOLCHAIN }, compile });
   const make = (messageVersion: Version) => createGovernor({ contract, profileJson: profileDoc as Json, lintSurface: lint, toolchain: { ...TOOLCHAIN }, messageVersion, gates });
+  return { "0.9.1": await make("0.9.1"), "1.0": await make("1.0") };
+}
+
+/** The server's toolchain: the lint and emitter, and the build-time gate preparation its lock names. */
+export function serverToolchain(lock: { artifactSha256: string }): Toolchain {
+  return { ...TOOLCHAIN, preparedGates: lock.artifactSha256 };
+}
+
+/**
+ * Both governors sharing the gate preparation built at build time (S1a B1), loaded only once it verifies against its
+ * trusted lock. Under the server's toolchain, which names the artifact. Refuses (throws) rather than compile.
+ */
+export async function builtGovernors(artifact: unknown, lock: unknown, contract: Json = contractDoc as Json): Promise<Governors> {
+  const toolchain = serverToolchain(lock as { artifactSha256: string });
+  const gates = await loadPreparedGates(artifact, lock, { contract, profileJson: profileDoc as Json, toolchain });
+  const make = (messageVersion: Version) => createGovernor({ contract, profileJson: profileDoc as Json, lintSurface: lint, toolchain, messageVersion, gates });
+  return { "0.9.1": await make("0.9.1"), "1.0": await make("1.0") };
+}
+
+/** Both governors prepared at runtime, each on its own, under a given toolchain (the comparison for the server's pins). */
+export async function governorsUnder(toolchain: Toolchain, compile: "lazy" | "eager" = "lazy"): Promise<Governors> {
+  const make = (messageVersion: Version) => createGovernor({ contract: contractDoc as Json, profileJson: profileDoc as Json, lintSurface: lint, toolchain, messageVersion, compile });
   return { "0.9.1": await make("0.9.1"), "1.0": await make("1.0") };
 }
 

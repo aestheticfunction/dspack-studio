@@ -1,6 +1,6 @@
 /**
- * The representative authority startup (S1a's startup gate): what a server authority built on this engine does
- * before it serves anything. At module scope, inside the Worker's startup phase:
+ * The shared-preparation authority startup, kept for comparison (S1a's second measurement): what a server authority
+ * built on this engine did before it served anything, with its gates prepared at startup. At module scope, inside the Worker's startup phase:
  *   - both governors (A2UI 0.9.1 and 1.0) from the server-bundled contract and profile, sharing one gate
  *     preparation (prepareGates), its validators compiled eagerly;
  *   - the packaged compositions loaded against that contract;
