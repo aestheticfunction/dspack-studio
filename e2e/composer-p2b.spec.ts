@@ -115,13 +115,17 @@ test.describe("the A2UI version selector", () => {
     await expect(page.locator("[data-a2ui-surface]").first()).not.toHaveAttribute("data-a2ui-version");
   });
 
-  test("at 1.0, authoring that would store a record is paused with the reason; nothing is refused silently", async ({ page }) => {
+  test("at 1.0, a check's stored record names the version it gated", async ({ page }) => {
     await open(page, "1.0");
     await page.getByTestId("library-item-hotel-results").click();
     await expect(page.locator("[data-a2ui-surface]").first()).toHaveAttribute("data-a2ui-version", "1.0");
     const records = await page.evaluate(() => localStorage.getItem("composer.experimental.workspace.approvals"));
-    // Checks ran at 1.0 on opening; none was stored.
-    expect(records === null || !records.includes('"messageVersion":"1.0"')).toBe(true);
+    expect(records).toContain('"messageVersion":"1.0"');
+    expect(records).not.toContain('"messageVersion":"0.9.1"');
+    // Back at 0.9.1, the Library checks again on loading, and the records name 0.9.1.
+    await switchTo(page, "0.9.1");
+    const again = await page.evaluate(() => localStorage.getItem("composer.experimental.workspace.approvals"));
+    expect(again).toContain('"messageVersion":"0.9.1"');
   });
 });
 

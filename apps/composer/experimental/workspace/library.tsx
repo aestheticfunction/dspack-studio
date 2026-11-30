@@ -247,12 +247,9 @@ export function ProtocolWorkspace({ start = "library" }: { start?: "library" | "
 }
 
 type A2uiProtocol = "0.9.1" | "1.0";
-/** Why authoring is paused at 1.0: its checks and records are 0.9.1's, and a 1.0 check is never stored. */
-const AUTHORING_AT_0_9_1 = "Authoring is available at A2UI 0.9.1. At 1.0, this workspace renders and checks the library but stores nothing; switch back to 0.9.1 to edit, approve or discard.";
+
 const PROTOCOL_KEY = "composer.experimental.workspace.a2uiVersion";
 
-/** A 1.0 check is a try-out: like a what-if, it writes no record, so 0.9.1 evidence is never replaced by it. */
-const storeFor = (v: A2uiProtocol) => (v === "0.9.1" ? browserStore() : null);
 
 /** Renderer-generated action messages seen in this tab, redacted, for the P2b evidence (experimental build only). */
 function noteActionMessage(message: OutboundActionMessage, redacted: { context: Json }) {
@@ -387,7 +384,9 @@ export function LibraryWorkspace({ start = "library", a2uiVersion = "0.9.1", onV
         const hosts = new Map<string, Host>();
         for (const entry of loaded.library.entries) {
           for (const v of entry.versions) {
-            const check = await checkVersion(governor, v, a2uiVersion === "0.9.1" ? store : null);
+            // A check stores its record in either version: the record's pins name the version it gated
+            // (Pins.messageVersion), so a 1.0 check never stands for a 0.9.1 one, and the other way round.
+            const check = await checkVersion(governor, v, store);
             checks.set(versionKey(v.id, v.version), check);
             hosts.set(versionKey(v.id, v.version), await hostFor(governor, check));
           }
@@ -635,7 +634,7 @@ export function LibraryWorkspace({ start = "library", a2uiVersion = "0.9.1", onV
     setNotice(null);
     setAnnounce("Running the checks…");
     // A try-out is never stored: its check writes no record, and it is kept only for this session.
-    const [result] = await Promise.all([checkVersion(governor, definition, whatIf === "none" ? storeFor(a2uiVersion) : null), new Promise((r) => setTimeout(r, 250))]);
+    const [result] = await Promise.all([checkVersion(governor, definition, whatIf === "none" ? browserStore() : null), new Promise((r) => setTimeout(r, 250))]);
     const latest = readyRef.current ?? ready;
     if (definition.status === "draft") latest.hosts.set(key, await hostFor(governor, result));
     else if (result.approval) latest.hosts.get(key)!.approve(definition.id, result.approval);
@@ -685,7 +684,6 @@ export function LibraryWorkspace({ start = "library", a2uiVersion = "0.9.1", onV
 
   const startDraft = async () => {
     if (!ready || !definition) return;
-    if (a2uiVersion !== "0.9.1") return setNotice({ tone: "warn", text: AUTHORING_AT_0_9_1 });
     const r = await createDraft(ready.loaded, definition.id, browserStore());
     if (!r.ok) return setNotice({ tone: "bad", text: sentence(r.reason) });
     forgetHistory(versionKey(definition.id, r.version));
@@ -701,7 +699,6 @@ export function LibraryWorkspace({ start = "library", a2uiVersion = "0.9.1", onV
   const promoteNow = async (block: BlockDefinition): Promise<string | null> => {
     const current = readyRef.current ?? ready;
     if (!current) return "The library is not loaded.";
-    if (a2uiVersion !== "0.9.1") return AUTHORING_AT_0_9_1;
     const r = await promoteBlockDraft(current.loaded, block, "Astryx", browserStore());
     if (!r.ok) return sentence(r.reason);
     const next = adopt(current, r.loaded);
@@ -728,7 +725,7 @@ export function LibraryWorkspace({ start = "library", a2uiVersion = "0.9.1", onV
    */
   const applyEdit = (edit: (draft: CompositionDefinition) => void): Promise<string | null> => {
     if (!definition || definition.status !== "draft") return Promise.resolve("only a draft can be edited");
-    if (a2uiVersion !== "0.9.1") return Promise.resolve(AUTHORING_AT_0_9_1);
+
     const { id, version } = definition;
     const run = editQueue.current.then(async () => {
       const current = readyRef.current;
@@ -804,7 +801,6 @@ export function LibraryWorkspace({ start = "library", a2uiVersion = "0.9.1", onV
 
   const discardNow = async () => {
     if (!ready || !definition) return;
-    if (a2uiVersion !== "0.9.1") return setNotice({ tone: "warn", text: AUTHORING_AT_0_9_1 });
     const r = await discardDraftVersion(ready.loaded, definition.id, definition.version, browserStore());
     setConfirm(null);
     if (!r.ok) return setNotice({ tone: "bad", text: sentence(r.reason) });
@@ -821,7 +817,6 @@ export function LibraryWorkspace({ start = "library", a2uiVersion = "0.9.1", onV
 
   const approveNow = async () => {
     if (!ready || !definition) return;
-    if (a2uiVersion !== "0.9.1") return setNotice({ tone: "warn", text: AUTHORING_AT_0_9_1 });
     const governor = ready.governors.get("none")!;
     const generation = authorityRef.current ? (await authorityRef.current.read()).generation : 0;
     const r = await approveVersion(ready.loaded, governor, definition.id, definition.version, ready.checks.get("none")?.get(key), browserStore());
@@ -2918,8 +2913,8 @@ const CSS = withWorkspaceChoices(`
 .cl[data-frame="fixed"] { height: calc(100dvh - var(--cl-top, 60px)); min-height: 0; overflow: hidden; }
 .cl :focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
 .cl-header-slot { display: flex; align-items: center; min-width: 0; }
-.cl-head__protocol { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--fg-dim); white-space: nowrap; }
-.cl-head__protocol select { font-size: 12px; padding: 2px 6px; min-height: 28px; }
+.cl-head__protocol { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--fg-body); white-space: nowrap; }
+.cl-head__protocol select { font-size: 13px; padding: 2px 6px; min-height: 28px; color: var(--fg-body); background: var(--bg-1); border-color: var(--line); }
 .cl-corpus { grid-column: 1 / -1; }
 .cl-corpus__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 0 4px; }
 .cl-corpus__title { font-size: 16px; margin: 0; margin-right: auto; }
