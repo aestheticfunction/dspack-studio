@@ -1,6 +1,6 @@
 # P2b: remediation of the independent review
 
-**Status:** a draft on `claude/vibrant-shannon-v2fuf0`, in PR #152, ready for a targeted follow-up review. Nothing is merged or deployed.
+**Status:** accepted after the follow-up review (ACCEPT), merged in #152 (merge commit `f223ac8`, at the reviewed head `00c908d`) and verified in production. See [ACCEPTANCE.md](ACCEPTANCE.md), which also records the follow-up review's accepted residual findings.
 - **Reviewed head:** `ec44df42b7d5e2b72de6be245d5b65a8c0666638`.
 - **Verdict accepted:** ACCEPT WITH CONDITIONS.
 - **Scope:** only the findings below. No server-side authorization, infrastructure, Cloudflare permission, hosted AI, real external tool or other protocol was added.

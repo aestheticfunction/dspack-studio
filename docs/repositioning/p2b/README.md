@@ -1,6 +1,6 @@
 # P2b: dual-version rendering (A2UI 0.9.1 and 1.0)
 
-**Status:** implemented on `claude/vibrant-shannon-v2fuf0` as a draft. An independent review (verdict: accept with conditions) has been remediated: see [REVIEW-REMEDIATION.md](REVIEW-REMEDIATION.md). Nothing is merged or deployed.
+**Status:** accepted and merged (#152, merge commit `f223ac8`), and verified in production: see [ACCEPTANCE.md](ACCEPTANCE.md). An independent review (accept with conditions) was remediated, as recorded in [REVIEW-REMEDIATION.md](REVIEW-REMEDIATION.md); its follow-up review accepted the remediation.
 - 0.9.1 stays the default and the only version any public build renders.
 - 1.0 is opt-in, inside the existing experimental workspace (`NEXT_PUBLIC_COMPOSER_EXPERIMENTAL=1`).
 - A person approves each A2UI version separately; a check is evidence, never an approval.
