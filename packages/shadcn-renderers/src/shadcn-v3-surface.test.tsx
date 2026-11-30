@@ -131,12 +131,12 @@ describe("shipped shadcn/ui v3 examples render their real content", () => {
     expect(visible).toContain("Delete Northwind Checkout?");
   });
 
-  it("draws the components under test natively, and names the one it does not", () => {
+  it("draws every component of the examples under test natively", () => {
     // A guard on the guards above: if a component quietly lost its native
     // visual, the assertions would be measuring a placeholder. This registry
-    // is a first-class PARTIAL cover of the production catalog, so the honest
-    // statement is which name falls back, not that none does — in the
-    // composer, wireframe fills that gap (apps/composer/app/registries.ts).
+    // is a first-class PARTIAL cover of the production catalog; Spinner, the
+    // one name these examples used to fall back on (to wireframe, in the
+    // composer: apps/composer/app/registries.ts), is native since P2b.
     const fallbacks = new Set<string>();
     for (const id of EXAMPLES) {
       for (const component of emitExample(id).byId.values()) {
@@ -145,7 +145,7 @@ describe("shipped shadcn/ui v3 examples render their real content", () => {
         }
       }
     }
-    expect([...fallbacks]).toEqual(["Spinner"]);
+    expect([...fallbacks]).toEqual([]);
     for (const name of ["Table", "Button", "AlertDialog", "Card", "Column", "Text", "Alert", "TextField"]) {
       expect(shadcnRegistry.custom[name]).toBeTypeOf("function");
     }

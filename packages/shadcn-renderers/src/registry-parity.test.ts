@@ -58,7 +58,8 @@ describe("shadcn registry parity (catalog owns vocabulary; registry owns pixels)
     expect(plan.custom).toContain("Alert");
     // The exact covered subset (regression guard: adding a renderer must update this).
     expect(plan.custom.sort()).toEqual(
-      ["Alert", "AlertDialog", "Badge", "Button", "Card", "Column", "Dialog", "Select", "Table", "Text", "TextField"].sort(),
+      // P2b added Spinner and Skeleton, with the approved accessibility mapping (spinner-skeleton.test.tsx).
+      ["Alert", "AlertDialog", "Badge", "Button", "Card", "Column", "Dialog", "Select", "Skeleton", "Spinner", "Table", "Text", "TextField"].sort(),
     );
     // Coverage is deliberately partial — the remainder falls back to wireframe,
     // NOT a broad renderer-completeness program.
