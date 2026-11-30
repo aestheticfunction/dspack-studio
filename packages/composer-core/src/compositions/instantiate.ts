@@ -17,7 +17,7 @@
 import { sha256Hex } from "../blocks/digest";
 import type { ExpandedSurface } from "../blocks/expand";
 import { attach, bindingLayoutIssues, INPUT_ROOT, type BoundAction, type BoundInput } from "./bindings";
-import { a2uiDialect, slug } from "@aestheticfunction/dspack-emit";
+import { a2uiDialect, slug, type A2uiVersion } from "@aestheticfunction/dspack-emit";
 import { templateSites } from "./load";
 import { expandInstance } from "./expand";
 import { deepFreeze, type GateFailure, type Governor } from "./governance";
@@ -38,10 +38,15 @@ export interface Pins {
   compositionSha256: string;
   composition: string;
   version: number;
+  /**
+   * The A2UI version its instances are emitted and gated in (P2b). A check run at 0.9.1 gated 0.9.1 messages only,
+   * so it never authorizes 1.0 instances, and the other way round: the approval names the version it was checked in.
+   */
+  messageVersion: A2uiVersion;
 }
 
 /** The fields of a pin, in order. */
-export const PIN_FIELDS = ["contractSha256", "profileSha256", "toolchainSha256", "interactionSha256", "compositionSha256", "composition", "version"] as const;
+export const PIN_FIELDS = ["contractSha256", "profileSha256", "toolchainSha256", "interactionSha256", "compositionSha256", "composition", "version", "messageVersion"] as const;
 
 /** An instance is deeply frozen (R1A-REVIEW L6): what was governed is what stays on screen. */
 export interface Instance {
@@ -97,6 +102,7 @@ export function pinsWith(governor: Governor, own: CompositionPins): Pins {
     compositionSha256: own.compositionSha256,
     composition: own.composition,
     version: own.version,
+    messageVersion: governor.messageVersion,
   });
 }
 

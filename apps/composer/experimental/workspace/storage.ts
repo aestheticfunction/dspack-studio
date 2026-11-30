@@ -194,7 +194,10 @@ const VALIDATE: { [K in RecordKind]: (data: unknown) => { ok: true; value: Shape
         nullableVersion(r.version) && r.version !== null &&
         typeof r.compositionSha256 === "string" && HEX64.test(r.compositionSha256) &&
         isObject(pins) &&
-        onlyKeys(pins, ["contractSha256", "profileSha256", "toolchainSha256", "interactionSha256", "compositionSha256", "composition", "version"]) &&
+        // messageVersion (P2b) names the A2UI version the check gated. A record written before it has none: it is kept
+        // as evidence, and matches no current pins, so it reads as needing a re-check rather than as approved.
+        onlyKeys(pins, ["contractSha256", "profileSha256", "toolchainSha256", "interactionSha256", "compositionSha256", "composition", "version", "messageVersion"]) &&
+        (pins.messageVersion === undefined || pins.messageVersion === "0.9.1" || pins.messageVersion === "1.0") &&
         ["contractSha256", "profileSha256", "toolchainSha256", "interactionSha256", "compositionSha256"].every((k) => typeof pins[k] === "string" && HEX64.test(pins[k] as string)) &&
         pins.composition === r.composition && pins.version === r.version && pins.compositionSha256 === r.compositionSha256 &&
         Array.isArray(r.scenarios) &&

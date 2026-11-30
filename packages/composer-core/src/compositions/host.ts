@@ -25,7 +25,20 @@
  *                    that component;
  *   payload-mismatch the context is not exactly the instance's literal
  *                    payload plus the inputs it carries;
- *   invalid-input    a carried input value fails its declared type.
+ *   invalid-input    a carried input value fails its declared type;
+ *   wrong-version    (actMessage) the renderer-to-agent message is not in the
+ *                    A2UI version of the surface it names, or declares an
+ *                    unsupported one;
+ *   malformed        (actMessage) the message is not one action envelope.
+ *
+ * A session is one A2UI version (P2b). Its instances are emitted in the
+ * governor's message version, an approval names the version it was checked
+ * in (Pins.messageVersion), and a surface is never replaced by one of another
+ * version: that would mix versions in one stream (show refuses it as
+ * mixed-version). A renderer-generated action reaches the host either as the
+ * action (act) or as the renderer's own renderer-to-agent message
+ * (actMessage), which must be written in the surface's own version: a 0.9
+ * action message is never accepted from a 1.0 surface, or the other way round.
  *
  * A refusal changes nothing on screen: the current instance stays, and the
  * refusal is recorded with its reason. An invalid-input refusal still keeps
@@ -60,6 +73,7 @@
  * redact() gives the form of an action event that may be recorded.
  */
 import type { BoundAction } from "./bindings";
+import { a2uiDialect, a2uiVersionOfEnvelope } from "@aestheticfunction/dspack-emit";
 import { deepFreeze, type Governor } from "./governance";
 import {
   checkSessionId,
@@ -198,7 +212,7 @@ export interface Commitment {
   readonly history: ReadonlyArray<{ status: Outcome; at: number }>;
 }
 
-export type ActCode = "stale" | "duplicate" | "locked" | "withdrawn" | "needs-recheck" | "needs-confirmation" | "unauthorized" | "payload-mismatch" | "invalid-input" | "unrecorded";
+export type ActCode = "stale" | "duplicate" | "locked" | "withdrawn" | "needs-recheck" | "needs-confirmation" | "unauthorized" | "payload-mismatch" | "invalid-input" | "unrecorded" | "wrong-version" | "malformed";
 
 /**
  * Where a host keeps its commitments beyond its own memory (safeguards R3). Only metadata: never a payload, a
@@ -265,7 +279,7 @@ export type ShowResult =
     }
   | {
       ok: false;
-      refusal: Extract<InstantiateResult, { ok: false }> | { stage: "needs-recheck"; reason: string } | { stage: "withdrawn"; reason: string } | { stage: "outcome-pending"; reason: string; key: string };
+      refusal: Extract<InstantiateResult, { ok: false }> | { stage: "needs-recheck"; reason: string } | { stage: "withdrawn"; reason: string } | { stage: "outcome-pending"; reason: string; key: string } | { stage: "mixed-version"; reason: string };
       kept: Instance | null;
     };
 
@@ -312,6 +326,11 @@ export interface Host {
   restore(compositionId: string, approval: Approval): ApproveResult;
   show(compositionId: string, input: { parameters?: Json; data?: Json; state?: string; focused?: string | null }): Promise<ShowResult>;
   act(event: ActionEvent): ActResult;
+  /**
+   * The same as act, for the renderer's own renderer-to-agent message (`{version, action}`, as `@a2ui/web_core`
+   * writes it). Refused unless it is exactly one action envelope in the A2UI version of the current surface.
+   */
+  actMessage(message: unknown): ActResult;
   /** Report what is known of a commitment's outcome. */
   settle(key: string, outcome: Outcome): SettleResult;
   /** The recordable form of an action event: sensitive values of any composition this host governs replaced. */
@@ -451,6 +470,14 @@ export async function createHost(options: { session?: string; governor: Governor
     act(event) {
       return actNow(event);
     },
+    actMessage(message) {
+      const parsed = actionOfMessage(message, current);
+      if (!parsed.ok) {
+        log.push({ at: ++seq, kind: "refused", surfaceId: parsed.surfaceId, name: parsed.name, code: parsed.code, reason: parsed.reason });
+        return { accepted: false, code: parsed.code, reason: parsed.reason };
+      }
+      return actNow(parsed.event);
+    },
     settle(key, outcome) {
       const refuse = (code: "unknown-key" | "conflict" | "invalid-outcome" | "unrecorded", reason: string): SettleResult => {
         log.push({ at: ++seq, kind: "refused-settle", code, reason, ...(typeof key === "string" ? { key } : {}) });
@@ -497,6 +524,14 @@ export async function createHost(options: { session?: string; governor: Governor
         : `${c.id} has no approval`;
       log.push({ at: ++seq, kind: "refused-show", code: "needs-recheck", reason });
       return { ok: false, refusal: { stage: "needs-recheck", reason }, kept: current };
+    }
+    // One version per session: a surface is never replaced by one of another A2UI version (P2b).
+    const envelope = a2uiDialect(governor.messageVersion).envelope;
+    const shownIn = current ? envelopeOf(current) : undefined;
+    if (current && shownIn !== envelope) {
+      const reason = `this session shows A2UI ${a2uiVersionOfEnvelope(shownIn) ?? String(shownIn)} surfaces; a ${governor.messageVersion} surface in their place would mix versions in one stream. Start a new session for ${governor.messageVersion}`;
+      log.push({ at: ++seq, kind: "refused-show", code: "mixed-version", reason });
+      return { ok: false, refusal: { stage: "mixed-version", reason }, kept: current };
     }
     // Carry entered values to a new instance of the same composition, where name and type still match.
     const previous = current;
@@ -605,6 +640,44 @@ export async function createHost(options: { session?: string; governor: Governor
   }
 
   return host;
+}
+
+/** The envelope `version` an instance's messages are written in. */
+function envelopeOf(instance: Instance): string | undefined {
+  const v = (instance.messages[0] as { version?: unknown } | undefined)?.version;
+  return typeof v === "string" ? v : undefined;
+}
+
+const ACTION_KEYS = new Set(["name", "surfaceId", "sourceComponentId", "timestamp", "context", "userMessage", "catalogId", "metadata"]);
+
+/**
+ * The action event a renderer-to-agent message carries, when it is exactly one action envelope written in the A2UI
+ * version of the current surface (P2b). `@a2ui/web_core` writes `{version: "1.0", action}` for a 1.0 surface and
+ * `{version: "v0.9", action}` for a 0.9 one; the host accepts only the current surface's own spelling.
+ */
+export function actionOfMessage(message: unknown, current: Instance | null):
+  | { ok: true; event: ActionEvent }
+  | { ok: false; code: "wrong-version" | "malformed"; reason: string; surfaceId?: string; name?: string } {
+  if (!message || typeof message !== "object" || Array.isArray(message)) return { ok: false, code: "malformed", reason: "the message is not an object" };
+  const m = message as Record<string, unknown>;
+  const keys = Object.keys(m);
+  const a = m.action as Record<string, unknown> | undefined;
+  const named = a && typeof a === "object" && !Array.isArray(a) ? { surfaceId: typeof a.surfaceId === "string" ? a.surfaceId : undefined, name: typeof a.name === "string" ? a.name : undefined } : {};
+  if (m.version === undefined) return { ok: false, code: "wrong-version", reason: "the message declares no A2UI version", ...named };
+  if (typeof m.version !== "string" || !a2uiVersionOfEnvelope(m.version)) return { ok: false, code: "wrong-version", reason: `the message declares A2UI version ${JSON.stringify(m.version)}, which is not supported`, ...named };
+  if (keys.length !== 2 || !("action" in m)) return { ok: false, code: "malformed", reason: `a renderer-to-agent action message has exactly version and action; this one has ${keys.join(", ")}`, ...named };
+  if (!a || typeof a !== "object" || Array.isArray(a)) return { ok: false, code: "malformed", reason: "action is not an object" };
+  const extra = Object.keys(a).filter((k) => !ACTION_KEYS.has(k));
+  if (extra.length > 0) return { ok: false, code: "malformed", reason: `unexpected action field(s): ${extra.join(", ")}`, ...named };
+  for (const k of ["name", "surfaceId", "sourceComponentId", "timestamp"] as const) {
+    if (typeof a[k] !== "string") return { ok: false, code: "malformed", reason: `action.${k} is not a string`, ...named };
+  }
+  if (!a.context || typeof a.context !== "object" || Array.isArray(a.context)) return { ok: false, code: "malformed", reason: "action.context is not an object", ...named };
+  const shown = current ? envelopeOf(current) : undefined;
+  if (current && a.surfaceId === current.surfaceId && m.version !== shown) {
+    return { ok: false, code: "wrong-version", reason: `surface '${current.surfaceId}' is A2UI ${a2uiVersionOfEnvelope(shown) ?? String(shown)}; an action message in ${JSON.stringify(m.version)} is not accepted from it`, ...named };
+  }
+  return { ok: true, event: { name: a.name as string, surfaceId: a.surfaceId as string, sourceComponentId: a.sourceComponentId as string, context: a.context as Json, timestamp: a.timestamp as string } };
 }
 
 function describe(instance: Instance): string {
