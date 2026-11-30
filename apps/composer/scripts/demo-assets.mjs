@@ -20,11 +20,14 @@ import { loadProfile, transform, emitSurface, EmitSurfaceError } from "@aestheti
  * gate) where they are not; every catalog version is still gated. The rule of composer-core's protocol.ts (this
  * build script runs before composer-core is built, so it states the rule rather than importing it).
  */
-const MESSAGE_PROTOCOL = { "v0.9": "0.9.1", "1.0": "1.0" };
+// The shared definition's envelope lines (packages/a2ui-versions ENVELOPE_LINE; app/p2b-isolation.test.ts keeps the
+// two equal): "v0.9" and "v0.9.1" are both the 0.9.1 line.
+const MESSAGE_PROTOCOL = { "v0.9": "0.9.1", "v0.9.1": "0.9.1", "1.0": "1.0" };
 function instancesFor(version, messages) {
   if (messages.length === 0) return { messages: [] };
+  const lines = [...new Set(messages.map((m) => MESSAGE_PROTOCOL[m?.version]))];
   const declared = [...new Set(messages.map((m) => m?.version))];
-  const own = declared.length === 1 ? MESSAGE_PROTOCOL[declared[0]] : undefined;
+  const own = lines.length === 1 ? lines[0] : undefined;
   if (!own) throw new Error(`messages declare no single known A2UI protocol version: ${JSON.stringify(declared)}`);
   return own === version ? { messages } : undefined;
 }

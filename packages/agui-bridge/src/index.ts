@@ -10,7 +10,7 @@ export type {
 export type { PipelineEvent, GateReportLike, FindingLike } from "./pipeline-types";
 export { gateFailed, gatePassed } from "./pipeline-types";
 export { createPipelineEventMapper, runErrorEvent, a2uiDeliveryEvents, type MapperIds } from "./mapper";
-export { A2UI_ENVELOPE_VERSIONS, operationsVersion, type A2uiEnvelopeVersion, type OperationsVersion } from "./a2ui-version";
+export { A2UI_ENVELOPE_VERSIONS, operationsVersion, type OperationsVersion } from "./a2ui-version";
 export { FixtureAgent, type ReplayFixtureLike, type FixtureEventEntry, type FixtureAgentOptions } from "./fixture-agent";
 export { createSseEncoder, encodeEventBinary, type SseEncoder } from "./sse";
 // Deliberate re-exports so other packages consume AG-UI concepts through the

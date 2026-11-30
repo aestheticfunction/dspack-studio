@@ -17,6 +17,7 @@
     "@astryxdesign/core": "0.1.4",
     "@astryxdesign/theme-neutral": "0.1.4",
     "@dspack-studio/a2ui-ingest": "workspace:*",
+    "@dspack-studio/a2ui-versions": "workspace:*",
     "@dspack-studio/agui-bridge": "workspace:*",
     "@dspack-studio/astryx-renderers": "workspace:*",
     "@dspack-studio/composer-core": "workspace:*",

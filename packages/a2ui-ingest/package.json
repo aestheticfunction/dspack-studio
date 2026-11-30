@@ -15,6 +15,7 @@
   "dependencies": {
     "@a2ui/react": "0.16.1",
     "@a2ui/web_core": "0.16.1",
+    "@dspack-studio/a2ui-versions": "workspace:*",
     "zod": "3.25.76"
   },
   "peerDependencies": {

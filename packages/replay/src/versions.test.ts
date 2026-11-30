@@ -26,7 +26,7 @@ describe("replay versions", () => {
       for (let p = 0; p < fx.events.length; p++) {
         const v = a2uiVersionAt(fx, p);
         if (a2uiMessagesAt(fx, p).length === 0) expect(v).toBeNull();
-        else expect(v, `${f} @${p}`).toEqual({ ok: true, version: "v0.9" });
+        else expect(v, `${f} @${p}`).toEqual({ ok: true, line: "0.9.1", envelopes: ["v0.9"] });
       }
     }
   });
@@ -40,7 +40,7 @@ describe("replay versions", () => {
       for (let p = 0; p < fx.events.length; p++) {
         const v = a2uiVersionAt(fx, p);
         if (v) seen = true;
-        if (seen) expect(v, `${f} @${p}`).toEqual({ ok: true, version: "1.0" });
+        if (seen) expect(v, `${f} @${p}`).toEqual({ ok: true, line: "1.0", envelopes: ["1.0"] });
       }
       expect(seen).toBe(true);
     }
@@ -50,10 +50,12 @@ describe("replay versions", () => {
     const a = load(`../fixtures/${corpus[0]}`);
     const b = load(`../fixtures/v1_0/${v1_0[0]}`);
     const mixed = { events: [...a.events, ...b.events] };
-    expect(a2uiVersionAt(mixed, mixed.events.length - 1)).toMatchObject({ ok: false, reason: expect.stringMatching(/mixes A2UI versions/) });
+    expect(a2uiVersionAt(mixed, mixed.events.length - 1)).toMatchObject({ ok: false, reason: expect.stringMatching(/mix A2UI versions/) });
     const result = (ops: unknown[]) => ({ events: [{ atMs: 0, event: { type: "TOOL_CALL_RESULT", content: JSON.stringify({ a2ui_operations: ops }) } }] }) as never;
     expect(a2uiVersionAt(result([{ createSurface: {} }]), 0)).toMatchObject({ ok: false, reason: expect.stringMatching(/declares no A2UI version/) });
-    expect(a2uiVersionAt(result([{ version: "v0.8", createSurface: {} }]), 0)).toMatchObject({ ok: false, reason: expect.stringMatching(/does not support/) });
+    expect(a2uiVersionAt(result([{ version: "v0.8", createSurface: {} }]), 0)).toMatchObject({ ok: false, reason: expect.stringMatching(/is not supported/) });
+    // The two 0.9.1 spellings together are one line, not mixed.
+    expect(a2uiVersionAt(result([{ version: "v0.9", createSurface: {} }, { version: "v0.9.1", updateComponents: {} }]), 0)).toEqual({ ok: true, line: "0.9.1", envelopes: ["v0.9", "v0.9.1"] });
     // A delivery the bridge refused carries an error envelope: nothing was delivered, so nothing is read.
     expect(a2uiVersionAt({ events: [{ atMs: 0, event: { type: "TOOL_CALL_RESULT", content: JSON.stringify({ error: "A2UI delivery refused: …" }) } }] } as never, 0)).toBeNull();
   });

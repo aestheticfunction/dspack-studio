@@ -75,6 +75,9 @@ importers:
       '@dspack-studio/a2ui-ingest':
         specifier: workspace:*
         version: link:../../packages/a2ui-ingest
+      '@dspack-studio/a2ui-versions':
+        specifier: workspace:*
+        version: link:../../packages/a2ui-versions
       '@dspack-studio/agui-bridge':
         specifier: workspace:*
         version: link:../../packages/agui-bridge
@@ -206,6 +209,9 @@ importers:
       '@a2ui/web_core':
         specifier: 0.16.1
         version: 0.16.1
+      '@dspack-studio/a2ui-versions':
+        specifier: workspace:*
+        version: link:../a2ui-versions
       react:
         specifier: '>=19.0.0'
         version: 19.2.7
@@ -216,6 +222,15 @@ importers:
       '@types/react':
         specifier: ^19.0.0
         version: 19.2.17
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+      vitest:
+        specifier: ^3.0.0
+        version: 3.2.7(@types/node@22.20.1)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.0)
+
+  packages/a2ui-versions:
+    devDependencies:
       typescript:
         specifier: ^5.7.2
         version: 5.9.3
@@ -237,6 +252,9 @@ importers:
       '@ag-ui/encoder':
         specifier: 1.0.5
         version: 1.0.5(zod@3.25.76)
+      '@dspack-studio/a2ui-versions':
+        specifier: workspace:*
+        version: link:../a2ui-versions
       rxjs:
         specifier: 7.8.1
         version: 7.8.1
@@ -327,6 +345,9 @@ importers:
       '@aestheticfunction/dspack-emit':
         specifier: ^0.9.0
         version: 0.9.0
+      '@dspack-studio/a2ui-versions':
+        specifier: workspace:*
+        version: link:../a2ui-versions
       ajv:
         specifier: ^8.17.1
         version: 8.20.0
@@ -355,6 +376,9 @@ importers:
       '@aestheticfunction/dspack-emit':
         specifier: ^0.9.0
         version: 0.9.0
+      '@dspack-studio/a2ui-versions':
+        specifier: workspace:*
+        version: link:../a2ui-versions
     devDependencies:
       '@astryxdesign/cli':
         specifier: 0.1.4
@@ -378,6 +402,10 @@ importers:
   packages/fonts: {}
 
   packages/replay:
+    dependencies:
+      '@dspack-studio/a2ui-versions':
+        specifier: workspace:*
+        version: link:../a2ui-versions
     devDependencies:
       '@dspack-studio/agui-bridge':
         specifier: workspace:*

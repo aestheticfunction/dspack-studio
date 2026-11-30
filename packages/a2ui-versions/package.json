@@ -1,0 +1,19 @@
+{
+  "name": "@dspack-studio/a2ui-versions",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The one definition of which A2UI protocol versions Composer supports, and how an envelope's `version` maps to a protocol line. Pure data and functions, no dependencies: the canvas, the AG-UI bridge, replay and the governed host all read it, so a stream one boundary accepts is never refused by another.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0"
+  }
+}

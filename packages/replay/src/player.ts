@@ -4,10 +4,11 @@
  * any playhead is a fold over events[0..playhead] — every scrubber frame is a
  * real, coherent application state, reconstructed rather than approximated.
  *
- * Pure data in, pure data out: no @ag-ui, no @a2ui imports. The A2UI message
+ * Pure data in, pure data out: no @ag-ui, no @a2ui imports (the shared version definition is plain data). The A2UI message
  * prefix goes to A2uiCanvas for rendering; the gate state goes to the ticker
  * and the inspector.
  */
+import { SUPPORTED_ENVELOPES, streamLine, type A2uiLine } from "@dspack-studio/a2ui-versions";
 import type { FixtureEvent, ReplayFixture } from "./fixture";
 
 /**
@@ -63,29 +64,21 @@ export function a2uiMessagesAt(fixture: EventSource, playhead: number): unknown[
   return ops;
 }
 
-/** The A2UI envelope versions a replay may hold (the bridge's A2UI_ENVELOPE_VERSIONS; replay.test.ts keeps them equal). */
-export const REPLAY_A2UI_VERSIONS = ["v0.9", "v0.9.1", "1.0"] as const;
+/** The A2UI envelope versions a replay may hold: the shared definition (@dspack-studio/a2ui-versions). */
+export const REPLAY_A2UI_VERSIONS: readonly string[] = SUPPORTED_ENVELOPES;
 
-export type ReplayVersion = { ok: true; version: (typeof REPLAY_A2UI_VERSIONS)[number] } | { ok: false; reason: string };
+export type ReplayVersion = { ok: true; line: A2uiLine; envelopes: string[] } | { ok: false; reason: string };
 
 /**
- * The one A2UI version the operations delivered up to the playhead are written in (P2b), read from the operations
+ * The one protocol line the operations delivered up to the playhead are written in (P2b), read from the operations
  * themselves, never inferred. Null before anything is delivered. A replay whose operations declare no version, an
- * unsupported one, or more than one version is refused with the reason: a canvas is never handed a mixed stream.
+ * unsupported one, or more than one line is refused with the reason: a canvas is never handed a mixed stream.
  * A delivery the bridge refused (its error envelope) delivered nothing, so it is not counted.
  */
 export function a2uiVersionAt(fixture: EventSource, playhead: number): ReplayVersion | null {
-  const ops = a2uiMessagesAt(fixture, playhead);
-  if (ops.length === 0) return null;
-  let version: string | undefined;
-  for (const [i, op] of ops.entries()) {
-    const declared = op && typeof op === "object" && !Array.isArray(op) ? (op as Record<string, unknown>).version : undefined;
-    if (declared === undefined) return { ok: false, reason: `operation ${i + 1} declares no A2UI version` };
-    if (!(REPLAY_A2UI_VERSIONS as readonly unknown[]).includes(declared)) return { ok: false, reason: `operation ${i + 1} declares A2UI version ${JSON.stringify(declared)}, which this replay does not support` };
-    if (version !== undefined && declared !== version) return { ok: false, reason: `the replay mixes A2UI versions (${JSON.stringify(version)} and ${JSON.stringify(declared)})` };
-    version = declared as string;
-  }
-  return { ok: true, version: version as (typeof REPLAY_A2UI_VERSIONS)[number] };
+  const r = streamLine(a2uiMessagesAt(fixture, playhead), "operation");
+  if (r === null) return null;
+  return r.ok ? { ok: true, line: r.line, envelopes: r.envelopes } : { ok: false, reason: r.reason };
 }
 
 /** Latest definition of every surface component delivered up to the playhead. */

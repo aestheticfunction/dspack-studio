@@ -7,21 +7,17 @@
  * them). A missing, unknown or mixed version is refused, never guessed.
  */
 import type { A2uiVersion } from "@aestheticfunction/dspack-emit";
-
-/** The A2UI catalog version each message `version` field belongs to. Anything else is refused. */
-const MESSAGE_PROTOCOL: Readonly<Record<string, A2uiVersion>> = { "v0.9": "0.9.1", "1.0": "1.0" };
+import { streamLine } from "@dspack-studio/a2ui-versions";
 
 /**
- * The catalog version a batch of messages is in, from their `version` fields: one known version for all of them, or
- * the reason there is none (a missing, unknown or mixed version, or no messages).
+ * The catalog version a batch of messages is in, from their `version` fields: one supported line for all of them,
+ * or the reason there is none (a missing, unsupported or mixed version, or no messages). The supported versions and
+ * their lines are the shared definition (@dspack-studio/a2ui-versions): "v0.9" and "v0.9.1" are the 0.9.1 line.
  */
 export function messageProtocol(messages: readonly unknown[]): { version: A2uiVersion } | { refused: string } {
-  const seen = new Set(messages.map((m) => (m && typeof m === "object" ? (m as Record<string, unknown>).version : undefined)));
-  if (seen.size === 0) return { refused: "no messages to gate" };
-  if (seen.size > 1) return { refused: `the messages mix protocol versions (${[...seen].map((v) => JSON.stringify(v ?? null)).join(", ")})` };
-  const [declared] = [...seen];
-  const version = typeof declared === "string" ? MESSAGE_PROTOCOL[declared] : undefined;
-  return version ? { version } : { refused: `unsupported message protocol version ${JSON.stringify(declared ?? null)}` };
+  const r = streamLine(messages);
+  if (r === null) return { refused: "no messages to gate" };
+  return r.ok ? { version: r.line } : { refused: r.reason };
 }
 
 /**

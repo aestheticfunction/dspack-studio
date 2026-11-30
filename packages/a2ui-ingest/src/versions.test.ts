@@ -32,7 +32,9 @@ describe("version selection", () => {
     expect(messagesVersion([{ version: "v0.9" }, { version: "v0.9" }])).toEqual({ ok: true, version: "0.9.1" });
     expect(messagesVersion([{ version: "1.0" }])).toEqual({ ok: true, version: "1.0" });
     expect(messagesVersion([{ version: "1.0" }, { createSurface: {} }])).toMatchObject({ ok: false, reason: "message 2 declares no A2UI version" });
-    expect(messagesVersion([{ version: "v0.8" }])).toMatchObject({ ok: false, reason: expect.stringMatching(/does not support/) });
+    expect(messagesVersion([{ version: "v0.8" }])).toMatchObject({ ok: false, reason: expect.stringMatching(/is not supported/) });
+    // The specification's two 0.9.1 spellings are one line, together or apart.
+    expect(messagesVersion([{ version: "v0.9" }, { version: "v0.9.1" }])).toEqual({ ok: true, version: "0.9.1" });
     expect(messagesVersion([{ version: 1 }])).toMatchObject({ ok: false });
     expect(messagesVersion([{ version: "v0.9" }, { version: "1.0" }])).toMatchObject({ ok: false, reason: expect.stringMatching(/mix A2UI versions/) });
   });

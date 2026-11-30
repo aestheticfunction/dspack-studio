@@ -49,6 +49,7 @@ export default function composerConfig(phase) {
     env: { NEXT_PUBLIC_COMPOSER_EXPERIMENTAL: flag, ...(flag === "1" ? { NEXT_PUBLIC_COMPOSER_TOOLCHAIN: JSON.stringify(installedToolchain()) } : {}) },
     transpilePackages: [
       "@dspack-studio/a2ui-ingest",
+      "@dspack-studio/a2ui-versions",
       "@dspack-studio/composer-core",
       "@dspack-studio/shadcn-renderers",
       "@dspack-studio/wireframe-renderers",

@@ -19,7 +19,9 @@ describe("version-aware A2UI delivery", () => {
   it("supports exactly v0.9, v0.9.1 and 1.0", () => {
     expect(A2UI_ENVELOPE_VERSIONS).toEqual(["v0.9", "v0.9.1", "1.0"]);
     expect(operationsVersion([])).toBeNull();
-    expect(operationsVersion([create("1.0"), { version: "1.0", updateComponents: {} }])).toEqual({ ok: true, version: "1.0" });
+    expect(operationsVersion([create("1.0"), { version: "1.0", updateComponents: {} }])).toEqual({ ok: true, line: "1.0", envelopes: ["1.0"] });
+    // The specification's two 0.9.1 spellings are one line: a delivery may carry both.
+    expect(operationsVersion([create("v0.9"), { version: "v0.9.1", updateComponents: {} }])).toEqual({ ok: true, line: "0.9.1", envelopes: ["v0.9", "v0.9.1"] });
   });
 
   it("a 1.0 delivery travels in the same envelope as a 0.9 one, unchanged", () => {

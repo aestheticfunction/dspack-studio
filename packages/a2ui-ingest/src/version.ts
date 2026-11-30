@@ -11,13 +11,13 @@
  * which of them Composer accepts.
  */
 
-export type RenderVersion = "0.9.1" | "1.0";
+import { A2UI_LINES, streamLine, type A2uiLine } from "@dspack-studio/a2ui-versions";
+
+/** A protocol line the canvas renders: the shared definition (@dspack-studio/a2ui-versions), never spelled here. */
+export type RenderVersion = A2uiLine;
 
 /** The versions a canvas can be asked to render. Anything else is refused, never guessed. */
-export const RENDER_VERSIONS: readonly RenderVersion[] = ["0.9.1", "1.0"];
-
-/** Message envelope `version` -> the catalog line it is rendered with. */
-const ENVELOPES: Readonly<Record<string, RenderVersion>> = { "v0.9": "0.9.1", "v0.9.1": "0.9.1", "1.0": "1.0" };
+export const RENDER_VERSIONS: readonly RenderVersion[] = A2UI_LINES;
 
 /** What a refusal is about: the selected version, the catalog, or the messages. */
 export type RefusalScope = "selection" | "catalog" | "messages";
@@ -29,21 +29,14 @@ export function isRenderVersion(v: unknown): v is RenderVersion {
   return typeof v === "string" && (RENDER_VERSIONS as readonly string[]).includes(v);
 }
 
-/** The version of a message stream: every message must declare the same supported version. */
+/**
+ * The version of a message stream: every message must declare a supported version, all of one line (the shared
+ * definition: "v0.9" and "v0.9.1" are both the 0.9.1 line, as the specification's 0.9.1 schemas allow).
+ */
 export function messagesVersion(messages: readonly unknown[]): VersionCheck | null {
-  if (messages.length === 0) return null;
-  let version: RenderVersion | undefined;
-  let envelope: string | undefined;
-  for (const [i, m] of messages.entries()) {
-    const declared = m && typeof m === "object" && !Array.isArray(m) ? (m as Record<string, unknown>).version : undefined;
-    if (declared === undefined) return refused(`message ${i + 1} declares no A2UI version`);
-    const v = typeof declared === "string" && Object.prototype.hasOwnProperty.call(ENVELOPES, declared) ? ENVELOPES[declared] : undefined;
-    if (!v) return refused(`message ${i + 1} declares A2UI version ${JSON.stringify(declared)}, which this renderer does not support (supported: ${Object.keys(ENVELOPES).join(", ")})`);
-    if (version && v !== version) return refused(`the messages mix A2UI versions: message ${i + 1} is ${JSON.stringify(declared)}, earlier ones ${JSON.stringify(envelope)}`);
-    version = v;
-    envelope = declared as string;
-  }
-  return { ok: true, version: version! };
+  const r = streamLine(messages);
+  if (r === null) return null;
+  return r.ok ? { ok: true, version: r.line } : refused(r.reason);
 }
 
 /** The version of a catalog document, from the `protocolVersion` it declares. */

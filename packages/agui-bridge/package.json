@@ -17,6 +17,7 @@
     "@ag-ui/client": "1.0.5",
     "@ag-ui/core": "1.0.5",
     "@ag-ui/encoder": "1.0.5",
+    "@dspack-studio/a2ui-versions": "workspace:*",
     "rxjs": "7.8.1",
     "zod": "3.25.76"
   },
