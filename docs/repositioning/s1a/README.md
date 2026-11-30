@@ -3,21 +3,21 @@
 **Status:** implemented locally on `claude/s1a-engine-portability`, a draft pull request, not merged or deployed. Authorized by decisions 134 and 135 ([DECISIONS.md](../DECISIONS.md)) on the S0 plan ([s0/README.md](../s0/README.md)). Nothing was provisioned, no Cloudflare resource or permission changed, no deployment workflow was added, and hosted AI stays off.
 
 **Since the first measurement.**
-- The owner accepted the functional implementation and its evidence, at `7e5a7db`, and chose option 2: one gate preparation shared by both governors, within this repository.
-- That optimization is now implemented and measured ([below](#startup-optimization-one-shared-gate-preparation)).
-- It cuts startup by about a third, but its slowest runs still pass the 700 ms target. So S1b is still not begun, and a narrowly scoped build-time compilation proposal is [below](#build-time-compilation-a-narrowly-scoped-proposal).
+- **The shared preparation.** The owner accepted the functional implementation (at `7e5a7db`) and chose option 2: one gate preparation shared by both governors. It was implemented and measured ([below](#startup-optimization-one-shared-gate-preparation)), and its implementation was accepted at `b0d9941`. Its slowest runs still passed the 700 ms target.
+- **B1.** The owner then authorized B1 alone: the gate preparation built at build time, within this repository, with no sibling package release. It is implemented, verified and measured [below](#b1-the-gate-preparation-built-at-build-time).
+- **It meets every gate.** Whole-process startup CPU: median 184 ms, p90 215 ms, max 245 ms over 30 cold starts. So S1b proceeds, as a separate draft pull request stacked on this one.
 
 ## The result
 
 | Gate | Result |
 |---|---|
-| Node and Worker identical: 12 packaged checks, 38 scenarios, both A2UI versions | **Met**, with and without the shared preparation. Every check, scenario, reason and pin, and the hash of every emitted batch, byte-identical |
+| Node and Worker identical: 12 packaged checks, 38 scenarios, both A2UI versions | **Met**, for all three startups. Every check, scenario, reason and pin, and the hash of every emitted batch, byte-identical. B1 is compared under the server's own pins, and differs from the historical baseline in the toolchain pin only, by design ([below](#the-servers-toolchain-pin)) |
 | No validator code generated from a request | **Met.** None generated while serving, counted inside the Worker; the runtime refuses it there anyway |
-| Negative controls | **Met.** Each control fails as it must (below) |
-| Realistic bundled entry point | **Met.** One bundle that builds both governors from one shared gate preparation and loads the packaged library at startup, and evaluates eligibility as a server would |
-| Startup under the 700 ms engineering target, with headroom across the whole distribution | **Not met.** With the shared preparation, whole-process startup CPU over two sessions (20 and 30 cold starts) is: median 508 and 471 ms, p90 644 and 628 ms, max 739 and 708 ms. The slowest runs exceed the target in both sessions. The original two-governor startup measured in the same sessions: median 785 and 763 ms, max 1048 and 1001 ms |
+| Negative controls | **Met.** Each control fails as it must (below), including altered artifacts, which stop the Worker from starting |
+| Realistic bundled entry point | **Met.** One bundle that verifies and loads the built gate preparation, builds both governors on it, loads the packaged library, and evaluates eligibility as a server would |
+| Startup under the 700 ms engineering target, with headroom across the whole distribution | **Met by B1.** Whole-process startup CPU minus the control, 30 cold starts: median 184, p90 215, max 245 ms. Main thread: max 195 ms. The shared preparation and the original two governors, in the same session: max 513 and 757 ms |
 
-**So S1a stops here, as the authorization requires, and S1b is not begun.** The functional result holds, and the optimization stands on its own: it is a third faster and changes no result.
+**S1b proceeds** under the authorization's conditions. Local measurements cannot establish production startup on Cloudflare; only an upload's `startup_time_ms` can, and none is authorized.
 
 ## What changed
 
@@ -29,6 +29,8 @@
 | `apps/composer` | Three new default-artifact markers: the safety issue codes | The default build stays clean of them |
 | `packages/worker-runtime` (new, test-only) | The permanent Worker-runtime compatibility test, and the startup measurement | Nothing imports it; nothing is deployed from it |
 | `packages/composer-core` (the optimization) | `prepareGates(...)` makes one gate preparation (catalogs, catalog-gate results, A3 validators, companion schemas) that governors share through `createGovernor({ gates })` | None for any existing caller: without `gates`, a governor prepares its own, exactly as before |
+| `packages/composer-core` (B1) | The gate internals move to a private module (`compositions/gates.ts`), unchanged. New subpaths: `@dspack-studio/composer-core/prepared/build` (`buildPreparedGates`, build time only) and `@dspack-studio/composer-core/prepared` (`loadPreparedGates`) | None for any existing caller. No application imports either subpath; a test checks it |
+| `packages/worker-runtime` (B1) | `scripts/prepare-gates.mjs` builds the artifact and refuses unless it matches the committed lock, `prepared-gates.lock.json`. The representative entry loads the artifact | Test-only package |
 
 **The authority rules that moved, and what did not.**
 - **Moved, unchanged in behaviour:**
@@ -253,9 +255,107 @@ Same method as the first measurement, in two sessions on the same host, otherwis
 
 **The owner's decision is needed:** B1 alone, B1 and then B2, or another course. S1b waits for it.
 
+## B1: the gate preparation built at build time
+
+### What it is
+
+**Build time (`buildPreparedGates`, run by `pnpm --filter @dspack-studio/worker-runtime prepare-gates`).** From the server-bundled contract and profile, under the pinned dspack-emit and Ajv, it makes the artifact:
+- **the catalogs:** each A2UI version's catalog, by the same step every governor runs (`gates.ts` `catalogAndGates`);
+- **the catalog gates' results (A1, A2):** as `validateCatalog` reports them;
+- **the companion schemas:** the 1.0 `common_types` the validators are compiled against;
+- **the gate-A3 validators:** generated as standalone code (`ajv/dist/standalone`), from the same schema (`gates.ts` `a3Schema`) under the same Ajv options (`A3_AJV_OPTIONS`). They are packed into one script that returns each version's validators by export name. A component whose validator cannot compile is recorded with its message, and refuses where it is first used, as at runtime.
+
+**Format validators.** The bundled contract's schemas use no format, so the generated code needs no format implementation. The build refuses generated code that would need any module at runtime, and names it. Support for a module is therefore added deliberately, never by accident.
+
+**The artifact carries no hash of itself.** The build also makes the lock, `composer.prepared-gates.lock/1`, which is the trusted reference. It records:
+- the SHA-256 of the whole artifact, and of each part (catalogs and companions per version, gate results, validators);
+- the inputs: the contract and profile hashes, the toolchain (lint, emitter, runtime version) and the A2UI versions;
+- the compiler: Ajv 8.20.0, ajv-formats 3.0.1, the options, and the generator.
+
+**Where they live.**
+- The lock is committed (`packages/worker-runtime/prepared-gates.lock.json`) and reviewed.
+- The artifact is build output (`generated/prepared-gates.json`, 339 KB) and is not committed.
+- `prepare-gates` rebuilds the artifact and fails unless it is exactly what the lock names. Only `prepare-gates --update-lock` rewrites the lock, and doing so is a deliberate change of the server's toolchain pin.
+
+**Startup (`loadPreparedGates`).** It verifies, then loads, and never falls back:
+1. **The lock and the artifact are read strictly.** Anything missing, of another schema, or with unexpected or malformed parts is refused.
+2. **Every hash is recomputed from the artifact's own bytes** and compared with the lock: the whole artifact, then each part. Nothing the artifact says about itself is believed.
+3. **The caller's own inputs must be the artifact's:**
+   - the contract and profile hashes;
+   - the lint and emitter versions, and the runtime version;
+   - the A2UI versions;
+   - a server toolchain that names the artifact (`preparedGates: <artifactSha256>`) and nothing else.
+4. **Only then is the validator code evaluated,** once, into the validators. That is the one code generation the load adds.
+5. **The result is a preparation exactly like `prepareGates`'s:**
+   - its catalogs and gate results are frozen;
+   - it is registered in the same private map;
+   - it is used through `createGovernor({ gates })`;
+   - it is subject to the same compatibility checks, including the compile mode (`eager`).
+
+Any refusal throws `prepared gates refused: …`. The authority's entry does not catch it, so the Worker does not start; it never compiles in place of the artifact.
+
+### The server's toolchain pin
+
+- **The server's governors run under `{ lint, emit, preparedGates: <artifactSha256> }`.** The artifact is part of the toolchain hash, and so of every pin a server approval binds. A new artifact changes every server pin, and every approval made under the old one needs a person again (decision 125).
+- **Equivalence is proved under matching pins.** The built path is compared with the runtime path under the same server toolchain: every check, scenario, reason, pin and emitted-message hash is identical, at both A2UI versions, in Node and in the Worker.
+- **Against the historical baseline (a browser's toolchain), only `toolchainSha256` differs, in every check, by design.** The tests strip that one field and compare the rest byte for byte.
+- **Unchanged:**
+  - browser pins;
+  - definition, contract, profile, interaction and composition hashes;
+  - historical fixtures;
+  - `COMPOSITIONS_RUNTIME_VERSION`.
+
+### What is proved, and where
+
+| Requirement | Test |
+|---|---|
+| Reproducible from identical inputs | Built twice: byte-identical artifact and lock (composer-core). In the Worker suite, rebuilt from the same inputs, it is byte-identical to the bundled artifact and to the committed lock |
+| Identical results under matching pins | 12 checks, 38 scenarios, both versions, against the runtime path under the server's toolchain (composer-core and the Worker) |
+| Malformed instances, compile errors | Five kinds of malformed instance give identical reports, built and at runtime, at both versions. A validator that cannot compile refuses identically, with the same message |
+| No authorization state; no hash of itself | The artifact's parts are pinned to catalogs, companions, gates, validators, versions and schema. Its text does not contain its own hash |
+| One evaluation at load, none afterwards | Counted: exactly one code generation while loading; none while either governor checks |
+| Nothing shared changes or leaks | Catalogs are frozen. Interleaved gating through two governors leaves earlier reports unchanged |
+| Refusals | Missing or malformed artifact or lock. Altered validator code (made to accept anything, or one byte added), validator mapping, gate results (a failure added, a component admitted, a compile error declared), catalogs or companions. A lock altered in one part. Another contract, profile, toolchain or set of versions. A toolchain that does not name the artifact, names another, or adds a key. A governor under another toolchain or compile mode. Each refusal is checked to happen before any code is evaluated |
+| No fallback | In the Worker, altered validator code, an added gate failure or a changed catalog stop the Worker from starting, with the refusal in its log, and no checks are served |
+| Boundaries | No application imports the build-time preparation |
+
+### Measurements
+
+Same method as before: 30 cold starts per startup, alternating with the control, in one session, on the same idle host. Raw samples and control-subtracted samples are in [startup-results-b1.json](startup-results-b1.json). All figures are startup minus control, in milliseconds.
+
+| | B1 (built at build time) | Shared preparation | Original two governors |
+|---|---|---|---|
+| **Whole-process CPU** median / p90 / max | **184 / 215 / 245** | 469 / 499 / 513 | 700 / 735 / 757 |
+| **Main-thread CPU** median / p90 / max | 141 / 171 / 195 | 326 / 358 / 371 | 455 / 488 / 509 |
+| **Wall-clock** median / p90 / max | 151 / 185 / 208 | 341 / 383 / 386 | 475 / 509 / 536 |
+| Node: V8 profile, active main-thread time, median | 226 | 523 | 784 |
+| Code generations at startup / while serving | **23** / 0 | 238 / 0 | 454 / 0 |
+| Bundle, bytes (gzipped) | 1,222,747 (201,364) | 889,038 (167,356) | 887,721 (167,185) |
+
+- **B1's 30 whole-process samples, sorted:** 143, 144, 164, 166, 167, 174, 174, 176, 177, 178, 178, 179, 180, 181, 183, 184, 185, 186, 187, 188, 191, 191, 195, 200, 201, 203, 211, 215, 218, 245.
+- **The control in the same session** (raw, median / max): 87 / 127 ms of process CPU.
+- **Where the 23 come from:**
+  - dspack-gen's lint, at module scope: 11;
+  - dspack-emit's profile loading: 11;
+  - the one evaluation of the verified validator code: 1.
+
+  The proposal expected about 22. The 23rd is the verify-then-evaluate step, which lets altered validator code be refused at startup.
+- **Bundle size.** The bundle grows by the artifact (about 334 KB), and startup still falls by about three quarters.
+
+**Conclusion.**
+- The worst of 30 cold starts is 245 ms of whole-process CPU, about a third of the 700 ms target and a quarter of the 1 s limit.
+- Every measure has wide headroom across the whole distribution.
+- The earlier measurements are kept unchanged.
+- These are local numbers on this host. They cannot establish production startup on Cloudflare.
+
 ## Verification
 
 Run on the S1a head locally, and in CI on the pull request.
+
+**With B1:**
+- **Unit:** composer-core 698 (683 + 15 new: B1's suite and its boundary test), composer 821 (unchanged, no test edited), worker-runtime 19 (13 + 6 new).
+- **Typecheck:** clean in every package.
+- **CI:** the browser suites, exhibit, agent mode, default-artifact isolation and protocol P0 run on the pull request. Its record is there.
 
 **With the shared preparation** (the optimization):
 - **Unit:** composer-core 683 (672 + 11 new), composer 821 (unchanged, no test edited), worker-runtime 13 (11 + 2 new: the original two-governor startup, and the startup compilation counts).
@@ -279,6 +379,23 @@ Run on the S1a head locally, and in CI on the pull request.
 | Protocol P0 conformance | Controls hold in all six validators; the P2b baseline is unchanged (CI) |
 
 ## Failing first
+
+**B1.** Against the head before it (`b0d9941`), B1's suite cannot run: `@dspack-studio/composer-core/prepared` does not exist. Each mutation below was made alone, and each is caught:
+
+| Mutation | Tests failing |
+|---|---|
+| The whole-artifact hash is not checked | 1 of 14 |
+| No hash is checked | 2 of 14 |
+| The contract is not checked | 1 of 14 |
+| The profile is not checked | 1 of 14 |
+| The toolchain is not checked | 1 of 14 |
+| The toolchain need not name the artifact | 1 of 14 |
+| The versions are not checked | 1 of 14 |
+| The code is evaluated before it is verified | 4 of 14 |
+| Loaded catalogs are not frozen | 1 of 14 |
+| A tampered artifact is reported as something other than a refusal | 2 of 14 |
+| The build is not deterministic | 1 of 14 |
+| The authority falls back to compiling at startup when the artifact is refused (Worker) | 3 of 4 integrity tests |
 
 **The shared preparation.**
 - Against the S1a head before it (`7e5a7db`), the new suite cannot run: `prepareGates` does not exist.
@@ -321,6 +438,7 @@ Recorded in [failing-first.txt](failing-first.txt).
 - **No other package changes version.** The lockfile only gains this package's tree. Two existing packages lose an `optional` flag, because miniflare's image library now needs them directly.
 - **Not used:** Wrangler. Its local startup profiler cannot profile this Worker (above), and S1a needs no deploy tooling.
 - No telemetry, no account, and nothing sent to Cloudflare. The miniflare test needs no network.
+- **B1 adds no dependency.** Ajv's standalone generator is part of the Ajv 8 that composer-core already pins, and the generator script uses the esbuild this package already has.
 
 ## Boundaries kept
 

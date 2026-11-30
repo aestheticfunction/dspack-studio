@@ -57,3 +57,24 @@ S1a failing-first evidence, 2026-11-30.
 
    With the implementation in place: composer-core 683 passed (683), composer 821 passed (821), worker-runtime 13
    passed (13). No existing test file was edited.
+
+5. B1: the gate preparation built at build time, 2026-11-30.
+
+   Against the head before it (b0d9941), src/prepared/prepared.test.ts cannot run: the prepared subpath does not
+   exist. Mutations, each applied alone and restored:
+
+   B1-1   the whole-artifact hash is not checked                        prepared: 1 failed | 13 passed (14)
+   B1-2   no hash is checked                                            prepared: 2 failed | 12 passed (14)
+   B1-3   the contract is not checked                                   prepared: 1 failed | 13 passed (14)
+   B1-4   the profile is not checked                                    prepared: 1 failed | 13 passed (14)
+   B1-5   the toolchain is not checked                                  prepared: 1 failed | 13 passed (14)
+   B1-6   the toolchain need not name the artifact                      prepared: 1 failed | 13 passed (14)
+   B1-7   the versions are not checked                                  prepared: 1 failed | 13 passed (14)
+   B1-8   the code is evaluated before it is verified                   prepared: 4 failed | 10 passed (14)
+   B1-9   loaded catalogs are not frozen                                prepared: 1 failed | 13 passed (14)
+   B1-10  a tampered artifact is reported as something else             prepared: 2 failed | 12 passed (14)
+   B1-11  the build is not deterministic                                prepared: 1 failed | 13 passed (14)
+   W1     the authority falls back to compiling when refused (Worker)   integrity: 3 failed | 1 passed (4)
+
+   With B1 in place: composer-core 698 passed (698), composer 821 passed (821), worker-runtime 19 passed (19).
+   No existing test file was edited.
