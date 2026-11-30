@@ -144,9 +144,11 @@ Run on the S1a head locally, and in CI on the pull request.
 | Experimental build | Built; the 3 S1a markers are present in it, as the check requires |
 | The approval, withdrawal and commitment regressions | In the unchanged unit suites above (composer-core's host, versions, withdrawal and P2b review suites; the workspace's authority, eligibility, discovery, session, tasks, commitments and P2b review suites), all passing |
 | Historical outputs | The Worker test compares every packaged check's verdicts, reasons, pins and emitted-batch hashes with Node's; composer-core's fixture and golden suites (instantiate, P2b, 1.0, replay corpora) pass unchanged; `COMPOSITIONS_RUNTIME_VERSION` is unchanged |
-| Experimental browser suites, A2UI 0.9.1 and 1.0 | Running locally and in CI on the pull request; recorded when complete |
-| Composer smoke and product (default build) | Running locally and in CI on the pull request; recorded when complete |
-| Exhibit, agent mode and protocol P0 conformance | In CI on the pull request; recorded when complete |
+| Experimental browser suites, A2UI 0.9.1 and 1.0 | 344 of 344, locally and in CI (both projects) |
+| Composer smoke and product (default build) | 50 of 50, locally and in CI |
+| Exhibit | 106 passed, 4 skipped, locally and in CI, as before S1a. The first CI run failed once in `generated.spec.ts`, the generated booking journey, as at P2b's `259527a`. The exhibit imports nothing S1a changed. The test passed three times out of three locally, the suite passed locally, and the job re-run passed |
+| Composer agent mode | 82 of 82, in CI |
+| Protocol P0 conformance | Controls hold in all six validators; the P2b baseline is unchanged (CI) |
 
 ## Failing first
 
