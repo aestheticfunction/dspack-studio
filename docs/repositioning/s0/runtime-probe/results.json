@@ -1,0 +1,189 @@
+{
+ "recorded": "2026-11-30",
+ "runtime": {
+  "node": "v22.23.5",
+  "miniflare": "4.20260730.0",
+  "workerd": "1.20260730.1",
+  "compatibilityDate": "2026-07-01",
+  "compatibilityFlags": [
+   "nodejs_compat"
+  ]
+ },
+ "subject": {
+  "commit": "f223ac88340bb4badf6aabc635f8f0ca0ca698ec",
+  "contract": "apps/composer/astryx-project/astryx.dspack.json",
+  "profile": "apps/composer/astryx-project/astryx.profile.json",
+  "sidecar": "apps/composer/experimental/compositions/astryx.compositions.json",
+  "toolchain": {
+   "lint": "0.5.0",
+   "emit": "0.9.0"
+  }
+ },
+ "bundle": {
+  "bytes": 879463
+ },
+ "modes": {
+  "request": {
+   "startupMs": null,
+   "fatal": "EvalError: Code generation from strings disallowed for this context",
+   "ok": "0/12",
+   "identicalToNode": "0/12",
+   "firstRefusal": null
+  },
+  "startup": {
+   "startupMs": 292,
+   "fatal": null,
+   "ok": "0/12",
+   "identicalToNode": "0/12",
+   "firstRefusal": "gates failed: Code generation from strings disallowed for this context"
+  },
+  "startup-par": {
+   "startupMs": 295,
+   "fatal": null,
+   "ok": "0/12",
+   "identicalToNode": "0/12",
+   "firstRefusal": "gates failed: Code generation from strings disallowed for this context"
+  },
+  "startup-eager": {
+   "startupMs": 509,
+   "fatal": null,
+   "ok": "12/12",
+   "identicalToNode": "12/12",
+   "firstRefusal": null
+  },
+  "startup-par-eager": {
+   "startupMs": 394,
+   "fatal": null,
+   "ok": "12/12",
+   "identicalToNode": "12/12",
+   "firstRefusal": null
+  }
+ },
+ "nodeBaseline": {
+  "checks": 12,
+  "ok": 12,
+  "scenarios": 38
+ },
+ "pins": {
+  "hotel-search@1/0.9.1": {
+   "contractSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
+   "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
+   "toolchainSha256": "42eae5b46789217e75121e7b70235f09673cd0a95f1c01a2b899ae6286517766",
+   "interactionSha256": "b1fa8b723225ffc6aa1cd0517153bc6643994f28f87e3f30417c0c52b829c718",
+   "compositionSha256": "856b491b237bb451b422ff33d04af2cdd04b71f9de08b4f16b27ecd3c130e4f8",
+   "composition": "hotel-search",
+   "version": 1,
+   "messageVersion": "0.9.1"
+  },
+  "hotel-results@1/0.9.1": {
+   "contractSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
+   "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
+   "toolchainSha256": "42eae5b46789217e75121e7b70235f09673cd0a95f1c01a2b899ae6286517766",
+   "interactionSha256": "def08ab6d03024de8b54693bfab6cc24f11a524c246dd6a9171b1e28258403b0",
+   "compositionSha256": "232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913",
+   "composition": "hotel-results",
+   "version": 1,
+   "messageVersion": "0.9.1"
+  },
+  "hotel-results@2/0.9.1": {
+   "contractSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
+   "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
+   "toolchainSha256": "42eae5b46789217e75121e7b70235f09673cd0a95f1c01a2b899ae6286517766",
+   "interactionSha256": "def08ab6d03024de8b54693bfab6cc24f11a524c246dd6a9171b1e28258403b0",
+   "compositionSha256": "29fef68ba0a29981731caf765be49babef5c31433c6cbd16c5f9005c0270038c",
+   "composition": "hotel-results",
+   "version": 2,
+   "messageVersion": "0.9.1"
+  },
+  "estimate-review@1/0.9.1": {
+   "contractSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
+   "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
+   "toolchainSha256": "42eae5b46789217e75121e7b70235f09673cd0a95f1c01a2b899ae6286517766",
+   "interactionSha256": "b1828caf2f3209705b658dd98c16136fc792cd3402cd4b562b795060e4ec09e9",
+   "compositionSha256": "0ba225299af90e4864bab879759e5992790f86256fe862f6cb0c4d3c2f591a9c",
+   "composition": "estimate-review",
+   "version": 1,
+   "messageVersion": "0.9.1"
+  },
+  "project-setup@1/0.9.1": {
+   "contractSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
+   "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
+   "toolchainSha256": "42eae5b46789217e75121e7b70235f09673cd0a95f1c01a2b899ae6286517766",
+   "interactionSha256": "da450dd35b0882cab3e1fca61d6fc731a128df5658079212ceca3c869bab725f",
+   "compositionSha256": "ac24d2c77adaa7ecae0d48f98d496cff277ebaba29a959c3aa13a7220a0ce844",
+   "composition": "project-setup",
+   "version": 1,
+   "messageVersion": "0.9.1"
+  },
+  "conversion-review@1/0.9.1": {
+   "contractSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
+   "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
+   "toolchainSha256": "42eae5b46789217e75121e7b70235f09673cd0a95f1c01a2b899ae6286517766",
+   "interactionSha256": "188be5ea5d90e24b6ec3ea8e960a1604c3b10218146bc7ccda6f2a956514db63",
+   "compositionSha256": "99998a95744e220d99a00e15239a9d3c348712f3b59237b34ddc004d34046739",
+   "composition": "conversion-review",
+   "version": 1,
+   "messageVersion": "0.9.1"
+  },
+  "hotel-search@1/1.0": {
+   "contractSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
+   "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
+   "toolchainSha256": "42eae5b46789217e75121e7b70235f09673cd0a95f1c01a2b899ae6286517766",
+   "interactionSha256": "b1fa8b723225ffc6aa1cd0517153bc6643994f28f87e3f30417c0c52b829c718",
+   "compositionSha256": "856b491b237bb451b422ff33d04af2cdd04b71f9de08b4f16b27ecd3c130e4f8",
+   "composition": "hotel-search",
+   "version": 1,
+   "messageVersion": "1.0"
+  },
+  "hotel-results@1/1.0": {
+   "contractSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
+   "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
+   "toolchainSha256": "42eae5b46789217e75121e7b70235f09673cd0a95f1c01a2b899ae6286517766",
+   "interactionSha256": "def08ab6d03024de8b54693bfab6cc24f11a524c246dd6a9171b1e28258403b0",
+   "compositionSha256": "232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913",
+   "composition": "hotel-results",
+   "version": 1,
+   "messageVersion": "1.0"
+  },
+  "hotel-results@2/1.0": {
+   "contractSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
+   "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
+   "toolchainSha256": "42eae5b46789217e75121e7b70235f09673cd0a95f1c01a2b899ae6286517766",
+   "interactionSha256": "def08ab6d03024de8b54693bfab6cc24f11a524c246dd6a9171b1e28258403b0",
+   "compositionSha256": "29fef68ba0a29981731caf765be49babef5c31433c6cbd16c5f9005c0270038c",
+   "composition": "hotel-results",
+   "version": 2,
+   "messageVersion": "1.0"
+  },
+  "estimate-review@1/1.0": {
+   "contractSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
+   "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
+   "toolchainSha256": "42eae5b46789217e75121e7b70235f09673cd0a95f1c01a2b899ae6286517766",
+   "interactionSha256": "b1828caf2f3209705b658dd98c16136fc792cd3402cd4b562b795060e4ec09e9",
+   "compositionSha256": "0ba225299af90e4864bab879759e5992790f86256fe862f6cb0c4d3c2f591a9c",
+   "composition": "estimate-review",
+   "version": 1,
+   "messageVersion": "1.0"
+  },
+  "project-setup@1/1.0": {
+   "contractSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
+   "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
+   "toolchainSha256": "42eae5b46789217e75121e7b70235f09673cd0a95f1c01a2b899ae6286517766",
+   "interactionSha256": "da450dd35b0882cab3e1fca61d6fc731a128df5658079212ceca3c869bab725f",
+   "compositionSha256": "ac24d2c77adaa7ecae0d48f98d496cff277ebaba29a959c3aa13a7220a0ce844",
+   "composition": "project-setup",
+   "version": 1,
+   "messageVersion": "1.0"
+  },
+  "conversion-review@1/1.0": {
+   "contractSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
+   "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
+   "toolchainSha256": "42eae5b46789217e75121e7b70235f09673cd0a95f1c01a2b899ae6286517766",
+   "interactionSha256": "188be5ea5d90e24b6ec3ea8e960a1604c3b10218146bc7ccda6f2a956514db63",
+   "compositionSha256": "99998a95744e220d99a00e15239a9d3c348712f3b59237b34ddc004d34046739",
+   "composition": "conversion-review",
+   "version": 1,
+   "messageVersion": "1.0"
+  }
+ }
+}
