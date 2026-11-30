@@ -14,7 +14,7 @@
  *   3. A V8 CPU profile of evaluating the same bundle in Node (a separate process per run), for where the time
  *      goes. Another V8 version and another host: an attribution, not a measurement of workerd.
  *
- * Usage: node scripts/startup.mjs [runs=15] [out=startup-results.json]
+ * Usage: node scripts/startup.mjs [runs=15] [out=docs/repositioning/s1a/startup-results.json]
  * Nothing is sent anywhere. Linux only (it reads /proc).
  */
 import { execFileSync, spawnSync } from "node:child_process";
@@ -25,7 +25,7 @@ import { Miniflare } from "miniflare";
 import { bundle, ROOT, RUNTIME, workerOptions } from "./bundle.mjs";
 
 const runs = Number(process.argv[2] ?? 15);
-const outFile = process.argv[3] ?? join(ROOT, "startup-results.json");
+const outFile = process.argv[3] ?? join(ROOT, "../../docs/repositioning/s1a/startup-results.json");
 const dir = mkdtempSync(join(tmpdir(), "s1a-startup-"));
 
 /** The workerd processes this process started, with their CPU time so far in milliseconds (all threads). */

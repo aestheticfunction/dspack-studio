@@ -1,0 +1,171 @@
+{
+ "recorded": "2026-11-30T20:40:57.915Z",
+ "host": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cores": 4,
+  "loadavg1m": 0.87,
+  "node": "v22.23.5"
+ },
+ "runtime": {
+  "miniflare": "5.20261113.0-beta",
+  "compatibilityDate": "2026-08-08",
+  "compatibilityFlags": []
+ },
+ "bundle": {
+  "bytes": 885421,
+  "gzipBytes": 166639
+ },
+ "runs": 15,
+ "workerd": {
+  "cpuMs": {
+   "authority": {
+    "n": 15,
+    "min": 731,
+    "median": 828.2,
+    "p90": 979.2,
+    "max": 1001.4
+   },
+   "control": {
+    "n": 15,
+    "min": 77.9,
+    "median": 87.1,
+    "p90": 101.8,
+    "max": 207
+   },
+   "authorityMinusControl": {
+    "n": 15,
+    "min": 651.2,
+    "median": 745.2,
+    "p90": 870.7,
+    "max": 923
+   }
+  },
+  "wallClockMs": {
+   "authority": {
+    "n": 15,
+    "min": 528.4,
+    "median": 585.4,
+    "p90": 712.8,
+    "max": 740.2
+   },
+   "control": {
+    "n": 15,
+    "min": 94.2,
+    "median": 105.7,
+    "p90": 128.1,
+    "max": 225.7
+   },
+   "authorityMinusControl": {
+    "n": 15,
+    "min": 433.4,
+    "median": 477,
+    "p90": 605.3,
+    "max": 634.6
+   }
+  },
+  "busiestThreadCpuMs": {
+   "authority": {
+    "n": 15,
+    "min": 484.2,
+    "median": 545.5,
+    "p90": 674.2,
+    "max": 692.3
+   },
+   "control": {
+    "n": 15,
+    "min": 73,
+    "median": 81.8,
+    "p90": 97,
+    "max": 199.1
+   },
+   "authorityMinusControl": {
+    "n": 15,
+    "min": 410.1,
+    "median": 461,
+    "p90": 592.8,
+    "max": 609.8
+   },
+   "threads": [
+    "workerd"
+   ]
+  }
+ },
+ "nodeEvaluation": {
+  "cpuMs": {
+   "n": 10,
+   "min": 897.1,
+   "median": 984.5,
+   "p90": 1073.7,
+   "max": 1073.7
+  },
+  "wallMs": {
+   "n": 10,
+   "min": 529.3,
+   "median": 623.4,
+   "p90": 719.6,
+   "max": 719.6
+  }
+ },
+ "nodeV8Profile": {
+  "activeMs": {
+   "n": 10,
+   "min": 739.7,
+   "median": 805.1,
+   "p90": 878.4,
+   "max": 878.4
+  },
+  "gcMs": {
+   "n": 10,
+   "min": 37.3,
+   "median": 43.8,
+   "p90": 53,
+   "max": 53
+  },
+  "evaluationWallMs": {
+   "n": 10,
+   "min": 720.9,
+   "median": 788.7,
+   "p90": 860,
+   "max": 860
+  },
+  "inclusiveMs": {
+   "createGovernor": {
+    "n": 10,
+    "min": 571.2,
+    "median": 639.2,
+    "p90": 722,
+    "max": 722
+   },
+   "validateCatalog": {
+    "n": 10,
+    "min": 338.1,
+    "median": 380.8,
+    "p90": 427.2,
+    "max": 427.2
+   },
+   "transformFromJson": {
+    "n": 10,
+    "min": 194.9,
+    "median": 230,
+    "p90": 284.9,
+    "max": 284.9
+   },
+   "compileSchema": {
+    "n": 10,
+    "min": 520.7,
+    "median": 585.5,
+    "p90": 640.1,
+    "max": 640.1
+   },
+   "loadCompositions": {
+    "n": 10,
+    "min": 16.3,
+    "median": 21.3,
+    "p90": 33.9,
+    "max": 33.9
+   }
+  }
+ },
+ "targetMs": 700,
+ "platformLimitMs": 1000
+}
