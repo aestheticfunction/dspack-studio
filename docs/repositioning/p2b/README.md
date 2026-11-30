@@ -59,7 +59,7 @@ The differences are explained, not hidden. The spec asserts each one is the only
 
 ## Journeys at 1.0
 
-The existing journey specs run unchanged at 1.0 as the Playwright project `composer-experimental-a2ui-1.0`: 97 of 97 pass. They cover:
+The existing journey specs run at 1.0 as the Playwright project `composer-experimental-a2ui-1.0`: 97 of 97 pass, before and after the review remediation. Since the remediation, each 1.0 test starts from a person's 1.0 approval of the packaged Hotel results v1, recorded through the Library once per worker (`e2e/a2ui-version.ts`), as each 0.9.1 test starts from its packaged 0.9.1 approval. The legacy-migration tests opt out of that approval: they are about a device with no authorization record. They cover:
 - the Interactive Playground, the hotel journey and Convert an estimate to a project;
 - typed, private and carried inputs, and validation refusals;
 - confirmation, cancellation, and failed, pending, unknown and reconciled outcomes;
