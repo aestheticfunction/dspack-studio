@@ -120,61 +120,34 @@ export function deepFreeze<T>(value: T): T {
   return value;
 }
 
-export async function createGovernor(options: {
-  contract: Json;
-  profileJson: Json;
-  lintSurface: (surface: unknown, contract: Json) => LintReport;
-  /** The versions of the injected lint and of the emitter (R1A-REVIEW L2). Required. */
-  toolchain: Toolchain;
-  versions?: readonly A2uiVersion[];
-  /**
-   * The A2UI protocol version instances are emitted in (dspack-emit's emitSurface({ a2uiVersion })): "0.9.1", the
-   * default and what every renderer here reads, or "1.0". It must be one of the gated versions.
-   */
-  messageVersion?: A2uiVersion;
-  /**
-   * When each catalog component's instance validator (gate A3) is compiled. "lazy", the default and what every
-   * existing caller gets: on its first use, inside whichever call first gates that component. "eager": every
-   * component's validator, for every gated A2UI version, while the governor is being created.
-   *
-   * The validators are the same either way, and so is every verdict, reason and pin: only the moment of
-   * compilation moves. A validator that fails to compile still fails where it is first used, with the same error,
-   * so a governor that is created eagerly refuses exactly what a lazy one refuses.
-   *
-   * Eager exists for runtimes that allow code generation only while a module starts (Cloudflare Workers allow
-   * `new Function`, which Ajv compiles with, during startup only). Created at startup with "eager", a governor
-   * generates no code afterwards, so nothing a request carries is ever compiled
-   * (docs/repositioning/s0/runtime-probe/README.md).
-   */
-  compile?: "lazy" | "eager";
-}): Promise<Governor> {
-  const given = options.toolchain as Partial<Toolchain> | undefined;
-  for (const part of ["lint", "emit"] as const) {
-    if (typeof given?.[part] !== "string" || given[part]!.trim() === "") throw new Error(`createGovernor: the toolchain must name the ${part} version`);
-  }
-  const toolchain = deepFreeze({ ...given, runtime: COMPOSITIONS_RUNTIME_VERSION } as Toolchain & { runtime: string });
-  // Snapshots, frozen (R1A-REVIEW H2): the pins below are taken once, so the rules they stand for must not
-  // change under the governor. A caller that edits its own contract object afterwards changes nothing here.
-  const contract = deepFreeze(structuredClone(options.contract));
-  const profileJson = deepFreeze(structuredClone(options.profileJson));
-  const compile = options.compile ?? "lazy";
-  if (compile !== "lazy" && compile !== "eager") throw new Error(`createGovernor: compile must be "lazy" or "eager"`);
-  const versions = options.versions ?? INSTANCE_A2UI_VERSIONS;
-  const messageVersion = a2uiDialect(options.messageVersion ?? "0.9.1").a2uiVersion;
-  if (!versions.includes(messageVersion)) throw new Error(`createGovernor: messages in A2UI ${messageVersion} would be gated by no catalog (${versions.join(", ")})`);
-  const profile = loadProfile(profileJson as never);
+type BranchValidator = ((x: unknown) => boolean) & { errors?: any[] };
+
+/**
+ * What a governor gates with, apart from lint: per A2UI version, the catalog the contract and profile give, the
+ * catalog gates' failures (A1, A2), and the gate-A3 instance validators, with their companion schemas registered.
+ * It holds no authorization state of any kind: no approval, withdrawal, record or result of a check.
+ */
+interface GateSet {
+  catalogs: Map<A2uiVersion, Json>;
+  catalogFailures: GateFailure[];
+  branchValidators: Map<A2uiVersion, { admitted: Set<string>; branch(component: string): BranchValidator }>;
+}
+
+function buildGates(contract: Json, profile: Profile, versions: readonly A2uiVersion[], compile: "lazy" | "eager", freeze: boolean): GateSet {
   const catalogs = new Map<A2uiVersion, Json>();
   const catalogFailures: GateFailure[] = [];
-  const branchValidators = new Map<A2uiVersion, { admitted: Set<string>; branch(component: string): ((x: unknown) => boolean) & { errors?: any[] } }>();
+  const branchValidators = new Map<A2uiVersion, { admitted: Set<string>; branch(component: string): BranchValidator }>();
   for (const version of versions) {
     const catalog = transformFromJson(contract as never, { a2uiVersion: version, profile }).catalog as Json;
+    // Shared between governors, a catalog and its companions are frozen, so that no holder can change them for another.
+    if (freeze) deepFreeze(catalog);
     catalogs.set(version, catalog);
     const report = validateCatalog(catalog as never, version);
     for (const g of report.gates) if (!g.pass) catalogFailures.push({ gate: g.name.startsWith("schema-compile") ? "A1" : "A2", version, message: g.detail });
     const ajv = ajvFactory();
     // A 1.0 catalog references common_types.json beside it; the pinned copy is registered there, offline.
     const companions = catalogCompanionSchemas(catalog as never) as Json[];
-    for (const companion of companions) ajv.addSchema(companion);
+    for (const companion of companions) ajv.addSchema(freeze ? deepFreeze(companion) : companion);
     ajv.addSchema(catalog, catalog.$id);
     const commonTypesId = companions[0]?.$id as string | undefined;
     const cache = new Map<string, any>();
@@ -210,9 +183,144 @@ export async function createGovernor(options: {
       },
     });
   }
+  if (freeze) deepFreeze(catalogFailures);
+  return { catalogs, catalogFailures, branchValidators };
+}
+
+const toolchainHash = (toolchain: Toolchain & { runtime: string }) =>
+  sha256Hex(JSON.stringify(Object.fromEntries(Object.entries(toolchain).sort(([a], [b]) => a.localeCompare(b)))));
+
+/**
+ * A gate preparation that several governors share (S1a): made once by prepareGates, used by every governor whose
+ * contract, profile, toolchain and A2UI versions are exactly those it was made from, whatever version each emits.
+ * Each governor creating its own preparation does the same work again: two governors (0.9.1 and 1.0) compile every
+ * catalog and validator twice.
+ *
+ * This object is the preparation's identity and what it is compatible with. The catalogs and validators stay inside
+ * composer-core (a governor reaches them only through createGovernor), so a preparation can neither be forged nor
+ * altered. It carries validation infrastructure only: no authorization state, no check result and no record.
+ * Nothing is cached across preparations: one exists only where a caller made it, and lives as long as they hold it.
+ */
+export interface PreparedGates {
+  readonly contractSha256: string;
+  readonly profileSha256: string;
+  /** The toolchain's hash, as in every pin: lint, emitter and this runtime's version. */
+  readonly toolchainSha256: string;
+  readonly versions: readonly A2uiVersion[];
+  readonly compile: "lazy" | "eager";
+  /** The SHA-256 of each version's catalog, for inspection. */
+  readonly catalogSha256: Readonly<Record<string, string>>;
+}
+
+const preparedSets = new WeakMap<PreparedGates, GateSet>();
+
+/**
+ * Prepare, once, the gates several governors share. Its catalogs, companion schemas and catalog-gate results are
+ * frozen. The validators are the same functions for every governor that shares them; a validator's error list is
+ * read synchronously where it is used and copied into text, so nothing one governor validates reaches another.
+ */
+export async function prepareGates(options: {
+  contract: Json;
+  profileJson: Json;
+  toolchain: Toolchain;
+  versions?: readonly A2uiVersion[];
+  compile?: "lazy" | "eager";
+}): Promise<PreparedGates> {
+  const given = options.toolchain as Partial<Toolchain> | undefined;
+  for (const part of ["lint", "emit"] as const) {
+    if (typeof given?.[part] !== "string" || given[part]!.trim() === "") throw new Error(`prepareGates: the toolchain must name the ${part} version`);
+  }
+  const toolchain = { ...given, runtime: COMPOSITIONS_RUNTIME_VERSION } as Toolchain & { runtime: string };
+  const contract = deepFreeze(structuredClone(options.contract));
+  const profileJson = deepFreeze(structuredClone(options.profileJson));
+  const compile = options.compile ?? "lazy";
+  if (compile !== "lazy" && compile !== "eager") throw new Error(`prepareGates: compile must be "lazy" or "eager"`);
+  const versions = Object.freeze([...(options.versions ?? INSTANCE_A2UI_VERSIONS)]);
+  const set = buildGates(contract, loadProfile(profileJson as never), versions, compile, true);
+  const catalogSha256: Record<string, string> = {};
+  for (const v of versions) catalogSha256[v] = await sha256Hex(JSON.stringify(set.catalogs.get(v)));
+  const gates: PreparedGates = Object.freeze({
+    contractSha256: await sha256Hex(JSON.stringify(contract)),
+    profileSha256: await sha256Hex(JSON.stringify(profileJson)),
+    toolchainSha256: await toolchainHash(toolchain),
+    versions,
+    compile,
+    catalogSha256: Object.freeze(catalogSha256),
+  });
+  preparedSets.set(gates, set);
+  return gates;
+}
+
+export async function createGovernor(options: {
+  contract: Json;
+  profileJson: Json;
+  lintSurface: (surface: unknown, contract: Json) => LintReport;
+  /** The versions of the injected lint and of the emitter (R1A-REVIEW L2). Required. */
+  toolchain: Toolchain;
+  versions?: readonly A2uiVersion[];
+  /**
+   * The A2UI protocol version instances are emitted in (dspack-emit's emitSurface({ a2uiVersion })): "0.9.1", the
+   * default and what every renderer here reads, or "1.0". It must be one of the gated versions.
+   */
+  messageVersion?: A2uiVersion;
+  /**
+   * When each catalog component's instance validator (gate A3) is compiled. "lazy", the default and what every
+   * existing caller gets: on its first use, inside whichever call first gates that component. "eager": every
+   * component's validator, for every gated A2UI version, while the governor is being created.
+   *
+   * The validators are the same either way, and so is every verdict, reason and pin: only the moment of
+   * compilation moves. A validator that fails to compile still fails where it is first used, with the same error,
+   * so a governor that is created eagerly refuses exactly what a lazy one refuses.
+   *
+   * Eager exists for runtimes that allow code generation only while a module starts (Cloudflare Workers allow
+   * `new Function`, which Ajv compiles with, during startup only). Created at startup with "eager", a governor
+   * generates no code afterwards, so nothing a request carries is ever compiled
+   * (docs/repositioning/s0/runtime-probe/README.md).
+   */
+  compile?: "lazy" | "eager";
+  /**
+   * A preparation made by prepareGates to share: used instead of this governor preparing its own. It must have been
+   * made from exactly this contract, profile, toolchain and A2UI versions (and compile mode, if one is given here),
+   * or the governor is refused. Without it, the governor prepares its own gates, as before.
+   */
+  gates?: PreparedGates;
+}): Promise<Governor> {
+  const given = options.toolchain as Partial<Toolchain> | undefined;
+  for (const part of ["lint", "emit"] as const) {
+    if (typeof given?.[part] !== "string" || given[part]!.trim() === "") throw new Error(`createGovernor: the toolchain must name the ${part} version`);
+  }
+  const toolchain = deepFreeze({ ...given, runtime: COMPOSITIONS_RUNTIME_VERSION } as Toolchain & { runtime: string });
+  // Snapshots, frozen (R1A-REVIEW H2): the pins below are taken once, so the rules they stand for must not
+  // change under the governor. A caller that edits its own contract object afterwards changes nothing here.
+  const contract = deepFreeze(structuredClone(options.contract));
+  const profileJson = deepFreeze(structuredClone(options.profileJson));
+  const compile = options.compile ?? "lazy";
+  if (compile !== "lazy" && compile !== "eager") throw new Error(`createGovernor: compile must be "lazy" or "eager"`);
+  const versions = options.versions ?? INSTANCE_A2UI_VERSIONS;
+  const messageVersion = a2uiDialect(options.messageVersion ?? "0.9.1").a2uiVersion;
+  if (!versions.includes(messageVersion)) throw new Error(`createGovernor: messages in A2UI ${messageVersion} would be gated by no catalog (${versions.join(", ")})`);
   const contractSha256 = await sha256Hex(JSON.stringify(contract));
   const profileSha256 = await sha256Hex(JSON.stringify(profileJson));
-  const toolchainSha256 = await sha256Hex(JSON.stringify(Object.fromEntries(Object.entries(toolchain).sort(([a], [b]) => a.localeCompare(b)))));
+  const toolchainSha256 = await toolchainHash(toolchain);
+  // The emitter's profile is the governor's own, never shared.
+  const profile = loadProfile(profileJson as never);
+  let gateSet: GateSet;
+  if (options.gates !== undefined) {
+    // A shared preparation is used only if it was made, by prepareGates, from exactly these inputs.
+    const shared = preparedSets.get(options.gates);
+    if (!shared) throw new Error("createGovernor: the gates were not prepared by prepareGates");
+    const g = options.gates;
+    if (options.compile !== undefined && options.compile !== g.compile) throw new Error(`createGovernor: the gates were prepared to compile ${g.compile}, not ${options.compile}`);
+    if (g.contractSha256 !== contractSha256) throw new Error("createGovernor: the gates were prepared for another contract");
+    if (g.profileSha256 !== profileSha256) throw new Error("createGovernor: the gates were prepared for another profile");
+    if (g.toolchainSha256 !== toolchainSha256) throw new Error("createGovernor: the gates were prepared under another toolchain");
+    if (g.versions.length !== versions.length || g.versions.some((v, i) => v !== versions[i])) throw new Error("createGovernor: the gates were prepared for other A2UI versions");
+    gateSet = shared;
+  } else {
+    // Unshared, exactly as before: this governor's own preparation, from its own profile, not frozen.
+    gateSet = buildGates(contract, profile, versions, compile, false);
+  }
+  const { catalogs, catalogFailures, branchValidators } = gateSet;
 
   return {
     contract,
@@ -247,7 +355,7 @@ export async function createGovernor(options: {
       }
     },
     gates(messages) {
-      const failures: GateFailure[] = [...catalogFailures];
+      const failures: GateFailure[] = catalogFailures.map((f) => ({ ...f }));
       const protocol = messageProtocol(messages);
       if ("refused" in protocol) return { pass: false, failures: [...failures, { gate: "A3", message: protocol.refused }] };
       const version = protocol.version;
