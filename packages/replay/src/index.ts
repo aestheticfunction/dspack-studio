@@ -17,6 +17,9 @@ export { createRecorder, type Recorder, type RecorderMeta } from "./recorder";
 export {
   eventsUpTo,
   a2uiMessagesAt,
+  a2uiVersionAt,
+  REPLAY_A2UI_VERSIONS,
+  type ReplayVersion,
   gateStateAt,
   timelineTicks,
   surfaceComponentsAt,

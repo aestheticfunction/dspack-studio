@@ -142,3 +142,31 @@ describe("processing and renderer-generated actions in both versions", () => {
     });
   }
 });
+
+describe("replays", () => {
+  const opsOf = (file: string) =>
+    (read(file).events as Array<{ event: { type: string; content?: string } }>)
+      .filter((e) => e.event.type === "TOOL_CALL_RESULT" && typeof e.event.content === "string")
+      .flatMap((e) => JSON.parse(e.event.content!).a2ui_operations ?? []);
+
+  for (const f of ["v1_0-hotel-journey.json", "v1_0-convert-estimate.json"]) {
+    it(`${f}: every delivery processes at 1.0, and a 0.9.1 canvas refuses the replay`, () => {
+      const ops = opsOf(`../../replay/fixtures/v1_0/${f}`);
+      expect(ops.length).toBeGreaterThan(0);
+      const doc = catalogs.astryx["1.0"];
+      expect(checkVersions("1.0", doc, ops)).toEqual({ ok: true, version: "1.0" });
+      expect(checkVersions("0.9.1", catalogs.astryx["0.9.1"], ops)).toMatchObject({ ok: false, reason: "the messages are A2UI 1.0, but this canvas renders 0.9.1" });
+      const p = new MessageProcessor<any>([catalogFor(doc, registryOf(doc), "1.0", [companionOf(doc)]).catalog]);
+      expect(() => p.processMessages(structuredClone(ops))).not.toThrow();
+      // Each replacement deleted the surface before it: one surface is live at the end.
+      expect([...p.model.surfacesMap.values()]).toHaveLength(1);
+      p.model.dispose();
+    });
+  }
+
+  it("the 0.9.1 corpus still renders at 0.9.1 and is refused by a 1.0 canvas", () => {
+    const ops = opsOf("../../replay/fixtures/fixture-001.json");
+    expect(checkVersions("0.9.1", catalogs.astryx["0.9.1"], ops)).toEqual({ ok: true, version: "0.9.1" });
+    expect(checkVersions("1.0", catalogs.astryx["1.0"], ops)).toMatchObject({ ok: false, about: "messages" });
+  });
+});

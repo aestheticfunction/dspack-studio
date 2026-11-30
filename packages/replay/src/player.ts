@@ -63,6 +63,31 @@ export function a2uiMessagesAt(fixture: EventSource, playhead: number): unknown[
   return ops;
 }
 
+/** The A2UI envelope versions a replay may hold (the bridge's A2UI_ENVELOPE_VERSIONS; replay.test.ts keeps them equal). */
+export const REPLAY_A2UI_VERSIONS = ["v0.9", "v0.9.1", "1.0"] as const;
+
+export type ReplayVersion = { ok: true; version: (typeof REPLAY_A2UI_VERSIONS)[number] } | { ok: false; reason: string };
+
+/**
+ * The one A2UI version the operations delivered up to the playhead are written in (P2b), read from the operations
+ * themselves, never inferred. Null before anything is delivered. A replay whose operations declare no version, an
+ * unsupported one, or more than one version is refused with the reason: a canvas is never handed a mixed stream.
+ * A delivery the bridge refused (its error envelope) delivered nothing, so it is not counted.
+ */
+export function a2uiVersionAt(fixture: EventSource, playhead: number): ReplayVersion | null {
+  const ops = a2uiMessagesAt(fixture, playhead);
+  if (ops.length === 0) return null;
+  let version: string | undefined;
+  for (const [i, op] of ops.entries()) {
+    const declared = op && typeof op === "object" && !Array.isArray(op) ? (op as Record<string, unknown>).version : undefined;
+    if (declared === undefined) return { ok: false, reason: `operation ${i + 1} declares no A2UI version` };
+    if (!(REPLAY_A2UI_VERSIONS as readonly unknown[]).includes(declared)) return { ok: false, reason: `operation ${i + 1} declares A2UI version ${JSON.stringify(declared)}, which this replay does not support` };
+    if (version !== undefined && declared !== version) return { ok: false, reason: `the replay mixes A2UI versions (${JSON.stringify(version)} and ${JSON.stringify(declared)})` };
+    version = declared as string;
+  }
+  return { ok: true, version: version as (typeof REPLAY_A2UI_VERSIONS)[number] };
+}
+
 /** Latest definition of every surface component delivered up to the playhead. */
 export function surfaceComponentsAt(fixture: EventSource, playhead: number): Array<Record<string, unknown> & { id: string; component: string }> {
   const byId = new Map<string, any>();
