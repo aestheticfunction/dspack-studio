@@ -188,7 +188,9 @@ describe("approving and discarding drafts (M1 authoring, A1 and A4)", () => {
     const r = approveDraft(library, "hotel-results", 2);
     if (!r.ok) throw new Error(r.reason);
     const host = await createHost({ governor: g, compositions: [r.approved] });
-    expect(host.approve("hotel-results", checked.approval!)).toEqual({ approved: true });
+    // Refused when it is given (P2b review N4: an approval whose pins do not match is never accepted), and
+    // nothing is shown until the approved definition has its own check.
+    expect(host.approve("hotel-results", checked.approval!)).toMatchObject({ approved: false, reason: expect.stringMatching(/another definition/) });
     const shown = await host.show("hotel-results", { data: ds.three as never });
     expect(shown.ok).toBe(false);
     if (!shown.ok) expect(shown.refusal.stage).toBe("needs-recheck");
