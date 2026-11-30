@@ -132,6 +132,21 @@ export async function createGovernor(options: {
    * default and what every renderer here reads, or "1.0". It must be one of the gated versions.
    */
   messageVersion?: A2uiVersion;
+  /**
+   * When each catalog component's instance validator (gate A3) is compiled. "lazy", the default and what every
+   * existing caller gets: on its first use, inside whichever call first gates that component. "eager": every
+   * component's validator, for every gated A2UI version, while the governor is being created.
+   *
+   * The validators are the same either way, and so is every verdict, reason and pin: only the moment of
+   * compilation moves. A validator that fails to compile still fails where it is first used, with the same error,
+   * so a governor that is created eagerly refuses exactly what a lazy one refuses.
+   *
+   * Eager exists for runtimes that allow code generation only while a module starts (Cloudflare Workers allow
+   * `new Function`, which Ajv compiles with, during startup only). Created at startup with "eager", a governor
+   * generates no code afterwards, so nothing a request carries is ever compiled
+   * (docs/repositioning/s0/runtime-probe/README.md).
+   */
+  compile?: "lazy" | "eager";
 }): Promise<Governor> {
   const given = options.toolchain as Partial<Toolchain> | undefined;
   for (const part of ["lint", "emit"] as const) {
@@ -142,6 +157,8 @@ export async function createGovernor(options: {
   // change under the governor. A caller that edits its own contract object afterwards changes nothing here.
   const contract = deepFreeze(structuredClone(options.contract));
   const profileJson = deepFreeze(structuredClone(options.profileJson));
+  const compile = options.compile ?? "lazy";
+  if (compile !== "lazy" && compile !== "eager") throw new Error(`createGovernor: compile must be "lazy" or "eager"`);
   const versions = options.versions ?? INSTANCE_A2UI_VERSIONS;
   const messageVersion = a2uiDialect(options.messageVersion ?? "0.9.1").a2uiVersion;
   if (!versions.includes(messageVersion)) throw new Error(`createGovernor: messages in A2UI ${messageVersion} would be gated by no catalog (${versions.join(", ")})`);
@@ -161,15 +178,33 @@ export async function createGovernor(options: {
     ajv.addSchema(catalog, catalog.$id);
     const commonTypesId = companions[0]?.$id as string | undefined;
     const cache = new Map<string, any>();
+    const compileBranch = (component: string) => {
+      const ref = `${catalog.$id}#/components/${component}`;
+      // 0.9.1 components carry ComponentCommon and close themselves; a 1.0 component is closed by the envelope.
+      return commonTypesId
+        ? ajv.compile({ allOf: [{ $ref: `${commonTypesId}#/$defs/ComponentCommon` }, { $ref: ref }], unevaluatedProperties: false })
+        : ajv.getSchema(ref);
+    };
+    // Compiled ahead of use (compile: "eager"): what compiling gave, or the error it threw, which is thrown again
+    // where the validator is first used, exactly as a lazy compile would throw it there.
+    const prepared = new Map<string, { validate: any } | { error: unknown }>();
+    const admitted = new Set(Object.keys(catalog.components ?? {}));
+    if (compile === "eager") {
+      for (const component of admitted) {
+        try {
+          prepared.set(component, { validate: compileBranch(component) });
+        } catch (error) {
+          prepared.set(component, { error });
+        }
+      }
+    }
     branchValidators.set(version, {
-      admitted: new Set(Object.keys(catalog.components ?? {})),
+      admitted,
       branch: (component) => {
         if (!cache.has(component)) {
-          const ref = `${catalog.$id}#/components/${component}`;
-          // 0.9.1 components carry ComponentCommon and close themselves; a 1.0 component is closed by the envelope.
-          cache.set(component, commonTypesId
-            ? ajv.compile({ allOf: [{ $ref: `${commonTypesId}#/$defs/ComponentCommon` }, { $ref: ref }], unevaluatedProperties: false })
-            : ajv.getSchema(ref));
+          const ready = prepared.get(component);
+          if (ready && "error" in ready) throw ready.error;
+          cache.set(component, ready ? ready.validate : compileBranch(component));
         }
         return cache.get(component);
       },
