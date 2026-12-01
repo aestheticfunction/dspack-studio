@@ -32,6 +32,7 @@ Both are partly right. Since compatibility date 2025-06-01, Workers allow `eval(
 ## What it does not establish
 
 - **Startup cost in production.** Building both governors took 370 to 510 ms of wall-clock time here, on four shared cores. Cloudflare's limit is 1 second of startup time. One bundled contract fits with little room; a second contract may not. Local `workerd` does not enforce the limit, so this must be measured again before any deployment.
+  - **Correction (S1a).** Those times were measured with `Date.now()` inside the Worker, and the Worker's clock does not advance while a module starts, only across awaits on I/O. They are not startup time. S1a measured startup from outside the runtime: [s1a/README.md](../../s1a/README.md#startup).
 - **Anything about Durable Objects, D1, Access or the host.** The probe exercises the governed pipeline only (`createGovernor`, `loadCompositions`, `recheck`, `instantiate`).
 - **The AG-UI packages.** `agui-bridge` was not loaded in `workerd`.
 - **The newest runtime.** The registry served `workerd` 1.20260730.1, which accepts compatibility dates up to 2026-07-30. The repository's Workers use 2026-08-08.

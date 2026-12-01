@@ -1,0 +1,80 @@
+S1a failing-first evidence, 2026-11-30.
+
+1. The new tests against the code before S1a (composer-core's governance.ts as it is on main, f04aec1):
+
+   packages/composer-core src/compositions/compile.test.ts: 2 failed, 4 passed (6)
+     failed: an eager governor generates no code once created; a lazy one does, on first use
+     failed: refuses an unknown compile mode
+     passed (preserved behaviour or controls): the counter sees code generation; identical results eager or
+       lazy (the option is ignored, so both are lazy); the default is lazy; a broken validator refuses identically
+
+   packages/worker-runtime test/worker-runtime.test.ts: 4 failed, 7 passed (11)
+     failed: startup-eager and startup-par-eager identical to Node; the representative authority startup, with
+       no flag and with nodejs_compat (every check refused at the gates: the validators compile in the request)
+     passed: the baseline, the bundles, the runtime's own rule, the three probe modes that must be refused, and
+       the comparison control
+
+   The comparison control first passed vacuously: built from another contract, the packaged compositions loaded
+   against it gave none, so both sides were empty. It now loads them against the packaged contract, as the
+   workspace's What-if does, and requires 12 checks, every pin set changed and at least one verdict changed.
+
+2. Mutations of the moved rules. Each was applied alone, the named suites were run, and the source was restored.
+
+   M1  core protocolApproval counts a packaged approval when none is passed
+       composer-core src/authority: 3 failed | 5 passed (8)
+   M2  core eligibility drops the protocol finding
+       composer-core src/authority: 1 failed | 7 passed (8)
+       composer experimental (unchanged suites): 4 failed | 406 passed (410)
+   M3  core safety drops the private-unmasked rule
+       composer-core src/authority: 1 failed | 7 passed (8)
+       composer experimental (unchanged suites): 31 failed | 379 passed (410)
+   M4  core approveProtocolChange approves a withdrawn definition
+       composer experimental (unchanged suites): 1 failed | 409 passed (410)
+   M5  core approvalStanding never reports stale
+       composer experimental (unchanged suites): 3 failed | 407 passed (410)
+   M6  the browser counts the packaged approval for a device definition
+       composer experimental (unchanged suites): 2 failed | 408 passed (410)
+   M7  one eligibility sentence changes
+       composer experimental (unchanged suites): 1 failed | 409 passed (410)
+
+3. With every change in place: composer-core 672 passed (672), composer 821 passed (821), worker-runtime 11 passed
+   (11). No existing test file was edited.
+
+4. The shared gate preparation (the owner's option 2), 2026-11-30.
+
+   Against the S1a head before it (7e5a7db), src/compositions/shared-gates.test.ts cannot run: prepareGates does not
+   exist. Mutations of the implementation, each applied alone and restored:
+
+   S1  a governor given shared gates prepares its own anyway         shared-gates: 4 failed | 7 passed (11)
+   S2  the contract check is dropped                                 shared-gates: 1 failed | 10 passed (11)
+   S3  the profile check is dropped                                  shared-gates: 1 failed | 10 passed (11)
+   S4  the toolchain check is dropped                                shared-gates: 1 failed | 10 passed (11)
+   S5  the versions check is dropped                                 shared-gates: 1 failed | 10 passed (11)
+   S6  the compile-mode check is dropped                             shared-gates: 1 failed | 10 passed (11)
+   S7  shared catalogs are not frozen                                shared-gates: 2 failed | 9 passed (11)
+   S8  an unrecognised preparation is quietly replaced, not refused  shared-gates: 1 failed | 10 passed (11)
+   S9  eager compilation is skipped (shared and unshared)            shared-gates and compile: 2 failed | 15 passed (17)
+
+   With the implementation in place: composer-core 683 passed (683), composer 821 passed (821), worker-runtime 13
+   passed (13). No existing test file was edited.
+
+5. B1: the gate preparation built at build time, 2026-11-30.
+
+   Against the head before it (b0d9941), src/prepared/prepared.test.ts cannot run: the prepared subpath does not
+   exist. Mutations, each applied alone and restored:
+
+   B1-1   the whole-artifact hash is not checked                        prepared: 1 failed | 13 passed (14)
+   B1-2   no hash is checked                                            prepared: 2 failed | 12 passed (14)
+   B1-3   the contract is not checked                                   prepared: 1 failed | 13 passed (14)
+   B1-4   the profile is not checked                                    prepared: 1 failed | 13 passed (14)
+   B1-5   the toolchain is not checked                                  prepared: 1 failed | 13 passed (14)
+   B1-6   the toolchain need not name the artifact                      prepared: 1 failed | 13 passed (14)
+   B1-7   the versions are not checked                                  prepared: 1 failed | 13 passed (14)
+   B1-8   the code is evaluated before it is verified                   prepared: 4 failed | 10 passed (14)
+   B1-9   loaded catalogs are not frozen                                prepared: 1 failed | 13 passed (14)
+   B1-10  a tampered artifact is reported as something else             prepared: 2 failed | 12 passed (14)
+   B1-11  the build is not deterministic                                prepared: 1 failed | 13 passed (14)
+   W1     the authority falls back to compiling when refused (Worker)   integrity: 3 failed | 1 passed (4)
+
+   With B1 in place: composer-core 698 passed (698), composer 821 passed (821), worker-runtime 19 passed (19).
+   No existing test file was edited.

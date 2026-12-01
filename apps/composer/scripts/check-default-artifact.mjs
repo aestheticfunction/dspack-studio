@@ -112,6 +112,12 @@ const markers = new Set([
   // default artifact carries it as text. The native renders' own class lists are the markers instead.
   "size-4 animate-spin motion-reduce:animate-none",
   "bg-accent animate-pulse motion-reduce:animate-none",
+  // S1a: the authority's shared rules (@dspack-studio/composer-core/authority) are imported by the experimental
+  // workspace only. Their safety issue codes are string values, which minification keeps, and each is present in
+  // the experimental artifact.
+  "private-unmasked",
+  "password-not-private",
+  "password-undeclared",
 ]);
 for (const file of readdirSync(sidecars).filter((f) => f.endsWith(".blocks.json"))) {
   const doc = JSON.parse(readFileSync(join(sidecars, file), "utf8"));

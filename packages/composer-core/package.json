@@ -7,8 +7,11 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./authority": "./src/authority/index.ts",
     "./blocks": "./src/blocks/index.ts",
-    "./compositions": "./src/compositions/index.ts"
+    "./compositions": "./src/compositions/index.ts",
+    "./prepared": "./src/prepared/index.ts",
+    "./prepared/build": "./src/prepared/build.ts"
   },
   "scripts": {
     "test": "vitest run",
