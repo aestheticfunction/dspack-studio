@@ -19,7 +19,8 @@ import { memoryAuthority, sharedMemory } from "./authority";
 import type { ListableStore } from "./commitments";
 import { applyInputChange, interactionIssues } from "./interaction";
 import { checkVersion, governorFor, hostFor, loadLibrary, type LoadedLibrary, type VersionCheck } from "./runtime";
-import { PlaygroundSession, type PlaygroundContext } from "./session";
+import { evaluateCompletion } from "./completeness";
+import { PlaygroundSession, type PlaygroundContext, type SessionRecord } from "./session";
 import { ESTIMATE_TASK, matchGoal, type Conditions, type ScriptedTask } from "./simulator";
 
 process.env.NEXT_PUBLIC_COMPOSER_TOOLCHAIN ??= JSON.stringify({ lint: "0.0.0-test", emit: "0.0.0-test", runtime: "test" });
@@ -271,5 +272,38 @@ describe("S2a: both reference tasks, journey by journey, are exactly as recorded
     if (RECORD) writeFileSync(GOLDEN, `${JSON.stringify(golden, null, 2)}\n`);
     const statuses = new Set(Object.values(golden).map((o: any) => o.completeness?.status ?? null));
     expect([...statuses].sort()).toEqual(STATUSES);
+  });
+});
+
+describe("S2a: completeness rules no real run can reach, pinned on traces made from a recorded journey", () => {
+  // evaluateCompletion is a pure function of a trace. These traces are the recorded successful conversion with one
+  // record changed, each the case a defence-in-depth rule exists for.
+  const recorded = () => structuredClone((JSON.parse(readFileSync(GOLDEN, "utf8")) as Record<string, any>)["estimate-succeeds"].trace.records) as SessionRecord[];
+  const evaluate = (records: SessionRecord[]) => evaluateCompletion(ESTIMATE_TASK, { session: "<session>", records }, { ended: "Project created (simulated)." });
+
+  it("the recorded run itself is complete", () => {
+    expect(evaluate(recorded())).toMatchObject({ status: "completed", entity: { name: "estimateId", value: "E-1042" } });
+  });
+
+  it("a tool's answer about another record is never evidence, even when it is otherwise what the requirement asks", () => {
+    const records = recorded();
+    const at = records.findIndex((r) => r.kind === "tool" && r.tool === "get_estimate");
+    const other = { ...(records[at] as Extract<SessionRecord, { kind: "tool" }>), n: 6.5, input: { estimateId: "E-1043" }, output: { estimateId: "E-1043", status: "Approved" } };
+    records.splice(at, 0, other as SessionRecord);
+    const reviewed = evaluate(records).requirements.find((q) => q.id === "reviewed")!;
+    expect(reviewed).toMatchObject({ met: true, evidence: [7], rejected: [{ n: 6.5, why: "it is about E-1043, not E-1042" }] });
+  });
+
+  it("a consequential action whose key is not this run's never completes it, though its commitment succeeded", () => {
+    const foreign = (key: string) => key.replace("<session>", "earlierrun0000000000000000");
+    const records = recorded().map((r) => {
+      if (r.kind === "action" && r.key) return { ...r, key: foreign(r.key) };
+      if (r.kind === "commitment") return { ...r, key: foreign(r.key) };
+      if (r.kind === "tool" && typeof r.input.idempotencyKey === "string") return { ...r, input: { ...r.input, idempotencyKey: foreign(r.input.idempotencyKey) } };
+      return r;
+    });
+    const c = evaluate(records);
+    expect(c.status).not.toBe("completed");
+    expect(c.requirements.find((q) => q.id === "created")).toMatchObject({ met: false, rejected: [{ why: "a commitment this run did not accept (recovered from an earlier run)" }] });
   });
 });

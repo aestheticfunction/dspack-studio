@@ -414,35 +414,38 @@ describe("S2a: what the pure functions read, return and never trust", () => {
   });
 
   it("a refusal's detail never carries a value or a field name the client sent", async () => {
+    // Each event is judged against the surface it was pressed on, and must reach the refusal it is written for:
+    // a canary that never reaches its check proves nothing.
     const w = await world();
     const r = await results(w);
-    const choose = press(r, "choose");
-    const events: ActionEvent[] = [
-      { ...choose, surfaceId: `${CANARY}-surface` },
-      { ...choose, name: CANARY },
-      { ...choose, sourceComponentId: CANARY },
-      { name: "reserve", surfaceId: r.surfaceId, sourceComponentId: CANARY, context: { [CANARY]: CANARY } },
-      { ...choose, context: { ...choose.context, [CANARY]: CANARY } },
-      { ...choose, context: { hotelId: CANARY } },
-      { ...choose, context: { hotelId: { [CANARY]: [CANARY] } } },
-    ];
+    const atResults = await stateOf(w);
     const s = await search(w);
+    const atSearch = await stateOf(w);
+    const choose = press(r, "choose");
     const search0 = press(s, "search", 0, { ...VALID });
+    const cases: Array<[ActionEvent, typeof atResults, string]> = [
+      [{ ...choose, surfaceId: `${CANARY}-surface` }, atResults, "stale"],
+      [{ ...choose, name: CANARY }, atResults, "unauthorized"],
+      [{ ...choose, sourceComponentId: CANARY }, atResults, "unauthorized"],
+      [{ name: "reserve", surfaceId: r.surfaceId, sourceComponentId: CANARY, context: { [CANARY]: CANARY } }, atResults, "needs-confirmation"],
+      [{ ...choose, context: { ...choose.context, [CANARY]: CANARY } }, atResults, "payload-mismatch:unexpected-keys"],
+      [{ ...choose, context: { ...choose.context, [`${CANARY}-a`]: 1, [`${CANARY}-b`]: [CANARY] } }, atResults, "payload-mismatch:unexpected-keys"],
+      [{ ...choose, context: { hotelId: CANARY } }, atResults, "payload-mismatch:payload-value"],
+      [{ ...choose, context: { hotelId: { [CANARY]: [CANARY] } } }, atResults, "payload-mismatch:payload-value"],
+      [{ ...search0, context: { ...search0.context, [CANARY]: CANARY } }, atSearch, "payload-mismatch:unexpected-keys"],
+    ];
     for (const field of ["destination", "checkIn", "checkOut", "guests", "memberNumber"]) {
-      events.push({ ...search0, context: { ...search0.context, [field]: CANARY.repeat(9) } });
-      events.push({ ...search0, context: { ...search0.context, [field]: CANARY.slice(0, 2) } });
+      cases.push([{ ...search0, context: { ...search0.context, [field]: CANARY.repeat(11) } }, atSearch, "invalid-input"]);
+      if (field !== "memberNumber") cases.push([{ ...search0, context: { ...search0.context, [field]: CANARY.slice(0, 1) } }, atSearch, "invalid-input"]);
     }
-    let refusals = 0;
-    for (const e of events) {
-      const data = await stateOf(w);
-      const shown = e.surfaceId === s.surfaceId || e.surfaceId.startsWith(CANARY) ? data : await stateOf(w);
-      const judged = judgeAction(shown.surface, shown.state, e);
-      if (judged.accepted) continue;
-      refusals++;
+    for (const [e, at, want] of cases) {
+      const judged = judgeAction(at.surface, at.state, e);
+      const got = judged.accepted ? "accepted" : `${judged.refusal.code}${"reason" in judged.refusal && judged.refusal.code === "payload-mismatch" ? `:${judged.refusal.reason}` : ""}`;
+      expect([e.name, got]).toEqual([e.name, want]);
       expect(JSON.stringify(judged).toLowerCase()).not.toContain(CANARY);
       for (const name of judged.inputsRead) expect(cs["hotel-search"]!.inputs.map((i) => i.name)).toContain(name);
     }
-    expect(refusals).toBeGreaterThanOrEqual(12);
+    expect(cases.length).toBe(18);
   });
 
   it("authorization evidence a client sends is never read: extra event fields change nothing, and in the context they are refused", async () => {
