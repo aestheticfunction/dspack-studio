@@ -8,7 +8,10 @@
 //   logs off (no request URL, header or body is recorded by the platform) and traces off.
 // - A CPU limit per request.
 // - Access settings are deliberately unset: without ACCESS_ISSUER and ACCESS_AUD the Worker refuses every request
-//   (ID-6). ACCESS_JWKS, which only the local tests use to serve their own signing key, is never configured here.
+//   (ID-6). The only trust root is the issuer's published keys (src/auth.ts); no setting can supply a key.
+// - The principal's lifetime and future tolerance (B2), stated explicitly at their defaults: 10 s and 1 s. Values
+//   outside their limits (1 to 10 s, and 0 to 2 s) refuse every request.
+// - A toolchain epoch must name this build in the directory before it serves any project (B1, src/toolchain.ts).
 // - The D1 database id is a placeholder of zeros: there is no database.
 {
   "name": "composer-authority",
@@ -22,6 +25,7 @@
     "traces": { "enabled": false }
   },
   "limits": { "cpu_ms": 1000 },
+  "vars": { "PRINCIPAL_TTL_MS": "10000", "PRINCIPAL_FUTURE_TOLERANCE_MS": "1000" },
   "durable_objects": {
     "bindings": [{ "name": "PROJECTS", "class_name": "ProjectAuthority" }]
   },

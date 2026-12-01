@@ -18,6 +18,7 @@ import { loadPreparedGates } from "@dspack-studio/composer-core/prepared";
 import contractDoc from "@dspack-studio/contracts/astryx.dspack.json";
 import profileDoc from "@dspack-studio/contracts/astryx.profile.json";
 import sidecarDoc from "@dspack-studio/contracts/astryx.compositions.json";
+import { buildIdentity } from "./build";
 import type { Protocol } from "./schema";
 
 type Json = Record<string, any>;
@@ -28,6 +29,8 @@ export const HASH_ALG = "sha256:loader-json/1";
 export const SIDECAR_VERSIONS = ["0.2", "0.3"] as const;
 
 export interface Engine {
+  /** This build's identity (build.ts): what a toolchain epoch must name for this build to authorize anything (B1). */
+  build: string;
   governors: Record<Protocol, Governor>;
   toolchain: Toolchain;
   /** The sidecar reference and contract digest a candidate must name. */
@@ -63,6 +66,7 @@ export async function createEngine(artifact: unknown, lock: unknown): Promise<En
   const loaded = await loadCompositions(sidecarDoc as Json, { baseContract: contractDoc as Json });
   if (loaded.binding !== "ok" || loaded.disabled.length > 0) throw new Error("the packaged compositions do not load against the packaged contract");
   const engine: Engine = {
+    build: await buildIdentity(lock),
     governors,
     toolchain,
     reference: (sidecarDoc as Json).reference,

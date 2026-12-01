@@ -10,9 +10,9 @@
 import artifact from "../generated/prepared-gates.json";
 import lock from "../prepared-gates.lock.json";
 import { accessConfig, verifyPerson, type AccessEnv, type Identity } from "./auth";
-import { createProject, disablePerson, enablePerson, fencesDelivered, grantee, invitePerson, newId, projectPrincipal, revokeTenantAdmin, tenantPerson, whoami, type TenantPerson } from "./directory";
+import { createProject, disablePerson, enablePerson, fencesDelivered, grantee, invitePerson, newId, projectPrincipal, readToolchain, revokeTenantAdmin, tenantPerson, whoami, type TenantPerson } from "./directory";
 import { createEngine } from "./engine";
-import { callProject, projectStub, type InternalRequest, type InternalResponse, type Op, type ProjectEnv } from "./internal";
+import { BARRIER_OPS, callProject, principalLimits, projectStub, type InternalRequest, type InternalResponse, type Op, type ProjectEnv } from "./internal";
 import { errorClass, log } from "./log";
 import { projectAuthority } from "./project-object";
 import { HTTP_STATUS, Refusal, refusalBody } from "./refusals";
@@ -133,6 +133,8 @@ function requireAdmin(person: TenantPerson): void {
  */
 async function fanOut(env: Env, actor: TenantPerson, projects: Array<{ projectId: string }>): Promise<{ fenced: number; of: number; complete: boolean }> {
   let fenced = 0;
+  // A fence needs no particular toolchain (it only refuses), so it is delivered whatever the toolchain state.
+  const toolchain = (await readToolchain(env.DIRECTORY)) ?? { epoch: 0, build: "", transition: false };
   await Promise.all(
     projects.map(async ({ projectId }) => {
       try {
@@ -142,7 +144,7 @@ async function fanOut(env: Env, actor: TenantPerson, projects: Array<{ projectId
           fenced++;
           return;
         }
-        const r = await callProject(projectStub(env, actor.tenantId, projectId), { principal: { kind: "person", ...actor, projectId, fences, readAt: Date.now() }, op: "fence", params: {}, body: undefined });
+        const r = await callProject(projectStub(env, actor.tenantId, projectId), { principal: { kind: "person", ...actor, projectId, fences, readAt: Date.now(), toolchain }, op: "fence", params: {}, body: undefined });
         if (r.fenced) {
           await fencesDelivered(env.DIRECTORY, projectId, fences);
           fenced++;
@@ -177,8 +179,9 @@ async function tenantOperation(name: string, env: Env, identity: Identity, param
       empty(b);
       const target = opaque(params.person);
       const reduced = name === "person.disable" ? await disablePerson(env.DIRECTORY, actor, target) : await revokeTenantAdmin(env.DIRECTORY, actor, target);
+      // A reduction that changed nothing (it had already happened) still resumes any outstanding delivery.
       const delivery = await fanOut(env, actor, reduced.fences);
-      return { changed: reduced.changed, epoch: reduced.epoch, ...delivery };
+      return { outcome: reduced.outcome, changed: reduced.changed, epoch: reduced.epoch, ...delivery };
     }
   }
   throw new Refusal("invalid-request");
@@ -208,6 +211,9 @@ async function projectOperation(route: Route, env: Env, identity: Identity, para
   }
   if (route.method === "GET" || route.op === "revoke-role") empty(b);
   const principal = await projectPrincipal(env.DIRECTORY, tenantId, projectId, identity);
+  // B1: only the build the directory's active toolchain epoch names may serve a project, and nothing that can create
+  // authority runs while a transition is pending. The object checks both again, in its commit.
+  if (principal.toolchain.build !== engine.build || (principal.toolchain.transition && BARRIER_OPS.includes(route.op!))) throw new Refusal("authority-unavailable");
   let target: InternalRequest["target"];
   if (route.op === "grant-role") {
     // Tenant admins only; the object checks it again, with the fences, in the commit that grants.
@@ -223,7 +229,7 @@ async function projectOperation(route: Route, env: Env, identity: Identity, para
 
 async function handle(request: Request, env: Env): Promise<{ status: number; body: Record<string, unknown>; route: string; code?: string }> {
   const config = accessConfig(env);
-  if (!config || !env.DIRECTORY || !env.PROJECTS) throw Object.assign(new Refusal("authority-unavailable"), { route: "none" });
+  if (!config || !env.DIRECTORY || !env.PROJECTS || !principalLimits(env)) throw Object.assign(new Refusal("authority-unavailable"), { route: "none" });
   const url = new URL(request.url);
   const found = match(request.method, url.pathname);
   if (!found) throw Object.assign(new Refusal("invalid-request"), { route: "none" });

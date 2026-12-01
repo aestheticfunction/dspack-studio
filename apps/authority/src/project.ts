@@ -16,7 +16,7 @@ import { lastWithdrawalGeneration, safetyIssues, withdrawalFor, type AuthorityRe
 import { PIN_FIELDS, requiredSidecarVersion, type CompositionDefinition, type Pins } from "@dspack-studio/composer-core/compositions";
 import { indexRole, newId, type Fence } from "./directory";
 import { HASH_ALG, parseCandidate, SIDECAR_VERSIONS, storedDefinition, type Engine } from "./engine";
-import { OPS, PRINCIPAL_TTL_MS, projectName, type InternalRequest, type ProjectEnv } from "./internal";
+import { BARRIER_OPS, OPS, principalLimits, projectName, type InternalRequest, type ProjectEnv } from "./internal";
 import { errorClass, log } from "./log";
 import { MIGRATIONS, SCHEMA_VERSION } from "./project-schema";
 import { HTTP_STATUS, Refusal, refusalBody, type FieldCode } from "./refusals";
@@ -46,8 +46,10 @@ interface ValidationRow {
   pins_json: string;
   ok: number;
   run_generation: number;
+  toolchain_epoch: number | null;
 }
 interface ApprovalRow {
+  toolchain_epoch: number | null;
   approval_id: string;
   message_version: string;
   pins_json: string;
@@ -110,7 +112,9 @@ function internalRequest(raw: unknown): InternalRequest {
   const bad = () => new Refusal("forbidden");
   if (!isObject(raw)) throw bad();
   const { principal: p, op, params, target } = raw;
-  if (!isObject(p) || Object.keys(p).sort().join() !== "epoch,fences,kind,personId,projectId,readAt,tenantAdmin,tenantId") throw bad();
+  if (!isObject(p) || Object.keys(p).sort().join() !== "epoch,fences,kind,personId,projectId,readAt,tenantAdmin,tenantId,toolchain") throw bad();
+  const tc = p.toolchain;
+  if (!isObject(tc) || Object.keys(tc).sort().join() !== "build,epoch,transition" || !nat(tc.epoch) || typeof tc.build !== "string" || !/^([0-9a-f]{64})?$/.test(tc.build) || typeof tc.transition !== "boolean") throw bad();
   if (p.kind !== "person" || ![p.tenantId, p.projectId, p.personId].every((x) => typeof x === "string" && OPAQUE_ID.test(x))) throw bad();
   if (!nat(p.epoch) || typeof p.tenantAdmin !== "boolean" || !nat(p.readAt) || !Array.isArray(p.fences) || p.fences.length > 1000) throw bad();
   for (const f of p.fences as unknown[]) if (!isObject(f) || typeof f.personId !== "string" || !OPAQUE_ID.test(f.personId) || !nat(f.epoch)) throw bad();
@@ -217,23 +221,53 @@ export function projectCore(engine: () => Engine) {
           const current = tx.one<{ epoch: number }>(`SELECT epoch FROM principal_fences WHERE person_id = ?`, f.personId);
           if (current && current.epoch >= f.epoch) continue;
           const seq = this.nextSequence(tx);
-          tx.run(`INSERT INTO principal_fences (person_id, epoch, seq) VALUES (?, ?, ?) ON CONFLICT (person_id) DO UPDATE SET epoch = excluded.epoch, seq = excluded.seq`, f.personId, f.epoch, seq);
+          if (current) tx.run(`UPDATE principal_fences SET epoch = ?, seq = ? WHERE person_id = ?`, f.epoch, seq, f.personId);
+          else tx.run(`INSERT INTO principal_fences (person_id, epoch, seq) VALUES (?, ?, ?)`, f.personId, f.epoch, seq);
           this.audit(tx, null, "fence", { subject: f.personId }, "ok");
         }
       });
       return true;
     }
 
+    /** The highest toolchain epoch this object has seen (0: none yet). It only rises. */
+    private seenEpoch(r: Reader): number {
+      const v = r.one<{ value: string }>(`SELECT value FROM meta WHERE key = 'toolchain_epoch'`)?.value;
+      return v !== undefined && /^\d{1,15}$/.test(v) ? Number(v) : Number.NaN;
+    }
+
+    /**
+     * The toolchain epoch the request observed in the directory (B1). This object serves only its own build, only the
+     * directory's active epoch for it, and never an epoch older than one it has already seen; it records a newer one,
+     * in its own transaction, before deciding anything. The directory is the authority for which epoch is current:
+     * an object that slept through transitions learns the current epoch from the first request after them.
+     */
+    private observeToolchain(p: Principal): void {
+      const seen = this.seenEpoch(this.store);
+      if (p.toolchain.build !== this.engine.build || !Number.isSafeInteger(seen) || p.toolchain.epoch < seen || p.toolchain.epoch < 1) throw new Refusal("authority-unavailable");
+      if (p.toolchain.epoch === seen) return;
+      this.store.commit((tx) => {
+        if (this.seenEpoch(tx) >= p.toolchain.epoch) return;
+        tx.run(`UPDATE meta SET value = ? WHERE key = 'toolchain_epoch'`, String(p.toolchain.epoch));
+        this.audit(tx, null, "toolchain.observe", {}, "ok");
+      });
+    }
+
     /**
      * The principal's standing here, checked in the commit that applies its change (ID-4) and before anything is
-     * prepared. In order: the principal is recent (PRINCIPAL_TTL_MS); it is not behind this object's fence for that
-     * person; and it holds a role the operation needs here, or is a tenant admin where the operation allows one.
+     * prepared. In order: the principal's stamp is neither older than its lifetime nor further in the future than the
+     * tolerance (B2); it observed this build at the epoch this object holds, and no transition barrier stops this
+     * operation (B1); it is not behind this object's fence for that person; and it holds a role the operation needs
+     * here, or is a tenant admin where the operation allows one.
      */
     private authorize(r: Reader, p: Principal, op: (typeof OPS)[number]): void {
       const need = NEEDS[op];
       if (!need) return;
-      const age = Date.now() - p.readAt;
-      if (age > PRINCIPAL_TTL_MS || age < -PRINCIPAL_TTL_MS) throw new Refusal("authority-unavailable");
+      const limits = principalLimits(this.env);
+      if (!limits) throw new Refusal("authority-unavailable");
+      const now = Date.now();
+      if (now - p.readAt > limits.lifetimeMs || p.readAt - now > limits.futureToleranceMs) throw new Refusal("authority-unavailable");
+      if (p.toolchain.build !== this.engine.build || p.toolchain.epoch !== this.seenEpoch(r)) throw new Refusal("authority-unavailable");
+      if (p.toolchain.transition && BARRIER_OPS.includes(op)) throw new Refusal("authority-unavailable");
       const fence = r.one<{ epoch: number }>(`SELECT epoch FROM principal_fences WHERE person_id = ?`, p.personId);
       if (fence && p.epoch < fence.epoch) throw new Refusal("forbidden");
       if (need.admin && p.tenantAdmin) return;
@@ -265,7 +299,7 @@ export function projectCore(engine: () => Engine) {
     /** One audit row. Only server ids, the stored definition's own reference, and closed codes. */
     private audit(tx: Tx, p: Principal | null, op: string, at: AuditAt, outcome: string): void {
       tx.run(
-        `INSERT INTO audit (at, actor_kind, actor_id, op, subject_id, role, composition, version, definition_sha256, message_version, outcome_code, generation) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO audit (at, actor_kind, actor_id, op, subject_id, role, composition, version, definition_sha256, message_version, outcome_code, generation, toolchain_epoch) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         new Date().toISOString(),
         p ? "person" : "directory",
         p?.personId ?? null,
@@ -278,6 +312,7 @@ export function projectCore(engine: () => Engine) {
         at.protocol ?? null,
         outcome,
         this.counters(tx).generation,
+        this.seenEpoch(tx),
       );
     }
 
@@ -318,6 +353,7 @@ export function projectCore(engine: () => Engine) {
       if (op === "fence") return { recorded: true };
       // Before anything is read or prepared: a principal without standing learns nothing, not even what exists.
       try {
+        this.observeToolchain(p);
         this.authorize(this.store, p, op);
       } catch (error) {
         if (error instanceof Refusal) this.refuse(p, op, req.target ? { subject: req.target.personId } : {}, error);
@@ -388,18 +424,21 @@ export function projectCore(engine: () => Engine) {
     }
 
     /**
-     * Whether a person's approval of this exact definition stands in one A2UI version (AUTH-6): it is not withdrawn,
-     * the approval was recorded at or after its latest withdrawal (current or restored), and the approval's pins are
-     * the server's current pins. A packaged approval never counts (AUTH-10): only rows written here do.
+     * Whether a person's approval of this exact definition stands in one A2UI version (AUTH-6, decision 138): it is not
+     * withdrawn, the approval was recorded at or after its latest withdrawal (current or restored), its pins are the
+     * server's current pins, and it was made under the current toolchain epoch. An approval made under any other epoch
+     * never counts again, even when the build returns to the same pins (a rollback is a new epoch): a person approves
+     * again. A packaged approval never counts (AUTH-10): only rows written here do. Every row is kept.
      */
     private standing(r: Reader, row: DefinitionRow, protocol: Protocol, pins: string): { state: "approved" | "withdrawn" | "needs-recheck" | "voided" | "none"; approvalId?: string; generation?: number } {
       const record = this.record(r);
       const ref = { id: row.composition, version: row.version };
       if (withdrawalFor(record, ref, row.definition_sha256)) return { state: "withdrawn" };
       const since = lastWithdrawalGeneration(record, ref, row.definition_sha256);
-      const rows = r.all<ApprovalRow>(`SELECT approval_id, message_version, pins_json, generation, kind, validation_id, seq FROM approvals WHERE composition = ? AND version = ? AND definition_sha256 = ? AND message_version = ? ORDER BY generation DESC, seq DESC`, row.composition, row.version, row.definition_sha256, protocol);
+      const epoch = this.seenEpoch(r);
+      const rows = r.all<ApprovalRow>(`SELECT approval_id, message_version, pins_json, generation, kind, validation_id, seq, toolchain_epoch FROM approvals WHERE composition = ? AND version = ? AND definition_sha256 = ? AND message_version = ? ORDER BY generation DESC, seq DESC`, row.composition, row.version, row.definition_sha256, protocol);
       const live = rows.filter((a) => a.generation >= since);
-      const current = live.find((a) => a.pins_json === pins);
+      const current = live.find((a) => a.pins_json === pins && a.toolchain_epoch === epoch);
       if (current) return { state: "approved", approvalId: current.approval_id, generation: current.generation };
       if (live.length > 0) return { state: "needs-recheck" };
       return { state: rows.length > 0 ? "voided" : "none" };
@@ -418,6 +457,7 @@ export function projectCore(engine: () => Engine) {
       const withdrawals = this.store.all<WithdrawalRow>(`SELECT withdrawal_id, composition, version, definition_sha256, generation, reason_code, seq, restored_generation FROM withdrawals ORDER BY seq`);
       return {
         ...this.counters(this.store),
+        toolchain: { epoch: this.seenEpoch(this.store), build: this.engine.build },
         definitions: rows.map((d) => ({
           composition: d.composition,
           version: d.version,
@@ -429,7 +469,7 @@ export function projectCore(engine: () => Engine) {
     }
 
     private auditAfter(after: number) {
-      const rows = this.store.all<Json>(`SELECT seq, at, actor_kind, actor_id, op, subject_id, role, composition, version, definition_sha256, message_version, outcome_code, generation FROM audit WHERE seq > ? ORDER BY seq LIMIT 100`, after);
+      const rows = this.store.all<Json>(`SELECT seq, at, actor_kind, actor_id, op, subject_id, role, composition, version, definition_sha256, message_version, outcome_code, generation, toolchain_epoch FROM audit WHERE seq > ? ORDER BY seq LIMIT 100`, after);
       return { audit: rows };
     }
 
@@ -576,7 +616,7 @@ export function projectCore(engine: () => Engine) {
           const validationId = newId();
           const seq = this.nextSequence(tx);
           tx.run(
-            `INSERT INTO validations (validation_id, composition, version, definition_sha256, message_version, pins_json, ok, scenarios_json, issue_codes_json, run_generation, requested_by, seq) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            `INSERT INTO validations (validation_id, composition, version, definition_sha256, message_version, pins_json, ok, scenarios_json, issue_codes_json, run_generation, requested_by, seq, toolchain_epoch, build_sha256) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
             validationId,
             row.composition,
             row.version,
@@ -589,6 +629,8 @@ export function projectCore(engine: () => Engine) {
             began,
             p.personId,
             seq,
+            this.seenEpoch(tx),
+            this.engine.build,
           );
           return { changed: true, validationId, ok: v.ok, protocolVersion: b.protocolVersion, runGeneration: began, scenarios: v.scenarios, pins: v.pins };
         },
@@ -597,10 +639,10 @@ export function projectCore(engine: () => Engine) {
 
     /** A validation that can support an approval or restoration of this definition, in this protocol, now. */
     private usableValidation(tx: Tx, validationId: string, row: DefinitionRow, protocol: Protocol, pins: string, since: number): void {
-      const v = tx.one<ValidationRow>(`SELECT validation_id, composition, version, definition_sha256, message_version, pins_json, ok, run_generation FROM validations WHERE validation_id = ?`, validationId);
+      const v = tx.one<ValidationRow>(`SELECT validation_id, composition, version, definition_sha256, message_version, pins_json, ok, run_generation, toolchain_epoch FROM validations WHERE validation_id = ?`, validationId);
       if (!v || v.composition !== row.composition || v.version !== row.version || v.definition_sha256 !== row.definition_sha256 || v.message_version !== protocol) throw new Refusal("not-validated", [{ field: "validationId", code: "unknown" }]);
       if (v.ok !== 1) throw new Refusal("not-validated");
-      if (v.pins_json !== pins) throw new Refusal("stale-validation");
+      if (v.pins_json !== pins || v.toolchain_epoch !== this.seenEpoch(tx)) throw new Refusal("stale-validation");
       if (v.run_generation < since) throw new Refusal("stale-validation");
     }
 
@@ -634,7 +676,7 @@ export function projectCore(engine: () => Engine) {
           const generation = this.counters(tx).generation;
           const seq = this.nextSequence(tx);
           tx.run(
-            `INSERT INTO approvals (approval_id, composition, version, definition_sha256, message_version, pins_json, validation_id, kind, generation, approved_by, seq) VALUES (?, ?, ?, ?, ?, ?, ?, 'approval', ?, ?, ?)`,
+            `INSERT INTO approvals (approval_id, composition, version, definition_sha256, message_version, pins_json, validation_id, kind, generation, approved_by, seq, toolchain_epoch, build_sha256) VALUES (?, ?, ?, ?, ?, ?, ?, 'approval', ?, ?, ?, ?, ?)`,
             approvalId,
             row.composition,
             row.version,
@@ -645,6 +687,8 @@ export function projectCore(engine: () => Engine) {
             generation,
             p.personId,
             seq,
+            this.seenEpoch(tx),
+            this.engine.build,
           );
           return { changed: true, approvalId, generation, protocolVersion: b.protocolVersion };
         },
@@ -701,7 +745,7 @@ export function projectCore(engine: () => Engine) {
           for (const id of b.withdrawalIds) tx.run(`UPDATE withdrawals SET restored_generation = ?, restored_by = ? WHERE withdrawal_id = ?`, generation, p.personId, id);
           const approvalId = newId();
           tx.run(
-            `INSERT INTO approvals (approval_id, composition, version, definition_sha256, message_version, pins_json, validation_id, kind, generation, approved_by, seq) VALUES (?, ?, ?, ?, ?, ?, ?, 'restoration', ?, ?, ?)`,
+            `INSERT INTO approvals (approval_id, composition, version, definition_sha256, message_version, pins_json, validation_id, kind, generation, approved_by, seq, toolchain_epoch, build_sha256) VALUES (?, ?, ?, ?, ?, ?, ?, 'restoration', ?, ?, ?, ?, ?)`,
             approvalId,
             row.composition,
             row.version,
@@ -712,6 +756,8 @@ export function projectCore(engine: () => Engine) {
             generation,
             p.personId,
             seq,
+            this.seenEpoch(tx),
+            this.engine.build,
           );
           return { changed: true, approvalId, generation, protocolVersion: b.protocolVersion };
         },

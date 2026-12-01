@@ -13,6 +13,10 @@ const insertOnly = (table: string) => [
   `CREATE TRIGGER ${table}_no_delete BEFORE DELETE ON ${table} BEGIN SELECT RAISE(ABORT, '${table} is insert-only'); END`,
 ];
 
+/** An insert that would collide with an existing row is refused, whatever its conflict clause (N2). */
+const noReplace = (table: string, collides: string) =>
+  `CREATE TRIGGER ${table}_no_replace BEFORE INSERT ON ${table} WHEN EXISTS (SELECT 1 FROM ${table} WHERE ${collides}) BEGIN SELECT RAISE(ABORT, '${table} is insert-only'); END`;
+
 export const MIGRATIONS: string[][] = [
   // 1: S1b
   [
@@ -38,6 +42,25 @@ export const MIGRATIONS: string[][] = [
     ...insertOnly("audit"),
     `CREATE TABLE directory_outbox (id INTEGER PRIMARY KEY AUTOINCREMENT, person_id TEXT NOT NULL, role TEXT NOT NULL, live INTEGER NOT NULL CHECK (live IN (0, 1)), seq INTEGER NOT NULL, attempts INTEGER NOT NULL DEFAULT 0, done INTEGER NOT NULL DEFAULT 0 CHECK (done IN (0, 1)))`,
     `INSERT INTO meta (key, value) VALUES ('generation', '0'), ('sequence', '0')`,
+  ],
+  // 2: S1b remediation. B1: validations, approvals and the audit carry the toolchain epoch they were made under, and the
+  // object records the highest epoch it has seen. N2: replacement semantics (INSERT OR REPLACE, REPLACE) delete the
+  // conflicting row without firing DELETE triggers, so every guarded table also refuses an insert that would collide.
+  [
+    `ALTER TABLE validations ADD COLUMN toolchain_epoch INTEGER`,
+    `ALTER TABLE validations ADD COLUMN build_sha256 TEXT`,
+    `ALTER TABLE approvals ADD COLUMN toolchain_epoch INTEGER`,
+    `ALTER TABLE approvals ADD COLUMN build_sha256 TEXT`,
+    `ALTER TABLE audit ADD COLUMN toolchain_epoch INTEGER`,
+    `INSERT INTO meta (key, value) VALUES ('toolchain_epoch', '0')`,
+    noReplace("definitions", "composition = NEW.composition AND version = NEW.version"),
+    noReplace("validations", "validation_id = NEW.validation_id"),
+    noReplace("approvals", "approval_id = NEW.approval_id"),
+    noReplace("audit", "NEW.seq IS NOT NULL AND seq = NEW.seq"),
+    noReplace("withdrawals", "withdrawal_id = NEW.withdrawal_id OR (NEW.restored_generation IS NULL AND composition = NEW.composition AND version = NEW.version AND restored_generation IS NULL)"),
+    noReplace("members", "(person_id = NEW.person_id AND role = NEW.role AND granted_seq = NEW.granted_seq) OR (NEW.revoked_seq IS NULL AND person_id = NEW.person_id AND role = NEW.role AND revoked_seq IS NULL)"),
+    noReplace("principal_fences", "person_id = NEW.person_id"),
+    `CREATE TRIGGER meta_toolchain_rises BEFORE UPDATE ON meta WHEN OLD.key = 'toolchain_epoch' AND CAST(NEW.value AS INTEGER) < CAST(OLD.value AS INTEGER) BEGIN SELECT RAISE(ABORT, 'the toolchain epoch only rises'); END`,
   ],
 ];
 
