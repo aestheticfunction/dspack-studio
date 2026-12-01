@@ -14,18 +14,19 @@
  */
 import { lastWithdrawalGeneration, safetyIssues, withdrawalFor, type AuthorityRecord } from "@dspack-studio/composer-core/authority";
 import { PIN_FIELDS, requiredSidecarVersion, type CompositionDefinition, type Pins } from "@dspack-studio/composer-core/compositions";
-import { indexRole, newId, type Fence } from "./directory";
+import { sameDigest } from "./credential";
+import { indexCredential, indexRole, newId, type AgentPrincipal, type Fence } from "./directory";
 import { HASH_ALG, parseCandidate, SIDECAR_VERSIONS, storedDefinition, type Engine } from "./engine";
-import { BARRIER_OPS, OPS, principalLimits, projectName, type InternalRequest, type ProjectEnv } from "./internal";
+import { AGENT_OPS, BARRIER_OPS, OPS, principalLimits, projectName, type InternalRequest, type Op, type ProjectEnv } from "./internal";
 import { errorClass, log } from "./log";
 import { MIGRATIONS, SCHEMA_VERSION } from "./project-schema";
 import { HTTP_STATUS, Refusal, refusalBody, type FieldCode } from "./refusals";
-import { COMPOSITION_ID, OPAQUE_ID, PROTOCOLS, ROLES, check, read, type Protocol, type Role } from "./schema";
+import { COMPOSITION_ID, CREDENTIAL_LIMITS, OPAQUE_ID, PROTOCOLS, ROLES, SCOPES, check, read, type Protocol, type Role, type Scope } from "./schema";
 import { Store, type Tx } from "./store";
 
 type Json = Record<string, any>;
 type Reader = Pick<Store, "one" | "all"> | Tx;
-type Principal = InternalRequest["principal"];
+type Principal = Extract<InternalRequest["principal"], { kind: "person" }>;
 type AuditAt = { def?: DefinitionRow; protocol?: Protocol; subject?: string; role?: Role };
 
 interface DefinitionRow {
@@ -58,6 +59,35 @@ interface ApprovalRow {
   validation_id: string;
   seq: number;
 }
+interface PublicationRow {
+  publication_id: string;
+  composition: string;
+  version: number;
+  definition_sha256: string;
+  message_version: string;
+  approval_id: string;
+  approval_generation: number;
+  audience_id: string;
+  toolchain_epoch: number;
+  seq: number;
+  revoked_seq: number | null;
+  revoke_reason: string | null;
+}
+interface CredentialRow {
+  credential_id: string;
+  label: string;
+  audience_id: string;
+  scopes_json: string;
+  created_seq: number;
+  expires_at_ms: number;
+  revoked_seq: number | null;
+}
+interface SecretRow {
+  slot: number;
+  secret_sha256: string;
+  not_after_ms: number | null;
+  created_seq: number;
+}
 interface WithdrawalRow {
   withdrawal_id: string;
   composition: string;
@@ -72,7 +102,11 @@ interface WithdrawalRow {
 /** The pins as stored: every field, in the one fixed order. */
 export const pinsJson = (p: Pins) => JSON.stringify(Object.fromEntries(PIN_FIELDS.map((k) => [k, p[k]])));
 
-/** Who may do what here (S0 4.7, O9): one person may hold several roles; each operation names the ones it needs. */
+/**
+ * Who may do what here (S0 4.7, O9): one person may hold several roles; each operation names the ones it needs. A
+ * tenant admin may also stop things (withdraw, revoke a publication, revoke a credential) without a project role:
+ * stopping is never blocked by state. `null`: not a person's operation (a fence; an agent's request, ID-7).
+ */
 const NEEDS: Record<(typeof OPS)[number], { roles: Role[]; admin?: true } | null> = {
   "grant-role": { roles: [], admin: true },
   "revoke-role": { roles: [], admin: true },
@@ -86,6 +120,15 @@ const NEEDS: Record<(typeof OPS)[number], { roles: Role[]; admin?: true } | null
   authority: { roles: [...ROLES] },
   audit: { roles: [...ROLES] },
   fence: null,
+  "audience-create": { roles: ["publisher"] },
+  publish: { roles: ["publisher"] },
+  unpublish: { roles: ["publisher"], admin: true },
+  publications: { roles: [...ROLES] },
+  "credential-issue": { roles: ["publisher"] },
+  "credential-rotate": { roles: ["publisher"] },
+  "credential-revoke": { roles: ["publisher"], admin: true },
+  credentials: { roles: ["publisher"], admin: true },
+  "agent-whoami": null,
 };
 
 /** Audit operation names: closed. */
@@ -102,7 +145,23 @@ const AUDIT_OP: Record<(typeof OPS)[number], string> = {
   authority: "read.authority",
   audit: "read.audit",
   fence: "fence",
+  "audience-create": "audience.create",
+  publish: "publication.create",
+  unpublish: "publication.revoke",
+  publications: "read.publications",
+  "credential-issue": "credential.issue",
+  "credential-rotate": "credential.rotate",
+  "credential-revoke": "credential.revoke",
+  credentials: "read.credentials",
+  "agent-whoami": "agent.whoami",
 };
+
+/**
+ * How long the index outbox keeps trying a directory write (N4): a bounded number of attempts, each later than the
+ * last (1 s, 4 s, 16 s, ... at most an hour apart; about 83 minutes in all), then recorded as exhausted.
+ */
+export const INDEX_RETRY = { attempts: 8, baseMs: 1_000, factor: 4, maxMs: 3_600_000 } as const;
+export const backoffMs = (attempts: number) => Math.min(INDEX_RETRY.baseMs * INDEX_RETRY.factor ** Math.max(0, attempts - 1), INDEX_RETRY.maxMs);
 
 const isObject = (v: unknown): v is Json => typeof v === "object" && v !== null && !Array.isArray(v);
 const nat = (v: unknown): v is number => Number.isSafeInteger(v) && (v as number) >= 0;
@@ -111,21 +170,35 @@ const nat = (v: unknown): v is number => Number.isSafeInteger(v) && (v as number
 function internalRequest(raw: unknown): InternalRequest {
   const bad = () => new Refusal("forbidden");
   if (!isObject(raw)) throw bad();
-  const { principal: p, op, params, target } = raw;
-  if (!isObject(p) || Object.keys(p).sort().join() !== "epoch,fences,kind,personId,projectId,readAt,tenantAdmin,tenantId,toolchain") throw bad();
+  const { principal: p, op, params, target, issued } = raw;
+  if (!isObject(p) || !(OPS as readonly unknown[]).includes(op)) throw bad();
   const tc = p.toolchain;
-  if (!isObject(tc) || Object.keys(tc).sort().join() !== "build,epoch,transition" || !nat(tc.epoch) || typeof tc.build !== "string" || !/^([0-9a-f]{64})?$/.test(tc.build) || typeof tc.transition !== "boolean") throw bad();
-  if (p.kind !== "person" || ![p.tenantId, p.projectId, p.personId].every((x) => typeof x === "string" && OPAQUE_ID.test(x))) throw bad();
-  if (!nat(p.epoch) || typeof p.tenantAdmin !== "boolean" || !nat(p.readAt) || !Array.isArray(p.fences) || p.fences.length > 1000) throw bad();
-  for (const f of p.fences as unknown[]) if (!isObject(f) || typeof f.personId !== "string" || !OPAQUE_ID.test(f.personId) || !nat(f.epoch)) throw bad();
-  if (!(OPS as readonly unknown[]).includes(op)) throw bad();
+  if (!isObject(tc) || Object.keys(tc).sort().join() !== "build,epoch,lifetimeMs,toleranceMs,transition" || !nat(tc.epoch) || typeof tc.build !== "string" || !/^([0-9a-f]{64})?$/.test(tc.build) || typeof tc.transition !== "boolean" || !nat(tc.lifetimeMs) || !nat(tc.toleranceMs)) throw bad();
+  // ID-7: an agent's principal reaches only the agent operations, and a person's never does.
+  const agentOp = AGENT_OPS.includes(op as Op);
+  if (p.kind === "person") {
+    if (agentOp || Object.keys(p).sort().join() !== "epoch,fences,kind,personId,projectId,readAt,tenantAdmin,tenantId,toolchain") throw bad();
+    if (![p.tenantId, p.projectId, p.personId].every((x) => typeof x === "string" && OPAQUE_ID.test(x))) throw bad();
+    if (!nat(p.epoch) || typeof p.tenantAdmin !== "boolean" || !nat(p.readAt) || !Array.isArray(p.fences) || p.fences.length > 1000) throw bad();
+    for (const f of p.fences as unknown[]) if (!isObject(f) || typeof f.personId !== "string" || !OPAQUE_ID.test(f.personId) || !nat(f.epoch)) throw bad();
+  } else if (p.kind === "agent") {
+    if (!agentOp || Object.keys(p).sort().join() !== "credentialId,kind,projectId,readAt,secretSha256,tenantId,toolchain") throw bad();
+    if (![p.tenantId, p.projectId, p.credentialId].every((x) => typeof x === "string" && OPAQUE_ID.test(x))) throw bad();
+    if (typeof p.secretSha256 !== "string" || !/^[0-9a-f]{64}$/.test(p.secretSha256) || !nat(p.readAt)) throw bad();
+  } else {
+    throw bad();
+  }
   if (!isObject(params)) throw bad();
   if (params.composition !== undefined && (typeof params.composition !== "string" || !COMPOSITION_ID.test(params.composition))) throw bad();
   if (params.version !== undefined && (!Number.isSafeInteger(params.version) || params.version < 1)) throw bad();
-  if (params.person !== undefined && (typeof params.person !== "string" || !OPAQUE_ID.test(params.person))) throw bad();
+  for (const k of ["person", "publication", "credential"] as const) if (params[k] !== undefined && (typeof params[k] !== "string" || !OPAQUE_ID.test(params[k]))) throw bad();
   if (params.role !== undefined && !(ROLES as readonly unknown[]).includes(params.role)) throw bad();
   if (params.after !== undefined && !nat(params.after)) throw bad();
   if (target !== undefined && (!isObject(target) || typeof target.personId !== "string" || !OPAQUE_ID.test(target.personId) || !nat(target.epoch) || typeof target.status !== "string")) throw bad();
+  // Issuance and rotation carry the Worker's new secret, as its hash only; nothing else does.
+  const needsSecret = op === "credential-issue" || op === "credential-rotate";
+  if (needsSecret !== (issued !== undefined)) throw bad();
+  if (issued !== undefined && (!isObject(issued) || Object.keys(issued).sort().join() !== "credentialId,secretSha256" || typeof issued.credentialId !== "string" || !OPAQUE_ID.test(issued.credentialId) || typeof issued.secretSha256 !== "string" || !/^[0-9a-f]{64}$/.test(issued.secretSha256))) throw bad();
   return raw as unknown as InternalRequest;
 }
 
@@ -179,13 +252,13 @@ export function projectCore(engine: () => Engine) {
         if (this.unavailable) throw new Refusal("authority-unavailable");
         req = internalRequest(await request.json());
         this.checkIdentity(req.principal);
-        fenced = this.recordFences(req.principal.fences);
+        fenced = req.principal.kind === "person" ? this.recordFences(req.principal.fences) : false;
         const result = await this.handle(req);
         await this.drainOutbox();
         return Response.json({ ok: true, result, authority: this.counters(this.store), fenced });
       } catch (error) {
         if (error instanceof Refusal) {
-          log("refused", { op: req?.op, code: error.code, projectId: req?.principal.projectId, personId: req?.principal.personId });
+          log("refused", { op: req ? AUDIT_OP[req.op] : undefined, code: error.code, projectId: req?.principal.projectId, personId: req?.principal.kind === "person" ? req.principal.personId : undefined });
           return Response.json({ ok: false, refusal: refusalBody(error), fenced }, { status: HTTP_STATUS[error.code] });
         }
         log("error", { op: req?.op, errorClass: errorClass(error) });
@@ -200,7 +273,7 @@ export function projectCore(engine: () => Engine) {
     // ---- Identity, fences, standing -------------------------------------------------------------------------
 
     /** ID-5: this object answers only for the project it was created for, and binds to it on first use. */
-    private checkIdentity(p: Principal): void {
+    private checkIdentity(p: { tenantId: string; projectId: string }): void {
       if (!this.ctx.id.equals(this.env.PROJECTS.idFromName(projectName(p.tenantId, p.projectId)))) throw new Refusal("forbidden");
       let bound = this.store.all<{ key: string; value: string }>(`SELECT key, value FROM meta WHERE key IN ('tenant_id', 'project_id')`);
       if (bound.length === 0) {
@@ -241,7 +314,7 @@ export function projectCore(engine: () => Engine) {
      * in its own transaction, before deciding anything. The directory is the authority for which epoch is current:
      * an object that slept through transitions learns the current epoch from the first request after them.
      */
-    private observeToolchain(p: Principal): void {
+    private observeToolchain(p: Principal | AgentPrincipal): void {
       const seen = this.seenEpoch(this.store);
       if (p.toolchain.build !== this.engine.build || !Number.isSafeInteger(seen) || p.toolchain.epoch < seen || p.toolchain.epoch < 1) throw new Refusal("authority-unavailable");
       if (p.toolchain.epoch === seen) return;
@@ -249,7 +322,21 @@ export function projectCore(engine: () => Engine) {
         if (this.seenEpoch(tx) >= p.toolchain.epoch) return;
         tx.run(`UPDATE meta SET value = ? WHERE key = 'toolchain_epoch'`, String(p.toolchain.epoch));
         this.audit(tx, null, "toolchain.observe", {}, "ok");
+        // AUTH-11: a publication made under an earlier epoch stopped standing with its approval when the epoch changed.
+        // It is also ended here, explicitly and durably, before anything is decided under the new epoch.
+        this.endPublications(tx, null, `toolchain_epoch < ?`, [p.toolchain.epoch], "toolchain");
       });
+    }
+
+    /** End every live publication matching `where`, each with its own sequence and audit row. Never revives one. */
+    private endPublications(tx: Tx, p: Principal | null, where: string, params: Array<string | number>, reason: "revoked" | "withdrawn" | "toolchain"): number {
+      const live = tx.all<{ publication_id: string }>(`SELECT publication_id FROM publications WHERE revoked_seq IS NULL AND ${where} ORDER BY seq`, ...params);
+      for (const { publication_id } of live) {
+        const seq = this.nextSequence(tx);
+        tx.run(`UPDATE publications SET revoked_seq = ?, revoked_by = ?, revoke_reason = ? WHERE publication_id = ?`, seq, p?.personId ?? null, reason, publication_id);
+        this.audit(tx, p, "publication.revoke", { subject: publication_id }, reason === "revoked" ? "ok" : reason);
+      }
+      return live.length;
     }
 
     /**
@@ -259,14 +346,10 @@ export function projectCore(engine: () => Engine) {
      * operation (B1); it is not behind this object's fence for that person; and it holds a role the operation needs
      * here, or is a tenant admin where the operation allows one.
      */
-    private authorize(r: Reader, p: Principal, op: (typeof OPS)[number]): void {
+    private authorize(r: Reader, p: Principal, op: Op): void {
       const need = NEEDS[op];
       if (!need) return;
-      const limits = principalLimits(this.env);
-      if (!limits) throw new Refusal("authority-unavailable");
-      const now = Date.now();
-      if (now - p.readAt > limits.lifetimeMs || p.readAt - now > limits.futureToleranceMs) throw new Refusal("authority-unavailable");
-      if (p.toolchain.build !== this.engine.build || p.toolchain.epoch !== this.seenEpoch(r)) throw new Refusal("authority-unavailable");
+      this.fresh(r, p);
       if (p.toolchain.transition && BARRIER_OPS.includes(op)) throw new Refusal("authority-unavailable");
       const fence = r.one<{ epoch: number }>(`SELECT epoch FROM principal_fences WHERE person_id = ?`, p.personId);
       if (fence && p.epoch < fence.epoch) throw new Refusal("forbidden");
@@ -274,6 +357,20 @@ export function projectCore(engine: () => Engine) {
       if (need.roles.length === 0) throw new Refusal("forbidden");
       const held = r.one<{ n: number }>(`SELECT COUNT(*) AS n FROM members WHERE person_id = ? AND revoked_seq IS NULL AND role IN (${need.roles.map(() => "?").join(", ")})`, p.personId, ...need.roles)!;
       if (held.n === 0) throw new Refusal("forbidden");
+    }
+
+    /**
+     * The checks every principal, a person's or an agent's, passes in the commit that uses it. Its stamp is neither
+     * older than its lifetime nor further in the future than the tolerance (B2). This object's configured limits are
+     * within the active epoch's recorded bounds, which the transition's drain was computed from (S1c). And it observed
+     * this build at the epoch this object holds (B1).
+     */
+    private fresh(r: Reader, p: Principal | AgentPrincipal): void {
+      const limits = principalLimits(this.env);
+      if (!limits || limits.lifetimeMs > p.toolchain.lifetimeMs || limits.futureToleranceMs > p.toolchain.toleranceMs) throw new Refusal("authority-unavailable");
+      const now = Date.now();
+      if (now - p.readAt > limits.lifetimeMs || p.readAt - now > limits.futureToleranceMs) throw new Refusal("authority-unavailable");
+      if (p.toolchain.build !== this.engine.build || p.toolchain.epoch !== this.seenEpoch(r)) throw new Refusal("authority-unavailable");
     }
 
     // ---- Counters and audit ---------------------------------------------------------------------------------
@@ -349,8 +446,10 @@ export function projectCore(engine: () => Engine) {
     // ---- Operations -----------------------------------------------------------------------------------------
 
     private async handle(req: InternalRequest): Promise<unknown> {
-      const { principal: p, op } = req;
+      const { principal, op } = req;
       if (op === "fence") return { recorded: true };
+      if (principal.kind === "agent") return this.agentWhoami(principal);
+      const p = principal;
       // Before anything is read or prepared: a principal without standing learns nothing, not even what exists.
       try {
         this.observeToolchain(p);
@@ -382,7 +481,24 @@ export function projectCore(engine: () => Engine) {
           return this.withdraw(req);
         case "restore":
           return this.restore(req);
+        case "audience-create":
+          return this.createAudience(req);
+        case "publish":
+          return this.publish(req);
+        case "unpublish":
+          return this.unpublish(req);
+        case "publications":
+          return this.publications();
+        case "credential-issue":
+          return this.issueCredential(req);
+        case "credential-rotate":
+          return this.rotateCredential(req);
+        case "credential-revoke":
+          return this.revokeCredential(req);
+        case "credentials":
+          return this.credentials();
       }
+      throw new Refusal("invalid-request");
     }
 
     /** Parse a body, refusing (audited) with the server's own field names only. */
@@ -390,7 +506,7 @@ export function projectCore(engine: () => Engine) {
       try {
         return read<T>(req.body, required, optional);
       } catch (error) {
-        if (error instanceof Refusal) this.refuse(req.principal, req.op, { def }, error);
+        if (error instanceof Refusal) this.refuse(req.principal as Principal, req.op, { def }, error);
         throw error;
       }
     }
@@ -403,13 +519,14 @@ export function projectCore(engine: () => Engine) {
     private async target(req: InternalRequest, restated: string): Promise<{ row: DefinitionRow; definition: CompositionDefinition }> {
       const { composition, version } = req.params;
       const row = composition && version ? this.definitionRow(this.store, composition, version) : undefined;
-      if (!row) this.refuse(req.principal, req.op, {}, new Refusal("unknown"));
+      const p = req.principal as Principal;
+      if (!row) this.refuse(p, req.op, {}, new Refusal("unknown"));
       const stored = await storedDefinition(row.definition_json);
       if (stored.sha256 !== row.definition_sha256) {
-        log("error", { op: req.op, errorClass: "StoredHashMismatch", projectId: req.principal.projectId });
-        this.refuse(req.principal, req.op, { def: row }, new Refusal("authority-unavailable"));
+        log("error", { op: AUDIT_OP[req.op], errorClass: "StoredHashMismatch", projectId: p.projectId });
+        this.refuse(p, req.op, { def: row }, new Refusal("authority-unavailable"));
       }
-      if (restated !== row.definition_sha256) this.refuse(req.principal, req.op, { def: row }, new Refusal("altered", [{ field: "definitionSha256", code: "mismatch" }]));
+      if (restated !== row.definition_sha256) this.refuse(p, req.op, { def: row }, new Refusal("altered", [{ field: "definitionSha256", code: "mismatch" }]));
       return { row, definition: stored.definition };
     }
 
@@ -455,9 +572,12 @@ export function projectCore(engine: () => Engine) {
       for (const d of rows) for (const v of PROTOCOLS) pins.set(`${d.composition}@${d.version}/${v}`, pinsJson(await this.engine.currentPins(JSON.parse(d.definition_json), v)));
       // Everything below is read without an await, so it is one consistent state.
       const withdrawals = this.store.all<WithdrawalRow>(`SELECT withdrawal_id, composition, version, definition_sha256, generation, reason_code, seq, restored_generation FROM withdrawals ORDER BY seq`);
+      const index = this.store.all<{ state: string; n: number }>(`SELECT state, COUNT(*) AS n FROM index_outbox WHERE state IN ('pending', 'exhausted') GROUP BY state`);
       return {
         ...this.counters(this.store),
         toolchain: { epoch: this.seenEpoch(this.store), build: this.engine.build },
+        // N4: index writes not yet delivered, and those that exhausted their attempts (unresolved; the object still decides).
+        directoryIndex: { pending: index.find((x) => x.state === "pending")?.n ?? 0, exhausted: index.find((x) => x.state === "exhausted")?.n ?? 0 },
         definitions: rows.map((d) => ({
           composition: d.composition,
           version: d.version,
@@ -480,7 +600,7 @@ export function projectCore(engine: () => Engine) {
     // Roles
 
     private grantRole(req: InternalRequest) {
-      const p = req.principal;
+      const p = req.principal as Principal;
       const { role } = this.body<{ role: Role }>(req, { role: check.role });
       const target = req.target;
       if (!target || target.personId !== req.params.person) this.refuse(p, req.op, {}, new Refusal("unknown"));
@@ -500,14 +620,14 @@ export function projectCore(engine: () => Engine) {
           if (live) return { changed: false, person: target.personId, role };
           const seq = this.nextSequence(tx);
           tx.run(`INSERT INTO members (person_id, role, granted_by, granted_seq) VALUES (?, ?, ?, ?)`, target.personId, role, p.personId, seq);
-          tx.run(`INSERT INTO directory_outbox (person_id, role, live, seq) VALUES (?, ?, 1, ?)`, target.personId, role, seq);
+          tx.run(`INSERT INTO index_outbox (kind, subject, role, live, seq) VALUES ('role', ?, ?, 1, ?)`, target.personId, role, seq);
           return { changed: true, person: target.personId, role, sequence: seq };
         },
       );
     }
 
     private revokeRole(req: InternalRequest) {
-      const p = req.principal;
+      const p = req.principal as Principal;
       const { person, role } = req.params as { person?: string; role?: Role };
       if (!person || !role) this.refuse(p, req.op, {}, new Refusal("invalid-request"));
       return this.decide(
@@ -520,7 +640,7 @@ export function projectCore(engine: () => Engine) {
           if (!live) return { changed: false, role };
           const seq = this.nextSequence(tx);
           tx.run(`UPDATE members SET revoked_seq = ?, revoked_by = ? WHERE person_id = ? AND role = ? AND granted_seq = ?`, seq, p.personId, person, role, live.granted_seq);
-          tx.run(`INSERT INTO directory_outbox (person_id, role, live, seq) VALUES (?, ?, 0, ?)`, person, role, seq);
+          tx.run(`INSERT INTO index_outbox (kind, subject, role, live, seq) VALUES ('role', ?, ?, 0, ?)`, person, role, seq);
           return { changed: true, person, role, sequence: seq };
         },
       );
@@ -534,7 +654,7 @@ export function projectCore(engine: () => Engine) {
     }
 
     private async submit(req: InternalRequest) {
-      const p = req.principal;
+      const p = req.principal as Principal;
       const b = this.body<{ sidecarVersion: string; reference: Json; baseSha256: string; definition: Json; expectedSha256?: string }>(
         req,
         { sidecarVersion: (v) => (typeof v !== "string" ? "type" : (SIDECAR_VERSIONS as readonly string[]).includes(v) ? null : "range"), reference: check.obj, baseSha256: check.sha, definition: check.obj },
@@ -550,7 +670,7 @@ export function projectCore(engine: () => Engine) {
 
     /** AUTH-10: a packaged sample enters as a candidate through the same path, in its final form, with no approval. */
     private async submitPackaged(req: InternalRequest) {
-      const p = req.principal;
+      const p = req.principal as Principal;
       const b = this.body<{ composition: string; version: number }>(req, { composition: check.composition, version: (v) => (Number.isSafeInteger(v) && (v as number) >= 1 ? null : "type") });
       const found = this.engine.packaged.find((c) => c.id === b.composition && c.version === b.version);
       if (!found) this.refuse(p, req.op, {}, new Refusal("unknown"));
@@ -600,7 +720,7 @@ export function projectCore(engine: () => Engine) {
     // Validation: evidence, never an approval (AUTH-4)
 
     private async validate(req: InternalRequest) {
-      const p = req.principal;
+      const p = req.principal as Principal;
       const b = this.body<{ definitionSha256: string; protocolVersion: Protocol }>(req, { definitionSha256: check.sha, protocolVersion: check.protocol });
       const { row, definition } = await this.target(req, b.definitionSha256);
       // The generation the validation began at: a withdrawal after this makes it unusable for a restoration.
@@ -648,12 +768,12 @@ export function projectCore(engine: () => Engine) {
 
     private unsafe(req: InternalRequest, row: DefinitionRow, definition: CompositionDefinition, protocol: Protocol): void {
       const codes = [...new Set(safetyIssues(definition).map((i) => i.code))];
-      if (codes.length > 0) this.refuse(req.principal, req.op, { def: row, protocol }, new Refusal("unsafe", codes.map((code) => ({ field: "definition", code: code as FieldCode }))));
+      if (codes.length > 0) this.refuse(req.principal as Principal, req.op, { def: row, protocol }, new Refusal("unsafe", codes.map((code) => ({ field: "definition", code: code as FieldCode }))));
     }
 
     /** AUTH-4, AUTH-5: an approver's explicit request, restating the hash, the A2UI version and the validation. */
     private async approve(req: InternalRequest) {
-      const p = req.principal;
+      const p = req.principal as Principal;
       const b = this.body<{ definitionSha256: string; protocolVersion: Protocol; validationId: string; expectedGeneration: number }>(req, { definitionSha256: check.sha, protocolVersion: check.protocol, validationId: check.id, expectedGeneration: check.nat });
       const { row, definition } = await this.target(req, b.definitionSha256);
       this.unsafe(req, row, definition, b.protocolVersion);
@@ -697,7 +817,7 @@ export function projectCore(engine: () => Engine) {
 
     /** AUTH-7: a withdrawal of the exact definition, in every A2UI version. Never blocked by state. */
     private async withdraw(req: InternalRequest) {
-      const p = req.principal;
+      const p = req.principal as Principal;
       const b = this.body<{ definitionSha256: string; reasonCode: string }>(req, { definitionSha256: check.sha, reasonCode: check.reason });
       const { row } = await this.target(req, b.definitionSha256);
       return this.decide(
@@ -712,7 +832,10 @@ export function projectCore(engine: () => Engine) {
           const generation = this.nextGeneration(tx);
           const seq = this.nextSequence(tx);
           tx.run(`INSERT INTO withdrawals (withdrawal_id, composition, version, definition_sha256, generation, withdrawn_by, reason_code, seq) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`, withdrawalId, row.composition, row.version, row.definition_sha256, generation, p.personId, b.reasonCode, seq);
-          return { changed: true, withdrawalId, generation };
+          // AUTH-11: every publication of this definition, in every A2UI version, ends with the withdrawal, in the same
+          // transaction. A restoration approves again; it never brings a publication back.
+          const ended = this.endPublications(tx, p, `composition = ? AND version = ?`, [row.composition, row.version], "withdrawn");
+          return { changed: true, withdrawalId, generation, publicationsEnded: ended };
         },
       );
     }
@@ -723,7 +846,7 @@ export function projectCore(engine: () => Engine) {
      * version's approval stays voided until approved there.
      */
     private async restore(req: InternalRequest) {
-      const p = req.principal;
+      const p = req.principal as Principal;
       const b = this.body<{ definitionSha256: string; protocolVersion: Protocol; validationId: string; withdrawalIds: string[] }>(req, { definitionSha256: check.sha, protocolVersion: check.protocol, validationId: check.id, withdrawalIds: check.ids });
       const { row, definition } = await this.target(req, b.definitionSha256);
       this.unsafe(req, row, definition, b.protocolVersion);
@@ -764,25 +887,345 @@ export function projectCore(engine: () => Engine) {
       );
     }
 
+    // ---- Publication (AUTH-11, O5) ----------------------------------------------------------------------------
+
+    /** An audience: who a publication is for, and the one audience a credential serves. It grants nothing by itself. */
+    private createAudience(req: InternalRequest) {
+      const p = req.principal as Principal;
+      const b = this.body<{ slug: string }>(req, { slug: check.slug });
+      return this.decide(
+        p,
+        req.op,
+        () => ({}),
+        (tx) => {
+          if (tx.one(`SELECT 1 AS x FROM audiences WHERE slug = ?`, b.slug)) throw new Refusal("conflict", [{ field: "slug", code: "unexpected" }]);
+        },
+        (tx) => {
+          const audienceId = newId();
+          const seq = this.nextSequence(tx);
+          tx.run(`INSERT INTO audiences (audience_id, slug, created_by, seq) VALUES (?, ?, ?, ?)`, audienceId, b.slug, p.personId, seq);
+          return { changed: true, audienceId, slug: b.slug, sequence: seq };
+        },
+      );
+    }
+
+    /**
+     * AUTH-11: a publisher's explicit publication of one exact, approved definition, in one A2UI version, for one
+     * audience. The request restates everything it binds: the definition (composition, version, hash), the A2UI version,
+     * the approval (id and generation) and the audience. Prepare recomputes the stored hash and the current pins. The
+     * commit then decides, with nothing awaited between the check and the change:
+     *   - the person still holds `publisher` (ID-4);
+     *   - no transition barrier is up;
+     *   - the definition is not withdrawn;
+     *   - the approval named is the one that stands now, for this definition and A2UI version, under the current pins
+     *     and the current toolchain epoch;
+     *   - the audience is this project's.
+     * Publishing never approves anything, and nothing is substituted: a newer approval or definition is never published
+     * in place of the one named.
+     */
+    private async publish(req: InternalRequest) {
+      const p = req.principal as Principal;
+      const b = this.body<{ composition: string; version: number; definitionSha256: string; protocolVersion: Protocol; approvalId: string; approvalGeneration: number; audienceId: string }>(req, {
+        composition: check.composition,
+        version: check.version,
+        definitionSha256: check.sha,
+        protocolVersion: check.protocol,
+        approvalId: check.id,
+        approvalGeneration: check.nat,
+        audienceId: check.id,
+      });
+      const { row, definition } = await this.target({ ...req, params: { ...req.params, composition: b.composition, version: b.version } }, b.definitionSha256);
+      this.unsafe(req, row, definition, b.protocolVersion);
+      const pins = pinsJson(await this.engine.currentPins(definition, b.protocolVersion));
+      return this.decide(
+        p,
+        req.op,
+        () => ({ def: row, protocol: b.protocolVersion }),
+        (tx) => {
+          if (!tx.one(`SELECT 1 AS x FROM audiences WHERE audience_id = ?`, b.audienceId)) throw new Refusal("unknown", [{ field: "audienceId", code: "unknown" }]);
+          const standing = this.standing(tx, row, b.protocolVersion, pins);
+          if (standing.state === "withdrawn") throw new Refusal("withdrawn");
+          if (standing.state === "needs-recheck") throw new Refusal("needs-recheck");
+          if (standing.state !== "approved" || standing.approvalId !== b.approvalId) throw new Refusal("ineligible", [{ field: "approvalId", code: "mismatch" }]);
+          if (standing.generation !== b.approvalGeneration) throw new Refusal("conflict", [{ field: "approvalGeneration", code: "mismatch" }]);
+        },
+        (tx) => {
+          const live = tx.one<{ publication_id: string; seq: number }>(`SELECT publication_id, seq FROM publications WHERE composition = ? AND version = ? AND message_version = ? AND audience_id = ? AND revoked_seq IS NULL`, row.composition, row.version, b.protocolVersion, b.audienceId);
+          const epoch = this.seenEpoch(tx);
+          if (live) {
+            const same = tx.one(`SELECT 1 AS x FROM publications WHERE publication_id = ? AND approval_id = ?`, live.publication_id, b.approvalId);
+            // One live publication per definition, A2UI version and audience: the same one again changes nothing.
+            if (!same) throw new Refusal("conflict");
+            return { changed: false, publicationId: live.publication_id, approvalId: b.approvalId, toolchainEpoch: epoch };
+          }
+          const publicationId = newId();
+          const seq = this.nextSequence(tx);
+          tx.run(
+            `INSERT INTO publications (publication_id, composition, version, definition_sha256, message_version, approval_id, approval_generation, audience_id, toolchain_epoch, build_sha256, pins_json, published_by, seq) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            publicationId,
+            row.composition,
+            row.version,
+            row.definition_sha256,
+            b.protocolVersion,
+            b.approvalId,
+            b.approvalGeneration,
+            b.audienceId,
+            epoch,
+            this.engine.build,
+            pins,
+            p.personId,
+            seq,
+          );
+          return { changed: true, publicationId, approvalId: b.approvalId, toolchainEpoch: epoch, sequence: seq };
+        },
+      );
+    }
+
+    /** A publication's revocation: durable, once. A repeat changes nothing. Stopping is never barred. */
+    private unpublish(req: InternalRequest) {
+      const p = req.principal as Principal;
+      const id = req.params.publication;
+      if (!id) this.refuse(p, req.op, {}, new Refusal("invalid-request"));
+      return this.decide(
+        p,
+        req.op,
+        (tx) => (tx.one(`SELECT 1 AS x FROM publications WHERE publication_id = ?`, id) ? { subject: id } : {}),
+        (tx) => {
+          if (!tx.one(`SELECT 1 AS x FROM publications WHERE publication_id = ?`, id)) throw new Refusal("unknown");
+        },
+        (tx) => {
+          const ended = this.endPublications(tx, p, `publication_id = ?`, [id], "revoked");
+          const row = tx.one<{ revoked_seq: number }>(`SELECT revoked_seq FROM publications WHERE publication_id = ?`, id)!;
+          return { changed: ended > 0, publicationId: id, revokedSeq: row.revoked_seq };
+        },
+      );
+    }
+
+    /**
+     * Whether a publication stands now: not revoked, and its approval is still the one that stands for its definition
+     * and A2UI version, under the current pins and epoch. A withdrawal, a restoration (a new approval), a reapproval
+     * or a toolchain transition (a new epoch) each leaves it standing never again.
+     */
+    private publicationState(r: Reader, pub: PublicationRow, pins: string): "live" | "revoked" | "void" {
+      if (pub.revoked_seq !== null) return "revoked";
+      const def = this.definitionRow(r, pub.composition, pub.version);
+      if (!def || def.definition_sha256 !== pub.definition_sha256 || pub.toolchain_epoch !== this.seenEpoch(r)) return "void";
+      const standing = this.standing(r, def, pub.message_version as Protocol, pins);
+      return standing.state === "approved" && standing.approvalId === pub.approval_id ? "live" : "void";
+    }
+
+    private async publications() {
+      const pubs = this.store.all<PublicationRow>(`SELECT publication_id, composition, version, definition_sha256, message_version, approval_id, approval_generation, audience_id, toolchain_epoch, seq, revoked_seq, revoke_reason FROM publications ORDER BY seq`);
+      const pins = new Map<string, string>();
+      for (const pub of pubs) {
+        const key = `${pub.composition}@${pub.version}/${pub.message_version}`;
+        const def = this.definitionRow(this.store, pub.composition, pub.version);
+        if (def && !pins.has(key)) pins.set(key, pinsJson(await this.engine.currentPins(JSON.parse(def.definition_json), pub.message_version as Protocol)));
+      }
+      // Everything below is read without an await, so it is one consistent state.
+      const audiences = this.store.all<{ audience_id: string; slug: string; seq: number }>(`SELECT audience_id, slug, seq FROM audiences ORDER BY seq`);
+      return {
+        ...this.counters(this.store),
+        audiences: audiences.map((a) => ({ audienceId: a.audience_id, slug: a.slug, seq: a.seq })),
+        publications: this.store.all<PublicationRow>(`SELECT publication_id, composition, version, definition_sha256, message_version, approval_id, approval_generation, audience_id, toolchain_epoch, seq, revoked_seq, revoke_reason FROM publications ORDER BY seq`).map((pub) => ({
+          publicationId: pub.publication_id,
+          composition: pub.composition,
+          version: pub.version,
+          definitionSha256: pub.definition_sha256,
+          protocolVersion: pub.message_version,
+          approvalId: pub.approval_id,
+          approvalGeneration: pub.approval_generation,
+          audienceId: pub.audience_id,
+          toolchainEpoch: pub.toolchain_epoch,
+          seq: pub.seq,
+          state: this.publicationState(this.store, pub, pins.get(`${pub.composition}@${pub.version}/${pub.message_version}`) ?? ""),
+          revokedSeq: pub.revoked_seq,
+          revokeReason: pub.revoke_reason,
+        })),
+      };
+    }
+
+    // ---- Agent credentials (O13, ID-4, ID-7) -------------------------------------------------------------------
+
+    private credentialRow(r: Reader, id: string): CredentialRow | undefined {
+      return r.one<CredentialRow>(`SELECT credential_id, label, audience_id, scopes_json, created_seq, expires_at_ms, revoked_seq FROM credentials WHERE credential_id = ?`, id);
+    }
+
+    private secrets(r: Reader, id: string): SecretRow[] {
+      return r.all<SecretRow>(`SELECT slot, secret_sha256, not_after_ms, created_seq FROM credential_secrets WHERE credential_id = ? ORDER BY slot`, id);
+    }
+
+    /**
+     * Issuance, by a publisher: one credential, for this tenant and project and one of its audiences, with closed,
+     * explicit scopes and an expiry at most 90 days ahead. The Worker generated its secret; only the hash arrives here.
+     * The directory's locator follows through the outbox: until it is written, the credential cannot be routed.
+     */
+    private issueCredential(req: InternalRequest) {
+      const p = req.principal as Principal;
+      const issued = req.issued!;
+      const b = this.body<{ label: string; audienceId: string; scopes: Scope[]; expiresAt: number }>(req, { label: check.slug, audienceId: check.id, scopes: check.scopes, expiresAt: check.nat });
+      const inRange = (now: number) => b.expiresAt > now && b.expiresAt <= now + CREDENTIAL_LIMITS.maxLifetimeMs;
+      if (!inRange(Date.now())) this.refuse(p, req.op, {}, new Refusal("invalid-request", [{ field: "expiresAt", code: "range" }]));
+      return this.decide(
+        p,
+        req.op,
+        () => ({ subject: issued.credentialId }),
+        (tx) => {
+          if (!inRange(Date.now())) throw new Refusal("invalid-request", [{ field: "expiresAt", code: "range" }]);
+          if (!tx.one(`SELECT 1 AS x FROM audiences WHERE audience_id = ?`, b.audienceId)) throw new Refusal("unknown", [{ field: "audienceId", code: "unknown" }]);
+          if (this.credentialRow(tx, issued.credentialId)) throw new Refusal("conflict");
+        },
+        (tx) => {
+          const scopes = SCOPES.filter((s) => b.scopes.includes(s));
+          const seq = this.nextSequence(tx);
+          tx.run(`INSERT INTO credentials (credential_id, label, audience_id, scopes_json, created_by, created_seq, expires_at_ms) VALUES (?, ?, ?, ?, ?, ?, ?)`, issued.credentialId, b.label, b.audienceId, JSON.stringify(scopes), p.personId, seq, b.expiresAt);
+          tx.run(`INSERT INTO credential_secrets (credential_id, slot, secret_sha256, not_after_ms, created_seq) VALUES (?, 1, ?, NULL, ?)`, issued.credentialId, issued.secretSha256, seq);
+          tx.run(`INSERT INTO index_outbox (kind, subject, live, seq) VALUES ('credential', ?, 1, ?)`, issued.credentialId, seq);
+          return { changed: true, credentialId: issued.credentialId, label: b.label, audienceId: b.audienceId, scopes, expiresAt: b.expiresAt, sequence: seq };
+        },
+      );
+    }
+
+    /**
+     * Rotation, by a publisher: a new secret, and the current one kept for an overlap of at most seven days. Rotation
+     * never extends the credential's expiry: the old secret's deadline is the earlier of the overlap's end and the
+     * credential's expiry. At most two secrets are ever live, so a rotation during another's overlap is refused.
+     */
+    private rotateCredential(req: InternalRequest) {
+      const p = req.principal as Principal;
+      const id = req.params.credential!;
+      const issued = req.issued!;
+      const b = this.body<{ overlapSeconds: number }>(req, { overlapSeconds: check.overlap });
+      return this.decide(
+        p,
+        req.op,
+        (tx) => (this.credentialRow(tx, id) ? { subject: id } : {}),
+        (tx) => {
+          const c = this.credentialRow(tx, id);
+          if (!c) throw new Refusal("unknown");
+          const now = Date.now();
+          if (c.revoked_seq !== null || now >= c.expires_at_ms) throw new Refusal("ineligible");
+          const live = this.secrets(tx, id).filter((s) => s.not_after_ms === null || now < s.not_after_ms);
+          if (live.length !== 1 || live[0]!.not_after_ms !== null) throw new Refusal("conflict");
+        },
+        (tx) => {
+          const c = this.credentialRow(tx, id)!;
+          const current = this.secrets(tx, id).find((s) => s.not_after_ms === null)!;
+          const deadline = Math.min(Date.now() + b.overlapSeconds * 1000, c.expires_at_ms);
+          const seq = this.nextSequence(tx);
+          tx.run(`UPDATE credential_secrets SET not_after_ms = ? WHERE credential_id = ? AND slot = ?`, deadline, id, current.slot);
+          tx.run(`INSERT INTO credential_secrets (credential_id, slot, secret_sha256, not_after_ms, created_seq) VALUES (?, ?, ?, NULL, ?)`, id, current.slot + 1, issued.secretSha256, seq);
+          return { changed: true, credentialId: id, previousSecretNotAfter: deadline, expiresAt: c.expires_at_ms, sequence: seq };
+        },
+      );
+    }
+
+    /** Revocation: every secret of the credential stops at once, in this commit. The locator follows. Never barred. */
+    private revokeCredential(req: InternalRequest) {
+      const p = req.principal as Principal;
+      const id = req.params.credential!;
+      return this.decide(
+        p,
+        req.op,
+        (tx) => (this.credentialRow(tx, id) ? { subject: id } : {}),
+        (tx) => {
+          if (!this.credentialRow(tx, id)) throw new Refusal("unknown");
+        },
+        (tx) => {
+          const c = this.credentialRow(tx, id)!;
+          if (c.revoked_seq !== null) return { changed: false, credentialId: id, revokedSeq: c.revoked_seq };
+          const seq = this.nextSequence(tx);
+          tx.run(`UPDATE credentials SET revoked_seq = ?, revoked_by = ? WHERE credential_id = ?`, seq, p.personId, id);
+          tx.run(`INSERT INTO index_outbox (kind, subject, live, seq) VALUES ('credential', ?, 0, ?)`, id, seq);
+          return { changed: true, credentialId: id, revokedSeq: seq };
+        },
+      );
+    }
+
+    /** The credentials, as a publisher or tenant admin may see them: never a secret, never a hash. */
+    private credentials() {
+      const now = Date.now();
+      const rows = this.store.all<CredentialRow>(`SELECT credential_id, label, audience_id, scopes_json, created_seq, expires_at_ms, revoked_seq FROM credentials ORDER BY created_seq`);
+      return {
+        ...this.counters(this.store),
+        credentials: rows.map((c) => ({
+          credentialId: c.credential_id,
+          label: c.label,
+          audienceId: c.audience_id,
+          scopes: JSON.parse(c.scopes_json) as string[],
+          createdSeq: c.created_seq,
+          expiresAt: c.expires_at_ms,
+          revokedSeq: c.revoked_seq,
+          state: c.revoked_seq !== null ? "revoked" : now >= c.expires_at_ms ? "expired" : "live",
+          secrets: this.secrets(this.store, c.credential_id).map((s) => ({ slot: s.slot, notAfter: s.not_after_ms, createdSeq: s.created_seq, live: c.revoked_seq === null && now < c.expires_at_ms && (s.not_after_ms === null || now < s.not_after_ms) })),
+        })),
+      };
+    }
+
+    /**
+     * An agent's credential, decided in one synchronous commit (ID-4). The principal is fresh, this build at this
+     * object's epoch (as for a person). The credential is this project's, not revoked and not expired, and the presented
+     * secret's hash equals one of its live secrets. Every stored secret is compared, in constant time, whichever
+     * matches. Every failure is the same `unauthenticated`: unknown, expired, revoked, rotated out, or a wrong secret.
+     */
+    private authenticate(r: Reader, a: AgentPrincipal): CredentialRow {
+      this.fresh(r, a);
+      const now = Date.now();
+      const c = this.credentialRow(r, a.credentialId);
+      let match = false;
+      for (const s of this.secrets(r, a.credentialId)) {
+        const equal = sameDigest(s.secret_sha256, a.secretSha256);
+        const live = s.not_after_ms === null || now < s.not_after_ms;
+        match = (equal && live) || match;
+      }
+      if (!c || c.revoked_seq !== null || now >= c.expires_at_ms || !match) throw new Refusal("unauthenticated");
+      return c;
+    }
+
+    /** GET /agent/v1/whoami: the only agent operation in S1c. It proves authentication and grants nothing. */
+    private agentWhoami(a: AgentPrincipal) {
+      this.observeToolchain(a);
+      const c = this.store.commit((tx) => this.authenticate(tx, a));
+      return { kind: "agent", credentialId: c.credential_id, tenantId: a.tenantId, projectId: a.projectId, audienceId: c.audience_id, scopes: JSON.parse(c.scopes_json) as string[], expiresAt: c.expires_at_ms };
+    }
+
     // ---- The directory follows the object ---------------------------------------------------------------------
 
-    /** Index changes the directory has not taken yet. A failure leaves them for the next request or the alarm. */
+    /**
+     * Index changes the directory has not taken yet (N4). Every row is attempted when it is due. A delivered row is
+     * done. A failed one is tried again later, backing off, for a bounded number of attempts. A row that exhausts them
+     * is recorded as exhausted, with an audit row naming only the server's own id and a closed code. Delivery order
+     * does not matter: each write applies only if it is newer than what the index holds (directory.ts). An undelivered
+     * index can only delay access; the object decides.
+     */
     private async drainOutbox(): Promise<void> {
-      const projectId = this.store.one<{ value: string }>(`SELECT value FROM meta WHERE key = 'project_id'`)?.value;
-      if (!projectId) return;
-      const rows = this.store.all<{ id: number; person_id: string; role: string; live: number; seq: number }>(`SELECT id, person_id, role, live, seq FROM directory_outbox WHERE done = 0 ORDER BY id LIMIT 20`);
+      const bound = this.store.all<{ key: string; value: string }>(`SELECT key, value FROM meta WHERE key IN ('tenant_id', 'project_id')`);
+      const tenantId = bound.find((b) => b.key === "tenant_id")?.value;
+      const projectId = bound.find((b) => b.key === "project_id")?.value;
+      if (!tenantId || !projectId) return;
+      const rows = this.store.all<{ id: number; kind: string; subject: string; role: string | null; live: number; seq: number; attempts: number }>(`SELECT id, kind, subject, role, live, seq, attempts FROM index_outbox WHERE state = 'pending' AND next_attempt_ms <= ? ORDER BY id LIMIT 20`, Date.now());
       for (const r of rows) {
         try {
-          await indexRole(this.env.DIRECTORY, projectId, r.person_id, r.role, r.seq, r.live === 1);
-          this.store.commit((tx) => tx.run(`UPDATE directory_outbox SET done = 1 WHERE id = ?`, r.id));
+          if (r.kind === "role") await indexRole(this.env.DIRECTORY, projectId, r.subject, r.role!, r.seq, r.live === 1);
+          else await indexCredential(this.env.DIRECTORY, tenantId, projectId, r.subject, r.seq, r.live === 1);
+          this.store.commit((tx) => tx.run(`UPDATE index_outbox SET state = 'done' WHERE id = ? AND state = 'pending'`, r.id));
           log("directory.index", { projectId, sequence: r.seq, status: 200 });
         } catch (error) {
-          this.store.commit((tx) => tx.run(`UPDATE directory_outbox SET attempts = attempts + 1 WHERE id = ?`, r.id));
-          log("directory.index", { projectId, sequence: r.seq, status: 503, errorClass: errorClass(error) });
-          await this.ctx.storage.setAlarm(Date.now() + 30_000);
-          return;
+          const attempts = r.attempts + 1;
+          const exhausted = attempts >= INDEX_RETRY.attempts;
+          this.store.commit((tx) => {
+            const still = tx.one(`SELECT 1 AS x FROM index_outbox WHERE id = ? AND state = 'pending'`, r.id);
+            if (!still) return;
+            tx.run(`UPDATE index_outbox SET attempts = ?, next_attempt_ms = ?, state = ? WHERE id = ?`, attempts, Date.now() + backoffMs(attempts), exhausted ? "exhausted" : "pending", r.id);
+            if (exhausted) this.audit(tx, null, "index.exhausted", { subject: r.subject, role: (r.role ?? undefined) as Role | undefined }, "exhausted");
+          });
+          log("directory.index", { projectId, sequence: r.seq, status: 503, ...(exhausted ? { code: "exhausted" } : {}), errorClass: errorClass(error) });
+          break;
         }
       }
+      // The next attempt of whatever is still pending, by the alarm (one alarm per object; the earliest wins).
+      const next = this.store.one<{ at: number | null }>(`SELECT MIN(next_attempt_ms) AS at FROM index_outbox WHERE state = 'pending'`)?.at;
+      if (next !== null && next !== undefined) await this.ctx.storage.setAlarm(Math.max(next, Date.now() + 1_000));
     }
   };
 }

@@ -2,14 +2,15 @@
   "name": "authority",
   "version": "0.1.0",
   "private": true,
-  "description": "S1b: the local server authority for governed compositions. A Cloudflare Worker (stateless: verifies a person's Access token, resolves them in the D1 directory, routes by resolved ids) and one SQLite-backed Durable Object per project (the authority for its own roles, definitions, validations, approvals, withdrawals and audit). Local only: nothing here is deployed, and it is tested in the local Worker runtime (workerd, through miniflare) with locally generated signing keys and the real verification code.",
+  "description": "S1b and S1c: the local server authority for governed compositions. A Cloudflare Worker (stateless: verifies a person's Access token or an agent's project credential, resolves them in the D1 directory, routes by resolved ids) and one SQLite-backed Durable Object per project (the authority for its own roles, definitions, validations, approvals, withdrawals, publications, credentials and audit). Local only: nothing here is deployed, and it is tested in the local Worker runtime (workerd, through miniflare) with locally generated signing keys, synthetic credentials and the real verification code.",
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
     "prepare-gates": "node scripts/prepare-gates.mjs",
     "test": "node scripts/prepare-gates.mjs && vitest run",
     "typecheck": "node scripts/prepare-gates.mjs && tsc -p tsconfig.json",
-    "startup": "node scripts/prepare-gates.mjs && node scripts/startup.mjs"
+    "startup": "node scripts/prepare-gates.mjs && node scripts/startup.mjs",
+    "build-identity": "node scripts/prepare-gates.mjs && node scripts/build-identity.mjs"
   },
   "dependencies": {
     "@aestheticfunction/dspack-gen": "0.5.0",

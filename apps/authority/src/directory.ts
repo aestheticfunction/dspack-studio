@@ -26,6 +26,7 @@
  * at the projects without it, within that bound (docs/repositioning/s1b/README.md, section 4).
  */
 import type { Identity } from "./auth";
+import { recordedBounds, type PrincipalLimits } from "./internal";
 import { Refusal } from "./refusals";
 
 export interface Fence {
@@ -48,6 +49,9 @@ export interface ToolchainObservation {
   build: string;
   /** A transition is pending: the maintenance barrier is up. */
   transition: boolean;
+  /** The active epoch's principal bounds (S1c): no Worker or object of its build may be configured beyond them. */
+  lifetimeMs: number;
+  toleranceMs: number;
 }
 
 /** What the Worker hands a project's object: built only from the directory, never from the request. */
@@ -67,7 +71,7 @@ const now = () => new Date().toISOString();
 const PERSON = `SELECT p.person_id, p.status, p.authz_epoch, EXISTS (SELECT 1 FROM tenant_admins a WHERE a.tenant_id = p.tenant_id AND a.person_id = p.person_id AND a.revoked_at IS NULL) AS admin FROM people p JOIN tenants t ON t.tenant_id = p.tenant_id AND t.status = 'active' WHERE p.tenant_id = ?1 AND p.access_iss = ?2 AND p.access_sub = ?3`;
 /** First verified sign-in binds an invitation to the subject; after that only the subject is used. */
 const BIND = `UPDATE people SET access_iss = ?2, access_sub = ?3, status = 'active', authz_epoch = authz_epoch + 1 WHERE tenant_id = ?1 AND email_lower = ?4 AND status = 'invited' AND access_sub IS NULL AND NOT EXISTS (SELECT 1 FROM people q WHERE q.tenant_id = ?1 AND q.access_iss = ?2 AND q.access_sub = ?3)`;
-const TOOLCHAIN = `SELECT epoch, build_sha256, state FROM toolchain_epochs WHERE state IN ('active', 'pending') ORDER BY epoch`;
+const TOOLCHAIN = `SELECT epoch, build_sha256, state, lifetime_ms, tolerance_ms FROM toolchain_epochs WHERE state IN ('active', 'pending') ORDER BY epoch`;
 
 interface PersonRow {
   person_id: string;
@@ -82,12 +86,18 @@ function personOf(tenantId: string, rows: unknown[]): TenantPerson {
   return { tenantId, personId: row.person_id, epoch: row.authz_epoch, tenantAdmin: row.admin === 1 };
 }
 
-/** The toolchain state a request observed. No active epoch, or an unreadable one, refuses (fail closed). */
-export function toolchainOf(rows: unknown[]): ToolchainObservation {
-  const all = rows as Array<{ epoch: number; build_sha256: string; state: string }>;
+/**
+ * The toolchain state a request observed. No active epoch, or an unreadable one, refuses (fail closed). Given this
+ * Worker's configured principal limits, it also refuses when they exceed the active epoch's recorded bounds: the drain
+ * that brought the epoch in was computed from those bounds, so a Worker configured beyond them must not serve (S1c).
+ */
+export function toolchainOf(rows: unknown[], limits?: PrincipalLimits): ToolchainObservation {
+  const all = rows as Array<{ epoch: number; build_sha256: string; state: string; lifetime_ms?: number | null; tolerance_ms?: number | null }>;
   const active = all.filter((r) => r.state === "active");
   if (active.length !== 1 || !Number.isSafeInteger(active[0]!.epoch) || active[0]!.epoch < 1 || !/^[0-9a-f]{64}$/.test(active[0]!.build_sha256)) throw new Refusal("authority-unavailable");
-  return { epoch: active[0]!.epoch, build: active[0]!.build_sha256, transition: all.some((r) => r.state === "pending") };
+  const bounds = recordedBounds(active[0]!);
+  if (limits && (limits.lifetimeMs > bounds.lifetimeMs || limits.futureToleranceMs > bounds.toleranceMs)) throw new Refusal("authority-unavailable");
+  return { epoch: active[0]!.epoch, build: active[0]!.build_sha256, transition: all.some((r) => r.state === "pending"), lifetimeMs: bounds.lifetimeMs, toleranceMs: bounds.toleranceMs };
 }
 
 /** The active person behind a verified identity, in a tenant. Anything else is `forbidden`, saying nothing more. */
@@ -101,7 +111,7 @@ export async function tenantPerson(db: D1Database, tenantId: string, identity: I
  * (active, in that tenant), its undelivered fences, and the toolchain state. The time is stamped before the read, so
  * the principal's age counts from before anything it says was observed (B2).
  */
-export async function projectPrincipal(db: D1Database, tenantId: string, projectId: string, identity: Identity): Promise<Principal> {
+export async function projectPrincipal(db: D1Database, tenantId: string, projectId: string, identity: Identity, limits: PrincipalLimits): Promise<Principal> {
   const readAt = Date.now();
   const [, person, project, fences, toolchain] = await db.batch([
     db.prepare(BIND).bind(tenantId, identity.issuer, identity.subject, identity.email),
@@ -118,7 +128,7 @@ export async function projectPrincipal(db: D1Database, tenantId: string, project
     projectId,
     fences: (fences!.results as Array<{ person_id: string; epoch: number }>).map((f) => ({ personId: f.person_id, epoch: f.epoch })),
     readAt,
-    toolchain: toolchainOf(toolchain!.results),
+    toolchain: toolchainOf(toolchain!.results, limits),
   };
 }
 
@@ -158,7 +168,7 @@ export async function whoami(db: D1Database, identity: Identity): Promise<Array<
     .all<{ tenant_id: string; person_id: string; status: string; admin: number }>();
   const out = [];
   for (const r of results) {
-    const projects = r.status !== "active" ? [] : (await db.prepare(`SELECT m.project_id, m.role FROM membership_index m JOIN projects j ON j.project_id = m.project_id AND j.tenant_id = ?1 AND j.status = 'active' WHERE m.person_id = ?2 ORDER BY m.project_id, m.role`).bind(r.tenant_id, r.person_id).all<{ project_id: string; role: string }>()).results;
+    const projects = r.status !== "active" ? [] : (await db.prepare(`SELECT m.project_id, m.role FROM membership_index m JOIN projects j ON j.project_id = m.project_id AND j.tenant_id = ?1 AND j.status = 'active' WHERE m.person_id = ?2 AND m.live = 1 ORDER BY m.project_id, m.role`).bind(r.tenant_id, r.person_id).all<{ project_id: string; role: string }>()).results;
     const byProject = new Map<string, string[]>();
     for (const m of projects) byProject.set(m.project_id, [...(byProject.get(m.project_id) ?? []), m.role]);
     out.push({ tenantId: r.tenant_id, personId: r.person_id, status: r.status, tenantAdmin: r.admin === 1, projects: [...byProject].map(([projectId, roles]) => ({ projectId, roles })) });
@@ -205,7 +215,7 @@ async function guarded(db: D1Database, actor: TenantPerson, op: string, statemen
   } catch (error) {
     const failed = failedGuard(error);
     if (failed === "target") return "target-moved";
-    const refusal = failed === "standing" ? new Refusal("forbidden") : failed === "last_admin" ? new Refusal("conflict") : failed === "unique" && onUnique ? onUnique() : null;
+    const refusal = failed === "standing" ? new Refusal("forbidden") : failed === "last_admin" ? new Refusal("conflict") : failed === "toolchain" ? new Refusal("authority-unavailable") : failed === "unique" && onUnique ? onUnique() : null;
     if (!refusal) throw error;
     await audit(db, actor.personId, op, null, refusal.code).run();
     throw refusal;
@@ -217,15 +227,25 @@ async function unchanged(db: D1Database, actor: TenantPerson, op: string, target
   await guarded(db, actor, op, [audit(db, actor.personId, op, target, "unchanged")]);
 }
 
-export async function createProject(db: D1Database, actor: TenantPerson, slug: string): Promise<{ changed: true; projectId: string }> {
+/**
+ * The tenant-level build policy (S1c, the follow-up review's third residual finding). A tenant-level write that raises
+ * standing or creates something (a project, an invitation, re-enabling a person) is applied only by the build the
+ * active toolchain epoch names, checked inside its own transaction. A Worker of any other build, older or not yet
+ * activated, refuses it. Such a write binds no toolchain epoch, so a pending transition's barrier does not stop it.
+ * Reductions (disabling a person, removing a tenant admin) are never stopped by build or barrier: stopping is always
+ * allowed.
+ */
+const activeBuild = (db: D1Database, build: string) => guard(db, "toolchain", `EXISTS (SELECT 1 FROM toolchain_epochs WHERE state = 'active' AND build_sha256 = ?1)`, build);
+
+export async function createProject(db: D1Database, actor: TenantPerson, slug: string, build: string): Promise<{ changed: true; projectId: string }> {
   const projectId = newId();
-  await guarded(db, actor, "project.create", [db.prepare(`INSERT INTO projects (project_id, tenant_id, slug, status, created_at) VALUES (?1, ?2, ?3, 'active', ?4)`).bind(projectId, actor.tenantId, slug, now()), audit(db, actor.personId, "project.create", projectId, "ok")], () => new Refusal("conflict", [{ field: "slug", code: "unexpected" }]));
+  await guarded(db, actor, "project.create", [activeBuild(db, build), db.prepare(`INSERT INTO projects (project_id, tenant_id, slug, status, created_at) VALUES (?1, ?2, ?3, 'active', ?4)`).bind(projectId, actor.tenantId, slug, now()), audit(db, actor.personId, "project.create", projectId, "ok")], () => new Refusal("conflict", [{ field: "slug", code: "unexpected" }]));
   return { changed: true, projectId };
 }
 
-export async function invitePerson(db: D1Database, actor: TenantPerson, email: string): Promise<{ changed: true; personId: string }> {
+export async function invitePerson(db: D1Database, actor: TenantPerson, email: string, build: string): Promise<{ changed: true; personId: string }> {
   const personId = newId();
-  await guarded(db, actor, "person.invite", [db.prepare(`INSERT INTO people (person_id, tenant_id, email_lower, status, created_at) VALUES (?1, ?2, ?3, 'invited', ?4)`).bind(personId, actor.tenantId, email.toLowerCase(), now()), audit(db, actor.personId, "person.invite", personId, "ok")], () => new Refusal("conflict", [{ field: "email", code: "unexpected" }]));
+  await guarded(db, actor, "person.invite", [activeBuild(db, build), db.prepare(`INSERT INTO people (person_id, tenant_id, email_lower, status, created_at) VALUES (?1, ?2, ?3, 'invited', ?4)`).bind(personId, actor.tenantId, email.toLowerCase(), now()), audit(db, actor.personId, "person.invite", personId, "ok")], () => new Refusal("conflict", [{ field: "email", code: "unexpected" }]));
   return { changed: true, personId };
 }
 
@@ -308,7 +328,7 @@ export const disablePerson = (db: D1Database, actor: TenantPerson, personId: str
 export const revokeTenantAdmin = (db: D1Database, actor: TenantPerson, personId: string) => reduce(db, actor, personId, "admin.revoke");
 
 /** Raising standing needs no fence: the new epoch only makes later requests carry it. */
-export async function enablePerson(db: D1Database, actor: TenantPerson, personId: string): Promise<{ outcome: "changed" | "unchanged"; changed: boolean; epoch: number }> {
+export async function enablePerson(db: D1Database, actor: TenantPerson, personId: string, build: string): Promise<{ outcome: "changed" | "unchanged"; changed: boolean; epoch: number }> {
   for (let attempt = 0; attempt < 3; attempt++) {
     const t = await targetOf(db, actor.tenantId, personId);
     if (t.status !== "disabled") {
@@ -316,6 +336,7 @@ export async function enablePerson(db: D1Database, actor: TenantPerson, personId
       return { outcome: "unchanged", changed: false, epoch: t.authz_epoch };
     }
     const done = await guarded(db, actor, "person.enable", [
+      activeBuild(db, build),
       targetAsRead(db, actor.tenantId, personId, t),
       db.prepare(`UPDATE people SET status = CASE WHEN access_sub IS NULL THEN 'invited' ELSE 'active' END, authz_epoch = authz_epoch + 1 WHERE tenant_id = ?1 AND person_id = ?2`).bind(actor.tenantId, personId),
       audit(db, actor.personId, "person.enable", personId, "ok"),
@@ -325,11 +346,54 @@ export async function enablePerson(db: D1Database, actor: TenantPerson, personId
   throw new Refusal("conflict");
 }
 
-/** The directory follows the object: the role index, written after the object's change, and only an index. */
+/**
+ * The directory follows the object (N4): the role index and the credential locators, written after the object's
+ * change, and only indexes. Each write carries the sequence of the object change it reflects, and is applied only if
+ * it is newer than what the index holds. A revocation is a tombstone (`live = 0`), never a deletion. So a write that
+ * is late, repeated or out of order never overwrites a newer one. The schema refuses any update that does not move
+ * forward (migrations/d1/0003_s1c.sql). An index can delay access, never grant it: the project's object decides.
+ */
 export async function indexRole(db: D1Database, projectId: string, personId: string, role: string, sequence: number, live: boolean): Promise<void> {
-  if (live) {
-    await db.prepare(`INSERT INTO membership_index (project_id, person_id, role, authz_seq) VALUES (?1, ?2, ?3, ?4) ON CONFLICT (project_id, person_id, role) DO UPDATE SET authz_seq = MAX(authz_seq, excluded.authz_seq)`).bind(projectId, personId, role, sequence).run();
-  } else {
-    await db.prepare(`DELETE FROM membership_index WHERE project_id = ?1 AND person_id = ?2 AND role = ?3 AND authz_seq <= ?4`).bind(projectId, personId, role, sequence).run();
-  }
+  await db
+    .prepare(`INSERT INTO membership_index (project_id, person_id, role, authz_seq, live) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT (project_id, person_id, role) DO UPDATE SET authz_seq = excluded.authz_seq, live = excluded.live WHERE excluded.authz_seq > membership_index.authz_seq`)
+    .bind(projectId, personId, role, sequence, live ? 1 : 0)
+    .run();
+}
+
+export async function indexCredential(db: D1Database, tenantId: string, projectId: string, credentialId: string, sequence: number, live: boolean): Promise<void> {
+  await db
+    .prepare(`INSERT INTO credential_locators (credential_id, tenant_id, project_id, authz_seq, live) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT (credential_id) DO UPDATE SET authz_seq = excluded.authz_seq, live = excluded.live WHERE excluded.authz_seq > credential_locators.authz_seq AND credential_locators.tenant_id = excluded.tenant_id AND credential_locators.project_id = excluded.project_id`)
+    .bind(credentialId, tenantId, projectId, sequence, live ? 1 : 0)
+    .run();
+}
+
+/** An agent's credential, as the Worker resolves it to route: where it lives, from the locator, if live there. */
+export interface AgentPrincipal {
+  kind: "agent";
+  tenantId: string;
+  projectId: string;
+  credentialId: string;
+  /** The SHA-256 of the presented secret. The secret itself never leaves the Worker. */
+  secretSha256: string;
+  readAt: number;
+  toolchain: ToolchainObservation;
+}
+
+/**
+ * The routing read for an agent's request, in one batch: the toolchain state, and the credential's locator if it is
+ * live and its project and tenant are active. The toolchain is checked first, so an unavailable authority answers the
+ * same whatever the credential. A missing, revoked-in-the-index or unroutable credential is null: the caller answers
+ * `unauthenticated`, exactly as for a wrong secret.
+ */
+export async function agentRoute(db: D1Database, credentialId: string, limits: PrincipalLimits): Promise<{ readAt: number; toolchain: ToolchainObservation; locator: { tenantId: string; projectId: string } | null }> {
+  const readAt = Date.now();
+  const [toolchain, locator] = await db.batch([
+    db.prepare(TOOLCHAIN),
+    db
+      .prepare(`SELECT l.tenant_id, l.project_id FROM credential_locators l JOIN projects j ON j.project_id = l.project_id AND j.tenant_id = l.tenant_id AND j.status = 'active' JOIN tenants t ON t.tenant_id = l.tenant_id AND t.status = 'active' WHERE l.credential_id = ?1 AND l.live = 1`)
+      .bind(credentialId),
+  ]);
+  const observed = toolchainOf(toolchain!.results, limits);
+  const row = (locator!.results as Array<{ tenant_id: string; project_id: string }>)[0];
+  return { readAt, toolchain: observed, locator: row ? { tenantId: row.tenant_id, projectId: row.project_id } : null };
 }

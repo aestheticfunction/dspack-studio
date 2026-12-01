@@ -16,12 +16,14 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { disablePerson, grantee, projectPrincipal, revokeTenantAdmin, tenantPerson } from "../src/directory";
-import { callProject, PRINCIPAL_LIMITS, type InternalRequest } from "../src/internal";
+import { callProject, PRINCIPAL_LIMITS, principalLimits, type InternalRequest } from "../src/internal";
 
 const PRINCIPAL_TTL_MS = PRINCIPAL_LIMITS.lifetimeMs.default;
 const SHORT = { ACCESS_ISSUER: ISSUER, ACCESS_AUD: AUD, PRINCIPAL_TTL_MS: "1000", PRINCIPAL_FUTURE_TOLERANCE_MS: "0" };
+/** The configured limits of the default world (harness PRINCIPAL_ENV), which its toolchain epoch records as bounds. */
+const LIMITS_OF_TEST = principalLimits(PRINCIPAL_ENV)!;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-import { AUD, ISSUER } from "./harness";
+import { AUD, ISSUER, PRINCIPAL_ENV } from "./harness";
 import { World, type Person, type Tenant } from "./world";
 
 let w: World;
@@ -63,7 +65,7 @@ describe("tenant-admin revocation and an in-flight role grant", () => {
   it("revocation first: the grant, decided on the admin's old standing, is refused at the object", async () => {
     const { t, p, x, z, auditor } = await setup("rev-first");
     const db = await w.a.d1();
-    const principal = await projectPrincipal(db, t.tenantId, p, identity(x));
+    const principal = await projectPrincipal(db, t.tenantId, p, identity(x), LIMITS_OF_TEST);
     expect(principal.tenantAdmin).toBe(true);
     const target = (await grantee(db, t.tenantId, z.personId))!;
     // Meanwhile, the first admin removes x as a tenant admin.
@@ -82,7 +84,7 @@ describe("tenant-admin revocation and an in-flight role grant", () => {
   it("grant first: it is ordered before the revocation, audited so, and x can grant nothing afterwards", async () => {
     const { t, p, x, z, auditor } = await setup("grant-first");
     const db = await w.a.d1();
-    const principal = await projectPrincipal(db, t.tenantId, p, identity(x));
+    const principal = await projectPrincipal(db, t.tenantId, p, identity(x), LIMITS_OF_TEST);
     const target = (await grantee(db, t.tenantId, z.personId))!;
     const r = await inFlight(t, p, principal, "grant-role", { role: "viewer" }, { params: { person: z.personId }, target });
     expect(r.ok).toBe(true);
@@ -108,7 +110,7 @@ describe("person disablement and an in-flight role grant to that person", () => 
   it("disablement first: the grant, decided against the person as they were, is refused", async () => {
     const { t, p, x, z } = await setup("dis-first");
     const db = await w.a.d1();
-    const principal = await projectPrincipal(db, t.tenantId, p, identity(x));
+    const principal = await projectPrincipal(db, t.tenantId, p, identity(x), LIMITS_OF_TEST);
     const target = (await grantee(db, t.tenantId, z.personId))!;
     const off = await w.call(t.admin, "POST", `/admin/v1/t/${t.tenantId}/people/${z.personId}/disable`);
     expect(off.json.result).toMatchObject({ changed: true, complete: true });
@@ -122,7 +124,7 @@ describe("person disablement and an in-flight role grant to that person", () => 
   it("grant first: the role stands, suspended while z is disabled, and usable again when z is enabled", async () => {
     const { t, p, x, z } = await setup("grant-then-dis");
     const db = await w.a.d1();
-    const principal = await projectPrincipal(db, t.tenantId, p, identity(x));
+    const principal = await projectPrincipal(db, t.tenantId, p, identity(x), LIMITS_OF_TEST);
     const target = (await grantee(db, t.tenantId, z.personId))!;
     expect((await inFlight(t, p, principal, "grant-role", { role: "viewer" }, { params: { person: z.personId }, target })).ok).toBe(true);
     const off = await w.call(t.admin, "POST", `/admin/v1/t/${t.tenantId}/people/${z.personId}/disable`);
@@ -150,7 +152,7 @@ describe("person disablement and an in-flight change by that person", () => {
 
   it("disablement first: the change is refused at the object", async () => {
     const { t, p, z, sha, auditor } = await withApprover("chg-dis-first");
-    const principal = await projectPrincipal(await w.a.d1(), t.tenantId, p, identity(z));
+    const principal = await projectPrincipal(await w.a.d1(), t.tenantId, p, identity(z), LIMITS_OF_TEST);
     const off = await w.call(t.admin, "POST", `/admin/v1/t/${t.tenantId}/people/${z.personId}/disable`);
     expect(off.json.result.complete).toBe(true);
     const r = await inFlight(t, p, principal, "withdraw", { definitionSha256: sha, reasonCode: "other" }, { params: { composition: "hotel-results", version: 1 } });
@@ -161,7 +163,7 @@ describe("person disablement and an in-flight change by that person", () => {
 
   it("change first: it stands, ordered before the fence", async () => {
     const { t, p, z, sha, auditor } = await withApprover("chg-first");
-    const principal = await projectPrincipal(await w.a.d1(), t.tenantId, p, identity(z));
+    const principal = await projectPrincipal(await w.a.d1(), t.tenantId, p, identity(z), LIMITS_OF_TEST);
     const r = await inFlight(t, p, principal, "withdraw", { definitionSha256: sha, reasonCode: "other" }, { params: { composition: "hotel-results", version: 1 } });
     expect(r.ok).toBe(true);
     const off = await w.call(t.admin, "POST", `/admin/v1/t/${t.tenantId}/people/${z.personId}/disable`);
@@ -179,7 +181,7 @@ describe("an incomplete delivery: the documented window, and what bounds it (B2)
     for (let i = 0; i < 6; i++) targets.push(await s.t.person(`z${i}`));
     const db = await w.a.d1();
     const stale = [] as Array<{ principal: InternalRequest["principal"]; target: NonNullable<InternalRequest["target"]>; z: Person }>;
-    for (const z of targets) stale.push({ principal: await projectPrincipal(db, s.t.tenantId, s.p, identity(s.x)), target: (await grantee(db, s.t.tenantId, z.personId))!, z });
+    for (const z of targets) stale.push({ principal: await projectPrincipal(db, s.t.tenantId, s.p, identity(s.x), LIMITS_OF_TEST), target: (await grantee(db, s.t.tenantId, z.personId))!, z });
     const grantAll = async () => {
       const results = [];
       for (const r of stale) results.push(await inFlight(s.t, s.p, r.principal, "grant-role", { role: "approver" }, { params: { person: r.z.personId }, target: r.target }));
@@ -217,7 +219,7 @@ describe("an incomplete delivery: the documented window, and what bounds it (B2)
     const { t, p, other, z, auditor } = await setup("window");
     await t.grant(p, z, "author");
     const db = await w.a.d1();
-    const principal = await projectPrincipal(db, t.tenantId, p, identity(z));
+    const principal = await projectPrincipal(db, t.tenantId, p, identity(z), LIMITS_OF_TEST);
     const actor = await tenantPerson(db, t.tenantId, identity(t.admin));
     const reduced = await disablePerson(db, actor, z.personId);
     expect(reduced.fences.map((f) => f.projectId).sort()).toEqual([p, other].sort());
@@ -245,11 +247,11 @@ describe("an incomplete delivery: the documented window, and what bounds it (B2)
       const db = await short.a.d1();
       // The Worker's own read, with its batch answered late, as a slow directory would.
       const slow = { prepare: (q: string) => db.prepare(q), batch: async (st: D1PreparedStatement[]) => { const r = await db.batch(st); await sleep(Number(SHORT.PRINCIPAL_TTL_MS) + 300); return r; } } as unknown as D1Database;
-      const late = await projectPrincipal(slow, t.tenantId, p, identity(z));
+      const late = await projectPrincipal(slow, t.tenantId, p, identity(z), principalLimits(SHORT)!);
       const stub = await short.a.stub(t.tenantId, p);
       expect((await callProject(stub as never, { principal: late, op: "submit-packaged", params: {}, body: { composition: "hotel-results", version: 1 } })).refusal).toEqual({ code: "authority-unavailable" });
       // The control: the same request, read promptly, is decided.
-      const prompt = await projectPrincipal(db, t.tenantId, p, identity(z));
+      const prompt = await projectPrincipal(db, t.tenantId, p, identity(z), principalLimits(SHORT)!);
       expect((await callProject(stub as never, { principal: prompt, op: "submit-packaged", params: {}, body: { composition: "hotel-results", version: 1 } })).ok).toBe(true);
     } finally {
       await short.dispose({ remove: true });
@@ -258,7 +260,7 @@ describe("an incomplete delivery: the documented window, and what bounds it (B2)
 
   it("a stamp in the future is accepted only within the narrow tolerance (the review's P3)", async () => {
     const { t, p, auditor } = await setup("future");
-    const principal = await projectPrincipal(await w.a.d1(), t.tenantId, p, identity(auditor));
+    const principal = await projectPrincipal(await w.a.d1(), t.tenantId, p, identity(auditor), LIMITS_OF_TEST);
     const tolerance = PRINCIPAL_LIMITS.futureToleranceMs.default;
     expect((await inFlight(t, p, { ...principal, readAt: Date.now() + PRINCIPAL_TTL_MS - 500 }, "definitions", undefined)).refusal).toEqual({ code: "authority-unavailable" });
     expect((await inFlight(t, p, { ...principal, readAt: Date.now() + tolerance + 500 }, "definitions", undefined)).refusal).toEqual({ code: "authority-unavailable" });
@@ -270,7 +272,7 @@ describe("an incomplete delivery: the documented window, and what bounds it (B2)
     await t.grant(p, z, "viewer");
     const off = await w.call(t.admin, "POST", `/admin/v1/t/${t.tenantId}/people/${z.personId}/disable`);
     const epoch = off.json.result.epoch as number;
-    const principal = await projectPrincipal(await w.a.d1(), t.tenantId, p, identity(auditor));
+    const principal = await projectPrincipal(await w.a.d1(), t.tenantId, p, identity(auditor), LIMITS_OF_TEST);
     const late = await inFlight(t, p, { ...principal, fences: [{ personId: z.personId, epoch: epoch - 1 }] }, "definitions", undefined);
     expect(late.ok).toBe(true);
     const ops = await auditOps(t, p, auditor);

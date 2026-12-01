@@ -3,7 +3,10 @@
  * another project's ids, is refused, and the refusal is the same whether or not the target exists.
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { callProject, type InternalRequest } from "../src/internal";
+import { callProject, principalLimits, type InternalRequest } from "../src/internal";
+import { PRINCIPAL_ENV } from "./harness";
+
+const LIMITS_OF_TEST = principalLimits(PRINCIPAL_ENV)!;
 import { projectPrincipal } from "../src/directory";
 import { hex } from "./harness";
 import { World, type Person, type Tenant } from "./world";
@@ -98,8 +101,8 @@ describe("ID-5: an object answers only for its own project", () => {
   it("a principal for another project, sent to this project's object, is refused", async () => {
     const db = await w.a.d1();
     const identity = { issuer: "https://synthetic-team.cloudflareaccess.com", subject: a1.sub, email: a1.email };
-    const forP2 = await projectPrincipal(db, A.tenantId, p2, identity);
-    const forP1 = await projectPrincipal(db, A.tenantId, p1, identity);
+    const forP2 = await projectPrincipal(db, A.tenantId, p2, identity, LIMITS_OF_TEST);
+    const forP1 = await projectPrincipal(db, A.tenantId, p1, identity, LIMITS_OF_TEST);
     const stub = await w.a.stub(A.tenantId, p1);
     const asked = (principal: InternalRequest["principal"]) => callProject(stub as never, { principal, op: "definitions", params: {}, body: undefined });
     expect((await asked(forP1)).ok).toBe(true);

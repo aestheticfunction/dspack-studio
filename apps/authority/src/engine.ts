@@ -57,8 +57,11 @@ export async function sha256Hex(text: string): Promise<string> {
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-/** The engine, from the built gate preparation and its lock. Throws (startup fails) if the artifact does not verify. */
-export async function createEngine(artifact: unknown, lock: unknown): Promise<Engine> {
+/**
+ * The engine, from the built gate preparation and its lock, under this build's source identity (build.ts). Throws
+ * (startup fails) if the artifact does not verify, or if the build has no source identity.
+ */
+export async function createEngine(artifact: unknown, lock: unknown, source: string | null): Promise<Engine> {
   const toolchain: Toolchain = { ...TOOLCHAIN, preparedGates: (lock as { artifactSha256: string }).artifactSha256 };
   const gates = await loadPreparedGates(artifact, lock, { contract: contractDoc as Json, profileJson: profileDoc as Json, toolchain });
   const make = (messageVersion: Protocol) => createGovernor({ contract: contractDoc as Json, profileJson: profileDoc as Json, lintSurface: lint, toolchain, messageVersion, gates });
@@ -66,7 +69,7 @@ export async function createEngine(artifact: unknown, lock: unknown): Promise<En
   const loaded = await loadCompositions(sidecarDoc as Json, { baseContract: contractDoc as Json });
   if (loaded.binding !== "ok" || loaded.disabled.length > 0) throw new Error("the packaged compositions do not load against the packaged contract");
   const engine: Engine = {
-    build: await buildIdentity(lock),
+    build: await buildIdentity(lock, source),
     governors,
     toolchain,
     reference: (sidecarDoc as Json).reference,

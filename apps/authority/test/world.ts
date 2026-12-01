@@ -9,7 +9,7 @@ import { join } from "node:path";
 import { bundle } from "../scripts/bundle.mjs";
 import { bootstrapToolchain } from "../src/toolchain";
 import lock from "../prepared-gates.lock.json";
-import { bootstrap, buildOf, makeKeys, migrateDirectory, startAuthority, token, type Authority, type Keys } from "./harness";
+import { bootstrap, boundsOf, buildOf, makeKeys, migrateDirectory, startAuthority, token, type Authority, type Keys } from "./harness";
 
 export interface Person {
   name: string;
@@ -36,6 +36,8 @@ export class World {
     public file: string,
     readonly dir: string,
     readonly env?: Record<string, string>,
+    /** The build identity of the bundle this world started with (the one its first toolchain epoch names). */
+    readonly build = "",
   ) {}
 
   /** The same persisted state, served by a fresh runtime (and optionally another build). Tenants stay usable. */
@@ -45,17 +47,18 @@ export class World {
     this.file = file;
   }
 
-  static async create(options: { file?: string; dir?: string; keys?: Keys; migrate?: boolean; toolchain?: boolean; env?: Record<string, string> } = {}): Promise<World> {
+  static async create(options: { file?: string; source?: string; dir?: string; keys?: Keys; migrate?: boolean; toolchain?: boolean; env?: Record<string, string> } = {}): Promise<World> {
     const dir = options.dir ?? mkdtempSync(join(tmpdir(), "authority-"));
-    const file = options.file ?? (await bundle("src/index.ts", join(dir, "authority.mjs"))).outfile;
+    const bundled = options.file ? { outfile: options.file, sourceSha256: options.source! } : await bundle("src/index.ts", join(dir, "authority.mjs"));
+    const build = await buildOf(lock, bundled.sourceSha256);
     const keys = options.keys ?? (await makeKeys());
-    const a = await startAuthority({ file, dir, keys, env: options.env });
+    const a = await startAuthority({ file: bundled.outfile, dir, keys, env: options.env });
     if (options.migrate !== false) {
       await migrateDirectory(await a.d1());
-      // The account owner's first toolchain epoch, naming this build (src/toolchain.ts).
-      if (options.toolchain !== false) await bootstrapToolchain(await a.d1(), await buildOf(lock));
+      // The account owner's first toolchain epoch, naming this build, with its Workers' principal bounds (src/toolchain.ts).
+      if (options.toolchain !== false) await bootstrapToolchain(await a.d1(), build, boundsOf(options.env));
     }
-    return new World(a, keys, file, dir, options.env);
+    return new World(a, keys, bundled.outfile, dir, options.env, build);
   }
 
   /** A person known only by their sign-in, not yet in any tenant. */

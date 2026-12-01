@@ -17,6 +17,9 @@ import { Store } from "../src/store";
 import lock from "../prepared-gates.lock.json";
 import { proposedConfig } from "./harness";
 
+/** A stand-in source digest for an engine built in Node, outside any bundle (src/build.ts). */
+const NODE_SOURCE = "0".repeat(64);
+
 type Json = Record<string, any>;
 const ROOT = new URL("..", import.meta.url).pathname;
 const REPO = join(ROOT, "../..");
@@ -106,13 +109,13 @@ describe("the engine", () => {
     const emit = JSON.parse(readFileSync(join(REPO, "packages/composer-core/node_modules/@aestheticfunction/dspack-emit/package.json"), "utf8")).version;
     expect({ lint: version("@aestheticfunction/dspack-gen"), emit }).toEqual(TOOLCHAIN);
     const artifact = JSON.parse(readFileSync(join(ROOT, "generated/prepared-gates.json"), "utf8"));
-    const engine = await createEngine(artifact, lock);
+    const engine = await createEngine(artifact, lock, NODE_SOURCE);
     expect(engine.toolchain).toEqual({ ...TOOLCHAIN, preparedGates: lock.artifactSha256 });
   });
 
   it("hashes a definition exactly as Composer does (S0 4.4): the loader's JSON, SHA-256", async () => {
     const artifact = JSON.parse(readFileSync(join(ROOT, "generated/prepared-gates.json"), "utf8"));
-    const engine = await createEngine(artifact, lock);
+    const engine = await createEngine(artifact, lock, NODE_SOURCE);
     const local = (await loadCompositions(sidecar as Json, { baseContract: contractDoc as Json })).usable;
     for (const c of local.filter((x) => x.status === "approved")) {
       const parsed = await parseCandidate(engine, "0.2", structuredClone(c));
@@ -124,7 +127,7 @@ describe("the engine", () => {
   it("refuses to start from an artifact its lock does not name", async () => {
     const artifact = JSON.parse(readFileSync(join(ROOT, "generated/prepared-gates.json"), "utf8"));
     artifact.validators.source = artifact.validators.source.replace("return v;", "v.extra = 1; return v;");
-    await expect(createEngine(artifact, lock)).rejects.toThrow(/prepared gates refused/);
+    await expect(createEngine(artifact, lock, NODE_SOURCE)).rejects.toThrow(/prepared gates refused/);
   });
 });
 

@@ -140,8 +140,8 @@ export default {
     const helper = join(dir, "build-identity.mjs");
     await esbuild({ entryPoints: [join(ROOT, "src/build.ts")], outfile: helper, bundle: true, format: "esm", platform: "node", logLevel: "silent" });
     const { buildIdentity } = await import(pathToFileURL(helper).href);
-    const build = await buildIdentity(JSON.parse(readFileSync(join(ROOT, "prepared-gates.lock.json"), "utf8")));
-    await db.prepare(`INSERT INTO toolchain_epochs (epoch, build_sha256, state, recorded_at_ms, not_before_ms, activated_at_ms) VALUES (1, ?1, 'active', 0, 0, 0)`).bind(build).run();
+    const build = await buildIdentity(JSON.parse(readFileSync(join(ROOT, "prepared-gates.lock.json"), "utf8")), counted.sourceSha256);
+    await db.prepare(`INSERT INTO toolchain_epochs (epoch, build_sha256, state, recorded_at_ms, not_before_ms, activated_at_ms, lifetime_ms, tolerance_ms) VALUES (1, ?1, 'active', 0, 0, 0, 10000, 1000)`).bind(build).run();
     const tenant = "1".repeat(32);
     const admin = "2".repeat(32);
     await db.batch([

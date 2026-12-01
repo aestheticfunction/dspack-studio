@@ -63,10 +63,11 @@ describe("the directory follows the object", () => {
     // The role is the object's: it works at once.
     expect((await w.call(late, "GET", t.path(p, "definitions"))).status).toBe(200);
     // The directory's index does not have it yet (the table is gone, so whoami fails closed for listing).
-    await db.prepare(`CREATE TABLE membership_index (project_id TEXT NOT NULL, person_id TEXT NOT NULL, role TEXT NOT NULL, authz_seq INTEGER NOT NULL, PRIMARY KEY (project_id, person_id, role))`).run();
+    await db.prepare(`CREATE TABLE membership_index (project_id TEXT NOT NULL, person_id TEXT NOT NULL, role TEXT NOT NULL, authz_seq INTEGER NOT NULL, live INTEGER NOT NULL DEFAULT 1 CHECK (live IN (0, 1)), PRIMARY KEY (project_id, person_id, role))`).run();
     expect((await w.call(late, "GET", "/admin/v1/whoami")).json.result.people[0].projects).toEqual([]);
     expect(w.a.logs.some((l) => l.includes('"event":"directory.index"') && l.includes('"status":503'))).toBe(true);
-    // The next request to the project drains the object's outbox.
+    // The next request to the project once the retry is due (N4: the first retry waits a second) drains the outbox.
+    await new Promise((r) => setTimeout(r, 1_200));
     await w.call(owner, "GET", t.path(p, "definitions"));
     const listed = (await w.call(late, "GET", "/admin/v1/whoami")).json.result.people[0].projects;
     expect(listed).toEqual([{ projectId: p, roles: ["viewer"] }]);

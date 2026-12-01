@@ -12,6 +12,11 @@ export type Protocol = (typeof PROTOCOLS)[number];
 export const ROLES = ["viewer", "author", "approver", "publisher"] as const;
 export type Role = (typeof ROLES)[number];
 export const WITHDRAWAL_REASONS = ["safety", "incorrect", "superseded", "requested", "other"] as const;
+/** An agent credential's scopes (O13): closed, and never a wildcard. */
+export const SCOPES = ["discover", "session", "act"] as const;
+export type Scope = (typeof SCOPES)[number];
+/** Credential limits (O13): at most 90 days, and a rotation overlap of at most seven days. */
+export const CREDENTIAL_LIMITS = { maxLifetimeMs: 90 * 86_400_000, maxOverlapSeconds: 7 * 86_400 } as const;
 
 /** Opaque server identifiers (tenant, project, person, validation, approval, withdrawal). */
 export const OPAQUE_ID = /^[0-9a-f]{32}$/;
@@ -28,8 +33,12 @@ const oneOf = (list: readonly string[]): Check => (v) => (typeof v !== "string" 
 const nat: Check = (v) => (Number.isInteger(v) && (v as number) >= 0 && (v as number) <= Number.MAX_SAFE_INTEGER ? null : "type");
 const obj: Check = (v) => (typeof v === "object" && v !== null && !Array.isArray(v) ? null : "type");
 const ids: Check = (v) => (!Array.isArray(v) ? "type" : v.length < 1 || v.length > 64 ? "range" : v.every((x) => typeof x === "string" && OPAQUE_ID.test(x)) ? null : "format");
+/** One or more distinct scopes from the closed set. */
+const scopes: Check = (v) => (!Array.isArray(v) ? "type" : v.length < 1 || v.length > SCOPES.length || new Set(v).size !== v.length ? "range" : v.every((x) => typeof x === "string" && (SCOPES as readonly string[]).includes(x)) ? null : "range");
+const version: Check = (v) => (Number.isSafeInteger(v) && (v as number) >= 1 && (v as number) <= 999_999 ? null : "type");
+const overlap: Check = (v) => (!Number.isSafeInteger(v) ? "type" : (v as number) < 0 || (v as number) > CREDENTIAL_LIMITS.maxOverlapSeconds ? "range" : null);
 
-export const check = { sha: str(SHA), id: str(OPAQUE_ID), protocol: oneOf(PROTOCOLS), role: oneOf(ROLES), email: str(EMAIL), slug: str(SLUG), reason: oneOf(WITHDRAWAL_REASONS), nat, obj, ids, composition: str(COMPOSITION_ID) };
+export const check = { sha: str(SHA), id: str(OPAQUE_ID), protocol: oneOf(PROTOCOLS), role: oneOf(ROLES), email: str(EMAIL), slug: str(SLUG), reason: oneOf(WITHDRAWAL_REASONS), nat, obj, ids, composition: str(COMPOSITION_ID), scopes, version, overlap };
 
 /**
  * Read a body against its fields: every required field present and valid, every optional one valid if present.
