@@ -473,7 +473,7 @@ Two import shims were needed at the remediated code: the age constant became a c
 
 **Other review notes.** The S1a Cloudflare preview check failure on `884a9d3` was accepted as a documented upload-failure exception (decision 146, section 17). Its infrastructure cause is unverified.
 
-**Follow-up review.** Every finding above was independently verified as resolved, with no remaining merge blocker. Its new low-severity observations are accepted and carried into S1c or the authority's pre-deployment requirements (decisions 147 to 149).
+**Follow-up review.** It independently verified B1 to B4, N1 and N2 as resolved, with no remaining merge blocker. N3 to N8 stand as recorded above: N5 accepted, and the others deferred to the increments named. Its new low-severity observations are accepted and carried into S1c or the authority's pre-deployment requirements (decisions 147 to 149).
 
 ## 15. Deviations from S0, for review
 

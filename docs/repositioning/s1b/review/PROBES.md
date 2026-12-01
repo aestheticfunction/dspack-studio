@@ -36,4 +36,17 @@ Rerun on 2026-12-01 at `c0a9dce`, the accepted S1b head, by copying each file in
   - One line can differ between runs: which of two concurrent first sign-ins sees the tenant. It was `[0, 1]` in the review and `[1, 0]` here. In both runs, exactly one subject sees it.
 - **The follow-up probes:** 25 of 25 pass (12, 6 and 7), consistent with the follow-up review's findings. Output: [followup-probe-results.txt](followup-probe-results.txt).
 
+## A limitation in the follow-up probes
+
+One case in `r-n1n2-core.probe.test.ts` does not exercise what its label says.
+- **The case:** "toolchain epoch lowered by UPDATE OR REPLACE of the key", in the `META` list.
+- **What it runs:** only `INSERT INTO meta (key, value) VALUES ('scratch', '1')`. That adds an unrelated row; it never runs `UPDATE OR REPLACE` and never lowers the epoch.
+- **What its result means:** its "accepted" in `followup-probe-results.txt` shows only that the unrelated insert succeeded.
+- **The recovery is faithful:** the reviewer's own command in the transcript has the identical line, so it is kept unchanged.
+- **The finding still stands.** The follow-up review's observation that object `meta` rows are guarded only against a lowering `UPDATE` rests on the other three `META` cases, which do run their operations and were each accepted:
+  - lowering by `INSERT OR REPLACE`;
+  - `DELETE` of the epoch row;
+  - rewriting the project binding.
+- **Where it is carried:** object metadata replacement protection is a pre-deployment requirement (decision 149).
+
 The three probes the reviewer adapted for their own rerun (`o-artifact`, `o-auth-privacy` and `o-lifecycle`) are not kept: they were shimmed copies of the files above.
