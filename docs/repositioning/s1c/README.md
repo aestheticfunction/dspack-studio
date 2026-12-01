@@ -41,7 +41,7 @@ Authorized by the product owner on 2026-12-01, after the S1a and S1b integration
 
   An index can delay access, never grant it.
 - **Tests.** 181 in 18 files: 120 S1b tests, kept and updated where S1c changed an interface, and 61 new. All but the unit and core-interleaving files run in the local Worker runtime.
-- **Failing-first.** 92 recorded mutations: the S1b catalogue rerun, plus 43 for S1c ([failing-first.txt](failing-first.txt)).
+- **Failing-first.** All 92 recorded mutations are caught: the S1b catalogue rerun, plus 43 for S1c ([failing-first.txt](failing-first.txt)).
 
 ## 2. What was built
 
@@ -245,7 +245,11 @@ How the floor is enforced:
 | `s1c-units.test.ts` | 7 | The format, random secrets, constant-time comparison, closed scopes and lists, and the floor's formula |
 | `immutability.test.ts` | 3 (extended) | The S1c tables' replacement, rewrite, deletion and revival attempts are refused, in workerd's SQLite and Node's |
 
-**Failing-first ([failing-first.txt](failing-first.txt)).** For every mutation, the named test file fails, and every source file is restored. Each S1c guarantee is covered:
+**Failing-first ([failing-first.txt](failing-first.txt)).** All 92 mutations are caught: the named test file fails, and every source file is restored.
+
+The first full run caught 91. The survivor showed a gap. The digest test replaced a source file with a copy stored outside `src/`, so a digest that silently left out the authority's own `src/` files still changed. A direct check was added: each bundled file, the authority's own sources included, changes the digest when left out. The record was then taken again.
+
+Each S1c guarantee is covered:
 - AUTH-11: the approval that stands, its generation, the audience, ending on withdrawal and on transition, publisher only, and revocation once;
 - ID-4;
 - O13: revocation, expiry and its boundary, the overlap and its boundary, every secret compared, no extension, two live secrets at most, 90 days, seven days, closed scopes, random secrets, constant-time comparison, strict parsing, one answer, and no plaintext anywhere;
@@ -266,11 +270,11 @@ The schema's half and the object's half are also each mutated on their own.
 
 ## 9. Startup
 
-S1c adds no startup dependency and no startup work. At startup it computes the same one SHA-256 for the build identity, over a record one field larger. Measured on the S1c bundle:
-- **Bundle:** see the CI section of the PR for the byte counts recorded at the head.
-- **Code generation:** unchanged.
+S1c adds no startup dependency and no startup work. At startup it computes the same one SHA-256 for the build identity, over a record one field larger. The source digest is computed by the bundler, not at startup.
+- **Bundle:** 1,328,717 → 1,365,267 bytes (+2.8%); 227,008 → 235,275 gzipped (+3.6%).
+- **Startup code:** unchanged. The new code runs only when a request reaches it: the publication and credential operations, and the agent route.
 
-The recorded startup measurement is reused (decision 140), as the authorization allows when startup cost does not change materially.
+The recorded startup measurement is reused (decision 140), as the authorization allows when startup cost does not change materially. The benchmark script (`pnpm --filter authority startup`) was updated for the derived identity and the epoch bounds.
 
 ## 10. Boundaries kept
 
