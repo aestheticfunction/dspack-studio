@@ -26,10 +26,9 @@ import { browserPackagedApproval, type Authority, type AuthorityRecord, type Pro
 import { safetyIssueText } from "./interaction";
 import type { VersionCheck } from "./runtime";
 
-export interface EligibilityReason {
-  kind: "status" | "authority" | "withdrawn" | "stale" | "protocol" | "checks" | "safety" | "promotion" | "intent";
-  text: string;
-}
+// A finding in a designer's words: in composer-core since S2a (catalog.ts), unchanged.
+import type { EligibilityReason } from "@dspack-studio/composer-core/tasks";
+export type { EligibilityReason } from "@dspack-studio/composer-core/tasks";
 
 export interface Eligibility {
   eligible: boolean;
