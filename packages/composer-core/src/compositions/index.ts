@@ -12,3 +12,4 @@ export * from "./template";
 export * from "./promotion";
 export * from "./states";
 export * from "./transitions";
+export * from "./acceptance";

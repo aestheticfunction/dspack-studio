@@ -7,7 +7,9 @@
  * replacement and it decides whether an action is accepted
  * (docs/blocks/HOST-ACTIONS.md: the host checks the surface on every action).
  *
- * Accepted only when every check passes, in this order:
+ * Accepted only when every check passes, in this order (the checks are the pure
+ * functions judgeAction and judgeSettle in acceptance.ts, S2a; the host supplies
+ * its own state to them and keeps that state, its journal and its log):
  *   stale            the action's surface is not the current instance;
  *   duplicate        the surface already accepted this consequential action
  *                    (the refusal names its idempotency key);
@@ -80,6 +82,7 @@
  * host keeps no sensitive value, never carries one into a replacement, and
  * redact() gives the form of an action event that may be recorded.
  */
+import { idempotencyKey, inputIssue, judgeAction, judgeSettle, type ActionRefusal, type InputIssue, type SettleRefusal } from "./acceptance";
 import type { BoundAction } from "./bindings";
 import { a2uiDialect } from "@aestheticfunction/dspack-emit";
 import { lineOfEnvelope, sameLine } from "@dspack-studio/a2ui-versions";
@@ -155,22 +158,30 @@ export { samePins } from "./instantiate";
 
 /** A typed input value read the way its spec declares. Returns a reason, or null when valid. Never echoes the value. */
 export function inputValueIssue(spec: InputSpec, value: unknown): string | null {
-  if (typeof value !== "string") return `${spec.name} is not text`;
-  if (value.length > spec.maxLength) return `${spec.name} is longer than ${spec.maxLength} characters`;
-  if (value.trim() === "") return spec.required ? `${spec.name} is required` : null;
-  if (spec.minLength !== undefined && value.trim().length < spec.minLength) return `${spec.name} needs at least ${spec.minLength} characters`;
-  if (spec.kind === "date") {
-    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
-    if (!m) return `${spec.name} is not a date in the form YYYY-MM-DD`;
-    const d = new Date(`${value.trim()}T00:00:00Z`);
-    if (Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== value.trim()) return `${spec.name} is not a real date`;
+  const issue = inputIssue(spec, value);
+  return issue ? inputIssueText(issue) : null;
+}
+
+/** The reason an input issue is given in (the host's wording; acceptance.ts holds the rule). */
+export function inputIssueText(issue: InputIssue): string {
+  switch (issue.code) {
+    case "not-text":
+      return `${issue.input} is not text`;
+    case "too-long":
+      return `${issue.input} is longer than ${issue.maxLength} characters`;
+    case "required":
+      return `${issue.input} is required`;
+    case "too-short":
+      return `${issue.input} needs at least ${issue.minLength} characters`;
+    case "not-a-date":
+      return `${issue.input} is not a date in the form YYYY-MM-DD`;
+    case "not-a-real-date":
+      return `${issue.input} is not a real date`;
+    case "not-a-whole-number":
+      return `${issue.input} is not a whole number`;
+    case "out-of-range":
+      return `${issue.input} must be between ${issue.minimum} and ${issue.maximum}`;
   }
-  if (spec.kind === "integer") {
-    if (!/^\d+$/.test(value.trim())) return `${spec.name} is not a whole number`;
-    const n = Number(value.trim());
-    if (n < (spec.minimum ?? -Infinity) || n > (spec.maximum ?? Infinity)) return `${spec.name} must be between ${spec.minimum} and ${spec.maximum}`;
-  }
-  return null;
 }
 
 export interface ActionEvent {
@@ -194,10 +205,7 @@ export function redactEvent(event: ActionEvent, owner: { inputs: ReadonlyArray<{
   return { ...event, context };
 }
 
-/** The idempotency key of a consequential action: stable for a surface, an action and its component. */
-export function idempotencyKey(surfaceId: string, action: string, componentId: string): string {
-  return `${surfaceId}/${action}/${componentId}`;
-}
+export { idempotencyKey } from "./acceptance";
 
 export type Outcome = "pending" | "succeeded" | "failed" | "unknown";
 
@@ -351,13 +359,6 @@ export interface Host {
   /** The recordable form of an action event: sensitive values of any composition this host governs replaced. */
   redact(event: ActionEvent): ActionEvent;
 }
-
-const NEXT: Record<Outcome, readonly Outcome[]> = {
-  pending: ["succeeded", "failed", "unknown"],
-  unknown: ["succeeded", "failed", "unknown"],
-  succeeded: ["succeeded"],
-  failed: ["failed"],
-};
 
 /**
  * A host for one session. The session id is generated (createSessionId) unless one is supplied, and a
@@ -524,11 +525,12 @@ export async function createHost(options: { session?: string; governor: Governor
         return { ok: false, code, reason };
       };
       const i = history.findIndex((c) => c.key === key);
-      if (i === -1) return refuse("unknown-key", "no commitment has that key");
-      if (!["succeeded", "failed", "unknown"].includes(outcome)) return refuse("invalid-outcome", `'${String(outcome)}' is not an outcome a commitment can move to`);
+      // The rules (acceptance.ts) judge the outcome against the commitment found for the key; the host keeps the
+      // history, the journal and the log.
+      const judged = judgeSettle(i === -1 ? null : history[i]!, outcome);
+      if (!judged.ok) return refuse(judged.refusal.code, settleReason(judged.refusal, outcome));
       const was = history[i]!;
-      if (!NEXT[was.status].includes(outcome)) return refuse("conflict", `the outcome is already ${was.status}, which is final`);
-      if (was.status === outcome) return { ok: true, commitment: was };
+      if (!judged.changes) return { ok: true, commitment: was };
       if (journal) {
         const kept = journal.settle(key, outcome);
         if (kept === "conflict") return refuse("conflict", `the outcome already kept for '${key}' is final or does not allow ${outcome}; it is not overwritten`);
@@ -620,57 +622,46 @@ export async function createHost(options: { session?: string; governor: Governor
       log.push({ at: ++seq, kind: "refused", surfaceId: event.surfaceId, name: event.name, code, reason, ...(extra.key ? { key: extra.key } : {}) });
       return { accepted: false, code, reason, ...extra };
     };
-    if (!current || event.surfaceId !== current.surfaceId) return refuse("stale", `surface '${event.surfaceId}' is not the current instance${current ? ` ('${current.surfaceId}')` : ""}`);
-    if (open) {
-      if (event.name === open.action && event.sourceComponentId === open.componentId) {
-        return refuse("duplicate", `'${event.name}' was already accepted on surface '${current.surfaceId}' (key ${open.key}, ${open.status}); it is not dispatched again`, { key: open.key });
-      }
-      return refuse("locked", `surface '${current.surfaceId}' accepted '${open.action}' (${open.status}); it accepts nothing more until it is replaced`, { key: open.key });
-    }
-    const c = compositions.get(current.composition)!;
-    if (withdrawals.has(c.id)) return refuse("withdrawn", `the approval of ${c.id} v${c.version} was withdrawn after surface '${current.surfaceId}' was shown; nothing on it runs`);
-    if ((shownUnder.get(current) ?? 0) !== (withdrawnTimes.get(c.id) ?? 0)) {
-      return refuse("withdrawn", `surface '${current.surfaceId}' was shown before its approval was withdrawn; restoring the approval does not make it actionable again. Show a fresh surface`);
-    }
-    if (!approvalCurrent(c.id)) return refuse("needs-recheck", `${c.id} needs a re-check against the current rules and toolchain`);
-    // The surface itself must have been governed under the current approval's pins (R1A-REVIEW H1): a
-    // re-approval under changed rules does not make a surface emitted under the old ones executable again.
-    if (!samePins(approvals.get(c.id)!.pins, current.pins)) {
-      return refuse("needs-recheck", `surface '${current.surfaceId}' was governed under other rules or another version than ${c.id}'s current approval; it must be replaced before anything on it runs`);
-    }
-    const bound = current.actions.find((a) => a.name === event.name && a.componentId === event.sourceComponentId);
-    const declared = c.actions.find((a) => a.name === event.name);
-    if (!bound && declared?.consequential) return refuse("needs-confirmation", `'${event.name}' is consequential and is accepted only from its confirmation step (${declared.states.join(", ")})`);
-    if (!bound) return refuse("unauthorized", `no declared action '${event.name}' on component '${event.sourceComponentId}' of this instance`);
+    // The rules are judgeAction's (acceptance.ts), over this host's own state as data. The host keeps that state, the
+    // values typed, the journal and the log, and builds its reason strings from the judgment.
+    const c = current ? compositions.get(current.composition)! : null;
+    const judged = judgeAction(
+      current,
+      current && c
+        ? {
+            definition: c,
+            open,
+            withdrawn: withdrawals.has(c.id),
+            shownBeforeWithdrawal: (shownUnder.get(current) ?? 0) !== (withdrawnTimes.get(c.id) ?? 0),
+            approval: approvals.get(c.id)?.pins ?? null,
+            governed: pinsWith(governor, own.get(c.id)!),
+            commitments: history,
+          }
+        : null,
+      event,
+    );
+    // What the person typed stays available to the next state, valid or not, unless it is sensitive or no field could
+    // hold it (R1A-REVIEW M4).
     const context = event.context ?? {};
-    const expected = new Set([...Object.keys(bound.payload), ...bound.carries]);
-    const extra = Object.keys(context).filter((k) => !expected.has(k));
-    if (extra.length > 0) return refuse("payload-mismatch", `unexpected context key(s): ${extra.join(", ")}`);
-    for (const [k, v] of Object.entries(bound.payload)) {
-      if (context[k] !== v) return refuse("payload-mismatch", `context '${k}' is ${JSON.stringify(context[k])}, but this button's payload is ${JSON.stringify(v)}`);
-    }
-    const values: Record<string, string> = {};
-    const fields: Record<string, string> = {};
-    for (const name of bound.carries) {
-      const spec = c.inputs.find((i) => i.name === name)!;
-      const issue = inputValueIssue(spec, context[name]);
-      if (issue) fields[name] = issue;
-      else values[name] = String(context[name]).trim();
-      // What the person typed stays available to the next state, valid or not, unless it is sensitive or no
-      // field could hold it (R1A-REVIEW M4).
+    for (const name of judged.inputsRead) {
+      const spec = c!.inputs.find((i) => i.name === name)!;
       if (!spec.sensitive && typeof context[name] === "string" && context[name].length <= spec.maxLength) entered[name] = context[name];
     }
-    if (Object.keys(fields).length > 0) return refuse("invalid-input", Object.values(fields).join("; "), { fields });
-    if (!bound.consequential) {
-      log.push({ at: ++seq, kind: "accepted", surfaceId: event.surfaceId, name: event.name });
-      return { accepted: true, action: bound, values, instance: current };
+    if (!judged.accepted) {
+      const r = judged.refusal;
+      if (r.code === "invalid-input") {
+        const fields = Object.fromEntries(r.issues.map((i) => [i.input, inputIssueText(i)]));
+        return refuse("invalid-input", Object.values(fields).join("; "), { fields });
+      }
+      return refuse(r.code, actionReason(r, event), r.code === "duplicate" || r.code === "locked" ? { key: r.key } : {});
     }
-    // An earlier commitment of the same action, still pending or unknown (on another surface, or re-attached after
-    // a reload), is never followed by a second one: it must be settled by its key first (R3).
-    const earlier = history.find((h) => h.composition === c.id && h.action === bound.name && (h.status === "pending" || h.status === "unknown"));
-    if (earlier) return refuse("duplicate", `an earlier '${bound.name}' (${earlier.key}) is still ${earlier.status}; it is not dispatched again, and a new one waits until it is settled`, { key: earlier.key });
-    const key = idempotencyKey(current.surfaceId, bound.name, bound.componentId);
-    const commitment: Commitment = deepFreeze({ key, surfaceId: current.surfaceId, composition: c.id, version: c.version, compositionSha256: own.get(c.id)!.compositionSha256, approvalIssue: issuedAt.get(approvals.get(c.id)!) ?? 0, messageVersion: governor.messageVersion, action: bound.name, componentId: bound.componentId, payload: { ...bound.payload }, status: "pending" as const, history: [{ status: "pending" as const, at: ++seq }] });
+    const bound = judged.action;
+    if (!judged.commitment) {
+      log.push({ at: ++seq, kind: "accepted", surfaceId: event.surfaceId, name: event.name });
+      return { accepted: true, action: bound, values: judged.values, instance: current! };
+    }
+    const key = judged.commitment.key;
+    const commitment: Commitment = deepFreeze({ key, surfaceId: current!.surfaceId, composition: c!.id, version: c!.version, compositionSha256: own.get(c!.id)!.compositionSha256, approvalIssue: issuedAt.get(approvals.get(c!.id)!) ?? 0, messageVersion: governor.messageVersion, action: bound.name, componentId: bound.componentId, payload: { ...bound.payload }, status: "pending" as const, history: [{ status: "pending" as const, at: ++seq }] });
     // Kept before it is accepted: what cannot be recorded is not represented as accepted (R3).
     if (journal) {
       const kept = journal.accept(commitment);
@@ -680,10 +671,56 @@ export async function createHost(options: { session?: string; governor: Governor
     open = commitment;
     history.push(commitment);
     log.push({ at: seq, kind: "accepted", surfaceId: event.surfaceId, name: event.name, key });
-    return { accepted: true, action: bound, values, instance: current, commitment };
+    return { accepted: true, action: bound, values: judged.values, instance: current!, commitment };
   }
 
   return host;
+}
+
+/**
+ * The reason string of a refused action, in the host's existing words, from the judgment's detail and the event the
+ * host holds. Only here does a value or a name the client sent appear: the detail never carries one.
+ */
+export function actionReason(r: Exclude<ActionRefusal, { code: "invalid-input" }>, event: ActionEvent): string {
+  switch (r.code) {
+    case "stale":
+      return `surface '${event.surfaceId}' is not the current instance${r.current !== null ? ` ('${r.current}')` : ""}`;
+    case "duplicate":
+      return r.reason === "accepted-here"
+        ? `'${event.name}' was already accepted on surface '${r.surfaceId}' (key ${r.key}, ${r.status}); it is not dispatched again`
+        : `an earlier '${r.action}' (${r.key}) is still ${r.status}; it is not dispatched again, and a new one waits until it is settled`;
+    case "locked":
+      return `surface '${r.surfaceId}' accepted '${r.action}' (${r.status}); it accepts nothing more until it is replaced`;
+    case "withdrawn":
+      return r.reason === "withdrawn"
+        ? `the approval of ${r.composition} v${r.version} was withdrawn after surface '${r.surfaceId}' was shown; nothing on it runs`
+        : `surface '${r.surfaceId}' was shown before its approval was withdrawn; restoring the approval does not make it actionable again. Show a fresh surface`;
+    case "needs-recheck":
+      return r.reason === "approval"
+        ? `${r.composition} needs a re-check against the current rules and toolchain`
+        : `surface '${r.surfaceId}' was governed under other rules or another version than ${r.composition}'s current approval; it must be replaced before anything on it runs`;
+    case "needs-confirmation":
+      return `'${event.name}' is consequential and is accepted only from its confirmation step (${r.states.join(", ")})`;
+    case "unauthorized":
+      return `no declared action '${event.name}' on component '${event.sourceComponentId}' of this instance`;
+    case "payload-mismatch": {
+      const context = event.context ?? {};
+      if (r.reason === "payload-value") return `context '${r.key}' is ${JSON.stringify(context[r.key])}, but this button's payload is ${JSON.stringify(r.expected)}`;
+      return `unexpected context key(s): ${Object.keys(context).filter((k) => !r.allowed.includes(k)).join(", ")}`;
+    }
+  }
+}
+
+/** The reason string of a refused outcome, in the host's existing words. */
+export function settleReason(r: SettleRefusal, outcome: unknown): string {
+  switch (r.code) {
+    case "unknown-key":
+      return "no commitment has that key";
+    case "invalid-outcome":
+      return `'${String(outcome)}' is not an outcome a commitment can move to`;
+    case "conflict":
+      return `the outcome is already ${r.status}, which is final`;
+  }
 }
 
 /** The envelope `version` an instance's messages are written in. */

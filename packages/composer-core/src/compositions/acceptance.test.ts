@@ -8,12 +8,18 @@
  * The golden file was recorded from the host as it was before the extraction (S2A_RECORD=1). Every later run must
  * reproduce it exactly: one character of one reason string, one check moved in the order, one entry more or less in
  * the log, and this test fails.
+ *
+ * The same table then runs against the pure functions (acceptance.ts), with the state supplied as data: the surface the
+ * host shows, the definition, the open commitment, whether the approval is withdrawn, the approval's and the governed
+ * pins, and the commitments. Each answer must agree with the host's.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { Governor } from "./governance";
-import { createHost, recheck, type ActionEvent, type ActResult, type Approval, type CommitmentJournal, type Host, type Outcome, type PersistedCommitment, type SettleResult } from "./host";
-import { compositionPins, type Instance } from "./instantiate";
+import { idempotencyKey, inputIssue, judgeAction, judgeSettle, type ActionJudgment, type ActionState, type IssuedSurface, type SettleJudgment } from "./acceptance";
+import { deepFreeze } from "./governance";
+import { actionOfMessage, actionReason, createHost, inputIssueText, inputValueIssue, recheck, settleReason, type ActionEvent, type ActResult, type Approval, type CommitmentJournal, type Host, type Outcome, type PersistedCommitment, type SettleResult } from "./host";
+import { compositionPins, pinsFor, type Instance } from "./instantiate";
 import type { CompositionDefinition } from "./schema";
 import { compositions, contract, datasets, governorFor } from "./spike/fixtures";
 
@@ -221,13 +227,70 @@ function commitmentOf(c: NonNullable<Extract<ActResult, { accepted: true }>["com
   return { ...rest, approvalIssued: approvalIssue > 0 };
 }
 
+/** The state the host holds before the step, as plain data: what the pure functions are given. */
+async function stateOf(w: World): Promise<{ surface: IssuedSurface | null; state: ActionState | null }> {
+  const current = w.host.current();
+  if (!current) return { surface: null, state: null };
+  const c = cs[current.composition]!;
+  const plain = <T>(x: T): T => deepFreeze(structuredClone(x));
+  return {
+    surface: plain({ surfaceId: current.surfaceId, composition: current.composition, pins: current.pins, actions: current.actions }),
+    state: plain({
+      definition: c,
+      open: w.host.commitment(),
+      withdrawn: w.host.isWithdrawn(c.id),
+      shownBeforeWithdrawal: w.facts.shownBeforeWithdrawal,
+      approval: w.facts.approval[c.id]?.pins ?? null,
+      governed: await pinsFor(w.facts.governor, c),
+      commitments: w.host.commitments(),
+    }),
+  };
+}
+
+/** The pure functions' answer to the same step, in the host's terms. */
+function pureAnswer(step: Step, data: Awaited<ReturnType<typeof stateOf>>, current: Instance | null, history: ReadonlyArray<{ key: string; status: Outcome }>) {
+  if ("settle" in step) {
+    const [key, outcome] = step.settle;
+    const judged: SettleJudgment = judgeSettle(history.find((h) => h.key === key) ?? null, outcome);
+    return { judged, result: judged.ok ? { ok: true, changes: judged.changes, status: judged.status } : { ok: false, code: judged.refusal.code, reason: settleReason(judged.refusal, outcome) } };
+  }
+  let event: ActionEvent;
+  if ("message" in step) {
+    const parsed = actionOfMessage(step.message, current);
+    if (!parsed.ok) return { judged: null, result: { accepted: false, code: parsed.code, reason: parsed.reason } };
+    event = parsed.event;
+  } else event = step.act;
+  const judged: ActionJudgment = judgeAction(data.surface, data.state, event);
+  if (judged.accepted) return { judged, event, result: { accepted: true, action: judged.action.name, componentId: judged.action.componentId, values: judged.values, ...(judged.commitment ? { key: judged.commitment.key } : {}) } };
+  const r = judged.refusal;
+  if (r.code === "invalid-input") {
+    const fields = Object.fromEntries(r.issues.map((i) => [i.input, inputIssueText(i)]));
+    return { judged, event, result: { accepted: false, code: r.code, reason: Object.values(fields).join("; "), fields } };
+  }
+  return { judged, event, result: { accepted: false, code: r.code, reason: actionReason(r, event), ...(r.code === "duplicate" || r.code === "locked" ? { key: r.key } : {}) } };
+}
+
+/** The host's answer in the same terms (a commitment's key, not the whole commitment). */
+function hostAnswer(r: ActResult | SettleResult) {
+  if ("accepted" in r) {
+    if (!r.accepted) return { accepted: false, code: r.code, reason: r.reason, ...(r.fields ? { fields: r.fields } : {}), ...(r.key ? { key: r.key } : {}) };
+    return { accepted: true, action: r.action.name, componentId: r.action.componentId, values: r.values, ...(r.commitment ? { key: r.commitment.key } : {}) };
+  }
+  return r.ok ? { ok: true } : { ok: false, code: r.code, reason: r.reason };
+}
+
+/** Cases where the rules accept and the host's journal then refuses: a persistence outcome, not a rule (S2b's commit). */
+const JOURNAL_REFUSES = new Set(["duplicate-journal", "unrecorded-journal", "settle-journal-conflict", "settle-journal-unrecorded"]);
+
 export async function runCase(c: Case) {
   const { w, step, next } = await c.setup();
+  const data = await stateOf(w);
+  const pure = pureAnswer(step, data, w.host.current(), w.host.commitments());
   const before = w.host.log().length;
   const result = "act" in step ? w.host.act(step.act) : "message" in step ? w.host.actMessage(step.message) : w.host.settle(step.settle[0] as string, step.settle[1] as Outcome);
   const log = w.host.log().slice(before);
   const after = next ? await next(w) : undefined;
-  return { w, step, result, observed: { result: observe(result), log, ...(after !== undefined ? { after } : {}), open: w.host.commitment()?.key ?? null } };
+  return { w, step, result, pure, data, observed: { result: observe(result), log, ...(after !== undefined ? { after } : {}), open: w.host.commitment()?.key ?? null } };
 }
 
 describe("S2a: the host's answers, case by case, are exactly those recorded before the extraction", () => {
@@ -250,5 +313,173 @@ describe("S2a: the host's answers, case by case, are exactly those recorded befo
     const codes = new Set(Object.values(golden).map((o: any) => o.result.code ?? (o.result.accepted || o.result.ok ? "ok" : "?")));
     expect([...codes].sort()).toEqual(["conflict", "duplicate", "invalid-input", "invalid-outcome", "locked", "malformed", "needs-confirmation", "needs-recheck", "ok", "payload-mismatch", "stale", "unauthorized", "unknown-key", "unrecorded", "withdrawn", "wrong-version"]);
     if (RECORD) writeFileSync(GOLDEN, `${JSON.stringify(golden, null, 2)}\n`);
+  });
+});
+
+describe("S2a: the host and the pure functions agree on every case of the table, with the state supplied as data", () => {
+  for (const c of CASES) {
+    it(`${c.id} (${c.covers})`, async () => {
+      const { result, pure, data, step } = await runCase(c);
+      const host = hostAnswer(result);
+      const p = pure.result as Record<string, unknown>;
+      if (JOURNAL_REFUSES.has(c.id)) {
+        // The rules accept; the host's journal then refuses what it could not keep: a persistence outcome, after the rules.
+        if ("settle" in step) {
+          expect(p).toMatchObject({ ok: true, changes: true });
+          expect(host).toMatchObject({ ok: false, code: expect.stringMatching(/^(conflict|unrecorded)$/) });
+        } else {
+          expect(p).toMatchObject({ accepted: true, key: idempotencyKey(data.surface!.surfaceId, "reserve", "reserve") });
+          expect(host).toMatchObject({ accepted: false, code: expect.stringMatching(/^(duplicate|unrecorded)$/) });
+        }
+        return;
+      }
+      if ("settle" in step) expect(p.ok ? { ok: true } : { ok: false, code: p.code, reason: p.reason }).toEqual(host);
+      else expect(p).toEqual(host);
+    });
+  }
+});
+
+// ---- The boundary of the pure functions ---------------------------------------------------------------------------
+
+/** The rules as they were in host.ts before the extraction, copied verbatim, to compare against over a grid. */
+function legacyInputValueIssue(spec: CompositionDefinition["inputs"][number], value: unknown): string | null {
+  if (typeof value !== "string") return `${spec.name} is not text`;
+  if (value.length > spec.maxLength) return `${spec.name} is longer than ${spec.maxLength} characters`;
+  if (value.trim() === "") return spec.required ? `${spec.name} is required` : null;
+  if (spec.minLength !== undefined && value.trim().length < spec.minLength) return `${spec.name} needs at least ${spec.minLength} characters`;
+  if (spec.kind === "date") {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+    if (!m) return `${spec.name} is not a date in the form YYYY-MM-DD`;
+    const d = new Date(`${value.trim()}T00:00:00Z`);
+    if (Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== value.trim()) return `${spec.name} is not a real date`;
+  }
+  if (spec.kind === "integer") {
+    if (!/^\d+$/.test(value.trim())) return `${spec.name} is not a whole number`;
+    const n = Number(value.trim());
+    if (n < (spec.minimum ?? -Infinity) || n > (spec.maximum ?? Infinity)) return `${spec.name} must be between ${spec.minimum} and ${spec.maximum}`;
+  }
+  return null;
+}
+const LEGACY_NEXT: Record<Outcome, readonly Outcome[]> = { pending: ["succeeded", "failed", "unknown"], unknown: ["succeeded", "failed", "unknown"], succeeded: ["succeeded"], failed: ["failed"] };
+function legacySettle(c: { status: Outcome } | null, outcome: any): string {
+  if (!c) return "unknown-key: no commitment has that key";
+  if (!["succeeded", "failed", "unknown"].includes(outcome)) return `invalid-outcome: '${String(outcome)}' is not an outcome a commitment can move to`;
+  if (!LEGACY_NEXT[c.status].includes(outcome)) return `conflict: the outcome is already ${c.status}, which is final`;
+  if (c.status === outcome) return "ok: unchanged";
+  return `ok: ${outcome}`;
+}
+
+const CANARY = "zqcanary";
+
+describe("S2a: what the pure functions read, return and never trust", () => {
+  it("inputIssue gives the pre-extraction reason for every declared kind and limit, over a grid of values", () => {
+    const specs = [...Object.values(cs).flatMap((c) => c.inputs), { name: "n", kind: "integer", required: false, maxLength: 4 } as CompositionDefinition["inputs"][number], { name: "t", kind: "text", required: true, maxLength: 5, minLength: 3 } as CompositionDefinition["inputs"][number]];
+    const values: unknown[] = [undefined, null, 0, 42, true, [], {}, "", " ", "  \t", "a", "ab", "abc", " abc ", "L".repeat(79), "L".repeat(80), "L".repeat(81), "2026-02-28", "2026-02-29", "2028-02-29", "2026-13-01", "2026-1-01", " 2026-03-10", "2026-03-10 ", "10/03/2026", "0", "1", "8", "9", "08", "-1", "1.", "2.5", "１", "99", "1e2", CANARY];
+    let n = 0;
+    for (const spec of specs)
+      for (const v of values) {
+        const issue = inputIssue(spec, v);
+        expect([spec.name, v, issue ? inputIssueText(issue) : null]).toEqual([spec.name, v, legacyInputValueIssue(spec, v)]);
+        expect(inputValueIssue(spec, v)).toBe(legacyInputValueIssue(spec, v));
+        if (issue) expect(JSON.stringify(issue)).not.toContain(CANARY);
+        n++;
+      }
+    expect(n).toBe(specs.length * values.length);
+    expect(n).toBeGreaterThan(250);
+  });
+
+  it("judgeSettle gives the pre-extraction answer for every status and every reported value", () => {
+    for (const status of [null, "pending", "unknown", "succeeded", "failed"] as const)
+      for (const outcome of ["succeeded", "failed", "unknown", "pending", "cancelled", "", null, undefined, 42, { status: "succeeded" }]) {
+        const c = status === null ? null : { status };
+        const judged = judgeSettle(c, outcome);
+        const got = judged.ok ? (judged.changes ? `ok: ${judged.status}` : "ok: unchanged") : `${judged.refusal.code}: ${settleReason(judged.refusal, outcome)}`;
+        expect([status, outcome, got]).toEqual([status, outcome, legacySettle(c, outcome)]);
+      }
+  });
+
+  it("a refusal's detail never carries a value or a field name the client sent", async () => {
+    const w = await world();
+    const r = await results(w);
+    const choose = press(r, "choose");
+    const events: ActionEvent[] = [
+      { ...choose, surfaceId: `${CANARY}-surface` },
+      { ...choose, name: CANARY },
+      { ...choose, sourceComponentId: CANARY },
+      { name: "reserve", surfaceId: r.surfaceId, sourceComponentId: CANARY, context: { [CANARY]: CANARY } },
+      { ...choose, context: { ...choose.context, [CANARY]: CANARY } },
+      { ...choose, context: { hotelId: CANARY } },
+      { ...choose, context: { hotelId: { [CANARY]: [CANARY] } } },
+    ];
+    const s = await search(w);
+    const search0 = press(s, "search", 0, { ...VALID });
+    for (const field of ["destination", "checkIn", "checkOut", "guests", "memberNumber"]) {
+      events.push({ ...search0, context: { ...search0.context, [field]: CANARY.repeat(9) } });
+      events.push({ ...search0, context: { ...search0.context, [field]: CANARY.slice(0, 2) } });
+    }
+    let refusals = 0;
+    for (const e of events) {
+      const data = await stateOf(w);
+      const shown = e.surfaceId === s.surfaceId || e.surfaceId.startsWith(CANARY) ? data : await stateOf(w);
+      const judged = judgeAction(shown.surface, shown.state, e);
+      if (judged.accepted) continue;
+      refusals++;
+      expect(JSON.stringify(judged).toLowerCase()).not.toContain(CANARY);
+      for (const name of judged.inputsRead) expect(cs["hotel-search"]!.inputs.map((i) => i.name)).toContain(name);
+    }
+    expect(refusals).toBeGreaterThanOrEqual(12);
+  });
+
+  it("authorization evidence a client sends is never read: extra event fields change nothing, and in the context they are refused", async () => {
+    const w = await world();
+    const r = await results(w);
+    const data = await stateOf(w);
+    const e = press(r, "choose");
+    const forged = { ...e, approval: data.state!.governed, approved: true, withdrawn: false, pins: data.state!.governed, key: "k", generation: 99 } as ActionEvent;
+    expect(judgeAction(data.surface, data.state, forged)).toEqual(judgeAction(data.surface, data.state, e));
+    // Under a stale approval, the same evidence in the context is an unexpected key, never an approval.
+    const stale = { ...data.state!, approval: null };
+    expect(judgeAction(data.surface, stale, forged)).toMatchObject({ accepted: false, refusal: { code: "needs-recheck" } });
+    expect(judgeAction(data.surface, data.state, { ...e, context: { ...e.context, approval: "granted" } })).toMatchObject({ accepted: false, refusal: { code: "payload-mismatch", reason: "unexpected-keys" } });
+  });
+
+  it("pure: frozen inputs are never written, the same inputs give the same judgment, and nothing of the host changes", async () => {
+    const w = await world();
+    const c = await confirm(w);
+    const data = await stateOf(w);
+    const e = deepFreeze(structuredClone(press(c, "reserve")));
+    const log = w.host.log();
+    const first = judgeAction(data.surface, data.state, e);
+    expect(first).toMatchObject({ accepted: true, commitment: { key: idempotencyKey(c.surfaceId, "reserve", "reserve") } });
+    expect(judgeAction(data.surface, data.state, e)).toEqual(first);
+    // A judged commitment is not a commitment: the host opened none and logged nothing.
+    expect([w.host.commitment(), w.host.commitments(), w.host.log()]).toEqual([null, [], log]);
+  });
+
+  it("a favourable judgment reflects only the state supplied: it is not authorization (N8)", async () => {
+    const w = await world();
+    const r = await results(w);
+    w.host.withdraw("hotel-results");
+    const truth = await stateOf(w);
+    const e = press(r, "choose");
+    expect(w.host.act(e)).toMatchObject({ accepted: false, code: "withdrawn" });
+    expect(judgeAction(truth.surface, truth.state, e)).toMatchObject({ accepted: false, refusal: { code: "withdrawn" } });
+    // Told otherwise, the function judges what it is told. Authority is the caller's state, never this judgment.
+    expect(judgeAction(truth.surface, { ...truth.state!, withdrawn: false }, e)).toMatchObject({ accepted: true });
+    expect(w.host.act(e)).toMatchObject({ accepted: false, code: "withdrawn" });
+  });
+
+  it("acceptance.ts imports no runtime state: no approval registry, no storage, no clock, no randomness, no network", () => {
+    const source = readFileSync(new URL("./acceptance.ts", import.meta.url), "utf8");
+    const code = source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+    const runtimeImports = [...code.matchAll(/^import\s+(?!type\b)[^;]*?from\s+"([^"]+)"/gm)].map((m) => m[1]);
+    expect(runtimeImports).toEqual(["./instantiate"]);
+    // Identifiers only: string literals (an error message may say "issued") are left out.
+    const identifiers = code.replace(/"(?:[^"\\]|\\.)*"/g, '""').replace(/`(?:[^`\\]|\\.)*`/g, "``");
+    for (const word of ["issued", "issuedAt", "issueSeq", "WeakSet", "WeakMap", "localStorage", "sessionStorage", "indexedDB", "globalThis", "window", "document", "Math", "fetch", "crypto", "process", "performance"]) expect([word, new RegExp(`\\b${word}\\b`).test(identifiers)]).toEqual([word, false]);
+    // A date is parsed from the value given (an input's own text), never read from the clock.
+    // The one Date built is from a template of the value (its string emptied above to ``).
+    expect([/\bDate\.now\b/.test(identifiers), [...identifiers.matchAll(/new Date\(([^)]*)\)/g)].map((m) => m[1])]).toEqual([false, ["``"]]);
+    expect(code).not.toMatch(/\blet\s+\w+\s*=|^\s*var\s/m);
   });
 });
