@@ -1,0 +1,29 @@
+{
+  "name": "authority",
+  "version": "0.1.0",
+  "private": true,
+  "description": "S1b: the local server authority for governed compositions. A Cloudflare Worker (stateless: verifies a person's Access token, resolves them in the D1 directory, routes by resolved ids) and one SQLite-backed Durable Object per project (the authority for its own roles, definitions, validations, approvals, withdrawals and audit). Local only: nothing here is deployed, and it is tested in the local Worker runtime (workerd, through miniflare) with locally generated signing keys and the real verification code.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "prepare-gates": "node scripts/prepare-gates.mjs",
+    "test": "node scripts/prepare-gates.mjs && vitest run",
+    "typecheck": "node scripts/prepare-gates.mjs && tsc -p tsconfig.json",
+    "startup": "node scripts/prepare-gates.mjs && node scripts/startup.mjs"
+  },
+  "dependencies": {
+    "@aestheticfunction/dspack-gen": "0.5.0",
+    "@dspack-studio/composer-core": "workspace:*",
+    "@dspack-studio/contracts": "workspace:*",
+    "jose": "6.2.17"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261113.1",
+    "@types/node": "^22.0.0",
+    "esbuild": "0.28.1",
+    "miniflare": "5.20261113.0-beta",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0",
+    "zod": "3.25.76"
+  }
+}
