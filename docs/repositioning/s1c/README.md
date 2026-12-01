@@ -2,6 +2,8 @@
 
 Authorized by the product owner on 2026-12-01, after the S1a and S1b integration and the acceptance record ([aestheticfunction/dspack-studio#157](https://github.com/aestheticfunction/dspack-studio/pull/157)). It implements S0's S1c ([s0/README.md](../s0/README.md), section 9) with the owner's O5 and O13 decisions, the follow-up review's residual findings, and N4. Decisions 151 to 159 ([DECISIONS.md](../DECISIONS.md)).
 
+**Accepted** by the independent security review at `8deafbf` and by the product owner (decisions 160 to 165), and merged as `b547831`. Acceptance, integration and production verification: section 13.
+
 **Local only.** Nothing is deployed, provisioned or connected to a Cloudflare account:
 - no Worker, Durable Object namespace, D1 database, route, Access application or credential exists for the authority;
 - every credential here is synthetic, made in the local test harness;
@@ -317,3 +319,69 @@ S1c adds:
 - **Tenant admins may revoke publications and credentials** (stopping), but not publish, issue or rotate. S0 lists those operations under publishers only. Decision 158 records the extension, made on the principle that stopping is never blocked.
 - **`usage_counters` are not implemented** (section 11).
 - **`approvalGeneration` is restated** in a publication request, beside `approvalId`, as the owner asked ("confirm the approval identity and generation").
+
+## 13. Acceptance and integration (2026-12-01)
+
+The independent security review accepted S1c at its exact head `8deafbf` with no blocking finding ([review/REVIEW.md](review/REVIEW.md)). The product owner then accepted S1c (decisions 160 to 165). That decision authorized merging S1c and the normal automatic deployment of the public Composer, and **not** deployment of the authority.
+
+**The review's evidence.**
+- The review is preserved verbatim, with the head it reviewed.
+- Its four probe files are rebuilt from the review session's transcript, unmodified ([review/probes/](review/probes/)).
+- The review's own recorded outputs are in [review/probe-results.txt](review/probe-results.txt).
+- The probes were rerun here at the reviewed head: 25 of 25 pass, and the build-identity gap reproduces ([review/rerun-results.txt](review/rerun-results.txt)).
+- Provenance and the rebuild method: [review/PROBES.md](review/PROBES.md).
+
+**Integration.** No squash, no rebase, no change to the reviewed tree.
+
+| Step | Commit | Parents | Tree |
+|---|---|---|---|
+| S1c merged ([aestheticfunction/dspack-studio#158](https://github.com/aestheticfunction/dspack-studio/pull/158)), pinned to its accepted head | `b547831` | `871f01b` (`main`), `8deafbf` | `350eb04`, identical to `8deafbf` |
+
+Before the merge, the PR's head, base, files and checks were confirmed unchanged from what was reviewed:
+- head `8deafbf`, base `871f01b`;
+- only `apps/authority/` and `docs/` in the diff;
+- run 46669119394 passed `test` and `protocol-p0`, and the Workers Builds preview succeeded.
+
+**CI.**
+
+| Commit | `test` | `protocol-p0` | `production-hosted-ai-off` | Cloudflare Workers Builds |
+|---|---|---|---|---|
+| `8deafbf` on the PR (run 46669119394) | passed | passed | skipped (runs on `main` only) | preview uploaded, not deployed |
+| `b547831` on `main` (run 46754766239) | passed | passed | passed | deployed, version `ec2b4d25` |
+
+**The public Composer, after the merge.**
+
+| Check | Result |
+|---|---|
+| Active deployment | `f97ec48f`: version `ec2b4d25`, 100% |
+| Latest uploaded version | `ec2b4d25`, the active one |
+| `HOSTED_AI` | `"off"` on the active and the latest version |
+| Hosted generation | `/api/models` offers only `scripted`; `POST /api/propose` is refused with 503 before any provider call |
+| What is served | Compared with a local default build of `b547831`: 7 of the 9 referenced assets are byte-identical. `main-app` and the page chunk are identical once the entry module id, which Next.js derives from the absolute build path, is normalised. The served chunk names are unchanged from S1b: S1c changed nothing in the public Composer |
+| Default artifact check | 30 files clean of 76 markers |
+| Production smoke and the P2b default-build check | 32 of 33 |
+| Protocol baselines | `protocol-p0` passed on `main` |
+| Failed browser requests | The analytics beacon (blocked by the verification container's proxy), `/favicon.ico` (404), and Composer's own probe of the optional local agent at `localhost:8787` (refused) |
+
+**Reading the smoke and browser results.**
+- **The one smoke failure** is the clean-load test. It fails only on the analytics beacon and the favicon 404: the accepted exceptions, exactly as in the baseline.
+- **The passing checks include:**
+  - the default build's A2UI 0.9.1 default, with no version choice;
+  - the experimental-isolation checks.
+- **The local-agent probe** is the expected, long-standing behaviour.
+
+**The authority is not deployed.** Checked read-only through the Cloudflare API after the merge:
+- No Worker for the authority and no D1 database exist in the account.
+- The only Durable Object namespace is af-site's.
+- No route or custom domain points to the authority.
+- The Composer Worker's bindings are unchanged: `AI`, `ASSETS`, `BETA_OPERATOR_LOG`, `HOSTED_AI` and `PROPOSE_RATE_LIMIT`.
+- No workflow names the authority.
+
+**The review's observations.** The review reported no blocking finding and six observations. The product owner accepted its nonblocking disposition: the observations are **deferred, not waived**. Each is now a mandatory requirement before the first authority deployment (decision 162), beside decisions 149 and 159. None is implemented in S2a.
+
+**One clarification of section 6 (decision 163).** "Stopping is never barred" describes the barrier:
+- While a transition is pending, withdrawals, publication and credential revocations, and role revocations continue.
+- A Worker or object running a build the active epoch does not name (incompatible or superseded) refuses every project operation, stopping included. Stopping then needs the active build.
+- Tenant-level reductions (disabling a person, removing an admin) work from any build.
+
+**N4** is accepted as resolved (decision 164).
