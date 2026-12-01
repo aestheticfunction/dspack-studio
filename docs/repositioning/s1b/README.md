@@ -2,7 +2,7 @@
 
 Authorized by the product owner's S0 acceptance (decisions 122 to 137) and the S1a build-time preparation decision. Local only: nothing here is deployed, provisioned or connected to a Cloudflare account, and the public Composer is unchanged.
 
-**Stacked on S1a** at `884a9d3` (`claude/s1a-engine-portability`, PR #155). The engine, its build-time gate preparation and the shared authority rules come from S1a, unchanged.
+**Stacked on S1a** at `884a9d3` (`claude/s1a-engine-portability`, [aestheticfunction/dspack-studio#155](https://github.com/aestheticfunction/dspack-studio/pull/155)). The engine, its build-time gate preparation and the shared authority rules come from S1a, unchanged.
 
 ## 1. Result
 
