@@ -260,7 +260,7 @@ Each is a test in the increment named.
 | AUTH-3 | The hash is computed by the server from the text it stores, and recomputed before a validation or an approval | S1b |
 | AUTH-4 | A validation is evidence. No code path writes an approval except an approver's explicit request that restates the hash, the A2UI version and the validation id | S1b |
 | AUTH-5 | An approval binds the exact definition, one A2UI version, all eight pins, its validation, its approver, an id and a generation | S1b |
-| AUTH-6 | An approval stands only if the definition is not withdrawn, its generation is later than every withdrawal of that definition (current or restored), and its pins equal the server's current pins | S1b |
+| AUTH-6 | An approval stands only if the definition is not withdrawn, its generation is later than every withdrawal of that definition (current or restored), its pins equal the server's current pins, and it was made under the current toolchain epoch. A toolchain transition, including a return to a previously used build, is a new epoch: an approval suspended by a transition is never revived; a person approves again (decision 138) | S1b |
 | AUTH-7 | A withdrawal applies to the exact definition in every A2UI version. Stopping is never blocked by state | S1b |
 | AUTH-8 | A restoration needs a person's decision, a validation begun at or after the withdrawal, and a compare-and-set on the withdrawals it saw. It approves one A2UI version | S1b |
 | AUTH-9 | Ordering uses the project's generation and sequence. The clock is read only for expiry and for timestamps people read | S1b |
@@ -841,7 +841,7 @@ Recorded in full as decisions 122 to 137 in [DECISIONS.md](../DECISIONS.md).
 |---|---|
 | O1 | **Approved** for the initial synthetic pilot: startup compilation and one server-bundled contract. A pilot constraint, not a permanent one: the direction of customer-provided design systems is kept. No dynamic customer-contract compilation now |
 | O2 | **Approved:** the project's object is the authoritative project store; D1 is the directory, including explicitly defined tenant-level identity facts. Either authority unavailable or refusing refuses. **Refined:** the cross-storage race in [4.7](#47-authentication-and-authorization) is not accepted unexamined (above) |
-| O3 | **Approved:** a pin change suspends eligibility until a person re-approves. Historical approvals and validation evidence are kept, never mutated or carried forward. A future deployment preflight lists the approvals affected |
+| O3 | **Approved:** a pin change suspends eligibility until a person re-approves. Historical approvals and validation evidence are kept, never mutated or carried forward. A future deployment preflight lists the approvals affected. **Refined by decision 138:** a durable, directory-recorded toolchain epoch; returning to earlier pins never revives a suspended approval |
 | O4 | **Approved:** final-form, immutable candidates; `status` is data only; no local approval or check record is imported; packaged samples take the same lifecycle |
 | O5 | Direction accepted (a publication binds one approval identity; a restoration does not revive it). S1c |
 | O6 | Direction accepted (accepted commitments keep their recovery). Dispatch after a withdrawal is revisited before any real external tool |
