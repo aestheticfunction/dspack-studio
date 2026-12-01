@@ -1,0 +1,171 @@
+S1b failing-first evidence (apps/authority/scripts/mutations.mjs)
+Recorded 2026-11-30T23:59:02.257Z. Each mutation changes one place in apps/authority/src; the named test file must then fail.
+
+Unmutated:
+  test/lifecycle.test.ts: pass (20 tests)
+  test/storage.test.ts: pass (7 tests)
+  test/pins.test.ts: pass (2 tests)
+  test/identity.test.ts: pass (22 tests)
+  test/isolation.test.ts: pass (7 tests)
+  test/transactions.test.ts: pass (2 tests)
+  test/races.test.ts: pass (11 tests)
+  test/privacy.test.ts: pass (6 tests)
+  test/boundaries.test.ts: pass (16 tests)
+
+ 1. AUTH-1: a request may carry fields the API does not define (a local approval, check or withdrawal)
+    mutation: src/schema.ts: "if (fields.length > 0 || unknown > 0)" -> "if (fields.length > 0)"
+    test/lifecycle.test.ts: FAILED as required (1 of 20)
+      - AUTH-10 and AUTH-1: nothing a client sends, and nothing packaged, is an approval the API has no field for a local approval, check or withdrawal: extra fields are refused, never stored
+ 2. AUTH-2: a different definition under an existing (composition, version) is not refused
+    mutation: src/project.ts: "if (existing && existing.definition_sha256 !== parsed.sha256) throw new Refusal(\"version-conflict\");" -> ""
+    test/lifecycle.test.ts: FAILED as required (1 of 20)
+      - AUTH-2 and AUTH-3: one definition per version, hashed by the server the same definition again changes nothing; a different one under the same version is refused
+ 3. AUTH-2: stored definitions can be updated or deleted
+    mutation: src/project-schema.ts: "...insertOnly(\"definitions\")," -> ""
+    test/storage.test.ts: FAILED as required (1 of 7)
+      - AUTH-2 and AUTH-5: the object's own schema refuses any update or delete of definitions, validations, approvals and audit
+ 4. AUTH-3: the stored text's hash is not recomputed before a validation or an approval
+    mutation: src/project.ts: "if (stored.sha256 !== row.definition_sha256) {" -> "if (false) {"
+    test/storage.test.ts: FAILED as required (1 of 7)
+      - AUTH-3 and ID-6: what was stored is re-checked, and an unknown schema refuses everything a definition whose stored text no longer has its hash is neither validated nor approved
+ 5. AUTH-3: a request's restated hash is not compared with the server's
+    mutation: src/project.ts: "if (restated !== row.definition_sha256) this.refuse(" -> "if (false) this.refuse("
+    test/lifecycle.test.ts: FAILED as required (1 of 20)
+      - AUTH-2 and AUTH-3: one definition per version, hashed by the server the hash is the server's: a client's expected hash that differs is refused, and so is a restated hash that differs
+ 6. AUTH-4: an approval or restoration no longer needs a usable validation
+    mutation: src/project.ts: "const v = tx.one<ValidationRow>(" -> "return; const v = tx.one<ValidationRow>("
+    test/lifecycle.test.ts: FAILED as required (6 of 20)
+      - AUTH-4 and AUTH-5: a validation is evidence; an approval is a person's explicit request an approval must restate the hash, the A2UI version, the validation and the generation
+      - AUTH-4 and AUTH-5: a validation is evidence; an approval is a person's explicit request a 0.9.1 validation cannot support a 1.0 approval, and a 0.9.1 approval does not authorize 1.0 (criterion 5)
+      - AUTH-4 and AUTH-5: a validation is evidence; an approval is a person's explicit request two approvals at once record one
+      - AUTH-6 to AUTH-9: withdrawal, restoration and ordering a withdrawal ends both A2UI versions, is never blocked, and a repeat changes nothing (criterion 5)
+      - and 2 more
+ 7. AUTH-5: an approval is read without its A2UI version
+    mutation: src/project.ts: "AND definition_sha256 = ? AND message_version = ? ORDER BY generation DESC, seq DESC`, row.composition, row.ve" -> "AND definition_sha256 = ? ORDER BY generation DESC, seq DESC`, row.composition, row.version, row.definition_sh"
+    test/lifecycle.test.ts: FAILED as required (3 of 20)
+      - AUTH-4 and AUTH-5: a validation is evidence; an approval is a person's explicit request a 0.9.1 validation cannot support a 1.0 approval, and a 0.9.1 approval does not authorize 1.0 (criterion 5)
+      - AUTH-6 to AUTH-9: withdrawal, restoration and ordering a restoration needs a validation begun at or after the withdrawal, and the withdrawals the person saw (AUTH-8)
+      - AUTH-6 to AUTH-9: withdrawal, restoration and ordering a validation begun before a withdrawal cannot restore it, and a restoration against a newer withdrawal is refused
+ 8. AUTH-6: an approval stands whatever the server's current pins
+    mutation: src/project.ts: "const current = live.find((a) => a.pins_json === pins);" -> "const current = live[0];"
+    test/pins.test.ts: FAILED as required (1 of 2)
+      - AUTH-6: an approval stands only under the pins it was made with under another build's pins, the approval needs a person again, and the old validation supports nothing
+ 9. AUTH-6: a validation under other pins supports an approval
+    mutation: src/project.ts: "if (v.pins_json !== pins) throw new Refusal(\"stale-validation\");" -> ""
+    test/pins.test.ts: FAILED as required (1 of 2)
+      - AUTH-6: an approval stands only under the pins it was made with under another build's pins, the approval needs a person again, and the old validation supports nothing
+10. AUTH-7: a withdrawal does not end the approvals of every A2UI version
+    mutation: src/project.ts: "if (withdrawalFor(record, ref, row.definition_sha256)) return { state: \"withdrawn\" };" -> ""
+    test/lifecycle.test.ts: FAILED as required (2 of 20)
+      - AUTH-6 to AUTH-9: withdrawal, restoration and ordering a withdrawal ends both A2UI versions, is never blocked, and a repeat changes nothing (criterion 5)
+      - AUTH-6 to AUTH-9: withdrawal, restoration and ordering an approval racing a withdrawal ends in one of the two orders, never a third state
+11. AUTH-8: a validation begun before the withdrawal can restore it
+    mutation: src/project.ts: "Math.max(...current.map((w) => w.generation))" -> "0"
+    test/lifecycle.test.ts: FAILED as required (1 of 20)
+      - AUTH-6 to AUTH-9: withdrawal, restoration and ordering a validation begun before a withdrawal cannot restore it, and a restoration against a newer withdrawal is refused
+12. AUTH-8: a restoration does not compare-and-set the withdrawals the person saw
+    mutation: src/project.ts: "if (seen.size !== b.withdrawalIds.length || seen.size !== current.length || !current.every((w) => seen.has(w.w" -> "if (false) throw"
+    test/lifecycle.test.ts: FAILED as required (3 of 20)
+      - AUTH-6 to AUTH-9: withdrawal, restoration and ordering a restoration needs a validation begun at or after the withdrawal, and the withdrawals the person saw (AUTH-8)
+      - AUTH-6 to AUTH-9: withdrawal, restoration and ordering a validation begun before a withdrawal cannot restore it, and a restoration against a newer withdrawal is refused
+      - AUTH-6 to AUTH-9: withdrawal, restoration and ordering ordering is the project's generation: an approval decided on an older generation is refused (AUTH-9)
+13. AUTH-9: an approval decided on an older generation is not refused
+    mutation: src/project.ts: "if (b.expectedGeneration !== record.generation) throw" -> "if (false) throw"
+    test/lifecycle.test.ts: FAILED as required (1 of 20)
+      - AUTH-6 to AUTH-9: withdrawal, restoration and ordering ordering is the project's generation: an approval decided on an older generation is refused (AUTH-9)
+14. AUTH-10: a packaged sample counts as approved
+    mutation: src/project.ts: "return { state: rows.length > 0 ? \"voided\" : \"none\" };" -> "return row.origin === \"packaged\" ? { state: \"approved\", approvalId: \"packaged\", generation: 0 } : { state: row"
+    test/lifecycle.test.ts: FAILED as required (7 of 20)
+      - AUTH-10 and AUTH-1: nothing a client sends, and nothing packaged, is an approval a packaged sample enters as a candidate and has no standing in either A2UI version (criterion 7)
+      - AUTH-4 and AUTH-5: a validation is evidence; an approval is a person's explicit request a validation creates no approval (criterion 4)
+      - AUTH-4 and AUTH-5: a validation is evidence; an approval is a person's explicit request a 0.9.1 validation cannot support a 1.0 approval, and a 0.9.1 approval does not authorize 1.0 (criterion 5)
+      - AUTH-4 and AUTH-5: a validation is evidence; an approval is a person's explicit request two approvals at once record one
+      - and 3 more
+15. ID-1: a token for another audience is accepted
+    mutation: src/auth.ts: "audience: config.audience," -> ""
+    test/identity.test.ts: FAILED as required (1 of 22)
+      - ID-1: identity is a verified signature a token for another audience or from another issuer is refused
+16. ID-1: a service token, or a token that is not an application token, is accepted as a person
+    mutation: src/auth.ts: "if (payload.type !== \"app\" || \"common_name\" in payload) return null;" -> ""
+    test/identity.test.ts: FAILED as required (1 of 22)
+      - ID-1: identity is a verified signature a service token (common_name), a non-application token, and one without a subject or email are refused
+17. ID-2: the tenant in the path selects without the person belonging to it
+    mutation: src/directory.ts: "WHERE p.tenant_id = ?1 AND p.access_iss = ?2" -> "WHERE ?1 = ?1 AND p.access_iss = ?2"
+    test/isolation.test.ts: FAILED as required (2 of 7)
+      - criterion 3: another tenant's or project's ids reveal nothing and change nothing B's admin, with A's tenant and project ids, is refused on every route, exactly as for ids that do not exist
+      - criterion 3: another tenant's or project's ids reveal nothing and change nothing tenant routes refuse another tenant's admin
+18. ID-3: an operation does not need its role in the object
+    mutation: src/project.ts: "if (held.n === 0) throw new Refusal(\"forbidden\");" -> ""
+    test/lifecycle.test.ts: FAILED as required (3 of 20)
+      - AUTH-2 and AUTH-3: one definition per version, hashed by the server an unknown definition is `unknown` to a member, and to a stranger nothing exists
+      - ID-3: project roles, each operation its own each role can do exactly what it allows; a tenant admin cannot read, submit or validate without a role
+      - ID-3: project roles, each operation its own only an approver approves, and a revoked role stops at the next request
+19. ID-4: the role is checked only when the operation is prepared, not in the commit that applies it
+    mutation: src/project.ts: "this.authorize(tx, p, op);" -> ""
+    test/transactions.test.ts: FAILED as required (1 of 2)
+      - ID-4: the check and the change are one synchronous commit a role revoked between a validation's preparation and its commit refuses the validation
+20. ID-5: an object answers for a principal of another project
+    mutation: src/project.ts: "private checkIdentity(p: Principal): void {" -> "private checkIdentity(p: Principal): void {\n      return;"
+    test/isolation.test.ts: FAILED as required (1 of 7)
+      - ID-5: an object answers only for its own project a principal for another project, sent to this project's object, is refused
+21. ID-6: a Worker without (or with a malformed) audience serves requests
+    mutation: src/auth.ts: "|| typeof audience !== \"string\" || !AUDIENCE.test(audience)" -> ""
+    test/identity.test.ts: FAILED as required (2 of 22)
+      - ID-6: missing or malformed configuration, or a missing binding, refuses everything no audience
+      - ID-6: missing or malformed configuration, or a missing binding, refuses everything an audience of the wrong shape
+22. ID-6: an object with a schema version it does not know serves requests
+    mutation: src/project.ts: "version > SCHEMA_VERSION" -> "version > 999"
+    test/storage.test.ts: FAILED as required (2 of 7)
+      - AUTH-3 and ID-6: what was stored is re-checked, and an unknown schema refuses everything an object with an unknown schema version refuses everything; other projects are unaffected
+      - AUTH-3 and ID-6: what was stored is re-checked, and an unknown schema refuses everything a reduction whose fence cannot reach an object says so, and keeps that fence for the next request there
+23. O2 principal fence: a request that read the directory before a reduction is decided after the fence
+    mutation: src/project.ts: "if (fence && p.epoch < fence.epoch) throw new Refusal(\"forbidden\");" -> ""
+    test/races.test.ts: FAILED as required (4 of 11)
+      - tenant-admin revocation and an in-flight role grant revocation first: the grant, decided on the admin's old standing, is refused at the object
+      - tenant-admin revocation and an in-flight role grant grant first: it is ordered before the revocation, audited so, and x can grant nothing afterwards
+      - person disablement and an in-flight change by that person disablement first: the change is refused at the object
+      - an incomplete delivery: the documented window, and what bounds it before the fence reaches a project, an in-flight request is decided there; the next request routed there closes the window
+24. O2 grantee fence: a grant decided against a person as they were before a reduction is applied after it
+    mutation: src/project.ts: "if (fence && target.epoch < fence.epoch) throw new Refusal(\"conflict\");" -> ""
+    test/races.test.ts: FAILED as required (1 of 11)
+      - person disablement and an in-flight role grant to that person disablement first: the grant, decided against the person as they were, is refused
+25. O2 age bound: an old principal is decided where its fence has not arrived
+    mutation: src/project.ts: "if (age > PRINCIPAL_TTL_MS || age < -PRINCIPAL_TTL_MS) throw" -> "if (false) throw"
+    test/races.test.ts: FAILED as required (2 of 11)
+      - an incomplete delivery: the documented window, and what bounds it before the fence reaches a project, an in-flight request is decided there; the next request routed there closes the window
+      - an incomplete delivery: the documented window, and what bounds it a principal from the future, beyond the same bound, is refused too
+26. O2 carried fences: an undelivered fence is not carried by the next request to its project
+    mutation: src/directory.ts: "fences: (fences!.results as Array<{ person_id: string; epoch: number }>).map((f) => ({ personId: f.person_id, " -> "fences: [] as Fence[]"
+    test/races.test.ts: FAILED as required (1 of 11)
+      - an incomplete delivery: the documented window, and what bounds it before the fence reaches a project, an in-flight request is decided there; the next request routed there closes the window
+27. O2 fan-out: a reduction's fences are not delivered (or not counted) when it is made
+    mutation: src/index.ts: "if (r.fenced) {" -> "if (false) {"
+    test/races.test.ts: FAILED as required (7 of 11)
+      - tenant-admin revocation and an in-flight role grant revocation first: the grant, decided on the admin's old standing, is refused at the object
+      - tenant-admin revocation and an in-flight role grant grant first: it is ordered before the revocation, audited so, and x can grant nothing afterwards
+      - person disablement and an in-flight role grant to that person disablement first: the grant, decided against the person as they were, is refused
+      - person disablement and an in-flight role grant to that person grant first: the role stands, suspended while z is disabled, and usable again when z is enabled
+      - and 3 more
+28. PRIV-1 refusal: a refusal names the client's unknown fields
+    mutation: src/schema.ts: "const unknown = Object.keys(b).filter((k) => !known.has(k)).length;" -> "for (const k of Object.keys(b)) if (!known.has(k)) fields.push({ field: k, code: \"unexpected\" });\n  const unkn"
+    test/privacy.test.ts: FAILED as required (1 of 6)
+      - PRIV-1: the markers appear in no response
+29. PRIV-1 log: a request header is logged
+    mutation: src/index.ts: "log(\"request\", { requestId, route, status, ...(code ? { code } : {}) });" -> "log(\"request\", { requestId, route: route + (request.headers.get(\"user-agent\") ?? \"\"), status, ...(code ? { cod"
+    test/privacy.test.ts: FAILED as required (1 of 6)
+      - PRIV-1: the markers appear in no log line
+30. PRIV-1 storage: the audit stores a composition the client named that does not exist
+    mutation: src/project.ts: "if (!row) this.refuse(req.principal, req.op, {}, new Refusal(\"unknown\"));" -> "if (!row) this.refuse(req.principal, req.op, { def: { composition: req.params.composition, version: req.params"
+    test/privacy.test.ts: FAILED as required (2 of 6)
+      - PRIV-1: the markers appear in no response
+      - PRIV-1: the markers appear in no persisted byte: databases, journals, anything the runtime wrote
+31. S0 6.1 no await in a commit: a commit callback may return a promise
+    mutation: src/store.ts: "if (result && typeof (result as { then?: unknown }).then === \"function\") throw new Error(\"a commit cannot awai" -> ""
+    test/boundaries.test.ts: FAILED as required (1 of 16)
+      - the storage discipline (S0 6.1) refuses a write outside a commit, a commit that awaits, and a commit inside a commit
+32. S0 4.6 audit insert-only: audit rows can be updated or deleted
+    mutation: src/project-schema.ts: "...insertOnly(\"audit\")," -> ""
+    test/storage.test.ts: FAILED as required (1 of 7)
+      - AUTH-2 and AUTH-5: the object's own schema refuses any update or delete of definitions, validations, approvals and audit
+
+All 32 mutations were caught; every source file was restored.
