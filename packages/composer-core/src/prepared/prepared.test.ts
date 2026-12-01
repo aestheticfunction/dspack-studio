@@ -321,17 +321,19 @@ describe("refused, never used and never replaced by compiling at runtime", () =>
 });
 
 describe("boundaries", () => {
-  it("no application imports the build-time preparation: only the authority's own package does", () => {
-    const offenders: string[] = [];
+  it("no application imports the build-time preparation: only the authority does (packages/worker-runtime, apps/authority)", () => {
+    const importers: string[] = [];
     const walk = (dir: string) => {
       for (const entry of readdirSync(dir)) {
-        if (entry === "node_modules" || entry.startsWith(".") || entry === "out" || entry.startsWith("out-")) continue;
+        if (entry === "node_modules" || entry.startsWith(".") || entry === "out" || entry.startsWith("out-") || entry === "generated") continue;
         const path = join(dir, entry);
         if (statSync(path).isDirectory()) walk(path);
-        else if (/\.(ts|tsx|mjs|js)$/.test(entry) && /composer-core\/prepared/.test(readFileSync(path, "utf8"))) offenders.push(path.slice(REPO.length));
+        else if (/\.(ts|tsx|mjs|js)$/.test(entry) && /composer-core\/prepared/.test(readFileSync(path, "utf8"))) importers.push(path.slice(REPO.length));
       }
     };
     walk(join(REPO, "apps"));
-    expect(offenders).toEqual([]);
+    // The server authority (S1b) is the one app that may; Composer, the web app and anything else may not.
+    expect(importers.filter((p) => !p.startsWith("apps/authority/"))).toEqual([]);
+    expect(importers.filter((p) => p.startsWith("apps/authority/src/")).sort()).toEqual(["apps/authority/src/engine.ts", "apps/authority/src/prepared-gates-build.ts"]);
   });
 });
