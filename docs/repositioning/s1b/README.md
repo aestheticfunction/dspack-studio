@@ -514,7 +514,7 @@ The independent follow-up review accepted the remediation at `c0a9dce`: every re
 |---|---|---|---|---|
 | `f8355cd` on `main` (run 46635824031) | passed | passed | passed | deployed, version `d67a6cbc` |
 | `d010d0f` on the PR (run 46639397683) | passed | passed | skipped (runs on `main` only) | preview uploaded, version `57a282c1`, not deployed |
-| `21fb2a2` on `main` (run 46643128616) | pending | passed | pending | deployed, version `17c89e99` |
+| `21fb2a2` on `main` (run 46643128616) | passed | passed | passed | deployed, version `17c89e99` |
 
 **The public Composer, after each merge.**
 
@@ -529,6 +529,8 @@ The independent follow-up review accepted the remediation at `c0a9dce`: every re
 | Production smoke and the P2b default-build check | 32 of 33 | 32 of 33 |
 | Protocol baselines | `protocol-p0` passed on `main` | The same |
 | Failed browser requests | The analytics beacon (blocked by the verification container's proxy); `/favicon.ico` (404); Composer's own probe of the optional local agent at `localhost:8787` (refused) | The same |
+
+After these checks, pushing this record's documentation branch uploaded one more preview, version `df5b0ded`. It is not deployed and has `HOSTED_AI` `"off"`. The active version is still `17c89e99`.
 
 **Reading the smoke and browser results.**
 - **The one smoke failure** is the clean-load test. It fails only on the analytics beacon and the favicon 404. These are the documented exceptions, exactly as in the 2026-11-30 baseline.
