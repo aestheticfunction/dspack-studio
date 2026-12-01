@@ -530,7 +530,7 @@ The independent follow-up review accepted the remediation at `c0a9dce`: every re
 | Protocol baselines | `protocol-p0` passed on `main` | The same |
 | Failed browser requests | The analytics beacon (blocked by the verification container's proxy); `/favicon.ico` (404); Composer's own probe of the optional local agent at `localhost:8787` (refused) | The same |
 
-After these checks, pushing this record's documentation branch uploaded one more preview, version `df5b0ded`. It is not deployed and has `HOSTED_AI` `"off"`. The active version is still `17c89e99`.
+After these checks, each push of this record's documentation branch uploaded a Workers Builds preview, the first being version `df5b0ded`. Previews are not deployed, and that one has `HOSTED_AI` `"off"`. The active version is still `17c89e99`.
 
 **Reading the smoke and browser results.**
 - **The one smoke failure** is the clean-load test. It fails only on the analytics beacon and the favicon 404. These are the documented exceptions, exactly as in the 2026-11-30 baseline.
