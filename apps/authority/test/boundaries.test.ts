@@ -45,7 +45,9 @@ describe("the proposed configuration (wrangler.jsonc): local only, logs closed, 
     expect(c.migrations).toEqual([{ tag: "v1", new_sqlite_classes: ["ProjectAuthority"] }]);
     expect(c.d1_databases).toHaveLength(1);
     expect(c.d1_databases[0]).toMatchObject({ binding: "DIRECTORY", database_id: "00000000-0000-0000-0000-000000000000" });
-    for (const k of ["ai", "services", "kv_namespaces", "r2_buckets", "queues", "vectorize", "browser", "analytics_engine_datasets", "vars", "secrets_store_secrets"]) expect(c[k], k).toBeUndefined();
+    for (const k of ["ai", "services", "kv_namespaces", "r2_buckets", "queues", "vectorize", "browser", "analytics_engine_datasets", "secrets_store_secrets"]) expect(c[k], k).toBeUndefined();
+    // The only variables are the principal's timing, at their defaults; nothing that names a key or a credential.
+    expect(c.vars).toEqual({ PRINCIPAL_TTL_MS: "10000", PRINCIPAL_FUTURE_TOLERANCE_MS: "1000" });
   });
 
   it("sets no Access configuration, so a Worker built from it refuses everything until a person configures it", () => {

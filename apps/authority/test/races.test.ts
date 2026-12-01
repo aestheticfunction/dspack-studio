@@ -15,9 +15,13 @@
  *     the reduction is repeated, and never lasts longer than PRINCIPAL_TTL_MS after the request read the directory.
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { disablePerson, grantee, projectPrincipal, tenantPerson } from "../src/directory";
-import { callProject, PRINCIPAL_TTL_MS, type InternalRequest } from "../src/internal";
-import { ISSUER } from "./harness";
+import { disablePerson, grantee, projectPrincipal, revokeTenantAdmin, tenantPerson } from "../src/directory";
+import { callProject, PRINCIPAL_LIMITS, type InternalRequest } from "../src/internal";
+
+const PRINCIPAL_TTL_MS = PRINCIPAL_LIMITS.lifetimeMs.default;
+const SHORT = { ACCESS_ISSUER: ISSUER, ACCESS_AUD: AUD, PRINCIPAL_TTL_MS: "1000", PRINCIPAL_FUTURE_TOLERANCE_MS: "0" };
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+import { AUD, ISSUER } from "./harness";
 import { World, type Person, type Tenant } from "./world";
 
 let w: World;
@@ -167,42 +171,98 @@ describe("person disablement and an in-flight change by that person", () => {
   });
 });
 
-describe("an incomplete delivery: the documented window, and what bounds it", () => {
-  it("before the fence reaches a project, an in-flight request is decided there; the next request routed there closes the window", async () => {
+describe("an incomplete delivery: the documented window, and what bounds it (B2)", () => {
+  /** A removed admin's in-flight requests: each read the directory on its own, before the removal (the review's P1). */
+  async function manyInFlight(name: string) {
+    const s = await setup(name);
+    const targets: Person[] = [];
+    for (let i = 0; i < 6; i++) targets.push(await s.t.person(`z${i}`));
+    const db = await w.a.d1();
+    const stale = [] as Array<{ principal: InternalRequest["principal"]; target: NonNullable<InternalRequest["target"]>; z: Person }>;
+    for (const z of targets) stale.push({ principal: await projectPrincipal(db, s.t.tenantId, s.p, identity(s.x)), target: (await grantee(db, s.t.tenantId, z.personId))!, z });
+    const grantAll = async () => {
+      const results = [];
+      for (const r of stale) results.push(await inFlight(s.t, s.p, r.principal, "grant-role", { role: "approver" }, { params: { person: r.z.personId }, target: r.target }));
+      // And the very same principal, again, for other roles.
+      for (const role of ["author", "publisher"]) results.push(await inFlight(s.t, s.p, stale[0]!.principal, "grant-role", { role }, { params: { person: stale[0]!.z.personId }, target: stale[0]!.target }));
+      return results;
+    };
+    return { ...s, db, stale, grantAll };
+  }
+
+  it("delivery incomplete: every in-flight request that read the directory before the removal can still commit, not just one", async () => {
+    const s = await manyInFlight("many-incomplete");
+    // The directory step alone, as if the project's object had been unreachable for the fan-out.
+    const actor = await tenantPerson(s.db, s.t.tenantId, identity(s.t.admin));
+    expect((await revokeTenantAdmin(s.db, actor, s.x.personId)).outcome).toBe("changed");
+    // New requests by x are refused by the directory at once.
+    expect((await w.call(s.x, "PUT", s.t.path(s.p, `members/${s.stale[0]!.z.personId}`), { role: "viewer" })).status).toBe(403);
+    // Eight decisions, from seven principals of six separate requests, all commit while the fence has not arrived.
+    const results = await s.grantAll();
+    expect(results.map((r) => r.ok)).toEqual([true, true, true, true, true, true, true, true]);
+    // The next request routed to the project carries the fence; from then on, every one of them is refused.
+    expect((await w.call(s.auditor, "GET", s.t.path(s.p, "definitions"))).status).toBe(200);
+    for (const r of s.stale) expect((await inFlight(s.t, s.p, { ...r.principal, readAt: Date.now() }, "grant-role", { role: "viewer" }, { params: { person: r.z.personId }, target: r.target })).refusal).toEqual({ code: "forbidden" });
+  });
+
+  it("delivery complete: the same in-flight requests are all refused", async () => {
+    const s = await manyInFlight("many-complete");
+    const removed = await w.call(s.t.admin, "DELETE", `/admin/v1/t/${s.t.tenantId}/admins/${s.x.personId}`);
+    expect(removed.json.result).toMatchObject({ outcome: "changed", complete: true });
+    const results = await s.grantAll();
+    expect(results.map((r) => r.refusal?.code)).toEqual(Array(8).fill("forbidden"));
+  });
+
+  it("the window at one project, and what closes it: the age bound, the next routed request, a repeated reduction", async () => {
     const { t, p, other, z, auditor } = await setup("window");
     await t.grant(p, z, "author");
     const db = await w.a.d1();
     const principal = await projectPrincipal(db, t.tenantId, p, identity(z));
-    // The directory step alone, as if every object had been unreachable for the fan-out.
     const actor = await tenantPerson(db, t.tenantId, identity(t.admin));
     const reduced = await disablePerson(db, actor, z.personId);
     expect(reduced.fences.map((f) => f.projectId).sort()).toEqual([p, other].sort());
-    // Effective for every new request at once: the directory refuses z.
     expect((await w.call(z, "GET", t.path(p, "definitions"))).status).toBe(403);
-    // The window: an in-flight request that read the directory before the reduction is still decided here.
-    const during = await inFlight(t, p, { ...principal, readAt: Date.now() }, "submit-packaged", { composition: "hotel-results", version: 1 });
-    expect(during.ok).toBe(true);
-    // Bounded in time: a principal older than PRINCIPAL_TTL_MS is refused, fence or no fence.
+    expect((await inFlight(t, p, { ...principal, readAt: Date.now() }, "submit-packaged", { composition: "hotel-results", version: 1 })).ok).toBe(true);
     const old = await inFlight(t, p, { ...principal, readAt: Date.now() - PRINCIPAL_TTL_MS - 1 }, "submit-packaged", { composition: "hotel-results", version: 2 });
     expect(old.refusal).toEqual({ code: "authority-unavailable" });
-    // Closed by the next request routed to the project, whoever makes it: it carries the outstanding fence.
     expect((await w.call(auditor, "GET", t.path(p, "definitions"))).status).toBe(200);
-    const after = await inFlight(t, p, { ...principal, readAt: Date.now() }, "submit-packaged", { composition: "hotel-results", version: 2 });
-    expect(after.refusal).toEqual({ code: "forbidden" });
+    expect((await inFlight(t, p, { ...principal, readAt: Date.now() }, "submit-packaged", { composition: "hotel-results", version: 2 })).refusal).toEqual({ code: "forbidden" });
     const outbox = await db.prepare(`SELECT project_id FROM fence_outbox WHERE person_id = ?1`).bind(z.personId).all<{ project_id: string }>();
     expect(outbox.results.map((r) => r.project_id)).toEqual([other]);
-    // Repeating the reduction changes nothing in the directory and completes the delivery.
     const repeat = await w.call(t.admin, "POST", `/admin/v1/t/${t.tenantId}/people/${z.personId}/disable`);
-    expect(repeat.json.result).toMatchObject({ changed: false, complete: true, fenced: 1, of: 1 });
+    expect(repeat.json.result).toMatchObject({ outcome: "unchanged", changed: false, complete: true, fenced: 1, of: 1 });
     const left = await db.prepare(`SELECT COUNT(*) AS n FROM fence_outbox WHERE person_id = ?1`).bind(z.personId).first<{ n: number }>();
     expect(left!.n).toBe(0);
   });
 
-  it("a principal from the future, beyond the same bound, is refused too", async () => {
+  it("the age counts from before the directory read: a slow read cannot extend it (the review's P2)", async () => {
+    const short = await World.create({ env: { ...SHORT } });
+    try {
+      const t = await short.tenant("p2");
+      const p = await t.project("p2");
+      const z = await t.person("z");
+      await t.grant(p, z, "author");
+      const db = await short.a.d1();
+      // The Worker's own read, with its batch answered late, as a slow directory would.
+      const slow = { prepare: (q: string) => db.prepare(q), batch: async (st: D1PreparedStatement[]) => { const r = await db.batch(st); await sleep(Number(SHORT.PRINCIPAL_TTL_MS) + 300); return r; } } as unknown as D1Database;
+      const late = await projectPrincipal(slow, t.tenantId, p, identity(z));
+      const stub = await short.a.stub(t.tenantId, p);
+      expect((await callProject(stub as never, { principal: late, op: "submit-packaged", params: {}, body: { composition: "hotel-results", version: 1 } })).refusal).toEqual({ code: "authority-unavailable" });
+      // The control: the same request, read promptly, is decided.
+      const prompt = await projectPrincipal(db, t.tenantId, p, identity(z));
+      expect((await callProject(stub as never, { principal: prompt, op: "submit-packaged", params: {}, body: { composition: "hotel-results", version: 1 } })).ok).toBe(true);
+    } finally {
+      await short.dispose({ remove: true });
+    }
+  }, 30_000);
+
+  it("a stamp in the future is accepted only within the narrow tolerance (the review's P3)", async () => {
     const { t, p, auditor } = await setup("future");
     const principal = await projectPrincipal(await w.a.d1(), t.tenantId, p, identity(auditor));
-    const r = await inFlight(t, p, { ...principal, readAt: Date.now() + PRINCIPAL_TTL_MS + 1000 }, "definitions", undefined);
-    expect(r.refusal).toEqual({ code: "authority-unavailable" });
+    const tolerance = PRINCIPAL_LIMITS.futureToleranceMs.default;
+    expect((await inFlight(t, p, { ...principal, readAt: Date.now() + PRINCIPAL_TTL_MS - 500 }, "definitions", undefined)).refusal).toEqual({ code: "authority-unavailable" });
+    expect((await inFlight(t, p, { ...principal, readAt: Date.now() + tolerance + 500 }, "definitions", undefined)).refusal).toEqual({ code: "authority-unavailable" });
+    expect((await inFlight(t, p, { ...principal, readAt: Date.now() + tolerance - 500 }, "definitions", undefined)).ok).toBe(true);
   });
 
   it("a fence only rises: an older fence delivered late changes nothing", async () => {

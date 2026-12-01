@@ -7,6 +7,7 @@
  * so tokens are verified by the same code and library a deployment would use. There is no bypass.
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
+import { buildIdentity } from "../src/build";
 import { join } from "node:path";
 import { exportJWK, generateKeyPair, SignJWT, type CryptoKey, type JWK } from "jose";
 import { convertV4MiniflareOptions, Miniflare } from "miniflare";
@@ -70,10 +71,28 @@ export function proposedConfig(): any {
   return JSON.parse(text.replace(/^\s*\/\/.*$/gm, ""));
 }
 
-export async function startAuthority(o: { file: string; dir: string; env?: Record<string, string>; keys?: Keys; omit?: "DIRECTORY" | "PROJECTS" }): Promise<Authority> {
+/**
+ * The test trust root (N1): the issuer's key address, answered by the local runtime's outbound handler with keys the
+ * test generated. The Worker fetches and verifies exactly as it would from Access; nothing in the bundle changes, and
+ * no configuration can supply a key. `serve` returns the key set to publish now (null: the issuer is unreachable).
+ */
+export function issuer(serve: () => string | null) {
+  const fetched: string[] = [];
+  const outboundService = (request: Request) => {
+    fetched.push(new URL(request.url).href);
+    const body = new URL(request.url).href === `${ISSUER}/cdn-cgi/access/certs` ? serve() : null;
+    return body === null ? new Response("unavailable", { status: 503 }) : new Response(body, { headers: { "content-type": "application/json" } });
+  };
+  return { outboundService, fetched };
+}
+
+export const PRINCIPAL_ENV = { PRINCIPAL_TTL_MS: "10000", PRINCIPAL_FUTURE_TOLERANCE_MS: "1000" };
+
+export async function startAuthority(o: { file: string; dir: string; env?: Record<string, string>; keys?: Keys; omit?: "DIRECTORY" | "PROJECTS"; serve?: () => string | null }): Promise<Authority> {
   const logs: string[] = [];
   const config = proposedConfig();
-  const env = o.env ?? { ACCESS_ISSUER: ISSUER, ACCESS_AUD: AUD, ACCESS_JWKS: o.keys!.jwks };
+  const env = o.env ?? { ACCESS_ISSUER: ISSUER, ACCESS_AUD: AUD, ...PRINCIPAL_ENV };
+  const { outboundService } = issuer(o.serve ?? (() => o.keys?.jwks ?? null));
   const mf = new Miniflare(
     convertV4MiniflareOptions({
       modules: [{ type: "ESModule", path: "authority.mjs", contents: readFileSync(o.file, "utf8") }],
@@ -82,6 +101,7 @@ export async function startAuthority(o: { file: string; dir: string; env?: Recor
       durableObjects: o.omit === "PROJECTS" ? {} : { [config.durable_objects.bindings[0].name]: { className: config.durable_objects.bindings[0].class_name, useSQLite: true } },
       d1Databases: o.omit === "DIRECTORY" ? {} : { [config.d1_databases[0].binding]: "directory" },
       bindings: env,
+      outboundService,
       resourcePersistencePath: join(o.dir, "state"),
       handleStructuredLogs: (entry: { message: string }) => logs.push(entry.message),
     } as never),
@@ -120,11 +140,16 @@ export async function startAuthority(o: { file: string; dir: string; env?: Recor
   return authority;
 }
 
-/** The directory migration, statement by statement (each is on one line). */
+/** The directory migrations, in order, statement by statement (each is on one line). */
 export async function migrateDirectory(db: D1Database): Promise<void> {
-  const sql = readFileSync(join(ROOT, "migrations/d1/0001_directory.sql"), "utf8");
-  for (const line of sql.split("\n")) if (line.trim() && !line.startsWith("--")) await db.prepare(line).run();
+  for (const file of readdirSync(join(ROOT, "migrations/d1")).filter((f) => f.endsWith(".sql")).sort()) {
+    const sql = readFileSync(join(ROOT, "migrations/d1", file), "utf8");
+    for (const line of sql.split("\n")) if (line.trim() && !line.startsWith("--")) await db.prepare(line).run();
+  }
 }
+
+/** This build's identity, as the deployment preflight computes it from the lock it deploys (build.ts). */
+export const buildOf = (lockJson: unknown) => buildIdentity(lockJson);
 
 export const hex = (n = 32) => [...crypto.getRandomValues(new Uint8Array(n / 2))].map((b) => b.toString(16).padStart(2, "0")).join("");
 

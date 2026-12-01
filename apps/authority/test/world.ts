@@ -7,7 +7,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 // @ts-expect-error: a plain ES module shared with the scripts
 import { bundle } from "../scripts/bundle.mjs";
-import { bootstrap, makeKeys, migrateDirectory, startAuthority, token, type Authority, type Keys } from "./harness";
+import { bootstrapToolchain } from "../src/toolchain";
+import lock from "../prepared-gates.lock.json";
+import { bootstrap, buildOf, makeKeys, migrateDirectory, startAuthority, token, type Authority, type Keys } from "./harness";
 
 export interface Person {
   name: string;
@@ -33,22 +35,27 @@ export class World {
     readonly keys: Keys,
     public file: string,
     readonly dir: string,
+    readonly env?: Record<string, string>,
   ) {}
 
   /** The same persisted state, served by a fresh runtime (and optionally another build). Tenants stay usable. */
-  async restart(file = this.file): Promise<void> {
+  async restart(file = this.file, env = this.env): Promise<void> {
     await this.a.dispose().catch(() => {});
-    this.a = await startAuthority({ file, dir: this.dir, keys: this.keys });
+    this.a = await startAuthority({ file, dir: this.dir, keys: this.keys, env });
     this.file = file;
   }
 
-  static async create(options: { file?: string; dir?: string; keys?: Keys; migrate?: boolean } = {}): Promise<World> {
+  static async create(options: { file?: string; dir?: string; keys?: Keys; migrate?: boolean; toolchain?: boolean; env?: Record<string, string> } = {}): Promise<World> {
     const dir = options.dir ?? mkdtempSync(join(tmpdir(), "authority-"));
     const file = options.file ?? (await bundle("src/index.ts", join(dir, "authority.mjs"))).outfile;
     const keys = options.keys ?? (await makeKeys());
-    const a = await startAuthority({ file, dir, keys });
-    if (options.migrate !== false) await migrateDirectory(await a.d1());
-    return new World(a, keys, file, dir);
+    const a = await startAuthority({ file, dir, keys, env: options.env });
+    if (options.migrate !== false) {
+      await migrateDirectory(await a.d1());
+      // The account owner's first toolchain epoch, naming this build (src/toolchain.ts).
+      if (options.toolchain !== false) await bootstrapToolchain(await a.d1(), await buildOf(lock));
+    }
+    return new World(a, keys, file, dir, options.env);
   }
 
   /** A person known only by their sign-in, not yet in any tenant. */

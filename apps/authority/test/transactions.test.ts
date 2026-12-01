@@ -84,7 +84,7 @@ async function world() {
   const Core = projectCore(() => g.engine);
   const core = new Core(ctx, env);
   const stub = { fetch: (_u: string, init?: RequestInit) => core.fetch(new Request("https://project.internal/", init)) };
-  const principal = (personId: string, tenantAdmin = false): InternalRequest["principal"] => ({ kind: "person", tenantId, projectId, personId, epoch: 1, tenantAdmin, fences: [], readAt: Date.now() });
+  const principal = (personId: string, tenantAdmin = false): InternalRequest["principal"] => ({ kind: "person", tenantId, projectId, personId, epoch: 1, tenantAdmin, fences: [], readAt: Date.now(), toolchain: { epoch: 1, build: real.build, transition: false } });
   const admin = hex();
   const author = hex();
   const call = (who: InternalRequest["principal"], op: InternalRequest["op"], body: unknown, extra: Partial<InternalRequest> = {}) => callProject(stub, { principal: { ...who, readAt: Date.now() }, op, params: {}, body, ...extra });

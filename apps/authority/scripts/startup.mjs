@@ -23,6 +23,8 @@ import { cpus, loadavg, tmpdir } from "node:os";
 import { join } from "node:path";
 import { convertV4MiniflareOptions, Miniflare } from "miniflare";
 import { exportJWK, generateKeyPair, SignJWT } from "jose";
+import { build as esbuild } from "esbuild";
+import { pathToFileURL } from "node:url";
 import { bundle, ROOT, RUNTIME } from "./bundle.mjs";
 
 const runs = Number(process.argv[2] ?? 15);
@@ -32,6 +34,8 @@ const ISSUER = "https://synthetic-team.cloudflareaccess.com";
 const AUD = "a".repeat(64);
 const { privateKey, publicKey } = await generateKeyPair("RS256", { extractable: true });
 const JWKS = JSON.stringify({ keys: [{ ...(await exportJWK(publicKey)), kid: "k", alg: "RS256", use: "sig" }] });
+// The issuer's published keys, answered locally (the bundle has no other trust root).
+const outboundService = (request) => (new URL(request.url).href === `${ISSUER}/cdn-cgi/access/certs` ? new Response(JWKS, { headers: { "content-type": "application/json" } }) : new Response("unavailable", { status: 503 }));
 
 function options(file, persist) {
   return convertV4MiniflareOptions({
@@ -40,7 +44,8 @@ function options(file, persist) {
     compatibilityFlags: RUNTIME.compatibilityFlags,
     durableObjects: { PROJECTS: { className: "ProjectAuthority", useSQLite: true } },
     d1Databases: { DIRECTORY: "directory" },
-    bindings: { ACCESS_ISSUER: ISSUER, ACCESS_AUD: AUD, ACCESS_JWKS: JWKS },
+    bindings: { ACCESS_ISSUER: ISSUER, ACCESS_AUD: AUD },
+    outboundService,
     ...(persist ? { resourcePersistencePath: persist } : {}),
     handleStructuredLogs: () => {},
   });
@@ -128,7 +133,15 @@ export default {
   const timings = {};
   try {
     const db = await mf.getD1Database("DIRECTORY");
-    for (const line of readFileSync(join(ROOT, "migrations/d1/0001_directory.sql"), "utf8").split("\n")) if (line.trim() && !line.startsWith("--")) await db.prepare(line).run();
+    for (const file of readdirSync(join(ROOT, "migrations/d1")).filter((f) => f.endsWith(".sql")).sort()) {
+      for (const line of readFileSync(join(ROOT, "migrations/d1", file), "utf8").split("\n")) if (line.trim() && !line.startsWith("--")) await db.prepare(line).run();
+    }
+    // The account owner's first toolchain epoch, naming this build.
+    const helper = join(dir, "build-identity.mjs");
+    await esbuild({ entryPoints: [join(ROOT, "src/build.ts")], outfile: helper, bundle: true, format: "esm", platform: "node", logLevel: "silent" });
+    const { buildIdentity } = await import(pathToFileURL(helper).href);
+    const build = await buildIdentity(JSON.parse(readFileSync(join(ROOT, "prepared-gates.lock.json"), "utf8")));
+    await db.prepare(`INSERT INTO toolchain_epochs (epoch, build_sha256, state, recorded_at_ms, not_before_ms, activated_at_ms) VALUES (1, ?1, 'active', 0, 0, 0)`).bind(build).run();
     const tenant = "1".repeat(32);
     const admin = "2".repeat(32);
     await db.batch([
@@ -202,7 +215,7 @@ try {
   const result = {
     recorded: new Date().toISOString(),
     host: { cpu: cpus()[0]?.model, cores: cpus().length, loadavg1m: loadavg()[0], node: process.version },
-    runtime: { miniflare: JSON.parse(readFileSync(join(ROOT, "node_modules/miniflare/package.json"), "utf8")).version, ...RUNTIME, bindings: ["PROJECTS (SQLite Durable Object)", "DIRECTORY (D1)", "ACCESS_ISSUER", "ACCESS_AUD", "ACCESS_JWKS"] },
+    runtime: { miniflare: JSON.parse(readFileSync(join(ROOT, "node_modules/miniflare/package.json"), "utf8")).version, ...RUNTIME, bindings: ["PROJECTS (SQLite Durable Object)", "DIRECTORY (D1)", "ACCESS_ISSUER", "ACCESS_AUD"], keys: "the issuer's published keys, answered locally" },
     runs,
     control: { cpuMs: stats(c.map((x) => x.cpuMs)), busiestThreadCpuMs: stats(c.map((x) => x.busiestThreadMs)), wallClockMs: stats(c.map((x) => x.wallMs)), samplesRaw: { cpuMs: c.map((x) => Math.round(x.cpuMs)), busiestThreadCpuMs: c.map((x) => Math.round(x.busiestThreadMs)), wallClockMs: c.map((x) => Math.round(x.wallMs)) } },
     ...Object.fromEntries(entries.map((e) => [e.name, { bundle: { bytes: e.bundle.bytes, gzipBytes: e.gzipBytes, externalImports: e.bundle.externalImports }, workerd: summarize(e.runs, c) }])),

@@ -2,12 +2,12 @@
  * Identity and request discipline (ID-1, ID-6, acceptance criteria 2 and 9): only a verified Access token for a
  * person counts; anything else, and a Worker without its configuration or bindings, is refused.
  */
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { base64url, SignJWT, UnsecuredJWT } from "jose";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { AUD, ISSUER, makeKeys, startAuthority, token } from "./harness";
+import { AUD, ISSUER, makeKeys, migrateDirectory, startAuthority, token } from "./harness";
 import { World, type Person, type Tenant } from "./world";
 
 let w: World;
@@ -132,8 +132,9 @@ describe("ID-6: missing or malformed configuration, or a missing binding, refuse
     ["no audience", { ACCESS_ISSUER: ISSUER }],
     ["an audience of the wrong shape", { ACCESS_ISSUER: ISSUER, ACCESS_AUD: "not-an-audience" }],
     ["an issuer that is not https", { ACCESS_ISSUER: "http://synthetic-team.cloudflareaccess.com", ACCESS_AUD: AUD }],
-    ["an empty key set", { ACCESS_ISSUER: ISSUER, ACCESS_AUD: AUD, ACCESS_JWKS: '{"keys":[]}' }],
-    ["a key set that is not JSON", { ACCESS_ISSUER: ISSUER, ACCESS_AUD: AUD, ACCESS_JWKS: "keys" }],
+    ["a principal lifetime beyond its limit", { ACCESS_ISSUER: ISSUER, ACCESS_AUD: AUD, PRINCIPAL_TTL_MS: "20000" }],
+    ["a principal lifetime that is not a number", { ACCESS_ISSUER: ISSUER, ACCESS_AUD: AUD, PRINCIPAL_TTL_MS: "10s" }],
+    ["a future tolerance beyond its limit", { ACCESS_ISSUER: ISSUER, ACCESS_AUD: AUD, PRINCIPAL_FUTURE_TOLERANCE_MS: "5000" }],
   ];
   for (const omit of ["DIRECTORY", "PROJECTS"] as const) {
     it(`no ${omit} binding`, async () => {
@@ -165,4 +166,53 @@ describe("ID-6: missing or malformed configuration, or a missing binding, refuse
       }
     });
   }
+});
+
+describe("N1: the trust root is the issuer's published keys, and nothing else", () => {
+  async function started(o: { env?: Record<string, string>; serve: () => string | null }) {
+    const dir = mkdtempSync(join(tmpdir(), "authority-n1-"));
+    const a = await startAuthority({ file: w.file, dir, env: o.env, serve: o.serve });
+    await migrateDirectory(await a.d1());
+    return { a, done: async () => (await a.dispose(), rmSync(dir, { recursive: true, force: true })) };
+  }
+  const who = async (a: Awaited<ReturnType<typeof started>>["a"], tok: string) => (await a.request("GET", "/admin/v1/whoami", { token: tok })).status;
+
+  it("negative control: a key set supplied by configuration is not a trust root; a token signed by it is refused", async () => {
+    const attacker = await makeKeys("attacker-key");
+    const { a, done } = await started({ env: { ACCESS_ISSUER: ISSUER, ACCESS_AUD: AUD, ACCESS_JWKS: attacker.jwks }, serve: () => w.keys.jwks });
+    try {
+      expect(await who(a, await token(attacker, { sub: alice.sub, email: alice.email }))).toBe(401);
+      expect(await who(a, await token(w.keys, { sub: alice.sub, email: alice.email }))).toBe(200);
+    } finally {
+      await done();
+    }
+  });
+
+  it("the bundle has no way to take keys from configuration", () => {
+    const text = readFileSync(w.file, "utf8");
+    expect(text.includes("ACCESS_JWKS")).toBe(false);
+    expect(text.includes("/cdn-cgi/access/certs")).toBe(true);
+    // The authority's own code builds no key set; jose's remote key set is the only one (it caches with a local one).
+    const auth = readFileSync(new URL("../src/auth.ts", import.meta.url), "utf8");
+    expect(/createLocalJWKSet|importJWK|importSPKI|importX509/.test(auth)).toBe(false);
+  });
+
+  it("fetches the issuer's keys once and keeps them; refuses every token when they cannot be fetched or read", async () => {
+    let fetches = 0;
+    const ok = await started({ serve: () => (fetches++, w.keys.jwks) });
+    try {
+      for (let i = 0; i < 3; i++) expect(await who(ok.a, await alice.token())).toBe(200);
+      expect(fetches).toBe(1);
+    } finally {
+      await ok.done();
+    }
+    for (const [name, serve] of [["unreachable", () => null], ["an empty key set", () => '{"keys":[]}'], ["not JSON", () => "keys"]] as const) {
+      const down = await started({ serve });
+      try {
+        expect([name, await who(down.a, await alice.token())]).toEqual([name, 401]);
+      } finally {
+        await down.done();
+      }
+    }
+  });
 });
