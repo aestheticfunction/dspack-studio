@@ -5,7 +5,7 @@
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { compositionPins, loadCompositions } from "@dspack-studio/composer-core/compositions";
 import contractDoc from "@dspack-studio/contracts/astryx.dspack.json";
@@ -54,6 +54,12 @@ describe("the proposed configuration (wrangler.jsonc): local only, logs closed, 
   });
 });
 
+/** Whether a file imports the authority (static, dynamic or require), by its package name or by a path that resolves into it. A mention is not an import. */
+function importsAuthority(file: string): boolean {
+  const specifiers = [...read(file).matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+|\brequire\s*\(\s*)["']([^"']+)["']/g)].map((m) => m[1]!);
+  return specifiers.some((spec) => spec === "authority" || spec.startsWith("authority/") || (spec.startsWith(".") && resolve(dirname(join(REPO, file)), spec).startsWith(join(REPO, "apps/authority"))));
+}
+
 describe("boundaries: nothing deploys it, and the public Composer does not reach it", () => {
   it("no workflow names the authority", () => {
     for (const f of files(".github/workflows", /\.ya?ml$/)) expect([f, /apps\/authority|composer-authority|ProjectAuthority/.test(read(f))]).toEqual([f, false]);
@@ -65,7 +71,7 @@ describe("boundaries: nothing deploys it, and the public Composer does not reach
 
   it("no other app or package imports it, and it imports no app", () => {
     for (const f of [...files("apps/composer", /\.(ts|tsx|mjs|js)$/), ...files("apps/web", /\.(ts|tsx|mjs|js)$/), ...files("packages", /\.(ts|tsx|mjs|js)$/)]) {
-      expect([f, /apps\/authority|from "authority/.test(read(f))]).toEqual([f, false]);
+      expect([f, importsAuthority(f)]).toEqual([f, false]);
     }
     for (const f of files("apps/authority/src", /\.ts$/)) expect([f, /\.\.\/\.\.\/(apps|composer)|apps\/composer/.test(read(f))]).toEqual([f, false]);
   });
