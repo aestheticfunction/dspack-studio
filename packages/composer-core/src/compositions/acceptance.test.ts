@@ -58,9 +58,11 @@ interface World {
   facts: Facts;
 }
 
-let sessions = 0;
+/** Each case's host session is named after the case, so a case added to the table changes no other case's ids. */
+let naming = "boundary";
+const sessionOf = (name: string) => `s2a${name.replace(/[^a-z0-9]/g, "")}`.padEnd(16, "0").slice(0, 64);
 async function world(options: { journal?: CommitmentJournal; pending?: PersistedCommitment[] } = {}): Promise<World> {
-  const session = `s2acase${String(++sessions).padStart(12, "0")}`;
+  const session = sessionOf(naming);
   const host = await createHost({ session, governor: g, compositions: Object.values(cs), ...(options.journal ? { journal: options.journal } : {}), ...(options.pending ? { pending: options.pending } : {}) });
   for (const [id, a] of Object.entries(approvals)) host.approve(id, a);
   return { host, facts: { governor: g, approval: { ...approvals }, shownBeforeWithdrawal: false } };
@@ -71,6 +73,13 @@ async function show(w: World, id: string, input: { data?: any; state?: string })
   if (!r.ok) throw new Error(`refused: ${r.refusal.reason}`);
   w.facts.shownBeforeWithdrawal = false;
   return r.instance;
+}
+
+/** A person withdraws the composition's approval: the surface shown now was shown before it. */
+function withdraw(w: World, id: string) {
+  w.host.withdraw(id);
+  w.facts.approval[id] = null;
+  if (w.host.current()?.composition === id) w.facts.shownBeforeWithdrawal = true;
 }
 
 /** The event a renderer sends for a bound action, its context resolved from the values given. */
@@ -129,7 +138,7 @@ export const CASES: Case[] = [
   { id: "accept-choose", covers: "successful", setup: async () => { const w = await world(); const r = await results(w); return { w, step: { act: press(r, "choose", 1) } }; } },
   { id: "accept-reserve", covers: "successful", setup: async () => { const w = await world(); const c = await confirm(w); return { w, step: { act: press(c, "reserve") } }; } },
   { id: "accept-after-failed", covers: "failed", setup: async () => { const w = await world(); const { key } = await reserved(w); w.host.settle(key, "failed"); const again = await confirm(w); return { w, step: { act: press(again, "reserve") } }; } },
-  { id: "accept-after-restore-fresh-surface", covers: "withdrawn", setup: async () => { const w = await world(); await results(w); w.host.withdraw("hotel-results"); const fresh = (await recheck(g, cs["hotel-results"]!)).approval!; w.host.restore("hotel-results", fresh); w.facts.approval["hotel-results"] = fresh; const r = await results(w); return { w, step: { act: press(r, "choose") } }; } },
+  { id: "accept-after-restore-fresh-surface", covers: "withdrawn", setup: async () => { const w = await world(); await results(w); withdraw(w, "hotel-results"); const fresh = (await recheck(g, cs["hotel-results"]!)).approval!; w.host.restore("hotel-results", fresh); w.facts.approval["hotel-results"] = fresh; const r = await results(w); return { w, step: { act: press(r, "choose") } }; } },
 
   // Malformed (the message itself; actionOfMessage, unchanged by S2a).
   { id: "malformed-not-object", covers: "malformed", setup: async () => { const w = await world(); await results(w); return { w, step: { message: "choose" } }; } },
@@ -140,7 +149,8 @@ export const CASES: Case[] = [
   // Stale.
   { id: "stale-nothing-shown", covers: "stale", setup: async () => { const w = await world(); return { w, step: { act: { name: "choose", surfaceId: "hotel-results-nothing-1", sourceComponentId: "x", context: {} } } }; } },
   { id: "stale-replaced", covers: "stale", setup: async () => { const w = await world(); const first = await results(w); await show(w, "hotel-results", { data: ds.two }); return { w, step: { act: press(first, "choose") } }; } },
-  { id: "stale-before-withdrawn", covers: "stale", setup: async () => { const w = await world(); const first = await results(w); await results(w); w.host.withdraw("hotel-results"); return { w, step: { act: press(first, "choose") } }; } },
+  { id: "stale-before-duplicate", covers: "stale", setup: async () => { const w = await world(); const { c } = await reserved(w); return { w, step: { act: { ...press(c, "reserve"), surfaceId: `${c.surfaceId}0` } } }; } },
+  { id: "stale-before-withdrawn", covers: "stale", setup: async () => { const w = await world(); const first = await results(w); await results(w); withdraw(w, "hotel-results"); return { w, step: { act: press(first, "choose") } }; } },
 
   // Duplicate, locked, pending and unknown.
   { id: "duplicate-same-surface-pending", covers: "duplicate", setup: async () => { const w = await world(); const { c } = await reserved(w); return { w, step: { act: press(c, "reserve") } }; } },
@@ -148,7 +158,7 @@ export const CASES: Case[] = [
   { id: "duplicate-same-surface-succeeded", covers: "duplicate", setup: async () => { const w = await world(); const { c, key } = await reserved(w); w.host.settle(key, "succeeded"); return { w, step: { act: press(c, "reserve") } }; } },
   { id: "locked-pending", covers: "pending", setup: async () => { const w = await world(); const { c } = await reserved(w); return { w, step: { act: press(c, "back") } }; } },
   { id: "locked-failed", covers: "failed", setup: async () => { const w = await world(); const { c, key } = await reserved(w); w.host.settle(key, "failed"); return { w, step: { act: press(c, "back") } }; } },
-  { id: "duplicate-before-withdrawn", covers: "duplicate", setup: async () => { const w = await world(); const { c } = await reserved(w); w.host.withdraw("hotel-results"); return { w, step: { act: press(c, "reserve") } }; } },
+  { id: "duplicate-before-withdrawn", covers: "duplicate", setup: async () => { const w = await world(); const { c } = await reserved(w); withdraw(w, "hotel-results"); return { w, step: { act: press(c, "reserve") } }; } },
   { id: "duplicate-earlier-pending", covers: "pending", setup: async () => { const w = await world({ pending: [await persisted("hotel-results", "pending", "hotel-results-earlier00000000000-9/reserve/reserve")] }); const c = await confirm(w); return { w, step: { act: press(c, "reserve") } }; } },
   { id: "duplicate-earlier-unknown", covers: "unknown", setup: async () => { const w = await world({ pending: [await persisted("hotel-results", "unknown", "hotel-results-earlier00000000000-9/reserve/reserve")] }); const c = await confirm(w); return { w, step: { act: press(c, "reserve") } }; } },
   { id: "earlier-succeeded-not-blocking", covers: "successful", setup: async () => { const w = await world({ pending: [await persisted("hotel-results", "succeeded", "hotel-results-earlier00000000000-9/reserve/reserve")] }); const c = await confirm(w); return { w, step: { act: press(c, "reserve") } }; } },
@@ -157,13 +167,14 @@ export const CASES: Case[] = [
   { id: "accepted-journal-kept", covers: "successful", setup: async () => { const w = await world({ journal: journal(true) }); const c = await confirm(w); return { w, step: { act: press(c, "reserve") } }; } },
 
   // Withdrawn.
-  { id: "withdrawn-now", covers: "withdrawn", setup: async () => { const w = await world(); const r = await results(w); w.host.withdraw("hotel-results"); w.facts.approval["hotel-results"] = null; return { w, step: { act: press(r, "choose") } }; } },
-  { id: "withdrawn-shown-before-restore", covers: "withdrawn", setup: async () => { const w = await world(); const r = await results(w); w.host.withdraw("hotel-results"); const fresh = (await recheck(g, cs["hotel-results"]!)).approval!; w.host.restore("hotel-results", fresh); w.facts.approval["hotel-results"] = fresh; w.facts.shownBeforeWithdrawal = true; return { w, step: { act: press(r, "choose") } }; } },
-  { id: "withdrawn-before-needs-recheck", covers: "withdrawn", setup: async () => { const w = await world(); const r = await results(w); w.host.withdraw("hotel-results"); w.facts.approval["hotel-results"] = null; const edited = contract(); edited.rules.find((x: any) => x.id === "rule.review-offers-alternatives").rationale += " (edited)"; w.facts.governor = await governorFor(edited); w.host.setGovernor(w.facts.governor); return { w, step: { act: press(r, "choose") } }; } },
+  { id: "withdrawn-now", covers: "withdrawn", setup: async () => { const w = await world(); const r = await results(w); withdraw(w, "hotel-results"); return { w, step: { act: press(r, "choose") } }; } },
+  { id: "withdrawn-shown-before-restore", covers: "withdrawn", setup: async () => { const w = await world(); const r = await results(w); withdraw(w, "hotel-results"); const fresh = (await recheck(g, cs["hotel-results"]!)).approval!; w.host.restore("hotel-results", fresh); w.facts.approval["hotel-results"] = fresh; return { w, step: { act: press(r, "choose") } }; } },
+  { id: "withdrawn-before-needs-recheck", covers: "withdrawn", setup: async () => { const w = await world(); const r = await results(w); withdraw(w, "hotel-results"); const edited = contract(); edited.rules.find((x: any) => x.id === "rule.review-offers-alternatives").rationale += " (edited)"; w.facts.governor = await governorFor(edited); w.host.setGovernor(w.facts.governor); return { w, step: { act: press(r, "choose") } }; } },
 
   // Needs re-check.
   { id: "needs-recheck-rules-changed", covers: "stale", setup: async () => { const w = await world(); const r = await results(w); const edited = contract(); edited.rules.find((x: any) => x.id === "rule.review-offers-alternatives").requiredSubComponents[0].min = 4; w.facts.governor = await governorFor(edited); w.host.setGovernor(w.facts.governor); return { w, step: { act: press(r, "choose") } }; } },
   { id: "needs-recheck-surface-pins", covers: "stale", setup: async () => { const w = await world(); const r = await results(w); const edited = contract(); edited.rules.find((x: any) => x.id === "rule.review-offers-alternatives").rationale += " (edited)"; w.facts.governor = await governorFor(edited); w.host.setGovernor(w.facts.governor); const again = (await recheck(w.facts.governor, cs["hotel-results"]!)).approval!; w.host.approve("hotel-results", again); w.facts.approval["hotel-results"] = again; return { w, step: { act: press(r, "choose") } }; } },
+  { id: "needs-recheck-approval-before-surface", covers: "stale", setup: async () => { const w = await world(); const r = await results(w); const edited = contract(); edited.rules.find((x: any) => x.id === "rule.review-offers-alternatives").rationale += " (edited)"; const g2 = await governorFor(edited); w.host.setGovernor(g2); const again = (await recheck(g2, cs["hotel-results"]!)).approval!; w.host.approve("hotel-results", again); w.facts.approval["hotel-results"] = again; w.host.setGovernor(g); return { w, step: { act: press(r, "choose") } }; } },
   { id: "needs-recheck-before-confirmation", covers: "unauthorized", setup: async () => { const w = await world(); const r = await results(w); const edited = contract(); edited.rules.find((x: any) => x.id === "rule.review-offers-alternatives").requiredSubComponents[0].min = 4; w.facts.governor = await governorFor(edited); w.host.setGovernor(w.facts.governor); return { w, step: { act: { name: "reserve", surfaceId: r.surfaceId, sourceComponentId: "reserve", context: {} } } }; } },
 
   // Needs confirmation, unauthorized.
@@ -175,6 +186,7 @@ export const CASES: Case[] = [
   // Payload mismatch.
   { id: "payload-extra-key", covers: "malformed", setup: async () => { const w = await world(); const r = await results(w); const e = press(r, "choose"); return { w, step: { act: { ...e, context: { ...e.context, injected: "x" } } } }; } },
   { id: "payload-extra-keys", covers: "malformed", setup: async () => { const w = await world(); const r = await results(w); const e = press(r, "choose"); return { w, step: { act: { ...e, context: { ...e.context, b_key: 1, a_key: "<b>" } } } }; } },
+  { id: "payload-extra-before-value", covers: "malformed", setup: async () => { const w = await world(); const r = await results(w); const e = press(r, "choose"); return { w, step: { act: { ...e, context: { hotelId: "h-999", injected: "x" } } } }; } },
   { id: "payload-value", covers: "malformed", setup: async () => { const w = await world(); const r = await results(w); const e = press(r, "choose"); return { w, step: { act: { ...e, context: { ...e.context, hotelId: "h-999" } } } }; } },
   { id: "payload-missing", covers: "malformed", setup: async () => { const w = await world(); const r = await results(w); return { w, step: { act: { ...press(r, "choose"), context: {} } } }; } },
   { id: "payload-before-input", covers: "malformed", setup: async () => { const w = await world(); const s = await search(w); const e = press(s, "search", 0, { ...VALID, guests: "99" }); return { w, step: { act: { ...e, context: { ...e.context, extra: "1" } } }, next: nextSearch }; } },
@@ -200,6 +212,7 @@ export const CASES: Case[] = [
   { id: "settle-same-final", covers: "duplicate", setup: async () => { const w = await world(); const { key } = await reserved(w); w.host.settle(key, "succeeded"); return { w, step: { settle: [key, "succeeded"] } }; } },
   { id: "settle-conflict", covers: "failed", setup: async () => { const w = await world(); const { key } = await reserved(w); w.host.settle(key, "failed"); return { w, step: { settle: [key, "succeeded"] } }; } },
   { id: "settle-unknown-key", covers: "unknown", setup: async () => { const w = await world(); await reserved(w); return { w, step: { settle: ["hotel-results-nosuchkey000000000-1/reserve/reserve", "succeeded"] } }; } },
+  { id: "settle-unknown-key-before-invalid", covers: "cancelled", setup: async () => { const w = await world(); await reserved(w); return { w, step: { settle: ["hotel-results-nosuchkey000000000-1/reserve/reserve", "cancelled"] } }; } },
   { id: "settle-not-a-key", covers: "malformed", setup: async () => { const w = await world(); await reserved(w); return { w, step: { settle: [42, "succeeded"] } }; } },
   { id: "settle-pending", covers: "pending", setup: async () => { const w = await world(); const { key } = await reserved(w); return { w, step: { settle: [key, "pending"] } }; } },
   { id: "settle-cancelled", covers: "cancelled", setup: async () => { const w = await world(); const { key } = await reserved(w); return { w, step: { settle: [key, "cancelled"] } }; } },
@@ -283,6 +296,7 @@ function hostAnswer(r: ActResult | SettleResult) {
 const JOURNAL_REFUSES = new Set(["duplicate-journal", "unrecorded-journal", "settle-journal-conflict", "settle-journal-unrecorded"]);
 
 export async function runCase(c: Case) {
+  naming = c.id;
   const { w, step, next } = await c.setup();
   const data = await stateOf(w);
   const pure = pureAnswer(step, data, w.host.current(), w.host.commitments());
@@ -298,6 +312,7 @@ describe("S2a: the host's answers, case by case, are exactly those recorded befo
 
   it("the table covers every refusal code and every settlement code, and each case once", () => {
     expect(new Set(CASES.map((c) => c.id)).size).toBe(CASES.length);
+    expect(new Set(CASES.map((c) => sessionOf(c.id))).size).toBe(CASES.length);
     if (!RECORD) expect(Object.keys(golden).sort()).toEqual(CASES.map((c) => c.id).sort());
   });
 
@@ -459,13 +474,13 @@ describe("S2a: what the pure functions read, return and never trust", () => {
   it("a favourable judgment reflects only the state supplied: it is not authorization (N8)", async () => {
     const w = await world();
     const r = await results(w);
-    w.host.withdraw("hotel-results");
+    withdraw(w, "hotel-results");
     const truth = await stateOf(w);
     const e = press(r, "choose");
     expect(w.host.act(e)).toMatchObject({ accepted: false, code: "withdrawn" });
     expect(judgeAction(truth.surface, truth.state, e)).toMatchObject({ accepted: false, refusal: { code: "withdrawn" } });
     // Told otherwise, the function judges what it is told. Authority is the caller's state, never this judgment.
-    expect(judgeAction(truth.surface, { ...truth.state!, withdrawn: false }, e)).toMatchObject({ accepted: true });
+    expect(judgeAction(truth.surface, { ...truth.state!, withdrawn: false, shownBeforeWithdrawal: false, approval: truth.state!.governed }, e)).toMatchObject({ accepted: true });
     expect(w.host.act(e)).toMatchObject({ accepted: false, code: "withdrawn" });
   });
 
