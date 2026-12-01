@@ -1,0 +1,129 @@
+Reviewers' probes, rerun on 2026-12-01 at the accepted S1b head c0a9dce (local miniflare/workerd; local evidence only).
+Each file was copied into apps/authority/probes/, run with pnpm vitest run, and removed. Provenance: PROBES.md.
+
+== auth-privacy.probe.test.ts (recovered final version), with the reviewer's filter: -t "AUTH: token|PRIV-1"
+   (filtered to the lines the reviewer's own command printed)
+AUTH concurrent first sign-in, tenants seen by each subject: [ 1, 0 ]
+canary statuses: malformed body=400, non-object body=400, invalid utf-8 + marker=400, content-type=415, request header value=403, cookie=401, identity headers=401, version segment=404, role segment=400, extra segment=400, encoded path=400, method=400, sidecarVersion=400, baseSha256=422, expectedSha256=409, definition id=422, definition deep unknown key=422, definition status=422, oversized=413, approve: every field=400, restore: ids=400, disable with a body=400, token type=401, token common_name=401, token issuer=401, token email non-string=401, token subject, known email=403, token garbage=401
+log keys seen: code,event,generation,op,personId,projectId,requestId,route,sequence,status
+ ✓ probes/o-auth-privacy.probe.test.ts (11 tests | 2 skipped) 7119ms
+ Test Files  1 passed (1)
+      Tests  9 passed | 2 skipped (11)
+
+== The follow-up review's probes: r-directory, r-toolchain, r-n1n2-core
+
+ RUN  v3.2.7 <repo>/apps/authority
+
+stdout | probes/r-directory.probe.test.ts > B2: the principal's age, its stamp, and many in-flight requests > P1 again: with delivery incomplete, many in-flight requests still commit (now the documented behaviour), and stop once the fence arrives
+B2/P1 in-flight commits during incomplete delivery: 7 of 7
+
+stdout | probes/r-directory.probe.test.ts > B2: the principal's age, its stamp, and many in-flight requests > P1 again: with delivery incomplete, many in-flight requests still commit (now the documented behaviour), and stop once the fence arrives
+B2/P1 repeat: {
+  outcome: 'unchanged',
+  changed: false,
+  epoch: 3,
+  fenced: 1,
+  of: 1,
+  complete: true
+}
+
+stdout | probes/r-n1n2-core.probe.test.ts > N1: the trust root is only the issuer's published keys > a configured ACCESS_JWKS is ignored: a token signed by the configured key is refused, the issuer's key is accepted
+N1: { planted: '401', plantedSameKid: '401', issuer: '200:1' } { bundleMentionsAccessJwks: false, bundleCallsLocalKeySet: true }
+
+stdout | probes/r-toolchain.probe.test.ts > T1: A at epoch 1, B at epoch 2, A again at epoch 3, with restarts and an inactive project > no approval or validation from another epoch ever counts again; only a fresh explicit approval does
+T1 approve audit: definition.approve:ok:e1 | definition.approve:stale-validation:e2 | definition.approve:ok:e2 | definition.approve:stale-validation:e3 | definition.approve:stale-validation:e3 | definition.approve:ok:e3
+
+stdout | probes/r-toolchain.probe.test.ts > T2: only the build the active epoch names serves projects; barrier; forged or stale observations at the object > holds across a transition, at the Worker and at the object
+T2: {"bEarly":{"read":503,"validate":503,"submit":503,"grant":503,"whoami":200},"inviteUnderInactiveBuild":200,"aBarrier":{"read":200,"validate":503,"submit":503,"grant":200,"whoami":200},"withdrawDuringBarrier":200,"bBarrier":{"read":503,"validate":503,"submit":503,"grant":503,"whoami":200},"bActive":{"read":200,"validate":200,"submit":200,"grant":200,"whoami":200},"aAfter":{"read":503,"validate":503,"submit":503,"grant":503,"whoami":200}}
+
+stdout | probes/r-directory.probe.test.ts > B2: the principal's age, its stamp, and many in-flight requests > P2 again: the stamp precedes the read, so a slow directory read ages the principal; refused by age alone
+B2/P2 stamp relative to the read: { stampBeforeRead: true, ageAtUse: 10522 }
+
+stdout | probes/r-directory.probe.test.ts > B2: the principal's age, its stamp, and many in-flight requests > P3 again: lifetime and future tolerance are separate limits
+B2/P3: { lifetimeMs: 10000, futureToleranceMs: 1000 } {
+  within: 'ok',
+  beyond: 'authority-unavailable',
+  formerlyAccepted: 'authority-unavailable',
+  old: 'authority-unavailable',
+  fresh: 'ok'
+}
+
+stdout | probes/r-toolchain.probe.test.ts > T2: only the build the active epoch names serves projects; barrier; forged or stale observations at the object > holds across a transition, at the Worker and at the object
+T2 at the object: {"control":"ok","otherBuildSameEpoch":"authority-unavailable","otherBuildOldEpoch":"authority-unavailable","ownBuildOlderEpoch":"authority-unavailable","epochZero":"authority-unavailable","emptyBuild":"authority-unavailable","barrierFlagValidate":"authority-unavailable","barrierFlagRead":"ok"}
+
+stdout | probes/r-directory.probe.test.ts > B3: two admins removing each other > the loser is refused: no false success, no fence, no successful audit; exactly one admin is removed
+B3: {"loser":"forbidden","winner":{"outcome":"changed","changed":true,"epoch":3,"fenced":1,"of":1,"complete":true},"bIsAdmin":true,"aIsAdmin":false,"bEpochUnchanged":true,"fencesForB":0,"auditOnB":[],"auditByA":[{"op":"admin.revoke","target":null,"outcome":"forbidden"}],"guardRows":0}
+
+stdout | probes/r-directory.probe.test.ts > B4: the actor's standing is checked in the transaction that writes, for every tenant-level mutation > removal first: each of the five in-flight operations by the removed admin is refused, changes nothing, and is audited as refused
+B4 removal first: {
+  'admin.revoke': 'forbidden',
+  'person.disable': 'forbidden',
+  'person.enable': 'forbidden',
+  'person.invite': 'forbidden',
+  'project.create': 'forbidden'
+} audit by b: [{"op":"admin.revoke","target":null,"outcome":"forbidden"},{"op":"person.disable","target":null,"outcome":"forbidden"},{"op":"person.enable","target":null,"outcome":"forbidden"},{"op":"person.invite","target":null,"outcome":"forbidden"},{"op":"project.create","target":null,"outcome":"forbidden"}]
+
+stdout | probes/r-directory.probe.test.ts > B4: the actor's standing is checked in the transaction that writes, for every tenant-level mutation > a target that moved inside the operation is re-read: the second admin's disable is a truthful no-op, with one epoch step and one ok
+B4 target moved: { outcome: 'unchanged', epoch: 3, auditOnZ: [ 'ok', 'unchanged' ] }
+
+stdout | probes/r-directory.probe.test.ts > the guard itself, in the local D1 > a failed guard rolls back statements before and after it in the same batch, and leaves no guard row; a passing one commits and clears
+guard failure message: D1_ERROR: CHECK constraint failed: target: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_CHECK) | rows written: 0 | guard rows: 0
+
+ ✓ probes/r-directory.probe.test.ts (12 tests) 14586ms
+   ✓ B2: the principal's age, its stamp, and many in-flight requests > P1 again: with delivery incomplete, many in-flight requests still commit (now the documented behaviour), and stop once the fence arrives  620ms
+   ✓ B2: the principal's age, its stamp, and many in-flight requests > P2 again: the stamp precedes the read, so a slow directory read ages the principal; refused by age alone  10638ms
+   ✓ B4: the actor's standing is checked in the transaction that writes, for every tenant-level mutation > removal first: each of the five in-flight operations by the removed admin is refused, changes nothing, and is audited as refused  495ms
+   ✓ B4: the actor's standing is checked in the transaction that writes, for every tenant-level mutation > operation first: each commits, is audited ok with its target, and the later removal of the actor undoes none of it  421ms
+stdout | probes/r-toolchain.probe.test.ts > T3: requests observed before begin, the drain, and what contains a drain that is too short > before-begin observations are decided only within their lifetime; nothing made under the old epoch stands after activation
+T3: {"during":"ok","flagged":"authority-unavailable","early":"not-drained","stale":"authority-unavailable","forced":"ok","underB":{"state":"needs-recheck"},"useForced":"stale-validation"}
+
+stdout | probes/r-toolchain.probe.test.ts > T3: requests observed before begin, the drain, and what contains a drain that is too short > the drain is whatever the operator passes: begin accepts zero and negative drains (recorded)
+T3 drain floor: {
+  zeroDrainActivatedImmediately: 'activated',
+  negativeNotBeforeInPast: true,
+  codeMaximumDrain: 13000
+}
+
+stdout | probes/r-toolchain.probe.test.ts > T4: abandoned and concurrent transitions; the record's own guards; inconsistent directory state > epochs only rise, one pending at a time, abandon restores service without reviving or reusing anything
+T4 record guards: {"replaceEpoch":"toolchain epochs only rise: SQLITE_CONSTRAINT (extended: SQL","lowerEpoch":"toolchain epochs only rise: SQLITE_CONSTRAINT (extended: SQL","secondActive":"UNIQUE constraint failed: toolchain_epochs.state: SQLITE_CON","reactivateRetired":"toolchain states only move forward: SQLITE_CONSTRAINT (exten","renameBuild":"toolchain states only move forward: SQLITE_CONSTRAINT (exten","upsertBuild":"toolchain epochs only rise: SQLITE_CONSTRAINT (extended: SQL","deleteEpoch":"toolchain epochs are never deleted: SQLITE_CONSTRAINT (exten","replaceAudit":"directory_audit is insert-only: SQLITE_CONSTRAINT (extended:","deleteAudit":"directory_audit is insert-only: SQLITE_CONSTRAINT (extended:"}
+
+ ✓ probes/r-toolchain.probe.test.ts (6 tests) 20701ms
+   ✓ T1: A at epoch 1, B at epoch 2, A again at epoch 3, with restarts and an inactive project > no approval or validation from another epoch ever counts again; only a fresh explicit approval does  7097ms
+   ✓ T2: only the build the active epoch names serves projects; barrier; forged or stale observations at the object > holds across a transition, at the Worker and at the object  4593ms
+   ✓ T3: requests observed before begin, the drain, and what contains a drain that is too short > before-begin observations are decided only within their lifetime; nothing made under the old epoch stands after activation  3323ms
+   ✓ T3: requests observed before begin, the drain, and what contains a drain that is too short > the drain is whatever the operator passes: begin accepts zero and negative drains (recorded)  746ms
+   ✓ T4: abandoned and concurrent transitions; the record's own guards; inconsistent directory state > epochs only rise, one pending at a time, abandon restores service without reviving or reusing anything  2975ms
+   ✓ T4: abandoned and concurrent transitions; the record's own guards; inconsistent directory state > no epoch, or an unreadable one, refuses every project operation; the tenant can still be administered  950ms
+stdout | probes/r-n1n2-core.probe.test.ts > N1: the trust root is only the issuer's published keys > the issuer path: one fetch then cache; unreachable keys refuse; a rotation is followed after the cooldown, the old key served from cache until then
+N1 issuer path: {
+  down: '401',
+  up: [ '200:1', '200:1', '200:1' ],
+  fetchesAfterThree: 2,
+  newNow: '401',
+  oldCached: '200:1',
+  newLater: '200:1',
+  oldLater: '401',
+  fetches: 3
+}
+
+stdout | probes/r-n1n2-core.probe.test.ts > N2: replacement and collision in the Worker runtime's own SQLite, every migration applied > workerd: every attempt on a historical record is refused and every record is byte-for-byte as seeded; Node agrees
+N2 workerd: attempts 25 accepted [] | sample error: definitions is insert-only: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_TRIGGER)
+
+stdout | probes/r-n1n2-core.probe.test.ts > N2: replacement and collision in the Worker runtime's own SQLite, every migration applied > workerd, recorded: the object's own epoch mark and project binding in `meta` are guarded against a lowering UPDATE only
+N2 meta (not a historical record; no code path does this): {
+  'toolchain epoch lowered by INSERT OR REPLACE': 'accepted',
+  'toolchain epoch lowered by UPDATE OR REPLACE of the key': 'accepted',
+  'toolchain epoch removed by DELETE': 'accepted',
+  'project binding rewritten by UPDATE': 'accepted'
+} epoch row now: [] project binding now: [ { value: 'OTHER' } ]
+
+ ✓ probes/r-n1n2-core.probe.test.ts (7 tests) 65631ms
+   ✓ N1: the trust root is only the issuer's published keys > a configured ACCESS_JWKS is ignored: a token signed by the configured key is refused, the issuer's key is accepted  876ms
+   ✓ N1: the trust root is only the issuer's published keys > the issuer path: one fetch then cache; unreachable keys refuse; a rotation is followed after the cooldown, the old key served from cache until then  62854ms
+   ✓ the object's core: age and toolchain epoch are checked again in the authorizing commit > a principal that outlives its lifetime during the preparation is refused at the commit; held briefly, it is decided  1385ms
+
+ Test Files  3 passed (3)
+      Tests  25 passed (25)
+   Start at  11:21:40
+   Duration  67.16s (transform 813ms, setup 0ms, collect 2.69s, tests 100.92s, environment 0ms, prepare 227ms)
+

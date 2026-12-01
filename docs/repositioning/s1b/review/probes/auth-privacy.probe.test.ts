@@ -203,13 +203,13 @@ describe("PRIV-1: canary positions beyond the suite's", () => {
     await send("sidecarVersion", "POST", P("candidates"), { body: cand({ ...pk("project-setup"), status: "approved" }, { sidecarVersion: M }) });
     await send("baseSha256", "POST", P("candidates"), { body: cand({ ...pk("project-setup"), status: "approved" }, { baseSha256: MHEX + MHEX }) });
     await send("expectedSha256", "POST", P("candidates"), { body: cand({ ...pk("project-setup"), status: "approved" }, { expectedSha256: MHEX + MHEX }) });
-    await send("definition id", "POST", P("candidates"), { body: cand({ ...pk("project-setup"), status: "approved", id: M }) });
+    await send("definition id", "POST", P("candidates"), { body: cand({ ...pk("project-setup"), status: "approved", id: `Bad ${M}!` }) });
     await send("definition deep unknown key", "POST", P("candidates"), { body: cand({ ...pk("project-setup"), status: "approved", [M]: { [M]: [M] } }) });
     await send("definition status", "POST", P("candidates"), { body: cand({ ...pk("project-setup"), status: M }) });
     await send("oversized", "POST", P("candidates"), { body: cand({ ...pk("project-setup"), status: "approved", summary: M.repeat(4000) }) });
     await send("approve: every field", "POST", P("definitions/hotel-results/1/approvals"), { body: { definitionSha256: M, protocolVersion: M, validationId: M, expectedGeneration: M, approved: M, checks: [M] } });
     await send("restore: ids", "POST", P("definitions/hotel-results/1/restorations"), { body: { definitionSha256: MHEX + MHEX, protocolVersion: "1.0", validationId: MHEX, withdrawalIds: [M, MHEX] } });
-    await send("whoami body", "GET", "/admin/v1/whoami", { raw: JSON.stringify({ schema: "composer.authority/1", [M]: M }), headers: { "content-type": "application/json" } });
+    await send("disable with a body", "POST", `/admin/v1/t/${t.tenantId}/people/${owner.personId}/disable`, { body: { [M]: M }, token: await t.admin.token() });
     // Tokens: verified ones carrying the marker in claims that are read, and unverified ones.
     const keys = w.keys;
     const now = Math.floor(Date.now() / 1000);
@@ -226,7 +226,7 @@ describe("PRIV-1: canary positions beyond the suite's", () => {
 
   it("none is accepted as data, and the marker is in no response, no log line and no persisted byte", () => {
     console.info("canary statuses:", responses.map((r) => `${r.what}=${r.status}`).join(", "));
-    for (const r of responses) expect([r.what, r.status >= 400 || r.what === "whoami body"]).toEqual([r.what, true]);
+    for (const r of responses) expect([r.what, r.status >= 400]).toEqual([r.what, true]);
     for (const r of responses) for (const m of [M, MHEX]) expect([r.what, r.text.includes(m)]).toEqual([r.what, false]);
     expect(w.a.logs.length).toBeGreaterThan(25);
     for (const line of w.a.logs) for (const m of [M, MHEX]) expect(line.includes(m)).toBe(false);
