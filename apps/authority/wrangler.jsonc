@@ -1,0 +1,41 @@
+// The authority Worker (S1b): a PROPOSED configuration, for review only. It is not deployed, there is no deploy
+// workflow for it, and nothing it names exists in any Cloudflare account. The tests read it and run the same
+// bindings in the local Worker runtime (workerd, through miniflare).
+//
+// - Its own name: it is not the composer Worker, and nothing reaches it through the public Composer deployment.
+// - No routes, no workers.dev subdomain and no preview URLs: it has no address until a person decides one.
+// - Observability: Worker logs on, so the authority's own closed log events (src/log.ts) are kept, but invocation
+//   logs off (no request URL, header or body is recorded by the platform) and traces off.
+// - A CPU limit per request.
+// - Access settings are deliberately unset: without ACCESS_ISSUER and ACCESS_AUD the Worker refuses every request
+//   (ID-6). The only trust root is the issuer's published keys (src/auth.ts); no setting can supply a key.
+// - The principal's lifetime and future tolerance (B2), stated explicitly at their defaults: 10 s and 1 s. Values
+//   outside their limits (1 to 10 s, and 0 to 2 s) refuse every request.
+// - A toolchain epoch must name this build in the directory before it serves any project (B1, src/toolchain.ts).
+// - The D1 database id is a placeholder of zeros: there is no database.
+{
+  "name": "composer-authority",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-08",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "invocation_logs": false },
+    "traces": { "enabled": false }
+  },
+  "limits": { "cpu_ms": 1000 },
+  "vars": { "PRINCIPAL_TTL_MS": "10000", "PRINCIPAL_FUTURE_TOLERANCE_MS": "1000" },
+  "durable_objects": {
+    "bindings": [{ "name": "PROJECTS", "class_name": "ProjectAuthority" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ProjectAuthority"] }],
+  "d1_databases": [
+    {
+      "binding": "DIRECTORY",
+      "database_name": "composer-authority-directory",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations/d1"
+    }
+  ]
+}

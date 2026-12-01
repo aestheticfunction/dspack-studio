@@ -1,0 +1,48 @@
+The independent review's probes (review/probes/), rerun locally on 2026-12-01.
+
+== At the reviewed head 19d7f70 (the probes as delivered, in apps/authority/probes/) ==
+✓ probes/o2.probe.test.ts > P1: incomplete delivery is not limited to one in-flight request > N stale principals of a removed admin, and one principal reused, all commit at an unfenced object 815ms
+✓ probes/lifecycle.probe.test.ts > L1: AUTH-6 across a toolchain transition and a rollback > A -> B (nobody re-approves) -> A: the approval made under A is `approved` again without any person acting
+✓ probes/lifecycle.probe.test.ts > L2: interleaving between preparation and commit, in the object's core > a withdrawal decided inside an approval's preparation refuses the approval at its commit 44
+✓ probes/lifecycle.probe.test.ts > L2: interleaving between preparation and commit, in the object's core > a withdrawal and its restoration inside an approval's preparation: the approval (older vali
+✓ probes/lifecycle.probe.test.ts > L2: interleaving between preparation and commit, in the object's core > the approver's role revoked inside the preparation refuses the approval 22ms
+✓ probes/lifecycle.probe.test.ts > L2: interleaving between preparation and commit, in the object's core > two restorations of the same withdrawal: the one committing second is refused; one approval
+✓ probes/lifecycle.probe.test.ts > L2: interleaving between preparation and commit, in the object's core > a restoration prepared against withdrawal W1 cannot restore a later withdrawal W2 (compare-
+✓ probes/lifecycle.probe.test.ts > L2: interleaving between preparation and commit, in the object's core > an approval from before a withdrawal never stands again after a restoration in another prot
+✓ probes/lifecycle.probe.test.ts > L3: the insert-only guards, on SQLite with the object's own schema > UPDATE and DELETE abort; INSERT OR REPLACE silently replaces a definition and an audit row (de
+✓ probes/o2.probe.test.ts > P2: where the age bound starts > readAt is stamped after the directory reads: a person observation older than the bound is still accepted 10754ms
+✓ probes/o2.probe.test.ts > P2: where the age bound starts > a principal dated up to the bound in the future is accepted (so skew can extend the window toward 2x) 114ms
+✓ probes/o2.probe.test.ts > P4: directory-level administration in flight > a removed tenant admin's in-flight tenant operations still commit (no standing re-check in the directory write) 387ms
+✓ probes/o2.probe.test.ts > P4: directory-level administration in flight > two admins removing each other: the loser is answered changed:true and audited ok, though nothing changed 209ms
+✓ probes/o2.probe.test.ts > P6: ordering controls that should hold > a never-used project's object is fenced by the fan-out, and refuses a stale principal on its first decision 142ms
+✓ probes/o2.probe.test.ts > P6: ordering controls that should hold > disable, enable, disable: a principal read while enabled is refused after the second disablement 186ms
+✓ probes/o2.probe.test.ts > P6: ordering controls that should hold > the fence op and the object are not reachable through any public route or a forged internal body 107ms
+Tests  16 passed (16)
+
+== At the remediated code (two import shims: PRINCIPAL_TTL_MS is now a configurable limit, and the L2 principal carries its toolchain observation) ==
+✓ probes/o2.probe.test.ts > P1: incomplete delivery is not limited to one in-flight request > N stale principals of a removed admin, and one principal reused, all commit at an unfenced object 705ms
+× probes/lifecycle.probe.test.ts > L1: AUTH-6 across a toolchain transition and a rollback > A -> B (nobody re-approves) -> A: the approval made under A is `approved` again without any person acting 
+→ Cannot read properties of undefined (reading 'definitions')
+✓ probes/lifecycle.probe.test.ts > L2: interleaving between preparation and commit, in the object's core > a withdrawal decided inside an approval's preparation refuses the approval at its commit 49
+✓ probes/lifecycle.probe.test.ts > L2: interleaving between preparation and commit, in the object's core > a withdrawal and its restoration inside an approval's preparation: the approval (older vali
+✓ probes/lifecycle.probe.test.ts > L2: interleaving between preparation and commit, in the object's core > the approver's role revoked inside the preparation refuses the approval 25ms
+✓ probes/lifecycle.probe.test.ts > L2: interleaving between preparation and commit, in the object's core > two restorations of the same withdrawal: the one committing second is refused; one approval
+✓ probes/lifecycle.probe.test.ts > L2: interleaving between preparation and commit, in the object's core > a restoration prepared against withdrawal W1 cannot restore a later withdrawal W2 (compare-
+✓ probes/lifecycle.probe.test.ts > L2: interleaving between preparation and commit, in the object's core > an approval from before a withdrawal never stands again after a restoration in another prot
+✓ probes/lifecycle.probe.test.ts > L3: the insert-only guards, on SQLite with the object's own schema > UPDATE and DELETE abort; INSERT OR REPLACE silently replaces a definition and an audit row (de
+× probes/o2.probe.test.ts > P2: where the age bound starts > readAt is stamped after the directory reads: a person observation older than the bound is still accepted 10690ms
+→ expected false to be true // Object.is equality
+× probes/o2.probe.test.ts > P2: where the age bound starts > a principal dated up to the bound in the future is accepted (so skew can extend the window toward 2x) 104ms
+→ expected false to be true // Object.is equality
+× probes/o2.probe.test.ts > P4: directory-level administration in flight > a removed tenant admin's in-flight tenant operations still commit (no standing re-check in the directory write) 278ms
+→ forbidden
+× probes/o2.probe.test.ts > P4: directory-level administration in flight > two admins removing each other: the loser is answered changed:true and audited ok, though nothing changed 160ms
+→ forbidden
+✓ probes/o2.probe.test.ts > P6: ordering controls that should hold > a never-used project's object is fenced by the fan-out, and refuses a stale principal on its first decision 142ms
+✓ probes/o2.probe.test.ts > P6: ordering controls that should hold > disable, enable, disable: a principal read while enabled is refused after the second disablement 240ms
+✓ probes/o2.probe.test.ts > P6: ordering controls that should hold > the fence op and the object are not reachable through any public route or a forged internal body 112ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+Tests  5 failed | 11 passed (16)
+
+== L3 again, with every migration applied as the object applies them (a third shim) ==
+× L3: INSERT OR REPLACE silently replaces a definition and an audit row -> refused now (expected false to be true)

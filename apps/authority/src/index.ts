@@ -1,0 +1,275 @@
+/**
+ * The authority Worker (S1b). Stateless: it verifies a person's Access token (auth.ts), resolves them in the
+ * directory (directory.ts), and routes by resolved ids to the project's object (project.ts), which decides.
+ *
+ * Every request, in order: configuration (missing or malformed refuses everything, ID-6); the route, from a closed
+ * table; for writes, the custom request header and the origin; the token; the path's ids (they select, never grant,
+ * ID-2); the body (JSON only, size-limited, the API's schema version, then field by field); the directory; the
+ * object. Nothing about a request is logged but closed codes and server ids (log.ts), and no refusal repeats a value.
+ */
+import artifact from "../generated/prepared-gates.json";
+import lock from "../prepared-gates.lock.json";
+import { accessConfig, verifyPerson, type AccessEnv, type Identity } from "./auth";
+import { createProject, disablePerson, enablePerson, fencesDelivered, grantee, invitePerson, newId, projectPrincipal, readToolchain, revokeTenantAdmin, tenantPerson, whoami, type TenantPerson } from "./directory";
+import { createEngine } from "./engine";
+import { BARRIER_OPS, callProject, principalLimits, projectStub, type InternalRequest, type InternalResponse, type Op, type ProjectEnv } from "./internal";
+import { errorClass, log } from "./log";
+import { projectAuthority } from "./project-object";
+import { HTTP_STATUS, Refusal, refusalBody } from "./refusals";
+import { check, COMPOSITION_ID, opaque, read, ROLES, SCHEMA } from "./schema";
+
+// Startup: the engine, from the build-time gate preparation verified against its lock. No fallback.
+const engine = await createEngine(artifact, lock);
+
+export const ProjectAuthority = projectAuthority(() => engine);
+
+export interface Env extends ProjectEnv, AccessEnv {
+  /** Origins a browser may send writes from, comma-separated. Unset: a write that names any origin is refused. */
+  ALLOWED_ORIGINS?: string;
+}
+
+export const LIMITS = { candidate: 64 * 1024, other: 16 * 1024 } as const;
+
+type Route = {
+  name: string;
+  method: "GET" | "POST" | "PUT" | "DELETE";
+  path: string[];
+  /** A project operation, or a tenant-level one handled against the directory. */
+  op?: Op;
+  limit?: number;
+};
+
+/** The closed route table. `:x` is a path parameter. */
+const ROUTES: Route[] = [
+  { name: "whoami", method: "GET", path: ["whoami"] },
+  { name: "project.create", method: "POST", path: ["t", ":tenant", "projects"] },
+  { name: "person.invite", method: "POST", path: ["t", ":tenant", "people"] },
+  { name: "person.disable", method: "POST", path: ["t", ":tenant", "people", ":person", "disable"] },
+  { name: "person.enable", method: "POST", path: ["t", ":tenant", "people", ":person", "enable"] },
+  { name: "admin.revoke", method: "DELETE", path: ["t", ":tenant", "admins", ":person"] },
+  { name: "role.grant", method: "PUT", path: ["t", ":tenant", "p", ":project", "members", ":person"], op: "grant-role" },
+  { name: "role.revoke", method: "DELETE", path: ["t", ":tenant", "p", ":project", "members", ":person", ":role"], op: "revoke-role" },
+  { name: "candidate.submit", method: "POST", path: ["t", ":tenant", "p", ":project", "candidates"], op: "submit", limit: LIMITS.candidate },
+  { name: "candidate.packaged", method: "POST", path: ["t", ":tenant", "p", ":project", "candidates", "packaged"], op: "submit-packaged" },
+  { name: "definition.validate", method: "POST", path: ["t", ":tenant", "p", ":project", "definitions", ":composition", ":version", "validations"], op: "validate" },
+  { name: "definition.approve", method: "POST", path: ["t", ":tenant", "p", ":project", "definitions", ":composition", ":version", "approvals"], op: "approve" },
+  { name: "definition.withdraw", method: "POST", path: ["t", ":tenant", "p", ":project", "definitions", ":composition", ":version", "withdrawals"], op: "withdraw" },
+  { name: "definition.restore", method: "POST", path: ["t", ":tenant", "p", ":project", "definitions", ":composition", ":version", "restorations"], op: "restore" },
+  { name: "read.definitions", method: "GET", path: ["t", ":tenant", "p", ":project", "definitions"], op: "definitions" },
+  { name: "read.authority", method: "GET", path: ["t", ":tenant", "p", ":project", "authority"], op: "authority" },
+  { name: "read.audit", method: "GET", path: ["t", ":tenant", "p", ":project", "audit"], op: "audit" },
+];
+
+function match(method: string, pathname: string): { route: Route; params: Record<string, string> } | null {
+  if (!pathname.startsWith("/admin/v1/")) return null;
+  const segments = pathname.slice("/admin/v1/".length).split("/");
+  for (const route of ROUTES) {
+    if (route.method !== method || route.path.length !== segments.length) continue;
+    const params: Record<string, string> = {};
+    if (route.path.every((p, i) => (p.startsWith(":") ? ((params[p.slice(1)] = segments[i]!), segments[i] !== "") : p === segments[i]))) return { route, params };
+  }
+  return null;
+}
+
+const HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" };
+
+function answer(status: number, body: Record<string, unknown>): Response {
+  return new Response(JSON.stringify({ schema: SCHEMA, ...body }), { status, headers: HEADERS });
+}
+
+/** The body, if any: JSON only, at most `limit` bytes (counted as read, whatever the headers say). */
+async function body(request: Request, limit: number): Promise<unknown> {
+  const declared = request.headers.get("content-length");
+  if (declared !== null && (!/^\d{1,12}$/.test(declared) || Number(declared) > limit)) throw new Refusal("too-large");
+  if (!request.body) return undefined;
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > limit) {
+      await reader.cancel();
+      throw new Refusal("too-large");
+    }
+    chunks.push(value);
+  }
+  if (size === 0) return undefined;
+  const type = request.headers.get("content-type") ?? "";
+  if (!/^application\/json(\s*;\s*charset=utf-8)?$/i.test(type.trim())) throw new Refusal("unsupported-media-type");
+  const bytes = new Uint8Array(size);
+  let at = 0;
+  for (const c of chunks) {
+    bytes.set(c, at);
+    at += c.byteLength;
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(new TextDecoder("utf-8", { fatal: true, ignoreBOM: false }).decode(bytes));
+  } catch {
+    throw new Refusal("invalid-request");
+  }
+  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) throw new Refusal("invalid-request");
+  // Every body carries the API's schema version (S0 5); it is checked here and not passed on.
+  const { schema, ...rest } = parsed as Record<string, unknown>;
+  if (schema !== SCHEMA) throw new Refusal("unsupported-version", [{ field: "schema", code: schema === undefined ? "required" : "range" }]);
+  return rest;
+}
+
+/** A route's body must be absent or carry no fields at all. */
+function empty(b: unknown): void {
+  if (b !== undefined) read(b, {});
+}
+
+function requireAdmin(person: TenantPerson): void {
+  if (!person.tenantAdmin) throw new Refusal("forbidden");
+}
+
+/**
+ * Deliver a reduction's fences to each project's object, directly. Each object records the fence (with every other
+ * fence still outstanding for it) before it decides anything else; a delivered fence leaves the outbox. A project
+ * whose object cannot be reached keeps its fence in the outbox, carried by the next request to that project.
+ */
+async function fanOut(env: Env, actor: TenantPerson, projects: Array<{ projectId: string }>): Promise<{ fenced: number; of: number; complete: boolean }> {
+  let fenced = 0;
+  // A fence needs no particular toolchain (it only refuses), so it is delivered whatever the toolchain state.
+  const toolchain = (await readToolchain(env.DIRECTORY)) ?? { epoch: 0, build: "", transition: false };
+  await Promise.all(
+    projects.map(async ({ projectId }) => {
+      try {
+        const { results } = await env.DIRECTORY.prepare(`SELECT person_id, epoch FROM fence_outbox WHERE project_id = ?1`).bind(projectId).all<{ person_id: string; epoch: number }>();
+        const fences = results.map((f) => ({ personId: f.person_id, epoch: f.epoch }));
+        if (fences.length === 0) {
+          fenced++;
+          return;
+        }
+        const r = await callProject(projectStub(env, actor.tenantId, projectId), { principal: { kind: "person", ...actor, projectId, fences, readAt: Date.now(), toolchain }, op: "fence", params: {}, body: undefined });
+        if (r.fenced) {
+          await fencesDelivered(env.DIRECTORY, projectId, fences);
+          fenced++;
+        }
+      } catch (error) {
+        log("error", { op: "fence", projectId, errorClass: errorClass(error) });
+      }
+    }),
+  );
+  log("fence.fanout", { tenantId: actor.tenantId, personId: actor.personId, fenced, of: projects.length });
+  return { fenced, of: projects.length, complete: fenced === projects.length };
+}
+
+async function tenantOperation(name: string, env: Env, identity: Identity, params: Record<string, string>, b: unknown): Promise<unknown> {
+  if (name === "whoami") {
+    empty(b);
+    return { people: await whoami(env.DIRECTORY, identity) };
+  }
+  const tenantId = opaque(params.tenant);
+  const actor = await tenantPerson(env.DIRECTORY, tenantId, identity);
+  requireAdmin(actor);
+  switch (name) {
+    case "project.create":
+      return createProject(env.DIRECTORY, actor, read<{ slug: string }>(b, { slug: check.slug }).slug);
+    case "person.invite":
+      return invitePerson(env.DIRECTORY, actor, read<{ email: string }>(b, { email: check.email }).email);
+    case "person.enable":
+      empty(b);
+      return enablePerson(env.DIRECTORY, actor, opaque(params.person));
+    case "person.disable":
+    case "admin.revoke": {
+      empty(b);
+      const target = opaque(params.person);
+      const reduced = name === "person.disable" ? await disablePerson(env.DIRECTORY, actor, target) : await revokeTenantAdmin(env.DIRECTORY, actor, target);
+      // A reduction that changed nothing (it had already happened) still resumes any outstanding delivery.
+      const delivery = await fanOut(env, actor, reduced.fences);
+      return { outcome: reduced.outcome, changed: reduced.changed, epoch: reduced.epoch, ...delivery };
+    }
+  }
+  throw new Refusal("invalid-request");
+}
+
+async function projectOperation(route: Route, env: Env, identity: Identity, params: Record<string, string>, b: unknown, url: URL): Promise<InternalResponse> {
+  const tenantId = opaque(params.tenant);
+  const projectId = opaque(params.project);
+  const internal: InternalRequest["params"] = {};
+  if (params.person !== undefined) internal.person = opaque(params.person);
+  if (params.role !== undefined) {
+    if (!(ROLES as readonly string[]).includes(params.role)) throw new Refusal("invalid-request", [{ field: "role", code: "range" }]);
+    internal.role = params.role;
+  }
+  if (params.composition !== undefined) {
+    if (!COMPOSITION_ID.test(params.composition) || params.composition.length > 100 || !/^[1-9]\d{0,5}$/.test(params.version ?? "")) throw new Refusal("unknown");
+    internal.composition = params.composition;
+    internal.version = Number(params.version);
+  }
+  if (route.op === "audit") {
+    const after = url.searchParams.get("after");
+    const keys = [...url.searchParams.keys()];
+    if (keys.some((k) => k !== "after") || (after !== null && !/^\d{1,15}$/.test(after))) throw new Refusal("invalid-request", after !== null && !/^\d{1,15}$/.test(after) ? [{ field: "after", code: "format" }] : [], keys.filter((k) => k !== "after").length);
+    if (after !== null) internal.after = Number(after);
+  } else if (url.search !== "") {
+    throw new Refusal("invalid-request", [], [...url.searchParams.keys()].length);
+  }
+  if (route.method === "GET" || route.op === "revoke-role") empty(b);
+  const principal = await projectPrincipal(env.DIRECTORY, tenantId, projectId, identity);
+  // B1: only the build the directory's active toolchain epoch names may serve a project, and nothing that can create
+  // authority runs while a transition is pending. The object checks both again, in its commit.
+  if (principal.toolchain.build !== engine.build || (principal.toolchain.transition && BARRIER_OPS.includes(route.op!))) throw new Refusal("authority-unavailable");
+  let target: InternalRequest["target"];
+  if (route.op === "grant-role") {
+    // Tenant admins only; the object checks it again, with the fences, in the commit that grants.
+    if (!principal.tenantAdmin) throw new Refusal("forbidden");
+    const g = await grantee(env.DIRECTORY, tenantId, internal.person!);
+    if (!g) throw new Refusal("unknown");
+    target = g;
+  }
+  const r = await callProject(projectStub(env, tenantId, projectId), { principal, op: route.op!, params: internal, target, body: b });
+  if (r.fenced) await fencesDelivered(env.DIRECTORY, projectId, principal.fences);
+  return r;
+}
+
+async function handle(request: Request, env: Env): Promise<{ status: number; body: Record<string, unknown>; route: string; code?: string }> {
+  const config = accessConfig(env);
+  if (!config || !env.DIRECTORY || !env.PROJECTS || !principalLimits(env)) throw Object.assign(new Refusal("authority-unavailable"), { route: "none" });
+  const url = new URL(request.url);
+  const found = match(request.method, url.pathname);
+  if (!found) throw Object.assign(new Refusal("invalid-request"), { route: "none" });
+  const { route, params } = found;
+  try {
+    if (route.method !== "GET") {
+      // A write needs the API's own header, which a cross-site form cannot send, and an allowed origin if any.
+      if (request.headers.get("X-Composer-Request") !== "1") throw new Refusal("forbidden");
+      const origin = request.headers.get("Origin");
+      const allowed = (env.ALLOWED_ORIGINS ?? "").split(",").map((o) => o.trim()).filter(Boolean);
+      if (origin !== null && !allowed.includes(origin)) throw new Refusal("forbidden");
+    }
+    const identity = await verifyPerson(request, config);
+    if (!identity) throw new Refusal("unauthenticated");
+    const b = await body(request, route.limit ?? LIMITS.other);
+    if (!route.op) return { status: 200, body: { ok: true, result: await tenantOperation(route.name, env, identity, params, b) }, route: route.name };
+    const r = await projectOperation(route, env, identity, params, b, url);
+    if (!r.ok) return { status: r.status, body: { ok: false, refusal: r.refusal }, route: route.name, code: r.refusal?.code };
+    return { status: 200, body: { ok: true, result: r.result, authority: r.authority }, route: route.name };
+  } catch (error) {
+    throw Object.assign(error instanceof Error ? error : new Error("unknown"), { route: route.name });
+  }
+}
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const requestId = newId();
+    try {
+      const { status, body, route, code } = await handle(request, env);
+      log("request", { requestId, route, status, ...(code ? { code } : {}) });
+      return answer(status, body);
+    } catch (error) {
+      const route = (error as { route?: string }).route ?? "none";
+      if (error instanceof Refusal) {
+        const status = HTTP_STATUS[error.code];
+        log("request", { requestId, route, status, code: error.code });
+        return answer(status, { ok: false, refusal: refusalBody(error) });
+      }
+      log("error", { requestId, route, errorClass: errorClass(error) });
+      return answer(503, { ok: false, refusal: { code: "authority-unavailable" } });
+    }
+  },
+};
