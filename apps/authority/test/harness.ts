@@ -3,8 +3,9 @@
  * bindings the proposed configuration declares (wrangler.jsonc), persisted to a temporary directory so that the
  * stored bytes can be inspected and a restart keeps the state. Nothing is sent to Cloudflare.
  *
- * Identity: the tests generate their own RSA signing key and give its public half to the Worker as ACCESS_JWKS,
- * so tokens are verified by the same code and library a deployment would use. There is no bypass.
+ * Identity: the tests generate their own RSA signing key and publish its public half at the issuer's own key address,
+ * through the local runtime's outbound handler (`issuer` below), so tokens are verified by the same code and library a
+ * deployment would use. There is no bypass.
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { buildIdentity } from "../src/build";
@@ -148,8 +149,11 @@ export async function migrateDirectory(db: D1Database): Promise<void> {
   }
 }
 
-/** This build's identity, as the deployment preflight computes it from the lock it deploys (build.ts). */
-export const buildOf = (lockJson: unknown) => buildIdentity(lockJson);
+/** A bundle's build identity, as a deployment preflight computes it: its source digest and its lock (build.ts). */
+export const buildOf = (lockJson: unknown, sourceSha256: string) => buildIdentity(lockJson, sourceSha256);
+
+/** The principal bounds an epoch records for Workers configured with `env` (S1c): exactly their configured limits. */
+export const boundsOf = (env: Record<string, string> = PRINCIPAL_ENV) => ({ lifetimeMs: Number(env.PRINCIPAL_TTL_MS ?? 10_000), toleranceMs: Number(env.PRINCIPAL_FUTURE_TOLERANCE_MS ?? 1_000) });
 
 export const hex = (n = 32) => [...crypto.getRandomValues(new Uint8Array(n / 2))].map((b) => b.toString(16).padStart(2, "0")).join("");
 

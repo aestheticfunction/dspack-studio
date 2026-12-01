@@ -28,6 +28,11 @@ const SEED = [
   `INSERT INTO principal_fences (person_id, epoch, seq) VALUES ('m', 5, 6)`,
   `INSERT INTO audit (at, actor_kind, op, outcome_code, generation) VALUES ('t', 'person', 'definition.approve', 'forbidden', 0)`,
   `UPDATE meta SET value = '1' WHERE key = 'toolchain_epoch'`,
+  // S1c
+  `INSERT INTO audiences (audience_id, slug, created_by, seq) VALUES ('au1', 'partners', 'p', 7)`,
+  `INSERT INTO publications (publication_id, composition, version, definition_sha256, message_version, approval_id, approval_generation, audience_id, toolchain_epoch, build_sha256, pins_json, published_by, seq) VALUES ('pub1', 'c', 1, 'h1', '0.9.1', 'a1', 0, 'au1', 1, 'b', '{}', 'p', 8)`,
+  `INSERT INTO credentials (credential_id, label, audience_id, scopes_json, created_by, created_seq, expires_at_ms) VALUES ('cr1', 'agent', 'au1', '["discover"]', 'p', 9, 99)`,
+  `INSERT INTO credential_secrets (credential_id, slot, secret_sha256, not_after_ms, created_seq) VALUES ('cr1', 1, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', NULL, 9)`,
 ];
 
 /** Each tries to replace or overwrite a guarded row; every one must be refused. */
@@ -44,9 +49,27 @@ const ATTACKS: Array<[string, string]> = [
   ["member, a second live grant replacing the first", `INSERT OR REPLACE INTO members (person_id, role, granted_by, granted_seq) VALUES ('m', 'approver', 'x', 9)`],
   ["fence, lowered by replacement", `INSERT OR REPLACE INTO principal_fences (person_id, epoch, seq) VALUES ('m', 1, 9)`],
   ["toolchain epoch, lowered", `UPDATE meta SET value = '0' WHERE key = 'toolchain_epoch'`],
+  // S1c
+  ["audience, INSERT OR REPLACE", `INSERT OR REPLACE INTO audiences (audience_id, slug, created_by, seq) VALUES ('au1', 'other', 'x', 99)`],
+  ["audience, renamed", `UPDATE audiences SET slug = 'other' WHERE audience_id = 'au1'`],
+  ["publication, INSERT OR REPLACE", `INSERT OR REPLACE INTO publications (publication_id, composition, version, definition_sha256, message_version, approval_id, approval_generation, audience_id, toolchain_epoch, build_sha256, pins_json, published_by, seq) VALUES ('pub1', 'c', 1, 'h1', '1.0', 'a1', 9, 'au1', 9, 'b', '{}', 'x', 99)`],
+  ["publication, a second live one replacing the first", `INSERT OR REPLACE INTO publications (publication_id, composition, version, definition_sha256, message_version, approval_id, approval_generation, audience_id, toolchain_epoch, build_sha256, pins_json, published_by, seq) VALUES ('pub2', 'c', 1, 'h1', '0.9.1', 'a1', 0, 'au1', 1, 'b', '{}', 'x', 99)`],
+  ["publication, approval rebound", `UPDATE publications SET approval_id = 'v1' WHERE publication_id = 'pub1'`],
+  ["publication, epoch moved", `UPDATE publications SET toolchain_epoch = 9 WHERE publication_id = 'pub1'`],
+  ["publication, DELETE", `DELETE FROM publications`],
+  ["credential, INSERT OR REPLACE", `INSERT OR REPLACE INTO credentials (credential_id, label, audience_id, scopes_json, created_by, created_seq, expires_at_ms) VALUES ('cr1', 'agent', 'au1', '["discover","act"]', 'x', 99, 999999)`],
+  ["credential, expiry extended", `UPDATE credentials SET expires_at_ms = 999999 WHERE credential_id = 'cr1'`],
+  ["credential, scopes widened", `UPDATE credentials SET scopes_json = '["discover","session","act"]' WHERE credential_id = 'cr1'`],
+  ["credential, audience moved", `UPDATE credentials SET audience_id = 'au2' WHERE credential_id = 'cr1'`],
+  ["credential, DELETE", `DELETE FROM credentials`],
+  ["secret, replaced", `INSERT OR REPLACE INTO credential_secrets (credential_id, slot, secret_sha256, not_after_ms, created_seq) VALUES ('cr1', 1, 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', NULL, 99)`],
+  ["secret, a second slot reusing a hash", `INSERT OR REPLACE INTO credential_secrets (credential_id, slot, secret_sha256, not_after_ms, created_seq) VALUES ('cr1', 2, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', NULL, 99)`],
+  ["secret, rewritten", `UPDATE credential_secrets SET secret_sha256 = 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb' WHERE credential_id = 'cr1'`],
+  ["secret, DELETE", `DELETE FROM credential_secrets`],
 ];
-const CHECK = [`SELECT definition_sha256 FROM definitions`, `SELECT ok FROM validations`, `SELECT message_version FROM approvals`, `SELECT outcome_code FROM audit`, `SELECT withdrawal_id, restored_generation FROM withdrawals`, `SELECT granted_by FROM members`, `SELECT epoch FROM principal_fences`];
-const EXPECTED = [[{ definition_sha256: "h1" }], [{ ok: 1 }], [{ message_version: "0.9.1" }], [{ outcome_code: "forbidden" }], [{ withdrawal_id: "w1", restored_generation: null }], [{ granted_by: "p" }], [{ epoch: 5 }]];
+const CHECK = [`SELECT definition_sha256 FROM definitions`, `SELECT ok FROM validations`, `SELECT message_version FROM approvals`, `SELECT outcome_code FROM audit`, `SELECT withdrawal_id, restored_generation FROM withdrawals`, `SELECT granted_by FROM members`, `SELECT epoch FROM principal_fences`, `SELECT slug FROM audiences`, `SELECT approval_id, toolchain_epoch, revoked_seq FROM publications`, `SELECT expires_at_ms, scopes_json, audience_id, revoked_seq FROM credentials`, `SELECT slot, secret_sha256, not_after_ms FROM credential_secrets`];
+const EXPECTED = [[{ definition_sha256: "h1" }], [{ ok: 1 }], [{ message_version: "0.9.1" }], [{ outcome_code: "forbidden" }], [{ withdrawal_id: "w1", restored_generation: null }], [{ granted_by: "p" }], [{ epoch: 5 }], [{ slug: "partners" }], [{ approval_id: "a1", toolchain_epoch: 1, revoked_seq: null }], [{ expires_at_ms: 99, scopes_json: '["discover"]', audience_id: "au1", revoked_seq: null }], [{ slot: 1, secret_sha256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", not_after_ms: null }]];
+const REFUSED = /insert-only|only rises|UNIQUE|PRIMARY KEY|revoked once|never deleted|deadline once/;
 
 describe("N2 in the Worker runtime's SQLite", () => {
   let mf: Miniflare;
@@ -67,7 +90,7 @@ describe("N2 in the Worker runtime's SQLite", () => {
 
   it("refuses every replacement, upsert and ignored collision, and every row stays as it was", async () => {
     const results = await run(ATTACKS.map(([, s]) => s));
-    for (const [i, [name]] of ATTACKS.entries()) expect([name, results[i]!.ok, /insert-only|only rises|UNIQUE|PRIMARY KEY/.test(results[i]!.error ?? "")]).toEqual([name, false, true]);
+    for (const [i, [name]] of ATTACKS.entries()) expect([name, results[i]!.ok, REFUSED.test(results[i]!.error ?? "")]).toEqual([name, false, true]);
     const after = await run(CHECK);
     expect(after.map((r) => r.rows)).toEqual(EXPECTED);
   });
@@ -80,8 +103,21 @@ describe("N2 in the Worker runtime's SQLite", () => {
       `UPDATE principal_fences SET epoch = 6, seq = 12 WHERE person_id = 'm'`,
       `UPDATE meta SET value = '2' WHERE key = 'toolchain_epoch'`,
       `INSERT INTO members (person_id, role, granted_by, granted_seq) VALUES ('m', 'approver', 'p', 13)`,
+      // S1c: a publication revoked once, a credential revoked once, a secret's deadline set once, a new secret slot
+      `UPDATE publications SET revoked_seq = 14, revoked_by = 'p', revoke_reason = 'revoked' WHERE publication_id = 'pub1'`,
+      `UPDATE credentials SET revoked_seq = 15, revoked_by = 'p' WHERE credential_id = 'cr1'`,
+      `UPDATE credential_secrets SET not_after_ms = 50 WHERE credential_id = 'cr1' AND slot = 1`,
+      `INSERT INTO credential_secrets (credential_id, slot, secret_sha256, not_after_ms, created_seq) VALUES ('cr1', 2, 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc', NULL, 16)`,
     ]);
-    expect(results.map((r) => r.ok)).toEqual([true, true, true, true, true, true]);
+    expect(results.map((r) => r.ok)).toEqual([true, true, true, true, true, true, true, true, true, true]);
+    // ...and each only once: nothing is revived, un-revoked or extended.
+    const again = await run([
+      `UPDATE publications SET revoked_seq = NULL, revoke_reason = NULL WHERE publication_id = 'pub1'`,
+      `UPDATE publications SET revoked_seq = 99, revoke_reason = 'toolchain' WHERE publication_id = 'pub1'`,
+      `UPDATE credentials SET revoked_seq = NULL, revoked_by = NULL WHERE credential_id = 'cr1'`,
+      `UPDATE credential_secrets SET not_after_ms = 999999 WHERE credential_id = 'cr1' AND slot = 1`,
+    ]);
+    for (const r of again) expect([r.ok, REFUSED.test(r.error ?? "")]).toEqual([false, true]);
   });
 });
 

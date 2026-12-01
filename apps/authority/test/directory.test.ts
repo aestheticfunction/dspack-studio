@@ -174,10 +174,10 @@ describe("B4: a removed admin's in-flight directory operations (the review's P4)
   }
   const operations = (db: D1Database, staleB: TenantPerson, s: { c: Person; d: Person; e: Person }) => ({
     "remove another admin": () => revokeTenantAdmin(db, staleB, s.c.personId),
-    "enable a disabled person": () => enablePerson(db, staleB, s.d.personId),
+    "enable a disabled person": () => enablePerson(db, staleB, s.d.personId, w.build),
     "disable a person": () => disablePerson(db, staleB, s.e.personId),
-    invite: () => invitePerson(db, staleB, `late.${Date.now()}.${Math.random().toString(36).slice(2)}@example.test`),
-    "create a project": () => createProject(db, staleB, `late-${Math.random().toString(36).slice(2, 10)}`),
+    invite: () => invitePerson(db, staleB, `late.${Date.now()}.${Math.random().toString(36).slice(2)}@example.test`, w.build),
+    "create a project": () => createProject(db, staleB, `late-${Math.random().toString(36).slice(2, 10)}`, w.build),
   });
 
   it("removal first: every one of b's in-flight writes is refused, changes nothing, and is audited as refused", async () => {

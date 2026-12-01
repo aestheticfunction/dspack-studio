@@ -1,5 +1,5 @@
 /**
- * The closed set of refusal codes (S0 section 5), as far as S1b uses them. A refusal is a code, optionally with
+ * The closed set of refusal codes (S0 section 5), as far as S1b and S1c use them. A refusal is a code, optionally with
  * `fields`: each a field name from the server's own request schema (never one a client invented) and a code. Unknown
  * client fields are counted, never named. No refusal carries a value a client sent.
  */
@@ -28,6 +28,8 @@ export const REFUSAL_CODES = [
   "not-withdrawn",
   "needs-recheck",
   "unsafe",
+  // S1c: a publication whose approval is not the one that stands, or a credential operation with nothing to act on
+  "ineligible",
 ] as const;
 export type RefusalCode = (typeof REFUSAL_CODES)[number];
 
@@ -71,6 +73,7 @@ export const HTTP_STATUS: Record<RefusalCode, number> = {
   "not-withdrawn": 409,
   "needs-recheck": 422,
   unsafe: 422,
+  ineligible: 422,
 };
 
 /** The JSON a refusal is sent as: the code, the server's own field names, a count of unknown ones. */

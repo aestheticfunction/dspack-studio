@@ -1,6 +1,9 @@
 /**
- * The authority Worker (S1b). Stateless: it verifies a person's Access token (auth.ts), resolves them in the
- * directory (directory.ts), and routes by resolved ids to the project's object (project.ts), which decides.
+ * The authority Worker (S1b, S1c). Stateless: it verifies a person's Access token (auth.ts), resolves them in the
+ * directory (directory.ts), and routes by resolved ids to the project's object (project.ts), which decides. An agent's
+ * request (S1c: `GET /agent/v1/whoami` only) carries a project credential instead (credential.ts): the Worker checks
+ * its format, hashes its secret, finds its project from the directory's locator, and the object decides. An agent's
+ * credential reaches no administration route, and a person's token reaches no agent route (ID-7).
  *
  * Every request, in order: configuration (missing or malformed refuses everything, ID-6); the route, from a closed
  * table; for writes, the custom request header and the origin; the token; the path's ids (they select, never grant,
@@ -10,7 +13,9 @@
 import artifact from "../generated/prepared-gates.json";
 import lock from "../prepared-gates.lock.json";
 import { accessConfig, verifyPerson, type AccessEnv, type Identity } from "./auth";
-import { createProject, disablePerson, enablePerson, fencesDelivered, grantee, invitePerson, newId, projectPrincipal, readToolchain, revokeTenantAdmin, tenantPerson, whoami, type TenantPerson } from "./directory";
+import { SOURCE_SHA256 } from "./build";
+import { credentialText, newSecret, parseBearer, secretDigest } from "./credential";
+import { agentRoute, createProject, disablePerson, enablePerson, fencesDelivered, grantee, invitePerson, newId, projectPrincipal, readToolchain, revokeTenantAdmin, tenantPerson, whoami, type AgentPrincipal, type TenantPerson } from "./directory";
 import { createEngine } from "./engine";
 import { BARRIER_OPS, callProject, principalLimits, projectStub, type InternalRequest, type InternalResponse, type Op, type ProjectEnv } from "./internal";
 import { errorClass, log } from "./log";
@@ -19,7 +24,7 @@ import { HTTP_STATUS, Refusal, refusalBody } from "./refusals";
 import { check, COMPOSITION_ID, opaque, read, ROLES, SCHEMA } from "./schema";
 
 // Startup: the engine, from the build-time gate preparation verified against its lock. No fallback.
-const engine = await createEngine(artifact, lock);
+const engine = await createEngine(artifact, lock, SOURCE_SHA256);
 
 export const ProjectAuthority = projectAuthority(() => engine);
 
@@ -58,15 +63,28 @@ const ROUTES: Route[] = [
   { name: "read.definitions", method: "GET", path: ["t", ":tenant", "p", ":project", "definitions"], op: "definitions" },
   { name: "read.authority", method: "GET", path: ["t", ":tenant", "p", ":project", "authority"], op: "authority" },
   { name: "read.audit", method: "GET", path: ["t", ":tenant", "p", ":project", "audit"], op: "audit" },
+  // S1c: publication and credentials (publishers)
+  { name: "audience.create", method: "POST", path: ["t", ":tenant", "p", ":project", "audiences"], op: "audience-create" },
+  { name: "publication.create", method: "POST", path: ["t", ":tenant", "p", ":project", "publications"], op: "publish" },
+  { name: "publication.revoke", method: "DELETE", path: ["t", ":tenant", "p", ":project", "publications", ":publication"], op: "unpublish" },
+  { name: "read.publications", method: "GET", path: ["t", ":tenant", "p", ":project", "publications"], op: "publications" },
+  { name: "credential.issue", method: "POST", path: ["t", ":tenant", "p", ":project", "credentials"], op: "credential-issue" },
+  { name: "credential.rotate", method: "POST", path: ["t", ":tenant", "p", ":project", "credentials", ":credential", "rotation"], op: "credential-rotate" },
+  { name: "credential.revoke", method: "DELETE", path: ["t", ":tenant", "p", ":project", "credentials", ":credential"], op: "credential-revoke" },
+  { name: "read.credentials", method: "GET", path: ["t", ":tenant", "p", ":project", "credentials"], op: "credentials" },
 ];
 
-function match(method: string, pathname: string): { route: Route; params: Record<string, string> } | null {
-  if (!pathname.startsWith("/admin/v1/")) return null;
-  const segments = pathname.slice("/admin/v1/".length).split("/");
-  for (const route of ROUTES) {
+/** The agent routes (S1c): one, which exists only to prove authentication. Discovery, sessions and actions are later. */
+const AGENT_ROUTES: Route[] = [{ name: "agent.whoami", method: "GET", path: ["whoami"], op: "agent-whoami" }];
+
+function match(method: string, pathname: string): { route: Route; params: Record<string, string>; agent: boolean } | null {
+  const agent = pathname.startsWith("/agent/v1/");
+  if (!agent && !pathname.startsWith("/admin/v1/")) return null;
+  const segments = pathname.slice((agent ? "/agent/v1/" : "/admin/v1/").length).split("/");
+  for (const route of agent ? AGENT_ROUTES : ROUTES) {
     if (route.method !== method || route.path.length !== segments.length) continue;
     const params: Record<string, string> = {};
-    if (route.path.every((p, i) => (p.startsWith(":") ? ((params[p.slice(1)] = segments[i]!), segments[i] !== "") : p === segments[i]))) return { route, params };
+    if (route.path.every((p, i) => (p.startsWith(":") ? ((params[p.slice(1)] = segments[i]!), segments[i] !== "") : p === segments[i]))) return { route, params, agent };
   }
   return null;
 }
@@ -134,7 +152,7 @@ function requireAdmin(person: TenantPerson): void {
 async function fanOut(env: Env, actor: TenantPerson, projects: Array<{ projectId: string }>): Promise<{ fenced: number; of: number; complete: boolean }> {
   let fenced = 0;
   // A fence needs no particular toolchain (it only refuses), so it is delivered whatever the toolchain state.
-  const toolchain = (await readToolchain(env.DIRECTORY)) ?? { epoch: 0, build: "", transition: false };
+  const toolchain = (await readToolchain(env.DIRECTORY)) ?? { epoch: 0, build: "", transition: false, lifetimeMs: 0, toleranceMs: 0 };
   await Promise.all(
     projects.map(async ({ projectId }) => {
       try {
@@ -167,13 +185,14 @@ async function tenantOperation(name: string, env: Env, identity: Identity, param
   const actor = await tenantPerson(env.DIRECTORY, tenantId, identity);
   requireAdmin(actor);
   switch (name) {
+    // Raising standing, or creating anything, is this build's only if the active toolchain epoch names it (S1c).
     case "project.create":
-      return createProject(env.DIRECTORY, actor, read<{ slug: string }>(b, { slug: check.slug }).slug);
+      return createProject(env.DIRECTORY, actor, read<{ slug: string }>(b, { slug: check.slug }).slug, engine.build);
     case "person.invite":
-      return invitePerson(env.DIRECTORY, actor, read<{ email: string }>(b, { email: check.email }).email);
+      return invitePerson(env.DIRECTORY, actor, read<{ email: string }>(b, { email: check.email }).email, engine.build);
     case "person.enable":
       empty(b);
-      return enablePerson(env.DIRECTORY, actor, opaque(params.person));
+      return enablePerson(env.DIRECTORY, actor, opaque(params.person), engine.build);
     case "person.disable":
     case "admin.revoke": {
       empty(b);
@@ -201,6 +220,12 @@ async function projectOperation(route: Route, env: Env, identity: Identity, para
     internal.composition = params.composition;
     internal.version = Number(params.version);
   }
+  // A publication's or credential's id selects within the project; a malformed one selects nothing.
+  for (const k of ["publication", "credential"] as const) {
+    if (params[k] === undefined) continue;
+    if (!/^[0-9a-f]{32}$/.test(params[k])) throw new Refusal("unknown");
+    internal[k] = params[k];
+  }
   if (route.op === "audit") {
     const after = url.searchParams.get("after");
     const keys = [...url.searchParams.keys()];
@@ -209,8 +234,8 @@ async function projectOperation(route: Route, env: Env, identity: Identity, para
   } else if (url.search !== "") {
     throw new Refusal("invalid-request", [], [...url.searchParams.keys()].length);
   }
-  if (route.method === "GET" || route.op === "revoke-role") empty(b);
-  const principal = await projectPrincipal(env.DIRECTORY, tenantId, projectId, identity);
+  if (route.method === "GET" || route.method === "DELETE") empty(b);
+  const principal = await projectPrincipal(env.DIRECTORY, tenantId, projectId, identity, principalLimits(env)!);
   // B1: only the build the directory's active toolchain epoch names may serve a project, and nothing that can create
   // authority runs while a transition is pending. The object checks both again, in its commit.
   if (principal.toolchain.build !== engine.build || (principal.toolchain.transition && BARRIER_OPS.includes(route.op!))) throw new Refusal("authority-unavailable");
@@ -222,9 +247,39 @@ async function projectOperation(route: Route, env: Env, identity: Identity, para
     if (!g) throw new Refusal("unknown");
     target = g;
   }
-  const r = await callProject(projectStub(env, tenantId, projectId), { principal, op: route.op!, params: internal, target, body: b });
+  // Issuance and rotation (O13): the secret is generated here, from the cryptographic random source, and only its hash
+  // goes to the object. The plaintext is returned to the publisher once, in this response, and nowhere else.
+  let secret: string | undefined;
+  let issued: InternalRequest["issued"];
+  if (route.op === "credential-issue" || route.op === "credential-rotate") {
+    secret = newSecret();
+    issued = { credentialId: route.op === "credential-issue" ? newId() : internal.credential!, secretSha256: await secretDigest(secret) };
+  }
+  const r = await callProject(projectStub(env, tenantId, projectId), { principal, op: route.op!, params: internal, target, body: b, ...(issued ? { issued } : {}) });
   if (r.fenced) await fencesDelivered(env.DIRECTORY, projectId, principal.fences);
+  if (r.ok && secret !== undefined && issued && (r.result as { changed?: boolean })?.changed === true) {
+    r.result = { ...(r.result as Record<string, unknown>), credential: credentialText(issued.credentialId, secret) };
+  }
   return r;
+}
+
+/**
+ * An agent's request (S1c). Anything but the exact credential format is `unauthenticated`. So is a credential the
+ * directory cannot route (unknown, or revoked in the index), and any credential the object refuses: one identical
+ * answer for each. The toolchain is read in the same batch as the locator and checked first, so an unavailable
+ * authority answers the same whatever credential is presented.
+ */
+async function agentOperation(route: Route, request: Request, env: Env, url: URL): Promise<InternalResponse> {
+  const presented = parseBearer(request.headers.get("Authorization"));
+  if (!presented) throw new Refusal("unauthenticated");
+  empty(await body(request, LIMITS.other));
+  if (url.search !== "") throw new Refusal("invalid-request", [], [...url.searchParams.keys()].length);
+  const secretSha256 = await secretDigest(presented.secret);
+  const routed = await agentRoute(env.DIRECTORY, presented.credentialId, principalLimits(env)!);
+  if (routed.toolchain.build !== engine.build) throw new Refusal("authority-unavailable");
+  if (!routed.locator) throw new Refusal("unauthenticated");
+  const principal: AgentPrincipal = { kind: "agent", tenantId: routed.locator.tenantId, projectId: routed.locator.projectId, credentialId: presented.credentialId, secretSha256, readAt: routed.readAt, toolchain: routed.toolchain };
+  return callProject(projectStub(env, principal.tenantId, principal.projectId), { principal, op: route.op!, params: {}, body: undefined });
 }
 
 async function handle(request: Request, env: Env): Promise<{ status: number; body: Record<string, unknown>; route: string; code?: string }> {
@@ -233,8 +288,14 @@ async function handle(request: Request, env: Env): Promise<{ status: number; bod
   const url = new URL(request.url);
   const found = match(request.method, url.pathname);
   if (!found) throw Object.assign(new Refusal("invalid-request"), { route: "none" });
-  const { route, params } = found;
+  const { route, params, agent } = found;
   try {
+    if (agent) {
+      // ID-7: the agent routes read only the credential; an Access token here is not looked at.
+      const r = await agentOperation(route, request, env, url);
+      if (!r.ok) return { status: r.status, body: { ok: false, refusal: r.refusal?.code === "unauthenticated" ? { code: "unauthenticated" } : r.refusal }, route: route.name, code: r.refusal?.code };
+      return { status: 200, body: { ok: true, result: r.result, authority: r.authority }, route: route.name };
+    }
     if (route.method !== "GET") {
       // A write needs the API's own header, which a cross-site form cannot send, and an allowed origin if any.
       if (request.headers.get("X-Composer-Request") !== "1") throw new Refusal("forbidden");

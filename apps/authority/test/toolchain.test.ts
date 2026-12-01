@@ -12,15 +12,18 @@ import profileDoc from "@dspack-studio/contracts/astryx.profile.json";
 import { bundle, compilerVersions, loadGenerator } from "../scripts/bundle.mjs";
 import { projectPrincipal, toolchainOf } from "../src/directory";
 import { callProject, principalLimits, type InternalRequest } from "../src/internal";
-import { abandonTransition, activateTransition, beginTransition, drainMs, toolchainState, TransitionRefused } from "../src/toolchain";
+import { abandonTransition, activateTransition, beginTransition, drainFloorMs, toolchainState, TransitionRefused } from "../src/toolchain";
 import lock from "../prepared-gates.lock.json";
-import { AUD, buildOf, ISSUER } from "./harness";
+import { AUD, boundsOf, buildOf, ISSUER } from "./harness";
 import { approvePackaged, standing, World, type Person, type Tenant } from "./world";
 
 type Json = Record<string, any>;
 const ENV = { ACCESS_ISSUER: ISSUER, ACCESS_AUD: AUD, PRINCIPAL_TTL_MS: "1000", PRINCIPAL_FUTURE_TOLERANCE_MS: "0" };
 const LIMITS = principalLimits(ENV)!;
-const DRAIN = drainMs(LIMITS.lifetimeMs, LIMITS.futureToleranceMs);
+const LIMITS_OF_TEST = LIMITS;
+/** The bounds every epoch in these tests records: exactly the configured limits, so each drain is about two seconds. */
+const BOUNDS = boundsOf(ENV);
+const DRAIN = drainFloorMs(BOUNDS, BOUNDS);
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const identity = (p: Person) => ({ issuer: ISSUER, subject: p.sub, email: p.email });
 
@@ -39,13 +42,13 @@ async function makeBuildB(dir: string) {
   writeFileSync(join(alt, "astryx.profile.json"), JSON.stringify(profile));
   writeFileSync(join(alt, "prepared-gates.json"), JSON.stringify(artifact));
   writeFileSync(join(alt, "prepared-gates.lock.json"), JSON.stringify(lockB));
-  const file = (await bundle("src/index.ts", join(alt, "authority.mjs"), { replace: { "astryx.profile.json": join(alt, "astryx.profile.json"), "prepared-gates.json": join(alt, "prepared-gates.json"), "prepared-gates.lock.json": join(alt, "prepared-gates.lock.json") } })).outfile;
-  return { file, build: await buildOf(lockB) };
+  const b = await bundle("src/index.ts", join(alt, "authority.mjs"), { replace: { "astryx.profile.json": join(alt, "astryx.profile.json"), "prepared-gates.json": join(alt, "prepared-gates.json"), "prepared-gates.lock.json": join(alt, "prepared-gates.lock.json") } });
+  return { file: b.outfile, build: await buildOf(lockB, b.sourceSha256) };
 }
 
 beforeAll(async () => {
   scratch = await World.create({ env: ENV });
-  buildA = await buildOf(lock);
+  buildA = scratch.build;
   ({ file: fileB, build: buildB } = await makeBuildB(scratch.dir));
   expect(buildB).not.toBe(buildA);
 });
@@ -54,7 +57,7 @@ afterAll(() => scratch.dispose({ remove: true }));
 /** The account owner's transition: begin, wait out the drain, activate, and serve the new build. */
 async function transition(w: World, build: string, file: string) {
   const db = await w.a.d1();
-  const { epoch, notBeforeMs } = await beginTransition(db, build, DRAIN);
+  const { epoch, notBeforeMs } = await beginTransition(db, build, BOUNDS);
   await sleep(Math.max(0, notBeforeMs - Date.now()) + 50);
   await activateTransition(db, epoch);
   await w.restart(file);
@@ -152,7 +155,7 @@ describe("around the regression", () => {
   it("after a restart, an object refuses an observation older than the epoch it has seen (a stale request, or an older directory read)", async () => {
     await w.restart(originalFile);
     const db = await w.a.d1();
-    const fresh = await projectPrincipal(db, main.t.tenantId, main.p, identity(main.owner));
+    const fresh = await projectPrincipal(db, main.t.tenantId, main.p, identity(main.owner), LIMITS_OF_TEST);
     expect(fresh.toolchain.epoch).toBe(3);
     const stub = await w.a.stub(main.t.tenantId, main.p);
     const ask = (principal: InternalRequest["principal"]) => callProject(stub as never, { principal: { ...principal, readAt: Date.now() }, op: "definitions", params: {}, body: undefined });
@@ -178,13 +181,13 @@ describe("the activation barrier, concurrent requests, and older or newer builds
     const v = await w.call(s.owner, "POST", s.t.path(s.p, "definitions/hotel-results/1/validations"), { definitionSha256: sha, protocolVersion: "0.9.1" });
     const g = (await standing(w, s.t, s.p, s.owner, "hotel-results", 1)).generation;
     // Read before the transition begins, decided after.
-    const before = await projectPrincipal(db, s.t.tenantId, s.p, identity(s.owner));
-    const { epoch } = await beginTransition(db, buildB, DRAIN);
+    const before = await projectPrincipal(db, s.t.tenantId, s.p, identity(s.owner), LIMITS_OF_TEST);
+    const { epoch } = await beginTransition(db, buildB, BOUNDS);
     const stub = await w.a.stub(s.t.tenantId, s.p);
     const decided = await callProject(stub as never, { principal: before, op: "approve", params: { composition: "hotel-results", version: 1 }, body: { definitionSha256: sha, protocolVersion: "0.9.1", validationId: v.json.result.validationId, expectedGeneration: g } });
     expect(decided.ok).toBe(true);
     // Read after it began: the barrier is up, at the Worker and at the object.
-    const during = await projectPrincipal(db, s.t.tenantId, s.p, identity(s.owner));
+    const during = await projectPrincipal(db, s.t.tenantId, s.p, identity(s.owner), LIMITS_OF_TEST);
     expect(during.toolchain.transition).toBe(true);
     expect((await w.call(s.owner, "POST", s.t.path(s.p, "definitions/hotel-results/1/validations"), { definitionSha256: sha, protocolVersion: "0.9.1" })).json.refusal).toEqual({ code: "authority-unavailable" });
     expect((await callProject(stub as never, { principal: during, op: "approve", params: { composition: "hotel-results", version: 1 }, body: { definitionSha256: sha, protocolVersion: "1.0", validationId: v.json.result.validationId, expectedGeneration: g } })).refusal).toEqual({ code: "authority-unavailable" });
@@ -212,12 +215,12 @@ describe("the activation barrier, concurrent requests, and older or newer builds
 
   it("a request that read the directory before a transition to the same build is refused after it, by its age", async () => {
     const db = await w.a.d1();
-    const before = await projectPrincipal(db, s.t.tenantId, s.p, identity(s.owner));
+    const before = await projectPrincipal(db, s.t.tenantId, s.p, identity(s.owner), LIMITS_OF_TEST);
     await transition(w, buildB, fileB); // epoch 3, the same build
     const stub = await w.a.stub(s.t.tenantId, s.p);
     expect((await callProject(stub as never, { principal: before, op: "definitions", params: {}, body: undefined })).refusal).toEqual({ code: "authority-unavailable" });
     // Even with a fresh stamp, its epoch is no longer the one this object holds.
-    const fresh = await projectPrincipal(await w.a.d1(), s.t.tenantId, s.p, identity(s.owner));
+    const fresh = await projectPrincipal(await w.a.d1(), s.t.tenantId, s.p, identity(s.owner), LIMITS_OF_TEST);
     expect((await callProject(stub as never, { principal: fresh, op: "definitions", params: {}, body: undefined })).ok).toBe(true);
     expect((await callProject(stub as never, { principal: { ...before, readAt: Date.now() }, op: "definitions", params: {}, body: undefined })).refusal).toEqual({ code: "authority-unavailable" });
   }, 60_000);
@@ -227,7 +230,7 @@ describe("the activation barrier, concurrent requests, and older or newer builds
     await approvePackaged(w, s.t, s.p, s.owner, "hotel-results", 1, "1.0");
     const before = await standing(w, s.t, s.p, s.owner, "hotel-results", 1);
     expect(before.protocols["1.0"]!.state).toBe("approved");
-    const { epoch } = await beginTransition(db, buildA, DRAIN);
+    const { epoch } = await beginTransition(db, buildA, BOUNDS);
     expect((await w.call(s.owner, "POST", s.t.path(s.p, "candidates/packaged"), { composition: "hotel-results", version: 2 })).json.refusal).toEqual({ code: "authority-unavailable" });
     await abandonTransition(db, epoch);
     expect((await w.call(s.owner, "POST", s.t.path(s.p, "candidates/packaged"), { composition: "hotel-results", version: 2 })).status).toBe(200);
@@ -247,7 +250,7 @@ describe("the record itself, and failing closed", () => {
     expect(refused([active(1, buildA), active(2, buildB)])).toBe("authority-unavailable");
     expect(refused([active(0, buildA)])).toBe("authority-unavailable");
     expect(refused([active(1, "not-a-build")])).toBe("authority-unavailable");
-    expect(toolchainOf([active(3, buildA), { epoch: 4, build_sha256: buildB, state: "pending" }])).toEqual({ epoch: 3, build: buildA, transition: true });
+    expect(toolchainOf([active(3, buildA), { epoch: 4, build_sha256: buildB, state: "pending" }])).toEqual({ epoch: 3, build: buildA, transition: true, lifetimeMs: 10_000, toleranceMs: 2_000 });
   });
 
   it("transitions are insert-only and only move forward; a second pending transition is refused", async () => {
@@ -255,21 +258,31 @@ describe("the record itself, and failing closed", () => {
     await expect(db.prepare(`DELETE FROM toolchain_epochs`).run()).rejects.toThrow(/never deleted/);
     await expect(db.prepare(`UPDATE toolchain_epochs SET state = 'pending' WHERE epoch = 1`).run()).rejects.toThrow(/only move forward/);
     await expect(db.prepare(`INSERT INTO toolchain_epochs (epoch, build_sha256, state, recorded_at_ms, not_before_ms) VALUES (1, ?1, 'retired', 0, 0)`).bind(buildB).run()).rejects.toThrow();
-    const { epoch } = await beginTransition(db, buildB, DRAIN);
-    await expect(beginTransition(db, buildA, DRAIN)).rejects.toThrow(TransitionRefused);
+    const { epoch } = await beginTransition(db, buildB, BOUNDS);
+    await expect(beginTransition(db, buildA, BOUNDS)).rejects.toThrow(TransitionRefused);
     await abandonTransition(db, epoch);
   });
 
-  it("no toolchain epoch, or one naming another build, refuses every project operation", async () => {
+  it("no toolchain epoch, or one naming another build, refuses every project operation and every tenant-level write that raises standing (S1c)", async () => {
     const bare = await World.create({ env: ENV, toolchain: false });
     try {
       const t = await bare.tenant("bare");
-      const p = await t.project("bare");
-      expect((await bare.call(t.admin, "GET", "/admin/v1/whoami")).status).toBe(200);
-      expect((await bare.call(t.admin, "PUT", t.path(p, `members/${t.admin.personId}`), { role: "viewer" })).json.refusal).toEqual({ code: "authority-unavailable" });
       const db = await bare.a.d1();
-      await db.prepare(`INSERT INTO toolchain_epochs (epoch, build_sha256, state, recorded_at_ms, not_before_ms, activated_at_ms) VALUES (1, ?1, 'active', 0, 0, 0)`).bind(buildB).run();
+      const create = () => bare.call(t.admin, "POST", `/admin/v1/t/${t.tenantId}/projects`, { slug: `bare-${Math.random().toString(36).slice(2, 8)}` });
+      expect((await create()).json.refusal).toEqual({ code: "authority-unavailable" });
+      expect((await bare.call(t.admin, "POST", `/admin/v1/t/${t.tenantId}/people`, { email: "late.bare@example.test" })).json.refusal).toEqual({ code: "authority-unavailable" });
+      expect((await bare.call(t.admin, "GET", "/admin/v1/whoami")).status).toBe(200);
+      // A project the account owner creates directly: its operations are refused too.
+      const p = "b".repeat(32);
+      await db.prepare(`INSERT INTO projects (project_id, tenant_id, slug, status, created_at) VALUES (?1, ?2, 'bare', 'active', 'x')`).bind(p, t.tenantId).run();
       expect((await bare.call(t.admin, "PUT", t.path(p, `members/${t.admin.personId}`), { role: "viewer" })).json.refusal).toEqual({ code: "authority-unavailable" });
+      await db.prepare(`INSERT INTO toolchain_epochs (epoch, build_sha256, state, recorded_at_ms, not_before_ms, activated_at_ms, lifetime_ms, tolerance_ms) VALUES (1, ?1, 'active', 0, 0, 0, 1000, 0)`).bind(buildB).run();
+      expect((await bare.call(t.admin, "PUT", t.path(p, `members/${t.admin.personId}`), { role: "viewer" })).json.refusal).toEqual({ code: "authority-unavailable" });
+      expect((await create()).json.refusal).toEqual({ code: "authority-unavailable" });
+      // The refusal is audited as one, and nothing was created.
+      const audit = (await db.prepare(`SELECT op, outcome FROM directory_audit WHERE op IN ('project.create', 'person.invite') ORDER BY id`).all()).results;
+      expect(audit).toEqual([{ op: "project.create", outcome: "authority-unavailable" }, { op: "person.invite", outcome: "authority-unavailable" }, { op: "project.create", outcome: "authority-unavailable" }]);
+      expect((await db.prepare(`SELECT COUNT(*) AS n FROM projects WHERE tenant_id = ?1`).bind(t.tenantId).first<{ n: number }>())!.n).toBe(1);
     } finally {
       await bare.dispose({ remove: true });
     }

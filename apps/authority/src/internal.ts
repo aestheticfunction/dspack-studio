@@ -3,9 +3,13 @@
  * the principal in it is built from the directory, never from the request (ID-2), and the object checks it against
  * its own identity (ID-5), its fences, and its own roles (ID-3).
  */
-import type { Principal } from "./directory";
+import type { AgentPrincipal, Principal } from "./directory";
 
-export const OPS = ["grant-role", "revoke-role", "submit", "submit-packaged", "validate", "approve", "withdraw", "restore", "definitions", "authority", "audit", "fence"] as const;
+export const OPS = [
+  "grant-role", "revoke-role", "submit", "submit-packaged", "validate", "approve", "withdraw", "restore", "definitions", "authority", "audit", "fence",
+  // S1c: publication and credentials (publishers), and the one agent operation
+  "audience-create", "publish", "unpublish", "publications", "credential-issue", "credential-rotate", "credential-revoke", "credentials", "agent-whoami",
+] as const;
 export type Op = (typeof OPS)[number];
 
 /**
@@ -37,15 +41,46 @@ export function principalLimits(env: { PRINCIPAL_TTL_MS?: string; PRINCIPAL_FUTU
   return lifetimeMs === null || futureToleranceMs === null ? null : { lifetimeMs, futureToleranceMs };
 }
 
-/** Operations the maintenance barrier stops while a toolchain transition is pending (toolchain.ts): those that can create authority. */
-export const BARRIER_OPS: readonly Op[] = ["submit", "submit-packaged", "validate", "approve", "restore"];
+/** An epoch's principal bounds: what any Worker of its build may be configured with, at most. */
+export interface PrincipalBounds {
+  lifetimeMs: number;
+  toleranceMs: number;
+}
+
+/** Bounds within the code's own limits. */
+export function validBounds(b: PrincipalBounds): boolean {
+  const L = PRINCIPAL_LIMITS;
+  return Number.isSafeInteger(b?.lifetimeMs) && Number.isSafeInteger(b?.toleranceMs) && b.lifetimeMs >= L.lifetimeMs.min && b.lifetimeMs <= L.lifetimeMs.max && b.toleranceMs >= L.futureToleranceMs.min && b.toleranceMs <= L.futureToleranceMs.max;
+}
+
+/** An epoch recorded before bounds existed counts as the code's maxima: the widest any build could have served. */
+export const recordedBounds = (row: { lifetime_ms?: number | null; tolerance_ms?: number | null }): PrincipalBounds => ({
+  lifetimeMs: row.lifetime_ms ?? PRINCIPAL_LIMITS.lifetimeMs.max,
+  toleranceMs: row.tolerance_ms ?? PRINCIPAL_LIMITS.futureToleranceMs.max,
+});
+
+/**
+ * Operations the maintenance barrier stops while a toolchain transition is pending (toolchain.ts): those that can
+ * create authority. S1c adds publication, credential issuance and credential rotation. Stopping is never barred:
+ * withdrawals, publication and credential revocations, role revocations and reads continue. So do creating an
+ * audience (it grants nothing by itself) and granting a role (a role binds no toolchain epoch).
+ */
+export const BARRIER_OPS: readonly Op[] = ["submit", "submit-packaged", "validate", "approve", "restore", "publish", "credential-issue", "credential-rotate"];
+
+/** The only operations an agent's credential reaches (ID-7). Every other operation needs a person. */
+export const AGENT_OPS: readonly Op[] = ["agent-whoami"];
 
 export interface InternalRequest {
-  principal: Principal;
+  principal: Principal | AgentPrincipal;
   op: Op;
-  params: { composition?: string; version?: number; person?: string; role?: string; after?: number };
+  params: { composition?: string; version?: number; person?: string; role?: string; after?: number; publication?: string; credential?: string };
   /** For a role grant: the person granted, as the directory has them now. */
   target?: { personId: string; epoch: number; status: string };
+  /**
+   * For credential issuance and rotation: the secret the Worker generated, as its SHA-256 only (and, for issuance, the
+   * credential's new id). The plaintext never reaches the object; the Worker returns it to the publisher once.
+   */
+  issued?: { credentialId: string; secretSha256: string };
   body: unknown;
 }
 
