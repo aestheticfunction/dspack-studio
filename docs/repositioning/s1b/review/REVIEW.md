@@ -1,4 +1,4 @@
-<!-- Preserved verbatim from the independent security review session ("S1a/S1b security review", 2026-12-01), as delivered. Its four probe files are kept unchanged in probes/. They were written to run from apps/authority/probes/ at the reviewed head (19d7f70). The dispositions of its findings are in ../README.md, section 14. -->
+<!-- Preserved verbatim from the independent security review session ("S1a/S1b security review", 2026-12-01), as delivered. Its four probe files are kept in probes/: three as delivered, and auth-privacy.probe.test.ts as the reviewer's final version, recovered from the review session, which replaces the intermediate copy first kept here (PROBES.md). They were written to run from apps/authority/probes/ at the reviewed head (19d7f70). The dispositions of its findings are in ../README.md, section 14. -->
 
 # Independent security review: S1a and S1b
 

@@ -6,6 +6,8 @@ Authorized by the product owner's S0 acceptance (decisions 122 to 137), the S1a 
 
 **Remediated** after the independent security review of `19d7f70` ([review/REVIEW.md](review/REVIEW.md), preserved with its probes). All four blocking findings (B1 to B4) and the two nonblocking findings the owner required (N1, N2) are resolved here; N3 to N8 are recorded with their dispositions (section 14).
 
+**Accepted and integrated** (2026-12-01). The follow-up review accepted the remediation at `c0a9dce` ([review/FOLLOW-UP.md](review/FOLLOW-UP.md)), and the product owner accepted S1a and S1b (decisions 145 to 150). Both are merged into `main`: S1a as `f8355cd`, then S1b as `21fb2a2`, whose tree is identical to `c0a9dce`. The authority itself is still not deployed or provisioned (section 17).
+
 ## 1. Result
 
 - **What it is.** A Cloudflare Worker and one SQLite-backed Durable Object per project, in `apps/authority/`.
@@ -17,7 +19,7 @@ Authorized by the product owner's S0 acceptance (decisions 122 to 137), the S1a 
 - **Failing-first evidence.** 49 recorded mutations, each caught by its test ([failing-first.txt](failing-first.txt)). The review's own probes, rerun at the reviewed head and at this head, are in section 13.
 - **Startup.** The recorded measurement of the complete S1b bundle meets the 700 ms target with wide headroom (section 10). The remediation adds 10 KB to the bundle and no startup dependency; that evidence is reused (decision 140).
 - **Revocation across the two stores (O2).** Defined, implemented and tested in both orders of each race. Effective for every new request at the directory commit; immediate for in-flight requests when delivery completes; otherwise any number of in-flight requests can still be decided at an unreached object, within a bound that depends on clock agreement (section 4).
-- **Ready for** targeted independent follow-up and product-owner acceptance.
+- **Accepted** after the independent follow-up review, and integrated into `main` without any change to the reviewed tree (section 17).
 
 ## 2. What was built
 
@@ -435,7 +437,7 @@ The root `pnpm test` and `pnpm -r typecheck` include the package, so CI runs all
 
 ## 13. The review's probes, as regression targets
 
-The reviewer's four probe files are preserved unchanged in [review/probes/](review/probes/). Each asserts the behaviour it found, so at the reviewed head the defect probes pass. Rerun locally on 2026-12-01:
+The first review's four probe files are preserved in [review/probes/](review/probes/): three as delivered, and the privacy probe as the reviewer's final version, recovered from the review session ([review/PROBES.md](review/PROBES.md)). The follow-up review's three probes are kept beside them; at `c0a9dce` all 25 of their tests pass ([review/followup-probe-results.txt](review/followup-probe-results.txt)). Each asserts the behaviour it found, so at the reviewed head the defect probes pass. Rerun locally on 2026-12-01:
 
 Full output: [review/probe-results.txt](review/probe-results.txt).
 
@@ -469,7 +471,9 @@ Two import shims were needed at the remediated code: the age constant became a c
 | N7 | Import-boundary tests skip `apps/agent` and transitive imports | **Deferred**: strengthen before authority deployment | Not changed | |
 | N8 | `recheck` adds approval objects to an isolate-wide set | **Deferred**: they must never become server authority during S2 extraction | S1b never reads it | |
 
-**Other review notes.** The S1a Cloudflare preview check failure on `884a9d3` remains an unresolved verification gap (decision 139). Its cause is not established.
+**Other review notes.** The S1a Cloudflare preview check failure on `884a9d3` was accepted as a documented upload-failure exception (decision 146, section 17). Its infrastructure cause is unverified.
+
+**Follow-up review.** It independently verified B1 to B4, N1 and N2 as resolved, with no remaining merge blocker. N3 to N8 stand as recorded above: N5 accepted, and the others deferred to the increments named. Its new low-severity observations are accepted and carried into S1c or the authority's pre-deployment requirements (decisions 147 to 149).
 
 ## 15. Deviations from S0, for review
 
@@ -491,3 +495,65 @@ Two import shims were needed at the remediated code: the age constant became a c
 - No hosted AI, paid inference, real tool or real data. All people are synthetic (`@example.test`).
 - No S1c, S2, S3, OpenUI or other protocol. No change to dspack-emit or dspack-gen.
 - The public Composer and its production safeguards are unchanged. No app imports the authority, and it imports no app (a test).
+
+## 17. Acceptance and integration (2026-12-01)
+
+The independent follow-up review accepted the remediation at `c0a9dce`: every required finding resolved, and no remaining merge blocker ([review/FOLLOW-UP.md](review/FOLLOW-UP.md)). The product owner then accepted S1a and S1b (decisions 145 to 150). That decision authorized their sequential integration and the normal automatic deployment of the public Composer, and **not** deployment of the authority.
+
+**Integration.** No squash, no rebase, no change to either reviewed tree.
+
+| Step | Commit | Parents | Tree |
+|---|---|---|---|
+| S1a merged ([aestheticfunction/dspack-studio#155](https://github.com/aestheticfunction/dspack-studio/pull/155)), pinned to its accepted head | `f8355cd` | `88660e7` (`main`), `884a9d3` | `e1e5f58`, identical to `884a9d3` |
+| `main` merged into the S1b branch, after retargeting the PR to `main` | `d010d0f` | `c0a9dce`, `f8355cd` | `5fa8573`, identical to `c0a9dce` |
+| S1b merged ([aestheticfunction/dspack-studio#156](https://github.com/aestheticfunction/dspack-studio/pull/156)), pinned to `d010d0f` | `21fb2a2` | `f8355cd`, `d010d0f` | `5fa8573`, identical to `c0a9dce` |
+
+**CI.**
+
+| Commit | `test` | `protocol-p0` | `production-hosted-ai-off` | Cloudflare Workers Builds |
+|---|---|---|---|---|
+| `f8355cd` on `main` (run 46635824031) | passed | passed | passed | deployed, version `d67a6cbc` |
+| `d010d0f` on the PR (run 46639397683) | passed | passed | skipped (runs on `main` only) | preview uploaded, version `57a282c1`, not deployed |
+| `21fb2a2` on `main` (run 46643128616) | passed | passed | passed | deployed, version `17c89e99` |
+
+**The public Composer, after each merge.**
+
+| Check | After S1a (`f8355cd`) | After S1b (`21fb2a2`) |
+|---|---|---|
+| Active deployment | `f022aa43`: version `d67a6cbc`, 100% | `2627c44e`: version `17c89e99`, 100% |
+| Latest uploaded version | `d67a6cbc`, the active one | `17c89e99`, the active one |
+| `HOSTED_AI` | `"off"` on the active and the latest version | `"off"` on the active and the latest version, and on the undeployed S1b preview `57a282c1` |
+| Hosted generation | `/api/models` offers only `scripted`; `POST /api/propose` is refused with 503 `unavailable` before any provider call | The same |
+| What is served | A local default build of the merge commit: 7 of the 9 referenced assets are byte-identical. `main-app` and the page chunk are identical once the entry module id is normalised (Next.js derives it from the absolute build path). The index differs only in per-build ids and those two chunk names | The same, against a build of `21fb2a2`. The served chunk names are unchanged from S1a: S1b changed nothing in the public Composer |
+| Default artifact check | 30 files clean of 76 markers | The same |
+| Production smoke and the P2b default-build check | 32 of 33 | 32 of 33 |
+| Protocol baselines | `protocol-p0` passed on `main` | The same |
+| Failed browser requests | The analytics beacon (blocked by the verification container's proxy); `/favicon.ico` (404); Composer's own probe of the optional local agent at `localhost:8787` (refused) | The same |
+
+After these checks, each push of this record's documentation branch uploaded a Workers Builds preview, the first being version `df5b0ded`. Previews are not deployed, and that one has `HOSTED_AI` `"off"`. The active version is still `17c89e99`.
+
+**Reading the smoke and browser results.**
+- **The one smoke failure** is the clean-load test. It fails only on the analytics beacon and the favicon 404. These are the documented exceptions, exactly as in the 2026-11-30 baseline.
+- **The passing checks include** the default build's A2UI 0.9.1 default with no version choice, and the experimental-isolation checks: a seeded preference, block provenance, the beta receipt and block code.
+- **The local-agent probe** is long-standing behaviour, present in that baseline, and the smoke test expects it.
+
+**The authority is not deployed.** Checked after each merge, read-only through the Cloudflare API:
+- There is no Worker named `composer-authority` or anything like it, and no D1 database in the account.
+- The only Durable Object namespace is af-site's. No Worker route on any zone and no custom domain points to the authority.
+- The Composer Worker's bindings are unchanged: `AI`, `ASSETS`, `BETA_OPERATOR_LOG`, `HOSTED_AI` and `PROPOSE_RATE_LIMIT`.
+- No workflow in `.github/workflows/` names the authority.
+- Its own configuration keeps `workers_dev` and preview URLs off, declares no route, and carries a placeholder database id.
+
+**The S1a preview check (decision 146).** The Workers Builds preview for `884a9d3` failed during upload, not during the build:
+- The log shows the compile, typecheck, static export and artifact-isolation check passing.
+- Then the Worker versions API answered HTTP 503, at 2026-11-30T23:19:36.648Z, Ray ID `a62d93d7ce63e911-LHR`.
+
+The product owner accepted it as a documented upload-failure exception without a retry. Its infrastructure cause is unverified. The same commit, merged as `f8355cd`, built and deployed normally.
+
+**Recovered evidence.** The follow-up review found that the privacy probe preserved here was an intermediate copy. The reviewer's final version was recovered from the review session's own transcript, together with the follow-up review's three probes, and verified by rerunning them ([review/PROBES.md](review/PROBES.md)).
+
+**Carried forward.**
+- Into S1c: authority build identity, the transition drain floor, a build and transition policy for tenant-level operations, and N4 (decision 148).
+- Before any authority deployment: decision 149.
+
+There is no further S1b implementation cycle. S1c is subject to separate authorization.

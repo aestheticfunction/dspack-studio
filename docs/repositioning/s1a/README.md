@@ -1,6 +1,6 @@
 # S1a: engine portability and the authority's shared rules
 
-**Status:** implemented locally on `claude/s1a-engine-portability`, a draft pull request, not merged or deployed. Authorized by decisions 134 and 135 ([DECISIONS.md](../DECISIONS.md)) on the S0 plan ([s0/README.md](../s0/README.md)). Nothing was provisioned, no Cloudflare resource or permission changed, no deployment workflow was added, and hosted AI stays off.
+**Status:** accepted (decisions 139 and 145) and merged into `main` on 2026-12-01 as `f8355cd`, at its reviewed head `884a9d3` ([aestheticfunction/dspack-studio#155](https://github.com/aestheticfunction/dspack-studio/pull/155)). It reached production only through the public Composer's normal build, whose served code was verified after the merge ([s1b/README.md](../s1b/README.md), section 17). Authorized by decisions 134 and 135 ([DECISIONS.md](../DECISIONS.md)) on the S0 plan ([s0/README.md](../s0/README.md)). Nothing was provisioned, no Cloudflare resource or permission changed, no deployment workflow was added, and hosted AI stays off.
 
 **Since the first measurement.**
 - **The shared preparation.** The owner accepted the functional implementation (at `7e5a7db`) and chose option 2: one gate preparation shared by both governors. It was implemented and measured ([below](#startup-optimization-one-shared-gate-preparation)), and its implementation was accepted at `b0d9941`. Its slowest runs still passed the 700 ms target.
