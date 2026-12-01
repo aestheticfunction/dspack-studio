@@ -8,6 +8,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./astryx.dspack.json": "./astryx.dspack.json",
+    "./astryx.profile.json": "./astryx.profile.json",
+    "./astryx.compositions.json": "./astryx.compositions.json",
     "./out/*": "./out/*",
     "./shadcn-ui.dspack.json": "./shadcn-ui.dspack.json",
     "./shadcn-v3.dspack.json": "./shadcn-v3.dspack.json",
