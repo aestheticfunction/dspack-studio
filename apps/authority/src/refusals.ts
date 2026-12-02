@@ -166,6 +166,35 @@ export const HTTP_STATUS: Record<RefusalCode, number> = {
   "invalid-outcome": 422,
 };
 
+const INPUT_NAME = /^[A-Za-z][A-Za-z0-9_-]{0,63}$/;
+const ACTION_FIELDS = ["name", "surfaceId", "sourceComponentId", "timestamp"] as const;
+
+/**
+ * A refusal's detail, read again member by member against the closed vocabulary above, for a channel that carries it
+ * outside the JSON answer (the AG-UI stream). Anything not in the vocabulary is dropped; a key must have the form of a
+ * commitment key (the project adds one only for the caller's own session).
+ */
+export function allowedDetail(d: unknown, keyForm: RegExp): RefusalDetail | undefined {
+  if (!d || typeof d !== "object" || Array.isArray(d)) return undefined;
+  const x = d as Record<string, unknown>;
+  const out: RefusalDetail = {};
+  if ((DETAIL_REASONS as readonly unknown[]).includes(x.reason)) out.reason = x.reason as DetailReason;
+  if (typeof x.key === "string" && keyForm.test(x.key)) out.key = x.key;
+  if ((OUTCOMES as readonly unknown[]).includes(x.status)) out.status = x.status as RefusalDetail["status"];
+  if ((ACTION_FIELDS as readonly unknown[]).includes(x.field)) out.field = x.field as RefusalDetail["field"];
+  if (Number.isSafeInteger(x.count) && (x.count as number) >= 0) out.count = x.count as number;
+  if (Array.isArray(x.inputs)) {
+    const inputs: NonNullable<RefusalDetail["inputs"]> = [];
+    for (const i of x.inputs as Array<Record<string, unknown>>) {
+      if (!i || typeof i.input !== "string" || !INPUT_NAME.test(i.input) || !(INPUT_ISSUE_CODES as readonly unknown[]).includes(i.code)) continue;
+      const limits = Object.fromEntries((["maxLength", "minLength", "minimum", "maximum"] as const).filter((k) => typeof i[k] === "number" && Number.isFinite(i[k])).map((k) => [k, i[k] as number]));
+      inputs.push({ input: i.input, code: i.code as (typeof INPUT_ISSUE_CODES)[number], ...limits });
+    }
+    if (inputs.length > 0) out.inputs = inputs;
+  }
+  return Object.keys(out).length > 0 ? out : undefined;
+}
+
 /** The JSON a refusal is sent as: the code, the server's own field names, a count of unknown ones. */
 export function refusalBody(r: Refusal): { code: RefusalCode; fields?: FieldIssue[]; unknownFields?: number; detail?: RefusalDetail } {
   return { code: r.code, ...(r.fields.length > 0 ? { fields: r.fields } : {}), ...(r.unknownFields > 0 ? { unknownFields: r.unknownFields } : {}), ...(r.detail && Object.keys(r.detail).length > 0 ? { detail: r.detail } : {}) };

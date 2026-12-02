@@ -288,7 +288,7 @@ export async function estimateJourney(agent: Agent, pl: Pilot, protocol: Protoco
 }
 
 /** The non-private hotel journey up to an accepted reservation. */
-export async function hotelJourney(agent: Agent, pl: Pilot, protocol: Protocol, o: { destination?: string; hotel?: number; newReservation?: boolean; checkIn?: string; checkOut?: string; session?: string; resultsVersion?: number } = {}) {
+export async function hotelJourney(agent: Agent, pl: Pilot, protocol: Protocol, o: { destination?: string; hotel?: number; newReservation?: boolean; checkIn?: string; checkOut?: string; session?: string; resultsVersion?: number; reserveHeaders?: Record<string, string> } = {}) {
   const refs = [refOf(pl, "hotel-search", 2, protocol), refOf(pl, "hotel-results", o.resultsVersion ?? 3, protocol)];
   let session = o.session;
   if (!session) {
@@ -307,6 +307,7 @@ export async function hotelJourney(agent: Agent, pl: Pilot, protocol: Protocol, 
   const choose = await agent.relay(session, press(s2.json.result, "choose", {}, k));
   const held = await agent.tool(session, "hold_choice", { hotelId: chosenId, ...(o.newReservation ? { newReservation: true } : {}) });
   const s3 = await agent.surface(session, refs[1]!, { ...results, confirmation: held.json.result?.result?.confirmation }, "confirm");
-  const reserve = await agent.relay(session, press(s3.json.result, "reserve"));
-  return { session, refs, query, s1, search, found, s2, choose, held, s3, reserve, chosenId };
+  const reserveMessage = press(s3.json.result, "reserve");
+  const reserve = await agent.relay(session, reserveMessage, o.reserveHeaders);
+  return { reserveMessage, session, refs, query, s1, search, found, s2, choose, held, s3, reserve, chosenId };
 }

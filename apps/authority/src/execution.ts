@@ -329,13 +329,24 @@ export class Execution {
     tx.run(`INSERT INTO agent_audit (at, credential_id, op, session_id, subject_id, outcome_code, generation, toolchain_epoch) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`, new Date().toISOString(), credentialId, op, sessionId, subject, outcome, this.core.counters(tx).generation, this.core.seenEpoch(tx));
   }
 
-  /** Authenticate, then the scope, in a commit; a refused scope is audited. */
-  private principal(tx: Tx, a: AgentPrincipal, scope: Scope | null, op: string, sessionId: string | null): CredentialRow {
+  /**
+   * Authenticate, then the scope. A refused scope is audited and answered as a value, so that the commit recording it
+   * completes (a refusal thrown inside the commit would roll its own audit row back); the caller throws it afterwards.
+   * An unauthenticated principal throws here and writes nothing.
+   */
+  private standing(tx: Tx, a: AgentPrincipal, scope: Scope | null, op: string, sessionId: string | null): CredentialRow | Refusal {
     const c = this.core.authenticate(tx, a);
     if (scope !== null && !(JSON.parse(c.scopes_json) as string[]).includes(scope)) {
       this.audit(tx, c.credential_id, op, sessionId, null, "forbidden");
-      throw new Refusal("forbidden");
+      return new Refusal("forbidden");
     }
+    return c;
+  }
+
+  /** The same, inside a commit that goes on to read: the scope was already decided, and recorded, by authenticateFirst. */
+  private principal(tx: Tx, a: AgentPrincipal, scope: Scope | null, op: string, sessionId: string | null): CredentialRow {
+    const c = this.standing(tx, a, scope, op, sessionId);
+    if (c instanceof Refusal) throw c;
     return c;
   }
 
@@ -343,10 +354,11 @@ export class Execution {
    * One agent commit. `check` reads and may throw a refusal (audited, nothing else written); `apply` writes and returns
    * a result or a refusal it has recorded (an action's code-only record). Unauthenticated principals write nothing.
    */
-  private decide<T>(a: AgentPrincipal, scope: Scope | null, op: string, sessionId: string | null, check: (tx: Tx, c: CredentialRow) => unknown, apply: (tx: Tx, c: CredentialRow, checked: any) => AgentResult<T> & { subject?: string }): T {
+  private decide<T>(a: AgentPrincipal, scope: Scope | null, op: string, sessionId: string | null, check: (tx: Tx, c: CredentialRow) => unknown, apply: (tx: Tx, c: CredentialRow, checked: any) => AgentResult<T> & { subject?: string; outcome?: string }): T {
     let audited: Refusal | null = null;
     const out = this.store.commit((tx): AgentResult<T> => {
-      const c = this.principal(tx, a, scope, op, sessionId);
+      const c = this.standing(tx, a, scope, op, sessionId);
+      if (c instanceof Refusal) return { refusal: c };
       let checked: unknown;
       try {
         checked = check(tx, c);
@@ -357,7 +369,8 @@ export class Execution {
         return { refusal: error };
       }
       const r = apply(tx, c, checked);
-      this.audit(tx, c.credential_id, op, sessionId, r.subject ?? null, "refusal" in r ? r.refusal.code : "ok");
+      // What happened, never "ok" for something that did not: a refusal's code, or the operation's own outcome.
+      this.audit(tx, c.credential_id, op, sessionId, r.subject ?? null, "refusal" in r ? r.refusal.code : (r.outcome ?? "ok"));
       return r;
     });
     if ("refusal" in out) {
@@ -371,7 +384,11 @@ export class Execution {
   /** Before anything is read or prepared: the principal authenticates. A principal without standing learns nothing. */
   private authenticateFirst(a: AgentPrincipal, scope: Scope | null, op: string): void {
     this.core.observeToolchain(a);
-    this.store.commit((tx) => this.principal(tx, a, scope, op, null));
+    const c = this.store.commit((tx) => this.standing(tx, a, scope, op, null));
+    if (c instanceof Refusal) {
+      log("refused", { op, code: c.code, projectId: a.projectId });
+      throw c;
+    }
   }
 
   private sessionRow(r: Reader, id: string): SessionRow | undefined {
@@ -639,6 +656,15 @@ export class Execution {
     const tool = task && toolName ? task.tools[toolName] : undefined;
     if (!tool) throw new Refusal("unknown", [{ field: "tool", code: "unknown" }]);
     const input = read<Json>(raw ?? {}, tool.input.required, tool.input.optional);
+    // Every task tool writes a record a later step depends on (a search, a hold and its booking intent, a check), so
+    // a tool call needs what a surface needs: each publication the session was opened under, standing now. The pins
+    // are prepared here; the commit checks the standing. Reading a commitment, completeness, ending the session and a
+    // person's settlement do not depend on it.
+    const pinsFor = new Map<string, string>();
+    for (const r of this.store.all<ReferenceRow>(`SELECT session_id, ordinal, composition, version, definition_sha256, publication_id, step FROM session_references WHERE session_id = ? ORDER BY ordinal`, s0.session_id)) {
+      const { definition } = await this.definition(r.composition, r.version, r.definition_sha256);
+      pinsFor.set(r.publication_id, pinsText(await this.core.engine.currentPins(definition, s0.message_version)));
+    }
     let snapshot: { converted: string[] } | null = null;
     if (tool.reads) {
       const bound = this.core.bound()!;
@@ -660,6 +686,10 @@ export class Execution {
         const s = this.live(tx, c, sessionId);
         const n = tx.one<{ n: number }>(`SELECT COUNT(*) AS n FROM tool_records WHERE session_id = ?`, s.session_id)!.n;
         if (n >= BOUNDS.recordsPerSession) throw new Refusal("capacity", [], 0, { reason: "session" });
+        for (const r of tx.all<{ publication_id: string }>(`SELECT publication_id FROM session_references WHERE session_id = ?`, s.session_id)) {
+          const pub = this.publication(tx, r.publication_id);
+          if (!pub || this.core.publicationState(tx, pub, pinsFor.get(r.publication_id) ?? "") !== "live") throw new Refusal("not-published");
+        }
         return s;
       },
       (tx, _c, s: SessionRow) => {
@@ -667,7 +697,7 @@ export class Execution {
         const records = tx.all<ToolRow>(`SELECT ${TOOL_COLS} FROM tool_records WHERE session_id = ? AND commitment_key IS NULL ORDER BY seq, id`, s.session_id);
         const r = tool.run({ input, records, adapter: snapshot, tx, sessionId: s.session_id, seq, newId, today: new Date().toISOString().slice(0, 10) });
         tx.run(`INSERT INTO tool_records (session_id, tool, ok, code, output_json, entity_key, commitment_key, seq) VALUES (?, ?, ?, ?, ?, ?, NULL, ?)`, s.session_id, tool.name, r.ok ? 1 : 0, r.ok ? null : r.code, JSON.stringify(r.ok ? r.output : {}), r.ok ? (r.entityKey ?? null) : null, seq);
-        return { subject: tool.name, result: r.ok ? { tool: tool.name, ok: true, result: r.answer } : { tool: tool.name, ok: false, code: r.code } };
+        return { subject: tool.name, outcome: r.ok ? "ok" : r.code, result: r.ok ? { tool: tool.name, ok: true, result: r.answer } : { tool: tool.name, ok: false, code: r.code } };
       },
     );
   }

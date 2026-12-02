@@ -14,6 +14,8 @@ CONF = "test/s2b-confirmation.test.ts"
 ALARM = "test/s2b-alarm.test.ts"
 CAP = "test/s2b-capacity.test.ts"
 EPOCH = "test/s2b-epoch.test.ts"
+CORR = "test/s2b-corrections.test.ts"
+CORR_RT = "test/s2b-corrections-runtime.test.ts"
 C = [
   # B2: the confirmation is bound to the server's own snapshot.
   ("B2-1", "issuance does not compare the agent's data with the snapshot", "src/execution.ts",
@@ -99,6 +101,19 @@ C = [
    '    if (s.toolchain_epoch !== this.core.seenEpoch(r)) throw new Refusal("expired", [], 0, { reason: "toolchain" });\n', "", [EPOCH]),
   ("E-2", "M10: a surface of an older toolchain epoch is accepted (equivalent: see s2b-epoch.test.ts)", "src/execution.ts",
    '    if (surface.toolchain_epoch !== this.core.seenEpoch(tx)) return refuse(new Refusal("expired", [], 0, { reason: "toolchain" }));\n', "", ["s2b-"]),
+  # The related corrections (test/s2b-corrections.test.ts, test/s2b-corrections-runtime.test.ts).
+  ("K-1", "a refused scope is thrown inside its commit again (its audit row rolls back)", "src/execution.ts",
+   '      return new Refusal("forbidden");\n', '      throw new Refusal("forbidden");\n', [CORR]),
+  ("K-2", "a tool that answered a failure is audited as ok", "src/execution.ts",
+   'outcome: r.ok ? "ok" : r.code, ', "", [CORR]),
+  ("K-3", "a tool call does not check the session's publications", "src/execution.ts",
+   '          if (!pub || this.core.publicationState(tx, pub, pinsFor.get(r.publication_id) ?? "") !== "live") throw new Refusal("not-published");\n', "", [CORR]),
+  ("K-4", "an AG-UI refusal drops the detail again", "src/index.ts",
+   'actionId: detail?.key ?? runId, code: r.refusal?.code ?? "refused", ...(detail ?? {})', 'actionId: runId, code: r.refusal?.code ?? "refused"', [CORR_RT]),
+  ("K-5", "the stream passes a key of any form", "src/refusals.ts",
+   'if (typeof x.key === "string" && keyForm.test(x.key)) out.key = x.key;', 'if (typeof x.key === "string") out.key = x.key;', [CORR]),
+  ("K-6", "the stream passes a reason outside the vocabulary", "src/refusals.ts",
+   'if ((DETAIL_REASONS as readonly unknown[]).includes(x.reason)) out.reason', 'if (typeof x.reason === "string") out.reason', [CORR]),
 ]
 
 only = sys.argv[1:]

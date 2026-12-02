@@ -24,7 +24,7 @@ import { createEngine } from "./engine";
 import { BARRIER_OPS, callProject, principalLimits, projectStub, type InternalRequest, type InternalResponse, type Op, type ProjectEnv } from "./internal";
 import { errorClass, log } from "./log";
 import { projectAuthority } from "./project-object";
-import { HTTP_STATUS, Refusal, refusalBody } from "./refusals";
+import { allowedDetail, HTTP_STATUS, Refusal, refusalBody } from "./refusals";
 import { COMMITMENT_KEY } from "./execution";
 import { check, COMPOSITION_ID, opaque, PROTOCOLS, read, ROLES, SCHEMA } from "./schema";
 import { TOOL_NAMES } from "./tasks";
@@ -351,7 +351,10 @@ async function agentOperation(route: Route, request: Request, env: Env, url: URL
 /**
  * One short AG-UI run for a surface or an action (S0 5, AG-UI): RUN_STARTED; the A2UI batch as a `generate_a2ui` tool
  * result, or the action's outcome as `studio.action.*` events; RUN_FINISHED (or RUN_ERROR for a surface the object
- * refused). Names, ids and codes only: never a value, never a reason.
+ * refused). Names, ids and codes only: never a value, never a reason. A refused action carries what the JSON answer
+ * carries, read again against the closed detail vocabulary (allowedDetail): so a client that lost an answer and retries
+ * learns its own commitment key and status (the duplicate's detail), which is also the event's actionId, as it was for
+ * the accepted and pending events it missed. Another session's key is never in it (the project adds none).
  */
 function aguiRun(route: Route, request: Request, r: InternalResponse, params: Record<string, string>): Response {
   const encoder = createSseEncoder(request.headers.get("Accept") ?? undefined);
@@ -368,7 +371,8 @@ function aguiRun(route: Route, request: Request, r: InternalResponse, params: Re
     events.push(custom(STUDIO_EVENT.actionAccepted, { actionId, name: result.action, consequential: result.consequential === true }));
     if (result.commitment) events.push(custom(STUDIO_EVENT.actionPending, { actionId, name: result.action, status: result.commitment.status }));
   } else {
-    events.push(custom(STUDIO_EVENT.actionRejected, { actionId: runId, code: r.refusal?.code ?? "refused" }));
+    const detail = allowedDetail(r.refusal?.detail, COMMITMENT_KEY);
+    events.push(custom(STUDIO_EVENT.actionRejected, { actionId: detail?.key ?? runId, code: r.refusal?.code ?? "refused", ...(detail ?? {}) }));
   }
   if (!(route.sse === "surface" && !r.ok)) events.push({ type: EventType.RUN_FINISHED, threadId, runId } as BaseEvent);
   return new Response(events.map((e) => encoder.encode(e)).join(""), { status: 200, headers: { "content-type": encoder.contentType, "cache-control": "no-store", "x-content-type-options": "nosniff" } });
