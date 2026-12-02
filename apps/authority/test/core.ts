@@ -7,6 +7,7 @@
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { AdapterCore } from "../src/adapter";
 import { createEngine, type Engine } from "../src/engine";
 import { callProject, type InternalRequest, type ProjectEnv } from "../src/internal";
 import { projectCore, type ObjectContext } from "../src/project";
@@ -73,8 +74,57 @@ export function gated(real: Engine) {
   };
 }
 
+/** A Durable Object's SQLite storage, over Node's in-memory SQLite. */
+function memoryStorage() {
+  const sqlite = new DatabaseSync(":memory:");
+  const sql = {
+    exec(query: string, ...params: Array<string | number | null>) {
+      const statement = sqlite.prepare(query);
+      const rows = /^\s*SELECT\b/i.test(query) ? statement.all(...params) : (statement.run(...params), []);
+      return { toArray: () => rows };
+    },
+  };
+  const storage = {
+    sql,
+    transactionSync<T>(fn: () => T): T {
+      sqlite.exec("BEGIN");
+      try {
+        const r = fn();
+        sqlite.exec("COMMIT");
+        return r;
+      } catch (error) {
+        sqlite.exec("ROLLBACK");
+        throw error;
+      }
+    },
+    setAlarm: async () => {},
+  };
+  return { sqlite, storage };
+}
+
+/** S2b: the synthetic adapters' namespace, each instance its own AdapterCore over its own in-memory SQLite. */
+export function adapterNamespace() {
+  const instances = new Map<string, { core: AdapterCore; sqlite: InstanceType<typeof DatabaseSync> }>();
+  const ns = {
+    idFromName: (n: string) => ({ name: n, equals: (other: unknown) => (other as { name?: string })?.name === n }),
+    get(id: { name: string }) {
+      let i = instances.get(id.name);
+      if (!i) {
+        const { sqlite, storage } = memoryStorage();
+        const core = new AdapterCore({ id: ns.idFromName(id.name), storage, blockConcurrencyWhile: <T>(fn: () => Promise<T>) => fn() } as never, { ADAPTERS: ns as never, SYNTHETIC_ADAPTER_CONTROL: "test" });
+        i = { core, sqlite };
+        instances.set(id.name, i);
+      }
+      const core = i.core;
+      return { fetch: (_u: string, init?: RequestInit) => core.fetch(new Request("https://adapter.internal/", init)) };
+    },
+    instances,
+  };
+  return ns;
+}
+
 /** One project's object core, with a principal maker and a caller. */
-export function coreProject(engine: Engine, env: { failing?: boolean } = {}) {
+export function coreProject(engine: Engine, env: { failing?: boolean; execution?: Record<string, string> } = {}) {
   const tenantId = hex();
   const projectId = hex();
   const name = `${tenantId}:${projectId}`;
@@ -105,14 +155,18 @@ export function coreProject(engine: Engine, env: { failing?: boolean } = {}) {
   const ctx = { id, storage, blockConcurrencyWhile: <T>(fn: () => Promise<T>) => fn() } as unknown as ObjectContext;
   const dir = directory();
   dir.state.failing = env.failing ?? false;
-  const projectEnv = { PROJECTS: { idFromName: (n: string) => ({ name: n }) }, DIRECTORY: dir.db, PRINCIPAL_TTL_MS: "10000", PRINCIPAL_FUTURE_TOLERANCE_MS: "1000" } as unknown as ProjectEnv;
+  const adapters = adapterNamespace();
+  const projectEnv = { PROJECTS: { idFromName: (n: string) => ({ name: n }) }, DIRECTORY: dir.db, ADAPTERS: adapters, PRINCIPAL_TTL_MS: "10000", PRINCIPAL_FUTURE_TOLERANCE_MS: "1000", ...(env.execution ?? {}) } as unknown as ProjectEnv;
   const Core = projectCore(() => engine);
   const core = new Core(ctx, projectEnv);
   const stub = { fetch: (_u: string, init?: RequestInit) => core.fetch(new Request("https://project.internal/", init)) };
   let epoch = 1;
-  const toolchain = () => ({ epoch, build: engine.build, transition: false, lifetimeMs: 10_000, toleranceMs: 1_000 });
+  let transition = false;
+  const toolchain = () => ({ epoch, build: engine.build, transition, lifetimeMs: 10_000, toleranceMs: 1_000 });
   const person = (personId: string, tenantAdmin = false): Extract<InternalRequest["principal"], { kind: "person" }> => ({ kind: "person", tenantId, projectId, personId, epoch: 1, tenantAdmin, fences: [], readAt: Date.now(), toolchain: toolchain() });
   const call = (who: InternalRequest["principal"], op: InternalRequest["op"], body: unknown, extra: Partial<InternalRequest> = {}) =>
     callProject(stub, { principal: { ...who, readAt: Date.now(), toolchain: toolchain() } as InternalRequest["principal"], op, params: {}, body, ...extra });
-  return { core, stub, sqlite, dir, tenantId, projectId, person, call, setEpoch: (e: number) => (epoch = e) };
+  /** S2b: an agent's principal, for a credential and the SHA-256 of its secret. */
+  const agent = (credentialId: string, secretSha256: string): InternalRequest["principal"] => ({ kind: "agent", tenantId, projectId, credentialId, secretSha256, readAt: Date.now(), toolchain: toolchain() }) as InternalRequest["principal"];
+  return { core, stub, sqlite, dir, tenantId, projectId, person, agent, call, adapters, setEpoch: (e: number) => (epoch = e), setTransition: (t: boolean) => (transition = t) };
 }

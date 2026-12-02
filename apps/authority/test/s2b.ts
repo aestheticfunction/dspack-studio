@@ -195,9 +195,9 @@ export async function adapterControl(w: World, tenantId: string, projectId: stri
 export const future = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
 
 /** The estimate journey up to an accepted conversion: what each step answered. */
-export async function estimateJourney(agent: Agent, pl: Pilot, protocol: Protocol, o: { estimateId?: string; projectName?: string } = {}) {
+export async function estimateJourney(agent: Agent, pl: Pilot, protocol: Protocol, o: { estimateId?: string; projectName?: string; conversionVersion?: number; stopBeforeConvert?: boolean } = {}) {
   const estimateId = o.estimateId ?? "E-1042";
-  const refs = ESTIMATE_REFS.map((r) => refOf(pl, r.composition, r.version, protocol));
+  const refs = ESTIMATE_REFS.map((r) => refOf(pl, r.composition, r.composition === "conversion-review" ? (o.conversionVersion ?? 1) : r.version, protocol));
   const open = await agent.open(protocol, refs, { id: "convert-estimate", version: 1 });
   if (open.status !== 200) throw new Error(`open: ${open.text}`);
   const session = open.json.result.sessionId as string;
@@ -216,13 +216,13 @@ export async function estimateJourney(agent: Agent, pl: Pilot, protocol: Protoco
   const review = await agent.relay(session, press(s3.json.result, "review", project));
   const checked = await agent.tool(session, "check_project", project);
   const s4 = await agent.surface(session, refs[2]!, { estimate: { id: e.id, title: e.title, client: e.client, total: e.total }, project: { name: project.projectName, owner: project.owner, startDate: project.startDate } });
-  const convert = await agent.relay(session, press(s4.json.result, "convert"));
-  return { session, refs, list, s1, pressed, got, s2, cont, s3, review, checked, s4, convert };
+  const convert = o.stopBeforeConvert ? null : await agent.relay(session, press(s4.json.result, "convert"));
+  return { session, refs, list, s1, pressed, got, s2, cont, s3, review, checked, s4, convert: convert! };
 }
 
 /** The non-private hotel journey up to an accepted reservation. */
-export async function hotelJourney(agent: Agent, pl: Pilot, protocol: Protocol, o: { destination?: string; hotel?: number; newReservation?: boolean; checkIn?: string; checkOut?: string; session?: string } = {}) {
-  const refs = [refOf(pl, "hotel-search", 2, protocol), refOf(pl, "hotel-results", 1, protocol)];
+export async function hotelJourney(agent: Agent, pl: Pilot, protocol: Protocol, o: { destination?: string; hotel?: number; newReservation?: boolean; checkIn?: string; checkOut?: string; session?: string; resultsVersion?: number } = {}) {
+  const refs = [refOf(pl, "hotel-search", 2, protocol), refOf(pl, "hotel-results", o.resultsVersion ?? 1, protocol)];
   let session = o.session;
   if (!session) {
     const open = await agent.open(protocol, refs, { id: "reserve-hotel", version: 1 });

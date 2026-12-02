@@ -408,6 +408,8 @@ export class Execution {
   async openSession(a: AgentPrincipal, raw: unknown) {
     const op = "session.open";
     this.authenticateFirst(a, "session", op);
+    // The barrier, before anything is prepared; the commit checks it again.
+    if (a.toolchain.transition) throw new Refusal("authority-unavailable");
     const cfg = this.config();
     const b = read<{ protocolVersion: Protocol; references: unknown; task?: unknown }>(raw, { protocolVersion: check.protocol, references: (v) => (!Array.isArray(v) ? "type" : v.length < 1 || v.length > BOUNDS.references ? "range" : null) }, { task: check.obj });
     const refs = (b.references as unknown[]).map((r, i) => {
@@ -489,6 +491,7 @@ export class Execution {
   async issueSurface(a: AgentPrincipal, sessionId: string | undefined, raw: unknown) {
     const op = "surface.issue";
     this.authenticateFirst(a, "session", op);
+    if (a.toolchain.transition) throw new Refusal("authority-unavailable");
     const cfg = this.config();
     const b = read<{ reference: unknown; data?: Json; state?: string; parameters?: Json }>(raw, { reference: check.obj }, { data: check.obj, state: (v) => (typeof v === "string" && /^[a-z][a-z0-9-]{0,39}$/.test(v) ? null : "format"), parameters: check.obj });
     const ref = read<{ composition: string; version: number; definitionSha256: string }>(b.reference, { composition: check.composition, version: check.version, definitionSha256: check.sha });

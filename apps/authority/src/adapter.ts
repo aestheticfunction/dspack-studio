@@ -15,7 +15,8 @@
  * own counter (P- and R- numbers).
  *
  * Faults, for tests only: reachable only when `SYNTHETIC_ADAPTER_CONTROL` is `test`, through the binding (no route
- * reaches this object). Nothing here is real: no external system is called.
+ * reaches this object). A key can be made to fail before any effect, stay in progress, take effect late, take effect
+ * and lose its answer, answer late, answer about another entity, or be unreachable (nothing recorded). Nothing here is real: no external system is called.
  */
 import { ESTIMATES } from "@dspack-studio/composer-core/tasks";
 import { errorClass, log } from "./log";
@@ -42,7 +43,7 @@ export const ADAPTER_MIGRATIONS: string[][] = [
   ],
 ];
 
-export const FAULTS = ["fail-before-effect", "in-progress", "delay-before-effect", "lose-response", "delay-after-effect", "wrong-entity"] as const;
+export const FAULTS = ["fail-before-effect", "in-progress", "delay-before-effect", "lose-response", "delay-after-effect", "wrong-entity", "unavailable"] as const;
 export type Fault = (typeof FAULTS)[number];
 export type EffectState = "in-progress" | "succeeded" | "failed-no-effect" | "fenced";
 
@@ -221,6 +222,8 @@ export class AdapterCore {
     const key = this.key(rawKey);
     const o = this.operation(rawOperation, kind);
     const fault = this.store.one<{ mode: Fault; delay_ms: number }>(`SELECT mode, delay_ms FROM faults WHERE key = ?`, key);
+    // Unreachable: nothing is recorded, nothing takes effect, and the caller learns nothing.
+    if (fault?.mode === "unavailable") throw new Error("unavailable");
     // One commit: a key already seen answers what it is (never a second effect); a new one is refused, held in progress,
     // or takes effect.
     const first = this.store.commit((tx): AdapterAnswer | "delay" => {
