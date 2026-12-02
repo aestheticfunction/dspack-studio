@@ -89,7 +89,7 @@ export function issuer(serve: () => string | null) {
 
 export const PRINCIPAL_ENV = { PRINCIPAL_TTL_MS: "10000", PRINCIPAL_FUTURE_TOLERANCE_MS: "1000" };
 
-export async function startAuthority(o: { file: string; dir: string; env?: Record<string, string>; keys?: Keys; omit?: "DIRECTORY" | "PROJECTS"; serve?: () => string | null }): Promise<Authority> {
+export async function startAuthority(o: { file: string; dir: string; env?: Record<string, string>; keys?: Keys; omit?: "DIRECTORY" | "PROJECTS" | "ADAPTERS"; serve?: () => string | null }): Promise<Authority> {
   const logs: string[] = [];
   const config = proposedConfig();
   const env = o.env ?? { ACCESS_ISSUER: ISSUER, ACCESS_AUD: AUD, ...PRINCIPAL_ENV };
@@ -99,7 +99,7 @@ export async function startAuthority(o: { file: string; dir: string; env?: Recor
       modules: [{ type: "ESModule", path: "authority.mjs", contents: readFileSync(o.file, "utf8") }],
       compatibilityDate: RUNTIME.compatibilityDate,
       compatibilityFlags: RUNTIME.compatibilityFlags,
-      durableObjects: o.omit === "PROJECTS" ? {} : { [config.durable_objects.bindings[0].name]: { className: config.durable_objects.bindings[0].class_name, useSQLite: true } },
+      durableObjects: Object.fromEntries((config.durable_objects.bindings as Array<{ name: string; class_name: string }>).filter((b) => b.name !== o.omit).map((b) => [b.name, { className: b.class_name, useSQLite: true }])),
       d1Databases: o.omit === "DIRECTORY" ? {} : { [config.d1_databases[0].binding]: "directory" },
       bindings: env,
       outboundService,

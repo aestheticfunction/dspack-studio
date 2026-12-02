@@ -1,15 +1,19 @@
 /**
  * The authority Worker (S1b, S1c). Stateless: it verifies a person's Access token (auth.ts), resolves them in the
  * directory (directory.ts), and routes by resolved ids to the project's object (project.ts), which decides. An agent's
- * request (S1c: `GET /agent/v1/whoami` only) carries a project credential instead (credential.ts): the Worker checks
+ * request carries a project credential instead (credential.ts): the Worker checks
  * its format, hashes its secret, finds its project from the directory's locator, and the object decides. An agent's
- * credential reaches no administration route, and a person's token reaches no agent route (ID-7).
+ * credential reaches no administration route, and a person's token reaches no agent route (ID-7). S2b adds S0's
+ * agent execution routes (sessions, surfaces, tools, actions, commitments, completeness) and a person's view and
+ * settlement of commitments; with `Accept: text/event-stream`, the surface and action routes answer as one short
+ * AG-UI run (names and codes, never values).
  *
  * Every request, in order: configuration (missing or malformed refuses everything, ID-6); the route, from a closed
  * table; for writes, the custom request header and the origin; the token; the path's ids (they select, never grant,
  * ID-2); the body (JSON only, size-limited, the API's schema version, then field by field); the directory; the
  * object. Nothing about a request is logged but closed codes and server ids (log.ts), and no refusal repeats a value.
  */
+import { a2uiDeliveryEvents, createSseEncoder, EventType, STUDIO_EVENT, type BaseEvent } from "@dspack-studio/agui-bridge/server";
 import artifact from "../generated/prepared-gates.json";
 import lock from "../prepared-gates.lock.json";
 import { accessConfig, verifyPerson, type AccessEnv, type Identity } from "./auth";
@@ -21,12 +25,15 @@ import { BARRIER_OPS, callProject, principalLimits, projectStub, type InternalRe
 import { errorClass, log } from "./log";
 import { projectAuthority } from "./project-object";
 import { HTTP_STATUS, Refusal, refusalBody } from "./refusals";
-import { check, COMPOSITION_ID, opaque, read, ROLES, SCHEMA } from "./schema";
+import { COMMITMENT_KEY } from "./execution";
+import { check, COMPOSITION_ID, opaque, PROTOCOLS, read, ROLES, SCHEMA } from "./schema";
+import { TOOL_NAMES } from "./tasks";
 
 // Startup: the engine, from the build-time gate preparation verified against its lock. No fallback.
 const engine = await createEngine(artifact, lock, SOURCE_SHA256);
 
 export const ProjectAuthority = projectAuthority(() => engine);
+export { SyntheticAdapter } from "./adapter-object";
 
 export interface Env extends ProjectEnv, AccessEnv {
   /** Origins a browser may send writes from, comma-separated. Unset: a write that names any origin is refused. */
@@ -42,6 +49,10 @@ type Route = {
   /** A project operation, or a tenant-level one handled against the directory. */
   op?: Op;
   limit?: number;
+  /** The body is the renderer's own message, unmodified: JSON, size-limited, no schema field (S0 5, action acceptance). */
+  raw?: true;
+  /** May answer as one AG-UI run (`Accept: text/event-stream`). */
+  sse?: "surface" | "action";
 };
 
 /** The closed route table. `:x` is a path parameter. */
@@ -72,10 +83,27 @@ const ROUTES: Route[] = [
   { name: "credential.rotate", method: "POST", path: ["t", ":tenant", "p", ":project", "credentials", ":credential", "rotation"], op: "credential-rotate" },
   { name: "credential.revoke", method: "DELETE", path: ["t", ":tenant", "p", ":project", "credentials", ":credential"], op: "credential-revoke" },
   { name: "read.credentials", method: "GET", path: ["t", ":tenant", "p", ":project", "credentials"], op: "credentials" },
+  // S2b: unknown outcomes, read and settled by an approver
+  { name: "read.commitments", method: "GET", path: ["t", ":tenant", "p", ":project", "commitments"], op: "commitments" },
+  { name: "commitment.settle", method: "POST", path: ["t", ":tenant", "p", ":project", "commitments", ":key", "settlement"], op: "commitment-settle" },
 ];
 
-/** The agent routes (S1c): one, which exists only to prove authentication. Discovery, sessions and actions are later. */
-const AGENT_ROUTES: Route[] = [{ name: "agent.whoami", method: "GET", path: ["whoami"], op: "agent-whoami" }];
+/**
+ * The agent routes: S1c's whoami, and S0's S2b execution routes. The project comes from the credential, so no path
+ * names it. Discovery and MCP are S3.
+ */
+const AGENT_ROUTES: Route[] = [
+  { name: "agent.whoami", method: "GET", path: ["whoami"], op: "agent-whoami" },
+  { name: "agent.versions", method: "GET", path: ["versions"], op: "agent-versions" },
+  { name: "agent.catalog", method: "GET", path: ["catalogs", ":protocol"], op: "agent-catalog" },
+  { name: "session.open", method: "POST", path: ["sessions"], op: "session-open" },
+  { name: "session.end", method: "DELETE", path: ["sessions", ":session"], op: "session-end" },
+  { name: "surface.issue", method: "POST", path: ["sessions", ":session", "surfaces"], op: "surface-issue", sse: "surface" },
+  { name: "tool.call", method: "POST", path: ["sessions", ":session", "tools", ":tool"], op: "tool-call" },
+  { name: "action.submit", method: "POST", path: ["sessions", ":session", "actions"], op: "action-submit", raw: true, sse: "action" },
+  { name: "commitment.read", method: "GET", path: ["sessions", ":session", "commitments", ":key"], op: "commitment-read" },
+  { name: "completeness.read", method: "GET", path: ["sessions", ":session", "completeness"], op: "completeness-read" },
+];
 
 function match(method: string, pathname: string): { route: Route; params: Record<string, string>; agent: boolean } | null {
   const agent = pathname.startsWith("/agent/v1/");
@@ -96,7 +124,7 @@ function answer(status: number, body: Record<string, unknown>): Response {
 }
 
 /** The body, if any: JSON only, at most `limit` bytes (counted as read, whatever the headers say). */
-async function body(request: Request, limit: number): Promise<unknown> {
+async function body(request: Request, limit: number, raw = false): Promise<unknown> {
   const declared = request.headers.get("content-length");
   if (declared !== null && (!/^\d{1,12}$/.test(declared) || Number(declared) > limit)) throw new Refusal("too-large");
   if (!request.body) return undefined;
@@ -128,6 +156,8 @@ async function body(request: Request, limit: number): Promise<unknown> {
   } catch {
     throw new Refusal("invalid-request");
   }
+  // The renderer's own message is passed on as it is; the shared rules read it (composer-core parseActionMessage).
+  if (raw) return parsed;
   if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) throw new Refusal("invalid-request");
   // Every body carries the API's schema version (S0 5); it is checked here and not passed on.
   const { schema, ...rest } = parsed as Record<string, unknown>;
@@ -226,7 +256,14 @@ async function projectOperation(route: Route, env: Env, identity: Identity, para
     if (!/^[0-9a-f]{32}$/.test(params[k])) throw new Refusal("unknown");
     internal[k] = params[k];
   }
-  if (route.op === "audit") {
+  if (params.key !== undefined) internal.key = commitmentKey(params.key);
+  if (route.op === "commitments") {
+    const status = url.searchParams.get("status");
+    const keys = [...url.searchParams.keys()];
+    const bad = status !== null && !["pending", "succeeded", "failed", "unknown"].includes(status);
+    if (keys.some((k) => k !== "status") || bad) throw new Refusal("invalid-request", bad ? [{ field: "status", code: "range" }] : [], keys.filter((k) => k !== "status").length);
+    if (status !== null) internal.status = status as InternalRequest["params"]["status"];
+  } else if (route.op === "audit") {
     const after = url.searchParams.get("after");
     const keys = [...url.searchParams.keys()];
     if (keys.some((k) => k !== "after") || (after !== null && !/^\d{1,15}$/.test(after))) throw new Refusal("invalid-request", after !== null && !/^\d{1,15}$/.test(after) ? [{ field: "after", code: "format" }] : [], keys.filter((k) => k !== "after").length);
@@ -269,22 +306,77 @@ async function projectOperation(route: Route, env: Env, identity: Identity, para
  * answer for each. The toolchain is read in the same batch as the locator and checked first, so an unavailable
  * authority answers the same whatever credential is presented.
  */
-async function agentOperation(route: Route, request: Request, env: Env, url: URL): Promise<InternalResponse> {
+/** A commitment key from a path segment: percent-encoded (it holds slashes), then exactly the server's own format. */
+function commitmentKey(segment: string): string {
+  let key: string;
+  try {
+    key = decodeURIComponent(segment);
+  } catch {
+    throw new Refusal("unknown-key");
+  }
+  if (!COMMITMENT_KEY.test(key)) throw new Refusal("unknown-key");
+  return key;
+}
+
+async function agentOperation(route: Route, request: Request, env: Env, url: URL, params: Record<string, string>): Promise<InternalResponse> {
   const presented = parseBearer(request.headers.get("Authorization"));
   if (!presented) throw new Refusal("unauthenticated");
-  empty(await body(request, LIMITS.other));
+  let b: unknown;
+  if (route.method === "POST") b = await body(request, LIMITS.other, route.raw === true);
+  else empty(await body(request, LIMITS.other));
   if (url.search !== "") throw new Refusal("invalid-request", [], [...url.searchParams.keys()].length);
+  // The path's ids select within the credential's own project; a malformed one selects nothing.
+  const internal: InternalRequest["params"] = {};
+  if (params.session !== undefined) {
+    if (!/^[0-9a-f]{32}$/.test(params.session)) throw new Refusal("unknown", [{ field: "session", code: "unknown" }]);
+    internal.session = params.session;
+  }
+  if (params.tool !== undefined) {
+    if (!TOOL_NAMES.includes(params.tool)) throw new Refusal("unknown", [{ field: "tool", code: "unknown" }]);
+    internal.tool = params.tool;
+  }
+  if (params.protocol !== undefined) {
+    if (!(PROTOCOLS as readonly string[]).includes(params.protocol)) throw new Refusal("unknown", [{ field: "protocolVersion", code: "unknown" }]);
+    internal.protocol = params.protocol as InternalRequest["params"]["protocol"];
+  }
+  if (params.key !== undefined) internal.key = commitmentKey(params.key);
   const secretSha256 = await secretDigest(presented.secret);
   const routed = await agentRoute(env.DIRECTORY, presented.credentialId, principalLimits(env)!);
   if (routed.toolchain.build !== engine.build) throw new Refusal("authority-unavailable");
   if (!routed.locator) throw new Refusal("unauthenticated");
   const principal: AgentPrincipal = { kind: "agent", tenantId: routed.locator.tenantId, projectId: routed.locator.projectId, credentialId: presented.credentialId, secretSha256, readAt: routed.readAt, toolchain: routed.toolchain };
-  return callProject(projectStub(env, principal.tenantId, principal.projectId), { principal, op: route.op!, params: {}, body: undefined });
+  return callProject(projectStub(env, principal.tenantId, principal.projectId), { principal, op: route.op!, params: internal, body: b });
 }
 
-async function handle(request: Request, env: Env): Promise<{ status: number; body: Record<string, unknown>; route: string; code?: string }> {
+/**
+ * One short AG-UI run for a surface or an action (S0 5, AG-UI): RUN_STARTED; the A2UI batch as a `generate_a2ui` tool
+ * result, or the action's outcome as `studio.action.*` events; RUN_FINISHED (or RUN_ERROR for a surface the object
+ * refused). Names, ids and codes only: never a value, never a reason.
+ */
+function aguiRun(route: Route, request: Request, r: InternalResponse, params: Record<string, string>): Response {
+  const encoder = createSseEncoder(request.headers.get("Accept") ?? undefined);
+  const threadId = params.session ?? "session";
+  const runId = newId();
+  const result = (r.result ?? {}) as Record<string, any>;
+  const custom = (name: string, value: Record<string, unknown>) => ({ type: EventType.CUSTOM, name, value }) as BaseEvent;
+  const events: BaseEvent[] = [{ type: EventType.RUN_STARTED, threadId, runId } as BaseEvent];
+  if (route.sse === "surface") {
+    if (r.ok) events.push(...a2uiDeliveryEvents(result.messages as Array<Record<string, unknown>>, `${result.surfaceId as string}-a2ui`));
+    else events.push({ type: EventType.RUN_ERROR, message: r.refusal?.code ?? "refused", code: r.refusal?.code } as BaseEvent);
+  } else if (r.ok) {
+    const actionId = (result.commitment?.key as string | undefined) ?? runId;
+    events.push(custom(STUDIO_EVENT.actionAccepted, { actionId, name: result.action, consequential: result.consequential === true }));
+    if (result.commitment) events.push(custom(STUDIO_EVENT.actionPending, { actionId, name: result.action, status: result.commitment.status }));
+  } else {
+    events.push(custom(STUDIO_EVENT.actionRejected, { actionId: runId, code: r.refusal?.code ?? "refused" }));
+  }
+  if (!(route.sse === "surface" && !r.ok)) events.push({ type: EventType.RUN_FINISHED, threadId, runId } as BaseEvent);
+  return new Response(events.map((e) => encoder.encode(e)).join(""), { status: 200, headers: { "content-type": encoder.contentType, "cache-control": "no-store", "x-content-type-options": "nosniff" } });
+}
+
+async function handle(request: Request, env: Env): Promise<{ status: number; body: Record<string, unknown>; route: string; code?: string; response?: Response }> {
   const config = accessConfig(env);
-  if (!config || !env.DIRECTORY || !env.PROJECTS || !principalLimits(env)) throw Object.assign(new Refusal("authority-unavailable"), { route: "none" });
+  if (!config || !env.DIRECTORY || !env.PROJECTS || !env.ADAPTERS || !principalLimits(env)) throw Object.assign(new Refusal("authority-unavailable"), { route: "none" });
   const url = new URL(request.url);
   const found = match(request.method, url.pathname);
   if (!found) throw Object.assign(new Refusal("invalid-request"), { route: "none" });
@@ -292,7 +384,8 @@ async function handle(request: Request, env: Env): Promise<{ status: number; bod
   try {
     if (agent) {
       // ID-7: the agent routes read only the credential; an Access token here is not looked at.
-      const r = await agentOperation(route, request, env, url);
+      const r = await agentOperation(route, request, env, url, params);
+      if (route.sse && (request.headers.get("Accept") ?? "").includes("text/event-stream") && r.refusal?.code !== "unauthenticated") return { status: 200, body: {}, route: route.name, ...(r.ok ? {} : { code: r.refusal?.code }), response: aguiRun(route, request, r, params) };
       if (!r.ok) return { status: r.status, body: { ok: false, refusal: r.refusal?.code === "unauthenticated" ? { code: "unauthenticated" } : r.refusal }, route: route.name, code: r.refusal?.code };
       return { status: 200, body: { ok: true, result: r.result, authority: r.authority }, route: route.name };
     }
@@ -319,9 +412,9 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const requestId = newId();
     try {
-      const { status, body, route, code } = await handle(request, env);
+      const { status, body, route, code, response } = await handle(request, env);
       log("request", { requestId, route, status, ...(code ? { code } : {}) });
-      return answer(status, body);
+      return response ?? answer(status, body);
     } catch (error) {
       const route = (error as { route?: string }).route ?? "none";
       if (error instanceof Refusal) {

@@ -6,7 +6,7 @@
  *
  * One catch-all logs an unexpected error by its class name only, never its message (a message can quote input).
  */
-export const LOG_EVENTS = ["request", "refused", "changed", "fence.fanout", "directory.index", "error"] as const;
+export const LOG_EVENTS = ["request", "refused", "changed", "fence.fanout", "directory.index", "execution.dispatch", "error"] as const;
 export type LogEvent = (typeof LOG_EVENTS)[number];
 
 const FIELDS = ["requestId", "route", "status", "code", "op", "tenantId", "projectId", "personId", "generation", "sequence", "fenced", "of", "errorClass"] as const;

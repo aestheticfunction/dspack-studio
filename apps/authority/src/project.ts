@@ -23,6 +23,8 @@ import { MIGRATIONS, SCHEMA_VERSION } from "./project-schema";
 import { HTTP_STATUS, Refusal, refusalBody, type FieldCode } from "./refusals";
 import { COMPOSITION_ID, CREDENTIAL_LIMITS, OPAQUE_ID, PROTOCOLS, ROLES, SCOPES, check, read, type Protocol, type Role, type Scope } from "./schema";
 import { Store, type Tx } from "./store";
+import { COMMITMENT_KEY, Execution } from "./execution";
+import { TOOL_NAMES } from "./tasks";
 
 type Json = Record<string, any>;
 type Reader = Pick<Store, "one" | "all"> | Tx;
@@ -129,6 +131,18 @@ const NEEDS: Record<(typeof OPS)[number], { roles: Role[]; admin?: true } | null
   "credential-revoke": { roles: ["publisher"], admin: true },
   credentials: { roles: ["publisher"], admin: true },
   "agent-whoami": null,
+  // S2b: an agent's operations check their scope instead; a person reads and settles commitments as an approver.
+  "agent-versions": null,
+  "agent-catalog": null,
+  "session-open": null,
+  "session-end": null,
+  "surface-issue": null,
+  "tool-call": null,
+  "action-submit": null,
+  "commitment-read": null,
+  "completeness-read": null,
+  commitments: { roles: ["approver"] },
+  "commitment-settle": { roles: ["approver"] },
 };
 
 /** Audit operation names: closed. */
@@ -154,6 +168,17 @@ const AUDIT_OP: Record<(typeof OPS)[number], string> = {
   "credential-revoke": "credential.revoke",
   credentials: "read.credentials",
   "agent-whoami": "agent.whoami",
+  "agent-versions": "agent.versions",
+  "agent-catalog": "agent.catalog",
+  "session-open": "session.open",
+  "session-end": "session.end",
+  "surface-issue": "surface.issue",
+  "tool-call": "tool.call",
+  "action-submit": "action.submit",
+  "commitment-read": "commitment.read",
+  "completeness-read": "completeness.read",
+  commitments: "read.commitments",
+  "commitment-settle": "commitment.settle",
 };
 
 /**
@@ -191,7 +216,11 @@ function internalRequest(raw: unknown): InternalRequest {
   if (!isObject(params)) throw bad();
   if (params.composition !== undefined && (typeof params.composition !== "string" || !COMPOSITION_ID.test(params.composition))) throw bad();
   if (params.version !== undefined && (!Number.isSafeInteger(params.version) || params.version < 1)) throw bad();
-  for (const k of ["person", "publication", "credential"] as const) if (params[k] !== undefined && (typeof params[k] !== "string" || !OPAQUE_ID.test(params[k]))) throw bad();
+  for (const k of ["person", "publication", "credential", "session"] as const) if (params[k] !== undefined && (typeof params[k] !== "string" || !OPAQUE_ID.test(params[k]))) throw bad();
+  if (params.tool !== undefined && !TOOL_NAMES.includes(params.tool)) throw bad();
+  if (params.key !== undefined && (typeof params.key !== "string" || !COMMITMENT_KEY.test(params.key))) throw bad();
+  if (params.protocol !== undefined && !(PROTOCOLS as readonly unknown[]).includes(params.protocol)) throw bad();
+  if (params.status !== undefined && !["pending", "succeeded", "failed", "unknown"].includes(params.status)) throw bad();
   if (params.role !== undefined && !(ROLES as readonly unknown[]).includes(params.role)) throw bad();
   if (params.after !== undefined && !nat(params.after)) throw bad();
   if (target !== undefined && (!isObject(target) || typeof target.personId !== "string" || !OPAQUE_ID.test(target.personId) || !nat(target.epoch) || typeof target.status !== "string")) throw bad();
@@ -216,13 +245,45 @@ export function projectCore(engine: () => Engine) {
   return class ProjectCore {
     private readonly store: Store;
     private unavailable = false;
+    private readonly exec: Execution;
 
     constructor(
       private readonly ctx: ObjectContext,
       private readonly env: ProjectEnv,
     ) {
       this.store = new Store(ctx.storage.sql, ctx.storage as DurableObjectStorage);
-      ctx.blockConcurrencyWhile(async () => this.migrate());
+      const self = this;
+      this.exec = new Execution({
+        store: this.store,
+        get engine() {
+          return engine();
+        },
+        env,
+        bound: () => self.bound(),
+        seenEpoch: (r) => this.seenEpoch(r),
+        nextSequence: (tx) => this.nextSequence(tx),
+        counters: (r) => this.counters(r),
+        observeToolchain: (a) => this.observeToolchain(a),
+        authenticate: (r, a) => this.authenticate(r, a),
+        definitionRow: (r, c, v) => this.definitionRow(r, c, v),
+        record: (r) => this.record(r),
+        standing: (r, row, protocol, pins) => this.standing(r, row as DefinitionRow, protocol, pins),
+        publicationState: (r, pub, pins) => this.publicationState(r, pub, pins),
+        setAlarm: (at) => this.ctx.storage.setAlarm(at),
+      });
+      // Every wake of the object re-arms the alarm from both queues (decision 184).
+      ctx.blockConcurrencyWhile(async () => {
+        this.migrate();
+        if (!this.unavailable) await this.exec.rearm();
+      });
+    }
+
+    /** The tenant and project this object is bound to, once bound (ID-5). */
+    private bound(): { tenantId: string; projectId: string } | null {
+      const rows = this.store.all<{ key: string; value: string }>(`SELECT key, value FROM meta WHERE key IN ('tenant_id', 'project_id')`);
+      const tenantId = rows.find((b) => b.key === "tenant_id")?.value;
+      const projectId = rows.find((b) => b.key === "project_id")?.value;
+      return tenantId && projectId ? { tenantId, projectId } : null;
     }
 
     /** Forward-only migrations, before any request. An unknown or unreadable schema version refuses everything. */
@@ -255,6 +316,7 @@ export function projectCore(engine: () => Engine) {
         fenced = req.principal.kind === "person" ? this.recordFences(req.principal.fences) : false;
         const result = await this.handle(req);
         await this.drainOutbox();
+        await this.exec.rearm();
         return Response.json({ ok: true, result, authority: this.counters(this.store), fenced });
       } catch (error) {
         if (error instanceof Refusal) {
@@ -266,8 +328,23 @@ export function projectCore(engine: () => Engine) {
       }
     }
 
+    /**
+     * One alarm serves both queues: the directory index (N4) and execution (S2b). Which goes first alternates between
+     * runs, so that neither starves the other; each handles a bounded number of due rows; the alarm is set again for
+     * whatever remains (decision 184).
+     */
     async alarm(): Promise<void> {
-      if (!this.unavailable) await this.drainOutbox();
+      if (this.unavailable) return;
+      const turn = Number(this.store.one<{ value: string }>(`SELECT value FROM meta WHERE key = 'alarm_turn'`)?.value ?? "0");
+      this.store.commit((tx) => tx.run(`UPDATE meta SET value = ? WHERE key = 'alarm_turn'`, String((turn + 1) % 2)));
+      if (turn % 2 === 0) {
+        await this.drainOutbox();
+        await this.exec.drainExecution();
+      } else {
+        await this.exec.drainExecution();
+        await this.drainOutbox();
+      }
+      await this.exec.rearm();
     }
 
     // ---- Identity, fences, standing -------------------------------------------------------------------------
@@ -448,7 +525,7 @@ export function projectCore(engine: () => Engine) {
     private async handle(req: InternalRequest): Promise<unknown> {
       const { principal, op } = req;
       if (op === "fence") return { recorded: true };
-      if (principal.kind === "agent") return this.agentWhoami(principal);
+      if (principal.kind === "agent") return this.agent(req, principal);
       const p = principal;
       // Before anything is read or prepared: a principal without standing learns nothing, not even what exists.
       try {
@@ -497,8 +574,65 @@ export function projectCore(engine: () => Engine) {
           return this.revokeCredential(req);
         case "credentials":
           return this.credentials();
+        case "commitments":
+          return this.exec.commitments(req.params.status);
+        case "commitment-settle":
+          return this.settle(req);
       }
       throw new Refusal("invalid-request");
+    }
+
+    /** An agent's operation (S2b): each authenticates, checks its scope and its session in the commit that uses them. */
+    private async agent(req: InternalRequest, a: AgentPrincipal): Promise<unknown> {
+      const { params } = req;
+      switch (req.op) {
+        case "agent-whoami":
+          return this.agentWhoami(a);
+        case "agent-versions":
+          return this.exec.versions(a);
+        case "agent-catalog":
+          if (!params.protocol) throw new Refusal("unknown");
+          return this.exec.catalog(a, params.protocol);
+        case "session-open":
+          return this.exec.openSession(a, req.body);
+        case "session-end":
+          return this.exec.endSession(a, params.session);
+        case "surface-issue":
+          return this.exec.issueSurface(a, params.session, req.body);
+        case "tool-call":
+          return this.exec.callTool(a, params.session, params.tool, req.body);
+        case "action-submit":
+          return this.exec.submitAction(a, params.session, req.body);
+        case "commitment-read":
+          return this.exec.readCommitment(a, params.session, params.key);
+        case "completeness-read":
+          return this.exec.completeness(a, params.session);
+      }
+      throw new Refusal("invalid-request");
+    }
+
+    /**
+     * A person's settlement of an unknown or pending commitment (S2b, decision 179): an approver, restating the status
+     * they saw. Prepare asks the adapter to fence the key and answer its final state. The commit allows only a move the
+     * rules allow, and only with the adapter's evidence: `failed` needs "no effect" (the fence), `succeeded` needs the
+     * adapter's success for the commitment's own entity. A person's word alone never releases the operation's lock.
+     */
+    private async settle(req: InternalRequest) {
+      const p = req.principal as Principal;
+      const key = req.params.key;
+      const b = this.body<{ status: string; expectedStatus: "pending" | "unknown" | "succeeded" | "failed" }>(req, { status: (v) => (typeof v === "string" ? null : "type"), expectedStatus: (v) => (typeof v !== "string" ? "type" : ["pending", "unknown", "succeeded", "failed"].includes(v) ? null : "range") });
+      const fenced = key ? await this.exec.fenceFor(key) : null;
+      if (!fenced) this.refuse(p, req.op, {}, new Refusal("unknown-key"));
+      let checked: ReturnType<Execution["settleCheck"]>;
+      return this.decide(
+        p,
+        req.op,
+        () => ({ subject: key }),
+        (tx) => {
+          checked = this.exec.settleCheck(tx, key!, b.status, b.expectedStatus, fenced);
+        },
+        (tx) => ({ changed: true, ...this.exec.settleApply(tx, p.personId, checked, fenced.answer) }),
+      );
     }
 
     /** Parse a body, refusing (audited) with the server's own field names only. */
@@ -1223,9 +1357,7 @@ export function projectCore(engine: () => Engine) {
           break;
         }
       }
-      // The next attempt of whatever is still pending, by the alarm (one alarm per object; the earliest wins).
-      const next = this.store.one<{ at: number | null }>(`SELECT MIN(next_attempt_ms) AS at FROM index_outbox WHERE state = 'pending'`)?.at;
-      if (next !== null && next !== undefined) await this.ctx.storage.setAlarm(Math.max(next, Date.now() + 1_000));
+      // The next attempt of whatever is still pending is set by the caller, for both queues (Execution.rearm).
     }
   };
 }

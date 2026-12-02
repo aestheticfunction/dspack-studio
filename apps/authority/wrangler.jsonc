@@ -13,6 +13,9 @@
 //   outside their limits (1 to 10 s, and 0 to 2 s) refuse every request.
 // - A toolchain epoch must name this build in the directory before it serves any project (B1, src/toolchain.ts).
 // - The D1 database id is a placeholder of zeros: there is no database.
+// - S2b: the synthetic adapters are a second Durable Object class (ADAPTERS), reached only by the project objects. Their
+//   test-only fault control (SYNTHETIC_ADAPTER_CONTROL) is not set here, so it is off. Execution durations take their
+//   defaults (24 h sessions, 15 min surfaces, 30 s leases, 10 s calls); they are not set here either.
 {
   "name": "composer-authority",
   "main": "src/index.ts",
@@ -27,9 +30,15 @@
   "limits": { "cpu_ms": 1000 },
   "vars": { "PRINCIPAL_TTL_MS": "10000", "PRINCIPAL_FUTURE_TOLERANCE_MS": "1000" },
   "durable_objects": {
-    "bindings": [{ "name": "PROJECTS", "class_name": "ProjectAuthority" }]
+    "bindings": [
+      { "name": "PROJECTS", "class_name": "ProjectAuthority" },
+      { "name": "ADAPTERS", "class_name": "SyntheticAdapter" }
+    ]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ProjectAuthority"] }],
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["ProjectAuthority"] },
+    { "tag": "v2", "new_sqlite_classes": ["SyntheticAdapter"] }
+  ],
   "d1_databases": [
     {
       "binding": "DIRECTORY",
