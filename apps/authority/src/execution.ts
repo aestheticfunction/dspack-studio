@@ -191,6 +191,8 @@ export interface Core {
   standing(r: Reader, row: DefinitionRow, protocol: Protocol, pins: string): { state: string; approvalId?: string; generation?: number };
   publicationState(r: Reader, pub: PublicationRow, pins: string): "live" | "revoked" | "void";
   setAlarm(at: number): Promise<void>;
+  /** A person's audit row, for an actor recorded earlier (a settlement intent finalized later). */
+  auditPerson(tx: Tx, personId: string, op: string, subject: string, outcome: string): void;
 }
 
 export const pinsText = (p: Pins) => JSON.stringify(Object.fromEntries(PIN_FIELDS.map((k) => [k, p[k]])));
@@ -906,7 +908,7 @@ export class Execution {
     const now = Date.now();
     // The index queue keeps its own floor of a second between attempts (S1c); execution is due when it is due.
     const index = this.store.one<{ at: number | null }>(`SELECT MIN(next_attempt_ms) AS at FROM index_outbox WHERE state = 'pending'`)?.at;
-    const execution = this.store.one<{ at: number | null }>(`SELECT MIN(at) AS at FROM (SELECT next_attempt_ms AS at FROM execution_outbox WHERE state IN ('queued', 'scheduled') UNION ALL SELECT lease_until_ms AS at FROM execution_outbox WHERE state = 'invoking')`)?.at;
+    const execution = this.store.one<{ at: number | null }>(`SELECT MIN(at) AS at FROM (SELECT next_attempt_ms AS at FROM execution_outbox WHERE state IN ('queued', 'scheduled') UNION ALL SELECT lease_until_ms AS at FROM execution_outbox WHERE state = 'invoking' UNION ALL SELECT lease_until_ms AS at FROM settlements WHERE state = 'authorized')`)?.at;
     const due = [...(index !== null && index !== undefined ? [Math.max(index, now + 1_000)] : []), ...(execution !== null && execution !== undefined ? [Math.max(execution, now)] : [])];
     if (due.length > 0) await this.core.setAlarm(Math.min(...due));
   }
@@ -1018,7 +1020,16 @@ export class Execution {
       if (answer && (answer.state === "failed-no-effect" || answer.state === "fenced")) {
         // Proven no effect: the adapter says so for this key. The lock is released; the outcome is final.
         tool(false, answer.state === "fenced" ? "fenced" : "no-effect", {});
-        move("failed", answer.state);
+        // A fence is only ever a person's authorized settlement (B1): the outcome is theirs, and so is the history row.
+        const fencer = answer.state === "fenced" ? tx.one<{ settlement_id: string; actor_id: string; state: string }>(`SELECT settlement_id, actor_id, state FROM settlements WHERE key = ? AND requested = 'failed' ORDER BY authorized_seq DESC LIMIT 1`, key) : undefined;
+        if (fencer) {
+          tx.run(`UPDATE commitments SET status = 'failed' WHERE key = ?`, key);
+          tx.run(`INSERT INTO commitment_history (key, status, source, evidence, actor_id, seq) VALUES (?, 'failed', 'person', 'fenced', ?, ?)`, key, fencer.actor_id, seq);
+          if (fencer.state === "authorized") {
+            tx.run(`UPDATE settlements SET state = 'applied', evidence = 'fenced', finalized_seq = ? WHERE settlement_id = ?`, seq, fencer.settlement_id);
+            this.core.auditPerson(tx, fencer.actor_id, "commitment.settle.finalize", key, "applied");
+          }
+        } else move("failed", answer.state);
         tx.run(`UPDATE execution_outbox SET state = 'done', last_code = ? WHERE key = ?`, answer.state, key);
         return;
       }
@@ -1045,48 +1056,119 @@ export class Execution {
     );
     return {
       ...this.core.counters(this.store),
-      commitments: rows.map((c) => ({ key: c.key, status: c.status, attempt: c.attempt, operationId: c.operation_id, kind: c.kind, composition: c.composition, version: c.version, protocolVersion: c.message_version, action: c.action, sessionId: c.session_id, credentialId: c.credential_id, acceptedSeq: c.accepted_seq, dispatch: { state: c.state, attempts: c.attempts, lastCode: c.last_code } })),
+      commitments: rows.map((c) => {
+        const st = this.store.one<{ settlement_id: string; requested: string; state: string; actor_id: string }>(`SELECT settlement_id, requested, state, actor_id FROM settlements WHERE key = ? ORDER BY authorized_seq DESC LIMIT 1`, c.key);
+        return { key: c.key, status: c.status, attempt: c.attempt, operationId: c.operation_id, kind: c.kind, composition: c.composition, version: c.version, protocolVersion: c.message_version, action: c.action, sessionId: c.session_id, credentialId: c.credential_id, acceptedSeq: c.accepted_seq, dispatch: { state: c.state, attempts: c.attempts, lastCode: c.last_code }, settlement: st ? { settlementId: st.settlement_id, requested: st.requested, state: st.state, actorId: st.actor_id } : null };
+      }),
     };
   }
 
-  /** Prepare a settlement: the adapter fences the key and answers its final state. The person's word is not evidence. */
-  async fenceFor(key: string): Promise<{ commitment: CommitmentRow & { payload_json: string }; answer: AdapterAnswer } | null> {
-    const c = this.store.one<CommitmentRow & { payload_json: string }>(`SELECT ${COMMITMENT_COLS}, payload_json FROM commitments WHERE key = ?`, key);
-    if (!c) return null;
-    const bound = this.core.bound()!;
+  /**
+   * B1 (the S2b review). A person's settlement has three steps, and the first is the ordering point:
+   *   1. authorize: in the person's own commit (project.ts decide, which re-checks their standing), the commitment is
+   *      found, its status must be the one they saw and still open, no other settlement may be open for it, and a durable
+   *      settlement intent is recorded with its actor. Nothing has touched the adapter yet; a request refused here leaves
+   *      the adapter and the queued commitment exactly as they were.
+   *   2. evidence: only for an authorized intent, the adapter is asked. A requested `failed` fences the key (the adapter
+   *      records that it will never take effect, unless it already has); a requested `succeeded` only reads its status.
+   *   3. finalize: one commit applies the outcome the evidence supports, or records that it had none, or that the
+   *      commitment had already reached a final outcome. The person's word alone never moves a commitment.
+   * An intent whose request ended between the steps is completed by the alarm (drainSettlements): fencing and reading
+   * are idempotent, so it is repeated safely. A role revoked after step 1 does not undo an authorized intent.
+   */
+  settlementCheck(tx: Tx, key: string, expected: string): CommitmentRow {
+    const c = tx.one<CommitmentRow>(`SELECT ${COMMITMENT_COLS} FROM commitments WHERE key = ?`, key);
+    if (!c) throw new Refusal("unknown-key");
+    if (c.status === "succeeded" || c.status === "failed") throw new Refusal("conflict", [], 0, { reason: "status" });
+    if (c.status !== expected) throw new Refusal("conflict", [{ field: "expectedStatus", code: "mismatch" }]);
+    if (tx.one(`SELECT 1 AS x FROM settlements WHERE key = ? AND state = 'authorized'`, key)) throw new Refusal("conflict", [], 0, { reason: "settlement" });
+    return c;
+  }
+
+  settlementAuthorize(tx: Tx, personId: string, key: string, requested: "succeeded" | "failed", expected: "pending" | "unknown"): { settlementId: string; key: string; requested: string; sequence: number } {
+    const cfg = this.config();
+    const seq = this.core.nextSequence(tx);
+    const settlementId = newId();
+    tx.run(`INSERT INTO settlements (settlement_id, key, requested, expected_status, actor_id, authorized_seq, lease_until_ms, attempts, state) VALUES (?, ?, ?, ?, ?, ?, ?, 0, 'authorized')`, settlementId, key, requested, expected, personId, seq, Date.now() + cfg.EXECUTION_LEASE_MS);
+    return { settlementId, key, requested, sequence: seq };
+  }
+
+  /** Step 2: the adapter's evidence for an authorized intent. Throws when the adapter cannot be reached. */
+  async settlementEvidence(settlementId: string): Promise<AdapterAnswer | null> {
+    const st = this.store.one<{ key: string; requested: string; state: string }>(`SELECT key, requested, state FROM settlements WHERE settlement_id = ?`, settlementId);
+    if (!st || st.state !== "authorized") return null;
+    const c = this.store.one<CommitmentRow & { payload_json: string }>(`SELECT ${COMMITMENT_COLS}, payload_json FROM commitments WHERE key = ?`, st.key)!;
     const o = this.store.one<{ entity_json: string; kind: string }>(`SELECT entity_json, kind FROM operations WHERE operation_id = ?`, c.operation_id)!;
+    const bound = this.core.bound()!;
+    if (st.requested === "failed") return callAdapter(this.core.env, bound.tenantId, bound.projectId, c.adapter, { op: "fence", key: c.key, operation: { kind: o.kind, operationId: c.operation_id, entity: JSON.parse(o.entity_json), details: JSON.parse(c.payload_json) } });
+    return callAdapter(this.core.env, bound.tenantId, bound.projectId, c.adapter, { op: "status", key: c.key });
+  }
+
+  /** Step 3: one commit. Idempotent: a finalized intent answers what it became. */
+  settlementFinalize(settlementId: string, answer: AdapterAnswer): Json {
+    return this.store.commit((tx) => {
+      const st = tx.one<{ settlement_id: string; key: string; requested: "succeeded" | "failed"; actor_id: string; state: string; evidence: string | null }>(`SELECT settlement_id, key, requested, actor_id, state, evidence FROM settlements WHERE settlement_id = ?`, settlementId)!;
+      const c = tx.one<CommitmentRow & { payload_json: string }>(`SELECT ${COMMITMENT_COLS}, payload_json FROM commitments WHERE key = ?`, st.key)!;
+      const view = (outcome: string, evidence: string | null) => ({ settlementId, key: st.key, requested: st.requested, outcome, status: tx.one<{ status: Outcome }>(`SELECT status FROM commitments WHERE key = ?`, st.key)!.status, evidence });
+      if (st.state !== "authorized") return view(st.state, st.evidence);
+      const seq = this.core.nextSequence(tx);
+      const close = (state: "applied" | "no-evidence" | "superseded", evidence: string) => {
+        tx.run(`UPDATE settlements SET state = ?, evidence = ?, finalized_seq = ? WHERE settlement_id = ?`, state, evidence, seq, settlementId);
+        this.core.auditPerson(tx, st.actor_id, "commitment.settle.finalize", st.key, state);
+      };
+      if (c.status === "succeeded" || c.status === "failed") {
+        close("superseded", c.status);
+        return view("superseded", c.status);
+      }
+      const o = tx.one<{ entity_json: string }>(`SELECT entity_json FROM operations WHERE operation_id = ?`, c.operation_id)!;
+      const entity = JSON.parse(o.entity_json) as Json;
+      const details = JSON.parse(c.payload_json) as Json;
+      const evidence = st.requested === "failed" ? answer.state === "fenced" || answer.state === "failed-no-effect" : this.sameEntity(answer, entity, details);
+      if (!evidence) {
+        // No evidence for the requested outcome: nothing changes. An ambiguous outcome stays unknown, and locked.
+        close("no-evidence", answer.state);
+        return view("no-evidence", answer.state);
+      }
+      tx.run(`UPDATE commitments SET status = ? WHERE key = ?`, st.requested, c.key);
+      tx.run(`INSERT INTO commitment_history (key, status, source, evidence, actor_id, seq) VALUES (?, ?, 'person', ?, ?, ?)`, c.key, st.requested, answer.state, st.actor_id, seq);
+      if (st.requested === "succeeded" && answer.state === "succeeded") tx.run(`INSERT INTO tool_records (session_id, tool, ok, code, output_json, entity_key, commitment_key, seq) VALUES (?, ?, 1, NULL, ?, NULL, ?, ?)`, c.session_id, c.adapter, JSON.stringify(this.resultOutput(answer, entity, details)), c.key, seq);
+      const x = tx.one<OutboxRow>(`SELECT key, adapter, state, attempts, next_attempt_ms, lease_until_ms, last_code FROM execution_outbox WHERE key = ?`, c.key);
+      if (x && x.state !== "done" && x.state !== "dead") tx.run(`UPDATE execution_outbox SET state = 'done', last_code = 'settled' WHERE key = ?`, c.key);
+      close("applied", answer.state);
+      return view("applied", answer.state);
+    });
+  }
+
+  /** Steps 2 and 3 for an authorized intent; when the adapter cannot be reached, the alarm completes it later. */
+  async settlementComplete(settlementId: string): Promise<Json> {
+    let answer: AdapterAnswer | null = null;
     try {
-      const answer = await callAdapter(this.core.env, bound.tenantId, bound.projectId, c.adapter, { op: "fence", key, operation: { kind: o.kind, operationId: c.operation_id, entity: JSON.parse(o.entity_json), details: JSON.parse(c.payload_json) } });
-      return { commitment: c, answer };
+      answer = await this.withTimeout(this.settlementEvidence(settlementId), this.config());
     } catch (error) {
       log("error", { op: "commitment.settle", errorClass: errorClass(error) });
-      throw new Refusal("authority-unavailable");
     }
+    if (!answer) {
+      const st = this.store.one<{ key: string; requested: string; state: string }>(`SELECT key, requested, state FROM settlements WHERE settlement_id = ?`, settlementId)!;
+      const status = this.store.one<{ status: Outcome }>(`SELECT status FROM commitments WHERE key = ?`, st.key)!.status;
+      return { settlementId, key: st.key, requested: st.requested, outcome: st.state === "authorized" ? "pending" : st.state, status, evidence: null };
+    }
+    return this.settlementFinalize(settlementId, answer);
   }
 
-  /** The settlement's commit body (project.ts decides, with the person's standing and audit). */
-  settleCheck(tx: Tx, key: string, outcome: unknown, expected: Outcome, fenced: { answer: AdapterAnswer }): { status: Outcome; c: CommitmentRow & { payload_json: string } } {
-    const c = tx.one<CommitmentRow & { payload_json: string }>(`SELECT ${COMMITMENT_COLS}, payload_json FROM commitments WHERE key = ?`, key);
-    const judged = judgeSettle(c ?? null, outcome);
-    if (!judged.ok) throw new Refusal(judged.refusal.code === "conflict" ? "conflict" : judged.refusal.code, [], 0, judged.refusal.code === "conflict" ? { reason: "status" } : {});
-    if (c!.status !== expected) throw new Refusal("conflict", [{ field: "expectedStatus", code: "mismatch" }]);
-    if (judged.status === "unknown" || !judged.changes) throw new Refusal("conflict", [], 0, { reason: "status" });
-    const o = tx.one<{ entity_json: string }>(`SELECT entity_json FROM operations WHERE operation_id = ?`, c!.operation_id)!;
-    const a = fenced.answer;
-    const evidence = judged.status === "failed" ? a.state === "fenced" || a.state === "failed-no-effect" : this.sameEntity(a, JSON.parse(o.entity_json), JSON.parse(c!.payload_json));
-    if (!evidence) throw new Refusal("conflict", [], 0, { reason: "no-evidence" });
-    return { status: judged.status, c: c! };
-  }
-
-  settleApply(tx: Tx, personId: string, k: { status: Outcome; c: CommitmentRow & { payload_json: string } }, answer: AdapterAnswer): Json {
-    const seq = this.core.nextSequence(tx);
-    const c = k.c;
-    const o = tx.one<{ entity_json: string }>(`SELECT entity_json FROM operations WHERE operation_id = ?`, c.operation_id)!;
-    tx.run(`UPDATE commitments SET status = ? WHERE key = ?`, k.status, c.key);
-    tx.run(`INSERT INTO commitment_history (key, status, source, evidence, actor_id, seq) VALUES (?, ?, 'person', ?, ?, ?)`, c.key, k.status, answer.state, personId, seq);
-    if (k.status === "succeeded" && answer.state === "succeeded") tx.run(`INSERT INTO tool_records (session_id, tool, ok, code, output_json, entity_key, commitment_key, seq) VALUES (?, ?, 1, NULL, ?, NULL, ?, ?)`, c.session_id, c.adapter, JSON.stringify(this.resultOutput(answer, JSON.parse(o.entity_json), JSON.parse(c.payload_json))), c.key, seq);
-    const x = tx.one<OutboxRow>(`SELECT key, adapter, state, attempts, next_attempt_ms, lease_until_ms, last_code FROM execution_outbox WHERE key = ?`, c.key);
-    if (x && x.state !== "done" && x.state !== "dead") tx.run(`UPDATE execution_outbox SET state = 'done', last_code = 'settled' WHERE key = ?`, c.key);
-    return { key: c.key, status: k.status, evidence: answer.state, sequence: seq };
+  /** Authorized intents whose request ended before finalizing, after their lease: at most five per run (the alarm). */
+  async drainSettlements(): Promise<number> {
+    const cfg = executionConfig(this.core.env);
+    if (!cfg || !this.core.bound()) return 0;
+    const due = this.store.all<{ settlement_id: string }>(`SELECT settlement_id FROM settlements WHERE state = 'authorized' AND lease_until_ms <= ? ORDER BY authorized_seq LIMIT ?`, Date.now(), BOUNDS.duePerAlarm);
+    for (const { settlement_id } of due) {
+      const claimed = this.store.commit((tx) => {
+        const r = tx.one<{ lease_until_ms: number; attempts: number; state: string }>(`SELECT lease_until_ms, attempts, state FROM settlements WHERE settlement_id = ?`, settlement_id);
+        if (!r || r.state !== "authorized" || r.lease_until_ms > Date.now()) return false;
+        tx.run(`UPDATE settlements SET attempts = ?, lease_until_ms = ? WHERE settlement_id = ?`, r.attempts + 1, Date.now() + cfg.EXECUTION_LEASE_MS, settlement_id);
+        return true;
+      });
+      if (claimed) await this.settlementComplete(settlement_id);
+    }
+    return due.length;
   }
 }

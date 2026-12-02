@@ -149,8 +149,10 @@ export function coreProject(engine: Engine, env: { failing?: boolean; execution?
         throw error;
       }
     },
-    setAlarm: async () => {},
+    /** Every alarm the object sets, in order (B3 of the S2b review): the time it asked for and when it asked. */
+    setAlarm: async (at: number) => void alarms.push({ at, set: Date.now() }),
   };
+  const alarms: Array<{ at: number; set: number }> = [];
   const id = { name, equals: (other: unknown) => (other as { name?: string })?.name === name };
   const ctx = { id, storage, blockConcurrencyWhile: <T>(fn: () => Promise<T>) => fn() } as unknown as ObjectContext;
   const dir = directory();
@@ -158,8 +160,14 @@ export function coreProject(engine: Engine, env: { failing?: boolean; execution?
   const adapters = adapterNamespace();
   const projectEnv = { PROJECTS: { idFromName: (n: string) => ({ name: n }) }, DIRECTORY: dir.db, ADAPTERS: adapters, PRINCIPAL_TTL_MS: "10000", PRINCIPAL_FUTURE_TOLERANCE_MS: "1000", ...(env.execution ?? {}) } as unknown as ProjectEnv;
   const Core = projectCore(() => engine);
-  const core = new Core(ctx, projectEnv);
-  const stub = { fetch: (_u: string, init?: RequestInit) => core.fetch(new Request("https://project.internal/", init)) };
+  let current = new Core(ctx, projectEnv);
+  const core = current;
+  const stub = { fetch: (_u: string, init?: RequestInit) => current.fetch(new Request("https://project.internal/", init)) };
+  /**
+   * A restart: a new object over the same storage, as after an eviction or a crash. Whatever the old object still had
+   * in flight is abandoned by the test (its promises are never resolved). Requests go to the new object from now on.
+   */
+  const restart = () => (current = new Core(ctx, projectEnv));
   let epoch = 1;
   let transition = false;
   const toolchain = () => ({ epoch, build: engine.build, transition, lifetimeMs: 10_000, toleranceMs: 1_000 });
@@ -168,5 +176,5 @@ export function coreProject(engine: Engine, env: { failing?: boolean; execution?
     callProject(stub, { principal: { ...who, readAt: Date.now(), toolchain: toolchain() } as InternalRequest["principal"], op, params: {}, body, ...extra });
   /** S2b: an agent's principal, for a credential and the SHA-256 of its secret. */
   const agent = (credentialId: string, secretSha256: string): InternalRequest["principal"] => ({ kind: "agent", tenantId, projectId, credentialId, secretSha256, readAt: Date.now(), toolchain: toolchain() }) as InternalRequest["principal"];
-  return { core, stub, sqlite, dir, tenantId, projectId, person, agent, call, adapters, setEpoch: (e: number) => (epoch = e), setTransition: (t: boolean) => (transition = t) };
+  return { core, stub, sqlite, dir, tenantId, projectId, person, agent, call, adapters, alarms, restart, setEpoch: (e: number) => (epoch = e), setTransition: (t: boolean) => (transition = t) };
 }

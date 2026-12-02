@@ -176,13 +176,17 @@ describe("a person's settlement needs the adapter's evidence", () => {
     expect((await agent.completeness(j.session)).json.result.completeness.status).toBe("completed");
   }, 30_000);
 
-  it("a person's word alone never settles: no evidence, a moved status, a final outcome, or no approver role is refused", async () => {
+  it("a person's word alone never settles: no evidence changes nothing; a moved status, a final outcome, or no approver role is refused", async () => {
     const { key } = await s.accepted();
     await s.fault(key, "in-progress");
     await s.until_(key, (r) => r?.status === "unknown");
-    // In progress at the adapter: neither outcome has evidence.
-    expect((await s.settle(key, { status: "failed", expectedStatus: "unknown" })).json.refusal).toEqual({ code: "conflict", detail: { reason: "no-evidence" } });
-    expect((await s.settle(key, { status: "succeeded", expectedStatus: "unknown" })).json.refusal).toEqual({ code: "conflict", detail: { reason: "no-evidence" } });
+    // In progress at the adapter: neither outcome has evidence. Each intent was authorized (B1), and changed nothing.
+    for (const status of ["failed", "succeeded"]) {
+      const r = await s.settle(key, { status, expectedStatus: "unknown" });
+      expect(r.status, r.text).toBe(200);
+      expect(r.json.result).toMatchObject({ accepted: true, key, requested: status, outcome: "no-evidence", status: "unknown", evidence: "in-progress" });
+    }
+    expect((await s.row(key))?.settlement).toMatchObject({ requested: "succeeded", state: "no-evidence" });
     expect((await s.settle(key, { status: "failed", expectedStatus: "pending" })).json.refusal).toEqual({ code: "conflict", fields: [{ field: "expectedStatus", code: "mismatch" }] });
     expect((await s.settle(key, { status: "pending", expectedStatus: "unknown" })).json.refusal).toEqual({ code: "invalid-outcome" });
     const viewer = await pl.t.person("viewer");

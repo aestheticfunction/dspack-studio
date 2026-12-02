@@ -270,6 +270,7 @@ export function projectCore(engine: () => Engine) {
         standing: (r, row, protocol, pins) => this.standing(r, row as DefinitionRow, protocol, pins),
         publicationState: (r, pub, pins) => this.publicationState(r, pub, pins),
         setAlarm: (at) => this.ctx.storage.setAlarm(at),
+        auditPerson: (tx, personId, op, subject, outcome) => this.audit(tx, { personId } as Principal, op, { subject }, outcome),
       });
       // Every wake of the object re-arms the alarm from both queues (decision 184).
       ctx.blockConcurrencyWhile(async () => {
@@ -337,10 +338,14 @@ export function projectCore(engine: () => Engine) {
       if (this.unavailable) return;
       const turn = Number(this.store.one<{ value: string }>(`SELECT value FROM meta WHERE key = 'alarm_turn'`)?.value ?? "0");
       this.store.commit((tx) => tx.run(`UPDATE meta SET value = ? WHERE key = 'alarm_turn'`, String((turn + 1) % 2)));
+      // Within the execution queue, a person's authorized settlement intent is completed before dispatch, so that a
+      // recovered intent is not overtaken by the dispatch it was authorized to settle.
       if (turn % 2 === 0) {
         await this.drainOutbox();
+        await this.exec.drainSettlements();
         await this.exec.drainExecution();
       } else {
+        await this.exec.drainSettlements();
         await this.exec.drainExecution();
         await this.drainOutbox();
       }
@@ -612,27 +617,34 @@ export function projectCore(engine: () => Engine) {
     }
 
     /**
-     * A person's settlement of an unknown or pending commitment (S2b, decision 179): an approver, restating the status
-     * they saw. Prepare asks the adapter to fence the key and answer its final state. The commit allows only a move the
-     * rules allow, and only with the adapter's evidence: `failed` needs "no effect" (the fence), `succeeded` needs the
-     * adapter's success for the commitment's own entity. A person's word alone never releases the operation's lock.
+     * A person's settlement of an unknown or pending commitment (S2b, decision 179; B1 of the S2b review). The request is
+     * read strictly first: only `succeeded` or `failed`, restating `pending` or `unknown`. Then one commit, the ordering
+     * point, re-checks the person's standing (an approver), finds the commitment, checks the status they saw and that no
+     * other settlement is open, and records a durable settlement intent with its actor. Only an authorized intent touches
+     * the adapter: a fence for `failed`, a read of the key's status for `succeeded`. The outcome is then applied only with
+     * the adapter's evidence. Everything refused before the intent leaves the adapter and the commitment unchanged.
      */
     private async settle(req: InternalRequest) {
       const p = req.principal as Principal;
       const key = req.params.key;
-      const b = this.body<{ status: string; expectedStatus: "pending" | "unknown" | "succeeded" | "failed" }>(req, { status: (v) => (typeof v === "string" ? null : "type"), expectedStatus: (v) => (typeof v !== "string" ? "type" : ["pending", "unknown", "succeeded", "failed"].includes(v) ? null : "range") });
-      const fenced = key ? await this.exec.fenceFor(key) : null;
-      if (!fenced) this.refuse(p, req.op, {}, new Refusal("unknown-key"));
-      let checked: ReturnType<Execution["settleCheck"]>;
-      return this.decide(
+      const STATUSES = ["pending", "unknown", "succeeded", "failed"];
+      const b = this.body<{ status: string; expectedStatus: "pending" | "unknown" | "succeeded" | "failed" }>(req, { status: (v) => (typeof v !== "string" ? "type" : null), expectedStatus: (v) => (typeof v !== "string" ? "type" : STATUSES.includes(v) ? null : "range") });
+      if (!key) this.refuse(p, req.op, {}, new Refusal("unknown-key"));
+      // Only a final outcome can be requested; anything else is refused before any commit or adapter call.
+      if (b.status !== "succeeded" && b.status !== "failed") this.refuse(p, req.op, { subject: key }, new Refusal("invalid-outcome"));
+      const requested = b.status as "succeeded" | "failed";
+      const intent = this.decide<{ settlementId: string; key: string; requested: string; sequence: number }>(
         p,
         req.op,
         () => ({ subject: key }),
         (tx) => {
-          checked = this.exec.settleCheck(tx, key!, b.status, b.expectedStatus, fenced);
+          this.exec.settlementCheck(tx, key!, b.expectedStatus);
         },
-        (tx) => ({ changed: true, ...this.exec.settleApply(tx, p.personId, checked, fenced.answer) }),
+        (tx) => ({ changed: true, ...this.exec.settlementAuthorize(tx, p.personId, key!, requested, b.expectedStatus as "pending" | "unknown") }),
       );
+      // The intent is durable; the alarm completes it if this request ends before it does.
+      await this.exec.rearm();
+      return { accepted: true, ...(await this.exec.settlementComplete(intent.settlementId)) };
     }
 
     /** Parse a body, refusing (audited) with the server's own field names only. */

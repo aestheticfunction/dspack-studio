@@ -15,8 +15,8 @@ import { future, hotelSearchV2, press } from "./s2b";
 type Json = Record<string, any>;
 
 /** A project with hotel-search v2 (uploaded) and hotel-results v1 approved and published at 0.9.1, and agents. */
-export async function project(engine: Engine) {
-  const c = coreProject(engine);
+export async function project(engine: Engine, env: Parameters<typeof coreProject>[1] = {}) {
+  const c = coreProject(engine, env);
   const admin = c.person(hex(), true);
   const owner = c.person(hex());
   for (const role of ["viewer", "author", "approver", "publisher"]) await c.call(admin, "grant-role", { role }, { params: { person: owner.personId }, target: { personId: owner.personId, epoch: 1, status: "active" } });
@@ -66,10 +66,11 @@ export async function toConfirmation(s: Project, agent: () => InternalRequest["p
   const s2 = (await s.call(agent(), "surface-issue", { reference: s.refs["hotel-results"], data: found.result }, at(session))).result as Json;
   expect((await s.call(agent(), "action-submit", press(s2, "choose", {}, o.hotel ?? 1), at(session))).ok).toBe(true);
   const held = (await s.call(agent(), "tool-call", { hotelId: found.result.hotels[o.hotel ?? 1].id }, at(session, { tool: "hold_choice" }))).result as Json;
-  const s3 = await s.call(agent(), "surface-issue", { reference: s.refs["hotel-results"], data: { ...found.result, selection: held.result.selection } }, at(session));
+  const data = { ...found.result, selection: held.result.selection };
+  const s3 = await s.call(agent(), "surface-issue", { reference: s.refs["hotel-results"], data }, at(session));
   expect(s3.ok, JSON.stringify(s3.refusal)).toBe(true);
   const surface = s3.result as Json;
-  return { session, surface, reserve: press(surface, "reserve"), back: press(surface, "back"), held: held.result };
+  return { session, surface, data, reserve: press(surface, "reserve"), back: press(surface, "back"), held: held.result };
 }
 
 export const submit = (s: Project, agent: () => InternalRequest["principal"], session: string, message: unknown) => s.call(agent(), "action-submit", message, { params: { session } });

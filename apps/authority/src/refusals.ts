@@ -85,6 +85,8 @@ export const DETAIL_REASONS = [
   "accepted-here", "earlier-open", "withdrawn", "shown-before-withdrawal", "approval", "surface-pins", "unexpected-keys", "payload-value",
   // S2b
   "operation", "replaced", "ended", "session", "surface", "toolchain", "prerequisites", "intent", "no-evidence", "status",
+  // The S2b remediation
+  "settlement", "confirmation",
 ] as const;
 export type DetailReason = (typeof DETAIL_REASONS)[number];
 export const INPUT_ISSUE_CODES = ["not-text", "too-long", "required", "too-short", "not-a-date", "not-a-real-date", "not-a-whole-number", "out-of-range"] as const;
