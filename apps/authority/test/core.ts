@@ -143,16 +143,28 @@ export function coreProject(engine: Engine, env: { failing?: boolean; execution?
       try {
         const r = fn();
         sqlite.exec("COMMIT");
+        // B3: which commit the current synchronous turn made, until the turn ends (a microtask queued now runs before
+        // anything that awaits). An alarm set before then is set in the same turn as this commit.
+        const n = ++commits.count;
+        commits.open = n;
+        queueMicrotask(() => {
+          if (commits.open === n) commits.open = 0;
+        });
+        for (const hook of commits.hooks) hook(n);
         return r;
       } catch (error) {
         sqlite.exec("ROLLBACK");
         throw error;
       }
     },
-    /** Every alarm the object sets, in order (B3 of the S2b review): the time it asked for and when it asked. */
-    setAlarm: async (at: number) => void alarms.push({ at, set: Date.now() }),
+    /**
+     * Every alarm the object sets, in order (B3 of the S2b review): the time it asked for, when it asked, and the commit
+     * made in the same synchronous turn (0 when there was none: the alarm was set after an await).
+     */
+    setAlarm: async (at: number) => void alarms.push({ at, set: Date.now(), commit: commits.open }),
   };
-  const alarms: Array<{ at: number; set: number }> = [];
+  const alarms: Array<{ at: number; set: number; commit: number }> = [];
+  const commits = { count: 0, open: 0, hooks: [] as Array<(n: number) => void> };
   const id = { name, equals: (other: unknown) => (other as { name?: string })?.name === name };
   const ctx = { id, storage, blockConcurrencyWhile: <T>(fn: () => Promise<T>) => fn() } as unknown as ObjectContext;
   const dir = directory();
@@ -167,7 +179,7 @@ export function coreProject(engine: Engine, env: { failing?: boolean; execution?
    * A restart: a new object over the same storage, as after an eviction or a crash. Whatever the old object still had
    * in flight is abandoned by the test (its promises are never resolved). Requests go to the new object from now on.
    */
-  const restart = () => (current = new Core(ctx, projectEnv));
+  const restart = (execution?: Record<string, string>) => (current = new Core(ctx, execution ? ({ ...projectEnv, ...execution } as ProjectEnv) : projectEnv));
   let epoch = 1;
   let transition = false;
   const toolchain = () => ({ epoch, build: engine.build, transition, lifetimeMs: 10_000, toleranceMs: 1_000 });
@@ -176,5 +188,5 @@ export function coreProject(engine: Engine, env: { failing?: boolean; execution?
     callProject(stub, { principal: { ...who, readAt: Date.now(), toolchain: toolchain() } as InternalRequest["principal"], op, params: {}, body, ...extra });
   /** S2b: an agent's principal, for a credential and the SHA-256 of its secret. */
   const agent = (credentialId: string, secretSha256: string): InternalRequest["principal"] => ({ kind: "agent", tenantId, projectId, credentialId, secretSha256, readAt: Date.now(), toolchain: toolchain() }) as InternalRequest["principal"];
-  return { core, stub, sqlite, dir, tenantId, projectId, person, agent, call, adapters, alarms, restart, setEpoch: (e: number) => (epoch = e), setTransition: (t: boolean) => (transition = t) };
+  return { core, stub, sqlite, dir, tenantId, projectId, person, agent, call, adapters, alarms, commits, restart, setEpoch: (e: number) => (epoch = e), setTransition: (t: boolean) => (transition = t) };
 }

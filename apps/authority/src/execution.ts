@@ -64,6 +64,13 @@ export function executionConfig(env: Partial<Record<LimitName, string>>): Execut
   return out.EXECUTION_BACKOFF_MAX_MS >= out.EXECUTION_BACKOFF_BASE_MS ? out : null;
 }
 
+/**
+ * B3 of the S2b review: after an alarm run in which something failed, the next run waits at least this long, doubling
+ * with each consecutive failed run up to the maximum, so that a persistent failure never reschedules immediately.
+ */
+export const RECOVERY = { baseMs: 1_000, maxMs: 60_000 } as const;
+export const recoveryFloor = (failedRuns: number) => (failedRuns <= 0 ? 0 : Math.min(RECOVERY.baseMs * 2 ** (failedRuns - 1), RECOVERY.maxMs));
+
 export const executionBackoff = (cfg: ExecutionConfig, attempts: number) => Math.min(cfg.EXECUTION_BACKOFF_BASE_MS * BOUNDS.backoffFactor ** Math.max(0, attempts - 1), cfg.EXECUTION_BACKOFF_MAX_MS);
 
 /** A commitment key: the server's surface id, the declared action and the issued component (composer-core idempotencyKey). */
@@ -295,6 +302,16 @@ type AgentResult<T> = { result: T } | { refusal: Refusal };
 
 export class Execution {
   constructor(private readonly core: Core) {}
+
+  /** Rows whose processing threw in the current alarm run (B3): the run's re-arm then keeps a recovery floor. */
+  private rowFailures = 0;
+
+  /** The failures since the last call, and reset: the alarm reads it once per run. */
+  takeFailures(): number {
+    const n = this.rowFailures;
+    this.rowFailures = 0;
+    return n;
+  }
 
   private get store() {
     return this.core.store;
@@ -960,18 +977,39 @@ export class Execution {
 
   // ---- Dispatch, reconciliation and recovery (the alarm; no principal) ---------------------------------------
 
-  /** The next time anything in either queue is due, and the alarm set for it. Every wake of the object re-arms it. */
-  async rearm(): Promise<void> {
+  /**
+   * The next time anything in either queue is due, and the alarm set for it. Every wake of the object re-arms it.
+   *
+   * B3: `floorMs` is the recovery floor after a run in which something failed: the alarm is then never earlier. With an
+   * invalid execution setting nothing in the execution queue can progress: it fails closed (nothing is claimed or sent,
+   * and the log says so) and arms only a slow re-check, once per RECOVERY.maxMs, never "now", so that a corrected
+   * setting resumes the queue on its own; the directory queue is armed as before.
+   */
+  async rearm(floorMs = 0): Promise<void> {
     const now = Date.now();
     // The index queue keeps its own floor of a second between attempts (S1c); execution is due when it is due.
     const index = this.store.one<{ at: number | null }>(`SELECT MIN(next_attempt_ms) AS at FROM index_outbox WHERE state = 'pending'`)?.at;
     const execution = this.store.one<{ at: number | null }>(`SELECT MIN(at) AS at FROM (SELECT next_attempt_ms AS at FROM execution_outbox WHERE state IN ('queued', 'scheduled') UNION ALL SELECT lease_until_ms AS at FROM execution_outbox WHERE state = 'invoking' UNION ALL SELECT lease_until_ms AS at FROM settlements WHERE state = 'authorized')`)?.at;
-    const due = [...(index !== null && index !== undefined ? [Math.max(index, now + 1_000)] : []), ...(execution !== null && execution !== undefined ? [Math.max(execution, now)] : [])];
-    if (due.length > 0) await this.core.setAlarm(Math.min(...due));
+    const pending = execution !== null && execution !== undefined;
+    const valid = executionConfig(this.core.env) !== null;
+    if (pending && !valid) log("error", { op: "execution.config", code: "invalid" });
+    const due = [...(index !== null && index !== undefined ? [Math.max(index, now + 1_000)] : []), ...(pending ? [valid ? Math.max(execution, now) : now + RECOVERY.maxMs] : [])];
+    if (due.length > 0) await this.core.setAlarm(Math.max(Math.min(...due), now + floorMs));
   }
 
   /**
-   * At most BOUNDS.duePerAlarm due commitments, oldest accepted first (decision 184). For each: claim it with a lease;
+   * B3: arm the alarm in the same synchronous turn as the commit just made, so that the runtime writes the alarm with
+   * that commit (Durable Object writes with no await between them are submitted together). Called directly after each
+   * commit that changes what the queues hold; a crash after that commit can no longer leave a row with no alarm.
+   */
+  private armNow(): void {
+    this.rearm().catch((error) => log("error", { op: "execution.arm", errorClass: errorClass(error) }));
+  }
+
+  /**
+   * At most BOUNDS.duePerAlarm due commitments, the longest due first, then the oldest accepted (decision 184; B3: a
+   * row that failed is due again only after its backoff, so rows that keep failing never hold the batch against rows
+   * that have waited longer). For each: claim it with a lease;
    * from the second attempt, ask the adapter by key first; call it only if it has never seen the key; record what it
    * says in one commit. Dispatch depends on no credential, publication or approval: the commitment is a fact (O6).
    */
@@ -980,43 +1018,96 @@ export class Execution {
     const bound = this.core.bound();
     if (!cfg || !bound) return 0;
     const now = Date.now();
-    const due = this.store.all<OutboxRow>(`SELECT key, adapter, state, attempts, next_attempt_ms, lease_until_ms, last_code FROM execution_outbox WHERE (state IN ('queued', 'scheduled') AND next_attempt_ms <= ?) OR (state = 'invoking' AND lease_until_ms <= ?) ORDER BY accepted_seq LIMIT ?`, now, now, BOUNDS.duePerAlarm);
+    const due = this.store.all<OutboxRow>(`SELECT key, adapter, state, attempts, next_attempt_ms, lease_until_ms, last_code FROM execution_outbox WHERE (state IN ('queued', 'scheduled') AND next_attempt_ms <= ?) OR (state = 'invoking' AND lease_until_ms <= ?) ORDER BY CASE WHEN state = 'invoking' THEN lease_until_ms ELSE next_attempt_ms END, accepted_seq LIMIT ?`, now, now, BOUNDS.duePerAlarm);
     for (const row of due) {
-      const claimed = this.store.commit((tx) => {
-        const r = tx.one<OutboxRow>(`SELECT key, adapter, state, attempts, next_attempt_ms, lease_until_ms, last_code FROM execution_outbox WHERE key = ?`, row.key);
-        const t = Date.now();
-        if (!r || !((r.state === "queued" || r.state === "scheduled") ? r.next_attempt_ms <= t : r.state === "invoking" && (r.lease_until_ms ?? 0) <= t)) return null;
-        const c = tx.one<CommitmentRow>(`SELECT ${COMMITMENT_COLS} FROM commitments WHERE key = ?`, r.key);
-        if (!c) corrupt("commitment");
-        if (c!.status === "succeeded" || c!.status === "failed") {
-          tx.run(`UPDATE execution_outbox SET state = 'done' WHERE key = ?`, r.key);
-          return null;
-        }
-        const attempts = r.attempts + 1;
-        tx.run(`UPDATE execution_outbox SET state = 'invoking', attempts = ?, lease_until_ms = ? WHERE key = ?`, attempts, t + cfg.EXECUTION_LEASE_MS, r.key);
-        const details = tx.one<{ payload_json: string; entity_json: string; kind: string }>(`SELECT c.payload_json, o.entity_json, o.kind FROM commitments c JOIN operations o ON o.operation_id = c.operation_id WHERE c.key = ?`, r.key)!;
-        return { attempts, commitment: c!, operation: { kind: details.kind, operationId: c!.operation_id, entity: JSON.parse(details.entity_json), details: JSON.parse(details.payload_json) } as AdapterOperation };
-      });
-      if (!claimed) continue;
-      let answer: AdapterAnswer | null = null;
-      let source: "adapter" | "reconciliation" = "adapter";
+      // B3: one row's failure is that row's; the rows after it are still attempted in this run.
       try {
-        if (claimed.attempts > 1) {
-          // Ask first: an effect that happened, and whose answer was lost, is found by its key and never repeated.
-          const asked = await this.withTimeout(callAdapter(this.core.env, bound.tenantId, bound.projectId, claimed.commitment.adapter, { op: "status", key: claimed.commitment.key }), cfg);
-          if (asked.state !== "never-seen") {
-            answer = asked;
-            source = "reconciliation";
-          }
-        }
-        if (!answer) answer = await this.withTimeout(callAdapter(this.core.env, bound.tenantId, bound.projectId, claimed.commitment.adapter, { op: "invoke", key: claimed.commitment.key, operation: claimed.operation }), cfg);
+        await this.dispatchOne(row.key, cfg, bound);
       } catch (error) {
-        log("execution.dispatch", { projectId: bound.projectId, status: 503, errorClass: errorClass(error) });
-        answer = null;
+        this.rowFailed(row.key, error, cfg);
       }
-      this.recordOutcome(claimed.commitment.key, claimed.attempts, answer, source, cfg);
     }
     return due.length;
+  }
+
+  /** One due row: claim it with a lease, ask or call the adapter, record what it says. */
+  private async dispatchOne(key: string, cfg: ExecutionConfig, bound: { tenantId: string; projectId: string }): Promise<void> {
+    const claimed = this.store.commit((tx) => {
+      const r = tx.one<OutboxRow>(`SELECT key, adapter, state, attempts, next_attempt_ms, lease_until_ms, last_code FROM execution_outbox WHERE key = ?`, key);
+      const t = Date.now();
+      if (!r || !((r.state === "queued" || r.state === "scheduled") ? r.next_attempt_ms <= t : r.state === "invoking" && (r.lease_until_ms ?? 0) <= t)) return null;
+      const c = tx.one<CommitmentRow>(`SELECT ${COMMITMENT_COLS} FROM commitments WHERE key = ?`, r.key);
+      if (!c) corrupt("commitment");
+      if (c!.status === "succeeded" || c!.status === "failed") {
+        tx.run(`UPDATE execution_outbox SET state = 'done' WHERE key = ?`, r.key);
+        return null;
+      }
+      const attempts = r.attempts + 1;
+      tx.run(`UPDATE execution_outbox SET state = 'invoking', attempts = ?, lease_until_ms = ? WHERE key = ?`, attempts, t + cfg.EXECUTION_LEASE_MS, r.key);
+      const details = tx.one<{ payload_json: string; entity_json: string; kind: string }>(`SELECT c.payload_json, o.entity_json, o.kind FROM commitments c JOIN operations o ON o.operation_id = c.operation_id WHERE c.key = ?`, r.key)!;
+      return { attempts, commitment: c!, operation: { kind: details.kind, operationId: c!.operation_id, entity: JSON.parse(details.entity_json), details: JSON.parse(details.payload_json) } as AdapterOperation };
+    });
+    // The claim's lease is armed with the claim: a crash during the call is recovered when the lease ends.
+    this.armNow();
+    if (!claimed) return;
+    let answer: AdapterAnswer | null = null;
+    let source: "adapter" | "reconciliation" = "adapter";
+    try {
+      if (claimed.attempts > 1) {
+        // Ask first: an effect that happened, and whose answer was lost, is found by its key and never repeated.
+        const asked = await this.withTimeout(callAdapter(this.core.env, bound.tenantId, bound.projectId, claimed.commitment.adapter, { op: "status", key: claimed.commitment.key }), cfg);
+        if (asked.state !== "never-seen") {
+          answer = asked;
+          source = "reconciliation";
+        }
+      }
+      if (!answer) answer = await this.withTimeout(callAdapter(this.core.env, bound.tenantId, bound.projectId, claimed.commitment.adapter, { op: "invoke", key: claimed.commitment.key, operation: claimed.operation }), cfg);
+    } catch (error) {
+      log("execution.dispatch", { projectId: bound.projectId, status: 503, errorClass: errorClass(error) });
+      answer = null;
+    }
+    this.recordOutcome(claimed.commitment.key, claimed.attempts, answer, source, cfg);
+    this.armNow();
+  }
+
+  /**
+   * B3: a row whose processing threw. Storage damage (a stored value that does not parse, a row that is missing) can
+   * never succeed: the row is dead with the code `corrupt`, and its commitment, if still open, is unknown and locked,
+   * never failed, with an audit row. Anything else is treated as transient: a row whose call may be in flight keeps its
+   * lease (the next attempt asks the adapter by key first), any other is attempted again after its backoff, and the
+   * usual bound on attempts applies. If even that cannot be recorded, the run's recovery floor still applies.
+   */
+  private rowFailed(key: string, error: unknown, cfg: ExecutionConfig): void {
+    this.rowFailures++;
+    const corruption = error instanceof Corrupt || error instanceof SyntaxError || error instanceof TypeError;
+    log("error", { op: "execution.row", code: corruption ? "corrupt" : "error", errorClass: errorClass(error) });
+    try {
+      this.store.commit((tx) => {
+        const r = tx.one<OutboxRow>(`SELECT key, adapter, state, attempts, next_attempt_ms, lease_until_ms, last_code FROM execution_outbox WHERE key = ?`, key);
+        if (!r || r.state === "done" || r.state === "dead") return;
+        const c = tx.one<{ status: string; session_id: string }>(`SELECT status, session_id FROM commitments WHERE key = ?`, key);
+        // Every failure counts as an attempt, so that no row retries forever.
+        const attempts = r.attempts + 1;
+        const lock = (code: string) => {
+          tx.run(`UPDATE execution_outbox SET state = 'dead', attempts = ?, lease_until_ms = NULL, last_code = ? WHERE key = ?`, attempts, code, key);
+          if (!c || (c.status !== "pending" && c.status !== "unknown")) return;
+          const seq = this.core.nextSequence(tx);
+          if (c.status === "pending") tx.run(`UPDATE commitments SET status = 'unknown' WHERE key = ?`, key);
+          tx.run(`INSERT INTO commitment_history (key, status, source, evidence, actor_id, seq) VALUES (?, 'unknown', 'exhausted', ?, NULL, ?)`, key, code, seq);
+          tx.run(`INSERT INTO agent_audit (at, credential_id, op, session_id, subject_id, outcome_code, generation, toolchain_epoch) VALUES (?, NULL, 'execution.exhausted', ?, ?, ?, ?, ?)`, new Date().toISOString(), c.session_id, key, code, this.core.counters(tx).generation, this.core.seenEpoch(tx));
+        };
+        if (corruption) return lock("corrupt");
+        if (attempts >= BOUNDS.attempts) return lock("error");
+        const at = Date.now() + executionBackoff(cfg, attempts);
+        // A row whose call may have happened stays invoking: when its lease ends, the next attempt asks the adapter
+        // by key before anything else. Raising the attempt also means a late answer from the earlier call is ignored.
+        if (r.state === "invoking") tx.run(`UPDATE execution_outbox SET attempts = ?, lease_until_ms = ?, last_code = 'error' WHERE key = ?`, attempts, at, key);
+        else tx.run(`UPDATE execution_outbox SET state = 'scheduled', attempts = ?, next_attempt_ms = ?, last_code = 'error' WHERE key = ?`, attempts, at, key);
+      });
+      this.armNow();
+    } catch (again) {
+      log("error", { op: "execution.row", code: "unrecorded", errorClass: errorClass(again) });
+    }
   }
 
   private withTimeout<T>(p: Promise<T>, cfg: ExecutionConfig): Promise<T> {
@@ -1227,15 +1318,29 @@ export class Execution {
   async drainSettlements(): Promise<number> {
     const cfg = executionConfig(this.core.env);
     if (!cfg || !this.core.bound()) return 0;
-    const due = this.store.all<{ settlement_id: string }>(`SELECT settlement_id FROM settlements WHERE state = 'authorized' AND lease_until_ms <= ? ORDER BY authorized_seq LIMIT ?`, Date.now(), BOUNDS.duePerAlarm);
+    const due = this.store.all<{ settlement_id: string }>(`SELECT settlement_id FROM settlements WHERE state = 'authorized' AND lease_until_ms <= ? ORDER BY lease_until_ms, authorized_seq LIMIT ?`, Date.now(), BOUNDS.duePerAlarm);
     for (const { settlement_id } of due) {
-      const claimed = this.store.commit((tx) => {
-        const r = tx.one<{ lease_until_ms: number; attempts: number; state: string }>(`SELECT lease_until_ms, attempts, state FROM settlements WHERE settlement_id = ?`, settlement_id);
-        if (!r || r.state !== "authorized" || r.lease_until_ms > Date.now()) return false;
-        tx.run(`UPDATE settlements SET attempts = ?, lease_until_ms = ? WHERE settlement_id = ?`, r.attempts + 1, Date.now() + cfg.EXECUTION_LEASE_MS, settlement_id);
-        return true;
-      });
-      if (claimed) await this.settlementComplete(settlement_id);
+      // B3: one intent's failure is that intent's; the intents and the rows after it are still attempted.
+      try {
+        const claimed = this.store.commit((tx) => {
+          const r = tx.one<{ key: string; actor_id: string; lease_until_ms: number; attempts: number; state: string }>(`SELECT key, actor_id, lease_until_ms, attempts, state FROM settlements WHERE settlement_id = ?`, settlement_id);
+          if (!r || r.state !== "authorized" || r.lease_until_ms > Date.now()) return false;
+          // Bounded like dispatch: an intent that never obtained evidence is closed with none. Nothing about the
+          // commitment changes; an ambiguous outcome stays unknown and locked, and the intent stays on record.
+          if (r.attempts >= BOUNDS.attempts) {
+            tx.run(`UPDATE settlements SET state = 'no-evidence', evidence = 'exhausted', finalized_seq = ? WHERE settlement_id = ?`, this.core.nextSequence(tx), settlement_id);
+            this.core.auditPerson(tx, r.actor_id, "commitment.settle.finalize", r.key, "no-evidence");
+            return false;
+          }
+          tx.run(`UPDATE settlements SET attempts = ?, lease_until_ms = ? WHERE settlement_id = ?`, r.attempts + 1, Date.now() + cfg.EXECUTION_LEASE_MS, settlement_id);
+          return true;
+        });
+        this.armNow();
+        if (claimed) await this.settlementComplete(settlement_id);
+      } catch (error) {
+        this.rowFailures++;
+        log("error", { op: "commitment.settle", code: "error", errorClass: errorClass(error) });
+      }
     }
     return due.length;
   }

@@ -11,6 +11,7 @@ The original source is restored after each control, also on error; never commit 
 import os, re, shutil, subprocess, sys
 
 CONF = "test/s2b-confirmation.test.ts"
+ALARM = "test/s2b-alarm.test.ts"
 C = [
   # B2: the confirmation is bound to the server's own snapshot.
   ("B2-1", "issuance does not compare the agent's data with the snapshot", "src/execution.ts",
@@ -31,6 +32,44 @@ C = [
    ' && same(["hotelId", "checkIn", "checkOut", "guests", "nights", "total", "currency"]);', ";", [CONF]),
   ("B2-8", "completeness does not ask whether what was executed is what was confirmed", "src/execution.ts",
    "admissible: (key) => this.executedAsConfirmed(tx, key) }", "admissible: () => true }", [CONF]),
+  # B3: the alarm keeps working when part of it fails (test/s2b-alarm.test.ts).
+  ("B3-1", "M2: the acceptance does not arm the alarm in its own turn", "src/execution.ts",
+   "    if ((result as { commitment?: unknown }).commitment) await this.rearm();\n", "", [ALARM]),
+  ("B3-2", "the acceptance arms the alarm, but only after a yield", "src/execution.ts",
+   "    if ((result as { commitment?: unknown }).commitment) await this.rearm();\n",
+   "    if ((result as { commitment?: unknown }).commitment) {\n      await Promise.resolve();\n      await this.rearm();\n    }\n", [ALARM]),
+  ("B3-3", "a recorded outcome does not arm the alarm in its own turn", "src/execution.ts",
+   "    this.recordOutcome(claimed.commitment.key, claimed.attempts, answer, source, cfg);\n    this.armNow();\n",
+   "    this.recordOutcome(claimed.commitment.key, claimed.attempts, answer, source, cfg);\n", [ALARM]),
+  ("B3-4", "M9: the alarm does not re-arm after its run", "src/project.ts",
+   "          await this.exec.rearm(floor);\n", "", [ALARM]),
+  ("B3-5", "an early row's exception ends the run (no per-row isolation)", "src/execution.ts",
+   "      try {\n        await this.dispatchOne(row.key, cfg, bound);\n      } catch (error) {\n        this.rowFailed(row.key, error, cfg);\n      }\n",
+   "      await this.dispatchOne(row.key, cfg, bound);\n", [ALARM]),
+  ("B3-6", "a queue's exception ends the run (no per-queue isolation)", "src/project.ts",
+   "          failed++;\n          log(\"error\", { op, errorClass: errorClass(error) });\n",
+   "          failed++;\n          throw error;\n", [ALARM]),
+  ("B3-7", "storage damage is treated as transient", "src/execution.ts",
+   "    const corruption = error instanceof Corrupt || error instanceof SyntaxError || error instanceof TypeError;",
+   "    const corruption = false as boolean;", [ALARM]),
+  ("B3-8", "a queue starves: the batch is the oldest accepted, whatever failed", "src/execution.ts",
+   "ORDER BY CASE WHEN state = 'invoking' THEN lease_until_ms ELSE next_attempt_ms END, accepted_seq LIMIT ?", "ORDER BY accepted_seq LIMIT ?", [ALARM]),
+  ("B3-9", "no recovery floor: a failed run is rescheduled at once", "src/execution.ts",
+   "export const recoveryFloor = (failedRuns: number) => (failedRuns <= 0 ? 0 : Math.min(RECOVERY.baseMs * 2 ** (failedRuns - 1), RECOVERY.maxMs));",
+   "export const recoveryFloor = (failedRuns: number) => (failedRuns <= 0 ? 0 : 0);", [ALARM]),
+  ("B3-10", "an invalid execution setting still arms execution (a loop of empty alarms)", "src/execution.ts",
+   "...(pending ? [valid ? Math.max(execution, now) : now + RECOVERY.maxMs] : [])", "...(pending ? [Math.max(execution, now)] : [])", [ALARM]),
+  ("B3-11", "M6: a stale attempt's answer is recorded", "src/execution.ts",
+   'if (outbox.state !== "invoking" || outbox.attempts !== attempts) return;', 'if (outbox.state !== "invoking") return;', [ALARM]),
+  ("B3-12", "a transiently failing row is retried without bound", "src/execution.ts",
+   '        if (attempts >= BOUNDS.attempts) return lock("error");\n', "", [ALARM]),
+  ("B3-13", "a settlement intent is retried without bound", "src/execution.ts",
+   "          if (r.attempts >= BOUNDS.attempts) {", "          if (false as boolean) {", [ALARM]),
+  ("B3-15", "a claim does not arm the alarm in its own turn (its lease)", "src/execution.ts",
+   "    // The claim's lease is armed with the claim: a crash during the call is recovered when the lease ends.\n    this.armNow();\n", "", [ALARM]),
+  ("B3-14", "a failing row is not rescheduled (it stays due)", "src/execution.ts",
+   "        else tx.run(`UPDATE execution_outbox SET state = 'scheduled', attempts = ?, next_attempt_ms = ?, last_code = 'error' WHERE key = ?`, attempts, at, key);",
+   "        else tx.run(`UPDATE execution_outbox SET state = 'scheduled', attempts = ?, last_code = 'error' WHERE key = ?`, attempts, key);", [ALARM]),
 ]
 
 only = sys.argv[1:]

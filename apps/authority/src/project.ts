@@ -23,7 +23,7 @@ import { MIGRATIONS, SCHEMA_VERSION } from "./project-schema";
 import { HTTP_STATUS, Refusal, refusalBody, type FieldCode } from "./refusals";
 import { COMPOSITION_ID, CREDENTIAL_LIMITS, OPAQUE_ID, PROTOCOLS, ROLES, SCOPES, check, read, type Protocol, type Role, type Scope } from "./schema";
 import { Store, type Tx } from "./store";
-import { COMMITMENT_KEY, Execution } from "./execution";
+import { COMMITMENT_KEY, Execution, RECOVERY, recoveryFloor } from "./execution";
 import { TOOL_NAMES } from "./tasks";
 
 type Json = Record<string, any>;
@@ -316,7 +316,13 @@ export function projectCore(engine: () => Engine) {
         this.checkIdentity(req.principal);
         fenced = req.principal.kind === "person" ? this.recordFences(req.principal.fences) : false;
         const result = await this.handle(req);
-        await this.drainOutbox();
+        // B3: the request's change is committed; a failure while draining the directory queue is that queue's, and
+        // neither turns a committed result into a refusal nor skips the re-arm.
+        try {
+          await this.drainOutbox();
+        } catch (error) {
+          log("error", { op: "directory.index", errorClass: errorClass(error) });
+        }
         await this.exec.rearm();
         return Response.json({ ok: true, result, authority: this.counters(this.store), fenced });
       } catch (error) {
@@ -329,27 +335,63 @@ export function projectCore(engine: () => Engine) {
       }
     }
 
+    /** Consecutive alarm runs in which something failed (B3); a clean run resets it. In memory: a new instance starts at 0. */
+    private failedRuns = 0;
+
     /**
      * One alarm serves both queues: the directory index (N4) and execution (S2b). Which goes first alternates between
      * runs, so that neither starves the other; each handles a bounded number of due rows; the alarm is set again for
      * whatever remains (decision 184).
+     *
+     * B3 of the S2b review: each queue's failure is its own (the queues after it still run), each row's failure is its
+     * own (see Execution.rowFailed), and the alarm is set again on every exit. After a run in which anything failed the
+     * next run is at least a recovery floor away, doubling with consecutive failed runs (RECOVERY), so that a failure
+     * that cannot even be recorded never becomes an immediate rescheduling loop. If setting the alarm from the queues
+     * fails, a plain alarm at the floor is set; if that fails too, the handler throws and the platform retries it.
+     * The one exit with no alarm is an object whose schema is unavailable: it refuses everything and processes nothing.
      */
     async alarm(): Promise<void> {
       if (this.unavailable) return;
-      const turn = Number(this.store.one<{ value: string }>(`SELECT value FROM meta WHERE key = 'alarm_turn'`)?.value ?? "0");
-      this.store.commit((tx) => tx.run(`UPDATE meta SET value = ? WHERE key = 'alarm_turn'`, String((turn + 1) % 2)));
-      // Within the execution queue, a person's authorized settlement intent is completed before dispatch, so that a
-      // recovered intent is not overtaken by the dispatch it was authorized to settle.
-      if (turn % 2 === 0) {
-        await this.drainOutbox();
-        await this.exec.drainSettlements();
-        await this.exec.drainExecution();
-      } else {
-        await this.exec.drainSettlements();
-        await this.exec.drainExecution();
-        await this.drainOutbox();
+      let failed = 0;
+      const step = async (op: string, run: () => unknown) => {
+        try {
+          await run();
+        } catch (error) {
+          failed++;
+          log("error", { op, errorClass: errorClass(error) });
+        }
+      };
+      try {
+        let turn = 0;
+        await step("alarm.turn", () => {
+          turn = Number(this.store.one<{ value: string }>(`SELECT value FROM meta WHERE key = 'alarm_turn'`)?.value ?? "0");
+          this.store.commit((tx) => tx.run(`UPDATE meta SET value = ? WHERE key = 'alarm_turn'`, String((turn + 1) % 2)));
+        });
+        const directory = () => step("directory.index", () => this.drainOutbox());
+        // Within the execution queue, a person's authorized settlement intent is completed before dispatch, so that a
+        // recovered intent is not overtaken by the dispatch it was authorized to settle.
+        const execution = async () => {
+          await step("commitment.settle", () => this.exec.drainSettlements());
+          await step("execution.dispatch", () => this.exec.drainExecution());
+        };
+        if (turn % 2 === 0) {
+          await directory();
+          await execution();
+        } else {
+          await execution();
+          await directory();
+        }
+      } finally {
+        failed += this.exec.takeFailures();
+        this.failedRuns = failed > 0 ? this.failedRuns + 1 : 0;
+        const floor = recoveryFloor(this.failedRuns);
+        try {
+          await this.exec.rearm(floor);
+        } catch (error) {
+          log("error", { op: "alarm.rearm", errorClass: errorClass(error) });
+          await this.ctx.storage.setAlarm(Date.now() + Math.max(floor, RECOVERY.baseMs));
+        }
       }
-      await this.exec.rearm();
     }
 
     // ---- Identity, fences, standing -------------------------------------------------------------------------
