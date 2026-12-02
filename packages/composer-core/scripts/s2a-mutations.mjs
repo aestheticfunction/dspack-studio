@@ -105,7 +105,7 @@ const M = [
   // ---- Tasks, completeness and planning (moved to composer-core) ----
   { id: "completeness", test: "tasks", why: "a synthetic prerequisite counts as evidence", edits: [edit(T("completeness.ts"), "      if (t.synthetic) r.rejected.push(", "      if (false) r.rejected.push(")] },
   { id: "completeness", test: "journeys", why: "a tool's success about another record counts", edits: [edit(T("completeness.ts"), "      else if (q.entity && c.entity && String(t.output?.[q.entity]) !== c.entity) r.rejected.push(", "      else if (false) r.rejected.push(")] },
-  { id: "completeness", test: "journeys", why: "a commitment accepted in an earlier run counts in this one", edits: [edit(T("completeness.ts"), "a.key && a.key.includes(trace.session)", "a.key")] },
+  { id: "completeness", test: "journeys", why: "a commitment accepted in an earlier run counts in this one", edits: [edit(T("completeness.ts"), "a.key && owns(a.key)", "a.key")] },
   { id: "completeness", test: "journeys", why: "a failed outcome is not classified as failed", edits: [edit(T("completeness.ts"), `  else if (latestOutcome === "failed") status = "failed";\n`, "")] },
   { id: "completeness", test: "journeys", why: "a success alone completes the task", edits: [edit(T("completeness.ts"), `  if (allMet) status = "completed";`, `  if (allMet || latestOutcome === "succeeded") status = "completed";`)] },
   { id: "planning", test: "core-tasks", why: "a proposal may show or record a private input", edits: [edit(T("planning.ts"), "if (privateNames.has(k)) return", "if (false) return")] },

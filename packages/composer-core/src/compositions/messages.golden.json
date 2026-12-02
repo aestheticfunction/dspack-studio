@@ -1,0 +1,928 @@
+{
+  "ok-v0.9": {
+    "parsed": {
+      "ok": true,
+      "event": {
+        "name": "choose",
+        "surfaceId": "hotel-results-s2bmokv090000000-1",
+        "sourceComponentId": "choose",
+        "context": {
+          "hotelId": "h-101"
+        },
+        "timestamp": "2026-12-02T00:00:00.000Z"
+      }
+    },
+    "answer": {
+      "accepted": true,
+      "action": "choose",
+      "componentId": "choose"
+    },
+    "logged": [
+      {
+        "kind": "accepted",
+        "surfaceId": "hotel-results-s2bmokv090000000-1",
+        "name": "choose"
+      }
+    ]
+  },
+  "ok-v0.9.1": {
+    "parsed": {
+      "ok": true,
+      "event": {
+        "name": "choose",
+        "surfaceId": "hotel-results-s2bmokv091000000-1",
+        "sourceComponentId": "choose",
+        "context": {
+          "hotelId": "h-101"
+        },
+        "timestamp": "2026-12-02T00:00:00.000Z"
+      }
+    },
+    "answer": {
+      "accepted": true,
+      "action": "choose",
+      "componentId": "choose"
+    },
+    "logged": [
+      {
+        "kind": "accepted",
+        "surfaceId": "hotel-results-s2bmokv091000000-1",
+        "name": "choose"
+      }
+    ]
+  },
+  "ok-1.0": {
+    "parsed": {
+      "ok": true,
+      "event": {
+        "name": "choose",
+        "surfaceId": "hotel-results-s2bmok1000000000-1",
+        "sourceComponentId": "choose",
+        "context": {
+          "hotelId": "h-101"
+        },
+        "timestamp": "2026-12-02T00:00:00.000Z"
+      }
+    },
+    "answer": {
+      "accepted": true,
+      "action": "choose",
+      "componentId": "choose"
+    },
+    "logged": [
+      {
+        "kind": "accepted",
+        "surfaceId": "hotel-results-s2bmok1000000000-1",
+        "name": "choose"
+      }
+    ]
+  },
+  "ok-own-catalog": {
+    "parsed": {
+      "ok": true,
+      "event": {
+        "name": "choose",
+        "surfaceId": "hotel-results-s2bmokowncatalog-1",
+        "sourceComponentId": "choose",
+        "context": {
+          "hotelId": "h-101"
+        },
+        "timestamp": "2026-12-02T00:00:00.000Z"
+      }
+    },
+    "answer": {
+      "accepted": true,
+      "action": "choose",
+      "componentId": "choose"
+    },
+    "logged": [
+      {
+        "kind": "accepted",
+        "surfaceId": "hotel-results-s2bmokowncatalog-1",
+        "name": "choose"
+      }
+    ]
+  },
+  "ok-other-surface-catalog": {
+    "parsed": {
+      "ok": true,
+      "event": {
+        "name": "choose",
+        "surfaceId": "another",
+        "sourceComponentId": "choose",
+        "context": {
+          "hotelId": "h-101"
+        },
+        "timestamp": "2026-12-02T00:00:00.000Z"
+      }
+    },
+    "answer": {
+      "accepted": false,
+      "code": "stale",
+      "reason": "surface 'another' is not the current instance ('hotel-results-s2bmokothersurfacecatalog-1')"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "surfaceId": "another",
+        "name": "choose",
+        "code": "stale",
+        "reason": "surface 'another' is not the current instance ('hotel-results-s2bmokothersurfacecatalog-1')"
+      }
+    ]
+  },
+  "ok-other-surface-line": {
+    "parsed": {
+      "ok": true,
+      "event": {
+        "name": "choose",
+        "surfaceId": "another",
+        "sourceComponentId": "choose",
+        "context": {
+          "hotelId": "h-101"
+        },
+        "timestamp": "2026-12-02T00:00:00.000Z"
+      }
+    },
+    "answer": {
+      "accepted": false,
+      "code": "stale",
+      "reason": "surface 'another' is not the current instance ('hotel-results-s2bmokothersurfaceline-1')"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "surfaceId": "another",
+        "name": "choose",
+        "code": "stale",
+        "reason": "surface 'another' is not the current instance ('hotel-results-s2bmokothersurfaceline-1')"
+      }
+    ]
+  },
+  "ok-nothing-shown": {
+    "parsed": {
+      "ok": true,
+      "event": {
+        "name": "choose",
+        "surfaceId": "no-surface",
+        "sourceComponentId": "c",
+        "context": {},
+        "timestamp": "2026-12-02T00:00:00.000Z"
+      }
+    },
+    "answer": {
+      "accepted": false,
+      "code": "stale",
+      "reason": "surface 'no-surface' is not the current instance"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "surfaceId": "no-surface",
+        "name": "choose",
+        "code": "stale",
+        "reason": "surface 'no-surface' is not the current instance"
+      }
+    ]
+  },
+  "not-object-string": {
+    "parsed": {
+      "ok": false,
+      "code": "malformed",
+      "reason": "the message is not an object"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "malformed",
+      "reason": "the message is not an object"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "code": "malformed",
+        "reason": "the message is not an object"
+      }
+    ]
+  },
+  "not-object-null": {
+    "parsed": {
+      "ok": false,
+      "code": "malformed",
+      "reason": "the message is not an object"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "malformed",
+      "reason": "the message is not an object"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "code": "malformed",
+        "reason": "the message is not an object"
+      }
+    ]
+  },
+  "not-object-array": {
+    "parsed": {
+      "ok": false,
+      "code": "malformed",
+      "reason": "the message is not an object"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "malformed",
+      "reason": "the message is not an object"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "code": "malformed",
+        "reason": "the message is not an object"
+      }
+    ]
+  },
+  "no-version": {
+    "parsed": {
+      "ok": false,
+      "code": "wrong-version",
+      "reason": "the message declares no A2UI version",
+      "surfaceId": "hotel-results-s2bmnoversion000-1",
+      "name": "choose"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "wrong-version",
+      "reason": "the message declares no A2UI version"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2bmnoversion000-1",
+        "name": "choose",
+        "code": "wrong-version",
+        "reason": "the message declares no A2UI version"
+      }
+    ]
+  },
+  "unsupported-version-string": {
+    "parsed": {
+      "ok": false,
+      "code": "wrong-version",
+      "reason": "the message declares A2UI version \"CANARY-VALUE-7f3\", which is not supported",
+      "surfaceId": "hotel-results-s2bmunsupportedversionstring-1",
+      "name": "choose"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "wrong-version",
+      "reason": "the message declares A2UI version \"CANARY-VALUE-7f3\", which is not supported"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2bmunsupportedversionstring-1",
+        "name": "choose",
+        "code": "wrong-version",
+        "reason": "the message declares A2UI version \"CANARY-VALUE-7f3\", which is not supported"
+      }
+    ]
+  },
+  "unsupported-version-number": {
+    "parsed": {
+      "ok": false,
+      "code": "wrong-version",
+      "reason": "the message declares A2UI version 1, which is not supported",
+      "surfaceId": "hotel-results-s2bmunsupportedversionnumber-1",
+      "name": "choose"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "wrong-version",
+      "reason": "the message declares A2UI version 1, which is not supported"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2bmunsupportedversionnumber-1",
+        "name": "choose",
+        "code": "wrong-version",
+        "reason": "the message declares A2UI version 1, which is not supported"
+      }
+    ]
+  },
+  "unsupported-version-v0.8": {
+    "parsed": {
+      "ok": false,
+      "code": "wrong-version",
+      "reason": "the message declares A2UI version \"v0.8\", which is not supported",
+      "surfaceId": "hotel-results-s2bmunsupportedversionv08-1",
+      "name": "choose"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "wrong-version",
+      "reason": "the message declares A2UI version \"v0.8\", which is not supported"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2bmunsupportedversionv08-1",
+        "name": "choose",
+        "code": "wrong-version",
+        "reason": "the message declares A2UI version \"v0.8\", which is not supported"
+      }
+    ]
+  },
+  "not-one-envelope-extra": {
+    "parsed": {
+      "ok": false,
+      "code": "malformed",
+      "reason": "a renderer-to-agent action message has exactly version and action; this one has version, action, CANARYKEY_91",
+      "surfaceId": "hotel-results-s2bmnotoneenvelopeextra-1",
+      "name": "choose"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "malformed",
+      "reason": "a renderer-to-agent action message has exactly version and action; this one has version, action, CANARYKEY_91"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2bmnotoneenvelopeextra-1",
+        "name": "choose",
+        "code": "malformed",
+        "reason": "a renderer-to-agent action message has exactly version and action; this one has version, action, CANARYKEY_91"
+      }
+    ]
+  },
+  "not-one-envelope-no-action": {
+    "parsed": {
+      "ok": false,
+      "code": "malformed",
+      "reason": "a renderer-to-agent action message has exactly version and action; this one has version, CANARYKEY_91"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "malformed",
+      "reason": "a renderer-to-agent action message has exactly version and action; this one has version, CANARYKEY_91"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "code": "malformed",
+        "reason": "a renderer-to-agent action message has exactly version and action; this one has version, CANARYKEY_91"
+      }
+    ]
+  },
+  "action-not-object-string": {
+    "parsed": {
+      "ok": false,
+      "code": "malformed",
+      "reason": "action is not an object"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "malformed",
+      "reason": "action is not an object"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "code": "malformed",
+        "reason": "action is not an object"
+      }
+    ]
+  },
+  "action-not-object-array": {
+    "parsed": {
+      "ok": false,
+      "code": "malformed",
+      "reason": "action is not an object"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "malformed",
+      "reason": "action is not an object"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "code": "malformed",
+        "reason": "action is not an object"
+      }
+    ]
+  },
+  "unexpected-user-message": {
+    "parsed": {
+      "ok": false,
+      "code": "malformed",
+      "reason": "unexpected action field(s): \"userMessage\"; no issued surface produces them, and their values are not read",
+      "surfaceId": "hotel-results-s2bmunexpectedusermessage-1",
+      "name": "choose"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "malformed",
+      "reason": "unexpected action field(s): \"userMessage\"; no issued surface produces them, and their values are not read"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2bmunexpectedusermessage-1",
+        "name": "choose",
+        "code": "malformed",
+        "reason": "unexpected action field(s): \"userMessage\"; no issued surface produces them, and their values are not read"
+      }
+    ]
+  },
+  "unexpected-two": {
+    "parsed": {
+      "ok": false,
+      "code": "malformed",
+      "reason": "unexpected action field(s): \"metadata\", \"CANARYKEY_91\"; no issued surface produces them, and their values are not read",
+      "surfaceId": "hotel-results-s2bmunexpectedtwo-1",
+      "name": "choose"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "malformed",
+      "reason": "unexpected action field(s): \"metadata\", \"CANARYKEY_91\"; no issued surface produces them, and their values are not read"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2bmunexpectedtwo-1",
+        "name": "choose",
+        "code": "malformed",
+        "reason": "unexpected action field(s): \"metadata\", \"CANARYKEY_91\"; no issued surface produces them, and their values are not read"
+      }
+    ]
+  },
+  "name-not-string": {
+    "parsed": {
+      "ok": false,
+      "code": "malformed",
+      "reason": "action.name is not a string",
+      "surfaceId": "hotel-results-s2bmnamenotstring-1"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "malformed",
+      "reason": "action.name is not a string"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2bmnamenotstring-1",
+        "code": "malformed",
+        "reason": "action.name is not a string"
+      }
+    ]
+  },
+  "surface-missing": {
+    "parsed": {
+      "ok": false,
+      "code": "malformed",
+      "reason": "action.surfaceId is not a string",
+      "name": "choose"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "malformed",
+      "reason": "action.surfaceId is not a string"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "name": "choose",
+        "code": "malformed",
+        "reason": "action.surfaceId is not a string"
+      }
+    ]
+  },
+  "component-null": {
+    "parsed": {
+      "ok": false,
+      "code": "malformed",
+      "reason": "action.sourceComponentId is not a string",
+      "surfaceId": "hotel-results-s2bmcomponentnull-1",
+      "name": "choose"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "malformed",
+      "reason": "action.sourceComponentId is not a string"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2bmcomponentnull-1",
+        "name": "choose",
+        "code": "malformed",
+        "reason": "action.sourceComponentId is not a string"
+      }
+    ]
+  },
+  "timestamp-missing": {
+    "parsed": {
+      "ok": false,
+      "code": "malformed",
+      "reason": "action.timestamp is not a string",
+      "surfaceId": "hotel-results-s2bmtimestampmissing-1",
+      "name": "choose"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "malformed",
+      "reason": "action.timestamp is not a string"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2bmtimestampmissing-1",
+        "name": "choose",
+        "code": "malformed",
+        "reason": "action.timestamp is not a string"
+      }
+    ]
+  },
+  "context-missing": {
+    "parsed": {
+      "ok": false,
+      "code": "malformed",
+      "reason": "action.context is not an object",
+      "surfaceId": "hotel-results-s2bmcontextmissing-1",
+      "name": "choose"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "malformed",
+      "reason": "action.context is not an object"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2bmcontextmissing-1",
+        "name": "choose",
+        "code": "malformed",
+        "reason": "action.context is not an object"
+      }
+    ]
+  },
+  "context-array": {
+    "parsed": {
+      "ok": false,
+      "code": "malformed",
+      "reason": "action.context is not an object",
+      "surfaceId": "hotel-results-s2bmcontextarray-1",
+      "name": "choose"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "malformed",
+      "reason": "action.context is not an object"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2bmcontextarray-1",
+        "name": "choose",
+        "code": "malformed",
+        "reason": "action.context is not an object"
+      }
+    ]
+  },
+  "context-string": {
+    "parsed": {
+      "ok": false,
+      "code": "malformed",
+      "reason": "action.context is not an object",
+      "surfaceId": "hotel-results-s2bmcontextstring-1",
+      "name": "choose"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "malformed",
+      "reason": "action.context is not an object"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2bmcontextstring-1",
+        "name": "choose",
+        "code": "malformed",
+        "reason": "action.context is not an object"
+      }
+    ]
+  },
+  "catalog-not-string": {
+    "parsed": {
+      "ok": false,
+      "code": "malformed",
+      "reason": "action.catalogId is not a string",
+      "surfaceId": "hotel-results-s2bmcatalognotstring-1",
+      "name": "choose"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "malformed",
+      "reason": "action.catalogId is not a string"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2bmcatalognotstring-1",
+        "name": "choose",
+        "code": "malformed",
+        "reason": "action.catalogId is not a string"
+      }
+    ]
+  },
+  "catalog-mismatch": {
+    "parsed": {
+      "ok": false,
+      "code": "malformed",
+      "reason": "action.catalogId is not the catalog surface 'hotel-results-s2bmcatalogmismatch-1' was created with",
+      "surfaceId": "hotel-results-s2bmcatalogmismatch-1",
+      "name": "choose"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "malformed",
+      "reason": "action.catalogId is not the catalog surface 'hotel-results-s2bmcatalogmismatch-1' was created with"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2bmcatalogmismatch-1",
+        "name": "choose",
+        "code": "malformed",
+        "reason": "action.catalogId is not the catalog surface 'hotel-results-s2bmcatalogmismatch-1' was created with"
+      }
+    ]
+  },
+  "other-line-1.0-on-0.9": {
+    "parsed": {
+      "ok": false,
+      "code": "wrong-version",
+      "reason": "surface 'hotel-results-s2bmotherline10on09-1' is A2UI 0.9.1; an action message in \"1.0\" is not accepted from it",
+      "surfaceId": "hotel-results-s2bmotherline10on09-1",
+      "name": "choose"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "wrong-version",
+      "reason": "surface 'hotel-results-s2bmotherline10on09-1' is A2UI 0.9.1; an action message in \"1.0\" is not accepted from it"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2bmotherline10on09-1",
+        "name": "choose",
+        "code": "wrong-version",
+        "reason": "surface 'hotel-results-s2bmotherline10on09-1' is A2UI 0.9.1; an action message in \"1.0\" is not accepted from it"
+      }
+    ]
+  },
+  "other-line-0.9-on-1.0": {
+    "parsed": {
+      "ok": false,
+      "code": "wrong-version",
+      "reason": "surface 'hotel-results-s2bmotherline09on10-1' is A2UI 1.0; an action message in \"v0.9.1\" is not accepted from it",
+      "surfaceId": "hotel-results-s2bmotherline09on10-1",
+      "name": "choose"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "wrong-version",
+      "reason": "surface 'hotel-results-s2bmotherline09on10-1' is A2UI 1.0; an action message in \"v0.9.1\" is not accepted from it"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2bmotherline09on10-1",
+        "name": "choose",
+        "code": "wrong-version",
+        "reason": "surface 'hotel-results-s2bmotherline09on10-1' is A2UI 1.0; an action message in \"v0.9.1\" is not accepted from it"
+      }
+    ]
+  },
+  "order-no-version-before-envelope": {
+    "parsed": {
+      "ok": false,
+      "code": "wrong-version",
+      "reason": "the message declares no A2UI version",
+      "surfaceId": "hotel-results-s2bmordernoversionbeforeenvelope-1",
+      "name": "choose"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "wrong-version",
+      "reason": "the message declares no A2UI version"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2bmordernoversionbeforeenvelope-1",
+        "name": "choose",
+        "code": "wrong-version",
+        "reason": "the message declares no A2UI version"
+      }
+    ]
+  },
+  "order-version-before-envelope": {
+    "parsed": {
+      "ok": false,
+      "code": "wrong-version",
+      "reason": "the message declares A2UI version \"CANARY-VALUE-7f3\", which is not supported",
+      "surfaceId": "hotel-results-s2bmorderversionbeforeenvelope-1",
+      "name": "choose"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "wrong-version",
+      "reason": "the message declares A2UI version \"CANARY-VALUE-7f3\", which is not supported"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2bmorderversionbeforeenvelope-1",
+        "name": "choose",
+        "code": "wrong-version",
+        "reason": "the message declares A2UI version \"CANARY-VALUE-7f3\", which is not supported"
+      }
+    ]
+  },
+  "order-envelope-before-action": {
+    "parsed": {
+      "ok": false,
+      "code": "malformed",
+      "reason": "a renderer-to-agent action message has exactly version and action; this one has version, action, CANARYKEY_91"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "malformed",
+      "reason": "a renderer-to-agent action message has exactly version and action; this one has version, action, CANARYKEY_91"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "code": "malformed",
+        "reason": "a renderer-to-agent action message has exactly version and action; this one has version, action, CANARYKEY_91"
+      }
+    ]
+  },
+  "order-version-before-action": {
+    "parsed": {
+      "ok": false,
+      "code": "wrong-version",
+      "reason": "the message declares A2UI version \"CANARY-VALUE-7f3\", which is not supported"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "wrong-version",
+      "reason": "the message declares A2UI version \"CANARY-VALUE-7f3\", which is not supported"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "code": "wrong-version",
+        "reason": "the message declares A2UI version \"CANARY-VALUE-7f3\", which is not supported"
+      }
+    ]
+  },
+  "order-fields-before-strings": {
+    "parsed": {
+      "ok": false,
+      "code": "malformed",
+      "reason": "unexpected action field(s): \"CANARYKEY_91\"; no issued surface produces them, and their values are not read",
+      "surfaceId": "hotel-results-s2bmorderfieldsbeforestrings-1"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "malformed",
+      "reason": "unexpected action field(s): \"CANARYKEY_91\"; no issued surface produces them, and their values are not read"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2bmorderfieldsbeforestrings-1",
+        "code": "malformed",
+        "reason": "unexpected action field(s): \"CANARYKEY_91\"; no issued surface produces them, and their values are not read"
+      }
+    ]
+  },
+  "order-strings-in-order": {
+    "parsed": {
+      "ok": false,
+      "code": "malformed",
+      "reason": "action.name is not a string",
+      "surfaceId": "hotel-results-s2bmorderstringsinorder-1"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "malformed",
+      "reason": "action.name is not a string"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2bmorderstringsinorder-1",
+        "code": "malformed",
+        "reason": "action.name is not a string"
+      }
+    ]
+  },
+  "order-strings-before-context": {
+    "parsed": {
+      "ok": false,
+      "code": "malformed",
+      "reason": "action.surfaceId is not a string",
+      "name": "choose"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "malformed",
+      "reason": "action.surfaceId is not a string"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "name": "choose",
+        "code": "malformed",
+        "reason": "action.surfaceId is not a string"
+      }
+    ]
+  },
+  "order-context-before-catalog": {
+    "parsed": {
+      "ok": false,
+      "code": "malformed",
+      "reason": "action.context is not an object",
+      "surfaceId": "hotel-results-s2bmordercontextbeforecatalog-1",
+      "name": "choose"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "malformed",
+      "reason": "action.context is not an object"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2bmordercontextbeforecatalog-1",
+        "name": "choose",
+        "code": "malformed",
+        "reason": "action.context is not an object"
+      }
+    ]
+  },
+  "order-catalog-type-before-line": {
+    "parsed": {
+      "ok": false,
+      "code": "malformed",
+      "reason": "action.catalogId is not a string",
+      "surfaceId": "hotel-results-s2bmordercatalogtypebeforeline-1",
+      "name": "choose"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "malformed",
+      "reason": "action.catalogId is not a string"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2bmordercatalogtypebeforeline-1",
+        "name": "choose",
+        "code": "malformed",
+        "reason": "action.catalogId is not a string"
+      }
+    ]
+  },
+  "order-catalog-before-line": {
+    "parsed": {
+      "ok": false,
+      "code": "malformed",
+      "reason": "action.catalogId is not the catalog surface 'hotel-results-s2bmordercatalogbeforeline-1' was created with",
+      "surfaceId": "hotel-results-s2bmordercatalogbeforeline-1",
+      "name": "choose"
+    },
+    "answer": {
+      "accepted": false,
+      "code": "malformed",
+      "reason": "action.catalogId is not the catalog surface 'hotel-results-s2bmordercatalogbeforeline-1' was created with"
+    },
+    "logged": [
+      {
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2bmordercatalogbeforeline-1",
+        "name": "choose",
+        "code": "malformed",
+        "reason": "action.catalogId is not the catalog surface 'hotel-results-s2bmordercatalogbeforeline-1' was created with"
+      }
+    ]
+  }
+}

@@ -60,8 +60,18 @@ type ActionRec = Extract<SessionRecord, { kind: "action" }>;
 type ToolRec = Extract<SessionRecord, { kind: "tool" }>;
 type CommitRec = Extract<SessionRecord, { kind: "commitment" }>;
 
+/**
+ * How a run's own commitments are recognised. Locally, a commitment is this run's if its key contains the session id
+ * (its surfaces are named after the session). A server passes `owns`: an exact test against the commitments it holds
+ * for this session (S2b), so no key's spelling is relied on.
+ */
+export interface CompletionOptions {
+  owns?: (key: string) => boolean;
+}
+
 /** Evaluate a run's completeness. `ended` is the run's stop reason, if it stopped. */
-export function evaluateCompletion(task: TaskContract, trace: { session: string; records: SessionRecord[] }, state: { ended: string | null }): Completeness {
+export function evaluateCompletion(task: TaskContract, trace: { session: string; records: SessionRecord[] }, state: { ended: string | null }, options: CompletionOptions = {}): Completeness {
+  const owns = options.owns ?? ((key: string) => key.includes(trace.session));
   const records = trace.records;
   const notes: string[] = [];
   const base = { schema: "composer.task-completeness/1" as const, task: { id: task.id, version: task.version } };
@@ -76,7 +86,7 @@ export function evaluateCompletion(task: TaskContract, trace: { session: string;
   const tools = records.filter((r): r is ToolRec => r.kind === "tool");
   const commitments = records.filter((r): r is CommitRec => r.kind === "commitment" && !r.diagnostic);
   // This run's accepted consequential actions, with the keys their commitments carry.
-  const consequential = accepted.filter((a) => a.event.name === task.consequential.action && a.key && a.key.includes(trace.session));
+  const consequential = accepted.filter((a) => a.event.name === task.consequential.action && a.key && owns(a.key));
 
   // The entity: what the latest accepted consequential action was confirmed for; before that, the latest entity a
   // requirement's tool evidence names.
@@ -95,7 +105,7 @@ export function evaluateCompletion(task: TaskContract, trace: { session: string;
   const results = task.completion.requirements.map((q) => check(q, { records, tools, accepted, commitments, consequential, stepComposition, entity, session: trace.session }));
 
   // Commitments settled in this run that this run did not accept: recovered from an earlier run; never evidence here.
-  for (const c of commitments) if (!c.key.includes(trace.session)) notes.push(`Step ${c.n}: a commitment accepted in an earlier run was settled here. It is not evidence for this run.`);
+  for (const c of commitments) if (!owns(c.key)) notes.push(`Step ${c.n}: a commitment accepted in an earlier run was settled here. It is not evidence for this run.`);
   if (records.some((r) => r.kind === "authorization")) notes.push("An approval stopped being current during this run. That does not change what was completed before it, and it never completes anything.");
 
   // Status, from the outcome of this run's latest consequential commitment, then from the requirements.
