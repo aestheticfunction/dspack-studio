@@ -1,0 +1,89 @@
+The S1c review's four probes, rebuilt (review/probes/) and rerun locally on 2026-12-01 at the reviewed head 8deafbf, copied into apps/authority/probes/ and removed afterwards (ANSI colour codes removed).
+
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/authority
+
+stdout | probes/c-core.probe.test.ts > N4: bounded, backed-off index delivery; exhaustion is recorded and final; a restart keeps what is pending > eight attempts on the documented schedule, none before it is due, then exhausted with no further attempt or alarm
+N4 attempts at (s): 0, 1, 5, 21, 85, 341, 1365, 4965 | total 8 | row {"state":"exhausted","attempts":8}
+
+ ✓ probes/c-core.probe.test.ts (9 tests) 1154ms
+   ✓ exact boundaries on a controlled clock > expiry at most 90 days ahead, to the millisecond, re-checked at the commit; valid until the millisecond before expiry  599ms
+stdout | probes/c-toolchain.probe.test.ts > build identity > is deterministic, carried by the bundle, and moves with decision code, shared rules, migrations and build defines
+digest inputs: 233 {"authority":14,"composerCore":25,"contracts":3,"dependencies":188,"artifact":true,"lock":true}
+
+stdout | probes/c-toolchain.probe.test.ts > build identity > is deterministic, carried by the bundle, and moves with decision code, shared rules, migrations and build defines
+not in the digest: {"tsconfig":{"bundleBytesChanged":true,"identityChanged":false},"workspacePackageJson":{"bundleBytesChanged":false,"identityChanged":false}}
+
+stdout | probes/c-routes.probe.test.ts > AUTH-11: what a publication needs, each alone > every wrong or missing binding is refused with its own code, and writes no publication
+publication refusals: {"missingApproval":"422:ineligible","wrongHash":"409:altered","unknownDefinition":"404:unknown","otherProtocol":"422:ineligible","otherProtocolsApproval":"422:ineligible","randomApproval":"422:ineligible","otherProjectsApproval":"422:ineligible","wrongGeneration":"409:conflict","randomAudience":"404:unknown","otherProjectsAudience":"404:unknown","unsafe":"422:unsafe","extraField":"400:invalid-request"}
+
+stdout | probes/c-routes.probe.test.ts > AUTH-11: what a publication needs, each alone > roles: only a publisher publishes; a tenant admin may only stop; a role revoked stops at the next request
+roles: {"got":{"approver":"403:forbidden","viewer":"403:forbidden","adminNoRole":"403:forbidden","adminAudience":"403:forbidden","adminIssue":"403:forbidden","approverIssue":"403:forbidden","adminReadsPublications":"403:forbidden","viewerReadsCredentials":"403:forbidden"},"more":{"publisher":"ok","adminRotate":"403:forbidden","approverRevokeCredential":"403:forbidden","approverUnpublish":"403:forbidden","adminListsCredentials":"ok"},"after":{"exPublisherIssue":"403:forbidden","exPublisherRotate":"403:forbidden","exPublisherRevoke":"403:forbidden","credentialStillAuthenticates":200,"adminUnpublish":"ok","adminRevokeCredential":"ok","credentialAfterAdminRevocation":401}}
+
+stdout | probes/c-routes.probe.test.ts > AUTH-11: what a publication needs, each alone > lifecycle: idempotent, ended by withdrawal in the same step, never revived by restoration or reapproval; history kept
+publication history: revoked:withdrawn | revoked:withdrawn | revoked:revoked | live:null
+
+stdout | probes/c-extra.probe.test.ts > remaining checks > recorded: a first sign-in is bound by a build the active epoch does not name
+first sign-in under a non-active build: {
+  invited: 'invited',
+  whoami: 200,
+  after: 'active',
+  inviteByThatBuild: 503
+}
+
+ ✓ probes/c-extra.probe.test.ts (2 tests) 4434ms
+   ✓ remaining checks > an inactive project or tenant stops routing its credentials; the runtime settings hashed are the proposed configuration's  2963ms
+   ✓ remaining checks > recorded: a first sign-in is bound by a build the active epoch does not name  1468ms
+stdout | probes/c-toolchain.probe.test.ts > the drain floor and the epoch's bounds, in code and in the directory's schema > floor = max(lifetime) + 2 x max(tolerance) + 1 s across both epochs; anything less is refused twice over
+drain floor: {"code":{"incomingWiderShort":"drain-too-short","zero":"drain-too-short","negative":"drain-too-short","fractional":"drain-too-short","incomingOnlyFloor":"drain-too-short","badBounds":"bounds"},"schema":{"pendingBelowFloor":"error:toolchain drain below its floor: SQLITE_CONS","pendingIncomingOnly":"error:toolchain drain below its floor: SQLITE_CONS","secondActive":"error:only the first epoch is recorded active: SQL","retiredDirectly":"error:only the first epoch is recorded active: SQL","noBounds":"error:toolchain bounds are required and within the","boundsOutOfRange":"error:toolchain bounds are required and within the"},"early":{"code":"not-drained","schema":"error:a pending epoch activates only once drained:","boundsRewrite":"error:toolchain bounds never change: SQLITE_CONSTR","notBeforeRewrite":"error:toolchain states only move forward: SQLITE_C"},"activationWithAClaimedLaterTime":"ok","realWaitMs":333}
+
+stdout | probes/c-routes.probe.test.ts > credentials through the routes > every unauthenticated agent request gets the same status, headers and bytes; credential-bearing answers are not cacheable
+answer groups: [{"names":["none","empty","lowerScheme","twoSpaces","basic","noPrefix","shortSecret","upperId","unknownId","wrongSecret","otherCredentialsSecret","otherProjectsIdOurSecret","revoked","rotatedOut","expired","personTokenAsBearer","personTokenOnly"],"answer":"{\"status\":401,\"headers\":{\"cache-control\":\"no-store\",\"content-type\":\"application/json; charset=utf-8\",\"mf-content-encoding\":\"gzip\",\"transfer-encoding\":\"chunked\",\"x-content-type-options\":\"nosniff\"},\"text\":\"{\\\"schema\\\":\\\"composer.authority/1\\\",\\\"ok\\\":false,\\\"refusal\\\":{\\\"code\\\":\\\"unauthenticated\\\"}}\"}"}]
+unauthenticated answers: 17 distinct: 1 {"status":401,"headers":{"cache-control":"no-store","content-type":"application/json; charset=utf-8","mf-content-encoding":"gzip","transfer-encoding":"chunked","x-content-type-options":"nosniff"},"text":"{\"schema\":\"composer.authority/1\",\"ok\":false,\"refusal\":{\"code\":\"unauthenticated\"}}"}
+
+stdout | probes/c-routes.probe.test.ts > credentials through the routes > every unauthenticated agent request gets the same status, headers and bytes; credential-bearing answers are not cacheable
+closed surface: {"post":400,"other":400,"deeper":400,"adminWhoami":401,"adminWithCredentialAsToken":401,"adminWriteWithCredential":401}
+
+stdout | probes/c-routes.probe.test.ts > credentials through the routes > limits through the routes: expiry, scopes, overlap, two live secrets, no extension; a lost answer needs no secret kept
+issuance limits: {"past":"400:invalid-request","tooFar":"400:invalid-request","wildcard":"400:invalid-request","noScopes":"400:invalid-request","duplicateScopes":"400:invalid-request","unknownScope":"400:invalid-request","twoAudiences":"400:invalid-request","clientSecret":"400:invalid-request","clientId":"400:invalid-request","ok":"ok"}
+
+stdout | probes/c-toolchain.probe.test.ts > the drain floor and the epoch's bounds, in code and in the directory's schema > a Worker configured beyond its epoch's recorded bounds serves no project and no agent; within them it serves
+bounds: {"within":{"read":200,"agent":200,"whoami":200},"longer":{"read":503,"agent":503,"whoami":200},"wider":{"read":503,"agent":503,"whoami":200},"back":{"read":200,"agent":200,"whoami":200}}
+
+stdout | probes/c-routes.probe.test.ts > credentials through the routes > authentication against revocation, in both orders, through the Worker
+auth vs revocation: accepted 30 refused 0 revokedSeq 7
+
+stdout | probes/c-routes.probe.test.ts > the directory's indexes only route: stale, wrong or forged index rows never grant > a locator forced live after a revocation, moved to another project, or tombstoned early
+index: {"forcedLive":401,"tombstonedEarly":401,"afterDisorder":{"tenant_id":"2450e2c6aae700533de1117f92a1877d","project_id":"586d518baab742fb8aa6f4fa3c97ed02","authz_seq":14,"live":0},"keptProject":true,"rewrites":{"updateProject":"a locator only moves forward: SQLITE_CONSTRAINT ","backwards":"a locator only moves forward: SQLITE_CONSTRAINT ","delete":"locators are never deleted: SQLITE_CONSTRAINT (e","replace":"accepted"},"locatorNowAtOtherProject":true,"movedElsewhere":401}
+
+stdout | probes/c-routes.probe.test.ts > privacy and isolation on the S1c routes > secrets and hashes are nowhere but where they belong; refused input is echoed nowhere; other tenants learn nothing
+S1c canary statuses: audience slug=400, audience unknown key=400, label=400, scope=400, audience id=404, expiresAt=400, overlap=400, credential path=404, credential path malformed=404, publication path=404, publication body=400, publish composition=404, publish approval=422, publish audience=404, publish hash=409, publish generation=400, agent bearer id=401, agent bearer garbage=401, agent query=400, agent headers=401
+isolation: {"audiences":"403:true","publish":"403:true","unpublish":"403:true","readPublications":"403:true","issue":"403:true","rotate":"403:true","revoke":"403:true","readCredentials":"403:true"} {"rotate":"404:unknown","revoke":"404:unknown"}
+log lines: 102 keys: code,event,generation,op,personId,projectId,requestId,route,sequence,status
+
+ ✓ probes/c-routes.probe.test.ts (9 tests) 13027ms
+   ✓ AUTH-11: what a publication needs, each alone > every wrong or missing binding is refused with its own code, and writes no publication  657ms
+   ✓ AUTH-11: what a publication needs, each alone > roles: only a publisher publishes; a tenant admin may only stop; a role revoked stops at the next request  386ms
+   ✓ AUTH-11: what a publication needs, each alone > lifecycle: idempotent, ended by withdrawal in the same step, never revived by restoration or reapproval; history kept  739ms
+   ✓ credentials through the routes > every unauthenticated agent request gets the same status, headers and bytes; credential-bearing answers are not cacheable  1848ms
+   ✓ credentials through the routes > limits through the routes: expiry, scopes, overlap, two live secrets, no extension; a lost answer needs no secret kept  364ms
+   ✓ credentials through the routes > authentication against revocation, in both orders, through the Worker  621ms
+   ✓ the directory's indexes only route: stale, wrong or forged index rows never grant > a locator forced live after a revocation, moved to another project, or tombstoned early  665ms
+   ✓ the directory's indexes only route: stale, wrong or forged index rows never grant > the role index: every order of grant and revocation ends as the newest write; a raw backward write is refused  546ms
+   ✓ privacy and isolation on the S1c routes > secrets and hashes are nowhere but where they belong; refused input is echoed nowhere; other tenants learn nothing  1790ms
+stdout | probes/c-toolchain.probe.test.ts > barrier, non-active builds, and what a transition and a rollback do to publications and credentials > holds across pending, active, abandoned and rolled-back transitions
+transition: {"steady":{"ops":{"publish":"ok","issue":"ok","rotate":"ok","audience":"ok","grant":"ok","revokeRole":"ok","revokeCredential":"ok","readPublications":"ok","agent":200},"tenant":{"disable":"ok","enable":"ok","invite":"ok","project":"ok"}},"barrier":{"ops":{"publish":"503:authority-unavailable","issue":"503:authority-unavailable","rotate":"503:authority-unavailable","audience":"ok","grant":"ok","revokeRole":"ok","revokeCredential":"no-credential-to-revoke","readPublications":"ok","agent":200},"tenant":{"disable":"ok","enable":"ok","invite":"ok","project":"ok"}},"abandoned":{"publish":"ok","issue":"ok","rotate":"ok","audience":"ok","grant":"ok","revokeRole":"ok","revokeCredential":"ok","readPublications":"ok","agent":200},"oldBuild":{"unpublish":"503:authority-unavailable","revokeCredential":"503:authority-unavailable","withdraw":"503:authority-unavailable","revokeRole":"503:authority-unavailable","agent":503,"tenant":{"disable":"ok","enable":"503:authority-unavailable","invite":"503:authority-unavailable","project":"503:authority-unavailable"},"removeAdmin":"ok"},"refusedAudit":["person.enable:authority-unavailable","person.invite:authority-unavailable","project.create:authority-unavailable"],"underB":{"agent":200,"publication":"revoked:toolchain","publishOldApproval":"422:needs-recheck","revokeCredential":"ok"},"rolledBack":{"agent":200,"publication":"revoked:toolchain","publishOldApproval":"422:needs-recheck"},"history":["1:retired","2:abandoned","3:retired","4:active"],"toStop":"barred"}
+stopping during the barrier: {"revokeCredential":"ok","revokedStops":401,"unpublish":"ok","adminUnpublishRepeat":"ok","withdraw":"ok","withdrawnPublication":"withdrawn"}
+
+ ✓ probes/c-toolchain.probe.test.ts (5 tests) 16922ms
+   ✓ build identity > is deterministic, carried by the bundle, and moves with decision code, shared rules, migrations and build defines  2428ms
+   ✓ build identity > the Worker serves under the identity its own bundle gives, and that identity is what the epoch must name  1485ms
+   ✓ the drain floor and the epoch's bounds, in code and in the directory's schema > floor = max(lifetime) + 2 x max(tolerance) + 1 s across both epochs; anything less is refused twice over  1624ms
+   ✓ the drain floor and the epoch's bounds, in code and in the directory's schema > a Worker configured beyond its epoch's recorded bounds serves no project and no agent; within them it serves  2364ms
+   ✓ barrier, non-active builds, and what a transition and a rollback do to publications and credentials > holds across pending, active, abandoned and rolled-back transitions  7390ms
+
+ Test Files  4 passed (4)
+      Tests  25 passed (25)
+   Start at  22:00:30
+   Duration  23.74s (transform 7.17s, setup 0ms, collect 20.80s, tests 35.54s, environment 1ms, prepare 566ms)
+

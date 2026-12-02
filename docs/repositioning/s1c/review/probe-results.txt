@@ -1,0 +1,181 @@
+The S1c review's own probe outputs, as the review session recorded them at the reviewed head 8deafbf (ANSI colour codes removed; nothing else changed).
+Each block is one tool result from the review transcript, in order, named by its time (UTC, HHMMSS). Intermediate runs are kept as recorded, including the reviewer's own command output around the probes.
+
+== 205349 ==
+publication refusals: {"missingApproval":"422:ineligible","wrongHash":"409:altered","unknownDefinition":"404:unknown","otherProtocol":"422:ineligible","otherProtocolsApproval":"422:ineligible","randomApproval":"422:ineligible","otherProjectsApproval":"422:ineligible","wrongGeneration":"409:conflict","randomAudience":"404:unknown","otherProjectsAudience":"404:unknown","unsafe":"422:unsafe","extraField":"400:invalid-request"}
+roles: {"got":{"approver":"403:forbidden","viewer":"403:forbidden","adminNoRole":"403:forbidden","adminAudience":"403:forbidden","adminIssue":"403:forbidden","approverIssue":"403:forbidden","adminReadsPublications":"403:forbidden","viewerReadsCredentials":"403:forbidden"},"more":{"publisher":"ok","adminRotate":"403:forbidden","approverRevokeCredential":"403:forbidden","approverUnpublish":"403:forbidden","adminListsCredentials":"ok"},"after":{"exPublisherIssue":"403:forbidden","exPublisherRotate":"403:forbidden","exPublisherRevoke":"403:forbidden","credentialStillAuthenticates":200,"adminUnpublish":"ok","adminRevokeCredential":"ok","credentialAfterAdminRevocation":401}}
+publication history: revoked:withdrawn | revoked:withdrawn | revoked:revoked | live:null
+unauthenticated answers: 18 distinct: 2 {"status":401,"headers":{"cache-control":"no-store","content-type":"application/json; charset=utf-8","mf-content-encoding":"gzip","transfer-encoding":"chunked","x-content-type-options":"nosniff"},"text":"{\"schema\":\"composer.authority/1\",\"ok\":false,\"refusal\":{\"code\":\"unauthenticated\"}}"}
+issuance limits: {"past":"400:invalid-request","tooFar":"400:invalid-request","wildcard":"400:invalid-request","noScopes":"400:invalid-request","duplicateScopes":"400:invalid-request","unknownScope":"400:invalid-request","twoAudiences":"400:invalid-request","clientSecret":"400:invalid-request","clientId":"400:invalid-request","ok":"ok"}
+auth vs revocation: accepted 30 refused 0 revokedSeq 7
+S1c canary statuses: audience slug=400, audience unknown key=400, label=400, scope=400, audience id=404, expiresAt=400, overlap=400, credential path=404, credential path malformed=404, publication path=404, publication body=400, publish composition=404, publish approval=422, publish audience=404, publish hash=409, publish generation=400, agent bearer id=401, agent bearer garbage=401, agent query=400, agent headers=401
+isolation: {"audiences":"403:true","publish":"403:true","unpublish":"403:true","readPublications":"403:true","issue":"403:true","rotate":"403:true","revoke":"403:true","readCredentials":"403:true"} {"rotate":"404:unknown","revoke":"404:unknown"}
+log lines: 102 keys: code,event,generation,op,personId,projectId,requestId,route,sequence,status
+   ✓ AUTH-11: what a publication needs, each alone > every wrong or missing binding is refused with its own code, and writes no publication  390ms
+   ✓ AUTH-11: what a publication needs, each alone > roles: only a publisher publishes; a tenant admin may only stop; a role revoked stops at the next request 264ms
+   ✓ AUTH-11: what a publication needs, each alone > lifecycle: idempotent, ended by withdrawal in the same step, never revived by restoration or reapproval; history kept  576ms
+   × credentials through the routes > every unauthenticated agent request gets the same status, headers and bytes; credential-bearing answers are not cacheable 1740ms
+     → expected 2 to be 1 // Object.is equality
+   ✓ credentials through the routes > limits through the routes: expiry, scopes, overlap, two live secrets, no extension; a lost answer needs no secret kept 273ms
+   ✓ credentials through the routes > authentication against revocation, in both orders, through the Worker  549ms
+   × the directory's indexes only route: stale, wrong or forged index rows never grant > a locator forced live after a revocation, moved to another project, or tombstoned early 310ms
+     → issue: {"schema":"composer.authority/1","ok":false,"refusal":{"code":"invalid-request","fields":[{"field":"label","code":"format"}]}}
+   ✓ the directory's indexes only route: stale, wrong or forged index rows never grant > the role index: every order of grant and revocation ends as the newest write; a raw backward write is refused  483ms
+   ✓ privacy and isolation on the S1c routes > secrets and hashes are nowhere but where they belong; refused input is echoed nowhere; other tenants learn nothing  1454ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 2 to be 1 // Object.is equality
+Error: issue: {"schema":"composer.authority/1","ok":false,"refusal":{"code":"invalid-request","fields":[{"field":"label","code":"format"}]}}
+     48|   if (r.status !== 200) throw new Error(`issue: ${r.text}`);
+ Test Files  1 failed (1)
+      Tests  2 failed | 7 passed (9)
+Shell cwd was reset to /home/user
+== 205407 ==
+answer groups: [{"names":["none","empty","lowerScheme","twoSpaces","basic","noPrefix","shortSecret","upperId","unknownId","wrongSecret","otherCredentialsSecret","otherProjectsIdOurSecret","revoked","rotatedOut","expired","personTokenAsBearer","personTokenOnly"],"answer":"{\"status\":401,\"headers\":{\"cache-control\":\"no-store\",\"content-type\":\"application/json; charset=utf-8\",\"mf-content-encoding\":\"gzip\",\"transfer-encoding\":\"chunked\",\"x-content-type-options\":\"nosniff\"},\"text\":\"{\\\"schema\\\":\\\"composer.authority/1\\\",\\\"ok\\\":false,\\\"refusal\\\":{\\\"code\\\":\\\"unauthenticated\\\"}}\"}"},{"names":["trailing"],"answer":"{\"status\":200,\"headers\":{\"cache-control\":\"no-store\",\"content-type\":\"application/json; charset=utf-8\",\"mf-content-encoding\":\"gzip\",\"transfer-encoding\":\"chunked\",\"x-content-type-options\":\"nosniff\"},\"text\":\"{\\\"schema\\\":\\\"composer.authority/1\\\",\\\"ok\\\":true,\\\"result\\\":{\\\"kind\\\":\\\"agent\\\",\\\"credentialId\\\":\\\"959db45f8628462196510014efebbe27\\\",\\\"tenantId\\\":\\\"557ac5562968ded2ad4e3fb25141149e\\\",\\\"projectId\\"}]
+index: {"forcedLive":401,"tombstonedEarly":401,"afterDisorder":{"tenant_id":"15a89b9012df79d253b2847b7392019e","project_id":"5a9ba0ae6f5245c1bc55a6d9370890cf","authz_seq":14,"live":0},"keptProject":true,"rewrites":{"updateProject":"a locator only moves forward: SQLITE_CONSTRAINT ","backwards":"a locator only moves forward: SQLITE_CONSTRAINT ","delete":"locators are never deleted: SQLITE_CONSTRAINT (e","replace":"accepted"},"locatorNowAtOtherProject":true,"movedElsewhere":401}
+   × credentials through the routes > every unauthenticated agent request gets the same status, headers and bytes; credential-bearing answers are not cacheable 1614ms
+     → expected 2 to be 1 // Object.is equality
+   ✓ the directory's indexes only route: stale, wrong or forged index rows never grant > a locator forced live after a revocation, moved to another project, or tombstoned early  402ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 2 to be 1 // Object.is equality
+      Tests  1 failed | 1 passed | 7 skipped (9)
+Shell cwd was reset to /home/user
+== 205555 ==
+N4 attempts at (s): 0, 1, 5, 21, 85, 341, 1365, 4965 | total 8 | row {"state":"exhausted","attempts":8}
+   ✓ credential format and comparison (units) > strict parsing, 256-bit secrets from the runtime's random source, constant-time comparison of digests only 25ms
+   ✓ exact boundaries on a controlled clock > expiry at most 90 days ahead, to the millisecond, re-checked at the commit; valid until the millisecond before expiry 28ms
+   ✓ exact boundaries on a controlled clock > rotation: seven days at most, never past the expiry, the old secret to the millisecond, never three live 20ms
+   ✓ exact boundaries on a controlled clock > revocation ends every secret; both orders against authentication; cross-credential and cross-kind requests are refused 18ms
+   × ID-4 for publication: decided in the commit, against what happened during its preparation > a withdrawal and restoration in the gap: the approval named no longer stands, and nothing is published 61ms
+     → expected 'ineligible' to be 'invalid-request' // Object.is equality
+   ✓ ID-4 for publication: decided in the commit, against what happened during its preparation > the same, with a well-formed request: refused as ineligible at the commit 28ms
+   ✓ ID-4 for publication: decided in the commit, against what happened during its preparation > a withdrawal alone, the publisher's role, a newer epoch, each in the gap; and the other order 93ms
+   ✓ storage: no revival by replacement or rewrite, in Node's SQLite with every migration > publications, credentials, secrets and audiences refuse replacement, revival, rebinding and deletion 35ms
+   × N4: bounded, backed-off index delivery; exhaustion is recorded and final; a restart keeps what is pending > eight attempts on the documented schedule, none before it is due, then exhausted with no further attempt or alarm 24ms
+     → expected [ …(3) ] to deeply equal [ …(3) ]
+   × N4: bounded, backed-off index delivery; exhaustion is recorded and final; a restart keeps what is pending > revocation while delivery fails is effective at once; a later issuance is not blocked behind a failing row 14ms
+     → expected '1544519742eba25e3be8fe1ffc2cf464' to be '135807861b4ea3a67d7dd2c14df956fb' // Object.is equality
+closed surface: {"post":400,"other":400,"deeper":400,"adminWhoami":401,"adminWithCredentialAsToken":401,"adminWriteWithCredential":401}
+ ✓ probes/c-routes.probe.test.ts (9 tests) 7720ms
+   ✓ AUTH-11: what a publication needs, each alone > every wrong or missing binding is refused with its own code, and writes no publication  401ms
+   ✓ AUTH-11: what a publication needs, each alone > lifecycle: idempotent, ended by withdrawal in the same step, never revived by restoration or reapproval; history kept  648ms
+   ✓ credentials through the routes > every unauthenticated agent request gets the same status, headers and bytes; credential-bearing answers are not cacheable  1782ms
+   ✓ credentials through the routes > authentication against revocation, in both orders, through the Worker  614ms
+   ✓ the directory's indexes only route: stale, wrong or forged index rows never grant > a locator forced live after a revocation, moved to another project, or tombstoned early  567ms
+   ✓ the directory's indexes only route: stale, wrong or forged index rows never grant > the role index: every order of grant and revocation ends as the newest write; a raw backward write is refused  488ms
+   ✓ privacy and isolation on the S1c routes > secrets and hashes are nowhere but where they belong; refused input is echoed nowhere; other tenants learn nothing  1445ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 'ineligible' to be 'invalid-request' // Object.is equality
+AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+AssertionError: expected '1544519742eba25e3be8fe1ffc2cf464' to be '135807861b4ea3a67d7dd2c14df956fb' // Object.is equality
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 16 passed (19)
+Shell cwd was reset to /home/user
+== 205616 ==
+N4 attempts at (s): 0, 1, 5, 21, 85, 341, 1365, 4965 | total 8 | row {"state":"exhausted","attempts":8}
+ ✓ probes/c-core.probe.test.ts (9 tests) 390ms
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+Shell cwd was reset to /home/user
+== 205736 ==
+44:  async restart(file = this.file, env = this.env): Promise<void> {
+45-    await this.a.dispose().catch(() => {});
+46-    this.a = await startAuthority({ file, dir: this.dir, keys: this.keys, env });
+47-    this.file = file;
+48-  }
+49-
+50-  static async create(options: { file?: string; source?: string; dir?: string; keys?: Keys; migrate?: boolean; toolchain?: boolean; env?: Record<string, string> } = {}): Promise<World> {
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "types": ["node", "@cloudflare/workers-types"], "lib": ["ES2022"] },
+  "include": ["src", "test"]
+}
+written
+Shell cwd was reset to /home/user
+== 205742 ==
+drain floor: {"code":{"incomingWiderShort":"drain-too-short","zero":"drain-too-short","negative":"drain-too-short","fractional":"drain-too-short","incomingOnlyFloor":"drain-too-short","badBounds":"bounds"},"schema":{"pendingBelowFloor":"error:toolchain drain below its floor: SQLITE_CONS","pendingIncomingOnly":"error:toolchain drain below its floor: SQLITE_CONS","secondActive":"error:only the first epoch is recorded active: SQL","retiredDirectly":"error:only the first epoch is recorded active: SQL","noBounds":"error:toolchain bounds are required and within the","boundsOutOfRange":"error:toolchain bounds are required and within the"},"early":{"code":"not-drained","schema":"error:a pending epoch activates only once drained:","boundsRewrite":"error:toolchain bounds never change: SQLITE_CONSTR","notBeforeRewrite":"error:toolchain states only move forward: SQLITE_C"},"activationWithAClaimedLaterTime":"ok","realWaitMs":203}
+bounds: {"within":{"read":200,"agent":200,"whoami":200},"longer":{"read":503,"agent":503,"whoami":200},"wider":{"read":503,"agent":503,"whoami":200},"back":{"read":200,"agent":200,"whoami":200}}
+transition: {"steady":{"ops":{"publish":"ok","issue":"ok","rotate":"ok","audience":"ok","grant":"ok","revokeRole":"ok","revokeCredential":"ok","readPublications":"ok","agent":200},"tenant":{"disable":"ok","enable":"ok","invite":"ok","project":"ok"}},"barrier":{"ops":{"publish":"503:authority-unavailable","issue":"503:authority-unavailable","rotate":"503:authority-unavailable","audience":"ok","grant":"ok","revokeRole":"ok","revokeCredential":"no-credential-to-revoke","readPublications":"ok","agent":200},"tenant":{"disable":"ok","enable":"ok","invite":"ok","project":"ok"}},"abandoned":{"publish":"ok","issue":"ok","rotate":"ok","audience":"ok","grant":"ok","revokeRole":"ok","revokeCredential":"ok","readPublications":"ok","agent":200},"oldBuild":{"unpublish":"503:authority-unavailable","revokeCredential":"503:authority-unavailable","withdraw":"503:authority-unavailable","revokeRole":"503:authority-unavailable","agent":503,"tenant":{"disable":"ok","enable":"503:authority-unavailable","invite":"503:authority-unavailable","project":"503:authority-unavailable"},"removeAdmin":"ok"},"refusedAudit":["person.enable:authority-unavailable","person.invite:authority-unavailable","project.create:authority-unavailable"],"underB":{"agent":200,"publication":"revoked:toolchain","publishOldApproval":"422:needs-recheck","revokeCredential":"ok"},"rolledBack":{"agent":200,"publication":"revoked:toolchain","publishOldApproval":"422:needs-recheck"},"history":["1:retired","2:abandoned","3:retired","4:active"],"toStop":"barred"}
+   × build identity > is deterministic, carried by the bundle, and moves with decision code, shared rules, migrations and build defines 327ms
+     → expected 2 to be 1 // Object.is equality
+   ✓ build identity > the Worker serves under the identity its own bundle gives, and that identity is what the epoch must name  1272ms
+   ✓ the drain floor and the epoch's bounds, in code and in the directory's schema > floor = max(lifetime) + 2 x max(tolerance) + 1 s across both epochs; anything less is refused twice over  1318ms
+   ✓ the drain floor and the epoch's bounds, in code and in the directory's schema > a Worker configured beyond its epoch's recorded bounds serves no project and no agent; within them it serves  2273ms
+   × barrier, non-active builds, and what a transition and a rollback do to publications and credentials > holds across pending, active, abandoned and rolled-back transitions 7298ms
+     → expected { publish: 'ok', issue: 'ok', …(7) } to deeply equal { publish: 'ok', issue: 'ok', …(7) }
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 2 to be 1 // Object.is equality
+AssertionError: expected { publish: 'ok', issue: 'ok', …(7) } to deeply equal { publish: 'ok', issue: 'ok', …(7) }
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+?? probes/
+Shell cwd was reset to /home/user
+== 205821 ==
+digest inputs: 233 {"authority":14,"composerCore":25,"contracts":3,"dependencies":188,"artifact":true,"lock":true}
+not in the digest: {"tsconfig":{"bundleBytesChanged":true,"identityChanged":false},"workspacePackageJson":{"bundleBytesChanged":false,"identityChanged":false}}
+stopping during the barrier: {"revokeCredential":"ok","revokedStops":401,"unpublish":"ok","adminUnpublishRepeat":"ok","withdraw":"ok","withdrawnPublication":"withdrawn"}
+ ✓ probes/c-toolchain.probe.test.ts (5 tests | 3 skipped) 9857ms
+   ✓ build identity > is deterministic, carried by the bundle, and moves with decision code, shared rules, migrations and build defines  1512ms
+   ✓ barrier, non-active builds, and what a transition and a rollback do to publications and credentials > holds across pending, active, abandoned and rolled-back transitions  7097ms
+ Test Files  1 passed (1)
+      Tests  2 passed | 3 skipped (5)
+?? probes/
+Shell cwd was reset to /home/user
+== 205918 ==
+first sign-in under a non-active build: {
+  after: 'active',
+ ✓ probes/c-extra.probe.test.ts (2 tests) 2459ms
+   ✓ remaining checks > an inactive project or tenant stops routing its credentials; the runtime settings hashed are the proposed configuration's  1387ms
+   ✓ remaining checks > recorded: a first sign-in is bound by a build the active epoch does not name  1070ms
+      Tests  2 passed (2)
+Shell cwd was reset to /home/user
+== 205937 ==
+== M1 digest silently leaves out the authority's own src/ files (their corrected test)
+   × build identity: derived, deterministic, and moved by any change to the decision logic > the same tree bundles to the same bytes and the same identity, which the bundle carries 349ms
+     → expected [ 'src/project.ts', false ] to deeply equal [ 'src/project.ts', true ]
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 9 skipped (10)
+== M2 publication does not require the named approval to be the one that stands
+   × AUTH-11: what a publication needs, each alone > every wrong or missing binding is refused with its own code, and writes no publication 540ms
+     → expected { …(12) } to deeply equal { …(12) }
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 8 skipped (9)
+== M3 authentication ignores revocation
+   × exact boundaries on a controlled clock > revocation ends every secret; both orders against authentication; cross-credential and cross-kind requests are refused 37ms
+     → expected [ 'ok', 'ok' ] to deeply equal [ Array(2) ]
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 8 skipped (9)
+== M4 rotation allowed during an overlap
+   × exact boundaries on a controlled clock > rotation: seven days at most, never past the expiry, the old secret to the millisecond, never three live 34ms
+     → expected 'ok' to be 'conflict' // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 8 skipped (9)
+== M5 index delivery never exhausts
+   × N4: bounded, backed-off index delivery; exhaustion is recorded and final; a restart keeps what is pending > eight attempts on the documented schedule, none before it is due, then exhausted with no further attempt or alarm 55
+     → expected { state: 'pending', attempts: 8 } to match object { state: 'exhausted', attempts: 8 }
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 8 skipped (9)
+== M6 a withdrawal leaves publications live
+   × AUTH-11: what a publication needs, each alone > lifecycle: idempotent, ended by withdrawal in the same step, never revived by restoration or reapproval; history kept 299ms
+     → expected { changed: true, …(3) } to match object { changed: true, publicationsEnded: 2 }
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 8 skipped (9)
+== M7 an epoch change does not end publications
+   × barrier, non-active builds, and what a transition and a rollback do to publications and credentials > holds across pending, active, abandoned and rolled-back transitions 7449ms
+     → expected [ 200, 'void:null', …(2) ] to deeply equal [ 200, 'revoked:toolchain', …(2) ]
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 4 skipped (5)
+?? probes/
+Shell cwd was reset to /home/user
+== 210047 ==
+ ✓ probes/c-core.probe.test.ts (9 tests) 578ms
+ ✓ probes/c-extra.probe.test.ts (2 tests) 3293ms
+ ✓ probes/c-routes.probe.test.ts (9 tests) 9855ms
+ ✓ probes/c-toolchain.probe.test.ts (5 tests) 16815ms
+ Test Files  4 passed (4)
+      Tests  25 passed (25)
+?? probes/
+c-core.probe.test.ts
+c-extra.probe.test.ts
+c-routes.probe.test.ts
+c-toolchain.probe.test.ts
+Shell cwd was reset to /home/user

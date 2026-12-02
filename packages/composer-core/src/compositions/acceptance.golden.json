@@ -1,0 +1,1720 @@
+{
+  "accept-search": {
+    "result": {
+      "accepted": true,
+      "action": "search",
+      "componentId": "search",
+      "values": {
+        "destination": "Lisbon",
+        "checkIn": "2026-03-10",
+        "checkOut": "2026-03-13",
+        "guests": "2",
+        "memberNumber": "SYNTHETIC-0001"
+      },
+      "surfaceId": "hotel-search-s2aacceptsearch0-1"
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "accepted",
+        "surfaceId": "hotel-search-s2aacceptsearch0-1",
+        "name": "search"
+      }
+    ],
+    "after": {
+      "carried": [
+        "destination",
+        "checkIn",
+        "checkOut",
+        "guests"
+      ],
+      "dropped": [
+        {
+          "name": "memberNumber",
+          "reason": "sensitive: never carried"
+        }
+      ]
+    },
+    "open": null
+  },
+  "accept-search-trimmed": {
+    "result": {
+      "accepted": true,
+      "action": "search",
+      "componentId": "search",
+      "values": {
+        "destination": "Porto",
+        "checkIn": "2026-04-01",
+        "checkOut": "2026-04-03",
+        "guests": "3",
+        "memberNumber": ""
+      },
+      "surfaceId": "hotel-search-s2aacceptsearchtrimmed-1"
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "accepted",
+        "surfaceId": "hotel-search-s2aacceptsearchtrimmed-1",
+        "name": "search"
+      }
+    ],
+    "after": {
+      "carried": [
+        "destination",
+        "checkIn",
+        "checkOut",
+        "guests"
+      ],
+      "dropped": [
+        {
+          "name": "memberNumber",
+          "reason": "sensitive: never carried"
+        }
+      ]
+    },
+    "open": null
+  },
+  "accept-choose": {
+    "result": {
+      "accepted": true,
+      "action": "choose",
+      "componentId": "choose_2",
+      "values": {},
+      "surfaceId": "hotel-results-s2aacceptchoose0-1"
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "accepted",
+        "surfaceId": "hotel-results-s2aacceptchoose0-1",
+        "name": "choose"
+      }
+    ],
+    "open": null
+  },
+  "accept-reserve": {
+    "result": {
+      "accepted": true,
+      "action": "reserve",
+      "componentId": "reserve",
+      "values": {},
+      "surfaceId": "hotel-results-s2aacceptreserve-1",
+      "commitment": {
+        "key": "hotel-results-s2aacceptreserve-1/reserve/reserve",
+        "surfaceId": "hotel-results-s2aacceptreserve-1",
+        "composition": "hotel-results",
+        "version": 1,
+        "compositionSha256": "3a4df9a1730feb5bd414b4879956f17d75715ab43f8e0afb1e84bc6b499dfe25",
+        "messageVersion": "0.9.1",
+        "action": "reserve",
+        "componentId": "reserve",
+        "payload": {
+          "hotelId": "h-102"
+        },
+        "status": "pending",
+        "history": [
+          {
+            "status": "pending",
+            "at": 4
+          }
+        ],
+        "approvalIssued": true
+      }
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "accepted",
+        "surfaceId": "hotel-results-s2aacceptreserve-1",
+        "name": "reserve",
+        "key": "hotel-results-s2aacceptreserve-1/reserve/reserve"
+      }
+    ],
+    "open": "hotel-results-s2aacceptreserve-1/reserve/reserve"
+  },
+  "accept-after-failed": {
+    "result": {
+      "accepted": true,
+      "action": "reserve",
+      "componentId": "reserve",
+      "values": {},
+      "surfaceId": "hotel-results-s2aacceptafterfailed-2",
+      "commitment": {
+        "key": "hotel-results-s2aacceptafterfailed-2/reserve/reserve",
+        "surfaceId": "hotel-results-s2aacceptafterfailed-2",
+        "composition": "hotel-results",
+        "version": 1,
+        "compositionSha256": "3a4df9a1730feb5bd414b4879956f17d75715ab43f8e0afb1e84bc6b499dfe25",
+        "messageVersion": "0.9.1",
+        "action": "reserve",
+        "componentId": "reserve",
+        "payload": {
+          "hotelId": "h-102"
+        },
+        "status": "pending",
+        "history": [
+          {
+            "status": "pending",
+            "at": 7
+          }
+        ],
+        "approvalIssued": true
+      }
+    },
+    "log": [
+      {
+        "at": 7,
+        "kind": "accepted",
+        "surfaceId": "hotel-results-s2aacceptafterfailed-2",
+        "name": "reserve",
+        "key": "hotel-results-s2aacceptafterfailed-2/reserve/reserve"
+      }
+    ],
+    "open": "hotel-results-s2aacceptafterfailed-2/reserve/reserve"
+  },
+  "accept-after-restore-fresh-surface": {
+    "result": {
+      "accepted": true,
+      "action": "choose",
+      "componentId": "choose",
+      "values": {},
+      "surfaceId": "hotel-results-s2aacceptafterrestorefreshsurface-2"
+    },
+    "log": [
+      {
+        "at": 7,
+        "kind": "accepted",
+        "surfaceId": "hotel-results-s2aacceptafterrestorefreshsurface-2",
+        "name": "choose"
+      }
+    ],
+    "open": null
+  },
+  "malformed-not-object": {
+    "result": {
+      "accepted": false,
+      "code": "malformed",
+      "reason": "the message is not an object"
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "refused",
+        "code": "malformed",
+        "reason": "the message is not an object"
+      }
+    ],
+    "open": null
+  },
+  "malformed-extra-field": {
+    "result": {
+      "accepted": false,
+      "code": "malformed",
+      "reason": "unexpected action field(s): \"userMessage\"; no issued surface produces them, and their values are not read"
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2amalformedextrafield-1",
+        "name": "choose",
+        "code": "malformed",
+        "reason": "unexpected action field(s): \"userMessage\"; no issued surface produces them, and their values are not read"
+      }
+    ],
+    "open": null
+  },
+  "malformed-wrong-version": {
+    "result": {
+      "accepted": false,
+      "code": "wrong-version",
+      "reason": "surface 'hotel-results-s2amalformedwrongversion-1' is A2UI 0.9.1; an action message in \"1.0\" is not accepted from it"
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2amalformedwrongversion-1",
+        "name": "choose",
+        "code": "wrong-version",
+        "reason": "surface 'hotel-results-s2amalformedwrongversion-1' is A2UI 0.9.1; an action message in \"1.0\" is not accepted from it"
+      }
+    ],
+    "open": null
+  },
+  "message-accepted": {
+    "result": {
+      "accepted": true,
+      "action": "choose",
+      "componentId": "choose",
+      "values": {},
+      "surfaceId": "hotel-results-s2amessageaccepted-1"
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "accepted",
+        "surfaceId": "hotel-results-s2amessageaccepted-1",
+        "name": "choose"
+      }
+    ],
+    "open": null
+  },
+  "stale-nothing-shown": {
+    "result": {
+      "accepted": false,
+      "code": "stale",
+      "reason": "surface 'hotel-results-nothing-1' is not the current instance"
+    },
+    "log": [
+      {
+        "at": 3,
+        "kind": "refused",
+        "surfaceId": "hotel-results-nothing-1",
+        "name": "choose",
+        "code": "stale",
+        "reason": "surface 'hotel-results-nothing-1' is not the current instance"
+      }
+    ],
+    "open": null
+  },
+  "stale-replaced": {
+    "result": {
+      "accepted": false,
+      "code": "stale",
+      "reason": "surface 'hotel-results-s2astalereplaced-1' is not the current instance ('hotel-results-s2astalereplaced-2')"
+    },
+    "log": [
+      {
+        "at": 5,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2astalereplaced-1",
+        "name": "choose",
+        "code": "stale",
+        "reason": "surface 'hotel-results-s2astalereplaced-1' is not the current instance ('hotel-results-s2astalereplaced-2')"
+      }
+    ],
+    "open": null
+  },
+  "stale-before-duplicate": {
+    "result": {
+      "accepted": false,
+      "code": "stale",
+      "reason": "surface 'hotel-results-s2astalebeforeduplicate-10' is not the current instance ('hotel-results-s2astalebeforeduplicate-1')"
+    },
+    "log": [
+      {
+        "at": 5,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2astalebeforeduplicate-10",
+        "name": "reserve",
+        "code": "stale",
+        "reason": "surface 'hotel-results-s2astalebeforeduplicate-10' is not the current instance ('hotel-results-s2astalebeforeduplicate-1')"
+      }
+    ],
+    "open": "hotel-results-s2astalebeforeduplicate-1/reserve/reserve"
+  },
+  "stale-before-withdrawn": {
+    "result": {
+      "accepted": false,
+      "code": "stale",
+      "reason": "surface 'hotel-results-s2astalebeforewithdrawn-1' is not the current instance ('hotel-results-s2astalebeforewithdrawn-2')"
+    },
+    "log": [
+      {
+        "at": 6,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2astalebeforewithdrawn-1",
+        "name": "choose",
+        "code": "stale",
+        "reason": "surface 'hotel-results-s2astalebeforewithdrawn-1' is not the current instance ('hotel-results-s2astalebeforewithdrawn-2')"
+      }
+    ],
+    "open": null
+  },
+  "duplicate-same-surface-pending": {
+    "result": {
+      "accepted": false,
+      "code": "duplicate",
+      "reason": "'reserve' was already accepted on surface 'hotel-results-s2aduplicatesamesurfacepending-1' (key hotel-results-s2aduplicatesamesurfacepending-1/reserve/reserve, pending); it is not dispatched again",
+      "key": "hotel-results-s2aduplicatesamesurfacepending-1/reserve/reserve"
+    },
+    "log": [
+      {
+        "at": 5,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2aduplicatesamesurfacepending-1",
+        "name": "reserve",
+        "code": "duplicate",
+        "reason": "'reserve' was already accepted on surface 'hotel-results-s2aduplicatesamesurfacepending-1' (key hotel-results-s2aduplicatesamesurfacepending-1/reserve/reserve, pending); it is not dispatched again",
+        "key": "hotel-results-s2aduplicatesamesurfacepending-1/reserve/reserve"
+      }
+    ],
+    "open": "hotel-results-s2aduplicatesamesurfacepending-1/reserve/reserve"
+  },
+  "duplicate-same-surface-unknown": {
+    "result": {
+      "accepted": false,
+      "code": "duplicate",
+      "reason": "'reserve' was already accepted on surface 'hotel-results-s2aduplicatesamesurfaceunknown-1' (key hotel-results-s2aduplicatesamesurfaceunknown-1/reserve/reserve, unknown); it is not dispatched again",
+      "key": "hotel-results-s2aduplicatesamesurfaceunknown-1/reserve/reserve"
+    },
+    "log": [
+      {
+        "at": 6,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2aduplicatesamesurfaceunknown-1",
+        "name": "reserve",
+        "code": "duplicate",
+        "reason": "'reserve' was already accepted on surface 'hotel-results-s2aduplicatesamesurfaceunknown-1' (key hotel-results-s2aduplicatesamesurfaceunknown-1/reserve/reserve, unknown); it is not dispatched again",
+        "key": "hotel-results-s2aduplicatesamesurfaceunknown-1/reserve/reserve"
+      }
+    ],
+    "open": "hotel-results-s2aduplicatesamesurfaceunknown-1/reserve/reserve"
+  },
+  "duplicate-same-surface-succeeded": {
+    "result": {
+      "accepted": false,
+      "code": "duplicate",
+      "reason": "'reserve' was already accepted on surface 'hotel-results-s2aduplicatesamesurfacesucceeded-1' (key hotel-results-s2aduplicatesamesurfacesucceeded-1/reserve/reserve, succeeded); it is not dispatched again",
+      "key": "hotel-results-s2aduplicatesamesurfacesucceeded-1/reserve/reserve"
+    },
+    "log": [
+      {
+        "at": 6,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2aduplicatesamesurfacesucceeded-1",
+        "name": "reserve",
+        "code": "duplicate",
+        "reason": "'reserve' was already accepted on surface 'hotel-results-s2aduplicatesamesurfacesucceeded-1' (key hotel-results-s2aduplicatesamesurfacesucceeded-1/reserve/reserve, succeeded); it is not dispatched again",
+        "key": "hotel-results-s2aduplicatesamesurfacesucceeded-1/reserve/reserve"
+      }
+    ],
+    "open": "hotel-results-s2aduplicatesamesurfacesucceeded-1/reserve/reserve"
+  },
+  "locked-pending": {
+    "result": {
+      "accepted": false,
+      "code": "locked",
+      "reason": "surface 'hotel-results-s2alockedpending-1' accepted 'reserve' (pending); it accepts nothing more until it is replaced",
+      "key": "hotel-results-s2alockedpending-1/reserve/reserve"
+    },
+    "log": [
+      {
+        "at": 5,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2alockedpending-1",
+        "name": "back",
+        "code": "locked",
+        "reason": "surface 'hotel-results-s2alockedpending-1' accepted 'reserve' (pending); it accepts nothing more until it is replaced",
+        "key": "hotel-results-s2alockedpending-1/reserve/reserve"
+      }
+    ],
+    "open": "hotel-results-s2alockedpending-1/reserve/reserve"
+  },
+  "locked-failed": {
+    "result": {
+      "accepted": false,
+      "code": "locked",
+      "reason": "surface 'hotel-results-s2alockedfailed0-1' accepted 'reserve' (failed); it accepts nothing more until it is replaced",
+      "key": "hotel-results-s2alockedfailed0-1/reserve/reserve"
+    },
+    "log": [
+      {
+        "at": 6,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2alockedfailed0-1",
+        "name": "back",
+        "code": "locked",
+        "reason": "surface 'hotel-results-s2alockedfailed0-1' accepted 'reserve' (failed); it accepts nothing more until it is replaced",
+        "key": "hotel-results-s2alockedfailed0-1/reserve/reserve"
+      }
+    ],
+    "open": "hotel-results-s2alockedfailed0-1/reserve/reserve"
+  },
+  "duplicate-before-withdrawn": {
+    "result": {
+      "accepted": false,
+      "code": "duplicate",
+      "reason": "'reserve' was already accepted on surface 'hotel-results-s2aduplicatebeforewithdrawn-1' (key hotel-results-s2aduplicatebeforewithdrawn-1/reserve/reserve, pending); it is not dispatched again",
+      "key": "hotel-results-s2aduplicatebeforewithdrawn-1/reserve/reserve"
+    },
+    "log": [
+      {
+        "at": 6,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2aduplicatebeforewithdrawn-1",
+        "name": "reserve",
+        "code": "duplicate",
+        "reason": "'reserve' was already accepted on surface 'hotel-results-s2aduplicatebeforewithdrawn-1' (key hotel-results-s2aduplicatebeforewithdrawn-1/reserve/reserve, pending); it is not dispatched again",
+        "key": "hotel-results-s2aduplicatebeforewithdrawn-1/reserve/reserve"
+      }
+    ],
+    "open": "hotel-results-s2aduplicatebeforewithdrawn-1/reserve/reserve"
+  },
+  "duplicate-earlier-pending": {
+    "result": {
+      "accepted": false,
+      "code": "duplicate",
+      "reason": "an earlier 'reserve' (hotel-results-earlier00000000000-9/reserve/reserve) is still pending; it is not dispatched again, and a new one waits until it is settled",
+      "key": "hotel-results-earlier00000000000-9/reserve/reserve"
+    },
+    "log": [
+      {
+        "at": 5,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2aduplicateearlierpending-1",
+        "name": "reserve",
+        "code": "duplicate",
+        "reason": "an earlier 'reserve' (hotel-results-earlier00000000000-9/reserve/reserve) is still pending; it is not dispatched again, and a new one waits until it is settled",
+        "key": "hotel-results-earlier00000000000-9/reserve/reserve"
+      }
+    ],
+    "open": null
+  },
+  "duplicate-earlier-unknown": {
+    "result": {
+      "accepted": false,
+      "code": "duplicate",
+      "reason": "an earlier 'reserve' (hotel-results-earlier00000000000-9/reserve/reserve) is still unknown; it is not dispatched again, and a new one waits until it is settled",
+      "key": "hotel-results-earlier00000000000-9/reserve/reserve"
+    },
+    "log": [
+      {
+        "at": 5,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2aduplicateearlierunknown-1",
+        "name": "reserve",
+        "code": "duplicate",
+        "reason": "an earlier 'reserve' (hotel-results-earlier00000000000-9/reserve/reserve) is still unknown; it is not dispatched again, and a new one waits until it is settled",
+        "key": "hotel-results-earlier00000000000-9/reserve/reserve"
+      }
+    ],
+    "open": null
+  },
+  "earlier-succeeded-not-blocking": {
+    "result": {
+      "accepted": true,
+      "action": "reserve",
+      "componentId": "reserve",
+      "values": {},
+      "surfaceId": "hotel-results-s2aearliersucceedednotblocking-1",
+      "commitment": {
+        "key": "hotel-results-s2aearliersucceedednotblocking-1/reserve/reserve",
+        "surfaceId": "hotel-results-s2aearliersucceedednotblocking-1",
+        "composition": "hotel-results",
+        "version": 1,
+        "compositionSha256": "3a4df9a1730feb5bd414b4879956f17d75715ab43f8e0afb1e84bc6b499dfe25",
+        "messageVersion": "0.9.1",
+        "action": "reserve",
+        "componentId": "reserve",
+        "payload": {
+          "hotelId": "h-102"
+        },
+        "status": "pending",
+        "history": [
+          {
+            "status": "pending",
+            "at": 5
+          }
+        ],
+        "approvalIssued": true
+      }
+    },
+    "log": [
+      {
+        "at": 5,
+        "kind": "accepted",
+        "surfaceId": "hotel-results-s2aearliersucceedednotblocking-1",
+        "name": "reserve",
+        "key": "hotel-results-s2aearliersucceedednotblocking-1/reserve/reserve"
+      }
+    ],
+    "open": "hotel-results-s2aearliersucceedednotblocking-1/reserve/reserve"
+  },
+  "duplicate-journal": {
+    "result": {
+      "accepted": false,
+      "code": "duplicate",
+      "reason": "an earlier 'reserve' (hotel-results-othertab000000000000-3/reserve/reserve) is already kept as open on this device; it is not dispatched again, and a new one waits until it is settled",
+      "key": "hotel-results-othertab000000000000-3/reserve/reserve"
+    },
+    "log": [
+      {
+        "at": 5,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2aduplicatejournal-1",
+        "name": "reserve",
+        "code": "duplicate",
+        "reason": "an earlier 'reserve' (hotel-results-othertab000000000000-3/reserve/reserve) is already kept as open on this device; it is not dispatched again, and a new one waits until it is settled",
+        "key": "hotel-results-othertab000000000000-3/reserve/reserve"
+      }
+    ],
+    "open": null
+  },
+  "unrecorded-journal": {
+    "result": {
+      "accepted": false,
+      "code": "unrecorded",
+      "reason": "'reserve' could not be recorded on this device, so it was not accepted; nothing was dispatched"
+    },
+    "log": [
+      {
+        "at": 5,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2aunrecordedjournal-1",
+        "name": "reserve",
+        "code": "unrecorded",
+        "reason": "'reserve' could not be recorded on this device, so it was not accepted; nothing was dispatched"
+      }
+    ],
+    "open": null
+  },
+  "accepted-journal-kept": {
+    "result": {
+      "accepted": true,
+      "action": "reserve",
+      "componentId": "reserve",
+      "values": {},
+      "surfaceId": "hotel-results-s2aacceptedjournalkept-1",
+      "commitment": {
+        "key": "hotel-results-s2aacceptedjournalkept-1/reserve/reserve",
+        "surfaceId": "hotel-results-s2aacceptedjournalkept-1",
+        "composition": "hotel-results",
+        "version": 1,
+        "compositionSha256": "3a4df9a1730feb5bd414b4879956f17d75715ab43f8e0afb1e84bc6b499dfe25",
+        "messageVersion": "0.9.1",
+        "action": "reserve",
+        "componentId": "reserve",
+        "payload": {
+          "hotelId": "h-102"
+        },
+        "status": "pending",
+        "history": [
+          {
+            "status": "pending",
+            "at": 4
+          }
+        ],
+        "approvalIssued": true
+      }
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "accepted",
+        "surfaceId": "hotel-results-s2aacceptedjournalkept-1",
+        "name": "reserve",
+        "key": "hotel-results-s2aacceptedjournalkept-1/reserve/reserve"
+      }
+    ],
+    "open": "hotel-results-s2aacceptedjournalkept-1/reserve/reserve"
+  },
+  "withdrawn-now": {
+    "result": {
+      "accepted": false,
+      "code": "withdrawn",
+      "reason": "the approval of hotel-results v1 was withdrawn after surface 'hotel-results-s2awithdrawnnow0-1' was shown; nothing on it runs"
+    },
+    "log": [
+      {
+        "at": 5,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2awithdrawnnow0-1",
+        "name": "choose",
+        "code": "withdrawn",
+        "reason": "the approval of hotel-results v1 was withdrawn after surface 'hotel-results-s2awithdrawnnow0-1' was shown; nothing on it runs"
+      }
+    ],
+    "open": null
+  },
+  "withdrawn-shown-before-restore": {
+    "result": {
+      "accepted": false,
+      "code": "withdrawn",
+      "reason": "surface 'hotel-results-s2awithdrawnshownbeforerestore-1' was shown before its approval was withdrawn; restoring the approval does not make it actionable again. Show a fresh surface"
+    },
+    "log": [
+      {
+        "at": 6,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2awithdrawnshownbeforerestore-1",
+        "name": "choose",
+        "code": "withdrawn",
+        "reason": "surface 'hotel-results-s2awithdrawnshownbeforerestore-1' was shown before its approval was withdrawn; restoring the approval does not make it actionable again. Show a fresh surface"
+      }
+    ],
+    "open": null
+  },
+  "withdrawn-before-needs-recheck": {
+    "result": {
+      "accepted": false,
+      "code": "withdrawn",
+      "reason": "the approval of hotel-results v1 was withdrawn after surface 'hotel-results-s2awithdrawnbeforeneedsrecheck-1' was shown; nothing on it runs"
+    },
+    "log": [
+      {
+        "at": 5,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2awithdrawnbeforeneedsrecheck-1",
+        "name": "choose",
+        "code": "withdrawn",
+        "reason": "the approval of hotel-results v1 was withdrawn after surface 'hotel-results-s2awithdrawnbeforeneedsrecheck-1' was shown; nothing on it runs"
+      }
+    ],
+    "open": null
+  },
+  "needs-recheck-rules-changed": {
+    "result": {
+      "accepted": false,
+      "code": "needs-recheck",
+      "reason": "hotel-results needs a re-check against the current rules and toolchain"
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2aneedsrecheckruleschanged-1",
+        "name": "choose",
+        "code": "needs-recheck",
+        "reason": "hotel-results needs a re-check against the current rules and toolchain"
+      }
+    ],
+    "open": null
+  },
+  "needs-recheck-surface-pins": {
+    "result": {
+      "accepted": false,
+      "code": "needs-recheck",
+      "reason": "surface 'hotel-results-s2aneedsrechecksurfacepins-1' was governed under other rules or another version than hotel-results's current approval; it must be replaced before anything on it runs"
+    },
+    "log": [
+      {
+        "at": 5,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2aneedsrechecksurfacepins-1",
+        "name": "choose",
+        "code": "needs-recheck",
+        "reason": "surface 'hotel-results-s2aneedsrechecksurfacepins-1' was governed under other rules or another version than hotel-results's current approval; it must be replaced before anything on it runs"
+      }
+    ],
+    "open": null
+  },
+  "needs-recheck-approval-before-surface": {
+    "result": {
+      "accepted": false,
+      "code": "needs-recheck",
+      "reason": "hotel-results needs a re-check against the current rules and toolchain"
+    },
+    "log": [
+      {
+        "at": 5,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2aneedsrecheckapprovalbeforesurface-1",
+        "name": "choose",
+        "code": "needs-recheck",
+        "reason": "hotel-results needs a re-check against the current rules and toolchain"
+      }
+    ],
+    "open": null
+  },
+  "needs-recheck-before-confirmation": {
+    "result": {
+      "accepted": false,
+      "code": "needs-recheck",
+      "reason": "hotel-results needs a re-check against the current rules and toolchain"
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2aneedsrecheckbeforeconfirmation-1",
+        "name": "reserve",
+        "code": "needs-recheck",
+        "reason": "hotel-results needs a re-check against the current rules and toolchain"
+      }
+    ],
+    "open": null
+  },
+  "needs-confirmation": {
+    "result": {
+      "accepted": false,
+      "code": "needs-confirmation",
+      "reason": "'reserve' is consequential and is accepted only from its confirmation step (confirm)"
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2aneedsconfirmation-1",
+        "name": "reserve",
+        "code": "needs-confirmation",
+        "reason": "'reserve' is consequential and is accepted only from its confirmation step (confirm)"
+      }
+    ],
+    "open": null
+  },
+  "unauthorized-undeclared": {
+    "result": {
+      "accepted": false,
+      "code": "unauthorized",
+      "reason": "no declared action 'delete_everything' on component 'root' of this instance"
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2aunauthorizedundeclared-1",
+        "name": "delete_everything",
+        "code": "unauthorized",
+        "reason": "no declared action 'delete_everything' on component 'root' of this instance"
+      }
+    ],
+    "open": null
+  },
+  "unauthorized-other-component": {
+    "result": {
+      "accepted": false,
+      "code": "unauthorized",
+      "reason": "no declared action 'choose' on component 'choose-forged' of this instance"
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2aunauthorizedothercomponent-1",
+        "name": "choose",
+        "code": "unauthorized",
+        "reason": "no declared action 'choose' on component 'choose-forged' of this instance"
+      }
+    ],
+    "open": null
+  },
+  "unauthorized-before-payload": {
+    "result": {
+      "accepted": false,
+      "code": "unauthorized",
+      "reason": "no declared action 'delete_everything' on component 'root' of this instance"
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2aunauthorizedbeforepayload-1",
+        "name": "delete_everything",
+        "code": "unauthorized",
+        "reason": "no declared action 'delete_everything' on component 'root' of this instance"
+      }
+    ],
+    "open": null
+  },
+  "payload-extra-key": {
+    "result": {
+      "accepted": false,
+      "code": "payload-mismatch",
+      "reason": "unexpected context key(s): injected"
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2apayloadextrakey-1",
+        "name": "choose",
+        "code": "payload-mismatch",
+        "reason": "unexpected context key(s): injected"
+      }
+    ],
+    "open": null
+  },
+  "payload-extra-keys": {
+    "result": {
+      "accepted": false,
+      "code": "payload-mismatch",
+      "reason": "unexpected context key(s): b_key, a_key"
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2apayloadextrakeys-1",
+        "name": "choose",
+        "code": "payload-mismatch",
+        "reason": "unexpected context key(s): b_key, a_key"
+      }
+    ],
+    "open": null
+  },
+  "payload-extra-before-value": {
+    "result": {
+      "accepted": false,
+      "code": "payload-mismatch",
+      "reason": "unexpected context key(s): injected"
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2apayloadextrabeforevalue-1",
+        "name": "choose",
+        "code": "payload-mismatch",
+        "reason": "unexpected context key(s): injected"
+      }
+    ],
+    "open": null
+  },
+  "payload-value": {
+    "result": {
+      "accepted": false,
+      "code": "payload-mismatch",
+      "reason": "context 'hotelId' is \"h-999\", but this button's payload is \"h-101\""
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2apayloadvalue0-1",
+        "name": "choose",
+        "code": "payload-mismatch",
+        "reason": "context 'hotelId' is \"h-999\", but this button's payload is \"h-101\""
+      }
+    ],
+    "open": null
+  },
+  "payload-missing": {
+    "result": {
+      "accepted": false,
+      "code": "payload-mismatch",
+      "reason": "context 'hotelId' is undefined, but this button's payload is \"h-101\""
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "refused",
+        "surfaceId": "hotel-results-s2apayloadmissing-1",
+        "name": "choose",
+        "code": "payload-mismatch",
+        "reason": "context 'hotelId' is undefined, but this button's payload is \"h-101\""
+      }
+    ],
+    "open": null
+  },
+  "payload-before-input": {
+    "result": {
+      "accepted": false,
+      "code": "payload-mismatch",
+      "reason": "unexpected context key(s): extra"
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "refused",
+        "surfaceId": "hotel-search-s2apayloadbeforeinput-1",
+        "name": "search",
+        "code": "payload-mismatch",
+        "reason": "unexpected context key(s): extra"
+      }
+    ],
+    "after": {
+      "carried": [],
+      "dropped": [
+        {
+          "name": "memberNumber",
+          "reason": "sensitive: never carried"
+        }
+      ]
+    },
+    "open": null
+  },
+  "input-not-text": {
+    "result": {
+      "accepted": false,
+      "code": "invalid-input",
+      "reason": "destination is not text",
+      "fields": {
+        "destination": "destination is not text"
+      }
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "refused",
+        "surfaceId": "hotel-search-s2ainputnottext0-1",
+        "name": "search",
+        "code": "invalid-input",
+        "reason": "destination is not text"
+      }
+    ],
+    "after": {
+      "carried": [
+        "checkIn",
+        "checkOut",
+        "guests"
+      ],
+      "dropped": [
+        {
+          "name": "memberNumber",
+          "reason": "sensitive: never carried"
+        }
+      ]
+    },
+    "open": null
+  },
+  "input-too-long": {
+    "result": {
+      "accepted": false,
+      "code": "invalid-input",
+      "reason": "destination is longer than 80 characters",
+      "fields": {
+        "destination": "destination is longer than 80 characters"
+      }
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "refused",
+        "surfaceId": "hotel-search-s2ainputtoolong0-1",
+        "name": "search",
+        "code": "invalid-input",
+        "reason": "destination is longer than 80 characters"
+      }
+    ],
+    "after": {
+      "carried": [
+        "checkIn",
+        "checkOut",
+        "guests"
+      ],
+      "dropped": [
+        {
+          "name": "memberNumber",
+          "reason": "sensitive: never carried"
+        }
+      ]
+    },
+    "open": null
+  },
+  "input-required": {
+    "result": {
+      "accepted": false,
+      "code": "invalid-input",
+      "reason": "destination is required",
+      "fields": {
+        "destination": "destination is required"
+      }
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "refused",
+        "surfaceId": "hotel-search-s2ainputrequired-1",
+        "name": "search",
+        "code": "invalid-input",
+        "reason": "destination is required"
+      }
+    ],
+    "after": {
+      "carried": [
+        "destination",
+        "checkIn",
+        "checkOut",
+        "guests"
+      ],
+      "dropped": [
+        {
+          "name": "memberNumber",
+          "reason": "sensitive: never carried"
+        }
+      ]
+    },
+    "open": null
+  },
+  "input-too-short": {
+    "result": {
+      "accepted": false,
+      "code": "invalid-input",
+      "reason": "destination needs at least 2 characters",
+      "fields": {
+        "destination": "destination needs at least 2 characters"
+      }
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "refused",
+        "surfaceId": "hotel-search-s2ainputtooshort-1",
+        "name": "search",
+        "code": "invalid-input",
+        "reason": "destination needs at least 2 characters"
+      }
+    ],
+    "after": {
+      "carried": [
+        "destination",
+        "checkIn",
+        "checkOut",
+        "guests"
+      ],
+      "dropped": [
+        {
+          "name": "memberNumber",
+          "reason": "sensitive: never carried"
+        }
+      ]
+    },
+    "open": null
+  },
+  "input-not-a-date": {
+    "result": {
+      "accepted": false,
+      "code": "invalid-input",
+      "reason": "checkIn is not a date in the form YYYY-MM-DD",
+      "fields": {
+        "checkIn": "checkIn is not a date in the form YYYY-MM-DD"
+      }
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "refused",
+        "surfaceId": "hotel-search-s2ainputnotadate-1",
+        "name": "search",
+        "code": "invalid-input",
+        "reason": "checkIn is not a date in the form YYYY-MM-DD"
+      }
+    ],
+    "after": {
+      "carried": [
+        "destination",
+        "checkIn",
+        "checkOut",
+        "guests"
+      ],
+      "dropped": [
+        {
+          "name": "memberNumber",
+          "reason": "sensitive: never carried"
+        }
+      ]
+    },
+    "open": null
+  },
+  "input-not-a-real-date": {
+    "result": {
+      "accepted": false,
+      "code": "invalid-input",
+      "reason": "checkIn is not a real date",
+      "fields": {
+        "checkIn": "checkIn is not a real date"
+      }
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "refused",
+        "surfaceId": "hotel-search-s2ainputnotarealdate-1",
+        "name": "search",
+        "code": "invalid-input",
+        "reason": "checkIn is not a real date"
+      }
+    ],
+    "after": {
+      "carried": [
+        "destination",
+        "checkIn",
+        "checkOut",
+        "guests"
+      ],
+      "dropped": [
+        {
+          "name": "memberNumber",
+          "reason": "sensitive: never carried"
+        }
+      ]
+    },
+    "open": null
+  },
+  "input-not-whole": {
+    "result": {
+      "accepted": false,
+      "code": "invalid-input",
+      "reason": "guests is not a whole number",
+      "fields": {
+        "guests": "guests is not a whole number"
+      }
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "refused",
+        "surfaceId": "hotel-search-s2ainputnotwhole-1",
+        "name": "search",
+        "code": "invalid-input",
+        "reason": "guests is not a whole number"
+      }
+    ],
+    "after": {
+      "carried": [
+        "destination",
+        "checkIn",
+        "checkOut",
+        "guests"
+      ],
+      "dropped": [
+        {
+          "name": "memberNumber",
+          "reason": "sensitive: never carried"
+        }
+      ]
+    },
+    "open": null
+  },
+  "input-length-before-kind": {
+    "result": {
+      "accepted": false,
+      "code": "invalid-input",
+      "reason": "guests is longer than 2 characters",
+      "fields": {
+        "guests": "guests is longer than 2 characters"
+      }
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "refused",
+        "surfaceId": "hotel-search-s2ainputlengthbeforekind-1",
+        "name": "search",
+        "code": "invalid-input",
+        "reason": "guests is longer than 2 characters"
+      }
+    ],
+    "after": {
+      "carried": [
+        "destination",
+        "checkIn",
+        "checkOut"
+      ],
+      "dropped": [
+        {
+          "name": "memberNumber",
+          "reason": "sensitive: never carried"
+        }
+      ]
+    },
+    "open": null
+  },
+  "input-whitespace-counts-for-length": {
+    "result": {
+      "accepted": false,
+      "code": "invalid-input",
+      "reason": "checkIn is longer than 10 characters; checkOut is longer than 10 characters; guests is longer than 2 characters",
+      "fields": {
+        "checkIn": "checkIn is longer than 10 characters",
+        "checkOut": "checkOut is longer than 10 characters",
+        "guests": "guests is longer than 2 characters"
+      }
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "refused",
+        "surfaceId": "hotel-search-s2ainputwhitespacecountsforlength-1",
+        "name": "search",
+        "code": "invalid-input",
+        "reason": "checkIn is longer than 10 characters; checkOut is longer than 10 characters; guests is longer than 2 characters"
+      }
+    ],
+    "after": {
+      "carried": [
+        "destination"
+      ],
+      "dropped": [
+        {
+          "name": "memberNumber",
+          "reason": "sensitive: never carried"
+        }
+      ]
+    },
+    "open": null
+  },
+  "input-out-of-range": {
+    "result": {
+      "accepted": false,
+      "code": "invalid-input",
+      "reason": "guests must be between 1 and 8",
+      "fields": {
+        "guests": "guests must be between 1 and 8"
+      }
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "refused",
+        "surfaceId": "hotel-search-s2ainputoutofrange-1",
+        "name": "search",
+        "code": "invalid-input",
+        "reason": "guests must be between 1 and 8"
+      }
+    ],
+    "after": {
+      "carried": [
+        "destination",
+        "checkIn",
+        "checkOut",
+        "guests"
+      ],
+      "dropped": [
+        {
+          "name": "memberNumber",
+          "reason": "sensitive: never carried"
+        }
+      ]
+    },
+    "open": null
+  },
+  "input-several-and-private": {
+    "result": {
+      "accepted": false,
+      "code": "invalid-input",
+      "reason": "destination is required; checkIn is not a real date; checkOut is not text; guests must be between 1 and 8; memberNumber is longer than 20 characters",
+      "fields": {
+        "destination": "destination is required",
+        "checkIn": "checkIn is not a real date",
+        "checkOut": "checkOut is not text",
+        "guests": "guests must be between 1 and 8",
+        "memberNumber": "memberNumber is longer than 20 characters"
+      }
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "refused",
+        "surfaceId": "hotel-search-s2ainputseveralandprivate-1",
+        "name": "search",
+        "code": "invalid-input",
+        "reason": "destination is required; checkIn is not a real date; checkOut is not text; guests must be between 1 and 8; memberNumber is longer than 20 characters"
+      }
+    ],
+    "after": {
+      "carried": [
+        "checkIn",
+        "guests"
+      ],
+      "dropped": [
+        {
+          "name": "memberNumber",
+          "reason": "sensitive: never carried"
+        }
+      ]
+    },
+    "open": null
+  },
+  "input-private-valid-others-not": {
+    "result": {
+      "accepted": false,
+      "code": "invalid-input",
+      "reason": "checkOut is not a date in the form YYYY-MM-DD",
+      "fields": {
+        "checkOut": "checkOut is not a date in the form YYYY-MM-DD"
+      }
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "refused",
+        "surfaceId": "hotel-search-s2ainputprivatevalidothersnot-1",
+        "name": "search",
+        "code": "invalid-input",
+        "reason": "checkOut is not a date in the form YYYY-MM-DD"
+      }
+    ],
+    "after": {
+      "carried": [
+        "destination",
+        "checkIn",
+        "checkOut",
+        "guests"
+      ],
+      "dropped": [
+        {
+          "name": "memberNumber",
+          "reason": "sensitive: never carried"
+        }
+      ]
+    },
+    "open": null
+  },
+  "settle-succeeded": {
+    "result": {
+      "ok": true,
+      "commitment": {
+        "key": "hotel-results-s2asettlesucceeded-1/reserve/reserve",
+        "surfaceId": "hotel-results-s2asettlesucceeded-1",
+        "composition": "hotel-results",
+        "version": 1,
+        "compositionSha256": "3a4df9a1730feb5bd414b4879956f17d75715ab43f8e0afb1e84bc6b499dfe25",
+        "messageVersion": "0.9.1",
+        "action": "reserve",
+        "componentId": "reserve",
+        "payload": {
+          "hotelId": "h-102"
+        },
+        "status": "succeeded",
+        "history": [
+          {
+            "status": "pending",
+            "at": 4
+          },
+          {
+            "status": "succeeded",
+            "at": 5
+          }
+        ],
+        "approvalIssued": true
+      }
+    },
+    "log": [
+      {
+        "at": 5,
+        "kind": "settled",
+        "surfaceId": "hotel-results-s2asettlesucceeded-1",
+        "name": "reserve",
+        "code": "succeeded",
+        "key": "hotel-results-s2asettlesucceeded-1/reserve/reserve"
+      }
+    ],
+    "open": "hotel-results-s2asettlesucceeded-1/reserve/reserve"
+  },
+  "settle-unknown-then-failed": {
+    "result": {
+      "ok": true,
+      "commitment": {
+        "key": "hotel-results-s2asettleunknownthenfailed-1/reserve/reserve",
+        "surfaceId": "hotel-results-s2asettleunknownthenfailed-1",
+        "composition": "hotel-results",
+        "version": 1,
+        "compositionSha256": "3a4df9a1730feb5bd414b4879956f17d75715ab43f8e0afb1e84bc6b499dfe25",
+        "messageVersion": "0.9.1",
+        "action": "reserve",
+        "componentId": "reserve",
+        "payload": {
+          "hotelId": "h-102"
+        },
+        "status": "failed",
+        "history": [
+          {
+            "status": "pending",
+            "at": 4
+          },
+          {
+            "status": "unknown",
+            "at": 5
+          },
+          {
+            "status": "failed",
+            "at": 6
+          }
+        ],
+        "approvalIssued": true
+      }
+    },
+    "log": [
+      {
+        "at": 6,
+        "kind": "settled",
+        "surfaceId": "hotel-results-s2asettleunknownthenfailed-1",
+        "name": "reserve",
+        "code": "failed",
+        "key": "hotel-results-s2asettleunknownthenfailed-1/reserve/reserve"
+      }
+    ],
+    "open": "hotel-results-s2asettleunknownthenfailed-1/reserve/reserve"
+  },
+  "settle-unknown-again": {
+    "result": {
+      "ok": true,
+      "commitment": {
+        "key": "hotel-results-s2asettleunknownagain-1/reserve/reserve",
+        "surfaceId": "hotel-results-s2asettleunknownagain-1",
+        "composition": "hotel-results",
+        "version": 1,
+        "compositionSha256": "3a4df9a1730feb5bd414b4879956f17d75715ab43f8e0afb1e84bc6b499dfe25",
+        "messageVersion": "0.9.1",
+        "action": "reserve",
+        "componentId": "reserve",
+        "payload": {
+          "hotelId": "h-102"
+        },
+        "status": "unknown",
+        "history": [
+          {
+            "status": "pending",
+            "at": 4
+          },
+          {
+            "status": "unknown",
+            "at": 5
+          }
+        ],
+        "approvalIssued": true
+      }
+    },
+    "log": [],
+    "open": "hotel-results-s2asettleunknownagain-1/reserve/reserve"
+  },
+  "settle-same-final": {
+    "result": {
+      "ok": true,
+      "commitment": {
+        "key": "hotel-results-s2asettlesamefinal-1/reserve/reserve",
+        "surfaceId": "hotel-results-s2asettlesamefinal-1",
+        "composition": "hotel-results",
+        "version": 1,
+        "compositionSha256": "3a4df9a1730feb5bd414b4879956f17d75715ab43f8e0afb1e84bc6b499dfe25",
+        "messageVersion": "0.9.1",
+        "action": "reserve",
+        "componentId": "reserve",
+        "payload": {
+          "hotelId": "h-102"
+        },
+        "status": "succeeded",
+        "history": [
+          {
+            "status": "pending",
+            "at": 4
+          },
+          {
+            "status": "succeeded",
+            "at": 5
+          }
+        ],
+        "approvalIssued": true
+      }
+    },
+    "log": [],
+    "open": "hotel-results-s2asettlesamefinal-1/reserve/reserve"
+  },
+  "settle-conflict": {
+    "result": {
+      "ok": false,
+      "code": "conflict",
+      "reason": "the outcome is already failed, which is final"
+    },
+    "log": [
+      {
+        "at": 6,
+        "kind": "refused-settle",
+        "code": "conflict",
+        "reason": "the outcome is already failed, which is final",
+        "key": "hotel-results-s2asettleconflict-1/reserve/reserve"
+      }
+    ],
+    "open": "hotel-results-s2asettleconflict-1/reserve/reserve"
+  },
+  "settle-unknown-key": {
+    "result": {
+      "ok": false,
+      "code": "unknown-key",
+      "reason": "no commitment has that key"
+    },
+    "log": [
+      {
+        "at": 5,
+        "kind": "refused-settle",
+        "code": "unknown-key",
+        "reason": "no commitment has that key",
+        "key": "hotel-results-nosuchkey000000000-1/reserve/reserve"
+      }
+    ],
+    "open": "hotel-results-s2asettleunknownkey-1/reserve/reserve"
+  },
+  "settle-unknown-key-before-invalid": {
+    "result": {
+      "ok": false,
+      "code": "unknown-key",
+      "reason": "no commitment has that key"
+    },
+    "log": [
+      {
+        "at": 5,
+        "kind": "refused-settle",
+        "code": "unknown-key",
+        "reason": "no commitment has that key",
+        "key": "hotel-results-nosuchkey000000000-1/reserve/reserve"
+      }
+    ],
+    "open": "hotel-results-s2asettleunknownkeybeforeinvalid-1/reserve/reserve"
+  },
+  "settle-not-a-key": {
+    "result": {
+      "ok": false,
+      "code": "unknown-key",
+      "reason": "no commitment has that key"
+    },
+    "log": [
+      {
+        "at": 5,
+        "kind": "refused-settle",
+        "code": "unknown-key",
+        "reason": "no commitment has that key"
+      }
+    ],
+    "open": "hotel-results-s2asettlenotakey-1/reserve/reserve"
+  },
+  "settle-pending": {
+    "result": {
+      "ok": false,
+      "code": "invalid-outcome",
+      "reason": "'pending' is not an outcome a commitment can move to"
+    },
+    "log": [
+      {
+        "at": 5,
+        "kind": "refused-settle",
+        "code": "invalid-outcome",
+        "reason": "'pending' is not an outcome a commitment can move to",
+        "key": "hotel-results-s2asettlepending-1/reserve/reserve"
+      }
+    ],
+    "open": "hotel-results-s2asettlepending-1/reserve/reserve"
+  },
+  "settle-cancelled": {
+    "result": {
+      "ok": false,
+      "code": "invalid-outcome",
+      "reason": "'cancelled' is not an outcome a commitment can move to"
+    },
+    "log": [
+      {
+        "at": 5,
+        "kind": "refused-settle",
+        "code": "invalid-outcome",
+        "reason": "'cancelled' is not an outcome a commitment can move to",
+        "key": "hotel-results-s2asettlecancelled-1/reserve/reserve"
+      }
+    ],
+    "open": "hotel-results-s2asettlecancelled-1/reserve/reserve"
+  },
+  "settle-invalid-before-conflict": {
+    "result": {
+      "ok": false,
+      "code": "invalid-outcome",
+      "reason": "'cancelled' is not an outcome a commitment can move to"
+    },
+    "log": [
+      {
+        "at": 6,
+        "kind": "refused-settle",
+        "code": "invalid-outcome",
+        "reason": "'cancelled' is not an outcome a commitment can move to",
+        "key": "hotel-results-s2asettleinvalidbeforeconflict-1/reserve/reserve"
+      }
+    ],
+    "open": "hotel-results-s2asettleinvalidbeforeconflict-1/reserve/reserve"
+  },
+  "settle-reattached": {
+    "result": {
+      "ok": true,
+      "commitment": {
+        "key": "hotel-results-earlier00000000000-9/reserve/reserve",
+        "surfaceId": "",
+        "composition": "hotel-results",
+        "version": 1,
+        "compositionSha256": "3a4df9a1730feb5bd414b4879956f17d75715ab43f8e0afb1e84bc6b499dfe25",
+        "reattached": true,
+        "action": "reserve",
+        "componentId": "reserve",
+        "payload": {},
+        "status": "succeeded",
+        "history": [
+          {
+            "status": "unknown",
+            "at": 1
+          },
+          {
+            "status": "succeeded",
+            "at": 4
+          }
+        ],
+        "approvalIssued": false
+      }
+    },
+    "log": [
+      {
+        "at": 4,
+        "kind": "settled",
+        "surfaceId": "",
+        "name": "reserve",
+        "code": "succeeded",
+        "key": "hotel-results-earlier00000000000-9/reserve/reserve"
+      }
+    ],
+    "open": null
+  },
+  "settle-journal-conflict": {
+    "result": {
+      "ok": false,
+      "code": "conflict",
+      "reason": "the outcome already kept for 'hotel-results-s2asettlejournalconflict-1/reserve/reserve' is final or does not allow failed; it is not overwritten"
+    },
+    "log": [
+      {
+        "at": 5,
+        "kind": "refused-settle",
+        "code": "conflict",
+        "reason": "the outcome already kept for 'hotel-results-s2asettlejournalconflict-1/reserve/reserve' is final or does not allow failed; it is not overwritten",
+        "key": "hotel-results-s2asettlejournalconflict-1/reserve/reserve"
+      }
+    ],
+    "open": "hotel-results-s2asettlejournalconflict-1/reserve/reserve"
+  },
+  "settle-journal-unrecorded": {
+    "result": {
+      "ok": false,
+      "code": "unrecorded",
+      "reason": "the outcome could not be recorded, so 'hotel-results-s2asettlejournalunrecorded-1/reserve/reserve' is still pending"
+    },
+    "log": [
+      {
+        "at": 5,
+        "kind": "refused-settle",
+        "code": "unrecorded",
+        "reason": "the outcome could not be recorded, so 'hotel-results-s2asettlejournalunrecorded-1/reserve/reserve' is still pending",
+        "key": "hotel-results-s2asettlejournalunrecorded-1/reserve/reserve"
+      }
+    ],
+    "open": "hotel-results-s2asettlejournalunrecorded-1/reserve/reserve"
+  },
+  "settle-after-replacement": {
+    "result": {
+      "ok": true,
+      "commitment": {
+        "key": "hotel-results-s2asettleafterreplacement-1/reserve/reserve",
+        "surfaceId": "hotel-results-s2asettleafterreplacement-1",
+        "composition": "hotel-results",
+        "version": 1,
+        "compositionSha256": "3a4df9a1730feb5bd414b4879956f17d75715ab43f8e0afb1e84bc6b499dfe25",
+        "messageVersion": "0.9.1",
+        "action": "reserve",
+        "componentId": "reserve",
+        "payload": {
+          "hotelId": "h-102"
+        },
+        "status": "failed",
+        "history": [
+          {
+            "status": "pending",
+            "at": 4
+          },
+          {
+            "status": "failed",
+            "at": 5
+          }
+        ],
+        "approvalIssued": true
+      }
+    },
+    "log": [],
+    "open": null
+  }
+}

@@ -10,6 +10,7 @@
     "./authority": "./src/authority/index.ts",
     "./blocks": "./src/blocks/index.ts",
     "./compositions": "./src/compositions/index.ts",
+    "./tasks": "./src/tasks/index.ts",
     "./prepared": "./src/prepared/index.ts",
     "./prepared/build": "./src/prepared/build.ts"
   },

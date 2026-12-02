@@ -25,27 +25,9 @@ import { shaOf } from "./withdrawal";
 
 type Json = Record<string, any>;
 
-export const DISCOVERY_SCHEMA = "composer.local-discovery/1";
-
-/** An exact composition version: what an agent holds and asks for. */
-export interface CompositionReference {
-  composition: string;
-  version: number;
-  definitionSha256: string;
-}
-
-export interface DiscoveredComposition {
-  reference: CompositionReference;
-  title: string;
-  purpose: string;
-  compatibility: { compositionsSidecar: string; contractSha256: string; profileSha256: string; toolchainSha256: string; interactionSha256: string };
-  data: Array<{ name: string; type: string; required: boolean; description?: string }>;
-  inputs: Array<{ name: string; kind: string; required: boolean; private: boolean }>;
-  actions: Array<{ name: string; sentFrom: string[]; sends: string[]; carriesInputs: string[]; consequential: boolean; intendedNext: string[] }>;
-  states: Array<{ id: string; title?: string; description?: string; purpose: string; shownWhen: string }>;
-  /** Only when asked for: synthetic data for local evaluation. */
-  examples?: Array<{ id: string; title?: string; data: Json; state?: string }>;
-}
+// The agent-facing description of an exact version: in composer-core since S2a (catalog.ts), unchanged.
+import { DISCOVERY_SCHEMA, type AgentCatalog, type CompositionReference, type DiscoveredComposition } from "@dspack-studio/composer-core/tasks";
+export { DISCOVERY_SCHEMA, type AgentCatalog, type CompositionReference, type DiscoveredComposition } from "@dspack-studio/composer-core/tasks";
 
 export interface DiscoveryResult {
   schema: typeof DISCOVERY_SCHEMA;
@@ -108,19 +90,6 @@ export async function discover(ctx: DiscoveryContext, options: { examples?: bool
     }
   }
   return result;
-}
-
-/**
- * What an agent is given (Interactive Playground): the eligible exact versions only, in the minimum form above.
- * The excluded versions and why each is excluded are designer diagnostics; they are never part of what an agent
- * selects from, and nothing an agent is given names a draft, a withdrawal or an authoring record.
- */
-export interface AgentCatalog {
-  schema: typeof DISCOVERY_SCHEMA;
-  scope: "local-synthetic";
-  published: false;
-  authorizationGeneration: number;
-  compositions: DiscoveredComposition[];
 }
 
 export function agentCatalog(result: DiscoveryResult): AgentCatalog {
