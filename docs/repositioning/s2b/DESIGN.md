@@ -15,7 +15,7 @@ These are new tables in the project's object (migration 4), all in the project's
 | `surfaces` | `surface_id` (server-generated), `session_id`, `ordinal`, the exact reference, `message_version`, `envelope`, `catalog_id`, `approval_id`, `approval_generation`, `publication_id`, `toolchain_epoch`, `issued_generation`, `pins_json`, `state_id`, `step`, `actions_json`, `inputs_json`, `emitted_sha256`, `issued_seq`, `expires_at_ms`, `replaced_seq` | Replaced once |
 | `action_records` | Per submitted action: `session_id`, `surface_id`, the declared action name only if the surface declares it, the issued component only if issued, `accepted`, `code`, the reason discriminator, declared field codes, the commitment key, the operation id, the carried inputs that were present (declared names), `seq` | Insert-only. At most 200 per session; beyond that, the session refuses further actions with `capacity` |
 | `tool_records` | Per server tool call and per adapter result: `session_id`, `tool`, `ok`, `code`, the allowlisted output (fixture-derived values only), `entity_key`, the commitment key for an adapter result, `seq` | Insert-only. At most 200 per session, as for actions |
-| `task_memory` | Per session: the validated, normalised query of the hotel search (a fixture destination key, ISO dates, a whole number of guests) | Replaced by the server only |
+| ~~`task_memory`~~ | Not built: task memory is rebuilt from the session's own tool records (section 9) | |
 | `booking_intents` | `intent_id`, `ordinal`, the normalised booking details (fixture hotel id, dates, guests), `created_session`, `created_seq` | Insert-only |
 | `operations` | `operation_id`, `kind`, `entity_json`, `created_seq`. The namespace is the object's own project | Insert-only |
 | `commitments` | `key`, `operation_id`, `attempt`, `session_id`, `surface_id`, `credential_id`, the exact reference, `approval_id`, `approval_generation`, `publication_id`, `message_version`, `action`, `component_id`, `payload_json` (the literal payload from the server's own surface), `adapter`, `status`, `accepted_seq`, `accepted_generation` | Status moves only along the lifecycle; terminal never changes |
@@ -257,3 +257,20 @@ Correlation is exact. A narrowly scoped extension of `evaluateCompletion` takes 
 ## 8. AG-UI
 
 The first step loads `agui-bridge` in the local Worker runtime. If it loads and behaves, the surface and action routes answer `Accept: text/event-stream` with one short AG-UI run, carrying names and codes only. If it does not, the JSON path ships and AG-UI is reported as blocked.
+
+## 9. Amended during implementation
+
+What changed while S2b was built, against sections 1 to 8 as recorded above. Each change is covered by the S2b tests (README.md).
+
+1. **No task-memory table.** The hotel task's memory (its latest successful search) is rebuilt from the session's own tool records, which keep the normalised query: the fixture's own destination key, the checked dates, a whole number of guests and the hotels' fixture ids.
+2. **The booking-intent boundary, made exact (section 3).**
+   - The latest intent for the same normalised details is reused by every session, credential and A2UI version, **whatever its operation's state**. A failed reservation is therefore retried as the same operation, attempt 2.
+   - `newReservation: true` creates the next intent only once the latest intent's operation has **succeeded**. While it is pending, unknown, or failed without a later success, the request is refused (`intent-open`): an agent cannot open a parallel intent to step around the lock.
+   - The confirmation screen is bound to the intent by order, not by a field: the surface must be issued after the intent was held, or the reservation is refused (`ineligible`, `prerequisites`). The approved compositions are unchanged.
+3. **Early refusals in prepare.** A pending transition refuses opening a session or issuing a surface before anything is prepared. A session whose publication has ended is refused before the engine runs. The commit checks both again.
+4. **The surface's own approval row** is read and validated as a complete pin record whenever the judgment's state is rebuilt, whether or not that approval still stands; a corrupt one refuses with `authority-unavailable`.
+5. **The rules' `commitments` input** is the session's own commitments, as the host's was. The operation lock is checked separately, across the whole project.
+6. **A person's settlement** moves a commitment to `succeeded` or `failed` only. Restating `unknown` changes nothing and is refused (`conflict`, `status`).
+7. **One more test fault:** `unavailable` (nothing recorded, nothing answered).
+8. **AG-UI (section 8):** the compatibility check passed in the local Worker runtime. The authority imports a narrow `@dspack-studio/agui-bridge/server` entry (delivery events, the studio event names, the SSE encoder), never the client. Once the object has answered, the stream is HTTP 200, and a refusal is an event in it (`RUN_ERROR` for a surface, `studio.action.rejected` for an action). A refusal before the object (authentication, the request's shape) stays JSON.
+
