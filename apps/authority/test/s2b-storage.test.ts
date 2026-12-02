@@ -53,10 +53,20 @@ describe("storage refuses what the rules never do", () => {
   it("at most one commitment holds an operation's lock, whatever an insert says", async () => {
     const { s, pending } = await world();
     const row = s.sqlite.prepare(`SELECT * FROM commitments WHERE key = ?`).get(pending) as Json;
-    const copy: Json = { ...row, key: `${pending.split("/")[0]!.slice(0, -1)}0/reserve/reserve`, attempt: 2, surface_id: `surface-${"0".repeat(32)}` };
-    const cols = Object.keys(copy);
-    refused(s, `INSERT INTO commitments (${cols.join(", ")}) VALUES (${cols.map(() => "?").join(", ")})`, ...(cols.map((c) => copy[c]) as Array<string | number>));
-    refused(s, `INSERT OR REPLACE INTO commitments (${cols.join(", ")}) VALUES (${cols.map(() => "?").join(", ")})`, ...(cols.map((c) => copy[c]) as Array<string | number>));
+    // A surface of this project with no commitment: the forged rows below break no constraint but the lock.
+    const free = (s.sqlite.prepare(`SELECT surface_id FROM surfaces WHERE surface_id NOT IN (SELECT surface_id FROM commitments) LIMIT 1`).get() as Json).surface_id as string;
+    const forged = (status: string, attempt: number): Json => ({ ...row, key: `${free}/reserve/reserve`, surface_id: free, attempt, status });
+    const insert = (verb: string, r: Json) => {
+      const cols = Object.keys(r);
+      return s.sqlite.prepare(`${verb} INTO commitments (${cols.join(", ")}) VALUES (${cols.map(() => "?").join(", ")})`).run(...(cols.map((c) => r[c]) as Array<string | number>));
+    };
+    for (const status of ["pending", "unknown", "succeeded"]) {
+      expect(() => insert("INSERT", forged(status, 2))).toThrow();
+      expect(() => insert("INSERT OR REPLACE", forged(status, 2))).toThrow();
+    }
+    // Positive control: the same row as a failed attempt, which never holds the lock, is stored.
+    expect(() => insert("INSERT", forged("failed", 2))).not.toThrow();
+    expect((s.sqlite.prepare(`SELECT COUNT(*) AS n FROM commitments WHERE operation_id = ? AND status IN ('pending', 'unknown', 'succeeded')`).get(row.operation_id) as Json).n).toBe(1);
   });
 
   it("history, records, operations, intents, references and the agent audit are insert-only; surfaces and sessions change once", async () => {

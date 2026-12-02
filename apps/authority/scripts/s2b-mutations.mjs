@@ -72,6 +72,8 @@ const M = [
   { id: "dispatch", test: "adapters", why: "a timeout counts as failure", edits: [edit(X, `if (answer && (answer.state === "failed-no-effect" || answer.state === "fenced")) {`, `if (!answer || answer.state === "failed-no-effect" || answer.state === "fenced") {`)] },
   { id: "dispatch", test: "adapters", why: "attempts are not bounded", edits: [edit(X, "      if (attempts >= BOUNDS.attempts) {", "      if (attempts >= 1000) {")] },
   { id: "recovery", test: "adapters", why: "a row leased by a crashed dispatch is never taken up again", edits: [edit(X, " OR (state = 'invoking' AND lease_until_ms <= ?) ORDER BY accepted_seq LIMIT ?`, now, now, BOUNDS.duePerAlarm);", " ORDER BY accepted_seq LIMIT ?`, now, BOUNDS.duePerAlarm);")] },
+  { id: "outboxes", test: "transactions", why: "an alarm that serves the index first does not serve execution", edits: [edit(P, "        await this.drainOutbox();\n        await this.exec.drainExecution();\n      } else {", "        await this.drainOutbox();\n      } else {")] },
+  { id: "outboxes", test: "transactions", why: "an alarm takes more than five due commitments", edits: [edit(X, "duePerAlarm: 5,", "duePerAlarm: 50,")] },
   { id: "settlement", test: "adapters", why: "a person settles without the adapter's evidence", edits: [edit(X, `    if (!evidence) throw new Refusal("conflict", [], 0, { reason: "no-evidence" });\n`, "")] },
   // ---- The adapters' own guarantees (decision 185) ----
   { id: "adapter", test: "adapters", why: "the same key is applied again", edits: [edit(D, "      if (seen) return this.answerOf(seen);\n", "")] },

@@ -143,3 +143,38 @@ describe("a pending toolchain transition stops new authority; stopping, reads an
     expect(s.commitments().map((c) => c.status)).toEqual(["succeeded"]);
   });
 });
+
+describe("one alarm serves both outboxes, alternating which goes first, each bounded (decision 184)", () => {
+  it("with directory index writes and six commitments due, each run takes at most five commitments and still attempts the index", async () => {
+    const s = await project(real);
+    // A directory index write that fails, and stays due.
+    s.dir.state.failing = true;
+    await s.credential();
+    const indexAttempts = () => (s.sqlite.prepare(`SELECT MAX(attempts) AS n FROM index_outbox WHERE state = 'pending'`).get() as Json).n as number;
+    const before = indexAttempts();
+    expect(before).toBeGreaterThan(0);
+    s.dir.state.failing = false;
+    // Six reservations, accepted and queued.
+    for (let i = 0; i < 6; i++) {
+      const a = await s.credential();
+      const j = await toConfirmation(s, a.principal, { hotel: i % 3, days: 60 + 10 * i });
+      expect((await submit(s, a.principal, j.session, j.reserve)).ok).toBe(true);
+    }
+    s.dir.state.failing = true;
+    // Make the index row due now, as its backoff would.
+    s.sqlite.exec(`UPDATE index_outbox SET next_attempt_ms = 0 WHERE state = 'pending'`);
+    const turn = () => (s.sqlite.prepare(`SELECT value FROM meta WHERE key = 'alarm_turn'`).get() as Json).value;
+    const statuses = () => s.commitments().map((c) => c.status);
+    const t0 = turn();
+    await s.core.alarm();
+    expect(turn()).not.toBe(t0);
+    expect(statuses().filter((x) => x === "succeeded")).toHaveLength(5);
+    expect(indexAttempts()).toBe(before + 1);
+    s.sqlite.exec(`UPDATE index_outbox SET next_attempt_ms = 0 WHERE state = 'pending'`);
+    await s.core.alarm();
+    expect(turn()).toBe(t0);
+    expect(statuses().filter((x) => x === "succeeded")).toHaveLength(6);
+    expect(indexAttempts()).toBe(before + 2);
+  });
+});
+

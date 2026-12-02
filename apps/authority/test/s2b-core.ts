@@ -51,7 +51,7 @@ export async function project(engine: Engine) {
 export type Project = Awaited<ReturnType<typeof project>>;
 
 /** The hotel journey up to the confirmation screen; the reserve message is returned, not sent. */
-export async function toConfirmation(s: Project, agent: () => InternalRequest["principal"], o: { session?: string; hotel?: number } = {}) {
+export async function toConfirmation(s: Project, agent: () => InternalRequest["principal"], o: { session?: string; hotel?: number; days?: number } = {}) {
   const at = (session: string, extra: Json = {}) => ({ params: { session, ...extra } });
   let session = o.session;
   if (!session) {
@@ -59,7 +59,7 @@ export async function toConfirmation(s: Project, agent: () => InternalRequest["p
     expect(open.ok, JSON.stringify(open.refusal)).toBe(true);
     session = (open.result as Json).sessionId as string;
   }
-  const query = { destination: "Lisbon", checkIn: future(50), checkOut: future(53), guests: "2" };
+  const query = { destination: "Lisbon", checkIn: future(o.days ?? 50), checkOut: future((o.days ?? 50) + 3), guests: "2" };
   const s1 = (await s.call(agent(), "surface-issue", { reference: s.refs["hotel-search"], data: {} }, at(session))).result as Json;
   expect((await s.call(agent(), "action-submit", press(s1, "search", query), at(session))).ok).toBe(true);
   const found = (await s.call(agent(), "tool-call", { ...query, guests: 2 }, at(session, { tool: "search_hotels" }))).result as Json;

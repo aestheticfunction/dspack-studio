@@ -117,9 +117,16 @@ describe("completeness: only this session's issued surfaces, accepted actions, a
   it("a conversion of an estimate other than the one reviewed is refused, and the run is not complete", async () => {
     const a = await Agent.issue(pl);
     const j = await estimateJourney(a, pl, "1.0", { estimateId: "E-1042", stopBeforeConvert: true });
-    // The agent looks up another approved estimate afterwards: the latest review is now E-1043.
+    // The agent looks up another approved estimate afterwards, checks the project again, and shows a fresh
+    // confirmation that still names E-1042: every prerequisite holds but the one that ties the conversion to the
+    // estimate last reviewed (E-1043).
     await a.tool(j.session, "get_estimate", { estimateId: "E-1043" });
-    expect((await a.relay(j.session, press(j.s4.json.result, "convert"))).json.refusal).toEqual({ code: "ineligible", detail: { reason: "prerequisites" } });
+    const project = { projectName: "Harbor Clinic fit-out 2028", owner: "Avery Lindqvist", startDate: future(45) };
+    expect((await a.tool(j.session, "check_project", project)).json.result.result.valid).toBe(true);
+    const e = j.got.json.result.result;
+    const fresh = await a.surface(j.session, j.refs[2]!, { estimate: { id: e.id, title: e.title, client: e.client, total: e.total }, project: { name: project.projectName, owner: project.owner, startDate: project.startDate } });
+    expect(fresh.status, fresh.text).toBe(200);
+    expect((await a.relay(j.session, press(fresh.json.result, "convert"))).json.refusal).toEqual({ code: "ineligible", detail: { reason: "prerequisites" } });
     const c = (await a.completeness(j.session)).json.result.completeness;
     expect(c.status).toBe("in-progress");
     expect(c.requirements.find((q: Json) => q.id === "created").met).toBe(false);
