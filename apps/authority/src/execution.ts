@@ -506,6 +506,9 @@ export class Execution {
     const { row, definition } = await this.definition(ref.composition, ref.version, ref.definitionSha256);
     const protocol = pre.s.message_version;
     const pins = pinsText(await this.core.engine.currentPins(definition, protocol));
+    // Before the engine runs: the publication the session was opened under still stands (the commit checks it again).
+    const bound = this.publication(this.store, pre.r.publication_id);
+    if (!bound || this.core.publicationState(this.store, bound, pins) !== "live") throw new Refusal("not-published");
     const surfaceId = `surface-${newId()}`;
     const made = await instantiate(this.core.engine.governors[protocol], definition, { surfaceId, ...(b.data ? { data: b.data } : {}), ...(b.state ? { state: b.state } : {}), ...(b.parameters ? { parameters: b.parameters } : {}) });
     // The engine's reason text is dropped here: a stage code only.

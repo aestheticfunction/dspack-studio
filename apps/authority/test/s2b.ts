@@ -241,5 +241,5 @@ export async function hotelJourney(agent: Agent, pl: Pilot, protocol: Protocol, 
   const held = await agent.tool(session, "hold_choice", { hotelId: chosenId, ...(o.newReservation ? { newReservation: true } : {}) });
   const s3 = await agent.surface(session, refs[1]!, { ...results, selection: held.json.result?.result?.selection }, "confirm");
   const reserve = await agent.relay(session, press(s3.json.result, "reserve"));
-  return { session, refs, s1, search, found, s2, choose, held, s3, reserve, chosenId };
+  return { session, refs, query, s1, search, found, s2, choose, held, s3, reserve, chosenId };
 }
