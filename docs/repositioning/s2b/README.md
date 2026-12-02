@@ -32,7 +32,8 @@ S2a ([aestheticfunction/dspack-studio#159](https://github.com/aestheticfunction/
 | `045dea7` | The failing-first runner |
 | `29d11d3` | Two tests the first failing-first run found weak, tightened; one alarm serving both outboxes |
 | `e848cd4` | This record (draft), the design's amendments, decision 187 |
-| the last commit | The failing-first record, and this record completed |
+| `e5f4177` | The failing-first record |
+| the last commit | This record completed |
 
 ## 3. The execution and transaction model
 
@@ -149,7 +150,20 @@ Within the 700 ms target. Code generation: 23 at startup, as before S2b, and **0
 
 ## 9. Checks
 
-CHECKS_TABLE
+Run locally on the final tree:
+
+| | |
+|---|---|
+| Authority | 25 files, 242 tests (S2b: 7 files, 63 tests) |
+| composer-core | 48 files, 937 tests |
+| Composer | 54 files, 856 tests (the experimental workspace's included) |
+| agui-bridge | 3 files, 10 tests |
+| Typecheck | every package (`pnpm -r typecheck`) |
+| Failing-first | 39 of 39 mutations caught |
+| Startup | 381.6 ms median workerd CPU; 0 code generation while serving |
+| Unchanged | no existing fixture, golden, baseline, corpus, browser pin, protocol output or packaged definition; one new golden, the message table recorded with the host at `57bd911` |
+
+PR CI (the build, the browser suites, the default and experimental artifact checks, and `protocol-p0`) is reported on the pull request, against its exact head.
 
 ## 10. Remaining limitations
 
