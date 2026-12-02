@@ -638,12 +638,11 @@ export class Execution {
     const ref = { id: surface.composition, version: surface.version };
     const open = tx.one<CommitmentRow>(`SELECT ${COMMITMENT_COLS} FROM commitments WHERE surface_id = ?`, surface.surface_id);
     const standing = this.core.standing(tx, row!, surface.message_version, pinsText(governed));
-    let approval: Pins | null = null;
-    if (standing.state === "approved" && standing.approvalId === surface.approval_id) {
-      const a = tx.one<{ pins_json: string }>(`SELECT pins_json FROM approvals WHERE approval_id = ?`, surface.approval_id);
-      if (!a) corrupt("approval");
-      approval = pinsFrom(a!.pins_json);
-    }
+    // The surface's own approval must exist and be a complete pin record, whether or not it still stands.
+    const own = tx.one<{ pins_json: string }>(`SELECT pins_json FROM approvals WHERE approval_id = ?`, surface.approval_id);
+    if (!own) corrupt("approval");
+    const ownPins = pinsFrom(own!.pins_json);
+    const approval: Pins | null = standing.state === "approved" && standing.approvalId === surface.approval_id ? ownPins : null;
     const commitments = tx.all<CommitmentRow>(`SELECT ${COMMITMENT_COLS} FROM commitments WHERE session_id = ?`, session.session_id);
     const withdrawn = withdrawalFor(record, ref, surface.definition_sha256) !== undefined;
     const shownBeforeWithdrawal = surface.issued_generation < lastWithdrawalGeneration(record, ref, surface.definition_sha256);
