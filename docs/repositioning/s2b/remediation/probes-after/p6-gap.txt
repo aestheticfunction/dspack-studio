@@ -1,0 +1,26 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/authority
+
+ × probes/p6-gap.probe.test.ts > P6 (reviewed source) > kill 700 ms after the confirmation is sent; restart; silence toward the project for 8 s; then one read 127ms
+   → Cannot read properties of undefined (reading 'surfaceId')
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  probes/p6-gap.probe.test.ts > P6 (reviewed source) > kill 700 ms after the confirmation is sent; restart; silence toward the project for 8 s; then one read
+TypeError: Cannot read properties of undefined (reading 'surfaceId')
+ ❯ probes/p6-gap.probe.test.ts:37:35
+     35|     const held = (await agent.tool(session, "hold_choice", { hotelId: …
+     36|     const s3 = await agent.surface(session, j2refs[1]!, { ...found, se…
+     37|     const key = `${s3.json.result.surfaceId}/reserve/${s3.json.result.…
+       |                                   ^
+     38|     const sent = agent.relay(session, press(s3.json.result, "reserve")…
+     39|     await sleep(700);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  21:59:58
+   Duration  2.47s (transform 129ms, setup 0ms, collect 572ms, tests 1.70s, environment 0ms, prepare 53ms)
+

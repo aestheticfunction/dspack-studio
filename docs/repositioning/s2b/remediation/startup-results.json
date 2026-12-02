@@ -1,0 +1,620 @@
+{
+ "recorded": "2026-12-02T22:08:51.495Z",
+ "host": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cores": 4,
+  "loadavg1m": 1.4,
+  "node": "v22.23.5"
+ },
+ "runtime": {
+  "miniflare": "5.20261113.0-beta",
+  "compatibilityDate": "2026-08-08",
+  "compatibilityFlags": [],
+  "bindings": [
+   "PROJECTS (SQLite Durable Object)",
+   "ADAPTERS (SQLite Durable Object, S2b)",
+   "DIRECTORY (D1)",
+   "ACCESS_ISSUER",
+   "ACCESS_AUD"
+  ],
+  "keys": "the issuer's published keys, answered locally"
+ },
+ "runs": 15,
+ "control": {
+  "cpuMs": {
+   "n": 15,
+   "min": 133.6,
+   "median": 154.6,
+   "p90": 182,
+   "max": 187.5
+  },
+  "busiestThreadCpuMs": {
+   "n": 15,
+   "min": 123.2,
+   "median": 144,
+   "p90": 171.1,
+   "max": 176.6
+  },
+  "wallClockMs": {
+   "n": 15,
+   "min": 147.6,
+   "median": 177.6,
+   "p90": 199.8,
+   "max": 206.9
+  },
+  "samplesRaw": {
+   "cpuMs": [
+    162,
+    153,
+    159,
+    187,
+    178,
+    154,
+    182,
+    147,
+    156,
+    148,
+    153,
+    162,
+    155,
+    152,
+    134
+   ],
+   "busiestThreadCpuMs": [
+    150,
+    143,
+    148,
+    177,
+    167,
+    143,
+    171,
+    136,
+    145,
+    137,
+    143,
+    152,
+    144,
+    142,
+    123
+   ],
+   "wallClockMs": [
+    186,
+    173,
+    178,
+    207,
+    194,
+    175,
+    200,
+    167,
+    178,
+    164,
+    181,
+    179,
+    174,
+    175,
+    148
+   ]
+  }
+ },
+ "s1b": {
+  "bundle": {
+   "bytes": 2168989,
+   "gzipBytes": 358123,
+   "externalImports": [
+    "cloudflare:workers",
+    "cloudflare:workers"
+   ]
+  },
+  "workerd": {
+   "cpuMs": {
+    "entry": {
+     "n": 15,
+     "min": 340.1,
+     "median": 374.7,
+     "p90": 425.6,
+     "max": 473.9
+    },
+    "minusControl": {
+     "n": 15,
+     "min": 168.9,
+     "median": 212.6,
+     "p90": 271.7,
+     "max": 340.4
+    }
+   },
+   "busiestThreadCpuMs": {
+    "entry": {
+     "n": 15,
+     "min": 275.1,
+     "median": 309.4,
+     "p90": 359.5,
+     "max": 404.7
+    },
+    "minusControl": {
+     "n": 15,
+     "min": 112.8,
+     "median": 158.9,
+     "p90": 216.2,
+     "max": 281.5
+    }
+   },
+   "wallClockMs": {
+    "entry": {
+     "n": 15,
+     "min": 324.8,
+     "median": 365.5,
+     "p90": 418.4,
+     "max": 454.5
+    },
+    "minusControl": {
+     "n": 15,
+     "min": 130.5,
+     "median": 173.7,
+     "p90": 243.8,
+     "max": 307
+    }
+   },
+   "samplesRaw": {
+    "cpuMs": [
+     375,
+     340,
+     408,
+     409,
+     347,
+     426,
+     380,
+     416,
+     342,
+     385,
+     366,
+     370,
+     345,
+     348,
+     474
+    ],
+    "busiestThreadCpuMs": [
+     309,
+     275,
+     336,
+     339,
+     280,
+     359,
+     313,
+     348,
+     281,
+     321,
+     307,
+     307,
+     280,
+     285,
+     405
+    ],
+    "wallClockMs": [
+     365,
+     332,
+     382,
+     381,
+     325,
+     418,
+     371,
+     400,
+     329,
+     375,
+     354,
+     360,
+     327,
+     339,
+     455
+    ]
+   },
+   "samplesMinusControl": {
+    "cpuMs": [
+     213,
+     187,
+     249,
+     221,
+     169,
+     272,
+     198,
+     270,
+     186,
+     236,
+     213,
+     208,
+     190,
+     196,
+     340
+    ],
+    "busiestThreadCpuMs": [
+     159,
+     133,
+     188,
+     162,
+     113,
+     216,
+     142,
+     212,
+     136,
+     184,
+     164,
+     155,
+     136,
+     144,
+     282
+    ],
+    "wallClockMs": [
+     180,
+     158,
+     204,
+     174,
+     130,
+     244,
+     171,
+     233,
+     152,
+     211,
+     173,
+     181,
+     153,
+     164,
+     307
+    ]
+   }
+  }
+ },
+ "s1aB1": {
+  "bundle": {
+   "bytes": 1223736,
+   "gzipBytes": 201564,
+   "externalImports": []
+  },
+  "workerd": {
+   "cpuMs": {
+    "entry": {
+     "n": 15,
+     "min": 280.5,
+     "median": 339,
+     "p90": 353.4,
+     "max": 356.7
+    },
+    "minusControl": {
+     "n": 15,
+     "min": 118.3,
+     "median": 180.3,
+     "p90": 203.4,
+     "max": 205.2
+    }
+   },
+   "busiestThreadCpuMs": {
+    "entry": {
+     "n": 15,
+     "min": 229,
+     "median": 285.5,
+     "p90": 297.9,
+     "max": 302.1
+    },
+    "minusControl": {
+     "n": 15,
+     "min": 77.2,
+     "median": 135,
+     "p90": 157.2,
+     "max": 162.4
+    }
+   },
+   "wallClockMs": {
+    "entry": {
+     "n": 15,
+     "min": 264.5,
+     "median": 328.2,
+     "p90": 339.6,
+     "max": 360.6
+    },
+    "minusControl": {
+     "n": 15,
+     "min": 85.8,
+     "median": 152.2,
+     "p90": 180.2,
+     "max": 185.9
+    }
+   },
+   "samplesRaw": {
+    "cpuMs": [
+     342,
+     282,
+     339,
+     339,
+     336,
+     350,
+     340,
+     339,
+     353,
+     319,
+     357,
+     281,
+     343,
+     348,
+     339
+    ],
+    "busiestThreadCpuMs": [
+     284,
+     231,
+     283,
+     285,
+     280,
+     297,
+     286,
+     289,
+     302,
+     265,
+     298,
+     229,
+     286,
+     294,
+     286
+    ],
+    "wallClockMs": [
+     337,
+     275,
+     334,
+     330,
+     318,
+     337,
+     324,
+     328,
+     340,
+     313,
+     338,
+     265,
+     327,
+     361,
+     328
+    ]
+   },
+   "samplesMinusControl": {
+    "cpuMs": [
+     180,
+     129,
+     179,
+     151,
+     158,
+     196,
+     158,
+     192,
+     197,
+     171,
+     203,
+     118,
+     188,
+     195,
+     205
+    ],
+    "busiestThreadCpuMs": [
+     133,
+     89,
+     135,
+     109,
+     113,
+     154,
+     115,
+     153,
+     157,
+     128,
+     155,
+     77,
+     142,
+     152,
+     162
+    ],
+    "wallClockMs": [
+     152,
+     102,
+     156,
+     123,
+     124,
+     162,
+     124,
+     161,
+     162,
+     148,
+     156,
+     86,
+     152,
+     186,
+     180
+    ]
+   }
+  }
+ },
+ "s1bServing": {
+  "codeGeneration": {
+   "atStartup": 23,
+   "whileServing": 0
+  },
+  "requestWallClockMs": {
+   "whoami": {
+    "n": 1,
+    "min": 18,
+    "median": 18,
+    "p90": 18,
+    "max": 18
+   },
+   "project.create": {
+    "n": 4,
+    "min": 6,
+    "median": 6,
+    "p90": 10,
+    "max": 10
+   },
+   "first request to a new project object": {
+    "n": 1,
+    "min": 21,
+    "median": 21,
+    "p90": 21,
+    "max": 21
+   },
+   "role.grant": {
+    "n": 12,
+    "min": 7,
+    "median": 10,
+    "p90": 23,
+    "max": 29
+   },
+   "candidate.packaged": {
+    "n": 3,
+    "min": 8,
+    "median": 8,
+    "p90": 10,
+    "max": 10
+   },
+   "definition.validate": {
+    "n": 11,
+    "min": 7,
+    "median": 9,
+    "p90": 16,
+    "max": 20
+   },
+   "read.authority": {
+    "n": 8,
+    "min": 4,
+    "median": 5,
+    "p90": 8,
+    "max": 8
+   },
+   "definition.approve": {
+    "n": 8,
+    "min": 5,
+    "median": 6,
+    "p90": 11,
+    "max": 11
+   },
+   "definition.withdraw": {
+    "n": 3,
+    "min": 5,
+    "median": 6,
+    "p90": 8,
+    "max": 8
+   },
+   "definition.restore": {
+    "n": 3,
+    "min": 6,
+    "median": 6,
+    "p90": 7,
+    "max": 7
+   },
+   "read.definitions": {
+    "n": 3,
+    "min": 4,
+    "median": 5,
+    "p90": 6,
+    "max": 6
+   },
+   "read.audit": {
+    "n": 3,
+    "min": 4,
+    "median": 5,
+    "p90": 9,
+    "max": 9
+   },
+   "candidate.submit": {
+    "n": 2,
+    "min": 8,
+    "median": 8,
+    "p90": 8,
+    "max": 8
+   },
+   "audience.create": {
+    "n": 1,
+    "min": 5,
+    "median": 5,
+    "p90": 5,
+    "max": 5
+   },
+   "publication.create": {
+    "n": 2,
+    "min": 6,
+    "median": 6,
+    "p90": 6,
+    "max": 6
+   },
+   "credential.issue": {
+    "n": 1,
+    "min": 9,
+    "median": 9,
+    "p90": 9,
+    "max": 9
+   },
+   "session.open": {
+    "n": 1,
+    "min": 10,
+    "median": 10,
+    "p90": 10,
+    "max": 10
+   },
+   "surface.issue": {
+    "n": 3,
+    "min": 7,
+    "median": 8,
+    "p90": 14,
+    "max": 14
+   },
+   "action.submit": {
+    "n": 2,
+    "min": 6,
+    "median": 8,
+    "p90": 8,
+    "max": 8
+   },
+   "tool.call": {
+    "n": 2,
+    "min": 6,
+    "median": 7,
+    "p90": 7,
+    "max": 7
+   },
+   "action.submit (consequential)": {
+    "n": 1,
+    "min": 9,
+    "median": 9,
+    "p90": 9,
+    "max": 9
+   },
+   "commitment.read": {
+    "n": 1,
+    "min": 17,
+    "median": 17,
+    "p90": 17,
+    "max": 17
+   },
+   "completeness.read": {
+    "n": 1,
+    "min": 6,
+    "median": 6,
+    "p90": 6,
+    "max": 6
+   },
+   "session.end": {
+    "n": 1,
+    "min": 5,
+    "median": 5,
+    "p90": 5,
+    "max": 5
+   },
+   "person.invite": {
+    "n": 1,
+    "min": 6,
+    "median": 6,
+    "p90": 6,
+    "max": 6
+   },
+   "person.disable (fan-out to 4 projects)": {
+    "n": 1,
+    "min": 22,
+    "median": 22,
+    "p90": 22,
+    "max": 22
+   }
+  }
+ },
+ "targetMs": 700,
+ "platformLimitMs": 1000
+}

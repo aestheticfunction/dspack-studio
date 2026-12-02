@@ -101,3 +101,7 @@ PR's own dependencies. Each passed: each asserts the review's finding as recorde
 
 These probes stay as they are. The remediation's own tests are separate files under `apps/authority/test/`; each review
 finding they answer is named in the S2b record, section 13.
+
+## At the remediated head
+
+The same probes, unchanged, and adapted copies of the three that B2 stops at setup: [../remediation/README.md](../remediation/README.md), section 9. Outputs and diffs: [../remediation/probes-after/](../remediation/probes-after/).

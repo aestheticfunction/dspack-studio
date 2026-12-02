@@ -1,0 +1,13 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/authority
+
+stdout | probes/p8-retry.probe.test.ts > P8 (reviewed source) > first attempt fails without effect; the retry, 3 s later, with the project sent nothing
+P8 REVIEWED: effect before the retry: false | effect during silence: true (ms after acceptance: 4023) | first read: {"status":"succeeded","dispatch":{"state":"done","attempts":2,"lastCode":null}} | after that read: {"status":"succeeded","dispatch":{"state":"done","attempts":2,"lastCode":null}}
+
+ ✓ probes/p8-retry.probe.test.ts > P8 (reviewed source) > first attempt fails without effect; the retry, 3 s later, with the project sent nothing 4137ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  22:00:05
+   Duration  6.62s (transform 139ms, setup 0ms, collect 673ms, tests 5.72s, environment 0ms, prepare 60ms)
+

@@ -1,12 +1,12 @@
 # S2b: durable execution, local and synthetic
 
-**Status:** a draft for independent review. Not merged; nothing deployed.
+**Status:** reviewed independently at `0d32422` (CHANGES REQUIRED), then remediated: verified, and ready for a targeted follow-up review (sections 12 and 13). A draft: not merged, nothing deployed.
 
 S2b gives the project's authority S0's execution: governed sessions and issued surfaces, the task's non-consequential tools, action acceptance, durable commitments with a business-operation lock, an execution outbox with its dispatch to synthetic adapters, reconciliation and recovery, a person's settlement, and task completeness from the server's own records. It follows S0, the decision register, the S2a record and its independent review, as amended by decisions 176 to 186.
 
 - **Base:** `main` at `57bd911` (the S2a merge, verified in production).
 - **Design, recorded before implementation:** [DESIGN.md](DESIGN.md), with what changed during implementation in its section 9.
-- **Decisions:** 171 to 175 (S2a acceptance and the S2b authorization), 176 to 186 (O6, O7, O8 and the rest of S2b) and 187 (S2b as implemented), in [DECISIONS.md](../DECISIONS.md).
+- **Decisions:** 171 to 175 (S2a acceptance and the S2b authorization), 176 to 186 (O6, O7, O8 and the rest of S2b), 187 (S2b as implemented) and 188 to 192 (the review and its remediation), in [DECISIONS.md](../DECISIONS.md).
 
 **Local only.** Nothing is deployed, provisioned or connected to a Cloudflare account. No real credential, real tool, customer data, external agent or model is used. No S3 discovery, MCP endpoint, OpenUI, designer-facing publication interface or AI planner.
 
@@ -150,7 +150,7 @@ Within the 700 ms target. Code generation: 23 at startup, as before S2b, and **0
 
 ## 9. Checks
 
-Run locally on the final tree:
+Run locally on the tree the review received (`0d32422`); the remediated figures are in section 13:
 
 | | |
 |---|---|
@@ -172,7 +172,7 @@ PR CI (the build, the browser suites, the default and experimental artifact chec
 - **The namespace is the project** (decision 178).
 - **The booking-intent boundary is synthetic.** A real system would establish intent with its own booking reference.
 - **Records are never deleted.** Sessions, surfaces, records and commitments accumulate; per-session caps bound a session, not a project's history. Retention is a later decision.
-- **Bounds not exercised at their limits:** 100 open commitments per project and 20 open sessions per credential are enforced but not driven to their limits in a test.
+- ~~**Bounds not exercised at their limits.**~~ Corrected by the remediation: every bound is now driven to its limit in a test (section 13).
 - **Alarm alternation** between the two queues is implemented but not measured under load.
 - **Private inputs** stay unsupported on the server; vault handles and direct private renderer paths remain deferred (decision 177).
 
@@ -183,3 +183,34 @@ Nothing here changes the deployment requirements. Still mandatory: decisions 149
 - the execution timings at their defaults, as the proposed configuration leaves them;
 - abuse limits for agent routes (S0's `rate-limited`), which S2b does not implement;
 - an independent review of S2b.
+
+## 12. The independent review
+
+The review of the head `0d32422b241bb09531cbb8ff6eae0d8cdbe2049d` (base `57bd911a58d6a26b4c44495fe5957d2b3db6d574`) found **CHANGES REQUIRED**. The product owner accepted it. It is preserved verbatim in [review/REVIEW.md](review/REVIEW.md), with its probes and outputs in [review/](review/) and their provenance in [review/PROBES.md](review/PROBES.md).
+
+| Finding | What |
+|---|---|
+| **B1** (blocking) | A person's settlement fenced the adapter before its own authorization committed: five refused requests each left a durable fence, and the commitment then failed with no actor |
+| **B2** (blocking) | A confirmation screen bound the agent's data, not the server's: another hotel, price, city and length of stay, or another estimate's title, client and total, were accepted for what was held |
+| **B3** (blocking) | One exception ended an alarm run with no next alarm; a poisoned row blocked the queue; an invalid setting re-armed for "now" on every run |
+| Observations | A refused scope was not audited (its row rolled back); tools continued after a revocation and recorded booking intents; an SSE refusal dropped the detail a client needs to recover its key; eight of the reviewer's ten mutation controls survived, including the removal of two capacity limits |
+
+The review found no defect in the architecture, operation uniqueness, session and surface authority, the adapter design, AG-UI or the startup gate. Those are kept.
+
+## 13. Remediation
+
+Recorded in full in [remediation/README.md](remediation/README.md); the design's amendments are in [DESIGN.md](DESIGN.md), section 10.
+
+| | What now holds | Evidence |
+|---|---|---|
+| B1 | A settlement is authorized in one commit (standing, the status the person saw, one open intent) and recorded as a durable intent before anything reaches the adapter. The outcome is applied only with evidence. The alarm completes an interrupted intent | `s2b-settlement` (24); B1-1 to B1-8 killed; p1's five defect assertions now fail |
+| B2 | A confirmation binds a closed snapshot derived from server records. The agent's data must equal it; it must be visible text; it is stored with its digest, derived again at acceptance, carried by the commitment, executed exactly, and checked again in the adapter's answer and in completeness | `s2b-confirmation` (22); B2-1 to B2-8 killed; all seven p2 cases now refused |
+| B3 | Per-row and per-queue isolation; the next alarm on every exit with a bounded recovery floor (1 s to 60 s); corruption locked with diagnostics and never failed; uncertain effects kept locked; fail-closed configuration; same-turn durable scheduling; fair batches | `s2b-alarm` (12), `s2b-alarm-runtime` (3, workerd); B3-1 to B3-15 killed |
+| Capacity | Every bound driven to its last allowed and first refused value, freed and contended | `s2b-capacity` (8); C-1 to C-10 killed |
+| Corrections | A refused scope is audited; a tool's own outcome is recorded; tools need live publications; an SSE refusal keeps its allowlisted detail, so a lost answer retried recovers the agent's own key, never another's | `s2b-corrections` (10), `s2b-corrections-runtime` (1); K-1 to K-6 killed |
+
+**The reviewer's controls M1 to M10.** M1 and M8 were already killed. M2, M3, M4, M5, M6, M7 and M9 are now killed. M10 is equivalent: a surface always carries its session's epoch, and the session's check runs first in the same commit. Details: [remediation/README.md](remediation/README.md), section 7.
+
+**Startup.** Repeated with the measured lifecycle brought in line with B2: 374.7 ms median workerd CPU, 0 code generation while serving ([remediation/startup-results.json](remediation/startup-results.json)). Section 7 keeps S2b's own measurement.
+
+**Recovery guarantee.** What is locally evidenced is kept apart from what rests on the platform's documented behaviour in production, and from what is not guaranteed: [remediation/README.md](remediation/README.md), section 5.

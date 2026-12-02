@@ -1,0 +1,66 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/authority
+
+(node:30915) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+stdout | probes/p4-capacity.probe.test.ts > F: 100 open commitments per project > the 100th is accepted, the 101st refused; two at once for the last place: one; a settled or dispatched one frees a place; unknown still counts
+F1 built 99 in ms: 2870 | two at once for the 100th place: ["accepted",{"code":"capacity","detail":{"reason":"operation"}}]
+
+stdout | probes/p4-capacity.probe.test.ts > F: 100 open commitments per project > the 100th is accepted, the 101st refused; two at once for the last place: one; a settled or dispatched one frees a place; unknown still counts
+F1 101st: {"code":"capacity","detail":{"reason":"operation"}} | rows written for it: commitments 0 outbox 100
+
+stdout | probes/p4-capacity.probe.test.ts > F: 100 open commitments per project > the 100th is accepted, the 101st refused; two at once for the last place: one; a settled or dispatched one frees a place; unknown still counts
+F1 after one settlement, the refused confirmation retried: accepted
+
+stdout | probes/p4-capacity.probe.test.ts > F: 100 open commitments per project > the 100th is accepted, the 101st refused; two at once for the last place: one; a settled or dispatched one frees a place; unknown still counts
+F1 after one alarm run: [{"status":"failed","n":1},{"status":"pending","n":95},{"status":"succeeded","n":4},{"status":"unknown","n":1}]
+
+stdout | probes/p4-capacity.probe.test.ts > F: 100 open commitments per project > the 100th is accepted, the 101st refused; two at once for the last place: one; a settled or dispatched one frees a place; unknown still counts
+F1 open now: 96 | the earlier loser retried: accepted
+
+ ✓ probes/p4-capacity.probe.test.ts > F: 100 open commitments per project > the 100th is accepted, the 101st refused; two at once for the last place: one; a settled or dispatched one frees a place; unknown still counts 2996ms
+stdout | probes/p4-capacity.probe.test.ts > G: per-session record limits > 200 action records: the 200th is recorded, the 201st refused; refused actions count; the outcome of an accepted commitment is still recorded
+G1 records before: 2 | at the limit: 200 last answer: {"code":"duplicate","detail":{"reason":"accepted-here","key":"surface-6d33bffb38ec4a54b5f57e4dc13fc2a5/reserve/reserve","status":"pending"}} | next: {"code":"capacity","detail":{"reason":"session"}} | rows: 200
+
+ ✓ probes/p4-capacity.probe.test.ts > G: per-session record limits > 200 action records: the 200th is recorded, the 201st refused; refused actions count; the outcome of an accepted commitment is still recorded 529ms
+stdout | probes/p4-capacity.probe.test.ts > G: per-session record limits > 200 tool records and 200 surfaces per session: the last permitted and the first refused
+G2 tool calls accepted: 200 | first refused: {"at":201,"code":"capacity","detail":{"reason":"session"}}
+
+stdout | probes/p4-capacity.probe.test.ts > G: per-session record limits > 200 tool records and 200 surfaces per session: the last permitted and the first refused
+G2 surfaces issued: 200 | first refused: {"at":201,"code":"capacity","detail":{"reason":"surface"}}
+
+ ✓ probes/p4-capacity.probe.test.ts > G: per-session record limits > 200 tool records and 200 surfaces per session: the last permitted and the first refused 1147ms
+stdout | probes/p4-capacity.probe.test.ts > G: per-session record limits > session expiry frees a place among the credential's 20 (session lifetime shortened to one minute)
+G3 one second before expiry: {"code":"capacity","detail":{"reason":"session"}} | one second after: "ok"
+
+stdout | probes/p4-capacity.probe.test.ts > H: one business operation, however it is reached > two sessions of two credentials confirm the same booking at once: one commitment; the loser learns no key
+H1: ["accepted",{"code":"duplicate","detail":{"reason":"operation"}}]
+
+ ✓ probes/p4-capacity.probe.test.ts > G: per-session record limits > session expiry frees a place among the credential's 20 (session lifetime shortened to one minute) 79ms
+ ✓ probes/p4-capacity.probe.test.ts > H: one business operation, however it is reached > two sessions of two credentials confirm the same booking at once: one commitment; the loser learns no key 88ms
+stdout | probes/p4-capacity.probe.test.ts > H: one business operation, however it is reached > the storage itself refuses a second open commitment for an operation, and a change to a final outcome
+H2: {
+ "secondOpenSameOperation": "refused: commitments is insert-only",
+ "replace": "refused: commitments is insert-only",
+ "deleteRow": "refused: commitments are never deleted",
+ "changeOperation": "refused: a commitment only moves forward, a terminal outcome never changes, and nothing else changes",
+ "finalToFailed": "refused: a commitment only moves forward, a terminal outcome never changes, and nothing else changes",
+ "finalToPending": "refused: a commitment only moves forward, a terminal outcome never changes, and nothing else changes",
+ "outboxReopen": "refused: an outbox row only moves forward, and a finished one never changes",
+ "deleteOperation": "refused: operations is insert-only",
+ "deleteIntent": "refused: booking_intents is insert-only",
+ "deleteHistory": "refused: commitment_history is insert-only",
+ "thirdAfterSucceeded": "refused: commitments is insert-only"
+}
+
+stdout | probes/p4-capacity.probe.test.ts > H: one business operation, however it is reached > a new reservation while the last one for the same details is unresolved is refused; after it succeeds it is a new intent needing a fresh screen
+H3 before any acceptance: undefined | while pending: undefined | after success: 2 | old confirmation replayed: {"code":"duplicate","detail":{"reason":"accepted-here","key":"surface-43dfac3a7c0d463aa19c905f402bdaa0/reserve/reserve","status":"succeeded"}} | intents: [{"ordinal":1},{"ordinal":2}]
+
+ ✓ probes/p4-capacity.probe.test.ts > H: one business operation, however it is reached > the storage itself refuses a second open commitment for an operation, and a change to a final outcome 67ms
+ ✓ probes/p4-capacity.probe.test.ts > H: one business operation, however it is reached > a new reservation while the last one for the same details is unresolved is refused; after it succeeds it is a new intent needing a fresh screen 96ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  21:59:29
+   Duration  6.56s (transform 527ms, setup 0ms, collect 1.25s, tests 5.09s, environment 0ms, prepare 60ms)
+

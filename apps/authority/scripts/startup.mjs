@@ -190,25 +190,28 @@ export default {
 }
 
 /**
- * S2b: an agent's whole execution lifecycle, served by the same counted bundle: a publisher's audience, an uploaded
- * non-private candidate and a packaged one approved and published, a credential, and then the agent's session,
- * surfaces, tools, actions, a consequential acceptance, its dispatch by the alarm to the synthetic adapter, the
- * commitment's reconciliation read and completeness.
+ * S2b: an agent's whole execution lifecycle, served by the same counted bundle: a publisher's audience, two uploaded
+ * candidates approved and published (the tests' own: a non-private search, and results that can confirm a
+ * reservation), a credential, and then the agent's session, surfaces, tools, actions (the person's choice among the
+ * results included), a confirmation issued from the server's own snapshot, a consequential acceptance, its dispatch
+ * by the alarm to the synthetic adapter, the commitment's reconciliation read and completeness.
  */
 async function execution(call, mf, tenant, admin, timings) {
   const sidecar = JSON.parse(readFileSync(join(ROOT, "../../packages/contracts/astryx.compositions.json"), "utf8"));
   const { projectId } = await call("project.create", "POST", `/admin/v1/t/${tenant}/projects`, { slug: "bench-exec" });
   const P = (rest) => `/admin/v1/t/${tenant}/p/${projectId}/${rest}`;
   for (const role of ["viewer", "author", "approver", "publisher"]) await call("role.grant", "PUT", P(`members/${admin}`), { role });
-  const v1 = structuredClone(sidecar.compositions.find((c) => c.id === "hotel-search" && c.version === 1));
-  const v2 = { ...v1, version: 2, inputs: v1.inputs.filter((i) => i.name !== "memberNumber"), actions: v1.actions.map((a) => ({ ...a, carries: a.carries.filter((c) => c !== "memberNumber") })) };
-  const strip = (n) => ({ ...n, ...(n.children ? { children: n.children.filter((c) => c.id !== "member-number").map(strip) } : {}) });
-  v2.states = v1.states.map((st) => ({ ...st, template: strip(st.template) }));
-  const search = await call("candidate.submit", "POST", P("candidates"), { sidecarVersion: sidecar.compositionsSidecar, reference: sidecar.reference, baseSha256: sidecar.baseSha256, definition: v2 });
-  const results = await call("candidate.packaged", "POST", P("candidates/packaged"), { composition: "hotel-results", version: 1 });
+  // The candidates the S2b tests publish (test/candidates.ts). Since the review's B2, hotel-results v1 cannot confirm
+  // a reservation: v3 shows every detail the reservation binds.
+  const built = join(dir, "candidates.mjs");
+  await esbuild({ entryPoints: [join(ROOT, "test/candidates.ts")], outfile: built, bundle: true, format: "esm", platform: "node", logLevel: "silent" });
+  const { hotelSearchV2, hotelResultsV3 } = await import(pathToFileURL(built).href);
+  const upload = (definition) => call("candidate.submit", "POST", P("candidates"), { sidecarVersion: sidecar.compositionsSidecar, reference: sidecar.reference, baseSha256: sidecar.baseSha256, definition });
+  const search = await upload(hotelSearchV2());
+  const results = await upload(hotelResultsV3());
   const { audienceId } = await call("audience.create", "POST", P("audiences"), { slug: "agents" });
   const refs = {};
-  for (const [composition, version, sha] of [["hotel-search", 2, search.definitionSha256], ["hotel-results", 1, results.definitionSha256]]) {
+  for (const [composition, version, sha] of [["hotel-search", 2, search.definitionSha256], ["hotel-results", 3, results.definitionSha256]]) {
     const { validationId } = await call("definition.validate", "POST", P(`definitions/${composition}/${version}/validations`), { definitionSha256: sha, protocolVersion: "0.9.1" });
     const { generation } = await call("read.authority", "GET", P("authority"));
     const a = await call("definition.approve", "POST", P(`definitions/${composition}/${version}/approvals`), { definitionSha256: sha, protocolVersion: "0.9.1", validationId, expectedGeneration: generation });
@@ -240,7 +243,8 @@ async function execution(call, mf, tenant, admin, timings) {
   const s2 = await agent("surface.issue", "POST", `sessions/${s}/surfaces`, { reference: refs["hotel-results"], data: found.result });
   await agent("action.submit", "POST", `sessions/${s}/actions`, undefined, press(s2, "choose", {}, 1));
   const held = await agent("tool.call", "POST", `sessions/${s}/tools/hold_choice`, { hotelId: found.result.hotels[1].id });
-  const s3 = await agent("surface.issue", "POST", `sessions/${s}/surfaces`, { reference: refs["hotel-results"], data: { ...found.result, selection: held.result.selection } });
+  // The confirmation shows the snapshot the hold derived; the acceptance derives it again and compares.
+  const s3 = await agent("surface.issue", "POST", `sessions/${s}/surfaces`, { reference: refs["hotel-results"], data: { ...found.result, confirmation: held.result.confirmation }, state: "confirm" });
   const accepted = await agent("action.submit (consequential)", "POST", `sessions/${s}/actions`, undefined, press(s3, "reserve"));
   const key = encodeURIComponent(accepted.commitment.key);
   for (let i = 0; ; i++) {

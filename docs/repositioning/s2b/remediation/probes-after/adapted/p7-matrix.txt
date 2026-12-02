@@ -1,0 +1,233 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/authority
+
+stdout | probes/p7-matrix.adapted.probe.test.ts > P7 > U1: one booking reached at once through 0.9.1 and 1.0, two credentials, two composition versions: one commitment; rotation, restart, success change nothing; a new reservation is a new operation
+U1 at once: ["accepted:1","{\"code\":\"duplicate\",\"detail\":{\"reason\":\"operation\"}}"] | old secret after rotation: 401 {"code":"unauthenticated"} | rotated: {"code":"duplicate","detail":{"reason":"operation"}} | after restart: {"code":"duplicate","detail":{"reason":"operation"}} | a third credential and session: {"code":"duplicate","detail":{"reason":"operation"}} | after success: {"code":"duplicate","detail":{"reason":"operation"}} | explicit new reservation: 200 {"key":"surface-22aba40f4a9741fd913fb2ababbf5746/reserve/reserve","status":"pending","attempt":1} | commitments: ["0.9.1/hotel-results@3/succeeded/op:e3938e2d","0.9.1/hotel-results@4/pending/op:a9465362"]
+
+ ✓ probes/p7-matrix.adapted.probe.test.ts > P7 > U1: one booking reached at once through 0.9.1 and 1.0, two credentials, two composition versions: one commitment; rotation, restart, success change nothing; a new reservation is a new operation 1784ms
+stdout | probes/p7-matrix.adapted.probe.test.ts > P7 > A1: another credential, another project, a person, and ids that select nothing
+A1: {
+ "otherCredentialActs": {
+  "code": "unknown",
+  "fields": [
+   {
+    "field": "session",
+    "code": "unknown"
+   }
+  ]
+ },
+ "otherCredentialSurface": {
+  "code": "unknown",
+  "fields": [
+   {
+    "field": "session",
+    "code": "unknown"
+   }
+  ]
+ },
+ "otherCredentialTool": {
+  "code": "unknown",
+  "fields": [
+   {
+    "field": "session",
+    "code": "unknown"
+   }
+  ]
+ },
+ "otherCredentialEnds": {
+  "code": "unknown",
+  "fields": [
+   {
+    "field": "session",
+    "code": "unknown"
+   }
+  ]
+ },
+ "otherCredentialCompleteness": {
+  "code": "unknown",
+  "fields": [
+   {
+    "field": "session",
+    "code": "unknown"
+   }
+  ]
+ },
+ "otherProjectActs": {
+  "code": "unknown",
+  "fields": [
+   {
+    "field": "session",
+    "code": "unknown"
+   }
+  ]
+ },
+ "otherProjectOpensOurReference": {
+  "code": "unknown",
+  "fields": [
+   {
+    "field": "references",
+    "code": "unknown"
+   }
+  ]
+ },
+ "personOnAgentRoute": {
+  "code": "unauthenticated"
+ },
+ "malformedSession": {
+  "code": "unknown",
+  "fields": [
+   {
+    "field": "session",
+    "code": "unknown"
+   }
+  ]
+ },
+ "unknownSession": {
+  "code": "unknown",
+  "fields": [
+   {
+    "field": "session",
+    "code": "unknown"
+   }
+  ]
+ },
+ "otherLine": {
+  "code": "wrong-version",
+  "detail": {
+   "reason": "unsupported-version"
+  }
+ },
+ "otherSurface": {
+  "code": "stale",
+  "detail": {
+   "reason": "surface"
+  }
+ },
+ "otherComponent": {
+  "code": "needs-confirmation"
+ },
+ "referenceNotInSession": {
+  "code": "ineligible",
+  "fields": [
+   {
+    "field": "reference",
+    "code": "unknown"
+   }
+  ]
+ },
+ "referenceWrongSha": {
+  "code": "ineligible",
+  "fields": [
+   {
+    "field": "reference",
+    "code": "unknown"
+   }
+  ]
+ },
+ "sessionMixedProtocol": {
+  "code": "altered",
+  "fields": [
+   {
+    "field": "definitionSha256",
+    "code": "mismatch"
+   }
+  ]
+ }
+}
+
+ ✓ probes/p7-matrix.adapted.probe.test.ts > P7 > A1: another credential, another project, a person, and ids that select nothing 216ms
+stdout | probes/p7-matrix.adapted.probe.test.ts > P7 > A2: after the confirmation screen's publication is revoked: no action of any kind on it, no new surface; tools and reads continue; a new publication revives nothing
+A2: {"back":{"code":"not-published"},"reserve":{"code":"not-published"},"newSurface":{"code":"not-published"},"toolAfterRevocation":{"code":"not-published"},"completeness":200,"newSession":{"code":"not-published","fields":[{"field":"references","code":"unknown"}]}}
+
+ ✓ probes/p7-matrix.adapted.probe.test.ts > P7 > A2: after the confirmation screen's publication is revoked: no action of any kind on it, no new surface; tools and reads continue; a new publication revives nothing 101ms
+stdout | probes/p7-matrix.adapted.probe.test.ts > P7 > G1: AG-UI: both A2UI lines, every event valid against @ag-ui/core's schema; refusal in-stream; authentication failure as JSON; a retried confirmation makes one commitment
+G1: {
+ "0.9.1": {
+  "surface": [
+   200,
+   "RUN_STARTED,TOOL_CALL_START,TOOL_CALL_ARGS,TOOL_CALL_END,TOOL_CALL_RESULT,RUN_FINISHED"
+  ],
+  "envelope": "v0.9",
+  "first": [
+   200,
+   [
+    "RUN_STARTED",
+    "studio.action.accepted:{\"actionId\":\"surface-…/reserve/reserve\",\"name\":\"reserve\",\"consequential\":true}",
+    "studio.action.pending:{\"actionId\":\"surface-…/reserve/reserve\",\"name\":\"reserve\",\"status\":\"pending\"}",
+    "RUN_FINISHED"
+   ]
+  ],
+  "retry": [
+   200,
+   [
+    "RUN_STARTED",
+    "studio.action.rejected:duplicate",
+    "RUN_FINISHED"
+   ]
+  ],
+  "refusedSurface": [
+   200,
+   [
+    "RUN_STARTED",
+    "RUN_ERROR:state"
+   ]
+  ],
+  "unauthenticated": [
+   401,
+   "{\"schema\":\"composer.authority/1\",\"ok\":false,\"refusal\":{\"code\":\"unauthenticated\"}"
+  ],
+  "eventsChecked": 15,
+  "invalidAgainstSchema": 0,
+  "commitmentsForSession": 1
+ },
+ "1.0": {
+  "surface": [
+   200,
+   "RUN_STARTED,TOOL_CALL_START,TOOL_CALL_ARGS,TOOL_CALL_END,TOOL_CALL_RESULT,RUN_FINISHED"
+  ],
+  "envelope": "1.0",
+  "first": [
+   200,
+   [
+    "RUN_STARTED",
+    "studio.action.accepted:{\"actionId\":\"surface-…/reserve/reserve\",\"name\":\"reserve\",\"consequential\":true}",
+    "studio.action.pending:{\"actionId\":\"surface-…/reserve/reserve\",\"name\":\"reserve\",\"status\":\"pending\"}",
+    "RUN_FINISHED"
+   ]
+  ],
+  "retry": [
+   200,
+   [
+    "RUN_STARTED",
+    "studio.action.rejected:duplicate",
+    "RUN_FINISHED"
+   ]
+  ],
+  "refusedSurface": [
+   200,
+   [
+    "RUN_STARTED",
+    "RUN_ERROR:state"
+   ]
+  ],
+  "unauthenticated": [
+   401,
+   "{\"schema\":\"composer.authority/1\",\"ok\":false,\"refusal\":{\"code\":\"unauthenticated\"}"
+  ],
+  "eventsChecked": 15,
+  "invalidAgainstSchema": 0,
+  "commitmentsForSession": 1
+ }
+}
+
+ ✓ probes/p7-matrix.adapted.probe.test.ts > P7 > G1: AG-UI: both A2UI lines, every event valid against @ag-ui/core's schema; refusal in-stream; authentication failure as JSON; a retried confirmation makes one commitment 216ms
+stdout | probes/p7-matrix.adapted.probe.test.ts > P7 > V1: a literal the agent supplies as surface data and that an action is bound to: where it is kept
+V1 the bound literal is in persisted files: 1 ["-ProjectAuthority/….sqlite-wal"] | the displayed-only name: 0 | in logs: 0 | a tampered payload's refusal: {"code":"payload-mismatch","detail":{"reason":"payload-value"}}
+
+ ✓ probes/p7-matrix.adapted.probe.test.ts > P7 > V1: a literal the agent supplies as surface data and that an action is bound to: where it is kept 46ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  22:02:19
+   Duration  5.27s (transform 142ms, setup 0ms, collect 707ms, tests 4.37s, environment 0ms, prepare 48ms)
+

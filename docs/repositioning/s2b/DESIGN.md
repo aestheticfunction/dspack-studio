@@ -274,3 +274,48 @@ What changed while S2b was built, against sections 1 to 8 as recorded above. Eac
 7. **One more test fault:** `unavailable` (nothing recorded, nothing answered).
 8. **AG-UI (section 8):** the compatibility check passed in the local Worker runtime. The authority imports a narrow `@dspack-studio/agui-bridge/server` entry (delivery events, the studio event names, the SSE encoder), never the client. Once the object has answered, the stream is HTTP 200, and a refusal is an event in it (`RUN_ERROR` for a surface, `studio.action.rejected` for an action). A refusal before the object (authentication, the request's shape) stays JSON.
 
+
+## 10. Amended by the review's remediation
+
+The independent review of S2b ([review/REVIEW.md](review/REVIEW.md), at `0d32422`) required three changes and recorded three observations. What follows amends sections 2, 4, 5 and 8, and section 9's item 6. Evidence and controls: [remediation/README.md](remediation/README.md).
+
+1. **A person's settlement is authorized before anything reaches the adapter (B1; amends section 4).**
+   - **The request is read first.** Only `succeeded` or `failed`, restating `pending` or `unknown`. Any other request is refused before any commit or adapter call.
+   - **Authorize.** One commit is the ordering point. It re-checks the person's standing (`approver`), finds the commitment, requires the status they saw and that it is still open, and requires that no other settlement is open for it. It then records a durable **settlement intent** with its actor. A refusal here leaves the adapter and the commitment exactly as they were.
+   - **Evidence.** Only an authorized, still open intent reaches the adapter: a fence for `failed`, a read-only status for `succeeded`.
+   - **Finalize.** One commit applies the outcome the evidence supports. Otherwise it records that there was none (`no-evidence`), or that the commitment had already finished (`superseded`).
+   - **The response** distinguishes the accepted intent from its outcome.
+   - **Recovery.** The alarm completes an intent whose request ended between the steps, before dispatch; fencing and reading are idempotent. After 8 attempts without evidence, an intent is closed as `no-evidence`/`exhausted`, attributed to the person, and the commitment is unchanged. A dispatch answered `fenced` is attributed to the person whose intent fenced it.
+   - **Storage.** The settlement record is forward-only, keeps its actor, and allows one open intent per commitment.
+2. **A confirmation binds the server's own business details (B2; amends sections 3 and 5).**
+   - **Which surfaces.** A surface carrying the task's consequential action is a confirmation surface.
+   - **At issuance**, the task derives a closed snapshot from server records: the entity, every material parameter, the records it rests on, and the data the screen must state. Then:
+     - the agent's data must equal the snapshot's data exactly;
+     - the emitted messages must show each material detail as visible text (a value bound only in an action's context does not count);
+     - the canonical form (`composer.confirmation/1`, with the surface's identity) and its SHA-256 are stored on the surface.
+   - **At acceptance**, the snapshot is derived again in the acceptance's own commit and must equal the stored one, and the digest is checked. The commitment carries the digest and the parameters.
+   - **The adapter contract.** The adapter applies exactly the confirmed parameters. A success counts only if its answer names each one with its confirmed value. Completeness (the opt-in `admissible` of `evaluateCompletion`) counts a success only when what was executed is what was confirmed.
+   - **Hotel.** Binds the hotel, name, area, destination, dates, nights, guests, price, total, currency and intent ordinal. The person's choice must be the held hotel.
+   - **Estimate.** Binds the estimate id, title, client and total, and requires the continuation and review actions. The checked project's name, owner and start date must be the reviewed ones, and the adapter applies them.
+   - **Definitions.** The approved v1 definitions cannot confirm, because they do not show every material field. New immutable candidates (hotel-results v3, conversion-review v2) do. No approval is transferred.
+3. **The alarm keeps working when part of it fails (B3; amends section 2's dispatch).**
+   - **Row isolation.** Each row's failure is its own.
+     - Storage damage (a value that does not parse, a missing row) locks the row as `dead`/`corrupt` and its commitment as `unknown`, with history and audit. Such a row is never marked failed and never sent.
+     - Anything else is transient and counts against the 8 attempts. A row whose call may have happened stays `invoking`, so its next attempt asks the adapter by key first. At the bound it is locked as `dead`/`error`, and its commitment stays `unknown` and locked.
+   - **Queue isolation.** Each queue's failure is its own (the turn, the directory index, settlements, dispatch), in either order.
+   - **The next alarm is set on every exit**, in a `finally`, from what is still due.
+     - After a failed run, it is at least a recovery floor away: 1 s, doubling per consecutive failed run, at most 60 s.
+     - If re-arming from the queues throws, a plain alarm at the floor is set. If that throws too, the platform retries the handler.
+   - **Fairness.** Due rows are taken longest-due first, then oldest accepted, five per run, so failing rows never hold the batch against rows that have waited longer.
+   - **Durable scheduling.** Every commit that changes the execution queue (acceptance, claim, recorded outcome, row failure, settlement intent and claim) arms the alarm in its own synchronous turn, so the alarm is written with the commit.
+   - **Invalid configuration fails closed.** Nothing is claimed or sent, the log says so, and only a re-check 60 s later is armed, never "now".
+   - **Requests.** A request whose change is committed is no longer turned into a 503 by a failure while draining the directory queue, and it still re-arms.
+4. **A refused scope is audited (amends section 5).** The refusal is returned from its commit and thrown after it, so its audit row is kept. A principal without standing still writes nothing. A tool's audit row records the tool's own outcome code, never `ok` for a failure.
+5. **A task tool needs its session's publications standing now (amends section 2's table).**
+   - **The rule.** Each publication the session was opened under must be live at the tool's commit, as for a surface. Every task tool writes a record a later step depends on (a search, a hold and its booking intent).
+   - **Not affected.** Reading a commitment or completeness, ending the session, and a person's settlement.
+   - **During a pending transition**, tools continue (they create no effect), and the consequential acceptance that could is refused until the transition ends. A newer epoch then expires the session (`expired`, `toolchain`).
+6. **An AG-UI refusal keeps its detail (amends section 8).** A refused action's event carries the JSON answer's detail, read again member by member against the closed vocabulary (`allowedDetail`).
+   - A retried confirmation whose first answer was lost learns its own commitment key and status, and the key is its `actionId`, as it was for the accepted and pending events it missed.
+   - Another session's key is never present: the project adds one only for the caller's own session, and a key must have the commitment form.
+7. **Section 9's item 6 stands, refined by B1:** a person requests `succeeded` or `failed` only, and the outcome is applied only with the adapter's evidence.

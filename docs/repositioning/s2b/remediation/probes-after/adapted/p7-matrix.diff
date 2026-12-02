@@ -1,0 +1,60 @@
+9c9
+< import { Agent, asVersion, ESTIMATE_REFS, execWorld, future, HOTEL_REFS, pilot, press, refOf, until, type Pilot, type Protocol } from "../test/s2b";
+---
+> import { Agent, asVersion, ESTIMATE_REFS, hotelResultsV3, execWorld, future, HOTEL_REFS, pilot, press, refOf, until, type Pilot, type Protocol } from "../test/s2b";
+20c20
+<     pl = await pilot(w, [...ESTIMATE_REFS, ...HOTEL_REFS, { composition: "hotel-results", version: 2, upload: asVersion("hotel-results", 2) }], ["0.9.1", "1.0"]);
+---
+>     pl = await pilot(w, [...ESTIMATE_REFS, ...HOTEL_REFS, { composition: "hotel-results", version: 4, upload: hotelResultsV3(4) }], ["0.9.1", "1.0"]);
+26c26
+<   const hotelRefs = (protocol: Protocol, results = 1) => [refOf(pl, "hotel-search", 2, protocol), refOf(pl, "hotel-results", results, protocol)];
+---
+>   const hotelRefs = (protocol: Protocol, results = 3) => [refOf(pl, "hotel-search", 2, protocol), refOf(pl, "hotel-results", results, protocol)];
+29c29
+<     const refs = hotelRefs(protocol, o.results ?? 1);
+---
+>     const refs = hotelRefs(protocol, o.results ?? 3);
+33a34,35
+>     const s2 = await agent.surface(session, refs[1]!, found);
+>     await agent.relay(session, press(s2.json.result, "choose", {}, 0));
+36c38
+<     const s = await agent.surface(session, refs[1]!, { ...found, selection: held?.selection ?? { id: found.hotels[0].id, name: "x", total: 1 } }, "confirm");
+---
+>     const s = await agent.surface(session, refs[1]!, { ...found, confirmation: held?.confirmation }, "confirm");
+44c46
+<     const rb = await ready(b, "1.0", 400, { results: 2 });
+---
+>     const rb = await ready(b, "1.0", 400, { results: 4 });
+51c53
+<     const loser = both[0]!.status === 200 ? { agent: b, r: rb, protocol: "1.0" as Protocol, results: 2 } : { agent: a, r: ra, protocol: "0.9.1" as Protocol, results: 1 };
+---
+>     const loser = both[0]!.status === 200 ? { agent: b, r: rb, protocol: "1.0" as Protocol, results: 4 } : { agent: a, r: ra, protocol: "0.9.1" as Protocol, results: 3 };
+63c65
+<     const rd = await ready(d, "0.9.1", 400, { results: 2 });
+---
+>     const rd = await ready(d, "0.9.1", 400, { results: 4 });
+65c67
+<     const rn = await ready(d, "0.9.1", 400, { results: 2, newReservation: true });
+---
+>     const rn = await ready(d, "0.9.1", 400, { results: 4, newReservation: true });
+104c106
+<     out.sessionMixedProtocol = (await a.open("0.9.1", [refOf(pl, "hotel-search", 2, "0.9.1"), { ...refOf(pl, "hotel-results", 1, "1.0"), version: 2 }], { id: "reserve-hotel", version: 1 })).json.refusal;
+---
+>     out.sessionMixedProtocol = (await a.open("0.9.1", [refOf(pl, "hotel-search", 2, "0.9.1"), { ...refOf(pl, "hotel-results", 3, "1.0"), version: 4 }], { id: "reserve-hotel", version: 1 })).json.refusal;
+113,114c115,116
+<     const ra = await ready(a, "1.0", 440, { results: 2 });
+<     const pub = pl.refs.get("hotel-results@2/1.0")!;
+---
+>     const ra = await ready(a, "1.0", 440, { results: 4 });
+>     const pub = pl.refs.get("hotel-results@4/1.0")!;
+119c121
+<     out.newSurface = (await a.surface(ra.session, ra.refs[1]!, { ...ra.found, selection: ra.held.selection }, "confirm")).json.refusal;
+---
+>     out.newSurface = (await a.surface(ra.session, ra.refs[1]!, { ...ra.found, confirmation: ra.held.confirmation }, "confirm")).json.refusal;
+138a141,142
+>       const s2 = await a.surface(session, refs[1]!, found);
+>       await a.relay(session, press(s2.json.result, "choose", {}, protocol === "1.0" ? 2 : 1));
+140c144
+<       const s = await w.a.request("POST", `/agent/v1/sessions/${session}/surfaces`, { headers: { Authorization: `Bearer ${a.text}`, ...H }, body: { reference: refs[1], data: { ...found, selection: held.selection }, state: "confirm" } });
+---
+>       const s = await w.a.request("POST", `/agent/v1/sessions/${session}/surfaces`, { headers: { Authorization: `Bearer ${a.text}`, ...H }, body: { reference: refs[1], data: { ...found, confirmation: held.confirmation }, state: "confirm" } });

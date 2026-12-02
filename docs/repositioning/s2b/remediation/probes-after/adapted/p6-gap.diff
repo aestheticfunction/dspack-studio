@@ -1,0 +1,7 @@
+34a35,36
+>     const s2 = await agent.surface(session, j2refs[1]!, found);
+>     await agent.relay(session, press(s2.json.result, "choose", {}, 1));
+36c38
+<     const s3 = await agent.surface(session, j2refs[1]!, { ...found, selection: held.selection }, "confirm");
+---
+>     const s3 = await agent.surface(session, j2refs[1]!, { ...found, confirmation: held.confirmation }, "confirm");
