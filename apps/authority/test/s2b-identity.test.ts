@@ -8,7 +8,7 @@
  */
 import { createHash } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { Agent, adapterControl, asVersion, ESTIMATE_REFS, estimateJourney, execWorld, HOTEL_REFS, hotelJourney, pilot, press, until, type Pilot } from "./s2b";
+import { Agent, adapterControl, asVersion, ESTIMATE_REFS, estimateJourney, execWorld, HOTEL_REFS, hotelJourney, pilot, press, refOf, until, type Pilot } from "./s2b";
 import type { World } from "./world";
 
 type Json = Record<string, any>;
@@ -107,6 +107,21 @@ describe("a hotel reservation: one operation per server-owned booking intent", (
     // Still pending (its first dispatch has not run): a new intent for the same details is refused.
     const again = await f.tool(j.session, "hold_choice", { hotelId: j.chosenId, newReservation: true });
     expect(again.json.result).toEqual({ tool: "hold_choice", ok: false, code: "intent-open" });
+  }, 60_000);
+
+  it("a confirmation screen issued before the booking intent was held confirms nothing; one issued after it does", async () => {
+    const h = await Agent.issue(pl);
+    const refs = [refOf(pl, "hotel-search", 2, "0.9.1"), refOf(pl, "hotel-results", 1, "0.9.1")];
+    const session = (await h.open("0.9.1", refs, { id: "reserve-hotel", version: 1 })).json.result.sessionId;
+    const query = { destination: "Porto", checkIn: "2031-09-01", checkOut: "2031-09-04", guests: 2 };
+    const found = (await h.tool(session, "search_hotels", query)).json.result.result;
+    const hotel = found.hotels[0];
+    // The agent builds the confirmation itself, before any intent exists, then holds the choice.
+    const early = (await h.surface(session, refs[1]!, { ...found, selection: { id: hotel.id, name: hotel.name, total: hotel.price * found.nights } }, "confirm")).json.result;
+    expect((await h.tool(session, "hold_choice", { hotelId: hotel.id })).json.result.ok).toBe(true);
+    expect((await h.relay(session, press(early, "reserve"))).json.refusal).toEqual({ code: "ineligible", detail: { reason: "prerequisites" } });
+    const late = (await h.surface(session, refs[1]!, { ...found, selection: { id: hotel.id, name: hotel.name, total: hotel.price * found.nights } }, "confirm")).json.result;
+    expect((await h.relay(session, press(late, "reserve"))).status).toBe(200);
   }, 60_000);
 
   it("a failure with proven no effect permits a fresh, explicitly confirmed attempt of the same operation: a new key, attempt 2", async () => {
