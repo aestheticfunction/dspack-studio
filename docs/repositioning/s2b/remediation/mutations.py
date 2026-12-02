@@ -12,6 +12,8 @@ import os, re, shutil, subprocess, sys
 
 CONF = "test/s2b-confirmation.test.ts"
 ALARM = "test/s2b-alarm.test.ts"
+CAP = "test/s2b-capacity.test.ts"
+EPOCH = "test/s2b-epoch.test.ts"
 C = [
   # B2: the confirmation is bound to the server's own snapshot.
   ("B2-1", "issuance does not compare the agent's data with the snapshot", "src/execution.ts",
@@ -70,6 +72,33 @@ C = [
   ("B3-14", "a failing row is not rescheduled (it stays due)", "src/execution.ts",
    "        else tx.run(`UPDATE execution_outbox SET state = 'scheduled', attempts = ?, next_attempt_ms = ?, last_code = 'error' WHERE key = ?`, attempts, at, key);",
    "        else tx.run(`UPDATE execution_outbox SET state = 'scheduled', attempts = ?, last_code = 'error' WHERE key = ?`, attempts, key);", [ALARM]),
+  # Capacity (test/s2b-capacity.test.ts): each bound, its release and its boundary.
+  ("C-1", "M5: no limit on open sessions per credential", "src/execution.ts",
+   '        if (open >= BOUNDS.sessionsPerCredential) throw new Refusal("capacity", [], 0, { reason: "session" });\n', "", [CAP]),
+  ("C-2", "an ended session still holds its place", "src/execution.ts",
+   "WHERE credential_id = ? AND ended_seq IS NULL AND expires_at_ms > ?`", "WHERE credential_id = ? AND expires_at_ms > ?`", [CAP]),
+  ("C-3", "an expired session still holds its place", "src/execution.ts",
+   "WHERE credential_id = ? AND ended_seq IS NULL AND expires_at_ms > ?`", "WHERE credential_id = ? AND ended_seq IS NULL AND ? > 0`", [CAP]),
+  ("C-4", "M4: no limit on open commitments", "src/execution.ts",
+   '    if (open >= BOUNDS.openPerProject) return refuse(new Refusal("capacity", [], 0, { reason: "operation" }));\n', "", [CAP]),
+  ("C-5", "an unknown outcome does not hold its place", "src/execution.ts",
+   "SELECT COUNT(*) AS n FROM commitments WHERE status IN ('pending', 'unknown')`)!.n;", "SELECT COUNT(*) AS n FROM commitments WHERE status = 'pending'`)!.n;", [CAP]),
+  ("C-6", "no limit on action records per session", "src/execution.ts",
+   "FROM action_records WHERE session_id = ?`, s.session_id)!.n;\n        if (n >= BOUNDS.recordsPerSession)", "FROM action_records WHERE session_id = ?`, s.session_id)!.n;\n        if (n < 0)", [CAP]),
+  ("C-7", "no limit on tool records per session", "src/execution.ts",
+   "FROM tool_records WHERE session_id = ?`, s.session_id)!.n;\n        if (n >= BOUNDS.recordsPerSession)", "FROM tool_records WHERE session_id = ?`, s.session_id)!.n;\n        if (n < 0)", [CAP]),
+  ("C-8", "no limit on surfaces per session", "src/execution.ts",
+   '        if (count >= BOUNDS.surfacesPerSession) throw new Refusal("capacity", [], 0, { reason: "surface" });\n', "", [CAP]),
+  ("C-9", "M3: the reserve payload need not name the confirmed hotel", "src/tasks.ts",
+   '      if (s.payload.hotelId !== c.snapshot.parameters.hotelId) return { refusal: "intent" };\n', "", [CAP]),
+  ("C-10", "the outcome of an accepted commitment is not recorded when the session's records are full", "src/execution.ts",
+   "      const tool = (ok: boolean, code: string | null, output: Json) => tx.run(",
+   "      const tool = (ok: boolean, code: string | null, output: Json) => tx.one<{ n: number }>(`SELECT COUNT(*) AS n FROM tool_records WHERE session_id = ?`, c.session_id)!.n >= BOUNDS.recordsPerSession ? undefined : tx.run(", [CAP]),
+  # The reviewer's M7 and M10 (test/s2b-epoch.test.ts); M10 is expected to survive the whole S2b suite (equivalent).
+  ("E-1", "M7: a session of an older toolchain epoch stays live", "src/execution.ts",
+   '    if (s.toolchain_epoch !== this.core.seenEpoch(r)) throw new Refusal("expired", [], 0, { reason: "toolchain" });\n', "", [EPOCH]),
+  ("E-2", "M10: a surface of an older toolchain epoch is accepted (equivalent: see s2b-epoch.test.ts)", "src/execution.ts",
+   '    if (surface.toolchain_epoch !== this.core.seenEpoch(tx)) return refuse(new Refusal("expired", [], 0, { reason: "toolchain" }));\n', "", ["s2b-"]),
 ]
 
 only = sys.argv[1:]
