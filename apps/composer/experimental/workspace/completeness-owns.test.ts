@@ -62,3 +62,31 @@ describe("S2b: evaluateCompletion with an exact ownership test", () => {
     expect(result.status).not.toBe("completed");
   });
 });
+
+describe("S2b B2: evaluateCompletion with a server's admissibility test", () => {
+  it("passed and true for every key, every recorded journey evaluates exactly as recorded", () => {
+    for (const [id, journey] of Object.entries(golden)) {
+      if (!journey.completeness) continue;
+      const task = journey.trace.task === "convert-estimate" ? ESTIMATE_TASK : HOTEL_TASK;
+      const records = journey.trace.records as SessionRecord[];
+      expect(evaluateCompletion(task, { session: "<session>", records }, { ended: journey.ended }, { admissible: () => true }), id).toEqual(journey.completeness);
+    }
+  });
+
+  it("a succeeded commitment that did not execute what was confirmed is never evidence of completion", () => {
+    const records = recorded();
+    const result = evaluateCompletion(ESTIMATE_TASK, { session: "<session>", records }, { ended: ENDED }, { admissible: () => false });
+    expect(result.status).not.toBe("completed");
+    const created = result.requirements.find((q) => q.id === "created")!;
+    expect(created.met).toBe(false);
+    expect(created.rejected.some((x) => x.why === "what it executed does not match what was confirmed")).toBe(true);
+  });
+
+  it("is asked only about succeeded commitments, and only by key", () => {
+    const asked: string[] = [];
+    evaluateCompletion(ESTIMATE_TASK, { session: "<session>", records: recorded() }, { ended: ENDED }, { admissible: (k) => (asked.push(k), true) });
+    const succeeded = recorded().filter((r) => r.kind === "commitment" && (r as { status?: string }).status === "succeeded").map((r) => (r as { key: string }).key);
+    expect(asked.length).toBeGreaterThan(0);
+    expect(new Set(asked)).toEqual(new Set(succeeded));
+  });
+});

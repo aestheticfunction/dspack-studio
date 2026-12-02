@@ -17,6 +17,7 @@
  * Never stored, logged or returned: a client's values or field names, an issued literal, the accepted values, a
  * reason string, a tool's free-text input or summary, a private value (decision 182).
  */
+import { canonical, confirmationCanonical, shows, visibleText } from "./confirmation";
 import { lastWithdrawalGeneration, safetyIssues, withdrawalFor, type AuthorityRecord } from "@dspack-studio/composer-core/authority";
 import { deepFreeze, instantiate, judgeAction, judgeSettle, parseActionMessage, PIN_FIELDS, type ActionEvent, type ActionRefusal, type ActionState, type BoundAction, type CompositionDefinition, type Instance, type IssuedSurface, type MessageIssue, type Outcome, type Pins } from "@dspack-studio/composer-core/compositions";
 import { evaluateCompletion, type SessionRecord } from "@dspack-studio/composer-core/tasks";
@@ -27,7 +28,7 @@ import { errorClass, log } from "./log";
 import { Refusal, type RefusalCode, type RefusalDetail } from "./refusals";
 import { check, PROTOCOLS, read, type Protocol, type Scope } from "./schema";
 import type { Store, Tx } from "./store";
-import { operationEntityJson, stepsFor, taskFor, type ServerTask, type ToolRow } from "./tasks";
+import { operationEntityJson, stepsFor, taskFor, type ServerTask, type ToolRow, materialOf } from "./tasks";
 
 type Json = Record<string, any>;
 type Reader = Pick<Store, "one" | "all"> | Tx;
@@ -520,6 +521,22 @@ export class Execution {
     const envelope = (instance.messages[0] as { version?: unknown } | undefined)?.version;
     const catalogId = catalogOf(instance.messages);
     if (typeof envelope !== "string" || typeof catalogId !== "string" || pinsText(instance.pins) !== pins) throw new Refusal("authority-unavailable");
+    // B2: a surface carrying the task's consequential action confirms exactly what the server's records say.
+    const task = taskFor(pre.s.task_id, pre.s.task_version);
+    const confirms = !!task && instance.actions.some((x) => x.consequential && x.name === task.operation.action);
+    const identity = { surfaceId, composition: ref.composition, version: ref.version, definitionSha256: row.definition_sha256, state: instance.state };
+    let confirmation: { canonical: string; sha256: string } | null = null;
+    if (confirms) {
+      const c = task!.operation.confirm(this.store, { sessionId: pre.s.session_id, issuedSeq: Number.MAX_SAFE_INTEGER });
+      if ("refusal" in c) throw new Refusal("ineligible", [], 0, { reason: c.refusal });
+      // The agent's data states exactly the server's material data; the agent never determines what is confirmed.
+      if (Object.entries(c.snapshot.data).some(([k, v]) => canonical(b.data?.[k]) !== canonical(v))) throw new Refusal("ineligible", [{ field: "data", code: "mismatch" }], 0, { reason: "confirmation" });
+      // The emitted surface shows each material detail as text, not only in an action's context.
+      const text = visibleText(instance.messages);
+      if (c.snapshot.shown.some((t) => !shows(text, t))) throw new Refusal("ineligible", [{ field: "reference", code: "mismatch" }], 0, { reason: "confirmation" });
+      const canon = confirmationCanonical(task!, identity, c.snapshot);
+      confirmation = { canonical: canon, sha256: await sha256Hex(canon) };
+    }
     return this.decide(
       a,
       "session",
@@ -538,6 +555,12 @@ export class Execution {
         if (shown && tx.one(`SELECT 1 AS x FROM commitments WHERE surface_id = ? AND status IN ('pending', 'unknown')`, shown.surface_id)) throw new Refusal("outcome-pending");
         const count = tx.one<{ n: number }>(`SELECT COUNT(*) AS n FROM surfaces WHERE session_id = ?`, s.session_id)!.n;
         if (count >= BOUNDS.surfacesPerSession) throw new Refusal("capacity", [], 0, { reason: "surface" });
+        if (confirmation) {
+          // The records may have changed since the preparation: the snapshot is derived again, here, and must be the same.
+          const c = task!.operation.confirm(tx, { sessionId: s.session_id, issuedSeq: Number.MAX_SAFE_INTEGER });
+          if ("refusal" in c) throw new Refusal("ineligible", [], 0, { reason: c.refusal });
+          if (confirmationCanonical(task!, identity, c.snapshot) !== confirmation.canonical) throw new Refusal("ineligible", [], 0, { reason: "confirmation" });
+        }
         return { s, r, pub, count };
       },
       (tx, _c, k: { s: SessionRow; r: ReferenceRow; pub: PublicationRow; count: number }) => {
@@ -547,7 +570,7 @@ export class Execution {
         const actions = instance.actions.map((x) => ({ name: x.name, componentId: x.componentId, payload: { ...x.payload }, carries: [...x.carries], consequential: x.consequential }));
         const inputs = instance.inputs.map((i) => ({ name: i.name, componentId: i.componentId, sensitive: i.sensitive }));
         tx.run(
-          `INSERT INTO surfaces (${SURFACE_COLS}, emitted_sha256) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?)`,
+          `INSERT INTO surfaces (${SURFACE_COLS}, emitted_sha256, confirmation_json, confirmation_sha256) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?)`,
           surfaceId,
           k.s.session_id,
           k.count + 1,
@@ -570,6 +593,8 @@ export class Execution {
           seq,
           expires,
           instance.emittedSha256,
+          confirmation?.canonical ?? null,
+          confirmation?.sha256 ?? null,
         );
         return {
           subject: surfaceId,
@@ -674,7 +699,7 @@ export class Execution {
       return { s, current: tx.one<SurfaceRow>(`SELECT ${SURFACE_COLS} FROM surfaces WHERE session_id = ? AND replaced_seq IS NULL`, s.session_id) };
     });
     const parsed = parseActionMessage(message, pre.current ? { surfaceId: pre.current.surface_id, envelope: pre.current.envelope, catalogId: pre.current.catalog_id } : null);
-    let prepared: { definition: CompositionDefinition; governed: Pins; operation?: { id: string; entity: string; details: Json } } | null = null;
+    let prepared: { definition: CompositionDefinition; governed: Pins; operation?: { id: string; entity: string; details: Json }; confirmation?: { json: string; sha256: string } } | null = null;
     const event: ActionEvent | null = parsed.ok ? parsed.event : null;
     const task = taskFor(pre.s.task_id, pre.s.task_version);
     if (event && pre.current && event.surfaceId === pre.current.surface_id) {
@@ -696,6 +721,9 @@ export class Execution {
           const id = await sha256Hex(JSON.stringify({ scheme: "composer.operation/1", namespace: { tenantId: bound_.tenantId, projectId: bound_.projectId }, kind: task.operation.kind, entity: JSON.parse(entity) }));
           prepared.operation = { id, entity, details: d.details };
         }
+        // B2: the stored confirmation's digest is computed here, where hashing can wait; the commit compares both.
+        const stored = this.store.one<{ confirmation_json: string | null }>(`SELECT confirmation_json FROM surfaces WHERE surface_id = ?`, pre.current.surface_id);
+        if (stored?.confirmation_json) prepared.confirmation = { json: stored.confirmation_json, sha256: await sha256Hex(stored.confirmation_json) };
       }
     }
     const result = this.decide(
@@ -716,14 +744,14 @@ export class Execution {
   }
 
   /** The acceptance commit's body: the checks in the design's order, then the records. */
-  private accept(tx: Tx, c: CredentialRow, s: SessionRow, parsed: ReturnType<typeof parseActionMessage>, event: ActionEvent | null, prepared: { definition: CompositionDefinition; governed: Pins; operation?: { id: string; entity: string; details: Json } } | null, task: ServerTask | null, cfg: ExecutionConfig, transition: boolean): AgentResult<Json> & { subject?: string } {
+  private accept(tx: Tx, c: CredentialRow, s: SessionRow, parsed: ReturnType<typeof parseActionMessage>, event: ActionEvent | null, prepared: { definition: CompositionDefinition; governed: Pins; operation?: { id: string; entity: string; details: Json }; confirmation?: { json: string; sha256: string } } | null, task: ServerTask | null, cfg: ExecutionConfig, transition: boolean): AgentResult<Json> & { subject?: string } {
     const seq = this.core.nextSequence(tx);
     const current = tx.one<SurfaceRow>(`SELECT ${SURFACE_COLS} FROM surfaces WHERE session_id = ? AND replaced_seq IS NULL`, s.session_id);
     const own = (key: string) => !!tx.one(`SELECT 1 AS x FROM commitments WHERE key = ? AND session_id = ?`, key, s.session_id);
     const bound = current && event && event.surfaceId === current.surface_id ? (() => actionsFrom(current.actions_json).find((x) => x.name === event.name && x.componentId === event.sourceComponentId))() : undefined;
-    const record = (accepted: boolean, code: string, detail: RefusalDetail = {}, extra: { present?: string[]; key?: string; operation?: string } = {}) => {
+    const record = (accepted: boolean, code: string, detail: RefusalDetail = {}, extra: { present?: string[]; key?: string; operation?: string; material?: Json | null } = {}) => {
       tx.run(
-        `INSERT INTO action_records (session_id, surface_id, action, component_id, accepted, code, reason, field_codes_json, present_json, commitment_key, operation_id, seq) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO action_records (session_id, surface_id, action, component_id, accepted, code, reason, field_codes_json, present_json, commitment_key, operation_id, seq, material_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         s.session_id,
         current && event?.surfaceId === current.surface_id ? current.surface_id : null,
         bound ? bound.name : null,
@@ -736,6 +764,7 @@ export class Execution {
         extra.key ?? null,
         extra.operation ?? null,
         seq,
+        extra.material ? JSON.stringify(extra.material) : null,
       );
     };
     const refuse = (r: Refusal) => {
@@ -764,13 +793,21 @@ export class Execution {
     if (surface.toolchain_epoch !== this.core.seenEpoch(tx)) return refuse(new Refusal("expired", [], 0, { reason: "toolchain" }));
     const present = Object.entries(judged.values).filter(([, v]) => v !== "").map(([k]) => k);
     if (!judged.action.consequential) {
-      record(true, "accepted", {}, { present });
+      // B2: an allowlisted material value (the estimate's project details) is kept, validated, for the confirmation.
+      const allow = task && surface.step ? task.material?.[`${surface.step}/${judged.action.name}`] : undefined;
+      record(true, "accepted", {}, { present, material: allow ? materialOf(allow, judged.values) : null });
       return { subject: surface.surface_id, result: { accepted: true, action: judged.action.name, consequential: false, inputs: present } };
     }
     // 5. Consequential: the task's adapter, the operation from server records, capacity, and the operation lock.
     if (!task || task.operation.action !== judged.action.name || surface.step === null || !(task.contract.steps[surface.step]?.actions ?? []).some((x) => x.name === judged.action.name && x.consequential)) return refuse(new Refusal("no-adapter"));
     const derived = task.operation.derive(tx, { sessionId: s.session_id, payload: judged.action.payload, issuedSeq: surface.issued_seq });
     if ("refusal" in derived) return refuse(new Refusal("ineligible", [], 0, { reason: derived.refusal }));
+    // B2: what this acceptance would execute is exactly what the surface confirmed, derived again in this commit, and
+    // the stored confirmation is the one its digest names (hashed in the preparation, from the same immutable row).
+    const confirmed = tx.one<{ confirmation_json: string | null; confirmation_sha256: string | null }>(`SELECT confirmation_json, confirmation_sha256 FROM surfaces WHERE surface_id = ?`, surface.surface_id)!;
+    const now = confirmationCanonical(task, { surfaceId: surface.surface_id, composition: surface.composition, version: surface.version, definitionSha256: surface.definition_sha256, state: surface.state_id }, derived.snapshot);
+    const digest = prepared!.confirmation;
+    if (!confirmed.confirmation_json || !confirmed.confirmation_sha256 || !digest || confirmed.confirmation_json !== now || digest.json !== confirmed.confirmation_json || digest.sha256 !== confirmed.confirmation_sha256) return refuse(new Refusal("ineligible", [], 0, { reason: "confirmation" }));
     if (!prepared!.operation || operationEntityJson(derived.entity) !== prepared!.operation.entity) return refuse(new Refusal("conflict"));
     const operationId = prepared!.operation.id;
     const open = tx.one<{ n: number }>(`SELECT COUNT(*) AS n FROM commitments WHERE status IN ('pending', 'unknown')`)!.n;
@@ -782,7 +819,7 @@ export class Execution {
     if (!tx.one(`SELECT 1 AS x FROM operations WHERE operation_id = ?`, operationId)) tx.run(`INSERT INTO operations (operation_id, kind, entity_json, created_seq) VALUES (?, ?, ?, ?)`, operationId, task.operation.kind, prepared!.operation.entity, seq);
     const generation = this.core.counters(tx).generation;
     tx.run(
-      `INSERT INTO commitments (key, operation_id, attempt, session_id, surface_id, credential_id, composition, version, definition_sha256, approval_id, approval_generation, publication_id, message_version, action, component_id, payload_json, adapter, status, accepted_seq, accepted_generation) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)`,
+      `INSERT INTO commitments (key, operation_id, attempt, session_id, surface_id, credential_id, composition, version, definition_sha256, approval_id, approval_generation, publication_id, message_version, action, component_id, payload_json, adapter, status, accepted_seq, accepted_generation, confirmation_sha256) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?)`,
       key,
       operationId,
       attempt,
@@ -798,10 +835,12 @@ export class Execution {
       surface.message_version,
       judged.action.name,
       judged.action.componentId,
-      JSON.stringify(prepared!.operation.details),
+      // The adapter executes exactly the confirmed parameters.
+      JSON.stringify(derived.details),
       task.operation.adapter,
       seq,
       generation,
+      confirmed.confirmation_sha256,
     );
     tx.run(`INSERT INTO commitment_history (key, status, source, evidence, actor_id, seq) VALUES (?, 'pending', 'acceptance', NULL, NULL, ?)`, key, seq);
     tx.run(`INSERT INTO execution_outbox (key, adapter, state, attempts, next_attempt_ms, accepted_seq) VALUES (?, ?, 'queued', 0, ?, ?)`, key, task.operation.adapter, Date.now() + cfg.EXECUTION_FIRST_DISPATCH_MS, seq);
@@ -853,10 +892,28 @@ export class Execution {
       },
       (tx, _c, k: { s: SessionRow; task: ServerTask }) => {
         const { records, owned } = this.trace(tx, k.s);
-        const completeness = evaluateCompletion(k.task.contract, { session: k.s.session_id, records }, { ended: k.s.ended_seq !== null ? "ended" : null }, { owns: (key) => owned.has(key) });
+        const completeness = evaluateCompletion(k.task.contract, { session: k.s.session_id, records }, { ended: k.s.ended_seq !== null ? "ended" : null }, { owns: (key) => owned.has(key), admissible: (key) => this.executedAsConfirmed(tx, key) });
         return { subject: k.s.session_id, result: { sessionId: k.s.session_id, task: { id: k.task.contract.id, version: k.task.contract.version }, completeness } };
       },
     );
+  }
+
+  /**
+   * B2: whether a succeeded commitment executed exactly what its confirmation bound. Its digest must be the one stored on
+   * the surface it was accepted from, and the adapter's answer must name every confirmed parameter with its confirmed
+   * value. Anything else is not evidence of completion, whatever its status says.
+   */
+  private executedAsConfirmed(r: Reader, key: string): boolean {
+    const c = r.one<{ surface_id: string; payload_json: string; confirmation_sha256: string }>(`SELECT surface_id, payload_json, confirmation_sha256 FROM commitments WHERE key = ?`, key);
+    if (!c) return false;
+    const s = r.one<{ confirmation_sha256: string | null }>(`SELECT confirmation_sha256 FROM surfaces WHERE surface_id = ?`, c.surface_id);
+    if (!s || s.confirmation_sha256 === null || s.confirmation_sha256 !== c.confirmation_sha256) return false;
+    const answer = r.one<{ output_json: string }>(`SELECT output_json FROM tool_records WHERE commitment_key = ? AND ok = 1 ORDER BY seq DESC LIMIT 1`, key);
+    // Settled succeeded by a person from the adapter's own status, with no answer: the digest is the evidence.
+    if (!answer) return true;
+    const out = JSON.parse(answer.output_json) as Json;
+    const details = JSON.parse(c.payload_json) as Json;
+    return Object.entries(details).every(([k, v]) => !(k in out) || canonical(out[k]) === canonical(v));
   }
 
   /**
@@ -978,16 +1035,27 @@ export class Execution {
     });
   }
 
-  /** Whether a succeeded answer is about the commitment's own entity; anything else is not success. */
+  /**
+   * A success is evidence only for the commitment's own entity, applied with exactly the confirmed parameters (B2 of the
+   * S2b review): an effect with another hotel, other dates, another price or another project is not this commitment's.
+   */
   private sameEntity(answer: AdapterAnswer, entity: Json, details: Json): boolean {
     if (answer.state !== "succeeded" || !isObject(answer.result)) return false;
-    if ("estimateId" in entity) return answer.result.estimateId === entity.estimateId && typeof answer.result.projectId === "string" && /^P-\d{4,6}$/.test(answer.result.projectId);
-    return answer.result.intentId === entity.intentId && answer.result.hotelId === details.hotelId && typeof answer.result.reservationId === "string" && /^R-\d{4,6}$/.test(answer.result.reservationId);
+    const r = answer.result;
+    const same = (keys: string[]) => keys.every((k) => r[k] === details[k]);
+    if ("estimateId" in entity) return r.estimateId === entity.estimateId && typeof r.projectId === "string" && /^P-\d{4,6}$/.test(r.projectId) && same(["projectName", "owner", "startDate"]);
+    return r.intentId === entity.intentId && typeof r.reservationId === "string" && /^R-\d{4,6}$/.test(r.reservationId) && same(["hotelId", "checkIn", "checkOut", "guests", "nights", "total", "currency"]);
   }
 
-  /** The adapter's allowlisted result, as the session's tool record keeps it. */
-  private resultOutput(answer: Extract<AdapterAnswer, { state: "succeeded" }>, entity: Json, details: Json): Json {
-    return "estimateId" in entity ? { estimateId: String(answer.result.estimateId), projectId: String(answer.result.projectId) } : { hotelId: String(details.hotelId), status: "reserved", reservationId: String(answer.result.reservationId) };
+  /**
+   * The adapter's allowlisted result, as the session's tool record keeps it: what the adapter says it applied, field by
+   * field (sameEntity has already required each to equal the confirmed parameter). Completeness compares it with the
+   * commitment's own parameters again, so the two records stay independent evidence.
+   */
+  private resultOutput(answer: Extract<AdapterAnswer, { state: "succeeded" }>, entity: Json): Json {
+    const r = answer.result;
+    if ("estimateId" in entity) return { estimateId: String(r.estimateId), projectId: String(r.projectId), projectName: String(r.projectName), owner: String(r.owner), startDate: String(r.startDate) };
+    return { hotelId: String(r.hotelId), status: "reserved", reservationId: String(r.reservationId), checkIn: String(r.checkIn), checkOut: String(r.checkOut), guests: Number(r.guests), nights: Number(r.nights), total: Number(r.total), currency: String(r.currency) };
   }
 
   /** One commit: the adapter's answer moves the commitment along its lifecycle, or the row is scheduled again. */
@@ -1012,7 +1080,7 @@ export class Execution {
         }
       };
       if (answer && answer.state === "succeeded" && this.sameEntity(answer, entity, details)) {
-        tool(true, null, this.resultOutput(answer, entity, details));
+        tool(true, null, this.resultOutput(answer, entity));
         move("succeeded", "succeeded");
         tx.run(`UPDATE execution_outbox SET state = 'done', last_code = NULL WHERE key = ?`, key);
         return;
@@ -1131,7 +1199,7 @@ export class Execution {
       }
       tx.run(`UPDATE commitments SET status = ? WHERE key = ?`, st.requested, c.key);
       tx.run(`INSERT INTO commitment_history (key, status, source, evidence, actor_id, seq) VALUES (?, ?, 'person', ?, ?, ?)`, c.key, st.requested, answer.state, st.actor_id, seq);
-      if (st.requested === "succeeded" && answer.state === "succeeded") tx.run(`INSERT INTO tool_records (session_id, tool, ok, code, output_json, entity_key, commitment_key, seq) VALUES (?, ?, 1, NULL, ?, NULL, ?, ?)`, c.session_id, c.adapter, JSON.stringify(this.resultOutput(answer, entity, details)), c.key, seq);
+      if (st.requested === "succeeded" && answer.state === "succeeded") tx.run(`INSERT INTO tool_records (session_id, tool, ok, code, output_json, entity_key, commitment_key, seq) VALUES (?, ?, 1, NULL, ?, NULL, ?, ?)`, c.session_id, c.adapter, JSON.stringify(this.resultOutput(answer, entity)), c.key, seq);
       const x = tx.one<OutboxRow>(`SELECT key, adapter, state, attempts, next_attempt_ms, lease_until_ms, last_code FROM execution_outbox WHERE key = ?`, c.key);
       if (x && x.state !== "done" && x.state !== "dead") tx.run(`UPDATE execution_outbox SET state = 'done', last_code = 'settled' WHERE key = ?`, c.key);
       close("applied", answer.state);

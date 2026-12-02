@@ -22,7 +22,7 @@ beforeAll(async () => {
 
 describe("acceptance held between its preparation and its commit: what commits in the gap is seen", () => {
   const cases: Array<[string, (s: Project, cred: { credentialId: string }) => Promise<unknown>, Json]> = [
-    ["a withdrawal", (s) => s.call(s.owner, "withdraw", { definitionSha256: s.refs["hotel-results"].definitionSha256, reasonCode: "safety" }, { params: { composition: "hotel-results", version: 1 } }), { code: "withdrawn", detail: { reason: "withdrawn" } }],
+    ["a withdrawal", (s) => s.call(s.owner, "withdraw", { definitionSha256: s.refs["hotel-results"].definitionSha256, reasonCode: "safety" }, { params: { composition: "hotel-results", version: 3 } }), { code: "withdrawn", detail: { reason: "withdrawn" } }],
     ["the publication's revocation", (s) => s.call(s.owner, "unpublish", undefined, { params: { publication: s.publications["hotel-results"] } }), { code: "not-published" }],
     ["the credential's revocation", (s, cred) => s.call(s.owner, "credential-revoke", undefined, { params: { credential: cred.credentialId } }), { code: "unauthenticated" }],
     [

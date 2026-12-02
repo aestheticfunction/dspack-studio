@@ -46,7 +46,7 @@ describe("dispatch, reconciliation and recovery", () => {
     const call = async (key: string, intentId: string) => {
       const ns = (await w.a.mf.getDurableObjectNamespace("ADAPTERS")) as unknown as DurableObjectNamespace;
       const name = `${pl.t.tenantId}:${pl.p}:hotel`;
-      const r = await ns.get(ns.idFromName(name)).fetch("https://adapter.internal/", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name, op: "invoke", key, operation: { kind: "hotel.reserve", operationId: "a".repeat(64), entity: { intentId }, details: { intentId, hotelId: "h-101", checkIn: "2030-01-01", checkOut: "2030-01-03", guests: 2 } } }) });
+      const r = await ns.get(ns.idFromName(name)).fetch("https://adapter.internal/", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name, op: "invoke", key, operation: { kind: "hotel.reserve", operationId: "a".repeat(64), entity: { intentId }, details: { intentId, hotelId: "h-101", checkIn: "2030-01-01", checkOut: "2030-01-03", guests: 2, nights: 2, total: 284, currency: "USD" } } }) });
       return (await r.json()) as Json;
     };
     const k1 = `surface-${"1".repeat(32)}/reserve/reserve`;
@@ -130,7 +130,7 @@ describe("dispatch, reconciliation and recovery", () => {
     const h = await s.history(agent, j.session, key);
     expect(h[h.length - 1]).toBe("unknown:exhausted");
     // This session's surface waits for its outcome: it cannot be replaced (S0 6.2).
-    expect((await agent.surface(j.session, j.refs[1]!, { ...j.found.json.result.result, selection: j.held.json.result.result.selection }, "confirm")).json.refusal).toEqual({ code: "outcome-pending" });
+    expect((await agent.surface(j.session, j.refs[1]!, { ...j.found.json.result.result, confirmation: j.held.json.result.result.confirmation }, "confirm")).json.refusal).toEqual({ code: "outcome-pending" });
     // Another session, for the same booking: the operation is still locked.
     const other = await Agent.issue(pl);
     const again = await hotelJourney(other, pl, "0.9.1", { hotel: 0, checkIn: j.query.checkIn, checkOut: j.query.checkOut });
@@ -160,7 +160,7 @@ describe("a person's settlement needs the adapter's evidence", () => {
     expect(r.json.result).toMatchObject({ key, status: "failed", evidence: "fenced" });
     expect(await s.history(agent, j.session, key)).toEqual(["pending:acceptance", "unknown:adapter", "failed:person"]);
     expect((await s.inspect()).effects.find((e: Json) => e.key === key)).toMatchObject({ state: "fenced" });
-    const fresh = await agent.surface(j.session, j.refs[1]!, { ...j.found.json.result.result, selection: j.held.json.result.result.selection }, "confirm");
+    const fresh = await agent.surface(j.session, j.refs[1]!, { ...j.found.json.result.result, confirmation: j.held.json.result.result.confirmation }, "confirm");
     const retry = await agent.relay(j.session, press(fresh.json.result, "reserve"));
     expect(retry.json.result?.commitment).toMatchObject({ attempt: 2 });
   }, 30_000);

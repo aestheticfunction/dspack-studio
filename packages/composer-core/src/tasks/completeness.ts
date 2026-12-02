@@ -67,6 +67,11 @@ type CommitRec = Extract<SessionRecord, { kind: "commitment" }>;
  */
 export interface CompletionOptions {
   owns?: (key: string) => boolean;
+  /**
+   * A server's further test of a succeeded commitment (the S2b review, B2): whether what it executed is exactly what was
+   * confirmed from the server's own records. Opt-in: when omitted, as locally, nothing changes.
+   */
+  admissible?: (key: string) => boolean;
 }
 
 /** Evaluate a run's completeness. `ended` is the run's stop reason, if it stopped. */
@@ -102,7 +107,7 @@ export function evaluateCompletion(task: TaskContract, trace: { session: string;
     }
   }
 
-  const results = task.completion.requirements.map((q) => check(q, { records, tools, accepted, commitments, consequential, stepComposition, entity, session: trace.session }));
+  const results = task.completion.requirements.map((q) => check(q, { records, tools, accepted, commitments, consequential, stepComposition, entity, session: trace.session, admissible: options.admissible }));
 
   // Commitments settled in this run that this run did not accept: recovered from an earlier run; never evidence here.
   for (const c of commitments) if (!owns(c.key)) notes.push(`Step ${c.n}: a commitment accepted in an earlier run was settled here. It is not evidence for this run.`);
@@ -135,7 +140,7 @@ function matchesWhere(output: Json | undefined, where: Record<string, unknown> |
 
 function check(
   q: CompletionRequirement,
-  c: { records: SessionRecord[]; tools: ToolRec[]; accepted: ActionRec[]; commitments: CommitRec[]; consequential: ActionRec[]; stepComposition: Map<string, string>; entity: string | null; session: string },
+  c: { records: SessionRecord[]; tools: ToolRec[]; accepted: ActionRec[]; commitments: CommitRec[]; consequential: ActionRec[]; stepComposition: Map<string, string>; entity: string | null; session: string; admissible?: (key: string) => boolean },
 ): RequirementResult {
   const r: RequirementResult = { id: q.id, text: q.text, required: !q.informational, met: false, evidence: [], rejected: [], note: "" };
   if (q.kind === "tool") {
@@ -165,6 +170,10 @@ function check(
         continue;
       }
       if (s.status !== "succeeded") continue;
+      if (c.admissible && !c.admissible(s.key)) {
+        r.rejected.push({ n: s.n, why: "what it executed does not match what was confirmed" });
+        continue;
+      }
       // The outcome must be about the same entity: the commitment's tool answer names what was actually done.
       // A commitment reconciled by its key, with no tool answer, is about the record its own accepted action named.
       const tool = [...c.tools].reverse().find((t) => t.tool === q.tool && t.input?.idempotencyKey === s.key && t.ok);

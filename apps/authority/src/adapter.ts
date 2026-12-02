@@ -32,11 +32,11 @@ export const ADAPTER_MIGRATIONS: string[][] = [
     // An effect is final once it is not in progress: in progress may finish once; nothing else changes; nothing is deleted.
     `CREATE TRIGGER effects_final BEFORE UPDATE ON effects WHEN OLD.state <> 'in-progress' OR NEW.state NOT IN ('succeeded', 'failed-no-effect') OR NEW.key IS NOT OLD.key OR NEW.operation_id IS NOT OLD.operation_id OR NEW.kind IS NOT OLD.kind OR NEW.entity_json IS NOT OLD.entity_json OR NEW.seq IS NOT OLD.seq BEGIN SELECT RAISE(ABORT, 'an effect is final'); END`,
     `CREATE TRIGGER effects_no_delete BEFORE DELETE ON effects BEGIN SELECT RAISE(ABORT, 'effects are never deleted'); END`,
-    `CREATE TABLE estimates (estimate_id TEXT PRIMARY KEY, status TEXT NOT NULL, converted_key TEXT, project_id TEXT)`,
-    `CREATE TRIGGER estimates_convert_once BEFORE UPDATE ON estimates WHEN OLD.status <> 'Approved' OR NEW.status <> 'Converted' OR NEW.converted_key IS NULL OR NEW.project_id IS NULL OR NEW.estimate_id IS NOT OLD.estimate_id BEGIN SELECT RAISE(ABORT, 'an estimate is converted once'); END`,
+    `CREATE TABLE estimates (estimate_id TEXT PRIMARY KEY, status TEXT NOT NULL, converted_key TEXT, project_id TEXT, project_name TEXT, project_owner TEXT, project_start TEXT)`,
+    `CREATE TRIGGER estimates_convert_once BEFORE UPDATE ON estimates WHEN OLD.status <> 'Approved' OR NEW.status <> 'Converted' OR NEW.converted_key IS NULL OR NEW.project_id IS NULL OR NEW.project_name IS NULL OR NEW.project_owner IS NULL OR NEW.project_start IS NULL OR NEW.estimate_id IS NOT OLD.estimate_id BEGIN SELECT RAISE(ABORT, 'an estimate is converted once'); END`,
     `CREATE TRIGGER estimates_no_delete BEFORE DELETE ON estimates BEGIN SELECT RAISE(ABORT, 'estimates are never deleted'); END`,
     ...ESTIMATES.map((e) => `INSERT INTO estimates (estimate_id, status) VALUES ('${e.id.replace(/[^A-Z0-9-]/g, "")}', '${e.status.replace(/[^A-Za-z ]/g, "")}')`),
-    `CREATE TABLE bookings (intent_id TEXT PRIMARY KEY, key TEXT NOT NULL UNIQUE, reservation_id TEXT NOT NULL UNIQUE, hotel_id TEXT NOT NULL, check_in TEXT NOT NULL, check_out TEXT NOT NULL, guests INTEGER NOT NULL)`,
+    `CREATE TABLE bookings (intent_id TEXT PRIMARY KEY, key TEXT NOT NULL UNIQUE, reservation_id TEXT NOT NULL UNIQUE, hotel_id TEXT NOT NULL, check_in TEXT NOT NULL, check_out TEXT NOT NULL, guests INTEGER NOT NULL, nights INTEGER NOT NULL, total INTEGER NOT NULL, currency TEXT NOT NULL)`,
     `CREATE TRIGGER bookings_no_update BEFORE UPDATE ON bookings BEGIN SELECT RAISE(ABORT, 'bookings are insert-only'); END`,
     `CREATE TRIGGER bookings_no_delete BEFORE DELETE ON bookings BEGIN SELECT RAISE(ABORT, 'bookings are insert-only'); END`,
     `CREATE TABLE faults (key TEXT PRIMARY KEY, mode TEXT NOT NULL, delay_ms INTEGER NOT NULL)`,
@@ -157,7 +157,13 @@ export class AdapterCore {
   }
 
   private operation(o: AdapterOperation, kind: string): AdapterOperation {
-    if (!o || o.kind !== kind || typeof o.operationId !== "string" || !OPERATION_ID.test(o.operationId) || typeof o.entity !== "object" || typeof o.details !== "object") throw new Error("operation");
+    if (!o || o.kind !== kind || typeof o.operationId !== "string" || !OPERATION_ID.test(o.operationId) || typeof o.entity !== "object" || typeof o.details !== "object" || o.details === null) throw new Error("operation");
+    // Every confirmed parameter, of its type: an operation missing one is refused, never completed from defaults.
+    const d = o.details as Record<string, unknown>;
+    const text = (k: string) => typeof d[k] === "string" && (d[k] as string).length > 0;
+    const whole = (k: string) => Number.isSafeInteger(d[k]) && (d[k] as number) > 0;
+    const complete = kind === "estimate.convert" ? ["estimateId", "projectName", "owner", "startDate"].every(text) : ["intentId", "hotelId", "checkIn", "checkOut", "currency"].every(text) && ["guests", "nights", "total"].every(whole);
+    if (!complete) throw new Error("operation");
     return o;
   }
 
@@ -200,15 +206,18 @@ export class AdapterCore {
       const e = tx.one<{ status: string }>(`SELECT status FROM estimates WHERE estimate_id = ?`, estimateId);
       const refused = !e ? "unknown-estimate" : e.status === "Converted" ? "already-converted" : e.status !== "Approved" ? "not-approved" : null;
       if (refused) return { state: "failed-no-effect", code: refused };
+      // The project exactly as the person confirmed it (B2 of the S2b review): its checked name, owner and start date.
+      const d = o.details;
       const projectId = `P-${2200 + this.next(tx)}`;
-      tx.run(`UPDATE estimates SET status = 'Converted', converted_key = ?, project_id = ? WHERE estimate_id = ?`, key, projectId, estimateId);
-      return { state: "succeeded", result: { estimateId, projectId } };
+      tx.run(`UPDATE estimates SET status = 'Converted', converted_key = ?, project_id = ?, project_name = ?, project_owner = ?, project_start = ? WHERE estimate_id = ?`, key, projectId, String(d.projectName), String(d.owner), String(d.startDate), estimateId);
+      return { state: "succeeded", result: { estimateId, projectId, projectName: String(d.projectName), owner: String(d.owner), startDate: String(d.startDate) } };
     }
+    // The booking exactly as the person confirmed it: the intent's hotel, dates and guests, at the confirmed price.
     const d = o.details;
     if (tx.one(`SELECT 1 AS x FROM bookings WHERE intent_id = ?`, String(d.intentId))) return { state: "failed-no-effect", code: "already-reserved" };
     const reservationId = `R-${7000 + this.next(tx)}`;
-    tx.run(`INSERT INTO bookings (intent_id, key, reservation_id, hotel_id, check_in, check_out, guests) VALUES (?, ?, ?, ?, ?, ?, ?)`, String(d.intentId), key, reservationId, String(d.hotelId), String(d.checkIn), String(d.checkOut), Number(d.guests));
-    return { state: "succeeded", result: { intentId: String(d.intentId), hotelId: String(d.hotelId), reservationId, status: "reserved" } };
+    tx.run(`INSERT INTO bookings (intent_id, key, reservation_id, hotel_id, check_in, check_out, guests, nights, total, currency) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, String(d.intentId), key, reservationId, String(d.hotelId), String(d.checkIn), String(d.checkOut), Number(d.guests), Number(d.nights), Number(d.total), String(d.currency));
+    return { state: "succeeded", result: { intentId: String(d.intentId), hotelId: String(d.hotelId), checkIn: String(d.checkIn), checkOut: String(d.checkOut), guests: Number(d.guests), nights: Number(d.nights), total: Number(d.total), currency: String(d.currency), reservationId, status: "reserved" } };
   }
 
   private record(tx: Tx, key: string, o: AdapterOperation, answer: AdapterAnswer, existing: boolean): void {
@@ -273,7 +282,8 @@ export class AdapterCore {
       return this.store.commit((tx) => {
         const e = this.effect(tx, key);
         if (!e || e.state !== "in-progress") return { ok: false };
-        const o: AdapterOperation = { kind: kind as AdapterOperation["kind"], operationId: e.operation_id, entity: JSON.parse(e.entity_json), details: c.details ?? JSON.parse(e.entity_json) };
+        // The test supplies the confirmed parameters; an incomplete set is refused, as for an invocation.
+        const o = this.operation({ kind: kind as AdapterOperation["kind"], operationId: e.operation_id, entity: JSON.parse(e.entity_json), details: c.details }, kind);
         const a = c.outcome === "failed-no-effect" ? ({ state: "failed-no-effect", code: "synthetic-failure" } as AdapterAnswer) : this.apply(tx, key, o);
         this.record(tx, key, o, a, true);
         return { ok: true, answer: a };
@@ -282,8 +292,8 @@ export class AdapterCore {
     if (c?.op === "inspect") {
       return {
         effects: this.store.all(`SELECT key, operation_id, kind, state, result_json, code, seq FROM effects ORDER BY seq`),
-        estimates: this.store.all(`SELECT estimate_id, status, converted_key, project_id FROM estimates ORDER BY estimate_id`),
-        bookings: this.store.all(`SELECT intent_id, key, reservation_id, hotel_id FROM bookings ORDER BY reservation_id`),
+        estimates: this.store.all(`SELECT estimate_id, status, converted_key, project_id, project_name, project_owner, project_start FROM estimates ORDER BY estimate_id`),
+        bookings: this.store.all(`SELECT intent_id, key, reservation_id, hotel_id, check_in, check_out, guests, nights, total, currency FROM bookings ORDER BY reservation_id`),
       };
     }
     throw new Error("control");

@@ -6,9 +6,15 @@
  *   - the consequential action's adapter, its business-operation kind, and how its entity is derived from this
  *     session's own records (O8, decision 178). The agent never names the operation.
  *
- * What a tool keeps is closed: fixture-derived values and codes. A tool's free-text input (a project's name, a typed
- * destination) is never stored; only what it was normalised to, when that is a fixture's own key or a checked date or
- * number.
+ * What a tool keeps is closed: fixture-derived values and codes. A typed destination is never stored; only what it was
+ * normalised to, a fixture's own key. The one exception is the estimate's project details (B2 of the S2b review): the
+ * project's name, owner and start date are what the person confirms and what the adapter creates, so they are kept, as
+ * validated synthetic text, on the configuration action that carried them and on the check that accepted them. No input
+ * a definition marks sensitive is ever among them (O7 refuses those before anything executable exists).
+ *
+ * Each task also derives its confirmation snapshot (B2): the closed, server-owned set of material details a person
+ * confirms, from this session's own records. The agent's surface data must state exactly these, the emitted surface must
+ * show them, and the adapter executes exactly these parameters.
  *
  * Everything here is synthetic. No real tool is called.
  */
@@ -74,24 +80,80 @@ export interface ServerTool {
   run(c: ToolContext): ToolResult;
 }
 
+/**
+ * What a person confirms (B2 of the S2b review), derived by the server from this session's own records only:
+ *   - `entity`: the business operation's identity (O8);
+ *   - `parameters`: exactly what the adapter executes, every material detail;
+ *   - `data`: the same details at the confirmation definition's own data paths, which the agent's data must equal;
+ *   - `shown`: each material detail as text the emitted surface must show (never only an action's hidden context);
+ *   - `records`: the prerequisite and selection records it was derived from.
+ */
+export interface Snapshot {
+  entity: Json;
+  parameters: Json;
+  data: Json;
+  shown: string[];
+  records: Json;
+}
+
+export type OperationRefusal = "prerequisites" | "intent" | "selection";
+
 /** The consequential action's business operation: its adapter, kind and how its entity comes from server records. */
 export interface ServerOperation {
   action: string;
   adapter: AdapterKind;
   kind: "estimate.convert" | "hotel.reserve";
   /**
-   * The entity, from this session's records only, or a refusal. `payload` is the bound action's literal payload on the
-   * server's own surface; `issuedSeq` is when that surface was issued. Pure over what it reads, so prepare and commit
-   * derive the same entity unless the records changed between them.
+   * The confirmation snapshot, from this session's records only, or a refusal. `issuedSeq` is when the confirmation
+   * surface was (or is being) issued. Pure over what it reads, so issuance, its commit and the acceptance derive the
+   * same snapshot unless the records changed between them.
    */
-  derive(r: Reader, s: { sessionId: string; payload: Json; issuedSeq: number }): { entity: Json; details: Json } | { refusal: "prerequisites" | "intent" };
+  confirm(r: Reader, s: { sessionId: string; issuedSeq: number }): { snapshot: Snapshot } | { refusal: OperationRefusal };
+  /** The snapshot, and the bound action's literal payload on the server's own surface naming its entity. */
+  derive(r: Reader, s: { sessionId: string; payload: Json; issuedSeq: number }): { entity: Json; details: Json; snapshot: Snapshot } | { refusal: OperationRefusal };
 }
 
 export interface ServerTask {
   contract: ScriptedTask;
   tools: Record<string, ServerTool>;
   operation: ServerOperation;
+  /** Allowlisted material inputs an accepted action keeps, by `step/action`: validated synthetic text only. */
+  material?: Record<string, Parameters<typeof read>[1]>;
 }
+
+/** The allowlisted material values of an accepted action, or null when any is missing or invalid. */
+export function materialOf(allow: Parameters<typeof read>[1], values: Record<string, unknown>): Json | null {
+  const out: Json = {};
+  for (const [k, check] of Object.entries(allow)) {
+    if (check(values[k]) !== null) return null;
+    out[k] = values[k];
+  }
+  return out;
+}
+
+interface AcceptedAction {
+  id: number;
+  seq: number;
+  payload: Json;
+  material: Json | null;
+}
+
+/** This session's accepted actions of one name on its step's surfaces, in order, with each issued component's payload. */
+function acceptedActions(r: Reader, sessionId: string, step: string, action: string): AcceptedAction[] {
+  return r
+    .all<{ id: number; seq: number; component_id: string; material_json: string | null; actions_json: string }>(
+      `SELECT a.id, a.seq, a.component_id, a.material_json, s.actions_json FROM action_records a JOIN surfaces s ON s.surface_id = a.surface_id WHERE a.session_id = ? AND a.accepted = 1 AND a.action = ? AND s.step = ? ORDER BY a.seq, a.id`,
+      sessionId,
+      action,
+      step,
+    )
+    .map((a) => {
+      const bound = (JSON.parse(a.actions_json) as Json[]).find((x) => x.name === action && x.componentId === a.component_id);
+      return { id: a.id, seq: a.seq, payload: (bound?.payload ?? {}) as Json, material: a.material_json ? (JSON.parse(a.material_json) as Json) : null };
+    });
+}
+
+const TOOL_SELECT = `SELECT id, session_id, tool, ok, code, output_json, entity_key, commitment_key, seq FROM tool_records`;
 
 const text = (min: number, max: number) => (v: unknown) => (typeof v !== "string" ? "type" : v.trim().length < min || v.length > max ? "range" : null);
 const isoDate = (v: unknown) => (typeof v !== "string" ? "type" : /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`)) && new Date(`${v}T00:00:00Z`).toISOString().slice(0, 10) === v ? null : "format");
@@ -139,29 +201,56 @@ const ESTIMATE: ServerTask = {
     check_project: {
       name: "check_project",
       input: { required: { projectName: text(1, 80), owner: text(1, 60), startDate: isoDate } },
-      // The typed name and owner are checked here and never stored: the record keeps the verdict and closed codes.
+      // The record keeps the verdict and closed codes, and exactly what was checked (B2): the confirmation binds it.
       run: ({ input, today }) => {
         const issues: string[] = [];
         if (PROJECT_NAMES.includes(String(input.projectName).trim().toLowerCase())) issues.push("name-taken");
         if (String(input.startDate) < today) issues.push("start-in-past");
-        return { ok: true, output: { valid: issues.length === 0, issues }, answer: { valid: issues.length === 0, issues } };
+        const checked = { projectName: String(input.projectName), owner: String(input.owner), startDate: String(input.startDate) };
+        return { ok: true, output: { valid: issues.length === 0, issues, checked }, answer: { valid: issues.length === 0, issues, checked } };
       },
     },
   },
+  material: { "configure/review": { projectName: text(1, 80), owner: text(1, 60), startDate: isoDate } },
   operation: {
     action: "convert",
     adapter: "estimate",
     kind: "estimate.convert",
-    derive(r, s) {
-      const rows = r.all<ToolRow>(`SELECT id, session_id, tool, ok, code, output_json, entity_key, commitment_key, seq FROM tool_records WHERE session_id = ? AND commitment_key IS NULL ORDER BY seq, id`, s.sessionId);
-      // The latest estimate this session's own lookup found Approved; then a project check, after it, that passed.
+    confirm(r, s) {
+      const rows = r.all<ToolRow>(`${TOOL_SELECT} WHERE session_id = ? AND commitment_key IS NULL ORDER BY seq, id`, s.sessionId);
+      // The latest estimate this session's own lookup found Approved.
       const reviewed = [...rows].reverse().find((t) => t.tool === "get_estimate" && t.ok === 1 && outputOf(t).status === "Approved");
       if (!reviewed) return { refusal: "prerequisites" };
-      const checked = rows.find((t) => t.tool === "check_project" && t.ok === 1 && t.seq > reviewed.seq && outputOf(t).valid === true);
-      if (!checked || s.issuedSeq <= checked.seq) return { refusal: "prerequisites" };
       const estimateId = String(outputOf(reviewed).estimateId);
-      if (s.payload.estimateId !== estimateId) return { refusal: "prerequisites" };
-      return { entity: { estimateId }, details: { estimateId } };
+      const e = ESTIMATE_FIXTURES.find((x) => x.id === estimateId);
+      if (!e) return { refusal: "prerequisites" };
+      // The person continued from that estimate, then gave the project's details, which a later check accepted exactly.
+      const continued = acceptedActions(r, s.sessionId, "estimate", "continue").filter((a) => a.seq > reviewed.seq).pop();
+      if (!continued || continued.payload.estimateId !== estimateId) return { refusal: "prerequisites" };
+      const configured = acceptedActions(r, s.sessionId, "configure", "review").filter((a) => a.seq > continued.seq).pop();
+      if (!configured?.material) return { refusal: "prerequisites" };
+      const m = configured.material;
+      const checked = [...rows].reverse().find((t) => t.tool === "check_project" && t.seq > configured.seq);
+      if (!checked || checked.ok !== 1 || s.issuedSeq <= checked.seq) return { refusal: "prerequisites" };
+      const v = outputOf(checked);
+      const c = v.checked as Json | undefined;
+      if (v.valid !== true || !c || c.projectName !== m.projectName || c.owner !== m.owner || c.startDate !== m.startDate) return { refusal: "prerequisites" };
+      const project = { projectName: String(m.projectName), owner: String(m.owner), startDate: String(m.startDate) };
+      return {
+        snapshot: {
+          entity: { estimateId },
+          parameters: { estimateId, ...project },
+          data: { estimate: { id: e.id, title: e.title, client: e.client, total: e.total }, project: { name: project.projectName, owner: project.owner, startDate: project.startDate } },
+          shown: [e.id, e.title, e.client, e.total, project.projectName, project.owner, project.startDate],
+          records: { review: reviewed.id, continuation: continued.id, configuration: configured.id, check: checked.id },
+        },
+      };
+    },
+    derive(r, s) {
+      const c = ESTIMATE.operation.confirm(r, s);
+      if ("refusal" in c) return c;
+      if (s.payload.estimateId !== c.snapshot.entity.estimateId) return { refusal: "prerequisites" };
+      return { entity: c.snapshot.entity, details: c.snapshot.parameters, snapshot: c.snapshot };
     },
   },
 };
@@ -180,6 +269,12 @@ interface IntentRow {
   check_out: string;
   guests: number;
   created_seq: number;
+}
+
+/** A held booking's material details, from the search, the fixture hotel and the intent: the server's own values. */
+function confirmationOf(q: Json, hotel: { id: string; name: string; area: string; price: number }, intent: Pick<IntentRow, "check_in" | "check_out" | "guests" | "ordinal">) {
+  const nights = Number(q.nights);
+  return { hotelId: hotel.id, name: hotel.name, area: hotel.area, destination: String(q.destination), checkIn: intent.check_in, checkOut: intent.check_out, nights, guests: intent.guests, perNight: hotel.price, total: hotel.price * nights, currency: "USD", ordinal: intent.ordinal };
 }
 
 export const operationEntityJson = (entity: Json) => JSON.stringify(Object.fromEntries(Object.keys(entity).sort().map((k) => [k, entity[k]])));
@@ -228,7 +323,9 @@ const HOTEL: ServerTask = {
         }
         const total = hotel.price * (q.nights as number);
         const output = { hotelId: hotel.id, total, intentId: intent.intent_id, ordinal: intent.ordinal, newReservation: input.newReservation === true };
-        return { ok: true, output, answer: { ...output, selection: { id: hotel.id, name: hotel.name, total } }, entityKey: hotel.id };
+        // What a confirmation of this booking shows (B2): the server's own details, for the agent to pass on unchanged.
+        const confirmation = confirmationOf(q, hotel, intent);
+        return { ok: true, output, answer: { ...output, selection: { id: hotel.id, name: hotel.name, total }, confirmation }, entityKey: hotel.id };
       },
     },
   },
@@ -236,14 +333,42 @@ const HOTEL: ServerTask = {
     action: "reserve",
     adapter: "hotel",
     kind: "hotel.reserve",
-    derive(r, s) {
-      const held = r.one<ToolRow>(`SELECT id, session_id, tool, ok, code, output_json, entity_key, commitment_key, seq FROM tool_records WHERE session_id = ? AND tool = 'hold_choice' AND ok = 1 AND commitment_key IS NULL ORDER BY seq DESC, id DESC LIMIT 1`, s.sessionId);
+    confirm(r, s) {
+      const held = r.one<ToolRow>(`${TOOL_SELECT} WHERE session_id = ? AND tool = 'hold_choice' AND ok = 1 AND commitment_key IS NULL ORDER BY seq DESC, id DESC LIMIT 1`, s.sessionId);
       // The confirmation screen must be issued after the intent was held: a person confirms that booking on a fresh screen.
       if (!held || s.issuedSeq <= held.seq) return { refusal: "prerequisites" };
       const o = outputOf(held);
       const intent = r.one<IntentRow>(`SELECT intent_id, details_key, ordinal, hotel_id, check_in, check_out, guests, created_seq FROM booking_intents WHERE intent_id = ?`, String(o.intentId));
-      if (!intent || s.payload.hotelId !== intent.hotel_id) return { refusal: "intent" };
-      return { entity: { intentId: intent.intent_id }, details: { intentId: intent.intent_id, hotelId: intent.hotel_id, checkIn: intent.check_in, checkOut: intent.check_out, guests: intent.guests } };
+      if (!intent) return { refusal: "intent" };
+      // The search the hold was made from: its destination, dates and guests are the intent's.
+      const search = r.one<ToolRow>(`${TOOL_SELECT} WHERE session_id = ? AND tool = 'search_hotels' AND ok = 1 AND commitment_key IS NULL AND seq < ? ORDER BY seq DESC, id DESC LIMIT 1`, s.sessionId, held.seq);
+      if (!search) return { refusal: "prerequisites" };
+      const q = outputOf(search);
+      const hotel = HOTEL_FIXTURES[String(q.destinationKey)]?.hotels.find((h) => h.id === intent.hotel_id);
+      if (!hotel || !(q.hotels as string[]).includes(intent.hotel_id) || q.checkIn !== intent.check_in || q.checkOut !== intent.check_out || q.guests !== intent.guests) return { refusal: "prerequisites" };
+      // The person's own choice on that search's results, before the hold: a hold never stands in for it, and it must be
+      // the held hotel.
+      const chosen = acceptedActions(r, s.sessionId, "results", "choose").filter((a) => a.seq > search.seq && a.seq < held.seq).pop();
+      if (!chosen) return { refusal: "prerequisites" };
+      if (chosen.payload.hotelId !== intent.hotel_id) return { refusal: "selection" };
+      const confirmation = confirmationOf(q, hotel, intent);
+      const { nights, total, currency } = confirmation;
+      if (o.hotelId !== intent.hotel_id || o.total !== total || o.ordinal !== intent.ordinal) return { refusal: "intent" };
+      return {
+        snapshot: {
+          entity: { intentId: intent.intent_id },
+          parameters: { intentId: intent.intent_id, hotelId: hotel.id, checkIn: intent.check_in, checkOut: intent.check_out, guests: intent.guests, nights, total, currency },
+          data: { confirmation },
+          shown: [hotel.name, confirmation.destination, intent.check_in, intent.check_out, `${nights} nights`, `${intent.guests} guests`, `${currency} ${total}`, `${currency} ${hotel.price}`, `Reservation ${intent.ordinal}`],
+          records: { search: search.id, choice: chosen.id, hold: held.id, intent: intent.intent_id, ordinal: intent.ordinal },
+        },
+      };
+    },
+    derive(r, s) {
+      const c = HOTEL.operation.confirm(r, s);
+      if ("refusal" in c) return c;
+      if (s.payload.hotelId !== c.snapshot.parameters.hotelId) return { refusal: "intent" };
+      return { entity: c.snapshot.entity, details: c.snapshot.parameters, snapshot: c.snapshot };
     },
   },
 };

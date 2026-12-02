@@ -15,6 +15,8 @@ import type { World } from "./world";
 type Json = Record<string, any>;
 const CANARY = "CANARY-S2B-PRIV-9d2";
 const CANARY_KEY = "CANARYKEY_S2B";
+/** B2: a value that is allowlisted material, kept and executed by design; never in a log or another answer. */
+const MATERIAL = "Material Marker 7f3 fit-out";
 
 describe("privacy: no client value, field name, issued literal, reason or tool free text is kept, logged or returned", () => {
   let w: World;
@@ -61,13 +63,23 @@ describe("privacy: no client value, field name, issued literal, reason or tool f
     const results = (await keep(a.surface(session, j.refs[1]!, { ...j.found.json.result.result, hotels: j.found.json.result.result.hotels.map((h: Json) => ({ ...h, name: `${CANARY} ${h.name}`.slice(0, 60) })) }), true)).json.result;
     const choose = press(results, "choose", {}, 0);
     expect((await keep(a.relay(session, { ...choose, action: { ...choose.action, context: { hotelId: CANARY } } }))).json.refusal).toEqual({ code: "payload-mismatch", detail: { reason: "payload-value" } });
-    // A tool's free text in the estimate task.
+    // The estimate task. Since B2 the checked project's name, owner and start date are the conversion's allowlisted
+    // material: validated, kept with the review and the check, shown on the confirmation, executed by the adapter and
+    // returned to the session that confirmed them. They carry their own marker, checked below; the private canary goes
+    // in the task's positions that are not material.
     const b = await Agent.issue(pl);
-    const e = await estimateJourney(b, pl, "0.9.1", { estimateId: "E-1042", projectName: CANARY });
-    answers.push(...[e.checked, e.review, e.convert].map((r) => ({ text: r.text })));
-    expect(e.checked.json.result.result).toEqual({ valid: true, issues: [] });
+    const e = await estimateJourney(b, pl, "0.9.1", { estimateId: "E-1042", projectName: MATERIAL });
+    expect(e.checked.json.result.result).toEqual({ valid: true, issues: [], checked: { projectName: MATERIAL, owner: "Avery Lindqvist", startDate: expect.any(String) } });
     await until(() => b.commitment(e.session, e.convert.json.result.commitment.key), (r) => r.json.result.status === "succeeded");
-    answers.push({ text: (await b.completeness(e.session)).text }, { text: (await b.commitment(e.session, e.convert.json.result.commitment.key)).text });
+    const done = await b.commitment(e.session, e.convert.json.result.commitment.key);
+    expect(done.json.result.result).toMatchObject({ estimateId: "E-1042", projectName: MATERIAL });
+    // A tool's free text over its declared limit, and a review's typed value over its limit: names and limits only.
+    const over = await keep(b.tool(e.session, "check_project", { projectName: `${CANARY}${"x".repeat(80)}`, owner: "Avery Lindqvist", startDate: future(40) }));
+    expect(over.status).toBe(400);
+    answers.push({ text: (await b.completeness(e.session)).text });
+    // The material marker reaches only the session that confirmed it, and nothing that is not material.
+    expect(w.a.logs.filter((l) => l.includes(MATERIAL))).toEqual([]);
+    for (const r of answers) expect(r.text).not.toContain(MATERIAL);
 
     for (const r of answers.filter((x) => !x.echo)) {
       expect(r.text).not.toContain(CANARY);
@@ -81,6 +93,8 @@ describe("privacy: no client value, field name, issued literal, reason or tool f
     // Positive controls: the scan reads the object's own records (the session id, the commitment key, the operation's
     // kind) and the adapters' (the reservation's key), so an absence above is an absence there.
     for (const known of [session, j.reserve.json.result.commitment.key, "hotel.reserve", "estimate.convert"]) expect(files.some((f) => f.bytes.includes(known)), known).toBe(true);
+    // The material marker is persisted, as material: with the project's records and the adapter's converted estimate.
+    expect(files.filter((f) => f.bytes.includes(MATERIAL)).length).toBeGreaterThan(0);
   }, 60_000);
 });
 
@@ -124,9 +138,9 @@ describe("completeness: only this session's issued surfaces, accepted actions, a
     const project = { projectName: "Harbor Clinic fit-out 2028", owner: "Avery Lindqvist", startDate: future(45) };
     expect((await a.tool(j.session, "check_project", project)).json.result.result.valid).toBe(true);
     const e = j.got.json.result.result;
+    // B2: the confirmation is now bound when it is issued, so it is refused there, before anything can be pressed.
     const fresh = await a.surface(j.session, j.refs[2]!, { estimate: { id: e.id, title: e.title, client: e.client, total: e.total }, project: { name: project.projectName, owner: project.owner, startDate: project.startDate } });
-    expect(fresh.status, fresh.text).toBe(200);
-    expect((await a.relay(j.session, press(fresh.json.result, "convert"))).json.refusal).toEqual({ code: "ineligible", detail: { reason: "prerequisites" } });
+    expect(fresh.json.refusal).toEqual({ code: "ineligible", detail: { reason: "prerequisites" } });
     const c = (await a.completeness(j.session)).json.result.completeness;
     expect(c.status).toBe("in-progress");
     expect(c.requirements.find((q: Json) => q.id === "created").met).toBe(false);
@@ -137,8 +151,8 @@ describe("completeness: only this session's issued surfaces, accepted actions, a
     const j = await estimateJourney(a, pl, "1.0", { estimateId: "E-1043" });
     await until(() => a.commitment(j.session, j.convert.json.result.commitment.key), (r) => r.json.result.status === "succeeded");
     expect((await a.completeness(j.session)).json.result.completeness.status).toBe("completed");
-    const ref = refOf(pl, "conversion-review", 1, "1.0");
-    expect((await w.call(pl.owner, "POST", pl.t.path(pl.p, "definitions/conversion-review/1/withdrawals"), { definitionSha256: ref.definitionSha256, reasonCode: "superseded" })).status).toBe(200);
+    const ref = refOf(pl, "conversion-review", 2, "1.0");
+    expect((await w.call(pl.owner, "POST", pl.t.path(pl.p, "definitions/conversion-review/2/withdrawals"), { definitionSha256: ref.definitionSha256, reasonCode: "superseded" })).status).toBe(200);
     expect((await a.completeness(j.session)).json.result.completeness).toMatchObject({ status: "completed", entity: { value: "E-1043" } });
   }, 60_000);
 });

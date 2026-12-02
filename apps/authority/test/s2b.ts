@@ -44,6 +44,73 @@ export function hotelSearchV2(): Json {
   return v1;
 }
 
+/**
+ * B2 of the S2b review: hotel-results v1 cannot show what a reservation binds (its dates, guests, price per night,
+ * currency or which reservation for the same details it is). This separate candidate, uploaded, validated, approved and
+ * published through the server's own path like any other, keeps v1's results and adds a confirmation that shows every
+ * material detail from server-derived `confirmation` data. v1 and its approvals are unchanged.
+ */
+export function hotelResultsV3(version = 3): Json {
+  const d = structuredClone((sidecar as Json).compositions.find((c: Json) => c.id === "hotel-results" && c.version === 1));
+  d.version = version;
+  d.status = "approved";
+  const str = (name: string, max: number, min = 1) => ({ name, type: "string", required: true, minLength: min, maxLength: max });
+  const int = (name: string, max: number) => ({ name, type: "integer", required: true, minimum: 1, maximum: max });
+  // `selection` stays declared (the task's results step requires it); the confirmation no longer reads it.
+  d.data.push({ name: "confirmation", type: "object", props: [str("hotelId", 40), str("name", 60), str("area", 60), str("destination", 80), str("checkIn", 10, 10), str("checkOut", 10, 10), int("nights", 30), int("guests", 8), int("perNight", 5000), int("total", 150000), str("currency", 3, 3), int("ordinal", 1000)] });
+  d.actions.find((x: Json) => x.name === "reserve").payload = { hotelId: { $prop: "confirmation.hotelId" } };
+  const c = (p: string) => ({ $prop: `confirmation.${p}` });
+  const confirm = d.states.find((x: Json) => x.id === "confirm");
+  confirm.guard = { present: "confirmation" };
+  confirm.template = {
+    component: "card",
+    children: [
+      { component: "text", props: { type: "display-2" }, text: "Review your reservation" },
+      { component: "text", props: { type: "supporting" }, text: { $concat: ["Reservation ", c("ordinal"), " for this hotel and these dates"] } },
+      {
+        component: "metadata-list",
+        props: {
+          items: [
+            { label: "Hotel", value: c("name") },
+            { label: "Area", value: c("area") },
+            { label: "Destination", value: c("destination") },
+            { label: "Check-in", value: c("checkIn") },
+            { label: "Check-out", value: c("checkOut") },
+            { label: "Stay", value: { $concat: [c("nights"), " nights, ", c("guests"), " guests"] } },
+            { label: "Price per night", value: { $concat: [c("currency"), " ", c("perNight")] } },
+            { label: "Total", value: { $concat: [c("currency"), " ", c("total")] } },
+          ],
+        },
+      },
+      {
+        component: "alert-dialog",
+        id: "reserve",
+        props: {
+          title: { $concat: ["Reserve ", c("name"), "?"] },
+          description: { $concat: [c("nights"), " nights in ", c("destination"), ", ", c("checkIn"), " to ", c("checkOut"), ", for ", c("currency"), " ", c("total"), ". Payment is taken when you reserve."] },
+          actionLabel: { $concat: ["Reserve ", c("name")] },
+          cancelLabel: "Not now",
+        },
+      },
+      { component: "button", id: "back", props: { label: "Back to results", variant: "secondary" } },
+    ],
+  };
+  const scenario = d.scenarios.find((x: Json) => x.id === "confirm");
+  scenario.data.confirmation = { hotelId: "h-102", name: "Hotel Miradouro", area: "Graça", destination: "Lisbon", checkIn: "2027-06-01", checkOut: "2027-06-04", nights: 3, guests: 2, perNight: 188, total: 564, currency: "USD", ordinal: 1 };
+  return d;
+}
+
+/** B2: conversion-review v1 does not show the estimate's total. This candidate adds it; v1 is unchanged. */
+export function conversionReviewV2(version = 2): Json {
+  const d = structuredClone((sidecar as Json).compositions.find((c: Json) => c.id === "conversion-review" && c.version === 1));
+  d.version = version;
+  d.status = "approved";
+  const confirm = d.states.find((x: Json) => x.id === "confirm");
+  const list = confirm.template.children.find((x: Json) => x.component === "metadata-list");
+  list.props.items.splice(2, 0, { label: "Total", value: { $prop: "estimate.total" } });
+  return d;
+}
+
 /** A packaged definition given a new version number (a distinct immutable version), unchanged otherwise. */
 export function asVersion(composition: string, version: number, from = 1): Json {
   const d = structuredClone((sidecar as Json).compositions.find((c: Json) => c.id === composition && c.version === from));
@@ -105,9 +172,9 @@ export async function pilot(w: World, what: Array<{ composition: string; version
 export const ESTIMATE_REFS = [
   { composition: "estimate-review", version: 1 },
   { composition: "project-setup", version: 1 },
-  { composition: "conversion-review", version: 1 },
+  { composition: "conversion-review", version: 2, upload: conversionReviewV2() },
 ];
-export const HOTEL_REFS = [{ composition: "hotel-search", version: 2, upload: hotelSearchV2() }, { composition: "hotel-results", version: 1 }];
+export const HOTEL_REFS = [{ composition: "hotel-search", version: 2, upload: hotelSearchV2() }, { composition: "hotel-results", version: 3, upload: hotelResultsV3() }];
 
 export const refOf = (pl: Pilot, composition: string, version: number, protocol: Protocol): Ref => {
   const r = pl.refs.get(`${composition}@${version}/${protocol}`);
@@ -197,7 +264,7 @@ export const future = (days: number) => new Date(Date.now() + days * 86_400_000)
 /** The estimate journey up to an accepted conversion: what each step answered. */
 export async function estimateJourney(agent: Agent, pl: Pilot, protocol: Protocol, o: { estimateId?: string; projectName?: string; conversionVersion?: number; stopBeforeConvert?: boolean } = {}) {
   const estimateId = o.estimateId ?? "E-1042";
-  const refs = ESTIMATE_REFS.map((r) => refOf(pl, r.composition, r.composition === "conversion-review" ? (o.conversionVersion ?? 1) : r.version, protocol));
+  const refs = ESTIMATE_REFS.map((r) => refOf(pl, r.composition, r.composition === "conversion-review" ? (o.conversionVersion ?? 2) : r.version, protocol));
   const open = await agent.open(protocol, refs, { id: "convert-estimate", version: 1 });
   if (open.status !== 200) throw new Error(`open: ${open.text}`);
   const session = open.json.result.sessionId as string;
@@ -217,12 +284,12 @@ export async function estimateJourney(agent: Agent, pl: Pilot, protocol: Protoco
   const checked = await agent.tool(session, "check_project", project);
   const s4 = await agent.surface(session, refs[2]!, { estimate: { id: e.id, title: e.title, client: e.client, total: e.total }, project: { name: project.projectName, owner: project.owner, startDate: project.startDate } });
   const convert = o.stopBeforeConvert ? null : await agent.relay(session, press(s4.json.result, "convert"));
-  return { session, refs, list, s1, pressed, got, s2, cont, s3, review, checked, s4, convert: convert! };
+  return { session, refs, list, s1, pressed, got, s2, cont, s3, review, checked, s4, project, convert: convert! };
 }
 
 /** The non-private hotel journey up to an accepted reservation. */
 export async function hotelJourney(agent: Agent, pl: Pilot, protocol: Protocol, o: { destination?: string; hotel?: number; newReservation?: boolean; checkIn?: string; checkOut?: string; session?: string; resultsVersion?: number } = {}) {
-  const refs = [refOf(pl, "hotel-search", 2, protocol), refOf(pl, "hotel-results", o.resultsVersion ?? 1, protocol)];
+  const refs = [refOf(pl, "hotel-search", 2, protocol), refOf(pl, "hotel-results", o.resultsVersion ?? 3, protocol)];
   let session = o.session;
   if (!session) {
     const open = await agent.open(protocol, refs, { id: "reserve-hotel", version: 1 });
@@ -239,7 +306,7 @@ export async function hotelJourney(agent: Agent, pl: Pilot, protocol: Protocol, 
   const chosenId = results.hotels[k].id as string;
   const choose = await agent.relay(session, press(s2.json.result, "choose", {}, k));
   const held = await agent.tool(session, "hold_choice", { hotelId: chosenId, ...(o.newReservation ? { newReservation: true } : {}) });
-  const s3 = await agent.surface(session, refs[1]!, { ...results, selection: held.json.result?.result?.selection }, "confirm");
+  const s3 = await agent.surface(session, refs[1]!, { ...results, confirmation: held.json.result?.result?.confirmation }, "confirm");
   const reserve = await agent.relay(session, press(s3.json.result, "reserve"));
   return { session, refs, query, s1, search, found, s2, choose, held, s3, reserve, chosenId };
 }
