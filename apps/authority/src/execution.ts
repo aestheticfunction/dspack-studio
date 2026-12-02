@@ -1337,9 +1337,10 @@ export class Execution {
       log("error", { op: "commitment.settle", errorClass: errorClass(error) });
     }
     if (!answer) {
-      const st = this.store.one<{ key: string; requested: string; state: string }>(`SELECT key, requested, state FROM settlements WHERE settlement_id = ?`, settlementId)!;
+      const st = this.store.one<{ key: string; requested: string; state: string; evidence: string | null }>(`SELECT key, requested, state, evidence FROM settlements WHERE settlement_id = ?`, settlementId)!;
       const status = this.store.one<{ status: Outcome }>(`SELECT status FROM commitments WHERE key = ?`, st.key)!.status;
-      return { settlementId, key: st.key, requested: st.requested, outcome: st.state === "authorized" ? "pending" : st.state, status, evidence: null };
+      // Still open: its outcome is pending. Already closed (by the alarm, or an earlier completion): what it became.
+      return { settlementId, key: st.key, requested: st.requested, outcome: st.state === "authorized" ? "pending" : st.state, status, evidence: st.state === "authorized" ? null : st.evidence };
     }
     return this.settlementFinalize(settlementId, answer);
   }

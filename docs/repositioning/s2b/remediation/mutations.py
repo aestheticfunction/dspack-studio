@@ -10,6 +10,7 @@ The original source is restored after each control, also on error; never commit 
 """
 import os, re, shutil, subprocess, sys
 
+SETTLE = "test/s2b-settlement.test.ts"
 CONF = "test/s2b-confirmation.test.ts"
 ALARM = "test/s2b-alarm.test.ts"
 CAP = "test/s2b-capacity.test.ts"
@@ -17,6 +18,25 @@ EPOCH = "test/s2b-epoch.test.ts"
 CORR = "test/s2b-corrections.test.ts"
 CORR_RT = "test/s2b-corrections-runtime.test.ts"
 C = [
+  # B1: a settlement is authorized in the person's own commit before anything reaches the adapter.
+  ("B1-1", "nothing is checked before the intent and its adapter call (the reviewed ordering's effect)", "src/project.ts",
+   "          this.exec.settlementCheck(tx, key!, b.expectedStatus);\n", "", [SETTLE]),
+  ("B1-2", "M1: the status the person saw is not restated", "src/execution.ts",
+   '    if (c.status !== expected) throw new Refusal("conflict", [{ field: "expectedStatus", code: "mismatch" }]);\n', "", [SETTLE]),
+  ("B1-3", "a second settlement may open while one is open", "src/execution.ts",
+   """    if (tx.one(`SELECT 1 AS x FROM settlements WHERE key = ? AND state = 'authorized'`, key)) throw new Refusal("conflict", [], 0, { reason: "settlement" });\n""", "", [SETTLE]),
+  ("B1-4", "a final commitment can be settled again", "src/execution.ts",
+   '    if (c.status === "succeeded" || c.status === "failed") throw new Refusal("conflict", [], 0, { reason: "status" });\n', "", [SETTLE]),
+  ("B1-5", "the person's word moves the commitment without the adapter's evidence", "src/execution.ts",
+   '      const evidence = st.requested === "failed" ? answer.state === "fenced" || answer.state === "failed-no-effect" : this.sameEntity(answer, entity, details);',
+   "      const evidence = true;", [SETTLE]),
+  ("B1-6", "the adapter is asked for an intent that is no longer open", "src/execution.ts",
+   '    if (!st || st.state !== "authorized") return null;\n    const c = this.store.one<CommitmentRow & { payload_json: string }>',
+   '    if (!st) return null;\n    const c = this.store.one<CommitmentRow & { payload_json: string }>', [SETTLE]),
+  ("B1-7", "an intent whose request ended is never completed by the alarm", "src/project.ts",
+   '          await step("commitment.settle", () => this.exec.drainSettlements());\n', "", [SETTLE]),
+  ("B1-8", "a dispatch answered 'fenced' is not attributed to the person whose intent fenced it", "src/execution.ts",
+   """answer.state === "fenced" ? tx.one<{ settlement_id: string; actor_id: string; state: string }>(""", """answer.state === "never" ? tx.one<{ settlement_id: string; actor_id: string; state: string }>(""", [SETTLE]),
   # B2: the confirmation is bound to the server's own snapshot.
   ("B2-1", "issuance does not compare the agent's data with the snapshot", "src/execution.ts",
    '      if (Object.entries(c.snapshot.data).some(([k, v]) => canonical(b.data?.[k]) !== canonical(v))) throw new Refusal("ineligible", [{ field: "data", code: "mismatch" }], 0, { reason: "confirmation" });\n', "", [CONF]),

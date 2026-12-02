@@ -390,6 +390,20 @@ describe("B1: recovery between the steps", () => {
     expect(settlements(s)).toMatchObject([{ state: "superseded", evidence: "succeeded" }]);
     expect(history(s, key)).toEqual(["pending:acceptance::", "succeeded:adapter:succeeded:"]);
   });
+
+  it("only an open intent reaches the adapter: completing a closed one again asks nothing and answers what it became", async () => {
+    const s = await project(real);
+    const { key } = await accepted(s);
+    const first = await settle(s, s.owner, key, { status: "failed", expectedStatus: "pending" });
+    expect(first.result).toMatchObject({ outcome: "applied", status: "failed" });
+    const [{ settlement_id }] = s.sqlite.prepare(`SELECT settlement_id FROM settlements`).all() as Json[];
+    const t = tap(s);
+    // The request's own completion and the alarm's can both reach this point for one intent; the later one asks nothing.
+    const again = await (s.core as any).exec.settlementComplete(settlement_id);
+    expect(t.calls).toEqual([]);
+    expect(again).toMatchObject({ key, requested: "failed", outcome: "applied", status: "failed", evidence: "fenced" });
+    expect(effects(s)).toEqual([{ key, state: "fenced" }]);
+  });
 });
 
 describe("B1: the settlement record in storage", () => {
