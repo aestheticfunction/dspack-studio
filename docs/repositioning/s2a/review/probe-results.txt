@@ -1,0 +1,259 @@
+The S2a review's own evidence, as its transcript recorded each command's output at the reviewed head d3003fb (ANSI colour codes removed; nothing else changed).
+Each block is one tool result, in order, named by its time (UTC, HHMMSS) and what the command did. Paths are the review session's scratch worktrees: a2 is the head, a2base is b547831.
+
+== 233000-DUH4y3: the head's 70-case table, host half, run against the base tree ==
+phase1 lines: 274 of 503 | removed block mentions host state capture only: True | CASES defined in phase1: True
+0
+?? src/compositions/acceptance.golden.json
+?? src/compositions/acceptance.test.ts
+ Test Files  1 passed (1)
+      Tests  72 passed (72)
+
+== 233011-6oy21i: the golden untouched; cases by code; one character changed fails it; journeys against the base tree's task modules ==
+golden untouched by the run
+cases: 70
+{'ok': 15, 'malformed': 2, 'wrong-version': 1, 'stale': 4, 'duplicate': 7, 'locked': 2, 'unrecorded': 2, 'withdrawn': 3, 'needs-recheck': 4, 'needs-confirmation': 1, 'unauthorized': 3, 'payload-mismatch': 6, 'invalid-input': 12, 'conflict': 2, 'unknown-key': 3, 'invalid-outcome': 3}
+['stale-before-duplicate', 'stale-before-withdrawn', 'duplicate-before-withdrawn', 'withdrawn-shown-before-restore', 'withdrawn-before-needs-recheck', 'needs-recheck-approval-before-surface', 'needs-recheck-before-confirmation', 'unauthorized-before-payload', 'payload-extra-before-value', 'payload-before-input', 'input-length-before-kind', 'settle-unknown-key-before-invalid', 'settle-invalid-before-conflict']
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 71 passed (72)
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+
+== 233047-3rnaV5: the split modules' code lines found verbatim in their sources ==
+planning.ts code lines: 68 not found verbatim in ['planner.ts'] : 0
+records.ts code lines: 35 not found verbatim in ['session.ts'] : 0
+catalog.ts code lines: 29 not found verbatim in ['discovery.ts', 'eligibility.ts'] : 0
+
++// The agent-facing description of an exact version: in composer-core since S2a (catalog.ts), unchanged.
++import { DISCOVERY_SCHEMA, type AgentCatalog, type CompositionReference, type DiscoveredComposition } from "@dspack-studio/composer-core/tasks";
++export { DISCOVERY_SCHEMA, type AgentCatalog, type CompositionReference, type DiscoveredComposition } from "@dspack-studio/composer-core/tasks";
++// A finding in a designer's words: in composer-core since S2a (catalog.ts), unchanged.
++import type { EligibilityReason } from "@dspack-studio/composer-core/tasks";
++export type { EligibilityReason } from "@dspack-studio/composer-core/tasks";
++ * (validateSelection, validatePlan; in composer-core since S2a, with the types a planner reads and proposes, and
++ * re-exported here), and the governed host still decides what is shown and accepted. A planner never
++import { selectFor, type EntryPlan, type Conditions, type Plan, type ScriptedTask, type Selection, type StepRequirement, type TaskContract, type TaskEvent } from "@dspack-studio/composer-core/tasks";
++export { defaultConditions, validatePlan, validateSelection, type Conditions, type EntryPlan, type Plan, type ScriptedBehaviour, type ScriptedTask, type TaskEvent, type ToolRecord } from "@dspack-studio/composer-core/tasks";
++import { evaluateCompletion, TRACE_SCHEMA, type Completeness, type SessionRecord, type TransitionEvaluation, type Verdict } from "@dspack-studio/composer-core/tasks";
++// The records of a run, and the trace's version: in composer-core since S2a (records.ts), unchanged.
++export { TRACE_SCHEMA, type SessionRecord, type TransitionEvaluation, type Verdict } from "@dspack-studio/composer-core/tasks";
+
+/**
+ * Tasks (S2a): the shared rules of a declared task, as plain data and pure functions, moved from the experimental
+ * workspace so that the local Playground and a future server authority use the same ones (docs/repositioning/s2a).
+ *
+ * - catalog.ts: the agent-facing description of a composition version, and the catalog a planner selects from;
+ * - contract.ts: task contracts, their validation, goal matching and declaration-based selection;
+ * - planning.ts: what a planner proposes, a scripted task's declared behaviour, and the validation of proposals;
+ * - records.ts: the records of a run (its trace);
+ * - completeness.ts: whether a run accomplished its task, judged from its own records only;
+ * - hotel.ts, estimate.ts: the two reference tasks, with their synthetic fixtures, tools and scripted behaviour.
+ *
+ * Nothing here stores, fetches, reads a browser API, approves, decides eligibility, accepts an action or executes a
+ * tool. The Planner interface, the scripted planner and the Playground session stay in the experimental workspace,
+ * which re-exports these. Not imported by any default build.
+ */
+export * from "./catalog";
+export * from "./contract";
+export * from "./planning";
+export * from "./records";
+export * from "./completeness";
+export * from "./hotel";
+export * from "./estimate";
+packages/composer-core/src/tasks/completeness.ts:18:import type { CompletionRequirement, TaskContract } from "./contract";
+packages/composer-core/src/tasks/completeness.ts:19:import type { SessionRecord } from "./records";
+packages/composer-core/src/tasks/contract.ts:18:import type { AgentCatalog, CompositionReference, DiscoveredComposition } from "./catalog";
+packages/composer-core/src/tasks/estimate.ts:9:import type { Conditions, ScriptedTask, ToolRecord } from "./planning";
+packages/composer-core/src/tasks/hotel.ts:5:import type { Conditions, Plan, ScriptedTask, ToolRecord } from "./planning";
+packages/composer-core/src/tasks/planning.ts:11:import type { AgentCatalog, CompositionReference } from "./catalog";
+packages/composer-core/src/tasks/planning.ts:12:import { unmet, type Selection, type TaskContract, type Tone } from "./contract";
+packages/composer-core/src/tasks/records.ts:6:import type { ActionEvent, Outcome } from "../compositions/host";
+packages/composer-core/src/tasks/records.ts:7:import type { CompositionReference, EligibilityReason } from "./catalog";
+packages/composer-core/src/tasks/records.ts:8:import type { Candidate, Tone } from "./contract";
+
+== 233249-ovqwyz: the differential probe, in both trees ==
+      Tests  1 passed (1)
+      Tests  1 passed (1)
+oot 5226680 Dec  1 23:32 diff-a2.json
+oot 5226874 Dec  1 23:32 diff-a2base.json
+diff-a2base.json diff-a2.json differ: char 4619, line 1
+275ed027731681df6c98dbb98ee14b1f0b5625e9facc7a495d3a4143897cb9b3  diff-a2base.js
+9aeaa047fc95f384a47ef6fb6522e57be9f8d6bcd7bf878f099f37ec649ba964  diff-a2.json
+{ "act:duplicate": 171, "act:invalid-input": 90, "act:locked": 294, "act:needs-confirmation": 32, "act:needs-recheck": 259, "act:ok": 371, "act:payload-mismatch": 112, "act:stale": 775, "act:unauthorized": 183, "act:withdrawn": 328, "approve:other": 217, "governor:ok": 423, "message:duplicate": 17, "message:invalid-input": 9, "message:locked": 34, "message:malformed": 83, "message:needs-confirmation": 3, "message:needs-recheck": 42, "message:ok": 49, "message:payload-mismatch": 17, "message:stale": 92, "message:unauthorized": 24, "message:withdrawn": 41, "message:wrong-version": 47, "restore:other": 418, "settle:conflict": 16, "settle:invalid-outcome": 90, "settle:ok": 75, "settle:unknown-key": 741, "show:needs-recheck": 251, "show:ok": 773, "show:outcome-pending": 272, "show:withdrawn": 388, "withdraw:other": 480}
+
+== 233306-qzRyEY: the differential outputs compared ==
+[0, 'steps', 19, 1, 'kept', 'timings', 'attachMs']
+  base: 0.06315399999994042
+  head: 0.08778399999982867
+[0, 'steps', 19, 1, 'kept', 'timings', 'gatesMs']
+  base: 0.041283000000021275
+  head: 0.36322400000017296
+[0, 'steps', 19, 1, 'kept', 'timings', 'emitMs']
+  base: 0.06678499999998166
+  head: 0.06984099999999671
+[0, 'steps', 19, 1, 'kept', 'timings', 'lintMs']
+  base: 0.05945300000007592
+  head: 0.11432700000000295
+[0, 'steps', 19, 1, 'kept', 'timings', 'expandMs']
+  base: 0.06127500000002328
+  head: 0.06149300000015501
+[0, 'steps', 19, 1, 'kept', 'timings', 'totalMs']
+  base: 0.4532520000000204
+  head: 0.8979770000000826
+differences: 4434
+{"['steps', 'kept', 'timings', 'attachMs']": 739, "['steps', 'kept', 'timings', 'gatesMs']": 739, "['steps', 'kept', 'timings', 'emitMs']": 739, "['steps', 'kept', 'timings', 'lintMs']": 739, "['steps', 'kept', 'timings', 'expandMs']": 739, "['steps', 'kept', 'timings', 'totalMs']": 739}
+
+== 233314-dTiEEJ: the differential outputs compared, timings removed ==
+identical apart from pipeline timings: True 133b8314c6f2a073 133b8314c6f2a073
+sequences: 250 answers: 7217 log entries: 7285 commitments: 101
+{'unknown-key': 741, 'stale': 867, 'needs-recheck': 301, 'unauthorized': 207, 'payload-mismatch': 129, 'duplicate': 188, 'malformed': 83, 'locked': 328, 'invalid-outcome': 90, 'withdrawn': 369, 'needs-confirmation': 35, 'wrong-version': 47, 'invalid-input': 99, 'conflict': 16}
+== 233410-tgVAWT: the purity and N8 probe, first run ==
+shared references: {"acceptedActionIsTheCallersObject":true,"valuesAreNew":false,"inputsReadIsACopy":true,"allowedIsNew":true} | host instances are frozen: true
+shape of supplied state: {"emptyPinsEverywhere":"accepted","withdrawnMissing":"accepted","onePinAbsentEverywhere":"accepted","contextNotAnObject":["payload-mismatch:payload-value","payload-mismatch:payload-value","payload-mismatch:payload-value","payload-mismatch:unexpected-keys","payload-mismatch:payload-value"]}
+refusal fields seen: allowed, code, current, expected, issues, key, reason | private input: memberNumber
+   ✓ purity > judges from records read back as plain JSON, with every input frozen, the clock, randomness and network removed, and the same answer every time 11ms
+   × purity > what an accepted judgment shares with the caller's records, and what a refusal shares 13ms
+     → expected { …(4) } to deeply equal { …(4) }
+   ✓ N8: a judgment is over the state supplied, never over a registry or a claim > pins never issued by recheck are judged like any others; the caller's truth is the only authority 4ms
+   ✓ N8: a judgment is over the state supplied, never over a registry or a claim > recorded for S2b: the rules do not validate the shape of what they are given 3ms
+   ✓ what a judgment returns, and what of it a server could keep > refusal detail never carries what the event sent; but it does carry issued literals, and an acceptance carries the typed values 5ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { …(4) } to deeply equal { …(4) }
+      Tests  1 failed | 4 passed (5)
+
+== 233429-qo3FyM: the purity probe after its one correction; the four first-run survivors against the tests as first written and as corrected ==
+      Tests  5 passed (5)
+== 30: detail carries the client's value
+-- test as first written (eccac6b):
+      Tests  1 passed | 148 skipped (149)
+-- corrected test (head):
+   × S2a: what the pure functions read, return and never trust > a refusal's detail never carries a value or a field name the client sent 15ms
+     → expected '{"accepted":false,"refusal":{"code":"…' not to contain 'zqcanary'
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 148 skipped (149)
+== 31: detail carries the client's field names
+-- test as first written:
+      Tests  1 passed | 148 skipped (149)
+-- corrected test:
+   × S2a: what the pure functions read, return and never trust > a refusal's detail never carries a value or a field name the client sent 15ms
+     → expected '{"accepted":false,"refusal":{"code":"…' not to contain 'zqcanary'
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 148 skipped (149)
+== 41: a tool's answer about another record counts
+-- journeys test as first written:
+      Tests  26 passed (26)
+-- corrected:
+   × S2a: completeness rules no real run can reach, pinned on traces made from a recorded journey > a tool's answer about another record is never evidence, even when it is otherwise what the requirement asks 1
+     → expected { id: 'reviewed', …(6) } to match object { met: true, evidence: [ 7 ], …(1) }
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 28 passed (29)
+== 42: a commitment key of another run counts
+-- journeys test as first written:
+      Tests  26 passed (26)
+-- corrected:
+   × S2a: completeness rules no real run can reach, pinned on traces made from a recorded journey > a consequential action whose key is not this run's never completes it, though its commitment succeeded 8ms
+     → expected 'completed' not to be 'completed' // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 28 passed (29)
+?? packages/composer-core/src/compositions/zz-diff.probe.test.ts
+?? packages/composer-core/src/compositions/zz-pure.probe.test.ts
+
+== 233548-cWQcjZ: four further mutations; the suites ==
+== Ma: an earlier open commitment is checked before the typed values
+      Tests  149 passed (149)
+== Mb: accepted values are no longer trimmed
+   × S2a: the host's answers, case by case, are exactly those recorded before the extraction > accept-search-trimmed (successful) 13ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 148 passed (149)
+== Mc: a workspace file wraps a rule instead of re-exporting it (a second engine)
+   × S2a: the workspace re-exports composer-core's task modules, and defines none of them again > every runtime name is composer-core's own object 9ms
+     → expected [ 'completeness', …(2) ] to deeply equal [ 'completeness', …(2) ]
+   × S2a: the workspace re-exports composer-core's task modules, and defines none of them again > no moved file defines anything of its own 2ms
+     → expected [ 'completeness.ts', false ] to deeply equal [ 'completeness.ts', true ]
+== Md: a task module reads the clock and browser storage
+   × S2a: tasks in composer-core > reaches into nothing: no app, browser API, storage, network, clock read or model; only this package's own modules 9ms
+     → expected [ 'hotel.ts', 'localStorage', true ] to deeply equal [ 'hotel.ts', 'localStorage', false ]
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 2 passed (3)
+?? packages/composer-core/src/compositions/zz-diff.probe.test.ts
+?? packages/composer-core/src/compositions/zz-pure.probe.test.ts
+ Test Files  29 passed (29)
+      Tests  441 passed (441)
+exit 0
+
+== 233621-gDvrt9: the deploy build; private value occurrences in the goldens ==
+private value occurrences: acceptance golden 1, journeys golden 0
+72:/** The hotel library: Hotel search v2 corrected (its private field masked), checked and approved. */
+95:const TRIP = { destination: "Lisbon", checkIn: "2027-03-10", checkOut: "2027-03-13", guests: "2", memberNumber: "SYNTH-PRIVATE-0001" };
+      1 990:          "name": "memberNumber",
+      1 956:          "name": "memberNumber",
+      1 922:          "name": "memberNumber",
+      1 71:          "name": "memberNumber",
+      1 50:        "memberNumber": ""
+      1 33:          "name": "memberNumber",
+      1 1340:          "name": "memberNumber",
+      1 1305:          "name": "memberNumber",
+5: * the code, the exact reason string, the fields, the key, the values, the commitment, the host's log, and (for an
+38:  for (const c of Object.values(cs)) {
+66:  const host = await createHost({ session, governor: g, compositions: Object.values(cs), ...(options.journal ? { journal: options.journal } : {}), ...(options.pending ? { pending: options.pending } : {}) });
+85:/** The event a renderer sends for a bound action, its context resolved from the values given. */
+86:function press(instance: Instance, name: string, k = 0, values: Record<string, unknown> = {}): ActionEvent {
+92:    context: { ...action.payload, ...Object.fromEntries(action.carries.map((c) => [c, values[c] ?? ""])) },
+232:    return { accepted: true, action: r.action.name, componentId: r.action.componentId, values: r.values, surfaceId: r.instance.surfaceId, ...(r.commitment ? { commitment: commitmentOf(r.commitment) } : {}) };
+277:  if (judged.accepted) return { judged, event, result: { accepted: true, action: judged.action.name, componentId: judged.action.componentId, values: judged.values, ...(judged.commitment ? { key: judged.commitment.key } : {}) } };
+281:    return { judged, event, result: { accepted: false, code: r.code, reason: Object.values(fields).join("; "), fields } };
+290:    return { accepted: true, action: r.action.name, componentId: r.action.componentId, values: r.values, ...(r.commitment ? { key: r.commitment.key } : {}) };
+328:    const codes = new Set(Object.values(golden).map((o: any) => o.result.code ?? (o.result.accepted || o.result.ok ? "ok" : "?")));
+390:  it("inputIssue gives the pre-extraction reason for every declared kind and limit, over a grid of values", () => {
+391:    const specs = [...Object.values(cs).flatMap((c) => c.inputs), { name: "n", kind: "integer", required: false, maxLength: 4 } as CompositionDefinition["inputs"][number], { name: "t", kind: "text", required: true, maxLength: 5, minLeng
+392:    const values: unknown[] = [undefined, null, 0, 42, true, [], {}, "", " ", "  \t", "a", "ab", "abc", " abc ", "L".repeat(79), "L".repeat(80), "L".repeat(81), "2026-02-28", "2026-02-29", "2028-02-29", "2026-13-01", "2026-1-01", " 2026
+
+== 233628-BkUVzh: where the private value is in the host golden ==
+1-{
+2-  "accept-search": {
+3-    "result": {
+4-      "accepted": true,
+5-      "action": "search",
+6-      "componentId": "search",
+7-      "values": {
+8-        "destination": "Lisbon",
+9-        "checkIn": "2026-03-10",
+10-        "checkOut": "2026-03-13",
+11-        "guests": "2",
+12:        "memberNumber": "SYNTHETIC-0001"
+13-      },
+14-      "surfaceId": "hotel-search-s2aacceptsearch0-1"
+15-    },
+0
+139:- **`task-journeys.test.ts`: 24 journeys.** They run both reference tasks end to end through the real Playground session under each test condition. Each records every trace record (A2UI batches pinned by SHA-256), the completeness evaluation, the display, 
+174:- Private-input protections. The sensitive-value tests pass, the canaries hold, and no private value is in either golden.
+95:const TRIP = { destination: "Lisbon", checkIn: "2027-03-10", checkOut: "2027-03-13", guests: "2", memberNumber: "SYNTH-PRIVATE-0001" };
+
+== 233641-F2B4ck: CI on the exact head ==
+Workers Builds: dspack-studio-composer	completed	success	cloudflare-workers-and-pages
+production-hosted-ai-off	completed	skipped	github-actions
+test	completed	success	github-actions
+protocol-p0	completed	success	github-actions
+{"conclusion":"success","event":"pull_request","head_sha":"d3003fbe52fbec494b95dead1aae817904723999","name":"ci","run_attempt":1,"status":"completed"}
+--- existing files modified (status M), excluding docs:
+M	apps/composer/experimental/workspace/completeness.ts
+M	apps/composer/experimental/workspace/discovery.ts
+M	apps/composer/experimental/workspace/eligibility.ts
+M	apps/composer/experimental/workspace/planner.ts
+M	apps/composer/experimental/workspace/session.ts
+M	apps/composer/experimental/workspace/task-contract.ts
+M	apps/composer/experimental/workspace/task-estimate.ts
+M	apps/composer/experimental/workspace/task-hotel.ts
+M	packages/composer-core/package.json
+M	packages/composer-core/src/compositions/host.ts
+M	packages/composer-core/src/compositions/index.ts
+--- any existing test, fixture, baseline, e2e or golden modified:
+(none above)
+--- outside composer-core, apps/composer/experimental, docs:
+(none above)
+--- default (non-experimental) Composer code importing the new modules:
+(none above)
+[composer reference:astryx] emit.astryx.json: 12 components, 6 surfaces, 49 findings
+   ▲ Next.js 15.3.2
+
+   Creating an optimized production build ...
