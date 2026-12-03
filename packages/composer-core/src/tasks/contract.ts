@@ -198,27 +198,65 @@ export function stepFor(task: TaskContract, composition: string): string | null 
 
 // ---- Selection ------------------------------------------------------------------------------------------------
 
-/** Why a description does not meet a step, in words; empty when it does. Declarations only. */
-export function unmet(d: DiscoveredComposition, req: StepRequirement): string[] {
-  const out: string[] = [];
+/**
+ * Why a description does not meet a step, as structured issues; empty when it does. Declarations only: each names
+ * the task's own requirement (a declared data, input or action name), never anything the description or a caller
+ * supplied. `unmet` is the same list in words; a server answers with these instead (S3).
+ */
+export type UnmetIssue =
+  | { code: "no-data"; name: string }
+  | { code: "no-input"; name: string }
+  | { code: "input-not-private"; name: string }
+  | { code: "no-action"; name: string }
+  | { code: "not-carried"; action: string; name: string }
+  | { code: "not-sent"; action: string; name: string }
+  | { code: "not-consequential"; action: string };
+
+export function unmetIssues(d: Pick<DiscoveredComposition, "data" | "inputs" | "actions">, req: StepRequirement): UnmetIssue[] {
+  const out: UnmetIssue[] = [];
   const data = new Set(d.data.map((x) => x.name));
-  for (const n of req.data) if (!data.has(n)) out.push(`it declares no “${n}” data`);
+  for (const n of req.data) if (!data.has(n)) out.push({ code: "no-data", name: n });
   for (const i of req.inputs ?? []) {
     const found = d.inputs.find((x) => x.name === i.name);
-    if (!found) out.push(`it declares no “${i.name}” input`);
-    else if (i.private && !found.private) out.push(`its “${i.name}” input is not private`);
+    if (!found) out.push({ code: "no-input", name: i.name });
+    else if (i.private && !found.private) out.push({ code: "input-not-private", name: i.name });
   }
   for (const a of req.actions) {
     const found = d.actions.find((x) => x.name === a.name);
     if (!found) {
-      out.push(`it declares no “${a.name}” action`);
+      out.push({ code: "no-action", name: a.name });
       continue;
     }
-    for (const c of a.carries ?? []) if (!found.carriesInputs.includes(c)) out.push(`“${a.name}” does not carry “${c}”`);
-    for (const k of a.sends ?? []) if (!found.sends.includes(k)) out.push(`“${a.name}” does not send “${k}”`);
-    if (a.consequential && !found.consequential) out.push(`“${a.name}” is not declared consequential, so it would not be confirmed before it runs`);
+    for (const c of a.carries ?? []) if (!found.carriesInputs.includes(c)) out.push({ code: "not-carried", action: a.name, name: c });
+    for (const k of a.sends ?? []) if (!found.sends.includes(k)) out.push({ code: "not-sent", action: a.name, name: k });
+    if (a.consequential && !found.consequential) out.push({ code: "not-consequential", action: a.name });
   }
   return out;
+}
+
+/** An issue in words. */
+export function unmetText(u: UnmetIssue): string {
+  switch (u.code) {
+    case "no-data":
+      return `it declares no “${u.name}” data`;
+    case "no-input":
+      return `it declares no “${u.name}” input`;
+    case "input-not-private":
+      return `its “${u.name}” input is not private`;
+    case "no-action":
+      return `it declares no “${u.name}” action`;
+    case "not-carried":
+      return `“${u.action}” does not carry “${u.name}”`;
+    case "not-sent":
+      return `“${u.action}” does not send “${u.name}”`;
+    case "not-consequential":
+      return `“${u.action}” is not declared consequential, so it would not be confirmed before it runs`;
+  }
+}
+
+/** Why a description does not meet a step, in words; empty when it does. Declarations only. */
+export function unmet(d: DiscoveredComposition, req: StepRequirement): string[] {
+  return unmetIssues(d, req).map(unmetText);
 }
 
 export interface Candidate {
@@ -237,7 +275,7 @@ export type Selection =
  * or their reasons). With a pinned reference only exactly that version may be used. When nothing meets the step,
  * the step cannot run, and nothing else is used in its place.
  */
-export function selectFor(catalog: AgentCatalog, req: StepRequirement, title: string, pinned?: CompositionReference): Selection {
+export function selectFor(catalog: Pick<AgentCatalog, "compositions">, req: StepRequirement, title: string, pinned?: CompositionReference): Selection {
   const mode = req.select;
   const pool = mode === "fixed" ? catalog.compositions.filter((d) => d.reference.composition === req.composition) : catalog.compositions;
   const candidates: Candidate[] = pool.map((d) => ({ reference: d.reference, title: d.title, meets: unmet(d, req).length === 0, unmet: unmet(d, req) }));
