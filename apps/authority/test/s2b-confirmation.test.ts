@@ -8,10 +8,15 @@
  * could be converted with another title, client and total, and a project nobody reviewed or checked.
  *
  * Now (src/confirmation.ts, src/tasks.ts `confirm` and `derive`): at issuance the server derives the confirmation
- * snapshot from its own records; the agent's data must state exactly the snapshot's data; the emitted messages must show
- * each material detail as visible text; the snapshot's canonical form and digest are stored on the surface. At acceptance
- * the snapshot is derived again in the acceptance's commit and must equal the stored one; the commitment carries the
- * digest and the snapshot's parameters, and the adapter applies exactly those parameters.
+ * snapshot from its own records; the agent's data must state exactly the snapshot's data; the snapshot's canonical form
+ * and digest are stored on the surface. At acceptance the snapshot is derived again in the acceptance's commit and must
+ * equal the stored one; the commitment carries the digest and the snapshot's parameters, and the adapter applies exactly
+ * those parameters.
+ *
+ * Since the follow-up review, only a definition with a reviewed confirmation contract may confirm at all
+ * (src/confirmation-contracts.ts; its own tests are test/s2b-contract*.test.ts). Definitions without one, such as the
+ * historical v1s, are refused for that before anything else. That a material value appears in some emitted string is
+ * checked here too, but only as a consistency check: it does not show how, where or whether a person sees it.
  *
  * The first part runs the real routes in the local Worker runtime, in both protocol lines; the second runs the object's
  * core in Node's SQLite (test/core.ts) to read and corrupt its storage directly.
@@ -40,8 +45,9 @@ function hiddenTotal(version: number): Json {
 
 const CONFIRMATION = (fields?: Json[]) => ({ code: "ineligible", ...(fields ? { fields } : {}), detail: { reason: "confirmation" } });
 const MISMATCH = CONFIRMATION([{ field: "data", code: "mismatch" }]);
-const HIDDEN = CONFIRMATION([{ field: "reference", code: "mismatch" }]);
 const REFUSED = (reason: string) => ({ code: "ineligible", detail: { reason } });
+/** No reviewed confirmation contract for the definition (src/confirmation-contracts.ts): refused before anything else. */
+const NO_CONTRACT = { code: "ineligible", fields: [{ field: "reference", code: "unknown" }], detail: { reason: "contract" } };
 
 describe("B2 over the real routes", () => {
   let w: World;
@@ -82,7 +88,8 @@ describe("B2 over the real routes", () => {
       const hotel = probe.found.hotels[0];
       const v1 = await probe.agent.surface(probe.session, probe.refs[1]!, { destination: "Reykjavik", nights: 1, hotels: probe.found.hotels, selection: { id: hotel.id, name: "Budget Inn (not the held hotel's name)", total: 1 } }, "confirm");
       expect(v1.status).toBe(422);
-      expect(v1.json.refusal).toEqual(REFUSED("prerequisites"));
+      // v1 has no reviewed confirmation contract, so it is refused before its prerequisites are examined.
+      expect(v1.json.refusal).toEqual(NO_CONTRACT);
       // With the person's choice and the hold in place, the same story in the bound confirmation's terms.
       const t = await held();
       const misleading = { ...t.confirmation, name: "Budget Inn", nights: 1, destination: "Reykjavik", total: 1 };
@@ -199,13 +206,16 @@ describe("B2 over the real routes", () => {
     }, 60_000);
 
     it("a definition that binds the hotel in its action but does not show the total cannot confirm; nor can the historical v1", async () => {
+      // Neither has a reviewed confirmation contract: each is refused when issued, whatever its data. (Before the
+      // contract, v5 was refused by the token check alone, and v1 because its data could not state the snapshot.)
       const t = await held({ resultsVersion: 5 });
-      // The data is exactly the snapshot's; only the emitted text lacks the total.
-      expect((await t.confirm()).json.refusal).toEqual(HIDDEN);
+      expect((await t.confirm()).json.refusal).toEqual(NO_CONTRACT);
       const v1 = await held({ resultsVersion: 1 });
       const r = await v1.agent.surface(v1.session, v1.refs[1]!, { ...v1.found, selection: { id: v1.confirmation.hotelId, name: v1.confirmation.name, total: v1.confirmation.total } }, "confirm");
       expect(r.status).toBe(422);
-      expect(r.json.refusal).toEqual(MISMATCH);
+      expect(r.json.refusal).toEqual(NO_CONTRACT);
+      expect(await sessionCommitments(t.session)).toEqual([]);
+      expect(await sessionCommitments(v1.session)).toEqual([]);
     }, 60_000);
   });
 
@@ -300,9 +310,9 @@ describe("B2 over the real routes", () => {
     }, 60_000);
 
     it("the historical conversion-review v1 cannot confirm: it does not show the estimate's total", async () => {
-      // Every prerequisite in place and the data exactly the snapshot's: only the emitted text lacks the total.
+      // Every prerequisite in place and the data exactly the snapshot's: v1 has no reviewed confirmation contract.
       const t = await estimate({ conversionVersion: 1 });
-      expect((await t.confirm()).json.refusal).toEqual(HIDDEN);
+      expect((await t.confirm()).json.refusal).toEqual(NO_CONTRACT);
     }, 60_000);
 
     // Last: these convert the two Approved estimates, so nothing after them can confirm one.
@@ -342,15 +352,16 @@ describe("B2 in the object's storage", () => {
   };
   const completeness = async (s: Project, agent: () => any, session: string) => ((await s.call(agent(), "completeness-read", undefined, { params: { session } })).result as Json).completeness as Json;
 
-  it("the confirmation's canonical form names the scheme, the task, the operation, its records, parameters, data and the surface; its digest is on the surface and the commitment", async () => {
+  it("the confirmation's canonical form names the scheme, the task, the reviewed contract, the operation, its records, parameters, data and the surface; its digest is on the surface and the commitment", async () => {
     const s = await project(real);
     const cred = await s.credential();
     const j = await toConfirmation(s, cred.principal);
     const stored = surfaceRow(s, j.surface.surfaceId);
     expect(stored.confirmation_sha256).toBe(sha256(stored.confirmation_json));
     const canonical = JSON.parse(stored.confirmation_json);
-    expect(Object.keys(canonical)).toEqual(["data", "operation", "parameters", "records", "scheme", "surface", "task"]);
-    expect(canonical).toMatchObject({ scheme: "composer.confirmation/1", task: { id: "reserve-hotel", version: 1 }, operation: { kind: "hotel.reserve", action: "reserve", entity: { intentId: j.held.intentId } }, data: { confirmation: j.held.confirmation } });
+    expect(Object.keys(canonical)).toEqual(["contract", "data", "operation", "parameters", "records", "scheme", "surface", "task"]);
+    expect(canonical.contract).toMatchObject({ id: "reserve-hotel/1:hotel-results/3", definitionSha256: s.refs["hotel-results"].definitionSha256, state: "confirm" });
+    expect(canonical).toMatchObject({ scheme: "composer.confirmation/2", task: { id: "reserve-hotel", version: 1 }, operation: { kind: "hotel.reserve", action: "reserve", entity: { intentId: j.held.intentId } }, data: { confirmation: j.held.confirmation } });
     expect(canonical.surface).toEqual({ surfaceId: j.surface.surfaceId, composition: "hotel-results", version: 3, definitionSha256: s.refs["hotel-results"].definitionSha256, state: "confirm" });
     expect(canonical.parameters).toEqual({ intentId: j.held.intentId, hotelId: j.held.confirmation.hotelId, checkIn: j.held.confirmation.checkIn, checkOut: j.held.confirmation.checkOut, guests: 2, nights: j.held.confirmation.nights, total: j.held.confirmation.total, currency: "USD" });
     expect(Object.keys(canonical.records).sort()).toEqual(["choice", "hold", "intent", "ordinal", "search"]);

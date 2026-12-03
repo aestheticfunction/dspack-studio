@@ -18,6 +18,7 @@
  * reason string, a tool's free-text input or summary, a private value (decision 182).
  */
 import { canonical, confirmationCanonical, shows, visibleText } from "./confirmation";
+import { contractFor, type ConfirmationContract } from "./confirmation-contracts";
 import { lastWithdrawalGeneration, safetyIssues, withdrawalFor, type AuthorityRecord } from "@dspack-studio/composer-core/authority";
 import { deepFreeze, instantiate, judgeAction, judgeSettle, parseActionMessage, PIN_FIELDS, type ActionEvent, type ActionRefusal, type ActionState, type BoundAction, type CompositionDefinition, type Instance, type IssuedSurface, type MessageIssue, type Outcome, type Pins } from "@dspack-studio/composer-core/compositions";
 import { evaluateCompletion, type SessionRecord } from "@dspack-studio/composer-core/tasks";
@@ -547,30 +548,51 @@ export class Execution {
     const bound = this.publication(this.store, pre.r.publication_id);
     if (!bound || this.core.publicationState(this.store, bound, pins) !== "live") throw new Refusal("not-published");
     const surfaceId = `surface-${newId()}`;
-    const made = await instantiate(this.core.engine.governors[protocol], definition, { surfaceId, ...(b.data ? { data: b.data } : {}), ...(b.state ? { state: b.state } : {}), ...(b.parameters ? { parameters: b.parameters } : {}) });
-    // The engine's reason text is dropped here: a stage code only.
-    if (!made.ok) throw new Refusal(made.stage as RefusalCode);
-    const instance = made.instance;
-    if (privateInInstance(instance)) throw new Refusal("private-input-unsupported");
-    const envelope = (instance.messages[0] as { version?: unknown } | undefined)?.version;
-    const catalogId = catalogOf(instance.messages);
-    if (typeof envelope !== "string" || typeof catalogId !== "string" || pinsText(instance.pins) !== pins) throw new Refusal("authority-unavailable");
-    // B2: a surface carrying the task's consequential action confirms exactly what the server's records say.
+    /** The governed instance for this input, with the checks every issued surface passes. */
+    const emit = async (input: { data?: Json; state?: string; parameters?: Json }) => {
+      const made = await instantiate(this.core.engine.governors[protocol], definition, { surfaceId, ...(input.data ? { data: input.data } : {}), ...(input.state ? { state: input.state } : {}), ...(input.parameters ? { parameters: input.parameters } : {}) });
+      // The engine's reason text is dropped here: a stage code only.
+      if (!made.ok) throw new Refusal(made.stage as RefusalCode);
+      const instance = made.instance;
+      if (privateInInstance(instance)) throw new Refusal("private-input-unsupported");
+      const envelope = (instance.messages[0] as { version?: unknown } | undefined)?.version;
+      const catalogId = catalogOf(instance.messages);
+      if (typeof envelope !== "string" || typeof catalogId !== "string" || pinsText(instance.pins) !== pins) throw new Refusal("authority-unavailable");
+      return { instance, envelope, catalogId };
+    };
+    let { instance, envelope, catalogId } = await emit(b);
+    const identityOf = () => ({ surfaceId, composition: ref.composition, version: ref.version, definitionSha256: row.definition_sha256, state: instance.state });
+    // B2: a surface carrying any consequential action is a confirmation surface. It is issued only under a reviewed
+    // confirmation contract for exactly this task, definition and state (confirmation-contracts.ts), and only from what
+    // the server's records say.
     const task = taskFor(pre.s.task_id, pre.s.task_version);
-    const confirms = !!task && instance.actions.some((x) => x.consequential && x.name === task.operation.action);
-    const identity = { surfaceId, composition: ref.composition, version: ref.version, definitionSha256: row.definition_sha256, state: instance.state };
+    const contractQuery = { task: task ? { id: task.contract.id, version: task.contract.version, action: task.operation.action } : null, composition: ref.composition, version: ref.version, definitionSha256: row.definition_sha256, actions: definition.actions, state: instance.state };
+    let contract: ConfirmationContract | null = null;
     let confirmation: { canonical: string; sha256: string } | null = null;
-    if (confirms) {
-      const c = task!.operation.confirm(this.store, { sessionId: pre.s.session_id, issuedSeq: Number.MAX_SAFE_INTEGER });
+    if (instance.actions.some((x) => x.consequential)) {
+      contract = contractFor(contractQuery);
+      if (!task || !contract) throw new Refusal("ineligible", [{ field: "reference", code: "unknown" }], 0, { reason: "contract" });
+      // No parameters, and no data but the contract's: its material data and the context its template never reads.
+      if (b.parameters && Object.keys(b.parameters).length > 0) throw new Refusal("ineligible", [{ field: "parameters", code: "unexpected" }], 0, { reason: "contract" });
+      const allowed = [...contract.material, ...contract.context];
+      if (Object.keys(b.data ?? {}).some((k) => !allowed.includes(k))) throw new Refusal("ineligible", [{ field: "data", code: "unexpected" }], 0, { reason: "contract" });
+      const c = task.operation.confirm(this.store, { sessionId: pre.s.session_id, issuedSeq: Number.MAX_SAFE_INTEGER });
       if ("refusal" in c) throw new Refusal("ineligible", [], 0, { reason: c.refusal });
+      // The task's snapshot supplies exactly the contract's material data.
+      if (canonical(Object.keys(c.snapshot.data).sort()) !== canonical([...contract.material].sort())) throw new Refusal("authority-unavailable");
       // The agent's data states exactly the server's material data; the agent never determines what is confirmed.
       if (Object.entries(c.snapshot.data).some(([k, v]) => canonical(b.data?.[k]) !== canonical(v))) throw new Refusal("ineligible", [{ field: "data", code: "mismatch" }], 0, { reason: "confirmation" });
-      // The emitted surface shows each material detail as text, not only in an action's context.
+      // The surface a person sees is built again from the server's own values, in the contract's state.
+      const context = Object.fromEntries(Object.entries(b.data ?? {}).filter(([k]) => contract!.context.includes(k)));
+      ({ instance, envelope, catalogId } = await emit({ data: { ...context, ...structuredClone(c.snapshot.data) }, state: contract.state }));
+      if (contractFor({ ...contractQuery, state: instance.state }) !== contract) throw new Refusal("ineligible", [{ field: "reference", code: "unknown" }], 0, { reason: "contract" });
+      // A consistency check only (confirmation.ts): each material detail appears somewhere in the emitted strings.
       const text = visibleText(instance.messages);
       if (c.snapshot.shown.some((t) => !shows(text, t))) throw new Refusal("ineligible", [{ field: "reference", code: "mismatch" }], 0, { reason: "confirmation" });
-      const canon = confirmationCanonical(task!, identity, c.snapshot);
+      const canon = confirmationCanonical(task, contract, identityOf(), c.snapshot);
       confirmation = { canonical: canon, sha256: await sha256Hex(canon) };
     }
+    const identity = identityOf();
     return this.decide(
       a,
       "session",
@@ -593,7 +615,7 @@ export class Execution {
           // The records may have changed since the preparation: the snapshot is derived again, here, and must be the same.
           const c = task!.operation.confirm(tx, { sessionId: s.session_id, issuedSeq: Number.MAX_SAFE_INTEGER });
           if ("refusal" in c) throw new Refusal("ineligible", [], 0, { reason: c.refusal });
-          if (confirmationCanonical(task!, identity, c.snapshot) !== confirmation.canonical) throw new Refusal("ineligible", [], 0, { reason: "confirmation" });
+          if (confirmationCanonical(task!, contract!, identity, c.snapshot) !== confirmation.canonical) throw new Refusal("ineligible", [], 0, { reason: "confirmation" });
         }
         return { s, r, pub, count };
       },
@@ -847,12 +869,17 @@ export class Execution {
     }
     // 5. Consequential: the task's adapter, the operation from server records, capacity, and the operation lock.
     if (!task || task.operation.action !== judged.action.name || surface.step === null || !(task.contract.steps[surface.step]?.actions ?? []).some((x) => x.name === judged.action.name && x.consequential)) return refuse(new Refusal("no-adapter"));
+    // B2: the reviewed confirmation contract, found again for the surface's own definition and state. A surface with no
+    // contract in the registry now (never one, or one since removed) executes nothing.
+    const contract = contractFor({ task: { id: task.contract.id, version: task.contract.version, action: task.operation.action }, composition: surface.composition, version: surface.version, definitionSha256: surface.definition_sha256, actions: prepared!.definition.actions, state: surface.state_id });
+    if (!contract || contract.action.name !== judged.action.name) return refuse(new Refusal("ineligible", [], 0, { reason: "contract" }));
     const derived = task.operation.derive(tx, { sessionId: s.session_id, payload: judged.action.payload, issuedSeq: surface.issued_seq });
     if ("refusal" in derived) return refuse(new Refusal("ineligible", [], 0, { reason: derived.refusal }));
-    // B2: what this acceptance would execute is exactly what the surface confirmed, derived again in this commit, and
-    // the stored confirmation is the one its digest names (hashed in the preparation, from the same immutable row).
+    // B2: what this acceptance would execute is exactly what the surface confirmed under that contract, derived again in
+    // this commit, and the stored confirmation is the one its digest names (hashed in the preparation, from the same
+    // immutable row).
     const confirmed = tx.one<{ confirmation_json: string | null; confirmation_sha256: string | null }>(`SELECT confirmation_json, confirmation_sha256 FROM surfaces WHERE surface_id = ?`, surface.surface_id)!;
-    const now = confirmationCanonical(task, { surfaceId: surface.surface_id, composition: surface.composition, version: surface.version, definitionSha256: surface.definition_sha256, state: surface.state_id }, derived.snapshot);
+    const now = confirmationCanonical(task, contract, { surfaceId: surface.surface_id, composition: surface.composition, version: surface.version, definitionSha256: surface.definition_sha256, state: surface.state_id }, derived.snapshot);
     const digest = prepared!.confirmation;
     if (!confirmed.confirmation_json || !confirmed.confirmation_sha256 || !digest || confirmed.confirmation_json !== now || digest.json !== confirmed.confirmation_json || digest.sha256 !== confirmed.confirmation_sha256) return refuse(new Refusal("ineligible", [], 0, { reason: "confirmation" }));
     if (!prepared!.operation || operationEntityJson(derived.entity) !== prepared!.operation.entity) return refuse(new Refusal("conflict"));
