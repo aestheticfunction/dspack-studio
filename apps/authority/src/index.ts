@@ -28,6 +28,8 @@ import { allowedDetail, HTTP_STATUS, Refusal, refusalBody } from "./refusals";
 import { COMMITMENT_KEY } from "./execution";
 import { check, COMPOSITION_ID, opaque, PROTOCOLS, read, ROLES, SCHEMA } from "./schema";
 import { TOOL_NAMES } from "./tasks";
+import { TASK_IDS } from "./agent/discovery";
+import { handleMcp } from "./agent/mcp";
 
 // Startup: the engine, from the build-time gate preparation verified against its lock. No fallback.
 const engine = await createEngine(artifact, lock, SOURCE_SHA256);
@@ -89,8 +91,9 @@ const ROUTES: Route[] = [
 ];
 
 /**
- * The agent routes: S1c's whoami, and S0's S2b execution routes. The project comes from the credential, so no path
- * names it. Discovery and MCP are S3.
+ * The agent routes: S1c's whoami, S0's S2b execution routes, and S3's discovery routes. The project comes from the
+ * credential, so no path names it. The MCP endpoint (`/agent/v1/mcp`) is its own transport (agent/mcp.ts), delegating
+ * to the discovery and completeness operations below.
  */
 const AGENT_ROUTES: Route[] = [
   { name: "agent.whoami", method: "GET", path: ["whoami"], op: "agent-whoami" },
@@ -103,6 +106,11 @@ const AGENT_ROUTES: Route[] = [
   { name: "action.submit", method: "POST", path: ["sessions", ":session", "actions"], op: "action-submit", raw: true, sse: "action" },
   { name: "commitment.read", method: "GET", path: ["sessions", ":session", "commitments", ":key"], op: "commitment-read" },
   { name: "completeness.read", method: "GET", path: ["sessions", ":session", "completeness"], op: "completeness-read" },
+  // S3: discovery (the discover scope), evaluated in the request
+  { name: "discovery.compositions", method: "GET", path: ["compositions"], op: "discovery-compositions" },
+  { name: "discovery.reference", method: "POST", path: ["references", "check"], op: "discovery-reference" },
+  { name: "discovery.tasks", method: "GET", path: ["tasks"], op: "discovery-tasks" },
+  { name: "discovery.task", method: "POST", path: ["tasks", ":task", "check"], op: "discovery-task" },
 ];
 
 function match(method: string, pathname: string): { route: Route; params: Record<string, string>; agent: boolean } | null {
@@ -335,17 +343,43 @@ async function agentOperation(route: Route, request: Request, env: Env, url: URL
     if (!TOOL_NAMES.includes(params.tool)) throw new Refusal("unknown", [{ field: "tool", code: "unknown" }]);
     internal.tool = params.tool;
   }
+  if (params.task !== undefined) {
+    if (!TASK_IDS.includes(params.task)) throw new Refusal("unknown", [{ field: "task", code: "unknown" }]);
+    internal.task = params.task;
+  }
   if (params.protocol !== undefined) {
     if (!(PROTOCOLS as readonly string[]).includes(params.protocol)) throw new Refusal("unknown", [{ field: "protocolVersion", code: "unknown" }]);
     internal.protocol = params.protocol as InternalRequest["params"]["protocol"];
   }
   if (params.key !== undefined) internal.key = commitmentKey(params.key);
+  return callAgent(env, presented, route.op!, internal, b);
+}
+
+/** One agent operation for a presented credential: the directory routes it to its project's object, which decides. */
+async function callAgent(env: Env, presented: { credentialId: string; secret: string }, op: Op, params: InternalRequest["params"], b: unknown): Promise<InternalResponse> {
   const secretSha256 = await secretDigest(presented.secret);
   const routed = await agentRoute(env.DIRECTORY, presented.credentialId, principalLimits(env)!);
   if (routed.toolchain.build !== engine.build) throw new Refusal("authority-unavailable");
   if (!routed.locator) throw new Refusal("unauthenticated");
   const principal: AgentPrincipal = { kind: "agent", tenantId: routed.locator.tenantId, projectId: routed.locator.projectId, credentialId: presented.credentialId, secretSha256, readAt: routed.readAt, toolchain: routed.toolchain };
-  return callProject(projectStub(env, principal.tenantId, principal.projectId), { principal, op: route.op!, params: internal, body: b });
+  return callProject(projectStub(env, principal.tenantId, principal.projectId), { principal, op, params, body: b });
+}
+
+/** The MCP endpoint (S3): the transport is agent/mcp.ts; each tool is one agent operation, called as a route calls it. */
+function mcp(request: Request, env: Env) {
+  return handleMcp(request, {
+    allowedOrigins: (env.ALLOWED_ORIGINS ?? "").split(",").map((o) => o.trim()).filter(Boolean),
+    presented: (r) => parseBearer(r.headers.get("Authorization")) !== null,
+    readBody: (r) => body(r, LIMITS.other, true),
+    async call(r, c) {
+      try {
+        return await callAgent(env, parseBearer(r.headers.get("Authorization"))!, c.op, c.params, c.body);
+      } catch (error) {
+        if (error instanceof Refusal) return { status: HTTP_STATUS[error.code], ok: false, refusal: refusalBody(error) as InternalResponse["refusal"], fenced: false };
+        throw error;
+      }
+    },
+  });
 }
 
 /**
@@ -382,6 +416,16 @@ async function handle(request: Request, env: Env): Promise<{ status: number; bod
   const config = accessConfig(env);
   if (!config || !env.DIRECTORY || !env.PROJECTS || !env.ADAPTERS || !principalLimits(env)) throw Object.assign(new Refusal("authority-unavailable"), { route: "none" });
   const url = new URL(request.url);
+  if (url.pathname === "/agent/v1/mcp") {
+    // ID-7: the MCP endpoint reads only the credential, like every agent route.
+    try {
+      if (url.search !== "") return { status: 400, body: {}, route: "mcp", code: "invalid-request", response: new Response(JSON.stringify({ jsonrpc: "2.0", error: { code: -32600, message: "Invalid Request" } }), { status: 400, headers: HEADERS }) };
+      const m = await mcp(request, env);
+      return { status: m.response.status, body: {}, route: "mcp", ...(m.code ? { code: m.code } : {}), response: m.response };
+    } catch (error) {
+      throw Object.assign(error instanceof Error ? error : new Error("unknown"), { route: "mcp" });
+    }
+  }
   const found = match(request.method, url.pathname);
   if (!found) throw Object.assign(new Refusal("invalid-request"), { route: "none" });
   const { route, params, agent } = found;

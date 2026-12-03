@@ -23,7 +23,8 @@ import { MIGRATIONS, SCHEMA_VERSION } from "./project-schema";
 import { HTTP_STATUS, Refusal, refusalBody, type FieldCode } from "./refusals";
 import { COMPOSITION_ID, CREDENTIAL_LIMITS, OPAQUE_ID, PROTOCOLS, ROLES, SCOPES, check, read, type Protocol, type Role, type Scope } from "./schema";
 import { Store, type Tx } from "./store";
-import { COMMITMENT_KEY, Execution, RECOVERY, recoveryFloor } from "./execution";
+import { COMMITMENT_KEY, Execution, RECOVERY, recoveryFloor, type Core } from "./execution";
+import { Discovery } from "./agent/discovery";
 import { TOOL_NAMES } from "./tasks";
 
 type Json = Record<string, any>;
@@ -141,6 +142,13 @@ const NEEDS: Record<(typeof OPS)[number], { roles: Role[]; admin?: true } | null
   "action-submit": null,
   "commitment-read": null,
   "completeness-read": null,
+  // S3: discovery and the MCP endpoint check the discover scope instead (and the session scope, for completeness).
+  "discovery-compositions": null,
+  "discovery-reference": null,
+  "discovery-tasks": null,
+  "discovery-task": null,
+  "mcp-standing": null,
+  "mcp-completeness": null,
   commitments: { roles: ["approver"] },
   "commitment-settle": { roles: ["approver"] },
 };
@@ -177,6 +185,12 @@ const AUDIT_OP: Record<(typeof OPS)[number], string> = {
   "action-submit": "action.submit",
   "commitment-read": "commitment.read",
   "completeness-read": "completeness.read",
+  "discovery-compositions": "discovery.compositions",
+  "discovery-reference": "discovery.reference",
+  "discovery-tasks": "discovery.tasks",
+  "discovery-task": "discovery.task",
+  "mcp-standing": "mcp.standing",
+  "mcp-completeness": "completeness.read",
   commitments: "read.commitments",
   "commitment-settle": "commitment.settle",
 };
@@ -246,6 +260,7 @@ export function projectCore(engine: () => Engine) {
     private readonly store: Store;
     private unavailable = false;
     private readonly exec: Execution;
+    private readonly discovery: Discovery;
 
     constructor(
       private readonly ctx: ObjectContext,
@@ -253,7 +268,7 @@ export function projectCore(engine: () => Engine) {
     ) {
       this.store = new Store(ctx.storage.sql, ctx.storage as DurableObjectStorage);
       const self = this;
-      this.exec = new Execution({
+      const core: Core = {
         store: this.store,
         get engine() {
           return engine();
@@ -271,7 +286,9 @@ export function projectCore(engine: () => Engine) {
         publicationState: (r, pub, pins) => this.publicationState(r, pub, pins),
         setAlarm: (at) => this.ctx.storage.setAlarm(at),
         auditPerson: (tx, personId, op, subject, outcome) => this.audit(tx, { personId } as Principal, op, { subject }, outcome),
-      });
+      };
+      this.exec = new Execution(core);
+      this.discovery = new Discovery(core, this.exec);
       // Every wake of the object re-arms the alarm from both queues (decision 184).
       ctx.blockConcurrencyWhile(async () => {
         this.migrate();
@@ -654,6 +671,19 @@ export function projectCore(engine: () => Engine) {
           return this.exec.readCommitment(a, params.session, params.key);
         case "completeness-read":
           return this.exec.completeness(a, params.session);
+        // S3: discovery, and the MCP endpoint's standing and completeness (the same operations, the same gates)
+        case "discovery-compositions":
+          return this.discovery.compositions(a, params.protocol);
+        case "discovery-reference":
+          return this.discovery.checkReference(a, req.body);
+        case "discovery-tasks":
+          return this.discovery.tasks(a);
+        case "discovery-task":
+          return this.discovery.checkTask(a, params.task, req.body);
+        case "mcp-standing":
+          return this.discovery.standing(a);
+        case "mcp-completeness":
+          return this.exec.completeness(a, params.session, "mcp");
       }
       throw new Refusal("invalid-request");
     }

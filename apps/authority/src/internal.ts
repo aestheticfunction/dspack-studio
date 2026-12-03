@@ -13,6 +13,8 @@ export const OPS = [
   // S2b: the agent's execution routes, and a person's view and settlement of commitments
   "agent-versions", "agent-catalog", "session-open", "session-end", "surface-issue", "tool-call", "action-submit", "commitment-read", "completeness-read",
   "commitments", "commitment-settle",
+  // S3: discovery (the HTTP routes and the MCP endpoint's tools, one operation each), and what MCP adds
+  "discovery-compositions", "discovery-reference", "discovery-tasks", "discovery-task", "mcp-standing", "mcp-completeness",
 ] as const;
 export type Op = (typeof OPS)[number];
 
@@ -77,12 +79,12 @@ export const BARRIER_OPS: readonly Op[] = ["submit", "submit-packaged", "validat
  * opening sessions, issuing surfaces and consequential acceptance, in the object (execution.ts); ending a session,
  * reads, tool calls and recovery continue.
  */
-export const AGENT_OPS: readonly Op[] = ["agent-whoami", "agent-versions", "agent-catalog", "session-open", "session-end", "surface-issue", "tool-call", "action-submit", "commitment-read", "completeness-read"];
+export const AGENT_OPS: readonly Op[] = ["agent-whoami", "agent-versions", "agent-catalog", "session-open", "session-end", "surface-issue", "tool-call", "action-submit", "commitment-read", "completeness-read", "discovery-compositions", "discovery-reference", "discovery-tasks", "discovery-task", "mcp-standing", "mcp-completeness"];
 
 export interface InternalRequest {
   principal: Principal | AgentPrincipal;
   op: Op;
-  params: { composition?: string; version?: number; person?: string; role?: string; after?: number; publication?: string; credential?: string; session?: string; tool?: string; key?: string; protocol?: "0.9.1" | "1.0"; status?: "pending" | "succeeded" | "failed" | "unknown" };
+  params: { composition?: string; version?: number; person?: string; role?: string; after?: number; publication?: string; credential?: string; session?: string; tool?: string; key?: string; task?: string; protocol?: "0.9.1" | "1.0"; status?: "pending" | "succeeded" | "failed" | "unknown" };
   /** For a role grant: the person granted, as the directory has them now. */
   target?: { personId: string; epoch: number; status: string };
   /**
