@@ -1,0 +1,697 @@
+{
+ "recorded": "2026-12-03T20:48:56.393Z",
+ "host": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "cores": 4,
+  "loadavg1m": 2.23,
+  "node": "v22.23.5"
+ },
+ "runtime": {
+  "miniflare": "5.20261113.0-beta",
+  "compatibilityDate": "2026-08-08",
+  "compatibilityFlags": [],
+  "bindings": [
+   "PROJECTS (SQLite Durable Object)",
+   "ADAPTERS (SQLite Durable Object, S2b)",
+   "DIRECTORY (D1)",
+   "ACCESS_ISSUER",
+   "ACCESS_AUD"
+  ],
+  "keys": "the issuer's published keys, answered locally"
+ },
+ "runs": 15,
+ "control": {
+  "cpuMs": {
+   "n": 15,
+   "min": 141.6,
+   "median": 160.5,
+   "p90": 220,
+   "max": 239.4
+  },
+  "busiestThreadCpuMs": {
+   "n": 15,
+   "min": 131.2,
+   "median": 148.6,
+   "p90": 207.5,
+   "max": 225.1
+  },
+  "wallClockMs": {
+   "n": 15,
+   "min": 154.3,
+   "median": 183,
+   "p90": 239.9,
+   "max": 253.4
+  },
+  "samplesRaw": {
+   "cpuMs": [
+    239,
+    143,
+    220,
+    152,
+    160,
+    160,
+    201,
+    213,
+    175,
+    213,
+    158,
+    148,
+    142,
+    194,
+    152
+   ],
+   "busiestThreadCpuMs": [
+    225,
+    132,
+    208,
+    140,
+    148,
+    149,
+    187,
+    199,
+    164,
+    198,
+    145,
+    137,
+    131,
+    180,
+    142
+   ],
+   "wallClockMs": [
+    253,
+    158,
+    240,
+    167,
+    181,
+    172,
+    214,
+    231,
+    196,
+    234,
+    183,
+    161,
+    154,
+    207,
+    166
+   ]
+  }
+ },
+ "s1b": {
+  "bundle": {
+   "bytes": 2209360,
+   "gzipBytes": 368661,
+   "externalImports": [
+    "cloudflare:workers",
+    "cloudflare:workers"
+   ]
+  },
+  "workerd": {
+   "cpuMs": {
+    "entry": {
+     "n": 15,
+     "min": 334.6,
+     "median": 365.6,
+     "p90": 449.4,
+     "max": 473.5
+    },
+    "minusControl": {
+     "n": 15,
+     "min": 102.4,
+     "median": 211,
+     "p90": 265.5,
+     "max": 266.6
+    }
+   },
+   "busiestThreadCpuMs": {
+    "entry": {
+     "n": 15,
+     "min": 276.5,
+     "median": 295.7,
+     "p90": 378.9,
+     "max": 404.8
+    },
+    "minusControl": {
+     "n": 15,
+     "min": 51.4,
+     "median": 147.9,
+     "p90": 205.5,
+     "max": 210.5
+    }
+   },
+   "wallClockMs": {
+    "entry": {
+     "n": 15,
+     "min": 318.1,
+     "median": 346.1,
+     "p90": 427.2,
+     "max": 457
+    },
+    "minusControl": {
+     "n": 15,
+     "min": 74.8,
+     "median": 164,
+     "p90": 220.6,
+     "max": 248.8
+    }
+   },
+   "samplesRaw": {
+    "cpuMs": [
+     342,
+     360,
+     474,
+     366,
+     427,
+     350,
+     449,
+     356,
+     364,
+     403,
+     369,
+     335,
+     407,
+     346,
+     412
+    ],
+    "busiestThreadCpuMs": [
+     276,
+     286,
+     405,
+     288,
+     353,
+     289,
+     379,
+     285,
+     296,
+     321,
+     302,
+     277,
+     342,
+     283,
+     331
+    ],
+    "wallClockMs": [
+     328,
+     335,
+     457,
+     331,
+     401,
+     337,
+     427,
+     337,
+     343,
+     374,
+     346,
+     318,
+     403,
+     355,
+     379
+    ]
+   },
+   "samplesMinusControl": {
+    "cpuMs": [
+     102,
+     216,
+     254,
+     213,
+     267,
+     190,
+     249,
+     144,
+     188,
+     190,
+     211,
+     187,
+     265,
+     153,
+     260
+    ],
+    "busiestThreadCpuMs": [
+     51,
+     154,
+     197,
+     148,
+     206,
+     141,
+     192,
+     86,
+     131,
+     124,
+     157,
+     140,
+     211,
+     103,
+     189
+    ],
+    "wallClockMs": [
+     75,
+     177,
+     217,
+     164,
+     221,
+     165,
+     213,
+     106,
+     147,
+     140,
+     163,
+     157,
+     249,
+     148,
+     213
+    ]
+   }
+  }
+ },
+ "s1aB1": {
+  "bundle": {
+   "bytes": 1223736,
+   "gzipBytes": 201563,
+   "externalImports": []
+  },
+  "workerd": {
+   "cpuMs": {
+    "entry": {
+     "n": 15,
+     "min": 290.4,
+     "median": 340,
+     "p90": 441.3,
+     "max": 474.5
+    },
+    "minusControl": {
+     "n": 15,
+     "min": 51,
+     "median": 161.1,
+     "p90": 288.5,
+     "max": 314.2
+    }
+   },
+   "busiestThreadCpuMs": {
+    "entry": {
+     "n": 15,
+     "min": 235.2,
+     "median": 275.3,
+     "p90": 379.2,
+     "max": 419.1
+    },
+    "minusControl": {
+     "n": 15,
+     "min": 10.1,
+     "median": 121.3,
+     "p90": 237.9,
+     "max": 271.5
+    }
+   },
+   "wallClockMs": {
+    "entry": {
+     "n": 15,
+     "min": 269.8,
+     "median": 309.7,
+     "p90": 418.6,
+     "max": 457.1
+    },
+    "minusControl": {
+     "n": 15,
+     "min": 16.4,
+     "median": 134.7,
+     "p90": 255,
+     "max": 276.4
+    }
+   },
+   "samplesRaw": {
+    "cpuMs": [
+     290,
+     432,
+     304,
+     390,
+     475,
+     320,
+     323,
+     441,
+     340,
+     341,
+     369,
+     300,
+     303,
+     416,
+     311
+    ],
+    "busiestThreadCpuMs": [
+     235,
+     370,
+     251,
+     337,
+     419,
+     270,
+     264,
+     379,
+     277,
+     275,
+     308,
+     253,
+     255,
+     354,
+     253
+    ],
+    "wallClockMs": [
+     270,
+     413,
+     298,
+     391,
+     457,
+     309,
+     301,
+     419,
+     310,
+     316,
+     344,
+     287,
+     289,
+     396,
+     296
+    ]
+   },
+   "samplesMinusControl": {
+    "cpuMs": [
+     51,
+     288,
+     84,
+     238,
+     314,
+     160,
+     122,
+     229,
+     165,
+     128,
+     211,
+     152,
+     161,
+     223,
+     159
+    ],
+    "busiestThreadCpuMs": [
+     10,
+     238,
+     43,
+     197,
+     271,
+     121,
+     77,
+     180,
+     113,
+     78,
+     164,
+     116,
+     124,
+     173,
+     111
+    ],
+    "wallClockMs": [
+     16,
+     255,
+     58,
+     224,
+     276,
+     137,
+     87,
+     187,
+     114,
+     82,
+     161,
+     125,
+     135,
+     189,
+     129
+    ]
+   }
+  }
+ },
+ "s1bServing": {
+  "codeGeneration": {
+   "atStartup": 23,
+   "whileServing": 0
+  },
+  "requestWallClockMs": {
+   "whoami": {
+    "n": 1,
+    "min": 22,
+    "median": 22,
+    "p90": 22,
+    "max": 22
+   },
+   "project.create": {
+    "n": 4,
+    "min": 5,
+    "median": 5,
+    "p90": 12,
+    "max": 12
+   },
+   "first request to a new project object": {
+    "n": 1,
+    "min": 21,
+    "median": 21,
+    "p90": 21,
+    "max": 21
+   },
+   "role.grant": {
+    "n": 12,
+    "min": 7,
+    "median": 9,
+    "p90": 17,
+    "max": 26
+   },
+   "candidate.packaged": {
+    "n": 3,
+    "min": 8,
+    "median": 9,
+    "p90": 10,
+    "max": 10
+   },
+   "definition.validate": {
+    "n": 11,
+    "min": 8,
+    "median": 9,
+    "p90": 14,
+    "max": 21
+   },
+   "read.authority": {
+    "n": 8,
+    "min": 5,
+    "median": 5,
+    "p90": 7,
+    "max": 7
+   },
+   "definition.approve": {
+    "n": 8,
+    "min": 5,
+    "median": 6,
+    "p90": 9,
+    "max": 9
+   },
+   "definition.withdraw": {
+    "n": 3,
+    "min": 5,
+    "median": 6,
+    "p90": 7,
+    "max": 7
+   },
+   "definition.restore": {
+    "n": 3,
+    "min": 6,
+    "median": 6,
+    "p90": 9,
+    "max": 9
+   },
+   "read.definitions": {
+    "n": 3,
+    "min": 4,
+    "median": 4,
+    "p90": 5,
+    "max": 5
+   },
+   "read.audit": {
+    "n": 3,
+    "min": 4,
+    "median": 4,
+    "p90": 4,
+    "max": 4
+   },
+   "candidate.submit": {
+    "n": 2,
+    "min": 8,
+    "median": 8,
+    "p90": 8,
+    "max": 8
+   },
+   "audience.create": {
+    "n": 1,
+    "min": 5,
+    "median": 5,
+    "p90": 5,
+    "max": 5
+   },
+   "publication.create": {
+    "n": 2,
+    "min": 6,
+    "median": 6,
+    "p90": 6,
+    "max": 6
+   },
+   "credential.issue": {
+    "n": 1,
+    "min": 9,
+    "median": 9,
+    "p90": 9,
+    "max": 9
+   },
+   "discovery.compositions": {
+    "n": 1,
+    "min": 9,
+    "median": 9,
+    "p90": 9,
+    "max": 9
+   },
+   "discovery.reference": {
+    "n": 2,
+    "min": 6,
+    "median": 6,
+    "p90": 6,
+    "max": 6
+   },
+   "discovery.tasks": {
+    "n": 1,
+    "min": 5,
+    "median": 5,
+    "p90": 5,
+    "max": 5
+   },
+   "discovery.task": {
+    "n": 1,
+    "min": 7,
+    "median": 7,
+    "p90": 7,
+    "max": 7
+   },
+   "mcp server/discover": {
+    "n": 1,
+    "min": 5,
+    "median": 5,
+    "p90": 5,
+    "max": 5
+   },
+   "mcp tools/list": {
+    "n": 1,
+    "min": 4,
+    "median": 4,
+    "p90": 4,
+    "max": 4
+   },
+   "mcp list_compositions": {
+    "n": 1,
+    "min": 6,
+    "median": 6,
+    "p90": 6,
+    "max": 6
+   },
+   "mcp get_composition": {
+    "n": 2,
+    "min": 5,
+    "median": 7,
+    "p90": 7,
+    "max": 7
+   },
+   "mcp list_tasks": {
+    "n": 1,
+    "min": 7,
+    "median": 7,
+    "p90": 7,
+    "max": 7
+   },
+   "mcp check_task": {
+    "n": 1,
+    "min": 8,
+    "median": 8,
+    "p90": 8,
+    "max": 8
+   },
+   "session.open": {
+    "n": 1,
+    "min": 8,
+    "median": 8,
+    "p90": 8,
+    "max": 8
+   },
+   "surface.issue": {
+    "n": 3,
+    "min": 6,
+    "median": 8,
+    "p90": 12,
+    "max": 12
+   },
+   "action.submit": {
+    "n": 2,
+    "min": 6,
+    "median": 8,
+    "p90": 8,
+    "max": 8
+   },
+   "tool.call": {
+    "n": 2,
+    "min": 6,
+    "median": 6,
+    "p90": 6,
+    "max": 6
+   },
+   "action.submit (consequential)": {
+    "n": 1,
+    "min": 8,
+    "median": 8,
+    "p90": 8,
+    "max": 8
+   },
+   "commitment.read": {
+    "n": 1,
+    "min": 14,
+    "median": 14,
+    "p90": 14,
+    "max": 14
+   },
+   "completeness.read": {
+    "n": 1,
+    "min": 7,
+    "median": 7,
+    "p90": 7,
+    "max": 7
+   },
+   "mcp get_task_completeness": {
+    "n": 1,
+    "min": 7,
+    "median": 7,
+    "p90": 7,
+    "max": 7
+   },
+   "session.end": {
+    "n": 1,
+    "min": 5,
+    "median": 5,
+    "p90": 5,
+    "max": 5
+   },
+   "person.invite": {
+    "n": 1,
+    "min": 6,
+    "median": 6,
+    "p90": 6,
+    "max": 6
+   },
+   "person.disable (fan-out to 4 projects)": {
+    "n": 1,
+    "min": 20,
+    "median": 20,
+    "p90": 20,
+    "max": 20
+   }
+  }
+ },
+ "targetMs": 700,
+ "platformLimitMs": 1000
+}

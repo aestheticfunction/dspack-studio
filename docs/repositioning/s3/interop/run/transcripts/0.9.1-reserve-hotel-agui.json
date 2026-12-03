@@ -1,0 +1,997 @@
+{
+ "protocolVersion": "0.9.1",
+ "task": "reserve-hotel",
+ "delivery": "agui",
+ "entries": [
+  {
+   "n": 1,
+   "step": "0.9.1/reserve-hotel/agui: session",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions",
+    "headers": {
+     "content-type": "application/json",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "protocolVersion": "0.9.1",
+     "task": {
+      "id": "reserve-hotel",
+      "version": 1
+     },
+     "references": [
+      {
+       "composition": "hotel-search",
+       "version": 2,
+       "definitionSha256": "fdd8c0e84890ef47c3985cf9ddce73e0cf4431eae95db44e7559819951cde7d8"
+      },
+      {
+       "composition": "hotel-results",
+       "version": 3,
+       "definitionSha256": "f58f9c98aa9de8a2a908515dfe10ed6c71999d1132ecf23e30454fae62dfd38e"
+      }
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "ok": true,
+     "result": {
+      "sessionId": "afebeaf1bc204350a9ed01a7f114f88c",
+      "protocolVersion": "0.9.1",
+      "expiresAt": 1796417130249,
+      "task": {
+       "id": "reserve-hotel",
+       "version": 1
+      },
+      "references": [
+       {
+        "composition": "hotel-search",
+        "version": 2,
+        "definitionSha256": "fdd8c0e84890ef47c3985cf9ddce73e0cf4431eae95db44e7559819951cde7d8",
+        "step": "search"
+       },
+       {
+        "composition": "hotel-results",
+        "version": 3,
+        "definitionSha256": "f58f9c98aa9de8a2a908515dfe10ed6c71999d1132ecf23e30454fae62dfd38e",
+        "step": "results"
+       }
+      ]
+     },
+     "authority": {
+      "generation": 0,
+      "sequence": 53
+     }
+    }
+   }
+  },
+  {
+   "n": 2,
+   "step": "0.9.1/reserve-hotel/agui: search",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/afebeaf1bc204350a9ed01a7f114f88c/surfaces",
+    "headers": {
+     "content-type": "application/json",
+     "accept": "text/event-stream",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "reference": {
+      "composition": "hotel-search",
+      "version": 2,
+      "definitionSha256": "fdd8c0e84890ef47c3985cf9ddce73e0cf4431eae95db44e7559819951cde7d8"
+     },
+     "data": {}
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "text/event-stream",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "events": [
+      {
+       "type": "RUN_STARTED",
+       "threadId": "afebeaf1bc204350a9ed01a7f114f88c",
+       "runId": "37107915c8754987b7b12957df7b3d66"
+      },
+      {
+       "type": "TOOL_CALL_START",
+       "toolCallId": "surface-daebf4241a444d99b6c58945d800d72a-a2ui",
+       "toolCallName": "generate_a2ui"
+      },
+      {
+       "type": "TOOL_CALL_ARGS",
+       "toolCallId": "surface-daebf4241a444d99b6c58945d800d72a-a2ui",
+       "delta": "{\"surfaceId\":\"surface-daebf4241a444d99b6c58945d800d72a\"}"
+      },
+      {
+       "type": "TOOL_CALL_END",
+       "toolCallId": "surface-daebf4241a444d99b6c58945d800d72a-a2ui"
+      },
+      {
+       "type": "TOOL_CALL_RESULT",
+       "messageId": "surface-daebf4241a444d99b6c58945d800d72a-a2ui-result",
+       "toolCallId": "surface-daebf4241a444d99b6c58945d800d72a-a2ui",
+       "content": "{\"a2ui_operations\":[{\"version\":\"v0.9\",\"createSurface\":{\"surfaceId\":\"surface-daebf4241a444d99b6c58945d800d72a\",\"catalogId\":\"https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json\",\"theme\":{\"agentDisplayName\":\"Astryx via dspack\"}}},{\"version\":\"v0.9\",\"updateComponents\":{\"surfaceId\":\"surface-daebf4241a444d99b6c58945d800d72a\",\"components\":[{\"id\":\"root\",\"component\":\"Card\",\"child\":\"root_col\"},{\"id\":\"text\",\"component\":\"Text\",\"variant\":\"h1\",\"text\":\"Find a hotel\"},{\"id\":\"destination\",\"component\":\"TextField\",\"label\":\"Destination\",\"placeholder\":\"City or area\",\"value\":{\"path\":\"/input/destination\"}},{\"id\":\"check_in\",\"component\":\"TextField\",\"label\":\"Check-in date\",\"placeholder\":\"YYYY-MM-DD\",\"value\":{\"path\":\"/input/checkIn\"}},{\"id\":\"check_out\",\"component\":\"TextField\",\"label\":\"Check-out date\",\"placeholder\":\"YYYY-MM-DD\",\"value\":{\"path\":\"/input/checkOut\"}},{\"id\":\"guests\",\"component\":\"TextField\",\"label\":\"Guests\",\"placeholder\":\"1 to 8\",\"value\":{\"path\":\"/input/guests\"}},{\"id\":\"search\",\"component\":\"Button\",\"label\":\"Search hotels\",\"variant\":\"primary\",\"action\":{\"event\":{\"name\":\"search\",\"context\":{\"destination\":{\"path\":\"/input/destination\"},\"checkIn\":{\"path\":\"/input/checkIn\"},\"checkOut\":{\"path\":\"/input/checkOut\"},\"guests\":{\"path\":\"/input/guests\"}}}}},{\"id\":\"root_col\",\"component\":\"Column\",\"children\":[\"text\",\"destination\",\"check_in\",\"check_out\",\"guests\",\"search\"]}]}},{\"version\":\"v0.9\",\"updateDataModel\":{\"surfaceId\":\"surface-daebf4241a444d99b6c58945d800d72a\",\"path\":\"/input\",\"value\":{\"destination\":\"\",\"checkIn\":\"\",\"checkOut\":\"\",\"guests\":\"\"}}}]}"
+      },
+      {
+       "type": "RUN_FINISHED",
+       "threadId": "afebeaf1bc204350a9ed01a7f114f88c",
+       "runId": "37107915c8754987b7b12957df7b3d66"
+      }
+     ],
+     "raw": "data: {\"type\":\"RUN_STARTED\",\"threadId\":\"afebeaf1bc204350a9ed01a7f114f88c\",\"runId\":\"37107915c8754987b7b12957df7b3d66\"}\n\ndata: {\"type\":\"TOOL_CALL_START\",\"toolCallId\":\"surface-daebf4241a444d99b6c58945d800d72a-a2ui\",\"toolCallName\":\"generate_a2ui\"}\n\ndata: {\"type\":\"TOOL_CALL_ARGS\",\"toolCallId\":\"surface-daebf4241a444d99b6c58945d800d72a-a2ui\",\"delta\":\"{\\\"surfaceId\\\":\\\"surface-daebf4241a444d99b6c58945d800d72a\\\"}\"}\n\ndata: {\"type\":\"TOOL_CALL_END\",\"toolCallId\":\"surface-daebf4241a444d99b6c58945d800d72a-a2ui\"}\n\ndata: {\"type\":\"TOOL_CALL_RESULT\",\"messageId\":\"surface-daebf4241a444d99b6c58945d800d72a-a2ui-result\",\"toolCallId\":\"surface-daebf4241a444d99b6c58945d800d72a-a2ui\",\"content\":\"{\\\"a2ui_operations\\\":[{\\\"version\\\":\\\"v0.9\\\",\\\"createSurface\\\":{\\\"surfaceId\\\":\\\"surface-daebf4241a444d99b6c58945d800d72a\\\",\\\"catalogId\\\":\\\"https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json\\\",\\\"theme\\\":{\\\"agentDisplayName\\\":\\\"Astryx via dspack\\\"}}},{\\\"version\\\":\\\"v0.9\\\",\\\"updateComponents\\\":{\\\"surfaceId\\\":\\\"surface-daebf4241a444d99b6c58945d800d72a\\\",\\\"components\\\":[{\\\"id\\\":\\\"root\\\",\\\"component\\\":\\\"Card\\\",\\\"child\\\":\\\"root_col\\\"},{\\\"id\\\":\\\"text\\\",\\\"component\\\":\\\"Text\\\",\\\"variant\\\":\\\"h1\\\",\\\"text\\\":\\\"Find a hotel\\\"},{\\\"id\\\":\\\"destination\\\",\\\"component\\\":\\\"TextField\\\",\\\"label\\\":\\\"Destination\\\",\\\"placeholder\\\":\\\"City or area\\\",\\\"value\\\":{\\\"path\\\":\\\"/input/destination\\\"}},{\\\"id\\\":\\\"check_in\\\",\\\"component\\\":\\\"TextField\\\",\\\"label\\\":\\\"Check-in date\\\",\\\"placeholder\\\":\\\"YYYY-MM-DD\\\",\\\"value\\\":{\\\"path\\\":\\\"/input/checkIn\\\"}},{\\\"id\\\":\\\"check_out\\\",\\\"component\\\":\\\"TextField\\\",\\\"label\\\":\\\"Check-out date\\\",\\\"placeholder\\\":\\\"YYYY-MM-DD\\\",\\\"value\\\":{\\\"path\\\":\\\"/input/checkOut\\\"}},{\\\"id\\\":\\\"guests\\\",\\\"component\\\":\\\"TextField\\\",\\\"label\\\":\\\"Guests\\\",\\\"placeholder\\\":\\\"1 to 8\\\",\\\"value\\\":{\\\"path\\\":\\\"/input/guests\\\"}},{\\\"id\\\":\\\"search\\\",\\\"component\\\":\\\"Button\\\",\\\"label\\\":\\\"Search hotels\\\",\\\"variant\\\":\\\"primary\\\",\\\"action\\\":{\\\"event\\\":{\\\"name\\\":\\\"search\\\",\\\"context\\\":{\\\"destination\\\":{\\\"path\\\":\\\"/input/destination\\\"},\\\"checkIn\\\":{\\\"path\\\":\\\"/input/checkIn\\\"},\\\"checkOut\\\":{\\\"path\\\":\\\"/input/checkOut\\\"},\\\"guests\\\":{\\\"path\\\":\\\"/input/guests\\\"}}}}},{\\\"id\\\":\\\"root_col\\\",\\\"component\\\":\\\"Column\\\",\\\"children\\\":[\\\"text\\\",\\\"destination\\\",\\\"check_in\\\",\\\"check_out\\\",\\\"guests\\\",\\\"search\\\"]}]}},{\\\"version\\\":\\\"v0.9\\\",\\\"updateDataModel\\\":{\\\"surfaceId\\\":\\\"surface-daebf4241a444d99b6c58945d800d72a\\\",\\\"path\\\":\\\"/input\\\",\\\"value\\\":{\\\"destination\\\":\\\"\\\",\\\"checkIn\\\":\\\"\\\",\\\"checkOut\\\":\\\"\\\",\\\"guests\\\":\\\"\\\"}}}]}\"}\n\ndata: {\"type\":\"RUN_FINISHED\",\"threadId\":\"afebeaf1bc204350a9ed01a7f114f88c\",\"runId\":\"37107915c8754987b7b12957df7b3d66\"}\n\n"
+    }
+   }
+  },
+  {
+   "n": 3,
+   "step": "0.9.1/reserve-hotel/agui: search",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/afebeaf1bc204350a9ed01a7f114f88c/actions",
+    "headers": {
+     "content-type": "application/json",
+     "accept": "text/event-stream",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "version": "v0.9",
+     "action": {
+      "name": "search",
+      "surfaceId": "surface-daebf4241a444d99b6c58945d800d72a",
+      "sourceComponentId": "search",
+      "timestamp": "2026-12-03T20:45:30.355Z",
+      "context": {
+       "destination": "Lisbon",
+       "checkIn": "2027-01-19",
+       "checkOut": "2027-01-22",
+       "guests": "2"
+      }
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "text/event-stream",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "events": [
+      {
+       "type": "RUN_STARTED",
+       "threadId": "afebeaf1bc204350a9ed01a7f114f88c",
+       "runId": "e9d59e75192d47478c92b3bfdd0f4abb"
+      },
+      {
+       "type": "CUSTOM",
+       "name": "studio.action.accepted",
+       "value": {
+        "actionId": "e9d59e75192d47478c92b3bfdd0f4abb",
+        "name": "search",
+        "consequential": false
+       }
+      },
+      {
+       "type": "RUN_FINISHED",
+       "threadId": "afebeaf1bc204350a9ed01a7f114f88c",
+       "runId": "e9d59e75192d47478c92b3bfdd0f4abb"
+      }
+     ],
+     "raw": "data: {\"type\":\"RUN_STARTED\",\"threadId\":\"afebeaf1bc204350a9ed01a7f114f88c\",\"runId\":\"e9d59e75192d47478c92b3bfdd0f4abb\"}\n\ndata: {\"type\":\"CUSTOM\",\"name\":\"studio.action.accepted\",\"value\":{\"actionId\":\"e9d59e75192d47478c92b3bfdd0f4abb\",\"name\":\"search\",\"consequential\":false}}\n\ndata: {\"type\":\"RUN_FINISHED\",\"threadId\":\"afebeaf1bc204350a9ed01a7f114f88c\",\"runId\":\"e9d59e75192d47478c92b3bfdd0f4abb\"}\n\n"
+    }
+   }
+  },
+  {
+   "n": 4,
+   "step": "0.9.1/reserve-hotel/agui: search",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/afebeaf1bc204350a9ed01a7f114f88c/tools/search_hotels",
+    "headers": {
+     "content-type": "application/json",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "destination": "Lisbon",
+     "checkIn": "2027-01-19",
+     "checkOut": "2027-01-22",
+     "guests": 2
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "ok": true,
+     "result": {
+      "tool": "search_hotels",
+      "ok": true,
+      "result": {
+       "destination": "Lisbon",
+       "nights": 3,
+       "hotels": [
+        {
+         "id": "h-101",
+         "name": "Casa do Rio",
+         "area": "Alfama",
+         "price": 142,
+         "rating": "8.9 / 10"
+        },
+        {
+         "id": "h-102",
+         "name": "Hotel Miradouro",
+         "area": "Graça",
+         "price": 188,
+         "rating": "9.2 / 10"
+        },
+        {
+         "id": "h-103",
+         "name": "Lumen Chiado",
+         "area": "Chiado",
+         "price": 231,
+         "rating": "9.0 / 10"
+        }
+       ]
+      }
+     },
+     "authority": {
+      "generation": 0,
+      "sequence": 56
+     }
+    }
+   }
+  },
+  {
+   "n": 5,
+   "step": "0.9.1/reserve-hotel/agui: results",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/afebeaf1bc204350a9ed01a7f114f88c/surfaces",
+    "headers": {
+     "content-type": "application/json",
+     "accept": "text/event-stream",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "reference": {
+      "composition": "hotel-results",
+      "version": 3,
+      "definitionSha256": "f58f9c98aa9de8a2a908515dfe10ed6c71999d1132ecf23e30454fae62dfd38e"
+     },
+     "data": {
+      "destination": "Lisbon",
+      "nights": 3,
+      "hotels": [
+       {
+        "id": "h-101",
+        "name": "Casa do Rio",
+        "area": "Alfama",
+        "price": 142,
+        "rating": "8.9 / 10"
+       },
+       {
+        "id": "h-102",
+        "name": "Hotel Miradouro",
+        "area": "Graça",
+        "price": 188,
+        "rating": "9.2 / 10"
+       },
+       {
+        "id": "h-103",
+        "name": "Lumen Chiado",
+        "area": "Chiado",
+        "price": 231,
+        "rating": "9.0 / 10"
+       }
+      ]
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "text/event-stream",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "events": [
+      {
+       "type": "RUN_STARTED",
+       "threadId": "afebeaf1bc204350a9ed01a7f114f88c",
+       "runId": "1f0b9d55e1394a9eb983feb748b1673b"
+      },
+      {
+       "type": "TOOL_CALL_START",
+       "toolCallId": "surface-0d0622e0c4e04b12af80617697a052f7-a2ui",
+       "toolCallName": "generate_a2ui"
+      },
+      {
+       "type": "TOOL_CALL_ARGS",
+       "toolCallId": "surface-0d0622e0c4e04b12af80617697a052f7-a2ui",
+       "delta": "{\"surfaceId\":\"surface-0d0622e0c4e04b12af80617697a052f7\"}"
+      },
+      {
+       "type": "TOOL_CALL_END",
+       "toolCallId": "surface-0d0622e0c4e04b12af80617697a052f7-a2ui"
+      },
+      {
+       "type": "TOOL_CALL_RESULT",
+       "messageId": "surface-0d0622e0c4e04b12af80617697a052f7-a2ui-result",
+       "toolCallId": "surface-0d0622e0c4e04b12af80617697a052f7-a2ui",
+       "content": "{\"a2ui_operations\":[{\"version\":\"v0.9\",\"createSurface\":{\"surfaceId\":\"surface-0d0622e0c4e04b12af80617697a052f7\",\"catalogId\":\"https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json\",\"theme\":{\"agentDisplayName\":\"Astryx via dspack\"}}},{\"version\":\"v0.9\",\"updateComponents\":{\"surfaceId\":\"surface-0d0622e0c4e04b12af80617697a052f7\",\"components\":[{\"id\":\"root\",\"component\":\"Card\",\"child\":\"root_col\"},{\"id\":\"text\",\"component\":\"Text\",\"variant\":\"h1\",\"text\":\"Hotels in Lisbon\"},{\"id\":\"text_2\",\"component\":\"Text\",\"variant\":\"caption\",\"text\":\"3 nights. Compare and choose one.\"},{\"id\":\"results\",\"component\":\"List\",\"children\":[\"selectablecard\",\"selectablecard_2\",\"selectablecard_3\"]},{\"id\":\"selectablecard\",\"component\":\"SelectableCard\",\"label\":\"Casa do Rio\",\"children\":[\"metadatalist\",\"choose\"]},{\"id\":\"metadatalist\",\"component\":\"MetadataList\",\"items\":[{\"label\":\"Area\",\"value\":\"Alfama\"},{\"label\":\"Price per night\",\"value\":\"$142\"},{\"label\":\"Guest rating\",\"value\":\"8.9 / 10\"}]},{\"id\":\"choose\",\"component\":\"Button\",\"label\":\"Choose Casa do Rio\",\"variant\":\"secondary\",\"action\":{\"event\":{\"name\":\"choose\",\"context\":{\"hotelId\":\"h-101\"}}}},{\"id\":\"selectablecard_2\",\"component\":\"SelectableCard\",\"label\":\"Hotel Miradouro\",\"children\":[\"metadatalist_2\",\"choose_2\"]},{\"id\":\"metadatalist_2\",\"component\":\"MetadataList\",\"items\":[{\"label\":\"Area\",\"value\":\"Graça\"},{\"label\":\"Price per night\",\"value\":\"$188\"},{\"label\":\"Guest rating\",\"value\":\"9.2 / 10\"}]},{\"id\":\"choose_2\",\"component\":\"Button\",\"label\":\"Choose Hotel Miradouro\",\"variant\":\"secondary\",\"action\":{\"event\":{\"name\":\"choose\",\"context\":{\"hotelId\":\"h-102\"}}}},{\"id\":\"selectablecard_3\",\"component\":\"SelectableCard\",\"label\":\"Lumen Chiado\",\"children\":[\"metadatalist_3\",\"choose_3\"]},{\"id\":\"metadatalist_3\",\"component\":\"MetadataList\",\"items\":[{\"label\":\"Area\",\"value\":\"Chiado\"},{\"label\":\"Price per night\",\"value\":\"$231\"},{\"label\":\"Guest rating\",\"value\":\"9.0 / 10\"}]},{\"id\":\"choose_3\",\"component\":\"Button\",\"label\":\"Choose Lumen Chiado\",\"variant\":\"secondary\",\"action\":{\"event\":{\"name\":\"choose\",\"context\":{\"hotelId\":\"h-103\"}}}},{\"id\":\"new_search\",\"component\":\"Button\",\"label\":\"New search\",\"variant\":\"ghost\",\"action\":{\"event\":{\"name\":\"new_search\",\"context\":{}}}},{\"id\":\"root_col\",\"component\":\"Column\",\"children\":[\"text\",\"text_2\",\"results\",\"new_search\"]}]}}]}"
+      },
+      {
+       "type": "RUN_FINISHED",
+       "threadId": "afebeaf1bc204350a9ed01a7f114f88c",
+       "runId": "1f0b9d55e1394a9eb983feb748b1673b"
+      }
+     ],
+     "raw": "data: {\"type\":\"RUN_STARTED\",\"threadId\":\"afebeaf1bc204350a9ed01a7f114f88c\",\"runId\":\"1f0b9d55e1394a9eb983feb748b1673b\"}\n\ndata: {\"type\":\"TOOL_CALL_START\",\"toolCallId\":\"surface-0d0622e0c4e04b12af80617697a052f7-a2ui\",\"toolCallName\":\"generate_a2ui\"}\n\ndata: {\"type\":\"TOOL_CALL_ARGS\",\"toolCallId\":\"surface-0d0622e0c4e04b12af80617697a052f7-a2ui\",\"delta\":\"{\\\"surfaceId\\\":\\\"surface-0d0622e0c4e04b12af80617697a052f7\\\"}\"}\n\ndata: {\"type\":\"TOOL_CALL_END\",\"toolCallId\":\"surface-0d0622e0c4e04b12af80617697a052f7-a2ui\"}\n\ndata: {\"type\":\"TOOL_CALL_RESULT\",\"messageId\":\"surface-0d0622e0c4e04b12af80617697a052f7-a2ui-result\",\"toolCallId\":\"surface-0d0622e0c4e04b12af80617697a052f7-a2ui\",\"content\":\"{\\\"a2ui_operations\\\":[{\\\"version\\\":\\\"v0.9\\\",\\\"createSurface\\\":{\\\"surfaceId\\\":\\\"surface-0d0622e0c4e04b12af80617697a052f7\\\",\\\"catalogId\\\":\\\"https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json\\\",\\\"theme\\\":{\\\"agentDisplayName\\\":\\\"Astryx via dspack\\\"}}},{\\\"version\\\":\\\"v0.9\\\",\\\"updateComponents\\\":{\\\"surfaceId\\\":\\\"surface-0d0622e0c4e04b12af80617697a052f7\\\",\\\"components\\\":[{\\\"id\\\":\\\"root\\\",\\\"component\\\":\\\"Card\\\",\\\"child\\\":\\\"root_col\\\"},{\\\"id\\\":\\\"text\\\",\\\"component\\\":\\\"Text\\\",\\\"variant\\\":\\\"h1\\\",\\\"text\\\":\\\"Hotels in Lisbon\\\"},{\\\"id\\\":\\\"text_2\\\",\\\"component\\\":\\\"Text\\\",\\\"variant\\\":\\\"caption\\\",\\\"text\\\":\\\"3 nights. Compare and choose one.\\\"},{\\\"id\\\":\\\"results\\\",\\\"component\\\":\\\"List\\\",\\\"children\\\":[\\\"selectablecard\\\",\\\"selectablecard_2\\\",\\\"selectablecard_3\\\"]},{\\\"id\\\":\\\"selectablecard\\\",\\\"component\\\":\\\"SelectableCard\\\",\\\"label\\\":\\\"Casa do Rio\\\",\\\"children\\\":[\\\"metadatalist\\\",\\\"choose\\\"]},{\\\"id\\\":\\\"metadatalist\\\",\\\"component\\\":\\\"MetadataList\\\",\\\"items\\\":[{\\\"label\\\":\\\"Area\\\",\\\"value\\\":\\\"Alfama\\\"},{\\\"label\\\":\\\"Price per night\\\",\\\"value\\\":\\\"$142\\\"},{\\\"label\\\":\\\"Guest rating\\\",\\\"value\\\":\\\"8.9 / 10\\\"}]},{\\\"id\\\":\\\"choose\\\",\\\"component\\\":\\\"Button\\\",\\\"label\\\":\\\"Choose Casa do Rio\\\",\\\"variant\\\":\\\"secondary\\\",\\\"action\\\":{\\\"event\\\":{\\\"name\\\":\\\"choose\\\",\\\"context\\\":{\\\"hotelId\\\":\\\"h-101\\\"}}}},{\\\"id\\\":\\\"selectablecard_2\\\",\\\"component\\\":\\\"SelectableCard\\\",\\\"label\\\":\\\"Hotel Miradouro\\\",\\\"children\\\":[\\\"metadatalist_2\\\",\\\"choose_2\\\"]},{\\\"id\\\":\\\"metadatalist_2\\\",\\\"component\\\":\\\"MetadataList\\\",\\\"items\\\":[{\\\"label\\\":\\\"Area\\\",\\\"value\\\":\\\"Graça\\\"},{\\\"label\\\":\\\"Price per night\\\",\\\"value\\\":\\\"$188\\\"},{\\\"label\\\":\\\"Guest rating\\\",\\\"value\\\":\\\"9.2 / 10\\\"}]},{\\\"id\\\":\\\"choose_2\\\",\\\"component\\\":\\\"Button\\\",\\\"label\\\":\\\"Choose Hotel Miradouro\\\",\\\"variant\\\":\\\"secondary\\\",\\\"action\\\":{\\\"event\\\":{\\\"name\\\":\\\"choose\\\",\\\"context\\\":{\\\"hotelId\\\":\\\"h-102\\\"}}}},{\\\"id\\\":\\\"selectablecard_3\\\",\\\"component\\\":\\\"SelectableCard\\\",\\\"label\\\":\\\"Lumen Chiado\\\",\\\"children\\\":[\\\"metadatalist_3\\\",\\\"choose_3\\\"]},{\\\"id\\\":\\\"metadatalist_3\\\",\\\"component\\\":\\\"MetadataList\\\",\\\"items\\\":[{\\\"label\\\":\\\"Area\\\",\\\"value\\\":\\\"Chiado\\\"},{\\\"label\\\":\\\"Price per night\\\",\\\"value\\\":\\\"$231\\\"},{\\\"label\\\":\\\"Guest rating\\\",\\\"value\\\":\\\"9.0 / 10\\\"}]},{\\\"id\\\":\\\"choose_3\\\",\\\"component\\\":\\\"Button\\\",\\\"label\\\":\\\"Choose Lumen Chiado\\\",\\\"variant\\\":\\\"secondary\\\",\\\"action\\\":{\\\"event\\\":{\\\"name\\\":\\\"choose\\\",\\\"context\\\":{\\\"hotelId\\\":\\\"h-103\\\"}}}},{\\\"id\\\":\\\"new_search\\\",\\\"component\\\":\\\"Button\\\",\\\"label\\\":\\\"New search\\\",\\\"variant\\\":\\\"ghost\\\",\\\"action\\\":{\\\"event\\\":{\\\"name\\\":\\\"new_search\\\",\\\"context\\\":{}}}},{\\\"id\\\":\\\"root_col\\\",\\\"component\\\":\\\"Column\\\",\\\"children\\\":[\\\"text\\\",\\\"text_2\\\",\\\"results\\\",\\\"new_search\\\"]}]}}]}\"}\n\ndata: {\"type\":\"RUN_FINISHED\",\"threadId\":\"afebeaf1bc204350a9ed01a7f114f88c\",\"runId\":\"1f0b9d55e1394a9eb983feb748b1673b\"}\n\n"
+    }
+   }
+  },
+  {
+   "n": 6,
+   "step": "0.9.1/reserve-hotel/agui: results",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/afebeaf1bc204350a9ed01a7f114f88c/actions",
+    "headers": {
+     "content-type": "application/json",
+     "accept": "text/event-stream",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "version": "v0.9",
+     "action": {
+      "name": "choose",
+      "surfaceId": "surface-0d0622e0c4e04b12af80617697a052f7",
+      "sourceComponentId": "choose_2",
+      "timestamp": "2026-12-03T20:45:30.455Z",
+      "context": {
+       "hotelId": "h-102"
+      }
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "text/event-stream",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "events": [
+      {
+       "type": "RUN_STARTED",
+       "threadId": "afebeaf1bc204350a9ed01a7f114f88c",
+       "runId": "a466edfcf95b460fba950581c6c5e320"
+      },
+      {
+       "type": "CUSTOM",
+       "name": "studio.action.accepted",
+       "value": {
+        "actionId": "a466edfcf95b460fba950581c6c5e320",
+        "name": "choose",
+        "consequential": false
+       }
+      },
+      {
+       "type": "RUN_FINISHED",
+       "threadId": "afebeaf1bc204350a9ed01a7f114f88c",
+       "runId": "a466edfcf95b460fba950581c6c5e320"
+      }
+     ],
+     "raw": "data: {\"type\":\"RUN_STARTED\",\"threadId\":\"afebeaf1bc204350a9ed01a7f114f88c\",\"runId\":\"a466edfcf95b460fba950581c6c5e320\"}\n\ndata: {\"type\":\"CUSTOM\",\"name\":\"studio.action.accepted\",\"value\":{\"actionId\":\"a466edfcf95b460fba950581c6c5e320\",\"name\":\"choose\",\"consequential\":false}}\n\ndata: {\"type\":\"RUN_FINISHED\",\"threadId\":\"afebeaf1bc204350a9ed01a7f114f88c\",\"runId\":\"a466edfcf95b460fba950581c6c5e320\"}\n\n"
+    }
+   }
+  },
+  {
+   "n": 7,
+   "step": "0.9.1/reserve-hotel/agui: results",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/afebeaf1bc204350a9ed01a7f114f88c/tools/hold_choice",
+    "headers": {
+     "content-type": "application/json",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "hotelId": "h-102"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "ok": true,
+     "result": {
+      "tool": "hold_choice",
+      "ok": true,
+      "result": {
+       "hotelId": "h-102",
+       "total": 564,
+       "intentId": "979afa3c809e4db08f533fb1eca32ab5",
+       "ordinal": 1,
+       "newReservation": false,
+       "selection": {
+        "id": "h-102",
+        "name": "Hotel Miradouro",
+        "total": 564
+       },
+       "confirmation": {
+        "hotelId": "h-102",
+        "name": "Hotel Miradouro",
+        "area": "Graça",
+        "destination": "Lisbon",
+        "checkIn": "2027-01-19",
+        "checkOut": "2027-01-22",
+        "nights": 3,
+        "guests": 2,
+        "perNight": 188,
+        "total": 564,
+        "currency": "USD",
+        "ordinal": 1
+       }
+      }
+     },
+     "authority": {
+      "generation": 0,
+      "sequence": 59
+     }
+    }
+   }
+  },
+  {
+   "n": 8,
+   "step": "0.9.1/reserve-hotel/agui: confirm",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/afebeaf1bc204350a9ed01a7f114f88c/surfaces",
+    "headers": {
+     "content-type": "application/json",
+     "accept": "text/event-stream",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "reference": {
+      "composition": "hotel-results",
+      "version": 3,
+      "definitionSha256": "f58f9c98aa9de8a2a908515dfe10ed6c71999d1132ecf23e30454fae62dfd38e"
+     },
+     "data": {
+      "destination": "Lisbon",
+      "nights": 3,
+      "hotels": [
+       {
+        "id": "h-101",
+        "name": "Casa do Rio",
+        "area": "Alfama",
+        "price": 142,
+        "rating": "8.9 / 10"
+       },
+       {
+        "id": "h-102",
+        "name": "Hotel Miradouro",
+        "area": "Graça",
+        "price": 188,
+        "rating": "9.2 / 10"
+       },
+       {
+        "id": "h-103",
+        "name": "Lumen Chiado",
+        "area": "Chiado",
+        "price": 231,
+        "rating": "9.0 / 10"
+       }
+      ],
+      "confirmation": {
+       "hotelId": "h-102",
+       "name": "Hotel Miradouro",
+       "area": "Graça",
+       "destination": "Lisbon",
+       "checkIn": "2027-01-19",
+       "checkOut": "2027-01-22",
+       "nights": 3,
+       "guests": 2,
+       "perNight": 188,
+       "total": 564,
+       "currency": "USD",
+       "ordinal": 1
+      }
+     },
+     "state": "confirm"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "text/event-stream",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "events": [
+      {
+       "type": "RUN_STARTED",
+       "threadId": "afebeaf1bc204350a9ed01a7f114f88c",
+       "runId": "25d6a9eb83a348439a6837064b3547a6"
+      },
+      {
+       "type": "TOOL_CALL_START",
+       "toolCallId": "surface-4dec864d6fe047ff8595b9d86896e3d5-a2ui",
+       "toolCallName": "generate_a2ui"
+      },
+      {
+       "type": "TOOL_CALL_ARGS",
+       "toolCallId": "surface-4dec864d6fe047ff8595b9d86896e3d5-a2ui",
+       "delta": "{\"surfaceId\":\"surface-4dec864d6fe047ff8595b9d86896e3d5\"}"
+      },
+      {
+       "type": "TOOL_CALL_END",
+       "toolCallId": "surface-4dec864d6fe047ff8595b9d86896e3d5-a2ui"
+      },
+      {
+       "type": "TOOL_CALL_RESULT",
+       "messageId": "surface-4dec864d6fe047ff8595b9d86896e3d5-a2ui-result",
+       "toolCallId": "surface-4dec864d6fe047ff8595b9d86896e3d5-a2ui",
+       "content": "{\"a2ui_operations\":[{\"version\":\"v0.9\",\"createSurface\":{\"surfaceId\":\"surface-4dec864d6fe047ff8595b9d86896e3d5\",\"catalogId\":\"https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json\",\"theme\":{\"agentDisplayName\":\"Astryx via dspack\"}}},{\"version\":\"v0.9\",\"updateComponents\":{\"surfaceId\":\"surface-4dec864d6fe047ff8595b9d86896e3d5\",\"components\":[{\"id\":\"root\",\"component\":\"Card\",\"child\":\"root_col\"},{\"id\":\"text\",\"component\":\"Text\",\"variant\":\"h1\",\"text\":\"Review your reservation\"},{\"id\":\"text_2\",\"component\":\"Text\",\"variant\":\"caption\",\"text\":\"Reservation 1 for this hotel and these dates\"},{\"id\":\"metadatalist\",\"component\":\"MetadataList\",\"items\":[{\"label\":\"Hotel\",\"value\":\"Hotel Miradouro\"},{\"label\":\"Area\",\"value\":\"Graça\"},{\"label\":\"Destination\",\"value\":\"Lisbon\"},{\"label\":\"Check-in\",\"value\":\"2027-01-19\"},{\"label\":\"Check-out\",\"value\":\"2027-01-22\"},{\"label\":\"Stay\",\"value\":\"3 nights, 2 guests\"},{\"label\":\"Price per night\",\"value\":\"USD 188\"},{\"label\":\"Total\",\"value\":\"USD 564\"}]},{\"id\":\"reserve\",\"component\":\"AlertDialog\",\"title\":\"Reserve Hotel Miradouro?\",\"description\":\"3 nights in Lisbon, 2027-01-19 to 2027-01-22, for USD 564. Payment is taken when you reserve.\",\"actionLabel\":\"Reserve Hotel Miradouro\",\"cancelLabel\":\"Not now\",\"action\":{\"event\":{\"name\":\"reserve\",\"context\":{\"hotelId\":\"h-102\"}}}},{\"id\":\"back\",\"component\":\"Button\",\"label\":\"Back to results\",\"variant\":\"secondary\",\"action\":{\"event\":{\"name\":\"back\",\"context\":{}}}},{\"id\":\"root_col\",\"component\":\"Column\",\"children\":[\"text\",\"text_2\",\"metadatalist\",\"reserve\",\"back\"]}]}}]}"
+      },
+      {
+       "type": "RUN_FINISHED",
+       "threadId": "afebeaf1bc204350a9ed01a7f114f88c",
+       "runId": "25d6a9eb83a348439a6837064b3547a6"
+      }
+     ],
+     "raw": "data: {\"type\":\"RUN_STARTED\",\"threadId\":\"afebeaf1bc204350a9ed01a7f114f88c\",\"runId\":\"25d6a9eb83a348439a6837064b3547a6\"}\n\ndata: {\"type\":\"TOOL_CALL_START\",\"toolCallId\":\"surface-4dec864d6fe047ff8595b9d86896e3d5-a2ui\",\"toolCallName\":\"generate_a2ui\"}\n\ndata: {\"type\":\"TOOL_CALL_ARGS\",\"toolCallId\":\"surface-4dec864d6fe047ff8595b9d86896e3d5-a2ui\",\"delta\":\"{\\\"surfaceId\\\":\\\"surface-4dec864d6fe047ff8595b9d86896e3d5\\\"}\"}\n\ndata: {\"type\":\"TOOL_CALL_END\",\"toolCallId\":\"surface-4dec864d6fe047ff8595b9d86896e3d5-a2ui\"}\n\ndata: {\"type\":\"TOOL_CALL_RESULT\",\"messageId\":\"surface-4dec864d6fe047ff8595b9d86896e3d5-a2ui-result\",\"toolCallId\":\"surface-4dec864d6fe047ff8595b9d86896e3d5-a2ui\",\"content\":\"{\\\"a2ui_operations\\\":[{\\\"version\\\":\\\"v0.9\\\",\\\"createSurface\\\":{\\\"surfaceId\\\":\\\"surface-4dec864d6fe047ff8595b9d86896e3d5\\\",\\\"catalogId\\\":\\\"https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json\\\",\\\"theme\\\":{\\\"agentDisplayName\\\":\\\"Astryx via dspack\\\"}}},{\\\"version\\\":\\\"v0.9\\\",\\\"updateComponents\\\":{\\\"surfaceId\\\":\\\"surface-4dec864d6fe047ff8595b9d86896e3d5\\\",\\\"components\\\":[{\\\"id\\\":\\\"root\\\",\\\"component\\\":\\\"Card\\\",\\\"child\\\":\\\"root_col\\\"},{\\\"id\\\":\\\"text\\\",\\\"component\\\":\\\"Text\\\",\\\"variant\\\":\\\"h1\\\",\\\"text\\\":\\\"Review your reservation\\\"},{\\\"id\\\":\\\"text_2\\\",\\\"component\\\":\\\"Text\\\",\\\"variant\\\":\\\"caption\\\",\\\"text\\\":\\\"Reservation 1 for this hotel and these dates\\\"},{\\\"id\\\":\\\"metadatalist\\\",\\\"component\\\":\\\"MetadataList\\\",\\\"items\\\":[{\\\"label\\\":\\\"Hotel\\\",\\\"value\\\":\\\"Hotel Miradouro\\\"},{\\\"label\\\":\\\"Area\\\",\\\"value\\\":\\\"Graça\\\"},{\\\"label\\\":\\\"Destination\\\",\\\"value\\\":\\\"Lisbon\\\"},{\\\"label\\\":\\\"Check-in\\\",\\\"value\\\":\\\"2027-01-19\\\"},{\\\"label\\\":\\\"Check-out\\\",\\\"value\\\":\\\"2027-01-22\\\"},{\\\"label\\\":\\\"Stay\\\",\\\"value\\\":\\\"3 nights, 2 guests\\\"},{\\\"label\\\":\\\"Price per night\\\",\\\"value\\\":\\\"USD 188\\\"},{\\\"label\\\":\\\"Total\\\",\\\"value\\\":\\\"USD 564\\\"}]},{\\\"id\\\":\\\"reserve\\\",\\\"component\\\":\\\"AlertDialog\\\",\\\"title\\\":\\\"Reserve Hotel Miradouro?\\\",\\\"description\\\":\\\"3 nights in Lisbon, 2027-01-19 to 2027-01-22, for USD 564. Payment is taken when you reserve.\\\",\\\"actionLabel\\\":\\\"Reserve Hotel Miradouro\\\",\\\"cancelLabel\\\":\\\"Not now\\\",\\\"action\\\":{\\\"event\\\":{\\\"name\\\":\\\"reserve\\\",\\\"context\\\":{\\\"hotelId\\\":\\\"h-102\\\"}}}},{\\\"id\\\":\\\"back\\\",\\\"component\\\":\\\"Button\\\",\\\"label\\\":\\\"Back to results\\\",\\\"variant\\\":\\\"secondary\\\",\\\"action\\\":{\\\"event\\\":{\\\"name\\\":\\\"back\\\",\\\"context\\\":{}}}},{\\\"id\\\":\\\"root_col\\\",\\\"component\\\":\\\"Column\\\",\\\"children\\\":[\\\"text\\\",\\\"text_2\\\",\\\"metadatalist\\\",\\\"reserve\\\",\\\"back\\\"]}]}}]}\"}\n\ndata: {\"type\":\"RUN_FINISHED\",\"threadId\":\"afebeaf1bc204350a9ed01a7f114f88c\",\"runId\":\"25d6a9eb83a348439a6837064b3547a6\"}\n\n"
+    }
+   }
+  },
+  {
+   "n": 9,
+   "step": "0.9.1/reserve-hotel/agui: confirm (tampered copy, a negative control)",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/afebeaf1bc204350a9ed01a7f114f88c/actions",
+    "headers": {
+     "content-type": "application/json",
+     "accept": "text/event-stream",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "version": "v0.9",
+     "action": {
+      "name": "reserve",
+      "surfaceId": "surface-4dec864d6fe047ff8595b9d86896e3d5",
+      "sourceComponentId": "reserve",
+      "timestamp": "2026-12-03T20:45:30.739Z",
+      "context": {
+       "hotelId": "h-101"
+      }
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "text/event-stream",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "events": [
+      {
+       "type": "RUN_STARTED",
+       "threadId": "afebeaf1bc204350a9ed01a7f114f88c",
+       "runId": "8d6d0fe4cca54458a432c1b8912bd8cc"
+      },
+      {
+       "type": "CUSTOM",
+       "name": "studio.action.rejected",
+       "value": {
+        "actionId": "8d6d0fe4cca54458a432c1b8912bd8cc",
+        "code": "payload-mismatch",
+        "reason": "payload-value"
+       }
+      },
+      {
+       "type": "RUN_FINISHED",
+       "threadId": "afebeaf1bc204350a9ed01a7f114f88c",
+       "runId": "8d6d0fe4cca54458a432c1b8912bd8cc"
+      }
+     ],
+     "raw": "data: {\"type\":\"RUN_STARTED\",\"threadId\":\"afebeaf1bc204350a9ed01a7f114f88c\",\"runId\":\"8d6d0fe4cca54458a432c1b8912bd8cc\"}\n\ndata: {\"type\":\"CUSTOM\",\"name\":\"studio.action.rejected\",\"value\":{\"actionId\":\"8d6d0fe4cca54458a432c1b8912bd8cc\",\"code\":\"payload-mismatch\",\"reason\":\"payload-value\"}}\n\ndata: {\"type\":\"RUN_FINISHED\",\"threadId\":\"afebeaf1bc204350a9ed01a7f114f88c\",\"runId\":\"8d6d0fe4cca54458a432c1b8912bd8cc\"}\n\n"
+    }
+   }
+  },
+  {
+   "n": 10,
+   "step": "0.9.1/reserve-hotel/agui: confirm",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/afebeaf1bc204350a9ed01a7f114f88c/actions",
+    "headers": {
+     "content-type": "application/json",
+     "accept": "text/event-stream",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "version": "v0.9",
+     "action": {
+      "name": "reserve",
+      "surfaceId": "surface-4dec864d6fe047ff8595b9d86896e3d5",
+      "sourceComponentId": "reserve",
+      "timestamp": "2026-12-03T20:45:30.739Z",
+      "context": {
+       "hotelId": "h-102"
+      }
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "text/event-stream",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "events": [
+      {
+       "type": "RUN_STARTED",
+       "threadId": "afebeaf1bc204350a9ed01a7f114f88c",
+       "runId": "874c32710c2b4ce2b45bb70840cb5898"
+      },
+      {
+       "type": "CUSTOM",
+       "name": "studio.action.accepted",
+       "value": {
+        "actionId": "surface-4dec864d6fe047ff8595b9d86896e3d5/reserve/reserve",
+        "name": "reserve",
+        "consequential": true
+       }
+      },
+      {
+       "type": "CUSTOM",
+       "name": "studio.action.pending",
+       "value": {
+        "actionId": "surface-4dec864d6fe047ff8595b9d86896e3d5/reserve/reserve",
+        "name": "reserve",
+        "status": "pending"
+       }
+      },
+      {
+       "type": "RUN_FINISHED",
+       "threadId": "afebeaf1bc204350a9ed01a7f114f88c",
+       "runId": "874c32710c2b4ce2b45bb70840cb5898"
+      }
+     ],
+     "raw": "data: {\"type\":\"RUN_STARTED\",\"threadId\":\"afebeaf1bc204350a9ed01a7f114f88c\",\"runId\":\"874c32710c2b4ce2b45bb70840cb5898\"}\n\ndata: {\"type\":\"CUSTOM\",\"name\":\"studio.action.accepted\",\"value\":{\"actionId\":\"surface-4dec864d6fe047ff8595b9d86896e3d5/reserve/reserve\",\"name\":\"reserve\",\"consequential\":true}}\n\ndata: {\"type\":\"CUSTOM\",\"name\":\"studio.action.pending\",\"value\":{\"actionId\":\"surface-4dec864d6fe047ff8595b9d86896e3d5/reserve/reserve\",\"name\":\"reserve\",\"status\":\"pending\"}}\n\ndata: {\"type\":\"RUN_FINISHED\",\"threadId\":\"afebeaf1bc204350a9ed01a7f114f88c\",\"runId\":\"874c32710c2b4ce2b45bb70840cb5898\"}\n\n"
+    }
+   }
+  },
+  {
+   "n": 11,
+   "step": "0.9.1/reserve-hotel/agui: reconcile",
+   "channel": "http",
+   "request": {
+    "method": "GET",
+    "path": "/agent/v1/sessions/afebeaf1bc204350a9ed01a7f114f88c/commitments/surface-4dec864d6fe047ff8595b9d86896e3d5%2Freserve%2Freserve",
+    "headers": {
+     "Authorization": "Bearer [credential]"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "ok": true,
+     "result": {
+      "key": "surface-4dec864d6fe047ff8595b9d86896e3d5/reserve/reserve",
+      "status": "succeeded",
+      "attempt": 1,
+      "action": "reserve",
+      "history": [
+       {
+        "status": "pending",
+        "source": "acceptance",
+        "seq": 62
+       },
+       {
+        "status": "succeeded",
+        "source": "adapter",
+        "seq": 63
+       }
+      ],
+      "result": {
+       "hotelId": "h-102",
+       "status": "reserved",
+       "reservationId": "R-7003",
+       "checkIn": "2027-01-19",
+       "checkOut": "2027-01-22",
+       "guests": 2,
+       "nights": 3,
+       "total": 564,
+       "currency": "USD"
+      }
+     },
+     "authority": {
+      "generation": 0,
+      "sequence": 63
+     }
+    }
+   }
+  },
+  {
+   "n": 12,
+   "step": "0.9.1/reserve-hotel/agui: completeness",
+   "channel": "mcp",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/mcp",
+    "headers": {
+     "content-type": "application/json",
+     "accept": "application/json, text/event-stream",
+     "MCP-Protocol-Version": "2026-07-28",
+     "Mcp-Method": "tools/call",
+     "Mcp-Name": "get_task_completeness",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "jsonrpc": "2.0",
+     "id": 13,
+     "method": "tools/call",
+     "params": {
+      "name": "get_task_completeness",
+      "arguments": {
+       "session": "afebeaf1bc204350a9ed01a7f114f88c"
+      },
+      "_meta": {
+       "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+       "io.modelcontextprotocol/clientCapabilities": {}
+      }
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "jsonrpc": "2.0",
+     "id": 13,
+     "result": {
+      "resultType": "complete",
+      "content": [
+       {
+        "type": "text",
+        "text": "{\"interface\":\"composer.agent-interface/1\",\"authority\":\"server\",\"sessionId\":\"afebeaf1bc204350a9ed01a7f114f88c\",\"task\":{\"id\":\"reserve-hotel\",\"version\":1},\"completeness\":{\"schema\":\"composer.task-completeness/1\",\"task\":{\"id\":\"reserve-hotel\",\"version\":1},\"status\":\"completed\",\"headline\":\"Completed: every requirement has evidence in this run.\",\"entity\":{\"name\":\"hotelId\",\"value\":\"h-102\"},\"requirements\":[{\"id\":\"searched\",\"text\":\"A search was made in this run\",\"required\":false,\"met\":true,\"evidence\":[5],\"rejected\":[],\"note\":\"Evidence: step 5.\"},{\"id\":\"chosen\",\"text\":\"A hotel was chosen and held\",\"required\":true,\"met\":true,\"evidence\":[8],\"rejected\":[],\"note\":\"Evidence: step 8.\"},{\"id\":\"confirmed\",\"text\":\"The reservation of that hotel was confirmed\",\"required\":true,\"met\":true,\"evidence\":[11],\"rejected\":[{\"n\":10,\"why\":\"refused by the host (payload-mismatch)\"}],\"note\":\"Evidence: step 11.\"},{\"id\":\"reserved\",\"text\":\"The reservation of that hotel succeeded\",\"required\":true,\"met\":true,\"evidence\":[13,14],\"rejected\":[],\"note\":\"Evidence: step 13, 14.\"}],\"notes\":[]}}"
+       }
+      ],
+      "structuredContent": {
+       "interface": "composer.agent-interface/1",
+       "authority": "server",
+       "sessionId": "afebeaf1bc204350a9ed01a7f114f88c",
+       "task": {
+        "id": "reserve-hotel",
+        "version": 1
+       },
+       "completeness": {
+        "schema": "composer.task-completeness/1",
+        "task": {
+         "id": "reserve-hotel",
+         "version": 1
+        },
+        "status": "completed",
+        "headline": "Completed: every requirement has evidence in this run.",
+        "entity": {
+         "name": "hotelId",
+         "value": "h-102"
+        },
+        "requirements": [
+         {
+          "id": "searched",
+          "text": "A search was made in this run",
+          "required": false,
+          "met": true,
+          "evidence": [
+           5
+          ],
+          "rejected": [],
+          "note": "Evidence: step 5."
+         },
+         {
+          "id": "chosen",
+          "text": "A hotel was chosen and held",
+          "required": true,
+          "met": true,
+          "evidence": [
+           8
+          ],
+          "rejected": [],
+          "note": "Evidence: step 8."
+         },
+         {
+          "id": "confirmed",
+          "text": "The reservation of that hotel was confirmed",
+          "required": true,
+          "met": true,
+          "evidence": [
+           11
+          ],
+          "rejected": [
+           {
+            "n": 10,
+            "why": "refused by the host (payload-mismatch)"
+           }
+          ],
+          "note": "Evidence: step 11."
+         },
+         {
+          "id": "reserved",
+          "text": "The reservation of that hotel succeeded",
+          "required": true,
+          "met": true,
+          "evidence": [
+           13,
+           14
+          ],
+          "rejected": [],
+          "note": "Evidence: step 13, 14."
+         }
+        ],
+        "notes": []
+       }
+      },
+      "_meta": {
+       "io.modelcontextprotocol/serverInfo": {
+        "name": "composer-authority",
+        "version": "0.1.0"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "n": 13,
+   "step": "0.9.1/reserve-hotel/agui: completeness",
+   "channel": "http",
+   "request": {
+    "method": "GET",
+    "path": "/agent/v1/sessions/afebeaf1bc204350a9ed01a7f114f88c/completeness",
+    "headers": {
+     "Authorization": "Bearer [credential]"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "ok": true,
+     "result": {
+      "sessionId": "afebeaf1bc204350a9ed01a7f114f88c",
+      "task": {
+       "id": "reserve-hotel",
+       "version": 1
+      },
+      "completeness": {
+       "schema": "composer.task-completeness/1",
+       "task": {
+        "id": "reserve-hotel",
+        "version": 1
+       },
+       "status": "completed",
+       "headline": "Completed: every requirement has evidence in this run.",
+       "entity": {
+        "name": "hotelId",
+        "value": "h-102"
+       },
+       "requirements": [
+        {
+         "id": "searched",
+         "text": "A search was made in this run",
+         "required": false,
+         "met": true,
+         "evidence": [
+          5
+         ],
+         "rejected": [],
+         "note": "Evidence: step 5."
+        },
+        {
+         "id": "chosen",
+         "text": "A hotel was chosen and held",
+         "required": true,
+         "met": true,
+         "evidence": [
+          8
+         ],
+         "rejected": [],
+         "note": "Evidence: step 8."
+        },
+        {
+         "id": "confirmed",
+         "text": "The reservation of that hotel was confirmed",
+         "required": true,
+         "met": true,
+         "evidence": [
+          11
+         ],
+         "rejected": [
+          {
+           "n": 10,
+           "why": "refused by the host (payload-mismatch)"
+          }
+         ],
+         "note": "Evidence: step 11."
+        },
+        {
+         "id": "reserved",
+         "text": "The reservation of that hotel succeeded",
+         "required": true,
+         "met": true,
+         "evidence": [
+          13,
+          14
+         ],
+         "rejected": [],
+         "note": "Evidence: step 13, 14."
+        }
+       ],
+       "notes": []
+      }
+     },
+     "authority": {
+      "generation": 0,
+      "sequence": 63
+     }
+    }
+   }
+  }
+ ]
+}

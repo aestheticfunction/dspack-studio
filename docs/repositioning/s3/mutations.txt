@@ -1,0 +1,47 @@
+KILLED    M1 commit re-check skipped (live = prepared)
+      Tests  5 failed | 23 passed (28)
+      × compositions: the exact versions this credential may use now > another audience's publication is not listed, and checking it is the same answer as an unknown reference 53ms
+      × discovery re-checks in its commit what its preparation read > a publication revocation made while a task check was being prepared makes that answer not executable 45ms
+      × discovery re-checks in its commit what its preparation read > a publication revocation made while the list was being prepared applies to that list 43ms
+      × discovery re-checks in its commit what its preparation read > a withdrawal made while a task check was being prepared makes that answer not executable 44ms
+      × discovery re-checks in its commit what its preparation read > a withdrawal made while the list was being prepared applies to that list 39ms
+KILLED    M2 audience ignored in the commit
+      Tests  1 failed | 19 passed (20)
+      × compositions: the exact versions this credential may use now > another audience's publication is not listed, and checking it is the same answer as an unknown reference 55ms
+KILLED    M3 private-input versions listed
+      Tests  1 failed | 19 passed (20)
+      × readiness codes > a step only a private-input version meets is private-input-unsupported; that version is never listed 184ms
+KILLED    M4 executable without a reviewed confirmation contract
+      Tests  1 failed | 19 passed (20)
+      × readiness codes > a consequential version without a reviewed confirmation contract is ready but never executable 192ms
+KILLED    M5 discover scope not required
+      Tests  1 failed | 19 passed (20)
+      × standing: every discovery route needs a valid credential with the discover scope > a credential without the discover scope is forbidden on every route 25ms
+KILLED    M6 MCP completeness without the discover scope
+      Tests  1 failed | 38 passed (39)
+      × each tool is the HTTP route's operation > get_task_completeness: the credential's own session, with the discover and session scopes 122ms
+KILLED    M7 Origin not checked
+      Tests  1 failed | 38 passed (39)
+      × the transport refuses what the revision says it must > Origin not allowed 19ms
+KILLED    M8 header mismatch not checked
+      Tests  2 failed | 37 passed (39)
+      × the transport refuses what the revision says it must > Mcp-Method differs 7ms
+      × the transport refuses what the revision says it must > no Mcp-Method 13ms
+KILLED    M9 unsupported version echoed
+      Tests  1 failed | 38 passed (39)
+      × the transport refuses what the revision says it must > unsupported revision 9ms
+KILLED    M10 ambiguity not detected
+      Tests  1 failed | 19 passed (20)
+      × readiness codes > a capability step two compositions meet is ambiguous: none is chosen 379ms
+KILLED    M11 private-input classification dropped
+      Tests  1 failed | 19 passed (20)
+      × readiness codes > a step only a private-input version meets is private-input-unsupported; that version is never listed 203ms
+KILLED    M12 Mcp-Name not checked
+      Tests  3 failed | 36 passed (39)
+      × the transport refuses what the revision says it must > Mcp-Name differs 8ms
+      × the transport refuses what the revision says it must > malformed Base64 name 5ms
+      × the transport refuses what the revision says it must > no Mcp-Name 10ms
+KILLED    M13 free-text JSON-RPC id accepted
+      Tests  2 failed | 37 passed (39)
+      × canaries in every client-controlled position of an MCP request > appear in no response, log line or persisted byte 2ms
+      × the transport refuses what the revision says it must > free-text id 10ms

@@ -1,0 +1,159 @@
+{
+ "transcripts": {
+  "0.9.1-convert-estimate-agui.json": "bd86a8474206c269dbb7760e3a116efdad0bca390770303a1801bceffc4b79fb",
+  "0.9.1-convert-estimate-json.json": "e65159f20b5e14227efd9c992e7437e3b30762271e53c7befd27a46d9bbf3059",
+  "0.9.1-discovery.json": "4cc8b27997fd16633529af347d6b70fc0ce9aaddbc1b9f70ad25e594b14a95c5",
+  "0.9.1-reserve-hotel-agui.json": "3d52ca5ddaf9b0d5b4163177e26b394d211732235952622ac09e5bca80588889",
+  "0.9.1-reserve-hotel-json.json": "04cc2304c2e82a8b7ad7b4b87f6b208c65f4a079ecb50e5a9013cbc866b108f1",
+  "1.0-convert-estimate-agui.json": "170485f1e067206674cabcff66b9db75a67d1b5d4a325336fb69cf6973f297cd",
+  "1.0-convert-estimate-json.json": "9b556a2e062902a9473fbd757e84bb662b1ac21127b331994ae74c12f7cf25f2",
+  "1.0-discovery.json": "dfae70ceac2d496ab594a3780620c431edf8dab5cd471a44e39069e050eda966",
+  "1.0-reserve-hotel-agui.json": "2b87231adaf53cc69d31c0751ce1edfacc19d98233468e880c6c2673329a89f2",
+  "1.0-reserve-hotel-json.json": "108d1755fe3d8996d4f206843eb52bd4482367fd7a26d7b68ccf40be460c399a"
+ },
+ "checks": [
+  {
+   "check": "s3-mcp",
+   "trustworthy": true,
+   "controls": [
+    {
+     "name": "a minimal tools/list response",
+     "expected": "valid",
+     "trustworthy": true
+    },
+    {
+     "name": "the agent's first tools/call result without its content, as a CallToolResult",
+     "expected": "invalid",
+     "trustworthy": true
+    },
+    {
+     "name": "the agent's first tools/call request without its tool name",
+     "expected": "invalid",
+     "trustworthy": true
+    },
+    {
+     "name": "the agent's first get_task_completeness structuredContent with another interface, against its outputSchema",
+     "expected": "invalid",
+     "trustworthy": true
+    },
+    {
+     "name": "the agent's first get_task_completeness structuredContent as received, against its outputSchema",
+     "expected": "valid",
+     "trustworthy": true
+    }
+   ],
+   "counts": {
+    "n/a": 1,
+    "pass": 146
+   },
+   "notPassed": [
+    {
+     "subject": "limitation: the same response, against CallToolResultResponse alone",
+     "expected": "documented limitation: accepted (it matches InputRequiredResult)",
+     "outcome": "n/a",
+     "detail": "accepted, as documented: hence each result is also checked against the definition its resultType selects"
+    }
+   ]
+  },
+  {
+   "check": "s3-a2ui",
+   "trustworthy": true,
+   "controls": [
+    {
+     "name": "upstream v1_0 runner on its own suite",
+     "expected": "valid",
+     "trustworthy": true
+    },
+    {
+     "name": "upstream v0_9_1 runner on its own suite",
+     "expected": "valid",
+     "trustworthy": true
+    },
+    {
+     "name": "0.9.1: an agent-received updateComponents with an unknown component property (runner)",
+     "expected": "invalid",
+     "trustworthy": true
+    },
+    {
+     "name": "0.9.1: a relayed action without its surfaceId (runner)",
+     "expected": "invalid",
+     "trustworthy": true
+    },
+    {
+     "name": "1.0: an agent-received updateComponents with an unknown component property (runner)",
+     "expected": "invalid",
+     "trustworthy": true
+    },
+    {
+     "name": "1.0: a relayed action without its surfaceId (runner)",
+     "expected": "invalid",
+     "trustworthy": true
+    },
+    {
+     "name": "1.0: a relayed action in a 0.9 envelope (runner)",
+     "expected": "invalid",
+     "trustworthy": true
+    },
+    {
+     "name": "0.9.1: the same unknown component property, strict processing",
+     "expected": "invalid",
+     "trustworthy": true
+    },
+    {
+     "name": "0.9.1: a relayed action without its surfaceId (a2ui-core models)",
+     "expected": "invalid",
+     "trustworthy": true
+    },
+    {
+     "name": "1.0: a relayed action without its surfaceId (a2ui-core models)",
+     "expected": "invalid",
+     "trustworthy": true
+    }
+   ],
+   "counts": {
+    "pass": 166
+   },
+   "notPassed": []
+  },
+  {
+   "check": "s3-agui",
+   "versions": {
+    "@ag-ui/core": "1.0.5",
+    "@ag-ui/client": "1.0.5",
+    "@ag-ui/a2ui-toolkit": "0.0.4"
+   },
+   "trustworthy": true,
+   "controls": [
+    {
+     "name": "the agent's first surface run, as received",
+     "expected": "valid",
+     "trustworthy": true
+    },
+    {
+     "name": "its first event without its type",
+     "expected": "invalid",
+     "trustworthy": true
+    },
+    {
+     "name": "its tool call start without its toolCallId",
+     "expected": "invalid",
+     "trustworthy": true
+    },
+    {
+     "name": "the run without RUN_STARTED (verifyEvents)",
+     "expected": "invalid",
+     "trustworthy": true
+    },
+    {
+     "name": "the run with its tool call ended before it started (verifyEvents)",
+     "expected": "invalid",
+     "trustworthy": true
+    }
+   ],
+   "counts": {
+    "pass": 128
+   },
+   "notPassed": []
+  }
+ ]
+}

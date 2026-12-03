@@ -1,0 +1,1166 @@
+{
+ "agent": "e2e/authority-agent",
+ "mcpProtocolVersion": "2026-07-28",
+ "runs": [
+  {
+   "protocolVersion": "0.9.1",
+   "journeys": [
+    {
+     "task": "reserve-hotel",
+     "delivery": "json",
+     "session": "8bddf1adf2f545959d33814c478ee3ae",
+     "error": null,
+     "completeness": "completed",
+     "commitment": "succeeded"
+    },
+    {
+     "task": "reserve-hotel",
+     "delivery": "agui",
+     "session": "afebeaf1bc204350a9ed01a7f114f88c",
+     "error": null,
+     "completeness": "completed",
+     "commitment": "succeeded"
+    },
+    {
+     "task": "convert-estimate",
+     "delivery": "json",
+     "session": "e31b44b0140b4fd2a5824e9c4c10c990",
+     "error": null,
+     "completeness": "completed",
+     "commitment": "succeeded"
+    },
+    {
+     "task": "convert-estimate",
+     "delivery": "agui",
+     "session": "b3927d97de2c4b6d9ac7e2fd1335e7bc",
+     "error": null,
+     "completeness": "completed",
+     "commitment": "succeeded"
+    }
+   ],
+   "checks": [
+    {
+     "check": "mcp tools are the five read-only tools",
+     "ok": true
+    },
+    {
+     "check": "every listed composition is in the requested A2UI version",
+     "ok": true
+    },
+    {
+     "check": "MCP list_compositions equals the HTTP route's entries in this version",
+     "ok": true
+    },
+    {
+     "check": "MCP list_tasks equals GET /tasks",
+     "ok": true
+    },
+    {
+     "check": "reserve-hotel: its consequential tool is run by the authority, never offered to the agent",
+     "ok": true
+    },
+    {
+     "check": "reserve-hotel: MCP check_task equals POST /tasks/reserve-hotel/check",
+     "ok": true
+    },
+    {
+     "check": "reserve-hotel: executable in 0.9.1, with a reviewed confirmation contract",
+     "ok": true
+    },
+    {
+     "check": "reserve-hotel/search: get_composition equals the reference check, eligible",
+     "ok": true
+    },
+    {
+     "check": "reserve-hotel/results: get_composition equals the reference check, eligible",
+     "ok": true
+    },
+    {
+     "check": "convert-estimate: its consequential tool is run by the authority, never offered to the agent",
+     "ok": true
+    },
+    {
+     "check": "convert-estimate: MCP check_task equals POST /tasks/convert-estimate/check",
+     "ok": true
+    },
+    {
+     "check": "convert-estimate: executable in 0.9.1, with a reviewed confirmation contract",
+     "ok": true
+    },
+    {
+     "check": "convert-estimate/estimate: get_composition equals the reference check, eligible",
+     "ok": true
+    },
+    {
+     "check": "convert-estimate/configure: get_composition equals the reference check, eligible",
+     "ok": true
+    },
+    {
+     "check": "convert-estimate/confirm: get_composition equals the reference check, eligible",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/reserve-hotel/json#1: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/reserve-hotel/json search: pressing \"Search hotels\" emitted one search message",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/reserve-hotel/json search: relayed unaltered and accepted",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/reserve-hotel/json#2: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/reserve-hotel/json choose: pressing \"Choose Casa do Rio\" emitted one choose message",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/reserve-hotel/json choose: relayed unaltered and accepted",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/reserve-hotel/json#3: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/reserve-hotel/json: the confirmation as rendered pairs each material label with its value, visibly, and names it in the dialog",
+     "ok": true,
+     "findings": []
+    },
+    {
+     "check": "0.9.1/reserve-hotel/json: each deliberately wrong rendering of the confirmation is detected (negative controls)",
+     "ok": true,
+     "controls": [
+      {
+       "fault": "swap-values",
+       "detected": true,
+       "findings": [
+        "label \"Hotel\" paired with another value",
+        "label \"Area\" paired with another value",
+        "label \"Destination\" paired with another value",
+        "label \"Check-in\" paired with another value",
+        "label \"Check-out\" paired with another value",
+        "label \"Stay\" paired with another value",
+        "label \"Price per night\" paired with another value",
+        "label \"Total\" paired with another value"
+       ]
+      },
+      {
+       "fault": "alter-value",
+       "detected": true,
+       "findings": [
+        "label \"Total\" paired with another value"
+       ]
+      },
+      {
+       "fault": "hide-item",
+       "detected": true,
+       "findings": [
+        "label \"Total\" or its value not visible"
+       ]
+      },
+      {
+       "fault": "swap-buttons",
+       "detected": true,
+       "findings": [
+        "pressing \"Reserve Casa do Rio\" sent 0 messages"
+       ]
+      }
+     ]
+    },
+    {
+     "check": "0.9.1/reserve-hotel/json: pressing the confirm label emits exactly the reserve action for the confirmed entity",
+     "ok": true,
+     "findings": []
+    },
+    {
+     "check": "0.9.1/reserve-hotel/json: a copy of the confirmation naming another entity is refused",
+     "ok": true,
+     "code": "payload-mismatch"
+    },
+    {
+     "check": "0.9.1/reserve-hotel/json: the confirmation relayed unaltered is accepted once, as a pending commitment",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/reserve-hotel/json: the commitment reconciles to succeeded",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/reserve-hotel/json: the adapter's effect is the confirmed one",
+     "ok": true,
+     "differs": []
+    },
+    {
+     "check": "0.9.1/reserve-hotel/json: completeness over MCP equals the HTTP route",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/reserve-hotel/json: the task is complete for the confirmed entity, every requirement met",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/reserve-hotel/agui#1: one AG-UI run delivering one generate_a2ui result",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/reserve-hotel/agui#1: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/reserve-hotel/agui search: pressing \"Search hotels\" emitted one search message",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/reserve-hotel/agui search: relayed unaltered and accepted",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/reserve-hotel/agui#2: one AG-UI run delivering one generate_a2ui result",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/reserve-hotel/agui#2: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/reserve-hotel/agui choose: pressing \"Choose Hotel Miradouro\" emitted one choose message",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/reserve-hotel/agui choose: relayed unaltered and accepted",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/reserve-hotel/agui#3: one AG-UI run delivering one generate_a2ui result",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/reserve-hotel/agui#3: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/reserve-hotel/agui: the confirmation as rendered pairs each material label with its value, visibly, and names it in the dialog",
+     "ok": true,
+     "findings": []
+    },
+    {
+     "check": "0.9.1/reserve-hotel/agui: each deliberately wrong rendering of the confirmation is detected (negative controls)",
+     "ok": true,
+     "controls": [
+      {
+       "fault": "swap-values",
+       "detected": true,
+       "findings": [
+        "label \"Hotel\" paired with another value",
+        "label \"Area\" paired with another value",
+        "label \"Destination\" paired with another value",
+        "label \"Check-in\" paired with another value",
+        "label \"Check-out\" paired with another value",
+        "label \"Stay\" paired with another value",
+        "label \"Price per night\" paired with another value",
+        "label \"Total\" paired with another value"
+       ]
+      },
+      {
+       "fault": "alter-value",
+       "detected": true,
+       "findings": [
+        "label \"Total\" paired with another value"
+       ]
+      },
+      {
+       "fault": "hide-item",
+       "detected": true,
+       "findings": [
+        "label \"Total\" or its value not visible"
+       ]
+      },
+      {
+       "fault": "swap-buttons",
+       "detected": true,
+       "findings": [
+        "pressing \"Reserve Hotel Miradouro\" sent 0 messages"
+       ]
+      }
+     ]
+    },
+    {
+     "check": "0.9.1/reserve-hotel/agui: pressing the confirm label emits exactly the reserve action for the confirmed entity",
+     "ok": true,
+     "findings": []
+    },
+    {
+     "check": "0.9.1/reserve-hotel/agui: a copy of the confirmation naming another entity is refused",
+     "ok": true,
+     "code": "payload-mismatch"
+    },
+    {
+     "check": "0.9.1/reserve-hotel/agui: the confirmation relayed unaltered is accepted once, as a pending commitment",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/reserve-hotel/agui: the commitment reconciles to succeeded",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/reserve-hotel/agui: the adapter's effect is the confirmed one",
+     "ok": true,
+     "differs": []
+    },
+    {
+     "check": "0.9.1/reserve-hotel/agui: completeness over MCP equals the HTTP route",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/reserve-hotel/agui: the task is complete for the confirmed entity, every requirement met",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/json#1: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/json choose: pressing \"Review E-1042\" emitted one choose message",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/json choose: relayed unaltered and accepted",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/json#2: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/json continue: pressing \"Set up the project\" emitted one continue message",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/json continue: relayed unaltered and accepted",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/json#3: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/json review: pressing \"Review the conversion\" emitted one review message",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/json review: relayed unaltered and accepted",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/json: the project details are checked and accepted",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/json#4: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/json: the confirmation as rendered pairs each material label with its value, visibly, and names it in the dialog",
+     "ok": true,
+     "findings": []
+    },
+    {
+     "check": "0.9.1/convert-estimate/json: each deliberately wrong rendering of the confirmation is detected (negative controls)",
+     "ok": true,
+     "controls": [
+      {
+       "fault": "swap-values",
+       "detected": true,
+       "findings": [
+        "label \"Estimate\" paired with another value",
+        "label \"Client\" paired with another value",
+        "label \"Total\" paired with another value",
+        "label \"Project name\" paired with another value",
+        "label \"Project owner\" paired with another value",
+        "label \"Start date\" paired with another value"
+       ]
+      },
+      {
+       "fault": "alter-value",
+       "detected": true,
+       "findings": [
+        "label \"Start date\" paired with another value"
+       ]
+      },
+      {
+       "fault": "hide-item",
+       "detected": true,
+       "findings": [
+        "label \"Start date\" or its value not visible"
+       ]
+      },
+      {
+       "fault": "swap-buttons",
+       "detected": true,
+       "findings": [
+        "pressing \"Convert to project\" sent 0 messages"
+       ]
+      }
+     ]
+    },
+    {
+     "check": "0.9.1/convert-estimate/json: pressing the confirm label emits exactly the convert action for the confirmed entity",
+     "ok": true,
+     "findings": []
+    },
+    {
+     "check": "0.9.1/convert-estimate/json: a copy of the confirmation naming another entity is refused",
+     "ok": true,
+     "code": "payload-mismatch"
+    },
+    {
+     "check": "0.9.1/convert-estimate/json: the confirmation relayed unaltered is accepted once, as a pending commitment",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/json: the commitment reconciles to succeeded",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/json: the adapter's effect is the confirmed one",
+     "ok": true,
+     "differs": []
+    },
+    {
+     "check": "0.9.1/convert-estimate/json: completeness over MCP equals the HTTP route",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/json: the task is complete for the confirmed entity, every requirement met",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/agui#1: one AG-UI run delivering one generate_a2ui result",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/agui#1: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/agui choose: pressing \"Review E-1043\" emitted one choose message",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/agui choose: relayed unaltered and accepted",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/agui#2: one AG-UI run delivering one generate_a2ui result",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/agui#2: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/agui continue: pressing \"Set up the project\" emitted one continue message",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/agui continue: relayed unaltered and accepted",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/agui#3: one AG-UI run delivering one generate_a2ui result",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/agui#3: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/agui review: pressing \"Review the conversion\" emitted one review message",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/agui review: relayed unaltered and accepted",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/agui: the project details are checked and accepted",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/agui#4: one AG-UI run delivering one generate_a2ui result",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/agui#4: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/agui: the confirmation as rendered pairs each material label with its value, visibly, and names it in the dialog",
+     "ok": true,
+     "findings": []
+    },
+    {
+     "check": "0.9.1/convert-estimate/agui: each deliberately wrong rendering of the confirmation is detected (negative controls)",
+     "ok": true,
+     "controls": [
+      {
+       "fault": "swap-values",
+       "detected": true,
+       "findings": [
+        "label \"Estimate\" paired with another value",
+        "label \"Client\" paired with another value",
+        "label \"Total\" paired with another value",
+        "label \"Project name\" paired with another value",
+        "label \"Project owner\" paired with another value",
+        "label \"Start date\" paired with another value"
+       ]
+      },
+      {
+       "fault": "alter-value",
+       "detected": true,
+       "findings": [
+        "label \"Start date\" paired with another value"
+       ]
+      },
+      {
+       "fault": "hide-item",
+       "detected": true,
+       "findings": [
+        "label \"Start date\" or its value not visible"
+       ]
+      },
+      {
+       "fault": "swap-buttons",
+       "detected": true,
+       "findings": [
+        "pressing \"Convert to project\" sent 0 messages"
+       ]
+      }
+     ]
+    },
+    {
+     "check": "0.9.1/convert-estimate/agui: pressing the confirm label emits exactly the convert action for the confirmed entity",
+     "ok": true,
+     "findings": []
+    },
+    {
+     "check": "0.9.1/convert-estimate/agui: a copy of the confirmation naming another entity is refused",
+     "ok": true,
+     "code": "payload-mismatch"
+    },
+    {
+     "check": "0.9.1/convert-estimate/agui: the confirmation relayed unaltered is accepted once, as a pending commitment",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/agui: the commitment reconciles to succeeded",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/agui: the adapter's effect is the confirmed one",
+     "ok": true,
+     "differs": []
+    },
+    {
+     "check": "0.9.1/convert-estimate/agui: completeness over MCP equals the HTTP route",
+     "ok": true
+    },
+    {
+     "check": "0.9.1/convert-estimate/agui: the task is complete for the confirmed entity, every requirement met",
+     "ok": true
+    },
+    {
+     "check": "the transcript holds no credential",
+     "ok": true
+    }
+   ],
+   "pageErrors": []
+  },
+  {
+   "protocolVersion": "1.0",
+   "journeys": [
+    {
+     "task": "reserve-hotel",
+     "delivery": "json",
+     "session": "c77bf88485114f749f96b24068653133",
+     "error": null,
+     "completeness": "completed",
+     "commitment": "succeeded"
+    },
+    {
+     "task": "reserve-hotel",
+     "delivery": "agui",
+     "session": "29587ccffe344e2e8d23826f5a5caa9b",
+     "error": null,
+     "completeness": "completed",
+     "commitment": "succeeded"
+    },
+    {
+     "task": "convert-estimate",
+     "delivery": "json",
+     "session": "3d1922c632cb46fd986b0a602bb155e7",
+     "error": null,
+     "completeness": "completed",
+     "commitment": "succeeded"
+    },
+    {
+     "task": "convert-estimate",
+     "delivery": "agui",
+     "session": "afd49719b07941e8b1b2001e76ab0a4c",
+     "error": null,
+     "completeness": "completed",
+     "commitment": "succeeded"
+    }
+   ],
+   "checks": [
+    {
+     "check": "mcp tools are the five read-only tools",
+     "ok": true
+    },
+    {
+     "check": "every listed composition is in the requested A2UI version",
+     "ok": true
+    },
+    {
+     "check": "MCP list_compositions equals the HTTP route's entries in this version",
+     "ok": true
+    },
+    {
+     "check": "MCP list_tasks equals GET /tasks",
+     "ok": true
+    },
+    {
+     "check": "reserve-hotel: its consequential tool is run by the authority, never offered to the agent",
+     "ok": true
+    },
+    {
+     "check": "reserve-hotel: MCP check_task equals POST /tasks/reserve-hotel/check",
+     "ok": true
+    },
+    {
+     "check": "reserve-hotel: executable in 1.0, with a reviewed confirmation contract",
+     "ok": true
+    },
+    {
+     "check": "reserve-hotel/search: get_composition equals the reference check, eligible",
+     "ok": true
+    },
+    {
+     "check": "reserve-hotel/results: get_composition equals the reference check, eligible",
+     "ok": true
+    },
+    {
+     "check": "convert-estimate: its consequential tool is run by the authority, never offered to the agent",
+     "ok": true
+    },
+    {
+     "check": "convert-estimate: MCP check_task equals POST /tasks/convert-estimate/check",
+     "ok": true
+    },
+    {
+     "check": "convert-estimate: executable in 1.0, with a reviewed confirmation contract",
+     "ok": true
+    },
+    {
+     "check": "convert-estimate/estimate: get_composition equals the reference check, eligible",
+     "ok": true
+    },
+    {
+     "check": "convert-estimate/configure: get_composition equals the reference check, eligible",
+     "ok": true
+    },
+    {
+     "check": "convert-estimate/confirm: get_composition equals the reference check, eligible",
+     "ok": true
+    },
+    {
+     "check": "1.0/reserve-hotel/json#1: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "1.0/reserve-hotel/json search: pressing \"Search hotels\" emitted one search message",
+     "ok": true
+    },
+    {
+     "check": "1.0/reserve-hotel/json search: relayed unaltered and accepted",
+     "ok": true
+    },
+    {
+     "check": "1.0/reserve-hotel/json#2: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "1.0/reserve-hotel/json choose: pressing \"Choose Casa do Rio\" emitted one choose message",
+     "ok": true
+    },
+    {
+     "check": "1.0/reserve-hotel/json choose: relayed unaltered and accepted",
+     "ok": true
+    },
+    {
+     "check": "1.0/reserve-hotel/json#3: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "1.0/reserve-hotel/json: the confirmation as rendered pairs each material label with its value, visibly, and names it in the dialog",
+     "ok": true,
+     "findings": []
+    },
+    {
+     "check": "1.0/reserve-hotel/json: each deliberately wrong rendering of the confirmation is detected (negative controls)",
+     "ok": true,
+     "controls": [
+      {
+       "fault": "swap-values",
+       "detected": true,
+       "findings": [
+        "label \"Hotel\" paired with another value",
+        "label \"Area\" paired with another value",
+        "label \"Destination\" paired with another value",
+        "label \"Check-in\" paired with another value",
+        "label \"Check-out\" paired with another value",
+        "label \"Stay\" paired with another value",
+        "label \"Price per night\" paired with another value",
+        "label \"Total\" paired with another value"
+       ]
+      },
+      {
+       "fault": "alter-value",
+       "detected": true,
+       "findings": [
+        "label \"Total\" paired with another value"
+       ]
+      },
+      {
+       "fault": "hide-item",
+       "detected": true,
+       "findings": [
+        "label \"Total\" or its value not visible"
+       ]
+      },
+      {
+       "fault": "swap-buttons",
+       "detected": true,
+       "findings": [
+        "pressing \"Reserve Casa do Rio\" sent 0 messages"
+       ]
+      }
+     ]
+    },
+    {
+     "check": "1.0/reserve-hotel/json: pressing the confirm label emits exactly the reserve action for the confirmed entity",
+     "ok": true,
+     "findings": []
+    },
+    {
+     "check": "1.0/reserve-hotel/json: a copy of the confirmation naming another entity is refused",
+     "ok": true,
+     "code": "payload-mismatch"
+    },
+    {
+     "check": "1.0/reserve-hotel/json: the confirmation relayed unaltered is accepted once, as a pending commitment",
+     "ok": true
+    },
+    {
+     "check": "1.0/reserve-hotel/json: the commitment reconciles to succeeded",
+     "ok": true
+    },
+    {
+     "check": "1.0/reserve-hotel/json: the adapter's effect is the confirmed one",
+     "ok": true,
+     "differs": []
+    },
+    {
+     "check": "1.0/reserve-hotel/json: completeness over MCP equals the HTTP route",
+     "ok": true
+    },
+    {
+     "check": "1.0/reserve-hotel/json: the task is complete for the confirmed entity, every requirement met",
+     "ok": true
+    },
+    {
+     "check": "1.0/reserve-hotel/agui#1: one AG-UI run delivering one generate_a2ui result",
+     "ok": true
+    },
+    {
+     "check": "1.0/reserve-hotel/agui#1: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "1.0/reserve-hotel/agui search: pressing \"Search hotels\" emitted one search message",
+     "ok": true
+    },
+    {
+     "check": "1.0/reserve-hotel/agui search: relayed unaltered and accepted",
+     "ok": true
+    },
+    {
+     "check": "1.0/reserve-hotel/agui#2: one AG-UI run delivering one generate_a2ui result",
+     "ok": true
+    },
+    {
+     "check": "1.0/reserve-hotel/agui#2: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "1.0/reserve-hotel/agui choose: pressing \"Choose Hotel Miradouro\" emitted one choose message",
+     "ok": true
+    },
+    {
+     "check": "1.0/reserve-hotel/agui choose: relayed unaltered and accepted",
+     "ok": true
+    },
+    {
+     "check": "1.0/reserve-hotel/agui#3: one AG-UI run delivering one generate_a2ui result",
+     "ok": true
+    },
+    {
+     "check": "1.0/reserve-hotel/agui#3: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "1.0/reserve-hotel/agui: the confirmation as rendered pairs each material label with its value, visibly, and names it in the dialog",
+     "ok": true,
+     "findings": []
+    },
+    {
+     "check": "1.0/reserve-hotel/agui: each deliberately wrong rendering of the confirmation is detected (negative controls)",
+     "ok": true,
+     "controls": [
+      {
+       "fault": "swap-values",
+       "detected": true,
+       "findings": [
+        "label \"Hotel\" paired with another value",
+        "label \"Area\" paired with another value",
+        "label \"Destination\" paired with another value",
+        "label \"Check-in\" paired with another value",
+        "label \"Check-out\" paired with another value",
+        "label \"Stay\" paired with another value",
+        "label \"Price per night\" paired with another value",
+        "label \"Total\" paired with another value"
+       ]
+      },
+      {
+       "fault": "alter-value",
+       "detected": true,
+       "findings": [
+        "label \"Total\" paired with another value"
+       ]
+      },
+      {
+       "fault": "hide-item",
+       "detected": true,
+       "findings": [
+        "label \"Total\" or its value not visible"
+       ]
+      },
+      {
+       "fault": "swap-buttons",
+       "detected": true,
+       "findings": [
+        "pressing \"Reserve Hotel Miradouro\" sent 0 messages"
+       ]
+      }
+     ]
+    },
+    {
+     "check": "1.0/reserve-hotel/agui: pressing the confirm label emits exactly the reserve action for the confirmed entity",
+     "ok": true,
+     "findings": []
+    },
+    {
+     "check": "1.0/reserve-hotel/agui: a copy of the confirmation naming another entity is refused",
+     "ok": true,
+     "code": "payload-mismatch"
+    },
+    {
+     "check": "1.0/reserve-hotel/agui: the confirmation relayed unaltered is accepted once, as a pending commitment",
+     "ok": true
+    },
+    {
+     "check": "1.0/reserve-hotel/agui: the commitment reconciles to succeeded",
+     "ok": true
+    },
+    {
+     "check": "1.0/reserve-hotel/agui: the adapter's effect is the confirmed one",
+     "ok": true,
+     "differs": []
+    },
+    {
+     "check": "1.0/reserve-hotel/agui: completeness over MCP equals the HTTP route",
+     "ok": true
+    },
+    {
+     "check": "1.0/reserve-hotel/agui: the task is complete for the confirmed entity, every requirement met",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/json#1: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/json choose: pressing \"Review E-1042\" emitted one choose message",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/json choose: relayed unaltered and accepted",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/json#2: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/json continue: pressing \"Set up the project\" emitted one continue message",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/json continue: relayed unaltered and accepted",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/json#3: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/json review: pressing \"Review the conversion\" emitted one review message",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/json review: relayed unaltered and accepted",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/json: the project details are checked and accepted",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/json#4: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/json: the confirmation as rendered pairs each material label with its value, visibly, and names it in the dialog",
+     "ok": true,
+     "findings": []
+    },
+    {
+     "check": "1.0/convert-estimate/json: each deliberately wrong rendering of the confirmation is detected (negative controls)",
+     "ok": true,
+     "controls": [
+      {
+       "fault": "swap-values",
+       "detected": true,
+       "findings": [
+        "label \"Estimate\" paired with another value",
+        "label \"Client\" paired with another value",
+        "label \"Total\" paired with another value",
+        "label \"Project name\" paired with another value",
+        "label \"Project owner\" paired with another value",
+        "label \"Start date\" paired with another value"
+       ]
+      },
+      {
+       "fault": "alter-value",
+       "detected": true,
+       "findings": [
+        "label \"Start date\" paired with another value"
+       ]
+      },
+      {
+       "fault": "hide-item",
+       "detected": true,
+       "findings": [
+        "label \"Start date\" or its value not visible"
+       ]
+      },
+      {
+       "fault": "swap-buttons",
+       "detected": true,
+       "findings": [
+        "pressing \"Convert to project\" sent 0 messages"
+       ]
+      }
+     ]
+    },
+    {
+     "check": "1.0/convert-estimate/json: pressing the confirm label emits exactly the convert action for the confirmed entity",
+     "ok": true,
+     "findings": []
+    },
+    {
+     "check": "1.0/convert-estimate/json: a copy of the confirmation naming another entity is refused",
+     "ok": true,
+     "code": "payload-mismatch"
+    },
+    {
+     "check": "1.0/convert-estimate/json: the confirmation relayed unaltered is accepted once, as a pending commitment",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/json: the commitment reconciles to succeeded",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/json: the adapter's effect is the confirmed one",
+     "ok": true,
+     "differs": []
+    },
+    {
+     "check": "1.0/convert-estimate/json: completeness over MCP equals the HTTP route",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/json: the task is complete for the confirmed entity, every requirement met",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/agui#1: one AG-UI run delivering one generate_a2ui result",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/agui#1: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/agui choose: pressing \"Review E-1043\" emitted one choose message",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/agui choose: relayed unaltered and accepted",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/agui#2: one AG-UI run delivering one generate_a2ui result",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/agui#2: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/agui continue: pressing \"Set up the project\" emitted one continue message",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/agui continue: relayed unaltered and accepted",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/agui#3: one AG-UI run delivering one generate_a2ui result",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/agui#3: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/agui review: pressing \"Review the conversion\" emitted one review message",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/agui review: relayed unaltered and accepted",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/agui: the project details are checked and accepted",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/agui#4: one AG-UI run delivering one generate_a2ui result",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/agui#4: rendered by the upstream renderer from the authority's catalog, without errors or unsupported components",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/agui: the confirmation as rendered pairs each material label with its value, visibly, and names it in the dialog",
+     "ok": true,
+     "findings": []
+    },
+    {
+     "check": "1.0/convert-estimate/agui: each deliberately wrong rendering of the confirmation is detected (negative controls)",
+     "ok": true,
+     "controls": [
+      {
+       "fault": "swap-values",
+       "detected": true,
+       "findings": [
+        "label \"Estimate\" paired with another value",
+        "label \"Client\" paired with another value",
+        "label \"Total\" paired with another value",
+        "label \"Project name\" paired with another value",
+        "label \"Project owner\" paired with another value",
+        "label \"Start date\" paired with another value"
+       ]
+      },
+      {
+       "fault": "alter-value",
+       "detected": true,
+       "findings": [
+        "label \"Start date\" paired with another value"
+       ]
+      },
+      {
+       "fault": "hide-item",
+       "detected": true,
+       "findings": [
+        "label \"Start date\" or its value not visible"
+       ]
+      },
+      {
+       "fault": "swap-buttons",
+       "detected": true,
+       "findings": [
+        "pressing \"Convert to project\" sent 0 messages"
+       ]
+      }
+     ]
+    },
+    {
+     "check": "1.0/convert-estimate/agui: pressing the confirm label emits exactly the convert action for the confirmed entity",
+     "ok": true,
+     "findings": []
+    },
+    {
+     "check": "1.0/convert-estimate/agui: a copy of the confirmation naming another entity is refused",
+     "ok": true,
+     "code": "payload-mismatch"
+    },
+    {
+     "check": "1.0/convert-estimate/agui: the confirmation relayed unaltered is accepted once, as a pending commitment",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/agui: the commitment reconciles to succeeded",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/agui: the adapter's effect is the confirmed one",
+     "ok": true,
+     "differs": []
+    },
+    {
+     "check": "1.0/convert-estimate/agui: completeness over MCP equals the HTTP route",
+     "ok": true
+    },
+    {
+     "check": "1.0/convert-estimate/agui: the task is complete for the confirmed entity, every requirement met",
+     "ok": true
+    },
+    {
+     "check": "the transcript holds no credential",
+     "ok": true
+    }
+   ],
+   "pageErrors": []
+  }
+ ]
+}
