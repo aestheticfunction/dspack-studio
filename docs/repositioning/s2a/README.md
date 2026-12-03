@@ -2,6 +2,8 @@
 
 Authorized by the product owner on 2026-12-01 (decision 165), once S1c was integrated and verified in production. It implements S0's S2a ([s0/README.md](../s0/README.md), section 9): a behaviour-preserving extraction, from the verified `main` at `b547831`. Decisions 166 to 170 ([DECISIONS.md](../DECISIONS.md)).
 
+**Accepted** by the independent review at `d3003fb` and by the product owner (decisions 171 to 175), and merged as `57bd911`. Acceptance, integration and production verification: section 10.
+
 **No server change.** Nothing is deployed, provisioned or connected. No session, surface, commitment record, outbox, tool dispatch or agent route exists anywhere: those are S2b's, and still undecided (section 9).
 
 **Stops at:** the host's acceptance rules as pure functions, and the task rules in composer-core, with the local behaviour identical.
@@ -171,7 +173,11 @@ Rules 41 and 42 are now pinned on traces made from the recorded successful conve
 **Unchanged:**
 - A2UI 0.9.1 and 1.0 behaviour. The P2b, P2b review and 1.0 host tests pass unedited, and `protocol-p0` runs in CI.
 - Historical fixtures, hashes and browser pins. No fixture, baseline, corpus or end-to-end file is in the diff.
-- Private-input protections. The sensitive-value tests pass, the canaries hold, and no private value is in either golden.
+- Private-input protections. The sensitive-value tests pass and the canaries hold.
+  - **Corrected after the independent review** (section 10). This line said that no private value is in either golden, which is inaccurate.
+  - The task-journey golden contains none.
+  - The host golden (`acceptance.golden.json`) contains the synthetic private input once, in the values returned with the accepted `accept-search` action. Returning the typed values, the private one included, to the caller of an accepted action is the host's existing behaviour (decision D5).
+  - The value is synthetic test data in a local fixture. The returned values are not safe to log or keep (section 10).
 - Default-artifact isolation. The check is unchanged and clean.
 
 ## 6. Observations, unchanged
@@ -237,3 +243,78 @@ Before S2b:
 - **O8 and decision 132:** a duplicate guard that identifies the underlying business operation, independently of protocol, session, surface and credential.
 
 The execution data model waits for those decisions.
+
+## 10. Acceptance and integration (2026-12-02)
+
+The independent review accepted S2a at its exact head `d3003fb` with no merge blocker ([review/REVIEW.md](review/REVIEW.md)). The product owner then accepted S2a (decisions 171 to 175). That decision authorized the merge and the normal automatic deployment of the public Composer, and **not** deployment of the authority.
+
+**The review's evidence.**
+- The review is preserved verbatim, with the head it reviewed.
+- Its two probes are rebuilt from its transcript ([review/probes/](review/probes/)).
+- Its own evidence outputs are in [review/probe-results.txt](review/probe-results.txt).
+- Both probes were rerun for this record. The differential gives the same normalised digest the review recorded, in a base tree at `b547831` and at the merge; the purity probe passes 5 of 5 ([review/rerun-results.txt](review/rerun-results.txt)).
+- [review/PROBES.md](review/PROBES.md) separates what the reviewer reproduced from what was only reported. The 48 earlier recorded mutations and the authority suite were reported, not independently rerun.
+
+**Integration.** No squash, no rebase, no change to the reviewed tree.
+
+| Step | Commit | Parents | Tree |
+|---|---|---|---|
+| S2a merged ([aestheticfunction/dspack-studio#159](https://github.com/aestheticfunction/dspack-studio/pull/159)), pinned to its accepted head | `57bd911` | `b547831` (`main`), `d3003fb` | `309ab65`, identical to `d3003fb` |
+
+Before the merge, the PR's head, base, files and checks were confirmed unchanged from what was reviewed:
+- head `d3003fb` and base `b547831`;
+- only `packages/composer-core/`, `apps/composer/experimental/` and `docs/` in the diff;
+- run 46764210977 passed `test` and `protocol-p0`, and the Workers Builds preview succeeded.
+
+**CI.**
+
+| Commit | `test` | `protocol-p0` | `production-hosted-ai-off` | Cloudflare Workers Builds |
+|---|---|---|---|---|
+| `d3003fb` on the PR (run 46764210977) | passed | passed | skipped (runs on `main` only) | preview uploaded, not deployed |
+| `57bd911` on `main` (run 46786373930) | passed | passed | passed | deployed, version `d0b02528` |
+
+**The public Composer, after the merge.**
+
+| Check | Result |
+|---|---|
+| Active deployment | `a402565e`: version `d0b02528`, 100% |
+| Latest uploaded version | `d0b02528`, the active one |
+| `HOSTED_AI` | `"off"` on the active and the latest version |
+| Hosted generation | `/api/models` offers only `scripted`; `POST /api/propose` is refused with 503 before any provider call |
+| What is served | Compared with a local default build of `57bd911`, 7 of the 9 referenced assets are byte-identical. `main-app` and the page chunk differ only in the entry module id, which Next.js derives from the absolute build path. The served chunk names are unchanged from S1c: S2a changed nothing in the public Composer |
+| Default artifact check | 30 files clean of 76 markers |
+| Production smoke and the P2b default-build check | 32 of 33 |
+| Protocol baselines | `protocol-p0` passed on `main` |
+| Failed browser requests | The analytics beacon (blocked by the verification container's proxy), `/favicon.ico` (404), and Composer's own probe of the optional local agent at `localhost:8787` (refused) |
+
+**Reading the smoke and browser results.**
+- **The one smoke failure** is the clean-load test. It fails only on the analytics beacon and the favicon 404: the accepted exceptions, exactly as in the baseline. On its retry, with the favicon cached, only the beacon remained.
+- **The passing checks include:**
+  - the default build's A2UI 0.9.1 default, with no version choice;
+  - the experimental-isolation checks.
+
+**The authority is not deployed.** Checked read-only through the Cloudflare API after the merge:
+- No Worker for the authority and no D1 database exist in the account.
+- The only Durable Object namespace is af-site's.
+- No route or custom domain points to the authority.
+- The Composer Worker's bindings are unchanged: `AI`, `ASSETS`, `BETA_OPERATOR_LOG`, `HOSTED_AI` and `PROPOSE_RATE_LIMIT`.
+- No workflow names the authority.
+
+**The review's observations, and what follows from them.**
+- **The record's golden sentence is corrected** (section 5). The host golden holds the synthetic private input once, in the values returned with an accepted action. The task-journey golden holds none.
+- **Not every judgment result is safe to keep.**
+  - Safe for server diagnostics: the refusal code and its reason discriminator, declared input and payload names, declared limits, issued surface ids, keys and statuses.
+  - Not safe to log, persist or return to an agent:
+    - an acceptance's `values` (the typed values, private ones included);
+    - a payload-value refusal's `expected` (the issued literal, which in S2b can come from an agent's data);
+    - the host's reason strings (`actionReason`, `settleReason`), which quote what the client sent and are the browser's wording.
+  - This holds for every caller. The host's existing local behaviour is unchanged.
+- **The three intentionally unchanged behaviours stay unchanged** (section 6): length before trimming, `undefined` in a payload reason, and one-bound range wording.
+- **Carried into S2b** (decisions 174 and 175):
+  - O8: a business-operation identity, a failure classification and a durable uniqueness guard;
+  - a message check over data, without the browser host;
+  - record validation at the boundary;
+  - a refusal mapping that keeps only the safe fields;
+  - stateful synthetic adapters and durable run memory in place of scripted outcomes;
+  - completeness from session-scoped rows rather than key substrings;
+  - unfrozen fixtures, the mutable `memory`, and the tool summary that quotes a typed destination.

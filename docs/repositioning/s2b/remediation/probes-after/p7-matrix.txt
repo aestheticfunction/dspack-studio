@@ -1,0 +1,93 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/authority
+
+ × probes/p7-matrix.probe.test.ts > P7 > U1: one booking reached at once through 0.9.1 and 1.0, two credentials, two composition versions: one commitment; rotation, restart, success change nothing; a new reservation is a new operation 43ms
+   → no ref hotel-results@1/0.9.1
+ × probes/p7-matrix.probe.test.ts > P7 > A1: another credential, another project, a person, and ids that select nothing 19ms
+   → no ref hotel-results@1/0.9.1
+ × probes/p7-matrix.probe.test.ts > P7 > A2: after the confirmation screen's publication is revoked: no action of any kind on it, no new surface; tools and reads continue; a new publication revives nothing 49ms
+   → Cannot read properties of undefined (reading 'actions')
+ × probes/p7-matrix.probe.test.ts > P7 > G1: AG-UI: both A2UI lines, every event valid against @ag-ui/core's schema; refusal in-stream; authentication failure as JSON; a retried confirmation makes one commitment 69ms
+   → no ref hotel-results@1/0.9.1
+ × probes/p7-matrix.probe.test.ts > P7 > V1: a literal the agent supplies as surface data and that an action is bound to: where it is kept 11ms
+   → no ref hotel-results@1/0.9.1
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  probes/p7-matrix.probe.test.ts > P7 > U1: one booking reached at once through 0.9.1 and 1.0, two credentials, two composition versions: one commitment; rotation, restart, success change nothing; a new reservation is a new operation
+Error: no ref hotel-results@1/0.9.1
+ ❯ refOf test/s2b.ts:181:17
+    179| export const refOf = (pl: Pilot, composition: string, version: number,…
+    180|   const r = pl.refs.get(`${composition}@${version}/${protocol}`);
+    181|   if (!r) throw new Error(`no ref ${composition}@${version}/${protocol…
+       |                 ^
+    182|   return { composition: r.composition, version: r.version, definitionS…
+    183| };
+ ❯ hotelRefs probes/p7-matrix.probe.test.ts:26:99
+ ❯ ready probes/p7-matrix.probe.test.ts:29:18
+ ❯ probes/p7-matrix.probe.test.ts:43:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  probes/p7-matrix.probe.test.ts > P7 > A1: another credential, another project, a person, and ids that select nothing
+Error: no ref hotel-results@1/0.9.1
+ ❯ refOf test/s2b.ts:181:17
+    179| export const refOf = (pl: Pilot, composition: string, version: number,…
+    180|   const r = pl.refs.get(`${composition}@${version}/${protocol}`);
+    181|   if (!r) throw new Error(`no ref ${composition}@${version}/${protocol…
+       |                 ^
+    182|   return { composition: r.composition, version: r.version, definitionS…
+    183| };
+ ❯ hotelRefs probes/p7-matrix.probe.test.ts:26:99
+ ❯ ready probes/p7-matrix.probe.test.ts:29:18
+ ❯ probes/p7-matrix.probe.test.ts:78:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  probes/p7-matrix.probe.test.ts > P7 > A2: after the confirmation screen's publication is revoked: no action of any kind on it, no new surface; tools and reads continue; a new publication revives nothing
+TypeError: Cannot read properties of undefined (reading 'actions')
+ ❯ press test/s2b.ts:230:29
+    228| /** The renderer stand-in: the action message for `name` on an issued …
+    229| export function press(surface: Json, name: string, typed: Record<strin…
+    230|   const expected = (surface.actions as Json[]).filter((a) => a.name ==…
+       |                             ^
+    231|   if (!expected) throw new Error(`no ${name} on the surface`);
+    232|   const components = (surface.messages as Json[]).flatMap((m) => m.upd…
+ ❯ probes/p7-matrix.probe.test.ts:117:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  probes/p7-matrix.probe.test.ts > P7 > G1: AG-UI: both A2UI lines, every event valid against @ag-ui/core's schema; refusal in-stream; authentication failure as JSON; a retried confirmation makes one commitment
+Error: no ref hotel-results@1/0.9.1
+ ❯ refOf test/s2b.ts:181:17
+    179| export const refOf = (pl: Pilot, composition: string, version: number,…
+    180|   const r = pl.refs.get(`${composition}@${version}/${protocol}`);
+    181|   if (!r) throw new Error(`no ref ${composition}@${version}/${protocol…
+       |                 ^
+    182|   return { composition: r.composition, version: r.version, definitionS…
+    183| };
+ ❯ hotelRefs probes/p7-matrix.probe.test.ts:26:99
+ ❯ probes/p7-matrix.probe.test.ts:136:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  probes/p7-matrix.probe.test.ts > P7 > V1: a literal the agent supplies as surface data and that an action is bound to: where it is kept
+Error: no ref hotel-results@1/0.9.1
+ ❯ refOf test/s2b.ts:181:17
+    179| export const refOf = (pl: Pilot, composition: string, version: number,…
+    180|   const r = pl.refs.get(`${composition}@${version}/${protocol}`);
+    181|   if (!r) throw new Error(`no ref ${composition}@${version}/${protocol…
+       |                 ^
+    182|   return { composition: r.composition, version: r.version, definitionS…
+    183| };
+ ❯ hotelRefs probes/p7-matrix.probe.test.ts:26:99
+ ❯ probes/p7-matrix.probe.test.ts:178:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  22:00:02
+   Duration  3.15s (transform 153ms, setup 0ms, collect 681ms, tests 2.22s, environment 0ms, prepare 58ms)
+

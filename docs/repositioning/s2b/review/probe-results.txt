@@ -1,0 +1,916 @@
+The S2b review's own evidence, as its transcript recorded each command's output at the reviewed head 0d32422 (ANSI colour codes removed; nothing else changed).
+Each block is one tool result, in order, named by its time (UTC, HHMMSS), the command's tool-use id suffix and the command's own description. Paths are the review session's scratch worktree b2 (the head) and a2 (the base, for the message differential).
+
+== 111949-XCu8R8: Run the settlement-fence probe in the local Worker runtime ==
+import { defineConfig } from "vitest/config";
+
+// Each test file starts its own local Worker runtime; they run in parallel, each with its own persisted state.
+export default defineConfig({ test: { testTimeout: 60_000, hookTimeout: 120_000 } });
+
+ RUN  v3.2.7 /tmp/claude-0/-home-user/28770dab-54ea-5a39-8a72-13428763122b/scratchpad/b2/apps/authority
+
+stdout | probes/p1-settle.probe.test.ts > P1: a refused settlement and the adapter fence > control: no settlement request -> dispatched and succeeded
+P1 control: refusal=null adapterRowAfterRequest=null final=succeeded dispatch={"state":"done","attempts":1,"lastCode":null} history=["pending:acceptance::","succeeded:adapter::"] settleAudit=[]
+
+stdout | probes/p1-settle.probe.test.ts > P1: a refused settlement and the adapter fence > negative control: a non-approver's request is refused and the adapter is not touched
+P1 viewer: refusal={"code":"forbidden"} adapterRowAfterRequest=null final=succeeded dispatch={"state":"done","attempts":1,"lastCode":null} history=["pending:acceptance::","succeeded:adapter::"] settleAudit=["commitment.settle:undefined"]
+
+stdout | probes/p1-settle.probe.test.ts > P1: a refused settlement and the adapter fence > an approver's REFUSED request: stale expectedStatus (says unknown, is pending)
+P1 stale expectedStatus (says unknown, is pending): refusal={"code":"conflict","fields":[{"field":"expectedStatus","code":"mismatch"}]} adapterRowAfterRequest="fenced" final=failed dispatch={"state":"done","attempts":1,"lastCode":"fenced"} history=["pending:acceptance::","failed:adapter::"] settleAudit=["commitment.settle:undefined","commitment.settle:undefined"]
+
+stdout | probes/p1-settle.probe.test.ts > P1: a refused settlement and the adapter fence > an approver's REFUSED request: requested outcome 'succeeded' with no evidence
+P1 requested outcome 'succeeded' with no evidence: refusal={"code":"conflict","detail":{"reason":"no-evidence"}} adapterRowAfterRequest="fenced" final=failed dispatch={"state":"done","attempts":1,"lastCode":"fenced"} history=["pending:acceptance::","failed:adapter::"] settleAudit=["commitment.settle:undefined","commitment.settle:undefined","commitment.settle:undefined"]
+
+stdout | probes/p1-settle.probe.test.ts > P1: a refused settlement and the adapter fence > an approver's REFUSED request: invalid outcome string
+P1 invalid outcome string: refusal={"code":"invalid-outcome"} adapterRowAfterRequest="fenced" final=failed dispatch={"state":"done","attempts":1,"lastCode":"fenced"} history=["pending:acceptance::","failed:adapter::"] settleAudit=["commitment.settle:undefined","commitment.settle:undefined","commitment.settle:undefined"]
+
+stdout | probes/p1-settle.probe.test.ts > P1: a refused settlement and the adapter fence > an approver's REFUSED request: outcome 'unknown'
+P1 outcome 'unknown': refusal={"code":"conflict","detail":{"reason":"status"}} adapterRowAfterRequest="fenced" final=failed dispatch={"state":"done","attempts":1,"lastCode":"fenced"} history=["pending:acceptance::","failed:adapter::"] settleAudit=["commitment.settle:undefined","commitment.settle:undefined","commitment.settle:undefined"]
+
+stdout | probes/p1-settle.probe.test.ts > P1: a refused settlement and the adapter fence > an approver's REFUSED request: outcome 'pending' (no change)
+P1 outcome 'pending' (no change): refusal={"code":"invalid-outcome"} adapterRowAfterRequest="fenced" final=failed dispatch={"state":"done","attempts":1,"lastCode":"fenced"} history=["pending:acceptance::","failed:adapter::"] settleAudit=["commitment.settle:undefined","commitment.settle:undefined","commitment.settle:undefined"]
+
+ ✓ probes/p1-settle.probe.test.ts (7 tests) 19237ms
+   ✓ P1: a refused settlement and the adapter fence > control: no settlement request -> dispatched and succeeded  2575ms
+   ✓ P1: a refused settlement and the adapter fence > negative control: a non-approver's request is refused and the adapter is not touched  2581ms
+   ✓ P1: a refused settlement and the adapter fence > an approver's REFUSED request: stale expectedStatus (says unknown, is pending)  2575ms
+   ✓ P1: a refused settlement and the adapter fence > an approver's REFUSED request: requested outcome 'succeeded' with no evidence  2566ms
+   ✓ P1: a refused settlement and the adapter fence > an approver's REFUSED request: invalid outcome string  2564ms
+   ✓ P1: a refused settlement and the adapter fence > an approver's REFUSED request: outcome 'unknown'  2591ms
+   ✓ P1: a refused settlement and the adapter fence > an approver's REFUSED request: outcome 'pending' (no change)  2568ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  11:19:50
+   Duration  19.98s (transform 110ms, setup 0ms, collect 556ms, tests 19.24s, environment 0ms, prepare 48ms)
+Shell cwd was reset to /home/user
+
+== 112120-RaBssK: Run the confirmation-integrity probe ==
+ RUN  v3.2.7 /tmp/claude-0/-home-user/28770dab-54ea-5a39-8a72-13428763122b/scratchpad/b2/apps/authority
+stdout | probes/p2-confirm.probe.test.ts > P2: what a confirmation surface shows against what is committed > H1: hotel held for 3 nights / 2 guests; the confirmation shows another name, 1 night, another city and $1 -> accepted and reserved as held
+H1 server truth: {"heldTotal":426,"heldHotel":"Casa do Rio","query":{"destination":"Lisbon","checkIn":"2027-06-27","checkOut":"2027-06-30","guests":2}} | shown: {"name":"Budget Inn (not the held hotel's name)","total":1,"nights":1,"destination":"Reykjavik"} | answer: 200 {"key":"surface-b24a9768560c4bc7882c758ed007030e/reserve/reserve","status":"pending","attempt":1}
+stdout | probes/p2-confirm.probe.test.ts > P2: what a confirmation surface shows against what is committed > H1: hotel held for 3 nights / 2 guests; the confirmation shows another name, 1 night, another city and $1 -> accepted and reserved as held
+H1 adapter booking: {"intent_id":"8133c8b061974cea9a919e2255a4a0e2","key":"surface-b24a9768560c4bc7882c758ed007030e/reserve/reserve","reservation_id":"R-7001","hotel_id":"h-101"}
+stdout | probes/p2-confirm.probe.test.ts > P2: what a confirmation surface shows against what is committed > H2: the person chooses hotel B on the results screen; the agent holds hotel A and shows B's name and price on the confirmation -> A is reserved
+H2 chosen by the person: h-102 Hotel Miradouro | held by the agent: h-101 | shown: Hotel Miradouro | booked: {"intent_id":"797e834f8d0a43f8969c486b9c7f5a23","key":"surface-d86cfaf6e1b54f78a1bce91745c2d218/reserve/reserve","reservation_id":"R-7003","hotel_id":"h-101"} | completeness: completed {"name":"hotelId","value":"h-101"} ["searched:true","chosen:true","confirmed:true","reserved:true"]
+stdout | probes/p2-confirm.probe.test.ts > P2: what a confirmation surface shows against what is committed > H3 control: a confirmation whose bound hotel id differs from the held intent's is refused
+H3: 422 {"code":"ineligible","detail":{"reason":"intent"}}
+stdout | probes/p2-confirm.probe.test.ts > P2: what a confirmation surface shows against what is committed > H4 control: records changed after the confirmation was issued (a newer hold) -> the earlier confirmation is refused
+H4: 422 {"code":"ineligible","detail":{"reason":"prerequisites"}} nights2 1
+stdout | probes/p2-confirm.probe.test.ts > P2: what a confirmation surface shows against what is committed > H4 control: records changed after the confirmation was issued (a newer hold) -> the earlier confirmation is refused
+H4b: 200 held query {"destination":"Lisbon","checkIn":"2027-07-25","checkOut":"2027-07-28","guests":2} booked {"intent_id":"6cf341b52b594ce78e2dfe6bbb3596fc","key":"surface-e33fa103a7cd40b99d41b3a78fcb3c1f/reserve/reserve","reservation_id":"R-7005","hotel_id":"h-101"}
+stdout | probes/p2-confirm.probe.test.ts > P2: what a confirmation surface shows against what is committed > H5: an earlier confirmation cannot be reused for a new intent; a new reservation while the last is unresolved is refused
+H5 newReservation while unresolved: {"hotelId":"h-101","total":426,"intentId":"f3f508f531404c4eb0b14d221744cefc","ordinal":2,"newReservation":true,"selection":{"id":"h-101","name":"Casa do Rio","total":426}} | after success: ordinal undefined new intent true | replay of the earlier confirmation: {"code":"duplicate","detail":{"reason":"accepted-here","key":"surface-6b8c94f2756a4850b796c196fcb1bb46/reserve/reserve","status":"succeeded"}}
+stdout | probes/p2-confirm.probe.test.ts > P2: what a confirmation surface shows against what is committed > E1: estimate conversion with no person action before it; the confirmation shows another title, client, total and a project name that was never checked
+E1 server truth: {"title":"Harbor Clinic fit-out","client":"Harbor Clinic","total":"€48,200"} | shown: {"estimate":{"id":"E-1042","title":"A different job entirely","client":"Another Client Ltd","total":"$1.00"},"project":{"name":"Unchecked Name","owner":"Unchecked Owner","startDate":"1999-01-01"}} | answer: 200 {"key":"surface-d9314ac2a4de4d3b8fddd336a378be0c/convert/convert","status":"pending","attempt":1}
+stdout | probes/p2-confirm.probe.test.ts > P2: what a confirmation surface shows against what is committed > E1: estimate conversion with no person action before it; the confirmation shows another title, client, total and a project name that was never checked
+E1 adapter: {"key":"surface-d9314ac2a4de4d3b8fddd336a378be0c/convert/convert","operation_id":"0a76b57fb400902c2b1128553cba2ebb7dfe4781b4841be09277253d38b5b842","kind":"estimate.convert","state":"succeeded","result_json":"{\"estimateId\":\"E-1042\",\"projectId\":\"P-2201\"}","code":null,"seq":2} | completeness: in-progress ["reviewed:true","configured:false","validated:true","confirmed:true","created:true"]
+stdout | probes/p2-confirm.probe.test.ts > P2: what a confirmation surface shows against what is committed > E2 control: a confirmation bound to another estimate than the one reviewed, or issued before the check, is refused
+E2 estimates: ["E-1042:Converted","E-1043:Approved","E-1051:Awaiting approval","E-1060:Converted"]
+stdout | probes/p2-confirm.probe.test.ts > P2: what a confirmation surface shows against what is committed > E2 control: a confirmation bound to another estimate than the one reviewed, or issued before the check, is refused
+E2 issued before the check: {"code":"ineligible","detail":{"reason":"prerequisites"}} | bound to another estimate: {"code":"ineligible","detail":{"reason":"prerequisites"}}
+ ✓ probes/p2-confirm.probe.test.ts (7 tests) 1495ms
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  11:21:20
+   Duration  2.14s (transform 94ms, setup 0ms, collect 491ms, tests 1.50s, environment 0ms, prepare 36ms)
+Shell cwd was reset to /home/user
+
+== 112409-tg9pBz: Run Node-core probes for settlement gaps, capacity, alarm faults and leases ==
+ RUN  v3.2.7 /tmp/claude-0/-home-user/28770dab-54ea-5a39-8a72-13428763122b/scratchpad/b2/apps/authority
+(node:2006) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+stdout | probes/p3-core.probe.test.ts > A: settlement whose authorization is lost between its preparation (the fence) and its commit > the approver's role is revoked while the fence is in flight: refused forbidden, yet the key is fenced and the commitment then fails
+A1 revoke ok: true | settlement: {"code":"forbidden"} | adapter: [{"key":"surface-a3e3da4ee0884af7a49d27c27d3a271e/reserve/reserve","state":"fenced"}] | commitment: pending
+stdout | probes/p3-core.probe.test.ts > A: settlement whose authorization is lost between its preparation (the fence) and its commit > the approver's role is revoked while the fence is in flight: refused forbidden, yet the key is fenced and the commitment then fails
+A1 after dispatch: failed ["pending:acceptance::","failed:adapter:fenced:"]
+stdout | probes/p3-core.probe.test.ts > A: settlement whose authorization is lost between its preparation (the fence) and its commit > two settlements at once (failed, expected pending): one applies, one conflicts; one history row by a person
+A2: true undefined false {"code":"conflict","fields":[{"field":"expectedStatus","code":"mismatch"}]} ["pending:acceptance::","failed:person:fenced:actor"] [{"key":"surface-776fa00e062345d5801ee20f693cf202/reserve/reserve","state":"done","attempts":0,"last_code":"settled"}]
+stdout | probes/p3-core.probe.test.ts > A: settlement whose authorization is lost between its preparation (the fence) and its commit > an effect that happened cannot be settled as failed, and a settlement racing the dispatch never yields two outcomes
+A3 race: {"code":"conflict","detail":{"reason":"status"}} succeeded ["pending:acceptance::","succeeded:adapter:succeeded:"] [{"key":"surface-9451a6784ff54298a9ef696487fedf9d/reserve/reserve","state":"succeeded"}]
+stdout | probes/p3-core.probe.test.ts > B: a refused scope > is it audited? (execution.ts principal(): 'a refused scope is audited')
+B1 refusal: {"code":"forbidden"} | agent_audit rows added: 0 [] | (first journey attempt: threw )
+stdout | probes/p3-core.probe.test.ts > C: 20 open sessions per credential > the 20th is permitted, the 21st refused, ending one frees one, an expired one frees one, another credential is unaffected
+C1 21st: {"code":"capacity","detail":{"reason":"session"}}
+stdout | probes/p3-core.probe.test.ts > C: 20 open sessions per credential > the 20th is permitted, the 21st refused, ending one frees one, an expired one frees one, another credential is unaffected
+C1 just before expiry: {"code":"capacity","detail":{"reason":"session"}} | just after the sessions' 24 h: {"code":"unauthenticated"}
+stdout | probes/p3-core.probe.test.ts > C: 20 open sessions per credential > three opens at once with one place left: exactly one is accepted
+C2: ["ok",{"code":"capacity","detail":{"reason":"session"}},{"code":"capacity","detail":{"reason":"session"}}]
+stdout | probes/p3-core.probe.test.ts > D: the alarm when something in it throws, or the configuration is invalid > a storage error while recording the FIRST row's outcome: the alarm rejects, the second row is not attempted, and no next alarm is set
+D1 alarm: rejected: SQLITE_FULL (injected once) | outbox: [{"key":"surface-5a2856edb5f1411499bad2004d516550/reserve/reserve","state":"invoking","attempts":1,"last_code":null},{"key":"surface-3c7f8b5bcae741c7af09fd9dc58312f3/reserve/reserve","state":"queued","attempts":0,"last_code":null}] | effects: [{"key":"surface-5a2856edb5f1411499bad2004d516550/reserve/reserve","state":"succeeded"}] | setAlarm calls: 0 | commitments: ["pending","pending"]
+stdout | probes/p3-core.probe.test.ts > D: the alarm when something in it throws, or the configuration is invalid > a storage error while recording the FIRST row's outcome: the alarm rejects, the second row is not attempted, and no next alarm is set
+D1 next alarm run: [{"key":"surface-5a2856edb5f1411499bad2004d516550/reserve/reserve","state":"invoking","attempts":1,"last_code":null},{"key":"surface-3c7f8b5bcae741c7af09fd9dc58312f3/reserve/reserve","state":"done","attempts":1,"last_code":null}] ["pending","succeeded"] setAlarm calls: 1
+stdout | probes/p3-core.probe.test.ts > D: the alarm when something in it throws, or the configuration is invalid > a row that always throws (its commitment's stored payload is not JSON) blocks every row accepted after it, every run
+D2 three alarm runs: ["rejected:SyntaxError","rejected:SyntaxError","rejected:SyntaxError"] | outbox: [{"key":"surface-34c3349ce35f413d86ab2ebcf56b848a/reserve/reserve","state":"queued","attempts":0,"last_code":null},{"key":"surface-3d69689a0a0a4bc58c4a61452eed34cc/reserve/reserve","state":"queued","attempts":0,"last_code":null}] | setAlarm calls: 0
+stdout | probes/p3-core.probe.test.ts > D: the alarm when something in it throws, or the configuration is invalid > an invalid execution setting with a row queued: does the alarm re-arm itself for 'now' without doing anything?
+D3 five alarm runs under an invalid setting: outbox ["queued/0","queued/0"] | setAlarm calls: 5 | each within ms of now: [0,0,0,0,1]
+stdout | probes/p3-core.probe.test.ts > D: the alarm when something in it throws, or the configuration is invalid > at most five rows per alarm run, oldest first; the rest wait for the next run
+D4 after one run: ["done","done","done","done","done","queued","queued"] | re-armed (ms from now): 0 | after two: ["done","done","done","done","done","done","done"]
+stdout | probes/p3-core.probe.test.ts > E: an attempt whose lease ended answers after a newer attempt > the late answer of attempt 1 does not overwrite what attempt 2 recorded; one effect
+E1 after attempt 2: {"status":"succeeded","outbox":{"key":"surface-91864e75da3b4b42981be7a6ebd55cdd/reserve/reserve","state":"done","attempts":2,"last_code":null},"history":["pending:acceptance::","succeeded:reconciliation:succeeded:"]} | after attempt 1's late answer: succeeded {"key":"surface-91864e75da3b4b42981be7a6ebd55cdd/reserve/reserve","state":"done","attempts":2,"last_code":null} ["pending:acceptance::","succeeded:reconciliation:succeeded:"] | effects: [{"key":"surface-91864e75da3b4b42981be7a6ebd55cdd/reserve/reserve","state":"succeeded"}]
+ ✓ probes/p3-core.probe.test.ts (11 tests) 1110ms
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  11:24:09
+   Duration  2.25s (transform 403ms, setup 0ms, collect 965ms, tests 1.11s, environment 0ms, prepare 48ms)
+Shell cwd was reset to /home/user
+
+== 112514-MdKqr6: Run capacity-boundary and uniqueness probes ==
+ RUN  v3.2.7 /tmp/claude-0/-home-user/28770dab-54ea-5a39-8a72-13428763122b/scratchpad/b2/apps/authority
+(node:2151) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+stdout | probes/p4-capacity.probe.test.ts > F: 100 open commitments per project > the 100th is accepted, the 101st refused; two at once for the last place: one; a settled or dispatched one frees a place; unknown still counts
+F1 built 99 in ms: 1662 | two at once for the 100th place: ["accepted",{"code":"capacity","detail":{"reason":"operation"}}]
+stdout | probes/p4-capacity.probe.test.ts > F: 100 open commitments per project > the 100th is accepted, the 101st refused; two at once for the last place: one; a settled or dispatched one frees a place; unknown still counts
+F1 101st: {"code":"capacity","detail":{"reason":"operation"}} | rows written for it: commitments 0 outbox 100
+stdout | probes/p4-capacity.probe.test.ts > F: 100 open commitments per project > the 100th is accepted, the 101st refused; two at once for the last place: one; a settled or dispatched one frees a place; unknown still counts
+F1 after one settlement, the refused confirmation retried: accepted
+stdout | probes/p4-capacity.probe.test.ts > F: 100 open commitments per project > the 100th is accepted, the 101st refused; two at once for the last place: one; a settled or dispatched one frees a place; unknown still counts
+F1 after one alarm run: [{"status":"failed","n":1},{"status":"pending","n":95},{"status":"succeeded","n":4},{"status":"unknown","n":1}]
+stdout | probes/p4-capacity.probe.test.ts > F: 100 open commitments per project > the 100th is accepted, the 101st refused; two at once for the last place: one; a settled or dispatched one frees a place; unknown still counts
+F1 open now: 96 | the earlier loser retried: accepted
+stdout | probes/p4-capacity.probe.test.ts > G: per-session record limits > 200 action records: the 200th is recorded, the 201st refused; refused actions count; the outcome of an accepted commitment is still recorded
+G1 records before: 2 | at the limit: 200 last answer: {"code":"duplicate","detail":{"reason":"accepted-here","key":"surface-aaae82522bad448f9a7c55e15bad7997/reserve/reserve","status":"pending"}} | next: {"code":"capacity","detail":{"reason":"session"}} | rows: 200
+stdout | probes/p4-capacity.probe.test.ts > G: per-session record limits > 200 tool records and 200 surfaces per session: the last permitted and the first refused
+G2 tool calls accepted: 200 | first refused: {"at":201,"code":"capacity","detail":{"reason":"session"}}
+stdout | probes/p4-capacity.probe.test.ts > G: per-session record limits > 200 tool records and 200 surfaces per session: the last permitted and the first refused
+G2 surfaces issued: 200 | first refused: {"at":201,"code":"capacity","detail":{"reason":"surface"}}
+stdout | probes/p4-capacity.probe.test.ts > G: per-session record limits > session expiry frees a place among the credential's 20 (session lifetime shortened to one minute)
+G3 one second before expiry: {"code":"capacity","detail":{"reason":"session"}} | one second after: "ok"
+stdout | probes/p4-capacity.probe.test.ts > H: one business operation, however it is reached > two sessions of two credentials confirm the same booking at once: one commitment; the loser learns no key
+H1: ["accepted",{"code":"duplicate","detail":{"reason":"operation"}}]
+stdout | probes/p4-capacity.probe.test.ts > H: one business operation, however it is reached > the storage itself refuses a second open commitment for an operation, and a change to a final outcome
+H2: {
+ "secondOpenSameOperation": "refused: commitments is insert-only",
+ "replace": "refused: commitments is insert-only",
+ "deleteRow": "refused: commitments are never deleted",
+ "changeOperation": "refused: a commitment only moves forward, a terminal outcome never changes, and nothing else changes",
+ "finalToFailed": "refused: a commitment only moves forward, a terminal outcome never changes, and nothing else changes",
+ "finalToPending": "refused: a commitment only moves forward, a terminal outcome never changes, and nothing else changes",
+ "outboxReopen": "refused: an outbox row only moves forward, and a finished one never changes",
+ "deleteOperation": "refused: operations is insert-only",
+ "deleteIntent": "refused: booking_intents is insert-only",
+ "deleteHistory": "refused: commitment_history is insert-only",
+ "thirdAfterSucceeded": "refused: commitments is insert-only"
+}
+stdout | probes/p4-capacity.probe.test.ts > H: one business operation, however it is reached > a new reservation while the last one for the same details is unresolved is refused; after it succeeds it is a new intent needing a fresh screen
+H3 before any acceptance: undefined | while pending: undefined | after success: 2 | old confirmation replayed: {"code":"duplicate","detail":{"reason":"accepted-here","key":"surface-8a96728c87a44ab49cf41c3fd4c9f21a/reserve/reserve","status":"succeeded"}} | intents: [{"ordinal":1},{"ordinal":2}]
+ ✓ probes/p4-capacity.probe.test.ts (7 tests) 3123ms
+   ✓ F: 100 open commitments per project > the 100th is accepted, the 101st refused; two at once for the last place: one; a settled or dispatched one frees a place; unknown still counts  1757ms
+   ✓ G: per-session record limits > 200 action records: the 200th is recorded, the 201st refused; refused actions count; the outcome of an accepted commitment is still recorded  439ms
+   ✓ G: per-session record limits > 200 tool records and 200 surfaces per session: the last permitted and the first refused  613ms
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  11:25:14
+   Duration  4.34s (transform 436ms, setup 0ms, collect 1.04s, tests 3.12s, environment 0ms, prepare 45ms)
+Shell cwd was reset to /home/user
+
+== 112603-shCtyH: Run the autonomous-recovery probe with hard kill in the Worker runtime ==
+ RUN  v3.2.7 /tmp/claude-0/-home-user/28770dab-54ea-5a39-8a72-13428763122b/scratchpad/b2/apps/authority
+stdout | probes/p5-recovery.probe.test.ts > P5: dispatch with no request after the acceptance > R1 no crash: accepted, then silence; the adapter shows the effect after the first-dispatch delay
+R1 effect seen at the adapter after ms: 3019 {"intent_id":"e4805f1d68be46729ef9a7f9ab012f95","key":"surface-2764966932e442d283629dd47bc7b07a/reserve/reserve","reservation_id":"R-7001","hotel_id":"h-101"}
+stdout | probes/p5-recovery.probe.test.ts > P5: dispatch with no request after the acceptance > R2 hard kill (SIGKILL) of the runtime right after the acceptance's answer, restart, then silence toward the project object
+R2 killed pids: 1 | effect at the adapter with NO request to the project after restart: true after ms 2396
+stdout | probes/p5-recovery.probe.test.ts > P5: dispatch with no request after the acceptance > R2 hard kill (SIGKILL) of the runtime right after the acceptance's answer, restart, then silence toward the project object
+R2 first read after the silence: {"status":"succeeded","dispatch":{"state":"done","attempts":1,"lastCode":null}} | then: {"status":"succeeded","dispatch":{"state":"done","attempts":1,"lastCode":null}} | bookings for key: 1
+stdout | probes/p5-recovery.probe.test.ts > P5: dispatch with no request after the acceptance > R3 graceful restart right after the acceptance, then silence toward the project object
+R3 effect at the adapter with NO request to the project after a graceful restart: true after ms 2707
+stdout | probes/p5-recovery.probe.test.ts > P5: dispatch with no request after the acceptance > R4 an invalid execution setting with a row queued: runtime CPU while nothing is asked of it
+R4 read status: 200 | CPU ticks in 3 s: idle world 0 | invalid setting with a queued row 45 | row: {"status":"pending","dispatch":{"state":"queued","attempts":0,"lastCode":null}}
+ ✓ probes/p5-recovery.probe.test.ts (4 tests) 20724ms
+   ✓ P5: dispatch with no request after the acceptance > R1 no crash: accepted, then silence; the adapter shows the effect after the first-dispatch delay  3081ms
+   ✓ P5: dispatch with no request after the acceptance > R2 hard kill (SIGKILL) of the runtime right after the acceptance's answer, restart, then silence toward the project object  3092ms
+   ✓ P5: dispatch with no request after the acceptance > R3 graceful restart right after the acceptance, then silence toward the project object  3124ms
+   ✓ P5: dispatch with no request after the acceptance > R4 an invalid execution setting with a row queued: runtime CPU while nothing is asked of it  10233ms
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  11:26:03
+   Duration  21.41s (transform 124ms, setup 0ms, collect 527ms, tests 20.72s, environment 0ms, prepare 37ms)
+Shell cwd was reset to /home/user
+
+== 112713-DsjpFk: Run the commit-to-alarm gap probe on reviewed source and on a mutant, then restore ==
+=== reviewed source ===
+P6 REVIEWED: answer before the kill: 200 | effect during 8 s of silence: true | commitment at the first read: {"status":"succeeded","dispatch":{"state":"done","attempts":1,"lastCode":null}} | after that read woke the object: {"status":"succeeded"}
+      Tests  1 passed (1)
+=== mutant ===
+P6 MUTANT: answer before the kill: connection lost | effect during 8 s of silence: false | commitment at the first read: {"status":"pending","dispatch":{"state":"queued","attempts":0,"lastCode":null}} | after that read woke the object: {"status":"succeeded"}
+      Tests  1 passed (1)
+?? apps/authority/probes/
+Shell cwd was reset to /home/user
+
+== 112802-gSXR7D: Start independent mutation controls against the PR's S2b tests in the background ==
+started
+Shell cwd was reset to /home/user
+
+== 112819-JgsGu3: Read the S1c test-list changes and the refusal-code diff ==
+diff --git a/apps/authority/test/boundaries.test.ts b/apps/authority/test/boundaries.test.ts
+index 7d05108..27f84ce 100644
+--- a/apps/authority/test/boundaries.test.ts
++++ b/apps/authority/test/boundaries.test.ts
+@@ -42,10 +42,16 @@ describe("the proposed configuration (wrangler.jsonc): local only, logs closed,
+     expect(c.observability).toEqual({ enabled: true, logs: { enabled: true, invocation_logs: false }, traces: { enabled: false } });
+   });
+ 
+-  it("limits CPU, binds one SQLite Durable Object class and one D1 directory, and nothing else", () => {
++  it("limits CPU, binds two SQLite Durable Object classes (S2b: the synthetic adapters) and one D1 directory, and nothing else", () => {
+     expect(c.limits.cpu_ms).toBeGreaterThan(0);
+-    expect(c.durable_objects.bindings).toEqual([{ name: "PROJECTS", class_name: "ProjectAuthority" }]);
+-    expect(c.migrations).toEqual([{ tag: "v1", new_sqlite_classes: ["ProjectAuthority"] }]);
++    expect(c.durable_objects.bindings).toEqual([
++      { name: "PROJECTS", class_name: "ProjectAuthority" },
++      { name: "ADAPTERS", class_name: "SyntheticAdapter" },
++    ]);
++    expect(c.migrations).toEqual([
++      { tag: "v1", new_sqlite_classes: ["ProjectAuthority"] },
++      { tag: "v2", new_sqlite_classes: ["SyntheticAdapter"] },
++    ]);
+     expect(c.d1_databases).toHaveLength(1);
+     expect(c.d1_databases[0]).toMatchObject({ binding: "DIRECTORY", database_id: "00000000-0000-0000-0000-000000000000" });
+     for (const k of ["ai", "services", "kv_namespaces", "r2_buckets", "queues", "vectorize", "browser", "analytics_engine_datasets", "secrets_store_secrets"]) expect(c[k], k).toBeUndefined();
+@@ -172,7 +178,7 @@ describe("closed vocabularies", () => {
+       console.log = real;
+     }
+     expect(JSON.parse(lines[0]!)).toEqual({ event: "refused", code: "forbidden", projectId: "p" });
+-    expect(LOG_EVENTS).toEqual(["request", "refused", "changed", "fence.fanout", "directory.index", "error"]);
++    expect(LOG_EVENTS).toEqual(["request", "refused", "changed", "fence.fanout", "directory.index", "execution.dispatch", "error"]);
+   });
+ 
+   it("only the log writes to the console, and every refusal code used is in the closed set", () => {
+diff --git a/apps/authority/test/s1c-units.test.ts b/apps/authority/test/s1c-units.test.ts
+index bb67a02..8c60681 100644
+--- a/apps/authority/test/s1c-units.test.ts
++++ b/apps/authority/test/s1c-units.test.ts
+@@ -69,9 +69,9 @@ describe("the closed lists", () => {
+     for (const op of ["withdraw", "unpublish", "credential-revoke", "revoke-role", "agent-whoami", "fence"]) expect(BARRIER_OPS).not.toContain(op);
+   });
+ 
+-  it("an agent's credential reaches one operation, and it is not a person's", () => {
+-    expect(AGENT_OPS).toEqual(["agent-whoami"]);
+-    expect(OPS).toContain("agent-whoami");
++  it("an agent's credential reaches only the agent operations (S1c's whoami and S0's S2b execution routes), none of them a person's", () => {
++    expect(AGENT_OPS).toEqual(["agent-whoami", "agent-versions", "agent-catalog", "session-open", "session-end", "surface-issue", "tool-call", "action-submit", "commitment-read", "completeness-read"]);
++    for (const op of AGENT_OPS) expect(OPS).toContain(op);
+   });
+ });
+ 
+diff --git a/apps/authority/src/refusals.ts b/apps/authority/src/refusals.ts
+index 493bf65..50ce8b8 100644
+--- a/apps/authority/src/refusals.ts
++++ b/apps/authority/src/refusals.ts
+@@ -1,5 +1,5 @@
+ /**
+- * The closed set of refusal codes (S0 section 5), as far as S1b and S1c use them. A refusal is a code, optionally with
++ * The closed set of refusal codes (S0 section 5), as far as S1b, S1c and S2b use them. A refusal is a code, optionally with
+  * `fields`: each a field name from the server's own request schema (never one a client invented) and a code. Unknown
+  * client fields are counted, never named. No refusal carries a value a client sent.
+  */
+@@ -30,6 +30,36 @@ export const REFUSAL_CODES = [
+   "unsafe",
+   // S1c: a publication whose approval is not the one that stands, or a credential operation with nothing to act on
+   "ineligible",
++  // S2b: sessions and surfaces
++  "not-published",
++  "expired",
++  "mixed-version",
++  "outcome-pending",
++  "private-input-unsupported",
++  "no-adapter",
++  "capacity",
++  // S2b: the pipeline's stages, when a surface cannot be issued
++  "data",
++  "state",
++  "expand",
++  "lint",
++  "emit",
++  "attach",
++  "layout",
++  "gates",
++  // S2b: the host's action codes, unchanged (S2a acceptance.ts), and settlement
++  "stale",
++  "duplicate",
++  "locked",
++  "needs-confirmation",
++  "unauthorized",
++  "payload-mismatch",
++  "invalid-input",
++  "unrecorded",
++  "wrong-version",
++  "malformed",
++  "unknown-key",
++  "invalid-outcome",
+ ] as const;
+ export type RefusalCode = (typeof REFUSAL_CODES)[number];
+ 
+@@ -42,11 +72,42 @@ export interface FieldIssue {
+   code: FieldCode;
+ }
+ 
++/**
++ * S2b: what an agent's refusal may add to its code. Every member is closed: a discriminator from a fixed list, a
++ * declared input's name with its issue code and declared limit, a field from the closed action vocabulary, a count, a
++ * pipeline stage, or a commitment key and status of the caller's own session. Never a value a client sent, an issued
++ * literal a client could have supplied, a reason string or a field name a client invented (decision 182).
++ */
++export const DETAIL_REASONS = [
++  // Messages (composer-core messages.ts)
++  "not-object", "no-version", "unsupported-version", "not-one-envelope", "action-not-object", "unexpected-fields", "field-not-string", "context-not-object", "catalog-not-string", "catalog-mismatch", "other-line",
++  // Actions (acceptance.ts)
++  "accepted-here", "earlier-open", "withdrawn", "shown-before-withdrawal", "approval", "surface-pins", "unexpected-keys", "payload-value",
++  // S2b
++  "operation", "replaced", "ended", "session", "surface", "toolchain", "prerequisites", "intent", "no-evidence", "status",
++] as const;
++export type DetailReason = (typeof DETAIL_REASONS)[number];
++export const INPUT_ISSUE_CODES = ["not-text", "too-long", "required", "too-short", "not-a-date", "not-a-real-date", "not-a-whole-number", "out-of-range"] as const;
++export const OUTCOMES = ["pending", "succeeded", "failed", "unknown"] as const;
++
++export interface RefusalDetail {
++  reason?: DetailReason;
++  /** A commitment key: only one of the caller's own session. */
++  key?: string;
++  status?: (typeof OUTCOMES)[number];
++  /** Declared inputs, each with its issue code and the declared limit it broke. */
++  inputs?: Array<{ input: string; code: (typeof INPUT_ISSUE_CODES)[number]; maxLength?: number; minLength?: number; minimum?: number; maximum?: number }>;
++  /** A field of the closed action vocabulary, or a count of fields a message should not have had. */
++  field?: "name" | "surfaceId" | "sourceComponentId" | "timestamp";
++  count?: number;
++}
++
+ export class Refusal extends Error {
+   constructor(
+     readonly code: RefusalCode,
+     readonly fields: FieldIssue[] = [],
+     readonly unknownFields = 0,
++    readonly detail?: RefusalDetail,
+   ) {
+     super(code);
+   }
+@@ -74,9 +135,36 @@ export const HTTP_STATUS: Record<RefusalCode, number> = {
+   "needs-recheck": 422,
+   unsafe: 422,
+   ineligible: 422,
++  "not-published": 409,
++  expired: 410,
++  "mixed-version": 409,
++  "outcome-pending": 409,
++  "private-input-unsupported": 422,
++  "no-adapter": 422,
++  capacity: 429,
++  data: 422,
++  state: 422,
++  expand: 422,
++  lint: 422,
++  emit: 422,
++  attach: 422,
++  layout: 422,
++  gates: 422,
++  stale: 409,
++  duplicate: 409,
++  locked: 409,
++  "needs-confirmation": 409,
++  unauthorized: 403,
++  "payload-mismatch": 422,
++  "invalid-input": 422,
++  unrecorded: 503,
++  "wrong-version": 422,
++  malformed: 400,
++  "unknown-key": 404,
++  "invalid-outcome": 422,
+ };
+ 
+ /** The JSON a refusal is sent as: the code, the server's own field names, a count of unknown ones. */
+-export function refusalBody(r: Refusal): { code: RefusalCode; fields?: FieldIssue[]; unknownFields?: number } {
+-  return { code: r.code, ...(r.fields.length > 0 ? { fields: r.fields } : {}), ...(r.unknownFields > 0 ? { unknownFields: r.unknownFields } : {}) };
++export function refusalBody(r: Refusal): { code: RefusalCode; fields?: FieldIssue[]; unknownFields?: number; detail?: RefusalDetail } {
++  return { code: r.code, ...(r.fields.length > 0 ? { fields: r.fields } : {}), ...(r.unknownFields > 0 ? { unknownFields: r.unknownFields } : {}), ...(r.detail && Object.keys(r.detail).length > 0 ? { detail: r.detail } : {}) };
+ }
+Shell cwd was reset to /home/user
+
+== 112825-t1iHw7: List the PR's identity, lifecycle and evidence test titles ==
+test/s2b-identity.test.ts:30:describe("an estimate's conversion: one operation per estimate", () => {
+test/s2b-identity.test.ts:31:  it("is SHA-256 of the scheme, the project, the kind and the estimate; while it is pending or unknown, no other protocol, session, surface, composition version or credential gets a second", async () => {
+test/s2b-identity.test.ts:51:  it("after it succeeded, a session that reviewed the estimate while it was still Approved is refused: durable protection, not only the business precondition", async () => {
+test/s2b-identity.test.ts:74:describe("a hotel reservation: one operation per server-owned booking intent", () => {
+test/s2b-identity.test.ts:75:  it("the same details give the same intent to any session, credential or protocol; after success, a second reservation needs an explicit new intent", async () => {
+test/s2b-identity.test.ts:103:  it("an agent cannot open a second intent while the booking's operation is still open", async () => {
+test/s2b-identity.test.ts:112:  it("a confirmation screen issued before the booking intent was held confirms nothing; one issued after it does", async () => {
+test/s2b-identity.test.ts:127:  it("a failure with proven no effect permits a fresh, explicitly confirmed attempt of the same operation: a new key, attempt 2", async () => {
+test/s2b-lifecycle.test.ts:17:describe("surfaces and sessions end for good", () => {
+test/s2b-lifecycle.test.ts:26:  it("a replaced surface accepts nothing; the current one does", async () => {
+test/s2b-lifecycle.test.ts:40:  it("an ended session accepts nothing more and cannot be revived; its records stay readable", async () => {
+test/s2b-lifecycle.test.ts:53:  it("a withdrawal ends the surface; a restoration (a new approval) and a republication never revive it or its session", async () => {
+test/s2b-lifecycle.test.ts:80:  it("a publication's revocation ends the surface; publishing the same approval again does not revive it", async () => {
+test/s2b-lifecycle.test.ts:97:  it("a revoked credential reaches nothing, not even its own commitments; a new credential cannot reach the old session", async () => {
+test/s2b-lifecycle.test.ts:109:  it("scopes are exact: session without act cannot act; act without session cannot open; discover alone reaches only versions and catalogs", async () => {
+test/s2b-lifecycle.test.ts:129:  it("an agent submits no approval evidence, outcome, commitment result or trace: there is no field and no route for them", async () => {
+test/s2b-lifecycle.test.ts:140:  it("answers as one AG-UI run on request: the A2UI batch as a generate_a2ui tool result, and the action's outcome as names and codes", async () => {
+test/s2b-lifecycle.test.ts:163:describe("private inputs (O7): refused before anything executable exists", () => {
+test/s2b-lifecycle.test.ts:172:  it("the packaged hotel search, with its private loyalty number, cannot be approved; a masked private variant can be approved and published, and is refused at the session", async () => {
+test/s2b-lifecycle.test.ts:191:  it("the expanded instance is checked too: a private or password field on screen is refused, whatever the declarations say", () => {
+test/s2b-lifecycle.test.ts:197:  it("a credential for another audience finds nothing published for it", async () => {
+test/s2b-lifecycle.test.ts:208:describe("expiry, and a real pending transition", () => {
+test/s2b-lifecycle.test.ts:217:  it("a surface expires after its time, and a session after its own; reads of its records continue", async () => {
+test/s2b-lifecycle.test.ts:234:  it("a session's expiry is bounded by its credential's", async () => {
+test/s2b-lifecycle.test.ts:241:  it("while a transition is pending: no session, no surface, no consequential acceptance; ending a session continues", async () => {
+test/s2b-evidence.test.ts:19:describe("privacy: no client value, field name, issued literal, reason or tool free text is kept, logged or returned", () => {
+test/s2b-evidence.test.ts:28:  it("canaries in every client-controlled position reach their paths and leave no trace", async () => {
+test/s2b-evidence.test.ts:87:describe("completeness: only this session's issued surfaces, accepted actions, adapter results and owned commitments count", () => {
+test/s2b-evidence.test.ts:96:  it("refusals, a stale surface's action and a duplicate are not evidence; another session's commitment never appears", async () => {
+test/s2b-evidence.test.ts:117:  it("a conversion of an estimate other than the one reviewed is refused, and the run is not complete", async () => {
+test/s2b-evidence.test.ts:135:  it("completion stays historical evidence after a later withdrawal", async () => {
+test/s2b-journeys.test.ts:18:  it("Convert an estimate to a project: accepted once, dispatched, succeeded, and complete from server records", async () => {
+test/s2b-journeys.test.ts:34:  it("Reserve a hotel (the non-private variant): accepted once, dispatched, succeeded, and complete from server records", async () => {
+test/s2b-storage.test.ts:42:describe("storage refuses what the rules never do", () => {
+test/s2b-storage.test.ts:43:  it("a terminal outcome never changes; a commitment moves only forward, and nothing else about it changes", async () => {
+test/s2b-storage.test.ts:53:  it("at most one commitment holds an operation's lock, whatever an insert says", async () => {
+test/s2b-storage.test.ts:72:  it("history, records, operations, intents, references and the agent audit are insert-only; surfaces and sessions change once", async () => {
+test/s2b-storage.test.ts:88:  it("the adapters' records: an effect is final once settled, an estimate is converted once, a booking is never changed", async () => {
+test/s2b-storage.test.ts:100:describe("a record the object cannot trust refuses, and logs only its class", () => {
+test/s2b-storage.test.ts:122:    it(`${what}: the action is refused, nothing is committed, and the log names only an error class`, async () => {
+('M1 settlement ignores expectedStatus', 'KILLED', '1 failed | 60 passed (61)', ["a person's settlement needs the adapter's evidence", 'test/s2b-adapters.test.ts'])
+Shell cwd was reset to /home/user
+
+== 112849-Wx6QyY: Read S1c helpers and the PR's privacy canary test ==
+7:export const DAY = 86_400_000;
+9:export async function publisherProject(w: World, name: string, roles = ["viewer", "author", "approver", "publisher"]) {
+17:export async function audience(w: World, t: Tenant, p: string, who: Person, slug: string): Promise<string> {
+24:export async function approved(w: World, t: Tenant, p: string, who: Person, composition = "hotel-results", version = 1, protocol = "0.9.1") {
+30:export type Publishable = Awaited<ReturnType<typeof approved>>;
+32:export const publish = (w: World, t: Tenant, p: string, who: Person, what: Publishable, audienceId: string, extra: Record<string, unknown> = {}) => w.call(who, "POST", t.path(p, "publications"), { ...what, audienceId, ...extra });
+34:export async function publications(w: World, t: Tenant, p: string, who: Person) {
+39:export const stateOf = async (w: World, t: Tenant, p: string, who: Person, publicationId: string) => (await publications(w, t, p, who)).publications.find((x) => x.publicationId === publicationId);
+41:export async function issue(w: World, t: Tenant, p: string, who: Person, body: Record<string, unknown>) {
+46:export async function credential(w: World, t: Tenant, p: string, who: Person, audienceId: string, o: { scopes?: string[]; expiresInMs?: number; label?: string } = {}) {
+53:export const agent = (w: World, credentialText: string | null, headers: Record<string, string> = {}) =>
+56:export { standing };
+describe("privacy: no client value, field name, issued literal, reason or tool free text is kept, logged or returned", () => {
+  let w: World;
+  let pl: Pilot;
+  beforeAll(async () => {
+    w = await execWorld();
+    pl = await pilot(w, [...ESTIMATE_REFS, ...HOTEL_REFS], ["0.9.1"]);
+  }, 120_000);
+  afterAll(() => w?.dispose({ remove: true }));
+
+  it("canaries in every client-controlled position reach their paths and leave no trace", async () => {
+    const a = await Agent.issue(pl);
+    const answers: Array<{ text: string; echo?: boolean }> = [];
+    const keep = async <T extends { text: string }>(r: Promise<T> | T, echo = false) => {
+      const v = await r;
+      answers.push({ text: v.text, echo });
+      return v;
+    };
+    // An unknown body field, named and valued with the canary: counted, never named.
+    const unknown = await keep(a.call("POST", "sessions", { protocolVersion: "0.9.1", references: [refOf(pl, "hotel-search", 2, "0.9.1")], [CANARY_KEY]: CANARY }));
+    expect(unknown.json.refusal).toEqual({ code: "invalid-request", unknownFields: 1 });
+
+    const j = await hotelJourney(a, pl, "0.9.1", { hotel: 0, checkIn: future(80), checkOut: future(82) });
+    const session = j.session;
+    // The confirmation waits for its outcome before the screen can be replaced.
+    await until(() => a.commitment(session, j.reserve.json.result.commitment.key), (r) => r.json.result.status === "succeeded");
+    const search = (await a.surface(session, j.refs[0]!)).json.result;
+    // Typed values, accepted: never kept or returned.
+    expect((await keep(a.relay(session, press(search, "search", { destination: `${CANARY} Lisbon`, checkIn: future(80), checkOut: future(82), guests: "2" })))).json.result.inputs).toEqual(["destination", "checkIn", "checkOut", "guests"]);
+    // A typed value over its declared limit: the declared name and limit only.
+    expect((await keep(a.relay(session, press(search, "search", { destination: `${CANARY}${"x".repeat(80)}`, checkIn: future(80), checkOut: future(82), guests: "2" })))).json.refusal).toEqual({ code: "invalid-input", detail: { inputs: [{ input: "destination", code: "too-long", maxLength: 80 }] } });
+    const s4 = (await a.surface(session, j.refs[0]!)).json.result;
+    // A tool's free text.
+    expect((await keep(a.tool(session, "search_hotels", { destination: CANARY, checkIn: future(80), checkOut: future(82), guests: 2 }))).json.result).toEqual({ tool: "search_hotels", ok: false, code: "unknown-destination" });
+    const base = press(s4, "search", { destination: "Porto", checkIn: future(80), checkOut: future(82), guests: "1" });
+    // The message's own fields.
+    expect((await keep(a.relay(session, { ...base, version: CANARY }))).json.refusal).toEqual({ code: "wrong-version", detail: { reason: "unsupported-version" } });
+    expect((await keep(a.relay(session, { ...base, action: { ...base.action, [CANARY_KEY]: CANARY } }))).json.refusal).toEqual({ code: "malformed", detail: { reason: "unexpected-fields", count: 1 } });
+    expect((await keep(a.relay(session, { ...base, action: { ...base.action, surfaceId: CANARY } }))).json.refusal).toEqual({ code: "stale", detail: { reason: "surface" } });
+    expect((await keep(a.relay(session, { ...base, action: { ...base.action, timestamp: CANARY } }))).status).toBe(200);
+    expect((await keep(a.relay(session, { ...base, action: { ...base.action, context: { ...base.action.context, [CANARY_KEY]: CANARY } } }))).json.refusal).toEqual({ code: "payload-mismatch", detail: { reason: "unexpected-keys" } });
+    expect((await keep(a.relay(session, CANARY))).json.refusal).toEqual({ code: "malformed", detail: { reason: "not-object" } });
+    // An issued literal tampered with: the issued value is not disclosed either.
+    const results = (await keep(a.surface(session, j.refs[1]!, { ...j.found.json.result.result, hotels: j.found.json.result.result.hotels.map((h: Json) => ({ ...h, name: `${CANARY} ${h.name}`.slice(0, 60) })) }), true)).json.result;
+    const choose = press(results, "choose", {}, 0);
+    expect((await keep(a.relay(session, { ...choose, action: { ...choose.action, context: { hotelId: CANARY } } }))).json.refusal).toEqual({ code: "payload-mismatch", detail: { reason: "payload-value" } });
+    // A tool's free text in the estimate task.
+    const b = await Agent.issue(pl);
+    const e = await estimateJourney(b, pl, "0.9.1", { estimateId: "E-1042", projectName: CANARY });
+    answers.push(...[e.checked, e.review, e.convert].map((r) => ({ text: r.text })));
+    expect(e.checked.json.result.result).toEqual({ valid: true, issues: [] });
+    await until(() => b.commitment(e.session, e.convert.json.result.commitment.key), (r) => r.json.result.status === "succeeded");
+    answers.push({ text: (await b.completeness(e.session)).text }, { text: (await b.commitment(e.session, e.convert.json.result.commitment.key)).text });
+
+    for (const r of answers.filter((x) => !x.echo)) {
+      expect(r.text).not.toContain(CANARY);
+      expect(r.text).not.toContain(CANARY_KEY);
+    }
+    expect(w.a.logs.filter((l) => l.includes("CANARY"))).toEqual([]);
+    // The project's object, the adapters and the directory, as persisted.
+    const files = persistedBytes(w.dir).filter((f) => !f.file.endsWith(".mjs"));
+    const leaked = files.filter((f) => f.bytes.includes(CANARY) || f.bytes.includes(CANARY_KEY));
+    expect(leaked.map((f) => f.file)).toEqual([]);
+    // Positive controls: the scan reads the object's own records (the session id, the commitment key, the operation's
+    // kind) and the adapters' (the reservation's key), so an absence above is an absence there.
+    for (const known of [session, j.reserve.json.result.commitment.key, "hotel.reserve", "estimate.convert"]) expect(files.some((f) => f.bytes.includes(known)), known).toBe(true);
+  }, 60_000);
+});
+
+a2ui-toolkit
+client
+core
+encoder
+('M1 settlement ignores expectedStatus', 'KILLED', '1 failed | 60 passed (61)', ["a person's settlement needs the adapter's evidence", 'test/s2b-adapters.test.ts'])
+("M2 no alarm scheduled in the acceptance's own turn", 'SURVIVED', '61 passed (61)', [])
+Shell cwd was reset to /home/user
+
+== 112952-rQD1t8: Write the authority-matrix, uniqueness, AG-UI and privacy probe; check mutation progress ==
+('M1 settlement ignores expectedStatus', 'KILLED', '1 failed | 60 passed (61)', ["a person's settlement needs the adapter's evidence", 'test/s2b-adapters.test.ts'])
+("M2 no alarm scheduled in the acceptance's own turn", 'SURVIVED', '61 passed (61)', [])
+("M3 hotel confirmation need not name the held intent's hotel", 'SURVIVED', '61 passed (61)', [])
+('M4 no limit on open commitments', 'SURVIVED', '61 passed (61)', [])
+('M5 no limit on open sessions per credential', 'SURVIVED', '61 passed (61)', [])
+Shell cwd was reset to /home/user
+
+== 113012-YpPZea: Check mutation progress and recall the earlier differential probe ==
+('M1 settlement ignores expectedStatus', 'KILLED', '1 failed | 60 passed (61)', ["a person's settlement needs the adapter's evidence", 'test/s2b-adapters.test.ts'])
+("M2 no alarm scheduled in the acceptance's own turn", 'SURVIVED', '61 passed (61)', [])
+("M3 hotel confirmation need not name the held intent's hotel", 'SURVIVED', '61 passed (61)', [])
+('M4 no limit on open commitments', 'SURVIVED', '61 passed (61)', [])
+('M5 no limit on open sessions per credential', 'SURVIVED', '61 passed (61)', [])
+("M6 a stale attempt's answer is recorded", 'SURVIVED', '61 passed (61)', [])
+('M7 a session of an older toolchain epoch stays live', 'SURVIVED', '61 passed (61)', [])
+('M8 an expired session stays live', 'KILLED', '1 failed | 60 passed (61)', ['expiry, and a real pending transition', 'test/s2b-lifecycle.test.ts'])
+('M9 the alarm does not re-arm after its run', 'SURVIVED', '61 passed (61)', [])
+('M10 a surface of an older toolchain epoch is accepted', 'SURVIVED', '61 passed (61)', [])
+?? apps/authority/probes/
+/**
+ * S2a independent review probe (untracked): a differential run. The same seeded random sequences of host operations
+ * are run in the pre-extraction tree (b547831) and in the S2a tree, each writing every answer to a file. The two files
+ * must be byte-identical. Uses only what both trees export.
+ */
+import { writeFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { createHost, recheck, type ActionEvent, type Approval, type Host } from "./host";
+import { compositions, contract, datasets, governorFor } from "./spike/fixtures";
+
+const OUT = process.env.PROBE_OUT!;
+const SEQUENCES = Number(process.env.PROBE_SEQUENCES ?? 250);
+const STEPS = 28;
+
+function rng(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const VALUES: unknown[] = ["Lisbon", "  Porto ", "", " ", "x", "L".repeat(81), "2026-03-10", "2026-03-13", "2026-02-30", "2026-13-01", "10/03/2026", "2", "0", "9", "08", "2.5", "-1", " 3 ", "SYNTHETIC-0001", 42, null, true, ["a"], { a: 1 }];
+
+describe("differential: the host before and after the extraction", () => {
+  it("answers every step of every seeded sequence", async () => {
+    const g1 = await governorFor();
+    const edited = contract();
+    edited.rules.find((x: any) => x.id === "rule.review-offers-alternatives").rationale += " (edited)";
+    const g2 = await governorFor(edited);
+    const cs = await compositions();
+    const ds = datasets();
+    const ids = Object.keys(cs);
+    const out: unknown[] = [];
+    const codes: Record<string, number> = {};
+    for (let s = 0; s < SEQUENCES; s++) {
+      const r = rng(1000 + s);
+      const pick = <T,>(xs: readonly T[]): T => xs[Math.floor(r() * xs.length)]!;
+      let governor = g1;
+      const approvals: Record<string, Approval> = {};
+      for (const c of Object.values(cs)) approvals[c.id] = (await recheck(g1, c)).approval!;
+      const host: Host = await createHost({ session: `s2adiff${String(s).padStart(9, "0")}`, governor: g1, compositions: Object.values(cs) });
+      for (const [id, a] of Object.entries(approvals)) host.approve(id, a);
+      const steps: unknown[] = [];
+      const note = (op: string, answer: any) => {
+        const a = answer && typeof answer === "object" ? { ...answer } : answer;
+        if (a && a.instance) a.instance = a.instance.surfaceId;
+
+== 113315-uQwihN: Run the authority matrix, uniqueness, AG-UI and privacy probe ==
+stdout | probes/p7-matrix.probe.test.ts > P7 > A1: another credential, another project, a person, and ids that select nothing
+A1: {
+ "otherCredentialActs": {
+  "code": "unknown",
+  "fields": [
+   {
+    "field": "session",
+    "code": "unknown"
+   }
+  ]
+ },
+ "otherCredentialSurface": {
+  "code": "unknown",
+  "fields": [
+   {
+    "field": "session",
+    "code": "unknown"
+   }
+  ]
+ },
+ "otherCredentialTool": {
+  "code": "unknown",
+  "fields": [
+   {
+    "field": "session",
+    "code": "unknown"
+   }
+  ]
+ },
+ "otherCredentialEnds": {
+  "code": "unknown",
+  "fields": [
+   {
+    "field": "session",
+    "code": "unknown"
+   }
+  ]
+ },
+ "otherCredentialCompleteness": {
+  "code": "unknown",
+  "fields": [
+   {
+    "field": "session",
+    "code": "unknown"
+   }
+  ]
+ },
+ "otherProjectActs": {
+  "code": "unknown",
+  "fields": [
+   {
+    "field": "session",
+    "code": "unknown"
+   }
+  ]
+ },
+ "otherProjectOpensOurReference": {
+  "code": "unknown",
+  "fields": [
+   {
+    "field": "references",
+    "code": "unknown"
+   }
+  ]
+ },
+ "personOnAgentRoute": {
+  "code": "unauthenticated"
+ },
+ "malformedSession": {
+  "code": "unknown",
+  "fields": [
+   {
+    "field": "session",
+    "code": "unknown"
+   }
+  ]
+ },
+ "unknownSession": {
+  "code": "unknown",
+  "fields": [
+   {
+    "field": "session",
+    "code": "unknown"
+   }
+  ]
+ },
+ "otherLine": {
+  "code": "wrong-version",
+  "detail": {
+   "reason": "unsupported-version"
+  }
+ },
+ "otherSurface": {
+  "code": "stale",
+  "detail": {
+   "reason": "surface"
+  }
+ },
+ "otherComponent": {
+  "code": "needs-confirmation"
+ },
+ "referenceNotInSession": {
+  "code": "ineligible",
+  "fields": [
+   {
+    "field": "reference",
+    "code": "unknown"
+   }
+  ]
+ },
+ "referenceWrongSha": {
+  "code": "ineligible",
+  "fields": [
+   {
+    "field": "reference",
+    "code": "unknown"
+   }
+  ]
+ },
+ "sessionMixedProtocol": {
+  "code": "altered",
+  "fields": [
+   {
+    "field": "definitionSha256",
+    "code": "mismatch"
+   }
+  ]
+ }
+}
+stdout | probes/p7-matrix.probe.test.ts > P7 > A2: after the confirmation screen's publication is revoked: no action of any kind on it, no new surface; tools and reads continue; a new publication revives nothing
+A2: {"back":{"code":"not-published"},"reserve":{"code":"not-published"},"newSurface":{"code":"not-published"},"toolAfterRevocation":"ok (a new booking intent was recorded)","completeness":200,"newSession":{"code":"not-published","fields":[{"field":"references","code":"unknown"}]}}
+stdout | probes/p7-matrix.probe.test.ts > P7 > V1: a literal the agent supplies as surface data and that an action is bound to: where it is kept
+V1 the bound literal is in persisted files: 1 ["-ProjectAuthority/….sqlite-wal"] | the displayed-only name: 0 | in logs: 0 | a tampered payload's refusal: {"code":"payload-mismatch","detail":{"reason":"payload-value"}}
+ ❯ probes/p7-matrix.probe.test.ts (5 tests | 1 failed) 3648ms
+   ✓ P7 > U1: one booking reached at once through 0.9.1 and 1.0, two credentials, two composition versions: one commitment; rotation, restart, success change nothing; a new reservation is a new operation  1641ms
+   ✓ P7 > A1: another credential, another project, a person, and ids that select nothing 151ms
+   ✓ P7 > A2: after the confirmation screen's publication is revoked: no action of any kind on it, no new surface; tools and reads continue; a new publication revives nothing 61ms
+   × P7 > G1: AG-UI: both A2UI lines, every event valid against @ag-ui/core's schema; refusal in-stream; authentication failure as JSON; a retried confirmation makes one commitment 42ms
+     → Cannot read properties of undefined (reading 'safeParse')
+   ✓ P7 > V1: a literal the agent supplies as surface data and that an action is bound to: where it is kept 34ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  probes/p7-matrix.probe.test.ts > P7 > G1: AG-UI: both A2UI lines, every event valid against @ag-ui/core's schema; refusal in-stream; authentication failure as JSON; a retried confirmation makes one commitment
+TypeError: Cannot read properties of undefined (reading 'safeParse')
+ ❯ probes/p7-matrix.probe.test.ts:154:61
+ ❯ probes/p7-matrix.probe.test.ts:154:33
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  11:33:16
+   Duration  4.43s (transform 134ms, setup 0ms, collect 596ms, tests 3.65s, environment 0ms, prepare 54ms)
+Shell cwd was reset to /home/user
+
+== 113327-CZm4eQ: Find the AG-UI schema export and rerun the uniqueness and AG-UI probes ==
+ RUN  v3.2.7 /tmp/claude-0/-home-user/28770dab-54ea-5a39-8a72-13428763122b/scratchpad/b2/apps/authority
+stdout | probes/p7-matrix.probe.test.ts > P7 > U1: one booking reached at once through 0.9.1 and 1.0, two credentials, two composition versions: one commitment; rotation, restart, success change nothing; a new reservation is a new operation
+U1 at once: ["accepted:1","{\"code\":\"duplicate\",\"detail\":{\"reason\":\"operation\"}}"] | old secret after rotation: 401 {"code":"unauthenticated"} | rotated: {"code":"duplicate","detail":{"reason":"operation"}} | after restart: {"code":"duplicate","detail":{"reason":"operation"}} | a third credential and session: {"code":"duplicate","detail":{"reason":"operation"}} | after success: {"code":"duplicate","detail":{"reason":"operation"}} | explicit new reservation: 200 {"key":"surface-fea6243c0e1845fc825b3e9a561d0deb/reserve/reserve","status":"pending","attempt":1} | commitments: ["0.9.1/hotel-results@1/succeeded/op:8e79e0f5","0.9.1/hotel-results@2/pending/op:a8c73738"]
+ ❯ probes/p7-matrix.probe.test.ts (5 tests | 1 failed | 3 skipped) 3135ms
+   ✓ P7 > U1: one booking reached at once through 0.9.1 and 1.0, two credentials, two composition versions: one commitment; rotation, restart, success change nothing; a new reservation is a new operation  1645ms
+   ↓ P7 > A1: another credential, another project, a person, and ids that select nothing
+   ↓ P7 > A2: after the confirmation screen's publication is revoked: no action of any kind on it, no new surface; tools and reads continue; a new publication revives nothing
+   × P7 > G1: AG-UI: both A2UI lines, every event valid against @ag-ui/core's schema; refusal in-stream; authentication failure as JSON; a retried confirmation makes one commitment 48ms
+     → Cannot read properties of undefined (reading 'safeParse')
+   ↓ P7 > V1: a literal the agent supplies as surface data and that an action is bound to: where it is kept
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  probes/p7-matrix.probe.test.ts > P7 > G1: AG-UI: both A2UI lines, every event valid against @ag-ui/core's schema; refusal in-stream; authentication failure as JSON; a retried confirmation makes one commitment
+TypeError: Cannot read properties of undefined (reading 'safeParse')
+ ❯ probes/p7-matrix.probe.test.ts:154:61
+ ❯ probes/p7-matrix.probe.test.ts:154:33
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 3 skipped (5)
+   Start at  11:33:28
+   Duration  3.83s (transform 115ms, setup 0ms, collect 508ms, tests 3.13s, environment 0ms, prepare 48ms)
+Shell cwd was reset to /home/user
+
+== 113351-noksNb: Rerun the AG-UI probe with the schema subpath ==
+ RUN  v3.2.7 /tmp/claude-0/-home-user/28770dab-54ea-5a39-8a72-13428763122b/scratchpad/b2/apps/authority
+stdout | probes/p7-matrix.probe.test.ts > P7 > G1: AG-UI: both A2UI lines, every event valid against @ag-ui/core's schema; refusal in-stream; authentication failure as JSON; a retried confirmation makes one commitment
+G1: {
+ "0.9.1": {
+  "surface": [
+   200,
+   "RUN_STARTED,TOOL_CALL_START,TOOL_CALL_ARGS,TOOL_CALL_END,TOOL_CALL_RESULT,RUN_FINISHED"
+  ],
+  "envelope": "v0.9",
+  "first": [
+   200,
+   [
+    "RUN_STARTED",
+    "studio.action.accepted:{\"actionId\":\"surface-…/reserve/reserve\",\"name\":\"reserve\",\"consequential\":true}",
+    "studio.action.pending:{\"actionId\":\"surface-…/reserve/reserve\",\"name\":\"reserve\",\"status\":\"pending\"}",
+    "RUN_FINISHED"
+   ]
+  ],
+  "retry": [
+   200,
+   [
+    "RUN_STARTED",
+    "studio.action.rejected:duplicate",
+    "RUN_FINISHED"
+   ]
+  ],
+  "refusedSurface": [
+   200,
+   [
+    "RUN_STARTED",
+    "RUN_ERROR:state"
+   ]
+  ],
+  "unauthenticated": [
+   401,
+   "{\"schema\":\"composer.authority/1\",\"ok\":false,\"refusal\":{\"code\":\"unauthenticated\"}"
+  ],
+  "eventsChecked": 15,
+  "invalidAgainstSchema": 0,
+  "commitmentsForSession": 1
+ },
+ "1.0": {
+  "surface": [
+   200,
+   "RUN_STARTED,TOOL_CALL_START,TOOL_CALL_ARGS,TOOL_CALL_END,TOOL_CALL_RESULT,RUN_FINISHED"
+  ],
+  "envelope": "1.0",
+  "first": [
+   200,
+   [
+    "RUN_STARTED",
+    "studio.action.accepted:{\"actionId\":\"surface-…/reserve/reserve\",\"name\":\"reserve\",\"consequential\":true}",
+    "studio.action.pending:{\"actionId\":\"surface-…/reserve/reserve\",\"name\":\"reserve\",\"status\":\"pending\"}",
+    "RUN_FINISHED"
+   ]
+  ],
+  "retry": [
+   200,
+   [
+    "RUN_STARTED",
+    "studio.action.rejected:duplicate",
+    "RUN_FINISHED"
+   ]
+  ],
+  "refusedSurface": [
+   200,
+   [
+    "RUN_STARTED",
+    "RUN_ERROR:state"
+   ]
+  ],
+  "unauthenticated": [
+   401,
+   "{\"schema\":\"composer.authority/1\",\"ok\":false,\"refusal\":{\"code\":\"unauthenticated\"}"
+  ],
+  "eventsChecked": 15,
+  "invalidAgainstSchema": 0,
+  "commitmentsForSession": 1
+ }
+}
+ ✓ probes/p7-matrix.probe.test.ts (5 tests | 4 skipped) 1724ms
+ Test Files  1 passed (1)
+      Tests  1 passed | 4 skipped (5)
+   Start at  11:33:52
+   Duration  2.42s (transform 118ms, setup 0ms, collect 521ms, tests 1.72s, environment 0ms, prepare 40ms)
+Shell cwd was reset to /home/user
+
+== 113412-Uo1TTP: Run the autonomous-retry probe on reviewed source and a mutant, then restore ==
+=== reviewed ===
+P8 REVIEWED: effect before the retry: false | effect during silence: true (ms after acceptance: 4016) | first read: {"status":"succeeded","dispatch":{"state":"done","attempts":2,"lastCode":null}} | after that read: {"status":"succeeded","dispatch":{"state":"done","attempts":2,"lastCode":null}}
+      Tests  1 passed (1)
+=== mutant M9 ===
+P8 MUTANT: effect before the retry: false | effect during silence: false (ms after acceptance: 11238) | first read: {"status":"unknown","dispatch":{"state":"scheduled","attempts":1,"lastCode":"no-answer"}} | after that read: {"status":"succeeded","dispatch":{"state":"done","attempts":2,"lastCode":null}}
+      Tests  1 passed (1)
+?? apps/authority/probes/
+Shell cwd was reset to /home/user
+
+== 113451-9BC6Js: Run the toolchain-epoch and transition probe ==
+K2: {"reserve":{"code":"authority-unavailable"},"backNonConsequential":true,"tool":true,"surface":{"code":"authority-unavailable"},"open":{"code":"authority-unavailable"},"settleByPerson":true,"afterTransitionSameEpoch":"accepted"} 
+     → {"code":"not-published","fields":[{"field":"references","code":"unknown"}]}: expected false to be true // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  probes/p9-epoch.probe.test.ts > K: a newer toolchain epoch, and a pending transition > K1: after a newer epoch is observed, a session and surface of the older epoch accept nothing, in either order; an accepted commitment still dispatches
+AssertionError: {"code":"not-published","fields":[{"field":"references","code":"unknown"}]}: expected false to be true // Object.is equality
+      Tests  1 failed | 1 passed (2)
+Shell cwd was reset to /home/user
+
+== 113500-jUbFLp: Rerun the corrected toolchain-epoch probe ==
+K1: {"reserve":{"code":"expired","detail":{"reason":"toolchain"}},"back":{"code":"expired","detail":{"reason":"toolchain"}},"tool":{"code":"expired","detail":{"reason":"toolchain"}},"surface":{"code":"expired","detail":{"reason":"toolchain"}},"readCommitment":true,"endSession":true,"commitmentAfterAlarm":"succeeded","newSessionAtNewEpoch":{"code":"not-published","fields":[{"field":"references","code":"unknown"}]}}
+K2: {"reserve":{"code":"authority-unavailable"},"backNonConsequential":true,"tool":true,"surface":{"code":"authority-unavailable"},"open":{"code":"authority-unavailable"},"settleByPerson":true,"afterTransitionSameEpoch":"accepted"} 
+      Tests  2 passed (2)
+Shell cwd was reset to /home/user
+
+== 113530-R2TvRK: Run the message differential between the pre-S2b and S2b hosts ==
+stdout | src/compositions/zz-msgdiff.probe.test.ts > differential: action messages > every answer for every combination
+msgdiff answers: 22728 | has parseActionMessage export from host: false | written: /tmp/claude-0/-home-user/28770dab-54ea-5a39-8a72-13428763122b/scratchpad/msgdiff-a2.txt
+ ✓ src/compositions/zz-msgdiff.probe.test.ts (1 test) 40ms
+      Tests  1 passed (1)
+stdout | src/compositions/zz-msgdiff.probe.test.ts > differential: action messages > every answer for every combination
+msgdiff answers: 22728 | has parseActionMessage export from host: false | written: /tmp/claude-0/-home-user/28770dab-54ea-5a39-8a72-13428763122b/scratchpad/msgdiff-b2.txt
+ ✓ src/compositions/zz-msgdiff.probe.test.ts (1 test) 52ms
+      Tests  1 passed (1)
+90a379b63acbe60f9a5f1af8d2e0be1e7f65239977b22b4f8d774d229368e025  msgdiff-a2.txt
+90a379b63acbe60f9a5f1af8d2e0be1e7f65239977b22b4f8d774d229368e025  msgdiff-b2.txt
+  22727 msgdiff-a2.txt
+  22727 msgdiff-b2.txt
+  45454 total
+IDENTICAL
+   3876 "code":"malformed"
+  18698 "code":"wrong-version"
+    154 "ok":true
+309ab65700502e5ea2217ae69dd41e101963a3a5
+309ab65700502e5ea2217ae69dd41e101963a3a5
+Shell cwd was reset to /home/user
+
+== 113641-TcYu1N: Probe attempt 2 after a proven no-effect failure and re-run two of the PR's commit mutations ==
+L1 status after the first attempt: failed | another session while unknown: {"code":"duplicate","detail":{"reason":"operation"}} | settlement: {"changed":true,"key":"surface-81ca9a1cd61b407b85b181918547ba9a/reserve/reserve","status":"failed","evidence":"fenced","sequence":35} | the old confirmation replayed: {"code":"duplicate","detail":{"reason":"accepted-here","key":"surface-81ca9a1cd61b407b85b181918547ba9a/reserve/reserve","status":"failed"}} | fresh confirmation: {"key":"surface-092bf56f90b84ea3b998f49fe3c2f3d0/reserve/reserve","status":"pending","attempt":2} | rows: ["failed/attempt 1/op d81b9f15/first key","pending/attempt 2/op d81b9f15/new key"]
+      Tests  1 passed (1)
+PR-1 commit does not see a withdrawal => ['1 failed | 12 passed (13)']
+PR-2 commit does not see a publication revocation (prefix match) => ['1 failed | 12 passed (13)']
+?? apps/authority/probes/
+?? packages/composer-core/src/compositions/zz-msgdiff.probe.test.ts
+
+check-default-artifact: 30 files clean of 76 markers
+check-default-artifact: 30 files clean of 76 markers
+deploy artifact ready: apps/composer/out
+exit 0
+Shell cwd was reset to /home/user
+

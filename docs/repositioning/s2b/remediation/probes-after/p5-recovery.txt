@@ -1,0 +1,28 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/authority
+
+stdout | probes/p5-recovery.probe.test.ts > P5: dispatch with no request after the acceptance > R1 no crash: accepted, then silence; the adapter shows the effect after the first-dispatch delay
+R1 effect seen at the adapter after ms: 3032 {"intent_id":"d68fb5b750334311ba52038033c4f905","key":"surface-56c44649af8b4f60a7d4ab9246644963/reserve/reserve","reservation_id":"R-7001","hotel_id":"h-101","check_in":"2027-10-03","check_out":"2027-10-05","guests":2,"nights":2,"total":284,"currency":"USD"}
+
+ ✓ probes/p5-recovery.probe.test.ts > P5: dispatch with no request after the acceptance > R1 no crash: accepted, then silence; the adapter shows the effect after the first-dispatch delay 3133ms
+stdout | probes/p5-recovery.probe.test.ts > P5: dispatch with no request after the acceptance > R2 hard kill (SIGKILL) of the runtime right after the acceptance's answer, restart, then silence toward the project object
+R2 killed pids: 1 | effect at the adapter with NO request to the project after restart: true after ms 2352
+
+stdout | probes/p5-recovery.probe.test.ts > P5: dispatch with no request after the acceptance > R2 hard kill (SIGKILL) of the runtime right after the acceptance's answer, restart, then silence toward the project object
+R2 first read after the silence: {"status":"succeeded","dispatch":{"state":"done","attempts":1,"lastCode":null}} | then: {"status":"succeeded","dispatch":{"state":"done","attempts":1,"lastCode":null}} | bookings for key: 1
+
+ ✓ probes/p5-recovery.probe.test.ts > P5: dispatch with no request after the acceptance > R2 hard kill (SIGKILL) of the runtime right after the acceptance's answer, restart, then silence toward the project object 3137ms
+stdout | probes/p5-recovery.probe.test.ts > P5: dispatch with no request after the acceptance > R3 graceful restart right after the acceptance, then silence toward the project object
+R3 effect at the adapter with NO request to the project after a graceful restart: true after ms 2640
+
+ ✓ probes/p5-recovery.probe.test.ts > P5: dispatch with no request after the acceptance > R3 graceful restart right after the acceptance, then silence toward the project object 3154ms
+stdout | probes/p5-recovery.probe.test.ts > P5: dispatch with no request after the acceptance > R4 an invalid execution setting with a row queued: runtime CPU while nothing is asked of it
+R4 read status: 200 | CPU ticks in 3 s: idle world 0 | invalid setting with a queued row 0 | row: {"status":"pending","dispatch":{"state":"queued","attempts":0,"lastCode":null}}
+
+ ✓ probes/p5-recovery.probe.test.ts > P5: dispatch with no request after the acceptance > R4 an invalid execution setting with a row queued: runtime CPU while nothing is asked of it 10391ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  21:59:36
+   Duration  22.19s (transform 135ms, setup 0ms, collect 555ms, tests 21.43s, environment 0ms, prepare 45ms)
+

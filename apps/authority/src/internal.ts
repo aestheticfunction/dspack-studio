@@ -4,11 +4,15 @@
  * its own identity (ID-5), its fences, and its own roles (ID-3).
  */
 import type { AgentPrincipal, Principal } from "./directory";
+import type { ExecutionEnv } from "./execution";
 
 export const OPS = [
   "grant-role", "revoke-role", "submit", "submit-packaged", "validate", "approve", "withdraw", "restore", "definitions", "authority", "audit", "fence",
   // S1c: publication and credentials (publishers), and the one agent operation
   "audience-create", "publish", "unpublish", "publications", "credential-issue", "credential-rotate", "credential-revoke", "credentials", "agent-whoami",
+  // S2b: the agent's execution routes, and a person's view and settlement of commitments
+  "agent-versions", "agent-catalog", "session-open", "session-end", "surface-issue", "tool-call", "action-submit", "commitment-read", "completeness-read",
+  "commitments", "commitment-settle",
 ] as const;
 export type Op = (typeof OPS)[number];
 
@@ -67,13 +71,18 @@ export const recordedBounds = (row: { lifetime_ms?: number | null; tolerance_ms?
  */
 export const BARRIER_OPS: readonly Op[] = ["submit", "submit-packaged", "validate", "approve", "restore", "publish", "credential-issue", "credential-rotate"];
 
-/** The only operations an agent's credential reaches (ID-7). Every other operation needs a person. */
-export const AGENT_OPS: readonly Op[] = ["agent-whoami"];
+/**
+ * The only operations an agent's credential reaches (ID-7). Every other operation needs a person. S2b adds S0's
+ * execution routes; each checks its own scope in the commit that uses it (decision 183). A pending transition stops
+ * opening sessions, issuing surfaces and consequential acceptance, in the object (execution.ts); ending a session,
+ * reads, tool calls and recovery continue.
+ */
+export const AGENT_OPS: readonly Op[] = ["agent-whoami", "agent-versions", "agent-catalog", "session-open", "session-end", "surface-issue", "tool-call", "action-submit", "commitment-read", "completeness-read"];
 
 export interface InternalRequest {
   principal: Principal | AgentPrincipal;
   op: Op;
-  params: { composition?: string; version?: number; person?: string; role?: string; after?: number; publication?: string; credential?: string };
+  params: { composition?: string; version?: number; person?: string; role?: string; after?: number; publication?: string; credential?: string; session?: string; tool?: string; key?: string; protocol?: "0.9.1" | "1.0"; status?: "pending" | "succeeded" | "failed" | "unknown" };
   /** For a role grant: the person granted, as the directory has them now. */
   target?: { personId: string; epoch: number; status: string };
   /**
@@ -88,13 +97,13 @@ export interface InternalResponse {
   status: number;
   ok: boolean;
   result?: unknown;
-  refusal?: { code: string; fields?: Array<{ field: string; code: string }>; unknownFields?: number };
+  refusal?: { code: string; fields?: Array<{ field: string; code: string }>; unknownFields?: number; detail?: Record<string, unknown> };
   authority?: { generation: number; sequence: number };
   /** The object recorded the fences this request carried (they can leave the directory's outbox). */
   fenced: boolean;
 }
 
-export interface ProjectEnv {
+export interface ProjectEnv extends ExecutionEnv {
   PROJECTS: DurableObjectNamespace;
   DIRECTORY: D1Database;
   PRINCIPAL_TTL_MS?: string;

@@ -63,6 +63,9 @@ importers:
       '@aestheticfunction/dspack-gen':
         specifier: 0.5.0
         version: 0.5.0(zod@3.25.76)
+      '@dspack-studio/agui-bridge':
+        specifier: workspace:*
+        version: link:../../packages/agui-bridge
       '@dspack-studio/composer-core':
         specifier: workspace:*
         version: link:../../packages/composer-core

@@ -1,0 +1,46 @@
+The confirmation contract's mutation controls (mutations.py), run from apps/authority against the correction's final
+source and tests: python3 ../../docs/repositioning/s2b/confirmation-contract/mutations.py
+Run 2026-12-03, after the last change to the three contract test files. Each control's source was restored after its
+run; `diff -r src <copy taken before the run>` printed nothing afterwards. Output below, unchanged.
+
+('C-1', 'the new check removed at issuance: a consequential surface with no contract is issued as an ordinary one', 'KILLED', '4 failed | 10 passed (14)', ["Reviewed confirmation contracts in the object's storage > a contract withdrawn after the surface was issued: pressing its action is refused, and nothing is committed or executed", 'Reviewed confirmation contracts over the real routes > a consequential action with no recognised contract executes nothing: a session opened without a task', 'Reviewed confirmation contracts over the real routes > a definition nobody reviewed cannot confirm: another version of the reviewed content, a changed action declaration, a changed definition under the reviewed id and version', 'Reviewed confirmation contracts over the real routes > the six adversarial variants, governed and published, are refused when their confirmation is issued: nothing is accepted or executed'])
+('C-2', 'the new check removed at issuance and acceptance: a definition is matched by its task and composition alone', 'KILLED', '6 failed | 8 passed (14)', ['Reviewed confirmation contracts over the real routes > a consequential action with no recognised contract executes nothing: a session opened without a task', 'Reviewed confirmation contracts over the real routes > a definition nobody reviewed cannot confirm: another version of the reviewed content, a changed action declaration, a changed definition under the reviewed id and version', "Reviewed confirmation contracts over the real routes > on the reviewed definition, the agent's other data, parameters or state cannot change or add to what is confirmed", 'Reviewed confirmation contracts over the real routes > the six adversarial variants, governed and published, are refused when their confirmation is issued: nothing is accepted or executed'])
+('C-3', "the definition's hash is not compared (its composition and version still are)", 'KILLED', '2 failed | 12 passed (14)', ['Reviewed confirmation contracts over the real routes > a definition nobody reviewed cannot confirm: another version of the reviewed content, a changed action declaration, a changed definition under the reviewed id and version', 'the registry > matches only the exact task, definition, state and action declaration'])
+('C-4', "the consequential action's declaration is not compared", 'KILLED', '1 failed | 13 passed (14)', ['the registry > a consequential action declared otherwise than reviewed is refused, even under a hash the registry names'])
+('C-5', 'the state is not compared', 'KILLED', '1 failed | 13 passed (14)', ['the registry > matches only the exact task, definition, state and action declaration'])
+('C-6', 'acceptance trusts the contract stored on the surface instead of finding it in the registry again', 'KILLED', '1 failed | 13 passed (14)', ["Reviewed confirmation contracts in the object's storage > a contract withdrawn after the surface was issued: pressing its action is refused, and nothing is committed or executed"])
+('C-7', 'the agent may send data the contract does not name', 'KILLED', '2 failed | 12 passed (14)', ['Reviewed confirmation contracts over the real routes > a consequential action with no recognised contract executes nothing: a session opened without a task', "Reviewed confirmation contracts over the real routes > on the reviewed definition, the agent's other data, parameters or state cannot change or add to what is confirmed"])
+('C-8', "the confirmation is not rebuilt from the server's values (expected equivalent: see the README)", 'SURVIVED', '14 passed (14)', [])
+
+C-1  KILLED    the new check removed at issuance: a consequential surface with no contract is issued as an ordinary one
+      4 failed | 10 passed (14)
+      x Reviewed confirmation contracts in the object's storage > a contract withdrawn after the surface was issued: pressing its action is refused, and nothing is committed or executed
+      x Reviewed confirmation contracts over the real routes > a consequential action with no recognised contract executes nothing: a session opened without a task
+      x Reviewed confirmation contracts over the real routes > a definition nobody reviewed cannot confirm: another version of the reviewed content, a changed action declaration, a changed definition under the reviewed id and version
+      x Reviewed confirmation contracts over the real routes > the six adversarial variants, governed and published, are refused when their confirmation is issued: nothing is accepted or executed
+C-2  KILLED    the new check removed at issuance and acceptance: a definition is matched by its task and composition alone
+      6 failed | 8 passed (14)
+      x Reviewed confirmation contracts over the real routes > a consequential action with no recognised contract executes nothing: a session opened without a task
+      x Reviewed confirmation contracts over the real routes > a definition nobody reviewed cannot confirm: another version of the reviewed content, a changed action declaration, a changed definition under the reviewed id and version
+      x Reviewed confirmation contracts over the real routes > on the reviewed definition, the agent's other data, parameters or state cannot change or add to what is confirmed
+      x Reviewed confirmation contracts over the real routes > the six adversarial variants, governed and published, are refused when their confirmation is issued: nothing is accepted or executed
+C-3  KILLED    the definition's hash is not compared (its composition and version still are)
+      2 failed | 12 passed (14)
+      x Reviewed confirmation contracts over the real routes > a definition nobody reviewed cannot confirm: another version of the reviewed content, a changed action declaration, a changed definition under the reviewed id and version
+      x the registry > matches only the exact task, definition, state and action declaration
+C-4  KILLED    the consequential action's declaration is not compared
+      1 failed | 13 passed (14)
+      x the registry > a consequential action declared otherwise than reviewed is refused, even under a hash the registry names
+C-5  KILLED    the state is not compared
+      1 failed | 13 passed (14)
+      x the registry > matches only the exact task, definition, state and action declaration
+C-6  KILLED    acceptance trusts the contract stored on the surface instead of finding it in the registry again
+      1 failed | 13 passed (14)
+      x Reviewed confirmation contracts in the object's storage > a contract withdrawn after the surface was issued: pressing its action is refused, and nothing is committed or executed
+C-7  KILLED    the agent may send data the contract does not name
+      2 failed | 12 passed (14)
+      x Reviewed confirmation contracts over the real routes > a consequential action with no recognised contract executes nothing: a session opened without a task
+      x Reviewed confirmation contracts over the real routes > on the reviewed definition, the agent's other data, parameters or state cannot change or add to what is confirmed
+C-8  SURVIVED  the confirmation is not rebuilt from the server's values (expected equivalent: see the README)
+      14 passed (14)
+exit 0

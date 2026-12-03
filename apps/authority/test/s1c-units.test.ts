@@ -69,9 +69,9 @@ describe("the closed lists", () => {
     for (const op of ["withdraw", "unpublish", "credential-revoke", "revoke-role", "agent-whoami", "fence"]) expect(BARRIER_OPS).not.toContain(op);
   });
 
-  it("an agent's credential reaches one operation, and it is not a person's", () => {
-    expect(AGENT_OPS).toEqual(["agent-whoami"]);
-    expect(OPS).toContain("agent-whoami");
+  it("an agent's credential reaches only the agent operations (S1c's whoami and S0's S2b execution routes), none of them a person's", () => {
+    expect(AGENT_OPS).toEqual(["agent-whoami", "agent-versions", "agent-catalog", "session-open", "session-end", "surface-issue", "tool-call", "action-submit", "commitment-read", "completeness-read"]);
+    for (const op of AGENT_OPS) expect(OPS).toContain(op);
   });
 });
 

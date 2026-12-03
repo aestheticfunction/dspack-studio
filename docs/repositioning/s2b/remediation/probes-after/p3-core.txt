@@ -1,0 +1,122 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/authority
+
+(node:30777) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+stdout | probes/p3-core.probe.test.ts > A: settlement whose authorization is lost between its preparation (the fence) and its commit > the approver's role is revoked while the fence is in flight: refused forbidden, yet the key is fenced and the commitment then fails
+A1 revoke ok: true | settlement: undefined | adapter: [{"key":"surface-c7b3784807bd447aba8460faaa2c2bb4/reserve/reserve","state":"fenced"}] | commitment: failed
+
+stdout | probes/p3-core.probe.test.ts > A: settlement whose authorization is lost between its preparation (the fence) and its commit > two settlements at once (failed, expected pending): one applies, one conflicts; one history row by a person
+A2: true undefined false {"code":"conflict","detail":{"reason":"settlement"}} ["pending:acceptance::","failed:person:fenced:actor"] [{"key":"surface-7d688a654ddf41b8b3ec5b5a18e71760/reserve/reserve","state":"done","attempts":0,"last_code":"settled"}]
+
+stdout | probes/p3-core.probe.test.ts > A: settlement whose authorization is lost between its preparation (the fence) and its commit > an effect that happened cannot be settled as failed, and a settlement racing the dispatch never yields two outcomes
+A3 race: {"accepted":true,"settlementId":"44862e87ebec4d31b151b892bbb77697","key":"surface-4277f86faa53478aa8c18b8a4ec483fe/reserve/reserve","requested":"failed","outcome":"superseded","status":"succeeded","evidence":"succeeded"} succeeded ["pending:acceptance::","succeeded:adapter:succeeded:"] [{"key":"surface-4277f86faa53478aa8c18b8a4ec483fe/reserve/reserve","state":"succeeded"}]
+
+ × probes/p3-core.probe.test.ts > A: settlement whose authorization is lost between its preparation (the fence) and its commit > the approver's role is revoked while the fence is in flight: refused forbidden, yet the key is fenced and the commitment then fails 141ms
+   → expected undefined to be 'forbidden' // Object.is equality
+ ✓ probes/p3-core.probe.test.ts > A: settlement whose authorization is lost between its preparation (the fence) and its commit > two settlements at once (failed, expected pending): one applies, one conflicts; one history row by a person 87ms
+ ✓ probes/p3-core.probe.test.ts > A: settlement whose authorization is lost between its preparation (the fence) and its commit > an effect that happened cannot be settled as failed, and a settlement racing the dispatch never yields two outcomes 69ms
+stdout | probes/p3-core.probe.test.ts > B: a refused scope > is it audited? (execution.ts principal(): 'a refused scope is audited')
+B1 refusal: {"code":"forbidden"} | agent_audit rows added: 1 [{"op":"action.submit","outcome_code":"forbidden"}] | (first journey attempt: threw )
+
+stdout | probes/p3-core.probe.test.ts > C: 20 open sessions per credential > the 20th is permitted, the 21st refused, ending one frees one, an expired one frees one, another credential is unaffected
+C1 21st: {"code":"capacity","detail":{"reason":"session"}}
+
+stdout | probes/p3-core.probe.test.ts > C: 20 open sessions per credential > the 20th is permitted, the 21st refused, ending one frees one, an expired one frees one, another credential is unaffected
+C1 just before expiry: {"code":"capacity","detail":{"reason":"session"}} | just after the sessions' 24 h: {"code":"unauthenticated"}
+
+ ✓ probes/p3-core.probe.test.ts > B: a refused scope > is it audited? (execution.ts principal(): 'a refused scope is audited') 45ms
+ ✓ probes/p3-core.probe.test.ts > C: 20 open sessions per credential > the 20th is permitted, the 21st refused, ending one frees one, an expired one frees one, another credential is unaffected 125ms
+stdout | probes/p3-core.probe.test.ts > C: 20 open sessions per credential > three opens at once with one place left: exactly one is accepted
+C2: ["ok",{"code":"capacity","detail":{"reason":"session"}},{"code":"capacity","detail":{"reason":"session"}}]
+
+ ✓ probes/p3-core.probe.test.ts > C: 20 open sessions per credential > three opens at once with one place left: exactly one is accepted 88ms
+stdout | probes/p3-core.probe.test.ts > D: the alarm when something in it throws, or the configuration is invalid > a storage error while recording the FIRST row's outcome: the alarm rejects, the second row is not attempted, and no next alarm is set
+D1 alarm: resolved | outbox: [{"key":"surface-7d57c93cbabf4f308e7c86724085c58c/reserve/reserve","state":"invoking","attempts":2,"last_code":"error"},{"key":"surface-be062df7efe94587a4013c23042c5800/reserve/reserve","state":"done","attempts":1,"last_code":null}] | effects: [{"key":"surface-7d57c93cbabf4f308e7c86724085c58c/reserve/reserve","state":"succeeded"},{"key":"surface-be062df7efe94587a4013c23042c5800/reserve/reserve","state":"succeeded"}] | setAlarm calls: 5 | commitments: ["pending","succeeded"]
+
+ × probes/p3-core.probe.test.ts > D: the alarm when something in it throws, or the configuration is invalid > a storage error while recording the FIRST row's outcome: the alarm rejects, the second row is not attempted, and no next alarm is set 117ms
+   → expected 'resolved' to match /rejected/
+stdout | probes/p3-core.probe.test.ts > D: the alarm when something in it throws, or the configuration is invalid > a row that always throws (its commitment's stored payload is not JSON) blocks every row accepted after it, every run
+D2 three alarm runs: ["resolved","resolved","resolved"] | outbox: [{"key":"surface-52f1f18a830e4ff9ae92642d4f7286f2/reserve/reserve","state":"dead","attempts":1,"last_code":"corrupt"},{"key":"surface-6453753619e64807a6c2728799851b4e/reserve/reserve","state":"done","attempts":1,"last_code":null}] | setAlarm calls: 2
+
+ × probes/p3-core.probe.test.ts > D: the alarm when something in it throws, or the configuration is invalid > a row that always throws (its commitment's stored payload is not JSON) blocks every row accepted after it, every run 126ms
+   → expected { …(4) } to match object { state: 'queued', attempts: +0 }
+(2 matching properties omitted from actual)
+stdout | probes/p3-core.probe.test.ts > D: the alarm when something in it throws, or the configuration is invalid > an invalid execution setting with a row queued: does the alarm re-arm itself for 'now' without doing anything?
+D3 five alarm runs under an invalid setting: outbox ["queued/0","queued/0"] | setAlarm calls: 5 | each within ms of now: [60001,60001,60001,60001,60001]
+
+ ✓ probes/p3-core.probe.test.ts > D: the alarm when something in it throws, or the configuration is invalid > an invalid execution setting with a row queued: does the alarm re-arm itself for 'now' without doing anything? 112ms
+stdout | probes/p3-core.probe.test.ts > D: the alarm when something in it throws, or the configuration is invalid > at most five rows per alarm run, oldest first; the rest wait for the next run
+D4 after one run: ["done","done","done","done","done","queued","queued"] | re-armed (ms from now): 0 | after two: ["done","done","done","done","done","done","done"]
+
+ ✓ probes/p3-core.probe.test.ts > D: the alarm when something in it throws, or the configuration is invalid > at most five rows per alarm run, oldest first; the rest wait for the next run 258ms
+stdout | probes/p3-core.probe.test.ts > E: an attempt whose lease ended answers after a newer attempt > the late answer of attempt 1 does not overwrite what attempt 2 recorded; one effect
+E1 after attempt 2: {"status":"succeeded","outbox":{"key":"surface-355a081d699f4881bacbbcb5c91955f1/reserve/reserve","state":"done","attempts":2,"last_code":null},"history":["pending:acceptance::","succeeded:reconciliation:succeeded:"]} | after attempt 1's late answer: succeeded {"key":"surface-355a081d699f4881bacbbcb5c91955f1/reserve/reserve","state":"done","attempts":2,"last_code":null} ["pending:acceptance::","succeeded:reconciliation:succeeded:"] | effects: [{"key":"surface-355a081d699f4881bacbbcb5c91955f1/reserve/reserve","state":"succeeded"}]
+
+ ✓ probes/p3-core.probe.test.ts > E: an attempt whose lease ended answers after a newer attempt > the late answer of attempt 1 does not overwrite what attempt 2 recorded; one effect 256ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  probes/p3-core.probe.test.ts > A: settlement whose authorization is lost between its preparation (the fence) and its commit > the approver's role is revoked while the fence is in flight: refused forbidden, yet the key is fenced and the commitment then fails
+AssertionError: expected undefined to be 'forbidden' // Object.is equality
+
+- Expected: 
+"forbidden"
+
++ Received: 
+undefined
+
+ ❯ probes/p3-core.probe.test.ts:49:29
+     47|     ns.get = get;
+     48|     console.info("A1 revoke ok:", revoked!.ok, "| settlement:", JSON.s…
+     49|     expect(r.refusal?.code).toBe("forbidden");
+       |                             ^
+     50|     expect(effects(s)).toEqual([{ key, state: "fenced" }]);
+     51|     await s.core.alarm();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  probes/p3-core.probe.test.ts > D: the alarm when something in it throws, or the configuration is invalid > a storage error while recording the FIRST row's outcome: the alarm rejects, the second row is not attempted, and no next alarm is set
+AssertionError: expected 'resolved' to match /rejected/
+
+- Expected: 
+/rejected/
+
++ Received: 
+"resolved"
+
+ ❯ probes/p3-core.probe.test.ts:169:15
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  probes/p3-core.probe.test.ts > D: the alarm when something in it throws, or the configuration is invalid > a row that always throws (its commitment's stored payload is not JSON) blocks every row accepted after it, every run
+AssertionError: expected { …(4) } to match object { state: 'queued', attempts: +0 }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "attempts": 0,
+-   "state": "queued",
++   "attempts": 1,
++   "state": "done",
+  }
+
+ ❯ probes/p3-core.probe.test.ts:187:54
+    185|     for (let i = 0; i < 3; i++) runs.push(await s.core.alarm().then(()…
+    186|     console.info("D2 three alarm runs:", JSON.stringify(runs), "| outb…
+    187|     expect(outbox(s).find((x) => x.key === keys[1])).toMatchObject({ s…
+       |                                                      ^
+    188|   });
+    189| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 8 passed (11)
+   Start at  21:59:25
+   Duration  2.92s (transform 512ms, setup 0ms, collect 1.21s, tests 1.50s, environment 0ms, prepare 47ms)
+

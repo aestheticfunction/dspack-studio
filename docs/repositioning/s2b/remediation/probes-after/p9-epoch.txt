@@ -1,0 +1,19 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/authority
+
+(node:31685) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+stdout | probes/p9-epoch.probe.test.ts > K: a newer toolchain epoch, and a pending transition > K1: after a newer epoch is observed, a session and surface of the older epoch accept nothing, in either order; an accepted commitment still dispatches
+K1: {"reserve":{"code":"expired","detail":{"reason":"toolchain"}},"back":{"code":"expired","detail":{"reason":"toolchain"}},"tool":{"code":"expired","detail":{"reason":"toolchain"}},"surface":{"code":"expired","detail":{"reason":"toolchain"}},"readCommitment":true,"endSession":true,"commitmentAfterAlarm":"succeeded","newSessionAtNewEpoch":{"code":"not-published","fields":[{"field":"references","code":"unknown"}]}}
+
+ ✓ probes/p9-epoch.probe.test.ts > K: a newer toolchain epoch, and a pending transition > K1: after a newer epoch is observed, a session and surface of the older epoch accept nothing, in either order; an accepted commitment still dispatches 148ms
+stdout | probes/p9-epoch.probe.test.ts > K: a newer toolchain epoch, and a pending transition > K2: while a transition is pending
+K2: {"reserve":{"code":"authority-unavailable"},"backNonConsequential":true,"tool":true,"surface":{"code":"authority-unavailable"},"open":{"code":"authority-unavailable"},"settleByPerson":true,"afterTransitionSameEpoch":"accepted"} 
+
+ ✓ probes/p9-epoch.probe.test.ts > K: a newer toolchain epoch, and a pending transition > K2: while a transition is pending 107ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  22:00:12
+   Duration  1.84s (transform 531ms, setup 0ms, collect 1.28s, tests 339ms, environment 0ms, prepare 47ms)
+

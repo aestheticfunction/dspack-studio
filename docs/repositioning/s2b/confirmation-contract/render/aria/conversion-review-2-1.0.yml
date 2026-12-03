@@ -1,0 +1,27 @@
+- heading "Review the conversion" [level=1]
+- term: Estimate
+- definition: E-1043, Riverside office move
+- term: Client
+- definition: Riverside Partners
+- term: Total
+- definition: €12,900
+- term: Project name
+- definition: Reviewed 1.0
+- term: Project owner
+- definition: Avery Lindqvist
+- term: Start date
+- definition: 2027-01-12
+- heading "Convert E-1043 to a project?" [level=2]
+- text: “Reviewed 1.0” is created for Riverside Partners, and the estimate is marked converted. This cannot be undone.
+- button "Not now":
+  - text: Not now
+  - status
+- button "Convert to project":
+  - text: Convert to project
+  - status
+- button "Change project details":
+  - text: Change project details
+  - status
+- button "Cancel the conversion":
+  - text: Cancel the conversion
+  - status

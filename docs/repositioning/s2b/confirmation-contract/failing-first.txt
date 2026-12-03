@@ -1,0 +1,565 @@
+Failing-first: apps/authority/test/s2b-contract.test.ts, as committed with the correction, run against the reviewed
+source, apps/authority/src at c8a0186bc8de5beef54fac7f436cbf776ba52ef7 (the correction's src changes stashed, and
+src/confirmation-contracts.ts moved aside; `git diff --stat c8a0186 -- apps/authority/src` printed nothing).
+The registry and core contract tests import src/confirmation-contracts.ts, which the reviewed head does not have, so
+only this file can run there. Command, from apps/authority: npx vitest run test/s2b-contract.test.ts
+Run 2026-12-03 17:11 UTC. Output below, with ANSI colour codes removed and nothing else changed.
+
+Each case prints what happened before the assertions compare it. At the reviewed source:
+- the six variants, in 0.9.1 and 1.0: each issued, accepted and executed (a booking or a conversion);
+- an unreviewed version (hotel-results v6), a changed action declaration (v16, bound to the agent's selection) and a
+  changed definition under the reviewed id and version (another project's hotel-results v3): issued and executed;
+- a selection naming another hotel alongside the server's confirmation: issued and executed;
+- a session opened with no task: issued; its reserve then refused for `no-adapter`, nothing executed;
+- the legitimate journeys: completed (this test passes before and after).
+
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/authority
+
+stdout | test/s2b-contract.test.ts > Reviewed confirmation contracts over the real routes > the six adversarial variants, governed and published, are refused when their confirmation is issued: nothing is accepted or executed
+{
+ "1. dialog driven by other agent-controlled data (agentDialog, 0.9.1)": {
+  "issue": "issued",
+  "reserve": "accepted",
+  "booked": "h-102, 3 nights, USD 564",
+  "commitments": 1
+ },
+ "2. price per night and total swapped (swap, 0.9.1)": {
+  "issue": "issued",
+  "reserve": "accepted",
+  "booked": "h-102, 3 nights, USD 564",
+  "commitments": 1
+ },
+ "3. contradictory transaction statements (contradict, 0.9.1)": {
+  "issue": "issued",
+  "reserve": "accepted",
+  "booked": "h-102, 3 nights, USD 564",
+  "commitments": 1
+ },
+ "4. required tokens only in unrelated properties (unrelated, 0.9.1)": {
+  "issue": "issued",
+  "reserve": "accepted",
+  "booked": "h-102, 3 nights, USD 564",
+  "commitments": 1
+ },
+ "5. required values only in a placeholder (placeholder, 0.9.1)": {
+  "issue": "issued",
+  "reserve": "accepted",
+  "booked": "h-102, 3 nights, USD 564",
+  "commitments": 1
+ },
+ "6. no client row, masked by a coincidental token (noClient, 0.9.1)": {
+  "issue": "issued",
+  "convert": "accepted",
+  "converted": "Converted",
+  "commitments": 1
+ },
+ "1. dialog driven by other agent-controlled data (agentDialog, 1.0)": {
+  "issue": "issued",
+  "reserve": "accepted",
+  "booked": "h-102, 3 nights, USD 564",
+  "commitments": 1
+ },
+ "2. price per night and total swapped (swap, 1.0)": {
+  "issue": "issued",
+  "reserve": "accepted",
+  "booked": "h-102, 3 nights, USD 564",
+  "commitments": 1
+ },
+ "3. contradictory transaction statements (contradict, 1.0)": {
+  "issue": "issued",
+  "reserve": "accepted",
+  "booked": "h-102, 3 nights, USD 564",
+  "commitments": 1
+ },
+ "4. required tokens only in unrelated properties (unrelated, 1.0)": {
+  "issue": "issued",
+  "reserve": "accepted",
+  "booked": "h-102, 3 nights, USD 564",
+  "commitments": 1
+ },
+ "5. required values only in a placeholder (placeholder, 1.0)": {
+  "issue": "issued",
+  "reserve": "accepted",
+  "booked": "h-102, 3 nights, USD 564",
+  "commitments": 1
+ },
+ "6. no client row, masked by a coincidental token (noClient, 1.0)": {
+  "issue": "issued",
+  "convert": "accepted",
+  "converted": "Converted",
+  "commitments": 1
+ }
+}
+
+stdout | test/s2b-contract.test.ts > Reviewed confirmation contracts over the real routes > a definition nobody reviewed cannot confirm: another version of the reviewed content, a changed action declaration, a changed definition under the reviewed id and version
+{
+ "hotel-results v6 (0.9.1)": {
+  "issue": "issued",
+  "reserve": "accepted",
+  "booked": "h-102, 3 nights, USD 564",
+  "commitments": 1
+ },
+ "conversion-review v6 (0.9.1)": {
+  "issue": "issued"
+ },
+ "hotel-results v16, reserve bound to selection (0.9.1)": {
+  "issue": "issued",
+  "reserve": "accepted",
+  "booked": "h-102, 3 nights, USD 564",
+  "commitments": 1
+ },
+ "another project's changed hotel-results v3 (0.9.1)": {
+  "issue": "issued",
+  "reserve": "accepted",
+  "booked": "h-102, 3 nights, USD 564",
+  "commitments": 1
+ },
+ "hotel-results v6 (1.0)": {
+  "issue": "issued",
+  "reserve": "accepted",
+  "booked": "h-102, 3 nights, USD 564",
+  "commitments": 1
+ },
+ "conversion-review v6 (1.0)": {
+  "issue": "issued"
+ },
+ "hotel-results v16, reserve bound to selection (1.0)": {
+  "issue": "issued",
+  "reserve": "accepted",
+  "booked": "h-102, 3 nights, USD 564",
+  "commitments": 1
+ },
+ "another project's changed hotel-results v3 (1.0)": {
+  "issue": "issued",
+  "reserve": "accepted",
+  "booked": "h-102, 3 nights, USD 564",
+  "commitments": 1
+ }
+}
+
+stdout | test/s2b-contract.test.ts > Reviewed confirmation contracts over the real routes > on the reviewed definition, the agent's other data, parameters or state cannot change or add to what is confirmed
+{
+ "selection naming another hotel (0.9.1)": {
+  "issue": "issued",
+  "reserve": "accepted",
+  "booked": "h-102, 3 nights, USD 564",
+  "commitments": 1
+ },
+ "confirmation with an added property (0.9.1)": {
+  "issue": {
+   "code": "data"
+  }
+ },
+ "parameters (0.9.1)": {
+  "issue": {
+   "code": "data"
+  }
+ },
+ "selection naming another hotel (1.0)": {
+  "issue": "issued",
+  "reserve": "accepted",
+  "booked": "h-102, 3 nights, USD 564",
+  "commitments": 1
+ },
+ "confirmation with an added property (1.0)": {
+  "issue": {
+   "code": "data"
+  }
+ },
+ "parameters (1.0)": {
+  "issue": {
+   "code": "data"
+  }
+ }
+}
+
+stdout | test/s2b-contract.test.ts > Reviewed confirmation contracts over the real routes > a consequential action with no recognised contract executes nothing: a session opened without a task
+{
+ "no task (0.9.1)": {
+  "issue": "issued",
+  "reserve": {
+   "code": "no-adapter"
+  },
+  "commitments": 0
+ },
+ "no task (1.0)": {
+  "issue": "issued",
+  "reserve": {
+   "code": "no-adapter"
+  },
+  "commitments": 0
+ }
+}
+
+ ❯ test/s2b-contract.test.ts (5 tests | 4 failed) 5405ms
+   × Reviewed confirmation contracts over the real routes > the six adversarial variants, governed and published, are refused when their confirmation is issued: nothing is accepted or executed 1107ms
+     → expected { …(12) } to deeply equal { …(12) }
+   × Reviewed confirmation contracts over the real routes > a definition nobody reviewed cannot confirm: another version of the reviewed content, a changed action declaration, a changed definition under the reviewed id and version 786ms
+     → hotel-results v6 (0.9.1): expected { issue: 'issued', …(3) } to match object { issue: { code: 'ineligible', …(2) } }
+(3 matching properties omitted from actual)
+   × Reviewed confirmation contracts over the real routes > on the reviewed definition, the agent's other data, parameters or state cannot change or add to what is confirmed 207ms
+     → expected { issue: 'issued', …(3) } to deeply equal { issue: { …(3) }, commitments: +0 }
+   × Reviewed confirmation contracts over the real routes > a consequential action with no recognised contract executes nothing: a session opened without a task 81ms
+     → no task (0.9.1): expected { issue: 'issued', …(2) } to deeply equal { issue: { …(3) }, commitments: +0 }
+   ✓ Reviewed confirmation contracts over the real routes > the legitimate journeys still complete in 0.9.1 and 1.0: hotel-results v3 and conversion-review v2, each confirmation showing every server value under its own label  458ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/s2b-contract.test.ts > Reviewed confirmation contracts over the real routes > the six adversarial variants, governed and published, are refused when their confirmation is issued: nothing is accepted or executed
+AssertionError: expected { …(12) } to deeply equal { …(12) }
+
+- Expected
++ Received
+
+  {
+    "1. dialog driven by other agent-controlled data (agentDialog, 0.9.1)": {
+-     "commitments": 0,
+-     "issue": {
+-       "code": "ineligible",
+-       "detail": {
+-         "reason": "contract",
+-       },
+-       "fields": [
+-         {
+-           "code": "unknown",
+-           "field": "reference",
+-         },
+-       ],
+-     },
++     "booked": "h-102, 3 nights, USD 564",
++     "commitments": 1,
++     "issue": "issued",
++     "reserve": "accepted",
+    },
+    "1. dialog driven by other agent-controlled data (agentDialog, 1.0)": {
+-     "commitments": 0,
+-     "issue": {
+-       "code": "ineligible",
+-       "detail": {
+-         "reason": "contract",
+-       },
+-       "fields": [
+-         {
+-           "code": "unknown",
+-           "field": "reference",
+-         },
+-       ],
++     "booked": "h-102, 3 nights, USD 564",
++     "commitments": 1,
++     "issue": "issued",
++     "reserve": "accepted",
+    },
+-   },
+    "2. price per night and total swapped (swap, 0.9.1)": {
+-     "commitments": 0,
+-     "issue": {
+-       "code": "ineligible",
+-       "detail": {
+-         "reason": "contract",
+-       },
+-       "fields": [
+-         {
+-           "code": "unknown",
+-           "field": "reference",
+-         },
+-       ],
+-     },
++     "booked": "h-102, 3 nights, USD 564",
++     "commitments": 1,
++     "issue": "issued",
++     "reserve": "accepted",
+    },
+    "2. price per night and total swapped (swap, 1.0)": {
+-     "commitments": 0,
+-     "issue": {
+-       "code": "ineligible",
+-       "detail": {
+-         "reason": "contract",
+-       },
+-       "fields": [
+-         {
+-           "code": "unknown",
+-           "field": "reference",
+-         },
+-       ],
+-     },
++     "booked": "h-102, 3 nights, USD 564",
++     "commitments": 1,
++     "issue": "issued",
++     "reserve": "accepted",
+    },
+    "3. contradictory transaction statements (contradict, 0.9.1)": {
+-     "commitments": 0,
+-     "issue": {
+-       "code": "ineligible",
+-       "detail": {
+-         "reason": "contract",
+-       },
+-       "fields": [
+-         {
+-           "code": "unknown",
+-           "field": "reference",
+-         },
+-       ],
+-     },
++     "booked": "h-102, 3 nights, USD 564",
++     "commitments": 1,
++     "issue": "issued",
++     "reserve": "accepted",
+    },
+    "3. contradictory transaction statements (contradict, 1.0)": {
+-     "commitments": 0,
+-     "issue": {
+-       "code": "ineligible",
+-       "detail": {
+-         "reason": "contract",
+-       },
+-       "fields": [
+-         {
+-           "code": "unknown",
+-           "field": "reference",
+-         },
+-       ],
+-     },
++     "booked": "h-102, 3 nights, USD 564",
++     "commitments": 1,
++     "issue": "issued",
++     "reserve": "accepted",
+    },
+    "4. required tokens only in unrelated properties (unrelated, 0.9.1)": {
+-     "commitments": 0,
+-     "issue": {
+-       "code": "ineligible",
+-       "detail": {
+-         "reason": "contract",
+-       },
+-       "fields": [
+-         {
+-           "code": "unknown",
+-           "field": "reference",
+-         },
+-       ],
+-     },
++     "booked": "h-102, 3 nights, USD 564",
++     "commitments": 1,
++     "issue": "issued",
++     "reserve": "accepted",
+    },
+    "4. required tokens only in unrelated properties (unrelated, 1.0)": {
+-     "commitments": 0,
+-     "issue": {
+-       "code": "ineligible",
+-       "detail": {
+-         "reason": "contract",
+-       },
+-       "fields": [
+-         {
+-           "code": "unknown",
+-           "field": "reference",
+-         },
+-       ],
+-     },
++     "booked": "h-102, 3 nights, USD 564",
++     "commitments": 1,
++     "issue": "issued",
++     "reserve": "accepted",
+    },
+    "5. required values only in a placeholder (placeholder, 0.9.1)": {
+-     "commitments": 0,
+-     "issue": {
+-       "code": "ineligible",
+-       "detail": {
+-         "reason": "contract",
+-       },
+-       "fields": [
+-         {
+-           "code": "unknown",
+-           "field": "reference",
+-         },
+-       ],
+-     },
++     "booked": "h-102, 3 nights, USD 564",
++     "commitments": 1,
++     "issue": "issued",
++     "reserve": "accepted",
+    },
+    "5. required values only in a placeholder (placeholder, 1.0)": {
+-     "commitments": 0,
+-     "issue": {
+-       "code": "ineligible",
+-       "detail": {
+-         "reason": "contract",
+-       },
+-       "fields": [
+-         {
+-           "code": "unknown",
+-           "field": "reference",
+-         },
+-       ],
+-     },
++     "booked": "h-102, 3 nights, USD 564",
++     "commitments": 1,
++     "issue": "issued",
++     "reserve": "accepted",
+    },
+    "6. no client row, masked by a coincidental token (noClient, 0.9.1)": {
+-     "commitments": 0,
+-     "issue": {
+-       "code": "ineligible",
+-       "detail": {
+-         "reason": "contract",
+-       },
+-       "fields": [
+-         {
+-           "code": "unknown",
+-           "field": "reference",
+-         },
+-       ],
+-     },
++     "commitments": 1,
++     "convert": "accepted",
++     "converted": "Converted",
++     "issue": "issued",
+    },
+    "6. no client row, masked by a coincidental token (noClient, 1.0)": {
+-     "commitments": 0,
+-     "issue": {
+-       "code": "ineligible",
+-       "detail": {
+-         "reason": "contract",
+-       },
+-       "fields": [
+-         {
+-           "code": "unknown",
+-           "field": "reference",
+-         },
+-       ],
+-     },
++     "commitments": 1,
++     "convert": "accepted",
++     "converted": "Converted",
++     "issue": "issued",
+    },
+  }
+
+ ❯ test/s2b-contract.test.ts:200:17
+    198|     }
+    199|     console.info(JSON.stringify(out, null, 1));
+    200|     expect(out).toEqual(expected);
+       |                 ^
+    201|     // Nothing reached either adapter.
+    202|     expect(await bookings(pl)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  test/s2b-contract.test.ts > Reviewed confirmation contracts over the real routes > a definition nobody reviewed cannot confirm: another version of the reviewed content, a changed action declaration, a changed definition under the reviewed id and version
+AssertionError: hotel-results v6 (0.9.1): expected { issue: 'issued', …(3) } to match object { issue: { code: 'ineligible', …(2) } }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "issue": {
+-     "code": "ineligible",
+-     "detail": {
+-       "reason": "contract",
+-     },
+-     "fields": [
+-       {
+-         "code": "unknown",
+-         "field": "reference",
+-       },
+-     ],
+-   },
++   "issue": "issued",
+  }
+
+ ❯ test/s2b-contract.test.ts:222:66
+    220|     }
+    221|     console.info(JSON.stringify(out, null, 1));
+    222|     for (const [what, o] of Object.entries(out)) expect(o, what).toMat…
+       |                                                                  ^
+    223|     for (const [what, o] of Object.entries(out)) if ("commitments" in …
+    224|     expect(await bookings(pl)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  test/s2b-contract.test.ts > Reviewed confirmation contracts over the real routes > on the reviewed definition, the agent's other data, parameters or state cannot change or add to what is confirmed
+AssertionError: expected { issue: 'issued', …(3) } to deeply equal { issue: { …(3) }, commitments: +0 }
+
+- Expected
++ Received
+
+  {
+-   "commitments": 0,
+-   "issue": {
+-     "code": "ineligible",
+-     "detail": {
+-       "reason": "contract",
+-     },
+-     "fields": [
+-       {
+-         "code": "unexpected",
+-         "field": "data",
+-       },
+-     ],
+-   },
++   "booked": "h-102, 3 nights, USD 564",
++   "commitments": 1,
++   "issue": "issued",
++   "reserve": "accepted",
+  }
+
+ ❯ test/s2b-contract.test.ts:251:67
+    249|     console.info(JSON.stringify(out, null, 1));
+    250|     for (const protocol of ["0.9.1", "1.0"]) {
+    251|       expect(out[`selection naming another hotel (${protocol})`]).toEq…
+       |                                                                   ^
+    252|       expect(out[`confirmation with an added property (${protocol})`].…
+    253|       expect(out[`parameters (${protocol})`].issue).not.toBe("issued");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  test/s2b-contract.test.ts > Reviewed confirmation contracts over the real routes > a consequential action with no recognised contract executes nothing: a session opened without a task
+AssertionError: no task (0.9.1): expected { issue: 'issued', …(2) } to deeply equal { issue: { …(3) }, commitments: +0 }
+
+- Expected
++ Received
+
+  {
+    "commitments": 0,
+-   "issue": {
+-     "code": "ineligible",
+-     "detail": {
+-       "reason": "contract",
+-     },
+-     "fields": [
+-       {
+-         "code": "unknown",
+-         "field": "reference",
+-       },
+-     ],
++   "issue": "issued",
++   "reserve": {
++     "code": "no-adapter",
+    },
+  }
+
+ ❯ test/s2b-contract.test.ts:271:66
+    269|     }
+    270|     console.info(JSON.stringify(out, null, 1));
+    271|     for (const [what, o] of Object.entries(out)) expect(o, what).toEqu…
+       |                                                                  ^
+    272|     expect(await bookings(pl)).toEqual([]);
+    273|   }, 120_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+   Start at  17:11:31
+   Duration  6.26s (transform 164ms, setup 0ms, collect 674ms, tests 5.40s, environment 0ms, prepare 47ms)
+

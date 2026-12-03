@@ -1,0 +1,15 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/authority
+
+(node:31817) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+stdout | probes/p10-attempt.probe.test.ts > L: attempts of one operation > failed with the fence's proof -> the old confirmation stays refused; a fresh one is attempt 2 with a new key and the same operation; unknown never permits one
+L1 status after the first attempt: failed | another session while unknown: {"code":"duplicate","detail":{"reason":"operation"}} | settlement: {"accepted":true,"settlementId":"d4bce07971b04491889b073b38b75e82","key":"surface-e06f1a8f23c34caeb4015e0aca593060/reserve/reserve","requested":"failed","outcome":"applied","status":"failed","evidence":"fenced"} | the old confirmation replayed: {"code":"duplicate","detail":{"reason":"accepted-here","key":"surface-e06f1a8f23c34caeb4015e0aca593060/reserve/reserve","status":"failed"}} | fresh confirmation: {"key":"surface-1ce3efeb2c5542e68f7834edae020746/reserve/reserve","status":"pending","attempt":2} | rows: ["failed/attempt 1/op 32bc6ee0/first key","pending/attempt 2/op 32bc6ee0/new key"]
+
+ ✓ probes/p10-attempt.probe.test.ts > L: attempts of one operation > failed with the fence's proof -> the old confirmation stays refused; a fresh one is attempt 2 with a new key and the same operation; unknown never permits one 182ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  22:00:15
+   Duration  1.75s (transform 513ms, setup 0ms, collect 1.24s, tests 280ms, environment 0ms, prepare 51ms)
+

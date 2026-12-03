@@ -42,10 +42,16 @@ describe("the proposed configuration (wrangler.jsonc): local only, logs closed, 
     expect(c.observability).toEqual({ enabled: true, logs: { enabled: true, invocation_logs: false }, traces: { enabled: false } });
   });
 
-  it("limits CPU, binds one SQLite Durable Object class and one D1 directory, and nothing else", () => {
+  it("limits CPU, binds two SQLite Durable Object classes (S2b: the synthetic adapters) and one D1 directory, and nothing else", () => {
     expect(c.limits.cpu_ms).toBeGreaterThan(0);
-    expect(c.durable_objects.bindings).toEqual([{ name: "PROJECTS", class_name: "ProjectAuthority" }]);
-    expect(c.migrations).toEqual([{ tag: "v1", new_sqlite_classes: ["ProjectAuthority"] }]);
+    expect(c.durable_objects.bindings).toEqual([
+      { name: "PROJECTS", class_name: "ProjectAuthority" },
+      { name: "ADAPTERS", class_name: "SyntheticAdapter" },
+    ]);
+    expect(c.migrations).toEqual([
+      { tag: "v1", new_sqlite_classes: ["ProjectAuthority"] },
+      { tag: "v2", new_sqlite_classes: ["SyntheticAdapter"] },
+    ]);
     expect(c.d1_databases).toHaveLength(1);
     expect(c.d1_databases[0]).toMatchObject({ binding: "DIRECTORY", database_id: "00000000-0000-0000-0000-000000000000" });
     for (const k of ["ai", "services", "kv_namespaces", "r2_buckets", "queues", "vectorize", "browser", "analytics_engine_datasets", "secrets_store_secrets"]) expect(c[k], k).toBeUndefined();
@@ -172,7 +178,7 @@ describe("closed vocabularies", () => {
       console.log = real;
     }
     expect(JSON.parse(lines[0]!)).toEqual({ event: "refused", code: "forbidden", projectId: "p" });
-    expect(LOG_EVENTS).toEqual(["request", "refused", "changed", "fence.fanout", "directory.index", "error"]);
+    expect(LOG_EVENTS).toEqual(["request", "refused", "changed", "fence.fanout", "directory.index", "execution.dispatch", "error"]);
   });
 
   it("only the log writes to the console, and every refusal code used is in the closed set", () => {

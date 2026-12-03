@@ -60,8 +60,23 @@ type ActionRec = Extract<SessionRecord, { kind: "action" }>;
 type ToolRec = Extract<SessionRecord, { kind: "tool" }>;
 type CommitRec = Extract<SessionRecord, { kind: "commitment" }>;
 
+/**
+ * How a run's own commitments are recognised. Locally, a commitment is this run's if its key contains the session id
+ * (its surfaces are named after the session). A server passes `owns`: an exact test against the commitments it holds
+ * for this session (S2b), so no key's spelling is relied on.
+ */
+export interface CompletionOptions {
+  owns?: (key: string) => boolean;
+  /**
+   * A server's further test of a succeeded commitment (the S2b review, B2): whether what it executed is exactly what was
+   * confirmed from the server's own records. Opt-in: when omitted, as locally, nothing changes.
+   */
+  admissible?: (key: string) => boolean;
+}
+
 /** Evaluate a run's completeness. `ended` is the run's stop reason, if it stopped. */
-export function evaluateCompletion(task: TaskContract, trace: { session: string; records: SessionRecord[] }, state: { ended: string | null }): Completeness {
+export function evaluateCompletion(task: TaskContract, trace: { session: string; records: SessionRecord[] }, state: { ended: string | null }, options: CompletionOptions = {}): Completeness {
+  const owns = options.owns ?? ((key: string) => key.includes(trace.session));
   const records = trace.records;
   const notes: string[] = [];
   const base = { schema: "composer.task-completeness/1" as const, task: { id: task.id, version: task.version } };
@@ -76,7 +91,7 @@ export function evaluateCompletion(task: TaskContract, trace: { session: string;
   const tools = records.filter((r): r is ToolRec => r.kind === "tool");
   const commitments = records.filter((r): r is CommitRec => r.kind === "commitment" && !r.diagnostic);
   // This run's accepted consequential actions, with the keys their commitments carry.
-  const consequential = accepted.filter((a) => a.event.name === task.consequential.action && a.key && a.key.includes(trace.session));
+  const consequential = accepted.filter((a) => a.event.name === task.consequential.action && a.key && owns(a.key));
 
   // The entity: what the latest accepted consequential action was confirmed for; before that, the latest entity a
   // requirement's tool evidence names.
@@ -92,10 +107,10 @@ export function evaluateCompletion(task: TaskContract, trace: { session: string;
     }
   }
 
-  const results = task.completion.requirements.map((q) => check(q, { records, tools, accepted, commitments, consequential, stepComposition, entity, session: trace.session }));
+  const results = task.completion.requirements.map((q) => check(q, { records, tools, accepted, commitments, consequential, stepComposition, entity, session: trace.session, admissible: options.admissible }));
 
   // Commitments settled in this run that this run did not accept: recovered from an earlier run; never evidence here.
-  for (const c of commitments) if (!c.key.includes(trace.session)) notes.push(`Step ${c.n}: a commitment accepted in an earlier run was settled here. It is not evidence for this run.`);
+  for (const c of commitments) if (!owns(c.key)) notes.push(`Step ${c.n}: a commitment accepted in an earlier run was settled here. It is not evidence for this run.`);
   if (records.some((r) => r.kind === "authorization")) notes.push("An approval stopped being current during this run. That does not change what was completed before it, and it never completes anything.");
 
   // Status, from the outcome of this run's latest consequential commitment, then from the requirements.
@@ -125,7 +140,7 @@ function matchesWhere(output: Json | undefined, where: Record<string, unknown> |
 
 function check(
   q: CompletionRequirement,
-  c: { records: SessionRecord[]; tools: ToolRec[]; accepted: ActionRec[]; commitments: CommitRec[]; consequential: ActionRec[]; stepComposition: Map<string, string>; entity: string | null; session: string },
+  c: { records: SessionRecord[]; tools: ToolRec[]; accepted: ActionRec[]; commitments: CommitRec[]; consequential: ActionRec[]; stepComposition: Map<string, string>; entity: string | null; session: string; admissible?: (key: string) => boolean },
 ): RequirementResult {
   const r: RequirementResult = { id: q.id, text: q.text, required: !q.informational, met: false, evidence: [], rejected: [], note: "" };
   if (q.kind === "tool") {
@@ -155,6 +170,10 @@ function check(
         continue;
       }
       if (s.status !== "succeeded") continue;
+      if (c.admissible && !c.admissible(s.key)) {
+        r.rejected.push({ n: s.n, why: "what it executed does not match what was confirmed" });
+        continue;
+      }
       // The outcome must be about the same entity: the commitment's tool answer names what was actually done.
       // A commitment reconciled by its key, with no tool answer, is about the record its own accepted action named.
       const tool = [...c.tools].reverse().find((t) => t.tool === q.tool && t.input?.idempotencyKey === s.key && t.ok);

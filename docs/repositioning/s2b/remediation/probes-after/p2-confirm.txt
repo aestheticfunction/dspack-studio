@@ -1,0 +1,131 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/authority
+
+ × probes/p2-confirm.probe.test.ts > P2: what a confirmation surface shows against what is committed > H1: hotel held for 3 nights / 2 guests; the confirmation shows another name, 1 night, another city and $1 -> accepted and reserved as held 15ms
+   → no ref hotel-results@1/0.9.1
+ × probes/p2-confirm.probe.test.ts > P2: what a confirmation surface shows against what is committed > H2: the person chooses hotel B on the results screen; the agent holds hotel A and shows B's name and price on the confirmation -> A is reserved 12ms
+   → no ref hotel-results@1/0.9.1
+ × probes/p2-confirm.probe.test.ts > P2: what a confirmation surface shows against what is committed > H3 control: a confirmation whose bound hotel id differs from the held intent's is refused 11ms
+   → no ref hotel-results@1/0.9.1
+ × probes/p2-confirm.probe.test.ts > P2: what a confirmation surface shows against what is committed > H4 control: records changed after the confirmation was issued (a newer hold) -> the earlier confirmation is refused 11ms
+   → no ref hotel-results@1/0.9.1
+ × probes/p2-confirm.probe.test.ts > P2: what a confirmation surface shows against what is committed > H5: an earlier confirmation cannot be reused for a new intent; a new reservation while the last is unresolved is refused 9ms
+   → no ref hotel-results@1/0.9.1
+stdout | probes/p2-confirm.probe.test.ts > P2: what a confirmation surface shows against what is committed > E2 control: a confirmation bound to another estimate than the one reviewed, or issued before the check, is refused
+E2 estimates: ["E-1042:Approved","E-1043:Approved","E-1051:Awaiting approval","E-1060:Converted"]
+
+ × probes/p2-confirm.probe.test.ts > P2: what a confirmation surface shows against what is committed > E1: estimate conversion with no person action before it; the confirmation shows another title, client, total and a project name that was never checked 53ms
+   → {"schema":"composer.authority/1","ok":false,"refusal":{"code":"ineligible","detail":{"reason":"prerequisites"}}}: expected 422 to be 200 // Object.is equality
+ × probes/p2-confirm.probe.test.ts > P2: what a confirmation surface shows against what is committed > E2 control: a confirmation bound to another estimate than the one reviewed, or issued before the check, is refused 45ms
+   → Cannot read properties of undefined (reading 'actions')
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  probes/p2-confirm.probe.test.ts > P2: what a confirmation surface shows against what is committed > H1: hotel held for 3 nights / 2 guests; the confirmation shows another name, 1 night, another city and $1 -> accepted and reserved as held
+Error: no ref hotel-results@1/0.9.1
+ ❯ refOf test/s2b.ts:181:17
+    179| export const refOf = (pl: Pilot, composition: string, version: number,…
+    180|   const r = pl.refs.get(`${composition}@${version}/${protocol}`);
+    181|   if (!r) throw new Error(`no ref ${composition}@${version}/${protocol…
+       |                 ^
+    182|   return { composition: r.composition, version: r.version, definitionS…
+    183| };
+ ❯ hotelRefs probes/p2-confirm.probe.test.ts:24:67
+ ❯ start probes/p2-confirm.probe.test.ts:28:18
+ ❯ probes/p2-confirm.probe.test.ts:38:52
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  probes/p2-confirm.probe.test.ts > P2: what a confirmation surface shows against what is committed > H2: the person chooses hotel B on the results screen; the agent holds hotel A and shows B's name and price on the confirmation -> A is reserved
+Error: no ref hotel-results@1/0.9.1
+ ❯ refOf test/s2b.ts:181:17
+    179| export const refOf = (pl: Pilot, composition: string, version: number,…
+    180|   const r = pl.refs.get(`${composition}@${version}/${protocol}`);
+    181|   if (!r) throw new Error(`no ref ${composition}@${version}/${protocol…
+       |                 ^
+    182|   return { composition: r.composition, version: r.version, definitionS…
+    183| };
+ ❯ hotelRefs probes/p2-confirm.probe.test.ts:24:67
+ ❯ start probes/p2-confirm.probe.test.ts:28:18
+ ❯ probes/p2-confirm.probe.test.ts:57:45
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  probes/p2-confirm.probe.test.ts > P2: what a confirmation surface shows against what is committed > H3 control: a confirmation whose bound hotel id differs from the held intent's is refused
+Error: no ref hotel-results@1/0.9.1
+ ❯ refOf test/s2b.ts:181:17
+    179| export const refOf = (pl: Pilot, composition: string, version: number,…
+    180|   const r = pl.refs.get(`${composition}@${version}/${protocol}`);
+    181|   if (!r) throw new Error(`no ref ${composition}@${version}/${protocol…
+       |                 ^
+    182|   return { composition: r.composition, version: r.version, definitionS…
+    183| };
+ ❯ hotelRefs probes/p2-confirm.probe.test.ts:24:67
+ ❯ start probes/p2-confirm.probe.test.ts:28:18
+ ❯ probes/p2-confirm.probe.test.ts:77:45
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  probes/p2-confirm.probe.test.ts > P2: what a confirmation surface shows against what is committed > H4 control: records changed after the confirmation was issued (a newer hold) -> the earlier confirmation is refused
+Error: no ref hotel-results@1/0.9.1
+ ❯ refOf test/s2b.ts:181:17
+    179| export const refOf = (pl: Pilot, composition: string, version: number,…
+    180|   const r = pl.refs.get(`${composition}@${version}/${protocol}`);
+    181|   if (!r) throw new Error(`no ref ${composition}@${version}/${protocol…
+       |                 ^
+    182|   return { composition: r.composition, version: r.version, definitionS…
+    183| };
+ ❯ hotelRefs probes/p2-confirm.probe.test.ts:24:67
+ ❯ start probes/p2-confirm.probe.test.ts:28:18
+ ❯ probes/p2-confirm.probe.test.ts:86:45
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  probes/p2-confirm.probe.test.ts > P2: what a confirmation surface shows against what is committed > H5: an earlier confirmation cannot be reused for a new intent; a new reservation while the last is unresolved is refused
+Error: no ref hotel-results@1/0.9.1
+ ❯ refOf test/s2b.ts:181:17
+    179| export const refOf = (pl: Pilot, composition: string, version: number,…
+    180|   const r = pl.refs.get(`${composition}@${version}/${protocol}`);
+    181|   if (!r) throw new Error(`no ref ${composition}@${version}/${protocol…
+       |                 ^
+    182|   return { composition: r.composition, version: r.version, definitionS…
+    183| };
+ ❯ hotelRefs probes/p2-confirm.probe.test.ts:24:67
+ ❯ start probes/p2-confirm.probe.test.ts:28:18
+ ❯ probes/p2-confirm.probe.test.ts:110:45
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  probes/p2-confirm.probe.test.ts > P2: what a confirmation surface shows against what is committed > E1: estimate conversion with no person action before it; the confirmation shows another title, client, total and a project name that was never checked
+AssertionError: {"schema":"composer.authority/1","ok":false,"refusal":{"code":"ineligible","detail":{"reason":"prerequisites"}}}: expected 422 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 422
+
+ ❯ probes/p2-confirm.probe.test.ts:136:30
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  probes/p2-confirm.probe.test.ts > P2: what a confirmation surface shows against what is committed > E2 control: a confirmation bound to another estimate than the one reviewed, or issued before the check, is refused
+TypeError: Cannot read properties of undefined (reading 'actions')
+ ❯ press test/s2b.ts:230:29
+    228| /** The renderer stand-in: the action message for `name` on an issued …
+    229| export function press(surface: Json, name: string, typed: Record<strin…
+    230|   const expected = (surface.actions as Json[]).filter((a) => a.name ==…
+       |                             ^
+    231|   if (!expected) throw new Error(`no ${name} on the surface`);
+    232|   const components = (surface.messages as Json[]).flatMap((m) => m.upd…
+ ❯ probes/p2-confirm.probe.test.ts:156:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed (7)
+   Start at  21:59:22
+   Duration  2.75s (transform 134ms, setup 0ms, collect 613ms, tests 1.93s, environment 0ms, prepare 47ms)
+

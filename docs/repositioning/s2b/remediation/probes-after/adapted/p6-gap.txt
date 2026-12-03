@@ -1,0 +1,13 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/authority
+
+stdout | probes/p6-gap.adapted.probe.test.ts > P6 (reviewed source) > kill 700 ms after the confirmation is sent; restart; silence toward the project for 8 s; then one read
+P6 REVIEWED: answer before the kill: 200 | effect during 8 s of silence: true | commitment at the first read: {"status":"succeeded","dispatch":{"state":"done","attempts":1,"lastCode":null}} | after that read woke the object: {"status":"succeeded"}
+
+ ✓ probes/p6-gap.adapted.probe.test.ts > P6 (reviewed source) > kill 700 ms after the confirmation is sent; restart; silence toward the project for 8 s; then one read 1550ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  22:02:14
+   Duration  3.88s (transform 134ms, setup 0ms, collect 617ms, tests 3.04s, environment 0ms, prepare 49ms)
+

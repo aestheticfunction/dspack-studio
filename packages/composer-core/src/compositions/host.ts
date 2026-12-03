@@ -83,6 +83,8 @@
  * redact() gives the form of an action event that may be recorded.
  */
 import { idempotencyKey, inputIssue, judgeAction, judgeSettle, type ActionRefusal, type InputIssue, type SettleRefusal } from "./acceptance";
+import { ACTION_FIELDS as ACTION_FIELDS_LIST, parseActionMessage, type MessageIssue } from "./messages";
+export { ACTION_FIELDS } from "./messages";
 import type { BoundAction } from "./bindings";
 import { a2uiDialect } from "@aestheticfunction/dspack-emit";
 import { lineOfEnvelope, sameLine } from "@dspack-studio/a2ui-versions";
@@ -729,17 +731,6 @@ function envelopeOf(instance: Instance): string | undefined {
   return typeof v === "string" ? v : undefined;
 }
 
-/**
- * The action fields the host accepts (P2b review N6). The specification's action object also allows `userMessage`
- * and `metadata` (and `catalogId`); `@a2ui/web_core` writes them only when a surface's action names them. No
- * surface Composer issues does, so a message carrying either did not come from an issued surface as issued, and is
- * refused as malformed, naming the field and never its value. `catalogId` is accepted only as the current surface's
- * own catalog. Nothing else of the message is read, kept or passed on: the event handed to act has exactly name,
- * surfaceId, sourceComponentId, timestamp and context.
- */
-export const ACTION_FIELDS: readonly string[] = Object.freeze(["name", "surfaceId", "sourceComponentId", "timestamp", "context", "catalogId"]);
-const ACTION_KEYS = new Set(ACTION_FIELDS);
-
 /** The catalog an instance's surface was created with. */
 function catalogOf(instance: Instance): string | undefined {
   for (const m of instance.messages) {
@@ -753,37 +744,47 @@ function catalogOf(instance: Instance): string | undefined {
  * The action event a renderer-to-agent message carries, when it is exactly one action envelope written in the A2UI
  * line of the current surface (P2b). `@a2ui/web_core` writes `{version: "1.0", action}` for a 1.0 surface and
  * `{version: "v0.9", action}` (or "v0.9.1") for a 0.9.1 one; the host accepts either spelling of the surface's line.
+ * The checks are `parseActionMessage`'s (messages.ts), over the current surface as data; the wording is the host's.
  */
 export function actionOfMessage(message: unknown, current: Instance | null):
   | { ok: true; event: ActionEvent }
   | { ok: false; code: "wrong-version" | "malformed"; reason: string; surfaceId?: string; name?: string } {
-  if (!message || typeof message !== "object" || Array.isArray(message)) return { ok: false, code: "malformed", reason: "the message is not an object" };
+  const parsed = parseActionMessage(message, current ? { surfaceId: current.surfaceId, envelope: envelopeOf(current), catalogId: catalogOf(current) } : null);
+  if (parsed.ok) return parsed;
+  return { ok: false, code: parsed.issue.code, reason: messageReason(parsed.issue, message, current), ...parsed.claimed };
+}
+
+/** The host's wording for a refused message, from the issue and the message it holds. */
+function messageReason(issue: MessageIssue, message: unknown, current: Instance | null): string {
   const m = message as Record<string, unknown>;
-  const keys = Object.keys(m);
-  const a = m.action as Record<string, unknown> | undefined;
-  const named = a && typeof a === "object" && !Array.isArray(a) ? { surfaceId: typeof a.surfaceId === "string" ? a.surfaceId : undefined, name: typeof a.name === "string" ? a.name : undefined } : {};
-  if (m.version === undefined) return { ok: false, code: "wrong-version", reason: "the message declares no A2UI version", ...named };
-  if (typeof m.version !== "string" || !lineOfEnvelope(m.version)) return { ok: false, code: "wrong-version", reason: `the message declares A2UI version ${JSON.stringify(m.version)}, which is not supported`, ...named };
-  if (keys.length !== 2 || !("action" in m)) return { ok: false, code: "malformed", reason: `a renderer-to-agent action message has exactly version and action; this one has ${keys.join(", ")}`, ...named };
-  if (!a || typeof a !== "object" || Array.isArray(a)) return { ok: false, code: "malformed", reason: "action is not an object" };
-  const extra = Object.keys(a).filter((k) => !ACTION_KEYS.has(k));
-  if (extra.length > 0) return { ok: false, code: "malformed", reason: `unexpected action field(s): ${extra.map((k) => JSON.stringify(k)).join(", ")}; no issued surface produces them, and their values are not read`, ...named };
-  for (const k of ["name", "surfaceId", "sourceComponentId", "timestamp"] as const) {
-    if (typeof a[k] !== "string") return { ok: false, code: "malformed", reason: `action.${k} is not a string`, ...named };
-  }
-  if (!a.context || typeof a.context !== "object" || Array.isArray(a.context)) return { ok: false, code: "malformed", reason: "action.context is not an object", ...named };
-  if ("catalogId" in a) {
-    if (typeof a.catalogId !== "string") return { ok: false, code: "malformed", reason: "action.catalogId is not a string", ...named };
-    if (current && a.surfaceId === current.surfaceId && a.catalogId !== catalogOf(current)) {
-      return { ok: false, code: "malformed", reason: `action.catalogId is not the catalog surface '${current.surfaceId}' was created with`, ...named };
+  switch (issue.reason) {
+    case "not-object":
+      return "the message is not an object";
+    case "no-version":
+      return "the message declares no A2UI version";
+    case "unsupported-version":
+      return `the message declares A2UI version ${JSON.stringify(m.version)}, which is not supported`;
+    case "not-one-envelope":
+      return `a renderer-to-agent action message has exactly version and action; this one has ${Object.keys(m).join(", ")}`;
+    case "action-not-object":
+      return "action is not an object";
+    case "unexpected-fields":
+      return `unexpected action field(s): ${Object.keys(m.action as object).filter((k) => !ACTION_FIELD_SET.has(k)).map((k) => JSON.stringify(k)).join(", ")}; no issued surface produces them, and their values are not read`;
+    case "field-not-string":
+      return `action.${issue.field} is not a string`;
+    case "context-not-object":
+      return "action.context is not an object";
+    case "catalog-not-string":
+      return "action.catalogId is not a string";
+    case "catalog-mismatch":
+      return `action.catalogId is not the catalog surface '${current!.surfaceId}' was created with`;
+    case "other-line": {
+      const shown = envelopeOf(current!);
+      return `surface '${current!.surfaceId}' is A2UI ${lineOfEnvelope(shown) ?? String(shown)}; an action message in ${JSON.stringify(m.version)} is not accepted from it`;
     }
   }
-  const shown = current ? envelopeOf(current) : undefined;
-  if (current && a.surfaceId === current.surfaceId && !sameLine(m.version, shown)) {
-    return { ok: false, code: "wrong-version", reason: `surface '${current.surfaceId}' is A2UI ${lineOfEnvelope(shown) ?? String(shown)}; an action message in ${JSON.stringify(m.version)} is not accepted from it`, ...named };
-  }
-  return { ok: true, event: { name: a.name as string, surfaceId: a.surfaceId as string, sourceComponentId: a.sourceComponentId as string, context: a.context as Json, timestamp: a.timestamp as string } };
 }
+const ACTION_FIELD_SET = new Set<string>(ACTION_FIELDS_LIST);
 
 function describe(instance: Instance): string {
   return `${instance.composition} (${instance.state})`;

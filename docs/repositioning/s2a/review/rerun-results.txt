@@ -1,0 +1,20 @@
+The S2a review's two probes (review/probes/), rebuilt from its transcript and rerun on 2026-12-02 (ANSI colour codes removed).
+
+== diff.probe.test.ts ==
+Copied to packages/composer-core/src/compositions/zz-diff.probe.test.ts in two trees, run with PROBE_OUT set, then removed:
+- the base tree: a worktree at b5478311c0367a5fc11e2e89e1956d92b0c8ce7e (before S2a), installed offline from the lockfile;
+- the head tree: main at 57bd911a58d6a26b4c44495fe5957d2b3db6d574, the S2a merge, whose tree is identical to the reviewed head d3003fb.
+Each run: Tests 1 passed (1).
+The outputs, compared with the reviewer's own comparison script (pipeline timings removed):
+identical apart from pipeline timings: True 133b8314c6f2a073 133b8314c6f2a073
+sequences: 250 answers: 7217 log entries: 7285 commitments: 101
+{'unknown-key': 741, 'stale': 867, 'needs-recheck': 301, 'unauthorized': 207, 'payload-mismatch': 129, 'duplicate': 188, 'malformed': 83, 'locked': 328, 'invalid-outcome': 90, 'withdrawn': 369, 'needs-confirmation': 35, 'wrong-version': 47, 'invalid-input': 99, 'conflict': 16}
+The normalised digest, 133b8314c6f2a073, is the one the review recorded for both of its trees.
+
+== zz-pure.probe.test.ts ==
+Copied to packages/composer-core/src/compositions/zz-pure.probe.test.ts at main 57bd911, run, then removed:
+shared references: {"acceptedActionIsTheCallersObject":true,"valuesAreNew":true,"inputsReadIsACopy":true,"allowedIsNew":true} | host instances are frozen: true
+shape of supplied state: {"emptyPinsEverywhere":"accepted","withdrawnMissing":"accepted","onePinAbsentEverywhere":"accepted","contextNotAnObject":["payload-mismatch:payload-value","payload-mismatch:payload-value","payload-mismatch:payload-value","payload-mismatch:unexpected-keys","payload-mismatch:payload-value"]}
+refusal fields seen: allowed, code, current, expected, issues, key, reason | private input: memberNumber
+ ✓ src/compositions/zz-pure.probe.test.ts (5 tests) 338ms
+      Tests  5 passed (5)

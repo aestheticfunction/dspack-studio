@@ -1,0 +1,12 @@
+17c17
+<     pl = await pilot(w, [...ESTIMATE_REFS, ...HOTEL_REFS], ["0.9.1"]);
+---
+>     pl = await pilot(w, [...ESTIMATE_REFS, { composition: "conversion-review", version: 1 }, ...HOTEL_REFS, { composition: "hotel-results", version: 1 }], ["0.9.1"]);
+129c129
+<     const refs = ESTIMATE_REFS.map((r) => refOf(pl, r.composition, r.version, "0.9.1"));
+---
+>     const refs = ESTIMATE_REFS.map((r) => refOf(pl, r.composition, r.composition === "conversion-review" ? 1 : r.version, "0.9.1"));
+148c148
+<     const refs = ESTIMATE_REFS.map((r) => refOf(pl, r.composition, r.version, "0.9.1"));
+---
+>     const refs = ESTIMATE_REFS.map((r) => refOf(pl, r.composition, r.composition === "conversion-review" ? 1 : r.version, "0.9.1"));

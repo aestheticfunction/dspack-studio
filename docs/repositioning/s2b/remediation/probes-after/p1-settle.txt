@@ -1,0 +1,83 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/authority
+
+stdout | probes/p1-settle.probe.test.ts > P1: a refused settlement and the adapter fence > control: no settlement request -> dispatched and succeeded
+P1 control: refusal=null adapterRowAfterRequest=null final=succeeded dispatch={"state":"done","attempts":1,"lastCode":null} history=["pending:acceptance::","succeeded:adapter::"] settleAudit=[]
+
+ ✓ probes/p1-settle.probe.test.ts > P1: a refused settlement and the adapter fence > control: no settlement request -> dispatched and succeeded 2631ms
+stdout | probes/p1-settle.probe.test.ts > P1: a refused settlement and the adapter fence > negative control: a non-approver's request is refused and the adapter is not touched
+P1 viewer: refusal={"code":"forbidden"} adapterRowAfterRequest=null final=succeeded dispatch={"state":"done","attempts":1,"lastCode":null} history=["pending:acceptance::","succeeded:adapter::"] settleAudit=["commitment.settle:undefined"]
+
+ ✓ probes/p1-settle.probe.test.ts > P1: a refused settlement and the adapter fence > negative control: a non-approver's request is refused and the adapter is not touched 2610ms
+stdout | probes/p1-settle.probe.test.ts > P1: a refused settlement and the adapter fence > an approver's REFUSED request: stale expectedStatus (says unknown, is pending)
+P1 stale expectedStatus (says unknown, is pending): refusal={"code":"conflict","fields":[{"field":"expectedStatus","code":"mismatch"}]} adapterRowAfterRequest=null final=succeeded dispatch={"state":"done","attempts":1,"lastCode":null} history=["pending:acceptance::","succeeded:adapter::"] settleAudit=["commitment.settle:undefined","commitment.settle:undefined"]
+
+ × probes/p1-settle.probe.test.ts > P1: a refused settlement and the adapter fence > an approver's REFUSED request: stale expectedStatus (says unknown, is pending) 2635ms
+   → expected undefined to be 'fenced' // Object.is equality
+stdout | probes/p1-settle.probe.test.ts > P1: a refused settlement and the adapter fence > an approver's REFUSED request: invalid outcome string
+P1 invalid outcome string: refusal={"code":"invalid-outcome"} adapterRowAfterRequest=null final=succeeded dispatch={"state":"done","attempts":1,"lastCode":null} history=["pending:acceptance::","succeeded:adapter::"] settleAudit=["commitment.settle:undefined","commitment.settle.finalize:undefined","commitment.settle:undefined"]
+
+ × probes/p1-settle.probe.test.ts > P1: a refused settlement and the adapter fence > an approver's REFUSED request: requested outcome 'succeeded' with no evidence 114ms
+   → expected true to be false // Object.is equality
+stdout | probes/p1-settle.probe.test.ts > P1: a refused settlement and the adapter fence > an approver's REFUSED request: outcome 'unknown'
+P1 outcome 'unknown': refusal={"code":"invalid-outcome"} adapterRowAfterRequest=null final=succeeded dispatch={"state":"done","attempts":1,"lastCode":null} history=["pending:acceptance::","succeeded:adapter::"] settleAudit=["commitment.settle.finalize:undefined","commitment.settle:undefined","commitment.settle:undefined"]
+
+ × probes/p1-settle.probe.test.ts > P1: a refused settlement and the adapter fence > an approver's REFUSED request: invalid outcome string 2608ms
+   → expected undefined to be 'fenced' // Object.is equality
+stdout | probes/p1-settle.probe.test.ts > P1: a refused settlement and the adapter fence > an approver's REFUSED request: outcome 'pending' (no change)
+P1 outcome 'pending' (no change): refusal={"code":"invalid-outcome"} adapterRowAfterRequest=null final=succeeded dispatch={"state":"done","attempts":1,"lastCode":null} history=["pending:acceptance::","succeeded:adapter::"] settleAudit=["commitment.settle:undefined","commitment.settle:undefined","commitment.settle:undefined"]
+
+ × probes/p1-settle.probe.test.ts > P1: a refused settlement and the adapter fence > an approver's REFUSED request: outcome 'unknown' 2596ms
+   → expected undefined to be 'fenced' // Object.is equality
+ × probes/p1-settle.probe.test.ts > P1: a refused settlement and the adapter fence > an approver's REFUSED request: outcome 'pending' (no change) 2652ms
+   → expected undefined to be 'fenced' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  probes/p1-settle.probe.test.ts > P1: a refused settlement and the adapter fence > an approver's REFUSED request: stale expectedStatus (says unknown, is pending)
+ FAIL  probes/p1-settle.probe.test.ts > P1: a refused settlement and the adapter fence > an approver's REFUSED request: invalid outcome string
+ FAIL  probes/p1-settle.probe.test.ts > P1: a refused settlement and the adapter fence > an approver's REFUSED request: outcome 'unknown'
+ FAIL  probes/p1-settle.probe.test.ts > P1: a refused settlement and the adapter fence > an approver's REFUSED request: outcome 'pending' (no change)
+AssertionError: expected undefined to be 'fenced' // Object.is equality
+
+- Expected: 
+"fenced"
+
++ Received: 
+undefined
+
+ ❯ probes/p1-settle.probe.test.ts:80:34
+     78|       const o = await outcome(label, agent, j.session, key, r.json.ref…
+     79|       // Recorded, then asserted as the review's finding: the refused …
+     80|       expect(o.fencedNow?.state).toBe("fenced");
+       |                                  ^
+     81|       expect(o.done?.status).toBe("failed");
+     82|     }, 40_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  probes/p1-settle.probe.test.ts > P1: a refused settlement and the adapter fence > an approver's REFUSED request: requested outcome 'succeeded' with no evidence
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ probes/p1-settle.probe.test.ts:77:25
+     75|       const { agent, j, key } = await accepted();
+     76|       const r = await settle(key, body);
+     77|       expect(r.json.ok).toBe(false);
+       |                         ^
+     78|       const o = await outcome(label, agent, j.session, key, r.json.ref…
+     79|       // Recorded, then asserted as the review's finding: the refused …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 2 passed (7)
+   Start at  21:59:03
+   Duration  18.32s (transform 131ms, setup 0ms, collect 617ms, tests 17.48s, environment 0ms, prepare 51ms)
+
