@@ -4,8 +4,9 @@
  * answer repeats a value a client sent.
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { persistedBytes } from "./harness";
-import { Agent, ESTIMATE_REFS, execWorld, HOTEL_REFS, hotelJourney, pilot, refOf, type Pilot, type Protocol } from "./s2b";
+import { abandonTransition, beginTransition } from "../src/toolchain";
+import { boundsOf, persistedBytes } from "./harness";
+import { Agent, ESTIMATE_REFS, execWorld, HOTEL_REFS, hotelJourney, hotelResultsV3, pilot, refOf, type Pilot, type Protocol } from "./s2b";
 import { credential } from "./s1c";
 import { mcp, MCP_VERSION, rpc, structured, toolCall, type Raw } from "./s3";
 import type { World } from "./world";
@@ -92,10 +93,14 @@ describe("each tool is the HTTP route's operation", () => {
       const gc = note("get_composition", await mcp(w, discoverer.text, toolCall("get_composition", { protocolVersion: protocol, reference: ref })));
       expect(structured(gc)).toEqual((await discoverer.call("POST", "references/check", { protocolVersion: protocol, reference: ref })).json.result);
       for (const task of ["reserve-hotel", "convert-estimate"]) {
-        const ct = note("check_task", await mcp(w, discoverer.text, toolCall("check_task", { task, version: 1, protocolVersion: protocol })));
-        const route = (await discoverer.call("POST", `tasks/${task}/check`, { protocolVersion: protocol, version: 1 })).json.result;
-        expect(structured(ct)).toEqual(route);
-        expect(structured(ct).executable).toBe(true);
+        // The same answer by either way in, for each standing: a discover-only credential's task is ready, not
+        // executable (S3 remediation); a fully scoped one's is executable.
+        for (const [agent, executable] of [[discoverer, false], [full, true]] as const) {
+          const ct = note("check_task", await mcp(w, agent.text, toolCall("check_task", { task, version: 1, protocolVersion: protocol })));
+          const route = (await agent.call("POST", `tasks/${task}/check`, { protocolVersion: protocol, version: 1 })).json.result;
+          expect(structured(ct)).toEqual(route);
+          expect(structured(ct)).toMatchObject({ ready: true, executable, ...(executable ? {} : { code: "forbidden", session: null }) });
+        }
       }
     }
   });
@@ -243,7 +248,7 @@ describe("the transport refuses what the revision says it must", () => {
 describe("revocation applies to the next MCP request", () => {
   it("a withdrawn version leaves list_compositions and check_task at the next call", async () => {
     const px = await pilot(w, HOTEL_REFS, ["0.9.1"]);
-    const a = await Agent.issue(px, ["discover"]);
+    const a = await Agent.issue(px, ["discover", "session", "act"]);
     const before = await mcp(w, a.text, toolCall("check_task", { task: "reserve-hotel", version: 1, protocolVersion: "0.9.1" }));
     expect(structured(before).executable).toBe(true);
     const ref = refOf(px, "hotel-search", 2, "0.9.1");
@@ -252,6 +257,58 @@ describe("revocation applies to the next MCP request", () => {
     expect(structured(listed).compositions.map((c: Json) => c.reference.composition)).toEqual(["hotel-results"]);
     const after = await mcp(w, a.text, toolCall("check_task", { task: "reserve-hotel", version: 1, protocolVersion: "0.9.1" }));
     expect(structured(after)).toMatchObject({ ready: false, executable: false, code: "none", session: null });
+  }, 60_000);
+});
+
+describe("task readiness is current execution eligibility, the same over HTTP and MCP (S3 remediation)", () => {
+  const body = { protocolVersion: "0.9.1", version: 1 };
+  /** The task check by both ways in, which must agree; the HTTP answer. */
+  async function both(agent: Agent, task = "reserve-hotel"): Promise<Json> {
+    const http = await agent.call("POST", `tasks/${task}/check`, body);
+    seen.push({ what: "task check", text: http.text });
+    expect(http.status, http.text).toBe(200);
+    const viaMcp = note("check_task", await mcp(w, agent.text, toolCall("check_task", { task, ...body })));
+    expect(viaMcp.json.result).not.toHaveProperty("isError");
+    expect(structured(viaMcp)).toEqual(http.json.result);
+    return http.json.result;
+  }
+
+  it("each standing, outside a transition: discover-only and session-without-act are `forbidden`; full scopes are executable", async () => {
+    const noAct = await Agent.issue(pl, ["discover", "session"]);
+    for (const agent of [discoverer, noAct]) expect(await both(agent)).toMatchObject({ ready: true, executable: false, code: "forbidden", session: null, consequential: { confirmation: "reviewed" } });
+    const r = await both(full);
+    expect(r).toMatchObject({ ready: true, executable: true });
+    expect(r).not.toHaveProperty("code");
+    expect(r.session).toEqual({ protocolVersion: "0.9.1", task: { id: "reserve-hotel", version: 1 }, references: [refOf(pl, "hotel-search", 2, "0.9.1"), refOf(pl, "hotel-results", 3, "0.9.1")] });
+  });
+
+  it("during a real pending transition: ready, not executable, `authority-unavailable`, no session; reads go on; the session barrier stands; abandoning it restores eligibility", async () => {
+    const session = (await both(full)).session;
+    const begun = await beginTransition(await w.a.d1(), "b".repeat(64), boundsOf(), { drainMs: 60_000 });
+    try {
+      expect(await both(full)).toMatchObject({ ready: true, executable: false, code: "authority-unavailable", session: null, consequential: { confirmation: "reviewed" } });
+      // A missing scope is named first (the documented precedence).
+      expect(await both(discoverer)).toMatchObject({ ready: true, executable: false, code: "forbidden", session: null });
+      const listed = note("list_compositions", await mcp(w, full.text, toolCall("list_compositions", { protocolVersion: "0.9.1" })));
+      expect(structured(listed).compositions.length).toBeGreaterThan(0);
+      expect((await full.call("POST", "sessions", session)).json.refusal).toEqual({ code: "authority-unavailable" });
+    } finally {
+      await abandonTransition(await w.a.d1(), begun.epoch);
+    }
+    expect(await both(full)).toMatchObject({ ready: true, executable: true, session });
+    expect((await full.call("POST", "sessions", session)).status).toBe(200);
+  }, 60_000);
+
+  it("precedence: a missing confirmation contract is named before a missing scope or a pending transition", async () => {
+    const p2 = await pilot(w, [HOTEL_REFS[0]!, { composition: "hotel-results", version: 5, upload: hotelResultsV3(5) }], ["0.9.1"]);
+    const agents = [await Agent.issue(p2, ["discover"]), await Agent.issue(p2, ["discover", "session", "act"])];
+    for (const a of agents) expect(await both(a)).toMatchObject({ ready: true, executable: false, code: "no-confirmation-contract", session: null });
+    const begun = await beginTransition(await w.a.d1(), "b".repeat(64), boundsOf(), { drainMs: 60_000 });
+    try {
+      for (const a of agents) expect(await both(a)).toMatchObject({ ready: true, executable: false, code: "no-confirmation-contract", session: null });
+    } finally {
+      await abandonTransition(await w.a.d1(), begun.epoch);
+    }
   }, 60_000);
 });
 

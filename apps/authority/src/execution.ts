@@ -187,6 +187,17 @@ const TOOL_COLS = `id, session_id, tool, ok, code, output_json, entity_key, comm
 /** The gates every agent operation passes, as agent/discovery.ts uses them (S3). */
 export type Gate = Pick<Execution, "authenticateFirst" | "decide">;
 
+/**
+ * The scopes carrying a declared task out needs, by the execution routes' own checks below (S3 remediation): `session`
+ * to open its session, issue its surfaces, call its tools and read its records, and `act` to relay its actions, the
+ * consequential one among them. The discover scope implies neither.
+ */
+export function scopesFor(task: ServerTask): Scope[] {
+  const needs: Scope[] = ["session"];
+  if (Object.values(task.contract.steps).some((s) => s.actions.length > 0)) needs.push("act");
+  return needs;
+}
+
 /** What the execution layer needs from the object (project.ts). */
 export interface Core {
   store: Store;

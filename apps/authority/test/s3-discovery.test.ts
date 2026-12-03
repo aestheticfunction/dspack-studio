@@ -130,7 +130,7 @@ describe("tasks: declared contracts, and readiness by declarations only", () => 
     };
     for (const protocol of ["0.9.1", "1.0"] as Protocol[]) {
       for (const [task, refs] of Object.entries(expected)) {
-        const r = note("task check", await discoverer.call("POST", `tasks/${task}/check`, { protocolVersion: protocol, version: 1 }));
+        const r = note("task check", await full.call("POST", `tasks/${task}/check`, { protocolVersion: protocol, version: 1 }));
         expect(r.status, r.text).toBe(200);
         const res = r.json.result;
         expect(res).toMatchObject({ evaluated: "request", task: { id: task, version: 1 }, protocolVersion: protocol, ready: true, executable: true, consequential: { confirmation: "reviewed", runBy: "authority" } });
@@ -265,7 +265,7 @@ describe("readiness codes", () => {
 describe("revocation applies to the next request", () => {
   it("after a withdrawal, the version is gone from discovery and the task is no longer ready", async () => {
     const px = await pilot(w, HOTEL_REFS, ["0.9.1"]);
-    const a = await Agent.issue(px, ["discover"]);
+    const a = await Agent.issue(px, ["discover", "session", "act"]);
     const ref = refOf(px, "hotel-results", 3, "0.9.1");
     expect((await a.call("POST", "tasks/reserve-hotel/check", { protocolVersion: "0.9.1", version: 1 })).json.result.executable).toBe(true);
     const wd = await w.call(px.owner, "POST", px.t.path(px.p, "definitions/hotel-results/3/withdrawals"), { definitionSha256: ref.definitionSha256, reasonCode: "safety" });
@@ -277,7 +277,7 @@ describe("revocation applies to the next request", () => {
 
   it("after a publication revocation, the version is gone from discovery", async () => {
     const px = await pilot(w, HOTEL_REFS, ["0.9.1"]);
-    const a = await Agent.issue(px, ["discover"]);
+    const a = await Agent.issue(px, ["discover", "session", "act"]);
     const pub = px.refs.get("hotel-search@2/0.9.1")!;
     expect((await w.call(px.owner, "DELETE", px.t.path(px.p, `publications/${pub.publicationId}`))).json.result.changed).toBe(true);
     expect((await a.call("GET", "compositions")).json.result.compositions.map(key)).toEqual(["hotel-results@3/0.9.1"]);
@@ -287,8 +287,8 @@ describe("revocation applies to the next request", () => {
 
   it("a valid discovery, then a revocation before the session: the session is refused", async () => {
     const px = await pilot(w, HOTEL_REFS, ["0.9.1"]);
-    const a = await Agent.issue(px, ["discover", "session"]);
-    const b = await Agent.issue(px, ["discover", "session"]);
+    const a = await Agent.issue(px, ["discover", "session", "act"]);
+    const b = await Agent.issue(px, ["discover", "session", "act"]);
     const ready = (await a.call("POST", "tasks/reserve-hotel/check", { protocolVersion: "0.9.1", version: 1 })).json.result;
     expect(ready.executable).toBe(true);
     // The credential is revoked: the session it discovered for is refused.

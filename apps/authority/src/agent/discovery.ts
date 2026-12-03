@@ -15,9 +15,12 @@
  * toolchain transition applies to the next request, and to one whose preparation it overtook.
  *
  * Readiness is declaration-based and deterministic (composer-core discovery: `stepReadiness`, the one selection rule).
- * A task is executable only if every step resolves to exactly one exact version and its consequential step's version
- * has a reviewed confirmation contract in the server's registry (confirmation-contracts.ts): never otherwise. Nothing
- * here plans, infers, writes a definition, enrols one in the registry or substitutes another version.
+ * A task is ready if every step resolves to exactly one exact version. It is executable only if, besides, its
+ * consequential step's version has a reviewed confirmation contract in the server's registry (confirmation-contracts.ts),
+ * the credential holds every scope carrying the task out needs (execution.ts `scopesFor`), and no toolchain transition
+ * is pending (the barrier the session route checks): never otherwise (S3 remediation). Both are evaluated in the commit,
+ * and are advice for this request, not a reservation. Nothing here plans, infers, writes a definition, enrols one in the
+ * registry or substitutes another version.
  *
  * What an answer never holds: a private value, a credential or its hash, an unpublished definition, another audience's
  * publication, another credential's record, a diagnostic or reason text, an example, or anything a client sent.
@@ -29,7 +32,7 @@ import { contractOf, type DiscoveredComposition, type StepRequirement } from "@d
 import { contractFor } from "../confirmation-contracts";
 import type { AgentPrincipal } from "../directory";
 import { storedDefinition } from "../engine";
-import { pinsText, PUBLICATION_COLS, type Core, type Gate, type PublicationRow } from "../execution";
+import { pinsText, PUBLICATION_COLS, scopesFor, type Core, type Gate, type PublicationRow } from "../execution";
 import { log } from "../log";
 import { Refusal } from "../refusals";
 import { check, PROTOCOLS, read, type Protocol } from "../schema";
@@ -193,8 +196,10 @@ export class Discovery {
 
   /**
    * Whether a task can run now for this credential, in one A2UI version: each step's exact version by the one
-   * selection rule over what this credential may discover, and whether its consequential step has a reviewed
-   * confirmation contract. `executable` only when both hold; then `session` is exactly what opens a session for it.
+   * selection rule over what this credential may discover (`ready`), and whether this credential could carry it out
+   * now (`executable`: a reviewed confirmation contract, the scopes, no pending transition). Only when executable is
+   * `session` exactly what opens a session for it. The commit reads the credential's scopes and the transition state as
+   * the execution routes do; a discover-only credential still reads every declaration.
    */
   async checkTask(a: AgentPrincipal, taskId: string | undefined, raw: unknown) {
     const op = "discovery.task";
@@ -208,8 +213,8 @@ export class Discovery {
       "discover",
       op,
       null,
-      (tx, c) => this.live(tx, c.audience_id, prepared).filter((p) => !p.unsafe),
-      (_tx, _c, live: Prepared[]) => ({ subject: `${task.contract.id}@${task.contract.version}`, result: { ...this.head(), ...readiness(task, b.protocolVersion, live) } }),
+      (tx, c) => ({ live: this.live(tx, c.audience_id, prepared).filter((p) => !p.unsafe), standing: { scopes: JSON.parse(c.scopes_json) as string[], transition: a.toolchain.transition } }),
+      (_tx, _c, now: { live: Prepared[]; standing: ExecutionStanding }) => ({ subject: `${task.contract.id}@${task.contract.version}`, result: { ...this.head(), ...readiness(task, b.protocolVersion, now.live, now.standing) } }),
     );
   }
 }
@@ -227,8 +232,18 @@ function taskEntry(t: ServerTask) {
 
 type StepAnswer = { step: string; title: string; select: StepRequirement["select"]; composition?: string; ok: boolean; reference?: DiscoveredComposition["reference"]; code?: string; candidates: StepCandidate[] };
 
-/** Readiness from what stands now: pure over the live versions (composer-core's rule), the task and the registry. */
-export function readiness(task: ServerTask, protocol: Protocol, live: Prepared[]) {
+/** What carrying a task out needs of this request beyond its declarations, as the commit read it. */
+export interface ExecutionStanding {
+  scopes: readonly string[];
+  transition: boolean;
+}
+
+/**
+ * Readiness from what stands now: pure over the live versions (composer-core's rule), the task, the registry and the
+ * credential's execution standing. When several things stop a ready task, the code names the first, in this order: no
+ * reviewed confirmation contract, a missing scope (`forbidden`), a pending transition (`authority-unavailable`).
+ */
+export function readiness(task: ServerTask, protocol: Protocol, live: Prepared[], standing: ExecutionStanding) {
   const usable = live.filter((p) => !p.privateInput);
   const catalog = { compositions: usable.map((p) => p.description) };
   const restricted = live.filter((p) => p.privateInput).map((p) => p.description);
@@ -256,8 +271,10 @@ export function readiness(task: ServerTask, protocol: Protocol, live: Prepared[]
   const declaredStates = p?.definition.actions.find((x) => x.name === action && x.consequential)?.states ?? [];
   const contract = p ? declaredStates.map((state) => contractFor({ task: { id: task.contract.id, version: task.contract.version, action }, composition: p.composition, version: p.version, definitionSha256: p.definitionSha256, actions: p.definition.actions, state })).find((x) => x !== null) : null;
   const confirmation = !p ? "unresolved" : contract ? "reviewed" : "missing";
-  const executable = ready && confirmation === "reviewed";
-  if (ready && !executable) code = "no-confirmation-contract";
+  const missing = scopesFor(task).filter((s) => !standing.scopes.includes(s));
+  const stopped = confirmation !== "reviewed" ? "no-confirmation-contract" : missing.length > 0 ? "forbidden" : standing.transition ? "authority-unavailable" : null;
+  const executable = ready && stopped === null;
+  if (ready && stopped !== null) code = stopped;
   return {
     task: { id: task.contract.id, version: task.contract.version },
     protocolVersion: protocol,
