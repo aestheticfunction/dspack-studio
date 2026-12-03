@@ -1,0 +1,261 @@
+{
+ "session": "session_013DBMAe1e45qadxQ3KRpA62",
+ "reviewed_head": "f7ef2c3b4ded81652ef19fc5683c225dbf74431f",
+ "base": "f3c1f2a048d078fe5b630d792e25fae8fa463619",
+ "pr": "aestheticfunction/dspack-studio#161",
+ "turn_start": "2026-12-03T21:33:18.940262Z",
+ "turn_start_event": "f27b77d6-9da6-41b5-ba8a-9309a18539e8",
+ "turn_end": "2026-12-03T21:53:41.208488Z",
+ "result_event": "22f0c34c-b9ba-41ae-b59b-d8cfd58ad1b9",
+ "final_report_event": "f0b3aa34-f3ad-4fdc-a947-e7898cf6f8f1",
+ "decision": "ACCEPT WITH CONDITIONS",
+ "s3_turns": 1,
+ "files": [
+  {
+   "name": "REVIEW.md",
+   "sha256": "feaba298e22f2617045ce56a04056ee896d6bfadcf172d9a62e449e07287a6d2",
+   "created_at": "2026-12-03T21:53:39.079560Z",
+   "method": "final assistant text (identical to result event text), byte for byte"
+  },
+  {
+   "name": "REQUEST.md",
+   "sha256": "912b166a7f94f0b0005f92217595c7595bec94f541397a96290ba6c20c976d37",
+   "created_at": "2026-12-03T21:33:18.940262Z",
+   "method": "human message verbatim between marker comments, with a header"
+  },
+  {
+   "name": "evidence.txt",
+   "sha256": "d0328cf4998c1ea870b9f204b6eaf9eb943e519c97d2b3e6265c7bcd5123e4b5",
+   "created_at": null,
+   "method": "verbatim command outputs from the transcript (36 of 60 tool calls), with headers"
+  },
+  {
+   "name": "probes/p0-setup-trimmed.sh",
+   "sha256": "51bb386c2a1e7b455286c27da7dce399384f3cc677047dc8a9400d66dfb1fefb",
+   "created_at": "2026-12-03T21:35:38.976202Z",
+   "method": "derived: awk/echo/sed -i on docs/repositioning/protocol-check/p0/setup.sh at f7ef2c3, as recorded"
+  },
+  {
+   "name": "probes/d1-discovery.probe.test.ts",
+   "sha256": "7fe4eb324721137d1010da9f688137910ed303e3ef87c037dacd71f614100137",
+   "created_at": "2026-12-03T21:42:12.038244Z",
+   "method": "heredoc"
+  },
+  {
+   "name": "probes/d2-lifecycle.probe.test.ts",
+   "sha256": "e0f45157153f333f3a4da026bc0a4852ed246e9360a0697679202ec2076bfa92",
+   "created_at": "2026-12-03T21:42:43.200171Z",
+   "method": "heredoc"
+  },
+  {
+   "name": "probes/n1-races.probe.test.ts",
+   "sha256": "e84fdfcc99bb6be54642a82020deff491e52b4276a20ff36fb29a4798be1f2c3",
+   "created_at": "2026-12-03T21:43:18.023715Z",
+   "method": "heredoc + recorded python edits at 21:43:32 and 21:43:41"
+  },
+  {
+   "name": "probes/m1-mcp.probe.test.ts",
+   "sha256": "a726c1d39aa753ed633da1d2d58956f759b55b0a4ea3c1dbc278a0c53dadf284",
+   "created_at": "2026-12-03T21:44:47.108614Z",
+   "method": "heredoc"
+  },
+  {
+   "name": "probes/zz-compat.probe.test.ts",
+   "sha256": "b55402f09d82c05ebcba924ebad8784113bb49f698daf098e3179a7dc2a8ae63",
+   "created_at": "2026-12-03T21:46:30.861903Z",
+   "method": "heredoc (third write of this name)"
+  },
+  {
+   "name": "probes/c3-mutations.py",
+   "sha256": "8aa26ee66ac0a11c8bece9a057d157e8d2f3ae844a481f7786a2c7ae51a5dccc",
+   "created_at": "2026-12-03T21:46:55.655736Z",
+   "method": "heredoc"
+  },
+  {
+   "name": "probes/d3-void.probe.test.ts",
+   "sha256": "6b83d127b7ccad92528eae299bdc1e941a2c4c6430901883ad4168ff0c86bd0e",
+   "created_at": "2026-12-03T21:50:21.289473Z",
+   "method": "heredoc + recorded python edit at 21:50:46"
+  },
+  {
+   "name": "probes/n2-void.probe.test.ts",
+   "sha256": "ada3b9671854d55a12c9910326b5ef4e59835bb0cdf0595e9f592599b7322cce",
+   "created_at": "2026-12-03T21:51:13.607590Z",
+   "method": "heredoc"
+  },
+  {
+   "name": "probes/h1-order.probe.test.ts",
+   "sha256": "8a77f6209e3a2aa488e3e65573914711635169e69f77565252d185b121cd7046",
+   "created_at": "2026-12-03T21:51:57.932389Z",
+   "method": "heredoc"
+  },
+  {
+   "name": "probes/drive.cjs",
+   "sha256": "e42e05bf8dd548e438c4f2e55d5b868238d1ab3533b7eacec53b33503875fb6e",
+   "created_at": "2026-12-03T21:52:51.299313Z",
+   "method": "heredoc"
+  },
+  {
+   "name": "probes/superseded/214318-n1-races.probe.test.ts",
+   "sha256": "20a9b17423494d837afd9f81ed461d1e2af151226671da6ddbfef4976475643c",
+   "created_at": "2026-12-03T21:43:18.023715Z",
+   "method": "heredoc, as created (before edits)"
+  },
+  {
+   "name": "probes/superseded/214332-n1-races.probe.test.ts",
+   "sha256": "1398ab640436d54c90310f91704f3877d7680c55093a4c3a67af32c646a12a1c",
+   "created_at": "2026-12-03T21:43:32.999213Z",
+   "method": "heredoc + first recorded python edit"
+  },
+  {
+   "name": "probes/superseded/214541-zz-compat.probe.test.ts",
+   "sha256": "1dee03cad160cb49e32cfd5d39db2b1d6bce9a729367f1c3393101803e60be2f",
+   "created_at": "2026-12-03T21:45:41.621140Z",
+   "method": "heredoc (first write; deleted by the reviewer after its run)"
+  },
+  {
+   "name": "probes/superseded/214605-zz-compat.probe.test.ts",
+   "sha256": "a7824d6e7a1c291fd83f13ba254eb74a071d91f44e09b690d19308e6570ba0ba",
+   "created_at": "2026-12-03T21:46:05.343535Z",
+   "method": "heredoc (second write; deleted by the reviewer after its run)"
+  },
+  {
+   "name": "probes/superseded/215021-d3-void.probe.test.ts",
+   "sha256": "f650aedd0aaf222bb277ad0fad9a184019ca7d91cc16799a1e1d601d4e6d9d6f",
+   "created_at": "2026-12-03T21:50:21.289473Z",
+   "method": "heredoc, as created (before edit)"
+  },
+  {
+   "name": "render/1.0-reserve-hotel.png",
+   "sha256": "a2b8c255d7ca5d043aeaeff55f69ea6f23cc548a98ff52f7440cb0b2faf79e9f",
+   "created_at": "2026-12-03T21:52:56.192074Z",
+   "method": "image payload of the Read tool result in the transcript (base64-decoded); byte identity with the reviewer's file unverifiable"
+  }
+ ],
+ "mutations": [
+  {
+   "id": "K1",
+   "file": "apps/authority/src/agent/discovery.ts",
+   "change": "commit's publication query no longer filters on audience_id",
+   "restored": true,
+   "outcome": "KILLED",
+   "tests": "1 failed | 66 passed (67)"
+  },
+  {
+   "id": "K2",
+   "file": "apps/authority/src/agent/discovery.ts",
+   "change": "publication standing check replaced by pubs.length > 0",
+   "restored": true,
+   "outcome": "SURVIVED",
+   "tests": "67 passed (67)"
+  },
+  {
+   "id": "K3",
+   "file": "apps/authority/src/agent/discovery.ts",
+   "change": "commit returns what preparation read",
+   "restored": true,
+   "outcome": "KILLED",
+   "tests": "5 failed | 62 passed (67)"
+  },
+  {
+   "id": "K4",
+   "file": "apps/authority/src/agent/discovery.ts",
+   "change": "altered-hash refusal removed",
+   "restored": true,
+   "outcome": "KILLED",
+   "tests": "3 failed | 64 passed (67)"
+  },
+  {
+   "id": "K5",
+   "file": "apps/authority/src/agent/discovery.ts",
+   "change": "executable = ready (no reviewed-contract requirement)",
+   "restored": true,
+   "outcome": "KILLED",
+   "tests": "1 failed | 66 passed (67)"
+  },
+  {
+   "id": "K6",
+   "file": "apps/authority/src/agent/discovery.ts",
+   "change": "private-input and unsafe filter removed from the list",
+   "restored": true,
+   "outcome": "KILLED",
+   "tests": "1 failed | 66 passed (67)"
+  },
+  {
+   "id": "K7",
+   "file": "apps/authority/src/agent/discovery.ts",
+   "change": "reference check authenticates with scope null instead of discover",
+   "restored": true,
+   "outcome": "SURVIVED",
+   "tests": "67 passed (67)"
+  },
+  {
+   "id": "K8",
+   "file": "apps/authority/src/agent/discovery.ts",
+   "change": "reference check no longer matches the requested protocol",
+   "restored": true,
+   "outcome": "SURVIVED",
+   "tests": "67 passed (67)"
+  },
+  {
+   "id": "K9",
+   "file": "apps/authority/src/agent/mcp.ts",
+   "change": "unsupported-revision error repeats the requested revision",
+   "restored": true,
+   "outcome": "KILLED",
+   "tests": "1 failed | 66 passed (67)"
+  },
+  {
+   "id": "K10",
+   "file": "apps/authority/src/execution.ts",
+   "change": "MCP completeness discover-scope check removed",
+   "restored": true,
+   "outcome": "KILLED",
+   "tests": "1 failed | 66 passed (67)"
+  },
+  {
+   "id": "K11",
+   "file": "apps/authority/src/agent/mcp.ts",
+   "change": "protocol header/body mismatch check removed",
+   "restored": true,
+   "outcome": "KILLED",
+   "tests": "1 failed | 66 passed (67)"
+  },
+  {
+   "id": "K12",
+   "file": "apps/authority/src/agent/mcp.ts",
+   "change": "refusal names unknown argument fields",
+   "restored": true,
+   "outcome": "KILLED",
+   "tests": "2 failed | 65 passed (67)"
+  },
+  {
+   "id": "MUTANT-K2 (manual recheck, 21:51:13)",
+   "file": "apps/authority/src/agent/discovery.ts",
+   "change": "same as K2, exercised with probes/n2-void.probe.test.ts on a damaged (unrevoked, other-epoch) publication row",
+   "restored": true,
+   "outcome": "reviewed source withholds hotel-results@3 (executable false); mutant offers it (executable true); session route refuses not-published in both"
+  }
+ ],
+ "mutation_run": {
+  "driver": "probes/c3-mutations.py",
+  "started": "2026-12-03T21:46:55Z",
+  "log_read": "2026-12-03T21:49:42Z",
+  "tests": "test/s3-discovery.test.ts test/s3-mcp.test.ts test/s3-core.test.ts",
+  "restoration_evidence": "log ends 'exit 0' then git status --short shows only '?? apps/authority/review5/'"
+ },
+ "not_recoverable": [
+  "full logs: c3-install.log, authority-test-c3.log, p0-setup.log, interop.log, d1.log, m1.log, c3-mutations.log (only filtered outputs in evidence.txt; c3-mutations.log lines cut at 330 chars when read)",
+  "downloaded CI job logs ci-s3-test-attempt1.log, ci-s3-test-attempt2.log, ci-s3-p0-attempt2.log (only filtered views)",
+  "the reviewer's own interop run output: interop-out/result.json and its ten transcripts",
+  "agent-renderer build output (index.html, bundle.js) and the unviewed screenshot 0.9.1-convert-estimate.png",
+  "validator work directory p0work",
+  "byte identity of render/1.0-reserve-hotel.png with the reviewer's on-disk file",
+  "probe output removed by the reviewer's own grep filters"
+ ],
+ "not_included_copies": [
+  "mcp-streamable-http.mdx, mcp-discover.mdx, mcp-versioning.mdx, mcp-basic.mdx (unaltered upstream MCP spec pages)",
+  "discovery.ts.orig (backup of a repository file for the K2 recheck)"
+ ],
+ "redactions": []
+}
