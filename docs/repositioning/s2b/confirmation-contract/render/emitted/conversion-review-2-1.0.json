@@ -1,0 +1,169 @@
+{
+ "protocol": "1.0",
+ "composition": "conversion-review",
+ "version": 2,
+ "contract": "convert-estimate/1:conversion-review/2",
+ "snapshot": {
+  "estimate": {
+   "id": "E-1043",
+   "title": "Riverside office move",
+   "client": "Riverside Partners",
+   "total": "€12,900"
+  },
+  "project": {
+   "name": "Reviewed 1.0",
+   "owner": "Avery Lindqvist",
+   "startDate": "2027-01-12"
+  }
+ },
+ "expected": {
+  "items": [
+   [
+    "Estimate",
+    "E-1043, Riverside office move"
+   ],
+   [
+    "Client",
+    "Riverside Partners"
+   ],
+   [
+    "Total",
+    "€12,900"
+   ],
+   [
+    "Project name",
+    "Reviewed 1.0"
+   ],
+   [
+    "Project owner",
+    "Avery Lindqvist"
+   ],
+   [
+    "Start date",
+    "2027-01-12"
+   ]
+  ],
+  "dialog": {
+   "title": "Convert E-1043 to a project?",
+   "description": "“Reviewed 1.0” is created for Riverside Partners, and the estimate is marked converted. This cannot be undone.",
+   "actionLabel": "Convert to project",
+   "cancelLabel": "Not now"
+  }
+ },
+ "messages": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "surface-32ceb9267c3349339a51ce1e43cb6da1",
+    "catalogId": "https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v1_0/catalog.json",
+    "metadata": {
+     "extensions": {
+      "dspack_surface": {
+       "agentDisplayName": "Astryx via dspack"
+      }
+     }
+    }
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "surface-32ceb9267c3349339a51ce1e43cb6da1",
+    "components": [
+     {
+      "id": "root",
+      "component": "Card",
+      "child": "root_col"
+     },
+     {
+      "id": "text",
+      "component": "Text",
+      "variant": "h1",
+      "text": "Review the conversion"
+     },
+     {
+      "id": "metadatalist",
+      "component": "MetadataList",
+      "items": [
+       {
+        "label": "Estimate",
+        "value": "E-1043, Riverside office move"
+       },
+       {
+        "label": "Client",
+        "value": "Riverside Partners"
+       },
+       {
+        "label": "Total",
+        "value": "€12,900"
+       },
+       {
+        "label": "Project name",
+        "value": "Reviewed 1.0"
+       },
+       {
+        "label": "Project owner",
+        "value": "Avery Lindqvist"
+       },
+       {
+        "label": "Start date",
+        "value": "2027-01-12"
+       }
+      ]
+     },
+     {
+      "id": "convert",
+      "component": "AlertDialog",
+      "title": "Convert E-1043 to a project?",
+      "description": "“Reviewed 1.0” is created for Riverside Partners, and the estimate is marked converted. This cannot be undone.",
+      "actionLabel": "Convert to project",
+      "cancelLabel": "Not now",
+      "action": {
+       "event": {
+        "name": "convert",
+        "context": {
+         "estimateId": "E-1043"
+        }
+       }
+      }
+     },
+     {
+      "id": "edit",
+      "component": "Button",
+      "label": "Change project details",
+      "variant": "secondary",
+      "action": {
+       "event": {
+        "name": "edit",
+        "context": {}
+       }
+      }
+     },
+     {
+      "id": "cancel",
+      "component": "Button",
+      "label": "Cancel the conversion",
+      "variant": "ghost",
+      "action": {
+       "event": {
+        "name": "cancel",
+        "context": {}
+       }
+      }
+     },
+     {
+      "id": "root_col",
+      "component": "Column",
+      "children": [
+       "text",
+       "metadatalist",
+       "convert",
+       "edit",
+       "cancel"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -277,7 +277,7 @@ What changed while S2b was built, against sections 1 to 8 as recorded above. Eac
 
 ## 10. Amended by the review's remediation
 
-The independent review of S2b ([review/REVIEW.md](review/REVIEW.md), at `0d32422`) required three changes and recorded three observations. What follows amends sections 2, 4, 5 and 8, and section 9's item 6. Evidence and controls: [remediation/README.md](remediation/README.md).
+The independent review of S2b ([review/REVIEW.md](review/REVIEW.md), at `0d32422`) required three changes and recorded three observations. What follows amends sections 2, 4, 5 and 8, and section 9's item 6. Evidence and controls: [remediation/README.md](remediation/README.md). Item 8 is the correction required by the independent follow-up review of that remediation, at `c8a0186`.
 
 1. **A person's settlement is authorized before anything reaches the adapter (B1; amends section 4).**
    - **The request is read first.** Only `succeeded` or `failed`, restating `pending` or `unknown`. Any other request is refused before any commit or adapter call.
@@ -291,13 +291,13 @@ The independent review of S2b ([review/REVIEW.md](review/REVIEW.md), at `0d32422
    - **Which surfaces.** A surface carrying the task's consequential action is a confirmation surface.
    - **At issuance**, the task derives a closed snapshot from server records: the entity, every material parameter, the records it rests on, and the data the screen must state. Then:
      - the agent's data must equal the snapshot's data exactly;
-     - the emitted messages must show each material detail as visible text (a value bound only in an action's context does not count);
-     - the canonical form (`composer.confirmation/1`, with the surface's identity) and its SHA-256 are stored on the surface.
+     - ~~the emitted messages must show each material detail as visible text (a value bound only in an action's context does not count);~~ corrected by item 8: a material value appearing in some emitted string establishes no presentation. The check remains only as a consistency check;
+     - the canonical form (`composer.confirmation/1`, with the surface's identity; `/2` with the reviewed contract since item 8) and its SHA-256 are stored on the surface.
    - **At acceptance**, the snapshot is derived again in the acceptance's own commit and must equal the stored one, and the digest is checked. The commitment carries the digest and the parameters.
    - **The adapter contract.** The adapter applies exactly the confirmed parameters. A success counts only if its answer names each one with its confirmed value. Completeness (the opt-in `admissible` of `evaluateCompletion`) counts a success only when what was executed is what was confirmed.
    - **Hotel.** Binds the hotel, name, area, destination, dates, nights, guests, price, total, currency and intent ordinal. The person's choice must be the held hotel.
    - **Estimate.** Binds the estimate id, title, client and total, and requires the continuation and review actions. The checked project's name, owner and start date must be the reviewed ones, and the adapter applies them.
-   - **Definitions.** The approved v1 definitions cannot confirm, because they do not show every material field. New immutable candidates (hotel-results v3, conversion-review v2) do. No approval is transferred.
+   - **Definitions.** The approved v1 definitions cannot confirm, because they do not show every material field. New immutable candidates (hotel-results v3, conversion-review v2) were written to show them. Since item 8 they confirm only under their reviewed contracts. No approval is transferred.
 3. **The alarm keeps working when part of it fails (B3; amends section 2's dispatch).**
    - **Row isolation.** Each row's failure is its own.
      - Storage damage (a value that does not parse, a missing row) locks the row as `dead`/`corrupt` and its commitment as `unknown`, with history and audit. Such a row is never marked failed and never sent.
@@ -319,3 +319,11 @@ The independent review of S2b ([review/REVIEW.md](review/REVIEW.md), at `0d32422
    - A retried confirmation whose first answer was lost learns its own commitment key and status, and the key is its `actionId`, as it was for the accepted and pending events it missed.
    - Another session's key is never present: the project adds one only for the caller's own session, and a key must have the commitment form.
 7. **Section 9's item 6 stands, refined by B1:** a person requests `succeeded` or `failed` only, and the outcome is applied only with the adapter's evidence.
+8. **A consequential surface needs a reviewed confirmation contract (the follow-up review's B2 correction; amends item 2 and sections 3 and 5).** The follow-up review at `c8a0186` ([follow-up/REVIEW.md](follow-up/REVIEW.md)) showed definitions that passed governance and the token check while presenting a dialog driven by other data, swapped labels, a contradictory statement, values only in a button label or a placeholder, or no client row. Record: [confirmation-contract/README.md](confirmation-contract/README.md).
+   - **The registry** (`src/confirmation-contracts.ts`). Trusted source, frozen, reviewed by a person. Each contract binds the task and its version; the composition, its version and the exact SHA-256 of its stored definition; the confirmation state; the consequential action's declaration exactly as reviewed; and the server-owned data it confirms (`material`), with the declared data the reviewed template never reads (`context`). Four entries: hotel-results v3 and conversion-review v2, and the further versions the cross-version tests need (v4 and v3), each reviewed and entered explicitly.
+   - **Never automatic.** A definition is never enrolled because an agent submitted it, because governance validated, approved or published it, or because its id or version matches. A contract is an additional requirement: validation, approval, publication and current authorization are still checked where they were.
+   - **At issuance**, a surface carrying any consequential action needs the contract for exactly its task, definition hash, state and action declaration, or it is refused (`ineligible`, `reference`/`unknown`, `contract`). The agent may send no parameters and no data outside the contract's. The material data must equal the server's snapshot. The surface is then built again from the server's values in the contract's state, and the canonical form, `composer.confirmation/2`, binds the contract by value.
+   - **At acceptance**, the contract is found again in the registry for the stored surface's definition hash, state and declaration, never taken from the stored copy. Without it nothing is committed. The snapshot, its digest, the operation identity and the adapter checks are unchanged.
+   - **What is established.** Server-derived business parameters (item 2), and reviewed definitions and bindings (this item). The observed rendering of the supported candidates is evidence for those definitions in Composer's canvas. Real-human consent is not established.
+   - **Scope.** Authoring, validation, approval, publication and non-consequential rendering never consult the registry. This is a temporary restriction of synthetic execution. A designer-facing confirmation-certification workflow for arbitrary custom compositions is future work.
+

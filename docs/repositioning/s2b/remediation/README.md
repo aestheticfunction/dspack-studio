@@ -1,6 +1,6 @@
 # S2b remediation: the review's blocking findings and its observations
 
-**Status:** verified remediation, ready for a targeted independent follow-up. A draft: not merged, nothing deployed.
+**Status:** verified remediation. The targeted independent follow-up review at `c8a0186` accepted it, except confirmation presentation, which is corrected in [../confirmation-contract/README.md](../confirmation-contract/README.md). Section 4's presentation claim is corrected below. A draft: not merged, nothing deployed.
 
 The independent review of S2b ([../review/REVIEW.md](../review/REVIEW.md)) reviewed head `0d32422b241bb09531cbb8ff6eae0d8cdbe2049d` against base `57bd911a58d6a26b4c44495fe5957d2b3db6d574` ([aestheticfunction/dspack-studio#160](https://github.com/aestheticfunction/dspack-studio/pull/160)). The product owner accepted its verdict, **CHANGES REQUIRED**, and decided this remediation.
 
@@ -55,6 +55,7 @@ Before any change, every runtime probe was run again, unchanged, at the reviewed
 - The alarm completes an intent whose request ended between the steps, before dispatch.
 - Fencing and status reads are idempotent.
 - An intent that never obtains evidence is closed after 8 attempts as `no-evidence`/`exhausted`, attributed to the person, and the commitment is unchanged.
+- **Deferred audit reconciliation (the follow-up review's non-blocking observation; B1 is not reopened).** An intent closed as `no-evidence`/`exhausted` keeps that outcome even when later adapter evidence establishes an attributed fence. For example, its fence reached the adapter, but every answer was lost; a later dispatch then meets the fence and fails the commitment, correctly attributed to the person. Reconciling the closed intent's record and audit trail with that later evidence is a deferred requirement.
 - A dispatch answered `fenced` is attributed to the person whose intent fenced it.
 - A role revoked after the intent was authorized does not undo the intent.
 
@@ -83,7 +84,7 @@ Before any change, every runtime probe was run again, unchanged, at the reviewed
 
 | Where | What is required |
 |---|---|
-| Issuance | The task derives a closed snapshot from server records: the entity, every material parameter, the records it rests on, and the data the screen must state. The agent's data must equal that data exactly. The emitted messages must show each material detail as visible text; an action's context does not count. The canonical form `composer.confirmation/1`, with the surface's identity, and its SHA-256 are stored on the surface |
+| Issuance | The task derives a closed snapshot from server records: the entity, every material parameter, the records it rests on, and the data the screen must state. The agent's data must equal that data exactly. ~~The emitted messages must show each material detail as visible text; an action's context does not count.~~ **Corrected by the follow-up review:** that check finds each value somewhere in the emitted strings, which establishes no presentation. It is now a consistency check only, and a reviewed confirmation contract is required ([../confirmation-contract/README.md](../confirmation-contract/README.md)). The canonical form `composer.confirmation/1` (`/2`, binding the contract, since the correction), with the surface's identity, and its SHA-256 are stored on the surface |
 | Acceptance | The snapshot is derived again in the acceptance's own commit and must equal the stored form. The digest computed in preparation must match. The commitment carries the digest and the parameters |
 | Adapter | It applies exactly the confirmed parameters. A success counts only if its answer names each confirmed parameter with its confirmed value |
 | Completeness | The opt-in `admissible` of `evaluateCompletion` (`packages/composer-core/src/tasks/completeness.ts`, the only change outside the authority) counts a success only when what was executed is what was confirmed. When it is omitted, as in Composer, nothing changes |
@@ -92,7 +93,7 @@ Before any change, every runtime probe was run again, unchanged, at the reviewed
 - **Hotel:** the hotel, its name, area and destination, the dates, nights, guests, price, total, currency and the intent's ordinal. The person's own choice on the results screen, between the search and the hold, must name the held hotel.
 - **Estimate:** the estimate's id, title, client and total, after the continuation and review actions. The checked project's name, owner and start date must be the reviewed ones, and the adapter applies them.
 
-**Definitions.** The approved v1 definitions cannot confirm, because they do not show every material field. New immutable candidates, hotel-results v3 and conversion-review v2 (`test/candidates.ts`), are uploaded in the tests and in the startup measurement. No approval is transferred.
+**Definitions.** The approved v1 definitions cannot confirm, because they do not show every material field. New immutable candidates, hotel-results v3 and conversion-review v2 (`test/candidates.ts`), are uploaded in the tests and in the startup measurement. No approval is transferred. Since the follow-up's correction, they confirm only under their reviewed contracts. Their rendering is observed in [../confirmation-contract/render/](../confirmation-contract/render/).
 
 **Evidence.**
 - `test/s2b-confirmation.test.ts`, 22 tests over both A2UI lines and the review's misleading confirmations.
@@ -132,6 +133,8 @@ Before any change, every runtime probe was run again, unchanged, at the reviewed
 | **Locally evidenced** | In workerd, a commitment accepted just before a SIGKILL, or whose first attempt reached no adapter, takes effect once after a restart, with no request to the project. An invalid setting leaves the runtime idle. A failed run never leaves the object without a next alarm. | `test/s2b-alarm-runtime.test.ts` (p5 R2, p8, p5 R4, observed through the adapter's own binding) and `test/s2b-alarm.test.ts` (12, Node core) |
 | **Production, by the platform's contract** | A commit and an alarm set in the same synchronous turn are written together, and a failing alarm handler is retried | Cloudflare's documented output gating and write coalescing for Durable Objects, and its alarm retries. Not tested here: no deployment is authorized |
 | **Not guaranteed** | Progress while storage keeps failing; a bound on the time to recover beyond the 60 s floor; an effect's exactly-once behaviour at a real system | Exactly-once effect holds only because the synthetic adapters honour their keys (decision 185) |
+
+**Not reproduced in workerd (B1).** The window between a settlement's authorization and its finalization, under a hard kill, is evidenced on the Node core only. The follow-up reviewer's seven hard kills in workerd all landed after finalization.
 
 **Evidence.**
 - **Failing first:** 8 of the 12 core tests fail on the reviewed source (`b3-before`). The runtime's R4 measured 59 CPU ticks in 3 s before and fewer than 10 after; p5 R4 now reads 0.
@@ -238,3 +241,7 @@ The remediation adds:
 - **Alerting.** Alert on `execution.config` `invalid`, on `dead` rows (`corrupt` or `error`) and on settlement intents closed as `exhausted`. Each needs a person.
 - **A real system's confirmation contract.** For each real tool: its material parameters, its success answer naming them, and its idempotency. The synthetic contract here is a model, not a guarantee.
 - **Rate limits for agent routes,** which S2b still does not implement.
+
+The follow-up's correction adds ([../confirmation-contract/README.md](../confirmation-contract/README.md), section 11):
+- **Registry change control.** Registry entries change only by a reviewed source change and deployment, never at run time.
+- **A reviewed contract per real tool.** Each real tool needs its own reviewed confirmation contract before it can execute.

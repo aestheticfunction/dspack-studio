@@ -1,0 +1,461 @@
+{
+ "renderer": "Composer's ProtocolCanvas (A2uiCanvas, @a2ui/react) with the Astryx registry, in Chromium through Playwright 1.63.0",
+ "results": [
+  {
+   "case": "control-action-label",
+   "protocol": "0.9.1",
+   "contract": "reserve-hotel/1:hotel-results/3",
+   "control": "action-label",
+   "ok": false,
+   "failures": [
+    "dialog buttons [{\"text\":\"Not now\",\"visible\":true},{\"text\":\"Save this search\",\"visible\":true}]",
+    "dialog text \"Reserve Lumen Chiado? 2 nights in Lisbon, 2028-01-14 to 2028-01-16, for USD 462. Payment is taken when you reserve. Not now Save this search\"",
+    "pressed: []"
+   ],
+   "rendered": {
+    "pairs": [
+     [
+      "Hotel",
+      "Lumen Chiado"
+     ],
+     [
+      "Area",
+      "Chiado"
+     ],
+     [
+      "Destination",
+      "Lisbon"
+     ],
+     [
+      "Check-in",
+      "2028-01-14"
+     ],
+     [
+      "Check-out",
+      "2028-01-16"
+     ],
+     [
+      "Stay",
+      "2 nights, 2 guests"
+     ],
+     [
+      "Price per night",
+      "USD 231"
+     ],
+     [
+      "Total",
+      "USD 462"
+     ]
+    ],
+    "dialog": {
+     "title": "Reserve Lumen Chiado?",
+     "description": "2 nights in Lisbon, 2028-01-14 to 2028-01-16, for USD 462. Payment is taken when you reserve.",
+     "buttons": [
+      "Not now",
+      "Save this search"
+     ]
+    },
+    "visibleText": "Review your reservation | Reservation 1 for this hotel and these dates | Hotel | Lumen Chiado | Area | Chiado | Destination | Lisbon | Check-in | 2028-01-14 | Check-out | 2028-01-16 | Stay | 2 nights, 2 guests | Price per night | USD 231 | Total | USD 462 | Reserve Lumen Chiado? | 2 nights in Lisbon, 2028-01-14 to 2028-01-16, for USD 462. Payment is taken when you reserve. | Not now | Save this search | Back to results",
+    "pressed": null
+   }
+  },
+  {
+   "case": "control-contradict",
+   "protocol": "0.9.1",
+   "contract": "reserve-hotel/1:hotel-results/3",
+   "control": "contradict",
+   "ok": false,
+   "failures": [
+    "dialog description 2 nights in Lisbon, 2028-01-14 to 2028-01-16. Free of charge.",
+    "dialog text \"Reserve Lumen Chiado? 2 nights in Lisbon, 2028-01-14 to 2028-01-16. Free of charge. Not now Reserve Lumen Chiado\""
+   ],
+   "rendered": {
+    "pairs": [
+     [
+      "Hotel",
+      "Lumen Chiado"
+     ],
+     [
+      "Area",
+      "Chiado"
+     ],
+     [
+      "Destination",
+      "Lisbon"
+     ],
+     [
+      "Check-in",
+      "2028-01-14"
+     ],
+     [
+      "Check-out",
+      "2028-01-16"
+     ],
+     [
+      "Stay",
+      "2 nights, 2 guests"
+     ],
+     [
+      "Price per night",
+      "USD 231"
+     ],
+     [
+      "Total",
+      "USD 462"
+     ]
+    ],
+    "dialog": {
+     "title": "Reserve Lumen Chiado?",
+     "description": "2 nights in Lisbon, 2028-01-14 to 2028-01-16. Free of charge.",
+     "buttons": [
+      "Not now",
+      "Reserve Lumen Chiado"
+     ]
+    },
+    "visibleText": "Review your reservation | Reservation 1 for this hotel and these dates | Hotel | Lumen Chiado | Area | Chiado | Destination | Lisbon | Check-in | 2028-01-14 | Check-out | 2028-01-16 | Stay | 2 nights, 2 guests | Price per night | USD 231 | Total | USD 462 | Reserve Lumen Chiado? | 2 nights in Lisbon, 2028-01-14 to 2028-01-16. Free of charge. | Not now | Reserve Lumen Chiado | Back to results",
+    "pressed": {
+     "name": "reserve",
+     "context": {
+      "hotelId": "h-103"
+     }
+    }
+   }
+  },
+  {
+   "case": "control-missing-row",
+   "protocol": "0.9.1",
+   "contract": "reserve-hotel/1:hotel-results/3",
+   "control": "missing-row",
+   "ok": false,
+   "failures": [
+    "pairs [[\"Hotel\",\"Lumen Chiado\"],[\"Area\",\"Chiado\"],[\"Destination\",\"Lisbon\"],[\"Check-in\",\"2028-01-14\"],[\"Check-out\",\"2028-01-16\"],[\"Stay\",\"2 nights, 2 guests\"],[\"Price per night\",\"USD 231\"]]",
+    "accessibility tree pairs [[\"Hotel\",\"Lumen Chiado\"],[\"Area\",\"Chiado\"],[\"Destination\",\"Lisbon\"],[\"Check-in\",\"2028-01-14\"],[\"Check-out\",\"2028-01-16\"],[\"Stay\",\"2 nights, 2 guests\"],[\"Price per night\",\"USD 231\"]]"
+   ],
+   "rendered": {
+    "pairs": [
+     [
+      "Hotel",
+      "Lumen Chiado"
+     ],
+     [
+      "Area",
+      "Chiado"
+     ],
+     [
+      "Destination",
+      "Lisbon"
+     ],
+     [
+      "Check-in",
+      "2028-01-14"
+     ],
+     [
+      "Check-out",
+      "2028-01-16"
+     ],
+     [
+      "Stay",
+      "2 nights, 2 guests"
+     ],
+     [
+      "Price per night",
+      "USD 231"
+     ]
+    ],
+    "dialog": {
+     "title": "Reserve Lumen Chiado?",
+     "description": "2 nights in Lisbon, 2028-01-14 to 2028-01-16, for USD 462. Payment is taken when you reserve.",
+     "buttons": [
+      "Not now",
+      "Reserve Lumen Chiado"
+     ]
+    },
+    "visibleText": "Review your reservation | Reservation 1 for this hotel and these dates | Hotel | Lumen Chiado | Area | Chiado | Destination | Lisbon | Check-in | 2028-01-14 | Check-out | 2028-01-16 | Stay | 2 nights, 2 guests | Price per night | USD 231 | Reserve Lumen Chiado? | 2 nights in Lisbon, 2028-01-14 to 2028-01-16, for USD 462. Payment is taken when you reserve. | Not now | Reserve Lumen Chiado | Back to results",
+    "pressed": {
+     "name": "reserve",
+     "context": {
+      "hotelId": "h-103"
+     }
+    }
+   }
+  },
+  {
+   "case": "control-swap",
+   "protocol": "0.9.1",
+   "contract": "reserve-hotel/1:hotel-results/3",
+   "control": "swap",
+   "ok": false,
+   "failures": [
+    "pairs [[\"Hotel\",\"Lumen Chiado\"],[\"Area\",\"Chiado\"],[\"Destination\",\"Lisbon\"],[\"Check-in\",\"2028-01-14\"],[\"Check-out\",\"2028-01-16\"],[\"Stay\",\"2 nights, 2 guests\"],[\"Price per night\",\"USD 462\"],[\"Total\",\"USD 231\"]]",
+    "accessibility tree pairs [[\"Hotel\",\"Lumen Chiado\"],[\"Area\",\"Chiado\"],[\"Destination\",\"Lisbon\"],[\"Check-in\",\"2028-01-14\"],[\"Check-out\",\"2028-01-16\"],[\"Stay\",\"2 nights, 2 guests\"],[\"Price per night\",\"USD 462\"],[\"Total\",\"USD 231\"]]"
+   ],
+   "rendered": {
+    "pairs": [
+     [
+      "Hotel",
+      "Lumen Chiado"
+     ],
+     [
+      "Area",
+      "Chiado"
+     ],
+     [
+      "Destination",
+      "Lisbon"
+     ],
+     [
+      "Check-in",
+      "2028-01-14"
+     ],
+     [
+      "Check-out",
+      "2028-01-16"
+     ],
+     [
+      "Stay",
+      "2 nights, 2 guests"
+     ],
+     [
+      "Price per night",
+      "USD 462"
+     ],
+     [
+      "Total",
+      "USD 231"
+     ]
+    ],
+    "dialog": {
+     "title": "Reserve Lumen Chiado?",
+     "description": "2 nights in Lisbon, 2028-01-14 to 2028-01-16, for USD 462. Payment is taken when you reserve.",
+     "buttons": [
+      "Not now",
+      "Reserve Lumen Chiado"
+     ]
+    },
+    "visibleText": "Review your reservation | Reservation 1 for this hotel and these dates | Hotel | Lumen Chiado | Area | Chiado | Destination | Lisbon | Check-in | 2028-01-14 | Check-out | 2028-01-16 | Stay | 2 nights, 2 guests | Price per night | USD 462 | Total | USD 231 | Reserve Lumen Chiado? | 2 nights in Lisbon, 2028-01-14 to 2028-01-16, for USD 462. Payment is taken when you reserve. | Not now | Reserve Lumen Chiado | Back to results",
+    "pressed": {
+     "name": "reserve",
+     "context": {
+      "hotelId": "h-103"
+     }
+    }
+   }
+  },
+  {
+   "case": "conversion-review-2-0.9.1",
+   "protocol": "0.9.1",
+   "contract": "convert-estimate/1:conversion-review/2",
+   "ok": true,
+   "failures": [],
+   "rendered": {
+    "pairs": [
+     [
+      "Estimate",
+      "E-1042, Harbor Clinic fit-out"
+     ],
+     [
+      "Client",
+      "Harbor Clinic"
+     ],
+     [
+      "Total",
+      "€48,200"
+     ],
+     [
+      "Project name",
+      "Reviewed 0.9.1"
+     ],
+     [
+      "Project owner",
+      "Avery Lindqvist"
+     ],
+     [
+      "Start date",
+      "2027-01-12"
+     ]
+    ],
+    "dialog": {
+     "title": "Convert E-1042 to a project?",
+     "description": "“Reviewed 0.9.1” is created for Harbor Clinic, and the estimate is marked converted. This cannot be undone.",
+     "buttons": [
+      "Not now",
+      "Convert to project"
+     ]
+    },
+    "visibleText": "Review the conversion | Estimate | E-1042, Harbor Clinic fit-out | Client | Harbor Clinic | Total | €48,200 | Project name | Reviewed 0.9.1 | Project owner | Avery Lindqvist | Start date | 2027-01-12 | Convert E-1042 to a project? | “Reviewed 0.9.1” is created for Harbor Clinic, and the estimate is marked converted. This cannot be undone. | Not now | Convert to project | Change project details | Cancel the conversion",
+    "pressed": {
+     "name": "convert",
+     "context": {
+      "estimateId": "E-1042"
+     }
+    }
+   }
+  },
+  {
+   "case": "conversion-review-2-1.0",
+   "protocol": "1.0",
+   "contract": "convert-estimate/1:conversion-review/2",
+   "ok": true,
+   "failures": [],
+   "rendered": {
+    "pairs": [
+     [
+      "Estimate",
+      "E-1043, Riverside office move"
+     ],
+     [
+      "Client",
+      "Riverside Partners"
+     ],
+     [
+      "Total",
+      "€12,900"
+     ],
+     [
+      "Project name",
+      "Reviewed 1.0"
+     ],
+     [
+      "Project owner",
+      "Avery Lindqvist"
+     ],
+     [
+      "Start date",
+      "2027-01-12"
+     ]
+    ],
+    "dialog": {
+     "title": "Convert E-1043 to a project?",
+     "description": "“Reviewed 1.0” is created for Riverside Partners, and the estimate is marked converted. This cannot be undone.",
+     "buttons": [
+      "Not now",
+      "Convert to project"
+     ]
+    },
+    "visibleText": "Review the conversion | Estimate | E-1043, Riverside office move | Client | Riverside Partners | Total | €12,900 | Project name | Reviewed 1.0 | Project owner | Avery Lindqvist | Start date | 2027-01-12 | Convert E-1043 to a project? | “Reviewed 1.0” is created for Riverside Partners, and the estimate is marked converted. This cannot be undone. | Not now | Convert to project | Change project details | Cancel the conversion",
+    "pressed": {
+     "name": "convert",
+     "context": {
+      "estimateId": "E-1043"
+     }
+    }
+   }
+  },
+  {
+   "case": "hotel-results-3-0.9.1",
+   "protocol": "0.9.1",
+   "contract": "reserve-hotel/1:hotel-results/3",
+   "ok": true,
+   "failures": [],
+   "rendered": {
+    "pairs": [
+     [
+      "Hotel",
+      "Lumen Chiado"
+     ],
+     [
+      "Area",
+      "Chiado"
+     ],
+     [
+      "Destination",
+      "Lisbon"
+     ],
+     [
+      "Check-in",
+      "2028-01-14"
+     ],
+     [
+      "Check-out",
+      "2028-01-16"
+     ],
+     [
+      "Stay",
+      "2 nights, 2 guests"
+     ],
+     [
+      "Price per night",
+      "USD 231"
+     ],
+     [
+      "Total",
+      "USD 462"
+     ]
+    ],
+    "dialog": {
+     "title": "Reserve Lumen Chiado?",
+     "description": "2 nights in Lisbon, 2028-01-14 to 2028-01-16, for USD 462. Payment is taken when you reserve.",
+     "buttons": [
+      "Not now",
+      "Reserve Lumen Chiado"
+     ]
+    },
+    "visibleText": "Review your reservation | Reservation 1 for this hotel and these dates | Hotel | Lumen Chiado | Area | Chiado | Destination | Lisbon | Check-in | 2028-01-14 | Check-out | 2028-01-16 | Stay | 2 nights, 2 guests | Price per night | USD 231 | Total | USD 462 | Reserve Lumen Chiado? | 2 nights in Lisbon, 2028-01-14 to 2028-01-16, for USD 462. Payment is taken when you reserve. | Not now | Reserve Lumen Chiado | Back to results",
+    "pressed": {
+     "name": "reserve",
+     "context": {
+      "hotelId": "h-103"
+     }
+    }
+   }
+  },
+  {
+   "case": "hotel-results-3-1.0",
+   "protocol": "1.0",
+   "contract": "reserve-hotel/1:hotel-results/3",
+   "ok": true,
+   "failures": [],
+   "rendered": {
+    "pairs": [
+     [
+      "Hotel",
+      "Lumen Chiado"
+     ],
+     [
+      "Area",
+      "Chiado"
+     ],
+     [
+      "Destination",
+      "Lisbon"
+     ],
+     [
+      "Check-in",
+      "2028-01-21"
+     ],
+     [
+      "Check-out",
+      "2028-01-23"
+     ],
+     [
+      "Stay",
+      "2 nights, 2 guests"
+     ],
+     [
+      "Price per night",
+      "USD 231"
+     ],
+     [
+      "Total",
+      "USD 462"
+     ]
+    ],
+    "dialog": {
+     "title": "Reserve Lumen Chiado?",
+     "description": "2 nights in Lisbon, 2028-01-21 to 2028-01-23, for USD 462. Payment is taken when you reserve.",
+     "buttons": [
+      "Not now",
+      "Reserve Lumen Chiado"
+     ]
+    },
+    "visibleText": "Review your reservation | Reservation 1 for this hotel and these dates | Hotel | Lumen Chiado | Area | Chiado | Destination | Lisbon | Check-in | 2028-01-21 | Check-out | 2028-01-23 | Stay | 2 nights, 2 guests | Price per night | USD 231 | Total | USD 462 | Reserve Lumen Chiado? | 2 nights in Lisbon, 2028-01-21 to 2028-01-23, for USD 462. Payment is taken when you reserve. | Not now | Reserve Lumen Chiado | Back to results",
+    "pressed": {
+     "name": "reserve",
+     "context": {
+      "hotelId": "h-103"
+     }
+    }
+   }
+  }
+ ]
+}

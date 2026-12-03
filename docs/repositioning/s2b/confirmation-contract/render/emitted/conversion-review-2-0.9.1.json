@@ -1,0 +1,165 @@
+{
+ "protocol": "0.9.1",
+ "composition": "conversion-review",
+ "version": 2,
+ "contract": "convert-estimate/1:conversion-review/2",
+ "snapshot": {
+  "estimate": {
+   "id": "E-1042",
+   "title": "Harbor Clinic fit-out",
+   "client": "Harbor Clinic",
+   "total": "€48,200"
+  },
+  "project": {
+   "name": "Reviewed 0.9.1",
+   "owner": "Avery Lindqvist",
+   "startDate": "2027-01-12"
+  }
+ },
+ "expected": {
+  "items": [
+   [
+    "Estimate",
+    "E-1042, Harbor Clinic fit-out"
+   ],
+   [
+    "Client",
+    "Harbor Clinic"
+   ],
+   [
+    "Total",
+    "€48,200"
+   ],
+   [
+    "Project name",
+    "Reviewed 0.9.1"
+   ],
+   [
+    "Project owner",
+    "Avery Lindqvist"
+   ],
+   [
+    "Start date",
+    "2027-01-12"
+   ]
+  ],
+  "dialog": {
+   "title": "Convert E-1042 to a project?",
+   "description": "“Reviewed 0.9.1” is created for Harbor Clinic, and the estimate is marked converted. This cannot be undone.",
+   "actionLabel": "Convert to project",
+   "cancelLabel": "Not now"
+  }
+ },
+ "messages": [
+  {
+   "version": "v0.9",
+   "createSurface": {
+    "surfaceId": "surface-b08af045580b44cf9100fc0d618a3ba4",
+    "catalogId": "https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json",
+    "theme": {
+     "agentDisplayName": "Astryx via dspack"
+    }
+   }
+  },
+  {
+   "version": "v0.9",
+   "updateComponents": {
+    "surfaceId": "surface-b08af045580b44cf9100fc0d618a3ba4",
+    "components": [
+     {
+      "id": "root",
+      "component": "Card",
+      "child": "root_col"
+     },
+     {
+      "id": "text",
+      "component": "Text",
+      "variant": "h1",
+      "text": "Review the conversion"
+     },
+     {
+      "id": "metadatalist",
+      "component": "MetadataList",
+      "items": [
+       {
+        "label": "Estimate",
+        "value": "E-1042, Harbor Clinic fit-out"
+       },
+       {
+        "label": "Client",
+        "value": "Harbor Clinic"
+       },
+       {
+        "label": "Total",
+        "value": "€48,200"
+       },
+       {
+        "label": "Project name",
+        "value": "Reviewed 0.9.1"
+       },
+       {
+        "label": "Project owner",
+        "value": "Avery Lindqvist"
+       },
+       {
+        "label": "Start date",
+        "value": "2027-01-12"
+       }
+      ]
+     },
+     {
+      "id": "convert",
+      "component": "AlertDialog",
+      "title": "Convert E-1042 to a project?",
+      "description": "“Reviewed 0.9.1” is created for Harbor Clinic, and the estimate is marked converted. This cannot be undone.",
+      "actionLabel": "Convert to project",
+      "cancelLabel": "Not now",
+      "action": {
+       "event": {
+        "name": "convert",
+        "context": {
+         "estimateId": "E-1042"
+        }
+       }
+      }
+     },
+     {
+      "id": "edit",
+      "component": "Button",
+      "label": "Change project details",
+      "variant": "secondary",
+      "action": {
+       "event": {
+        "name": "edit",
+        "context": {}
+       }
+      }
+     },
+     {
+      "id": "cancel",
+      "component": "Button",
+      "label": "Cancel the conversion",
+      "variant": "ghost",
+      "action": {
+       "event": {
+        "name": "cancel",
+        "context": {}
+       }
+      }
+     },
+     {
+      "id": "root_col",
+      "component": "Column",
+      "children": [
+       "text",
+       "metadatalist",
+       "convert",
+       "edit",
+       "cancel"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

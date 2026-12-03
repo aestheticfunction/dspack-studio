@@ -1,0 +1,182 @@
+{
+ "protocol": "1.0",
+ "composition": "hotel-results",
+ "version": 3,
+ "contract": "reserve-hotel/1:hotel-results/3",
+ "snapshot": {
+  "confirmation": {
+   "hotelId": "h-103",
+   "name": "Lumen Chiado",
+   "area": "Chiado",
+   "destination": "Lisbon",
+   "checkIn": "2028-01-21",
+   "checkOut": "2028-01-23",
+   "nights": 2,
+   "guests": 2,
+   "perNight": 231,
+   "total": 462,
+   "currency": "USD",
+   "ordinal": 1
+  }
+ },
+ "expected": {
+  "items": [
+   [
+    "Hotel",
+    "Lumen Chiado"
+   ],
+   [
+    "Area",
+    "Chiado"
+   ],
+   [
+    "Destination",
+    "Lisbon"
+   ],
+   [
+    "Check-in",
+    "2028-01-21"
+   ],
+   [
+    "Check-out",
+    "2028-01-23"
+   ],
+   [
+    "Stay",
+    "2 nights, 2 guests"
+   ],
+   [
+    "Price per night",
+    "USD 231"
+   ],
+   [
+    "Total",
+    "USD 462"
+   ]
+  ],
+  "dialog": {
+   "title": "Reserve Lumen Chiado?",
+   "description": "2 nights in Lisbon, 2028-01-21 to 2028-01-23, for USD 462. Payment is taken when you reserve.",
+   "actionLabel": "Reserve Lumen Chiado",
+   "cancelLabel": "Not now"
+  }
+ },
+ "messages": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "surface-2f8d135d5ee041a497bbdff43e9f1e99",
+    "catalogId": "https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v1_0/catalog.json",
+    "metadata": {
+     "extensions": {
+      "dspack_surface": {
+       "agentDisplayName": "Astryx via dspack"
+      }
+     }
+    }
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "surface-2f8d135d5ee041a497bbdff43e9f1e99",
+    "components": [
+     {
+      "id": "root",
+      "component": "Card",
+      "child": "root_col"
+     },
+     {
+      "id": "text",
+      "component": "Text",
+      "variant": "h1",
+      "text": "Review your reservation"
+     },
+     {
+      "id": "text_2",
+      "component": "Text",
+      "variant": "caption",
+      "text": "Reservation 1 for this hotel and these dates"
+     },
+     {
+      "id": "metadatalist",
+      "component": "MetadataList",
+      "items": [
+       {
+        "label": "Hotel",
+        "value": "Lumen Chiado"
+       },
+       {
+        "label": "Area",
+        "value": "Chiado"
+       },
+       {
+        "label": "Destination",
+        "value": "Lisbon"
+       },
+       {
+        "label": "Check-in",
+        "value": "2028-01-21"
+       },
+       {
+        "label": "Check-out",
+        "value": "2028-01-23"
+       },
+       {
+        "label": "Stay",
+        "value": "2 nights, 2 guests"
+       },
+       {
+        "label": "Price per night",
+        "value": "USD 231"
+       },
+       {
+        "label": "Total",
+        "value": "USD 462"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "component": "AlertDialog",
+      "title": "Reserve Lumen Chiado?",
+      "description": "2 nights in Lisbon, 2028-01-21 to 2028-01-23, for USD 462. Payment is taken when you reserve.",
+      "actionLabel": "Reserve Lumen Chiado",
+      "cancelLabel": "Not now",
+      "action": {
+       "event": {
+        "name": "reserve",
+        "context": {
+         "hotelId": "h-103"
+        }
+       }
+      }
+     },
+     {
+      "id": "back",
+      "component": "Button",
+      "label": "Back to results",
+      "variant": "secondary",
+      "action": {
+       "event": {
+        "name": "back",
+        "context": {}
+       }
+      }
+     },
+     {
+      "id": "root_col",
+      "component": "Column",
+      "children": [
+       "text",
+       "text_2",
+       "metadatalist",
+       "reserve",
+       "back"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,12 +1,12 @@
 # S2b: durable execution, local and synthetic
 
-**Status:** reviewed independently at `0d32422` (CHANGES REQUIRED), then remediated: verified, and ready for a targeted follow-up review (sections 12 and 13). A draft: not merged, nothing deployed.
+**Status:** reviewed independently at `0d32422` (CHANGES REQUIRED), then remediated (sections 12 and 13). A targeted follow-up review at `c8a0186` accepted the remediation but one narrow B2 presentation issue, now corrected by a reviewed confirmation contract and ready for a diff-only review of that correction (section 14). A draft: not merged, nothing deployed.
 
 S2b gives the project's authority S0's execution: governed sessions and issued surfaces, the task's non-consequential tools, action acceptance, durable commitments with a business-operation lock, an execution outbox with its dispatch to synthetic adapters, reconciliation and recovery, a person's settlement, and task completeness from the server's own records. It follows S0, the decision register, the S2a record and its independent review, as amended by decisions 176 to 186.
 
 - **Base:** `main` at `57bd911` (the S2a merge, verified in production).
 - **Design, recorded before implementation:** [DESIGN.md](DESIGN.md), with what changed during implementation in its section 9.
-- **Decisions:** 171 to 175 (S2a acceptance and the S2b authorization), 176 to 186 (O6, O7, O8 and the rest of S2b), 187 (S2b as implemented) and 188 to 192 (the review and its remediation), in [DECISIONS.md](../DECISIONS.md).
+- **Decisions:** 171 to 175 (S2a acceptance and the S2b authorization), 176 to 186 (O6, O7, O8 and the rest of S2b), 187 (S2b as implemented), 188 to 192 (the review and its remediation) and 193 to 195 (the follow-up review and the confirmation contract), in [DECISIONS.md](../DECISIONS.md).
 
 **Local only.** Nothing is deployed, provisioned or connected to a Cloudflare account. No real credential, real tool, customer data, external agent or model is used. No S3 discovery, MCP endpoint, OpenUI, designer-facing publication interface or AI planner.
 
@@ -168,7 +168,8 @@ PR CI (the build, the browser suites, the default and experimental artifact chec
 ## 10. Remaining limitations
 
 - **Synthetic only.** The adapters stand in for external systems with idempotency keys. Exactly-once *effect* holds only because they honour the key; a real system's guarantees must be established for each tool. Real tools, dispatch after withdrawal for real tools, emergency holds and cancellation need a separate authorization (decision 176).
-- **The confirmation is not consent.** The renderer stand-in tests the action contract; it is not proof that a real person confirmed anything (decision 183).
+- **The confirmation is not consent.** The renderer evidence observes the two reviewed confirmations in Composer's canvas; it is not proof that a real person saw, read, understood or meant to confirm anything (decision 183). A material value appearing in some emitted string proves no presentation at all: not that it is visible, nor under its own label, nor that the dialog states the transaction (section 14).
+- **Only reviewed confirmations execute.** A consequential action executes only under a reviewed confirmation contract for its exact immutable definition (section 14). Custom compositions, and new versions of the supported ones, cannot carry one to execution until a person has reviewed them; a designer-facing certification workflow is future work.
 - **The namespace is the project** (decision 178).
 - **The booking-intent boundary is synthetic.** A real system would establish intent with its own booking reference.
 - **Records are never deleted.** Sessions, surfaces, records and commitments accumulate; per-session caps bound a session, not a project's history. Retention is a later decision.
@@ -204,7 +205,7 @@ Recorded in full in [remediation/README.md](remediation/README.md); the design's
 | | What now holds | Evidence |
 |---|---|---|
 | B1 | A settlement is authorized in one commit (standing, the status the person saw, one open intent) and recorded as a durable intent before anything reaches the adapter. The outcome is applied only with evidence. The alarm completes an interrupted intent | `s2b-settlement` (24); B1-1 to B1-8 killed; p1's five defect assertions now fail |
-| B2 | A confirmation binds a closed snapshot derived from server records. The agent's data must equal it; it must be visible text; it is stored with its digest, derived again at acceptance, carried by the commitment, executed exactly, and checked again in the adapter's answer and in completeness | `s2b-confirmation` (22); B2-1 to B2-8 killed; all seven p2 cases now refused |
+| B2 | A confirmation binds a closed snapshot derived from server records. The agent's data must equal it; it is stored with its digest, derived again at acceptance, carried by the commitment, executed exactly, and checked again in the adapter's answer and in completeness. ~~It must be visible text~~: corrected by the follow-up, which showed that a token check establishes no presentation; a reviewed confirmation contract is required instead (section 14) | `s2b-confirmation` (22); B2-1 to B2-8 killed; all seven p2 cases now refused |
 | B3 | Per-row and per-queue isolation; the next alarm on every exit with a bounded recovery floor (1 s to 60 s); corruption locked with diagnostics and never failed; uncertain effects kept locked; fail-closed configuration; same-turn durable scheduling; fair batches | `s2b-alarm` (12), `s2b-alarm-runtime` (3, workerd); B3-1 to B3-15 killed |
 | Capacity | Every bound driven to its last allowed and first refused value, freed and contended | `s2b-capacity` (8); C-1 to C-10 killed |
 | Corrections | A refused scope is audited; a tool's own outcome is recorded; tools need live publications; an SSE refusal keeps its allowlisted detail, so a lost answer retried recovers the agent's own key, never another's | `s2b-corrections` (10), `s2b-corrections-runtime` (1); K-1 to K-6 killed |
@@ -214,3 +215,28 @@ Recorded in full in [remediation/README.md](remediation/README.md); the design's
 **Startup.** Repeated with the measured lifecycle brought in line with B2: 374.7 ms median workerd CPU, 0 code generation while serving ([remediation/startup-results.json](remediation/startup-results.json)). Section 7 keeps S2b's own measurement.
 
 **Recovery guarantee.** What is locally evidenced is kept apart from what rests on the platform's documented behaviour in production, and from what is not guaranteed: [remediation/README.md](remediation/README.md), section 5.
+
+## 14. The follow-up review and the confirmation contract
+
+The independent follow-up review of the remediated head `c8a0186` ([follow-up/REVIEW.md](follow-up/REVIEW.md)) is preserved with its probes, evidence and provenance in [follow-up/](follow-up/) ([follow-up/PROBES.md](follow-up/PROBES.md)).
+
+**What it accepted and closed:** B1, B2's server-derived business parameters and adapter-effect integrity, B3, capacity, operation uniqueness, scope auditing, tool authority, SSE reconciliation, and M10's equivalence. None is reopened here.
+
+**What it left open:** confirmation presentation. Six variant definitions, each governed, approved and published, passed the token check and were executed while showing a person something else.
+
+**The correction**, recorded in full in [confirmation-contract/README.md](confirmation-contract/README.md):
+
+| | What holds | Evidence |
+|---|---|---|
+| The contract | A consequential surface is issued and accepted only under a reviewed confirmation contract, entered in source, for its exact task, immutable definition hash, confirmation state and consequential action declaration, with the server-owned data it confirms. Nothing is enrolled automatically; a contract is required in addition to validation, approval, publication and current authorization | `s2b-contract-registry` (6) |
+| Issuance | No contract: refused. No parameters; no data outside the contract's; the material data must equal the server's snapshot; the surface is built again from the server's values; the contract is bound by value in the stored canonical form (`composer.confirmation/2`) | `s2b-contract` (5, both A2UI versions) |
+| Acceptance | The contract is found again in the registry for the stored surface; without it nothing is committed. The snapshot, digest, operation identity and adapter checks are unchanged | `s2b-contract-core` (3) |
+| The six variants | Each executed at `c8a0186`; each now refused at issuance, in 0.9.1 and 1.0 | [confirmation-contract/failing-first.txt](confirmation-contract/failing-first.txt), [after.txt](confirmation-contract/after.txt) |
+| Rendering | The reviewed confirmations, rendered by Composer's canvas in Chromium: each value under its own label, the dialog exact, the action sending the server's identifier; four doctored controls fail | [confirmation-contract/render/](confirmation-contract/render/) |
+| Controls | C-1 to C-7 killed; C-8 equivalent | [confirmation-contract/mutations.txt](confirmation-contract/mutations.txt) |
+
+**Carried forward:**
+- **Deferred audit reconciliation.** An intent closed as `no-evidence`/`exhausted` keeps that outcome even when later adapter evidence establishes an attributed fence (B1, not reopened).
+- **Not reproduced in workerd.** The settlement hard-kill window, between authorization and finalization, is evidenced on the Node core only.
+- **Deployment requirements.** Every requirement in section 11 and the remediation's still applies. In addition, registry entries change only by a reviewed source change, and each real tool needs its own reviewed confirmation contract.
+

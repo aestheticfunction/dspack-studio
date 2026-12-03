@@ -1,0 +1,29 @@
+- heading "Review your reservation" [level=1]
+- text: Reservation 1 for this hotel and these dates
+- term: Hotel
+- definition: Lumen Chiado
+- term: Area
+- definition: Chiado
+- term: Destination
+- definition: Lisbon
+- term: Check-in
+- definition: 2028-01-21
+- term: Check-out
+- definition: 2028-01-23
+- term: Stay
+- definition: 2 nights, 2 guests
+- term: Price per night
+- definition: USD 231
+- term: Total
+- definition: USD 462
+- heading "Reserve Lumen Chiado?" [level=2]
+- text: 2 nights in Lisbon, 2028-01-21 to 2028-01-23, for USD 462. Payment is taken when you reserve.
+- button "Not now":
+  - text: Not now
+  - status
+- button "Reserve Lumen Chiado":
+  - text: Reserve Lumen Chiado
+  - status
+- button "Back to results":
+  - text: Back to results
+  - status
