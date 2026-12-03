@@ -22,18 +22,28 @@ The endpoint follows the 2026-07-28 revision's stateless Streamable HTTP:
 - **Messages:** one JSON-RPC request per `POST`, answered as `application/json`. `GET` and `DELETE` get 405. There is no
   `initialize`; capabilities come from `server/discover`.
 - **Headers:** every request carries `MCP-Protocol-Version` and `Mcp-Method`, and every `tools/call` also carries
-  `Mcp-Name`. Each must match the body, or the answer is `-32020`. An unsupported version gets `-32022` with the list of
-  supported versions.
+  `Mcp-Name`. Each must match the body, or the answer is `-32020`. An unsupported version gets HTTP 400 and `-32022`,
+  with `data.supported` listing the supported versions. `data.requested` is always empty: see the second recorded
+  deviation below.
 - **Request metadata:** `_meta` must carry the protocol version and the client capabilities, or the answer is `-32602`.
 - **Tool errors:** an invalid tool argument is a tool error (`isError: true`, with a closed refusal), not a protocol
   error, as the revision's errata say. Only an unknown tool name is a protocol error.
 - **Caching:** `DiscoverResult` and `ListToolsResult` are cacheable results at this revision. Both say `ttlMs: 0` and
   `cacheScope: "private"`. `CallToolResult` has no cache fields. Every HTTP answer is `no-store`.
 
-**Recorded deviation.** The revision says HTTP servers *should* support its OAuth authorization. This endpoint does not.
-It authenticates with the authority's own project credential (`Authorization: Bearer`), the one every agent route uses.
-A refusal is HTTP 401 with `WWW-Authenticate: Bearer` and a JSON-RPC error code of the server's own, outside the
-reserved range. MCP OAuth would need an authorization server, which is a deployment decision and out of S3's scope.
+**Recorded deviation: no MCP OAuth.** The revision says HTTP servers *should* support its OAuth authorization. This
+endpoint does not. It authenticates with the authority's own project credential (`Authorization: Bearer`), the one every
+agent route uses. A refusal is HTTP 401 with `WWW-Authenticate: Bearer` and a JSON-RPC error code of the server's own,
+outside the reserved range. MCP OAuth would need an authorization server, which is a deployment decision and out of
+S3's scope.
+
+**Recorded deviation: the requested version is deliberately empty.** In the revision's
+`UnsupportedProtocolVersionError`, `data` requires both `requested` and `supported`, and `requested` is described as
+"the protocol version that was requested by the client". This endpoint always sends `"requested": ""`, whatever the
+client sent, because it never repeats a value a client sent (S3's disclosure rule), and an unsupported version is such a
+value. The field is present, so the error still validates against the schema; it only does not say what was asked,
+which the client already knows. Control M9 (`mutations.py`) fails if the value is echoed. *(Listed here in the S3
+remediation: the independent review found it described in the README but missing from this page's deviations.)*
 
 **Recorded schema limitation.** A `tools/call` response's `result` is `InputRequiredResult` or `CallToolResult`, and
 `InputRequiredResult` requires only `resultType`. So a tool result without `content` still validates as a

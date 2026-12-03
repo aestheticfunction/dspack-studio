@@ -12,6 +12,12 @@ Everything here is local and synthetic:
 
 S3 is not merged. It stops at this draft for an independent review (decision 200).
 
+**Since the review.** The independent review of head `f7ef2c3` accepted S3 with one readiness condition: a task check
+could answer `executable: true`, with a session body, when the authority already knew that session would be refused.
+The review is preserved in [review/](review/). The correction, its tests and its evidence are in
+[remediation/README.md](remediation/README.md); sections 5, 9 and 18 below are amended, and [PINS.md](PINS.md) is
+corrected (decisions 210 to 212).
+
 ## 1. Starting point
 
 S2b was merged at its accepted head and verified in production before S3 began. The record is
@@ -151,17 +157,37 @@ revision's *should*, in [PINS.md](PINS.md).
 | `ambiguous` | More than one composition meets a capability step, and the task does not say which. Nothing is chosen |
 | `private-input-unsupported` | Only a version that declares a private input would meet the step |
 
-**Executable.** A task is `executable` only when it is ready and its consequential step's version has a reviewed
-confirmation contract in S2b's registry (`confirmation-contracts.ts`). Otherwise the code is `no-confirmation-contract`,
-and `consequential.confirmation` is `missing`. The registry is the authority and is unchanged: nothing is enrolled, and
-no contract is inferred.
+**Executable.** A task is `executable` only when it is ready and all three of these hold at the request *(corrected in
+the S3 remediation; see [remediation/README.md](remediation/README.md))*:
+
+1. Its consequential step's version has a reviewed confirmation contract in S2b's registry (`confirmation-contracts.ts`).
+   The registry is the authority and is unchanged: nothing is enrolled, and no contract is inferred.
+2. The credential holds every scope carrying the task out needs, by the execution routes' own rules
+   (`scopesFor` in `execution.ts`): `session` to open the session, issue its surfaces, call its tools and read its
+   records, and `act` to relay its actions, the consequential one among them. The `discover` scope implies neither.
+3. No toolchain transition is pending: the barrier the session route checks, from the same state, in the same commit.
+
+A ready task that is not executable stays `ready: true`, with `executable: false`, `session: null` and the code of the
+first condition that fails, in this fixed order:
+
+| Order | Code | Meaning | `consequential.confirmation` |
+| --- | --- | --- | --- |
+| 1 | `no-confirmation-contract` | The consequential version has no reviewed contract | `missing` |
+| 2 | `forbidden` | The credential lacks `session` or `act` | `reviewed` |
+| 3 | `authority-unavailable` | A toolchain transition is pending; retry after it | `reviewed` |
+
+The order runs from what no retry or credential changes (the registry), to the credential's own standing, to the
+authority's passing state. A task that is not ready keeps its step code (`none`, `ambiguous`,
+`private-input-unsupported`), which comes before all three. A discover-only credential still reads every declaration,
+composition and step resolution; it only never receives a session to open.
 
 **What the answer holds.** Each step's candidates are listed with their structured unmet issues. These name only the
 task's own declared requirements.
 
 **Opening the session.** When the task is executable, the answer's `session` is exactly what `POST /agent/v1/sessions`
-accepts. The session route checks everything again (S2b), so readiness is advice at the moment of the request, never
-a reservation.
+accepts. The session route checks everything again (S2b): publication, approval, scope, capacity and the transition
+barrier stay authoritative there. Readiness is advice at the moment of the request, never a reservation or a guarantee
+that execution will succeed; it claims no stronger consistency across requests than the authority itself provides.
 
 **What this rests on.** Matching is deterministic and uses declarations only: no planner and no inference. The agent
 obtains every exact reference from these answers; nothing in it hardcodes an id or a hash.
@@ -275,6 +301,11 @@ The new tests are in `apps/authority/test/`:
 
 The full authority suite passed: 40 files, 405 tests, plus the 3 gated interop tests skipped. The interop tests pass
 when enabled.
+
+*The S3 remediation* added nine tests to `s3-core.test.ts` (now 17) and three to `s3-mcp.test.ts` (now 42). It
+updated the pending-transition test's expectations, and changed the credentials of seven existing tests whose
+`executable: true` relied on a credential without `session` or `act` ([remediation/README.md](remediation/README.md),
+section 3).
 
 ## 10. Failing-first
 
@@ -429,9 +460,20 @@ S3 adds:
 
 - **Allowed origins.** `ALLOWED_ORIGINS` must name only the origins a deployment intends. An absent `Origin` is allowed,
   as for any non-browser agent.
-- **Abuse limits** for discovery and MCP, with the other agent routes.
+- **Abuse limits** for discovery and MCP, with the other agent routes: rate limits and usage counters.
 - **A decision on MCP authorization** (OAuth or the authority's credential) before any external agent is admitted.
 - **Change control.** A change to the A2UI renderer, the catalog profile or the toolchain requires the rendering
   re-review of decision 198. The independent renderer's checks in section 8 are a model for that re-review, not a
   substitute for it.
-- **An independent review of S3.**
+- ~~An independent review of S3.~~ Done: accepted with conditions, the readiness condition resolved by the S3
+  remediation ([remediation/README.md](remediation/README.md)), which has its own diff-only check.
+
+Deferred from the independent S3 review (nonblocking for S3; required before deployment, decision 211):
+
+- **MCP authentication and validation order.** Align the order in which the MCP endpoint authenticates and validates a
+  request with the HTTP routes', while keeping the transport errors the revision requires.
+- **Reference-check timing across audiences.** Investigate whether a reference check for another audience's version
+  can be told apart from an unknown one by its timing, though the answers are identical.
+- **The session route's definition-existence disclosure** (section 17, carried forward from S2b).
+- **Rate limits and usage counters** (above).
+- **The external MCP authorization decision** (above).

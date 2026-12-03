@@ -1,0 +1,142 @@
+Failing-first: the S3 remediation's tests on the unchanged implementation
+
+What ran: the three S3 suites with the new and updated tests, against the reviewed S3 source (head f7ef2c3, whose
+apps/authority/src was unchanged at this point), in apps/authority:
+
+    npx vitest run test/s3-core.test.ts test/s3-mcp.test.ts test/s3-discovery.test.ts
+
+Result: 9 failed, 69 passed. Each failure is the previous behaviour the remediation corrects: a task check answered
+`executable: true` with a session body for a discover-only credential, for a credential without `act`, and during a
+pending toolchain transition. The tests that pass on the unchanged source are regression guards for what already held
+(among them the damaged-publication test and the contract-first precedence test; their controls are in mutations.txt).
+After this run, the damaged-publication test was made two (adding the reviewer's own damage, a row stamped with another
+toolchain epoch); both pass on the unchanged source too, as regression guards, and both fail under control R5.
+Timings are removed.
+
+ ❯ test/s3-core.test.ts (16 tests | 6 failed)
+   ✓ a superseded toolchain > a new epoch offers nothing published under the old one; no task is ready; nothing is refused for it
+   × a superseded toolchain > while a transition is pending, discovery reads on (reads are never barred), the task is ready but not executable, and session opening stays barred
+     → expected { …(10) } to match object { Object (ready, executable, ...) }
+   ✓ readiness is what this credential may carry out now (S3 remediation) > a fully scoped credential with no pending transition: executable, and its `session` opens a session
+   × readiness is what this credential may carry out now (S3 remediation) > a discover-only credential: ready, not executable, `forbidden`, no session; its declarations stay readable and the session route refuses it
+     → expected { …(10) } to match object { Object (ready, executable, ...) }
+   × readiness is what this credential may carry out now (S3 remediation) > a credential that can open a session but not relay actions: ready, not executable, `forbidden`; the action route refuses it
+     → expected { …(10) } to match object { Object (ready, executable, ...) }
+   × readiness is what this credential may carry out now (S3 remediation) > precedence: a missing scope is named before a pending transition
+     → expected { …(10) } to match object { Object (ready, executable, ...) }
+   × readiness is what this credential may carry out now (S3 remediation) > an abandoned transition restores eligibility where the existing authority still stands, and only there
+     → expected { …(10) } to match object { Object (ready, executable, ...) }
+   × readiness is what this credential may carry out now (S3 remediation) > activating a new toolchain epoch revives nothing published under the earlier one
+     → expected { …(10) } to match object { Object (ready, executable, ...) }
+   ✓ readiness is what this credential may carry out now (S3 remediation) > current credential revocation and publication standing: a revoked credential gets no answer; a revoked publication leaves the task not ready
+   ✓ publication standing, not a record's existence > a publication record that still exists, unrevoked, but no longer stands by the derived rules is never offered
+   ✓ discovery re-checks in its commit what its preparation read > a withdrawal made while the list was being prepared applies to that list
+   ✓ discovery re-checks in its commit what its preparation read > a withdrawal made while a task check was being prepared makes that answer not executable
+   ✓ discovery re-checks in its commit what its preparation read > a publication revocation made while the list was being prepared applies to that list
+   ✓ discovery re-checks in its commit what its preparation read > a publication revocation made while a task check was being prepared makes that answer not executable
+   ✓ discovery re-checks in its commit what its preparation read > a credential revoked while the list was being prepared is unauthenticated for that list
+   ✓ discovery re-checks in its commit what its preparation read > the audit records each discovery operation, refused or not, without any value
+ ❯ test/s3-mcp.test.ts (42 tests | 3 failed)
+   ✓ discover and list > server/discover names the one supported revision and says nothing may be cached
+   ✓ discover and list > tools/list: five read-only tools, none of which acts, dispatches, settles, issues or publishes
+   ✓ discover and list > an Mcp-Name in the Base64 sentinel form is decoded
+   × each tool is the HTTP route's operation > list_compositions, get_composition, list_tasks and check_task answer as the routes do, in each A2UI version
+     → expected { …(10) } to match object { Object (ready, executable, ...) }
+   ✓ each tool is the HTTP route's operation > a tool's refusal is a tool result with the route's closed code, never a value sent
+   ✓ each tool is the HTTP route's operation > invalid arguments are a tool result naming the server's own fields; unknown arguments are counted
+   ✓ each tool is the HTTP route's operation > get_task_completeness: the credential's own session, with the discover and session scopes
+   ✓ standing at the transport > no credential, a malformed, unknown, expired or revoked one is 401 with WWW-Authenticate, in the same bytes 
+   ✓ standing at the transport > a credential without the discover scope is forbidden for every method
+   ✓ the transport refuses what the revision says it must > GET
+   ✓ the transport refuses what the revision says it must > DELETE
+   ✓ the transport refuses what the revision says it must > Origin not allowed
+   ✓ the transport refuses what the revision says it must > parse error
+   ✓ the transport refuses what the revision says it must > not JSON
+   ✓ the transport refuses what the revision says it must > too large
+   ✓ the transport refuses what the revision says it must > batch
+   ✓ the transport refuses what the revision says it must > response object
+   ✓ the transport refuses what the revision says it must > jsonrpc 1.0
+   ✓ the transport refuses what the revision says it must > notification
+   ✓ the transport refuses what the revision says it must > free-text id
+   ✓ the transport refuses what the revision says it must > no Mcp-Method
+   ✓ the transport refuses what the revision says it must > Mcp-Method differs
+   ✓ the transport refuses what the revision says it must > no MCP-Protocol-Version
+   ✓ the transport refuses what the revision says it must > version header differs
+   ✓ the transport refuses what the revision says it must > no _meta
+   ✓ the transport refuses what the revision says it must > no client capabilities
+   ✓ the transport refuses what the revision says it must > unsupported revision
+   ✓ the transport refuses what the revision says it must > unknown method
+   ✓ the transport refuses what the revision says it must > initialize
+   ✓ the transport refuses what the revision says it must > no Mcp-Name
+   ✓ the transport refuses what the revision says it must > Mcp-Name differs
+   ✓ the transport refuses what the revision says it must > malformed Base64 name
+   ✓ the transport refuses what the revision says it must > unknown tool
+   ✓ the transport refuses what the revision says it must > consequential tool name
+   ✓ the transport refuses what the revision says it must > extra params
+   ✓ the transport refuses what the revision says it must > arguments not an object
+   ✓ the transport refuses what the revision says it must > a query string is refused
+   ✓ revocation applies to the next MCP request > a withdrawn version leaves list_compositions and check_task at the next call
+   × task readiness is current execution eligibility, the same over HTTP and MCP (S3 remediation) > each standing, outside a transition: discover-only and session-without-act are `forbidden`; full scopes are executable
+     → expected { …(10) } to match object { Object (ready, executable, ...) }
+   × task readiness is current execution eligibility, the same over HTTP and MCP (S3 remediation) > during a real pending transition: ready, not executable, `authority-unavailable`, no session; reads go on; the session barrier stands; abandoning it restores eligibility
+     → expected { …(10) } to match object { Object (ready, executable, ...) }
+   ✓ task readiness is current execution eligibility, the same over HTTP and MCP (S3 remediation) > precedence: a missing confirmation contract is named before a missing scope or a pending transition 
+   ✓ canaries in every client-controlled position of an MCP request > appear in no response, log line or persisted byte
+ ✓ test/s3-discovery.test.ts (20 tests)
+   ✓ standing: every discovery route needs a valid credential with the discover scope > no credential, a malformed, unknown or expired one is unauthenticated, in the same bytes 
+   ✓ readiness codes > a capability step two compositions meet is ambiguous: none is chosen 
+ ❯ test/s3-core.test.ts:56:19
+ ❯ test/s3-core.test.ts:76:15
+ ❯ test/s3-core.test.ts:87:15
+ ❯ test/s3-core.test.ts:100:39
+ ❯ test/s3-core.test.ts:107:39
+ ❯ test/s3-core.test.ts:127:39
+ ❯ test/s3-mcp.test.ts:102:34
+ ❯ test/s3-mcp.test.ts:277:72
+ ❯ test/s3-mcp.test.ts:288:32
+ Test Files  2 failed | 1 passed (3)
+      Tests  9 failed | 69 passed (78)
+
+One failure in full (a discover-only credential), from the same run:
+
+ FAIL  test/s3-core.test.ts > readiness is what this credential may carry out now (S3 remediation) > a discover-only credential: ready, not executable, `forbidden`, no session; its declarations stay readable and the session route refuses it
+AssertionError: expected { …(10) } to match object { Object (ready, executable, ...) }
+(8 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "code": "forbidden",
+    "consequential": {
+      "confirmation": "reviewed",
+      "reference": {
+        "composition": "hotel-results",
+        "definitionSha256": "f58f9c98aa9de8a2a908515dfe10ed6c71999d1132ecf23e30454fae62dfd38e",
+        "version": 3,
+      },
+    },
+-   "executable": false,
++   "executable": true,
+    "ready": true,
+-   "session": null,
++   "session": {
++     "protocolVersion": "0.9.1",
++     "references": [
++       {
++         "composition": "hotel-search",
++         "definitionSha256": "fdd8c0e84890ef47c3985cf9ddce73e0cf4431eae95db44e7559819951cde7d8",
++         "version": 2,
++       },
++       {
++         "composition": "hotel-results",
++         "definitionSha256": "f58f9c98aa9de8a2a908515dfe10ed6c71999d1132ecf23e30454fae62dfd38e",
++         "version": 3,
++       },
++     ],
++     "task": {
++       "id": "reserve-hotel",
++       "version": 1,
++     },
++   },
+  }
