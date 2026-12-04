@@ -37,6 +37,7 @@
 import { createHost, describeGuard, REDACTED, type ActionEvent, type ActResult, type CompositionDefinition, type FocusHint, type Host, type Instance, type Outcome, type ShowResult } from "@dspack-studio/composer-core/compositions";
 import { commitmentJournal, keptCommitments, pendingFor, type ListableStore } from "./commitments";
 import { actionDiagnostic } from "./action-diagnostic";
+import { withDeviceData } from "./device-data";
 import { agentCatalog, authorizeReference, discover, type CompositionReference, type DiscoveryContext, type DiscoveryResult } from "./discovery";
 import type { EligibilityReason } from "./eligibility";
 import { evaluateCompletion, TRACE_SCHEMA, type Completeness, type SessionRecord, type TransitionEvaluation, type Verdict } from "@dspack-studio/composer-core/tasks";
@@ -273,7 +274,10 @@ export class PlaygroundSession {
     return this.showStep(step, data, how);
   }
 
-  private async showStep(step: Step, data: Json, how: { cause: "start" | "transition" | "retry" | "preview"; after?: After; state?: string; cleared?: boolean; focused?: string }): Promise<boolean> {
+  private async showStep(step: Step, given: Json, how: { cause: "start" | "transition" | "retry" | "preview"; after?: After; state?: string; cleared?: boolean; focused?: string }): Promise<boolean> {
+    // Data the version declares that the scripted agent does not supply is derived on this device (device-data.ts); a
+    // preview shows its example's data exactly.
+    const data = how.cause === "preview" || !this.task ? given : withDeviceData(this.task.id, { step: step.id, definition: step.definition, data: given, memory: this.memory, succeeded: (action, entity) => this.succeeded(action, entity) });
     const before = await authorizeReference(this.ctx(), step.reference);
     if (!before.ok) return this.refuseAuthorization(step, before.reason, before.reasons);
     const shown = await this.host.show(step.reference.composition, { data, ...(how.state ? { state: how.state } : {}), ...((how.after?.focused ?? how.focused) ? { focused: how.after?.focused ?? how.focused } : {}) });
@@ -502,6 +506,11 @@ export class PlaygroundSession {
       if (step) await this.showStep(step, d.data, { cause: "retry", cleared: true, focused: event.sourceComponentId });
     }
     if (shown && plan.say && !this.ended) this.say(plan.say.text, plan.say.tone);
+  }
+
+  /** How many commitments of this action, for exactly this payload, succeeded in this session. */
+  private succeeded(action: string, entity: Record<string, string | number | boolean>): number {
+    return this.host.commitments().filter((c) => c.action === action && c.status === "succeeded" && Object.entries(entity).every(([k, v]) => c.payload[k] === v)).length;
   }
 
   /** Report an outcome for a commitment by its key: the simulated tool answering, or reconciling a waiting one. */
