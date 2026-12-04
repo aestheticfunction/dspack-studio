@@ -39,6 +39,13 @@ export type PlaygroundLaunch = { reference: CompositionReference; title: string;
 type Launch = { task: string; request: string; pinned?: { reference: CompositionReference; title: string } };
 
 /** What outlives the view while the designer visits the Library: the run, its conditions, its mode and its launch. */
+/**
+ * The version each step would use when a run first looked, kept per run (not per mount: the Playground unmounts while
+ * the designer visits the Library and the run carries on). A version approved later is "newer"; one that was already
+ * the best match when the run started is not, whatever version the run was asked to use.
+ */
+const runBaselines = new WeakMap<object, Map<string, number>>();
+
 export interface PlaygroundKeep {
   session: PlaygroundSession | null;
   /** Each task's test conditions, as declared by its contract (tool answers, commitment outcome, …). */
@@ -184,6 +191,8 @@ export function PlaygroundView(props: PlaygroundProps) {
   const [example, setExample] = useState("");
   const [check, setCheck] = useState<Record<string, Preflight>>({});
   const [newer, setNewer] = useState<string | null>(null);
+  // What each step would have chosen when the current run started: only a version approved after that is "newer"
+  // (D1.1a). A run started on an older exact version on purpose (Test in Playground on v1) says nothing false.
   const frameRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const logRef = useRef<HTMLOListElement>(null);
@@ -203,13 +212,17 @@ export function PlaygroundView(props: PlaygroundProps) {
   }, [keep]);
 
   const begin = useCallback(
-    async (start: Launch | { text: string }) => {
+    async (start: Launch | { text: string }, again = false) => {
       const ctx = context();
       if (!ctx) return;
+      const previous = sessionRef.current;
       // The conditions are read at each step from what the designer set for this run's task (read through keep).
       const holder: { s: PlaygroundSession | null } = { s: null };
       const next = await PlaygroundSession.create(() => context() ?? ctx, { conditions: () => (holder.s?.task ? conditionsOf(keep, holder.s.task) : {}) });
       holder.s = next;
+      // Start again repeats the same run: a version approved after it first started is still newer.
+      const baseline = again && previous ? runBaselines.get(previous) : undefined;
+      if (baseline) runBaselines.set(next, baseline);
       sessionRef.current = next;
       keep.session = next;
       keep.typed = null;
@@ -281,10 +294,16 @@ export function PlaygroundView(props: PlaygroundProps) {
       const runTask = s?.task;
       if (!s || !runTask) return void (live && setNewer(null));
       const now = await preflight(ctx, runTask);
+      const run = sessionRef.current;
+      let atStart = run ? runBaselines.get(run) : undefined;
+      if (!atStart) {
+        atStart = new Map(now.steps.flatMap((x) => (x.chosen ? [[x.step, x.chosen.version] as const] : [])));
+        if (run) runBaselines.set(run, atStart);
+      }
       let note: string | null = null;
       for (const used of s.steps) {
         const step = now.steps.find((x) => x.step === used.step);
-        if (step?.chosen && step.chosen.version > used.reference.version) note = `${step.title} v${step.chosen.version} was approved after this run started. This run stays on v${used.reference.version}.`;
+        if (step?.chosen && step.chosen.version > used.reference.version && step.chosen.version > (atStart.get(used.step) ?? 0)) note = `${step.title} v${step.chosen.version} was approved on this device after this run started. This run stays on v${used.reference.version}.`;
       }
       const blocked = [...s.records].reverse().find((r) => r.kind === "discovered" && !r.chosen);
       if (!note && blocked && blocked.kind === "discovered" && !s.display) {
@@ -441,7 +460,7 @@ export function PlaygroundView(props: PlaygroundProps) {
 
   const restart = () => {
     const run = keep.run;
-    void begin(run ?? { task: TASKS[0]!.id, request: TASKS[0]!.title });
+    void begin(run ?? { task: TASKS[0]!.id, request: TASKS[0]!.title }, true);
   };
   const restartLabel = keep.run?.pinned ? `Start again on ${keep.run.pinned.title} v${keep.run.pinned.reference.version}` : "Start again";
 
