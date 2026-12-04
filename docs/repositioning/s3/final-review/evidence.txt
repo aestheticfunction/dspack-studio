@@ -1,0 +1,1017 @@
+The final independent S3 review's own evidence: the verbatim command and output of every tool call in the review turn, in order, as the review session's transcript recorded them.
+Session session_013DBMAe1e45qadxQ3KRpA62, the turn of 2026-12-04 00:33:12 to 00:40:56 UTC (user event ca2d9ddf-09b3-4d30-be90-ed9bf1fb3091, result event 3f28765b-60fa-48cd-bc75-c8372db8ab00). Reviewed head cdaf31c429b1c4e1599cc4b695d1b71c5ae1ba2b, base f3c1f2a048d078fe5b630d792e25fae8fa463619.
+
+How to read it:
+- Each block is one tool call; all 15 are here, none left out. Its header line gives the call's number in the turn (#1 to #15), the call and result times (UTC), the tool-use id and the command's own description. The exact command follows, then the exact output.
+- Commands and outputs are byte-for-byte as recorded. The only additions are this header, the block delimiter lines, and one newline after each command and each output. Nothing is truncated.
+- "Shell cwd was reset to /home/user" at the end of some outputs is the review session's own tool notice, recorded as part of the output.
+- $S is the review session's scratch directory, /tmp/claude-0/-home-user/28770dab-54ea-5a39-8a72-13428763122b/scratchpad, and $S/c4 is its detached worktree of the reviewed head. Neither is reachable from here. The reviewer's probe files are rebuilt in probes/ (see PROVENANCE.md).
+- No credential value appears in any command or output; nothing was redacted.
+
+======== #1 | call 00:33:21.012 | result 00:33:40.459 | toolu_01HD11khFQymZnQV4PxWWdA7 | Fetch the corrected head, create a review worktree, list the correction diff and verify CI
+-------- command
+S=/tmp/claude-0/-home-user/28770dab-54ea-5a39-8a72-13428763122b/scratchpad; ls $S | head -5 >/dev/null 2>&1 && echo scratch-present; cd /home/user/dspack-studio && git fetch origin cdaf31c429b1c4e1599cc4b695d1b71c5ae1ba2b 2>&1 | tail -2; git worktree add --detach $S/c4 cdaf31c429b1c4e1599cc4b695d1b71c5ae1ba2b 2>&1 | tail -1; cd $S/c4 && git log --oneline f7ef2c3..HEAD | cat; git diff --stat f7ef2c3 HEAD | cut -c1-150; (pnpm install --frozen-lockfile --ignore-scripts > $S/c4-install.log 2>&1; cd packages/contracts && node --import tsx src/build.ts >> $S/c4-install.log 2>&1; cd ../../apps/authority && node scripts/prepare-gates.mjs >> $S/c4-install.log 2>&1; echo "exit $?" >> $S/c4-install.log) &
+cd /home/user && gh api repos/aestheticfunction/dspack-studio/pulls/161 --jq '"state=\(.state) draft=\(.draft) merged=\(.merged) head=\(.head.sha) base=\(.base.sha)"'; gh api repos/aestheticfunction/dspack-studio/actions/runs/47222004895 --jq '"run head_sha=\(.head_sha) status=\(.status) conclusion=\(.conclusion) attempt=\(.run_attempt)"'; gh api "repos/aestheticfunction/dspack-studio/actions/runs/47222004895/jobs?per_page=50" --jq '.jobs[] | "\(.name)\t\(.conclusion)\t\(.id)"'
+-------- output
+Exit code 1
+scratch-present
+From https://github.com/aestheticfunction/dspack-studio
+ * branch            cdaf31c429b1c4e1599cc4b695d1b71c5ae1ba2b -> FETCH_HEAD
+HEAD is now at cdaf31c S3 remediation record: state the HTTP/MCP equivalence check exactly
+cdaf31c S3 remediation record: state the HTTP/MCP equivalence check exactly
+b70379e S3 remediation record: readiness correction, PINS deviation, decisions 210 to 212
+a1c2962 S3 remediation: task readiness reports current execution eligibility
+d40d54b S3 independent review: preserved verbatim, with its probes and evidence
+ apps/authority/src/agent/discovery.ts              |   41 +-
+ apps/authority/src/execution.ts                    |   11 +
+ apps/authority/test/s3-core.test.ts                |  135 +-
+ apps/authority/test/s3-discovery.test.ts           |   10 +-
+ apps/authority/test/s3-mcp.test.ts                 |   71 +-
+ docs/repositioning/DECISIONS.md                    |   10 +
+ docs/repositioning/README.md                       |    2 +-
+ docs/repositioning/s3/PINS.md                      |   22 +-
+ docs/repositioning/s3/README.md                    |   58 +-
+ docs/repositioning/s3/mutations.py                 |    3 +-
+ docs/repositioning/s3/remediation/README.md        |  178 ++
+ .../repositioning/s3/remediation/failing-first.txt |  142 ++
+ docs/repositioning/s3/remediation/mutations.py     |   52 +
+ docs/repositioning/s3/remediation/mutations.txt    |   49 +
+ docs/repositioning/s3/review/PROVENANCE.md         |  203 ++
+ docs/repositioning/s3/review/REQUEST.md            |  284 +++
+ docs/repositioning/s3/review/REVIEW.md             |  124 +
+ docs/repositioning/s3/review/evidence.txt          | 2368 ++++++++++++++++++++
+ .../repositioning/s3/review/probes/c3-mutations.py |   34 +
+ .../s3/review/probes/d1-discovery.probe.test.ts    |  147 ++
+ .../s3/review/probes/d2-lifecycle.probe.test.ts    |   37 +
+ .../s3/review/probes/d3-void.probe.test.ts         |   31 +
+ docs/repositioning/s3/review/probes/drive.cjs      |   46 +
+ .../s3/review/probes/h1-order.probe.test.ts        |   24 +
+ .../s3/review/probes/m1-mcp.probe.test.ts          |  162 ++
+ .../s3/review/probes/n1-races.probe.test.ts        |   85 +
+ .../s3/review/probes/n2-void.probe.test.ts         |   26 +
+ .../s3/review/probes/p0-setup-trimmed.sh           |   54 +
+ .../superseded/214318-n1-races.probe.test.ts       |   84 +
+ .../superseded/214332-n1-races.probe.test.ts       |   85 +
+ .../superseded/214541-zz-compat.probe.test.ts      |   57 +
+ .../superseded/214605-zz-compat.probe.test.ts      |   55 +
+ .../probes/superseded/215021-d3-void.probe.test.ts |   28 +
+ .../s3/review/probes/zz-compat.probe.test.ts       |   55 +
+ .../s3/review/render/1.0-reserve-hotel.png         |  Bin 0 -> 138367 bytes
+ docs/repositioning/s3/review/summary.json          |  261 +++
+ 36 files changed, 4989 insertions(+), 45 deletions(-)
+state=open draft=true merged=false head=cdaf31c429b1c4e1599cc4b695d1b71c5ae1ba2b base=f3c1f2a048d078fe5b630d792e25fae8fa463619
+run head_sha=cdaf31c429b1c4e1599cc4b695d1b71c5ae1ba2b status=completed conclusion=success attempt=1
+{
+  "message": "Server Error"
+}
+gh: Server Error (HTTP 502)
+[1]+  Done                    ( pnpm install --frozen-lockfile --ignore-scripts > $S/c4-install.log 2>&1; cd packages/contracts && node --import tsx src/build.ts >> $S/c4-install.log 2>&1; cd ../../apps/authority && node scripts/prepare-gates.mjs >> $S/c4-install.log 2>&1; echo "exit $?" >> $S/c4-install.log )  (wd: /tmp/claude-0/-home-user/28770dab-54ea-5a39-8a72-13428763122b/scratchpad/c4)
+(wd now: /home/user)
+
+======== #2 | call 00:33:43.315 | result 00:33:43.505 | toolu_01MjFHZtoVeF5gzPqbNuUfop | Check the install and read the source correction
+-------- command
+S=/tmp/claude-0/-home-user/28770dab-54ea-5a39-8a72-13428763122b/scratchpad; tail -3 $S/c4-install.log; cd $S/c4 && git diff f7ef2c3 HEAD -- apps/authority/src | cut -c1-1100
+-------- output
+contracts build clean
+prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+exit 0
+diff --git a/apps/authority/src/agent/discovery.ts b/apps/authority/src/agent/discovery.ts
+index ac35fa1..33a0e92 100644
+--- a/apps/authority/src/agent/discovery.ts
++++ b/apps/authority/src/agent/discovery.ts
+@@ -15,9 +15,12 @@
+  * toolchain transition applies to the next request, and to one whose preparation it overtook.
+  *
+  * Readiness is declaration-based and deterministic (composer-core discovery: `stepReadiness`, the one selection rule).
+- * A task is executable only if every step resolves to exactly one exact version and its consequential step's version
+- * has a reviewed confirmation contract in the server's registry (confirmation-contracts.ts): never otherwise. Nothing
+- * here plans, infers, writes a definition, enrols one in the registry or substitutes another version.
++ * A task is ready if every step resolves to exactly one exact version. It is executable only if, besides, its
++ * consequential step's version has a reviewed confirmation contract in the server's registry (confirmation-contracts.ts),
++ * the credential holds every scope carrying the task out needs (execution.ts `scopesFor`), and no toolchain transition
++ * is pending (the barrier the session route checks): never otherwise (S3 remediation). Both are evaluated in the commit,
++ * and are advice for this request, not a reservation. Nothing here plans, infers, writes a definition, enrols one in the
++ * registry or substitutes another version.
+  *
+  * What an answer never holds: a private value, a credential or its hash, an unpublished definition, another audience's
+  * publication, another credential's record, a diagnostic or reason text, an example, or anything a client sent.
+@@ -29,7 +32,7 @@ import { contractOf, type DiscoveredComposition, type StepRequirement } from "@d
+ import { contractFor } from "../confirmation-contracts";
+ import type { AgentPrincipal } from "../directory";
+ import { storedDefinition } from "../engine";
+-import { pinsText, PUBLICATION_COLS, type Core, type Gate, type PublicationRow } from "../execution";
++import { pinsText, PUBLICATION_COLS, scopesFor, type Core, type Gate, type PublicationRow } from "../execution";
+ import { log } from "../log";
+ import { Refusal } from "../refusals";
+ import { check, PROTOCOLS, read, type Protocol } from "../schema";
+@@ -193,8 +196,10 @@ export class Discovery {
+ 
+   /**
+    * Whether a task can run now for this credential, in one A2UI version: each step's exact version by the one
+-   * selection rule over what this credential may discover, and whether its consequential step has a reviewed
+-   * confirmation contract. `executable` only when both hold; then `session` is exactly what opens a session for it.
++   * selection rule over what this credential may discover (`ready`), and whether this credential could carry it out
++   * now (`executable`: a reviewed confirmation contract, the scopes, no pending transition). Only when executable is
++   * `session` exactly what opens a session for it. The commit reads the credential's scopes and the transition state as
++   * the execution routes do; a discover-only credential still reads every declaration.
+    */
+   async checkTask(a: AgentPrincipal, taskId: string | undefined, raw: unknown) {
+     const op = "discovery.task";
+@@ -208,8 +213,8 @@ export class Discovery {
+       "discover",
+       op,
+       null,
+-      (tx, c) => this.live(tx, c.audience_id, prepared).filter((p) => !p.unsafe),
+-      (_tx, _c, live: Prepared[]) => ({ subject: `${task.contract.id}@${task.contract.version}`, result: { ...this.head(), ...readiness(task, b.protocolVersion, live) } }),
++      (tx, c) => ({ live: this.live(tx, c.audience_id, prepared).filter((p) => !p.unsafe), standing: { scopes: JSON.parse(c.scopes_json) as string[], transition: a.toolchain.transition } }),
++      (_tx, _c, now: { live: Prepared[]; standing: ExecutionStanding }) => ({ subject: `${task.contract.id}@${task.contract.version}`, result: { ...this.head(), ...readiness(task, b.protocolVersion, now.live, now.standing) } }),
+     );
+   }
+ }
+@@ -227,8 +232,18 @@ function taskEntry(t: ServerTask) {
+ 
+ type StepAnswer = { step: string; title: string; select: StepRequirement["select"]; composition?: string; ok: boolean; reference?: DiscoveredComposition["reference"]; code?: string; candidates: StepCandidate[] };
+ 
+-/** Readiness from what stands now: pure over the live versions (composer-core's rule), the task and the registry. */
+-export function readiness(task: ServerTask, protocol: Protocol, live: Prepared[]) {
++/** What carrying a task out needs of this request beyond its declarations, as the commit read it. */
++export interface ExecutionStanding {
++  scopes: readonly string[];
++  transition: boolean;
++}
++
++/**
++ * Readiness from what stands now: pure over the live versions (composer-core's rule), the task, the registry and the
++ * credential's execution standing. When several things stop a ready task, the code names the first, in this order: no
++ * reviewed confirmation contract, a missing scope (`forbidden`), a pending transition (`authority-unavailable`).
++ */
++export function readiness(task: ServerTask, protocol: Protocol, live: Prepared[], standing: ExecutionStanding) {
+   const usable = live.filter((p) => !p.privateInput);
+   const catalog = { compositions: usable.map((p) => p.description) };
+   const restricted = live.filter((p) => p.privateInput).map((p) => p.description);
+@@ -256,8 +271,10 @@ export function readiness(task: ServerTask, protocol: Protocol, live: Prepared[]
+   const declaredStates = p?.definition.actions.find((x) => x.name === action && x.consequential)?.states ?? [];
+   const contract = p ? declaredStates.map((state) => contractFor({ task: { id: task.contract.id, version: task.contract.version, action }, composition: p.composition, version: p.version, definitionSha256: p.definitionSha256, actions: p.definition.actions, state })).find((x) => x !== null) : null;
+   const confirmation = !p ? "unresolved" : contract ? "reviewed" : "missing";
+-  const executable = ready && confirmation === "reviewed";
+-  if (ready && !executable) code = "no-confirmation-contract";
++  const missing = scopesFor(task).filter((s) => !standing.scopes.includes(s));
++  const stopped = confirmation !== "reviewed" ? "no-confirmation-contract" : missing.length > 0 ? "forbidden" : standing.transition ? "authority-unavailable" : null;
++  const executable = ready && stopped === null;
++  if (ready && stopped !== null) code = stopped;
+   return {
+     task: { id: task.contract.id, version: task.contract.version },
+     protocolVersion: protocol,
+diff --git a/apps/authority/src/execution.ts b/apps/authority/src/execution.ts
+index 898c8ec..42c0c6d 100644
+--- a/apps/authority/src/execution.ts
++++ b/apps/authority/src/execution.ts
+@@ -187,6 +187,17 @@ const TOOL_COLS = `id, session_id, tool, ok, code, output_json, entity_key, comm
+ /** The gates every agent operation passes, as agent/discovery.ts uses them (S3). */
+ export type Gate = Pick<Execution, "authenticateFirst" | "decide">;
+ 
++/**
++ * The scopes carrying a declared task out needs, by the execution routes' own checks below (S3 remediation): `session`
++ * to open its session, issue its surfaces, call its tools and read its records, and `act` to relay its actions, the
++ * consequential one among them. The discover scope implies neither.
++ */
++export function scopesFor(task: ServerTask): Scope[] {
++  const needs: Scope[] = ["session"];
++  if (Object.values(task.contract.steps).some((s) => s.actions.length > 0)) needs.push("act");
++  return needs;
++}
++
+ /** What the execution layer needs from the object (project.ts). */
+ export interface Core {
+   store: Store;
+Shell cwd was reset to /home/user
+
+======== #3 | call 00:33:52.978 | result 00:33:53.263 | toolu_014i1nqDMNLtCaf4GEmbXWyV | Read the correction record, the PINS change and decisions 210–212
+-------- command
+S=/tmp/claude-0/-home-user/28770dab-54ea-5a39-8a72-13428763122b/scratchpad; cd $S/c4 && cut -c1-1300 docs/repositioning/s3/remediation/README.md; git diff f7ef2c3 HEAD -- docs/repositioning/s3/PINS.md | grep "^[+-]" | cut -c1-700; sed -n '/| 210 /,/| 212 /p' docs/repositioning/DECISIONS.md | cut -c1-900
+-------- output
+# S3 remediation: task readiness reports current execution eligibility
+
+The independent review of S3 at `f7ef2c3` accepted it with one condition ([../review/REVIEW.md](../review/REVIEW.md)).
+The product owner accepted the review and asked for the condition to be resolved before integration, together with a
+closely related scope observation (decision 210). This is that correction. It is local and synthetic like the rest of
+S3: nothing is deployed, provisioned or merged.
+
+## 1. What was wrong
+
+A task check (`POST /agent/v1/tasks/{task}/check`, and MCP's `check_task`, which is the same operation) could answer
+`executable: true` with a `session` body when the authority already knew that opening the session would be refused.
+
+| Case | Answered | The session route then |
+| --- | --- | --- |
+| A toolchain transition is pending (the review's condition) | `executable: true` and a `session` body | Refuses `authority-unavailable` until the transition ends |
+| The credential has only `discover` (the review's non-blocking observation) | `executable: true` and a `session` body | Refuses `forbidden` |
+| The credential has `session` but not `act` | `executable: true` and a `session` body | Opens it, and then refuses every action `forbidden` |
+
+None of this was a security defect: the execution routes failed closed. But readiness said a task could be carried out
+when the server knew it could not, which is what S3's readiness is for.
+
+## 2. The correction
+
+The change is in the one authoritative discovery operation, so HTTP and MCP answer identically. Two files changed:
+
+- **`apps/authority/src/execution.ts`:** `scopesFor(task)`, the scopes carrying a declared task out needs, by the
+  execution routes' own checks. `session` is needed to open the task's session, issue its surfaces, call its tools and
+  read its records. `act` is needed to relay its actions, the consequential one among them. For both declared tasks this
+  is `session` and `act`. The `discover` scope implies neither.
+- **`apps/authority/src/agent/discovery.ts`:** `checkTask` reads, in its commit, the credential's own scopes from its
+  stored row and the transition state from the request's principal. `readiness()` then decides `executable` from them.
+
+**Structural readiness is unchanged.** `ready` still means every step resolves to exactly one exact version, with the
+existing codes `none`, `ambiguous` and `private-input-unsupported`. The steps, their references and candidates, and the
+consequential step's contract are all still reported.
+
+**Execution eligibility is new.** A ready task is `executable` only when all three hold:
+
+1. a reviewed confirmation contract in S2b's registry (unchanged, still the authority);
+2. every scope in `scopesFor(task)`;
+3. no pending toolchain transition.
+
+Otherwise the answer is `ready: true`, `executable: false` and `session: null`, with the code of the first condition
+that fails. The order is fixed:
+
+| Order | Code | When | Retrying helps? |
+| --- | --- | --- | --- |
+| 1 | `no-confirmation-contract` | The consequential version has no reviewed contract | No: the registry must change |
+| 2 | `forbidden` | The credential lacks `session` or `act` | No: another credential is needed |
+| 3 | `authority-unavailable` | A toolchain transition is pending | Yes, after the transition |
+
+When a task is not ready, its step code is given, and it comes before all three.
+
+**The transition state and its ordering.** The check reads `toolchain.transition` from the principal the Worker built
+from the directory for this request. That is the same state the session route's barrier reads, and it is read in the
+same place: inside the commit. The task check therefore claims exactly what the session route would decide for the same
+observation, and no more. It is advice for this request, not a reservation: a transition can begin or end between the
+check and the session. The barrier itself is unchanged and stays authoritative. It still stops session opening, surface
+issue and consequential acceptance during a transition, and reads go on.
+
+**The scopes.** They are read from the credential's row in the same commit that authenticates it, so a revoked
+credential is `unauthenticated`, as before, and never a readiness answer. A discover-only credential still reads every
+composition, reference and task declaration, and every step's resolution. It only never receives a session body.
+
+**Unchanged.** The execution routes' own checks all stay authoritative: session, surface, tool, action, publication,
+approval, scope, capacity and the barrier. So do the confirmation-contract registry, the HTTP and MCP contracts' shapes,
+caching (`no-store`, `ttlMs: 0`), the independent agent and renderer, exact-reference discovery, and the historical
+protocol baselines.
+
+## 3. Tests
+
+The tests were written first. Against the unchanged source, 9 failed and 69 passed ([failing-first.txt](failing-first.txt)).
+
+| Required case | Test | Runtime |
+| --- | --- | --- |
+| An otherwise executable task during a pending transition | `s3-core`: "while a transition is pending, … ready but not executable, and session opening stays barred" (the updated test); `s3-mcp`: "during a real pending transition …" | Node core; Worker runtime, real `beginTransition` |
+| A discover-only credential | `s3-core`: "a discover-only credential: ready, not executable, `forbidden` …"; `s3-mcp`: "each standing, outside a transition …" | Both |
+| A credential that can open sessions but lacks `act` | `s3-core`: "a credential that can open a session but not relay actions …" (the action route refuses it `forbidden`); `s3-mcp`: "each standing …" | Both |
+| A fully scoped credential, no transition | `s3-core`: "a fully scoped credential with no pending transition …" (its `session` opens); `s3-mcp`: "each standing …" | Both |
+| An abandoned transition restores eligibility where existing authority still stands | `s3-core`: "an abandoned transition restores eligibility …, and only there" (a version withdrawn during the transition stays gone); `s3-mcp`: "during a real pending transition …" (abandoned, the session opens) | Both |
+| A new toolchain epoch revives no earlier publication | `s3-core`: "activating a new toolchain epoch revives nothing published under the earlier one" | Node core |
+| HTTP and MCP equivalent | `s3-mcp`: every new case asserts that `check_task`'s structured result deep-equals the route's parsed result, for each standing, during a real transition and after it; the existing equivalence test now covers a discover-only and a fully scoped credential | Worker runtime |
+| Credential revocation and publication standing | `s3-core`: "current credential revocation and publication standing …"; and the existing `s3-discovery` and `s3-mcp` revocation tests, now with fully scoped credentials | Both |
+| Precedence | `s3-core`: "a missing scope is named before a pending transition"; `s3-mcp`: "a missing confirmation contract is named before a missing scope or a pending transition" (under a real transition) | Both |
+| A damaged publication record | `s3-core`: two tests, below | Node core |
+
+**The damaged publication record.** The review found that replacing the publication-standing check with "a row exists"
+passed every S3 test (its K2). The routes end publications eagerly, so in every state they can reach the two checks
+agree. Two Node-core tests now damage hotel-results' publication directly in storage, after dropping the guard that
+forbids it. Each record is left in place, unrevoked, for the credential's audience and the requested A2UI version:
+
+- the reviewer's own damage (`n2-void`): stamped with another toolchain epoch;
+- citing an approval that is not the one standing for its definition.
+
+In both cases the version is not listed, its reference check is `ineligible`, and the task is not ready. Control R5
+replaces the standing check with a row-existence check, and exactly these two tests fail. This is a regression test
+only, not storage hardening.
+
+**Existing tests changed, and why.** Only tests whose expectations encoded the corrected behaviour changed:
+
+- `s3-core`, the pending-transition test: it asserted `executable: true` during a transition. It now asserts the
+  correction, and that the barrier still refuses the session.
+- Seven tests asserted `executable: true` (or opened the returned session) with a credential lacking `session` or
+  `act`. They now use a fully scoped credential; what they test is otherwise unchanged:
+  - `s3-core`: "a superseded toolchain";
+  - `s3-discovery`: "each task is executable …", the withdrawal test, the publication-revocation test, and "a valid
+    discovery, then a revocation before the session";
+  - `s3-mcp`: the route-equivalence test, which now checks both standings, and the withdrawal test.
+
+No unrelated test changed.
+
+## 4. Mutation controls
+
+Five focused controls ([mutations.py](mutations.py), [mutations.txt](mutations.txt)) were run on the final test files.
+All five were killed:
+
+| | Protection removed | Killed by |
+| --- | --- | --- |
+| R1 | The transition check | 4 tests: the transition cases, in both runtimes |
+| R2 | The scope check (discover alone implies execution) | 6 tests: discover-only and session-without-`act`, in both runtimes, and precedence |
+| R3 | `act` in the required scopes (session alone implies consequential execution) | 2 tests: session-without-`act`, in both runtimes |
+| R4 | `session: null` when not executable | 10 tests |
+| R5 | Publication standing, replaced by a row-existence check | The two damaged-publication tests, exactly |
+
+The historical catalogue was not rerun. Only S3's M4, whose source pattern moved with this change, was updated in
+[../mutations.py](../mutations.py) and run alone. It is still killed.
+
+The review's other two survivors are accepted as redundant guards (decision 211): the early scope check, and the
+protocol match inside the reference check.
+
+## 5. Verification
+
+| Check | Result |
+| --- | --- |
+| `apps/authority` typecheck | Clean |
+| The authority suite | 417 passed, 3 gated skipped (S3's 405, plus 12 new) |
+| The S3 suites (`s3-core`, `s3-mcp`, `s3-discovery`) | 79 passed |
+| The independent agent (`S3_INTEROP=1`) | 4 passed: 2 A2UI versions, 8 journeys, 190 of 190 checks |
+| The validators on the committed transcripts | Unchanged: MCP 146 pass and 1 `n/a`, A2UI 166, AG-UI 128, all controls caught |
+| The validators on this run's fresh transcripts | The same counts, all controls caught |
+| `pnpm -r typecheck` | Clean |
+| Exact-head PR CI | In the PR description |
+
+**No evidence was regenerated.** The independent agent uses a fully scoped credential outside any transition, so every
+answer it received keeps its earlier shape. The committed transcripts, `validation.json` and `interop/run/result.json`
+therefore stand as recorded. A fresh run's transcripts pass the same validators with the same counts. As instructed, the
+startup benchmark was not repeated. The change adds one array filter and two field reads to a commit that already ran,
+and no request-time code generation.
+
+## 6. Also corrected
+
+[../PINS.md](../PINS.md) now lists the empty `requested` value in unsupported-revision errors as a recorded deviation,
+next to the OAuth deviation. It explains that the schema requires the field, that the endpoint never repeats a value a
+client sent, and which control guards it.
+
+## 7. Deferred, not changed here
+
+These are deployment-hardening requirements (decision 211). [../README.md](../README.md) section 18 lists them with the
+earlier ones:
+
+- **MCP authentication and validation order.** The MCP endpoint validates before it authenticates. A well-formed but
+  unknown or revoked credential gets static answers instead of 401: a tool error for invalid arguments, 400 for an
+  unknown tool, 404 for `initialize`. Nothing project-specific is disclosed. Align this with the HTTP routes, which
+  authenticate first, while keeping the transport errors the revision requires.
+- **Cross-audience timing on reference checks.** Preparation reads publications to any audience before the commit
+  narrows to the caller's, so timing could differ for another audience's version. This comes from reading the code and
+  is not measured; it needs investigation.
+- **The session route's definition-existence disclosure,** carried forward from S2b.
+- **Rate limits and usage counters.**
+- **The external MCP authorization decision:** OAuth, or the authority's own credential.
+
+The oversized-candidate `EPIPE` race in `lifecycle.test.ts` remains separate test-harness maintenance, after S3 is
+integrated. It is not fixed in this PR.
+
+## 8. Status
+
+This is ready for the diff-only check, which is confined to these corrections. PR #161 stays a draft. There is no
+merge, authority deployment, provisioning, paid inference, real tool, new infrastructure or designer-facing change.
+--- a/docs/repositioning/s3/PINS.md
++++ b/docs/repositioning/s3/PINS.md
+-  `Mcp-Name`. Each must match the body, or the answer is `-32020`. An unsupported version gets `-32022` with the list of
+-  supported versions.
++  `Mcp-Name`. Each must match the body, or the answer is `-32020`. An unsupported version gets HTTP 400 and `-32022`,
++  with `data.supported` listing the supported versions. `data.requested` is always empty: see the second recorded
++  deviation below.
+-**Recorded deviation.** The revision says HTTP servers *should* support its OAuth authorization. This endpoint does not.
+-It authenticates with the authority's own project credential (`Authorization: Bearer`), the one every agent route uses.
+-A refusal is HTTP 401 with `WWW-Authenticate: Bearer` and a JSON-RPC error code of the server's own, outside the
+-reserved range. MCP OAuth would need an authorization server, which is a deployment decision and out of S3's scope.
++**Recorded deviation: no MCP OAuth.** The revision says HTTP servers *should* support its OAuth authorization. This
++endpoint does not. It authenticates with the authority's own project credential (`Authorization: Bearer`), the one every
++agent route uses. A refusal is HTTP 401 with `WWW-Authenticate: Bearer` and a JSON-RPC error code of the server's own,
++outside the reserved range. MCP OAuth would need an authorization server, which is a deployment decision and out of
++S3's scope.
++
++**Recorded deviation: the requested version is deliberately empty.** In the revision's
++`UnsupportedProtocolVersionError`, `data` requires both `requested` and `supported`, and `requested` is described as
++"the protocol version that was requested by the client". This endpoint always sends `"requested": ""`, whatever the
++client sent, because it never repeats a value a client sent (S3's disclosure rule), and an unsupported version is such a
++value. The field is present, so the error still validates against the schema; it only does not say what was asked,
++which the client already knows. Control M9 (`mutations.py`) fails if the value is echoed. *(Listed here in the S3
++remediation: the independent review found it described in the README but missing from this page's deviations.)*
+| 210 | The independent S3 review | **Accepted by the product owner: ACCEPT WITH CONDITIONS.** All four S0 acceptance criteria are met. The independent-agent demonstration, authenticated discovery, the MCP transport, authorization, rendering and the protocol-conformance evidence are accepted. The review is preserved verbatim with its exact reviewed head, its probes rebuilt from the review session's transcript, its mutation controls and evidence, in a separate documentation commit | The readiness condition must be resolved before integration. Nothing that could not be recovered was reconstructed; what is missing is listed |
+| 211 | Task readiness, corrected | **`executable` is current execution eligibility; `ready` stays structural.** In the one discovery operation (HTTP and MCP alike), a ready task is executable only with a reviewed confirmation contract, every scope its execution needs (`scopesFor`: `session`, and `act` for its actions), and no pending toolchain transition, read in the commit from the state the session route's barrier reads. Otherwise `ready: true`, `executable: false`, `session: null`, and the first failing code in a fixed order: `no-confirmation-contract`, `forbidden`, `authority-unavailable`. Failing-first tests, five focused mutations killed, and a Node-core regression for a damaged publication record (two damages; the row-existence mutation is killed by exactly those). The empty `requested` in unsupported-revision errors is listed among PINS.md's deviations. The review's two other su
+| 212 | Status | **Ready for the diff-only check of the remediation.** PR #161 stays a draft | No merge, authority deployment or provisioning, paid inference, real tools, new infrastructure or designer-facing work. Every earlier deployment requirement stands |
+Shell cwd was reset to /home/user
+
+======== #4 | call 00:33:57.380 | result 00:33:57.540 | toolu_01KGiZqf9VkzbpbbhEHWgSDf | Check each execution route's scope requirement and transition barrier; start the suite
+-------- command
+S=/tmp/claude-0/-home-user/28770dab-54ea-5a39-8a72-13428763122b/scratchpad; cd $S/c4/apps/authority && grep -n 'authenticateFirst(a, "\|this.decide(' -A2 src/execution.ts | grep -n '"session"\|"act"\|"discover"\|null,$\|const op\|authenticateFirst' | cut -c1-140; grep -n 'const op = "' src/execution.ts | cut -c1-100; grep -n "transition" src/execution.ts | cut -c1-220; (cd $S/c4/apps/authority && timeout 1200 npx vitest run test/ > $S/authority-test-c4.log 2>&1; echo "exit $?" >> $S/authority-test-c4.log) &
+-------- output
+1:463:    this.authenticateFirst(a, "session", op);
+7:493-      "session",
+9:526:    this.authenticateFirst(a, "session", op);
+12:529-      "session",
+14:546:    this.authenticateFirst(a, "session", op);
+20:613-      "session",
+22:690:    this.authenticateFirst(a, "session", op);
+23:691-    const s0 = this.store.commit((tx) => this.live(tx, this.principal(tx, a, "session", op, sessionId ?? null), sessionId));
+28:719-      "session",
+30:777:    this.authenticateFirst(a, "act", op);
+36:815-      "act",
+38:945:    this.authenticateFirst(a, "session", op);
+41:948-      "session",
+43:973:    if (via === "mcp") this.authenticateFirst(a, "discover", op);
+44:974:    this.authenticateFirst(a, "session", op);
+47:977-      "session",
+462:    const op = "session.open";
+525:    const op = "session.end";
+545:    const op = "surface.issue";
+689:    const op = "tool.call";
+776:    const op = "action.submit";
+944:    const op = "commitment.read";
+972:    const op = "completeness.read";
+465:    if (a.toolchain.transition) throw new Refusal("authority-unavailable");
+497:        if (a.toolchain.transition) throw new Refusal("authority-unavailable");
+547:    if (a.toolchain.transition) throw new Refusal("authority-unavailable");
+617:        if (a.toolchain.transition) throw new Refusal("authority-unavailable");
+824:      (tx, c, s: SessionRow) => this.accept(tx, c, s, parsed, event, prepared, task, cfg, a.toolchain.transition),
+831:  private accept(tx: Tx, c: CredentialRow, s: SessionRow, parsed: ReturnType<typeof parseActionMessage>, event: ActionEvent | null, prepared: { definition: CompositionDefinition; governed: Pins; operation?: { id: str
+862:    // 2. The barrier: no consequential acceptance while a transition is pending.
+863:    if (bound?.consequential && transition) return refuse(new Refusal("authority-unavailable"));
+Shell cwd was reset to /home/user
+
+======== #5 | call 00:34:08.628 | result 00:34:08.870 | toolu_01HAPryvnuvRenanHKwEVEJ6 | Read the new Worker-runtime tests to see how a real transition is driven
+-------- command
+S=/tmp/claude-0/-home-user/28770dab-54ea-5a39-8a72-13428763122b/scratchpad; cd $S/c4/apps/authority && git diff f7ef2c3 HEAD -- test/s3-mcp.test.ts | grep "^+" | cut -c1-420 | head -70
+-------- output
++++ b/apps/authority/test/s3-mcp.test.ts
++import { abandonTransition, beginTransition } from "../src/toolchain";
++import { boundsOf, persistedBytes } from "./harness";
++import { Agent, ESTIMATE_REFS, execWorld, HOTEL_REFS, hotelJourney, hotelResultsV3, pilot, refOf, type Pilot, type Protocol } from "./s2b";
++        // The same answer by either way in, for each standing: a discover-only credential's task is ready, not
++        // executable (S3 remediation); a fully scoped one's is executable.
++        for (const [agent, executable] of [[discoverer, false], [full, true]] as const) {
++          const ct = note("check_task", await mcp(w, agent.text, toolCall("check_task", { task, version: 1, protocolVersion: protocol })));
++          const route = (await agent.call("POST", `tasks/${task}/check`, { protocolVersion: protocol, version: 1 })).json.result;
++          expect(structured(ct)).toEqual(route);
++          expect(structured(ct)).toMatchObject({ ready: true, executable, ...(executable ? {} : { code: "forbidden", session: null }) });
++        }
++    const a = await Agent.issue(px, ["discover", "session", "act"]);
++describe("task readiness is current execution eligibility, the same over HTTP and MCP (S3 remediation)", () => {
++  const body = { protocolVersion: "0.9.1", version: 1 };
++  /** The task check by both ways in, which must agree; the HTTP answer. */
++  async function both(agent: Agent, task = "reserve-hotel"): Promise<Json> {
++    const http = await agent.call("POST", `tasks/${task}/check`, body);
++    seen.push({ what: "task check", text: http.text });
++    expect(http.status, http.text).toBe(200);
++    const viaMcp = note("check_task", await mcp(w, agent.text, toolCall("check_task", { task, ...body })));
++    expect(viaMcp.json.result).not.toHaveProperty("isError");
++    expect(structured(viaMcp)).toEqual(http.json.result);
++    return http.json.result;
++  }
++
++  it("each standing, outside a transition: discover-only and session-without-act are `forbidden`; full scopes are executable", async () => {
++    const noAct = await Agent.issue(pl, ["discover", "session"]);
++    for (const agent of [discoverer, noAct]) expect(await both(agent)).toMatchObject({ ready: true, executable: false, code: "forbidden", session: null, consequential: { confirmation: "reviewed" } });
++    const r = await both(full);
++    expect(r).toMatchObject({ ready: true, executable: true });
++    expect(r).not.toHaveProperty("code");
++    expect(r.session).toEqual({ protocolVersion: "0.9.1", task: { id: "reserve-hotel", version: 1 }, references: [refOf(pl, "hotel-search", 2, "0.9.1"), refOf(pl, "hotel-results", 3, "0.9.1")] });
++  });
++
++  it("during a real pending transition: ready, not executable, `authority-unavailable`, no session; reads go on; the session barrier stands; abandoning it restores eligibility", async () => {
++    const session = (await both(full)).session;
++    const begun = await beginTransition(await w.a.d1(), "b".repeat(64), boundsOf(), { drainMs: 60_000 });
++    try {
++      expect(await both(full)).toMatchObject({ ready: true, executable: false, code: "authority-unavailable", session: null, consequential: { confirmation: "reviewed" } });
++      // A missing scope is named first (the documented precedence).
++      expect(await both(discoverer)).toMatchObject({ ready: true, executable: false, code: "forbidden", session: null });
++      const listed = note("list_compositions", await mcp(w, full.text, toolCall("list_compositions", { protocolVersion: "0.9.1" })));
++      expect(structured(listed).compositions.length).toBeGreaterThan(0);
++      expect((await full.call("POST", "sessions", session)).json.refusal).toEqual({ code: "authority-unavailable" });
++    } finally {
++      await abandonTransition(await w.a.d1(), begun.epoch);
++    }
++    expect(await both(full)).toMatchObject({ ready: true, executable: true, session });
++    expect((await full.call("POST", "sessions", session)).status).toBe(200);
++  }, 60_000);
++
++  it("precedence: a missing confirmation contract is named before a missing scope or a pending transition", async () => {
++    const p2 = await pilot(w, [HOTEL_REFS[0]!, { composition: "hotel-results", version: 5, upload: hotelResultsV3(5) }], ["0.9.1"]);
++    const agents = [await Agent.issue(p2, ["discover"]), await Agent.issue(p2, ["discover", "session", "act"])];
++    for (const a of agents) expect(await both(a)).toMatchObject({ ready: true, executable: false, code: "no-confirmation-contract", session: null });
++    const begun = await beginTransition(await w.a.d1(), "b".repeat(64), boundsOf(), { drainMs: 60_000 });
++    try {
++      for (const a of agents) expect(await both(a)).toMatchObject({ ready: true, executable: false, code: "no-confirmation-contract", session: null });
++    } finally {
++      await abandonTransition(await w.a.d1(), begun.epoch);
++    }
++  }, 60_000);
++});
++
+Shell cwd was reset to /home/user
+
+======== #6 | call 00:34:12.814 | result 00:34:13.004 | toolu_01CPA7A18orqgwxU1P7nBTHC | Find the operator functions for beginning, abandoning and completing a toolchain transition
+-------- command
+S=/tmp/claude-0/-home-user/28770dab-54ea-5a39-8a72-13428763122b/scratchpad; cd $S/c4/apps/authority && grep -n "^export" src/toolchain.ts | cut -c1-260; grep -n "export function boundsOf" -A4 test/harness.ts | cut -c1-200; grep -rn "completeTransition\|activateTransition\|finishTransition" test/*.ts | head -3 | cut -c1-260
+-------- output
+41:export const DRAIN_MARGIN_MS = 1_000;
+44:export const drainFloorMs = (outgoing: PrincipalBounds, incoming: PrincipalBounds) =>
+47:export class TransitionRefused extends Error {
+67:export async function bootstrapToolchain(db: D1Database, build: string, bounds: PrincipalBounds, nowMs = Date.now()): Promise<{ epoch: 1 }> {
+78:export async function beginTransition(db: D1Database, build: string, bounds: PrincipalBounds, options: { drainMs?: number; nowMs?: number } = {}): Promise<{ epoch: number; notBeforeMs: number; drainMs: number }> {
+102:export async function activateTransition(db: D1Database, epoch: number, nowMs = Date.now()): Promise<{ epoch: number }> {
+120:export async function abandonTransition(db: D1Database, epoch: number, nowMs = Date.now()): Promise<void> {
+125:export async function toolchainState(db: D1Database) {
+test/s1c-transition.test.ts:22:import { activateTransition, beginTransition, bootstrapToolchain, DRAIN_MARGIN_MS, drainFloorMs, TransitionRefused } from "../src/toolchain";
+test/s1c-transition.test.ts:130:    await expect(activateTransition(db, begun.epoch, Date.now() + floor - 1_000)).rejects.toThrow(TransitionRefused);
+test/s1c-transition.test.ts:212:    await activateTransition(db, begun.epoch);
+Shell cwd was reset to /home/user
+
+======== #7 | call 00:34:50.838 | result 00:34:55.329 | toolu_01CzPamMKGTbJW3YuuPk3US5 | Probe the corrected readiness on the Node core: transition, scopes, precedence and standing
+-------- command
+S=/tmp/claude-0/-home-user/28770dab-54ea-5a39-8a72-13428763122b/scratchpad; mkdir -p $S/c4/apps/authority/review6; cd $S/c4/apps/authority && cat > review6/q1-readiness.probe.test.ts <<'EOF'
+/** Diff-only review of the S3 readiness correction (untracked), Node core. */
+import { beforeAll, describe, expect, it, vi } from "vitest";
+import type { Engine } from "../src/engine";
+import { scopesFor } from "../src/execution";
+import { SERVER_TASKS } from "../src/tasks";
+import { realEngine } from "../test/core";
+import { project, submit, toConfirmation, type Project } from "../test/s2b-core";
+
+type Json = Record<string, any>;
+const mode = vi.hoisted(() => ({ noContract: false }));
+vi.mock("../src/confirmation-contracts", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../src/confirmation-contracts")>();
+  return { ...actual, contractFor: (...args: Parameters<typeof actual.contractFor>) => (mode.noContract ? null : actual.contractFor(...args)) };
+});
+let real: Engine;
+beforeAll(async () => { vi.spyOn(console, "log").mockImplementation(() => {}); real = await realEngine(); });
+type Cred = Awaited<ReturnType<Project["credential"]>>;
+const task = async (s: Project, c: Cred) => { const r = await s.call(c.principal(), "discovery-task", { protocolVersion: "0.9.1", version: 1 }, { params: { task: "reserve-hotel" } }); return r.ok ? (r.result as Json) : { refusal: r.refusal }; };
+const brief = (x: Json) => (x.refusal ? JSON.stringify(x.refusal) : JSON.stringify({ ready: x.ready, executable: x.executable, code: x.code ?? null, session: x.session === null ? null : "present", steps: x.steps.map((s: Json) => (s.ok ? `${s.reference.composition}@${s.reference.version}` : s.code)).join(",") }));
+const list = async (s: Project, c: Cred) => { const r = await s.call(c.principal(), "discovery-compositions", undefined, { params: { protocol: "0.9.1" } }); return r.ok ? ((r.result as Json).compositions as Json[]).map((x) => `${x.reference.composition}@${x.reference.version}`).join(",") : JSON.stringify(r.refusal); };
+const open = async (s: Project, c: Cred, body: Json | null) => { const r = await s.call(c.principal(), "session-open", body ?? { protocolVersion: "0.9.1", task: { id: "reserve-hotel", version: 1 }, references: [s.refs["hotel-search"], s.refs["hotel-results"]] }); return r.ok ? "opened" : JSON.stringify(r.refusal); };
+
+describe("Q1", () => {
+  it("scopesFor against the tasks", () => {
+    console.info("Q1 scopesFor:", JSON.stringify(Object.fromEntries(Object.entries(SERVER_TASKS).map(([k, t]) => [k, scopesFor(t)]))));
+  });
+
+  it("T: a pending transition, abandoned, and completed", async () => {
+    const s = await project(real);
+    const full = await s.credential(["discover", "session", "act"]);
+    const before = await task(s, full);
+    s.setTransition(true);
+    const during = await task(s, full);
+    const reads = { list: await list(s, full), tasks: (await s.call(full.principal(), "discovery-tasks", undefined)).ok, reference: (await s.call(full.principal(), "discovery-reference", { protocolVersion: "0.9.1", reference: s.refs["hotel-results"] })).ok, standing: (await s.call(full.principal(), "mcp-standing", undefined)).ok };
+    console.info(`Q1 T before: ${brief(before)} | pending: ${brief(during)} | keys ${JSON.stringify(Object.keys(during))} | reads while pending: ${JSON.stringify(reads)} | session with the earlier body: ${await open(s, full, before.session)}`);
+    expect(during).toMatchObject({ ready: true, executable: false, code: "authority-unavailable", session: null });
+    s.setTransition(false);
+    const after = await task(s, full);
+    console.info(`Q1 T abandoned: ${brief(after)} | same session body as before: ${JSON.stringify(after.session) === JSON.stringify(before.session)} | opens: ${await open(s, full, after.session)}`);
+    // A transition during which a publication is revoked, then abandoned: eligibility returns only where authority still stands.
+    s.setTransition(true);
+    const revoked = await s.call(s.owner, "unpublish", undefined, { params: { publication: s.publications["hotel-results"] } });
+    const mid = await task(s, full);
+    s.setTransition(false);
+    console.info(`Q1 T publication revoked while pending: revoke ${revoked.ok ? "ok" : JSON.stringify(revoked.refusal)} | pending: ${brief(mid)} | abandoned: ${brief(await task(s, full))} | list: ${await list(s, full)}`);
+    // A completed epoch change: nothing published under the earlier epoch is revived.
+    const s2 = await project(real);
+    const c2 = await s2.credential(["discover", "session", "act"]);
+    s2.setTransition(true);
+    const pending = await task(s2, c2);
+    s2.setEpoch(2); s2.setTransition(false);
+    const done = await task(s2, c2);
+    console.info(`Q1 T completed epoch change: pending ${brief(pending)} | after activation ${brief(done)} | list: "${await list(s2, c2)}" | session with the earlier references: ${await open(s2, c2, null)}`);
+    expect(done).toMatchObject({ ready: false, executable: false, code: "none", session: null });
+  });
+
+  it("S: the credential's scopes, and what each credential can then actually do", async () => {
+    const s = await project(real);
+    const rows: string[] = [];
+    for (const scopes of [["discover"], ["discover", "session"], ["discover", "act"], ["discover", "session", "act"]]) {
+      const c = await s.credential(scopes);
+      const x = await task(s, c);
+      const tasks = await s.call(c.principal(), "discovery-tasks", undefined);
+      const opened = await s.call(c.principal(), "session-open", { protocolVersion: "0.9.1", task: { id: "reserve-hotel", version: 1 }, references: [s.refs["hotel-search"], s.refs["hotel-results"]] });
+      let action = "-";
+      if (scopes.includes("session")) { const j = await toConfirmation(s, c.principal); const r = await submit(s, c.principal, j.session, j.reserve); action = r.ok ? "accepted" : JSON.stringify(r.refusal); }
+      rows.push(`${scopes.join("+")}: ${brief(x)} | list ${await list(s, c)} | task declarations ${tasks.ok} | opening a session by hand: ${opened.ok ? "opened" : JSON.stringify(opened.refusal)} | relaying the consequential action: ${action}`);
+      expect(x.executable).toBe(scopes.length === 3);
+      if (scopes.length < 3) expect(x).toMatchObject({ ready: true, code: "forbidden", session: null });
+    }
+    for (const r of rows) console.info("Q1 S", r);
+  });
+
+  it("P: precedence over every combination; a non-executable answer never carries a session body", async () => {
+    const out: string[] = [];
+    for (const structural of [false, true]) for (const noContract of [false, true]) for (const scopes of [["discover", "session", "act"], ["discover"]]) for (const transition of [false, true]) {
+      const s = await project(real);
+      const c = await s.credential(scopes);
+      if (structural) await s.call(s.owner, "unpublish", undefined, { params: { publication: s.publications["hotel-search"] } });
+      mode.noContract = noContract; s.setTransition(transition);
+      const x = await task(s, c);
+      mode.noContract = false;
+      const expected = structural ? "none" : noContract ? "no-confirmation-contract" : scopes.length < 3 ? "forbidden" : transition ? "authority-unavailable" : null;
+      out.push(`${structural ? "step-fails" : "steps-ok"}/${noContract ? "no-contract" : "contract"}/${scopes.length < 3 ? "discover-only" : "full"}/${transition ? "pending" : "steady"} -> ${x.code ?? "executable"}${x.session ? " +session" : ""}`);
+      expect(x.code ?? null, out.at(-1)).toBe(expected);
+      expect(x.executable).toBe(expected === null);
+      expect(x.session === null).toBe(expected !== null);
+      expect(x.ready).toBe(!structural);
+    }
+    console.info("Q1 P", out.join(" | "));
+  });
+
+  it("R: the credential's standing is read in the decision: revoked while the check prepares", async () => {
+    let at = 0, signal = () => {}, held: Promise<void> | null = null, release = () => {};
+    const engine: Engine = { ...real, currentPins: async (d, p) => { if (at === 1) { at = 0; signal(); await held; } return real.currentPins(d, p); } };
+    const s = await project(engine);
+    const c = await s.credential(["discover", "session", "act"]);
+    held = new Promise<void>((r) => (release = r)); const reached = new Promise<void>((r) => (signal = r)); at = 1;
+    const pending = task(s, c);
+    await reached;
+    await s.call(s.owner, "credential-revoke", undefined, { params: { credential: c.credentialId } });
+    release();
+    console.info("Q1 R credential revoked during preparation:", brief(await pending));
+    // The transition is read from the request's own principal, as the session route reads it.
+    const s2 = await project(real);
+    const c2 = await s2.credential(["discover", "session", "act"]);
+    const p = c2.principal();
+    s2.setTransition(true);
+    const stale = await s2.call(p, "discovery-task", { protocolVersion: "0.9.1", version: 1 }, { params: { task: "reserve-hotel" } });
+    const staleOpen = await s2.call(p, "session-open", (stale.result as Json).session ?? { protocolVersion: "0.9.1", task: { id: "reserve-hotel", version: 1 }, references: [s2.refs["hotel-search"], s2.refs["hotel-results"]] });
+    console.info("Q1 R a request routed before the transition began (its principal says none): check", brief(stale.result as Json), "| the session route for the same principal:", staleOpen.ok ? "opened" : JSON.stringify(staleOpen.refusal));
+  });
+});
+EOF
+timeout 400 npx vitest run review6/q1-readiness.probe.test.ts > $S/q1c4.log 2>&1; echo "exit $?" >> $S/q1c4.log; grep -E "^Q1|✓|×|passed|failed|Error|expected|exit" $S/q1c4.log | sed 's/\\"/"/g' | cut -c1-1500
+-------- output
+Q1 scopesFor: {"convert-estimate@1":["session","act"],"reserve-hotel@1":["session","act"]}
+Q1 T before: {"ready":true,"executable":true,"code":null,"session":"present","steps":"hotel-search@2,hotel-results@3"} | pending: {"ready":true,"executable":false,"code":"authority-unavailable","session":null,"steps":"hotel-search@2,hotel-results@3"} | keys ["interface","authority","evaluated","task","protocolVersion","ready","executable","code","steps","consequential","session"] | reads while pending: {"list":"hotel-results@3,hotel-search@2","tasks":true,"reference":true,"standing":true} | session with the earlier body: {"code":"authority-unavailable"}
+Q1 T abandoned: {"ready":true,"executable":true,"code":null,"session":"present","steps":"hotel-search@2,hotel-results@3"} | same session body as before: true | opens: opened
+Q1 T publication revoked while pending: revoke ok | pending: {"ready":false,"executable":false,"code":"none","session":null,"steps":"hotel-search@2,none"} | abandoned: {"ready":false,"executable":false,"code":"none","session":null,"steps":"hotel-search@2,none"} | list: hotel-search@2
+Q1 T completed epoch change: pending {"ready":true,"executable":false,"code":"authority-unavailable","session":null,"steps":"hotel-search@2,hotel-results@3"} | after activation {"ready":false,"executable":false,"code":"none","session":null,"steps":"none,none"} | list: "" | session with the earlier references: {"code":"not-published","fields":[{"field":"references","code":"unknown"}]}
+Q1 P steps-ok/contract/full/steady -> executable +session | steps-ok/contract/full/pending -> authority-unavailable | steps-ok/contract/discover-only/steady -> forbidden | steps-ok/contract/discover-only/pending -> forbidden | steps-ok/no-contract/full/steady -> no-confirmation-contract | steps-ok/no-contract/full/pending -> no-confirmation-contract | steps-ok/no-contract/discover-only/steady -> no-confirmation-contract | steps-ok/no-contract/discover-only/pending -> no-confirmation-contract | step-fails/contract/full/steady -> none | step-fails/contract/full/pending -> none | step-fails/contract/discover-only/steady -> none | step-fails/contract/discover-only/pending -> none | step-fails/no-contract/full/steady -> none | step-fails/no-contract/full/pending -> none | step-fails/no-contract/discover-only/steady -> none | step-fails/no-contract/discover-only/pending -> none
+Q1 R credential revoked during preparation: {"code":"unauthenticated"}
+Q1 R a request routed before the transition began (its principal says none): check {"ready":true,"executable":false,"code":"authority-unavailable","session":null,"steps":"hotel-search@2,hotel-results@3"} | the session route for the same principal: {"code":"authority-unavailable"}
+ ❯ review6/q1-readiness.probe.test.ts (5 tests | 1 failed) 1226ms
+   ✓ Q1 > scopesFor against the tasks 1ms
+   ✓ Q1 > T: a pending transition, abandoned, and completed 152ms
+   × Q1 > S: the credential's scopes, and what each credential can then actually do 58ms
+     → expected false to be true // Object.is equality
+   ✓ Q1 > P: precedence over every combination; a non-executable answer never carries a session body  777ms
+   ✓ Q1 > R: the credential's standing is read in the decision: revoked while the check prepares 108ms
+AssertionError: expected false to be true // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+exit 1
+Shell cwd was reset to /home/user
+
+======== #8 | call 00:35:07.383 | result 00:35:10.514 | toolu_013ZG3FzMKB37SRBWqKyc78C | Re-run the scope probe with a correct no-act path; check the suite totals
+-------- command
+S=/tmp/claude-0/-home-user/28770dab-54ea-5a39-8a72-13428763122b/scratchpad; cd $S/c4/apps/authority && python3 - <<'EOF'
+p="review6/q1-readiness.probe.test.ts"; s=open(p).read()
+old='''      if (scopes.includes("session")) { const j = await toConfirmation(s, c.principal); const r = await submit(s, c.principal, j.session, j.reserve); action = r.ok ? "accepted" : JSON.stringify(r.refusal); }'''
+new='''      if (scopes.includes("session") && scopes.includes("act")) { const j = await toConfirmation(s, c.principal); const r = await submit(s, c.principal, j.session, j.reserve); action = r.ok ? "accepted" : JSON.stringify(r.refusal); }
+      else if (scopes.includes("session")) {
+        // Without `act`: the session's first surface is issued, and its first (non-consequential) action is relayed.
+        const session = (opened.result as Json).sessionId;
+        const s1 = await s.call(c.principal(), "surface-issue", { reference: s.refs["hotel-search"], data: {} }, { params: { session } });
+        const r = await submit(s, c.principal, session, press(s1.result as Json, "search", { destination: "Lisbon", checkIn: future(50), checkOut: future(53), guests: "2" }));
+        action = `surface ${s1.ok ? "issued" : JSON.stringify(s1.refusal)}, first action ${r.ok ? "accepted" : JSON.stringify(r.refusal)}`;
+      }'''
+assert old in s; s=s.replace(old,new)
+s=s.replace('import { project, submit, toConfirmation, type Project } from "../test/s2b-core";','import { future, press } from "../test/s2b";\nimport { project, submit, toConfirmation, type Project } from "../test/s2b-core";')
+open(p,"w").write(s)
+EOF
+timeout 400 npx vitest run review6/q1-readiness.probe.test.ts -t "S:" 2>&1 | grep -E "^Q1|✓|×|passed|failed|Error|expected" | sed 's/\\"/"/g' | cut -c1-900; grep -E "Test Files|Tests  |^exit" $S/authority-test-c4.log
+-------- output
+Q1 S discover: {"ready":true,"executable":false,"code":"forbidden","session":null,"steps":"hotel-search@2,hotel-results@3"} | list hotel-results@3,hotel-search@2 | task declarations true | opening a session by hand: {"code":"forbidden"} | relaying the consequential action: -
+Q1 S discover+session: {"ready":true,"executable":false,"code":"forbidden","session":null,"steps":"hotel-search@2,hotel-results@3"} | list hotel-results@3,hotel-search@2 | task declarations true | opening a session by hand: opened | relaying the consequential action: surface issued, first action {"code":"forbidden"}
+Q1 S discover+act: {"ready":true,"executable":false,"code":"forbidden","session":null,"steps":"hotel-search@2,hotel-results@3"} | list hotel-results@3,hotel-search@2 | task declarations true | opening a session by hand: {"code":"forbidden"} | relaying the consequential action: -
+Q1 S discover+session+act: {"ready":true,"executable":true,"code":null,"session":"present","steps":"hotel-search@2,hotel-results@3"} | list hotel-results@3,hotel-search@2 | task declarations true | opening a session by hand: opened | relaying the consequential action: accepted
+ ✓ review6/q1-readiness.probe.test.ts (5 tests | 4 skipped) 309ms
+ Test Files  1 passed (1)
+      Tests  1 passed | 4 skipped (5)
+
+======== #9 | call 00:35:34.217 | result 00:35:39.762 | toolu_01DUGX7FNTApUqRDkH1pKznN | Probe HTTP and MCP readiness equivalence under a real pending transition in the local Worker runtime
+-------- command
+S=/tmp/claude-0/-home-user/28770dab-54ea-5a39-8a72-13428763122b/scratchpad; cd $S/c4/apps/authority && cat > review6/q2-http-mcp.probe.test.ts <<'EOF'
+/** Diff-only review of the S3 readiness correction (untracked). HTTP and MCP in the local Worker runtime, with a real transition in the directory. */
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { abandonTransition, activateTransition, beginTransition, toolchainState } from "../src/toolchain";
+import { boundsOf } from "../test/harness";
+import { Agent, ESTIMATE_REFS, execWorld, HOTEL_REFS, hotelResultsV3, pilot, type Pilot, type Protocol } from "../test/s2b";
+import { mcp, structured, toolCall } from "../test/s3";
+import type { World } from "../test/world";
+
+type Json = Record<string, any>;
+const brief = (x: Json) => JSON.stringify({ ready: x.ready, executable: x.executable, code: x.code ?? null, session: x.session === null ? null : `${x.session.references.length} references` });
+describe("Q2", () => {
+  let w: World, pl: Pilot, noContract: Pilot;
+  const creds: Record<string, Agent> = {};
+  beforeAll(async () => {
+    w = await execWorld();
+    pl = await pilot(w, [...HOTEL_REFS, ...ESTIMATE_REFS]);
+    noContract = await pilot(w, [HOTEL_REFS[0]!, { composition: "hotel-results", version: 6, upload: hotelResultsV3(6) }]);
+    creds["discover"] = await Agent.issue(pl, ["discover"]);
+    creds["discover+session"] = await Agent.issue(pl, ["discover", "session"]);
+    creds["discover+session+act"] = await Agent.issue(pl, ["discover", "session", "act"]);
+    creds["no contract, full scopes"] = await Agent.issue(noContract, ["discover", "session", "act"]);
+    creds["no contract, discover only"] = await Agent.issue(noContract, ["discover"]);
+  }, 300_000);
+  afterAll(async () => { await w.dispose(); });
+  /** The task check by both ways in: the HTTP result, and whether MCP's structured result is the same value. */
+  async function both(a: Agent, task: string, protocol: Protocol) {
+    const http = await a.call("POST", `tasks/${task}/check`, { protocolVersion: protocol, version: 1 });
+    const viaMcp = await mcp(w, a.text, toolCall("check_task", { task, version: 1, protocolVersion: protocol }));
+    const m = structured(viaMcp);
+    const { interface: _i, authority: _a, ...mcpRest } = m ?? {};
+    const { interface: _i2, authority: _a2, ...httpRest } = http.json.result ?? {};
+    return { http: http.json.result as Json, same: JSON.stringify(mcpRest) === JSON.stringify(httpRest), isError: viaMcp.json.result?.isError === true, text: JSON.parse(viaMcp.json.result.content[0].text) };
+  }
+  const row = async (label: string) => {
+    const out: string[] = [];
+    for (const [name, a] of Object.entries(creds)) for (const protocol of ["0.9.1", "1.0"] as Protocol[]) {
+      const tasks = name.startsWith("no contract") ? ["reserve-hotel"] : ["reserve-hotel", "convert-estimate"];
+      for (const t of tasks) {
+        const r = await both(a, t, protocol);
+        expect(r.same, `${label}/${name}/${t}/${protocol}`).toBe(true);
+        expect(r.isError).toBe(false);
+        expect(JSON.stringify(r.text)).toBe(JSON.stringify(structured(await mcp(w, a.text, toolCall("check_task", { task: t, version: 1, protocolVersion: protocol })))));
+        if (!r.http.executable) expect(r.http.session).toBeNull();
+        if (protocol === "0.9.1" && t === "reserve-hotel") out.push(`${name}: ${brief(r.http)}`);
+      }
+    }
+    console.info(`Q2 ${label} (HTTP = MCP in every case, both tasks, both A2UI versions): ${out.join(" | ")}`);
+  };
+  it("E: steady, pending, abandoned", async () => {
+    const db = await w.a.d1();
+    const full = creds["discover+session+act"]!;
+    await row("steady");
+    const body = (await both(full, "reserve-hotel", "1.0")).http.session;
+    const begun = await beginTransition(db, "b".repeat(64), boundsOf(), { drainMs: 60_000 });
+    try {
+      await row("transition pending");
+      const list = structured(await mcp(w, full.text, toolCall("list_compositions", { protocolVersion: "1.0" }))).compositions.length;
+      const httpList = (await full.call("GET", "compositions")).json.result.compositions.length;
+      const tasks = (await creds["discover"]!.call("GET", "tasks")).status;
+      const open = await full.call("POST", "sessions", body);
+      console.info(`Q2 while pending: MCP list ${list} entries, HTTP list ${httpList}, GET tasks for discover-only ${tasks}, MCP server/discover ${(await mcp(w, full.text, { jsonrpc: "2.0", id: 1, method: "server/discover", params: { _meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {} } } })).status} | opening the session discovered before: ${open.status} ${JSON.stringify(open.json.refusal)}`);
+    } finally {
+      await abandonTransition(db, begun.epoch);
+    }
+    await row("abandoned");
+    const again = (await both(full, "reserve-hotel", "1.0")).http;
+    const opened = await full.call("POST", "sessions", again.session);
+    const est = (await both(full, "convert-estimate", "0.9.1")).http;
+    console.info(`Q2 after abandoning: same session body as before the transition: ${JSON.stringify(again.session) === JSON.stringify(body)} | opens: ${opened.status} | estimate session opens: ${(await full.call("POST", "sessions", est.session)).status}`);
+    // A completed change of epoch, back to the running build if the directory permits it.
+    const state = await toolchainState(db);
+    let completed = "";
+    try {
+      const b2 = await beginTransition(db, (state as Json).build ?? (state as Json).current?.build, boundsOf(), { drainMs: 60_000 });
+      await activateTransition(db, b2.epoch, Date.now() + 10 * 60_000);
+      const after = (await both(full, "reserve-hotel", "1.0")).http;
+      completed = `epoch ${b2.epoch} active: ${brief(after)} | list ${(await full.call("GET", "compositions")).json.result?.compositions?.length} | the earlier session body: ${JSON.stringify((await full.call("POST", "sessions", body)).json.refusal)}`;
+    } catch (e) { completed = `not exercised here: ${String((e as Error).message).slice(0, 200)}`; }
+    console.info("Q2 completed epoch change:", completed, "| directory state keys:", JSON.stringify(Object.keys(state as Json)));
+  }, 180_000);
+});
+EOF
+timeout 600 npx vitest run review6/q2-http-mcp.probe.test.ts > $S/q2c4.log 2>&1; echo "exit $?" >> $S/q2c4.log; grep -E "^Q2|✓|×|passed|failed|Error|expected|exit" $S/q2c4.log | sed 's/\\"/"/g' | cut -c1-1500; grep -E "Test Files|Tests  |^exit" $S/authority-test-c4.log
+-------- output
+Q2 steady (HTTP = MCP in every case, both tasks, both A2UI versions): discover: {"ready":true,"executable":false,"code":"forbidden","session":null} | discover+session: {"ready":true,"executable":false,"code":"forbidden","session":null} | discover+session+act: {"ready":true,"executable":true,"code":null,"session":"2 references"} | no contract, full scopes: {"ready":true,"executable":false,"code":"no-confirmation-contract","session":null} | no contract, discover only: {"ready":true,"executable":false,"code":"no-confirmation-contract","session":null}
+Q2 transition pending (HTTP = MCP in every case, both tasks, both A2UI versions): discover: {"ready":true,"executable":false,"code":"forbidden","session":null} | discover+session: {"ready":true,"executable":false,"code":"forbidden","session":null} | discover+session+act: {"ready":true,"executable":false,"code":"authority-unavailable","session":null} | no contract, full scopes: {"ready":true,"executable":false,"code":"no-confirmation-contract","session":null} | no contract, discover only: {"ready":true,"executable":false,"code":"no-confirmation-contract","session":null}
+Q2 while pending: MCP list 5 entries, HTTP list 10, GET tasks for discover-only 200, MCP server/discover 200 | opening the session discovered before: 503 {"code":"authority-unavailable"}
+Q2 abandoned (HTTP = MCP in every case, both tasks, both A2UI versions): discover: {"ready":true,"executable":false,"code":"forbidden","session":null} | discover+session: {"ready":true,"executable":false,"code":"forbidden","session":null} | discover+session+act: {"ready":true,"executable":true,"code":null,"session":"2 references"} | no contract, full scopes: {"ready":true,"executable":false,"code":"no-confirmation-contract","session":null} | no contract, discover only: {"ready":true,"executable":false,"code":"no-confirmation-contract","session":null}
+Q2 after abandoning: same session body as before the transition: true | opens: 200 | estimate session opens: 200
+Q2 completed epoch change: not exercised here: D1_TYPE_ERROR: Type 'undefined' not supported for value 'undefined' | directory state keys: ["observed","history"]
+ ✓ review6/q2-http-mcp.probe.test.ts (1 test) 3725ms
+   ✓ Q2 > E: steady, pending, abandoned  1408ms
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+exit 0
+ Test Files  40 passed (40)
+      Tests  417 passed | 3 skipped (420)
+exit 0
+Shell cwd was reset to /home/user
+
+======== #10 | call 00:35:46.402 | result 00:35:46.520 | toolu_0121jwQGPC7KRTmJSTDYqaJc | Read the two damaged-publication tests and the recorded R1–R5 controls
+-------- command
+S=/tmp/claude-0/-home-user/28770dab-54ea-5a39-8a72-13428763122b/scratchpad; cd $S/c4/apps/authority && n=$(grep -n "damaged publication\|damage" test/s3-core.test.ts | head -1 | cut -d: -f1); sed -n "$((n-2)),$((n+48))p" test/s3-core.test.ts | cut -c1-420; cat ../../docs/repositioning/s3/remediation/mutations.py | sed -n 14,40p | cut -c1-420
+-------- output
+describe("publication standing, not a record's existence", () => {
+  // Each damage leaves hotel-results' publication record in place, unrevoked, to this audience, in this A2UI version,
+  // but no longer standing by the derived rules (publicationState). No route produces either state; storage refuses the
+  // change until its guard is dropped. The first is the independent review's own probe (n2-void).
+  const damages: Array<[string, (s: Project) => void]> = [
+    ["stamped with another toolchain epoch", (s) => s.sqlite.prepare(`UPDATE publications SET toolchain_epoch = 0 WHERE publication_id = ?`).run(s.publications["hotel-results"])],
+    [
+      "citing an approval that is not the one standing for its definition",
+      (s) => {
+        const other = (s.sqlite.prepare(`SELECT approval_id FROM publications WHERE publication_id = ?`).get(s.publications["hotel-search"]) as Json).approval_id;
+        s.sqlite.prepare(`UPDATE publications SET approval_id = ? WHERE publication_id = ?`).run(other, s.publications["hotel-results"]);
+      },
+    ],
+  ];
+  for (const [what, damage] of damages) {
+    it(`a publication record that still exists, unrevoked, but ${what}, is never offered`, async () => {
+      const s = await project(real);
+      const c = await s.credential(FULL);
+      expect(((await task(s, c)).result as Json).executable).toBe(true);
+      s.sqlite.exec(`DROP TRIGGER publications_revoke_once`);
+      damage(s);
+      expect(s.sqlite.prepare(`SELECT COUNT(*) AS n FROM publications WHERE publication_id = ? AND revoked_seq IS NULL`).get(s.publications["hotel-results"])).toEqual({ n: 1 });
+      expect(keys(await list(s, c))).toEqual(["hotel-search@2"]);
+      expect((await check(s, c, s.refs["hotel-results"])).refusal).toEqual({ code: "ineligible", fields: [{ field: "reference", code: "unknown" }] });
+      expect((await task(s, c)).result).toMatchObject({ ready: false, executable: false, code: "none", session: null });
+    });
+  }
+});
+
+describe("discovery re-checks in its commit what its preparation read", () => {
+  const overtaken: Array<[string, (s: Project) => Promise<InternalResponse>, string[]]> = [
+    ["a withdrawal", (s) => s.call(s.owner, "withdraw", { definitionSha256: s.refs["hotel-results"].definitionSha256, reasonCode: "safety" }, { params: { composition: "hotel-results", version: 3 } }), ["hotel-search@2"]],
+    ["a publication revocation", (s) => s.call(s.owner, "unpublish", undefined, { params: { publication: s.publications["hotel-search"] } }), ["hotel-results@3"]],
+  ];
+  for (const [what, change, left] of overtaken) {
+    it(`${what} made while the list was being prepared applies to that list`, async () => {
+      const g = gated(real);
+      const s = await project(g.engine);
+      const c = await s.credential(["discover"]);
+      const held = g.hold();
+      const pending = list(s, c);
+      await held.reached;
+      expect((await change(s)).ok).toBe(true);
+      held.release();
+      expect(keys(await pending)).toEqual(left);
+    });
+
+    it(`${what} made while a task check was being prepared makes that answer not executable`, async () => {
+      const g = gated(real);
+      const s = await project(g.engine);
+A = "apps/authority/src/agent/discovery.ts"
+E = "apps/authority/src/execution.ts"
+TESTS = ["test/s3-core.test.ts", "test/s3-mcp.test.ts", "test/s3-discovery.test.ts"]
+MUTATIONS = [
+  ("R1 transition check removed (executable during a pending transition)", A,
+   ': missing.length > 0 ? "forbidden" : standing.transition ? "authority-unavailable" : null;',
+   ': missing.length > 0 ? "forbidden" : null;', TESTS),
+  ("R2 scope check removed (discover alone implies execution)", A,
+   ': missing.length > 0 ? "forbidden" : standing.transition ?',
+   ': standing.transition ?', TESTS),
+  ("R3 act scope not required (session alone implies consequential execution)", E,
+   'if (Object.values(task.contract.steps).some((s) => s.actions.length > 0)) needs.push("act");',
+   '', TESTS),
+  ("R4 session offered whenever ready", A,
+   'session: executable ? { protocolVersion: protocol',
+   'session: ready ? { protocolVersion: protocol', TESTS),
+  ("R5 publication standing replaced by a row-existence check", A,
+   'return pubs.some((pub) => this.core.publicationState(tx, pub, p.pins) === "live");',
+   'return pubs.length > 0;', ["test/s3-core.test.ts"]),
+]
+only = sys.argv[1:]
+results = []
+for name, f, old, new, tests in MUTATIONS:
+  if only and name.split()[0] not in only: continue
+  path = os.path.join(ROOT, f)
+  src = open(path).read()
+  if src.count(old) != 1:
+Shell cwd was reset to /home/user
+
+======== #11 | call 00:36:05.839 | result 00:36:32.394 | toolu_01UF4iSJbavSZsx3jGBBnkFZ | Start focused mutation controls in the background; list CI jobs and key steps
+-------- command
+S=/tmp/claude-0/-home-user/28770dab-54ea-5a39-8a72-13428763122b/scratchpad; cat > $S/c4-mutations.py <<'EOF'
+import subprocess, sys, shutil, os, re
+os.chdir(sys.argv[1])
+D="src/agent/discovery.ts"; E="src/execution.ts"
+T="test/s3-core.test.ts test/s3-mcp.test.ts test/s3-discovery.test.ts"
+MU = [
+ ("Y1 the transition is never read", D, "transition: a.toolchain.transition }", "transition: false }", T),
+ ("Y2 every credential is treated as fully scoped", D, "scopes: JSON.parse(c.scopes_json) as string[]", 'scopes: ["discover", "session", "act"] as string[]', T),
+ ("Y3 the session scope is not required (act alone suffices)", E, 'const needs: Scope[] = ["session"];', "const needs: Scope[] = [];", T),
+ ("Y4 a missing scope is named before a missing contract", D, 'const stopped = confirmation !== "reviewed" ? "no-confirmation-contract" : missing.length > 0 ? "forbidden" : standing.transition ? "authority-unavailable" : null;', 'const stopped = missing.length > 0 ? "forbidden" : confirmation !== "reviewed" ? "no-confirmation-contract" : standing.transition ? "authority-unavailable" : null;', T),
+ ("Y5 a pending transition is named before a missing scope", D, 'missing.length > 0 ? "forbidden" : standing.transition ? "authority-unavailable" : null;', 'standing.transition ? "authority-unavailable" : missing.length > 0 ? "forbidden" : null;', T),
+ ("Y6 publication standing replaced by row existence", D, 'return pubs.some((pub) => this.core.publicationState(tx, pub, p.pins) === "live");', "return pubs.length > 0;", T),
+ ("Y7 the stopping code is not reported", D, "  if (ready && stopped !== null) code = stopped;\n", "", T),
+ ("Y8 a pending transition makes the task not ready (structure misreported)", D, "  const executable = ready && stopped === null;", "  if (standing.transition) ready = false;\n  const executable = ready && stopped === null;", T),
+]
+only = sys.argv[2:]
+for name, f, old, new, tests in MU:
+    if only and name.split()[0] not in only: continue
+    src = open(f).read()
+    if src.count(old) != 1:
+        print((name, f"NOT APPLIED ({src.count(old)} matches)"), flush=True); continue
+    shutil.copy(f, f + ".orig")
+    try:
+        open(f, "w").write(src.replace(old, new))
+        r = subprocess.run(f"npx vitest run {tests} 2>&1 | tail -700", shell=True, capture_output=True, text=True, timeout=1500)
+        t = re.sub(r"\x1b\[[0-9;]*m", "", r.stdout)
+        failed = sorted(set(re.findall(r"×\s+(.*?)(?:\s+\d+ms)?$", t, re.M)))
+        summary = re.findall(r"Tests\s+(.*)", t)
+        print((name, "KILLED" if "failed" in " ".join(summary) else "SURVIVED", summary[-1] if summary else t[-300:], [x[:150] for x in failed[:4]]), flush=True)
+    finally:
+        shutil.move(f + ".orig", f)
+EOF
+cd $S/c4/apps/authority && (python3 $S/c4-mutations.py $S/c4/apps/authority > $S/c4-mutations.log 2>&1; echo "exit $?" >> $S/c4-mutations.log; git -C $S/c4 status --short >> $S/c4-mutations.log) &
+sleep 1; for i in 1 2 3; do gh api "repos/aestheticfunction/dspack-studio/actions/runs/47222004895/jobs?per_page=50" --jq '.jobs[] | "\(.name)\t\(.conclusion)\t\(.id)\t" + ([.steps[] | select(.name | test("Unit tests|Type checks|S3 interop|S3 transcripts|Conformance"; "i")) | "\(.name)=\(.conclusion)"] | join("; "))' 2>/dev/null && break; sleep 5; done | cut -c1-600
+-------- output
+{
+  "message": "Server Error"
+}
+protocol-p0	success	144666405867	Conformance against the recorded baseline (reports, never fails the build)=success; S3 transcripts through the official validators (fails on a failed result or control)=success
+test	success	144666406623	Unit tests=success; Type checks=success; S3 interop (the independent agent against the local authority)=success
+production-hosted-ai-off	skipped	144666409070
+
+======== #12 | call 00:36:37.852 | result 00:36:39.868 | toolu_01CKK49Mc9GNe1FsbpjQBMuZ | Inspect exact-head CI logs: test totals, interop step and validator output
+-------- command
+S=/tmp/claude-0/-home-user/28770dab-54ea-5a39-8a72-13428763122b/scratchpad; cd /home/user && gh api repos/aestheticfunction/dspack-studio/actions/jobs/144666406623/logs > $S/ci-c4-test.log 2>&1; gh api repos/aestheticfunction/dspack-studio/actions/jobs/144666405867/logs > $S/ci-c4-p0.log 2>&1; clean() { sed 's/\x1b\[[0-9;]*m//g; s/^[0-9T:.Z-]* //'; }; grep -E "test: .*Tests |clean of|Test Files .*failed|independent agent:|s3-interop.test.ts \(4 tests\)" $S/ci-c4-test.log | clean | cut -c1-120; grep -cE "typecheck: Done" $S/ci-c4-test.log; grep -E "^.*s3-(mcp|a2ui|agui): controls" $S/ci-c4-p0.log | clean | cut -c1-120; gh api "repos/aestheticfunction/dspack-studio/commits/cdaf31c429b1c4e1599cc4b695d1b71c5ae1ba2b/check-runs?per_page=100" --jq '.check_runs[] | "\(.name)\t\(.status)\t\(.conclusion)"'
+-------- output
+packages/a2ui-versions test:       Tests  2 passed (2)
+packages/contracts test:       Tests  2 passed (2)
+packages/agui-bridge test:       Tests  10 passed (10)
+packages/a2ui-ingest test:       Tests  24 passed (24)
+packages/composer-core test:       Tests  937 passed (937)
+packages/replay test:       Tests  25 passed (25)
+packages/shadcn-renderers test:       Tests  32 passed (32)
+packages/wireframe-renderers test:       Tests  11 passed (11)
+packages/worker-runtime test:       Tests  19 passed (19)
+packages/block-bench test:       Tests  292 passed (292)
+apps/authority test:       Tests  417 passed | 3 skipped (420)
+packages/scenarios test:       Tests  5 passed (5)
+apps/composer test:       Tests  859 passed (859)
+apps/web test:       Tests  6 passed (6)
+apps/agent test:       Tests  59 passed (59)
+independent agent: 2 A2UI versions, 8 journeys, 190/190 checks passed
+check-default-artifact: 30 files clean of 76 markers
+16
+s3-mcp: controls ok; n/a 1, pass 146
+s3-a2ui: controls ok; pass 166
+s3-agui: controls ok; pass 128
+s3-mcp: controls ok (5); n/a 1, pass 146
+s3-a2ui: controls ok (10); pass 166
+s3-agui: controls ok (5); pass 128
+Workers Builds: dspack-studio-composer	completed	success
+production-hosted-ai-off	completed	skipped
+test	completed	success
+protocol-p0	completed	success
+
+======== #13 | call 00:36:46.087 | result 00:38:26.307 | toolu_01Q4U12oczSuaBUQXwi5WAu8 | Check the edits to existing tests and the M4 control; read mutation progress
+-------- command
+S=/tmp/claude-0/-home-user/28770dab-54ea-5a39-8a72-13428763122b/scratchpad; cd $S/c4 && git diff f7ef2c3 HEAD -- apps/authority/test/s3-discovery.test.ts | grep "^[+-]" | cut -c1-260; git diff f7ef2c3 HEAD -- docs/repositioning/s3/mutations.py | grep "^[+-]" | cut -c1-300; git diff --stat f7ef2c3 HEAD -- docs/repositioning/s3/interop e2e packages apps/composer | tail -1; echo "(no line above = interop evidence, agent, packages and Composer unchanged)"; sleep 100; cat $S/c4-mutations.log | cut -c1-520
+-------- output
+--- a/apps/authority/test/s3-discovery.test.ts
++++ b/apps/authority/test/s3-discovery.test.ts
+-        const r = note("task check", await discoverer.call("POST", `tasks/${task}/check`, { protocolVersion: protocol, version: 1 }));
++        const r = note("task check", await full.call("POST", `tasks/${task}/check`, { protocolVersion: protocol, version: 1 }));
+-    const a = await Agent.issue(px, ["discover"]);
++    const a = await Agent.issue(px, ["discover", "session", "act"]);
+-    const a = await Agent.issue(px, ["discover"]);
++    const a = await Agent.issue(px, ["discover", "session", "act"]);
+-    const a = await Agent.issue(px, ["discover", "session"]);
+-    const b = await Agent.issue(px, ["discover", "session"]);
++    const a = await Agent.issue(px, ["discover", "session", "act"]);
++    const b = await Agent.issue(px, ["discover", "session", "act"]);
+--- a/docs/repositioning/s3/mutations.py
++++ b/docs/repositioning/s3/mutations.py
+-  ("M4 executable without a reviewed confirmation contract", A, "const executable = ready && confirmation === \"reviewed\";", "const executable = ready;", ["test/s3-discovery.test.ts"]),
++  # M4's pattern follows the S3 remediation's form of the same rule (remediation/README.md); the control is unchanged.
++  ("M4 executable without a reviewed confirmation contract", A, "const stopped = confirmation !== \"reviewed\" ? \"no-confirmation-contract\" : ", "const stopped = ", ["test/s3-discovery.test.ts"]),
+(no line above = interop evidence, agent, packages and Composer unchanged)
+('Y1 the transition is never read', 'KILLED', '4 failed | 75 passed (79)', ['a superseded toolchain > while a transition is pending, discovery reads on (reads are never barred), the task is ready but not executable, and session', 'readiness is what this credential may carry out now (S3 remediation) > activating a new toolchain epoch revives nothing published under the earlier on', 'readiness is what this credential may carry out now (S3 remediation) > an abandoned transition restores eligibility where the existing 
+('Y2 every credential is treated as fully scoped', 'KILLED', '6 failed | 73 passed (79)', ["each tool is the HTTP route's operation > list_compositions, get_composition, list_tasks and check_task answer as the routes do, in each A2UI version", 'readiness is what this credential may carry out now (S3 remediation) > a credential that can open a session but not relay actions: ready, not executab', 'readiness is what this credential may carry out now (S3 remediation) > a discover-only credential: ready, not executable,
+('Y3 the session scope is not required (act alone suffices)', 'SURVIVED', '79 passed (79)', [])
+('Y4 a missing scope is named before a missing contract', 'KILLED', '2 failed | 77 passed (79)', ['readiness codes > a consequential version without a reviewed confirmation contract is ready but never executable', 'task readiness is current execution eligibility, the same over HTTP and MCP (S3 remediation) > precedence: a missing confirmation contract is named be'])
+('Y5 a pending transition is named before a missing scope', 'KILLED', '2 failed | 77 passed (79)', ['readiness is what this credential may carry out now (S3 remediation) > precedence: a missing scope is named before a pending transition', 'task readiness is current execution eligibility, the same over HTTP and MCP (S3 remediation) > during a real pending transition: ready, not executable'])
+('Y6 publication standing replaced by row existence', 'KILLED', '2 failed | 77 passed (79)', ["publication standing, not a record's existence > a publication record that still exists, unrevoked, but citing an approval that is not the one standin", "publication standing, not a record's existence > a publication record that still exists, unrevoked, but stamped with another toolchain epoch, is never"])
+('Y7 the stopping code is not reported', 'KILLED', '11 failed | 68 passed (79)', ['a superseded toolchain > while a transition is pending, discovery reads on (reads are never barred), the task is ready but not executable, and session', "each tool is the HTTP route's operation > list_compositions, get_composition, list_tasks and check_task answer as the routes do, in each A2UI version", 'readiness codes > a consequential version without a reviewed confirmation contract is ready but never executable', 'readiness is w
+('Y8 a pending transition makes the task not ready (structure misreported)', 'KILLED', '6 failed | 73 passed (79)', ['a superseded toolchain > while a transition is pending, discovery reads on (reads are never barred), the task is ready but not executable, and session', 'readiness is what this credential may carry out now (S3 remediation) > activating a new toolchain epoch revives nothing published under the earlier on', 'readiness is what this credential may carry out now (S3 remediation) > an abandoned transition
+exit 0
+?? apps/authority/review6/
+Shell cwd was reset to /home/user
+
+======== #14 | call 00:38:36.531 | result 00:40:31.206 | toolu_01PagwkJVof1VhYVQ7tWgv2v | Confirm the one surviving control against my probe, restore the source, then re-run the interop demonstration and validators at the corrected head
+-------- command
+S=/tmp/claude-0/-home-user/28770dab-54ea-5a39-8a72-13428763122b/scratchpad; cd $S/c4/apps/authority && cp src/execution.ts $S/execution.c4.orig && python3 - <<'EOF'
+p="src/execution.ts"; s=open(p).read()
+old='const needs: Scope[] = ["session"];'
+assert s.count(old)==1; open(p,"w").write(s.replace(old,"const needs: Scope[] = [];"))
+EOF
+echo "--- MUTANT Y3"; timeout 300 npx vitest run review6/q1-readiness.probe.test.ts -t "S:" 2>&1 | grep -E "^Q1 S discover\+act|×|expected" | sed 's/\\"/"/g' | cut -c1-420; cp $S/execution.c4.orig src/execution.ts; git -C $S/c4 status --short; echo "--- REVIEWED: interop"; mkdir -p $S/interop-out-c4; S3_INTEROP=1 S3_INTEROP_OUT=$S/interop-out-c4 AGENT_CHROMIUM=$(ls -d /opt/pw-browsers/chromium* 2>/dev/null | head -1) timeout 900 npx vitest run test/s3-interop.test.ts 2>&1 | grep -E "independent agent|Tests  |✓|×" | cut -c1-200; cd $S/c4 && [ -x $S/p0work/venv/bin/python ] && S3_TRANSCRIPTS=$S/interop-out-c4/transcripts bash docs/repositioning/s3/interop/validate/run.sh $S/p0work 2>&1 | tail -3; git -C $S/c4 status --short; git -C /home/user/dspack-studio status --short | head -3
+-------- output
+--- MUTANT Y3
+   × Q1 > S: the credential's scopes, and what each credential can then actually do 113ms
+     → expected true to be false // Object.is equality
+AssertionError: expected true to be false // Object.is equality
+?? apps/authority/review6/
+--- REVIEWED: interop
+independent agent: 2 A2UI versions, 8 journeys, 190/190 checks passed
+ ✓ test/s3-interop.test.ts (4 tests) 10721ms
+      Tests  4 passed (4)
+s3-mcp: controls ok (5); n/a 1, pass 146
+s3-a2ui: controls ok (10); pass 166
+s3-agui: controls ok (5); pass 128
+?? apps/authority/review6/
+Shell cwd was reset to /home/user
+
+======== #15 | call 00:40:34.084 | result 00:40:35.051 | toolu_01KPh9Y6JPgdn1hACHkq5QfY | Confirm the PR head is unchanged before issuing the decision
+-------- command
+gh api repos/aestheticfunction/dspack-studio/pulls/161 --jq '"state=\(.state) draft=\(.draft) merged=\(.merged) head=\(.head.sha)"'
+-------- output
+state=open draft=true merged=false head=cdaf31c429b1c4e1599cc4b695d1b71c5ae1ba2b
