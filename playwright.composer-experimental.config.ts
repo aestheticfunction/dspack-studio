@@ -24,13 +24,13 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     contextOptions: { reducedMotion: "reduce" },
   },
-  projects: [{ name: "composer-experimental", testMatch: ["composer-blocks.spec.ts", "composer-blocks-provenance.spec.ts", "composer-blocks-receipts.spec.ts", "composer-blocks-a11y.spec.ts", "composer-beta.spec.ts", "composer-library.spec.ts", "composer-authoring.spec.ts", "composer-appearance.spec.ts", "composer-interaction.spec.ts", "composer-withdrawal.spec.ts", "composer-template.spec.ts", "composer-refinement.spec.ts", "composer-promotion.spec.ts", "composer-states.spec.ts", "composer-transitions.spec.ts", "composer-authority.spec.ts", "composer-discovery.spec.ts", "composer-playground.spec.ts", "composer-tasks.spec.ts", "composer-renderer-fidelity.spec.ts", "composer-p2b.spec.ts", "composer-p2b-review.spec.ts", "composer-d11a.spec.ts"] },
+  projects: [{ name: "composer-experimental", testMatch: ["composer-blocks.spec.ts", "composer-blocks-provenance.spec.ts", "composer-blocks-receipts.spec.ts", "composer-blocks-a11y.spec.ts", "composer-beta.spec.ts", "composer-library.spec.ts", "composer-authoring.spec.ts", "composer-appearance.spec.ts", "composer-interaction.spec.ts", "composer-withdrawal.spec.ts", "composer-template.spec.ts", "composer-refinement.spec.ts", "composer-promotion.spec.ts", "composer-states.spec.ts", "composer-transitions.spec.ts", "composer-authority.spec.ts", "composer-discovery.spec.ts", "composer-playground.spec.ts", "composer-tasks.spec.ts", "composer-renderer-fidelity.spec.ts", "composer-p2b.spec.ts", "composer-p2b-review.spec.ts", "composer-d11a.spec.ts", "composer-d11a-remediation.spec.ts"] },
     // P2b: the same journeys at A2UI 1.0, the experimental opt-in (e2e/a2ui-version.ts). The default project above
     // is the historical 0.9.1 behaviour.
     {
       name: "composer-experimental-a2ui-1.0",
       metadata: { a2uiVersion: "1.0" },
-      testMatch: ["composer-playground.spec.ts", "composer-tasks.spec.ts", "composer-withdrawal.spec.ts", "composer-appearance.spec.ts", "composer-interaction.spec.ts", "composer-discovery.spec.ts", "composer-authority.spec.ts", "composer-library.spec.ts", "composer-d11a.spec.ts"],
+      testMatch: ["composer-playground.spec.ts", "composer-tasks.spec.ts", "composer-withdrawal.spec.ts", "composer-appearance.spec.ts", "composer-interaction.spec.ts", "composer-discovery.spec.ts", "composer-authority.spec.ts", "composer-library.spec.ts", "composer-d11a.spec.ts", "composer-d11a-remediation.spec.ts"],
     },
   ],
   webServer: [

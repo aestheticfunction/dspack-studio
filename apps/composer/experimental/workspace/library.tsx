@@ -1462,6 +1462,20 @@ export function LibraryWorkspace({
           <Icon name="more" />
         </summary>
         <div className="cl-vmenu__pop" role="group" aria-label={`v${definition.version}`}>
+          {/* C1 (D1.1a review): a draft can always be started from here, whatever holds the primary action. One
+              draft per composition: none is offered while one exists. It approves and restores nothing. */}
+          {entry && !entry.draft && (
+            <button
+              className="cl-tool"
+              onClick={() => {
+                if (versionMenu.current) versionMenu.current.open = false;
+                void startDraft();
+              }}
+              data-testid="version-create-draft"
+            >
+              Create draft from v{definition.version}
+            </button>
+          )}
           {isWithdrawn(definition) ? (
             <button className="cl-tool" onClick={() => openLifecycle("restore")} data-testid="version-restore">
               Restore approval of v{definition.version}…
