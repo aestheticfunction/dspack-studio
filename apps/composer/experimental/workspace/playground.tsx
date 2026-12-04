@@ -77,6 +77,8 @@ export interface PlaygroundProps {
   catalog: Json;
   /** The A2UI version the run renders in (P2b): its catalog is `catalog`, and its hosts were created for it. */
   a2uiVersion?: "0.9.1" | "1.0";
+  /** The workspace's A2UI version control (D1.1a, item 9), drawn in this toolbar: the run renders in that version. */
+  protocolControl?: ReactNode;
   announce: (text: string) => void;
 }
 
@@ -691,8 +693,9 @@ export function PlaygroundView(props: PlaygroundProps) {
                   <button className="cl-tool cl-tool--primary" onClick={() => props.openInLibrary(entry.open!)} data-testid="pg-fix-in-library">
                     Open {entry.title} v{entry.open.version} in the Library
                   </button>
+                  {/* R21: this starts the same run as Start; its name says where that run will stop. */}
                   <button className="cl-tool" onClick={() => void begin({ task: t.id, request: t.title })} data-testid={`pg-start-${t.id}`}>
-                    Start anyway
+                    {p.canStart ? `Start and stop at ${later[0]?.title ?? "the missing step"}` : "Start and see where it stops"}
                   </button>
                 </>
               ) : (
@@ -898,6 +901,7 @@ export function PlaygroundView(props: PlaygroundProps) {
             <span className="pg-sim" data-testid="pg-simulated">{task?.wording.simulated ?? "Simulated"}</span>
           </div>
           <div className="cl-toolbar__view">
+            {layout !== "narrow" && props.protocolControl}
             <div className="cl-toolbar__panels" role="group" aria-label="Panels">
               {(["library", "inspector"] as Panel[]).map((p) => (
                 <button key={p} ref={(el) => props.toggleRef(p, el)} className="cl-tool cl-toggle" aria-expanded={open[p]} aria-controls={`cl-${p}`} onClick={() => props.togglePanel(p)} data-testid={`toggle-${p}`} title={p === "library" ? "Conversation" : "Inspector"}>
@@ -908,6 +912,7 @@ export function PlaygroundView(props: PlaygroundProps) {
             </div>
           </div>
         </div>
+        {layout === "narrow" && props.protocolControl && <div className="pg-protocol">{props.protocolControl}</div>}
         {session && (
           <div className="pg-controls">
             <div className="pg-mode" role="group" aria-label="Playground mode" data-testid="pg-mode">

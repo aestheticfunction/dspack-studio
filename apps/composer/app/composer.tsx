@@ -147,6 +147,9 @@ function Shell() {
           ? state.references.find((r) => r.id === source.referenceId)?.label ?? source.referenceId
           : "";
 
+  // In the experimental Library, the workspace has one navigation of its own and one scope label (D1.1a, M2): the
+  // project's navigation, its chip, Export and its banners belong to the project views, not to the Library.
+  const inLibrary = process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && view === "library";
   return (
     <div>
       <a className="af-skip" href="#main-content" data-testid="skip-link">
@@ -190,6 +193,7 @@ function Shell() {
               </button>
             )}
             {hasProject &&
+              !inLibrary &&
               WORK_NAV.map((v) => (
                 <button
                   key={v.id}
@@ -204,7 +208,7 @@ function Shell() {
                   {v.label}
                 </button>
               ))}
-            {hasProject && isAgentProject && (
+            {hasProject && isAgentProject && !inLibrary && (
               <button
                 className={`af-nav__link${view === "repository" ? " af-nav__link--active" : ""}`}
                 aria-current={view === "repository" ? "page" : undefined}
@@ -220,13 +224,13 @@ function Shell() {
           {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && view === "library" && <div id="cl-header-slot" className="cl-header-slot" />}
           <div className="af-spacer" />
 
-          {state.activeProject && (
+          {state.activeProject && !inLibrary && (
             <span className="af-ctx" data-testid="project-context" title={state.activeProject.description || state.activeProject.name}>
               <span className="af-ctx__name">{state.activeProject.name}</span>
               <span className="af-ctx__src">{sourceKind}</span>
             </span>
           )}
-          {state.activeProject && !state.isExample && (
+          {state.activeProject && !state.isExample && !inLibrary && (
             /* Build → Preview → Export, without a trip back to Projects. The
                same portable file as the hub card's Export. An example is not
                the user's portable work — duplicate it first. */
@@ -251,7 +255,7 @@ function Shell() {
       </header>
 
       <main id="main-content" tabIndex={-1}>
-        {state.isExample && (
+        {state.isExample && !inLibrary && (
           <div style={{ maxWidth: "var(--maxw,1180px)", margin: "0 auto", padding: "12px var(--gut,24px) 0" }}>
             <p
               data-testid="example-banner"
@@ -279,7 +283,7 @@ function Shell() {
             </p>
           </div>
         )}
-        {state.notice && (
+        {state.notice && !inLibrary && (
           <div style={{ maxWidth: "var(--maxw,1180px)", margin: "0 auto", padding: "12px var(--gut,24px) 0" }}>
             <p
               data-testid="notice"

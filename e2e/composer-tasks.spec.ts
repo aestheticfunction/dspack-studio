@@ -128,7 +128,7 @@ test.describe("Task planning and completeness", () => {
     await expect(pre).toContainText("Later: Conversion review has no version agents can use");
     await axe(page, "chooser, fresh device");
     await shot(page, "01-chooser-fresh");
-    // Start anyway: the run stops at the first step; nothing is used in its place.
+    // Start and see where it stops: the run stops at the first step; nothing is used in its place.
     await card(page).getByTestId("pg-start-convert-estimate").click();
     await expect(page.getByTestId("pg-blocked")).toContainText("Estimate review has no version agents can use, so this run stopped.");
     await expect(frame(page)).toHaveCount(0);

@@ -136,7 +136,7 @@ test.describe("Interactive Playground", () => {
     await expect(card.getByTestId("pg-preflight")).toContainText("Cannot run yet. Hotel search has no version agents can use.");
     await expect(card.getByTestId("pg-preflight")).toContainText("v1: Member number is private, but its field shows what is typed.");
     await shot(page, "01-fresh-blocked");
-    // Start anyway: the run stops at the block, with the same reason and the same route, on the canvas.
+    // Start and see where it stops: the run stops at the block, with the same reason and the same route, on the canvas.
     await page.getByTestId("pg-start-reserve-hotel").click();
     await expect(page.getByTestId("pg-blocked")).toContainText("Hotel search has no version agents can use, so this run stopped.");
     await expect(page.getByTestId("pg-blocked")).toContainText("v1: Member number is private");

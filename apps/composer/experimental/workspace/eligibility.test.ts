@@ -42,13 +42,15 @@ describe("agent eligibility", () => {
     expect(e.headline).toContain("Not published");
   });
 
-  it("Hotel search v1 stays byte-identical and usable in preview, but needs a safety update before agents can use it", async () => {
+  it("Hotel search v1 stays byte-identical and usable in preview, but is not usable by agents: it asks for a private value (R22)", async () => {
     const { ask, definition, host } = await context("hotel-search", 1);
     expect((await compositionPins(definition)).compositionSha256).toBe("856b491b237bb451b422ff33d04af2cdd04b71f9de08b4f16b27ecd3c130e4f8");
     const e = await ask();
     expect(e.eligible).toBe(false);
-    expect(e.headline).toBe("Needs a safety update before agents can use it.");
-    expect(e.reasons).toEqual([{ kind: "safety", text: "Member number is private, but its field shows what is typed." }]);
+    // R22 (D1.1a): the words say why agents can't use it, never that masking the field is the way to agents.
+    expect(e.headline).toBe("Not usable by agents: it asks for a private value.");
+    expect(JSON.stringify(e)).not.toMatch(/\bmask|shows what is typed/i);
+    expect(e.reasons).toEqual([{ kind: "safety", text: "It asks for a private value (member number). Agents can't be offered screens that do." }]);
     // Still previewed in the Library.
     expect((await host.show("hotel-search", { data: definition.scenarios[0]!.data })).ok).toBe(true);
   });

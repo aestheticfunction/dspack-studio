@@ -47,13 +47,13 @@ async function contextFor(loaded: LoadedLibrary, shared = sharedMemory()): Promi
 const refs = (r: { reference: { composition: string; version: number } }[]) => r.map((x) => `${x.reference.composition}@${x.reference.version}`);
 
 describe("discovery", () => {
-  it("returns exactly the eligible approved versions; drafts and Hotel search v1 (needs a safety update) are excluded with their reasons; nothing is published", async () => {
+  it("returns exactly the eligible approved versions; drafts and Hotel search v1 (asks for a private value) are excluded with their reasons; nothing is published", async () => {
     const ctx = await contextFor(await loadLibrary(memory()));
     const d = await discover(ctx);
     expect(d).toMatchObject({ schema: "composer.local-discovery/1", scope: "local-synthetic", published: false });
     expect(refs(d.eligible)).toEqual(["hotel-results@1"]);
     expect(refs(d.excluded)).toEqual(["conversion-review@1", "estimate-review@1", "hotel-results@2", "hotel-search@1", "project-setup@1"]);
-    expect(d.excluded.find((x) => x.reference.composition === "hotel-search")!.reasons).toEqual([{ kind: "safety", text: "Member number is private, but its field shows what is typed." }]);
+    expect(d.excluded.find((x) => x.reference.composition === "hotel-search")!.reasons).toEqual([{ kind: "safety", text: "It asks for a private value (member number). Agents can't be offered screens that do." }]);
     expect(d.excluded.find((x) => x.reference.version === 2)!.reasons.map((r) => r.kind)).toContain("status");
   });
 
