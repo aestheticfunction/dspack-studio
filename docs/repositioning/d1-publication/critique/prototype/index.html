@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AF Composer D1 critique: disposable prototype (illustrative, synthetic)</title>
+<!--
+  DISPOSABLE PROTOTYPE for the independent D1 design critique.
+  - Not application source. Nothing here is imported by, or built into, Composer.
+  - Synthetic data only. No network request is made. No authority is contacted.
+  - Every "authority" answer shown is ILLUSTRATIVE and hand-written.
+  - It is not implemented functionality and must not be presented as such.
+  One file, no packages, no external assets.
+-->
+<style>
+  :root {
+    --bg: #11120e; --panel: #15160f; --panel2: #1b1d15; --line: #2c2e25; --line2: #3a3d31;
+    --text: #ebe7da; --muted: #a5a293; --faint: #7d7b6f;
+    --accent: #93a75c; --accent-ink: #161809; --warn: #dba03c; --bad: #e0736f; --info: #8fb4d9;
+    --sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --head: "Oswald", "IBM Plex Sans Condensed", "Arial Narrow", var(--sans);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #0b0c09; color: var(--text); font-family: var(--sans); font-size: 14px; line-height: 1.45; }
+  button, select, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ---------- frame that is NOT the product ---------- */
+  .ribbon { background: #3b2c10; color: #f5dca6; padding: 7px 16px; font-size: 12.5px; border-bottom: 1px solid #6b4f18; }
+  .ribbon b { letter-spacing: .06em; }
+  .demo { padding: 12px 16px; border-bottom: 1px dashed #4a4d3f; background: #0f100c; display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: end; }
+  .demo .grp { display: flex; flex-direction: column; gap: 4px; }
+  .demo label.h { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+  .demo select, .demo .seg button, .demo .nav button { background: #1c1e16; border: 1px solid var(--line2); border-radius: 4px; padding: 6px 9px; min-height: 34px; }
+  .demo .seg { display: inline-flex; }
+  .demo .seg button { border-radius: 0; margin-left: -1px; }
+  .demo .seg button:first-child { border-radius: 4px 0 0 4px; margin-left: 0; }
+  .demo .seg button:last-child { border-radius: 0 4px 4px 0; }
+  .demo .seg button[aria-pressed="true"] { background: var(--text); color: #14150f; border-color: var(--text); font-weight: 600; }
+  .demo .nav { display: inline-flex; gap: 6px; }
+  .demo .read { font-family: var(--mono); font-size: 12px; color: var(--muted); padding: 6px 0; }
+  .demo .tag { font-size: 11px; color: var(--faint); }
+  .stage { padding: 18px 16px 8px; display: flex; justify-content: center; }
+  .notes { max-width: 1100px; margin: 0 auto; padding: 8px 16px 48px; }
+  .notes h2 { font-family: var(--head); letter-spacing: .04em; text-transform: uppercase; font-size: 15px; margin: 18px 0 8px; color: var(--muted); }
+  .notes ol { margin: 0; padding-left: 22px; }
+  .notes li { margin: 0 0 7px; color: #d6d2c4; }
+  .notes code { font-family: var(--mono); font-size: 12px; background: #1d1f17; padding: 1px 4px; border-radius: 3px; }
+  .notes .k { display: inline-block; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; border: 1px solid var(--line2); border-radius: 3px; padding: 0 5px; margin-right: 6px; color: var(--muted); }
+  .notes .k.api { color: var(--info); border-color: #3f5770; }
+  .notes .k.gap { color: var(--warn); border-color: #6d5220; }
+  .notes .k.human { color: #d4a5d9; border-color: #5d3f62; }
+
+  /* ---------- the product frame ---------- */
+  .frame { width: 100%; max-width: 1380px; height: 800px; background: var(--bg); border: 1px solid var(--line2); border-radius: 8px; overflow: hidden; position: relative; container-type: inline-size; container-name: app; }
+  .frame.w-tablet { max-width: 820px; height: 980px; }
+  .frame.w-phone { max-width: 390px; height: 800px; }
+  .app { display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); height: 100%; }
+  .app-h { display: flex; align-items: center; gap: 14px; padding: 10px 16px; border-bottom: 1px solid var(--line); min-height: 56px; min-width: 0; }
+  .menu { display: none; background: none; border: 1px solid var(--line2); border-radius: 5px; min-width: 34px; min-height: 32px; padding: 0 8px; }
+  .brand { flex: none; font-family: var(--head); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+  .brand i { display: inline-block; width: 22px; height: 16px; background: var(--accent); clip-path: polygon(0 100%, 35% 0, 100% 0, 100% 30%, 55% 30%, 45% 55%, 100% 55%, 100% 100%, 70% 100%, 70% 80%, 35% 80%, 28% 100%); }
+  .gnav { display: flex; gap: 4px; flex: none; }
+  .gnav button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 6px 8px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .gnav button[aria-current="page"] { color: var(--text); border-bottom-color: var(--accent); }
+  .wsw { display: inline-flex; flex: none; border: 1px solid var(--line2); border-radius: 5px; overflow: hidden; }
+  .wsw button { background: none; border: 0; border-right: 1px solid var(--line2); padding: 6px 11px; color: var(--muted); min-height: 32px; }
+  .wsw button:last-child { border-right: 0; }
+  .wsw button[aria-pressed="true"] { background: var(--panel2); color: var(--text); font-weight: 600; }
+  .spacer { flex: 1 1 0; min-width: 0; }
+  .scope { display: inline-flex; flex: 0 1 auto; min-width: 0; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 5px; padding: 5px 10px; background: var(--panel); min-height: 32px; max-width: 100%; overflow: hidden; }
+  .scope .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); flex: none; }
+  .scope.on .dot { background: var(--accent); }
+  .scope.stale .dot { background: var(--warn); }
+  .scope b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; min-width: 3ch; }
+  .scope span.src { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; min-width: 0; }
+  .who { color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 0 2 auto; min-width: 0; }
+
+  .ws { display: grid; grid-template-columns: 240px minmax(0, 1fr) 348px; min-height: 0; }
+  .ws.noinsp { grid-template-columns: 240px minmax(0, 1fr); }
+  .ws.agents { grid-template-columns: minmax(0, 1fr); }
+  .left { border-right: 1px solid var(--line); padding: 14px; overflow: auto; }
+  .ptabs { display: flex; gap: 4px; margin-bottom: 12px; }
+  .ptabs button { background: none; border: 1px solid var(--line2); border-radius: 4px; padding: 5px 9px; color: var(--muted); }
+  .ptabs button[aria-pressed="true"] { color: var(--text); border-color: var(--text); font-weight: 600; }
+  .citem { display: block; width: 100%; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 10px 11px; margin-bottom: 8px; }
+  .citem[aria-current="true"] { border-color: var(--accent); }
+  .citem b { display: block; margin-bottom: 3px; }
+  .citem small { color: var(--muted); display: block; }
+  .chip { display: inline-block; border: 1px solid var(--line2); border-radius: 999px; padding: 0 8px; font-size: 11.5px; color: var(--muted); margin: 5px 4px 0 0; }
+  .chip.ok { color: var(--accent); border-color: #55632f; }
+  .chip.warn { color: var(--warn); border-color: #6d5220; }
+
+  .center { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .tb { padding: 10px 16px; display: flex; flex-wrap: nowrap; gap: 8px 10px; align-items: center; border-bottom: 1px solid var(--line); }
+  .tb h2 { font-size: 19px; margin: 0 4px 0 0; font-weight: 600; white-space: nowrap; flex: none; }
+  .conseq { font-size: 11.5px; color: var(--warn); border: 1px dashed #6d5220; border-radius: 3px; padding: 1px 6px; white-space: nowrap; }
+  .vpick { position: relative; flex: none; }
+  .vbtn { background: var(--panel2); border: 1px solid var(--line2); border-radius: 5px; padding: 5px 10px; min-height: 34px; font-weight: 600; }
+  .vmenu { position: absolute; z-index: 20; top: 40px; left: 0; width: min(440px, 86cqw); background: #1a1c14; border: 1px solid var(--line2); border-radius: 6px; padding: 6px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  .vrow { display: grid; grid-template-columns: 44px 1fr; gap: 8px; width: 100%; text-align: left; background: none; border: 0; border-radius: 4px; padding: 8px; }
+  .vrow:hover, .vrow[aria-current="true"] { background: #23261b; }
+  .vrow b { font-family: var(--mono); }
+  .vrow small { display: block; color: var(--muted); }
+  .vrow .get { color: var(--accent); }
+  .status { display: flex; flex: 1 1 0; min-width: 0; align-items: center; gap: 7px; background: none; border: 0; padding: 2px; color: var(--text); text-align: left; min-height: 34px; line-height: 1.25; }
+  .status .sd { width: 9px; height: 9px; border-radius: 50%; background: var(--faint); flex: none; }
+  .status.ok .sd { background: var(--accent); } .status.warn .sd { background: var(--warn); } .status.bad .sd { background: var(--bad); } .status.unk .sd { background: none; border: 2px dashed var(--warn); }
+  .status u { text-decoration: none; border-bottom: 1px dotted var(--faint); }
+  .btn { background: var(--panel2); border: 1px solid var(--line2); border-radius: 5px; padding: 6px 12px; min-height: 34px; white-space: nowrap; }
+  .btn.pri { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .btn.warn { background: #3a2a0d; border-color: #7c5c1e; color: #f1cf8c; font-weight: 600; }
+  .btn[disabled] { opacity: .45; cursor: not-allowed; }
+  .btn.ic { padding: 6px 9px; }
+  .tb .right { margin-left: auto; display: flex; gap: 6px; flex: none; }
+  .tb #pri { flex: none; }
+  .dock .btn, .banner .btn, .obs + div .btn { white-space: normal; text-align: left; }
+
+  /* the plan's strip, for comparison only */
+  .strip { margin: 0 16px; border: 1px solid var(--line2); border-radius: 6px; padding: 9px 12px; background: var(--panel); }
+  .strip .stages { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; font-size: 13px; }
+  .strip .st { white-space: nowrap; }
+  .strip .st.done { color: var(--accent); } .strip .st.no { color: var(--muted); } .strip .st.x { color: var(--bad); } .strip .st.end { color: var(--warn); }
+  .strip .sep { color: var(--faint); }
+  .strip .next { margin-top: 5px; color: var(--muted); font-size: 12.5px; }
+  .stripwrap { padding: 10px 0 0; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+
+  .exrow { padding: 9px 16px; display: flex; gap: 6px; overflow-x: auto; border-bottom: 1px solid var(--line); align-items: center; }
+  .exrow small { color: var(--muted); margin-right: 4px; white-space: nowrap; }
+  .ex { border: 1px solid var(--line2); border-radius: 999px; padding: 4px 11px; background: none; white-space: nowrap; color: var(--muted); }
+  .ex[aria-pressed="true"] { background: var(--text); color: #14150f; border-color: var(--text); }
+  .ex { flex: none; }
+  .ctools { margin-left: auto; display: inline-flex; gap: 4px; flex: none; padding-left: 10px; }
+  .cwrap { flex: 1; overflow: auto; padding: 16px; background: #0d0e0b; }
+  .canvas { background: #fff; color: #14161a; border-radius: 3px; max-width: 720px; margin: 0 auto; padding: 22px; font-family: var(--sans); }
+  .canvas h3 { font-size: 30px; margin: 0 0 4px; letter-spacing: -.01em; }
+  .canvas p.s { color: #4b5563; font-size: 12.5px; margin: 0 0 14px; }
+  .hcard { border: 1px solid #d5d9e0; border-radius: 10px; padding: 14px 16px; margin-bottom: 8px; }
+  .hcard b { font-size: 16px; }
+  .hcard dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 8px; margin: 8px 0; color: #374151; }
+  .hcard dd { margin: 0; color: #111; }
+  .hcard .cbtn { display: inline-block; background: #e5e9ef; border-radius: 6px; padding: 6px 12px; font-weight: 600; }
+  .canvas .ns { text-align: center; font-weight: 600; padding: 8px; }
+
+  .insp { border-left: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; background: var(--bg); }
+  .insp header { padding: 12px 16px 0; }
+  .insp header h3 { margin: 0; font-size: 16px; }
+  .insp header small { color: var(--muted); }
+  .itabs { display: flex; gap: 2px; padding: 8px 12px 0; border-bottom: 1px solid var(--line); }
+  .itabs button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 7px 10px; color: var(--muted); }
+  .itabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
+  .ibody { flex: 1; overflow: auto; padding: 14px 16px; }
+  .sec { margin-bottom: 16px; }
+  .sec h4 { margin: 0 0 6px; font-size: 12px; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+  .row { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; padding: 6px 0; border-top: 1px solid var(--line); }
+  .row:first-of-type { border-top: 0; }
+  .row .l { min-width: 0; }
+  .row small, .sec small { color: var(--muted); }
+  .lnk { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; }
+  .mk { font-family: var(--mono); }
+  .ok { color: var(--accent); } .wn { color: var(--warn); } .bd { color: var(--bad); } .mu { color: var(--muted); }
+  .obs { border-left: 3px solid var(--line2); padding: 8px 10px; background: var(--panel); border-radius: 0 4px 4px 0; }
+  .obs.warn { border-left-color: var(--warn); } .obs.ok { border-left-color: var(--accent); } .obs.unk { border-left: 3px dashed var(--warn); }
+  .lab { display: inline-block; font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; border-radius: 3px; padding: 0 5px; margin-right: 6px; border: 1px solid var(--line2); color: var(--muted); }
+  .lab.o { color: var(--info); border-color: #3f5770; } .lab.p { color: #d4a5d9; border-color: #5d3f62; } .lab.r { color: var(--muted); } .lab.u { color: var(--warn); border-color: #6d5220; }
+  .dock { border-top: 1px solid var(--line2); background: #181a12; padding: 14px 16px; }
+  .dock h4 { margin: 0 0 8px; font-size: 15px; }
+  .dock ul { margin: 0 0 10px; padding-left: 18px; color: #d6d2c4; }
+  .dock li { margin-bottom: 4px; }
+  .dock .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .dock label { display: block; margin: 0 0 8px; }
+  .dock select { background: #101109; border: 1px solid var(--line2); border-radius: 4px; padding: 6px 8px; min-height: 34px; max-width: 100%; }
+  .banner { margin: 10px 16px 0; padding: 9px 12px; border-radius: 5px; border: 1px solid var(--line2); background: var(--panel); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .banner.warn { border-color: #7c5c1e; } .banner.unk { border: 1px dashed #b88628; } .banner.bad { border-color: #7d3c3a; }
+  .banner .grow { flex: 1; min-width: 180px; }
+
+  /* agents view */
+  .av { overflow: auto; padding: 16px 20px 28px; }
+  .av h2 { margin: 0 0 4px; font-size: 19px; }
+  .av .ctl { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 10px 0 6px; }
+  .av select { background: var(--panel2); border: 1px solid var(--line2); border-radius: 4px; padding: 6px 8px; min-height: 34px; }
+  .asked { color: var(--muted); font-size: 12.5px; margin-bottom: 14px; }
+  .task { border: 1px solid var(--line); border-radius: 6px; margin-bottom: 12px; background: var(--panel); }
+  .task > .th { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: space-between; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+  .task .th b { font-size: 15.5px; }
+  .two { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill { border: 1px solid var(--line2); border-radius: 999px; padding: 1px 9px; font-size: 12.5px; white-space: nowrap; }
+  .pill.ok { color: var(--accent); border-color: #55632f; } .pill.no { color: var(--bad); border-color: #7d3c3a; } .pill.key { color: var(--warn); border-color: #6d5220; }
+  .step { display: grid; grid-template-columns: 26px minmax(110px, 170px) 1fr; gap: 8px; padding: 9px 14px; border-top: 1px solid var(--line); align-items: baseline; }
+  .step:first-of-type { border-top: 0; }
+  .step .n { color: var(--faint); font-family: var(--mono); }
+  .why { margin: 0 14px 12px 48px; }
+  .groups td, .groups th { text-align: left; padding: 6px 12px 6px 0; border-top: 1px solid var(--line); vertical-align: top; }
+  .groups th { color: var(--muted); font-weight: 600; font-size: 12px; border-top: 0; }
+  .groups { border-collapse: collapse; width: 100%; }
+  details.raw { margin-top: 12px; }
+  details.raw summary { cursor: pointer; color: var(--muted); }
+  pre { font-family: var(--mono); font-size: 11.5px; background: #0c0d09; border: 1px solid var(--line); border-radius: 4px; padding: 10px; overflow: auto; color: #c9c5b6; }
+
+  .sheetbar { display: none; }
+  .toast { position: absolute; z-index: 60; left: 50%; bottom: 14px; transform: translateX(-50%); max-width: 92%; background: #3b2c10; color: #f5dca6; border: 1px solid #6b4f18; border-radius: 5px; padding: 7px 12px; font-size: 12.5px; }
+  .toast:empty { display: none; }
+  /* ---------- container-width adaptation ---------- */
+  @container app (max-width: 980px) {
+    .ws, .ws.noinsp { grid-template-columns: minmax(0, 1fr); }
+    .left { display: none; }
+    .who { display: none; }
+    .gnav { display: none; }
+    .brand span { display: none; }
+    .menu { display: inline-block; flex: none; }
+    .insp { position: absolute; z-index: 30; right: 0; top: 57px; bottom: 0; width: min(360px, 92cqw); box-shadow: -12px 0 30px rgba(0,0,0,.55); }
+    .insp.closed { display: none; }
+    .sheetbar { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px 0 16px; }
+  }
+  @container app (max-width: 520px) {
+    .app-h { flex-wrap: wrap; gap: 6px 10px; padding: 8px 12px; }
+    .spacer { display: none; }
+    .wsw { flex: 1 1 auto; }
+    .wsw button { padding: 6px 9px; flex: 1 1 auto; }
+    .scope { flex: 1 1 100%; min-height: 28px; padding: 2px 8px; font-size: 13px; }
+    .menu { min-width: 44px; min-height: 44px; }
+    .tb { padding: 8px 12px; flex-wrap: wrap; }
+    .tb h2 { font-size: 17px; }
+    .tb .right .btn.opt { display: none; }
+    .tb .break { flex-basis: 100%; height: 0; }
+    .exrow { padding: 8px 12px; }
+    .cwrap { padding: 10px; }
+    .canvas { padding: 16px; }
+    .canvas h3 { font-size: 26px; }
+    .insp { top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 72%; border-left: 0; border-top: 1px solid var(--line2); border-radius: 12px 12px 0 0; box-shadow: 0 -14px 34px rgba(0,0,0,.6); }
+    .step { grid-template-columns: 22px 1fr; }
+    .step .d { grid-column: 2; }
+    .why { margin-left: 14px; }
+    .strip { margin: 0 12px; }
+    .btn, .vbtn, .ex, .wsw button, .status, .itabs button { min-height: 44px; }
+    .exrow { padding: 6px 12px; }
+  }
+  @media (prefers-reduced-motion: no-preference) { .insp { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="ribbon" role="note"><b>PROTOTYPE</b> · disposable · synthetic data · every “authority” answer below is hand-written and illustrative. Nothing here is implemented, and nothing was read from an authority.</div>
+
+<section class="demo" aria-label="Demonstration controls. These are not part of the product.">
+  <div class="grp">
+    <label class="h" for="scene">Scene (the journey, in the order the authority requires)</label>
+    <div class="nav">
+      <button id="prev" aria-label="Previous scene">◀</button>
+      <select id="scene"></select>
+      <button id="next" aria-label="Next scene">▶</button>
+    </div>
+  </div>
+  <div class="grp">
+    <span class="h" id="lt">Status treatment</span>
+    <div class="seg" role="group" aria-labelledby="lt">
+      <button data-treat="compact" aria-pressed="true">Compact (this critique)</button>
+      <button data-treat="strip" aria-pressed="false">Five-stage strip (plan W1)</button>
+    </div>
+  </div>
+  <div class="grp">
+    <span class="h" id="lv">View</span>
+    <div class="seg" role="group" aria-labelledby="lv">
+      <button data-view="compose" aria-pressed="true">Composition</button>
+      <button data-view="agents" aria-pressed="false">Agents and tasks</button>
+    </div>
+  </div>
+  <div class="grp">
+    <span class="h" id="lw">Width</span>
+    <div class="seg" role="group" aria-labelledby="lw">
+      <button data-width="desktop" aria-pressed="true">Desktop</button>
+      <button data-width="tablet" aria-pressed="false">Tablet 820</button>
+      <button data-width="phone" aria-pressed="false">Phone 390</button>
+    </div>
+  </div>
+  <div class="grp">
+    <span class="h">Measured in this prototype</span>
+    <div class="read" id="metrics" aria-live="polite"></div>
+  </div>
+</section>
+
+<div class="stage"><div class="frame" id="frame"></div></div>
+
+<section class="notes" aria-label="Annotations">
+  <h2>What this scene shows</h2>
+  <ol id="notes"></ol>
+  <h2>How to read the labels</h2>
+  <ol>
+    <li><span class="lab o">Observed</span> an answer the authority gave when asked, shown with the time it was asked and, where it matters, the test key that asked.</li>
+    <li><span class="lab r">Record</span> a stored fact read from the project (an approval, a publication). A record is not the same as what an agent is offered.</li>
+    <li><span class="lab p">Rule</span> a consequence that follows from the authority’s fixed rules, stated before it has been observed.</li>
+    <li><span class="lab u">Not known</span> something Composer cannot establish with the routes that exist today. Never drawn as done.</li>
+  </ol>
+</section>
+
+<script>
+/* ============ synthetic data (hand-written; aligned with the authority's real nouns) ============ */
+const D = {
+  project: 'Concierge demo',
+  authority: 'Local test authority (synthetic)',
+  person: { full: 'Rae (test) · author, approver, publisher', short: 'Rae (test)', authorOnly: 'Sam (test) · author' },
+  group: 'concierge-test',
+  keys: { full: 'concierge-full · may find, start and act', look: 'concierge-look · may find only' },
+};
+
+/* Each scene is a complete, deterministic state. The in-frame primary button moves to `go`. */
+const SCENES = [
+  { id: 'device', title: '1 · This device only: a draft', conn: 'device', v: 'v5', status: ['', 'Draft on this device · checks pass'], pri: ['Approve on this device…', null],
+    strip: ['done','done','no','no','no','Approve it on this device. Sharing needs an authority.'],
+    notes: [
+      ['', 'No authority is connected, so there is exactly one scope label, in one place: <b>Astryx sample · This device only</b>. Today the header can show “Astryx sample” and “Astryx example” at once.'],
+      ['', 'The toolbar holds three things: a version picker, one status sentence and one next action. Today the same row holds two version radios, a checks pill, a “Not approved” disclosure and a Playground button, and the primary action sits 85 Tab stops away at the bottom of the inspector.'],
+      ['', 'The Publish tab exists but says plainly what cannot happen here. It never draws approval, publication or agents as steps waiting to be filled.'],
+      ['gap', 'The sample uses the same compositions and version numbers as the authority’s own synthetic test candidates (Hotel search v2 without a member number, Hotel results v3 and v4). Today the browser sample numbers differently, so the same name and number would mean different content on the device and on the authority.'],
+      ['', 'Sample versions read “Approved in the sample”. Today a fresh profile says “a person approved this exact version”, which is not true of the person looking at it.'],
+      ['human', 'Whether designers find the next action in the toolbar faster than in the strip must be measured with people. This prototype makes both treatments switchable for that purpose.'],
+    ] },
+  { id: 'draft', title: '2 · Connected: a draft that exists only on this device', conn: 'on', v: 'v5', status: ['', 'Draft on this device · checks pass here'], pri: ['Send for approval…', 'send'],
+    strip: ['done','done','no','no','no','Ready to approve'],
+    notes: [
+      ['api', 'The authority stores no drafts. <code>POST …/candidates</code> accepts only a final-form definition and then freezes that composition and version number for good. A draft therefore lives on the device until it is sent.'],
+      ['gap', 'The plan’s lifecycle (Draft → Checks → Approved → Shared → Agents) has no stage for sending, and D1.1’s units U1 to U4 include no control for it. Goal G1 of the walkthrough cannot be completed without it.'],
+      ['', 'One scope chip now carries project, source of truth and synthetic status together. The person and their roles are beside it, outside the workspace controls.'],
+      ['', 'Strip treatment for comparison: switch “Status treatment” above. Its phrase reads “Ready to approve”, but nothing can be approved until the version has been sent and checked by the authority.'],
+    ] },
+  { id: 'send', title: '3 · Send for approval (confirmation)', conn: 'on', v: 'v5', status: ['', 'Draft on this device · checks pass here'], pri: ['Send for approval…', 'send'], dock: 'send',
+    strip: ['done','done','no','no','no','Ready to approve'],
+    notes: [
+      ['api', 'Sending is three existing calls, made as one decision: finalize locally, <code>POST …/candidates</code> (author role), then <code>POST …/validations</code> for the A2UI version in view.'],
+      ['api', 'The client chooses the version number. If another author has already stored a different v5, the authority answers <code>409 version-conflict</code>; the remedy is to renumber, and the dialog says so in advance.'],
+      ['', 'The irreversible part is stated before the action: the number is used up even if the authority’s checks fail.'],
+      ['human', 'Test whether “Send for approval” is understood as locking the version. “Lock and send” is the alternative wording.'],
+    ] },
+  { id: 'sent', title: '4 · Sent: locked on the authority, waiting for approval', conn: 'on', v: 'v5', status: ['', 'On the authority · checks pass · not approved'], pri: ['Approve for A2UI 0.9.1…', 'approve'],
+    strip: ['done','done','no','no','no','Ready to approve'],
+    notes: [
+      ['', 'A sent version is neither a draft (it cannot change) nor approved. The plan’s model has no word for it and calls a stored candidate “Draft”, while also saying “a draft can change”.'],
+      ['api', 'Checks on the authority are a separate record from checks on the device, run under different pinned rules, and are per A2UI version. Approval must quote a validation id, so a version that was never validated on the authority cannot be approved.'],
+      ['gap', 'A validation result cannot be read back later: no route lists validations. After a reload the Checks tab can only say “not checked in this session” and offer to run the authority’s checks again.'],
+      ['gap', 'No approval request exists on the authority (owner decision O8). With separate roles, the honest next action for an author is “Copy approval request”: a clipboard summary with the exact version and hash, which needs no server change.'],
+    ] },
+  { id: 'approve', title: '5 · Approve, per A2UI version (confirmation)', conn: 'on', v: 'v5', status: ['', 'On the authority · checks pass · not approved'], pri: ['Approve for A2UI 0.9.1…', 'approve'], dock: 'approve',
+    strip: ['done','done','no','no','no','Ready to approve'],
+    notes: [
+      ['api', 'Approval is one call per A2UI version (<code>POST …/approvals</code>), needing that version’s validation id and the project’s current generation. Approving for two A2UI versions is four calls and can half-succeed, so the dialog approves one at a time.'],
+      ['', 'The dialog says what approval does not cover: it does not publish, and for a screen that commits something it does not include the confirmation-step review.'],
+      ['api', 'The authority allows the author to approve their own version. The pilot persona holds all three roles, which is how the plan says the pilot runs.'],
+    ] },
+  { id: 'approved', title: '6 · Approved, not published', conn: 'on', v: 'v5', status: ['ok', 'Approved for A2UI 0.9.1 · not published'], pri: ['Publish…', 'publish'],
+    strip: ['done','done','done','no','no','Share it with an agent group'],
+    notes: [
+      ['', 'This is a legitimate resting state, not an unfinished step. A strip draws two empty circles to its right and implies the work is incomplete.'],
+      ['gap', 'The authority’s state reads carry no person and no time. “Approved by Rae, 4 Dec 10:12” (plan W2) could only be pieced together from the audit log, which holds opaque person ids and has no directory of names. So the panel shows the approval and no person or time.'],
+      ['', 'A2UI 1.0 is shown as its own row with its own action, because it is an independent approval and not a later stage.'],
+      ['', 'The “Confirmation step” section says what must be reviewed, by whom, and what Composer cannot see. The safe order is to ask engineering now, when the version is stored and its exact content is fixed, and to publish after they confirm.'],
+    ] },
+  { id: 'publish', title: '7 · Publish to an agent group (what to expect)', conn: 'on', v: 'v5', status: ['ok', 'Approved for A2UI 0.9.1 · not published'], pri: ['Publish…', 'publish'], dock: 'publish',
+    strip: ['done','done','done','no','no','Share it with an agent group'],
+    notes: [
+      ['gap', 'The plan’s Share dialog warns that this exact version’s confirmation is not reviewed. No person-facing route can say that: the reviewed list is authority source code, and the answer is given only to an agent key, only after publication, only for the version the authority selects.'],
+      ['', 'So the dialog separates three kinds of statement: a <b>rule</b> that always holds, what is <b>not known</b> before publishing, and the last thing actually <b>observed</b>.'],
+      ['api', 'The rule is stated precisely. The authority’s task answer picks the newest published version. An agent that names v4 itself can still open a session with it, so “the task breaks” would overstate the effect.'],
+      ['', 'The safe path uses only what exists: publish to a staging group first, ask as that group’s test key, then publish to the real group.'],
+      ['human', '“Publish to” versus the plan’s “Share with”: test both. Publish carries the right version semantics (a later version must be published again); share suggests a live document.'],
+    ] },
+  { id: 'blocked', title: '8 · Published: agents are told the task cannot run', conn: 'on', v: 'v5', status: ['warn', 'Published · agents are told they can’t run Reserve a hotel'], pri: ['Stop publishing v5', 'recovered', 'warn'],
+    strip: ['done','done','done','done','x','Agents can find it, but cannot complete Reserve a hotel'],
+    notes: [
+      ['', 'The status sentence leads with the outcome for agents, and the one next action is the remedy that exists today: stop publishing v5, after which the authority’s answer returns to v4.'],
+      ['api', 'The plan’s remedy “Keep v4 for this task instead” needs version pinning, which the authority does not offer. <code>DELETE …/publications/:id</code> already produces the same result for the designer.'],
+      ['', 'The observation is dated and names the test key. Which version an agent is offered and whether its confirmation step is reviewed are the same for the whole group; whether a key may start and act is true of that key only.'],
+      ['', 'No control offers to review or certify the confirmation step. The panel says who does it and offers only “Copy request for engineering”.'],
+    ] },
+  { id: 'recovered', title: '9 · Recovered: v5 no longer published, agents get v4', conn: 'on', v: 'v5', status: ['ok', 'Approved for A2UI 0.9.1 · not published'], pri: ['Publish…', 'publish'],
+    strip: ['done','done','done','end','no','Sharing ended. Share again when the confirmation is reviewed.'],
+    notes: [
+      ['', 'Ending a publication is not failure and not a step backwards. The approval stands; the version returns to the same resting state as scene 6, with the reason kept in the panel.'],
+      ['api', 'The publications read reports why a publication ended: <code>revoked</code> (a person ended it), <code>withdrawn</code> (approval was withdrawn) or <code>toolchain</code> (a rules change). It does not report who or when.'],
+    ] },
+  { id: 'stale', title: '10 · Trust: the authority is not answering', conn: 'stale', v: 'v5', status: ['unk', 'Can’t reach the authority · showing what it said at 10:31'], pri: ['Try again', 'blocked'],
+    strip: ['done','done','done','no','no','The authority did not answer; nothing has changed'],
+    notes: [
+      ['', 'For reads, the last answers stay visible, marked old, and no state is drawn as current. Writes are unavailable.'],
+      ['gap', 'The plan’s sentence “The authority did not answer. Nothing has changed.” is safe for a read. It is not safe after a write, which may have been applied: see the next scene.'],
+      ['api', 'A pending rules change and an outage give people the same <code>503 authority-unavailable</code>. Composer cannot tell them apart from the person side, so the wording does not guess.'],
+    ] },
+  { id: 'uncertain', title: '11 · Trust: no answer to Approve, outcome unknown', conn: 'on', v: 'v5', status: ['unk', 'Approval sent · no answer yet · outcome not known'], pri: ['Check now', 'approved'], banner: 'uncertain',
+    strip: ['done','done','no','no','no','The authority did not answer; nothing has changed'],
+    notes: [
+      ['', 'A lost response is a third state, not success and not “nothing changed”. The version is drawn as unknown until a read settles it.'],
+      ['api', 'Reconciliation uses existing routes. <code>GET …/authority</code> shows whether an approval stands; <code>GET …/publications</code> shows whether a publication is live. Approve, publish, withdraw and unpublish may also simply be sent again: a repeat answers <code>changed:false</code>.'],
+      ['api', 'Two cases need different wording. A lost validation cannot be read back (validate again). A lost key-issue response loses the secret for good (revoke it and issue another).'],
+    ] },
+  { id: 'refused', title: '12 · Trust: refused', conn: 'on', v: 'v5', person: 'authorOnly', status: ['', 'On the authority · checks pass · not approved'], pri: ['Copy approval request', null], banner: 'refused',
+    strip: ['done','done','no','no','no','Ready to approve'],
+    notes: [
+      ['api', 'The authority answers a non-approver with a bare <code>forbidden</code>, the same code it uses for at least eight other causes. It cannot be translated to “you lack the approver role” by itself.'],
+      ['', 'The message therefore combines the refusal with the person’s roles as last reported by <code>GET /admin/v1/whoami</code>, and says that report can lag.'],
+      ['', 'In a real project a designer cannot switch identity. The useful next action is to ask an approver, so the demonstration should not teach “switch to the test approver” as the way forward.'],
+    ] },
+];
+
+const S = { i: 1, treat: 'compact', view: 'compose', width: 'desktop', tab: 'publish', menu: false, panel: false, key: 'full', proto: '0.9.1' };
+const $ = (s, r = document) => r.querySelector(s);
+const scene = () => SCENES[S.i];
+const isPublished = () => ['blocked', 'stale', 'uncertain', 'refused'].includes(scene().id) ? scene().id === 'blocked' || scene().id === 'stale' : false;
+
+function scopeChip(sc) {
+  if (sc.conn === 'device') return `<span class="scope" title="Where this work lives"><span class="dot"></span><b>Astryx sample</b><span class="src">· This device only</span></span>`;
+  const cls = sc.conn === 'stale' ? 'stale' : 'on';
+  const src = sc.conn === 'stale' ? '· Not answering since 10:31' : '· ' + D.authority;
+  return `<span class="scope ${cls}" title="Project and source of truth"><span class="dot"></span><b>${D.project}</b><span class="src">${src}</span></span>`;
+}
+
+function versionMenu(sc) {
+  const dev = sc.conn === 'device';
+  const rows = dev ? [
+    ['v5', 'Draft on this device', 'Changed from v4: 2 texts', true],
+    ['v4', 'Approved in the sample', 'Used by the Playground for Reserve a hotel', false],
+    ['v3', 'Approved in the sample', '', false],
+  ] : [
+    ['v5', versionLine(sc), sc.id === 'blocked' || sc.id === 'stale' ? '<span class="get">The authority offers this one to concierge-test</span>' : 'Changed from v4: 2 texts', true],
+    ['v4', 'Approved 0.9.1 and 1.0 · published to concierge-test', (sc.id === 'blocked' || sc.id === 'stale') ? 'Still published, but v5 is newer' : '<span class="get">The authority offers this one to concierge-test</span>', false],
+    ['v3', 'Approved 0.9.1 · not published', '', false],
+  ];
+  return `<div class="vmenu" role="listbox" aria-label="Versions of Hotel results">${rows.map(r => `<button class="vrow" role="option" aria-current="${r[3]}" aria-selected="${r[3]}"><b>${r[0]}</b><span>${r[1]}<small>${r[2]}</small></span></button>`).join('')}</div>`;
+}
+function versionLine(sc) {
+  return ({ draft: 'Draft on this device', send: 'Draft on this device', sent: 'On the authority · not approved', approve: 'On the authority · not approved', approved: 'Approved 0.9.1 · not published', publish: 'Approved 0.9.1 · not published', blocked: 'Approved 0.9.1 · published to concierge-test', recovered: 'Approved 0.9.1 · not published', stale: 'Approved 0.9.1 · published to concierge-test (as of 10:31)', uncertain: 'Approval outcome not known', refused: 'On the authority · not approved' })[sc.id] || '';
+}
+
+function toolbar(sc) {
+  const dis = sc.conn === 'stale' && sc.pri[0] !== 'Try again';
+  const picker = `<span class="vpick"><button class="vbtn" id="vbtn" aria-haspopup="listbox" aria-expanded="${S.menu}">${sc.v} ▾</button>${S.menu ? versionMenu(sc) : ''}</span>`;
+  if (S.treat === 'strip') {
+    return `<div class="tb"><h2>Hotel results</h2>${picker}<span class="right"><button class="btn">Test</button><button class="btn ic" id="ptoggle" aria-label="Open the lifecycle panel">▤</button></span></div>
+      <div class="stripwrap"><div class="strip" role="group" aria-label="Lifecycle (as proposed in the plan)">${stripHtml(sc)}</div></div>`;
+  }
+  const st = `<button class="status ${sc.status[0]}" id="statusbtn" aria-label="Status: ${sc.status[1].replace(/<[^>]+>/g, '')}. Open details."><span class="sd"></span><span class="t"><u>${sc.status[1]}</u></span></button>`;
+  const pri = `<button class="btn ${sc.pri[2] === 'warn' ? 'warn' : 'pri'}" id="pri" ${dis ? 'disabled' : ''}>${sc.pri[0]}</button>`;
+  return `<div class="tb"><h2>Hotel results</h2>${picker}<span class="break"></span>${st}${pri}<span class="right"><button class="btn opt">Test</button><button class="btn ic" id="ptoggle" aria-label="Open the inspector">▤</button></span></div>`;
+}
+function stripHtml(sc) {
+  const names = ['Draft', 'Checks', 'Approved', 'Shared', 'Agents'];
+  const mark = { done: '✓', no: '○', x: '✕', end: '↺' };
+  const extra = (i, s) => (i === 2 && s === 'done' ? ' 0.9.1' : i === 3 && s === 'done' ? ' 1 group' : '');
+  return `<div class="stages">${names.map((n, i) => `<span class="st ${sc.strip[i]}">${n} ${mark[sc.strip[i]]}${extra(i, sc.strip[i])}</span>${i < 4 ? '<span class="sep">─</span>' : ''}`).join('')}</div><div class="next">“${sc.strip[5]}”</div>`;
+}
+
+function banner(sc) {
+  if (sc.banner === 'uncertain') return `<div class="banner unk" role="status"><span class="grow"><b>We don’t know yet whether v5 was approved.</b> The request was sent at 10:12 and the authority did not answer. It may have been applied.</span><button class="btn" id="b-check">Check now</button><button class="btn" id="b-resend" title="Safe: a repeat is answered as already done">Send again</button></div>`;
+  if (sc.banner === 'refused') return `<div class="banner bad" role="alert"><span class="grow"><b>The authority refused the approval.</b> Approving needs the approver role. Your roles here, as last reported: <b>author</b>. That report can be a little behind.</span><button class="btn" id="b-copy">Copy approval request</button></div>`;
+  if (sc.conn === 'stale') return `<div class="banner warn" role="status"><span class="grow"><b>Can’t reach the authority.</b> Everything below is what it said at 10:31 and may be out of date. Nothing can be sent until it answers.</span><button class="btn" id="b-retry">Try again</button></div>`;
+  return '';
+}
+
+function canvas() {
+  const h = (n, a, p, r) => `<div class="hcard"><b>${n}</b><dl><dt>Area</dt><dd>${a}</dd><dt>Price per night</dt><dd>${p}</dd><dt>Guest rating</dt><dd>${r} / 10</dd></dl><span class="cbtn">Choose ${n}</span></div>`;
+  return `<div class="exrow"><small>Example data</small><button class="ex" aria-pressed="true">Three hotels</button><button class="ex" aria-pressed="false">Two hotels</button><button class="ex" aria-pressed="false">One hotel · should be refused</button><button class="ex" aria-pressed="false">Confirm a reservation</button><span class="ctools" role="group" aria-label="Canvas tools"><button class="btn ic" aria-label="Undo">↶</button><button class="btn ic" aria-label="Redo">↷</button><button class="btn ic" aria-label="Select an element">⌖</button><button class="btn ic" aria-label="Fit width">⤢</button></span></div>
+  <div class="cwrap"><div class="canvas" id="canvas" aria-label="The rendered screen (static stand-in)"><h3>Hotels in Lisbon</h3><p class="s">3 nights. Prices are per night, before taxes.</p>${h('Casa do Rio', 'Alfama', '$142', '8.9')}${h('Hotel Miradouro', 'Graça', '$188', '9.2')}${h('Lumen Chiado', 'Chiado', '$231', '9.0')}<div class="ns">Change search</div></div></div>`;
+}
+
+/* ---------- inspector ---------- */
+function inspector(sc) {
+  const tabs = S.treat === 'strip' ? [['publish', 'Lifecycle'], ['design', 'Details'], ['checks', 'Checks']] : [['design', 'Details'], ['checks', 'Checks'], ['publish', 'Publish']];
+  const body = S.tab === 'publish' ? (S.treat === 'strip' ? lifecyclePanel(sc) : publishPanel(sc)) : S.tab === 'checks' ? checksPanel(sc) : `<div class="sec"><h4>What it is</h4>Compares the hotels a search found, lets the person choose one, and confirms the reservation.</div><div class="sec"><h4>Used by</h4>Reserve a hotel, step 2 of 2. Its Reserve action commits a reservation.<br><small>Tasks are declared in code and name this composition. A new composition cannot join a task from Composer.</small></div>`;
+  const closed = !S.panel && !sc.dock ? 'closed' : '';
+  return `<aside class="insp ${closed}" id="insp" aria-label="Inspector">
+    <div class="sheetbar"><b>Hotel results · ${sc.v}</b><button class="btn" id="pclose">Close</button></div>
+    <header><h3>Inspector</h3><small>Hotel results · ${sc.v} · <span class="conseq">commits a reservation</span></small></header>
+    <div class="itabs" role="tablist">${tabs.map(t => `<button role="tab" aria-selected="${S.tab === t[0]}" data-tab="${t[0]}">${t[1]}</button>`).join('')}</div>
+    <div class="ibody" role="tabpanel">${body}</div>
+    ${sc.dock ? dock(sc) : ''}
+  </aside>`;
+}
+function checksPanel(sc) {
+  const dev = `<div class="row"><span class="l">On this device</span><span class="ok">5 of 5 examples as expected</span></div>`;
+  const srv = sc.conn === 'device' ? '' : (['draft', 'send'].includes(sc.id) ? `<div class="row"><span class="l">On the authority · A2UI 0.9.1</span><span class="mu">Not run: not sent yet</span></div>` : `<div class="row"><span class="l">On the authority · A2UI 0.9.1</span><span class="ok">Pass</span></div><div class="row"><span class="l">On the authority · A2UI 1.0</span><span class="mu">Not run</span></div>`);
+  return `<div class="sec"><h4>Design rules</h4>${dev}${srv}<small>Checks are evidence. They do not approve or publish anything.</small></div>`;
+}
+function publishPanel(sc) {
+  if (sc.conn === 'device') return `<div class="sec"><h4>This version</h4><div class="row"><span class="l">v5 is a draft on this device.</span></div></div>
+    <div class="sec"><h4>Approval</h4>Approval here is recorded <b>on this device only</b>, for trying things in the Playground.<br><small>It is not an approval on an authority and gives no agent anything.</small></div>
+    <div class="sec"><h4>Publishing and agents</h4><div class="obs"><span class="lab u">Not available</span>Not connected to an authority. Nothing can be published, and no agent outside this page can find a composition.</div></div>`;
+  const id = sc.id;
+  const sent = !['draft', 'send'].includes(id);
+  const appr = ['approved', 'publish', 'blocked', 'recovered', 'stale'].includes(id);
+  const live = ['blocked', 'stale'].includes(id);
+  const ended = id === 'recovered';
+  const old = sc.conn === 'stale' ? ' <small>(as of 10:31)</small>' : '';
+  const sec1 = sent
+    ? `<div class="row"><span class="l"><span class="lab r">Record</span>Stored on the authority. It cannot change, and the number v5 cannot be used again.</span></div>`
+    : `<div class="row"><span class="l">Draft on this device. The authority does not have it.</span></div>`;
+  const a091 = id === 'uncertain' ? `<span class="wn">Sent · outcome not known</span>` : appr ? `<span class="ok">Approved${old}</span>` : sent ? `<span class="mu">Not approved</span>` : `<span class="mu">Send it first</span>`;
+  const a091act = appr && id !== 'stale' ? `<button class="lnk">Withdraw…</button>` : '';
+  const sec2 = `<div class="row"><span class="l">A2UI 0.9.1</span><span>${a091} ${a091act}</span></div>
+    <div class="row"><span class="l">A2UI 1.0</span><span class="mu">${sent ? 'Not approved' : 'Send it first'} ${appr && id !== 'stale' ? '<button class="lnk">Approve…</button>' : ''}</span></div>`;
+  let sec3 = `<div class="row"><span class="l mu">${appr ? 'Not published to any agent group.' : 'Only an approved version can be published.'}</span></div>`;
+  if (live) sec3 = `<div class="row"><span class="l"><span class="lab r">Record</span><span class="mk">concierge-test</span> · A2UI 0.9.1 · live${old}</span>${id === 'stale' ? '' : '<button class="lnk" id="p-stop">Stop…</button>'}</div>`;
+  if (ended) sec3 = `<div class="row"><span class="l"><span class="lab r">Record</span><span class="mk">concierge-test</span> · A2UI 0.9.1 · <span class="wn">ended by a person</span></span></div><div class="row"><span class="l mu">Not published to any agent group now.</span></div>`;
+  let sec4 = `<div class="obs"><span class="lab u">Not known</span>Nothing to ask yet: agents are only ever offered a published version.</div>`;
+  if (live) sec4 = `<div class="obs warn"><span class="lab o">Observed</span>Asked at 10:31 with test key <span class="mk">concierge-full</span>.<br>
+      <b>concierge-test is offered v5</b> (the newest published version; v4 is also published).<br>
+      Reserve a hotel: <b>screens in place</b>, <b class="wn">not eligible to run</b>. The confirmation step of v5 is not on engineering’s reviewed list.<br>
+      <small>Offered version and review status hold for the whole group. Start-and-act permission is this key’s only.</small></div>
+      <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px"><button class="btn warn" id="p-stop2">Stop publishing v5</button><button class="btn">Copy request for engineering</button><button class="btn" id="p-agents">Open Agents and tasks</button></div>
+      <small style="display:block;margin-top:6px">Stopping returns the authority’s answer to v4. The confirmation step is reviewed by engineering, outside Composer.</small>`;
+  if (ended) sec4 = `<div class="obs ok"><span class="lab o">Observed</span>Asked at 10:34 with test key <span class="mk">concierge-full</span>.<br><b>concierge-test is offered v4.</b> Reserve a hotel: screens in place, <b class="ok">eligible to run</b>.</div>`;
+  if (id === 'stale') sec4 = sec4.replace('Asked at 10:31', 'Last asked at 10:31, <b class="wn">not current</b>').replace(/<div style="margin-top:8px.*$/s, '');
+  // Only on a screen that commits something. What must be reviewed, by whom, and what Composer can and cannot see.
+  let conf = `<div class="obs"><span class="lab p">Rule</span>This screen commits a reservation. Engineering reviews the confirmation step of every new version, outside Composer, before agents may run a task with it. You can ask once v5 is sent.</div>`;
+  if (sent) conf = `<div class="obs"><span class="lab p">Rule</span>This screen commits a reservation. Engineering reviews the confirmation step of every new version, outside Composer, before agents may run a task with it.<br><span class="lab u">Not known</span>Whether v5 has been reviewed. Composer can see that only in an agent’s answer, once v5 is published.</div><div style="margin-top:8px"><button class="btn">Copy request for engineering</button></div>`;
+  if (live || ended) conf = `<div class="obs warn"><span class="lab o">Observed</span>${id === 'stale' ? 'Last asked at 10:31' : 'Asked at 10:31'}${ended ? ', while v5 was published' : ''}: the confirmation step of v5 is <b>not on engineering’s reviewed list</b>.</div><div style="margin-top:8px"><button class="btn">Copy request for engineering</button></div>`;
+  return `<div class="sec"><h4>This version</h4>${sec1}</div>
+    <div class="sec"><h4>Approved for</h4>${sec2}</div>
+    <div class="sec"><h4>Published to</h4>${sec3}</div>
+    <div class="sec"><h4>Confirmation step</h4>${conf}</div>
+    <div class="sec"><h4>What agents get</h4>${sec4}</div>`;
+}
+function lifecyclePanel(sc) {
+  const m = { done: '<span class="ok">✓</span>', no: '<span class="mu">○</span>', x: '<span class="bd">✕</span>', end: '<span class="wn">↺</span>' };
+  const s = sc.strip;
+  return `<div class="sec"><h4>${sc.v} · Lifecycle (as proposed in the plan, W1 and W2)</h4>
+    <div class="row"><span class="l">${m[s[0]]} Draft<br><small>Changed from the previous version: 2 texts</small></span></div>
+    <div class="row"><span class="l">${m[s[1]]} Checks pass<br><small>5 of 5 examples</small></span></div>
+    <div class="row"><span class="l">${m[s[2]]} Approved${s[2] === 'done' ? '<br><small>Approved for A2UI 0.9.1 by Rae (approver), 4 Dec 10:12</small>' : '<br><button class="btn" style="margin-top:4px">Approve…</button>'}</span></div>
+    <div class="row"><span class="l">${m[s[3]]} Shared${s[3] === 'done' ? '<br><small>Shared with Concierge agents (test) · 0.9.1 · since 4 Dec 10:20</small> <button class="lnk">End sharing…</button>' : s[3] === 'end' ? '<br><small>Sharing ended by Rae, 10:33</small>' : '<br><small>after approval</small>'}</span></div>
+    <div class="row"><span class="l">${m[s[4]]} Agents${s[4] === 'x' ? '<br><small>Concierge agents (test) can find v5. Reserve a hotel: ready, but cannot complete. Confirmation not reviewed for this exact version. v3 and v4 are reviewed.</small><br><button class="lnk">Keep v4 for this task instead…</button>' : '<br><small>Used in: Reserve a hotel, step 2</small>'}</span></div></div>
+    <div class="obs unk"><span class="lab u">Critique</span>Three lines above cannot be supplied by the authority as it is: the approver’s name and time, the group’s display name, and “v3 and v4 are reviewed”. “Keep v4” needs a server capability that does not exist.</div>`;
+}
+function dock(sc) {
+  if (sc.dock === 'send') return `<div class="dock" role="group" aria-label="Send for approval"><h4>Send v5 for approval?</h4><ul>
+      <li>v5 is locked. It can’t change, and the number v5 can’t be used again in this project, even if the authority’s checks fail.</li>
+      <li>The authority runs its own checks for A2UI 0.9.1.</li>
+      <li>Nothing is approved or published by sending.</li>
+      <li>If someone else has already stored a different v5, you’ll be asked to send yours as v6.</li></ul>
+      <div class="acts"><button class="btn pri" data-go="sent">Send v5</button><button class="btn" data-go="draft">Cancel</button></div></div>`;
+  if (sc.dock === 'approve') return `<div class="dock" role="group" aria-label="Approve"><h4>Approve v5 for A2UI 0.9.1?</h4><ul>
+      <li>You approve this exact version, for agents that speak A2UI 0.9.1. A2UI 1.0 is approved separately.</li>
+      <li>Approving does not publish. No agent is offered v5 until it is published to a group.</li>
+      <li>This screen commits a reservation. Your approval does <b>not</b> include the confirmation-step review, which engineering does outside Composer.</li></ul>
+      <div class="acts"><button class="btn pri" data-go="approved">Approve for A2UI 0.9.1</button><button class="btn" data-go="uncertain" title="Demonstrates a lost response">Approve (lose the answer)</button><button class="btn" data-go="sent">Cancel</button></div></div>`;
+  if (sc.dock === 'publish') return `<div class="dock" role="group" aria-label="Publish"><h4>Publish v5 to an agent group</h4>
+      <label>Agent group <select aria-label="Agent group"><option>concierge-test</option><option>concierge-staging</option><option>backoffice-test</option></select></label>
+      <label>A2UI version <select aria-label="A2UI version"><option>0.9.1 (approved)</option></select> <small>1.0 is not approved for v5</small></label>
+      <div class="obs" style="margin-bottom:8px"><span class="lab p">Rule</span>The authority offers a group the newest published version. v4 is published to concierge-test, so v5 replaces it in the authority’s answer for Reserve a hotel. v4 stays published until you stop it.</div>
+      <div class="obs unk" style="margin-bottom:8px"><span class="lab u">Not known</span>Whether v5’s confirmation step is on engineering’s reviewed list. Composer can’t check that before publishing. If it is not, the authority will tell agents the task can’t run with v5.</div>
+      <div class="obs ok" style="margin-bottom:10px"><span class="lab o">Observed</span>10:19, with v4: Reserve a hotel was eligible to run (test key <span class="mk">concierge-full</span>).</div>
+      <small style="display:block;margin-bottom:10px">To find out without touching concierge-test, choose a staging group above, publish there and look at Agents.</small>
+      <div class="acts"><button class="btn pri" data-go="blocked">Publish to concierge-test</button><button class="btn" data-go="approved">Cancel</button></div></div>`;
+  return '';
+}
+
+/* ---------- agents and tasks ---------- */
+function agentsView(sc) {
+  if (sc.conn === 'device') return `<div class="av"><h2>Agents and tasks</h2><div class="obs" style="max-width:640px;margin-top:12px"><span class="lab u">Not available</span>Not connected to an authority. On this device you can try a task with a simulated agent in the Playground; that shows how screens behave, not what any real agent is offered.</div></div>`;
+  const v5live = ['blocked', 'stale'].includes(sc.id);
+  const look = S.key === 'look';
+  const p10 = S.proto === '1.0';
+  const asked = sc.conn === 'stale' ? `Last asked at 10:31 with test key <span class="mk">${look ? 'concierge-look' : 'concierge-full'}</span>. <b class="wn">Not current: the authority is not answering.</b>` : `Asked at ${sc.id === 'recovered' ? '10:34' : '10:31'} with test key <span class="mk">${look ? 'concierge-look' : 'concierge-full'}</span>. An answer holds for that moment; it is not a reservation.`;
+  // Reserve a hotel
+  let rh;
+  if (p10) {
+    rh = taskHtml('Reserve a hotel', ['no', 'Missing a screen'], ['no', 'Not eligible to run'],
+      [['Hotel search', '<span class="bd">No usable screen.</span> <small>The authority’s answer to the agent says only that. From the project’s publication records: Hotel search v2 is published to this group for A2UI 0.9.1 only.</small>'],
+       ['Hotel results', 'v4 <small>(only version published for 1.0)</small>']],
+      `<div class="obs"><span class="lab r">Record</span>To put a screen in step 1: approve Hotel search v2 for A2UI 1.0, then publish it to this group. <button class="lnk">Open Hotel search</button></div>`);
+  } else if (v5live) {
+    rh = taskHtml('Reserve a hotel', ['ok', 'Screens in place'], look ? ['key', 'This key may not start or act'] : ['no', 'Not eligible to run'],
+      [['Hotel search', 'v2 <small>(only version published)</small>'],
+       ['Hotel results', 'v5 <small>(newest of v4 and v5)</small> · <span class="wn">confirmation step not reviewed for v5</span>']],
+      `<div class="obs warn"><span class="lab o">Observed</span>The authority will not let this task run with v5: its confirmation step is not on engineering’s reviewed list. ${look ? 'This key would also be refused, because it may only find screens.' : ''}<br>
+        <span class="lab p">Rule</span>Stopping v5 returns the answer to v4. <button class="lnk" id="a-stop">Stop publishing v5</button> · <button class="lnk">Copy request for engineering</button> · <button class="lnk" id="a-open">Open Hotel results v5</button></div>`);
+  } else {
+    rh = taskHtml('Reserve a hotel', ['ok', 'Screens in place'], look ? ['key', 'This key may not start or act'] : ['ok', 'Eligible to run'],
+      [['Hotel search', 'v2 <small>(only version published)</small>'], ['Hotel results', 'v4 <small>(newest published)</small> · confirmation step reviewed']],
+      look ? `<div class="obs"><span class="lab o">Observed</span>Everything the task needs is in place. This particular key holds only the “find” permission, so the authority would refuse it a session. That is true of this key, not of the group.</div>` : '');
+  }
+  const ce = taskHtml('Convert an estimate to a project', p10 ? ['no', 'Missing a screen'] : ['ok', 'Screens in place'], p10 ? ['no', 'Not eligible to run'] : look ? ['key', 'This key may not start or act'] : ['ok', 'Eligible to run'],
+    p10 ? [['Estimate review', '<span class="bd">No usable screen.</span>'], ['Project setup', '<span class="mu">Not reached</span>'], ['Conversion review', '<span class="mu">Not reached</span>']]
+        : [['Estimate review', 'v1'], ['Project setup', 'v1 <small>(chosen by what it declares)</small>'], ['Conversion review', 'v3 · confirmation step reviewed']], '');
+  const pubs = `<table class="groups"><thead><tr><th>Composition</th><th>Version · A2UI</th><th>Publication record</th></tr></thead><tbody>
+      <tr><td>Hotel search</td><td>v2 · 0.9.1</td><td>live</td></tr>
+      <tr><td>Hotel results</td><td>v4 · 0.9.1, 1.0</td><td>live</td></tr>
+      <tr><td>Hotel results</td><td>v5 · 0.9.1</td><td>${v5live ? 'live' : sc.id === 'recovered' ? '<span class="wn">ended by a person</span>' : '<span class="mu">none</span>'}</td></tr>
+      <tr><td>Hotel search</td><td>v3 · 0.9.1</td><td>live · <span class="wn">not offered to agents</span> <small>(asks for a private value, even though its field hides what is typed)</small></td></tr>
+      <tr><td>Estimate review, Project setup, Conversion review</td><td>v1, v1, v3 · 0.9.1</td><td>live</td></tr></tbody></table>`;
+  return `<div class="av"><h2>Agents and tasks</h2>
+    <div class="ctl"><label>Agent group <select id="a-group" aria-label="Agent group"><option>concierge-test</option><option>backoffice-test</option></select></label>
+      <label>A2UI <select id="a-proto" aria-label="A2UI version"><option ${!p10 ? 'selected' : ''}>0.9.1</option><option ${p10 ? 'selected' : ''}>1.0</option></select></label>
+      <label>Asked with <select id="a-key" aria-label="Test key"><option value="full" ${!look ? 'selected' : ''}>${D.keys.full}</option><option value="look" ${look ? 'selected' : ''}>${D.keys.look}</option></select></label>
+      <button class="btn" ${sc.conn === 'stale' ? 'disabled' : ''}>Ask again</button></div>
+    <div class="asked"><span class="lab o">Observed</span>${asked}</div>
+    ${rh}${ce}
+    <h3 style="font-size:14px;margin:18px 0 6px;color:var(--muted)">Publication records for concierge-test <span class="lab r" style="margin-left:6px">Record</span></h3>
+    ${pubs}
+    <small class="mu" style="display:block;margin-top:6px">A live record is not always offered to agents. Records show no person or time: the authority’s reads do not carry them.</small>
+    <details class="raw"><summary>Raw answer for Reserve a hotel (for agent builders)</summary><pre>${rawAnswer(v5live, look, p10)}</pre></details></div>`;
+}
+function taskHtml(name, a, b, steps, why) {
+  return `<div class="task"><div class="th"><b>${name}</b><span class="two"><span class="pill ${a[0]}">${a[1]}</span><span class="pill ${b[0]}">${b[1]}</span></span></div>
+    ${steps.map((s, i) => `<div class="step"><span class="n">${i + 1}</span><span>${s[0]}</span><span class="d">${s[1]}</span></div>`).join('')}${why ? `<div class="why">${why}</div>` : ''}</div>`;
+}
+function rawAnswer(v5live, look, p10) {
+  if (p10) return `{ "task": "reserve-hotel", "protocolVersion": "1.0",\n  "ready": false, "executable": false, "code": "none",\n  "steps": [ { "step": "search", "code": "none" }, { "step": "results", "code": "ok" } ],\n  "session": null }   // illustrative`;
+  const code = v5live ? 'no-confirmation-contract' : look ? 'forbidden' : null;
+  return `{ "task": "reserve-hotel", "protocolVersion": "0.9.1",\n  "ready": true, "executable": ${code ? 'false' : 'true'},${code ? ` "code": "${code}",` : ''}\n  "consequential": { "action": "reserve", "reference": { "composition": "hotel-results", "version": ${v5live ? 5 : 4} },\n                     "confirmation": "${v5live ? 'unreviewed' : 'reviewed'}" },\n  "session": ${code ? 'null' : '{ … }'} }   // illustrative`;
+}
+
+/* ---------- render ---------- */
+function render() {
+  const sc = scene();
+  const f = $('#frame');
+  f.className = 'frame' + (S.width === 'tablet' ? ' w-tablet' : S.width === 'phone' ? ' w-phone' : '');
+  const who = sc.conn === 'device' ? '' : `<span class="who" title="Demonstration identity">Signed in: ${sc.person === 'authorOnly' ? D.person.authorOnly : D.person.full}</span>`;
+  const head = `<header class="app-h"><button class="menu" aria-label="Menu: Projects, Library, Settings">≡</button><span class="brand"><i></i><span>Composer</span></span>
+      <nav class="gnav" aria-label="Composer"><button>Projects</button><button aria-current="page">Library</button></nav>
+      <span class="wsw" role="group" aria-label="Workspace"><button data-view="compose" aria-pressed="${S.view === 'compose'}">Compositions</button><button aria-pressed="false">Playground</button><button data-view="agents" aria-pressed="${S.view === 'agents'}">Agents</button></span>
+      <span class="spacer"></span>${scopeChip(sc)}${who}</header>`;
+  let body;
+  if (S.view === 'agents') body = `<div class="ws agents">${agentsView(sc)}</div>`;
+  else body = `<div class="ws">
+      <aside class="left" aria-label="Compositions"><div class="ptabs"><button aria-pressed="true">Compositions</button><button aria-pressed="false">Structure</button></div>
+        ${sc.conn === 'device'
+          ? `<button class="citem" aria-current="true"><b>Hotel results</b><small>Compares hotels, confirms the reservation.</small><span class="chip ok">v4 · Approved in the sample</span><span class="chip">v5 · Draft</span></button><button class="citem"><b>Hotel search</b><small>Asks where and when to stay.</small><span class="chip ok">v2 · Approved in the sample</span><span class="chip warn">v1 · Asks for a private value</span></button><button class="citem"><b>Conversion review</b><small>Confirms converting an estimate.</small><span class="chip ok">v3 · Approved in the sample</span></button>`
+          : `<button class="citem" aria-current="true"><b>Hotel results</b><small>Compares hotels, confirms the reservation.</small><span class="chip ok">v4 · Published</span><span class="chip ${sc.id === 'blocked' ? 'warn' : ''}">v5 · ${versionLine(sc).split(' · ')[0]}</span></button><button class="citem"><b>Hotel search</b><small>Asks where and when to stay.</small><span class="chip ok">v2 · Published</span></button><button class="citem"><b>Conversion review</b><small>Confirms converting an estimate.</small><span class="chip ok">v3 · Published</span></button>`}
+      </aside>
+      <section class="center" aria-label="Composition">${toolbar(sc)}${banner(sc)}${canvas()}</section>
+      ${inspector(sc)}
+    </div>`;
+  const key = focusKey();
+  f.innerHTML = `<div class="app">${head}${body}</div><div class="toast" id="toast" role="status" aria-live="polite"></div>`;
+  wire(sc);
+  restoreFocus(key);
+  $('#scene').value = String(S.i);
+  document.querySelectorAll('.demo [data-treat]').forEach(b => b.setAttribute('aria-pressed', b.dataset.treat === S.treat));
+  document.querySelectorAll('.demo [data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === S.view));
+  document.querySelectorAll('.demo [data-width]').forEach(b => b.setAttribute('aria-pressed', b.dataset.width === S.width));
+  $('#notes').innerHTML = sc.notes.map(n => `<li>${n[0] ? `<span class="k ${n[0]}">${{ api: 'Existing route', gap: 'Plan gap', human: 'Needs people' }[n[0]]}</span>` : ''}${n[1]}</li>`).join('');
+  metrics();
+}
+function focusKey() {
+  const a = document.activeElement; const f = $('#frame');
+  if (!a || !f.contains(a)) return null;
+  if (a.id) return '#' + a.id;
+  for (const k of ['tab', 'go', 'view']) if (a.dataset && a.dataset[k]) return `[data-${k}="${a.dataset[k]}"]`;
+  return '__frame';
+}
+function restoreFocus(key) {
+  if (!key) return; const f = $('#frame'); const sc = scene();
+  let e = key !== '__frame' ? f.querySelector(key) : null;
+  if (e && e.offsetParent === null) e = null;
+  if (!e && sc.dock) e = f.querySelector('.dock .btn.pri');
+  if (!e) e = f.querySelector('#pri:not([disabled])') || f.querySelector('#statusbtn') || f.querySelector('#vbtn');
+  if (e) e.focus();
+}
+let toastTimer = null;
+function toast(msg) { const t = $('#toast'); if (!t) return; t.textContent = msg; clearTimeout(toastTimer); toastTimer = setTimeout(() => { const x = $('#toast'); if (x) x.textContent = ''; }, 3200); }
+function metrics() {
+  const c = $('#canvas'), f = $('#frame');
+  if (!c) { $('#metrics').textContent = 'Agents and tasks view'; return; }
+  const top = Math.round(c.getBoundingClientRect().top - f.getBoundingClientRect().top);
+  const ctrls = $('.tb') ? $('.tb').querySelectorAll('button').length : 0;
+  const strip = S.treat === 'strip' ? ' + a strip row' : '';
+  $('#metrics').textContent = `canvas starts ${top}px below the frame top · ${ctrls} toolbar controls${strip}`;
+}
+function go(id) {
+  const i = SCENES.findIndex(s => s.id === id); if (i < 0) return;
+  S.i = i; S.menu = false; if (SCENES[i].dock) S.tab = 'publish';
+  render();
+  const f = $('#frame'); const e = SCENES[i].dock ? f.querySelector('.dock .btn.pri') : (f.querySelector('#pri:not([disabled])') || f.querySelector('#statusbtn'));
+  if (e && e.offsetParent !== null) e.focus();
+}
+function wire(sc) {
+  const f = $('#frame');
+  f.querySelectorAll('.wsw [data-view]').forEach(b => b.onclick = () => { S.view = b.dataset.view; render(); });
+  const on = (sel, fn) => { const e = $(sel, f); if (e) e.onclick = fn; };
+  on('#vbtn', () => { S.menu = !S.menu; render(); const b = $('#vbtn'); if (b) b.focus(); });
+  on('#statusbtn', () => { S.panel = true; S.tab = 'publish'; render(); });
+  on('#ptoggle', () => { S.panel = !S.panel; render(); });
+  on('#pclose', () => { S.panel = false; if (scene().dock) { go(scene().id === 'send' ? 'draft' : scene().id === 'approve' ? 'sent' : 'approved'); } else render(); });
+  on('#pri', () => { if (sc.pri[1]) { S.panel = true; S.tab = 'publish'; go(sc.pri[1]); } else toast('Illustration only: nothing was approved, copied or sent.'); });
+  on('#b-check', () => go('approved')); on('#b-resend', () => go('approved')); on('#b-retry', () => go('blocked'));
+  on('#p-stop', () => go('recovered')); on('#p-stop2', () => go('recovered')); on('#a-stop', () => { go('recovered'); });
+  on('#p-agents', () => { S.view = 'agents'; render(); });
+  on('#a-open', () => { S.view = 'compose'; S.panel = true; S.tab = 'publish'; render(); });
+  f.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { S.panel = true; go(b.dataset.go); });
+  f.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { S.tab = b.dataset.tab; render(); });
+  const k = $('#a-key', f); if (k) k.onchange = () => { S.key = k.value; render(); };
+  const p = $('#a-proto', f); if (p) p.onchange = () => { S.proto = p.value; render(); };
+  // every other control is deliberately inert, and says so
+  f.querySelectorAll('button').forEach(b => { if (!b.onclick) b.onclick = () => toast('Not wired in this prototype. Use the scene control above to move through the journey.'); });
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (S.menu) { S.menu = false; render(); const b = $('#vbtn'); if (b) b.focus(); } else if (S.panel && S.width !== 'desktop') { S.panel = false; render(); } } });
+const sel = $('#scene'); sel.innerHTML = SCENES.map((s, i) => `<option value="${i}">${s.title}</option>`).join('');
+sel.onchange = () => { S.i = Number(sel.value); S.menu = false; S.panel = !!SCENES[S.i].dock || S.panel; if (SCENES[S.i].dock) S.tab = 'publish'; render(); };
+$('#prev').onclick = () => { S.i = (S.i + SCENES.length - 1) % SCENES.length; S.menu = false; render(); };
+$('#next').onclick = () => { S.i = (S.i + 1) % SCENES.length; S.menu = false; render(); };
+document.querySelectorAll('.demo [data-treat]').forEach(b => b.onclick = () => { S.treat = b.dataset.treat; S.tab = 'publish'; render(); });
+document.querySelectorAll('.demo [data-view]').forEach(b => b.onclick = () => { S.view = b.dataset.view; render(); });
+document.querySelectorAll('.demo [data-width]').forEach(b => b.onclick = () => { S.width = b.dataset.width; S.panel = b.dataset.width === 'desktop'; render(); });
+S.panel = true;
+window.addEventListener('resize', metrics);
+render();
+</script>
+</body>
+</html>
