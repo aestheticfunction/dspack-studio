@@ -13,6 +13,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./a2ui-version";
 import type { Page } from "@playwright/test";
+import { chooseVersion, createDraft, openPublish } from "./workspace";
 
 const NS = "composer.experimental.workspace.";
 const SECRET = "SYN-LOYAL-7781";
@@ -43,17 +44,14 @@ async function openChecks(page: Page) {
   await page.getByTestId("tab-checks").click();
 }
 /** Where the composition starts: the top of its white canvas frame (the reference used before and after D0.1). */
-/**
- * The height the A2UI version selector's own row adds to the header on a phone (P2b review N2: it stacks below the
- * destinations rather than clipping them, the owner's preferred arrangement). Zero where it shares a row.
- */
-const selectorRow = (page: Page) =>
-  page.evaluate(() => {
-    const sel = document.querySelector('[data-testid="a2ui-version-select"]')?.getBoundingClientRect();
-    const dest = document.querySelector('[data-testid="dest-library"]')?.getBoundingClientRect();
-    return sel && dest ? Math.max(0, Math.round(sel.bottom - dest.bottom)) : 0;
-  });
 const compositionTop = (page: Page) => page.evaluate(() => Math.round(document.querySelector('[data-project-canvas="composer"]:not(.cl-frame--kept)')!.getBoundingClientRect().top));
+/**
+ * A sample version's status sentence in the A2UI version under test: at 0.9.1 the sample's own approval; at 1.0 the
+ * person's approval the fixture records on this device (a2ui-version.ts), never the sample's.
+ */
+const approvedStanding = (v: string) => (v === "0.9.1" ? "Approved in the sample" : `Approved on this device for A2UI ${v}`);
+/** The sample's approvals, as the Publish panel lists them: each A2UI version under where it was given. */
+const approvalsListed = (v: string) => (v === "0.9.1" ? "Approved in the sample for A2UI 0.9.1" : `Approved in the sample for A2UI 0.9.1 · on this device for A2UI ${v}`);
 
 test.describe("the Composition Library", () => {
   test("opens from the primary nav and shows a governed instance on Composer's own canvas", async ({ page }) => {
@@ -65,28 +63,34 @@ test.describe("the Composition Library", () => {
     await expect(canvas(page).locator("[data-a2ui-surface]")).toHaveCount(1);
     await expect(canvas(page).locator('[data-a2ui-component="SelectableCard"]')).toHaveCount(3);
     await expect(canvas(page)).toContainText("Hotels in Lisbon");
-    // The Library's scope and what comes next sit in the one app header row, and nothing there is a control
-    // for an unavailable capability.
+    // The Library's scope sits in the one app header row (D1.1a, item 5): one label, and it does not pretend the
+    // Library belongs to a project. Superseded: the "Coming next" note (its content is the Publish panel's now) and
+    // the Library, Playground and Corpus destinations (now the segments; Corpus is reference material, item 8).
     const scope = page.locator("header.af-top").getByTestId("library-scope");
-    await expect(scope).toContainText("Astryx sample");
-    // Since the Interactive Playground, what is not available yet is publishing; the Playground is a destination.
-    await expect(scope.locator(".cl-head__pop")).toContainText("Publish is not available yet: nothing is published");
-    await expect(page.getByTestId("dest-playground")).toBeVisible();
-    // The only controls there are the destinations (P2b adds Corpus); nothing is a control for an unavailable capability.
-    await expect(scope.locator("button, a")).toHaveText(["Library", "Playground", "Corpus"]);
+    await expect(scope.getByTestId("scope-label")).toHaveText("Astryx sample · This device only");
+    await expect(scope.locator(".cl-head__pop")).toHaveCount(0);
+    // The only controls there are the segments; nothing is a control for an unavailable capability.
+    await expect(scope.locator("button, a")).toHaveText(["Compositions", "Playground", "Agents"]);
+    await expect(page.getByTestId("seg-compositions")).toHaveAttribute("aria-current", "page");
     await expect(page.getByRole("navigation", { name: "Workspace" })).toHaveCount(0);
   });
 
-  test("an approved version and its newer draft coexist; the approved one is unchanged", async ({ page }) => {
+  test("an approved version and its newer draft coexist; the approved one is unchanged", async ({ page, a2uiVersion }) => {
+    // D1.1a (decision 223): the sample world opens on Hotel results v4, and the packaged v2 draft is not loaded;
+    // the designer makes a draft from the version on screen.
     await openLibrary(page);
-    await page.getByRole("radio", { name: /v2 Draft/i }).check();
-    await expect(page.getByTestId("draft-note")).toContainText("approved v1");
-    await expect(canvas(page)).toContainText("Prices are per night, before taxes.");
-    await expect(canvas(page)).toContainText("Change search");
-    await page.getByRole("radio", { name: /v1 Approved/i }).check();
+    await expect(page.getByTestId("version-select")).toHaveValue("4");
+    expect(await createDraft(page)).toBe(5);
+    await page.getByTestId("edit-name").fill("Hotel choices");
+    await expect(page.locator("#cl-canvas-title")).toHaveText("Hotel choices");
+    await openPublish(page);
+    await expect(page.getByTestId("publish-this-version")).toContainText("v5 is a draft on this device, newer than v4. Passing checks does not approve it. v4 stays approved and unchanged.");
+    await expect(page.getByTestId("draft-changes")).toContainText("The name reads “Hotel choices”.");
+    await chooseVersion(page, 4);
+    await expect(page.locator("#cl-canvas-title")).toHaveText("Hotel results");
     await expect(canvas(page)).toContainText("Compare and choose one.");
-    await expect(canvas(page)).toContainText("New search");
     await expect(page.getByTestId("draft-note")).toHaveCount(0);
+    await expect(page.getByTestId("version-status")).toHaveText(approvedStanding(a2uiVersion));
   });
 
   test("examples are named for people; an expected refusal is calm and plain, the last valid instance is kept closed", async ({ page }) => {
@@ -156,6 +160,8 @@ test.describe("the Composition Library", () => {
     await expect(note).toContainText("“Choose Hotel Miradouro” would send hotel id h-102.");
     await expect(note).not.toContainText("{");
     await page.getByTestId("library-item-hotel-search").click();
+    // D1.1a: Hotel search opens on v2, which leaves the member number out; v1 asks for it.
+    await chooseVersion(page, 1);
     await expect(canvas(page)).toContainText("Find a hotel");
     const field = (id: string) => canvas(page).locator(`[data-a2ui-id="${id}"] input`);
     await field("destination").fill("Lisbon");
@@ -172,7 +178,7 @@ test.describe("the Composition Library", () => {
 });
 
 test.describe("D0: designer-first", () => {
-  test("first run: the guide explains what Composer enables, its examples work, and putting it away is remembered", async ({ page }) => {
+  test("first run: the guide explains what Composer enables, its examples work, and putting it away is remembered", async ({ page, a2uiVersion }) => {
     await openLibrary(page);
     const guide = page.getByTestId("first-run");
     await expect(guide).toBeVisible();
@@ -180,12 +186,19 @@ test.describe("D0: designer-first", () => {
     // D0.1: the panel is a library first; the guide follows the list.
     const listTop = (await page.getByTestId("library-list").boundingBox())!.y;
     expect((await guide.boundingBox())!.y).toBeGreaterThan(listTop);
-    await expect(guide).toContainText("not available yet");
+    // D1.1a: the guide no longer says layout editing is unavailable (R16); it points to the Playground's first run,
+    // and its examples are the sample world's: no packaged draft, a private value instead (decision 223).
+    await expect(guide).not.toContainText("not available yet");
+    await expect(page.getByTestId("guide-playground")).toHaveText("reserve a hotel in the Playground");
     await page.getByTestId("guide-rules").click();
     await expect(page.getByTestId("scenario-one")).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByTestId("refusal")).toHaveAttribute("data-expected", "true");
-    await page.getByTestId("guide-draft").click();
-    await expect(page.getByRole("radio", { name: /v2 Draft/i })).toBeChecked();
+    await page.getByTestId("guide-private").click();
+    await expect(page.getByTestId("library-item-hotel-search")).toHaveAttribute("aria-current", "true");
+    await expect(page.getByTestId("version-select")).toHaveValue("1");
+    // The historical refusal stays visible in every A2UI version: a private value keeps v1 from agents in each.
+    await expect(page.getByTestId("version-status")).toHaveText(a2uiVersion === "0.9.1" ? "Approved in the sample · asks for a private value" : "Approved in the sample for A2UI 0.9.1 · asks for a private value");
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "private");
     await page.getByTestId("guide-confirm").click();
     await expect(page.getByTestId("scenario-confirm")).toHaveAttribute("aria-pressed", "true");
     await page.getByTestId("guide-dismiss").click();
@@ -216,14 +229,22 @@ test.describe("D0: designer-first", () => {
     await expect(tech).toContainText("hotel-results");
   });
 
-  test("the Design tab says what it is, its versions, and that nothing is published; tabs work by keyboard", async ({ page }) => {
+  test("the Design tab says what it is, its versions, and that nothing is published; tabs work by keyboard", async ({ page, a2uiVersion }) => {
     await openLibrary(page, { guide: false });
     await page.getByTestId("toggle-inspector").click();
     const design = page.getByTestId("tabpanel-design");
     await expect(design).toBeVisible();
-    await expect(page.getByTestId("versions")).toContainText("Approved: a person approved this exact version, and it cannot change.");
-    await expect(page.getByTestId("versions")).toContainText("Draft: not approved for use by agents.");
-    await expect(page.getByTestId("publication-note")).toContainText("Published for agents: no.");
+    // D1.1a: a version's standing is detailed in one panel, Publish (AC27), never as "a person approved" for a
+    // sample version (item 4). The Design tab keeps what the composition is and what its actions do.
+    await page.getByTestId("tab-publish").click();
+    const versions = page.getByTestId("versions").locator("li");
+    await expect(versions).toHaveCount(3);
+    await expect(versions.nth(0)).toHaveText(`v4 ${approvalsListed(a2uiVersion)} (shown)`);
+    await expect(versions.nth(1)).toContainText(/^v3 Approved in the sample/);
+    await expect(versions.nth(2)).toContainText(/^v1 Approved in the sample/);
+    await expect(page.getByTestId("tabpanel-publish")).not.toContainText(/a person approved/i);
+    await expect(page.getByTestId("publication-note")).toContainText("Not published.");
+    await page.getByTestId("tab-design").click();
     // What actions do (slice B): the reservation sends the hotel id and is asked for in its confirmation state.
     await expect(page.getByTestId("action-flow-reserve")).toContainText("hotel id");
     await expect(page.getByTestId("action-flow-reserve")).toContainText("Asked in Confirm");
@@ -242,12 +263,16 @@ test.describe("D0: designer-first", () => {
     await openLibrary(page);
     const approved = await compositionTop(page);
     expect(approved).toBeLessThanOrEqual(200);
-    await page.getByRole("radio", { name: /v2 Draft/i }).check();
-    await expect(page.getByTestId("draft-note")).toBeVisible();
+    // D1.1a: the designer's own draft (the packaged one is not loaded), with the inspector closed.
+    await createDraft(page);
+    await page.keyboard.press("Escape");
+    if ((await page.getByTestId("composition-library").getAttribute("data-inspector")) === "open") await page.getByTestId("toggle-inspector").click();
     const draft = await compositionTop(page);
     expect(draft).toBeLessThanOrEqual(200);
     expect(Math.abs(draft - approved)).toBeLessThanOrEqual(8);
-    await page.getByRole("radio", { name: /v1 Approved/i }).check();
+    await chooseVersion(page, 4);
+    // One side panel at a time at 1280: the guide is in the Compositions panel.
+    if ((await page.getByTestId("composition-library").getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
     await page.getByTestId("guide-dismiss").click();
     expect(await compositionTop(page)).toBeLessThanOrEqual(200);
     // A fixed frame: the page itself does not scroll; the canvas and the panels scroll on their own.
@@ -265,28 +290,28 @@ test.describe("D0: designer-first", () => {
     await expect(page.getByTestId("scenario-chips")).toBeInViewport();
   });
 
-  test("layout at 390 × 844: the composition starts near 300 px (the provisional phone target), approved, draft and first run", async ({ page }) => {
-    // D0.1 traded about 60 px for 12 px text and 44 px targets (owner decision): the phone target moved, not the type.
-    // J5 (Playground refinement) made the same trade again: the Library and Playground switch keeps 44 px targets on
-    // a row of its own (+62 px header), and Test in Playground is reachable on a phone (T11). The targets stay.
-    // The P2b review (N2) made it a third time: the A2UI version selector stacks on its own row below the
-    // destinations, so none is clipped. The targets stay, plus exactly that row, measured.
+  test("layout at 390 × 844: the composition starts at 340 px or above, approved, draft and first run", async ({ page }) => {
+    // D0.1 traded about 60 px for 12 px text and 44 px targets (owner decision), J5 and the P2b review (N2) made the
+    // same trade again, and the record stood at 460 px. D1.1a (AC15) improves it toward the earlier ~300 px target,
+    // aiming at 340 px or less, with the 44 px targets kept: the A2UI selector leaves the header for the canvas
+    // toolbar, and the version, its status and its one action share a compact bar.
     await page.setViewportSize({ width: 390, height: 844 });
     await openLibrary(page, { guide: false });
-    const row = await selectorRow(page);
-    expect(row).toBeGreaterThan(0);
-    expect(row).toBeLessThanOrEqual(56);
-    expect(await compositionTop(page)).toBeLessThanOrEqual(365 + row);
-    await page.getByRole("radio", { name: /v2 Draft/i }).check();
-    await expect(page.getByTestId("draft-note")).toBeVisible();
-    expect(await compositionTop(page)).toBeLessThanOrEqual(375 + row);
-    await page.getByRole("radio", { name: /v1 Approved/i }).check();
+    await expect(page.locator("header.af-top").getByTestId("a2ui-version-select")).toHaveCount(0);
+    expect(await compositionTop(page)).toBeLessThanOrEqual(340);
+    await createDraft(page);
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("composition-library")).toHaveAttribute("data-inspector", "closed");
+    expect(await compositionTop(page)).toBeLessThanOrEqual(340);
+    await chooseVersion(page, 4);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     await page.evaluate(() => localStorage.removeItem("composer.experimental.workspace.onboarding"));
     await page.reload();
     await page.getByTestId("nav-library").click();
+    // The first run's way into the guide shares the header row with the scope label, as a 44 px target (AC31): that
+    // row grows to 44 px on a first run only, which is where AC15's "where accessible targets allow" applies.
     await expect(page.getByTestId("first-run-strip")).toBeVisible();
-    expect(await compositionTop(page)).toBeLessThanOrEqual(415 + row);
+    expect(await compositionTop(page)).toBeLessThanOrEqual(365);
   });
 
   test("fit width widens the centred composition", async ({ page }) => {
@@ -311,7 +336,12 @@ test.describe("D0: designer-first", () => {
   });
 });
 
-/** The toolbar's layout in the current state: chips hidden past an edge or under a control, and whether the panel toggles left the title's line. */
+/**
+ * The toolbar's layout in the current state: chips hidden past an edge or under a control; whether the version's
+ * standing (picker, status sentence, primary action) left the title's line; whether a panel toggle sits on a row
+ * of its own; and the room left after the primary action, since a near-overflow would wrap it on a font with wider
+ * metrics.
+ */
 const toolbarState = (page: Page) =>
   page.evaluate(() => {
     const chips = document.querySelector('[data-testid="scenario-chips"]')!;
@@ -324,13 +354,16 @@ const toolbarState = (page: Page) =>
     }).length;
     const mid = (r: DOMRect) => r.top + r.height / 2;
     const title = document.querySelector("#cl-canvas-title")!.getBoundingClientRect();
-    const toggles = [...document.querySelectorAll('[data-testid^="toggle-"]')].map((t) => t.getBoundingClientRect());
-    // Room left on the head row when the status shares it: a near-overflow would wrap on a font with wider metrics.
-    const status = [...document.querySelectorAll(".cl-toolbar__status > *")].map((e) => e.getBoundingClientRect());
-    const view = document.querySelector(".cl-toolbar__view")!.getBoundingClientRect();
-    const sameRow = status.length > 0 && Math.abs(mid(status[0]!) - mid(title)) <= 12;
-    const slack = sameRow ? view.left - Math.max(...status.map((r) => r.right)) : null;
-    return { hidden, togglesOffTitle: toggles.some((t) => Math.abs(mid(t) - mid(title)) > 12), share: document.querySelector(".cl-canvas")!.getBoundingClientRect().width / innerWidth, slack };
+    const standing = ['[data-testid="version-select"]', '[data-testid="version-status"]', "[data-primary]"].map((q) => [q, document.querySelector(q)?.getBoundingClientRect()] as const).filter((x): x is readonly [string, DOMRect] => !!x[1]);
+    const bar = document.querySelector<HTMLElement>(".cl-vbar")!;
+    const rects = (q: string) => [...bar.querySelectorAll(q)].filter((e) => e.getClientRects().length).map((e) => e.getBoundingClientRect());
+    const toggles = rects('[data-testid^="toggle-"]');
+    const others = rects("button, select").filter((r) => !toggles.some((t) => t.x === r.x && t.y === r.y));
+    const togglesAlone = toggles.some((t) => !others.some((o) => Math.abs(mid(o) - mid(t)) <= 12));
+    const primary = document.querySelector("[data-primary]")?.getBoundingClientRect();
+    const right = bar.getBoundingClientRect().right - parseFloat(getComputedStyle(bar).paddingRight);
+    const off = standing.filter(([, r]) => Math.abs(mid(r) - mid(title)) > 12).map(([q]) => q);
+    return { hidden, standingOffTitle: off.length ? off.join(", ") : false, togglesAlone, share: document.querySelector(".cl-canvas")!.getBoundingClientRect().width / innerWidth, slack: primary ? right - primary.right : null };
   });
 
 async function setPanels(page: Page, want: "none" | "library" | "inspector" | "both") {
@@ -340,6 +373,9 @@ async function setPanels(page: Page, want: "none" | "library" | "inspector" | "b
     if (((await t.getAttribute("aria-expanded")) === "true") !== should) await t.click();
   }
   if (want === "library" || want === "inspector") await expect(page.getByTestId(`toggle-${want}`)).toHaveAttribute("aria-expanded", "true");
+  if (want === "both") for (const panel of ["library", "inspector"] as const) await expect(page.getByTestId(`toggle-${panel}`)).toHaveAttribute("aria-expanded", "true");
+  // Measured once the layout has settled.
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
 }
 
 /** WCAG relative-luminance contrast between two computed rgb() colours. */
@@ -356,8 +392,13 @@ const contrast = (fg: string, bg: string) => {
 };
 
 test.describe("D0.1: the independent audit's corrections", () => {
-  test("toolbar state matrix: no example is hidden and the panel buttons stay on the title's line, approved and draft, every panel configuration", async ({ page }) => {
+  test("toolbar state matrix: no example is hidden and the version's standing stays on the title's line, approved and draft, every panel configuration", async ({ page }) => {
+    // D1.1a (item 1, AC14, AC28): the title, the version picker, the status sentence and the one primary action
+    // share the title's line in every panel configuration, so the next step is visible with the inspector closed.
+    // Superseded from D0.1: the panel buttons on the title's line. They close the bar, with the preview controls,
+    // and may wrap with them; they never sit on a row of their own.
     await openLibrary(page, { guide: false });
+    const draft = await createDraft(page);
     const matrix: Array<[number, number, Array<"none" | "library" | "inspector" | "both">]> = [
       [1440, 900, ["none", "library", "inspector", "both"]],
       [1280, 800, ["none", "library", "inspector"]],
@@ -365,14 +406,15 @@ test.describe("D0.1: the independent audit's corrections", () => {
     ];
     for (const [w, h, configs] of matrix) {
       await page.setViewportSize({ width: w, height: h });
-      for (const version of ["v1 Approved", "v2 Draft"]) {
-        await page.getByRole("radio", { name: new RegExp(version, "i") }).check();
+      for (const version of [4, draft]) {
+        await chooseVersion(page, version);
         for (const config of configs) {
           await setPanels(page, config);
           const state = await toolbarState(page);
-          const where = `${w} ${version} ${config}`;
+          const where = `${w} v${version} ${config}`;
           expect(state.hidden, where).toBe(0);
-          expect(state.togglesOffTitle, where).toBe(false);
+          expect(state.standingOffTitle, where).toBe(false);
+          expect(state.togglesAlone, where).toBe(false);
           if (w === 1280 && config !== "none") expect(state.share, where).toBeGreaterThanOrEqual(0.6);
           if (w === 1280) expect(await compositionTop(page), where).toBeLessThanOrEqual(200);
           if (state.slack !== null) expect(state.slack, where).toBeGreaterThanOrEqual(40);
@@ -445,10 +487,13 @@ test.describe("D0.1: the independent audit's corrections", () => {
     });
   }
 
-  test("“Coming next” meets 4.5:1, and phone controls are 44 px targets", async ({ page }) => {
+  test("the status sentence meets 4.5:1, and phone controls are 44 px targets", async ({ page }) => {
+    // D1.1a: "Coming next" is removed, its content moved into the Publish panel (item 11); the contrast check moves to
+    // the sentence that now says where a version stands. The version radios became one picker (item 1).
     await page.setViewportSize({ width: 1280, height: 800 });
     await openLibrary(page, { guide: false });
-    const colours = await page.locator(".cl-head__next summary").evaluate((el) => {
+    await expect(page.locator(".cl-head__next")).toHaveCount(0);
+    const colours = await page.getByTestId("version-status").evaluate((el) => {
       let bg = "rgba(0, 0, 0, 0)";
       for (let n: Element | null = el; n && /rgba\(0, 0, 0, 0\)|transparent/.test(bg); n = n.parentElement) bg = getComputedStyle(n).backgroundColor;
       return { fg: getComputedStyle(el).color, bg };
@@ -463,7 +508,10 @@ test.describe("D0.1: the independent audit's corrections", () => {
         (
           [
             ["toggles", '[data-testid^="toggle-"]'],
-            ["versions", ".cl-seg__opt"],
+            ["version picker", '[data-testid="version-select"]'],
+            ["status", '[data-testid="version-status"]'],
+            ["primary action", "[data-primary]"],
+            ["segments", '[data-testid^="seg-"]'],
             ["examples", ".cl-chip"],
             ["guide link", '[data-testid="first-run-strip"] button'],
           ] as const
@@ -473,21 +521,26 @@ test.describe("D0.1: the independent audit's corrections", () => {
     for (const [k, v] of Object.entries(heights)) expect(v, k).toBeGreaterThanOrEqual(44);
   });
 
-  test("the draft says what changed from v1 without adding a row; the pill reports checks, not approval", async ({ page }) => {
+  test("the draft says what changed from v4 in the Publish panel, without adding a row; the pill reports checks, not approval", async ({ page }) => {
+    // D1.1a: the draft's popover note is superseded by the one panel that details a version (AC27); the bar keeps one
+    // status sentence and adds no row for it.
     await page.setViewportSize({ width: 1280, height: 800 });
     await openLibrary(page, { guide: false });
-    await page.getByRole("radio", { name: /v2 Draft/i }).check();
-    const note = page.getByTestId("draft-note");
-    await expect(note.locator("summary")).toHaveText(/Not approved · What changed/);
+    const before = await compositionTop(page);
+    await createDraft(page);
+    await page.getByTestId("edit-name").fill("Hotel choices");
+    await page.getByTestId("edit-summary").fill("Compares the hotels a search found.");
+    await page.getByTestId("draft-run-checks").click();
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", "pass");
+    await expect(page.getByTestId("version-status")).toHaveText("Draft on this device · checks pass");
     await expect(pill(page)).toHaveText(/^\W*Passes the design rules$/);
-    await note.locator("summary").click();
-    const changes = page.getByTestId("draft-changes");
-    await expect(changes).toBeVisible();
-    await expect(changes).toContainText("“Prices are per night, before taxes.” instead of “Compare and choose one.”");
-    await expect(changes).toContainText("The “New search” button reads “Change search”.");
-    await expect(note).toContainText("v1 stays approved and unchanged");
-    await note.locator("summary").press("Enter");
-    await expect(changes).toBeHidden();
+    expect(await compositionTop(page)).toBe(before);
+    await openPublish(page);
+    const note = page.getByTestId("draft-note");
+    await expect(note).toContainText("What changed from v4");
+    await expect(page.getByTestId("draft-changes")).toContainText("The name reads “Hotel choices”.");
+    await expect(page.getByTestId("draft-changes")).toContainText("The summary is reworded.");
+    await expect(page.getByTestId("publish-this-version")).toContainText("v4 stays approved and unchanged");
   });
 
   test("first run at 1280: the Compositions panel shows the list first, within the window, with the guide after it", async ({ page }) => {
@@ -543,13 +596,15 @@ test.describe("M1 workspace review corrections (R1 to R4)", () => {
   test("R1: passing checks never reads as approval; a draft stays a draft", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 860 });
     await openLibrary(page, { guide: false });
-    await openChecks(page);
-    await page.getByRole("radio", { name: /v2 Draft/i }).check();
-    await expect(page.getByTestId("draft-note")).toContainText("not approved for use by agents");
-    // The pill reports checks only; the draft's status is said beside it, separately (D0.1).
+    // D1.1a: the designer's own draft (the packaged one is not loaded); its status sentence says draft and checks in
+    // their own clauses, and the Publish panel says passing checks does not approve it.
+    await createDraft(page);
+    await page.getByTestId("draft-run-checks").click();
+    await expect(page.getByTestId("version-status")).toHaveText("Draft on this device · checks pass");
     await expect(pill(page)).toHaveText(/^\W*Passes the design rules$/);
-    await expect(page.getByRole("radio", { name: /v2 Draft/i })).toBeChecked();
-    await expect(page.getByTestId("draft-note").locator("summary")).toContainText("Not approved");
+    await openPublish(page);
+    await expect(page.getByTestId("publish-this-version")).toContainText("Passing checks does not approve it.");
+    await openChecks(page);
     await expect(page.getByTestId("check-status")).toHaveAttribute("data-check", "pass");
     await expect(page.getByTestId("draft-check-note")).toContainText("passing checks does not approve it");
     await expect(page.getByTestId("device-record")).not.toContainText(/approv/i);
@@ -561,7 +616,7 @@ test.describe("M1 workspace review corrections (R1 to R4)", () => {
       await page.getByTestId(`tab-${tab}`).click();
       const text = await page.getByTestId("composition-library").innerText();
       for (const line of text.split("\n").filter((l) => /approv/i.test(l))) {
-        expect(line, line).toMatch(/v\d+ (·\s)?approved|approved v\d+|approved: a person approved this exact version|not approved|does not approve|being approved does not publish|approving a version is a separate|approved version/i);
+        expect(line, line).toMatch(/v\d+ (·\s)?approved|approved v\d+|approved in the sample|approved on this device|approve for a2ui \d|not approved|does not approve|being approved does not publish|approving a version is a separate|approved version|it can be approved; it is not approved yet|a2ui version it is approved for/i);
         expect(line, line).not.toMatch(/checks? (pass|passed)[^.]*\bapproved\b(?! for)|first approval|was approved/i);
       }
     }
@@ -683,7 +738,7 @@ test.describe("experimental storage", () => {
     expect(changed.length).toBeGreaterThan(0);
     expect(changed.every((k) => k.startsWith(NS))).toBe(true);
     expect(after["composer.projects.v1"]).toBe(projects);
-    expect(JSON.parse(after[`${NS}library`]!)).toMatchObject({ schema: "composer.experimental.workspace/library", version: 1, data: { composition: "hotel-search", version: 1 } });
+    expect(JSON.parse(after[`${NS}library`]!)).toMatchObject({ schema: "composer.experimental.workspace/library", version: 1, data: { composition: "hotel-search", version: 2 } });
     expect(JSON.parse(after[`${NS}onboarding`]!)).toEqual({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
     await page.reload();
     await page.getByTestId("nav-library").click();
@@ -727,10 +782,13 @@ test.describe("keyboard, focus and layout", () => {
     await expect(page.getByTestId("library-item-hotel-search")).toBeFocused();
     await expect(canvas(page)).toContainText("Find a hotel");
     await page.getByTestId("library-item-hotel-results").click();
-    await page.getByRole("radio", { name: /v1 Approved/i }).focus();
-    await page.keyboard.press("ArrowRight");
-    await expect(page.getByRole("radio", { name: /v2 Draft/i })).toBeChecked();
-    await expect(canvas(page)).toContainText("Prices are per night");
+    // D1.1a: one version picker, a native select, changed from the keyboard; v3 shows the reviewed confirmation's
+    // wording, v4 is the sample's newest.
+    await page.getByTestId("version-select").focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(page.getByTestId("version-select")).toHaveValue("3");
+    await expect(page.getByTestId("version-select")).toBeFocused();
+    await expect(page.locator("#cl-canvas-title")).toHaveText("Hotel results");
     await page.getByTestId("scenario-two").focus();
     await page.keyboard.press("Enter");
     await expect(page.getByTestId("scenario-two")).toHaveAttribute("aria-pressed", "true");
@@ -763,7 +821,8 @@ test.describe("keyboard, focus and layout", () => {
     await expect(page.getByTestId("composition-library")).toHaveAttribute("data-library", "closed");
     await expect(page.getByTestId("toggle-library")).toBeFocused();
     await page.getByTestId("toggle-library").click();
-    await expect(page.getByTestId("coming-next-narrow")).toContainText("not available yet");
+    await expect(page.getByTestId("coming-next-narrow")).toHaveCount(0);
+    await expect(page.getByTestId("open-corpus")).toBeVisible();
     await page.getByTestId("library-item-hotel-search").click();
     await expect(page.getByTestId("composition-library")).toHaveAttribute("data-library", "closed");
     await expect(page.locator("#cl-canvas-title")).toBeFocused();

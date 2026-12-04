@@ -277,7 +277,7 @@ const SEGMENTS: Array<[Destination, string]> = [
 
 /** What a version switch reset, said once the new workspace is ready (P2b review N3). */
 export const switchedText = (from: string, to: string) =>
-  `Now showing A2UI ${to}. New sessions started: nothing on screen was carried over from ${from}. Agents use a composition only in an A2UI version a person approved it for.`;
+  `Now showing A2UI ${to}. New sessions started: nothing on screen was carried over from ${from}. Agents use a composition only in an A2UI version it is approved for.`;
 
 type A2uiProtocol = "0.9.1" | "1.0";
 
@@ -957,6 +957,9 @@ export function LibraryWorkspace({
     if (!source) {
       const other = (["0.9.1", "1.0"] as A2uiProtocol[]).find((line) => line !== a2uiVersion && approvalSource(v, line));
       const was = other ? `${approvalSource(v, other) === "sample" ? "Approved in the sample" : "Approved on this device"} for A2UI ${other}` : "Approved";
+      // A private value keeps a version from agents in every A2UI version, so it is the clause that stays: the
+      // historical refusal is visible whichever version is previewed (D1.1a acceptance).
+      if (asksPrivate(v)) return { kind: "private", short: "Asks for a private value", first: was };
       return { kind: "not-here", short: `Not approved for A2UI ${a2uiVersion}`, first: `${was} · not for A2UI ${a2uiVersion}` };
     }
     const approved = source === "sample" ? "Approved in the sample" : `Approved on this device for A2UI ${a2uiVersion}`;
@@ -1268,7 +1271,7 @@ export function LibraryWorkspace({
         <option value="1.0">1.0 (experimental)</option>
       </select>
       <span id="cl-protocol-help" className="cl-sr">
-        Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in a version a person approved it for.
+        Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.
       </span>
     </label>
   );
@@ -1727,7 +1730,7 @@ export function LibraryWorkspace({
   // Test in Playground: beside the status on wider screens; in the Publish panel on a phone, with the agents' answer.
   const testButton = definition && eligibility?.key === key && eligibility.value.eligible && governed && (
     <button className="cl-tool cl-test-pg" onClick={() => void testInPlayground(definition)} data-testid="test-in-playground" title="Run a simulated agent journey on this exact approved version">
-      Test in Playground
+      Test<span className="cl-test-pg__rest"> in Playground</span>
     </button>
   );
   /** The one next step for the version on screen, or none: "none" is a real state (decision 69). */
@@ -1815,21 +1818,23 @@ export function LibraryWorkspace({
       )}
       {layout !== "narrow" && testButton}
       {layout !== "narrow" && versionMenuNode}
-      {layout !== "narrow" && (
-        <div className="cl-vbar__view">
-          {protocolControl(
-            <>
-              <span className="cl-preview-protocol__verb">Preview </span>A2UI
-            </>,
-          )}
-          {fitTool}
-        </div>
-      )}
       {layout === "narrow" ? (
         toggleButton("inspector")
       ) : (
-        <div className="cl-toolbar__panels" role="group" aria-label="Panels">
-          {(["library", "inspector"] as Panel[]).map(toggleButton)}
+        // The preview controls and the panel buttons end the bar together: when the bar wraps they move as one,
+        // and a panel button never sits on a row of its own.
+        <div className="cl-vbar__end">
+          <div className="cl-vbar__view">
+            {protocolControl(
+              <>
+                <span className="cl-preview-protocol__verb">Preview </span>A2UI
+              </>,
+            )}
+            {fitTool}
+          </div>
+          <div className="cl-toolbar__panels" role="group" aria-label="Panels">
+            {(["library", "inspector"] as Panel[]).map(toggleButton)}
+          </div>
         </div>
       )}
     </div>
@@ -1889,14 +1894,18 @@ export function LibraryWorkspace({
           <span aria-hidden="true" className="cl-pill__icon">
             {outcome.icon}
           </span>{" "}
-          {outcome.pill}
-          {showing ? " · updating…" : ""}
+          <span className="cl-pill__text">
+            {outcome.pill}
+            {showing ? " · updating…" : ""}
+          </span>
         </span>
         <div className="cl-toolbar__view">
           {/* Item 9: the A2UI version is a preview control; approval names its own A2UI version. On a phone it sits
               beside the example's outcome; on wider screens, in the canvas's own bar. */}
           {layout === "narrow" && protocolControl("A2UI")}
-          {layout !== "narrow" && historyControls}
+          {/* Undo and redo stay beside the canvas while the inspector is closed; with it open they move to its head,
+              as on a phone, so the examples and the canvas tools keep one row at 1280 px (decision 26). */}
+          {layout !== "narrow" && !open.inspector && historyControls}
           {layout !== "narrow" && selectTool}
         </div>
       </div>
@@ -1995,19 +2004,31 @@ export function LibraryWorkspace({
   const ruleLabel = (rule: string) => (rule === "data" ? "Invalid data (the data checks)" : rule === "state" ? "The chosen state does not fit (the state guard)" : (RULE_LEADS[rule] ? `${sentence(humanize(rule))}: ${RULE_LEADS[rule]}` : sentence(humanize(rule))));
   const draftResults = definition?.status === "draft" && checkCurrent && check ? new Map(check.scenarios.map((x) => [x.id, x])) : null;
 
+  /**
+   * A version's approvals, each A2UI version under where it was given: "Approved in the sample for A2UI 0.9.1 · on
+   * this device for A2UI 1.0". A sample approval and a person's approval on this device are never folded into one.
+   */
+  const approvalsOf = (v: CompositionDefinition): string => {
+    if (v.status !== "approved" || isWithdrawn(v)) return standingOf(v).short;
+    const lines = protocolsOf(v) as A2uiProtocol[];
+    const sample = lines.filter((line) => approvalSource(v, line) === "sample");
+    const device = lines.filter((line) => approvalSource(v, line) === "device");
+    const parts: string[] = [];
+    if (sample.length) parts.push(`Approved in the sample for A2UI ${sample.join(" and ")}`);
+    if (device.length) parts.push(`${sample.length ? "on this device" : "Approved on this device"} for A2UI ${device.join(" and ")}`);
+    if (!parts.length) parts.push("Approved");
+    if (asksPrivate(v)) parts.push("asks for a private value");
+    return parts.join(" · ");
+  };
   // Every version of this composition, each with its standing (D1.1a): never "a person approved" for a sample version.
   const versionsList = entry && definition && (
     <ul className="cl-versions" data-testid="versions">
-      {[...entry.versions].reverse().map((v) => {
-        const lines = v.status === "approved" && !isWithdrawn(v) ? protocolsOf(v) : [];
-        return (
-          <li key={v.version} className={v.version === definition.version ? "cl-versions__on" : undefined}>
-            <span className={`cl-badge${approvedHere(v) ? " cl-badge--ok" : ""}`}>v{v.version}</span> {standingOf(v).short}
-            {lines.length ? ` · for A2UI ${lines.join(" and ")}` : ""}
-            {v.version === definition.version ? " (shown)" : ""}
-          </li>
-        );
-      })}
+      {[...entry.versions].reverse().map((v) => (
+        <li key={v.version} className={v.version === definition.version ? "cl-versions__on" : undefined}>
+          <span className={`cl-badge${approvedHere(v) ? " cl-badge--ok" : ""}`}>v{v.version}</span> {approvalsOf(v)}
+          {v.version === definition.version ? " (shown)" : ""}
+        </li>
+      ))}
     </ul>
   );
 
@@ -2025,7 +2046,7 @@ export function LibraryWorkspace({
         <h2 className="cl-h" id="cl-inspector-title">
           Inspector
         </h2>
-        {layout === "narrow" && open.inspector && historyControls}
+        {open.inspector && historyControls}
         {layout === "narrow" && open.inspector && versionMenuNode}
         {/* J2: from 1280 px a designer may keep Structure open beside the inspector, in compact widths. */}
         {layout === "medium" && pairable && (
@@ -3491,7 +3512,8 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
 .cl-guide__step-detail { color: var(--fg-dim); }
 .cl-guide-show { display: inline-flex; align-items: center; min-height: var(--cl-target); margin: 0 0 8px; }
 .cl-guide-strip { font-size: 14px; }
-.cl-guide-strip .cl-link { display: inline-flex; align-items: center; min-height: var(--cl-target); }
+/* The strip is in the app header, outside the workspace's own tokens, and only on narrow layouts: a 44 px target. */
+.cl-guide-strip .cl-link { display: inline-flex; align-items: center; min-height: 44px; }
 .cl-list { list-style: none; margin: 10px 0 12px; padding: 0; display: grid; gap: 8px; }
 .cl-item { width: 100%; text-align: left; display: grid; gap: 6px; padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .cl-item:hover { border-color: var(--fg-faint); }
@@ -3537,13 +3559,16 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
 .cl[data-dest="library"] .cl-panel--library, .cl[data-dest="library"] .cl-panel--inspector { grid-row: 1 / span 2; }
 .cl[data-dest="library"] .cl-canvas { grid-row: 2; }
 .cl-vbar { grid-column: 2; grid-row: 1; container: vbar / inline-size; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; padding: 8px max(16px, env(safe-area-inset-left)) 4px; background: var(--bg); }
-.cl-vbar__view { display: flex; align-items: center; gap: 4px; margin-left: auto; }
-.cl-vbar__view + .cl-toolbar__panels { margin-left: 0; }
+.cl-vbar__end { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.cl-vbar__view { display: flex; align-items: center; gap: 4px; }
 .cl[data-layout="narrow"] .cl-vbar { grid-column: 1; }
 .cl[data-layout="narrow"][data-dest="library"] .cl-canvas { grid-row: 2; }
 .cl-title { font-family: var(--sans); font-weight: 600; color: var(--fg); font-size: 20px; margin: 0; outline: none; line-height: 1.2; white-space: nowrap; }
 .cl-vbar .cl-version-select select { min-width: 0; max-width: 100%; }
-.cl-status { display: inline-flex; align-items: center; gap: 6px; min-height: var(--cl-target); padding: 0 10px 0 8px; font: inherit; font-size: 13px; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; text-align: left; min-width: 0; }
+.cl-status { display: inline-flex; align-items: center; gap: 6px; min-height: var(--cl-target); padding: 2px 10px 2px 8px; font: inherit; font-size: 13px; line-height: 1.25; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 16px; cursor: pointer; text-align: left; min-width: 0; }
+/* The status sentence gives way first: on a tight bar it wraps onto a second line of its own, so the bar's
+   controls stay on the title's line instead of moving to a row of their own (decision 26: the canvas position). */
+.cl:not([data-layout="narrow"]) .cl-vbar > .cl-status { flex: 1 1 150px; max-width: max-content; }
 .cl-status:hover { border-color: var(--fg-faint); }
 .cl-status > span:last-child { overflow-wrap: anywhere; }
 .cl-status__dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--fg-dim); }
@@ -3551,7 +3576,6 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
 .cl-status--draft .cl-status__dot { background: transparent; border: 1.5px dashed var(--fg-dim); }
 .cl-status--withdrawn .cl-status__dot, .cl-status--private .cl-status__dot, .cl-status--not-here .cl-status__dot { background: var(--warn, #c9a35a); }
 .cl-status--fail .cl-status__dot { background: var(--err, #d9826b); border: 0; }
-.cl-vbar .cl-toolbar__panels { margin-left: auto; }
 .cl-toolbar__view { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-left: auto; }
 .cl-toolbar__panels { display: flex; gap: 4px; }
 .cl-toolbar__row--tools { flex-wrap: wrap; }
@@ -3563,6 +3587,10 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
      tooltips, and the A2UI control its short name. */
   .cl-vbar .cl-tool__text, .cl-preview-protocol__verb { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .cl-vbar .cl-toggle, .cl-vbar__view .cl-tool { padding: 0; }
+}
+@container vbar (max-width: 1000px) {
+  /* "Test", as in the wireframe (W1); the button's name stays "Test in Playground" for assistive technology. */
+  .cl-test-pg__rest { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 /* Wider screens: the examples, the example's outcome and the canvas tools share one row where they fit; the
    examples wrap, so none is ever hidden, and the outcome and tools follow onto a row of their own when they don't. */
@@ -3636,6 +3664,10 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
 .cl-seg__opt--on { border-color: var(--fg-dim); background: var(--bg-2); color: var(--fg); }
 .cl-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; padding: 3px 6px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; color: var(--fg-body); }
 .cl-pill--ok .cl-pill__icon { color: var(--green-bright); }
+/* The outcome may shorten, never push the row past the screen (a phone's tools row does not wrap). */
+.cl-pill { min-width: 0; }
+.cl-pill__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.cl[data-layout="narrow"] .cl-toolbar__row--tools .cl-pill { flex: 0 1 auto; }
 .cl-pill--bad { color: var(--err, #d9826b); border-color: color-mix(in srgb, var(--err, #d9826b) 60%, transparent); }
 .cl-pill--warn { color: var(--warn, #c9a35a); border-color: color-mix(in srgb, var(--warn, #c9a35a) 60%, transparent); }
 .cl-draft { position: relative; }
@@ -3653,6 +3685,10 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
 .cl-chip { flex: none; display: inline-flex; align-items: center; gap: 0.3em; font: inherit; font-size: 13px; min-height: var(--cl-target); padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg-body); cursor: pointer; white-space: nowrap; }
 .cl-chip:hover { border-color: var(--fg-faint); }
 .cl-chip--on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+/* Wider screens: a little less side padding, the same height and type, so five examples and the canvas tools share
+   one row with a side panel open at 1280 px. */
+.cl:not([data-layout="narrow"]) .cl-chip { padding: 0 10px; }
+.cl:not([data-layout="narrow"]) .cl-chips { gap: 5px; }
 .cl-chip__note { opacity: 0.8; }
 .cl-ok { color: var(--green-bright); }
 .cl-bad { color: var(--err, #d9826b); }
