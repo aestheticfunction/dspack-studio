@@ -109,6 +109,19 @@ function humanize(name: string): string {
     .trim();
 }
 const sentence = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+
+/**
+ * A status sentence that wraps as a sentence should: each "·" ends a line instead of starting the next, and an A2UI
+ * version's name ("A2UI 0.9.1") is never split. Only where lines may break changes; the text is the same.
+ */
+const KEEP_TOGETHER = /(A2UI [\d.]*\d ·|\S+ ·|A2UI [\d.]*\d)/;
+const KEPT = new RegExp(`^${KEEP_TOGETHER.source}$`);
+function wrappingSentence(s: string): ReactNode[] {
+  return s
+    .split(KEEP_TOGETHER)
+    .filter(Boolean)
+    .map((part, i) => (KEPT.test(part) ? <span key={i} className="cl-keep">{part}</span> : part));
+}
 /** An example's human name: its own `title`, else the sample label (presentation.ts), else its id in words. */
 const scenarioName = (s: Scenario, compositionId: string) => s.title ?? SAMPLE_NAMES[compositionId]?.[s.id] ?? sentence(humanize(s.id));
 
@@ -1818,7 +1831,7 @@ export function LibraryWorkspace({
       {/* The one sentence that states this version's standing; it opens the one panel that details it (AC27). */}
       <button ref={statusButton} className={`cl-status cl-status--${standing.kind}${draftState === "fail" ? " cl-status--fail" : ""}`} onClick={openPublish} title="Details in the Publish panel" data-testid="version-status" data-standing={standing.kind} data-checks={draftState ?? undefined}>
         <span className="cl-status__dot" aria-hidden="true" />
-        <span>{statusSentence}</span>
+        <span>{wrappingSentence(statusSentence)}</span>
       </button>
       {primary && (
         <button className={`cl-tool${primary.tone === "quiet" ? "" : " cl-tool--primary"} cl-vbar__primary`} onClick={primary.run} data-primary="true" data-testid={primary.id}>
@@ -3663,6 +3676,12 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
   .cl[data-layout="narrow"] .cl-vbar__head { flex: 1 0 calc(100% - 106px); order: -2; }
   .cl[data-layout="narrow"] .cl-vbar__panels { order: -1; margin-left: 0; }
 }
+/* The status sentence gives way here too: it shares its row with the primary action whatever its length and the
+   platform's text metrics (hinted text is a few pixels wider), wrapping inside its own 44 px pill, so the action
+   never moves to a row of its own and the canvas never moves down by one (AC15). */
+.cl[data-layout="narrow"] .cl-vbar > .cl-status { flex: 1 1 120px; max-width: max-content; }
+.cl[data-layout="narrow"] .cl-vbar > .cl-status > span:last-child { text-wrap: balance; }
+.cl-keep { white-space: nowrap; }
 .cl[data-layout="narrow"] .cl-vbar .cl-title { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 18px; }
 .cl[data-layout="narrow"] .cl-vbar .cl-version-select select { width: auto; }
 .cl[data-layout="narrow"] .cl-toolbar__row--tools { flex-wrap: nowrap; }

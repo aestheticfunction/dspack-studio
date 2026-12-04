@@ -254,6 +254,50 @@ test.describe("D1.1a acceptance", () => {
     }
   });
 
+  // Text is not the same width everywhere: Linux with full font hinting draws the status sentence and the action a
+  // few pixels wider than this repository's own browser does, which once moved the action onto a third row of the
+  // phone's bar and the composition 50 px down, in CI only. The bar's rows must not depend on those pixels.
+  test("AC15, AC28: on a phone the status sentence wraps in its pill before the action leaves its row, whatever the text metrics", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await openLibrary(page, { guide: false });
+    await expect(primary(page)).toBeVisible();
+    const geometry = () =>
+      page.evaluate(() => {
+        const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+        const status = box('[data-testid="version-status"]');
+        const action = box('[data-primary="true"]');
+        return {
+          statusTop: Math.round(status.top),
+          statusHeight: Math.round(status.height),
+          actionTop: Math.round(action.top),
+          actionRight: Math.round(action.right),
+          bar: Math.round(box('[data-testid="version-bar"]').height),
+          frame: Math.round(box('[data-project-canvas="composer"]:not(.cl-frame--kept)').top),
+        };
+      });
+    const natural = await geometry();
+    expect(natural.actionTop, JSON.stringify(natural)).toBe(natural.statusTop);
+    expect(natural.frame, JSON.stringify(natural)).toBeLessThanOrEqual(340);
+    // Wider by the row's spare room and 24 px more (full hinting adds 13 px to the 1.0 sentence and its action), so the
+    // two can no longer share the row at their natural widths in either A2UI version.
+    const spacing = await page.evaluate(() => {
+      const bar = document.querySelector('[data-testid="version-bar"]')!;
+      const right = bar.getBoundingClientRect().right - parseFloat(getComputedStyle(bar).paddingRight);
+      const action = document.querySelector('[data-primary="true"]')!;
+      const characters = (document.querySelector('[data-testid="version-status"]')!.textContent ?? "").length + (action.textContent ?? "").length;
+      return (right - action.getBoundingClientRect().right + 24) / characters;
+    });
+    await page.addStyleTag({ content: `.cl-vbar > .cl-status, .cl-vbar__primary { letter-spacing: ${spacing.toFixed(2)}px; }` });
+    const wide = await geometry();
+    const where = JSON.stringify({ natural, wide });
+    expect(wide.actionTop, where).toBe(wide.statusTop);
+    expect(wide.statusHeight, where).toBe(natural.statusHeight);
+    expect(wide.bar, where).toBe(natural.bar);
+    expect(wide.frame, where).toBe(natural.frame);
+    expect(wide.actionRight, where).toBeLessThanOrEqual(390 - 16);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  });
+
   test("AC14, AC26: the approval dialog names the A2UI version, keeps focus inside, and returns it", async ({ page, a2uiVersion }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await openLibrary(page, { guide: false });
