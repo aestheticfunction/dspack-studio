@@ -10,13 +10,16 @@ Everything here is local and synthetic:
 - the credentials are issued locally to synthetic projects, and the tools are S2b's synthetic adapters;
 - nothing is deployed or provisioned, no Cloudflare setting changed, and no model is called.
 
-S3 is not merged. It stops at this draft for an independent review (decision 200).
+S3 stopped at a draft for an independent review (decision 200). It has since been accepted and merged. The merge
+redeployed only the public Composer, which was verified; the authority remains undeployed (section 19).
 
 **Since the review.** The independent review of head `f7ef2c3` accepted S3 with one readiness condition: a task check
 could answer `executable: true`, with a session body, when the authority already knew that session would be refused.
 The review is preserved in [review/](review/). The correction, its tests and its evidence are in
 [remediation/README.md](remediation/README.md); sections 5, 9 and 18 below are amended, and [PINS.md](PINS.md) is
-corrected (decisions 210 to 212).
+corrected (decisions 210 to 212). A final diff-only review of the correction accepted it; it is preserved in
+[final-review/](final-review/), and section 19 records the merge, a failed first production build, the product owner's
+retry and the production verification (decisions 213 to 215).
 
 ## 1. Starting point
 
@@ -466,7 +469,8 @@ S3 adds:
   re-review of decision 198. The independent renderer's checks in section 8 are a model for that re-review, not a
   substitute for it.
 - ~~An independent review of S3.~~ Done: accepted with conditions, the readiness condition resolved by the S3
-  remediation ([remediation/README.md](remediation/README.md)), which has its own diff-only check.
+  remediation ([remediation/README.md](remediation/README.md)), and the remediation accepted by a final diff-only
+  review (section 19).
 
 Deferred from the independent S3 review (nonblocking for S3; required before deployment, decision 211):
 
@@ -477,3 +481,101 @@ Deferred from the independent S3 review (nonblocking for S3; required before dep
 - **The session route's definition-existence disclosure** (section 17, carried forward from S2b).
 - **Rate limits and usage counters** (above).
 - **The external MCP authorization decision** (above).
+
+## 19. Final acceptance, integration and production verification
+
+**The final review.** The independent diff-only review of the readiness correction accepted the exact head
+`cdaf31c429b1c4e1599cc4b695d1b71c5ae1ba2b` (base `f3c1f2a`, CI run 47222004895). It is preserved verbatim in
+[final-review/REVIEW.md](final-review/REVIEW.md), with the request that started it
+([final-review/REQUEST.md](final-review/REQUEST.md)), its probes rebuilt from the review transcript
+([final-review/probes/](final-review/probes/)), their provenance ([final-review/PROVENANCE.md](final-review/PROVENANCE.md))
+and the reviewer's own outputs ([final-review/evidence.txt](final-review/evidence.txt)). The product owner accepted it
+(decision 213).
+
+What the reviewer established, each by their own run:
+
+| | Finding |
+|---|---|
+| The pending transition | A fully scoped credential's otherwise executable task answers `ready: true`, `executable: false`, `code: "authority-unavailable"`, `session: null`, on the Node core and in workerd with a real transition in the directory. Reads continue: the lists, the task declarations and MCP `server/discover`. Opening a session discovered before the transition is still refused (503 `authority-unavailable`) |
+| Abandoning | Restores the same session body, which opens. A publication revoked during the transition stays gone afterwards (`none`) |
+| A completed epoch change | Revives nothing: the list is empty, the task is `none`, the earlier references are `not-published`. **Node-core evidence only:** the workerd attempt did not run (`D1_TYPE_ERROR`; see below) |
+| Credential scopes | `scopesFor` gives `session` and `act` for both tasks, matching the routes. `discover`, `discover` + `session` and `discover` + `act` are each `forbidden` with no session body; all three are executable. `discover` + `session` can open a session, but its first action is refused; `discover` + `act` cannot open one. Every credential still reads the list and the task declarations. Standing is read inside the commit: a credential revoked during preparation gets `unauthenticated` |
+| Precedence | Across all sixteen combinations: structural code, then `no-confirmation-contract`, `forbidden`, `authority-unavailable` |
+| HTTP and MCP | Equal in workerd for five credentials, both A2UI versions, in steady, pending and abandoned states. No non-executable answer carried a session body; the eligible answer's body opened a session for both tasks |
+| Damaged publications | The two new tests are sound. Replacing the standing check with row existence fails exactly those two |
+| Mutations | Eight of the reviewer's own controls (Y1 to Y8): seven killed. Y3 survived (below) |
+| Regression | Authority 417 passed and 3 gated skipped, in CI and locally; composer-core 937; Composer 859; the independent agent's 8 journeys and 190 of 190 checks, in CI and in the reviewer's own run; validators MCP 146 and 1 not-applicable, A2UI 166, AG-UI 128, every control caught |
+
+**What remains, accepted without reopening S3.**
+
+- **Missing-session-scope mutation coverage (Y3).** Removing `session` from the scopes an action needs passes every
+  committed test, because none uses a credential with `act` but not `session`. The source is correct: the reviewer's
+  probe shows that credential answered `forbidden`, and the probe fails under the mutant. A committed test for it goes
+  to a later test-maintenance increment (decision 214). It is not a merge blocker or a defect.
+- **The completed epoch change in workerd.** The reviewer's attempt stopped at
+  `D1_TYPE_ERROR: Type 'undefined' not supported for value 'undefined'` (directory state keys `["observed","history"]`).
+  The evidence that a completed change revives nothing is the Node core's: the reviewer's probe and S3's own test in
+  `s3-core.test.ts`. This limit is recorded, not closed.
+- **The EPIPE oversized-request race** in the unchanged `lifecycle.test.ts` remains a separate maintenance task. It is
+  not addressed here.
+
+**Integration.** PR [aestheticfunction/dspack-studio#161](https://github.com/aestheticfunction/dspack-studio/pull/161)
+was checked at its accepted head, base and checks, marked ready and merged with a merge commit pinned to the head.
+
+| | |
+|---|---|
+| Merge commit | `34872aa5931701969c1bd2143bae0058510845e8`, parents `f3c1f2a` and `cdaf31c`, at 2026-12-04 00:57:38 UTC |
+| Tree | `b769250084ad582ec9e035af2db7b3cfe6ca1641`, identical to the accepted head's |
+
+| Commit | `test` | `protocol-p0` | `production-hosted-ai-off` | Cloudflare Workers Builds |
+|---|---|---|---|---|
+| `cdaf31c` on the PR (run 47222004895) | passed | passed | skipped (runs on `main` only) | branch build passed; not deployed |
+| `34872aa` on `main` (run 47241003252) | passed | passed | passed | first build failed; the retry deployed version `9edbbca7` |
+
+`main`'s push run started at 01:10:53, thirteen minutes after the merge, and passed on its first attempt: authority
+417 and 3 skipped, composer-core 937, Composer 859, the independent agent's 190 of 190, the default artifact clean.
+
+**The production deployment: a failure, then a retry.**
+
+1. **The first build failed.** Workers Builds started build `d7be7348-298d-4afb-b2c4-9bebef54fa10` for the merge commit
+   at 00:57:51 UTC. It failed at 00:59:54. Its check run gives no reason, and the build-log API refuses the
+   verification session's Cloudflare token (error 12006, "Invalid token"), so **the cause was not established.**
+2. **Production did not change.** The active deployment stayed `3836a791`, version `a1c0101c`: S2b's merge. Nothing
+   was deployed from S3 at that point.
+3. **Verification stopped there,** as the merge authorization requires for a material new integration failure, and the
+   failure was reported to the product owner. This session changed nothing in Cloudflare.
+4. **The product owner retried the build.** Build `37e37ecf-6a02-44fe-ba66-efc53de3e04b` started at 01:51:00 and
+   succeeded at 01:52:41. Deployment `de95969c-fcc7-4ce5-89ba-1723d327cf9f` was created at 01:52:36 with version
+   `9edbbca7-b638-4bdc-959a-ff08868b42ab` at 100%. The check run's completion five seconds later ties the deployment
+   to the merge commit.
+
+S3 changes nothing in the public Composer (below), so the interval on `a1c0101c` served the same application.
+
+**The public Composer, after the retry.**
+
+| Check | Result |
+|---|---|
+| Active deployment | `de95969c`: version `9edbbca7`, 100% |
+| Latest uploaded version | `9edbbca7`, the active one |
+| `HOSTED_AI` | `"off"` on the active and the latest version |
+| Hosted generation | `/api/models` offers only `scripted`; `POST /api/propose` is refused with 503 |
+| What is served | Compared with a local default build of `34872aa`: 13 of the 15 assets production's page references are byte-identical. `main-app` and the page chunk have the same length, differing only in module ids, which Next.js derives from the absolute build path. None of the 73 literal markers taken from the default artifact check is in what production serves |
+| Default artifact check | 30 files clean of 76 markers, locally and in CI |
+| Production smoke and the P2b default-build check | 32 of 33 |
+| Protocol baselines | `protocol-p0` passed on `main` |
+| Failed browser requests | The analytics beacon (blocked by the verification container's proxy), `/favicon.ico` (404), and Composer's own probe of the optional local agent at `localhost:8787` (refused) |
+
+- **The one smoke failure** is the clean-load test, on the accepted exceptions only: the beacon and the favicon 404.
+- **The passing checks include** the default build's A2UI 0.9.1 default, with no version choice, and the
+  experimental-isolation checks.
+
+**The authority is not deployed.** Checked read-only through the Cloudflare API after the retry:
+- The account's Workers are `af-site`, `dspack-studio`, `dspack-studio-composer` and `regular-superhero`. None is the
+  authority, and no D1 database exists.
+- The only Durable Object namespace is af-site's.
+- No zone has a Worker route. The custom domains are unchanged, and none points to the authority.
+- The Composer Worker's bindings are unchanged: `AI`, `ASSETS`, `BETA_OPERATOR_LOG`, `HOSTED_AI` and
+  `PROPOSE_RATE_LIMIT`.
+
+**Carried forward, unchanged.** Every deployment requirement in section 18 stands, with every earlier S2b and S3
+prerequisite and accepted limitation. Readiness remains advice at the request, not a reservation. S3 is not reopened.
