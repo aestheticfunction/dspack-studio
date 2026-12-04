@@ -1,0 +1,181 @@
+{
+ "mode": "before",
+ "url": "http://127.0.0.1:3401/",
+ "at": "2026-12-04T13:10:47.171Z",
+ "library 1440": {
+  "frameTop": 172,
+  "canvasShare": 0.806,
+  "horizontalOverflow": false,
+  "interactive": 40,
+  "under44": 29,
+  "under44Examples": [
+   "button:Aesthetic Function Composer :23",
+   "button:Projects:34",
+   "button:Library:34",
+   "button:Library:28",
+   "button:Playground:28",
+   "button:Corpus:28",
+   "select:0.9.1 (default)1.0 (experime:28",
+   "summary:Coming next:26",
+   "button:Settings:34",
+   "button:Compositions:32",
+   "button:Structure:32",
+   "button:Agents:32",
+   "input::43",
+   "button:Promote to a composition\u2026:32",
+   "button:Promote to a composition\u2026:32",
+   "button:Promote to a composition\u2026:32",
+   "button:Hide the guide:32",
+   "button:Test in Playground:32",
+   "summary:Version actions for v1:32",
+   "button:Withdraw approval of v1\u2026:32",
+   "button:Select:32",
+   "button:Fit width:32",
+   "button:Compositions:32",
+   "button:Inspector:32",
+   "button:Three hotels:32",
+   "button:Two hotels:32",
+   "button:One hotel \u00b7 should be refuse:32",
+   "button:No hotels found:32",
+   "button:Confirm a reservation:32"
+  ],
+  "scopeTexts": [
+   "Astryx sample"
+  ],
+  "navs": [
+   "Primary"
+  ],
+  "headerHeight": 59
+ },
+ "playground 1440": {
+  "frameTop": null,
+  "canvasShare": 0.806,
+  "horizontalOverflow": false,
+  "interactive": 17,
+  "under44": 17,
+  "under44Examples": [
+   "button:Aesthetic Function Composer :23",
+   "button:Projects:34",
+   "button:Library:34",
+   "button:Library:28",
+   "button:Playground:28",
+   "button:Corpus:28",
+   "select:0.9.1 (default)1.0 (experime:28",
+   "summary:Coming next:26",
+   "button:Settings:34",
+   "input:pg-goal:43",
+   "button:Send:43",
+   "button:Conversation:32",
+   "button:Inspector:32",
+   "button:Open Hotel search v1 in the :32",
+   "button:Start anyway:32",
+   "button:Open Estimate review v1 in t:32",
+   "button:Start anyway:32"
+  ],
+  "scopeTexts": [
+   "Astryx sample"
+  ],
+  "navs": [
+   "Primary"
+  ],
+  "headerHeight": 59,
+  "text": "Interactive Playground\nConversation\n\nAsk the simulated agent for a task, or start one on the canvas. What it says and what you do appear here.\n\nAsk the simulated agent\nSend\n\nIt runs scripted tasks only, named by how a request begins: \u201cReserve a hotel\u201d, \u201cConvert an estimate to a project\u201d. Nothing else is interpreted.\n\nPlayground\nSimulated\nConversation\nInspector\n\nChoose a task to experience the way a person would meet it. A simulated agent finds approved screens, fills them with data, and responds to what you type and press.\n\nReal: the screens are the approved compositions, checked against the design rules as they are shown. Simulated: the agent and its tools. Nothing is booked, created, paid or sent.\n\nReserve a hotel\n\nSearch for a stay, compare the hotels found, choose one and confirm a simulated reservation.\n\nCannot run yet. Hotel search has no version agents can use.\n\nv1: Member number is private, but its field shows what is typed.\nOpen Hotel search v1 in the Library\nStart anyway\nConvert an estimate to a project\n\nReview an approved estimate, set up the project it becomes, and confirm a simulated conversion.\n\nCannot run yet. Estimate review has no version agents can use.\n\nv1: Only an approved version can be used by agents; this is a draft.\nLater: Project setup (chosen by capability) has no composition that meets it: Only an approved version can be used by agents; this is a draft.\nLater: Conversion review has no version agents can use: Only an approved version can be used by agents; this is a draft.\nOpen Estimate review v1 in the Library\nStart anyway\nShowing Hotel results, v"
+ },
+ "errors 1440": [],
+ "library 820": {
+  "frameTop": 308,
+  "canvasShare": 1,
+  "horizontalOverflow": false,
+  "interactive": 20,
+  "under44": 4,
+  "under44Examples": [
+   "button:Aesthetic Function Composer :23",
+   "button:Projects:34",
+   "button:Library:34",
+   "button:Settings:34"
+  ],
+  "scopeTexts": [],
+  "navs": [
+   "Primary"
+  ],
+  "headerHeight": 121
+ },
+ "playground 820": {
+  "frameTop": null,
+  "canvasShare": 1,
+  "horizontalOverflow": false,
+  "interactive": 14,
+  "under44": 4,
+  "under44Examples": [
+   "button:Aesthetic Function Composer :23",
+   "button:Projects:34",
+   "button:Library:34",
+   "button:Settings:34"
+  ],
+  "scopeTexts": [],
+  "navs": [
+   "Primary"
+  ],
+  "headerHeight": 121,
+  "text": "Interactive Playground\nPlayground\nSimulated\nConversation\nInspector\n\nChoose a task to experience the way a person would meet it. A simulated agent finds approved screens, fills them with data, and responds to what you type and press.\n\nReal: the screens are the approved compositions, checked against the design rules as they are shown. Simulated: the agent and its tools. Nothing is booked, created, paid or sent.\n\nReserve a hotel\n\nSearch for a stay, compare the hotels found, choose one and confirm a simulated reservation.\n\nCannot run yet. Hotel search has no version agents can use.\n\nv1: Member number is private, but its field shows what is typed.\nOpen Hotel search v1 in the Library\nStart anyway\nConvert an estimate to a project\n\nReview an approved estimate, set up the project it becomes, and confirm a simulated conversion.\n\nCannot run yet. Estimate review has no version agents can use.\n\nv1: Only an approved version can be used by agents; this is a draft.\nLater: Project setup (chosen by capability) has no composition that meets it: Only an approved version can be used by agents; this is a draft.\nLater: Conversion review has no version agents can use: Only an approved version can be used by agents; this is a draft.\nOpen Estimate review v1 in the Library\nStart anyway\nShowing Hotel results, version 1, with Three hotels."
+ },
+ "errors 820": [],
+ "library 390": {
+  "frameTop": 460,
+  "canvasShare": 1,
+  "horizontalOverflow": false,
+  "interactive": 20,
+  "under44": 4,
+  "under44Examples": [
+   "button:Aesthetic Function Composer :23",
+   "button:Projects:34",
+   "button:Library:34",
+   "button:Settings:34"
+  ],
+  "scopeTexts": [],
+  "navs": [
+   "Primary"
+  ],
+  "headerHeight": 209
+ },
+ "playground 390": {
+  "frameTop": null,
+  "canvasShare": 1,
+  "horizontalOverflow": false,
+  "interactive": 14,
+  "under44": 4,
+  "under44Examples": [
+   "button:Aesthetic Function Composer :23",
+   "button:Projects:34",
+   "button:Library:34",
+   "button:Settings:34"
+  ],
+  "scopeTexts": [],
+  "navs": [
+   "Primary"
+  ],
+  "headerHeight": 209,
+  "text": "Interactive Playground\nPlayground\nSimulated\nConversation\nInspector\n\nChoose a task to experience the way a person would meet it. A simulated agent finds approved screens, fills them with data, and responds to what you type and press.\n\nReal: the screens are the approved compositions, checked against the design rules as they are shown. Simulated: the agent and its tools. Nothing is booked, created, paid or sent.\n\nReserve a hotel\n\nSearch for a stay, compare the hotels found, choose one and confirm a simulated reservation.\n\nCannot run yet. Hotel search has no version agents can use.\n\nv1: Member number is private, but its field shows what is typed.\nOpen Hotel search v1 in the Library\nStart anyway\nConvert an estimate to a project\n\nReview an approved estimate, set up the project it becomes, and confirm a simulated conversion.\n\nCannot run yet. Estimate review has no version agents can use.\n\nv1: Only an approved version can be used by agents; this is a draft.\nLater: Project setup (chosen by capability) has no composition that meets it: Only an approved version can be used by agents; this is a draft.\nLater: Conversion review has no version agents can use: Only an approved version can be used by agents; this is a draft.\nOpen Estimate review v1 in the Library\nStart anyway\nShowing Hotel results, version 1, with Three hotels."
+ },
+ "errors 390": [],
+ "frameTop 1280x800 first open": 172,
+ "selected 1280": "Hotel results",
+ "frameTop 390x844 first open": 460,
+ "selected 390": "Hotel results",
+ "share 1280 compositions open": 0.781,
+ "share 1280 inspector open": 0.734,
+ "share 1440 compositions open": 0.806,
+ "share 1440 inspector open": 0.569,
+ "tab stops, skip link to the next action (tabs-before.cjs: Hotel results v2 draft)": {
+  "1440 inspector closed, to Approve\u2026": 29,
+  "1440 inspector open, to Approve version\u2026": 85,
+  "1280 inspector closed": 29,
+  "1280 inspector open": 69
+ },
+ "frame top, approved v1, first visit / guide hidden": {
+  "1280x800": "172 / 172",
+  "390x844": "460 / 412",
+  "820x1180": "308 / 308",
+  "1440x900": "172 / 172"
+ }
+}
