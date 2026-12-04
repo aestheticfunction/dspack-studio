@@ -43,8 +43,14 @@ async function openChecks(page: Page) {
   if ((await page.getByTestId("composition-library").getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
   await page.getByTestId("tab-checks").click();
 }
-/** Where the composition starts: the top of its white canvas frame (the reference used before and after D0.1). */
-const compositionTop = (page: Page) => page.evaluate(() => Math.round(document.querySelector('[data-project-canvas="composer"]:not(.cl-frame--kept)')!.getBoundingClientRect().top));
+/**
+ * Where the composition starts: the top of its white canvas frame (the reference used before and after D0.1). The
+ * frame is waited for, not assumed: the checks can report before the canvas mounts it, and under load the gap shows.
+ */
+const compositionTop = async (page: Page) => {
+  await page.locator('[data-project-canvas="composer"]:not(.cl-frame--kept)').first().waitFor({ state: "visible" });
+  return page.evaluate(() => Math.round(document.querySelector('[data-project-canvas="composer"]:not(.cl-frame--kept)')!.getBoundingClientRect().top));
+};
 /**
  * A sample version's status sentence in the A2UI version under test: at 0.9.1 the sample's own approval; at 1.0 the
  * person's approval the fixture records on this device (a2ui-version.ts), never the sample's.
