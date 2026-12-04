@@ -4,7 +4,7 @@
 
 Low fidelity, for structure and words only. They are not visual designs: Astryx renders the canvas and the shared theme compiler styles the workspace, as they do today. Labels in quotes are proposed wording, provisional until tested with designers (PD7). Annotations are numbered `(1)`.
 
-**Numbers.** The sample world (PD10, PD13) uses the authority's own synthetic test definitions: Hotel search v1 (private member number, kept) and v2 (no member number); Hotel results v1, its packaged v2 draft, and v3 and v4, whose confirmation steps are on the reviewed list. v5 stands for a designer's new version. The agent group is named by its slug, `concierge-test`, because the authority stores no display name. People are synthetic, and no person or time is shown for any approval or publication: the authority's state reads carry neither.
+**Numbers.** The sample world (PD10, PD13) uses the authority's own synthetic test definitions: Hotel search v1 (private member number, kept) and v2 (no member number); Hotel results v1, and v3 and v4, whose confirmation steps are on the reviewed list (the packaged v2 draft is not loaded in the sample world: a draft is numbered above every approved version, PLAN.md §3.1). v5 stands for a designer's new version. The agent group is named by its slug, `concierge-test`, because the authority stores no display name. People are synthetic, and no person or time is shown for any approval or publication: the authority's state reads carry neither.
 
 ## W1. The workspace on this device only (D1.1a)
 
