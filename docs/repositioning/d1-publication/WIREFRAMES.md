@@ -1,189 +1,197 @@
 # D1 wireframes and flows
 
-Low fidelity, for structure and words only. They are not visual designs: Astryx and the shared themes stay as they are. Labels in quotes are proposed wording. Annotations are numbered `(1)`.
+**Revised after the independent critique** ([REVISION.md](REVISION.md)). The lifecycle strip, the Sharing area and every fact the authority does not supply are gone. The version the critique reviewed is at `aff1cdb`; the critique's [prototype](critique/prototype/index.html) draws both treatments side by side.
 
-The examples use the synthetic sample: Hotel results, Hotel search, the task "Reserve a hotel", a synthetic agent group "Concierge agents (test)" and synthetic people (Rae, Sam). Version numbers follow the local authority's test definitions, where the reviewed confirmations are Hotel results v3 and v4 and Conversion review v2 and v3; v5 stands for a designer's new, unreviewed version. The browser sample's own numbering (v1, v2) is different and is not meant to match.
+Low fidelity, for structure and words only. They are not visual designs: Astryx renders the canvas and the shared theme compiler styles the workspace, as they do today. Labels in quotes are proposed wording, provisional until tested with designers (PD7). Annotations are numbered `(1)`.
 
-## W1. The workspace with the lifecycle strip (recommended direction A)
+**Numbers.** The sample world (PD10, PD13) uses the authority's own synthetic test definitions: Hotel search v1 (private member number, kept) and v2 (no member number); Hotel results v1, its packaged v2 draft, and v3 and v4, whose confirmation steps are on the reviewed list. v5 stands for a designer's new version. The agent group is named by its slug, `concierge-test`, because the authority stores no display name. People are synthetic, and no person or time is shown for any approval or publication: the authority's state reads carry neither.
 
-```
-┌──────────────────────────────────────────────────────────────────────────────────────────────┐
-│ COMPOSER   Astryx sample ▾ (1)   Compositions · Tasks · Sharing · Design system      Settings│
-│                                                       ● Local test authority (synthetic) (2) │
-├────────────────┬────────────────────────────────────────────────────────┬────────────────────┤
-│ Compositions   │ Hotel results    v2 Draft ▾ (3)                [Test]  │ v2 · Lifecycle (5) │
-│ [Find…]        │ ┌────────────────────────────────────────────────────┐ │                    │
-│                │ │ Draft ✓ ─ Checks ✓ ─ Approved ○ ─ Shared ○ ─ Agents ○ │ │ ✓ Draft            │
-│ Hotel results  │ │ "Ready to approve"                              (4) │ │   Changed from v1: │
-│  v1 Approved   │ └────────────────────────────────────────────────────┘ │   2 texts          │
-│  v2 Draft  ◀   │ Example data: [Three hotels] [Two] [One · refused] …   │ ✓ Checks pass      │
-│ Hotel search   │ ┌────────────────────────────────────────────────────┐ │   5 of 5 examples  │
-│  v1 Approved   │ │                                                    │ │ ○ Approved         │
-│ Conversion …   │ │            Hotels in Lisbon                        │ │   [Ask for         │
-│  v1 Draft      │ │            (the canvas: the real rendered screen)  │ │    approval…] (6)  │
-│                │ │                                                    │ │ ○ Shared           │
-│ [+ New         │ │                                                    │ │   after approval   │
-│  composition]  │ │                                                    │ │ ○ Agents           │
-│                │ └────────────────────────────────────────────────────┘ │   Used in: Reserve │
-│                │                                                        │   a hotel, step 2  │
-└────────────────┴────────────────────────────────────────────────────────┴────────────────────┘
-```
-
-1. **The project switcher holds the scope.** The Library's compositions belong to the open project; the Astryx sample becomes an example project. (Owner decision O2.)
-2. **The connection indicator.** One of: "This device only", "Local test authority (synthetic)", or, never in D1, a real authority. Server stages (Approved on the server, Shared, Agents) are drawn only from a connected authority's answers. With "This device only", they read "Not connected: approval here is on this device only; sharing needs an authority."
-3. **The version picker** replaces the radio pair; it lists every version with its stage.
-4. **The lifecycle strip** is one line under the title. Each stage is ✓ (done), ○ (not yet), ✕ (blocked, with a reason) or ↺ (ended: withdrawn, unshared). The phrase under it is the one next step.
-5. **The lifecycle panel** is the inspector's first tab for a version. Each stage says what happened, who did it and when, and the action for the next step.
-6. **Ask for approval** would send the version to an approver. The authority has no review request today (CAPABILITIES in PLAN.md, owner decision O8), so in D1.1 this is **Approve…**: it succeeds for a person holding the approver role and is refused, with the reason, for anyone else. With one person holding every role the dialog says so (W3).
-
-## W2. An approved version, shared, with a step that cannot complete
+## W1. The workspace on this device only (D1.1a)
 
 ```
-┌ Hotel results  v5 Approved ▾ ───────────────────────────────────────────────────────────────┐
-│ Draft ✓ ─ Checks ✓ ─ Approved ✓ 0.9.1 · 1.0 ─ Shared ✓ 1 group ─ Agents ✕ (1)               │
-│ "Agents can find it, but cannot complete Reserve a hotel"                                   │
-└─────────────────────────────────────────────────────────────────────────────────────────────┘
- Lifecycle panel
- ✓ Approved for A2UI 0.9.1 by Rae (approver), 4 Dec 10:12
- ✓ Approved for A2UI 1.0 by Rae (approver), 4 Dec 10:13
- ✓ Shared with Concierge agents (test) · 0.9.1 · since 4 Dec 10:20        [End sharing…]
- ✕ Agents (2)
-   Concierge agents (test) can find v5.
-   Reserve a hotel: ready, but cannot complete.
-   ┌──────────────────────────────────────────────────────────────────────────────────┐
-   │ Confirmation not reviewed for this exact version (3)                             │
-   │ This screen asks a person to confirm a reservation. Before an agent may complete │
-   │ it, the confirmation's exact version must be reviewed and added to the reviewed  │
-   │ list. That review is done by engineering, outside Composer. v3 and v4 are        │
-   │ reviewed. [What a review checks]  [Keep v4 for this task instead…] (4)           │
-   └──────────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ COMPOSER  Projects  Library   [ Compositions | Playground | Agents ] (1)  ● Astryx sample · This device only (2) │
+├────────────────┬──────────────────────────────────────────────────────────────┬──────────────────────┤
+│ Compositions   │ Hotel results  [v5 ▾] (3)  ● Draft on this device · checks pass (4)  [Approve for A2UI 0.9.1…] (5) [Test] [▤] │
+│ Structure      ├──────────────────────────────────────────────────────────────┤ Details Checks Publish│
+│ [Find…]        │ Example data (Three hotels)(Two)(One · should be refused)…   │                      │
+│                │                       Preview A2UI [0.9.1 ▾] (6)  ↶ ↷ ⌖ ⤢ (7)│ This version         │
+│ Hotel results  │ ┌──────────────────────────────────────────────────────────┐ │  v5 is a draft on    │
+│  v4 Approved   │ │                                                          │ │  this device.        │
+│   in the sample│ │      Hotels in Lisbon                                    │ │ Approval (8)         │
+│  v5 Draft      │ │      (the canvas: the real rendered screen, Astryx)      │ │  Approved here is on │
+│ Hotel search   │ │                                                          │ │  this device only,   │
+│  v2 Approved   │ │                                                          │ │  for the Playground. │
+│   in the sample│ │                                                          │ │ Publishing and agents│
+│  v1 Asks for a │ │                                                          │ │  Needs a connected   │
+│   private value│ └──────────────────────────────────────────────────────────┘ │  authority. (9)      │
+└────────────────┴──────────────────────────────────────────────────────────────┴──────────────────────┘
 ```
 
-1. The A2UI versions it is approved for are named in the strip, not hidden in a header control.
-2. **Agents** shows the authority's answer for each group it is shared with, translated (PUBLICATION.md, section 4).
-3. **No certify button.** The designer learns what blocks completion and who can lift it. Wording avoids "you can certify".
-4. Only shown if the owner decides how a task chooses between versions (O6). Today the authority selects the highest matching version without fallback, so sharing v5 makes the task not completable even though v4 is reviewed and shared. The panel must say that plainly, and the Share dialog must say it before v5 is shared.
+1. **Three segments**, one frame (decision 91, amended). "Agents" replaces the left panel's Agents tab; on this device it shows the local evaluation, labelled as such. Corpus moves into reference material. The open project's navigation, chip, Export and banners are not drawn in the Library.
+2. **One scope label at every width**: which set of compositions this is, and where its truth is kept. Never a second label, never none.
+3. **The version picker** replaces the radio pair. Each row carries that version's condensed standing ("v4 · Approved in the sample", "v1 · Asks for a private value").
+4. **One status sentence**, at most two clauses, with draft status and checks each in its own clause (decision 27). It is a button that opens the Publish panel.
+5. **One primary action, or none**, beside the status at every panel state (decision 69). On a draft whose checks pass, it names the A2UI version it will record (R11). On a failing draft it is "Show what fails"; on a sample version it is "Create draft" or nothing.
+6. **The A2UI choice leaves the header** and becomes a preview control here. It no longer silently decides what an approval records, because the approve action names its own A2UI version.
+7. **Canvas tools** (undo, redo, select, fit width) move to the example-data row (R12). The panel toggle stays in the toolbar; create draft, run checks and discard live in the picker's menu and the primary action.
+8. **Approval on this device** is labelled so, per A2UI version.
+9. **The Publish panel in device mode** says what cannot happen here, and why, instead of drawing approval, publication and agents as empty steps waiting to be filled. It replaces "Coming next". No publication control exists.
 
-## W3. Approve, and share
-
-```
- Approve v2 of Hotel results                         Share v2 with an agent group
- ───────────────────────────────                     ─────────────────────────────────
- What you approve                                    Agent group   [Concierge agents (test) ▾]
-   This exact version. It can never change.          A2UI version  (•) 0.9.1   ( ) 1.0 (1)
-   Further changes need a new draft.
- For agents that speak                               What happens
-   [✓] A2UI 0.9.1   [ ] A2UI 1.0 (1)                   Agents in this group can find v2 when they ask.
- What stays                                            v1 stays shared until you end it. (2)
-   v1 stays approved and shared as it is.              Sharing ends by itself if the approval is
- Where this is recorded                                withdrawn, and does not come back.
-   Local test authority (synthetic) (2)              This screen confirms a reservation:
- You hold the approver role in this project.           agents can find it but cannot complete
-                                                       Reserve a hotel until its confirmation
- [Approve v2]   [Cancel]                               is reviewed. (3)
-                                                     [Share v2]   [Cancel]
-```
-
-1. Approval and sharing are per A2UI version, so both dialogs ask. Only versions the version was approved for are offered when sharing.
-2. Every sentence is a consequence the server enforces. The dialog states where the record goes; with "This device only" the Share dialog is not offered at all.
-3. Shown only when the version carries a consequential action and its exact definition has no reviewed confirmation. It does not block sharing; it sets the expectation.
-
-## W4. The agent view
+## W2. An approved version, published, whose task cannot run (D1.1b)
 
 ```
-┌ Tasks · as Concierge agents (test) see them   A2UI [0.9.1 ▾]   Asked 10:31 [Ask again] (1) ──┐
-│                                                                                              │
-│ Reserve a hotel                                   Ready · cannot complete                    │
-│   1 Hotel search   v1   ✕ Not shared with this group               [Open v1]   (2)           │
-│   2 Hotel results  v5   ✓ Found · ✕ its confirmation is not        [Open v5] [Why?]         │
-│                         reviewed for v5                                                      │
-│                                                                                              │
-│ Convert an estimate to a project                  Can complete                               │
-│   1 Estimate review ✓   2 Project setup ✓   3 Conversion review v3 ✓ confirmation reviewed  │
-│                                                                                              │
-│ Compositions this group can find (4)                                     [Machine view ▸] (3)│
-└──────────────────────────────────────────────────────────────────────────────────────────────┘
+┌ Hotel results  [v5 ▾]  ● Published · agents are told they can't run Reserve a hotel   [Stop publishing v5] (1) ┐
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ Publish panel
+ This version      [Record] Stored on the authority. It cannot change; the number v5 cannot be used again.
+ Approved for      A2UI 0.9.1   Approved                        Withdraw…
+                   A2UI 1.0     Not approved                    Approve…
+ Published to      [Record] concierge-test · A2UI 0.9.1 · live  Stop…
+ Confirmation step [Observed 10:31] The confirmation step of v5 is not on engineering's reviewed list. (2)
+                   [Copy request for engineering]
+ What agents get   [Observed 10:31, test key concierge-full] (3)
+                   concierge-test is offered v5 (the newest published version; v4 is also published).
+                   Reserve a hotel: screens in place, not eligible to run.
+                   Offered version and review status hold for the whole group; permission to start
+                   and act is this key's only.
 ```
 
-1. The view is the authority's answer at a moment, asked with a synthetic credential for that group; it is not a reservation. "Ask again" re-asks.
-2. Each "no" names its cause in designer terms and links to the version that causes it. A step is never shown as found because a local approval exists.
-3. **Machine view** shows the raw discovery and `check_task` answers for agent builders; it is behind a disclosure.
-4. Only the group's exact versions; another group's are never listed.
+1. The status sentence leads with the outcome for agents, and the one action is the remedy that exists: stopping v5 returns the authority's answer to v4. "Keep v4 for this task instead" is gone: it needs step pinning, which the authority does not have (PD6).
+2. **No certify control.** The panel says who reviews the confirmation step and offers only to copy a request.
+3. Every observation names its source, the time it was asked and the test key (PD19). No approver name, time or display name is shown: the authority's state reads do not carry them (PD15).
 
-## W5. Sharing (project level)
+## W3. Send, approve and publish (device approve in D1.1a; the rest D1.1b)
 
 ```
-┌ Sharing ───────────────────────────────────────────────────────────────────────────────────┐
-│ Agent groups                                                                               │
-│   Concierge agents (test)   2 keys (synthetic)   Shares: 4 versions   [Open]               │
-│   Back-office agents (test) 1 key  (synthetic)   Shares: 3 versions   [Open]               │
-│                                                                                            │
-│ Concierge agents (test)                                                                    │
-│   Hotel results v5 · 0.9.1        shared 4 Dec 10:20 by Sam (publisher)  [End sharing…]    │
-│   Hotel search  v1 · 0.9.1        ended: approval withdrawn 4 Dec 11:02   (1)               │
-│                                                                                            │
-│ Groups and keys are managed by a project administrator. (2)                                │
-└────────────────────────────────────────────────────────────────────────────────────────────┘
+ Approve v5 on this device for A2UI 0.9.1? (D1.1a)   Send v5 for approval? (D1.1b)
+ ─────────────────────────────────────────            ──────────────────────────────────
+ v5 becomes final. It can't change; a further          v5 is locked. It can't change, and the number
+   change needs a new draft. v4 is unchanged.            v5 can't be used again in this project, even if
+ Recorded on this device only, for A2UI 0.9.1.           the authority's checks fail.
+   A2UI 1.0 is approved separately.                    The authority runs its own checks for A2UI 0.9.1.
+ It lets the Playground use v5. No agent outside       Nothing is approved or published by sending.
+   this page gets anything.                            If a different v5 is already stored, you'll be
+ [Approve for A2UI 0.9.1 on this device] [Cancel]        asked to send yours as v6.
+                                                       [Send v5]  [Cancel]
+
+ Approve v5 for A2UI 0.9.1? (D1.1b)                  Publish v5 to an agent group (D1.1b)
+ ─────────────────────────────────                    ──────────────────────────────────
+ You approve this exact version, for agents that      Agent group  [concierge-test ▾]
+   speak A2UI 0.9.1. A2UI 1.0 is approved separately. A2UI version [0.9.1 (approved) ▾]
+ Approving does not publish.                          [Rule] The authority offers a group the newest
+ This screen commits a reservation. Your approval       published version. v4 is published to
+   does not include the confirmation-step review,       concierge-test, so v5 replaces it in the answer
+   which engineering does outside Composer.             for Reserve a hotel. v4 stays published.
+ [Approve for A2UI 0.9.1]  [Cancel]                   [Not known] Whether v5's confirmation step is on
+                                                        engineering's reviewed list. Composer can't check
+                                                        that before publishing.
+                                                      [Observed 10:19, with v4, test key concierge-full]
+                                                        Reserve a hotel was eligible to run.
+                                                      [Publish to concierge-test]  [Cancel]
 ```
 
-1. Ended shares stay visible, with why they ended (withdrawn, ended by a person, ended by a system change). They are never revived.
-2. Creating groups and issuing keys is out of D1's designer flow; in the local demonstration they are seeded.
+The device dialog names its A2UI version in its title, its body and its button, and its success notice says "Approved on this device for A2UI 0.9.1" (R11). The publish dialog keeps rule, not known and observed apart (PD6), and makes no statement about the review status of the version being published (AC25).
 
-## W6. Phone (390 px)
+## W4. Agents and tasks (D1.1b for the version in view; D1.2 in full)
+
+```
+┌ Agents and tasks   Agent group [concierge-test ▾]  A2UI [1.0 ▾]  Asked with [concierge-full ▾]  [Ask again] ┐
+│ [Observed] Asked at 10:31 with test key concierge-full. An answer holds for that moment; it is not a reservation. │
+│                                                                                                     │
+│ Reserve a hotel                                       Missing a screen · Not eligible to run (1)    │
+│   1 Hotel search    No usable screen. [Record] Hotel search v2 is published to this group for       │
+│                     A2UI 0.9.1 only. (2)                                                             │
+│   2 Hotel results   v4 (only version published for 1.0)                                              │
+│                                                                                                     │
+│ Convert an estimate to a project                      Missing a screen · Not eligible to run         │
+│                                                                                                     │
+│ Publication records for concierge-test [Record] (3)                                     [Raw answer ▸] │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+1. A step with no usable screen makes the task **not** structurally ready; the plan's "Ready · cannot complete" for this case could not occur. The two words are "Screens in place" and "Eligible to run", never merged, and "eligible" never promises that a run will succeed (PD7).
+2. The agent's answer says only that there is no usable screen; any finer reason ("for 0.9.1 only") comes from the publication records and is labelled as a record.
+3. The group's publication records sit at the foot of this view, replacing the Sharing area. A live record is not always an offer (a version that asks for a private value is never offered).
+
+## W5. Publication records (D1.2)
+
+The plan's project-level Sharing area is withdrawn (critique §4.5). A group's records are read where the group is looked at, in W4:
+
+```
+ Composition      Version · A2UI      Publication record
+ Hotel search     v2 · 0.9.1          live
+ Hotel results    v4 · 0.9.1, 1.0     live
+ Hotel results    v5 · 0.9.1          ended by a person
+```
+
+Records show why a publication ended (ended by a person, approval withdrawn, a rules change) and never who or when. Key counts appear only for a publisher or tenant admin, because the authority refuses that read to anyone else (PD11). Groups and keys are not administered here.
+
+## W6. Phone, 390 px (D1.1a)
 
 ```
 ┌──────────────────────────────┐
-│ ≡  Hotel results   v2 ▾      │
-│ Checks ✓ · Not approved ›(1) │
+│ ≡  COMPOSER                  │
+│ [Compositions|Playground|Agents]│
+│ ● Astryx sample · This device only │ (1)
 ├──────────────────────────────┤
-│                              │
+│ Hotel results  [v5 ▾]        │
+│ ● Draft · checks pass   [▤]  │ (2)
+│ [Approve for A2UI 0.9.1…]    │
+├──────────────────────────────┤
 │   Hotels in Lisbon           │
-│   (canvas, first screen)     │
-│                              │
-├──────────────────────────────┤
-│ [Examples] [Lifecycle] [Test]│ (2)
+│   (canvas)                   │
 └──────────────────────────────┘
 ```
 
-1. The strip collapses to the furthest stage reached plus the next one; tapping opens the lifecycle sheet.
-2. Panels become bottom sheets with focus contained, as the M1 review required for drawers.
+1. The scope label keeps its own short row (decision 100 allows the taller header). Every target is at least 44 px high.
+2. Panels become bottom sheets with focus contained and returned. The canvas frame is measured from the top of the page (decisions 26 and 30).
 
 ## Flows
 
-### F1. From draft to an agent that can find it (local test authority)
+### F1. From draft to an agent group (D1.1b)
 
 ```
-Draft v2 ─▶ Run checks ─▶ Checks pass ─▶ Ask for approval ─▶ Approver approves (0.9.1)
-   │                                                         │
-   │ checks fail: stays a draft, reasons per example         ▼
-   ▼                                                    Share with a group ─▶ Agent view:
- fix ─▶ run again                                                             "found", per task
-                                                                              ready / can complete
+Draft v5 ─▶ checks pass here ─▶ Send for approval ─▶ On the authority · its checks pass · not approved
+                                    │                      │
+                     version-conflict: send as v6           ▼
+                                                    Approve for A2UI 0.9.1 ─▶ Publish to concierge-test
+                                                                                  │
+                                                       What agents get (observed, dated, with the key)
 ```
 
-### F2. Withdraw
+### F2. Withdraw and restore (D1.1b)
 
 ```
-Approved v2, shared ─▶ Withdraw approval… (states: "Ends every share of v2. Agents stop finding it
-                                           on their next request. Shares never come back by themselves.")
-                    ─▶ Lifecycle: Approved ↺ withdrawn · Shared ↺ ended · Agents ✕
-                    ─▶ Restore approval… = a new approval ─▶ Share again (a new share)
+Approved v5, published ─▶ Withdraw approval… (asks for one of five reasons; covers every A2UI version;
+                                              ends every publication of v5)
+                       ─▶ Approval withdrawn · no agent gets it ─▶ Restore approval… (per A2UI version;
+                          a new approval; the other A2UI version reads "voided") ─▶ Publish again
 ```
 
-### F3. Not connected
+### F3. This device only (D1.1a)
 
 ```
-This device only ─▶ Approve on this device (labelled) ─▶ Lifecycle: Approved ✓ "on this device"
-                                                         Shared ○ "needs an authority"
-                                                         Agents ○ "local evaluation only" ─▶ Agents tab (local)
+Sample world ─▶ Playground: Reserve a hotel runs to its simulated end, no editing, no approval
+Draft v5 ─▶ checks pass ─▶ Approve for A2UI 0.9.1 on this device ─▶ "Approved on this device for A2UI 0.9.1"
+                                                                  ─▶ Publish panel: "needs a connected authority"
+```
+
+### F4. A write whose answer was lost (D1.1b)
+
+```
+Approve sent ─▶ no answer ─▶ "Approval sent · outcome not known" [Check now]
+             ─▶ read the authority's state for that A2UI version ─▶ approved, or not; only then offer to send again
 ```
 
 ## Interaction states
 
-| Feature | Loading | Empty | Error | Success | Partial |
-|---|---|---|---|---|---|
-| Lifecycle strip | Stages show "Asking the authority…" | A new draft: only Draft ✓ | "The authority did not answer; nothing has changed" with Retry; server stages shown as unknown, never as done | Each stage ✓ with its record | Approved for 0.9.1 but not 1.0: both shown |
-| Approve | Button busy, dialog stays | n/a | Refusal translated (no role, version changed, system change under way) | "Approved for A2UI 0.9.1 by you" | n/a |
-| Share | Busy | No groups: "No agent groups in this project yet. A project administrator creates them." | Refusal translated | "Shared with … since …" | Shared with one group, not another |
-| Agent view | "Asking as Concierge agents (test)…" | "This group finds nothing yet" with what to share | "Authority unavailable"; last answer kept and dated, marked old | Per task: ready / can complete | Ready but cannot complete, with the step |
-| Connection | "Connecting to the local test authority…" | "This device only" | "Could not reach the local test authority" with how to start it | "Local test authority (synthetic)" | n/a |
+| Feature | Loading | Empty | Error or refused | Success | Partial | Uncertain | Conflict | Ended |
+|---|---|---|---|---|---|---|---|---|
+| Status sentence (D1.1a) | "Checking…" | A new draft: "Draft on this device" | "Draft on this device · 2 examples fail" with "Show what fails" | "Approved on this device for A2UI 0.9.1" | Approved for 0.9.1, not 1.0: said in the panel | n/a | n/a | "Approval withdrawn on this device" with "Restore…" |
+| Device approve (D1.1a) | Button busy; dialog stays | n/a | The rule that blocks it, with the fix | Notice names the A2UI version | n/a | n/a | n/a | n/a |
+| Sample world (D1.1a) | "Loading the sample…" | n/a | A device version collides with a sample version: kept, named | First run completes | n/a | n/a | Named collision | n/a |
+| Send (D1.1b) | Busy | n/a | Closed code's sentence, not asserting one cause | "On the authority · not approved" | "Stored, but its checks did not run" with "Run the authority's checks" | "Sent · outcome not known" with "Check now" | `version-conflict`: "Send as v6" | n/a |
+| Approve (D1.1b) | Busy | n/a | `forbidden`: roles as last reported, "Copy approval request" | "Approved for A2UI 0.9.1" | n/a | "Approval sent · outcome not known" | `conflict`: re-read, ask again | "Needs checking again" after a rules change; "voided" after a restore of another A2UI version |
+| Publish (D1.1b) | Busy | "No agent groups in this project yet. A publisher creates them." | Closed code's sentence | Record: live | Live for one group, not another | "Publish sent · outcome not known" | `conflict`: re-read | Ended by a person, by withdrawal, by a rules change |
+| What agents get (D1.1b) | "Asking with concierge-full…" | "Nothing to ask yet: agents are only offered a published version" | "Can't reach the authority · showing what it said at 10:31" | Observed, dated, with the key | Screens in place, not eligible to run, with the step | n/a | n/a | n/a |

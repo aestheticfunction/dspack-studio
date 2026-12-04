@@ -1,6 +1,6 @@
 # D1 audit: Composer after S3, as a designer meets it
 
-Read-only. Nothing was changed or fixed. Done on 2026-12-04 on the tree at `cdbbdec`: the S3 merge (`34872aa`) plus one docs-only commit, so the application is S3's.
+Read-only. Nothing was changed or fixed. **Two details were corrected after the independent critique** (R24; [REVISION.md](REVISION.md)): N1 and A2 below, each marked. The findings otherwise stand; the critique re-observed them in a fresh profile. Done on 2026-12-04 on the tree at `cdbbdec`: the S3 merge (`34872aa`) plus one docs-only commit, so the application is S3's.
 
 ## How it was done
 
@@ -69,7 +69,7 @@ Each finding is tagged:
 
 ### Information architecture and navigation
 
-- **N1. Two products in one header. [UI][UI-exp]** In the experimental build the header holds "Projects | Library" and, beside it, "Library | Playground | Corpus", the sample's name and an A2UI selector. In the default build, opening a project replaces that with eight items (Projects, Build, Preview, Surfaces, Flows, Catalog, Governance, Checks). A designer meets two unrelated navigation systems and cannot tell how a project relates to the Library.
+- **N1. Two products in one header. [UI][UI-exp]** In the experimental build the header holds "Projects | Library" and, beside it, "Library | Playground | Corpus", the sample's name and an A2UI selector. Opening a project adds the project's own items (Build, Preview, Surfaces, Flows, Catalog, Governance, Checks), its chip and Export. *Corrected (R24):* the first version said the project's items replace the Library's; in the experimental build both sets show together, with a second scope label ("Astryx example" beside "Astryx sample"), thirteen items on three rows at 1440, which is the worse and truer finding. Nothing in the interface closes a project, so once one is opened they persist in the Library. A designer meets two unrelated navigation systems and cannot tell how a project relates to the Library.
 - **N2. Up to four tiers of navigation on one Library screen. [UI-exp]** Header, Library/Playground/Corpus, Compositions/Structure/Agents, and the inspector's Design/Checks (or Details/Examples/Checks for a draft). "Library" appears twice, as a header item and a segment.
 - **N3. The Library is not scoped to the open project. [UI-exp]** It always shows the "Astryx sample", whatever project is open. Recorded before as an owner decision (M1 review, decision 3) and still open.
 - **N4. Preview and Flows show the same view. [UI]** At 1440 both rendered the same content for the Astryx example.
@@ -78,7 +78,7 @@ Each finding is tagged:
 ### Authoring, versions and checks
 
 - **A1. Two ways to make a screen, unconnected. [UI][UI-exp]** Build (generate from words) makes surfaces in a project. The Library makes compositions from versions or blocks. Nothing turns a built surface into a composition, and Build's output never reaches the Library.
-- **A2. Engineering vocabulary in the default build. [UI]** Build shows `PROVIDER`, `CONTEXT`, "scripted: deterministic, zero model calls" and `pnpm --filter agent dev`. Surfaces show ids such as `ex.delete-account-confirmation`. Checks shows gate ids (A1–A3, S1–S3), JSON paths and "5 emit warnings" (screens/02).
+- **A2. Engineering vocabulary in the default build. [UI]** Build shows `PROVIDER`, `CONTEXT`, "scripted: deterministic, zero model calls" and `pnpm --filter agent dev`. Surfaces show ids such as `ex.delete-account-confirmation`. Checks shows gate ids (A1–A3, S1–S3) and JSON paths (screens/02). *Corrected (R24):* the phrase "5 emit warnings" is rendered by Preview and Flows, not by Checks.
 - **A3. The experimental Library speaks designer language well. [UI-exp]** "Data it needs", "States", "What actions do", "What a person can type", example names such as "One hotel · should be refused", and "Checks pass: all 5 examples behave as expected" are clear. Technical details sit behind a disclosure.
 - **A4. Drafts explain themselves. [UI-exp]** "Not approved · What changed" lists the differences from v1 in sentences ("The 'New search' button reads 'Change search'").
 - **A5. The example banner repeats. [UI]** "Astryx example — a read-only reference…" is followed by "Astryx example opened — a read-only reference…" (screens/08). Governance still offers edit and remove on the read-only example.
@@ -96,7 +96,7 @@ Each finding is tagged:
 
 ### Testing and outcomes
 
-- **T1. Out of the box, no Playground task can run. [UI-exp]** "Reserve a hotel: Cannot run yet. Hotel search has no version agents can use. v1: Member number is private, but its field shows what is typed." "Convert an estimate: Cannot run yet", because its compositions are drafts (screens/06). "Start anyway" starts and stops at once with "I cannot continue". The reasons are true and specific, but the first experience of the most important test is a refusal.
+- **T1. Out of the box, no Playground task can run. [UI-exp]** "Reserve a hotel: Cannot run yet. Hotel search has no version agents can use. v1: Member number is private, but its field shows what is typed." "Convert an estimate: Cannot run yet", because its compositions are drafts (screens/06). "Start anyway" starts and stops at once with "I cannot continue". The reasons are true and specific, but the first experience of the most important test is a refusal. *After the critique (M5, R5):* the first version proposed fixing this by masking the member number. That works on the device and fails on any authority, which never offers a screen that asks for a private value, masked or not. The revised plan ships the authority's own non-private Hotel search v2 and reviewed Hotel results v3 and v4 in the sample instead, keeps v1 as the visible example of the private-input protection, and removes "Start anyway" (PLAN.md section 3.1, item 10).
 - **T2. The Playground separates real from simulated clearly. [UI-exp]** "Real: the screens are the approved compositions… Simulated: the agent and its tools. Nothing is booked, created, paid or sent."
 - **T3. No outcomes view for real runs. [API]** Commitments and completeness exist on the server; the Playground's Inspect shows only simulated runs.
 
@@ -146,7 +146,7 @@ Ratings of the **publication experience** as it stands, not of Composer overall.
 | Dimension | Now | Why | What a 10 is |
 |---|---|---|---|
 | Information architecture | 3 | Two navigation systems; publication has no place in either | One place per object: the composition, its versions and where each is shared; a task view; project-level sharing |
-| Interaction state coverage | 5 | Draft, checks, device approval, withdrawal are covered; publication states are absent | Every lifecycle state, including withdrawn, superseded, not executable, authority unavailable, has a designed screen |
+| Interaction state coverage | 5 | Draft, checks, device approval, withdrawal are covered; publication states are absent | Every state of each of the five state machines (PUBLICATION.md section 4), including withdrawn, superseded, not eligible to run, uncertain and partial, has a designed screen |
 | User journey | 4 | Steps 1 to 5 flow; 6 to 8 do not exist; the first Playground run refuses | The eight steps flow without leaving the workspace, and the first test succeeds |
 | Specificity of language | 7 in the Library, 3 in the default build | The Library's sentences are exact; Build and Checks show engineering terms | The Library's standard everywhere |
 | Design system alignment | 8 | Astryx and the shared themes are applied consistently | No change needed |
