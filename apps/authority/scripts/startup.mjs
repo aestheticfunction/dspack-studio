@@ -1,7 +1,8 @@
 /**
  * The authority's startup verification (S1b; repeated for S1c and, with the synthetic adapters' Durable Object class
  * and an agent's whole execution lifecycle, for S2b): the complete authority bundle (authentication, routing, the directory, the Durable
- * Object implementation and its storage discipline, the engine with its build-time gate preparation), measured the
+ * Object implementation and its storage discipline, the engine with its build-time gate preparation; with S3, the agent's
+ * discovery routes and every MCP method and tool), measured the
  * way S1a measured its representative startup (packages/worker-runtime/scripts/startup.mjs), and against the same
  * 700 ms target.
  *
@@ -15,7 +16,7 @@
  *      separate build with a counter installed first), across a full lifecycle of requests.
  *
  * Entries: the authority bundle, and S1a's B1 representative startup in the same configuration and session, for
- * comparison. Usage: node scripts/startup.mjs [runs=15] [out=docs/repositioning/s2b/startup-results.json]
+ * comparison. Usage: node scripts/startup.mjs [runs=15] [out=docs/repositioning/s3/startup-results.json]
  * Nothing is sent anywhere. Linux only (it reads /proc). A local measurement is not proof about a deployment.
  */
 import { execFileSync } from "node:child_process";
@@ -29,7 +30,7 @@ import { pathToFileURL } from "node:url";
 import { bundle, ROOT, RUNTIME } from "./bundle.mjs";
 
 const runs = Number(process.argv[2] ?? 15);
-const outFile = process.argv[3] ?? join(ROOT, "../../docs/repositioning/s2b/startup-results.json");
+const outFile = process.argv[3] ?? join(ROOT, "../../docs/repositioning/s3/startup-results.json");
 const dir = mkdtempSync(join(tmpdir(), "s1b-startup-"));
 const ISSUER = "https://synthetic-team.cloudflareaccess.com";
 const AUD = "a".repeat(64);
@@ -195,6 +196,10 @@ export default {
  * reservation), a credential, and then the agent's session, surfaces, tools, actions (the person's choice among the
  * results included), a confirmation issued from the server's own snapshot, a consequential acceptance, its dispatch
  * by the alarm to the synthetic adapter, the commitment's reconciliation read and completeness.
+ *
+ * S3: before the session, the agent discovers over HTTP (compositions, the references, the tasks, the task check) and
+ * over MCP (server/discover, tools/list, and each read-only tool), and opens the session the task check names; after
+ * it, completeness over MCP too. So the counter covers every discovery and MCP path while serving.
  */
 async function execution(call, mf, tenant, admin, timings) {
   const sidecar = JSON.parse(readFileSync(join(ROOT, "../../packages/contracts/astryx.compositions.json"), "utf8"));
@@ -218,7 +223,7 @@ async function execution(call, mf, tenant, admin, timings) {
     await call("publication.create", "POST", P("publications"), { composition, version, definitionSha256: sha, protocolVersion: "0.9.1", approvalId: a.approvalId, approvalGeneration: a.generation, audienceId });
     refs[composition] = { composition, version, definitionSha256: sha };
   }
-  const { credential } = await call("credential.issue", "POST", P("credentials"), { label: "bench", audienceId, scopes: ["session", "act"], expiresAt: Date.now() + 86_400_000 });
+  const { credential } = await call("credential.issue", "POST", P("credentials"), { label: "bench", audienceId, scopes: ["discover", "session", "act"], expiresAt: Date.now() + 86_400_000 });
   const agent = async (name, method, path, body, raw) => {
     const t0 = performance.now();
     const r = await mf.dispatchFetch(`http://authority.local/agent/v1/${path}`, { method, headers: { Authorization: `Bearer ${credential}`, "content-type": "application/json" }, body: raw !== undefined ? JSON.stringify(raw) : body ? JSON.stringify({ schema: "composer.authority/1", ...body }) : undefined });
@@ -234,9 +239,34 @@ async function execution(call, mf, tenant, admin, timings) {
     const context = Object.fromEntries(Object.entries(component.action.event.context).map(([key, v]) => [key, v && typeof v === "object" ? (typed[(v.path ?? v["@path"]).slice(7)] ?? "") : v]));
     return { version: surface.messages[0].version, action: { name, surfaceId: surface.surfaceId, sourceComponentId: expected.componentId, timestamp: new Date().toISOString(), context } };
   };
+  // S3: MCP, as the independent agent speaks it (2026-07-28, stateless HTTP).
+  let rpc = 0;
+  const mcp = async (name, method, params = {}) => {
+    const t0 = performance.now();
+    const headers = { Authorization: `Bearer ${credential}`, "content-type": "application/json", accept: "application/json, text/event-stream", "MCP-Protocol-Version": "2026-07-28", "Mcp-Method": method, ...(method === "tools/call" ? { "Mcp-Name": params.name } : {}) };
+    const message = { jsonrpc: "2.0", id: ++rpc, method, params: { ...params, _meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {} } } };
+    const r = await mf.dispatchFetch("http://authority.local/agent/v1/mcp", { method: "POST", headers, body: JSON.stringify(message) });
+    const json = await r.json();
+    (timings[name] ??= []).push(Math.round(performance.now() - t0));
+    if (!json.result || json.result.isError) throw new Error(`${name}: ${JSON.stringify(json)}`);
+    return json.result.structuredContent ?? json.result;
+  };
   const day = (n) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
   const query = { destination: "Lisbon", checkIn: day(50), checkOut: day(53), guests: "2" };
-  const { sessionId: s } = await agent("session.open", "POST", "sessions", { protocolVersion: "0.9.1", references: [refs["hotel-search"], refs["hotel-results"]], task: { id: "reserve-hotel", version: 1 } });
+  // S3: discovery over HTTP and MCP; the session is the one the task check names.
+  const listed = await agent("discovery.compositions", "GET", "compositions");
+  if (listed.compositions.length !== 2) throw new Error("discovery did not list the two published versions");
+  for (const ref of Object.values(refs)) await agent("discovery.reference", "POST", "references/check", { protocolVersion: "0.9.1", reference: ref });
+  await agent("discovery.tasks", "GET", "tasks");
+  const check = await agent("discovery.task", "POST", "tasks/reserve-hotel/check", { protocolVersion: "0.9.1", version: 1 });
+  if (!check.executable) throw new Error("the task is not executable");
+  await mcp("mcp server/discover", "server/discover");
+  await mcp("mcp tools/list", "tools/list");
+  await mcp("mcp list_compositions", "tools/call", { name: "list_compositions", arguments: { protocolVersion: "0.9.1" } });
+  for (const ref of Object.values(refs)) await mcp("mcp get_composition", "tools/call", { name: "get_composition", arguments: { protocolVersion: "0.9.1", reference: ref } });
+  await mcp("mcp list_tasks", "tools/call", { name: "list_tasks", arguments: {} });
+  await mcp("mcp check_task", "tools/call", { name: "check_task", arguments: { protocolVersion: "0.9.1", task: "reserve-hotel", version: 1 } });
+  const { sessionId: s } = await agent("session.open", "POST", "sessions", check.session);
   const s1 = await agent("surface.issue", "POST", `sessions/${s}/surfaces`, { reference: refs["hotel-search"], data: {} });
   await agent("action.submit", "POST", `sessions/${s}/actions`, undefined, press(s1, "search", query));
   const found = await agent("tool.call", "POST", `sessions/${s}/tools/search_hotels`, { ...query, guests: 2 });
@@ -255,6 +285,8 @@ async function execution(call, mf, tenant, admin, timings) {
   }
   const done = await agent("completeness.read", "GET", `sessions/${s}/completeness`);
   if (done.completeness.status !== "completed") throw new Error("the journey did not complete");
+  const viaMcp = await mcp("mcp get_task_completeness", "tools/call", { name: "get_task_completeness", arguments: { session: s } });
+  if (viaMcp.completeness.status !== "completed") throw new Error("completeness over MCP differs");
   await agent("session.end", "DELETE", `sessions/${s}`);
 }
 

@@ -1,12 +1,12 @@
 # S2b: durable execution, local and synthetic
 
-**Status:** reviewed independently at `0d32422` (CHANGES REQUIRED), then remediated (sections 12 and 13). A targeted follow-up review at `c8a0186` accepted the remediation but one narrow B2 presentation issue, now corrected by a reviewed confirmation contract and ready for a diff-only review of that correction (section 14). A draft: not merged, nothing deployed.
+**Status:** accepted. The final independent diff-only review of the confirmation contract accepted the exact head `59af64f` (section 15). Merged as `f3c1f2a`, a merge commit pinned to that head, and verified in production; the authority is not deployed. Earlier: reviewed independently at `0d32422` (CHANGES REQUIRED), then remediated (sections 12 and 13); a targeted follow-up review at `c8a0186` accepted the remediation but one narrow B2 presentation issue, then corrected by a reviewed confirmation contract (section 14).
 
 S2b gives the project's authority S0's execution: governed sessions and issued surfaces, the task's non-consequential tools, action acceptance, durable commitments with a business-operation lock, an execution outbox with its dispatch to synthetic adapters, reconciliation and recovery, a person's settlement, and task completeness from the server's own records. It follows S0, the decision register, the S2a record and its independent review, as amended by decisions 176 to 186.
 
 - **Base:** `main` at `57bd911` (the S2a merge, verified in production).
 - **Design, recorded before implementation:** [DESIGN.md](DESIGN.md), with what changed during implementation in its section 9.
-- **Decisions:** 171 to 175 (S2a acceptance and the S2b authorization), 176 to 186 (O6, O7, O8 and the rest of S2b), 187 (S2b as implemented), 188 to 192 (the review and its remediation) and 193 to 195 (the follow-up review and the confirmation contract), in [DECISIONS.md](../DECISIONS.md).
+- **Decisions:** 171 to 175 (S2a acceptance and the S2b authorization), 176 to 186 (O6, O7, O8 and the rest of S2b), 187 (S2b as implemented), 188 to 192 (the review and its remediation), 193 to 195 (the follow-up review and the confirmation contract) and 196 to 200 (final acceptance, integration and the S3 authorization), in [DECISIONS.md](../DECISIONS.md).
 
 **Local only.** Nothing is deployed, provisioned or connected to a Cloudflare account. No real credential, real tool, customer data, external agent or model is used. No S3 discovery, MCP endpoint, OpenUI, designer-facing publication interface or AI planner.
 
@@ -240,3 +240,61 @@ The independent follow-up review of the remediated head `c8a0186` ([follow-up/RE
 - **Not reproduced in workerd.** The settlement hard-kill window, between authorization and finalization, is evidenced on the Node core only.
 - **Deployment requirements.** Every requirement in section 11 and the remediation's still applies. In addition, registry entries change only by a reviewed source change, and each real tool needs its own reviewed confirmation contract.
 
+## 15. Final acceptance, integration and production verification
+
+**The final review.** The independent diff-only review of the confirmation contract accepted the exact head `59af64f607bac086a018e69d302b9cacdf220811` (base `57bd911`, CI run 47160919983). It is preserved verbatim in [final-review/REVIEW.md](final-review/REVIEW.md), with its probes rebuilt from the review transcript ([final-review/probes/](final-review/probes/)), their provenance ([final-review/PROBES.md](final-review/PROBES.md)) and the reviewer's own outputs ([final-review/evidence.txt](final-review/evidence.txt)). The product owner accepted it.
+
+What the reviewer established, each by their own run:
+
+| | Finding |
+|---|---|
+| The six variants | All refused `contract` in 0.9.1 and in 1.0: the agent-controlled dialog (with the agent's own `selection`), swapped price per night and total, contradictory statements, tokens in an unrelated property, values only in a placeholder, and the estimate without a client row (E-1042). Each was approved and published first. Nothing executed: no commitment, booking or conversion |
+| The boundary | The same steps on the reviewed versions were accepted and executed. With the registry match loosened to task and composition, the swapped-price variant was booked again in both versions |
+| The four reviewed definitions | hotel-results v3 and v4, conversion-review v2 and v3. Each pinned hash equals the server's own hash; v4 and v3 differ from v3 and v2 only in their version number; all four are distinct |
+| The registry | Frozen; consulted at issuance and acceptance from the one write site each; eleven near misses do not match; nothing in agent input, governance, approval or publication reaches it. A withdrawn, changed or doctored contract at acceptance writes no commitment or outbox row |
+| Renderer reproduction | The committed renderer run reproduced: four confirmations pass, the four negative controls fail for the right reasons, and `results.json` regenerated byte-identically. The reviewer viewed two screenshots, byte-identical to the committed ones, and rendered their own journeys on all four pinned versions in both A2UI versions |
+| C-8 | **Genuinely equivalent.** With the rebuild from the server's values removed, all 337 tests pass, and seven input shapes give the same emitted bytes. The rebuild stays as defence in depth |
+| Other controls | The reviewer's other mutants of the contract's matching, binding and data checks were killed. Two surviving guards are unreachable for the current entries: the parameters check and the re-match after the rebuild |
+| Settlement, recovery and execution | The follow-up's findings stand as accepted: B1, B2's server-derived parameters and adapter-effect integrity, B3, capacity, operation uniqueness, scope auditing, tool authority, SSE reconciliation and M10 |
+
+**What this evidence is not.** It observes these four definitions rendered by Composer's canvas with the inline dialog, in a local Worker runtime and a local browser. It is not evidence of real-human consent, of another renderer, or of the platform's production behaviour. The local-versus-production limits recorded in the remediation ([remediation/README.md](remediation/README.md), section 5) stand.
+
+**A mandatory change-control requirement** (decision 198). A contract pins the definition, not the toolchain, the catalog profile or the renderer. Any change to the toolchain (the engine, emitters or prepared gates), to the catalog profile, or to the renderer that draws a registered confirmation requires a re-review of the registered confirmations' rendering before deployment. The renderer evidence ([confirmation-contract/render/](confirmation-contract/render/)) is the minimum to repeat. This adds to registry change control (entries change only by a reviewed source change) and to the reviewed contract each real tool needs. It does not create a general certification system.
+
+**Integration.** PR [aestheticfunction/dspack-studio#160](https://github.com/aestheticfunction/dspack-studio/pull/160) was checked at its accepted head, base and checks, marked ready and merged with a merge commit pinned to the head.
+
+| | |
+|---|---|
+| Merge commit | `f3c1f2a048d078fe5b630d792e25fae8fa463619`, parents `57bd911` and `59af64f`, at 2026-12-03 19:31:38 UTC |
+| Tree | `8cf3012c87dc3eb782c0e32e0dacb1a952613a17`, identical to the accepted head's |
+
+| Commit | `test` | `protocol-p0` | `production-hosted-ai-off` | Cloudflare Workers Builds |
+|---|---|---|---|---|
+| `59af64f` on the PR (run 47160919983) | passed | passed | skipped (runs on `main` only) | preview uploaded, not deployed |
+| `f3c1f2a` on `main` (run 47185990930) | passed | passed | passed | deployed, version `a1c0101c` |
+
+**The public Composer, after the merge.**
+
+| Check | Result |
+|---|---|
+| Active deployment | `3836a791`: version `a1c0101c`, 100% |
+| Latest uploaded version | `a1c0101c`, the active one |
+| `HOSTED_AI` | `"off"` on the active and the latest version |
+| Hosted generation | `/api/models` offers only `scripted`; `POST /api/propose` is refused with 503 |
+| What is served | Compared with a local default build of `f3c1f2a`: 13 of the 15 assets production's page references are byte-identical. `main-app` and the page chunk have the same length and the same modules, differing only in module ids and their order, which Next.js derives from the absolute build path. S2b changed nothing in the public Composer |
+| Default artifact check | 30 files clean of 76 markers; none of the markers is in what production serves |
+| Production smoke and the P2b default-build check | 32 of 33 |
+| Protocol baselines | `protocol-p0` passed on `main` |
+| Failed browser requests | The analytics beacon (blocked by the verification container's proxy), `/favicon.ico` (404), and Composer's own probe of the optional local agent at `localhost:8787` (refused) |
+
+- **The one smoke failure** is the clean-load test. It fails only on the accepted exceptions: the beacon on its first attempt, the beacon and the favicon 404 on its retry.
+- **The passing checks include** the default build's A2UI 0.9.1 default, with no version choice, and the experimental-isolation checks.
+
+**The authority is not deployed.** Checked read-only through the Cloudflare API after the merge:
+- The account's Workers are `af-site`, `dspack-studio`, `dspack-studio-composer` and `regular-superhero`. None is the authority, and no D1 database exists.
+- The only Durable Object namespace is af-site's.
+- No zone has a Worker route; no custom domain points to the authority.
+- The Composer Worker's bindings are unchanged: `AI`, `ASSETS`, `BETA_OPERATOR_LOG`, `HOSTED_AI` and `PROPOSE_RATE_LIMIT`.
+- No workflow names the authority.
+
+**Carried forward, unchanged.** Every earlier deferred requirement and accepted limitation stands: decisions 149, 159, 162, 192 and 195, sections 10 and 11 above, the remediation's sections 5 and 11, the deferred audit-reconciliation requirement and the hard-kill window not reproduced in workerd (section 14). S2b is not reopened, and no general confirmation-certification system is built.

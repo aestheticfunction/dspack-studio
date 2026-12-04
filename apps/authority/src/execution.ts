@@ -79,19 +79,19 @@ export const COMMITMENT_KEY = /^surface-[0-9a-f]{32}\/[a-z][a-z0-9_]{0,63}\/[A-Z
 
 // ---- Rows -----------------------------------------------------------------------------------------------------
 
-interface CredentialRow {
+export interface CredentialRow {
   credential_id: string;
   audience_id: string;
   scopes_json: string;
   expires_at_ms: number;
 }
-interface DefinitionRow {
+export interface DefinitionRow {
   composition: string;
   version: number;
   definition_sha256: string;
   definition_json: string;
 }
-interface PublicationRow {
+export interface PublicationRow {
   publication_id: string;
   composition: string;
   version: number;
@@ -181,8 +181,22 @@ interface OutboxRow {
 const SESSION_COLS = `session_id, credential_id, audience_id, message_version, task_id, task_version, toolchain_epoch, created_seq, expires_at_ms, ended_seq`;
 const SURFACE_COLS = `surface_id, session_id, ordinal, composition, version, definition_sha256, message_version, envelope, catalog_id, approval_id, approval_generation, publication_id, toolchain_epoch, issued_generation, pins_json, state_id, step, actions_json, inputs_json, issued_seq, expires_at_ms, replaced_seq`;
 const COMMITMENT_COLS = `key, operation_id, attempt, session_id, surface_id, credential_id, composition, version, definition_sha256, approval_id, message_version, action, component_id, adapter, status, accepted_seq`;
-const PUBLICATION_COLS = `publication_id, composition, version, definition_sha256, message_version, approval_id, approval_generation, audience_id, toolchain_epoch, seq, revoked_seq, revoke_reason`;
+export const PUBLICATION_COLS = `publication_id, composition, version, definition_sha256, message_version, approval_id, approval_generation, audience_id, toolchain_epoch, seq, revoked_seq, revoke_reason`;
 const TOOL_COLS = `id, session_id, tool, ok, code, output_json, entity_key, commitment_key, seq`;
+
+/** The gates every agent operation passes, as agent/discovery.ts uses them (S3). */
+export type Gate = Pick<Execution, "authenticateFirst" | "decide">;
+
+/**
+ * The scopes carrying a declared task out needs, by the execution routes' own checks below (S3 remediation): `session`
+ * to open its session, issue its surfaces, call its tools and read its records, and `act` to relay its actions, the
+ * consequential one among them. The discover scope implies neither.
+ */
+export function scopesFor(task: ServerTask): Scope[] {
+  const needs: Scope[] = ["session"];
+  if (Object.values(task.contract.steps).some((s) => s.actions.length > 0)) needs.push("act");
+  return needs;
+}
 
 /** What the execution layer needs from the object (project.ts). */
 export interface Core {
@@ -354,8 +368,9 @@ export class Execution {
   /**
    * One agent commit. `check` reads and may throw a refusal (audited, nothing else written); `apply` writes and returns
    * a result or a refusal it has recorded (an action's code-only record). Unauthenticated principals write nothing.
+   * The one gate for every agent operation, discovery's included (agent/discovery.ts, S3).
    */
-  private decide<T>(a: AgentPrincipal, scope: Scope | null, op: string, sessionId: string | null, check: (tx: Tx, c: CredentialRow) => unknown, apply: (tx: Tx, c: CredentialRow, checked: any) => AgentResult<T> & { subject?: string; outcome?: string }): T {
+  decide<T>(a: AgentPrincipal, scope: Scope | null, op: string, sessionId: string | null, check: (tx: Tx, c: CredentialRow) => unknown, apply: (tx: Tx, c: CredentialRow, checked: any) => AgentResult<T> & { subject?: string; outcome?: string }): T {
     let audited: Refusal | null = null;
     const out = this.store.commit((tx): AgentResult<T> => {
       const c = this.standing(tx, a, scope, op, sessionId);
@@ -383,7 +398,7 @@ export class Execution {
   }
 
   /** Before anything is read or prepared: the principal authenticates. A principal without standing learns nothing. */
-  private authenticateFirst(a: AgentPrincipal, scope: Scope | null, op: string): void {
+  authenticateFirst(a: AgentPrincipal, scope: Scope | null, op: string): void {
     this.core.observeToolchain(a);
     const c = this.store.commit((tx) => this.standing(tx, a, scope, op, null));
     if (c instanceof Refusal) {
@@ -949,9 +964,13 @@ export class Execution {
     return { key: row.key, status: row.status, attempt: row.attempt, action: row.action, history, ...(row.status === "succeeded" && result ? { result: JSON.parse(result.output_json) } : {}) };
   }
 
-  /** Task completeness, from this session's own records only (decision 186). */
-  completeness(a: AgentPrincipal, sessionId: string | undefined) {
+  /**
+   * Task completeness, from this session's own records only (decision 186). Through MCP (S3) the endpoint's own scope,
+   * discover, is needed too, before the session scope and the session's ownership are checked as for the HTTP route.
+   */
+  completeness(a: AgentPrincipal, sessionId: string | undefined, via: "http" | "mcp" = "http") {
     const op = "completeness.read";
+    if (via === "mcp") this.authenticateFirst(a, "discover", op);
     this.authenticateFirst(a, "session", op);
     return this.decide(
       a,

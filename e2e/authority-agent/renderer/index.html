@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Independent agent renderer</title>
+    <style>
+      body { font: 15px/1.5 system-ui, sans-serif; margin: 16px; color: #111; background: #fff; }
+      [data-render] { border: 1px solid #ccc; border-radius: 6px; padding: 12px; margin-bottom: 16px; max-width: 640px; }
+      .column { display: flex; flex-direction: column; gap: 8px; }
+      .list { list-style: none; padding: 0; display: grid; gap: 8px; }
+      .selectable { border: 1px solid #ddd; border-radius: 6px; padding: 8px; }
+      .field { display: grid; gap: 2px; }
+      .metadata { display: grid; gap: 4px; margin: 0; }
+      .pair { display: grid; grid-template-columns: 10rem 1fr; }
+      .pair dt { color: #555; }
+      .pair dd { margin: 0; }
+      .dialog { border: 2px solid #333; border-radius: 6px; padding: 12px; }
+      .dialog-actions { display: flex; gap: 8px; }
+    </style>
+  </head>
+  <body>
+    <main id="root"></main>
+    <script type="module" src="./bundle.js"></script>
+  </body>
+</html>

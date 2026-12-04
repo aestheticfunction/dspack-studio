@@ -1,6 +1,6 @@
 # S2b follow-up: the reviewed confirmation contract
 
-**Status:** corrected, ready for a diff-only independent review of this correction. A draft: not merged, nothing deployed.
+**Status:** accepted. The final diff-only review accepted the exact head `59af64f` ([../final-review/REVIEW.md](../final-review/REVIEW.md)); merged as `f3c1f2a` and verified in production ([../README.md](../README.md), section 15). The authority is not deployed.
 
 The independent follow-up review ([../follow-up/REVIEW.md](../follow-up/REVIEW.md)) checked the remediated head `c8a0186bc8de5beef54fac7f436cbf776ba52ef7` of [aestheticfunction/dspack-studio#160](https://github.com/aestheticfunction/dspack-studio/pull/160).
 
@@ -223,6 +223,7 @@ This is a temporary restriction of synthetic execution.
 - **Deployment requirements.** All of them still apply: decisions 149, 159 and 162, S2b's list ([../README.md](../README.md), section 11) and the remediation's ([../remediation/README.md](../remediation/README.md), section 11). This correction adds:
   - registry entries change only by a reviewed source change and deployment, never at run time;
   - each real tool needs its own reviewed confirmation contract before it can execute.
+  - **mandatory change control (decision 198):** a contract pins the definition, not the toolchain, catalog profile or renderer. Any change to those requires a re-review of the registered confirmations' rendering before deployment, repeating at least the renderer evidence in section 8.
 
 ## 12. Checks
 

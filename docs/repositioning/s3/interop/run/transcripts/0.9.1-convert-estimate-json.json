@@ -1,0 +1,1723 @@
+{
+ "protocolVersion": "0.9.1",
+ "task": "convert-estimate",
+ "delivery": "json",
+ "entries": [
+  {
+   "n": 1,
+   "step": "0.9.1/convert-estimate/json: session",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions",
+    "headers": {
+     "content-type": "application/json",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "protocolVersion": "0.9.1",
+     "task": {
+      "id": "convert-estimate",
+      "version": 1
+     },
+     "references": [
+      {
+       "composition": "estimate-review",
+       "version": 1,
+       "definitionSha256": "29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58"
+      },
+      {
+       "composition": "project-setup",
+       "version": 1,
+       "definitionSha256": "b0f5322e75f893a3f61bc8aeb73b512f0e496e9e525d7d3408091cc66a140350"
+      },
+      {
+       "composition": "conversion-review",
+       "version": 2,
+       "definitionSha256": "2986550f2a958a3c82ad3b28a67808fc96c6d6e581cad0e65b8d0f52f39b87b1"
+      }
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "ok": true,
+     "result": {
+      "sessionId": "e31b44b0140b4fd2a5824e9c4c10c990",
+      "protocolVersion": "0.9.1",
+      "expiresAt": 1796417130793,
+      "task": {
+       "id": "convert-estimate",
+       "version": 1
+      },
+      "references": [
+       {
+        "composition": "estimate-review",
+        "version": 1,
+        "definitionSha256": "29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58",
+        "step": "estimate"
+       },
+       {
+        "composition": "project-setup",
+        "version": 1,
+        "definitionSha256": "b0f5322e75f893a3f61bc8aeb73b512f0e496e9e525d7d3408091cc66a140350",
+        "step": "configure"
+       },
+       {
+        "composition": "conversion-review",
+        "version": 2,
+        "definitionSha256": "2986550f2a958a3c82ad3b28a67808fc96c6d6e581cad0e65b8d0f52f39b87b1",
+        "step": "confirm"
+       }
+      ]
+     },
+     "authority": {
+      "generation": 0,
+      "sequence": 64
+     }
+    }
+   }
+  },
+  {
+   "n": 2,
+   "step": "0.9.1/convert-estimate/json: session",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/e31b44b0140b4fd2a5824e9c4c10c990/tools/list_estimates",
+    "headers": {
+     "content-type": "application/json",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "schema": "composer.authority/1"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "ok": true,
+     "result": {
+      "tool": "list_estimates",
+      "ok": true,
+      "result": {
+       "estimates": [
+        {
+         "id": "E-1042",
+         "title": "Harbor Clinic fit-out",
+         "client": "Harbor Clinic",
+         "total": "€48,200",
+         "status": "Approved"
+        },
+        {
+         "id": "E-1043",
+         "title": "Riverside office move",
+         "client": "Riverside Partners",
+         "total": "€12,900",
+         "status": "Approved"
+        },
+        {
+         "id": "E-1051",
+         "title": "Warehouse lighting retrofit",
+         "client": "Northgate Logistics",
+         "total": "€31,450",
+         "status": "Awaiting approval"
+        },
+        {
+         "id": "E-1060",
+         "title": "Café terrace extension",
+         "client": "Mill Street Café",
+         "total": "€9,800",
+         "status": "Converted"
+        }
+       ]
+      }
+     },
+     "authority": {
+      "generation": 0,
+      "sequence": 65
+     }
+    }
+   }
+  },
+  {
+   "n": 3,
+   "step": "0.9.1/convert-estimate/json: estimate",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/e31b44b0140b4fd2a5824e9c4c10c990/surfaces",
+    "headers": {
+     "content-type": "application/json",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "reference": {
+      "composition": "estimate-review",
+      "version": 1,
+      "definitionSha256": "29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58"
+     },
+     "data": {
+      "estimates": [
+       {
+        "id": "E-1042",
+        "title": "Harbor Clinic fit-out",
+        "client": "Harbor Clinic",
+        "total": "€48,200",
+        "status": "Approved"
+       },
+       {
+        "id": "E-1043",
+        "title": "Riverside office move",
+        "client": "Riverside Partners",
+        "total": "€12,900",
+        "status": "Approved"
+       },
+       {
+        "id": "E-1051",
+        "title": "Warehouse lighting retrofit",
+        "client": "Northgate Logistics",
+        "total": "€31,450",
+        "status": "Awaiting approval"
+       },
+       {
+        "id": "E-1060",
+        "title": "Café terrace extension",
+        "client": "Mill Street Café",
+        "total": "€9,800",
+        "status": "Converted"
+       }
+      ]
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "ok": true,
+     "result": {
+      "surfaceId": "surface-0b7d3549156f4992a14e553bf0548015",
+      "protocolVersion": "0.9.1",
+      "state": "list",
+      "expiresAt": 1796331630823,
+      "messages": [
+       {
+        "version": "v0.9",
+        "createSurface": {
+         "surfaceId": "surface-0b7d3549156f4992a14e553bf0548015",
+         "catalogId": "https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json",
+         "theme": {
+          "agentDisplayName": "Astryx via dspack"
+         }
+        }
+       },
+       {
+        "version": "v0.9",
+        "updateComponents": {
+         "surfaceId": "surface-0b7d3549156f4992a14e553bf0548015",
+         "components": [
+          {
+           "id": "root",
+           "component": "Card",
+           "child": "root_col"
+          },
+          {
+           "id": "text",
+           "component": "Text",
+           "variant": "h1",
+           "text": "Estimates"
+          },
+          {
+           "id": "text_2",
+           "component": "Text",
+           "variant": "caption",
+           "text": "Choose an estimate to review before converting it to a project."
+          },
+          {
+           "id": "estimate_options",
+           "component": "List",
+           "children": [
+            "selectablecard",
+            "selectablecard_2",
+            "selectablecard_3",
+            "selectablecard_4"
+           ]
+          },
+          {
+           "id": "selectablecard",
+           "component": "SelectableCard",
+           "label": "Harbor Clinic fit-out",
+           "children": [
+            "metadatalist",
+            "choose"
+           ]
+          },
+          {
+           "id": "metadatalist",
+           "component": "MetadataList",
+           "items": [
+            {
+             "label": "Estimate",
+             "value": "E-1042"
+            },
+            {
+             "label": "Client",
+             "value": "Harbor Clinic"
+            },
+            {
+             "label": "Total",
+             "value": "€48,200"
+            },
+            {
+             "label": "Status",
+             "value": "Approved"
+            }
+           ]
+          },
+          {
+           "id": "choose",
+           "component": "Button",
+           "label": "Review E-1042",
+           "variant": "secondary",
+           "action": {
+            "event": {
+             "name": "choose",
+             "context": {
+              "estimateId": "E-1042"
+             }
+            }
+           }
+          },
+          {
+           "id": "selectablecard_2",
+           "component": "SelectableCard",
+           "label": "Riverside office move",
+           "children": [
+            "metadatalist_2",
+            "choose_2"
+           ]
+          },
+          {
+           "id": "metadatalist_2",
+           "component": "MetadataList",
+           "items": [
+            {
+             "label": "Estimate",
+             "value": "E-1043"
+            },
+            {
+             "label": "Client",
+             "value": "Riverside Partners"
+            },
+            {
+             "label": "Total",
+             "value": "€12,900"
+            },
+            {
+             "label": "Status",
+             "value": "Approved"
+            }
+           ]
+          },
+          {
+           "id": "choose_2",
+           "component": "Button",
+           "label": "Review E-1043",
+           "variant": "secondary",
+           "action": {
+            "event": {
+             "name": "choose",
+             "context": {
+              "estimateId": "E-1043"
+             }
+            }
+           }
+          },
+          {
+           "id": "selectablecard_3",
+           "component": "SelectableCard",
+           "label": "Warehouse lighting retrofit",
+           "children": [
+            "metadatalist_3",
+            "choose_3"
+           ]
+          },
+          {
+           "id": "metadatalist_3",
+           "component": "MetadataList",
+           "items": [
+            {
+             "label": "Estimate",
+             "value": "E-1051"
+            },
+            {
+             "label": "Client",
+             "value": "Northgate Logistics"
+            },
+            {
+             "label": "Total",
+             "value": "€31,450"
+            },
+            {
+             "label": "Status",
+             "value": "Awaiting approval"
+            }
+           ]
+          },
+          {
+           "id": "choose_3",
+           "component": "Button",
+           "label": "Review E-1051",
+           "variant": "secondary",
+           "action": {
+            "event": {
+             "name": "choose",
+             "context": {
+              "estimateId": "E-1051"
+             }
+            }
+           }
+          },
+          {
+           "id": "selectablecard_4",
+           "component": "SelectableCard",
+           "label": "Café terrace extension",
+           "children": [
+            "metadatalist_4",
+            "choose_4"
+           ]
+          },
+          {
+           "id": "metadatalist_4",
+           "component": "MetadataList",
+           "items": [
+            {
+             "label": "Estimate",
+             "value": "E-1060"
+            },
+            {
+             "label": "Client",
+             "value": "Mill Street Café"
+            },
+            {
+             "label": "Total",
+             "value": "€9,800"
+            },
+            {
+             "label": "Status",
+             "value": "Converted"
+            }
+           ]
+          },
+          {
+           "id": "choose_4",
+           "component": "Button",
+           "label": "Review E-1060",
+           "variant": "secondary",
+           "action": {
+            "event": {
+             "name": "choose",
+             "context": {
+              "estimateId": "E-1060"
+             }
+            }
+           }
+          },
+          {
+           "id": "root_col",
+           "component": "Column",
+           "children": [
+            "text",
+            "text_2",
+            "estimate_options"
+           ]
+          }
+         ]
+        }
+       }
+      ],
+      "actions": [
+       {
+        "name": "choose",
+        "componentId": "choose",
+        "consequential": false,
+        "sends": [
+         "estimateId"
+        ],
+        "carries": []
+       },
+       {
+        "name": "choose",
+        "componentId": "choose_2",
+        "consequential": false,
+        "sends": [
+         "estimateId"
+        ],
+        "carries": []
+       },
+       {
+        "name": "choose",
+        "componentId": "choose_3",
+        "consequential": false,
+        "sends": [
+         "estimateId"
+        ],
+        "carries": []
+       },
+       {
+        "name": "choose",
+        "componentId": "choose_4",
+        "consequential": false,
+        "sends": [
+         "estimateId"
+        ],
+        "carries": []
+       }
+      ]
+     },
+     "authority": {
+      "generation": 0,
+      "sequence": 66
+     }
+    }
+   }
+  },
+  {
+   "n": 4,
+   "step": "0.9.1/convert-estimate/json: estimate",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/e31b44b0140b4fd2a5824e9c4c10c990/actions",
+    "headers": {
+     "content-type": "application/json",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "version": "v0.9",
+     "action": {
+      "name": "choose",
+      "surfaceId": "surface-0b7d3549156f4992a14e553bf0548015",
+      "sourceComponentId": "choose",
+      "timestamp": "2026-12-03T20:45:30.888Z",
+      "context": {
+       "estimateId": "E-1042"
+      }
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "ok": true,
+     "result": {
+      "accepted": true,
+      "action": "choose",
+      "consequential": false,
+      "inputs": []
+     },
+     "authority": {
+      "generation": 0,
+      "sequence": 67
+     }
+    }
+   }
+  },
+  {
+   "n": 5,
+   "step": "0.9.1/convert-estimate/json: estimate",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/e31b44b0140b4fd2a5824e9c4c10c990/tools/get_estimate",
+    "headers": {
+     "content-type": "application/json",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "estimateId": "E-1042"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "ok": true,
+     "result": {
+      "tool": "get_estimate",
+      "ok": true,
+      "result": {
+       "id": "E-1042",
+       "title": "Harbor Clinic fit-out",
+       "client": "Harbor Clinic",
+       "total": "€48,200",
+       "status": "Approved",
+       "validUntil": "2027-02-28",
+       "preparedBy": "Estimating team"
+      }
+     },
+     "authority": {
+      "generation": 0,
+      "sequence": 68
+     }
+    }
+   }
+  },
+  {
+   "n": 6,
+   "step": "0.9.1/convert-estimate/json: estimate",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/e31b44b0140b4fd2a5824e9c4c10c990/surfaces",
+    "headers": {
+     "content-type": "application/json",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "reference": {
+      "composition": "estimate-review",
+      "version": 1,
+      "definitionSha256": "29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58"
+     },
+     "data": {
+      "estimates": [
+       {
+        "id": "E-1042",
+        "title": "Harbor Clinic fit-out",
+        "client": "Harbor Clinic",
+        "total": "€48,200",
+        "status": "Approved"
+       },
+       {
+        "id": "E-1043",
+        "title": "Riverside office move",
+        "client": "Riverside Partners",
+        "total": "€12,900",
+        "status": "Approved"
+       },
+       {
+        "id": "E-1051",
+        "title": "Warehouse lighting retrofit",
+        "client": "Northgate Logistics",
+        "total": "€31,450",
+        "status": "Awaiting approval"
+       },
+       {
+        "id": "E-1060",
+        "title": "Café terrace extension",
+        "client": "Mill Street Café",
+        "total": "€9,800",
+        "status": "Converted"
+       }
+      ],
+      "selection": {
+       "id": "E-1042",
+       "title": "Harbor Clinic fit-out",
+       "client": "Harbor Clinic",
+       "total": "€48,200",
+       "status": "Approved",
+       "validUntil": "2027-02-28",
+       "preparedBy": "Estimating team"
+      }
+     },
+     "state": "detail"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "ok": true,
+     "result": {
+      "surfaceId": "surface-c79f31146187486ab90d5009d935e89a",
+      "protocolVersion": "0.9.1",
+      "state": "detail",
+      "expiresAt": 1796331630912,
+      "messages": [
+       {
+        "version": "v0.9",
+        "createSurface": {
+         "surfaceId": "surface-c79f31146187486ab90d5009d935e89a",
+         "catalogId": "https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json",
+         "theme": {
+          "agentDisplayName": "Astryx via dspack"
+         }
+        }
+       },
+       {
+        "version": "v0.9",
+        "updateComponents": {
+         "surfaceId": "surface-c79f31146187486ab90d5009d935e89a",
+         "components": [
+          {
+           "id": "root",
+           "component": "Card",
+           "child": "root_col"
+          },
+          {
+           "id": "text",
+           "component": "Text",
+           "variant": "h1",
+           "text": "Harbor Clinic fit-out"
+          },
+          {
+           "id": "text_2",
+           "component": "Text",
+           "variant": "caption",
+           "text": "Estimate E-1042 for Harbor Clinic"
+          },
+          {
+           "id": "metadatalist",
+           "component": "MetadataList",
+           "items": [
+            {
+             "label": "Total",
+             "value": "€48,200"
+            },
+            {
+             "label": "Approval status",
+             "value": "Approved"
+            },
+            {
+             "label": "Valid until",
+             "value": "2027-02-28"
+            },
+            {
+             "label": "Prepared by",
+             "value": "Estimating team"
+            }
+           ]
+          },
+          {
+           "id": "continue",
+           "component": "Button",
+           "label": "Set up the project",
+           "variant": "primary",
+           "action": {
+            "event": {
+             "name": "continue",
+             "context": {
+              "estimateId": "E-1042"
+             }
+            }
+           }
+          },
+          {
+           "id": "back",
+           "component": "Button",
+           "label": "Back to estimates",
+           "variant": "secondary",
+           "action": {
+            "event": {
+             "name": "back",
+             "context": {}
+            }
+           }
+          },
+          {
+           "id": "root_col",
+           "component": "Column",
+           "children": [
+            "text",
+            "text_2",
+            "metadatalist",
+            "continue",
+            "back"
+           ]
+          }
+         ]
+        }
+       }
+      ],
+      "actions": [
+       {
+        "name": "continue",
+        "componentId": "continue",
+        "consequential": false,
+        "sends": [
+         "estimateId"
+        ],
+        "carries": []
+       },
+       {
+        "name": "back",
+        "componentId": "back",
+        "consequential": false,
+        "sends": [],
+        "carries": []
+       }
+      ]
+     },
+     "authority": {
+      "generation": 0,
+      "sequence": 69
+     }
+    }
+   }
+  },
+  {
+   "n": 7,
+   "step": "0.9.1/convert-estimate/json: estimate",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/e31b44b0140b4fd2a5824e9c4c10c990/actions",
+    "headers": {
+     "content-type": "application/json",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "version": "v0.9",
+     "action": {
+      "name": "continue",
+      "surfaceId": "surface-c79f31146187486ab90d5009d935e89a",
+      "sourceComponentId": "continue",
+      "timestamp": "2026-12-03T20:45:31.006Z",
+      "context": {
+       "estimateId": "E-1042"
+      }
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "ok": true,
+     "result": {
+      "accepted": true,
+      "action": "continue",
+      "consequential": false,
+      "inputs": []
+     },
+     "authority": {
+      "generation": 0,
+      "sequence": 70
+     }
+    }
+   }
+  },
+  {
+   "n": 8,
+   "step": "0.9.1/convert-estimate/json: configure",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/e31b44b0140b4fd2a5824e9c4c10c990/surfaces",
+    "headers": {
+     "content-type": "application/json",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "reference": {
+      "composition": "project-setup",
+      "version": 1,
+      "definitionSha256": "b0f5322e75f893a3f61bc8aeb73b512f0e496e9e525d7d3408091cc66a140350"
+     },
+     "data": {
+      "estimate": {
+       "id": "E-1042",
+       "title": "Harbor Clinic fit-out",
+       "client": "Harbor Clinic",
+       "total": "€48,200"
+      }
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "ok": true,
+     "result": {
+      "surfaceId": "surface-4afeb68e5e084ffe995ecca00c26a316",
+      "protocolVersion": "0.9.1",
+      "state": "ready",
+      "expiresAt": 1796331631025,
+      "messages": [
+       {
+        "version": "v0.9",
+        "createSurface": {
+         "surfaceId": "surface-4afeb68e5e084ffe995ecca00c26a316",
+         "catalogId": "https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json",
+         "theme": {
+          "agentDisplayName": "Astryx via dspack"
+         }
+        }
+       },
+       {
+        "version": "v0.9",
+        "updateComponents": {
+         "surfaceId": "surface-4afeb68e5e084ffe995ecca00c26a316",
+         "components": [
+          {
+           "id": "root",
+           "component": "Card",
+           "child": "root_col"
+          },
+          {
+           "id": "text",
+           "component": "Text",
+           "variant": "h1",
+           "text": "Set up the project"
+          },
+          {
+           "id": "text_2",
+           "component": "Text",
+           "variant": "caption",
+           "text": "From E-1042, Harbor Clinic fit-out (€48,200)"
+          },
+          {
+           "id": "project_name",
+           "component": "TextField",
+           "label": "Project name",
+           "placeholder": "At least 3 characters",
+           "value": {
+            "path": "/input/projectName"
+           }
+          },
+          {
+           "id": "owner",
+           "component": "TextField",
+           "label": "Project owner",
+           "placeholder": "Who leads the project",
+           "value": {
+            "path": "/input/owner"
+           }
+          },
+          {
+           "id": "start_date",
+           "component": "TextField",
+           "label": "Start date",
+           "placeholder": "YYYY-MM-DD",
+           "value": {
+            "path": "/input/startDate"
+           }
+          },
+          {
+           "id": "review",
+           "component": "Button",
+           "label": "Review the conversion",
+           "variant": "primary",
+           "action": {
+            "event": {
+             "name": "review",
+             "context": {
+              "projectName": {
+               "path": "/input/projectName"
+              },
+              "owner": {
+               "path": "/input/owner"
+              },
+              "startDate": {
+               "path": "/input/startDate"
+              }
+             }
+            }
+           }
+          },
+          {
+           "id": "back",
+           "component": "Button",
+           "label": "Back to the estimate",
+           "variant": "secondary",
+           "action": {
+            "event": {
+             "name": "back",
+             "context": {}
+            }
+           }
+          },
+          {
+           "id": "root_col",
+           "component": "Column",
+           "children": [
+            "text",
+            "text_2",
+            "project_name",
+            "owner",
+            "start_date",
+            "review",
+            "back"
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "version": "v0.9",
+        "updateDataModel": {
+         "surfaceId": "surface-4afeb68e5e084ffe995ecca00c26a316",
+         "path": "/input",
+         "value": {
+          "projectName": "",
+          "owner": "",
+          "startDate": ""
+         }
+        }
+       }
+      ],
+      "actions": [
+       {
+        "name": "review",
+        "componentId": "review",
+        "consequential": false,
+        "sends": [],
+        "carries": [
+         "projectName",
+         "owner",
+         "startDate"
+        ]
+       },
+       {
+        "name": "back",
+        "componentId": "back",
+        "consequential": false,
+        "sends": [],
+        "carries": []
+       }
+      ]
+     },
+     "authority": {
+      "generation": 0,
+      "sequence": 71
+     }
+    }
+   }
+  },
+  {
+   "n": 9,
+   "step": "0.9.1/convert-estimate/json: configure",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/e31b44b0140b4fd2a5824e9c4c10c990/actions",
+    "headers": {
+     "content-type": "application/json",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "version": "v0.9",
+     "action": {
+      "name": "review",
+      "surfaceId": "surface-4afeb68e5e084ffe995ecca00c26a316",
+      "sourceComponentId": "review",
+      "timestamp": "2026-12-03T20:45:31.139Z",
+      "context": {
+       "projectName": "Harbor Clinic fit-out project 3",
+       "owner": "Avery Lindqvist",
+       "startDate": "2027-01-04"
+      }
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "ok": true,
+     "result": {
+      "accepted": true,
+      "action": "review",
+      "consequential": false,
+      "inputs": [
+       "projectName",
+       "owner",
+       "startDate"
+      ]
+     },
+     "authority": {
+      "generation": 0,
+      "sequence": 72
+     }
+    }
+   }
+  },
+  {
+   "n": 10,
+   "step": "0.9.1/convert-estimate/json: configure",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/e31b44b0140b4fd2a5824e9c4c10c990/tools/check_project",
+    "headers": {
+     "content-type": "application/json",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "projectName": "Harbor Clinic fit-out project 3",
+     "owner": "Avery Lindqvist",
+     "startDate": "2027-01-04"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "ok": true,
+     "result": {
+      "tool": "check_project",
+      "ok": true,
+      "result": {
+       "valid": true,
+       "issues": [],
+       "checked": {
+        "projectName": "Harbor Clinic fit-out project 3",
+        "owner": "Avery Lindqvist",
+        "startDate": "2027-01-04"
+       }
+      }
+     },
+     "authority": {
+      "generation": 0,
+      "sequence": 73
+     }
+    }
+   }
+  },
+  {
+   "n": 11,
+   "step": "0.9.1/convert-estimate/json: confirm",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/e31b44b0140b4fd2a5824e9c4c10c990/surfaces",
+    "headers": {
+     "content-type": "application/json",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "reference": {
+      "composition": "conversion-review",
+      "version": 2,
+      "definitionSha256": "2986550f2a958a3c82ad3b28a67808fc96c6d6e581cad0e65b8d0f52f39b87b1"
+     },
+     "data": {
+      "estimate": {
+       "id": "E-1042",
+       "title": "Harbor Clinic fit-out",
+       "client": "Harbor Clinic",
+       "total": "€48,200"
+      },
+      "project": {
+       "name": "Harbor Clinic fit-out project 3",
+       "owner": "Avery Lindqvist",
+       "startDate": "2027-01-04"
+      }
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "ok": true,
+     "result": {
+      "surfaceId": "surface-cd97ee8b80ab4f3aae636a98a0072f04",
+      "protocolVersion": "0.9.1",
+      "state": "confirm",
+      "expiresAt": 1796331631173,
+      "messages": [
+       {
+        "version": "v0.9",
+        "createSurface": {
+         "surfaceId": "surface-cd97ee8b80ab4f3aae636a98a0072f04",
+         "catalogId": "https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json",
+         "theme": {
+          "agentDisplayName": "Astryx via dspack"
+         }
+        }
+       },
+       {
+        "version": "v0.9",
+        "updateComponents": {
+         "surfaceId": "surface-cd97ee8b80ab4f3aae636a98a0072f04",
+         "components": [
+          {
+           "id": "root",
+           "component": "Card",
+           "child": "root_col"
+          },
+          {
+           "id": "text",
+           "component": "Text",
+           "variant": "h1",
+           "text": "Review the conversion"
+          },
+          {
+           "id": "metadatalist",
+           "component": "MetadataList",
+           "items": [
+            {
+             "label": "Estimate",
+             "value": "E-1042, Harbor Clinic fit-out"
+            },
+            {
+             "label": "Client",
+             "value": "Harbor Clinic"
+            },
+            {
+             "label": "Total",
+             "value": "€48,200"
+            },
+            {
+             "label": "Project name",
+             "value": "Harbor Clinic fit-out project 3"
+            },
+            {
+             "label": "Project owner",
+             "value": "Avery Lindqvist"
+            },
+            {
+             "label": "Start date",
+             "value": "2027-01-04"
+            }
+           ]
+          },
+          {
+           "id": "convert",
+           "component": "AlertDialog",
+           "title": "Convert E-1042 to a project?",
+           "description": "“Harbor Clinic fit-out project 3” is created for Harbor Clinic, and the estimate is marked converted. This cannot be undone.",
+           "actionLabel": "Convert to project",
+           "cancelLabel": "Not now",
+           "action": {
+            "event": {
+             "name": "convert",
+             "context": {
+              "estimateId": "E-1042"
+             }
+            }
+           }
+          },
+          {
+           "id": "edit",
+           "component": "Button",
+           "label": "Change project details",
+           "variant": "secondary",
+           "action": {
+            "event": {
+             "name": "edit",
+             "context": {}
+            }
+           }
+          },
+          {
+           "id": "cancel",
+           "component": "Button",
+           "label": "Cancel the conversion",
+           "variant": "ghost",
+           "action": {
+            "event": {
+             "name": "cancel",
+             "context": {}
+            }
+           }
+          },
+          {
+           "id": "root_col",
+           "component": "Column",
+           "children": [
+            "text",
+            "metadatalist",
+            "convert",
+            "edit",
+            "cancel"
+           ]
+          }
+         ]
+        }
+       }
+      ],
+      "actions": [
+       {
+        "name": "convert",
+        "componentId": "convert",
+        "consequential": true,
+        "sends": [
+         "estimateId"
+        ],
+        "carries": []
+       },
+       {
+        "name": "edit",
+        "componentId": "edit",
+        "consequential": false,
+        "sends": [],
+        "carries": []
+       },
+       {
+        "name": "cancel",
+        "componentId": "cancel",
+        "consequential": false,
+        "sends": [],
+        "carries": []
+       }
+      ]
+     },
+     "authority": {
+      "generation": 0,
+      "sequence": 74
+     }
+    }
+   }
+  },
+  {
+   "n": 12,
+   "step": "0.9.1/convert-estimate/json: confirm (tampered copy, a negative control)",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/e31b44b0140b4fd2a5824e9c4c10c990/actions",
+    "headers": {
+     "content-type": "application/json",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "version": "v0.9",
+     "action": {
+      "name": "convert",
+      "surfaceId": "surface-cd97ee8b80ab4f3aae636a98a0072f04",
+      "sourceComponentId": "convert",
+      "timestamp": "2026-12-03T20:45:31.423Z",
+      "context": {
+       "estimateId": "E-1043"
+      }
+     }
+    }
+   },
+   "response": {
+    "status": 422,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "ok": false,
+     "refusal": {
+      "code": "payload-mismatch",
+      "detail": {
+       "reason": "payload-value"
+      }
+     }
+    }
+   }
+  },
+  {
+   "n": 13,
+   "step": "0.9.1/convert-estimate/json: confirm",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/e31b44b0140b4fd2a5824e9c4c10c990/actions",
+    "headers": {
+     "content-type": "application/json",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "version": "v0.9",
+     "action": {
+      "name": "convert",
+      "surfaceId": "surface-cd97ee8b80ab4f3aae636a98a0072f04",
+      "sourceComponentId": "convert",
+      "timestamp": "2026-12-03T20:45:31.423Z",
+      "context": {
+       "estimateId": "E-1042"
+      }
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "ok": true,
+     "result": {
+      "accepted": true,
+      "action": "convert",
+      "consequential": true,
+      "inputs": [],
+      "commitment": {
+       "key": "surface-cd97ee8b80ab4f3aae636a98a0072f04/convert/convert",
+       "status": "pending",
+       "attempt": 1
+      }
+     },
+     "authority": {
+      "generation": 0,
+      "sequence": 76
+     }
+    }
+   }
+  },
+  {
+   "n": 14,
+   "step": "0.9.1/convert-estimate/json: reconcile",
+   "channel": "http",
+   "request": {
+    "method": "GET",
+    "path": "/agent/v1/sessions/e31b44b0140b4fd2a5824e9c4c10c990/commitments/surface-cd97ee8b80ab4f3aae636a98a0072f04%2Fconvert%2Fconvert",
+    "headers": {
+     "Authorization": "Bearer [credential]"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "ok": true,
+     "result": {
+      "key": "surface-cd97ee8b80ab4f3aae636a98a0072f04/convert/convert",
+      "status": "succeeded",
+      "attempt": 1,
+      "action": "convert",
+      "history": [
+       {
+        "status": "pending",
+        "source": "acceptance",
+        "seq": 76
+       },
+       {
+        "status": "succeeded",
+        "source": "adapter",
+        "seq": 77
+       }
+      ],
+      "result": {
+       "estimateId": "E-1042",
+       "projectId": "P-2201",
+       "projectName": "Harbor Clinic fit-out project 3",
+       "owner": "Avery Lindqvist",
+       "startDate": "2027-01-04"
+      }
+     },
+     "authority": {
+      "generation": 0,
+      "sequence": 77
+     }
+    }
+   }
+  },
+  {
+   "n": 15,
+   "step": "0.9.1/convert-estimate/json: completeness",
+   "channel": "mcp",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/mcp",
+    "headers": {
+     "content-type": "application/json",
+     "accept": "application/json, text/event-stream",
+     "MCP-Protocol-Version": "2026-07-28",
+     "Mcp-Method": "tools/call",
+     "Mcp-Name": "get_task_completeness",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "jsonrpc": "2.0",
+     "id": 14,
+     "method": "tools/call",
+     "params": {
+      "name": "get_task_completeness",
+      "arguments": {
+       "session": "e31b44b0140b4fd2a5824e9c4c10c990"
+      },
+      "_meta": {
+       "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+       "io.modelcontextprotocol/clientCapabilities": {}
+      }
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "jsonrpc": "2.0",
+     "id": 14,
+     "result": {
+      "resultType": "complete",
+      "content": [
+       {
+        "type": "text",
+        "text": "{\"interface\":\"composer.agent-interface/1\",\"authority\":\"server\",\"sessionId\":\"e31b44b0140b4fd2a5824e9c4c10c990\",\"task\":{\"id\":\"convert-estimate\",\"version\":1},\"completeness\":{\"schema\":\"composer.task-completeness/1\",\"task\":{\"id\":\"convert-estimate\",\"version\":1},\"status\":\"completed\",\"headline\":\"Completed: every requirement has evidence in this run.\",\"entity\":{\"name\":\"estimateId\",\"value\":\"E-1042\"},\"requirements\":[{\"id\":\"reviewed\",\"text\":\"The approved estimate was reviewed in this run\",\"required\":true,\"met\":true,\"evidence\":[7],\"rejected\":[],\"note\":\"Evidence: step 7.\"},{\"id\":\"configured\",\"text\":\"The project's name, owner and start date were provided\",\"required\":true,\"met\":true,\"evidence\":[11],\"rejected\":[],\"note\":\"Evidence: step 11.\"},{\"id\":\"validated\",\"text\":\"The project details were checked and accepted\",\"required\":true,\"met\":true,\"evidence\":[12],\"rejected\":[],\"note\":\"Evidence: step 12.\"},{\"id\":\"confirmed\",\"text\":\"The conversion of that estimate was confirmed\",\"required\":true,\"met\":true,\"evidence\":[15],\"rejected\":[{\"n\":14,\"why\":\"refused by the host (payload-mismatch)\"}],\"note\":\"Evidence: step 15.\"},{\"id\":\"created\",\"text\":\"The project was created from that estimate\",\"required\":true,\"met\":true,\"evidence\":[17,18],\"rejected\":[],\"note\":\"Evidence: step 17, 18.\"}],\"notes\":[]}}"
+       }
+      ],
+      "structuredContent": {
+       "interface": "composer.agent-interface/1",
+       "authority": "server",
+       "sessionId": "e31b44b0140b4fd2a5824e9c4c10c990",
+       "task": {
+        "id": "convert-estimate",
+        "version": 1
+       },
+       "completeness": {
+        "schema": "composer.task-completeness/1",
+        "task": {
+         "id": "convert-estimate",
+         "version": 1
+        },
+        "status": "completed",
+        "headline": "Completed: every requirement has evidence in this run.",
+        "entity": {
+         "name": "estimateId",
+         "value": "E-1042"
+        },
+        "requirements": [
+         {
+          "id": "reviewed",
+          "text": "The approved estimate was reviewed in this run",
+          "required": true,
+          "met": true,
+          "evidence": [
+           7
+          ],
+          "rejected": [],
+          "note": "Evidence: step 7."
+         },
+         {
+          "id": "configured",
+          "text": "The project's name, owner and start date were provided",
+          "required": true,
+          "met": true,
+          "evidence": [
+           11
+          ],
+          "rejected": [],
+          "note": "Evidence: step 11."
+         },
+         {
+          "id": "validated",
+          "text": "The project details were checked and accepted",
+          "required": true,
+          "met": true,
+          "evidence": [
+           12
+          ],
+          "rejected": [],
+          "note": "Evidence: step 12."
+         },
+         {
+          "id": "confirmed",
+          "text": "The conversion of that estimate was confirmed",
+          "required": true,
+          "met": true,
+          "evidence": [
+           15
+          ],
+          "rejected": [
+           {
+            "n": 14,
+            "why": "refused by the host (payload-mismatch)"
+           }
+          ],
+          "note": "Evidence: step 15."
+         },
+         {
+          "id": "created",
+          "text": "The project was created from that estimate",
+          "required": true,
+          "met": true,
+          "evidence": [
+           17,
+           18
+          ],
+          "rejected": [],
+          "note": "Evidence: step 17, 18."
+         }
+        ],
+        "notes": []
+       }
+      },
+      "_meta": {
+       "io.modelcontextprotocol/serverInfo": {
+        "name": "composer-authority",
+        "version": "0.1.0"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "n": 16,
+   "step": "0.9.1/convert-estimate/json: completeness",
+   "channel": "http",
+   "request": {
+    "method": "GET",
+    "path": "/agent/v1/sessions/e31b44b0140b4fd2a5824e9c4c10c990/completeness",
+    "headers": {
+     "Authorization": "Bearer [credential]"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "ok": true,
+     "result": {
+      "sessionId": "e31b44b0140b4fd2a5824e9c4c10c990",
+      "task": {
+       "id": "convert-estimate",
+       "version": 1
+      },
+      "completeness": {
+       "schema": "composer.task-completeness/1",
+       "task": {
+        "id": "convert-estimate",
+        "version": 1
+       },
+       "status": "completed",
+       "headline": "Completed: every requirement has evidence in this run.",
+       "entity": {
+        "name": "estimateId",
+        "value": "E-1042"
+       },
+       "requirements": [
+        {
+         "id": "reviewed",
+         "text": "The approved estimate was reviewed in this run",
+         "required": true,
+         "met": true,
+         "evidence": [
+          7
+         ],
+         "rejected": [],
+         "note": "Evidence: step 7."
+        },
+        {
+         "id": "configured",
+         "text": "The project's name, owner and start date were provided",
+         "required": true,
+         "met": true,
+         "evidence": [
+          11
+         ],
+         "rejected": [],
+         "note": "Evidence: step 11."
+        },
+        {
+         "id": "validated",
+         "text": "The project details were checked and accepted",
+         "required": true,
+         "met": true,
+         "evidence": [
+          12
+         ],
+         "rejected": [],
+         "note": "Evidence: step 12."
+        },
+        {
+         "id": "confirmed",
+         "text": "The conversion of that estimate was confirmed",
+         "required": true,
+         "met": true,
+         "evidence": [
+          15
+         ],
+         "rejected": [
+          {
+           "n": 14,
+           "why": "refused by the host (payload-mismatch)"
+          }
+         ],
+         "note": "Evidence: step 15."
+        },
+        {
+         "id": "created",
+         "text": "The project was created from that estimate",
+         "required": true,
+         "met": true,
+         "evidence": [
+          17,
+          18
+         ],
+         "rejected": [],
+         "note": "Evidence: step 17, 18."
+        }
+       ],
+       "notes": []
+      }
+     },
+     "authority": {
+      "generation": 0,
+      "sequence": 77
+     }
+    }
+   }
+  }
+ ]
+}

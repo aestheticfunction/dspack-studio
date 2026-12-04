@@ -17,7 +17,8 @@
  * refuses a reference that no longer matches the definition, never substitutes another version, and returns the
  * surface through the existing governed host and pipeline (createHost, show), not a renderer of its own.
  */
-import { createHost, describeGuard, pinsFor, requiredSidecarVersion, type CompositionDefinition, type Governor, type Host } from "@dspack-studio/composer-core/compositions";
+import { createHost, pinsFor, type CompositionDefinition, type Governor, type Host } from "@dspack-studio/composer-core/compositions";
+import { describeComposition } from "@dspack-studio/composer-core/discovery";
 import type { Authority } from "./authority";
 import { agentEligibility, type EligibilityReason } from "./eligibility";
 import { promotionBlockers, type LoadedLibrary, type VersionCheck } from "./runtime";
@@ -56,23 +57,13 @@ async function eligibilityOf(ctx: DiscoveryContext, c: CompositionDefinition, re
   return agentEligibility({ definition: c, host: ctx.hosts.get(k), check: ctx.checks.get(k), governor: ctx.governor, authority: ctx.authority, record, approvalGeneration: ctx.approvalGen.get(k), promotionBlockers: await promotionBlockers(ctx.loaded, c), origin: ctx.loaded.origin.get(k) === "device" ? "device" : "packaged" });
 }
 
-/** The minimum an agent needs, from the definition alone: names and kinds, never values. */
+/**
+ * The minimum an agent needs, from the definition alone: names and kinds, never values. The description itself is
+ * composer-core's (S3, discovery/): the server describes a version the same way, from its own pins.
+ */
 async function describe(ctx: DiscoveryContext, c: CompositionDefinition, examples: boolean): Promise<DiscoveredComposition> {
   const pins = await pinsFor(ctx.governor, c);
-  return {
-    reference: { composition: c.id, version: c.version, definitionSha256: pins.compositionSha256 },
-    title: c.name,
-    purpose: c.summary,
-    compatibility: { compositionsSidecar: requiredSidecarVersion(c), contractSha256: pins.contractSha256, profileSha256: pins.profileSha256, toolchainSha256: pins.toolchainSha256, interactionSha256: pins.interactionSha256 },
-    data: [...c.parameters, ...c.data].map((p) => {
-      const spec = p as Json;
-      return { name: String(spec.name), type: String(spec.type), required: !!spec.required, ...(typeof spec.description === "string" ? { description: spec.description } : {}) };
-    }),
-    inputs: c.inputs.map((i) => ({ name: i.name, kind: i.kind, required: !!i.required, private: !!i.sensitive })),
-    actions: c.actions.map((a) => ({ name: a.name, sentFrom: [...a.states], sends: Object.keys(a.payload ?? {}), carriesInputs: [...(a.carries ?? [])], consequential: !!a.consequential, intendedNext: [...(a.leadsTo ?? [])] })),
-    states: c.states.map((s) => ({ id: s.id, ...(s.title ? { title: s.title } : {}), ...(s.description ? { description: s.description } : {}), purpose: s.purpose, shownWhen: describeGuard(s.guard) })),
-    ...(examples ? { examples: c.scenarios.filter((s) => s.expect === "ok").map((s) => ({ id: s.id, ...(s.title ? { title: s.title } : {}), data: structuredClone(s.data) as Json, ...(s.state ? { state: s.state } : {}) })) } : {}),
-  };
+  return describeComposition(c, pins.compositionSha256, pins, { examples });
 }
 
 /**

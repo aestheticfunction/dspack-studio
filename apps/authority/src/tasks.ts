@@ -19,6 +19,7 @@
  * Everything here is synthetic. No real tool is called.
  */
 import { deepFreeze, type CompositionDefinition } from "@dspack-studio/composer-core/compositions";
+import { declarationsOf } from "@dspack-studio/composer-core/discovery";
 import { ESTIMATE_TASK, ESTIMATES, EXISTING_PROJECTS, FIXTURES, HOTEL_TASK, searchHotels, unmet, type DiscoveredComposition, type ScriptedTask, type StepRequirement } from "@dspack-studio/composer-core/tasks";
 import { Refusal } from "./refusals";
 import { read } from "./schema";
@@ -380,14 +381,8 @@ export const taskFor = (id: string | null, version: number | null): ServerTask |
 /** The tool names any server task declares: the closed set a tool route can name. */
 export const TOOL_NAMES: readonly string[] = [...new Set(Object.values(SERVER_TASKS).flatMap((t) => Object.keys(t.tools)))];
 
-/** What a definition declares, in the form a task's step requirement is checked against (composer-core unmet). */
-export function declared(c: CompositionDefinition): Pick<DiscoveredComposition, "data" | "inputs" | "actions"> {
-  return {
-    data: [...c.parameters, ...c.data].map((p) => ({ name: String((p as Json).name), type: String((p as Json).type), required: !!(p as Json).required })),
-    inputs: c.inputs.map((i) => ({ name: i.name, kind: i.kind, required: !!i.required, private: !!i.sensitive })),
-    actions: c.actions.map((a) => ({ name: a.name, sentFrom: [...a.states], sends: Object.keys(a.payload ?? {}), carriesInputs: [...(a.carries ?? [])], consequential: !!a.consequential, intendedNext: [...(a.leadsTo ?? [])] })),
-  };
-}
+/** What a definition declares, in the form a task's step requirement is checked against: composer-core's (S3). */
+export const declared = declarationsOf;
 
 /**
  * The step each reference serves: every step of the task met by exactly one of the session's references, by its

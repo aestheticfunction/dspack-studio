@@ -1,0 +1,49 @@
+Focused controls for the S3 remediation (mutations.py in this directory), run on the remediated source
+
+    python3 -I docs/repositioning/s3/remediation/mutations.py
+
+Each control is applied, the named suites run, and the source is restored. All five KILLED. R5 replaces the derived
+publication-standing check with a check that a publication row exists (the review's surviving K2); exactly the two
+damaged-publication tests fail. Timings are removed.
+
+KILLED    R1 transition check removed (executable during a pending transition)
+      Tests  4 failed | 75 passed (79)
+      × a superseded toolchain > while a transition is pending, discovery reads on (reads are never barred), the task is ready but not executable, and session opening stays barred
+      × readiness is what this credential may carry out now (S3 remediation) > activating a new toolchain epoch revives nothing published under the earlier one
+      × readiness is what this credential may carry out now (S3 remediation) > an abandoned transition restores eligibility where the existing authority still stands, and only there
+      × task readiness is current execution eligibility, the same over HTTP and MCP (S3 remediation) > during a real pending transition: ready, not executable, `authority-unavailable`, no session; reads go on; the session barrier stands; abandoning it restores eligibility
+KILLED    R2 scope check removed (discover alone implies execution)
+      Tests  6 failed | 73 passed (79)
+      × each tool is the HTTP route's operation > list_compositions, get_composition, list_tasks and check_task answer as the routes do, in each A2UI version
+      × readiness is what this credential may carry out now (S3 remediation) > a credential that can open a session but not relay actions: ready, not executable, `forbidden`; the action route refuses it
+      × readiness is what this credential may carry out now (S3 remediation) > a discover-only credential: ready, not executable, `forbidden`, no session; its declarations stay readable and the session route refuses it
+      × readiness is what this credential may carry out now (S3 remediation) > precedence: a missing scope is named before a pending transition
+      × task readiness is current execution eligibility, the same over HTTP and MCP (S3 remediation) > during a real pending transition: ready, not executable, `authority-unavailable`, no session; reads go on; the session barrier stands; abandoning it restores eligibility
+      × task readiness is current execution eligibility, the same over HTTP and MCP (S3 remediation) > each standing, outside a transition: discover-only and session-without-act are `forbidden`; full scopes are executable
+KILLED    R3 act scope not required (session alone implies consequential execution)
+      Tests  2 failed | 77 passed (79)
+      × readiness is what this credential may carry out now (S3 remediation) > a credential that can open a session but not relay actions: ready, not executable, `forbidden`; the action route refuses it
+      × task readiness is current execution eligibility, the same over HTTP and MCP (S3 remediation) > each standing, outside a transition: discover-only and session-without-act are `forbidden`; full scopes are executable
+KILLED    R4 session offered whenever ready
+      Tests  10 failed | 69 passed (79)
+      × a superseded toolchain > while a transition is pending, discovery reads on (reads are never barred), the task is ready but not executable, and session opening stays barred
+      × each tool is the HTTP route's operation > list_compositions, get_composition, list_tasks and check_task answer as the routes do, in each A2UI version
+      × readiness codes > a consequential version without a reviewed confirmation contract is ready but never executable
+      × readiness is what this credential may carry out now (S3 remediation) > a credential that can open a session but not relay actions: ready, not executable, `forbidden`; the action route refuses it
+      × readiness is what this credential may carry out now (S3 remediation) > a discover-only credential: ready, not executable, `forbidden`, no session; its declarations stay readable and the session route refuses it
+      × readiness is what this credential may carry out now (S3 remediation) > an abandoned transition restores eligibility where the existing authority still stands, and only there
+      × readiness is what this credential may carry out now (S3 remediation) > precedence: a missing scope is named before a pending transition
+      × task readiness is current execution eligibility, the same over HTTP and MCP (S3 remediation) > during a real pending transition: ready, not executable, `authority-unavailable`, no session; reads go on; the session barrier stands; abandoning it restores eligibility
+      × task readiness is current execution eligibility, the same over HTTP and MCP (S3 remediation) > each standing, outside a transition: discover-only and session-without-act are `forbidden`; full scopes are executable
+      × task readiness is current execution eligibility, the same over HTTP and MCP (S3 remediation) > precedence: a missing confirmation contract is named before a missing scope or a pending transition
+KILLED    R5 publication standing replaced by a row-existence check
+      Tests  2 failed | 15 passed (17)
+      × publication standing, not a record's existence > a publication record that still exists, unrevoked, but citing an approval that is not the one standing for its definition, is never offered
+      × publication standing, not a record's existence > a publication record that still exists, unrevoked, but stamped with another toolchain epoch, is never offered
+
+The historical control M4 (../mutations.py), whose pattern was updated to the remediated form of the same rule, run
+alone on the remediated source:
+
+KILLED    M4 executable without a reviewed confirmation contract
+      Tests  1 failed | 19 passed (20)
+      × readiness codes > a consequential version without a reviewed confirmation contract is ready but never executable

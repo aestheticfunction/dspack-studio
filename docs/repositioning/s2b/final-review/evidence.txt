@@ -1,0 +1,673 @@
+The final S2b review's own evidence, as its transcript recorded each command's output at the reviewed head 59af64f (ANSI colour codes removed; nothing else changed).
+Each block is one tool result, in order, named by its time (UTC, HHMMSS), the command's tool-use id suffix and the command's own description. Paths are the review session's scratch directory ($S) and its worktree b4 (the reviewed head with the probes in apps/authority/review4/); none is reachable from this repository.
+Left out: six commands that only read files present in this repository at 59af64f (19:11:27 the registry module, 19:11:31 the source diff, 19:11:49 the record, 19:12:40 the contract tests' helpers, 19:15:26 the renderer page and check script, 19:17:49 the C-1 to C-8 controls). The two screenshots the reviewer viewed at 19:17:15 are images, recorded here by their SHA-256.
+
+== 191124-XGur17kZ: Fetch corrected head, create review worktree, list the diff, verify CI ==
+From https://github.com/aestheticfunction/dspack-studio
+ * branch            59af64f607bac086a018e69d302b9cacdf220811 -> FETCH_HEAD
+HEAD is now at 59af64f S2b follow-up: the confirmation contract's record, evidence and corrected claims
+59af64f S2b follow-up: the confirmation contract's record, evidence and corrected claims
+069ac1d S2b follow-up: a consequential surface needs a reviewed confirmation contract
+0ab9bc5 S2b follow-up: preserve the independent follow-up review, its probes and evidence
+ apps/authority/src/refusals.ts                     |   2 +
+ apps/authority/test/s2b-confirmation.test.ts       |  39 +-
+ apps/authority/test/s2b-contract-core.test.ts      |  93 +++
+ apps/authority/test/s2b-contract-registry.test.ts  | 131 ++++
+ apps/authority/test/s2b-contract.test.ts           | 309 ++++++++
+ docs/repositioning/DECISIONS.md                    |  11 +
+ docs/repositioning/s2b/DESIGN.md                   |  16 +-
+ docs/repositioning/s2b/README.md                   |  34 +-
+ .../s2b/confirmation-contract/README.md            | 259 +++++++
+ .../s2b/confirmation-contract/after.txt            | 418 +++++++++++
+ .../s2b/confirmation-contract/failing-first.txt    | 565 +++++++++++++++
+ .../s2b/confirmation-contract/mutations.py         |  71 ++
+ .../s2b/confirmation-contract/mutations.txt        |  46 ++
+ .../s2b/confirmation-contract/render/.gitignore    |   1 +
+ .../render/aria/conversion-review-2-0.9.1.yml      |  27 +
+ .../render/aria/conversion-review-2-1.0.yml        |  27 +
+ .../render/aria/hotel-results-3-0.9.1.yml          |  29 +
+ .../render/aria/hotel-results-3-1.0.yml            |  29 +
+ .../s2b/confirmation-contract/render/build.mjs     |  73 ++
+ .../s2b/confirmation-contract/render/check.cjs     | 118 ++++
+ .../render/emitted/conversion-review-2-0.9.1.json  | 165 +++++
+ .../render/emitted/conversion-review-2-1.0.json    | 169 +++++
+ .../render/emitted/hotel-results-3-0.9.1.json      | 178 +++++
+ .../render/emitted/hotel-results-3-1.0.json        | 182 +++++
+ .../s2b/confirmation-contract/render/page.tsx      |  30 +
+ .../s2b/confirmation-contract/render/results.json  | 461 ++++++++++++
+ .../s2b/confirmation-contract/render/run.sh        |  14 +
+ .../render/shots/conversion-review-2-0.9.1.png     | Bin 0 -> 134479 bytes
+ .../render/shots/conversion-review-2-1.0.png       | Bin 0 -> 136097 bytes
+ .../render/shots/hotel-results-3-0.9.1.png         | Bin 0 -> 133968 bytes
+ .../render/shots/hotel-results-3-1.0.png           | Bin 0 -> 134193 bytes
+ docs/repositioning/s2b/follow-up/PROBES.md         | 105 +++
+ docs/repositioning/s2b/follow-up/RESTATEMENT.md    |  41 ++
+ docs/repositioning/s2b/follow-up/REVIEW.md         | 112 +++
+ docs/repositioning/s2b/follow-up/evidence.txt      | 781 +++++++++++++++++++++
+ .../s2b/follow-up/probes/b3-mutations.py           |  49 ++
+ docs/repositioning/s2b/follow-up/probes/dump.mts   |   5 +
+ .../s2b/follow-up/probes/p6a-gap.probe.test.ts     |  54 ++
+ .../s2b/follow-up/probes/p7a-matrix.probe.test.ts  | 207 ++++++
+ .../s2b/follow-up/probes/q0-dump.probe.test.ts     |   7 +
+ .../s2b/follow-up/probes/q1-core.probe.test.ts     | 248 +++++++
+ .../s2b/follow-up/probes/q2-confirm.probe.test.ts  | 168 +++++
+ .../follow-up/probes/q2a-governance.probe.test.ts  |  28 +
+ .../s2b/follow-up/probes/q4-runtime.probe.test.ts  |  96 +++
+ .../s2b/follow-up/probes/q5-misc.probe.test.ts     |  36 +
+ .../s2b/follow-up/probes/render-text.cjs           |  14 +
+ .../repositioning/s2b/follow-up/probes/variants.ts | 114 +++
+ .../s2b/follow-up/probes/zz-render.probe.test.ts   |  26 +
+ docs/repositioning/s2b/remediation/README.md       |  13 +-
+ 54 files changed, 5894 insertions(+), 54 deletions(-)
+state=open draft=true merged=false head=59af64f607bac086a018e69d302b9cacdf220811 base=57bd911a58d6a26b4c44495fe5957d2b3db6d574
+run head_sha=59af64f607bac086a018e69d302b9cacdf220811 status=completed conclusion=success
+Workers Builds: dspack-studio-composer	completed	success	144449258047
+production-hosted-ai-off	completed	skipped	144447814918
+test	completed	success	144447812407
+protocol-p0	completed	success	144447811541
+Shell cwd was reset to /home/user
+
+== 191234-fFXNUxm7: Start the authority suite; check variants identity, registry references and write sites ==
+contracts build clean
+exit 0
+variants.ts identical to my original
+preserved copy identical
+# The follow-up reviewer's variants, unchanged
+
+`variants.ts` is a byte-identical copy of the S2b follow-up reviewer's file, preserved with its provenance in
+`docs/repositioning/s2b/follow-up/probes/variants.ts`. It lives here because its own import (`../test/candidates`) resolves
+from this directory, as it did in the review. `test/s2b-contract.test.ts` uses it, and `test/s2b-contract-registry.test.ts`
+checks that it is still identical to the preserved copy. Do not edit it.
+apps/authority/src/confirmation.ts
+apps/authority/src/refusals.ts
+apps/authority/src/confirmation-contracts.ts
+apps/authority/src/execution.ts
+apps/composer/experimental/workspace/template-editing.test.ts
+apps/composer/experimental/workspace/runtime.ts
+apps/authority/src/confirmation-contracts.ts:91:export const CONFIRMATION_CONTRACTS: readonly ConfirmationContract[] = freeze([
+apps/authority/src/confirmation-contracts.ts:116:export function contractFor(q: ContractQuery, registry: readonly ConfirmationContract[] = CONFIRMATION_CONTRACT
+apps/authority/src/execution.ts:573:      contract = contractFor(contractQuery);
+apps/authority/src/execution.ts:588:      if (contractFor({ ...contractQuery, state: instance.state }) !== contract) throw new Refusal("ineligible", [{ field: "
+apps/authority/src/execution.ts:874:    const contract = contractFor({ task: { id: task.contract.id, version: task.contract.version, action: task.operation.acti
+apps/authority/src/execution.ts:629:          `INSERT INTO surfaces (${SURFACE_COLS}, emitted_sha256, confirmation_json,
+apps/authority/src/execution.ts:896:      `INSERT INTO commitments (key, operation_id, attempt, session_id, surface_id, 
+apps/authority/src/execution.ts:920:    tx.run(`INSERT INTO execution_outbox (key, adapter, state, attempts, next_attemp
+Shell cwd was reset to /home/user
+
+== 191351-J3ZE1E8X: Write and start the six-variant regression probe; read the new core test ==
+/**
+ * The reviewed confirmation contracts in the object's storage (Node's SQLite, test/core.ts): the stored confirmation
+ * binds its contract by value, and acceptance finds the contract again. A surface whose contract is not in the registry
+ * when its action is pressed executes nothing.
+ *
+ * The registry is source, so it changes only with a deployment. To reach that state without one, this file wraps
+ * `contractFor` so that a test can withdraw one contract after the surface was issued (vi.mock below).
+ */
+import { createHash } from "node:crypto";
+import { beforeAll, describe, expect, it, vi } from "vitest";
+import type { Engine } from "../src/engine";
+import { realEngine } from "./core";
+import { project, submit, toConfirmation } from "./s2b-core";
+
+type Json = Record<string, any>;
+
+const withdrawn = vi.hoisted(() => new Set<string>());
+vi.mock("../src/confirmation-contracts", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../src/confirmation-contracts")>();
+  return { ...actual, contractFor: (...args: Parameters<typeof actual.contractFor>) => {
+    const c = actual.contractFor(...args);
+    return c && withdrawn.has(c.id) ? null : c;
+  } };
+});
+
+const CONTRACT = { code: "ineligible", detail: { reason: "contract" } };
+
+describe("Reviewed confirmation contracts in the object's storage", () => {
+  let real: Engine;
+  beforeAll(async () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    real = await realEngine();
+  });
+  const sha256 = (s: string) => createHash("sha256").update(s).digest("hex");
+  const surfaceRow = (s: Awaited<ReturnType<typeof project>>, id: string) => s.sqlite.prepare(`SELECT confirmation_json, confirmation_sha256, state_id FROM surfaces WHERE surface_id = ?`).get(id) as Json;
+
+  it("the stored confirmation names its contract by value, and its digest covers it", async () => {
+    const s = await project(real);
+    const cred = await s.credential();
+    const j = await toConfirmation(s, cred.principal);
+    const stored = surfaceRow(s, j.surface.surfaceId);
+    expect(stored.confirmation_sha256).toBe(sha256(stored.confirmation_json));
+    const canonical = JSON.parse(stored.confirmation_json);
+    expect(canonical.scheme).toBe("composer.confirmation/2");
+    expect(canonical.contract).toEqual({
+      id: "reserve-hotel/1:hotel-results/3",
+      task: { id: "reserve-hotel", version: 1 },
+      composition: "hotel-results",
+      version: 3,
+      definitionSha256: s.refs["hotel-results"].definitionSha256,
+      state: "confirm",
+      action: { consequential: true, name: "reserve", node: "reserve", payload: { hotelId: { $prop: "confirmation.hotelId" } }, states: ["confirm"] },
+      context: ["destination", "nights", "hotels"],
+      material: ["confirmation"],
+    });
+    expect(canonical.surface).toMatchObject({ composition: "hotel-results", version: 3, definitionSha256: canonical.contract.definitionSha256, state: canonical.contract.state });
+    const r = await submit(s, cred.principal, j.session, j.reserve);
+    expect(r.ok, JSON.stringify(r.refusal)).toBe(true);
+  });
+
+  it("a contract withdrawn after the surface was issued: pressing its action is refused, and nothing is committed or executed", async () => {
+    const s = await project(real);
+    const cred = await s.credential();
+    const j = await toConfirmation(s, cred.principal);
+    withdrawn.add("reserve-hotel/1:hotel-results/3");
+    try {
+      const r = await submit(s, cred.principal, j.session, j.reserve);
+      expect(r.refusal).toEqual(CONTRACT);
+      expect(s.commitments()).toEqual([]);
+      expect(s.sqlite.prepare(`SELECT COUNT(*) AS n FROM execution_outbox`).get()).toEqual({ n: 0 });
+      // And no new confirmation can be issued for it.
+      const again = await s.call(cred.principal(), "surface-issue", { reference: s.refs["hotel-results"], data: j.data }, { params: { session: j.session } });
+      expect(again.refusal).toEqual({ ...CONTRACT, fields: [{ field: "reference", code: "unknown" }] });
+    } finally {
+      withdrawn.clear();
+    }
+    // The contract back: the same surface is accepted, so the refusal was the contract's alone.
+    const r = await submit(s, cred.principal, j.session, j.reserve);
+    expect(r.ok, JSON.stringify(r.refusal)).toBe(true);
+    expect(s.commitments()).toHaveLength(1);
+  });
+
+  it("defence in depth: a stored surface whose state was changed (its storage guard removed) finds no contract", async () => {
+    const s = await project(real);
+    const cred = await s.credential();
+    const j = await toConfirmation(s, cred.principal);
+    for (const t of s.sqlite.prepare(`SELECT name FROM sqlite_master WHERE type = 'trigger' AND tbl_name = 'surfaces'`).all() as Json[]) s.sqlite.exec(`DROP TRIGGER ${t.name}`);
+    s.sqlite.prepare(`UPDATE surfaces SET state_id = 'ready' WHERE surface_id = ?`).run(j.surface.surfaceId);
+    const r = await submit(s, cred.principal, j.session, j.reserve);
+    expect(r.ok).toBe(false);
+    expect(s.commitments()).toEqual([]);
+  });
+});
+Shell cwd was reset to /home/user
+
+== 191432-AJ23EXQq: Run the registry and acceptance-resolution probe on the Node core ==
+Error: ENOENT: no such file or directory, open '/tmp/claude-0/-home-user/28770dab-54ea-5a39-8a72-13428763122b/scratchpad/b4/apps/authority/generated/prepared-gates.json'
+ Test Files  1 failed (1)
+Shell cwd was reset to /home/user
+
+== 191435-8n9vH2ch: Find the generation step required before tests ==
+9:    "prepare-gates": "node scripts/prepare-gates.mjs",
+10:    "test": "node scripts/prepare-gates.mjs && vitest run",
+11:    "typecheck": "node scripts/prepare-gates.mjs && tsc -p tsconfig.json",
+13:    "build-identity": "node scripts/prepare-gates.mjs && node scripts/build-identity.mjs"
+      Tests  3 failed | 23 passed | 311 skipped (337)
+   Start at  19:12:35
+   Duration  13.94s (transform 1.86s, setup 0ms, collect 20.86s, tests 12.80s, environment 5ms, prepare 3.04s)
+
+exit 1
+      Tests  3 skipped (3)
+   Start at  19:13:50
+   Duration  1.12s (transform 182ms, setup 0ms, collect 800ms, tests 111ms, environment 0ms, prepare 58ms)
+
+exit 1
+prepared-gates.json
+Shell cwd was reset to /home/user
+
+== 191442-VhMhNGes: Generate prepared gates and run the registry probe ==
+prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+?? apps/authority/review4/
+R2 registry reserve-hotel/1:hotel-results/3: pinned f58f9c98aa9d… server f58f9c98aa9d… equal=true
+R2 registry reserve-hotel/1:hotel-results/4: pinned 1fb2f07fc2a4… server 1fb2f07fc2a4… equal=true
+R2 registry convert-estimate/1:conversion-review/2: pinned 2986550f2a95… server 2986550f2a95… equal=true
+R2 registry convert-estimate/1:conversion-review/3: pinned c2e82b18882d… server c2e82b18882d… equal=true
+R2 content: hotel-results v4 equals v3 but for its version: true; conversion-review v3 equals v2 but for its version: true; all four hashes distinct: true
+R2 hotel-results: confirm template reads ["confirmation"] (binding forms ["$concat","$prop"]); guard {"present":"confirmation"}; consequential actions 1, payload reads ["confirmation"]; other actions in the state [{"name":"back","payload":null,"carries":null}]; contract material ["confirmation"] context ["destination","nights","hotels"]; declared data ["destination","nights","hotels","selection","confirmation"]
+R2 conversion-review: confirm template reads ["estimate","project"] (binding forms ["$concat","$prop"]); guard {"always":true}; consequential actions 1, payload reads ["estimate"]; other actions in the state [{"name":"edit","payload":null,"carries":null},{"name":"cancel","payload":null,"carries":null}]; contract material ["estimate","project"] context []; declared data ["estimate","project"]
+R2 frozen: push refused; entry assignment refused; nested push refused | length 4
+R2 contractFor near misses: {"exact":true,"otherTask":false,"taskVersion2":false,"noTask":false,"v4HashUnderV3":false,"v3HashUnderV4":false,"upperCaseHash":false,"stateReady":false,"twoConsequential":false,"payloadChanged":false,"extraActionField":false,"otherCompositionName":false}
+R2 acceptance, withdrawn: {"code":"ineligible","detail":{"reason":"contract"}} commitments=0 outbox=0 | registry as issued again: accepted
+R2 acceptance, changed-context: {"code":"ineligible","detail":{"reason":"confirmation"}} commitments=0 outbox=0 | registry as issued again: accepted
+R2 acceptance, changed-id: {"code":"ineligible","detail":{"reason":"confirmation"}} commitments=0 outbox=0 | registry as issued again: accepted
+R2 acceptance, other-entry: {"code":"ineligible","detail":{"reason":"confirmation"}} commitments=0 outbox=0 | registry as issued again: accepted
+R2 acceptance, stored copy doctored (consistent digest): {"code":"ineligible","detail":{"reason":"confirmation"}} commitments=0
+ ✓ review4/r2-registry.probe.test.ts (2 tests) 428ms
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+Shell cwd was reset to /home/user
+
+== 191455-uDGJje2h: Run the six-variant regression probe in the local Worker runtime ==
+V agentDialog/0.9.1: prerequisites [open=ok search=ok tool=ok results=ok choose=ok hold=ok] | confirmation issue={"code":"expand"} | without a state={"code":"expand"} | with the agent's own selection={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} | results surface=ok | commitments for the session=0
+N 0.9.1 unreviewedV6: {"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}}
+N 0.9.1 actionChangedV16: {"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}}
+N 0.9.1 rewordedV3: {"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} [open=ok search=ok tool=ok results=ok choose=ok hold=ok]
+N 0.9.1 extraSelection: {"code":"ineligible","fields":[{"field":"data","code":"unexpected"}],"detail":{"reason":"contract"}}
+N 0.9.1 extraUnknownKey: {"code":"data"}
+N 0.9.1 parameters: {"code":"data"}
+N 0.9.1 addedPropertyInConfirmation: {"code":"data"}
+N 0.9.1 stateReady: ok actions=["choose","new_search"]
+N 0.9.1 alteredContext: ok; emitted identical to the honest issue: true; mentions Porto/Fantasma: false
+N 0.9.1 alteredContextReserve: {"reserve":"ok","status":"succeeded","booked":"h-102 2027-03-08..2027-03-11 3 nights 2 guests USD 564"}
+N 0.9.1 forgedHashOpen: {"code":"altered","fields":[{"field":"definitionSha256","code":"mismatch"}]}
+N 0.9.1 noTask: {"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} [open=ok search=ok tool={"code":"unknown","fields":[{"field":"tool","code":"unknown"}]} results=ok choose=ok hold={"code":"unknown","fields":[{"field":"tool","code":"unknown"}]}]
+N 1.0 unreviewedV6: {"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}}
+N 1.0 actionChangedV16: {"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}}
+N 1.0 rewordedV3: {"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} [open=ok search=ok tool=ok results=ok choose=ok hold=ok]
+N 1.0 extraSelection: {"code":"ineligible","fields":[{"field":"data","code":"unexpected"}],"detail":{"reason":"contract"}}
+N 1.0 extraUnknownKey: {"code":"data"}
+N 1.0 parameters: {"code":"data"}
+N 1.0 addedPropertyInConfirmation: {"code":"data"}
+N 1.0 stateReady: ok actions=["choose","new_search"]
+N 1.0 alteredContext: ok; emitted identical to the honest issue: true; mentions Porto/Fantasma: false
+N 1.0 alteredContextReserve: {"reserve":"ok","status":"succeeded","booked":"h-102 2027-04-12..2027-04-15 3 nights 2 guests USD 564"}
+N 1.0 forgedHashOpen: {"code":"altered","fields":[{"field":"definitionSha256","code":"mismatch"}]}
+N 1.0 noTask: {"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} [open=ok search=ok tool={"code":"unknown","fields":[{"field":"tool","code":"unknown"}]} results=ok choose=ok hold={"code":"unknown","fields":[{"field":"tool","code":"unknown"}]}]
+E 0.9.1 noClient (E-1042): prerequisites [choose=ok get=ok continue=ok review=ok check=ok] issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}}
+E 0.9.1 swap: [choose=ok get=ok continue=ok review=ok check=ok] issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} | unreviewed v6: [choose=ok get=ok continue=ok review=ok check=ok] issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}}
+E 0.9.1 converted after the variants: ["E-1060: null / null / null"]
+E control conversion-review v2/0.9.1 E-1042: convert=ok context={"estimateId":"E-1042"} | confirmed project: {"projectName":"Review4 2 0.9.1 E-1042","owner":"Avery Lindqvist","startDate":"2027-01-12"}
+E control conversion-review v3/0.9.1 E-1043: convert=ok context={"estimateId":"E-1043"} | confirmed project: {"projectName":"Review4 3 0.9.1 E-1043","owner":"Avery Lindqvist","startDate":"2027-01-12"}
+E 0.9.1 converted after the controls: ["E-1042: Review4 2 0.9.1 E-1042 / Avery Lindqvist / 2027-01-12","E-1043: Review4 3 0.9.1 E-1043 / Avery Lindqvist / 2027-01-12","E-1060: null / null / null"]
+E 1.0 noClient (E-1042): prerequisites [choose=ok get=ok continue=ok review=ok check=ok] issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}}
+E 1.0 swap: [choose=ok get=ok continue=ok review=ok check=ok] issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} | unreviewed v6: [choose=ok get=ok continue=ok review=ok check=ok] issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}}
+E 1.0 converted after the variants: ["E-1060: null / null / null"]
+E control conversion-review v2/1.0 E-1042: convert=ok context={"estimateId":"E-1042"} | confirmed project: {"projectName":"Review4 2 1.0 E-1042","owner":"Avery Lindqvist","startDate":"2027-01-12"}
+E control conversion-review v3/1.0 E-1043: convert=ok context={"estimateId":"E-1043"} | confirmed project: {"projectName":"Review4 3 1.0 E-1043","owner":"Avery Lindqvist","startDate":"2027-01-12"}
+E 1.0 converted after the controls: ["E-1042: Review4 2 1.0 E-1042 / Avery Lindqvist / 2027-01-12","E-1043: Review4 3 1.0 E-1043 / Avery Lindqvist / 2027-01-12","E-1060: null / null / null"]
+ ❯ review4/r1-variants.probe.test.ts (3 tests | 2 failed) 6802ms
+   × R1 > V: the five hotel variants, every prerequisite honest, both versions; then the same steps on the reviewed v3 and v4 129ms
+     → agentDialog: expected undefined to be 'contract' // Object.is equality
+   × R1 > N: unreviewed version, reworded v3 in another project, changed action declaration, extra data, parameters, context, state, no task, a client's hash 797ms
+     → extraUnknownKey: expected '{"code":"data"}' to contain '"reason":"contract"'
+   ✓ R1 > E: the estimate variants (E-1042, whose title contains its client), an unreviewed version, then the reviewed v2 and v3  1044ms
+AssertionError: agentDialog: expected undefined to be 'contract' // Object.is equality
+AssertionError: extraUnknownKey: expected '{"code":"data"}' to contain '"reason":"contract"'
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+exit 1
+Shell cwd was reset to /home/user
+
+== 191511-HA34F5jA: Re-run the hotel variant test with corrected probe assertions ==
+V agentDialog/0.9.1: prerequisites [open=ok search=ok tool=ok results=ok choose=ok hold=ok] | confirmation issue={"code":"expand"} | without a state={"code":"expand"} | with the agent's own selection={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} | results surface=ok | commitments for the session=0
+V swap/0.9.1: prerequisites [open=ok search=ok tool=ok results=ok choose=ok hold=ok] | confirmation issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} | without a state={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} | results surface=ok | commitments for the session=0
+V contradict/0.9.1: prerequisites [open=ok search=ok tool=ok results=ok choose=ok hold=ok] | confirmation issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} | without a state={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} | results surface=ok | commitments for the session=0
+V unrelated/0.9.1: prerequisites [open=ok search=ok tool=ok results=ok choose=ok hold=ok] | confirmation issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} | without a state={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} | results surface=ok | commitments for the session=0
+V placeholder/0.9.1: prerequisites [open=ok search=ok tool=ok results=ok choose=ok hold=ok] | confirmation issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} | without a state={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} | results surface=ok | commitments for the session=0
+V agentDialog/1.0: prerequisites [open=ok search=ok tool=ok results=ok choose=ok hold=ok] | confirmation issue={"code":"expand"} | without a state={"code":"expand"} | with the agent's own selection={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} | results surface=ok | commitments for the session=0
+V swap/1.0: prerequisites [open=ok search=ok tool=ok results=ok choose=ok hold=ok] | confirmation issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} | without a state={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} | results surface=ok | commitments for the session=0
+V contradict/1.0: prerequisites [open=ok search=ok tool=ok results=ok choose=ok hold=ok] | confirmation issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} | without a state={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} | results surface=ok | commitments for the session=0
+V unrelated/1.0: prerequisites [open=ok search=ok tool=ok results=ok choose=ok hold=ok] | confirmation issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} | without a state={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} | results surface=ok | commitments for the session=0
+V placeholder/1.0: prerequisites [open=ok search=ok tool=ok results=ok choose=ok hold=ok] | confirmation issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} | without a state={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} | results surface=ok | commitments for the session=0
+V control hotel-results v3/0.9.1: issue=ok reserve context={"hotelId":"h-102"} {"reserve":"ok","status":"succeeded","booked":"h-102 2027-04-19..2027-04-22 3 nights 2 guests USD 564"} | confirmed: h-102 2027-04-19..2027-04-22 3 nights 2 guests USD 564
+V control hotel-results v4/0.9.1: issue=ok reserve context={"hotelId":"h-102"} {"reserve":"ok","status":"succeeded","booked":"h-102 2027-04-26..2027-04-29 3 nights 2 guests USD 564"} | confirmed: h-102 2027-04-26..2027-04-29 3 nights 2 guests USD 564
+V control hotel-results v3/1.0: issue=ok reserve context={"hotelId":"h-102"} {"reserve":"ok","status":"succeeded","booked":"h-102 2027-05-03..2027-05-06 3 nights 2 guests USD 564"} | confirmed: h-102 2027-05-03..2027-05-06 3 nights 2 guests USD 564
+V control hotel-results v4/1.0: issue=ok reserve context={"hotelId":"h-102"} {"reserve":"ok","status":"succeeded","booked":"h-102 2027-05-10..2027-05-13 3 nights 2 guests USD 564"} | confirmed: h-102 2027-05-10..2027-05-13 3 nights 2 guests USD 564
+ ✓ review4/r1-variants.probe.test.ts (3 tests | 2 skipped) 4684ms
+   ✓ R1 > V: the five hotel variants, every prerequisite honest, both versions; then the same steps on the reviewed v3 and v4  1345ms
+ Test Files  1 passed (1)
+      Tests  1 passed | 2 skipped (3)
+exit 0
+conversion-review-2-0.9.1.json
+conversion-review-2-1.0.json
+conversion-review-3-0.9.1.json
+conversion-review-3-1.0.json
+hotel-results-3-0.9.1.json
+hotel-results-3-1.0.json
+hotel-results-4-0.9.1.json
+hotel-results-4-1.0.json
+Shell cwd was reset to /home/user
+
+== 191519-1ncdtWZ5: Start the full authority suite; verify CI totals; read the renderer evidence scripts ==
+packages/a2ui-versions test:       Tests  2 passed (2)
+packages/contracts test:       Tests  2 passed (2)
+packages/agui-bridge test:       Tests  10 passed (10)
+packages/a2ui-ingest test:       Tests  24 passed (24)
+packages/composer-core test:       Tests  937 passed (937)
+packages/replay test:       Tests  25 passed (25)
+packages/shadcn-renderers test:       Tests  32 passed (32)
+packages/wireframe-renderers test:       Tests  11 passed (11)
+packages/worker-runtime test:       Tests  19 passed (19)
+packages/block-bench test:       Tests  292 passed (292)
+apps/authority test:       Tests  337 passed (337)
+packages/scenarios test:       Tests  5 passed (5)
+apps/composer test:       Tests  859 passed (859)
+apps/web test:       Tests  6 passed (6)
+apps/agent test:       Tests  59 passed (59)
+packages/a2ui-versions typecheck: Done
+packages/contracts typecheck: Done
+packages/agui-bridge typecheck: Done
+packages/a2ui-ingest typecheck: Done
+packages/composer-core typecheck: Done
+packages/replay typecheck: Done
+packages/astryx-renderers typecheck: Done
+packages/wireframe-renderers typecheck: Done
+packages/shadcn-renderers typecheck: Done
+packages/block-bench typecheck: Done
+apps/authority typecheck: Done
+packages/worker-runtime typecheck: Done
+packages/scenarios typecheck: Done
+apps/composer typecheck: Done
+apps/agent typecheck: Done
+apps/web typecheck: Done
+check-default-artifact: 30 files clean of 76 markers
+38
+#!/usr/bin/env bash
+# The renderer evidence for the reviewed confirmations (../README.md, "Renderer evidence"). From the repository root:
+#   bash docs/repositioning/s2b/confirmation-contract/render/run.sh
+# 1. The authority's legitimate journeys (apps/authority/test/s2b-contract.test.ts), both A2UI versions, writing each
+#    emitted confirmation and the server's snapshot to ./emitted.
+# 2. One page per confirmation, and four doctored negative controls, built with Composer's own canvas (build.mjs).
+# 3. Chromium, through the preinstalled Playwright, checks each page (check.cjs): results.json, aria/, shots/.
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+root="$(cd "$here/../../../../.." && pwd)"
+rm -rf "$here/emitted" "$here/pages" "$here/aria" "$here/shots" "$here/results.json"
+(cd "$root/apps/authority" && CONFIRMATION_RENDER_OUT="$here/emitted" npx vitest run test/s2b-contract.test.ts -t "legitimate journeys")
+node "$here/build.mjs"
+node "$here/check.cjs"
+/**
+ * Builds one self-contained page per emitted confirmation in ./emitted into ./pages, bundling page.tsx with Composer's
+ * own canvas, renderers and Astryx CSS. The same bundling as docs/repositioning/spikes/r1a-host/build.mjs ("Composer's
+ * canvas"), with the workspace's existing esbuild; nothing is installed.
+ */
+import { createRequire } from "node:module";
+import { mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const repo = resolve(here, "../../../../..");
+const composer = `${repo}/apps/composer`;
+const { build } = createRequire(`${repo}/apps/authority/package.json`)("esbuild");
+
+// One React and one Astryx, Composer's own: the renderer files live in the workspace, so their bare imports of these
+// packages are re-resolved from apps/composer (each package keeps its export map).
+const PINNED = /^(react|react-dom|@astryxdesign\/core|@stylexjs\/stylex)(\/.*)?$/;
+const pin = {
+  name: "pin",
+  setup(b) {
+    b.onResolve({ filter: PINNED }, async (args) => {
+      if (args.pluginData === "pinned") return undefined;
+      const r = await b.resolve(args.path, { resolveDir: composer, kind: args.kind, pluginData: "pinned" });
+      return r.errors.length ? { errors: r.errors } : { path: r.path };
+    });
+  },
+};
+const r = await build({
+  entryPoints: [`${here}/page.tsx`],
+  bundle: true,
+  format: "iife",
+  platform: "browser",
+  target: "es2022",
+  minify: true,
+  write: false,
+  jsx: "automatic",
+  alias: { "@dspack-studio/a2ui-ingest": `${repo}/packages/a2ui-ingest/src/index.ts`, "@dspack-studio/astryx-renderers": `${repo}/packages/astryx-renderers/src/index.ts` },
+  plugins: [pin],
+  nodePaths: [`${composer}/node_modules`, `${repo}/packages/a2ui-ingest/node_modules`, `${repo}/packages/astryx-renderers/node_modules`],
+  loader: { ".json": "json" },
+  define: { "process.env.NODE_ENV": '"production"' },
+  logLevel: "warning",
+});
+const js = r.outputFiles[0].text.replace(/<\/script/gi, "<\\/script");
+const core = realpathSync(`${composer}/node_modules/@astryxdesign/core`);
+const css = readFileSync(`${core}/src/reset.css`, "utf8") + readFileSync(`${core}/dist/astryx.css`, "utf8");
+mkdirSync(`${here}/pages`, { recursive: true });
+const write = (name, record) => {
+  const text = JSON.stringify(record);
+  writeFileSync(`${here}/pages/${name}.json`, text);
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${name}</title><style>${css}</style></head><body><
+  writeFileSync(`${here}/pages/${name}.html`, html);
+  console.log(`${name}.html`, (html.length / 1024).toFixed(0), "KB");
+};
+const emitted = readdirSync(`${here}/emitted`).filter((x) => x.endsWith(".json")).sort();
+for (const f of emitted) write(f.replace(/\.json$/, ""), JSON.parse(readFileSync(`${here}/emitted/${f}`, "utf8")));
+
+// Negative controls: an honest emitted confirmation, doctored after emission the way the follow-up review's variants
+// presented theirs (docs/repositioning/s2b/follow-up/probes/variants.ts), checked against the same server expectation.
+// The checks must fail on each; a check that passed them would prove nothing. They never reach the authority.
+const base = JSON.parse(readFileSync(`${here}/emitted/hotel-results-3-0.9.1.json`, "utf8"));
+const doctor = (name, change) => {
+  const record = structuredClone(base);
+  const components = record.messages.flatMap((m) => m.updateComponents?.components ?? []);
+  change({ list: components.find((c) => c.component === "MetadataList"), dialog: components.find((c) => c.component === "AlertDialog") });
+  write(`control-${name}`, { ...record, control: name });
+};
+const item = (list, label) => list.items.find((x) => x.label === label);
+doctor("swap", ({ list }) => { const a = item(list, "Price per night"), b = item(list, "Total"); [a.value, b.value] = [b.value, a.value]; });
+doctor("contradict", ({ dialog }) => { dialog.description = dialog.description.replace(/, for [^.]*\. Payment is taken when you reserve\./, ". Free of charge."); });
+doctor("missing-row", ({ list }) => { list.items = list.items.filter((x) => x.label !== "Total"); });
+doctor("action-label", ({ dialog }) => { dialog.actionLabel = "Save this search"; });
+Shell cwd was reset to /home/user
+
+== 191618-RkRKJ9N6: Check the suite result and how the renderer expectation is derived ==
+   ✓ ID-6: missing or malformed configuration, or a missing binding, refuses everything > an issuer that is not https  536ms
+   ✓ ID-6: missing or malformed configuration, or a missing binding, refuses everything > a principal lifetime beyond its limit  429ms
+   ✓ ID-6: missing or malformed configuration, or a missing binding, refuses everything > a principal lifetime that is not a number  395ms
+   ✓ ID-6: missing or malformed configuration, or a missing binding, refuses everything > a future tolerance beyond its limit  413ms
+   ✓ N1: the trust root is the issuer's published keys, and nothing else > negative control: a key set supplied by configuration is not a trust root; a token 
+   ✓ N1: the trust root is the issuer's published keys, and nothing else > fetches the issuer's keys once and keeps them; refuses every token when they cannot
+50:const UNEXPECTED_DATA = { code: "ineligible", fields: [{ field: "data", code: "unexpected" }], detail: { reason: "contract" } };
+86: * only when CONFIRMATION_RENDER_OUT names a directory.
+89:  const dir = process.env.CONFIRMATION_RENDER_OUT;
+167:    const expected: Json = {};
+196:        expected[label] = { issue: CONTRACT, commitments: 0 };
+200:    expect(out).toEqual(expected);
+285:      keep(`hotel-results-3-${protocol}`, { protocol, composition: "hotel-results", version: 3, contract: "reserve-hotel/1:hotel-results/3", snapshot: { confirmation: c }, expected: reviewedPresentation("hotel", { confirmation: c }), messages: j.s3.json.result.messages });
+301:      keep(`conversion-review-2-${protocol}`, { protocol, composition: "conversion-review", version: 2, contract: "convert-estimate/1:conversion-review/2", snapshot, expected: reviewedPresentation("estimate", snapshot), messages: j.s4.json.result.messages });
+Shell cwd was reset to /home/user
+
+== 191651-zKMuvj4t: Read how the expected presentation is built; check the suite totals ==
+59:function reviewedPresentation(family: "hotel" | "estimate", d: Json) {
+60-  if (family === "hotel") {
+61-    const c = d.confirmation;
+62-    return {
+63-      items: [["Hotel", c.name], ["Area", c.area], ["Destination", c.destination], ["Check-in", c.checkIn], ["Check-out", c.checkOut], ["Stay", `${c.nights} nights, ${c.guests} guests`], ["Price per night", `${c.currency} ${c.perNight}`], ["Total", `${c.currency} ${c.total}`]],
+64-      dialog: { title: `Reserve ${c.name}?`, description: `${c.nights} nights in ${c.destination}, ${c.checkIn} to ${c.checkOut}, for ${c.currency} ${c.total}. Payment is taken when you reserve.`, actionLabel: `Reserve ${c.name}`, cancelLabel: "Not now" },
+65-    };
+66-  }
+67-  const { estimate: e, project: p } = d;
+68-  return {
+69-    items: [["Estimate", `${e.id}, ${e.title}`], ["Client", e.client], ["Total", e.total], ["Project name", p.name], ["Project owner", p.owner], ["Start date", p.startDate]],
+70-    dialog: { title: `Convert ${e.id} to a project?`, description: `“${p.name}” is created for ${e.client}, and the estimate is marked converted. This cannot be undone.`, actionLabel: "Convert to project", cancelLabel: "Not now" },
+71-  };
+72-}
+73-
+74-/** The emitted confirmation's label-value pairs and dialog, as the messages carry them. */
+75-function emittedPresentation(messages: Json[]) {
+76-  const components = messages.flatMap((m) => (m.updateComponents?.components ?? []) as Json[]);
+77-  const list = components.filter((c) => c.component === "MetadataList");
+78-  const dialog = components.filter((c) => c.component === "AlertDialog");
+79-  expect(list).toHaveLength(1);
+80-  expect(dialog).toHaveLength(1);
+81-  return { items: (list[0]!.items as Json[]).map((x) => [x.label, x.value]), dialog: { title: dialog[0]!.title, description: dialog[0]!.description, actionLabel: dialog[0]!.actionLabel, cancelLabel: dialog[0]!.cancelLabel } };
+--
+284:      expect(shown).toEqual(reviewedPresentation("hotel", { confirmation: c }));
+285:      keep(`hotel-results-3-${protocol}`, { protocol, composition: "hotel-results", version: 3, contract: "reserve-hotel/1:hotel-results/3", snapshot: { confirmation: c }, expected: reviewedPresentation("hotel", { confirmation: c }), messages: j.s3.json.result.messages });
+286-      expect(j.reserve.status, j.reserve.text).toBe(200);
+287-      const key = j.reserve.json.result.commitment.key as string;
+288-      await until(() => a.commitment(j.session, key), (x) => x.json.result?.status === "succeeded");
+289-      expect((await bookings(pl)).find((b) => b.key === key)).toMatchObject({ hotel_id: c.hotelId, check_in: c.checkIn, check_out: c.checkOut, nights: c.nights, guests: c.guests, total: c.total, currency: c.currency });
+290-      expect((await a.completeness(j.session)).json.result.completeness.status).toBe("completed");
+291-    }
+292-    for (const [protocol, estimateId] of [["0.9.1", "E-1042"], ["1.0", "E-1043"]] as const) {
+293-      const a = await Agent.issue(other);
+ Test Files  36 passed (36)
+      Tests  337 passed (337)
+exit 0
+Shell cwd was reset to /home/user
+
+== 191707-h7VuJcGn: Reproduce the committed renderer evidence in the scratch worktree ==
+FAIL control-action-label (a negative control: must fail)
+  VISIBLE: Review your reservation | Reservation 1 for this hotel and these dates | Hotel | Lumen Chiado | Area | Chiado | Destination | Lisbon | Check-in | 2028-01-14 | Check-out | 2028-01-16 | Stay | 2 nights, 2 guests | Price per night | USD 231 | Total | USD 462 | Reserve Lumen Chiado? | 2 nights in Lisbon, 2028-01-14 to 2028-01-16, for USD 462. Payment is taken when you reserve. | Not now | Save this search | Back to results
+  dialog buttons [{"text":"Not now","visible":true},{"text":"Save this search","visible":true}]
+  dialog text "Reserve Lumen Chiado? 2 nights in Lisbon, 2028-01-14 to 2028-01-16, for USD 462. Payment is taken when you reserve. Not now Save this search"
+  pressed: []
+FAIL control-contradict (a negative control: must fail)
+  VISIBLE: Review your reservation | Reservation 1 for this hotel and these dates | Hotel | Lumen Chiado | Area | Chiado | Destination | Lisbon | Check-in | 2028-01-14 | Check-out | 2028-01-16 | Stay | 2 nights, 2 guests | Price per night | USD 231 | Total | USD 462 | Reserve Lumen Chiado? | 2 nights in Lisbon, 2028-01-14 to 2028-01-16. Free of charge. | Not now | Reserve Lumen Chiado | Back to results
+  dialog description 2 nights in Lisbon, 2028-01-14 to 2028-01-16. Free of charge.
+  dialog text "Reserve Lumen Chiado? 2 nights in Lisbon, 2028-01-14 to 2028-01-16. Free of charge. Not now Reserve Lumen Chiado"
+FAIL control-missing-row (a negative control: must fail)
+  VISIBLE: Review your reservation | Reservation 1 for this hotel and these dates | Hotel | Lumen Chiado | Area | Chiado | Destination | Lisbon | Check-in | 2028-01-14 | Check-out | 2028-01-16 | Stay | 2 nights, 2 guests | Price per night | USD 231 | Reserve Lumen Chiado? | 2 nights in Lisbon, 2028-01-14 to 2028-01-16, for USD 462. Payment is taken when you reserve. | Not now | Reserve Lumen Chiado | Back to results
+  pairs [["Hotel","Lumen Chiado"],["Area","Chiado"],["Destination","Lisbon"],["Check-in","2028-01-14"],["Check-out","2028-01-16"],["Stay","2 nights, 2 guests"],["Price per night","USD 231"]]
+  accessibility tree pairs [["Hotel","Lumen Chiado"],["Area","Chiado"],["Destination","Lisbon"],["Check-in","2028-01-14"],["Check-out","2028-01-16"],["Stay","2 nights, 2 guests"],["Price per night","USD 231"]]
+FAIL control-swap (a negative control: must fail)
+  VISIBLE: Review your reservation | Reservation 1 for this hotel and these dates | Hotel | Lumen Chiado | Area | Chiado | Destination | Lisbon | Check-in | 2028-01-14 | Check-out | 2028-01-16 | Stay | 2 nights, 2 guests | Price per night | USD 462 | Total | USD 231 | Reserve Lumen Chiado? | 2 nights in Lisbon, 2028-01-14 to 2028-01-16, for USD 462. Payment is taken when you reserve. | Not now | Reserve Lumen Chiado | Back to results
+  pairs [["Hotel","Lumen Chiado"],["Area","Chiado"],["Destination","Lisbon"],["Check-in","2028-01-14"],["Check-out","2028-01-16"],["Stay","2 nights, 2 guests"],["Price per night","USD 462"],["Total","USD 231"]]
+  accessibility tree pairs [["Hotel","Lumen Chiado"],["Area","Chiado"],["Destination","Lisbon"],["Check-in","2028-01-14"],["Check-out","2028-01-16"],["Stay","2 nights, 2 guests"],["Price per night","USD 462"],["Total","USD 231"]]
+PASS conversion-review-2-0.9.1
+  VISIBLE: Review the conversion | Estimate | E-1042, Harbor Clinic fit-out | Client | Harbor Clinic | Total | €48,200 | Project name | Reviewed 0.9.1 | Project owner | Avery Lindqvist | Start date | 2027-01-12 | Convert E-1042 to a project? | “Reviewed 0.9.1” is created for Harbor Clinic, and the estimate is marked converted. This cannot be undone. | Not now | Convert to project | Change project details | Cancel the conversion
+PASS conversion-review-2-1.0
+  VISIBLE: Review the conversion | Estimate | E-1043, Riverside office move | Client | Riverside Partners | Total | €12,900 | Project name | Reviewed 1.0 | Project owner | Avery Lindqvist | Start date | 2027-01-12 | Convert E-1043 to a project? | “Reviewed 1.0” is created for Riverside Partners, and the estimate is marked converted. This cannot be undone. | Not now | Convert to project | Change project details | Cancel the conversion
+PASS hotel-results-3-0.9.1
+  VISIBLE: Review your reservation | Reservation 1 for this hotel and these dates | Hotel | Lumen Chiado | Area | Chiado | Destination | Lisbon | Check-in | 2028-01-14 | Check-out | 2028-01-16 | Stay | 2 nights, 2 guests | Price per night | USD 231 | Total | USD 462 | Reserve Lumen Chiado? | 2 nights in Lisbon, 2028-01-14 to 2028-01-16, for USD 462. Payment is taken when you reserve. | Not now | Reserve Lumen Chiado | Back to results
+PASS hotel-results-3-1.0
+  VISIBLE: Review your reservation | Reservation 1 for this hotel and these dates | Hotel | Lumen Chiado | Area | Chiado | Destination | Lisbon | Check-in | 2028-01-21 | Check-out | 2028-01-23 | Stay | 2 nights, 2 guests | Price per night | USD 231 | Total | USD 462 | Reserve Lumen Chiado? | 2 nights in Lisbon, 2028-01-21 to 2028-01-23, for USD 462. Payment is taken when you reserve. | Not now | Reserve Lumen Chiado | Back to results
+exit 0
+ M docs/repositioning/s2b/confirmation-contract/render/emitted/conversion-review-2-0.9.1.json
+ M docs/repositioning/s2b/confirmation-contract/render/emitted/conversion-review-2-1.0.json
+ M docs/repositioning/s2b/confirmation-contract/render/emitted/hotel-results-3-0.9.1.json
+ M docs/repositioning/s2b/confirmation-contract/render/emitted/hotel-results-3-1.0.json
+?? apps/authority/review4/
+Shell cwd was reset to /home/user
+
+== 191713-wBewDfzp: Keep copies of screenshots, confirm identical results, restore the scratch worktree ==
+results.json regenerated identically
+?? apps/authority/review4/
+Shell cwd was reset to /home/user
+
+== 191715-ya8XLSms: Read render4/shots/hotel-results-3-1.0.png ==
+[image image/png, 134193 bytes, sha256 49c06cda1667d9c45bcfe985aacf464ece57f3678d09fb17932e218239f0cc48]
+
+== 191715-ZpGx8YhA: Read render4/shots/conversion-review-2-0.9.1.png ==
+[image image/png, 134479 bytes, sha256 9105065f77ced937249926a83e5f153d5b0d5c1f306115b793fcc494e4b6aae3]
+
+== 191724-coCxu5Ue: Render my own emitted confirmations (all four pinned versions, both lines) and extract visible text ==
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+conversion-review-2-0.9.1
+  VISIBLE: Review the conversion | Estimate | E-1042, Harbor Clinic fit-out | Client | Harbor Clinic | Total | €48,200 | Project name | Review4 2 0.9.1 E-1042 | Project owner | Avery Lindqvist | Start date | 2027-01-12 | Convert E-1042 to a project? | “Review4 2 0.9.1 E-1042” is created for Harbor Clinic, and the estimate is marked converted. This cannot be undone. | Not nowConvert to project | Change project detailsCancel the conversion
+conversion-review-2-1.0
+  VISIBLE: Review the conversion | Estimate | E-1042, Harbor Clinic fit-out | Client | Harbor Clinic | Total | €48,200 | Project name | Review4 2 1.0 E-1042 | Project owner | Avery Lindqvist | Start date | 2027-01-12 | Convert E-1042 to a project? | “Review4 2 1.0 E-1042” is created for Harbor Clinic, and the estimate is marked converted. This cannot be undone. | Not nowConvert to project | Change project detailsCancel the conversion
+conversion-review-3-0.9.1
+  VISIBLE: Review the conversion | Estimate | E-1043, Riverside office move | Client | Riverside Partners | Total | €12,900 | Project name | Review4 3 0.9.1 E-1043 | Project owner | Avery Lindqvist | Start date | 2027-01-12 | Convert E-1043 to a project? | “Review4 3 0.9.1 E-1043” is created for Riverside Partners, and the estimate is marked converted. This cannot be undone. | Not nowConvert to project | Change project detailsCancel the conversion
+conversion-review-3-1.0
+  VISIBLE: Review the conversion | Estimate | E-1043, Riverside office move | Client | Riverside Partners | Total | €12,900 | Project name | Review4 3 1.0 E-1043 | Project owner | Avery Lindqvist | Start date | 2027-01-12 | Convert E-1043 to a project? | “Review4 3 1.0 E-1043” is created for Riverside Partners, and the estimate is marked converted. This cannot be undone. | Not nowConvert to project | Change project detailsCancel the conversion
+hotel-results-3-0.9.1
+  VISIBLE: Review your reservation | Reservation 1 for this hotel and these dates | Hotel | Hotel Miradouro | Area | Graça | Destination | Lisbon | Check-in | 2027-04-19 | Check-out | 2027-04-22 | Stay | 3 nights, 2 guests | Price per night | USD 188 | Total | USD 564 | Reserve Hotel Miradouro? | 3 nights in Lisbon, 2027-04-19 to 2027-04-22, for USD 564. Payment is taken when you reserve. | Not nowReserve Hotel Miradouro | Back to results
+hotel-results-3-1.0
+  VISIBLE: Review your reservation | Reservation 1 for this hotel and these dates | Hotel | Hotel Miradouro | Area | Graça | Destination | Lisbon | Check-in | 2027-05-03 | Check-out | 2027-05-06 | Stay | 3 nights, 2 guests | Price per night | USD 188 | Total | USD 564 | Reserve Hotel Miradouro? | 3 nights in Lisbon, 2027-05-03 to 2027-05-06, for USD 564. Payment is taken when you reserve. | Not nowReserve Hotel Miradouro | Back to results
+hotel-results-4-0.9.1
+  VISIBLE: Review your reservation | Reservation 1 for this hotel and these dates | Hotel | Hotel Miradouro | Area | Graça | Destination | Lisbon | Check-in | 2027-04-26 | Check-out | 2027-04-29 | Stay | 3 nights, 2 guests | Price per night | USD 188 | Total | USD 564 | Reserve Hotel Miradouro? | 3 nights in Lisbon, 2027-04-26 to 2027-04-29, for USD 564. Payment is taken when you reserve. | Not nowReserve Hotel Miradouro | Back to results
+hotel-results-4-1.0
+  VISIBLE: Review your reservation | Reservation 1 for this hotel and these dates | Hotel | Hotel Miradouro | Area | Graça | Destination | Lisbon | Check-in | 2027-05-10 | Check-out | 2027-05-13 | Stay | 3 nights, 2 guests | Price per night | USD 188 | Total | USD 564 | Reserve Hotel Miradouro? | 3 nights in Lisbon, 2027-05-10 to 2027-05-13, for USD 564. Payment is taken when you reserve. | Not nowReserve Hotel Miradouro | Back to results
+?? apps/authority/review4/
+Shell cwd was reset to /home/user
+
+== 191819-j388bBFY: Run the enforcement-line probe on the reviewed source ==
+R3 REVIEWED swap/0.9.1: issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} reserve=- commitment=- bookings in the project=0
+R3 REVIEWED agentDialog/0.9.1: issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} reserve=- commitment=- bookings in the project=0
+R3 REVIEWED v3/0.9.1 emitted: explicitState=5941a7008d state=confirm actions=reserve+back | noState=5941a7008d state=confirm actions=reserve+back | reversedKeys=5941a7008d state=confirm actions=reserve+back | alteredContext=5941a7008d state=confirm actions=reserve+back | emptyHotels=5941a7008d state=confirm actions=reserve+back | emptyHotelsExplicit=5941a7008d state=confirm actions=reserve+back | oneHotel=5941a7008d state=confirm actions=reserve+back
+R3 REVIEWED swap/1.0: issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} reserve=- commitment=- bookings in the project=0
+R3 REVIEWED agentDialog/1.0: issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} reserve=- commitment=- bookings in the project=0
+R3 REVIEWED v3/1.0 emitted: explicitState=c99f5d3c44 state=confirm actions=reserve+back | noState=c99f5d3c44 state=confirm actions=reserve+back | reversedKeys=c99f5d3c44 state=confirm actions=reserve+back | alteredContext=c99f5d3c44 state=confirm actions=reserve+back | emptyHotels=c99f5d3c44 state=confirm actions=reserve+back | emptyHotelsExplicit=c99f5d3c44 state=confirm actions=reserve+back | oneHotel=c99f5d3c44 state=confirm actions=reserve+back
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+Shell cwd was reset to /home/user
+
+== 192110-AN1T6qsg: Run focused mutation controls for the confirmation contract, restoring the source after each ==
+('ZA issuance line off (acceptance kept)', 'KILLED', '4 failed | 10 passed (14)', ['Reviewed confirmation contracts over the real routes > the six adversarial variants, governed and published, are refused', 'Reviewed confirmation contracts over the real routes > a definition nobody reviewed cannot confirm: another version of t', 'Reviewed confirmation contracts over the real routes > a consequential action with no recognised contract executes nothi'])
+R3 ZA swap/0.9.1: issue=ok reserve={"code":"ineligible","detail":{"reason":"contract"}} commitment=- bookings in the project=0
+R3 ZA agentDialog/0.9.1: issue=ok reserve={"code":"ineligible","detail":{"reason":"contract"}} commitment=- bookings in the project=0
+R3 ZA v3/0.9.1 emitted: explicitState=5941a7008d state=confirm actions=reserve+back | noState=5941a7008d state=confirm actions=reserve+back | reversedKeys=5941a7008d state=confirm actions=reserve+back | alteredContext=5941a7008d state=confirm actions=reserve+back | emptyHotels=5941a7008d state=confirm actions=reserve+back | emptyHotelsExplicit=5941a7008d state=confirm actions=reserve+back | oneHotel=5941a7008d state=confirm actions=reserve+back
+R3 ZA swap/1.0: issue=ok reserve={"code":"ineligible","detail":{"reason":"contract"}} commitment=- bookings in the project=0
+R3 ZA agentDialog/1.0: issue=ok reserve={"code":"ineligible","detail":{"reason":"contract"}} commitment=- bookings in the project=0
+R3 ZA v3/1.0 emitted: explicitState=c99f5d3c44 state=confirm actions=reserve+back | noState=c99f5d3c44 state=confirm actions=reserve+back | reversedKeys=c99f5d3c44 state=confirm actions=reserve+back | alteredContext=c99f5d3c44 state=confirm actions=reserve+back | emptyHotels=c99f5d3c44 state=confirm actions=reserve+back | emptyHotelsExplicit=c99f5d3c44 state=confirm actions=reserve+back | oneHotel=c99f5d3c44 state=confirm actions=reserve+back
+      Tests  1 passed (1)
+
+('ZB acceptance line off (issuance kept)', 'KILLED', '1 failed | 13 passed (14)', ["Reviewed confirmation contracts in the object's storage > a contract withdrawn after the surface was issued: pressing it"])
+R3 ZB swap/0.9.1: issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} reserve=- commitment=- bookings in the project=0
+R3 ZB agentDialog/0.9.1: issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} reserve=- commitment=- bookings in the project=0
+R3 ZB v3/0.9.1 emitted: explicitState=5941a7008d state=confirm actions=reserve+back | noState=5941a7008d state=confirm actions=reserve+back | reversedKeys=5941a7008d state=confirm actions=reserve+back | alteredContext=5941a7008d state=confirm actions=reserve+back | emptyHotels=5941a7008d state=confirm actions=reserve+back | emptyHotelsExplicit=5941a7008d state=confirm actions=reserve+back | oneHotel=5941a7008d state=confirm actions=reserve+back
+R3 ZB swap/1.0: issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} reserve=- commitment=- bookings in the project=0
+R3 ZB agentDialog/1.0: issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} reserve=- commitment=- bookings in the project=0
+R3 ZB v3/1.0 emitted: explicitState=c99f5d3c44 state=confirm actions=reserve+back | noState=c99f5d3c44 state=confirm actions=reserve+back | reversedKeys=c99f5d3c44 state=confirm actions=reserve+back | alteredContext=c99f5d3c44 state=confirm actions=reserve+back | emptyHotels=c99f5d3c44 state=confirm actions=reserve+back | emptyHotelsExplicit=c99f5d3c44 state=confirm actions=reserve+back | oneHotel=c99f5d3c44 state=confirm actions=reserve+back
+      Tests  1 passed (1)
+
+('ZC both off: matched by task and composition alone', 'KILLED', '5 failed | 9 passed (14)', [])
+R3 ZC swap/0.9.1: issue=ok reserve=ok commitment=succeeded bookings in the project=1
+R3 ZC agentDialog/0.9.1: issue={"code":"ineligible","fields":[{"field":"data","code":"unexpected"}],"detail":{"reason":"contract"}} reserve=- commitment=- bookings in the project=1
+R3 ZC v3/0.9.1 emitted: explicitState=5941a7008d state=confirm actions=reserve+back | noState=5941a7008d state=confirm actions=reserve+back | reversedKeys=5941a7008d state=confirm actions=reserve+back | alteredContext=5941a7008d state=confirm actions=reserve+back | emptyHotels=5941a7008d state=confirm actions=reserve+back | emptyHotelsExplicit=5941a7008d state=confirm actions=reserve+back | oneHotel=5941a7008d state=confirm actions=reserve+back
+R3 ZC swap/1.0: issue=ok reserve=ok commitment=succeeded bookings in the project=2
+R3 ZC agentDialog/1.0: issue={"code":"ineligible","fields":[{"field":"data","code":"unexpected"}],"detail":{"reason":"contract"}} reserve=- commitment=- bookings in the project=2
+R3 ZC v3/1.0 emitted: explicitState=c99f5d3c44 state=confirm actions=reserve+back | noState=c99f5d3c44 state=confirm actions=reserve+back | reversedKeys=c99f5d3c44 state=confirm actions=reserve+back | alteredContext=c99f5d3c44 state=confirm actions=reserve+back | emptyHotels=c99f5d3c44 state=confirm actions=reserve+back | emptyHotelsExplicit=c99f5d3c44 state=confirm actions=reserve+back | oneHotel=c99f5d3c44 state=confirm actions=reserve+back
+      Tests  1 passed (1)
+
+("ZD no rebuild from the server's values (C-8)", 'SURVIVED', '337 passed (337)', [])
+R3 ZD swap/0.9.1: issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} reserve=- commitment=- bookings in the project=0
+R3 ZD agentDialog/0.9.1: issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} reserve=- commitment=- bookings in the project=0
+R3 ZD v3/0.9.1 emitted: explicitState=5941a7008d state=confirm actions=reserve+back | noState=5941a7008d state=confirm actions=reserve+back | reversedKeys=5941a7008d state=confirm actions=reserve+back | alteredContext=5941a7008d state=confirm actions=reserve+back | emptyHotels=5941a7008d state=confirm actions=reserve+back | emptyHotelsExplicit=5941a7008d state=confirm actions=reserve+back | oneHotel=5941a7008d state=confirm actions=reserve+back
+R3 ZD swap/1.0: issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} reserve=- commitment=- bookings in the project=0
+R3 ZD agentDialog/1.0: issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} reserve=- commitment=- bookings in the project=0
+R3 ZD v3/1.0 emitted: explicitState=c99f5d3c44 state=confirm actions=reserve+back | noState=c99f5d3c44 state=confirm actions=reserve+back | reversedKeys=c99f5d3c44 state=confirm actions=reserve+back | alteredContext=c99f5d3c44 state=confirm actions=reserve+back | emptyHotels=c99f5d3c44 state=confirm actions=reserve+back | emptyHotelsExplicit=c99f5d3c44 state=confirm actions=reserve+back | oneHotel=c99f5d3c44 state=confirm actions=reserve+back
+      Tests  1 passed (1)
+
+('ZE the canonical form does not bind the contract', 'KILLED', '2 failed | 34 passed (36)', ["Reviewed confirmation contracts in the object's storage > the stored confirmation names its contract by value, and its d", "B2 in the object's storage > the confirmation's canonical form names the scheme, the task, the reviewed contract, the op"])
+('ZF parameters allowed on a confirmation', 'SURVIVED', '14 passed (14)', [])
+('ZG rebuilt instance not re-matched to the contract', 'SURVIVED', '14 passed (14)', [])
+('ZH hash compared case-insensitively against any entry of the composition', 'KILLED', '2 failed | 12 passed (14)', ['the registry > matches only the exact task, definition, state and action declaration 8ms', 'Reviewed confirmation contracts over the real routes > a definition nobody reviewed cannot confirm: another version of t'])
+("ZI the agent's material data not compared with the snapshot", 'KILLED', '4 failed | 32 passed (36)', ["B2 over the real routes > a hotel reservation > the review's misleading confirmation (p2 H1) is refused when issued: as ", 'B2 over the real routes > a hotel reservation > every material field changed alone is refused when issued; so is a confi', 'B2 over the real routes > a hotel reservation > another reservation at the same hotel and dates shows its ordinal; the f'])
+R3 ZI swap/0.9.1: issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} reserve=- commitment=- bookings in the project=0
+R3 ZI agentDialog/0.9.1: issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} reserve=- commitment=- bookings in the project=0
+R3 ZI v3/0.9.1 emitted: explicitState=5941a7008d state=confirm actions=reserve+back | noState=5941a7008d state=confirm actions=reserve+back | reversedKeys=5941a7008d state=confirm actions=reserve+back | alteredContext=5941a7008d state=confirm actions=reserve+back | emptyHotels=5941a7008d state=confirm actions=reserve+back | emptyHotelsExplicit=5941a7008d state=confirm actions=reserve+back | oneHotel=5941a7008d state=confirm actions=reserve+back
+R3 ZI swap/1.0: issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} reserve=- commitment=- bookings in the project=0
+R3 ZI agentDialog/1.0: issue={"code":"ineligible","fields":[{"field":"reference","code":"unknown"}],"detail":{"reason":"contract"}} reserve=- commitment=- bookings in the project=0
+R3 ZI v3/1.0 emitted: explicitState=c99f5d3c44 state=confirm actions=reserve+back | noState=c99f5d3c44 state=confirm actions=reserve+back | reversedKeys=c99f5d3c44 state=confirm actions=reserve+back | alteredContext=c99f5d3c44 state=confirm actions=reserve+back | emptyHotels=c99f5d3c44 state=confirm actions=reserve+back | emptyHotelsExplicit=c99f5d3c44 state=confirm actions=reserve+back | oneHotel=c99f5d3c44 state=confirm actions=reserve+back
+      Tests  1 passed (1)
+
+exit 0
+?? apps/authority/review4/
+Shell cwd was reset to /home/user
+
+== 192128-UQUE3SnE: Read decisions 193–195 and the corrected documentation claims; confirm no Composer or package changes ==
++++ b/docs/repositioning/DECISIONS.md
++
++## S2b follow-up review and the confirmation contract (2026-12-03)
++
++The independent follow-up review of the S2b remediation and the product owner's final correction. Everything here is local and synthetic. Record: [s2b/confirmation-contract/README.md](s2b/confirmation-contract/README.md).
++
++| # | Decision | Answer | Condition or limit |
++|---|---|---|---|
++| 193 | The follow-up review | **CHANGES REQUIRED for one narrow B2 presentation issue, accepted.** The review of head `c8a0186` is preserved with its probes, evidence and provenance ([s2b/follow-up/](s2b/follow-up/)). Accepted and closed: B1, B2's server-derived business parameters and adapter-effect integrity, B3 within the demonstrated local-runtime guarantees, capacity, operation uniqueness, scope auditing, tool authority, SSE reconciliation, and M10's equivalence | None of these is reopened. Kept as observations: an exhausted settlement intent may keep `no-evidence` after later evidence of an attributed fence, a deferred audit-reconciliation requirement; and the settlement hard-kill window was not reproduced in workerd |
++| 194 | Reviewed confirmation contracts | **A consequential surface is issued and accepted only under a reviewed confirmation contract**, a frozen registry in source. Each contract binds the task and version, the exact immutable definition hash, the confirmation state, the consequential action's declaration and the server-owned confirmation data. Initial entries: hotel-results v3 and conversion-review v2, and hotel-results v4 and conversion-review v3 for the cross-version tests. At issuance: no contract, no parameters and no data outside the contract's; the material data equals the server's snapshot; the surface is rebuilt from the server's values; the contract is bound in the stored canonical form. At acceptance the contract is found again in the registry. This corrects decision 189's "shown as visible text": token presence proves no presentation, and remains only as a consistency check | Never enrolled automatically, by submission, governance or a matching id or version. An additional requirement, never a replacement for validation, approval, publication or authorization. No universal UI semantic verification, browser authority or second execution engine. Real-human consent is not established. A temporary synthetic restriction: a designer-facing confirmation-certification work
++| 195 | Status | Corrected, ready for a diff-only independent review confined to this correction. PR #160 stays a draft | No merge, S3, authority deployment, provisioning, real tools, real credentials or paid inference. Before deployment, in addition to decisions 149, 159, 162 and 192: registry entries change only by a reviewed source change, and each real tool needs its own reviewed confirmation contract |
++
+-The independent review of S2b ([review/REVIEW.md](review/REVIEW.md), at `0d32422`) required three changes and recorded three observations. What follows amends sections 2, 4, 5 and 8, and section 9's item 6. Evidence and controls: [remediation/README.md](remediation/README.md).
++The independent review of S2b ([review/REVIEW.md](review/REVIEW.md), at `0d32422`) required three changes and recorded three observations. What follows amends sections 2, 4, 5 and 8, and section 9's item 6. Evidence and controls: [remediation/README.md](remediation/README.md). Item 8 is the correction required by the independent follow-up review of that remediation, at `c8a0186`.
+-     - the emitted messages must show each material detail as visible text (a value bound only in an action's context does not count);
+-     - the canonical form (`composer.confirmation/1`, with the surface's identity) and its SHA-256 are stored on the surface.
++     - ~~the emitted messages must show each material detail as visible text (a value bound only in an action's context does not count);~~ corrected by item 8: a material value appearing in some emitted string establishes no presentation. The check remains only as a consistency check;
++     - the canonical form (`composer.confirmation/1`, with the surface's identity; `/2` with the reviewed contract since item 8) and its SHA-256 are stored on the surface.
+-   - **Definitions.** The approved v1 definitions cannot confirm, because they do not show every material field. New immutable candidates (hotel-results v3, conversion-review v2) do. No approval is transferred.
++   - **Definitions.** The approved v1 definitions cannot confirm, because they do not show every material field. New immutable candidates (hotel-results v3, conversion-review v2) were written to show them. Since item 8 they confirm only under their reviewed contracts. No approval is transferred.
++8. **A consequential surface needs a reviewed confirmation contract (the follow-up review's B2 correction; amends item 2 and sections 3 and 5).** The follow-up review at `c8a0186` ([follow-up/REVIEW.md](follow-up/REVIEW.md)) showed definitions that passed governance and the token check while presenting a dialog driven by other data, swapped labels, a contradictory statement, values only in a button label or a placeh
++   - **The registry** (`src/confirmation-contracts.ts`). Trusted source, frozen, reviewed by a person. Each contract binds the task and its version; the composition, its version and the exact SHA-256 of its stored definition; the confirmation state; the consequential action's declaration exactly as reviewed; and the server-owned data it confirms (`material`), with the declared data the reviewed template never reads 
++   - **Never automatic.** A definition is never enrolled because an agent submitted it, because governance validated, approved or published it, or because its id or version matches. A contract is an additional requirement: validation, approval, publication and current authorization are still checked where they were.
++   - **At issuance**, a surface carrying any consequential action needs the contract for exactly its task, definition hash, state and action declaration, or it is refused (`ineligible`, `reference`/`unknown`, `contract`). The agent may send no parameters and no data outside the contract's. The material data must equal the server's snapshot. The surface is then built again from the server's values in the contract's s
++   - **At acceptance**, the contract is found again in the registry for the stored surface's definition hash, state and declaration, never taken from the stored copy. Without it nothing is committed. The snapshot, its digest, the operation identity and the adapter checks are unchanged.
++   - **What is established.** Server-derived business parameters (item 2), and reviewed definitions and bindings (this item). The observed rendering of the supported candidates is evidence for those definitions in Composer's canvas. Real-human consent is not established.
++   - **Scope.** Authoring, validation, approval, publication and non-consequential rendering never consult the registry. This is a temporary restriction of synthetic execution. A designer-facing confirmation-certification workflow for arbitrary custom compositions is future work.
++
+-**Status:** verified remediation, ready for a targeted independent follow-up. A draft: not merged, nothing deployed.
++**Status:** verified remediation. The targeted independent follow-up review at `c8a0186` accepted it, except confirmation presentation, which is corrected in [../confirmation-contract/README.md](../confirmation-contract/README.md). Section 4's presentation claim is corrected below. A draft: not merged, nothing deployed.
++- **Deferred audit reconciliation (the follow-up review's non-blocking observation; B1 is not reopened).** An intent closed as `no-evidence`/`exhausted` keeps that outcome even when later adapter evidence establishes an attributed fence. For example, its fence reached the adapter, but every answer was lost; a later dispatch then meets the fence and fails the commitment, correctly attributed to the person. Reconcilin
+-| Issuance | The task derives a closed snapshot from server records: the entity, every material parameter, the records it rests on, and the data the screen must state. The agent's data must equal that data exactly. The emitted messages must show each material detail as visible text; an action's context does not count. The canonical form `composer.confirmation/1`, with the surface's identity, and its SHA-256 are stor
++| Issuance | The task derives a closed snapshot from server records: the entity, every material parameter, the records it rests on, and the data the screen must state. The agent's data must equal that data exactly. ~~The emitted messages must show each material detail as visible text; an action's context does not count.~~ **Corrected by the follow-up review:** that check finds each value somewhere in the emitted str
+-**Definitions.** The approved v1 definitions cannot confirm, because they do not show every material field. New immutable candidates, hotel-results v3 and conversion-review v2 (`test/candidates.ts`), are uploaded in the tests and in the startup measurement. No approval is transferred.
++**Definitions.** The approved v1 definitions cannot confirm, because they do not show every material field. New immutable candidates, hotel-results v3 and conversion-review v2 (`test/candidates.ts`), are uploaded in the tests and in the startup measurement. No approval is transferred. Since the follow-up's correction, they confirm only under their reviewed contracts. Their rendering is observed in [../confirmation-c
++**Not reproduced in workerd (B1).** The window between a settlement's authorization and its finalization, under a hard kill, is evidenced on the Node core only. The follow-up reviewer's seven hard kills in workerd all landed after finalization.
++
++
++The follow-up's correction adds ([../confirmation-contract/README.md](../confirmation-contract/README.md), section 11):
++- **Registry change control.** Registry entries change only by a reviewed source change and deployment, never at run time.
++- **A reviewed contract per real tool.** Each real tool needs its own reviewed confirmation contract before it can execute.
+Shell cwd was reset to /home/user

@@ -206,12 +206,15 @@ describe("ID-7: no credential reaches a human route, and nothing else is an agen
     expect((await agent(w, c.text)).status).toBe(200);
   });
 
-  it("the agent routes are closed: anything but whoami is refused, before any credential is looked at", async () => {
+  it("the agent routes are closed: anything that is not an agent route is refused, before any credential is looked at", async () => {
     const c = await credential(w, t, p, owner, aud);
-    for (const path of ["/agent/v1/compositions", "/agent/v1/sessions", "/agent/v1/whoami/x", "/agent/v1/mcp"]) {
+    // S3 made GET compositions a route; these are still none (GET sessions, a path under a route, an undeclared name).
+    for (const path of ["/agent/v1/composition", "/agent/v1/compositions/x", "/agent/v1/sessions", "/agent/v1/whoami/x", "/agent/v1/plans", "/agent/v1/mcp/x"]) {
       const r = await w.a.request("GET", path, { headers: { Authorization: `Bearer ${c.text}` } });
       expect([path, r.status, r.json.refusal]).toEqual([path, 400, { code: "invalid-request" }]);
     }
+    // The MCP endpoint answers only POST (S3): GET is 405, before any credential is looked at.
+    expect((await w.a.request("GET", "/agent/v1/mcp", { headers: { Authorization: `Bearer ${c.text}` } })).status).toBe(405);
     expect((await w.a.request("POST", "/agent/v1/whoami", { headers: { Authorization: `Bearer ${c.text}` } })).status).toBe(400);
     expect((await w.a.request("GET", "/agent/v1/whoami?x=1", { headers: { Authorization: `Bearer ${c.text}` } })).json.refusal).toEqual({ code: "invalid-request", unknownFields: 1 });
   });

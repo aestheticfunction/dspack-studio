@@ -1,0 +1,1202 @@
+{
+ "protocolVersion": "0.9.1",
+ "task": "convert-estimate",
+ "delivery": "agui",
+ "entries": [
+  {
+   "n": 1,
+   "step": "0.9.1/convert-estimate/agui: session",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions",
+    "headers": {
+     "content-type": "application/json",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "protocolVersion": "0.9.1",
+     "task": {
+      "id": "convert-estimate",
+      "version": 1
+     },
+     "references": [
+      {
+       "composition": "estimate-review",
+       "version": 1,
+       "definitionSha256": "29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58"
+      },
+      {
+       "composition": "project-setup",
+       "version": 1,
+       "definitionSha256": "b0f5322e75f893a3f61bc8aeb73b512f0e496e9e525d7d3408091cc66a140350"
+      },
+      {
+       "composition": "conversion-review",
+       "version": 2,
+       "definitionSha256": "2986550f2a958a3c82ad3b28a67808fc96c6d6e581cad0e65b8d0f52f39b87b1"
+      }
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "ok": true,
+     "result": {
+      "sessionId": "b3927d97de2c4b6d9ac7e2fd1335e7bc",
+      "protocolVersion": "0.9.1",
+      "expiresAt": 1796417131498,
+      "task": {
+       "id": "convert-estimate",
+       "version": 1
+      },
+      "references": [
+       {
+        "composition": "estimate-review",
+        "version": 1,
+        "definitionSha256": "29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58",
+        "step": "estimate"
+       },
+       {
+        "composition": "project-setup",
+        "version": 1,
+        "definitionSha256": "b0f5322e75f893a3f61bc8aeb73b512f0e496e9e525d7d3408091cc66a140350",
+        "step": "configure"
+       },
+       {
+        "composition": "conversion-review",
+        "version": 2,
+        "definitionSha256": "2986550f2a958a3c82ad3b28a67808fc96c6d6e581cad0e65b8d0f52f39b87b1",
+        "step": "confirm"
+       }
+      ]
+     },
+     "authority": {
+      "generation": 0,
+      "sequence": 78
+     }
+    }
+   }
+  },
+  {
+   "n": 2,
+   "step": "0.9.1/convert-estimate/agui: session",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/b3927d97de2c4b6d9ac7e2fd1335e7bc/tools/list_estimates",
+    "headers": {
+     "content-type": "application/json",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "schema": "composer.authority/1"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "ok": true,
+     "result": {
+      "tool": "list_estimates",
+      "ok": true,
+      "result": {
+       "estimates": [
+        {
+         "id": "E-1042",
+         "title": "Harbor Clinic fit-out",
+         "client": "Harbor Clinic",
+         "total": "€48,200",
+         "status": "Converted"
+        },
+        {
+         "id": "E-1043",
+         "title": "Riverside office move",
+         "client": "Riverside Partners",
+         "total": "€12,900",
+         "status": "Approved"
+        },
+        {
+         "id": "E-1051",
+         "title": "Warehouse lighting retrofit",
+         "client": "Northgate Logistics",
+         "total": "€31,450",
+         "status": "Awaiting approval"
+        },
+        {
+         "id": "E-1060",
+         "title": "Café terrace extension",
+         "client": "Mill Street Café",
+         "total": "€9,800",
+         "status": "Converted"
+        }
+       ]
+      }
+     },
+     "authority": {
+      "generation": 0,
+      "sequence": 79
+     }
+    }
+   }
+  },
+  {
+   "n": 3,
+   "step": "0.9.1/convert-estimate/agui: estimate",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/b3927d97de2c4b6d9ac7e2fd1335e7bc/surfaces",
+    "headers": {
+     "content-type": "application/json",
+     "accept": "text/event-stream",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "reference": {
+      "composition": "estimate-review",
+      "version": 1,
+      "definitionSha256": "29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58"
+     },
+     "data": {
+      "estimates": [
+       {
+        "id": "E-1042",
+        "title": "Harbor Clinic fit-out",
+        "client": "Harbor Clinic",
+        "total": "€48,200",
+        "status": "Converted"
+       },
+       {
+        "id": "E-1043",
+        "title": "Riverside office move",
+        "client": "Riverside Partners",
+        "total": "€12,900",
+        "status": "Approved"
+       },
+       {
+        "id": "E-1051",
+        "title": "Warehouse lighting retrofit",
+        "client": "Northgate Logistics",
+        "total": "€31,450",
+        "status": "Awaiting approval"
+       },
+       {
+        "id": "E-1060",
+        "title": "Café terrace extension",
+        "client": "Mill Street Café",
+        "total": "€9,800",
+        "status": "Converted"
+       }
+      ]
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "text/event-stream",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "events": [
+      {
+       "type": "RUN_STARTED",
+       "threadId": "b3927d97de2c4b6d9ac7e2fd1335e7bc",
+       "runId": "26ff7421e9924afda52047528ac8a292"
+      },
+      {
+       "type": "TOOL_CALL_START",
+       "toolCallId": "surface-6a23f2e6fc5d473c821776b4dc499d64-a2ui",
+       "toolCallName": "generate_a2ui"
+      },
+      {
+       "type": "TOOL_CALL_ARGS",
+       "toolCallId": "surface-6a23f2e6fc5d473c821776b4dc499d64-a2ui",
+       "delta": "{\"surfaceId\":\"surface-6a23f2e6fc5d473c821776b4dc499d64\"}"
+      },
+      {
+       "type": "TOOL_CALL_END",
+       "toolCallId": "surface-6a23f2e6fc5d473c821776b4dc499d64-a2ui"
+      },
+      {
+       "type": "TOOL_CALL_RESULT",
+       "messageId": "surface-6a23f2e6fc5d473c821776b4dc499d64-a2ui-result",
+       "toolCallId": "surface-6a23f2e6fc5d473c821776b4dc499d64-a2ui",
+       "content": "{\"a2ui_operations\":[{\"version\":\"v0.9\",\"createSurface\":{\"surfaceId\":\"surface-6a23f2e6fc5d473c821776b4dc499d64\",\"catalogId\":\"https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json\",\"theme\":{\"agentDisplayName\":\"Astryx via dspack\"}}},{\"version\":\"v0.9\",\"updateComponents\":{\"surfaceId\":\"surface-6a23f2e6fc5d473c821776b4dc499d64\",\"components\":[{\"id\":\"root\",\"component\":\"Card\",\"child\":\"root_col\"},{\"id\":\"text\",\"component\":\"Text\",\"variant\":\"h1\",\"text\":\"Estimates\"},{\"id\":\"text_2\",\"component\":\"Text\",\"variant\":\"caption\",\"text\":\"Choose an estimate to review before converting it to a project.\"},{\"id\":\"estimate_options\",\"component\":\"List\",\"children\":[\"selectablecard\",\"selectablecard_2\",\"selectablecard_3\",\"selectablecard_4\"]},{\"id\":\"selectablecard\",\"component\":\"SelectableCard\",\"label\":\"Harbor Clinic fit-out\",\"children\":[\"metadatalist\",\"choose\"]},{\"id\":\"metadatalist\",\"component\":\"MetadataList\",\"items\":[{\"label\":\"Estimate\",\"value\":\"E-1042\"},{\"label\":\"Client\",\"value\":\"Harbor Clinic\"},{\"label\":\"Total\",\"value\":\"€48,200\"},{\"label\":\"Status\",\"value\":\"Converted\"}]},{\"id\":\"choose\",\"component\":\"Button\",\"label\":\"Review E-1042\",\"variant\":\"secondary\",\"action\":{\"event\":{\"name\":\"choose\",\"context\":{\"estimateId\":\"E-1042\"}}}},{\"id\":\"selectablecard_2\",\"component\":\"SelectableCard\",\"label\":\"Riverside office move\",\"children\":[\"metadatalist_2\",\"choose_2\"]},{\"id\":\"metadatalist_2\",\"component\":\"MetadataList\",\"items\":[{\"label\":\"Estimate\",\"value\":\"E-1043\"},{\"label\":\"Client\",\"value\":\"Riverside Partners\"},{\"label\":\"Total\",\"value\":\"€12,900\"},{\"label\":\"Status\",\"value\":\"Approved\"}]},{\"id\":\"choose_2\",\"component\":\"Button\",\"label\":\"Review E-1043\",\"variant\":\"secondary\",\"action\":{\"event\":{\"name\":\"choose\",\"context\":{\"estimateId\":\"E-1043\"}}}},{\"id\":\"selectablecard_3\",\"component\":\"SelectableCard\",\"label\":\"Warehouse lighting retrofit\",\"children\":[\"metadatalist_3\",\"choose_3\"]},{\"id\":\"metadatalist_3\",\"component\":\"MetadataList\",\"items\":[{\"label\":\"Estimate\",\"value\":\"E-1051\"},{\"label\":\"Client\",\"value\":\"Northgate Logistics\"},{\"label\":\"Total\",\"value\":\"€31,450\"},{\"label\":\"Status\",\"value\":\"Awaiting approval\"}]},{\"id\":\"choose_3\",\"component\":\"Button\",\"label\":\"Review E-1051\",\"variant\":\"secondary\",\"action\":{\"event\":{\"name\":\"choose\",\"context\":{\"estimateId\":\"E-1051\"}}}},{\"id\":\"selectablecard_4\",\"component\":\"SelectableCard\",\"label\":\"Café terrace extension\",\"children\":[\"metadatalist_4\",\"choose_4\"]},{\"id\":\"metadatalist_4\",\"component\":\"MetadataList\",\"items\":[{\"label\":\"Estimate\",\"value\":\"E-1060\"},{\"label\":\"Client\",\"value\":\"Mill Street Café\"},{\"label\":\"Total\",\"value\":\"€9,800\"},{\"label\":\"Status\",\"value\":\"Converted\"}]},{\"id\":\"choose_4\",\"component\":\"Button\",\"label\":\"Review E-1060\",\"variant\":\"secondary\",\"action\":{\"event\":{\"name\":\"choose\",\"context\":{\"estimateId\":\"E-1060\"}}}},{\"id\":\"root_col\",\"component\":\"Column\",\"children\":[\"text\",\"text_2\",\"estimate_options\"]}]}}]}"
+      },
+      {
+       "type": "RUN_FINISHED",
+       "threadId": "b3927d97de2c4b6d9ac7e2fd1335e7bc",
+       "runId": "26ff7421e9924afda52047528ac8a292"
+      }
+     ],
+     "raw": "data: {\"type\":\"RUN_STARTED\",\"threadId\":\"b3927d97de2c4b6d9ac7e2fd1335e7bc\",\"runId\":\"26ff7421e9924afda52047528ac8a292\"}\n\ndata: {\"type\":\"TOOL_CALL_START\",\"toolCallId\":\"surface-6a23f2e6fc5d473c821776b4dc499d64-a2ui\",\"toolCallName\":\"generate_a2ui\"}\n\ndata: {\"type\":\"TOOL_CALL_ARGS\",\"toolCallId\":\"surface-6a23f2e6fc5d473c821776b4dc499d64-a2ui\",\"delta\":\"{\\\"surfaceId\\\":\\\"surface-6a23f2e6fc5d473c821776b4dc499d64\\\"}\"}\n\ndata: {\"type\":\"TOOL_CALL_END\",\"toolCallId\":\"surface-6a23f2e6fc5d473c821776b4dc499d64-a2ui\"}\n\ndata: {\"type\":\"TOOL_CALL_RESULT\",\"messageId\":\"surface-6a23f2e6fc5d473c821776b4dc499d64-a2ui-result\",\"toolCallId\":\"surface-6a23f2e6fc5d473c821776b4dc499d64-a2ui\",\"content\":\"{\\\"a2ui_operations\\\":[{\\\"version\\\":\\\"v0.9\\\",\\\"createSurface\\\":{\\\"surfaceId\\\":\\\"surface-6a23f2e6fc5d473c821776b4dc499d64\\\",\\\"catalogId\\\":\\\"https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json\\\",\\\"theme\\\":{\\\"agentDisplayName\\\":\\\"Astryx via dspack\\\"}}},{\\\"version\\\":\\\"v0.9\\\",\\\"updateComponents\\\":{\\\"surfaceId\\\":\\\"surface-6a23f2e6fc5d473c821776b4dc499d64\\\",\\\"components\\\":[{\\\"id\\\":\\\"root\\\",\\\"component\\\":\\\"Card\\\",\\\"child\\\":\\\"root_col\\\"},{\\\"id\\\":\\\"text\\\",\\\"component\\\":\\\"Text\\\",\\\"variant\\\":\\\"h1\\\",\\\"text\\\":\\\"Estimates\\\"},{\\\"id\\\":\\\"text_2\\\",\\\"component\\\":\\\"Text\\\",\\\"variant\\\":\\\"caption\\\",\\\"text\\\":\\\"Choose an estimate to review before converting it to a project.\\\"},{\\\"id\\\":\\\"estimate_options\\\",\\\"component\\\":\\\"List\\\",\\\"children\\\":[\\\"selectablecard\\\",\\\"selectablecard_2\\\",\\\"selectablecard_3\\\",\\\"selectablecard_4\\\"]},{\\\"id\\\":\\\"selectablecard\\\",\\\"component\\\":\\\"SelectableCard\\\",\\\"label\\\":\\\"Harbor Clinic fit-out\\\",\\\"children\\\":[\\\"metadatalist\\\",\\\"choose\\\"]},{\\\"id\\\":\\\"metadatalist\\\",\\\"component\\\":\\\"MetadataList\\\",\\\"items\\\":[{\\\"label\\\":\\\"Estimate\\\",\\\"value\\\":\\\"E-1042\\\"},{\\\"label\\\":\\\"Client\\\",\\\"value\\\":\\\"Harbor Clinic\\\"},{\\\"label\\\":\\\"Total\\\",\\\"value\\\":\\\"€48,200\\\"},{\\\"label\\\":\\\"Status\\\",\\\"value\\\":\\\"Converted\\\"}]},{\\\"id\\\":\\\"choose\\\",\\\"component\\\":\\\"Button\\\",\\\"label\\\":\\\"Review E-1042\\\",\\\"variant\\\":\\\"secondary\\\",\\\"action\\\":{\\\"event\\\":{\\\"name\\\":\\\"choose\\\",\\\"context\\\":{\\\"estimateId\\\":\\\"E-1042\\\"}}}},{\\\"id\\\":\\\"selectablecard_2\\\",\\\"component\\\":\\\"SelectableCard\\\",\\\"label\\\":\\\"Riverside office move\\\",\\\"children\\\":[\\\"metadatalist_2\\\",\\\"choose_2\\\"]},{\\\"id\\\":\\\"metadatalist_2\\\",\\\"component\\\":\\\"MetadataList\\\",\\\"items\\\":[{\\\"label\\\":\\\"Estimate\\\",\\\"value\\\":\\\"E-1043\\\"},{\\\"label\\\":\\\"Client\\\",\\\"value\\\":\\\"Riverside Partners\\\"},{\\\"label\\\":\\\"Total\\\",\\\"value\\\":\\\"€12,900\\\"},{\\\"label\\\":\\\"Status\\\",\\\"value\\\":\\\"Approved\\\"}]},{\\\"id\\\":\\\"choose_2\\\",\\\"component\\\":\\\"Button\\\",\\\"label\\\":\\\"Review E-1043\\\",\\\"variant\\\":\\\"secondary\\\",\\\"action\\\":{\\\"event\\\":{\\\"name\\\":\\\"choose\\\",\\\"context\\\":{\\\"estimateId\\\":\\\"E-1043\\\"}}}},{\\\"id\\\":\\\"selectablecard_3\\\",\\\"component\\\":\\\"SelectableCard\\\",\\\"label\\\":\\\"Warehouse lighting retrofit\\\",\\\"children\\\":[\\\"metadatalist_3\\\",\\\"choose_3\\\"]},{\\\"id\\\":\\\"metadatalist_3\\\",\\\"component\\\":\\\"MetadataList\\\",\\\"items\\\":[{\\\"label\\\":\\\"Estimate\\\",\\\"value\\\":\\\"E-1051\\\"},{\\\"label\\\":\\\"Client\\\",\\\"value\\\":\\\"Northgate Logistics\\\"},{\\\"label\\\":\\\"Total\\\",\\\"value\\\":\\\"€31,450\\\"},{\\\"label\\\":\\\"Status\\\",\\\"value\\\":\\\"Awaiting approval\\\"}]},{\\\"id\\\":\\\"choose_3\\\",\\\"component\\\":\\\"Button\\\",\\\"label\\\":\\\"Review E-1051\\\",\\\"variant\\\":\\\"secondary\\\",\\\"action\\\":{\\\"event\\\":{\\\"name\\\":\\\"choose\\\",\\\"context\\\":{\\\"estimateId\\\":\\\"E-1051\\\"}}}},{\\\"id\\\":\\\"selectablecard_4\\\",\\\"component\\\":\\\"SelectableCard\\\",\\\"label\\\":\\\"Café terrace extension\\\",\\\"children\\\":[\\\"metadatalist_4\\\",\\\"choose_4\\\"]},{\\\"id\\\":\\\"metadatalist_4\\\",\\\"component\\\":\\\"MetadataList\\\",\\\"items\\\":[{\\\"label\\\":\\\"Estimate\\\",\\\"value\\\":\\\"E-1060\\\"},{\\\"label\\\":\\\"Client\\\",\\\"value\\\":\\\"Mill Street Café\\\"},{\\\"label\\\":\\\"Total\\\",\\\"value\\\":\\\"€9,800\\\"},{\\\"label\\\":\\\"Status\\\",\\\"value\\\":\\\"Converted\\\"}]},{\\\"id\\\":\\\"choose_4\\\",\\\"component\\\":\\\"Button\\\",\\\"label\\\":\\\"Review E-1060\\\",\\\"variant\\\":\\\"secondary\\\",\\\"action\\\":{\\\"event\\\":{\\\"name\\\":\\\"choose\\\",\\\"context\\\":{\\\"estimateId\\\":\\\"E-1060\\\"}}}},{\\\"id\\\":\\\"root_col\\\",\\\"component\\\":\\\"Column\\\",\\\"children\\\":[\\\"text\\\",\\\"text_2\\\",\\\"estimate_options\\\"]}]}}]}\"}\n\ndata: {\"type\":\"RUN_FINISHED\",\"threadId\":\"b3927d97de2c4b6d9ac7e2fd1335e7bc\",\"runId\":\"26ff7421e9924afda52047528ac8a292\"}\n\n"
+    }
+   }
+  },
+  {
+   "n": 4,
+   "step": "0.9.1/convert-estimate/agui: estimate",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/b3927d97de2c4b6d9ac7e2fd1335e7bc/actions",
+    "headers": {
+     "content-type": "application/json",
+     "accept": "text/event-stream",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "version": "v0.9",
+     "action": {
+      "name": "choose",
+      "surfaceId": "surface-6a23f2e6fc5d473c821776b4dc499d64",
+      "sourceComponentId": "choose_2",
+      "timestamp": "2026-12-03T20:45:31.587Z",
+      "context": {
+       "estimateId": "E-1043"
+      }
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "text/event-stream",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "events": [
+      {
+       "type": "RUN_STARTED",
+       "threadId": "b3927d97de2c4b6d9ac7e2fd1335e7bc",
+       "runId": "19302f4185da4fce93e5ee69e280749b"
+      },
+      {
+       "type": "CUSTOM",
+       "name": "studio.action.accepted",
+       "value": {
+        "actionId": "19302f4185da4fce93e5ee69e280749b",
+        "name": "choose",
+        "consequential": false
+       }
+      },
+      {
+       "type": "RUN_FINISHED",
+       "threadId": "b3927d97de2c4b6d9ac7e2fd1335e7bc",
+       "runId": "19302f4185da4fce93e5ee69e280749b"
+      }
+     ],
+     "raw": "data: {\"type\":\"RUN_STARTED\",\"threadId\":\"b3927d97de2c4b6d9ac7e2fd1335e7bc\",\"runId\":\"19302f4185da4fce93e5ee69e280749b\"}\n\ndata: {\"type\":\"CUSTOM\",\"name\":\"studio.action.accepted\",\"value\":{\"actionId\":\"19302f4185da4fce93e5ee69e280749b\",\"name\":\"choose\",\"consequential\":false}}\n\ndata: {\"type\":\"RUN_FINISHED\",\"threadId\":\"b3927d97de2c4b6d9ac7e2fd1335e7bc\",\"runId\":\"19302f4185da4fce93e5ee69e280749b\"}\n\n"
+    }
+   }
+  },
+  {
+   "n": 5,
+   "step": "0.9.1/convert-estimate/agui: estimate",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/b3927d97de2c4b6d9ac7e2fd1335e7bc/tools/get_estimate",
+    "headers": {
+     "content-type": "application/json",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "estimateId": "E-1043"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "ok": true,
+     "result": {
+      "tool": "get_estimate",
+      "ok": true,
+      "result": {
+       "id": "E-1043",
+       "title": "Riverside office move",
+       "client": "Riverside Partners",
+       "total": "€12,900",
+       "status": "Approved",
+       "validUntil": "2027-03-15",
+       "preparedBy": "Estimating team"
+      }
+     },
+     "authority": {
+      "generation": 0,
+      "sequence": 82
+     }
+    }
+   }
+  },
+  {
+   "n": 6,
+   "step": "0.9.1/convert-estimate/agui: estimate",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/b3927d97de2c4b6d9ac7e2fd1335e7bc/surfaces",
+    "headers": {
+     "content-type": "application/json",
+     "accept": "text/event-stream",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "reference": {
+      "composition": "estimate-review",
+      "version": 1,
+      "definitionSha256": "29e2be7378e51be5110f4bc6dd0a8e1e93784f663aa3a5118695863cd18e5c58"
+     },
+     "data": {
+      "estimates": [
+       {
+        "id": "E-1042",
+        "title": "Harbor Clinic fit-out",
+        "client": "Harbor Clinic",
+        "total": "€48,200",
+        "status": "Converted"
+       },
+       {
+        "id": "E-1043",
+        "title": "Riverside office move",
+        "client": "Riverside Partners",
+        "total": "€12,900",
+        "status": "Approved"
+       },
+       {
+        "id": "E-1051",
+        "title": "Warehouse lighting retrofit",
+        "client": "Northgate Logistics",
+        "total": "€31,450",
+        "status": "Awaiting approval"
+       },
+       {
+        "id": "E-1060",
+        "title": "Café terrace extension",
+        "client": "Mill Street Café",
+        "total": "€9,800",
+        "status": "Converted"
+       }
+      ],
+      "selection": {
+       "id": "E-1043",
+       "title": "Riverside office move",
+       "client": "Riverside Partners",
+       "total": "€12,900",
+       "status": "Approved",
+       "validUntil": "2027-03-15",
+       "preparedBy": "Estimating team"
+      }
+     },
+     "state": "detail"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "text/event-stream",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "events": [
+      {
+       "type": "RUN_STARTED",
+       "threadId": "b3927d97de2c4b6d9ac7e2fd1335e7bc",
+       "runId": "a5923274b8b543d895d382464df7c86d"
+      },
+      {
+       "type": "TOOL_CALL_START",
+       "toolCallId": "surface-58216e1c3cbf4a95b5730ea3ba5b1043-a2ui",
+       "toolCallName": "generate_a2ui"
+      },
+      {
+       "type": "TOOL_CALL_ARGS",
+       "toolCallId": "surface-58216e1c3cbf4a95b5730ea3ba5b1043-a2ui",
+       "delta": "{\"surfaceId\":\"surface-58216e1c3cbf4a95b5730ea3ba5b1043\"}"
+      },
+      {
+       "type": "TOOL_CALL_END",
+       "toolCallId": "surface-58216e1c3cbf4a95b5730ea3ba5b1043-a2ui"
+      },
+      {
+       "type": "TOOL_CALL_RESULT",
+       "messageId": "surface-58216e1c3cbf4a95b5730ea3ba5b1043-a2ui-result",
+       "toolCallId": "surface-58216e1c3cbf4a95b5730ea3ba5b1043-a2ui",
+       "content": "{\"a2ui_operations\":[{\"version\":\"v0.9\",\"createSurface\":{\"surfaceId\":\"surface-58216e1c3cbf4a95b5730ea3ba5b1043\",\"catalogId\":\"https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json\",\"theme\":{\"agentDisplayName\":\"Astryx via dspack\"}}},{\"version\":\"v0.9\",\"updateComponents\":{\"surfaceId\":\"surface-58216e1c3cbf4a95b5730ea3ba5b1043\",\"components\":[{\"id\":\"root\",\"component\":\"Card\",\"child\":\"root_col\"},{\"id\":\"text\",\"component\":\"Text\",\"variant\":\"h1\",\"text\":\"Riverside office move\"},{\"id\":\"text_2\",\"component\":\"Text\",\"variant\":\"caption\",\"text\":\"Estimate E-1043 for Riverside Partners\"},{\"id\":\"metadatalist\",\"component\":\"MetadataList\",\"items\":[{\"label\":\"Total\",\"value\":\"€12,900\"},{\"label\":\"Approval status\",\"value\":\"Approved\"},{\"label\":\"Valid until\",\"value\":\"2027-03-15\"},{\"label\":\"Prepared by\",\"value\":\"Estimating team\"}]},{\"id\":\"continue\",\"component\":\"Button\",\"label\":\"Set up the project\",\"variant\":\"primary\",\"action\":{\"event\":{\"name\":\"continue\",\"context\":{\"estimateId\":\"E-1043\"}}}},{\"id\":\"back\",\"component\":\"Button\",\"label\":\"Back to estimates\",\"variant\":\"secondary\",\"action\":{\"event\":{\"name\":\"back\",\"context\":{}}}},{\"id\":\"root_col\",\"component\":\"Column\",\"children\":[\"text\",\"text_2\",\"metadatalist\",\"continue\",\"back\"]}]}}]}"
+      },
+      {
+       "type": "RUN_FINISHED",
+       "threadId": "b3927d97de2c4b6d9ac7e2fd1335e7bc",
+       "runId": "a5923274b8b543d895d382464df7c86d"
+      }
+     ],
+     "raw": "data: {\"type\":\"RUN_STARTED\",\"threadId\":\"b3927d97de2c4b6d9ac7e2fd1335e7bc\",\"runId\":\"a5923274b8b543d895d382464df7c86d\"}\n\ndata: {\"type\":\"TOOL_CALL_START\",\"toolCallId\":\"surface-58216e1c3cbf4a95b5730ea3ba5b1043-a2ui\",\"toolCallName\":\"generate_a2ui\"}\n\ndata: {\"type\":\"TOOL_CALL_ARGS\",\"toolCallId\":\"surface-58216e1c3cbf4a95b5730ea3ba5b1043-a2ui\",\"delta\":\"{\\\"surfaceId\\\":\\\"surface-58216e1c3cbf4a95b5730ea3ba5b1043\\\"}\"}\n\ndata: {\"type\":\"TOOL_CALL_END\",\"toolCallId\":\"surface-58216e1c3cbf4a95b5730ea3ba5b1043-a2ui\"}\n\ndata: {\"type\":\"TOOL_CALL_RESULT\",\"messageId\":\"surface-58216e1c3cbf4a95b5730ea3ba5b1043-a2ui-result\",\"toolCallId\":\"surface-58216e1c3cbf4a95b5730ea3ba5b1043-a2ui\",\"content\":\"{\\\"a2ui_operations\\\":[{\\\"version\\\":\\\"v0.9\\\",\\\"createSurface\\\":{\\\"surfaceId\\\":\\\"surface-58216e1c3cbf4a95b5730ea3ba5b1043\\\",\\\"catalogId\\\":\\\"https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json\\\",\\\"theme\\\":{\\\"agentDisplayName\\\":\\\"Astryx via dspack\\\"}}},{\\\"version\\\":\\\"v0.9\\\",\\\"updateComponents\\\":{\\\"surfaceId\\\":\\\"surface-58216e1c3cbf4a95b5730ea3ba5b1043\\\",\\\"components\\\":[{\\\"id\\\":\\\"root\\\",\\\"component\\\":\\\"Card\\\",\\\"child\\\":\\\"root_col\\\"},{\\\"id\\\":\\\"text\\\",\\\"component\\\":\\\"Text\\\",\\\"variant\\\":\\\"h1\\\",\\\"text\\\":\\\"Riverside office move\\\"},{\\\"id\\\":\\\"text_2\\\",\\\"component\\\":\\\"Text\\\",\\\"variant\\\":\\\"caption\\\",\\\"text\\\":\\\"Estimate E-1043 for Riverside Partners\\\"},{\\\"id\\\":\\\"metadatalist\\\",\\\"component\\\":\\\"MetadataList\\\",\\\"items\\\":[{\\\"label\\\":\\\"Total\\\",\\\"value\\\":\\\"€12,900\\\"},{\\\"label\\\":\\\"Approval status\\\",\\\"value\\\":\\\"Approved\\\"},{\\\"label\\\":\\\"Valid until\\\",\\\"value\\\":\\\"2027-03-15\\\"},{\\\"label\\\":\\\"Prepared by\\\",\\\"value\\\":\\\"Estimating team\\\"}]},{\\\"id\\\":\\\"continue\\\",\\\"component\\\":\\\"Button\\\",\\\"label\\\":\\\"Set up the project\\\",\\\"variant\\\":\\\"primary\\\",\\\"action\\\":{\\\"event\\\":{\\\"name\\\":\\\"continue\\\",\\\"context\\\":{\\\"estimateId\\\":\\\"E-1043\\\"}}}},{\\\"id\\\":\\\"back\\\",\\\"component\\\":\\\"Button\\\",\\\"label\\\":\\\"Back to estimates\\\",\\\"variant\\\":\\\"secondary\\\",\\\"action\\\":{\\\"event\\\":{\\\"name\\\":\\\"back\\\",\\\"context\\\":{}}}},{\\\"id\\\":\\\"root_col\\\",\\\"component\\\":\\\"Column\\\",\\\"children\\\":[\\\"text\\\",\\\"text_2\\\",\\\"metadatalist\\\",\\\"continue\\\",\\\"back\\\"]}]}}]}\"}\n\ndata: {\"type\":\"RUN_FINISHED\",\"threadId\":\"b3927d97de2c4b6d9ac7e2fd1335e7bc\",\"runId\":\"a5923274b8b543d895d382464df7c86d\"}\n\n"
+    }
+   }
+  },
+  {
+   "n": 7,
+   "step": "0.9.1/convert-estimate/agui: estimate",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/b3927d97de2c4b6d9ac7e2fd1335e7bc/actions",
+    "headers": {
+     "content-type": "application/json",
+     "accept": "text/event-stream",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "version": "v0.9",
+     "action": {
+      "name": "continue",
+      "surfaceId": "surface-58216e1c3cbf4a95b5730ea3ba5b1043",
+      "sourceComponentId": "continue",
+      "timestamp": "2026-12-03T20:45:31.706Z",
+      "context": {
+       "estimateId": "E-1043"
+      }
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "text/event-stream",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "events": [
+      {
+       "type": "RUN_STARTED",
+       "threadId": "b3927d97de2c4b6d9ac7e2fd1335e7bc",
+       "runId": "a7081172b9704c699d77dc4e1c821758"
+      },
+      {
+       "type": "CUSTOM",
+       "name": "studio.action.accepted",
+       "value": {
+        "actionId": "a7081172b9704c699d77dc4e1c821758",
+        "name": "continue",
+        "consequential": false
+       }
+      },
+      {
+       "type": "RUN_FINISHED",
+       "threadId": "b3927d97de2c4b6d9ac7e2fd1335e7bc",
+       "runId": "a7081172b9704c699d77dc4e1c821758"
+      }
+     ],
+     "raw": "data: {\"type\":\"RUN_STARTED\",\"threadId\":\"b3927d97de2c4b6d9ac7e2fd1335e7bc\",\"runId\":\"a7081172b9704c699d77dc4e1c821758\"}\n\ndata: {\"type\":\"CUSTOM\",\"name\":\"studio.action.accepted\",\"value\":{\"actionId\":\"a7081172b9704c699d77dc4e1c821758\",\"name\":\"continue\",\"consequential\":false}}\n\ndata: {\"type\":\"RUN_FINISHED\",\"threadId\":\"b3927d97de2c4b6d9ac7e2fd1335e7bc\",\"runId\":\"a7081172b9704c699d77dc4e1c821758\"}\n\n"
+    }
+   }
+  },
+  {
+   "n": 8,
+   "step": "0.9.1/convert-estimate/agui: configure",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/b3927d97de2c4b6d9ac7e2fd1335e7bc/surfaces",
+    "headers": {
+     "content-type": "application/json",
+     "accept": "text/event-stream",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "reference": {
+      "composition": "project-setup",
+      "version": 1,
+      "definitionSha256": "b0f5322e75f893a3f61bc8aeb73b512f0e496e9e525d7d3408091cc66a140350"
+     },
+     "data": {
+      "estimate": {
+       "id": "E-1043",
+       "title": "Riverside office move",
+       "client": "Riverside Partners",
+       "total": "€12,900"
+      }
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "text/event-stream",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "events": [
+      {
+       "type": "RUN_STARTED",
+       "threadId": "b3927d97de2c4b6d9ac7e2fd1335e7bc",
+       "runId": "bf37e20f218e4f139c2cd46c6bb67b09"
+      },
+      {
+       "type": "TOOL_CALL_START",
+       "toolCallId": "surface-d583d467afff47d3ac4a0111354955dd-a2ui",
+       "toolCallName": "generate_a2ui"
+      },
+      {
+       "type": "TOOL_CALL_ARGS",
+       "toolCallId": "surface-d583d467afff47d3ac4a0111354955dd-a2ui",
+       "delta": "{\"surfaceId\":\"surface-d583d467afff47d3ac4a0111354955dd\"}"
+      },
+      {
+       "type": "TOOL_CALL_END",
+       "toolCallId": "surface-d583d467afff47d3ac4a0111354955dd-a2ui"
+      },
+      {
+       "type": "TOOL_CALL_RESULT",
+       "messageId": "surface-d583d467afff47d3ac4a0111354955dd-a2ui-result",
+       "toolCallId": "surface-d583d467afff47d3ac4a0111354955dd-a2ui",
+       "content": "{\"a2ui_operations\":[{\"version\":\"v0.9\",\"createSurface\":{\"surfaceId\":\"surface-d583d467afff47d3ac4a0111354955dd\",\"catalogId\":\"https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json\",\"theme\":{\"agentDisplayName\":\"Astryx via dspack\"}}},{\"version\":\"v0.9\",\"updateComponents\":{\"surfaceId\":\"surface-d583d467afff47d3ac4a0111354955dd\",\"components\":[{\"id\":\"root\",\"component\":\"Card\",\"child\":\"root_col\"},{\"id\":\"text\",\"component\":\"Text\",\"variant\":\"h1\",\"text\":\"Set up the project\"},{\"id\":\"text_2\",\"component\":\"Text\",\"variant\":\"caption\",\"text\":\"From E-1043, Riverside office move (€12,900)\"},{\"id\":\"project_name\",\"component\":\"TextField\",\"label\":\"Project name\",\"placeholder\":\"At least 3 characters\",\"value\":{\"path\":\"/input/projectName\"}},{\"id\":\"owner\",\"component\":\"TextField\",\"label\":\"Project owner\",\"placeholder\":\"Who leads the project\",\"value\":{\"path\":\"/input/owner\"}},{\"id\":\"start_date\",\"component\":\"TextField\",\"label\":\"Start date\",\"placeholder\":\"YYYY-MM-DD\",\"value\":{\"path\":\"/input/startDate\"}},{\"id\":\"review\",\"component\":\"Button\",\"label\":\"Review the conversion\",\"variant\":\"primary\",\"action\":{\"event\":{\"name\":\"review\",\"context\":{\"projectName\":{\"path\":\"/input/projectName\"},\"owner\":{\"path\":\"/input/owner\"},\"startDate\":{\"path\":\"/input/startDate\"}}}}},{\"id\":\"back\",\"component\":\"Button\",\"label\":\"Back to the estimate\",\"variant\":\"secondary\",\"action\":{\"event\":{\"name\":\"back\",\"context\":{}}}},{\"id\":\"root_col\",\"component\":\"Column\",\"children\":[\"text\",\"text_2\",\"project_name\",\"owner\",\"start_date\",\"review\",\"back\"]}]}},{\"version\":\"v0.9\",\"updateDataModel\":{\"surfaceId\":\"surface-d583d467afff47d3ac4a0111354955dd\",\"path\":\"/input\",\"value\":{\"projectName\":\"\",\"owner\":\"\",\"startDate\":\"\"}}}]}"
+      },
+      {
+       "type": "RUN_FINISHED",
+       "threadId": "b3927d97de2c4b6d9ac7e2fd1335e7bc",
+       "runId": "bf37e20f218e4f139c2cd46c6bb67b09"
+      }
+     ],
+     "raw": "data: {\"type\":\"RUN_STARTED\",\"threadId\":\"b3927d97de2c4b6d9ac7e2fd1335e7bc\",\"runId\":\"bf37e20f218e4f139c2cd46c6bb67b09\"}\n\ndata: {\"type\":\"TOOL_CALL_START\",\"toolCallId\":\"surface-d583d467afff47d3ac4a0111354955dd-a2ui\",\"toolCallName\":\"generate_a2ui\"}\n\ndata: {\"type\":\"TOOL_CALL_ARGS\",\"toolCallId\":\"surface-d583d467afff47d3ac4a0111354955dd-a2ui\",\"delta\":\"{\\\"surfaceId\\\":\\\"surface-d583d467afff47d3ac4a0111354955dd\\\"}\"}\n\ndata: {\"type\":\"TOOL_CALL_END\",\"toolCallId\":\"surface-d583d467afff47d3ac4a0111354955dd-a2ui\"}\n\ndata: {\"type\":\"TOOL_CALL_RESULT\",\"messageId\":\"surface-d583d467afff47d3ac4a0111354955dd-a2ui-result\",\"toolCallId\":\"surface-d583d467afff47d3ac4a0111354955dd-a2ui\",\"content\":\"{\\\"a2ui_operations\\\":[{\\\"version\\\":\\\"v0.9\\\",\\\"createSurface\\\":{\\\"surfaceId\\\":\\\"surface-d583d467afff47d3ac4a0111354955dd\\\",\\\"catalogId\\\":\\\"https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json\\\",\\\"theme\\\":{\\\"agentDisplayName\\\":\\\"Astryx via dspack\\\"}}},{\\\"version\\\":\\\"v0.9\\\",\\\"updateComponents\\\":{\\\"surfaceId\\\":\\\"surface-d583d467afff47d3ac4a0111354955dd\\\",\\\"components\\\":[{\\\"id\\\":\\\"root\\\",\\\"component\\\":\\\"Card\\\",\\\"child\\\":\\\"root_col\\\"},{\\\"id\\\":\\\"text\\\",\\\"component\\\":\\\"Text\\\",\\\"variant\\\":\\\"h1\\\",\\\"text\\\":\\\"Set up the project\\\"},{\\\"id\\\":\\\"text_2\\\",\\\"component\\\":\\\"Text\\\",\\\"variant\\\":\\\"caption\\\",\\\"text\\\":\\\"From E-1043, Riverside office move (€12,900)\\\"},{\\\"id\\\":\\\"project_name\\\",\\\"component\\\":\\\"TextField\\\",\\\"label\\\":\\\"Project name\\\",\\\"placeholder\\\":\\\"At least 3 characters\\\",\\\"value\\\":{\\\"path\\\":\\\"/input/projectName\\\"}},{\\\"id\\\":\\\"owner\\\",\\\"component\\\":\\\"TextField\\\",\\\"label\\\":\\\"Project owner\\\",\\\"placeholder\\\":\\\"Who leads the project\\\",\\\"value\\\":{\\\"path\\\":\\\"/input/owner\\\"}},{\\\"id\\\":\\\"start_date\\\",\\\"component\\\":\\\"TextField\\\",\\\"label\\\":\\\"Start date\\\",\\\"placeholder\\\":\\\"YYYY-MM-DD\\\",\\\"value\\\":{\\\"path\\\":\\\"/input/startDate\\\"}},{\\\"id\\\":\\\"review\\\",\\\"component\\\":\\\"Button\\\",\\\"label\\\":\\\"Review the conversion\\\",\\\"variant\\\":\\\"primary\\\",\\\"action\\\":{\\\"event\\\":{\\\"name\\\":\\\"review\\\",\\\"context\\\":{\\\"projectName\\\":{\\\"path\\\":\\\"/input/projectName\\\"},\\\"owner\\\":{\\\"path\\\":\\\"/input/owner\\\"},\\\"startDate\\\":{\\\"path\\\":\\\"/input/startDate\\\"}}}}},{\\\"id\\\":\\\"back\\\",\\\"component\\\":\\\"Button\\\",\\\"label\\\":\\\"Back to the estimate\\\",\\\"variant\\\":\\\"secondary\\\",\\\"action\\\":{\\\"event\\\":{\\\"name\\\":\\\"back\\\",\\\"context\\\":{}}}},{\\\"id\\\":\\\"root_col\\\",\\\"component\\\":\\\"Column\\\",\\\"children\\\":[\\\"text\\\",\\\"text_2\\\",\\\"project_name\\\",\\\"owner\\\",\\\"start_date\\\",\\\"review\\\",\\\"back\\\"]}]}},{\\\"version\\\":\\\"v0.9\\\",\\\"updateDataModel\\\":{\\\"surfaceId\\\":\\\"surface-d583d467afff47d3ac4a0111354955dd\\\",\\\"path\\\":\\\"/input\\\",\\\"value\\\":{\\\"projectName\\\":\\\"\\\",\\\"owner\\\":\\\"\\\",\\\"startDate\\\":\\\"\\\"}}}]}\"}\n\ndata: {\"type\":\"RUN_FINISHED\",\"threadId\":\"b3927d97de2c4b6d9ac7e2fd1335e7bc\",\"runId\":\"bf37e20f218e4f139c2cd46c6bb67b09\"}\n\n"
+    }
+   }
+  },
+  {
+   "n": 9,
+   "step": "0.9.1/convert-estimate/agui: configure",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/b3927d97de2c4b6d9ac7e2fd1335e7bc/actions",
+    "headers": {
+     "content-type": "application/json",
+     "accept": "text/event-stream",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "version": "v0.9",
+     "action": {
+      "name": "review",
+      "surfaceId": "surface-d583d467afff47d3ac4a0111354955dd",
+      "sourceComponentId": "review",
+      "timestamp": "2026-12-03T20:45:31.840Z",
+      "context": {
+       "projectName": "Riverside office move project 4",
+       "owner": "Avery Lindqvist",
+       "startDate": "2027-01-05"
+      }
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "text/event-stream",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "events": [
+      {
+       "type": "RUN_STARTED",
+       "threadId": "b3927d97de2c4b6d9ac7e2fd1335e7bc",
+       "runId": "cd1aa51e275845d0b6580a74861b585c"
+      },
+      {
+       "type": "CUSTOM",
+       "name": "studio.action.accepted",
+       "value": {
+        "actionId": "cd1aa51e275845d0b6580a74861b585c",
+        "name": "review",
+        "consequential": false
+       }
+      },
+      {
+       "type": "RUN_FINISHED",
+       "threadId": "b3927d97de2c4b6d9ac7e2fd1335e7bc",
+       "runId": "cd1aa51e275845d0b6580a74861b585c"
+      }
+     ],
+     "raw": "data: {\"type\":\"RUN_STARTED\",\"threadId\":\"b3927d97de2c4b6d9ac7e2fd1335e7bc\",\"runId\":\"cd1aa51e275845d0b6580a74861b585c\"}\n\ndata: {\"type\":\"CUSTOM\",\"name\":\"studio.action.accepted\",\"value\":{\"actionId\":\"cd1aa51e275845d0b6580a74861b585c\",\"name\":\"review\",\"consequential\":false}}\n\ndata: {\"type\":\"RUN_FINISHED\",\"threadId\":\"b3927d97de2c4b6d9ac7e2fd1335e7bc\",\"runId\":\"cd1aa51e275845d0b6580a74861b585c\"}\n\n"
+    }
+   }
+  },
+  {
+   "n": 10,
+   "step": "0.9.1/convert-estimate/agui: configure",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/b3927d97de2c4b6d9ac7e2fd1335e7bc/tools/check_project",
+    "headers": {
+     "content-type": "application/json",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "projectName": "Riverside office move project 4",
+     "owner": "Avery Lindqvist",
+     "startDate": "2027-01-05"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "ok": true,
+     "result": {
+      "tool": "check_project",
+      "ok": true,
+      "result": {
+       "valid": true,
+       "issues": [],
+       "checked": {
+        "projectName": "Riverside office move project 4",
+        "owner": "Avery Lindqvist",
+        "startDate": "2027-01-05"
+       }
+      }
+     },
+     "authority": {
+      "generation": 0,
+      "sequence": 87
+     }
+    }
+   }
+  },
+  {
+   "n": 11,
+   "step": "0.9.1/convert-estimate/agui: confirm",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/b3927d97de2c4b6d9ac7e2fd1335e7bc/surfaces",
+    "headers": {
+     "content-type": "application/json",
+     "accept": "text/event-stream",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "reference": {
+      "composition": "conversion-review",
+      "version": 2,
+      "definitionSha256": "2986550f2a958a3c82ad3b28a67808fc96c6d6e581cad0e65b8d0f52f39b87b1"
+     },
+     "data": {
+      "estimate": {
+       "id": "E-1043",
+       "title": "Riverside office move",
+       "client": "Riverside Partners",
+       "total": "€12,900"
+      },
+      "project": {
+       "name": "Riverside office move project 4",
+       "owner": "Avery Lindqvist",
+       "startDate": "2027-01-05"
+      }
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "text/event-stream",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "events": [
+      {
+       "type": "RUN_STARTED",
+       "threadId": "b3927d97de2c4b6d9ac7e2fd1335e7bc",
+       "runId": "c1000f78872c4e5e80edd70a2f2b2624"
+      },
+      {
+       "type": "TOOL_CALL_START",
+       "toolCallId": "surface-9d61c5aac52f43e1bf4b5c83be5609c8-a2ui",
+       "toolCallName": "generate_a2ui"
+      },
+      {
+       "type": "TOOL_CALL_ARGS",
+       "toolCallId": "surface-9d61c5aac52f43e1bf4b5c83be5609c8-a2ui",
+       "delta": "{\"surfaceId\":\"surface-9d61c5aac52f43e1bf4b5c83be5609c8\"}"
+      },
+      {
+       "type": "TOOL_CALL_END",
+       "toolCallId": "surface-9d61c5aac52f43e1bf4b5c83be5609c8-a2ui"
+      },
+      {
+       "type": "TOOL_CALL_RESULT",
+       "messageId": "surface-9d61c5aac52f43e1bf4b5c83be5609c8-a2ui-result",
+       "toolCallId": "surface-9d61c5aac52f43e1bf4b5c83be5609c8-a2ui",
+       "content": "{\"a2ui_operations\":[{\"version\":\"v0.9\",\"createSurface\":{\"surfaceId\":\"surface-9d61c5aac52f43e1bf4b5c83be5609c8\",\"catalogId\":\"https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json\",\"theme\":{\"agentDisplayName\":\"Astryx via dspack\"}}},{\"version\":\"v0.9\",\"updateComponents\":{\"surfaceId\":\"surface-9d61c5aac52f43e1bf4b5c83be5609c8\",\"components\":[{\"id\":\"root\",\"component\":\"Card\",\"child\":\"root_col\"},{\"id\":\"text\",\"component\":\"Text\",\"variant\":\"h1\",\"text\":\"Review the conversion\"},{\"id\":\"metadatalist\",\"component\":\"MetadataList\",\"items\":[{\"label\":\"Estimate\",\"value\":\"E-1043, Riverside office move\"},{\"label\":\"Client\",\"value\":\"Riverside Partners\"},{\"label\":\"Total\",\"value\":\"€12,900\"},{\"label\":\"Project name\",\"value\":\"Riverside office move project 4\"},{\"label\":\"Project owner\",\"value\":\"Avery Lindqvist\"},{\"label\":\"Start date\",\"value\":\"2027-01-05\"}]},{\"id\":\"convert\",\"component\":\"AlertDialog\",\"title\":\"Convert E-1043 to a project?\",\"description\":\"“Riverside office move project 4” is created for Riverside Partners, and the estimate is marked converted. This cannot be undone.\",\"actionLabel\":\"Convert to project\",\"cancelLabel\":\"Not now\",\"action\":{\"event\":{\"name\":\"convert\",\"context\":{\"estimateId\":\"E-1043\"}}}},{\"id\":\"edit\",\"component\":\"Button\",\"label\":\"Change project details\",\"variant\":\"secondary\",\"action\":{\"event\":{\"name\":\"edit\",\"context\":{}}}},{\"id\":\"cancel\",\"component\":\"Button\",\"label\":\"Cancel the conversion\",\"variant\":\"ghost\",\"action\":{\"event\":{\"name\":\"cancel\",\"context\":{}}}},{\"id\":\"root_col\",\"component\":\"Column\",\"children\":[\"text\",\"metadatalist\",\"convert\",\"edit\",\"cancel\"]}]}}]}"
+      },
+      {
+       "type": "RUN_FINISHED",
+       "threadId": "b3927d97de2c4b6d9ac7e2fd1335e7bc",
+       "runId": "c1000f78872c4e5e80edd70a2f2b2624"
+      }
+     ],
+     "raw": "data: {\"type\":\"RUN_STARTED\",\"threadId\":\"b3927d97de2c4b6d9ac7e2fd1335e7bc\",\"runId\":\"c1000f78872c4e5e80edd70a2f2b2624\"}\n\ndata: {\"type\":\"TOOL_CALL_START\",\"toolCallId\":\"surface-9d61c5aac52f43e1bf4b5c83be5609c8-a2ui\",\"toolCallName\":\"generate_a2ui\"}\n\ndata: {\"type\":\"TOOL_CALL_ARGS\",\"toolCallId\":\"surface-9d61c5aac52f43e1bf4b5c83be5609c8-a2ui\",\"delta\":\"{\\\"surfaceId\\\":\\\"surface-9d61c5aac52f43e1bf4b5c83be5609c8\\\"}\"}\n\ndata: {\"type\":\"TOOL_CALL_END\",\"toolCallId\":\"surface-9d61c5aac52f43e1bf4b5c83be5609c8-a2ui\"}\n\ndata: {\"type\":\"TOOL_CALL_RESULT\",\"messageId\":\"surface-9d61c5aac52f43e1bf4b5c83be5609c8-a2ui-result\",\"toolCallId\":\"surface-9d61c5aac52f43e1bf4b5c83be5609c8-a2ui\",\"content\":\"{\\\"a2ui_operations\\\":[{\\\"version\\\":\\\"v0.9\\\",\\\"createSurface\\\":{\\\"surfaceId\\\":\\\"surface-9d61c5aac52f43e1bf4b5c83be5609c8\\\",\\\"catalogId\\\":\\\"https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json\\\",\\\"theme\\\":{\\\"agentDisplayName\\\":\\\"Astryx via dspack\\\"}}},{\\\"version\\\":\\\"v0.9\\\",\\\"updateComponents\\\":{\\\"surfaceId\\\":\\\"surface-9d61c5aac52f43e1bf4b5c83be5609c8\\\",\\\"components\\\":[{\\\"id\\\":\\\"root\\\",\\\"component\\\":\\\"Card\\\",\\\"child\\\":\\\"root_col\\\"},{\\\"id\\\":\\\"text\\\",\\\"component\\\":\\\"Text\\\",\\\"variant\\\":\\\"h1\\\",\\\"text\\\":\\\"Review the conversion\\\"},{\\\"id\\\":\\\"metadatalist\\\",\\\"component\\\":\\\"MetadataList\\\",\\\"items\\\":[{\\\"label\\\":\\\"Estimate\\\",\\\"value\\\":\\\"E-1043, Riverside office move\\\"},{\\\"label\\\":\\\"Client\\\",\\\"value\\\":\\\"Riverside Partners\\\"},{\\\"label\\\":\\\"Total\\\",\\\"value\\\":\\\"€12,900\\\"},{\\\"label\\\":\\\"Project name\\\",\\\"value\\\":\\\"Riverside office move project 4\\\"},{\\\"label\\\":\\\"Project owner\\\",\\\"value\\\":\\\"Avery Lindqvist\\\"},{\\\"label\\\":\\\"Start date\\\",\\\"value\\\":\\\"2027-01-05\\\"}]},{\\\"id\\\":\\\"convert\\\",\\\"component\\\":\\\"AlertDialog\\\",\\\"title\\\":\\\"Convert E-1043 to a project?\\\",\\\"description\\\":\\\"“Riverside office move project 4” is created for Riverside Partners, and the estimate is marked converted. This cannot be undone.\\\",\\\"actionLabel\\\":\\\"Convert to project\\\",\\\"cancelLabel\\\":\\\"Not now\\\",\\\"action\\\":{\\\"event\\\":{\\\"name\\\":\\\"convert\\\",\\\"context\\\":{\\\"estimateId\\\":\\\"E-1043\\\"}}}},{\\\"id\\\":\\\"edit\\\",\\\"component\\\":\\\"Button\\\",\\\"label\\\":\\\"Change project details\\\",\\\"variant\\\":\\\"secondary\\\",\\\"action\\\":{\\\"event\\\":{\\\"name\\\":\\\"edit\\\",\\\"context\\\":{}}}},{\\\"id\\\":\\\"cancel\\\",\\\"component\\\":\\\"Button\\\",\\\"label\\\":\\\"Cancel the conversion\\\",\\\"variant\\\":\\\"ghost\\\",\\\"action\\\":{\\\"event\\\":{\\\"name\\\":\\\"cancel\\\",\\\"context\\\":{}}}},{\\\"id\\\":\\\"root_col\\\",\\\"component\\\":\\\"Column\\\",\\\"children\\\":[\\\"text\\\",\\\"metadatalist\\\",\\\"convert\\\",\\\"edit\\\",\\\"cancel\\\"]}]}}]}\"}\n\ndata: {\"type\":\"RUN_FINISHED\",\"threadId\":\"b3927d97de2c4b6d9ac7e2fd1335e7bc\",\"runId\":\"c1000f78872c4e5e80edd70a2f2b2624\"}\n\n"
+    }
+   }
+  },
+  {
+   "n": 12,
+   "step": "0.9.1/convert-estimate/agui: confirm (tampered copy, a negative control)",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/b3927d97de2c4b6d9ac7e2fd1335e7bc/actions",
+    "headers": {
+     "content-type": "application/json",
+     "accept": "text/event-stream",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "version": "v0.9",
+     "action": {
+      "name": "convert",
+      "surfaceId": "surface-9d61c5aac52f43e1bf4b5c83be5609c8",
+      "sourceComponentId": "convert",
+      "timestamp": "2026-12-03T20:45:32.105Z",
+      "context": {
+       "estimateId": "E-1042"
+      }
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "text/event-stream",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "events": [
+      {
+       "type": "RUN_STARTED",
+       "threadId": "b3927d97de2c4b6d9ac7e2fd1335e7bc",
+       "runId": "7db49d908bc145ff9923c78487c759ee"
+      },
+      {
+       "type": "CUSTOM",
+       "name": "studio.action.rejected",
+       "value": {
+        "actionId": "7db49d908bc145ff9923c78487c759ee",
+        "code": "payload-mismatch",
+        "reason": "payload-value"
+       }
+      },
+      {
+       "type": "RUN_FINISHED",
+       "threadId": "b3927d97de2c4b6d9ac7e2fd1335e7bc",
+       "runId": "7db49d908bc145ff9923c78487c759ee"
+      }
+     ],
+     "raw": "data: {\"type\":\"RUN_STARTED\",\"threadId\":\"b3927d97de2c4b6d9ac7e2fd1335e7bc\",\"runId\":\"7db49d908bc145ff9923c78487c759ee\"}\n\ndata: {\"type\":\"CUSTOM\",\"name\":\"studio.action.rejected\",\"value\":{\"actionId\":\"7db49d908bc145ff9923c78487c759ee\",\"code\":\"payload-mismatch\",\"reason\":\"payload-value\"}}\n\ndata: {\"type\":\"RUN_FINISHED\",\"threadId\":\"b3927d97de2c4b6d9ac7e2fd1335e7bc\",\"runId\":\"7db49d908bc145ff9923c78487c759ee\"}\n\n"
+    }
+   }
+  },
+  {
+   "n": 13,
+   "step": "0.9.1/convert-estimate/agui: confirm",
+   "channel": "http",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/sessions/b3927d97de2c4b6d9ac7e2fd1335e7bc/actions",
+    "headers": {
+     "content-type": "application/json",
+     "accept": "text/event-stream",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "version": "v0.9",
+     "action": {
+      "name": "convert",
+      "surfaceId": "surface-9d61c5aac52f43e1bf4b5c83be5609c8",
+      "sourceComponentId": "convert",
+      "timestamp": "2026-12-03T20:45:32.105Z",
+      "context": {
+       "estimateId": "E-1043"
+      }
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "text/event-stream",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "events": [
+      {
+       "type": "RUN_STARTED",
+       "threadId": "b3927d97de2c4b6d9ac7e2fd1335e7bc",
+       "runId": "0fa397bfb4b64985b465012c7cf7d8e8"
+      },
+      {
+       "type": "CUSTOM",
+       "name": "studio.action.accepted",
+       "value": {
+        "actionId": "surface-9d61c5aac52f43e1bf4b5c83be5609c8/convert/convert",
+        "name": "convert",
+        "consequential": true
+       }
+      },
+      {
+       "type": "CUSTOM",
+       "name": "studio.action.pending",
+       "value": {
+        "actionId": "surface-9d61c5aac52f43e1bf4b5c83be5609c8/convert/convert",
+        "name": "convert",
+        "status": "pending"
+       }
+      },
+      {
+       "type": "RUN_FINISHED",
+       "threadId": "b3927d97de2c4b6d9ac7e2fd1335e7bc",
+       "runId": "0fa397bfb4b64985b465012c7cf7d8e8"
+      }
+     ],
+     "raw": "data: {\"type\":\"RUN_STARTED\",\"threadId\":\"b3927d97de2c4b6d9ac7e2fd1335e7bc\",\"runId\":\"0fa397bfb4b64985b465012c7cf7d8e8\"}\n\ndata: {\"type\":\"CUSTOM\",\"name\":\"studio.action.accepted\",\"value\":{\"actionId\":\"surface-9d61c5aac52f43e1bf4b5c83be5609c8/convert/convert\",\"name\":\"convert\",\"consequential\":true}}\n\ndata: {\"type\":\"CUSTOM\",\"name\":\"studio.action.pending\",\"value\":{\"actionId\":\"surface-9d61c5aac52f43e1bf4b5c83be5609c8/convert/convert\",\"name\":\"convert\",\"status\":\"pending\"}}\n\ndata: {\"type\":\"RUN_FINISHED\",\"threadId\":\"b3927d97de2c4b6d9ac7e2fd1335e7bc\",\"runId\":\"0fa397bfb4b64985b465012c7cf7d8e8\"}\n\n"
+    }
+   }
+  },
+  {
+   "n": 14,
+   "step": "0.9.1/convert-estimate/agui: reconcile",
+   "channel": "http",
+   "request": {
+    "method": "GET",
+    "path": "/agent/v1/sessions/b3927d97de2c4b6d9ac7e2fd1335e7bc/commitments/surface-9d61c5aac52f43e1bf4b5c83be5609c8%2Fconvert%2Fconvert",
+    "headers": {
+     "Authorization": "Bearer [credential]"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "ok": true,
+     "result": {
+      "key": "surface-9d61c5aac52f43e1bf4b5c83be5609c8/convert/convert",
+      "status": "succeeded",
+      "attempt": 1,
+      "action": "convert",
+      "history": [
+       {
+        "status": "pending",
+        "source": "acceptance",
+        "seq": 90
+       },
+       {
+        "status": "succeeded",
+        "source": "adapter",
+        "seq": 91
+       }
+      ],
+      "result": {
+       "estimateId": "E-1043",
+       "projectId": "P-2203",
+       "projectName": "Riverside office move project 4",
+       "owner": "Avery Lindqvist",
+       "startDate": "2027-01-05"
+      }
+     },
+     "authority": {
+      "generation": 0,
+      "sequence": 91
+     }
+    }
+   }
+  },
+  {
+   "n": 15,
+   "step": "0.9.1/convert-estimate/agui: completeness",
+   "channel": "mcp",
+   "request": {
+    "method": "POST",
+    "path": "/agent/v1/mcp",
+    "headers": {
+     "content-type": "application/json",
+     "accept": "application/json, text/event-stream",
+     "MCP-Protocol-Version": "2026-07-28",
+     "Mcp-Method": "tools/call",
+     "Mcp-Name": "get_task_completeness",
+     "Authorization": "Bearer [credential]"
+    },
+    "body": {
+     "jsonrpc": "2.0",
+     "id": 15,
+     "method": "tools/call",
+     "params": {
+      "name": "get_task_completeness",
+      "arguments": {
+       "session": "b3927d97de2c4b6d9ac7e2fd1335e7bc"
+      },
+      "_meta": {
+       "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+       "io.modelcontextprotocol/clientCapabilities": {}
+      }
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "jsonrpc": "2.0",
+     "id": 15,
+     "result": {
+      "resultType": "complete",
+      "content": [
+       {
+        "type": "text",
+        "text": "{\"interface\":\"composer.agent-interface/1\",\"authority\":\"server\",\"sessionId\":\"b3927d97de2c4b6d9ac7e2fd1335e7bc\",\"task\":{\"id\":\"convert-estimate\",\"version\":1},\"completeness\":{\"schema\":\"composer.task-completeness/1\",\"task\":{\"id\":\"convert-estimate\",\"version\":1},\"status\":\"completed\",\"headline\":\"Completed: every requirement has evidence in this run.\",\"entity\":{\"name\":\"estimateId\",\"value\":\"E-1043\"},\"requirements\":[{\"id\":\"reviewed\",\"text\":\"The approved estimate was reviewed in this run\",\"required\":true,\"met\":true,\"evidence\":[7],\"rejected\":[],\"note\":\"Evidence: step 7.\"},{\"id\":\"configured\",\"text\":\"The project's name, owner and start date were provided\",\"required\":true,\"met\":true,\"evidence\":[11],\"rejected\":[],\"note\":\"Evidence: step 11.\"},{\"id\":\"validated\",\"text\":\"The project details were checked and accepted\",\"required\":true,\"met\":true,\"evidence\":[12],\"rejected\":[],\"note\":\"Evidence: step 12.\"},{\"id\":\"confirmed\",\"text\":\"The conversion of that estimate was confirmed\",\"required\":true,\"met\":true,\"evidence\":[15],\"rejected\":[{\"n\":14,\"why\":\"refused by the host (payload-mismatch)\"}],\"note\":\"Evidence: step 15.\"},{\"id\":\"created\",\"text\":\"The project was created from that estimate\",\"required\":true,\"met\":true,\"evidence\":[17,18],\"rejected\":[],\"note\":\"Evidence: step 17, 18.\"}],\"notes\":[]}}"
+       }
+      ],
+      "structuredContent": {
+       "interface": "composer.agent-interface/1",
+       "authority": "server",
+       "sessionId": "b3927d97de2c4b6d9ac7e2fd1335e7bc",
+       "task": {
+        "id": "convert-estimate",
+        "version": 1
+       },
+       "completeness": {
+        "schema": "composer.task-completeness/1",
+        "task": {
+         "id": "convert-estimate",
+         "version": 1
+        },
+        "status": "completed",
+        "headline": "Completed: every requirement has evidence in this run.",
+        "entity": {
+         "name": "estimateId",
+         "value": "E-1043"
+        },
+        "requirements": [
+         {
+          "id": "reviewed",
+          "text": "The approved estimate was reviewed in this run",
+          "required": true,
+          "met": true,
+          "evidence": [
+           7
+          ],
+          "rejected": [],
+          "note": "Evidence: step 7."
+         },
+         {
+          "id": "configured",
+          "text": "The project's name, owner and start date were provided",
+          "required": true,
+          "met": true,
+          "evidence": [
+           11
+          ],
+          "rejected": [],
+          "note": "Evidence: step 11."
+         },
+         {
+          "id": "validated",
+          "text": "The project details were checked and accepted",
+          "required": true,
+          "met": true,
+          "evidence": [
+           12
+          ],
+          "rejected": [],
+          "note": "Evidence: step 12."
+         },
+         {
+          "id": "confirmed",
+          "text": "The conversion of that estimate was confirmed",
+          "required": true,
+          "met": true,
+          "evidence": [
+           15
+          ],
+          "rejected": [
+           {
+            "n": 14,
+            "why": "refused by the host (payload-mismatch)"
+           }
+          ],
+          "note": "Evidence: step 15."
+         },
+         {
+          "id": "created",
+          "text": "The project was created from that estimate",
+          "required": true,
+          "met": true,
+          "evidence": [
+           17,
+           18
+          ],
+          "rejected": [],
+          "note": "Evidence: step 17, 18."
+         }
+        ],
+        "notes": []
+       }
+      },
+      "_meta": {
+       "io.modelcontextprotocol/serverInfo": {
+        "name": "composer-authority",
+        "version": "0.1.0"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "n": 16,
+   "step": "0.9.1/convert-estimate/agui: completeness",
+   "channel": "http",
+   "request": {
+    "method": "GET",
+    "path": "/agent/v1/sessions/b3927d97de2c4b6d9ac7e2fd1335e7bc/completeness",
+    "headers": {
+     "Authorization": "Bearer [credential]"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "cache-control": "no-store"
+    },
+    "body": {
+     "schema": "composer.authority/1",
+     "ok": true,
+     "result": {
+      "sessionId": "b3927d97de2c4b6d9ac7e2fd1335e7bc",
+      "task": {
+       "id": "convert-estimate",
+       "version": 1
+      },
+      "completeness": {
+       "schema": "composer.task-completeness/1",
+       "task": {
+        "id": "convert-estimate",
+        "version": 1
+       },
+       "status": "completed",
+       "headline": "Completed: every requirement has evidence in this run.",
+       "entity": {
+        "name": "estimateId",
+        "value": "E-1043"
+       },
+       "requirements": [
+        {
+         "id": "reviewed",
+         "text": "The approved estimate was reviewed in this run",
+         "required": true,
+         "met": true,
+         "evidence": [
+          7
+         ],
+         "rejected": [],
+         "note": "Evidence: step 7."
+        },
+        {
+         "id": "configured",
+         "text": "The project's name, owner and start date were provided",
+         "required": true,
+         "met": true,
+         "evidence": [
+          11
+         ],
+         "rejected": [],
+         "note": "Evidence: step 11."
+        },
+        {
+         "id": "validated",
+         "text": "The project details were checked and accepted",
+         "required": true,
+         "met": true,
+         "evidence": [
+          12
+         ],
+         "rejected": [],
+         "note": "Evidence: step 12."
+        },
+        {
+         "id": "confirmed",
+         "text": "The conversion of that estimate was confirmed",
+         "required": true,
+         "met": true,
+         "evidence": [
+          15
+         ],
+         "rejected": [
+          {
+           "n": 14,
+           "why": "refused by the host (payload-mismatch)"
+          }
+         ],
+         "note": "Evidence: step 15."
+        },
+        {
+         "id": "created",
+         "text": "The project was created from that estimate",
+         "required": true,
+         "met": true,
+         "evidence": [
+          17,
+          18
+         ],
+         "rejected": [],
+         "note": "Evidence: step 17, 18."
+        }
+       ],
+       "notes": []
+      }
+     },
+     "authority": {
+      "generation": 0,
+      "sequence": 91
+     }
+    }
+   }
+  }
+ ]
+}

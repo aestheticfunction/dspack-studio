@@ -47,6 +47,11 @@ jobs:
           key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
       - name: Install Playwright chromium
         run: pnpm exec playwright install --with-deps chromium
+      # S3 (docs/repositioning/s3): the independent agent (e2e/authority-agent) against the local authority in the
+      # local Worker runtime, over the public HTTP and MCP contracts only, rendering with the upstream A2UI renderer:
+      # both tasks, both A2UI versions, JSON and AG-UI delivery. Synthetic data, nothing deployed, no model calls.
+      - name: S3 interop (the independent agent against the local authority)
+        run: S3_INTEROP=1 pnpm --filter authority test test/s3-interop.test.ts
       # The e2e suite drives the REAL static export plus the local agent in
       # its deterministic paths only (scripted adapter, authored scenarios,
       # break-it scripts). No Ollama, no model calls, no network beyond
@@ -129,3 +134,8 @@ jobs:
         run: bash docs/repositioning/protocol-check/p0/setup.sh "$RUNNER_TEMP/p0"
       - name: Conformance against the recorded baseline (reports, never fails the build)
         run: bash docs/repositioning/protocol-check/p0/run.sh "$RUNNER_TEMP/p0"
+      # S3: the independent agent's recorded transcripts through the official MCP, A2UI and AG-UI validators, whatever
+      # the conformance comparison above reported. Like the rest of this job, it reports and never gates a merge.
+      - name: S3 transcripts through the official validators (fails on a failed result or control)
+        if: ${{ !cancelled() }}
+        run: bash docs/repositioning/s3/interop/validate/run.sh "$RUNNER_TEMP/p0"
