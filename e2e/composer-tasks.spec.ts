@@ -44,7 +44,7 @@ const axe = async (page: Page, what: string) => {
  * opening) pass, and a person approves it with the existing confirmation. Nothing is approved silently.
  */
 async function approveInLibrary(page: Page, ids: string[] = ENTERPRISE) {
-  await page.getByTestId("dest-library").click();
+  await page.getByTestId("seg-compositions").click();
   for (const id of ids) {
     if ((await lib(page).getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
     await page.getByTestId("view-compositions").click();
@@ -59,7 +59,7 @@ async function approveInLibrary(page: Page, ids: string[] = ENTERPRISE) {
   }
 }
 async function playground(page: Page) {
-  await page.getByTestId("dest-playground").click();
+  await page.getByTestId("seg-playground").click();
   await expect(page.getByTestId("pg-canvas")).toBeVisible();
 }
 async function prepared(page: Page, ids: string[] = ENTERPRISE) {
@@ -119,7 +119,9 @@ test.describe("Task planning and completeness", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await openLibrary(page);
     await playground(page);
-    await expect(page.getByTestId("pg-task-reserve-hotel")).toHaveAttribute("data-ready", "false");
+    // D1.1a (decision 223): the sample world makes Reserve a hotel ready on a fresh device; the estimate task stays
+    // the designer's own approval exercise.
+    await expect(page.getByTestId("pg-task-reserve-hotel")).toHaveAttribute("data-ready", "true");
     await expect(card(page)).toHaveAttribute("data-ready", "false");
     const pre = card(page).getByTestId("pg-preflight");
     await expect(pre).toContainText("Cannot run yet. Estimate review has no version agents can use.");

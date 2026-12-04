@@ -6,6 +6,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./a2ui-version";
 import type { Page } from "@playwright/test";
+import { chooseVersion, createDraft } from "./workspace";
 
 const NS = "composer.experimental.workspace.";
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
@@ -37,10 +38,17 @@ const authority = (page: Page) =>
       }),
   );
 const storage = (page: Page) => page.evaluate(() => Object.fromEntries(Object.keys(localStorage).map((k) => [k, localStorage.getItem(k)])));
+/** D1.1a: a version's approval, its withdrawal and its restoration are in the one panel that details its standing. */
 async function inspector(page: Page) {
   if ((await page.getByTestId("composition-library").getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
-  await page.getByTestId("tab-design").click();
+  await page.getByTestId("tab-publish").click();
 }
+/** The version on screen is withdrawn: its status sentence and its standing say so. */
+const isWithdrawnShown = async (page: Page, version: number) => {
+  await expect(page.getByTestId("version-select")).toHaveValue(String(version));
+  await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "withdrawn");
+  await expect(page.getByTestId("version-status")).toHaveText("Approval withdrawn on this device");
+};
 async function withdraw(page: Page) {
   await inspector(page);
   await page.getByTestId("withdraw").click();
@@ -52,14 +60,15 @@ test.describe("approval withdrawal", () => {
   test("withdrawing a packaged approval changes no definition: nothing is shown from it, no other version stands in, and a reload keeps it withdrawn", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await openLibrary(page);
-    await page.getByRole("radio", { name: /v1 Approved/i }).check();
+    await chooseVersion(page, 1);
     await ready(page);
     await inspector(page);
     await page.getByTestId("withdraw").click();
     const confirm = page.getByTestId("withdraw-confirm");
     await expect(confirm).toContainText("v1 stays exactly as it is: its definition and its recorded checks do not change.");
     await expect(confirm).toContainText("No other version is used in its place.");
-    await expect(confirm).toContainText("It is a packaged approval: it is withdrawn on this device only, by a local record.");
+    // D1.1a (item 4): a sample approval is named as one, never as "packaged".
+    await expect(confirm).toContainText("It was approved in the sample: it is withdrawn on this device only, by a local record.");
     await expect(page.getByRole("button", { name: "Keep it approved" })).toBeFocused();
     const evidence = (await storage(page))[`${NS}approvals`];
     await page.getByTestId("withdraw-confirm-button").click();
@@ -69,7 +78,7 @@ test.describe("approval withdrawal", () => {
     await expect(page.getByTestId("check-pill")).toHaveAttribute("data-state", "withdrawn");
     // The previous screen is kept for comparison only, not interactive.
     await expect(page.getByTestId("kept-instance").locator("summary")).toContainText("not interactive");
-    await expect(page.getByRole("radio", { name: /v1 Withdrawn/i })).toBeChecked();
+    await isWithdrawnShown(page, 1);
     // Another example: still nothing shown from v1, and the draft is not used in its place.
     await page.getByTestId("scenario-two").click();
     await ready(page);
@@ -81,15 +90,16 @@ test.describe("approval withdrawal", () => {
     expect(stored[`${NS}versions`]).toBeUndefined();
     await page.reload();
     await ready(page);
-    await page.getByRole("radio", { name: /v1 Withdrawn/i }).check();
+    await chooseVersion(page, 1);
     await ready(page);
+    await isWithdrawnShown(page, 1);
     await expect(page.getByTestId("refusal")).toHaveAttribute("data-stage", "withdrawn");
   });
 
   test("restoring is an explicit decision that runs the checks now; a reload keeps it restored", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await openLibrary(page);
-    await page.getByRole("radio", { name: /v1 Approved/i }).check();
+    await chooseVersion(page, 1);
     await withdraw(page);
     await page.getByTestId("refusal-restore").click();
     const confirm = page.getByTestId("restore-confirm");
@@ -97,38 +107,40 @@ test.describe("approval withdrawal", () => {
     await page.getByTestId("restore-confirm-button").click();
     await expect(page.getByTestId("authoring-notice")).toContainText("Approval of v1 restored on this device: its checks pass now.");
     await expect(page.getByTestId("check-pill")).toHaveAttribute("data-state", "pass");
-    await expect(page.getByRole("radio", { name: /^v1 Approved$/i })).toBeChecked();
+    await expect(page.getByTestId("version-select")).toHaveValue("1");
+    await expect(page.getByTestId("version-status")).not.toHaveAttribute("data-standing", "withdrawn");
     expect((await authority(page)).withdrawn).toEqual([]);
     expect((await authority(page)).history).toEqual([expect.objectContaining({ composition: "hotel-results", version: 1, withdrawnGeneration: 1, restoredGeneration: 2 })]);
     await page.reload();
     await ready(page);
-    await page.getByRole("radio", { name: /v1 Approved/i }).check();
+    await chooseVersion(page, 1);
     await expect(page.getByTestId("check-pill")).toHaveAttribute("data-state", "pass");
   });
 
   test("a version approved on this device can be withdrawn; the earlier approved version is not selected in its place", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await openLibrary(page);
-    await page.getByRole("radio", { name: /v2 Draft/i }).check();
+    // D1.1a: the designer's own draft from v4 (the sample world has no packaged draft), checked and approved.
+    expect(await createDraft(page)).toBe(5);
     await inspector(page);
-    // The packaged draft's checks ran when the Library loaded: it can be approved.
+    await page.getByTestId("run-checks").click();
     await expect(page.getByTestId("authoring-bar")).toHaveAttribute("data-state", "pass");
     await page.getByTestId("approve").click();
     await page.getByTestId("approve-confirm-button").click();
-    await expect(page.getByRole("radio", { name: /v2 Approved/i })).toBeChecked();
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "device");
     await withdraw(page);
     await expect(page.getByTestId("withdraw-confirm")).toHaveCount(0);
     const record = (await authority(page)).withdrawn;
-    expect(record).toEqual([expect.objectContaining({ composition: "hotel-results", version: 2, origin: "device" })]);
+    expect(record).toEqual([expect.objectContaining({ composition: "hotel-results", version: 5, origin: "device" })]);
     // The device's approved definition is still recorded, unchanged.
-    expect(JSON.parse((await storage(page))[`${NS}versions`]!).data.approved.map((c: { version: number; status: string }) => `${c.version}:${c.status}`)).toEqual(["2:approved"]);
+    expect(JSON.parse((await storage(page))[`${NS}versions`]!).data.approved.map((c: { version: number; status: string }) => `${c.version}:${c.status}`)).toEqual(["5:approved"]);
     await page.reload();
     await ready(page);
-    // Opening the composition selects v2, withdrawn, as it is: v1 is not silently used instead.
-    await expect(page.getByRole("radio", { name: /v2 Withdrawn/i })).toBeChecked();
+    // Opening the composition selects v5, withdrawn, as it is: v4 is not silently used instead.
+    await isWithdrawnShown(page, 5);
     await expect(page.getByTestId("refusal")).toHaveAttribute("data-stage", "withdrawn");
-    // v1 keeps its own approval.
-    await page.getByRole("radio", { name: /v1 Approved/i }).check();
+    // v4 keeps its own approval.
+    await chooseVersion(page, 4);
     await expect(page.getByTestId("check-pill")).toHaveAttribute("data-state", "pass");
   });
 
@@ -138,35 +150,38 @@ test.describe("approval withdrawal", () => {
     const b = await context.newPage();
     await openLibrary(a);
     await openLibrary(b);
-    await a.getByRole("radio", { name: /v1 Approved/i }).check();
-    await b.getByRole("radio", { name: /v1 Approved/i }).check();
+    await chooseVersion(a, 1);
+    await chooseVersion(b, 1);
     await ready(b);
     await expect(b.getByTestId("check-pill")).toHaveAttribute("data-state", "pass");
     await withdraw(a);
     await expect(b.getByTestId("refusal")).toHaveAttribute("data-stage", "withdrawn");
-    await expect(b.getByRole("radio", { name: /v1 Withdrawn/i })).toBeChecked();
+    await isWithdrawnShown(b, 1);
     await context.close();
   });
 
   test("a withdrawn version is said to be withdrawn once per surface, never that it stays approved; at 390 px its label does not run under the view controls", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await openLibrary(page);
-    await page.getByRole("radio", { name: /v1 Approved/i }).check();
+    await chooseVersion(page, 1);
     await ready(page);
     await withdraw(page);
     await page.keyboard.press("Escape");
+    // D1.1a: the status sentence says it once, in the version bar, clear of every other control there.
+    await isWithdrawnShown(page, 1);
     const overlap = await page.evaluate(() => {
       const box = (el: Element) => el.getBoundingClientRect();
-      const options = [...document.querySelectorAll(".cl-toolbar__versions .cl-seg__opt")].map(box);
-      const view = [...document.querySelectorAll(".cl-toolbar__view button")].map(box);
-      return options.flatMap((a) => view.filter((b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5).map(() => 1)).length;
+      const status = box(document.querySelector('[data-testid="version-status"]')!);
+      const others = [...document.querySelectorAll(".cl-vbar button, .cl-vbar select, .cl-toolbar button")].filter((e) => e.getAttribute("data-testid") !== "version-status" && e.getClientRects().length).map(box);
+      return others.filter((b) => status.left < b.right - 0.5 && b.left < status.right - 0.5 && status.top < b.bottom - 0.5 && b.top < status.bottom - 0.5).length;
     });
     expect(overlap).toBe(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    await expect(page.getByRole("radio", { name: /v2 Draft/i })).toBeVisible();
+    // The picker carries the standing on v1's row; the other versions keep theirs.
+    await expect(page.getByTestId("version-select").locator('optgroup[label="Approval withdrawn"] option')).toHaveText(["v1"]);
     await inspector(page);
     const versions = page.getByTestId("versions");
-    await expect(versions).toContainText("Approval withdrawn on this device.");
+    await expect(versions).toContainText("v1 Approval withdrawn (shown)");
     // The inspector's Versions section states it once, and offers the next action.
     await expect(page.getByTestId("approval-withdrawn")).not.toContainText("withdrawn");
     await expect(page.getByTestId("approval-withdrawn").getByTestId("restore")).toBeVisible();
@@ -181,7 +196,7 @@ test.describe("approval withdrawal", () => {
     test(`axe at ${w} px: the withdrawal confirmation and a withdrawn version, with no exceptions`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
       await openLibrary(page);
-      await page.getByRole("radio", { name: /v1 Approved/i }).check();
+      await chooseVersion(page, 1);
       await inspector(page);
       await page.getByTestId("withdraw").click();
       const c = await new AxeBuilder({ page }).withTags(TAGS).analyze();

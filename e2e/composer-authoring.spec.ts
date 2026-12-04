@@ -2,9 +2,14 @@
  * Composition authoring, the first increment (M1 A1 to A4), in the experimental Library: create and discard a
  * draft, edit its details, parameters and examples, run its checks, and approve it on this device. Agent-free:
  * nothing here calls a model, and the Library makes no request.
+ *
+ * D1.1a: the sample world (decision 223) has no packaged draft. Hotel results opens on v4 (v1, v3 and v4 are
+ * approved in the sample) and Hotel search on v2 (v1, which asks for a private value, and v2); a spec makes its
+ * draft from the version on screen, as a designer does, and runs its checks before approving it.
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { chooseVersion, createDraft, openPublish, showInspector } from "./workspace";
 
 const NS = "composer.experimental.workspace.";
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
@@ -26,8 +31,11 @@ const ready = (page: Page) => expect(page.getByTestId("check-pill")).not.toHaveA
 const canvas = (page: Page) => page.locator('[data-project-canvas="composer"]:not(.cl-frame--kept)');
 const storage = (page: Page) => page.evaluate(() => Object.fromEntries(Object.keys(localStorage).map((k) => [k, localStorage.getItem(k)])));
 const bar = (page: Page) => page.getByTestId("authoring-bar");
-/** The packaged draft of hotel results, chosen in the version control beside the title. */
-const openDraft = (page: Page) => page.getByRole("radio", { name: /v2 Draft/i }).check();
+/** A draft of Hotel results, made from v4 on screen with its primary action: v5, with the inspector open. */
+async function openDraft(page: Page) {
+  expect(await createDraft(page)).toBe(5);
+  await showInspector(page);
+}
 
 async function choose(page: Page, composition: string) {
   if ((await page.getByTestId("composition-library").getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
@@ -50,17 +58,20 @@ async function runChecks(page: Page, expected: "pass" | "fail") {
 }
 
 test.describe("A1: create and discard drafts", () => {
-  test("Create draft forks v2 from approved v1, opens it for editing, and leaves v1 exactly as it was, across a reload", async ({ page }) => {
+  test("Create draft forks v3 from approved v2, opens it for editing, and leaves v2 exactly as it was, across a reload", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await openLibrary(page);
     await choose(page, "hotel-search");
-    const v1 = await definitionHash(page);
-    expect(v1).toMatch(/^[0-9a-f]{12}$/);
+    await expect(page.getByTestId("version-select")).toHaveValue("2");
+    const v2 = await definitionHash(page);
+    expect(v2).toMatch(/^[0-9a-f]{12}$/);
+    // D1.1a: Create draft is the approved version's one next step, in the quiet tone (W1 note 5).
     const create = page.getByTestId("create-draft");
-    await expect(create).toHaveClass(/cl-tool--primary/);
+    await expect(create).toHaveAttribute("data-primary", "true");
     await create.click();
-    await expect(page.getByRole("radio", { name: /v2 Draft/i })).toBeChecked();
-    await expect(page.getByTestId("authoring-notice")).toContainText("Draft v2 created from v1. v1 stays approved and unchanged.");
+    await expect(page.getByTestId("version-select")).toHaveValue("3");
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft");
+    await expect(page.getByTestId("authoring-notice")).toContainText("Draft v3 created from v2. v2 stays approved in the sample and unchanged.");
     await expect(page.getByTestId("tab-design")).toHaveText("Details");
     await expect(page.getByTestId("edit-name")).toHaveValue("Hotel search");
     await expect(bar(page)).toHaveAttribute("data-state", "unchecked");
@@ -68,47 +79,57 @@ test.describe("A1: create and discard drafts", () => {
     await expect(page.getByTestId("check-pill")).toHaveAttribute("data-state", "preview");
     await expect(page.getByTestId("check-pill")).toContainText("Preview · not checked");
     await expect(canvas(page)).toContainText("Find a hotel");
-    await page.getByRole("radio", { name: /v1 Approved/i }).check();
-    expect(await definitionHash(page)).toBe(v1);
+    await chooseVersion(page, 2);
+    expect(await definitionHash(page)).toBe(v2);
     await expect(page.getByTestId("create-draft")).toHaveCount(0);
-    await expect(page.getByTestId("open-draft")).toHaveText("Open draft v2");
+    await openPublish(page);
+    await expect(page.getByTestId("open-draft")).toHaveText("Open draft v3");
     await page.reload();
     await ready(page);
     await choose(page, "hotel-search");
-    await expect(page.getByRole("radio", { name: /v2 Draft/i })).toBeVisible();
-    expect(await definitionHash(page)).toBe(v1);
+    await expect(page.getByTestId("version-select").locator('option[value="3"]')).toHaveCount(1);
+    await chooseVersion(page, 2);
+    expect(await definitionHash(page)).toBe(v2);
     const stored = await storage(page);
-    expect(JSON.parse(stored[`${NS}drafts`]!).data.drafts.map((d: { id: string; version: number }) => `${d.id}@${d.version}`)).toEqual(["hotel-search@2"]);
+    expect(JSON.parse(stored[`${NS}drafts`]!).data.drafts.map((d: { id: string; version: number }) => `${d.id}@${d.version}`)).toEqual(["hotel-search@3"]);
   });
 
   test("an approved version with a draft directs to the draft instead of making another", async ({ page }) => {
     await openLibrary(page);
-    await expect(page.getByTestId("create-draft")).toHaveCount(0);
     await openDraft(page);
-    await expect(page.getByRole("radio", { name: /v2 Draft/i })).toBeChecked();
+    await chooseVersion(page, 4);
+    await expect(page.getByTestId("create-draft")).toHaveCount(0);
+    // No primary action: the next step is the draft's, one click away in the Publish panel (decision 69).
+    await expect(page.locator("[data-primary]")).toHaveCount(0);
+    await openPublish(page);
+    await page.getByTestId("open-draft").click();
+    await expect(page.getByTestId("version-select")).toHaveValue("5");
   });
 
-  test("Discard asks first; discarding the sample draft withdraws it on this device, and a new draft can be made", async ({ page }) => {
+  test("Discard asks first; discarding a draft leaves the approved versions as they were, and a new draft can be made", async ({ page }) => {
+    // D1.1a: the sample world has no packaged draft to withdraw (decision 223); the designer discards their own.
     await page.setViewportSize({ width: 1280, height: 800 });
     await openLibrary(page);
-    const v1 = await definitionHash(page);
+    const v4 = await definitionHash(page);
     await openDraft(page);
     await page.getByTestId("discard").click();
     const confirm = page.getByTestId("discard-confirm");
-    await expect(confirm).toContainText("Discard draft v2?");
+    await expect(confirm).toContainText("Discard draft v5?");
     await expect(confirm).toContainText("The approved versions are not affected.");
     await confirm.getByRole("button", { name: "Keep the draft" }).click();
-    await expect(page.getByRole("radio", { name: /v2 Draft/i })).toBeChecked();
+    await expect(page.getByTestId("version-select")).toHaveValue("5");
     await page.getByTestId("discard").click();
     await page.getByTestId("discard-confirm-button").click();
-    await expect(page.getByTestId("authoring-notice")).toContainText("Draft v2 discarded");
-    await expect(page.getByRole("radio")).toHaveCount(0);
+    await expect(page.getByTestId("authoring-notice")).toContainText("Draft v5 discarded");
+    await expect(page.getByTestId("version-select").locator('option[value="5"]')).toHaveCount(0);
     await expect(page.getByTestId("create-draft")).toBeVisible();
-    expect(await definitionHash(page)).toBe(v1);
+    expect(await definitionHash(page)).toBe(v4);
     await page.reload();
     await ready(page);
     await expect(page.getByTestId("create-draft")).toBeVisible();
-    expect(JSON.parse((await storage(page))[`${NS}versions`]!).data).toEqual({ approved: [], retired: ["hotel-results@2"] });
+    const stored = await storage(page);
+    expect(JSON.parse(stored[`${NS}drafts`] ?? '{"data":{"drafts":[]}}').data.drafts).toEqual([]);
+    expect(stored[`${NS}versions`]).toBeUndefined();
   });
 });
 
@@ -117,7 +138,6 @@ test.describe("A2: edit a draft", () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await openLibrary(page);
     await openDraft(page);
-    await page.getByTestId("toggle-inspector").click();
     await page.getByTestId("edit-name").fill("Hotel choices");
     await expect(page.locator("#cl-canvas-title")).toHaveText("Hotel choices");
     await page.getByTestId("edit-name").fill("");
@@ -127,7 +147,7 @@ test.describe("A2: edit a draft", () => {
     await expect(page.getByText("Not applied:")).toHaveCount(0);
     await page.getByTestId("edit-summary").fill("Compares the hotels a search found.");
     await expect(bar(page)).toHaveAttribute("data-state", "unchecked");
-    await page.getByTestId("draft-note").locator("summary").click();
+    await openPublish(page);
     await expect(page.getByTestId("draft-changes")).toContainText("The name reads “Hotel choices, compact”.");
     await expect(page.getByTestId("draft-changes")).toContainText("The summary is reworded.");
     await page.reload();
@@ -138,7 +158,6 @@ test.describe("A2: edit a draft", () => {
   test("declared parameters are edited with typed controls; a composition without parameters says so", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await openLibrary(page);
-    await page.getByTestId("toggle-inspector").click();
     await openDraft(page);
     await expect(page.getByTestId("no-parameters")).toBeVisible();
     await choose(page, "hotel-search");
@@ -147,7 +166,7 @@ test.describe("A2: edit a draft", () => {
     await page.getByTestId("param-title-maxLength").fill("40");
     await expect(page.getByTestId("param-title-maxLength")).toHaveValue("40");
     await page.getByTestId("param-title-required").check();
-    await page.getByTestId("draft-note").locator("summary").click();
+    await openPublish(page);
     await expect(page.getByTestId("draft-changes")).toContainText("The “title” parameter changed.");
   });
 
@@ -155,7 +174,6 @@ test.describe("A2: edit a draft", () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await openLibrary(page);
     await openDraft(page);
-    await page.getByTestId("toggle-inspector").click();
     await page.getByTestId("tab-examples").click();
     await page.getByTestId("duplicate-two").click();
     await expect(page.getByTestId("scenario-two-hotels-copy")).toHaveAttribute("aria-pressed", "true");
@@ -183,7 +201,6 @@ test.describe("A2: edit a draft", () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await openLibrary(page);
     await openDraft(page);
-    await page.getByTestId("toggle-inspector").click();
     await page.getByTestId("tab-examples").click();
     await page.getByTestId("example-two").click();
     await page.getByTestId("data-nights").fill("0");
@@ -200,7 +217,6 @@ test.describe("A2: edit a draft", () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await openLibrary(page);
     await openDraft(page);
-    await page.getByTestId("toggle-inspector").click();
     await page.getByTestId("tab-examples").click();
     await page.getByTestId("example-two").click();
     await page.getByTestId("data-hotels-1-remove").click();
@@ -221,16 +237,18 @@ test.describe("A3 and A4: checks and approval", () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await openLibrary(page);
     await openDraft(page);
-    await page.getByTestId("toggle-inspector").click();
-    await expect(bar(page)).toHaveAttribute("data-state", "pass");
+    await runChecks(page, "pass");
     await expect(page.getByTestId("approve")).toBeVisible();
     await page.getByTestId("tab-examples").click();
     await page.getByTestId("example-two").click();
     await page.getByTestId("data-hotels-1-remove").click();
-    // The packaged pass is stale now: approval is no longer offered.
+    // The pass no longer applies: an edit drops it, so approval is no longer offered, and the status sentence and the
+    // Publish panel say so (decision 27).
     await expect(bar(page)).toHaveAttribute("data-state", "unchecked");
     await expect(page.getByTestId("approve")).toHaveCount(0);
-    await expect(page.getByTestId("draft-note").locator("summary")).toContainText("Not checked");
+    await expect(page.getByTestId("version-status")).toHaveText("Draft on this device · not checked");
+    await page.getByTestId("tab-publish").click();
+    await expect(page.getByTestId("draft-check-state")).toHaveText("It is not checked as it is now. Run the checks before it can be approved.");
     await runChecks(page, "fail");
     await expect(bar(page)).toContainText("1 example does not behave as expected");
     await page.getByTestId("tab-checks").click();
@@ -245,40 +263,46 @@ test.describe("A3 and A4: checks and approval", () => {
   test("approval needs a passing check of this exact draft, says what it means first, and records exactly that version", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await openLibrary(page);
-    const v1 = await definitionHash(page);
+    const v4 = await definitionHash(page);
     await openDraft(page);
+    await expect(page.getByTestId("approve")).toHaveCount(0);
+    await runChecks(page, "pass");
     await page.getByTestId("approve").click();
+    // D1.1a (item 9, W3): the dialog names the A2UI version and where the approval is kept.
     const confirm = page.getByTestId("approve-confirm");
-    await expect(confirm).toContainText("v2 becomes approved and can no longer change.");
-    await expect(confirm).toContainText("v1 and every other approved version stay available.");
-    await expect(confirm).toContainText("The approval is recorded on this device only.");
-    await expect(confirm).toContainText("It is not published: no external agent can use it.");
+    await expect(confirm.getByRole("heading")).toHaveText("Approve v5 on this device for A2UI 0.9.1?");
+    await expect(confirm).toContainText("v5 becomes final: it can’t change. A further change needs a new draft.");
+    await expect(confirm).toContainText("v4 and every other approved version stay available.");
+    await expect(confirm).toContainText("Recorded on this device only, for A2UI 0.9.1.");
+    await expect(confirm).toContainText("Nothing is published, and no agent outside this page gets anything.");
+    await expect(page.getByTestId("approve-confirm-button")).toHaveText("Approve for A2UI 0.9.1 on this device");
     await confirm.getByRole("button", { name: "Cancel" }).click();
-    await expect(page.getByRole("radio", { name: /v2 Draft/i })).toBeChecked();
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft");
     await page.getByTestId("approve").click();
     await page.getByTestId("approve-confirm-button").click();
-    await expect(page.getByTestId("authoring-notice")).toContainText("v2 is approved on this device. It cannot change now; v1 stays available. It is not published.");
-    await expect(page.getByRole("radio", { name: /v2 Approved/i })).toBeChecked();
+    await expect(page.getByTestId("authoring-notice")).toContainText("Approved on this device for A2UI 0.9.1: v5 can’t change now, and v4 stays available. Nothing is published.");
+    await expect(page.getByTestId("version-select")).toHaveValue("5");
+    await expect(page.getByTestId("version-status")).toHaveText("Approved on this device for A2UI 0.9.1");
     await expect(page.getByTestId("check-pill")).toHaveAttribute("data-state", "pass");
-    await expect(canvas(page)).toContainText("Prices are per night, before taxes.");
-    await expect(page.getByTestId("versions")).toContainText("Approved on this device");
-    const v2 = await definitionHash(page);
-    expect(v2).not.toBe(v1);
+    await openPublish(page);
+    await expect(page.getByTestId("versions").locator("li").first()).toHaveText("v5 Approved on this device for A2UI 0.9.1 (shown)");
+    const v5 = await definitionHash(page);
+    expect(v5).not.toBe(v4);
     await page.reload();
     await ready(page);
-    await page.getByRole("radio", { name: /v2 Approved/i }).check();
+    await chooseVersion(page, 5);
     await expect(page.getByTestId("check-pill")).toHaveAttribute("data-state", "pass");
-    expect(await definitionHash(page)).toBe(v2);
-    await page.getByRole("radio", { name: /v1 Approved/i }).check();
-    expect(await definitionHash(page)).toBe(v1);
+    expect(await definitionHash(page)).toBe(v5);
+    await chooseVersion(page, 4);
+    expect(await definitionHash(page)).toBe(v4);
     await expect(canvas(page)).toContainText("Compare and choose one.");
-    // Both stay approved; the next draft is v3, and with three versions the version control becomes a menu.
-    await page.getByRole("radio", { name: /v2 Approved/i }).check();
-    await page.getByTestId("create-draft").click();
-    await expect(page.getByTestId("version-select")).toHaveValue("3");
-    await expect(page.getByTestId("version-select").locator("option")).toHaveText(["v3 Draft", "v2 Approved on this device", "v1 Approved"]);
+    // Both stay approved; the next draft is v6, and the picker carries each version's standing.
+    await chooseVersion(page, 5);
+    expect(await createDraft(page)).toBe(6);
+    await expect(page.getByTestId("version-select").locator("option")).toHaveText(["v6", "v5", "v4", "v3", "v1"]);
+    expect(await page.getByTestId("version-select").locator("optgroup").evaluateAll((g) => g.map((x) => x.getAttribute("label")))).toEqual(["Draft", "Approved on this device", "Approved in the sample"]);
     const stored = JSON.parse((await storage(page))[`${NS}versions`]!).data;
-    expect(stored.approved.map((c: { id: string; version: number; status: string }) => `${c.id}@${c.version}:${c.status}`)).toEqual(["hotel-results@2:approved"]);
+    expect(stored.approved.map((c: { id: string; version: number; status: string }) => `${c.id}@${c.version}:${c.status}`)).toEqual(["hotel-results@5:approved"]);
   });
 
   test("when the approval cannot be stored, nothing is approved and the draft stays a draft", async ({ page }) => {
@@ -292,14 +316,15 @@ test.describe("A3 and A4: checks and approval", () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await openLibrary(page);
     await openDraft(page);
-    await page.getByTestId("toggle-inspector").click();
+    await runChecks(page, "pass");
     await page.getByTestId("approve").click();
     await page.getByTestId("approve-confirm-button").click();
     await expect(page.getByTestId("authoring-notice")).toContainText("Not approved: nothing was approved");
-    await expect(page.getByRole("radio", { name: /v2 Draft/i })).toBeChecked();
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft");
     await page.reload();
     await ready(page);
-    await expect(page.getByRole("radio", { name: /v2 Draft/i })).toBeVisible();
+    await chooseVersion(page, 5);
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft");
     expect((await storage(page))[`${NS}versions`]).toBeUndefined();
   });
 
@@ -307,7 +332,9 @@ test.describe("A3 and A4: checks and approval", () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await openLibrary(page);
     await choose(page, "hotel-search");
-    await page.getByTestId("create-draft").click();
+    // D1.1a: v1 is the version that asks for the private member number; v2 leaves it out.
+    await chooseVersion(page, 1);
+    expect(await createDraft(page)).toBe(3);
     await expect(page.getByTestId("check-pill")).toHaveAttribute("data-state", "preview");
     await canvas(page).locator('[data-a2ui-id="destination"] input').fill("Lisbon");
     await canvas(page).locator('[data-a2ui-id="member_number"] input').fill("SYN-LOYAL-7781");
@@ -323,7 +350,9 @@ test.describe("the authoring walkthrough, keyboard, layout and accessibility", (
     await page.setViewportSize({ width: 1280, height: 800 });
     await openLibrary(page);
     await choose(page, "hotel-search");
-    await page.getByTestId("create-draft").click();
+    // D1.1a: from v1, which asks for the private member number, so the walkthrough meets the masking rule too.
+    await chooseVersion(page, 1);
+    expect(await createDraft(page)).toBe(3);
     await page.getByTestId("tab-examples").click();
     await page.getByTestId("example-invalid").click();
     await page.getByTestId("data-errors-0").fill("");
@@ -341,33 +370,45 @@ test.describe("the authoring walkthrough, keyboard, layout and accessibility", (
     await runChecks(page, "pass");
     await page.getByTestId("approve").click();
     await page.getByTestId("approve-confirm-button").click();
-    await expect(page.getByRole("radio", { name: /v2 Approved/i })).toBeChecked();
+    await expect(page.getByTestId("version-select")).toHaveValue("3");
+    await expect(page.getByTestId("version-status")).toHaveText("Approved on this device for A2UI 0.9.1");
     await page.reload();
     await ready(page);
     await choose(page, "hotel-search");
-    await expect(page.getByRole("radio", { name: /v2 Approved/i })).toBeVisible();
-    await page.getByRole("radio", { name: /v2 Approved/i }).check();
+    await chooseVersion(page, 3);
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "device");
     await page.getByTestId("scenario-invalid").click();
     await expect(canvas(page)).toContainText("Choose a check-out date after check-in.");
     await expect(page.getByTestId("check-pill")).toHaveAttribute("data-state", "pass");
   });
 
-  test("keyboard only: the three tabs move with arrows, and Run checks and Approve work from the keyboard", async ({ page }) => {
+  test("keyboard only: the draft's tabs move with arrows, and Run checks and Approve work from the keyboard", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await openLibrary(page);
-    await page.getByRole("radio", { name: /v1 Approved/i }).focus();
-    await page.keyboard.press("ArrowRight");
-    await expect(page.getByRole("radio", { name: /v2 Draft/i })).toBeChecked();
-    await page.getByTestId("toggle-inspector").focus();
+    await page.getByTestId("create-draft").focus();
     await page.keyboard.press("Enter");
+    await expect(page.getByTestId("version-select")).toHaveValue("5");
+    // The one version picker moves between versions from the keyboard: v4 sits below the draft, newest first.
+    await page.getByTestId("version-select").focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(page.getByTestId("version-select")).toHaveValue("4");
+    await page.keyboard.press("ArrowUp");
+    await expect(page.getByTestId("version-select")).toHaveValue("5");
+    if ((await page.getByTestId("composition-library").getAttribute("data-inspector")) !== "open") {
+      await page.getByTestId("toggle-inspector").focus();
+      await page.keyboard.press("Enter");
+    }
     await page.getByTestId("tab-design").focus();
     await page.keyboard.press("ArrowRight");
     await expect(page.getByTestId("tab-examples")).toBeFocused();
     await page.keyboard.press("ArrowRight");
     await expect(page.getByTestId("tab-checks")).toHaveAttribute("aria-selected", "true");
+    // D1.1a: the Publish panel follows Checks, and the arrows wrap from it to the first tab.
+    await page.keyboard.press("ArrowRight");
+    await expect(page.getByTestId("tab-publish")).toBeFocused();
     await page.keyboard.press("ArrowRight");
     await expect(page.getByTestId("tab-design")).toBeFocused();
-    await page.getByTestId("run-checks-again").focus();
+    await page.getByTestId("run-checks").focus();
     await page.keyboard.press("Enter");
     await expect(bar(page)).toHaveAttribute("data-state", "pass");
     await page.getByTestId("approve").focus();
@@ -376,14 +417,14 @@ test.describe("the authoring walkthrough, keyboard, layout and accessibility", (
     await page.keyboard.press("Shift+Tab");
     await expect(page.getByTestId("approve-confirm-button")).toBeFocused();
     await page.keyboard.press("Enter");
-    await expect(page.getByRole("radio", { name: /v2 Approved/i })).toBeChecked();
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "device");
+    await expect(page.getByTestId("version-select")).toHaveValue("5");
   });
 
   test("on a phone the inspector sheet holds the editors and the authoring actions, without sideways scrolling", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await openLibrary(page);
     await openDraft(page);
-    await page.getByTestId("toggle-inspector").click();
     await expect(page.getByRole("dialog", { name: "Inspector" })).toBeVisible();
     await page.getByTestId("tab-examples").click();
     await page.getByTestId("example-two").click();
@@ -405,7 +446,6 @@ test.describe("the authoring walkthrough, keyboard, layout and accessibility", (
       await page.setViewportSize({ width: w, height: h });
       await openLibrary(page);
       await openDraft(page);
-      await page.getByTestId("toggle-inspector").click();
       const scan = async (label: string) => {
         const results = await new AxeBuilder({ page }).include('[data-testid="composition-library"]').withTags(TAGS).analyze();
         expect(results.violations.map((v) => `${label} ${v.id}: ${v.nodes.length} (${v.help})`)).toEqual([]);

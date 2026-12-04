@@ -169,8 +169,9 @@ test.describe("block promotion", () => {
     await expect(page.getByTestId("promotion-source")).toContainText("auth-form v1");
     await expect(canvas(page).getByLabel("Email address")).toBeVisible();
     await shot(page, "09-reopened");
-    // The packaged compositions are where they were.
-    await expect(page.getByTestId("library-item-hotel-search")).toContainText("v1 · Approved");
+    // The packaged compositions are where they were (D1.1a: with the sample world's Hotel search v2).
+    await expect(page.getByTestId("library-item-hotel-search")).toContainText("v1 · Asks for a private value");
+    await expect(page.getByTestId("library-item-hotel-search")).toContainText("v2 · Approved in the sample");
   });
 
   test("approval is refused until every block action is resolved; undo brings a removed part back", async ({ page }) => {
@@ -179,7 +180,8 @@ test.describe("block promotion", () => {
     await promoteAuthForm(page);
     await row(page, "auth_forgot").getByTestId("promotion-remove-auth_forgot").click();
     await expect(row(page, "removed")).toBeVisible();
-    await page.locator(".cl-toolbar__view").getByTestId("tt-undo").click();
+    // Decision 26 (D1.1a): with the inspector open, Undo is at its head.
+    await page.getByTestId("inspector").getByTestId("tt-undo").click();
     await expect(row(page, "auth_forgot")).toHaveAttribute("data-status", "to-resolve");
     await expect(page.getByTestId("promotion-blocked")).toContainText("5 things");
     // Discarding the draft removes it and its provenance; the block is still offered.

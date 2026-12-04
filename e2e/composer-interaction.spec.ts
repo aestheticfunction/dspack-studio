@@ -6,6 +6,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./a2ui-version";
 import type { Page } from "@playwright/test";
+import { chooseVersion, createDraft } from "./workspace";
 
 const NS = "composer.experimental.workspace.";
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
@@ -159,10 +160,10 @@ test.describe("authoring: typed input and actions on a draft", () => {
   test("journey: draft, select a field, edit its input, select a hotel action, edit what it sends, preview, meet and fix an invalid declaration, check, approve, reload", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await openLibrary(page);
-    // 1. Create a draft of Hotel search.
+    // 1. Create a draft of Hotel search, from v1: the version with the private member number (D1.1a sample world).
     await choose(page, "hotel-search");
-    await page.getByTestId("create-draft").click();
-    await expect(page.getByRole("radio", { name: /v2 Draft/i })).toBeChecked();
+    await chooseVersion(page, 1);
+    expect(await createDraft(page)).toBe(3);
     // 2. Select an input on the canvas.
     await selectOn(page);
     await pick(page, "check_in");
@@ -205,7 +206,7 @@ test.describe("authoring: typed input and actions on a draft", () => {
     await runChecks(page, "pass");
     await page.getByTestId("approve").click();
     await page.getByTestId("approve-confirm-button").click();
-    await expect(page.getByTestId("authoring-notice")).toContainText("v2 is approved on this device.");
+    await expect(page.getByTestId("authoring-notice")).toContainText(/^Approved on this device for A2UI [0-9.]+: v3 can’t change now/);
     const stored = await storage(page);
     expect(Object.values(stored).join("")).not.toContain("SECRET-123");
     const approved = JSON.parse(stored[`${NS}versions`]!).data.approved[0];
@@ -214,7 +215,8 @@ test.describe("authoring: typed input and actions on a draft", () => {
     await page.reload();
     await ready(page);
     await choose(page, "hotel-search");
-    await page.getByRole("radio", { name: /v2 Approved/i }).check();
+    await chooseVersion(page, 3);
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "device");
     await expect(canvas(page).locator('input[type="password"]')).toHaveCount(1);
     // An approved version is read-only in the inspector.
     await selectOn(page);
@@ -227,7 +229,7 @@ test.describe("authoring: typed input and actions on a draft", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await openLibrary(page);
     await choose(page, "hotel-results");
-    await page.getByRole("radio", { name: /v2 Draft/i }).check();
+    expect(await createDraft(page)).toBe(5);
     await selectOn(page);
     // 4. Select a hotel action within the repeat.
     await pick(page, "choose_3");
@@ -280,7 +282,9 @@ test.describe("accessibility and isolation", () => {
       await page.setViewportSize({ width: w, height: h });
       await openLibrary(page);
       await choose(page, "hotel-results");
-      await page.getByRole("radio", { name: /v2 Draft/i }).check();
+      expect(await createDraft(page)).toBe(5);
+      // A new draft opens the inspector; on a phone it is a sheet over the workspace, closed before Structure.
+      if (w === 390) await page.keyboard.press("Escape");
       await structure(page);
       const s = await new AxeBuilder({ page }).withTags(TAGS).analyze();
       expect(s.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);

@@ -50,6 +50,8 @@ const compositionTop = (page: Page) => page.evaluate(() => Math.round(document.q
  * person's approval the fixture records on this device (a2ui-version.ts), never the sample's.
  */
 const approvedStanding = (v: string) => (v === "0.9.1" ? "Approved in the sample" : `Approved on this device for A2UI ${v}`);
+/** Where a sample version's approval for the A2UI version under test was given (AC10). */
+const approvedWhere = (v: string) => (v === "0.9.1" ? "in the sample" : "on this device");
 /** The sample's approvals, as the Publish panel lists them: each A2UI version under where it was given. */
 const approvalsListed = (v: string) => (v === "0.9.1" ? "Approved in the sample for A2UI 0.9.1" : `Approved in the sample for A2UI 0.9.1 · on this device for A2UI ${v}`);
 
@@ -84,7 +86,7 @@ test.describe("the Composition Library", () => {
     await page.getByTestId("edit-name").fill("Hotel choices");
     await expect(page.locator("#cl-canvas-title")).toHaveText("Hotel choices");
     await openPublish(page);
-    await expect(page.getByTestId("publish-this-version")).toContainText("v5 is a draft on this device, newer than v4. Passing checks does not approve it. v4 stays approved and unchanged.");
+    await expect(page.getByTestId("publish-this-version")).toContainText(`v5 is a draft on this device, newer than v4. Passing checks does not approve it. v4 stays approved ${approvedWhere(a2uiVersion)} and unchanged.`);
     await expect(page.getByTestId("draft-changes")).toContainText("The name reads “Hotel choices”.");
     await chooseVersion(page, 4);
     await expect(page.locator("#cl-canvas-title")).toHaveText("Hotel results");
@@ -521,7 +523,7 @@ test.describe("D0.1: the independent audit's corrections", () => {
     for (const [k, v] of Object.entries(heights)) expect(v, k).toBeGreaterThanOrEqual(44);
   });
 
-  test("the draft says what changed from v4 in the Publish panel, without adding a row; the pill reports checks, not approval", async ({ page }) => {
+  test("the draft says what changed from v4 in the Publish panel, without adding a row; the pill reports checks, not approval", async ({ page, a2uiVersion }) => {
     // D1.1a: the draft's popover note is superseded by the one panel that details a version (AC27); the bar keeps one
     // status sentence and adds no row for it.
     await page.setViewportSize({ width: 1280, height: 800 });
@@ -540,7 +542,7 @@ test.describe("D0.1: the independent audit's corrections", () => {
     await expect(note).toContainText("What changed from v4");
     await expect(page.getByTestId("draft-changes")).toContainText("The name reads “Hotel choices”.");
     await expect(page.getByTestId("draft-changes")).toContainText("The summary is reworded.");
-    await expect(page.getByTestId("publish-this-version")).toContainText("v4 stays approved and unchanged");
+    await expect(page.getByTestId("publish-this-version")).toContainText(`v4 stays approved ${approvedWhere(a2uiVersion)} and unchanged`);
   });
 
   test("first run at 1280: the Compositions panel shows the list first, within the window, with the guide after it", async ({ page }) => {

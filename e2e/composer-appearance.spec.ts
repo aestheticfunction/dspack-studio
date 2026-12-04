@@ -6,6 +6,7 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./a2ui-version";
+import { chooseVersion, createDraft } from "./workspace";
 import type { Page } from "@playwright/test";
 
 const NS = "composer.experimental.workspace.";
@@ -174,9 +175,9 @@ test.describe("isolation", () => {
     // A draft on this device, so there is a governance record to protect.
     if ((await page.getByTestId("composition-library").getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
     await page.getByTestId("library-item-hotel-search").click();
-    await page.getByTestId("create-draft").click();
-    await expect(page.getByRole("radio", { name: /v2 Draft/i })).toBeChecked();
-    await page.getByRole("radio", { name: /v1 Approved/i }).check();
+    // D1.1a: Hotel search opens on v2, the sample's corrected version; its draft is v3.
+    expect(await createDraft(page)).toBe(3);
+    await chooseVersion(page, 1);
     // Settle: the Library records each version's runtime check when it loads, so the baseline is taken after a load.
     await page.reload();
     await library(page);

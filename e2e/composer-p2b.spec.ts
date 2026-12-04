@@ -18,21 +18,26 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { inflateSync } from "node:zlib";
 import { expect, test, type Browser, type Locator, type Page } from "@playwright/test";
 import { approvePackagedFor } from "./a2ui-version";
+import { chooseVersion, openCorpus } from "./workspace";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
 const EVIDENCE = "docs/repositioning/p2b/evidence";
 const SHOTS = !!process.env.P2B_SHOTS;
 
-/** The seven governed P0 cases (docs/repositioning/protocol-check/p0/cases): composition and example. */
+/**
+ * The seven governed P0 cases (docs/repositioning/protocol-check/p0/cases): composition, example and version. The
+ * hotel cases are v1, the historical versions, which D1.1a's sample world keeps exactly (the Library now opens on Hotel
+ * search v2 and Hotel results v4, so the version is chosen); the others are the version the Library opens on.
+ */
 const CASES = [
-  ["hotel-search", "ready"],
-  ["hotel-results", "three"],
-  ["hotel-results", "confirm"],
-  ["estimate-review", "estimates"],
-  ["estimate-review", "blocked"],
-  ["project-setup", "ready"],
-  ["conversion-review", "confirm"],
+  ["hotel-search", "ready", 1],
+  ["hotel-results", "three", 1],
+  ["hotel-results", "confirm", 1],
+  ["estimate-review", "estimates", null],
+  ["estimate-review", "blocked", null],
+  ["project-setup", "ready", null],
+  ["conversion-review", "confirm", null],
 ] as const;
 
 async function open(page: Page, version: "0.9.1" | "1.0" = "0.9.1") {
@@ -290,7 +295,7 @@ test.describe("the seven governed cases, 0.9.1 and 1.0", () => {
       let compare: Page | null = null;
       for (const v of ["0.9.1", "1.0"] as const) {
         const { page, close } = await fresh(browser, width, v);
-        for (const [composition, scenario] of CASES) {
+        for (const [composition, scenario, version] of CASES) {
           // At every width, so a closed panel never hides the next composition.
           if ((await page.getByTestId("composition-library").getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
           const item = page.getByTestId(`library-item-${composition}`);
@@ -300,6 +305,10 @@ test.describe("the seven governed cases, 0.9.1 and 1.0", () => {
           // transition ended just before a capture can round an edge pixel by one level in one version only.
           await page.mouse.move(0, 0);
           await ready(page);
+          if (version !== null) {
+            await chooseVersion(page, version);
+            await ready(page);
+          }
           await chooseExample(page, scenario);
           const surface = page.locator(".cl-frame:not(.cl-frame--kept) [data-a2ui-surface]").first();
           await expect(surface).toBeVisible();
@@ -351,7 +360,7 @@ test.describe("the reference corpus, 0.9.1 and 1.0", () => {
       let compare: Page | null = null;
       for (const v of ["0.9.1", "1.0"] as const) {
         const { page, close } = await fresh(browser, 1280, v);
-        await page.getByTestId("dest-corpus").click();
+        await openCorpus(page);
         await expect(page.getByTestId("corpus")).toHaveAttribute("data-version", v);
         await page.getByTestId("corpus-reference").selectOption(reference);
         await expect(page.getByTestId("corpus")).toHaveAttribute("data-loaded", reference);
@@ -441,7 +450,7 @@ test.describe("renderer-generated actions", () => {
 
   test("the corpus shows a reference surface's 1.0 action message as the renderer wrote it, and sends nothing", async ({ page }) => {
     await open(page, "1.0");
-    await page.getByTestId("dest-corpus").click();
+    await openCorpus(page);
     await page.getByTestId("corpus-reference").selectOption("shadcn");
     await page.getByTestId("corpus-surface").selectOption("ex.delete-project-confirmation");
     const canvas = page.getByTestId("corpus-canvas");
@@ -459,9 +468,13 @@ test.describe("renderer-generated 1.0 actions of the seven governed cases (the P
   test("every action button of every case, pressed in the 1.0 renderer: one 1.0 message each, private values redacted", async ({ page }) => {
     await open(page, "1.0");
     const out: Array<Record<string, unknown>> = [];
-    for (const [composition, scenario] of CASES) {
+    for (const [composition, scenario, version] of CASES) {
       await page.getByTestId(`library-item-${composition}`).click();
       await ready(page);
+      if (version !== null) {
+        await chooseVersion(page, version);
+        await ready(page);
+      }
       await chooseExample(page, scenario);
       const frame = page.locator(".cl-frame:not(.cl-frame--kept)").first();
       await expect(frame.locator("[data-a2ui-surface]")).toHaveAttribute("data-a2ui-version", "1.0");
@@ -496,7 +509,7 @@ test.describe("Spinner and Skeleton accessibility, 0.9.1 and 1.0", () => {
   for (const v of ["0.9.1", "1.0"] as const) {
     test(`${v}: one name on the status element, Loading by default, hidden where asked; no duplicate announcement`, async ({ page }) => {
       await open(page, v);
-      await page.getByTestId("dest-corpus").click();
+      await openCorpus(page);
       await page.getByTestId("corpus-reference").selectOption("shadcn");
       await expect(page.getByTestId("corpus")).toHaveAttribute("data-loaded", "shadcn");
       const canvas = page.getByTestId("corpus-canvas");

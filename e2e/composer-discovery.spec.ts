@@ -1,8 +1,8 @@
 /**
  * Local agent-facing discovery (experimental, local and synthetic): the eight demonstrations.
  * 1. Hotel results is eligible and discoverable.
- * 2. Hotel search v1 is excluded: it needs a safety update.
- * 3. A corrected Hotel search version becomes discoverable once approved.
+ * 2. Hotel search v1 is excluded: it needs a safety update. The sample's corrected v2 is eligible (D1.1a).
+ * 3. A person's own corrected Hotel search version becomes discoverable once approved.
  * 4. An unresolved promoted composition is excluded.
  * 5. Resolved and approved, it becomes discoverable.
  * 6. Withdrawing approval removes the exact version from discovery.
@@ -14,6 +14,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./a2ui-version";
 import type { Page } from "@playwright/test";
+import { chooseVersion, createDraft } from "./workspace";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
@@ -35,12 +36,13 @@ const shot = async (page: Page, name: string) => {
 async function leftPanel(page: Page) {
   if ((await lib(page).getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
 }
+/** D1.1a, item 7: the Agents segment replaces the Compositions panel's Agents tab. */
 async function agents(page: Page) {
-  await leftPanel(page);
-  await page.getByTestId("view-agents").click();
+  await page.getByTestId("seg-agents").click();
   await expect(page.getByTestId("discovery")).toBeVisible();
 }
 async function compositions(page: Page) {
+  if ((await page.getByTestId("seg-compositions").getAttribute("aria-current")) !== "page") await page.getByTestId("seg-compositions").click();
   await leftPanel(page);
   await page.getByTestId("view-compositions").click();
 }
@@ -49,9 +51,9 @@ async function choose(page: Page, id: string) {
   await page.getByTestId(`library-item-${id}`).click();
   await ready(page);
 }
-async function inspector(page: Page) {
+async function inspector(page: Page, tab = "design") {
   if ((await lib(page).getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
-  await page.getByTestId("tab-design").click();
+  await page.getByTestId(`tab-${tab}`).click();
 }
 async function structure(page: Page) {
   await leftPanel(page);
@@ -91,25 +93,37 @@ test.describe("local agent-facing discovery", () => {
     await expect(page.getByTestId("discovery-eligible-hotel-results-1")).toContainText("Exact approved version available · not published");
     const first = await machine(page);
     expect(first).toMatchObject({ schema: "composer.local-discovery/1", scope: "local-synthetic", published: false });
-    expect(first.eligible[0].reference).toEqual({ composition: "hotel-results", version: 1, definitionSha256: "232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913" });
+    // The historical Hotel results v1 keeps its exact definition (D1.1a: the sample world adds versions, never edits one).
+    const v1 = first.eligible.find((e: any) => e.reference.composition === "hotel-results" && e.reference.version === 1);
+    expect(v1.reference).toEqual({ composition: "hotel-results", version: 1, definitionSha256: "232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913" });
     await page.getByTestId("discovery-resolve-hotel-results-1").click();
     await expect(page.getByTestId("discovery-resolution")).toHaveAttribute("data-ok", "true");
     await expect(page.getByTestId("discovery-resolution")).toContainText("through the governed pipeline");
     await shot(page, "01-discoverable");
 
-    // 2. Hotel search v1 is excluded: it needs a safety update. Its draft-free history stays as it is.
-    await expect(page.getByTestId("discovery-excluded-hotel-search-1")).toContainText("Member number is private, but its field shows what is typed.");
+    // 2. Hotel search v1 is excluded: it needs a safety update. Its history stays as it is. The sample's corrected v2,
+    //    which leaves the member number out, is eligible.
+    await expect(page.getByTestId("discovery-excluded-hotel-search-1")).toContainText("It asks for a private value (member number). Agents can't be offered screens that do.");
+    await expect(page.getByTestId("discovery-eligible-hotel-search-2")).toBeVisible();
     await page.getByTestId("discovery-excluded-hotel-search-1").scrollIntoViewIfNeeded();
     await shot(page, "02-excluded-safety");
 
-    // 3. A corrected Hotel search: a draft, its private field masked, checked and approved. It becomes discoverable.
+    // 3. A person's own correction of Hotel search v1: a draft, its private field masked, checked and approved. It
+    //    becomes discoverable by simulated agents on this device (decision 53), and the Publish panel says that an
+    //    authority never offers a screen that asks for a private value (R22).
     await choose(page, "hotel-search");
-    await page.getByTestId("create-draft").click();
+    await chooseVersion(page, 1);
+    expect(await createDraft(page)).toBe(3);
     await inspector(page);
     await page.getByTestId("mask-fix").click();
     await checkAndApprove(page);
-    await expect(page.getByRole("radio", { name: /v2 Approved/i })).toBeChecked();
+    await expect(page.getByTestId("version-select")).toHaveValue("3");
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "device");
+    await inspector(page, "publish");
+    await expect(page.getByTestId("agent-eligibility")).toHaveAttribute("data-eligible", "true");
+    await expect(page.getByTestId("agent-eligibility-private")).toHaveText("It asks for a private value. Simulated agents on this device may use it here; an authority never offers agents a screen that asks for one.");
     await agents(page);
+    await expect(page.getByTestId("discovery-eligible-hotel-search-3")).toBeVisible();
     await expect(page.getByTestId("discovery-eligible-hotel-search-2")).toBeVisible();
     await expect(page.getByTestId("discovery-excluded-hotel-search-1")).toBeVisible();
     await shot(page, "03-corrected-discoverable");
@@ -160,9 +174,9 @@ test.describe("local agent-facing discovery", () => {
 
     // 6. Withdrawing Hotel results v1 removes exactly that version from discovery.
     await choose(page, "hotel-results");
-    await page.getByRole("radio", { name: /v1 Approved/i }).check();
+    await chooseVersion(page, 1);
     await ready(page);
-    await inspector(page);
+    await inspector(page, "publish");
     await page.getByTestId("withdraw").click();
     await page.getByTestId("withdraw-confirm-button").click();
     await expect(page.getByTestId("approval-withdrawn")).toBeVisible();
@@ -201,9 +215,9 @@ test.describe("local agent-facing discovery", () => {
     await openLibrary(b);
     await agents(b);
     await expect(b.getByTestId("discovery-eligible-hotel-results-1")).toBeVisible();
-    await a.getByRole("radio", { name: /v1 Approved/i }).check();
+    await chooseVersion(a, 1);
     await ready(a);
-    await inspector(a);
+    await inspector(a, "publish");
     await a.getByTestId("withdraw").click();
     await a.getByTestId("withdraw-confirm-button").click();
     await expect(a.getByTestId("approval-withdrawn")).toBeVisible();
@@ -227,10 +241,10 @@ test.describe("local agent-facing discovery", () => {
       const r = await new AxeBuilder({ page }).withTags(TAGS).include('[data-testid="composition-library"]').analyze();
       expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
       await expect(page.locator("body")).toHaveJSProperty("scrollWidth", width);
-      // The panel's three views fit its width: nothing scrolls sideways.
+      // The Agents segment fits its width: nothing scrolls sideways.
       const overflow = await page.evaluate(() => {
-        const panel = document.querySelector(".cl-switch")!.closest("aside")!;
-        return panel.scrollWidth - panel.clientWidth;
+        const view = document.querySelector('[data-testid="agents-view"]')!;
+        return view.scrollWidth - view.clientWidth;
       });
       expect(overflow).toBe(0);
     });

@@ -7,6 +7,7 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { draftFrom } from "./workspace";
 
 const NS = "composer.experimental.workspace.";
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
@@ -31,7 +32,8 @@ const storedDraft = async (page: Page) => {
   return (JSON.parse(raw!).data.drafts as Array<Record<string, any>>).find((d) => d.id === "hotel-results")!;
 };
 async function draftWithStates(page: Page) {
-  await page.getByRole("radio", { name: /v2 Draft/i }).check();
+  // D1.1a: a draft of Hotel results v1 (v5), as the packaged v2 draft was.
+  expect(await draftFrom(page, 1)).toBe(5);
   await ready(page);
   if ((await lib(page).getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
   await page.getByTestId("view-structure").click();
@@ -115,7 +117,7 @@ test.describe("transition intent", () => {
       await page.setViewportSize({ width, height: 900 });
       await openLibrary(page);
       if (width === 390) {
-        await page.getByRole("radio", { name: /v2 Draft/i }).check();
+        expect(await draftFrom(page, 1)).toBe(5);
         await ready(page);
         await page.getByTestId("toggle-library").click();
         await page.getByTestId("view-structure").click();

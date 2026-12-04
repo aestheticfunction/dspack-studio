@@ -4,6 +4,7 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { chooseVersion, draftFrom, expectVersion } from "./workspace";
 
 const NS = "composer.experimental.workspace.";
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
@@ -49,12 +50,12 @@ test.describe("visual template editing", () => {
   test("journey on Hotel results: content, id, insert, configure, reorder, a refused move resolved, remove and undo, preview, check, approve, withdraw, reload", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await openLibrary(page);
-    // 1. Open the packaged draft.
-    await page.getByRole("radio", { name: /v2 Draft/i }).check();
+    // 1. A draft of Hotel results v1 (D1.1a: v5, as the packaged v2 draft was).
+    expect(await draftFrom(page, 1)).toBe(5);
     await ready(page);
     await structure(page);
     await inspectorToo(page);
-    // 2-3. Select an element and change what it shows: Change search becomes Start over.
+    // 2-3. Select an element and change what it shows: New search becomes Start over.
     await tree(page, "#new-search").click();
     await page.getByTestId("content-label-text-0").fill("Start over");
     await page.getByTestId("content-label-apply").click();
@@ -119,26 +120,26 @@ test.describe("visual template editing", () => {
     await expect(page.getByTestId("authoring-bar")).toHaveAttribute("data-state", "pass");
     await page.getByTestId("approve").click();
     await page.getByTestId("approve-confirm-button").click();
-    await expect(page.getByRole("radio", { name: /v2 Approved/i })).toBeChecked();
+    await expectVersion(page, 5, "device");
     // 11. Withdraw the local approval: the definition does not change.
     const approvedBefore = JSON.parse((await storage(page))[`${NS}versions`]!).data.approved[0];
     if ((await page.getByTestId("composition-library").getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
     await page.getByTestId("element-back").click().catch(() => {});
-    await page.getByTestId("tab-design").click();
+    await page.getByTestId("tab-publish").click();
     await page.getByTestId("withdraw").click();
     await page.getByTestId("withdraw-confirm-button").click();
     await expect(page.getByTestId("approval-withdrawn")).toBeVisible();
     expect(JSON.parse((await storage(page))[`${NS}versions`]!).data.approved[0]).toEqual(approvedBefore);
-    // 12. Reload: v2 is approved, withdrawn, and still has every edit.
+    // 12. Reload: v5 is approved, withdrawn, and still has every edit.
     await page.reload();
     await ready(page);
-    await expect(page.getByRole("radio", { name: /v2 Withdrawn/i })).toBeChecked();
+    await expectVersion(page, 5, "withdrawn");
     await expect(page.getByTestId("refusal")).toHaveAttribute("data-stage", "withdrawn");
     expect(JSON.stringify(approvedBefore)).toContain("show-on-map");
     expect(JSON.stringify(approvedBefore)).toContain("Start over");
     expect(JSON.stringify(approvedBefore)).toContain("price-note");
     // v1 is untouched.
-    await page.getByRole("radio", { name: /v1 Approved/i }).check();
+    await chooseVersion(page, 1);
     await ready(page);
     await expect(canvas(page).getByRole("button", { name: "Show on map" })).toHaveCount(0);
   });
@@ -181,7 +182,7 @@ test.describe("visual template editing", () => {
   test("approved versions are read-only: no structure tools, content shown, not editable", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await openLibrary(page);
-    await page.getByRole("radio", { name: /v1 Approved/i }).check();
+    await chooseVersion(page, 1);
     await structure(page);
     await expect(page.getByTestId("template-tools")).toHaveCount(0);
     await tree(page, "#new-search").press("Enter");
@@ -196,7 +197,7 @@ test.describe("visual template editing", () => {
     test(`axe at ${w} px: structure tools, the add panel and the content editor, with no exceptions`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
       await openLibrary(page);
-      await page.getByRole("radio", { name: /v2 Draft/i }).check();
+      expect(await draftFrom(page, 1)).toBe(5);
       await structure(page);
       await tree(page, "#new-search").click();
       await page.getByTestId("tt-add").click();
@@ -226,7 +227,7 @@ test.describe("authoring review corrections (Priority 1)", () => {
   test.beforeEach(async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await openLibrary(page);
-    await page.getByRole("radio", { name: /v2 Draft/i }).check();
+    expect(await draftFrom(page, 1)).toBe(5);
     await ready(page);
     await structure(page);
     await inspectorToo(page);
@@ -235,12 +236,12 @@ test.describe("authoring review corrections (Priority 1)", () => {
   test("F1: a boolean prop turns off again; the canvas follows and the prop is removed", async ({ page }) => {
     await tree(page, "#new-search").click();
     await page.getByTestId("content-isDisabled").check();
-    await expect(canvas(page).getByRole("button", { name: "Change search" })).toBeDisabled();
+    await expect(canvas(page).getByRole("button", { name: "New search" })).toBeDisabled();
     await page.getByTestId("content-isDisabled").uncheck();
     await expect(page.getByTestId("content-isDisabled")).not.toBeChecked();
     await expect(page.getByTestId("content-error")).toHaveCount(0);
-    await expect(canvas(page).getByRole("button", { name: "Change search" })).toBeEnabled();
-    const d = await storedDraft(page, "hotel-results", 2);
+    await expect(canvas(page).getByRole("button", { name: "New search" })).toBeEnabled();
+    const d = await storedDraft(page, "hotel-results", 5);
     expect(nodeById(d!.states.find((s: any) => s.id === "ready").template, "new-search")!.props?.isDisabled).toBeUndefined();
   });
 
@@ -251,7 +252,7 @@ test.describe("authoring review corrections (Priority 1)", () => {
     await page.getByTestId("content-variant").selectOption("");
     await expect(page.getByTestId("content-error")).toHaveCount(0);
     await expect(page.getByTestId("content-applied")).toContainText("Variant is not set: the design system's default applies.");
-    const d = await storedDraft(page, "hotel-results", 2);
+    const d = await storedDraft(page, "hotel-results", 5);
     expect(nodeById(d!.states.find((s: any) => s.id === "ready").template, "new-search")!.props?.variant).toBeUndefined();
   });
 
@@ -259,18 +260,18 @@ test.describe("authoring review corrections (Priority 1)", () => {
     await tree(page, "#new-search").click();
     await page.getByTestId("tt-up").click();
     await expect(page.getByTestId("tt-status")).toContainText("Moved up.");
-    const moved = JSON.stringify((await storedDraft(page, "hotel-results", 2))!.states);
+    const moved = JSON.stringify((await storedDraft(page, "hotel-results", 5))!.states);
     await page.getByTestId("element-back").click();
     await page.getByTestId("edit-summary").fill("Hotels the search found, to compare.");
-    await expect.poll(async () => (await storedDraft(page, "hotel-results", 2))?.summary).toBe("Hotels the search found, to compare.");
+    await expect.poll(async () => (await storedDraft(page, "hotel-results", 5))?.summary).toBe("Hotels the search found, to compare.");
     await page.getByTestId("tt-undo").click();
     await expect(page.getByTestId("tt-status")).toContainText("Undone: moved up.");
-    const after = (await storedDraft(page, "hotel-results", 2))!;
+    const after = (await storedDraft(page, "hotel-results", 5))!;
     expect(after.summary).toBe("Hotels the search found, to compare.");
     expect(JSON.stringify(after.states)).not.toBe(moved);
     await page.getByTestId("tt-redo").click();
     await expect(page.getByTestId("tt-status")).toContainText("Redone: moved up.");
-    const redone = (await storedDraft(page, "hotel-results", 2))!;
+    const redone = (await storedDraft(page, "hotel-results", 5))!;
     expect(JSON.stringify(redone.states)).toBe(moved);
     expect(redone.summary).toBe("Hotels the search found, to compare.");
   });
@@ -283,14 +284,14 @@ test.describe("authoring review corrections (Priority 1)", () => {
     await expect(canvas(page).getByRole("button", { name: "Search again" })).toBeVisible();
     await page.getByTestId("tt-undo").click();
     await expect(page.getByTestId("tt-status")).toContainText("Undone: label change.");
-    await expect(canvas(page).getByRole("button", { name: "Change search" })).toBeVisible();
+    await expect(canvas(page).getByRole("button", { name: "New search" })).toBeVisible();
     await page.getByTestId("tt-undo").click();
     await expect(page.getByTestId("tt-status")).toContainText("Undone: moved up.");
     await expect(page.getByTestId("tt-undo")).toBeDisabled();
   });
 
   test("F4: undo history ends with its draft: discard, create a draft, and nothing can be undone into it", async ({ page }) => {
-    // The work that is discarded: a move and a label change on v2.
+    // The work that is discarded: a move and a label change on v5.
     await tree(page, "#new-search").click();
     await page.getByTestId("tt-up").click();
     await page.getByTestId("content-label-text-0").fill("Discarded label");
@@ -326,7 +327,7 @@ test.describe("authoring review corrections (Priority 1)", () => {
     await expect(page.getByTestId("authoring-bar")).toHaveAttribute("data-state", "pass");
     await page.getByTestId("approve").click();
     await page.getByTestId("approve-confirm-button").click();
-    await expect(page.getByRole("radio", { name: /v2 Approved/i })).toBeChecked();
+    await expectVersion(page, 5, "device");
     await expect(page.getByTestId("template-tools")).toHaveCount(0);
     await page.locator("body").press("Control+z");
     await expect(canvas(page).getByRole("button", { name: "Search again" })).toBeVisible();

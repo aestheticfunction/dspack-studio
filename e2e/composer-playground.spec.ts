@@ -14,6 +14,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./a2ui-version";
 import type { Page } from "@playwright/test";
+import { chooseVersion } from "./workspace";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
@@ -54,45 +55,53 @@ async function compositions(page: Page) {
   if ((await lib(page).getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
   await page.getByTestId("view-compositions").click();
 }
-/** Correct Hotel search's private field through the existing authoring and approval. */
-async function correctHotelSearch(page: Page, alreadyOpen = false) {
-  if (!alreadyOpen) {
-    await compositions(page);
-    await page.getByTestId("library-item-hotel-search").click();
-    await ready(page);
-  }
+/**
+ * Hotel search with the private loyalty number, made safe through the existing authoring and approval: a draft of v1
+ * (the historical version that asks for it), its field masked, checked and approved on this device as v3. The sample's
+ * v2 leaves the field out (D1.1a, decision 223), so a journey about private values starts here.
+ */
+async function correctHotelSearch(page: Page) {
+  await compositions(page);
+  await page.getByTestId("library-item-hotel-search").click();
+  await ready(page);
+  await chooseVersion(page, 1);
   await page.getByTestId("create-draft").click();
+  await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft");
   await libraryInspector(page);
   await page.getByTestId("mask-fix").click();
   await checkAndApprove(page);
-  await expect(page.getByRole("radio", { name: /v2 Approved/i })).toBeChecked();
+  await expect(page.getByTestId("version-select")).toHaveValue("3");
+  await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "device");
 }
-/** Hotel results v2 (the packaged draft): Choose intended to lead to Confirm, Back to Ready; checked and approved. */
+/** Hotel results v5, a draft of the sample's v4: Choose intended to lead to Confirm, Back to Ready; checked and approved. */
 async function approveResultsWithIntent(page: Page) {
   await compositions(page);
   await page.getByTestId("library-item-hotel-results").click();
   await ready(page);
-  await page.getByRole("radio", { name: /v2 Draft/i }).check();
-  await ready(page);
+  await chooseVersion(page, 4);
+  await page.getByTestId("create-draft").click();
+  await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft");
   await page.getByTestId("view-structure").click();
   await inspector(page);
   await page.getByTestId("edit-states").click();
   await page.getByTestId("action-leads-choose-confirm").check();
   await page.getByTestId("action-leads-back-ready").check();
   await checkAndApprove(page);
-  await expect(page.getByRole("radio", { name: /v2 Approved/i })).toBeChecked();
+  await expect(page.getByTestId("version-select")).toHaveValue("5");
+  await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "device");
 }
 async function playground(page: Page) {
-  await page.getByTestId("dest-playground").click();
+  await page.getByTestId("seg-playground").click();
   await expect(page.getByTestId("pg-canvas")).toBeVisible();
 }
 async function startHotel(page: Page) {
   await page.getByTestId("pg-start-reserve-hotel").or(page.getByTestId("pg-restart")).first().click();
   await expect(frame(page)).toHaveAttribute("data-composition", "hotel-search");
 }
-async function search(page: Page, trip: Partial<Record<"destination" | "checkIn" | "checkOut" | "guests" | "member", string>> = {}) {
+/** Search for a trip; `member: null` for a version of Hotel search with no loyalty field (the sample's v2). */
+async function search(page: Page, trip: Partial<Record<"destination" | "checkIn" | "checkOut" | "guests", string>> & { member?: string | null } = {}) {
   const f = frame(page);
-  const t = { destination: "Lisbon", checkIn: "2027-03-10", checkOut: "2027-03-13", guests: "2", member: PRIVATE, ...trip };
+  const t = { destination: "Lisbon", checkIn: "2027-03-10", checkOut: "2027-03-13", guests: "2", member: PRIVATE as string | null, ...trip };
   // Type only into a settled screen, and check what was typed before sending it.
   await expect(f).not.toHaveAttribute("aria-busy", "true");
   await f.getByLabel("Destination").fill("");
@@ -100,7 +109,7 @@ async function search(page: Page, trip: Partial<Record<"destination" | "checkIn"
   await f.getByLabel("Check-in date").fill(t.checkIn);
   await f.getByLabel("Check-out date").fill(t.checkOut);
   await f.getByLabel("Guests").fill(t.guests);
-  await f.getByLabel("Loyalty number (optional)").fill(t.member);
+  if (t.member !== null) await f.getByLabel("Loyalty number (optional)").fill(t.member);
   await expect(f.getByLabel("Destination")).toHaveValue(t.destination);
   await expect(f.getByLabel("Check-out date")).toHaveValue(t.checkOut);
   await f.getByRole("button", { name: "Search hotels" }).click();
@@ -126,43 +135,39 @@ const logShortfall = (page: Page) => page.evaluate(() => {
 });
 
 test.describe("Interactive Playground", () => {
-  test("fresh device: the start says the task cannot run, why, and where to fix it; the fix in the Library makes it ready (T2)", async ({ page }) => {
+  test("fresh device (D1.1a, AC1): Reserve a hotel is ready with no editing and no approval, and the sample run completes", async ({ page }) => {
     test.setTimeout(180_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     await openLibrary(page);
     await playground(page);
+    // The sample world (decision 223): Hotel search v2 leaves out the private member number, and Hotel results v4's
+    // confirmation is on the reviewed list. Both are approved in the sample, so the task is ready as it opens.
     const card = page.getByTestId("pg-task-reserve-hotel");
-    await expect(card).toHaveAttribute("data-ready", "false");
-    await expect(card.getByTestId("pg-preflight")).toContainText("Cannot run yet. Hotel search has no version agents can use.");
-    await expect(card.getByTestId("pg-preflight")).toContainText("v1: Member number is private, but its field shows what is typed.");
-    await shot(page, "01-fresh-blocked");
-    // Start and see where it stops: the run stops at the block, with the same reason and the same route, on the canvas.
-    await page.getByTestId("pg-start-reserve-hotel").click();
-    await expect(page.getByTestId("pg-blocked")).toContainText("Hotel search has no version agents can use, so this run stopped.");
-    await expect(page.getByTestId("pg-blocked")).toContainText("v1: Member number is private");
-    await expect(page.locator('[data-testid="pg-blocked"]')).toHaveCount(1);
-    // The route: the exact composition, with its inspector open on the reason.
-    await page.getByTestId("pg-blocked").getByTestId("pg-fix-in-library").click();
-    await expect(page.getByTestId("library-item-hotel-search")).toHaveAttribute("aria-current", "true");
-    await expect(lib(page)).toHaveAttribute("data-inspector", "open");
-    await expect(page.getByTestId("inspector")).toContainText("Needs a safety update");
-    await shot(page, "02-library-fix");
-    await correctHotelSearch(page, true);
-    await playground(page);
-    // T10: the run that stopped says the composition can now be used, and offers an explicit new run.
-    await expect(page.getByTestId("pg-newer")).toContainText("Hotel search v2 can now be used by agents. This run stopped before it.");
-    await page.getByTestId("pg-newer-run").click();
-    await expect(frame(page)).toHaveAttribute("data-composition", "hotel-search");
+    await expect(card).toHaveAttribute("data-ready", "true");
+    await expect(card.getByTestId("pg-preflight")).toHaveText("Ready: Hotel search v2 · Hotel results v4");
+    await expect(card.getByTestId("pg-fix-in-library")).toHaveCount(0);
+    await shot(page, "01-fresh-ready");
+    await startHotel(page);
     await expect(page.getByTestId("pg-version")).toHaveText("v2 · exact version");
-    await page.getByTestId("pg-restart").click();
-    await expect(frame(page)).toHaveAttribute("data-composition", "hotel-search");
-    await shot(page, "03-fixed-running");
+    await expect(frame(page).getByLabel("Loyalty number (optional)")).toHaveCount(0);
+    await search(page, { member: null });
+    await expect(frame(page)).toHaveAttribute("data-composition", "hotel-results");
+    await expect(page.getByTestId("pg-version")).toHaveText("v4 · exact version");
+    await frame(page).getByRole("button", { name: "Choose Hotel Miradouro" }).click();
+    await expect(frame(page)).toHaveAttribute("data-state", "confirm");
+    await expect(frame(page)).toContainText("Review your reservation");
+    await frame(page).getByRole("button", { name: "Reserve Hotel Miradouro" }).click();
+    await expect(page.getByTestId("pg-outcome")).toContainText("Reserved (simulated)");
+    await expect(frame(page)).toHaveAttribute("data-state-kind", "completed");
+    await shot(page, "02-fresh-completed");
+    // Nothing was edited or approved on the way: the device holds no draft and no approved version of its own.
+    const stored = await page.evaluate(() => [localStorage.getItem("composer.experimental.workspace.drafts"), localStorage.getItem("composer.experimental.workspace.versions")]);
+    for (const record of stored) expect(record === null || !/"(drafts|approved)":\[\{/.test(record)).toBe(true);
   });
 
   test("declared-phrase matching: unsupported and negated requests start nothing; a recognized phrase says what it did not read (T1)", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await openLibrary(page);
-    await correctHotelSearch(page);
     await playground(page);
     for (const request of ["Reserve a restaurant", "I do not want to reserve a hotel", "Cancel my hotel reservation", "Book a meeting room"]) {
       await page.getByTestId("pg-goal").fill(request);
@@ -200,10 +205,10 @@ test.describe("Interactive Playground", () => {
     await expect(lastAgent(page)).toHaveText(/Some details need fixing\. What you typed stays\./);
     await shot(page, "06-validation");
 
-    // Search: Hotel results v2 (the newest eligible) with three hotels.
+    // Search: Hotel results v5 (the newest eligible, approved on this device with its intent) with three hotels.
     await search(page);
     await expect(frame(page)).toHaveAttribute("data-composition", "hotel-results");
-    await expect(page.getByTestId("pg-version")).toHaveText("v2 · exact version");
+    await expect(page.getByTestId("pg-version")).toHaveText("v5 · exact version");
     await expect(lastAgent(page)).toHaveText(/I found 3 hotels in Lisbon for 3 nights/);
     await expect(log(page)).toContainText("Loyalty number (optional): private, not recorded.");
 
@@ -213,7 +218,7 @@ test.describe("Interactive Playground", () => {
     const confirmSurface = await surfaceOf(page);
     await mode(page, "inspect");
     expect(await surfaceOf(page)).toBe(confirmSurface);
-    await expect(page.getByTestId("pg-version")).toHaveText("v2 · exact version");
+    await expect(page.getByTestId("pg-version")).toHaveText("v5 · exact version");
     await expect(page.getByTestId("pg-conditions-toggle")).toContainText("As expected · Reservation succeeds");
     await expect(page.getByTestId("pg-trace-list")).toContainText("matches intended transition");
     await shot(page, "07-confirm-inspect");
@@ -343,10 +348,11 @@ test.describe("Interactive Playground", () => {
     await shot(page, "12-withdrawn-record");
     // Real: the Library shows it withdrawn; restoring stays there.
     await page.getByTestId("pg-withdrawn-open").click();
-    await expect(page.getByRole("radio", { name: /v2 Withdrawn/i })).toBeChecked();
+    await expect(page.getByTestId("version-select")).toHaveValue("3");
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "withdrawn");
   });
 
-  test("Test in Playground on Hotel results v1: Start again repeats exactly that version; a newer approved version is a separate, explicit run (T3, T10)", async ({ page }) => {
+  test("Test in Playground on Hotel results v4: Start again repeats exactly that version; a newer approved version is a separate, explicit run (T3, T10)", async ({ page }) => {
     test.setTimeout(240_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     await openLibrary(page);
@@ -354,34 +360,36 @@ test.describe("Interactive Playground", () => {
     await compositions(page);
     await page.getByTestId("library-item-hotel-results").click();
     await ready(page);
+    // D1.1a: Hotel results opens on v4, the sample's newest approved version.
+    await expect(page.getByTestId("version-select")).toHaveValue("4");
     await page.getByTestId("test-in-playground").click();
     await expect(frame(page)).toHaveAttribute("data-composition", "hotel-results");
-    await expect(page.getByTestId("pg-version")).toHaveText("v1 · exact version");
+    await expect(page.getByTestId("pg-version")).toHaveText("v4 · exact version");
     await expect(lastAgent(page)).toContainText("I searched Lisbon for");
     // T13: the synthetic dates are derived from today, never in the past.
     const today = new Date().toISOString().slice(0, 10);
     const checkIn = (await lastAgent(page).textContent())!.match(/(\d{4}-\d{2}-\d{2}) to/)![1]!;
     expect(checkIn > today).toBe(true);
-    // From the running step to its exact composition in the Library; approve v2 there; come back.
+    // From the running step to its exact composition in the Library; approve v5 there; come back.
     await page.getByTestId("pg-mode-inspect").click();
     await page.getByTestId("pg-tab-screen").click();
     await page.getByTestId("pg-open-library").click();
     await expect(page.getByTestId("library-item-hotel-results")).toHaveAttribute("aria-current", "true");
-    await expect(page.getByRole("radio", { name: /v1 Approved/i })).toBeChecked();
+    await expect(page.getByTestId("version-select")).toHaveValue("4");
     await approveResultsWithIntent(page);
     await playground(page);
-    await expect(page.getByTestId("pg-version")).toHaveText("v1 · exact version");
-    await expect(page.getByTestId("pg-newer")).toContainText("Hotel results v2 was approved after this run started. This run stays on v1.");
+    await expect(page.getByTestId("pg-version")).toHaveText("v4 · exact version");
+    await expect(page.getByTestId("pg-newer")).toContainText("Hotel results v5 was approved on this device after this run started. This run stays on v4.");
     await shot(page, "13-newer-version");
-    // Start again: exactly v1.
-    await expect(page.getByTestId("pg-restart")).toHaveText("Start again on Hotel results v1");
+    // Start again: exactly v4.
+    await expect(page.getByTestId("pg-restart")).toHaveText("Start again on Hotel results v4");
     await page.getByTestId("pg-restart").click();
-    await expect(page.getByTestId("pg-version")).toHaveText("v1 · exact version");
+    await expect(page.getByTestId("pg-version")).toHaveText("v4 · exact version");
     // A new run on the newer version is a separate choice.
     await page.getByTestId("pg-newer-run").click();
     await expect(frame(page)).toHaveAttribute("data-composition", "hotel-search");
     await search(page);
-    await expect(page.getByTestId("pg-version")).toHaveText("v2 · exact version");
+    await expect(page.getByTestId("pg-version")).toHaveText("v5 · exact version");
   });
 
   test("non-private values typed survive a visit to the Library; the private one does not (T10)", async ({ page }) => {
@@ -392,7 +400,7 @@ test.describe("Interactive Playground", () => {
     await startHotel(page);
     await frame(page).getByLabel("Destination").pressSequentially("Porto");
     await frame(page).getByLabel("Loyalty number (optional)").fill(PRIVATE);
-    await page.getByTestId("dest-library").click();
+    await page.getByTestId("seg-compositions").click();
     await ready(page);
     await playground(page);
     await expect(frame(page).getByLabel("Destination")).toHaveValue("Porto");
@@ -469,7 +477,10 @@ test.describe("Interactive Playground", () => {
     await compositions(other);
     await other.getByTestId("library-item-hotel-results").click();
     await ready(other);
-    await libraryInspector(other);
+    // The run's Hotel results is v4, the version the Library opens on; withdrawal is in its Publish panel (D1.1a).
+    await chooseVersion(other, 4);
+    await inspector(other);
+    await other.getByTestId("tab-publish").click();
     await other.getByTestId("withdraw").click();
     await other.getByTestId("withdraw-confirm-button").click();
     await expect(other.getByTestId("approval-withdrawn")).toBeVisible();
@@ -533,7 +544,7 @@ test.describe("Interactive Playground", () => {
     await page.goto("/");
     await page.getByTestId("projects-playground-entry").click();
     await expect(page.getByTestId("pg-canvas")).toBeVisible();
-    await expect(page.getByTestId("dest-playground")).toHaveAttribute("aria-current", "page");
+    await expect(page.getByTestId("seg-playground")).toHaveAttribute("aria-current", "page");
   });
 
   // Design targets (section 6): where the composition starts in a plain running state; and accessibility.
@@ -547,16 +558,13 @@ test.describe("Interactive Playground", () => {
       test.setTimeout(180_000);
       await page.setViewportSize({ width: w, height: h });
       await openLibrary(page);
-      if (w === 390) {
-        await page.getByTestId("toggle-library").click();
-        await page.getByTestId("view-agents").click();
-        await page.getByTestId("discovery-test-hotel-results-1").click();
-      } else {
-        await compositions(page);
-        await page.getByTestId("view-agents").click();
-        await page.getByTestId("discovery-test-hotel-results-1").click();
-      }
+      // D1.1a, item 7: the Agents segment, at every width.
+      await page.getByTestId("seg-agents").click();
+      await page.getByTestId("discovery-test-hotel-results-1").click();
       await expect(frame(page)).toHaveAttribute("data-composition", "hotel-results");
+      // A run on v1 by choice: v4 came with the sample before it started, so nothing says v4 was approved after (D1.1a).
+      await expect(page.getByTestId("pg-version")).toHaveText("v1 · exact version");
+      await expect(page.getByTestId("pg-newer")).toHaveCount(0);
       if (w === 1440) await mode(page, "inspect");
       if (w === 1280 && (await lib(page).getAttribute("data-library")) === "open") await page.getByTestId("toggle-library").click();
       if (w === 1280) await expect(page.getByTestId("pg-agent-says")).toBeVisible();
@@ -564,14 +572,14 @@ test.describe("Interactive Playground", () => {
         await expect(lib(page)).toHaveAttribute("data-library", "open");
         await expect(lib(page)).toHaveAttribute("data-inspector", "open");
       }
-      // At 390 px the A2UI version selector has a row of its own below the destinations (P2b review N2); the target
-      // stays, plus exactly that row.
-      const row = w === 390 ? await page.evaluate(() => Math.max(0, Math.round(document.querySelector('[data-testid="a2ui-version-select"]')!.getBoundingClientRect().bottom - document.querySelector('[data-testid="dest-library"]')!.getBoundingClientRect().bottom))) : 0;
+      // At 390 px the A2UI version selector has a row of its own (P2b review N2), since D1.1a inside the Playground's
+      // toolbar rather than below the segments; the target stays, plus exactly that row.
+      const row = w === 390 ? await page.evaluate(() => Math.round(document.querySelector(".pg-protocol")!.getBoundingClientRect().height)) : 0;
       expect(row).toBeLessThanOrEqual(56);
       expect(await top(page)).toBeLessThanOrEqual(target + row);
       if (w === 390) {
-        // J5: 44 px targets for the destination switch on a phone.
-        for (const id of ["dest-library", "dest-playground"]) expect((await page.getByTestId(id).boundingBox())!.height).toBeGreaterThanOrEqual(44);
+        // J5: 44 px targets for the segments on a phone.
+        for (const id of ["seg-compositions", "seg-playground", "seg-agents"]) expect((await page.getByTestId(id).boundingBox())!.height).toBeGreaterThanOrEqual(44);
         await shot(page, "17-phone-canvas");
       }
       // Keyboard: the canvas is used by keyboard alone; focus follows the governed replacement.
@@ -633,8 +641,7 @@ test.describe("Interactive Playground", () => {
       }
       await page.getByTestId("nav-library").click();
       await ready(page);
-      if ((await lib(page).getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
-      await page.getByTestId("view-agents").click();
+      await page.getByTestId("seg-agents").click();
       await page.getByTestId("discovery-test-hotel-results-1").click();
       await expect(frame(page)).toHaveAttribute("data-composition", "hotel-results");
       await expect(frame(page).getByRole("button", { name: /^Choose / })).toHaveCount(3);

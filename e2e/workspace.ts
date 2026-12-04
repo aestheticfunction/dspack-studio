@@ -46,3 +46,38 @@ export async function confirmApproval(page: Page) {
   await page.getByTestId("approve-confirm-button").click();
   await expect(dialog).toBeHidden();
 }
+
+/**
+ * The draft the specs written before D1.1a used: the packaged Hotel results v2 draft was Hotel results v1 with scenario
+ * titles and two copy changes, and is no longer loaded. A spec makes the same draft from version `from` (v1 by
+ * default) and gets its number (v5 for Hotel results). Creating a draft opens the inspector, where choosing the packaged
+ * draft did not, so the panels are put back as they were: the spec goes on from the state it was written for.
+ */
+export async function draftFrom(page: Page, from = 1) {
+  const lib = page.getByTestId("composition-library");
+  const before = { library: await lib.getAttribute("data-library"), inspector: await lib.getAttribute("data-inspector") };
+  await chooseVersion(page, from);
+  const n = await createDraft(page);
+  if (before.inspector !== "open" && (await lib.getAttribute("data-inspector")) === "open") {
+    if ((await lib.getAttribute("data-layout")) === "narrow") await page.keyboard.press("Escape");
+    else await page.getByTestId("toggle-inspector").click();
+    await expect(lib).toHaveAttribute("data-inspector", "closed");
+  }
+  if (before.library === "open" && (await lib.getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
+  return n;
+}
+
+/** The version on screen is `n`, with standing `standing` (draft, sample, device, withdrawn, not-here, private). */
+export async function expectVersion(page: Page, n: number, standing: string) {
+  await expect(page.getByTestId("version-select")).toHaveValue(String(n));
+  await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", standing);
+}
+
+/** The reference corpus: reference material, reached from the Compositions panel (D1.1a, item 8). */
+export async function openCorpus(page: Page) {
+  const lib = page.getByTestId("composition-library");
+  if ((await page.getByTestId("seg-compositions").getAttribute("aria-current")) !== "page") await page.getByTestId("seg-compositions").click();
+  if ((await lib.getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
+  await page.getByTestId("open-corpus").click();
+  await expect(page.getByTestId("corpus")).toBeVisible();
+}
