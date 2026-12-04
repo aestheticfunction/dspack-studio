@@ -134,8 +134,8 @@ All local and synthetic: every `/api` request refused, no model, authority or se
 | Experimental workspace units (`vitest run experimental`) | 462 / 462, including `sample-world.test.ts` (AC18, AC33, AC34) and `first-run.test.ts` (AC17) |
 | Typechecks (`pnpm -r typecheck`) | pass |
 | Default build and isolation check (`pnpm --filter composer build`) | pass: 30 files clean of 85 markers |
-| Browser, `composer-experimental` (A2UI 0.9.1), every spec | the final run at this head is in progress; the previous full run, before the last two test additions and the pill wording, passed 252, with one failure that was a file rewritten during the run (`Cannot find module e2e/workspace`); that spec then passed 9 / 9 |
-| Browser, `composer-experimental-a2ui-1.0`, its specs | the previous full run passed 110, with one skip by design (AC17's private-input check runs at 0.9.1 only) |
+| Browser, `composer-experimental` (A2UI 0.9.1), every spec | **263 / 263** passed (4.4 min) |
+| Browser, `composer-experimental-a2ui-1.0`, its specs | **112 passed, 1 skipped** by design (AC17's private-input check runs at 0.9.1 only). The first full run had one failure: the 390 px layout test measured the canvas frame before it was mounted, a race in its helper that is the same on the base (the checks can report before the canvas mounts the frame). The helper now waits for the frame; its thresholds are unchanged. Alone the test passed 6 / 6 before the change; the full 1.0 run then passed |
 | CI on the exact head | see the pull request |
 
 The browser runs use the experimental build of this head, six workers, traces off.
@@ -161,6 +161,7 @@ Only expectations that D1.1a changes on purpose were updated; no test was skippe
 | `composer-p2b`, `composer-p2b-review`, `composer-p2b-default` | The header's A2UI select; approvals unqualified; the Corpus destination | The selector as a preview control; "approved in the sample for A2UI 0.9.1"; the corpus from the Compositions panel | 4, 8, 9 |
 | `composer-authority`, `composer-discovery`, `composer-tasks`, `composer-withdrawal`, `composer-interaction` | The left panel's Agents tab; withdraw and restore on the toolbar; Hotel results v1 as the default | The Agents segment; withdraw and restore in the Publish panel; versions chosen explicitly; the private-input note scoped to this device | 3, 4, 7, 10 |
 | `composer-refinement`, `composer-states`, `composer-transitions`, `composer-template`, `composer-appearance`, `composer-promotion` | The packaged Hotel results v2 draft; undo on the toolbar with the inspector open | The same draft made from v1 (`draftFrom`, now v5); undo in the inspector's head (decision 26) | 1, 10 |
+| `composer-library` (helper) | `compositionTop` measured the frame at once | It waits for the frame to be visible, then measures; no threshold changed | robustness |
 | `a2ui-version.ts` (fixture) | A person approves Hotel results v1 for 1.0 | A person approves the sample's versions agents may use (Hotel results v1, v3, v4; Hotel search v2) for 1.0, through the real primary action and dialog | 9, 10 |
 
 ## 9. What only people can tell us
