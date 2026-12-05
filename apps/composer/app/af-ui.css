@@ -259,6 +259,12 @@
 .af-nav__link--active::after {
   transform: scaleX(1);
 }
+/* A quiet divider before the design-system destinations (D1.3a, experimental build): drawn with a border, not a
+   pseudo-element, so the active underline keeps its ::after. */
+.af-nav__link--group {
+  margin-left: 9px;
+  box-shadow: -9px 0 0 -8px var(--line);
+}
 .af-nav__link[disabled] {
   opacity: 0.4;
   cursor: not-allowed;

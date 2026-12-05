@@ -28,6 +28,16 @@ const LibraryWorkspace =
     ? dynamic<{ start?: "library" | "playground" }>(() => import("../experimental/workspace/library").then((m) => m.ProtocolWorkspace), { ssr: false })
     : null;
 
+/**
+ * D1.3a: a project's Compositions, the same workspace in that project's own context (experimental only, behind the same
+ * literal flag). The sample stays the Library's.
+ */
+type CompositionsProject = { id: string; name: string; source: { kind: string; referenceId?: string; [field: string]: unknown } };
+const ProjectCompositions =
+  process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1"
+    ? dynamic<{ project: CompositionsProject; example: boolean; onDuplicate: () => void }>(() => import("../experimental/workspace/project-compositions").then((m) => m.ProjectCompositions), { ssr: false })
+    : null;
+
 export type View =
   | "projects"
   | "build"
@@ -42,7 +52,8 @@ export type View =
   | "settings"
   | "connect"
   | "repository"
-  | "library";
+  | "library"
+  | "compositions";
 
 /** The working views, shown in the nav only when a project is open. Their order
  *  is the product's, not the pipeline's: make something, look at it, compose it
@@ -50,12 +61,15 @@ export type View =
  *  inventory; Components/Mapper drill in from it; Checks hangs off Governance
  *  and Build. Flows opens Preview on flow mode: one canvas, one implementation,
  *  one click from anywhere. */
-const WORK_NAV: Array<{ id: View; label: string }> = [
+const WORK_NAV: Array<{ id: View; label: string; divider?: true }> = [
   { id: "build", label: "Build" },
+  // D1.3a: a project's compositions sit beside Build, among the making destinations (experimental only).
+  ...(process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? [{ id: "compositions" as View, label: "Compositions" }] : []),
   { id: "preview", label: "Preview" },
   { id: "surfaces", label: "Surfaces" },
   { id: "flows", label: "Flows" },
-  { id: "inventory", label: "Catalog" },
+  // D1.3a: a quiet divider before the design-system destinations, in the experimental build. No menu, no new row.
+  { id: "inventory", label: "Catalog", ...(process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? { divider: true as const } : {}) },
   { id: "governance", label: "Governance" },
   { id: "validate", label: "Checks" },
 ];
@@ -105,10 +119,17 @@ function Shell() {
   // first run with none) lands on the hub. Fires only when the identity changes,
   // so navigation within a project is never yanked away.
   const prevProjectId = useRef<string | null | undefined>(undefined);
+  // Experimental only (D1.3a): the project whose Compositions were on screen before a reload, read from the context record.
+  const restoreCompositions = useRef<string | null>(null);
   useEffect(() => {
     const id = state.activeProject?.id ?? null;
     if (prevProjectId.current !== undefined && prevProjectId.current === id) return;
     prevProjectId.current = id;
+    if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && id && restoreCompositions.current === id && !state.isExample) {
+      restoreCompositions.current = null;
+      setView("compositions");
+      return;
+    }
     setView(id ? "build" : "projects");
   }, [state.activeProject?.id]);
 
@@ -122,11 +143,22 @@ function Shell() {
         if (!viewRestored.current) {
           viewRestored.current = true;
           if (readRecord("view").value.library) {
+            // D1.3a: which workspace was on screen, the sample's or a project's Compositions (the context record). A
+            // project's is restored only once that same project is open again; never another project's.
+            const last = readRecord("context").value;
+            if (last.kind === "project") {
+              if (state.activeProject?.id === last.id && !state.isExample) setView("compositions");
+              else restoreCompositions.current = last.id;
+              return;
+            }
             setView("library");
             return;
           }
         }
-        writeRecord("view", { library: view === "library" });
+        const workspace = view === "library" || view === "compositions";
+        writeRecord("view", { library: workspace });
+        if (view === "library") writeRecord("context", { kind: "sample" });
+        else if (view === "compositions" && state.activeProject && !state.isExample) writeRecord("context", { kind: "project", id: state.activeProject.id });
       });
     }
   }, [view]);
@@ -189,7 +221,8 @@ function Shell() {
                 }}
                 data-testid="nav-library"
               >
-                Library
+                {/* D1.3a: the synthetic Astryx sample, beside a project's own Compositions; the test id is unchanged. */}
+                Sample
               </button>
             )}
             {hasProject &&
@@ -197,7 +230,7 @@ function Shell() {
               WORK_NAV.map((v) => (
                 <button
                   key={v.id}
-                  className={`af-nav__link${view === v.id ? " af-nav__link--active" : ""}`}
+                  className={`af-nav__link${view === v.id ? " af-nav__link--active" : ""}${v.divider ? " af-nav__link--group" : ""}`}
                   aria-current={view === v.id ? "page" : undefined}
                   onClick={() => setView(v.id)}
                   disabled={v.id === "build" && !!buildBlocked}
@@ -221,7 +254,7 @@ function Shell() {
           </nav>
 
           {/* The Library's scope and what comes next sit here, in the one header row (D0). */}
-          {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && view === "library" && <div id="cl-header-slot" className="cl-header-slot" />}
+          {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && (view === "library" || view === "compositions") && <div id="cl-header-slot" className="cl-header-slot" />}
           <div className="af-spacer" />
 
           {state.activeProject && !inLibrary && (
@@ -237,7 +270,7 @@ function Shell() {
             <button
               className="af-nav__link"
               onClick={() => state.exportProject(state.activeProject!.id)}
-              title="Download this project as a portable file"
+              title={process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? "Download this project as a portable file. Its compositions and their approvals stay on this device" : "Download this project as a portable file"}
               data-testid="project-export"
             >
               Export
@@ -317,9 +350,9 @@ function Shell() {
           // Experimental only: one contextual line pointing to the Library from the hub (D0.1).
           <div className="af-page" style={{ paddingTop: 16, paddingBottom: 0 }}>
             <p data-testid="projects-library-entry" style={{ margin: 0, fontSize: 14, color: "var(--fg-dim)", border: "1px solid var(--line)", borderRadius: 4, padding: "8px 12px" }}>
-              Experimental: the Composition Library has sample screen designs to try with different data.{" "}
+              Experimental: the Astryx sample has screen designs to try with different data.{" "}
               <button className="st-link" onClick={() => setView("library")} style={{ font: "inherit", minHeight: 24 }}>
-                Open the Library
+                Open the Sample
               </button>
               {" "}or{" "}
               <button
@@ -342,13 +375,16 @@ function Shell() {
         {view === "connect" && <ProjectView onNavigate={(v) => setView(v as View)} />}
         {view === "settings" && <SettingsView />}
         {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && view === "library" && LibraryWorkspace && <LibraryWorkspace start={libraryStart} />}
+        {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && view === "compositions" && state.activeProject && ProjectCompositions && (
+          <ProjectCompositions project={state.activeProject} example={state.isExample} onDuplicate={() => state.duplicateExample()} />
+        )}
 
         {/* Working views require a project; EVERY working route falls back to
             the hub otherwise — never a blank page. */}
         {!hasProject && view !== "projects" && view !== "connect" && view !== "settings" && view !== "library" && (
           <ProjectsView onOpen={() => setView("build")} onConnect={() => setView("connect")} />
         )}
-        {hasProject && view !== "library" && (
+        {hasProject && view !== "library" && view !== "compositions" && (
           <div className="af-page" style={{ paddingTop: "clamp(20px,3vw,32px)" }}>
             {view === "build" && <BuildView onNavigate={(v) => setView(v)} />}
             {view === "preview" && <PreviewView />}

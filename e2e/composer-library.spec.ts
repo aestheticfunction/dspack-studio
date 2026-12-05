@@ -610,8 +610,10 @@ test.describe("D0.1: the independent audit's corrections", () => {
     await page.route("**/api/**", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "unavailable" }) }));
     await page.goto("/");
     const entry = page.getByTestId("projects-library-entry");
-    await expect(entry).toContainText("Composition Library");
-    await entry.getByRole("button", { name: "Open the Library" }).click();
+    // D1.3a: the Library is the Astryx sample, named so beside a project's own Compositions.
+    await expect(entry).toContainText("Astryx sample");
+    await expect(page.getByTestId("nav-library")).toHaveText("Sample");
+    await entry.getByRole("button", { name: "Open the Sample" }).click();
     await expect(pill(page)).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
   });
 });
