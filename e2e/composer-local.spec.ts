@@ -542,9 +542,8 @@ for (const [w, h, bound] of [
   });
 }
 
-// The scope label's line breaks must not depend on the type's metrics (O8). The first CI run on this branch measured
-// 371 px at 390 with IBM Plex Sans loaded: the label's first line had 2.5 px to spare in its 60% pill, and the runner's
-// text rendering took it. The fallback faces are wider than any such difference, so the label is measured with them.
+// The scope label's line breaks must not depend on the type's metrics (F6). CI measured 371 px at 390 even with IBM Plex
+// Sans loaded: the label's first line had 2.5 px to spare in its 60% pill, and the runner's text rendering took it. The fallback faces are wider than any such difference, so the label is measured with them.
 test("AC15 and AC24 at 390 with the fallback faces: the local scope label keeps two lines; the canvas starts within 360 px", async ({ page }) => {
   await page.route(/\.woff2$/, (r) => r.abort());
   await page.setViewportSize({ width: 390, height: 844 });
