@@ -1,0 +1,544 @@
+[
+  {
+    "scenario": "v4 published and asked",
+    "width": "1440×900",
+    "closed": {
+      "frameTop": 176,
+      "overflow": 0,
+      "canvasShare": 1,
+      "status": "Published to concierge-test · agents get this version",
+      "primary": null,
+      "scopeLabels": 1,
+      "under44": 14,
+      "under44List": [
+        "version-select",
+        "version-status",
+        "",
+        "version-create-draft",
+        "a2ui-version-select",
+        "fit-width",
+        "toggle-library",
+        "toggle-inspector",
+        "scenario-three",
+        "scenario-two",
+        "scenario-one",
+        "scenario-none"
+      ]
+    },
+    "panel": {
+      "frameTop": 172,
+      "overflow": 0,
+      "canvasShare": 0.764,
+      "status": "Published to concierge-test · agents get this version",
+      "primary": null,
+      "scopeLabels": 1,
+      "under44": 28,
+      "under44List": [
+        "version-select",
+        "version-status",
+        "",
+        "version-create-draft",
+        "a2ui-version-select",
+        "fit-width",
+        "toggle-library",
+        "toggle-inspector",
+        "scenario-three",
+        "scenario-two",
+        "scenario-one",
+        "scenario-none"
+      ]
+    },
+    "tabStops": 30,
+    "stops": "brand-home → nav-projects → nav-library → seg-compositions → seg-playground → seg-agents → nav-settings → version-select → version-status → SUMMARY → a2ui-version-select → fit-width → toggle-library → toggle-inspector → scenario-three → scenario-two → scenario-one → scenario-none → scenario-confirm → select-mode → INPUT → BUTTON → INPUT → BUTTON → INPUT → BUTTON → BUTTON → BODY → skip-link → brand-home"
+  },
+  {
+    "scenario": "v4 published and asked",
+    "width": "1280×800",
+    "closed": {
+      "frameTop": 176,
+      "overflow": 0,
+      "canvasShare": 1,
+      "status": "Published to concierge-test · agents get this version",
+      "primary": null,
+      "scopeLabels": 1,
+      "under44": 14,
+      "under44List": [
+        "version-select",
+        "version-status",
+        "",
+        "version-create-draft",
+        "a2ui-version-select",
+        "fit-width",
+        "toggle-library",
+        "toggle-inspector",
+        "scenario-three",
+        "scenario-two",
+        "scenario-one",
+        "scenario-none"
+      ]
+    },
+    "panel": {
+      "frameTop": 8,
+      "overflow": 0,
+      "canvasShare": 0.734,
+      "status": "Published to concierge-test · agents get this version",
+      "primary": null,
+      "scopeLabels": 1,
+      "under44": 29,
+      "under44List": [
+        "version-select",
+        "version-status",
+        "",
+        "version-create-draft",
+        "a2ui-version-select",
+        "fit-width",
+        "toggle-library",
+        "toggle-inspector",
+        "scenario-three",
+        "scenario-two",
+        "scenario-one",
+        "scenario-none"
+      ]
+    },
+    "tabStops": 30,
+    "stops": "brand-home → nav-projects → nav-library → seg-compositions → seg-playground → seg-agents → nav-settings → version-select → version-status → SUMMARY → a2ui-version-select → fit-width → toggle-library → toggle-inspector → scenario-three → scenario-two → scenario-one → scenario-none → scenario-confirm → select-mode → INPUT → BUTTON → INPUT → BUTTON → INPUT → BUTTON → BUTTON → BODY → skip-link → brand-home"
+  },
+  {
+    "scenario": "v4 published and asked",
+    "width": "1024×768",
+    "closed": {
+      "frameTop": 214,
+      "overflow": 0,
+      "canvasShare": 1,
+      "status": "Published to concierge-test · agents get this version",
+      "primary": null,
+      "scopeLabels": 1,
+      "under44": 14,
+      "under44List": [
+        "version-select",
+        "version-status",
+        "",
+        "version-create-draft",
+        "a2ui-version-select",
+        "fit-width",
+        "toggle-library",
+        "toggle-inspector",
+        "scenario-three",
+        "scenario-two",
+        "scenario-one",
+        "scenario-none"
+      ]
+    },
+    "panel": {
+      "frameTop": 14,
+      "overflow": 0,
+      "canvasShare": 0.668,
+      "status": "Published to concierge-test · agents get this version",
+      "primary": null,
+      "scopeLabels": 1,
+      "under44": 28,
+      "under44List": [
+        "version-select",
+        "version-status",
+        "",
+        "version-create-draft",
+        "a2ui-version-select",
+        "fit-width",
+        "toggle-library",
+        "toggle-inspector",
+        "scenario-three",
+        "scenario-two",
+        "scenario-one",
+        "scenario-none"
+      ]
+    },
+    "tabStops": 30,
+    "stops": "brand-home → nav-projects → nav-library → seg-compositions → seg-playground → seg-agents → nav-settings → version-select → version-status → SUMMARY → a2ui-version-select → fit-width → toggle-library → toggle-inspector → scenario-three → scenario-two → scenario-one → scenario-none → scenario-confirm → select-mode → INPUT → BUTTON → INPUT → BUTTON → INPUT → BUTTON → BUTTON → BODY → skip-link → brand-home"
+  },
+  {
+    "scenario": "v4 published and asked",
+    "width": "820×1180",
+    "closed": {
+      "frameTop": 290,
+      "overflow": 0,
+      "canvasShare": 1,
+      "status": "Published to concierge-test · agents get this version",
+      "primary": null,
+      "scopeLabels": 1,
+      "under44": 0,
+      "under44List": []
+    },
+    "panel": {
+      "frameTop": 290,
+      "overflow": 0,
+      "canvasShare": 1,
+      "status": "Published to concierge-test · agents get this version",
+      "primary": null,
+      "scopeLabels": 1,
+      "under44": 0,
+      "under44List": []
+    },
+    "tabStops": 30,
+    "stops": "brand-home → nav-projects → nav-library → seg-compositions → seg-playground → seg-agents → nav-settings → version-select → version-status → toggle-library → toggle-inspector → scenario-three → scenario-two → scenario-one → scenario-none → scenario-confirm → select-mode → a2ui-version-select → INPUT → BUTTON → INPUT → BUTTON → INPUT → BUTTON → BUTTON → BODY → skip-link → brand-home → nav-projects → nav-library"
+  },
+  {
+    "scenario": "v4 published and asked",
+    "width": "390×844",
+    "closed": {
+      "frameTop": 355,
+      "overflow": 0,
+      "canvasShare": 1,
+      "status": "Published to concierge-test · agents get this version",
+      "primary": null,
+      "scopeLabels": 1,
+      "under44": 0,
+      "under44List": []
+    },
+    "panel": {
+      "frameTop": 355,
+      "overflow": 0,
+      "canvasShare": 1,
+      "status": "Published to concierge-test · agents get this version",
+      "primary": null,
+      "scopeLabels": 1,
+      "under44": 0,
+      "under44List": []
+    },
+    "tabStops": 30,
+    "stops": "brand-home → nav-projects → nav-library → seg-compositions → seg-playground → seg-agents → nav-settings → version-select → version-status → toggle-library → toggle-inspector → scenario-three → scenario-two → scenario-one → scenario-none → scenario-confirm → select-mode → a2ui-version-select → INPUT → BUTTON → INPUT → BUTTON → INPUT → BUTTON → BUTTON → BODY → skip-link → brand-home → nav-projects → nav-library"
+  },
+  {
+    "scenario": "v5 draft, checks pass",
+    "width": "1280×800",
+    "m": {
+      "frameTop": 176,
+      "overflow": 0,
+      "canvasShare": 1,
+      "status": "Draft on this device · checks pass here",
+      "primary": "Send for approval…",
+      "scopeLabels": 1,
+      "under44": 15,
+      "under44List": [
+        "version-select",
+        "version-status",
+        "connected-send",
+        "a2ui-version-select",
+        "fit-width",
+        "toggle-library",
+        "toggle-inspector",
+        "scenario-three",
+        "scenario-two",
+        "scenario-one",
+        "scenario-none",
+        "scenario-confirm"
+      ]
+    }
+  },
+  {
+    "scenario": "send dialog",
+    "width": "1280×800",
+    "focus": "connected-cancel",
+    "focusLeft": false,
+    "returnedTo": "connected-approve"
+  },
+  {
+    "scenario": "v5 sent",
+    "width": "1280×800",
+    "m": {
+      "frameTop": 176,
+      "overflow": 0,
+      "canvasShare": 1,
+      "status": "On the authority · not approved",
+      "primary": "Approve for A2UI 0.9.1…",
+      "scopeLabels": 1,
+      "under44": 15,
+      "under44List": [
+        "version-select",
+        "version-status",
+        "connected-approve",
+        "",
+        "version-create-draft",
+        "a2ui-version-select",
+        "fit-width",
+        "toggle-library",
+        "toggle-inspector",
+        "scenario-three",
+        "scenario-two",
+        "scenario-one"
+      ]
+    },
+    "tabStops": 10,
+    "stops": "brand-home → nav-projects → nav-library → seg-compositions → seg-playground → seg-agents → nav-settings → version-select → version-status → connected-approve"
+  },
+  {
+    "scenario": "approve dialog",
+    "width": "1280×800",
+    "focus": "connected-cancel",
+    "focusLeft": false,
+    "returnedTo": "connected-publish"
+  },
+  {
+    "scenario": "publish dialog",
+    "width": "1280×800",
+    "focus": "connected-cancel",
+    "focusLeft": false,
+    "returnedTo": "connected-stop",
+    "text": "Publish v5 to an agent group for A2UI 0.9.1?Local test authority (synthetic) · signed in as AnaAgent groupconcierge-testconcierge-stagingRuleFor each task step, the authority answers with the newest version published to the group. v4 is published to concierge-test for A2UI 0.9.1, so v5 replaces it in the authority’s answer.Not knownWhether engineering has reviewed v5’s confirmation step. Composer can’t check that before publishing.Last observedNothing asked for concierge-test in A2UI 0.9.1 in this session.Agents that follow the authority’s answer are told what it selects. An agent that names an older exact version may still use it.Publish to concierge-testCancel"
+  },
+  {
+    "scenario": "v5 published, not eligible",
+    "width": "1280×800",
+    "m": {
+      "frameTop": 176,
+      "overflow": 0,
+      "canvasShare": 1,
+      "status": "Published · agents are told they can’t run Reserve a hotel",
+      "primary": "Stop publishing v5",
+      "scopeLabels": 1,
+      "under44": 15,
+      "under44List": [
+        "version-select",
+        "version-status",
+        "connected-stop",
+        "",
+        "version-create-draft",
+        "a2ui-version-select",
+        "fit-width",
+        "toggle-library",
+        "toggle-inspector",
+        "scenario-three",
+        "scenario-two",
+        "scenario-one"
+      ]
+    }
+  },
+  {
+    "scenario": "stop-publishing dialog",
+    "width": "1280×800",
+    "focus": "connected-cancel",
+    "focusLeft": false,
+    "returnedTo": "connected-publish"
+  },
+  {
+    "scenario": "v4 eligible again",
+    "width": "1280×800",
+    "m": {
+      "frameTop": 176,
+      "overflow": 0,
+      "canvasShare": 1,
+      "status": "Published to concierge-test · agents get this version",
+      "primary": null,
+      "scopeLabels": 1,
+      "under44": 14,
+      "under44List": [
+        "version-select",
+        "version-status",
+        "",
+        "version-create-draft",
+        "a2ui-version-select",
+        "fit-width",
+        "toggle-library",
+        "toggle-inspector",
+        "scenario-three",
+        "scenario-two",
+        "scenario-one",
+        "scenario-none"
+      ]
+    }
+  },
+  {
+    "scenario": "v5 draft, checks pass",
+    "width": "390×844",
+    "m": {
+      "frameTop": 355,
+      "overflow": 0,
+      "canvasShare": 1,
+      "status": "Draft on this device · checks pass here",
+      "primary": "Send for approval…",
+      "scopeLabels": 1,
+      "under44": 0,
+      "under44List": []
+    }
+  },
+  {
+    "scenario": "send dialog",
+    "width": "390×844",
+    "focus": "connected-cancel",
+    "focusLeft": false,
+    "returnedTo": "connected-approve"
+  },
+  {
+    "scenario": "v5 sent",
+    "width": "390×844",
+    "m": {
+      "frameTop": 355,
+      "overflow": 0,
+      "canvasShare": 1,
+      "status": "On the authority · not approved",
+      "primary": "Approve for A2UI 0.9.1…",
+      "scopeLabels": 1,
+      "under44": 0,
+      "under44List": []
+    },
+    "tabStops": 10,
+    "stops": "brand-home → nav-projects → nav-library → seg-compositions → seg-playground → seg-agents → nav-settings → version-select → version-status → connected-approve"
+  },
+  {
+    "scenario": "approve dialog",
+    "width": "390×844",
+    "focus": "connected-cancel",
+    "focusLeft": false,
+    "returnedTo": "connected-publish"
+  },
+  {
+    "scenario": "publish dialog",
+    "width": "390×844",
+    "focus": "connected-cancel",
+    "focusLeft": false,
+    "returnedTo": "connected-stop",
+    "text": "Publish v5 to an agent group for A2UI 0.9.1?Local test authority (synthetic) · signed in as AnaAgent groupconcierge-testconcierge-stagingRuleFor each task step, the authority answers with the newest version published to the group. v4 is published to concierge-test for A2UI 0.9.1, so v5 replaces it in the authority’s answer.Not knownWhether engineering has reviewed v5’s confirmation step. Composer can’t check that before publishing.Last observedNothing asked for concierge-test in A2UI 0.9.1 in this session.Agents that follow the authority’s answer are told what it selects. An agent that names an older exact version may still use it.Publish to concierge-testCancel"
+  },
+  {
+    "scenario": "v5 published, not eligible",
+    "width": "390×844",
+    "m": {
+      "frameTop": 355,
+      "overflow": 0,
+      "canvasShare": 1,
+      "status": "Published · agents are told they can’t run Reserve a hotel",
+      "primary": "Stop publishing v5",
+      "scopeLabels": 1,
+      "under44": 0,
+      "under44List": []
+    }
+  },
+  {
+    "scenario": "stop-publishing dialog",
+    "width": "390×844",
+    "focus": "connected-cancel",
+    "focusLeft": false,
+    "returnedTo": "connected-publish"
+  },
+  {
+    "scenario": "v4 eligible again",
+    "width": "390×844",
+    "m": {
+      "frameTop": 355,
+      "overflow": 0,
+      "canvasShare": 1,
+      "status": "Published to concierge-test · agents get this version",
+      "primary": null,
+      "scopeLabels": 1,
+      "under44": 0,
+      "under44List": []
+    }
+  },
+  {
+    "scenario": "uncertain",
+    "width": "1280×800",
+    "m": {
+      "frameTop": 176,
+      "overflow": 0,
+      "canvasShare": 0.734,
+      "status": "Approval sent · outcome not known",
+      "primary": "Check now",
+      "scopeLabels": 1,
+      "under44": 30,
+      "under44List": [
+        "version-select",
+        "version-status",
+        "connected-check-now",
+        "",
+        "version-create-draft",
+        "a2ui-version-select",
+        "fit-width",
+        "toggle-library",
+        "toggle-inspector",
+        "scenario-three",
+        "scenario-two",
+        "scenario-one"
+      ]
+    }
+  },
+  {
+    "scenario": "stale",
+    "width": "1280×800",
+    "m": {
+      "frameTop": 176,
+      "overflow": 0,
+      "canvasShare": 0.734,
+      "status": "Can’t reach the authority · showing what it said at 03:38",
+      "primary": "Try again",
+      "scopeLabels": 1,
+      "under44": 31,
+      "under44List": [
+        "version-select",
+        "version-status",
+        "connected-try-again",
+        "",
+        "version-create-draft",
+        "a2ui-version-select",
+        "fit-width",
+        "toggle-library",
+        "toggle-inspector",
+        "scenario-three",
+        "scenario-two",
+        "scenario-one"
+      ]
+    }
+  },
+  {
+    "scenario": "conflict",
+    "width": "1280×800",
+    "m": {
+      "frameTop": 176,
+      "overflow": 0,
+      "canvasShare": 0.734,
+      "status": "Final on this device · a different v5 is on the authority",
+      "primary": "Send as v6…",
+      "scopeLabels": 1,
+      "under44": 25,
+      "under44List": [
+        "version-select",
+        "version-status",
+        "connected-send-next",
+        "",
+        "version-create-draft",
+        "a2ui-version-select",
+        "fit-width",
+        "toggle-library",
+        "toggle-inspector",
+        "scenario-three",
+        "scenario-two",
+        "scenario-one"
+      ]
+    }
+  },
+  {
+    "scenario": "Ben, author only",
+    "width": "1280×800",
+    "m": {
+      "frameTop": 176,
+      "overflow": 0,
+      "canvasShare": 0.734,
+      "status": "Approved for A2UI 0.9.1 · not for A2UI 1.0",
+      "primary": "Copy approval request",
+      "scopeLabels": 1,
+      "under44": 30,
+      "under44List": [
+        "version-select",
+        "version-status",
+        "connected-copy-approval-request",
+        "",
+        "version-create-draft",
+        "a2ui-version-select",
+        "fit-width",
+        "toggle-library",
+        "toggle-inspector",
+        "scenario-three",
+        "scenario-two",
+        "scenario-one"
+      ]
+    }
+  }
+]
