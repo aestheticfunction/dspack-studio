@@ -182,7 +182,8 @@ test("several blocked steps are all listed; v5 without a reviewed confirmation s
   await expect(task(page, "reserve-hotel")).toHaveAttribute("data-ready", "true");
   await expect(task(page, "reserve-hotel")).toHaveAttribute("data-executable", "false");
   await expect(task(page, "reserve-hotel").getByTestId("agents-why-not")).toHaveText("The confirmation step of Hotel results v5 is not on engineering’s reviewed list.");
-  await expect(task(page, "reserve-hotel").locator('[data-level="confirmation"]')).toHaveText("Confirmation step not reviewed for v5.");
+  // Said once: the stop reason names the confirmation step, so no second line repeats it.
+  await expect(task(page, "reserve-hotel").locator('[data-level="confirmation"]')).toHaveCount(0);
   // v4 is still offered, beside v5: an agent that names it may still use it.
   const offered = page.getByTestId("agents-offered").locator('[data-composition="hotel-results"]');
   await expect(offered).toContainText("Hotel results: v4, v5");
@@ -374,6 +375,8 @@ test("switching group, key or A2UI version while an ask is in flight: the answer
   await expect(view(page)).toHaveAttribute("data-freshness", "not-asked");
   await expect(page.getByTestId("agents-ask")).toBeDisabled();
   await expect(page.getByTestId("agents-ask")).toHaveText("Ask now");
+  // The disabled Ask now has its reason: which ask is in flight.
+  await expect(page.getByTestId("agents-asking-other")).toHaveText("Asking concierge-test with concierge-test-full in A2UI 0.9.1 now. Ask now waits until that answer arrives.");
   await page.getByTestId("agents-key").selectOption("find-only");
   await expect(view(page)).toHaveAttribute("data-freshness", "not-asked");
   // Another A2UI version (the workspace is drawn again; the page's connection and choices stay).
@@ -381,10 +384,12 @@ test("switching group, key or A2UI version while an ask is in flight: the answer
   await expect(view(page)).toHaveAttribute("data-a2ui", "1.0");
   await expect(page.getByTestId("agents-group")).toHaveValue("concierge-staging");
   await expect(view(page)).toHaveAttribute("data-freshness", "not-asked");
+  await expect(page.getByTestId("agents-asking-other")).toContainText("Asking concierge-test with concierge-test-full in A2UI 0.9.1 now.");
 
   release();
   // The answer arrives for concierge-test, full, 0.9.1: nothing changes for the identity on screen.
   await expect(page.getByTestId("agents-ask")).toBeEnabled({ timeout: 60_000 });
+  await expect(page.getByTestId("agents-asking-other")).toHaveCount(0);
   await expect(view(page)).toHaveAttribute("data-freshness", "not-asked");
   await expect(answer(page)).toHaveCount(0);
   await expect(page.getByTestId("agents-held-concierge-test-full-0.9.1")).toBeDisabled();
@@ -431,7 +436,7 @@ for (const [w, h] of [
   [820, 1180],
   [390, 844],
 ] as const) {
-  test(`the Agents view at ${w} px: no axe finding, no overflow, keyboard to Ask now, targets of 44 px on a phone`, async ({ page }) => {
+  test(`the Agents view at ${w} px: no axe finding, no overflow, keyboard to Ask now, targets of 24 px, and 44 px on a phone`, async ({ page }) => {
     await page.setViewportSize({ width: w, height: h });
     await openAgents(page);
     await page.getByTestId("agents-key").selectOption("find-only");
@@ -449,14 +454,15 @@ for (const [w, h] of [
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
     const overflow = await page.getByTestId("agents-view").evaluate((e) => e.scrollWidth - e.clientWidth);
     expect(overflow).toBeLessThanOrEqual(0);
-    if (w === 390) {
-      const small = await page.getByTestId("agents-view").evaluate((root) =>
-        [...root.querySelectorAll<HTMLElement>("button, select, summary")]
-          .filter((e) => e.offsetParent !== null && !e.closest("[data-testid='agents-device']"))
-          .map((e) => ({ t: e.getAttribute("data-testid") ?? e.textContent?.trim().slice(0, 30), h: Math.round(e.getBoundingClientRect().height) }))
-          .filter((x) => x.h < 44),
-      );
-      expect(small).toEqual([]);
-    }
+    // Every control, the short version links ("v4") among them, is at least 24 × 24 px; on a phone, 44 × 44.
+    const least = w === 390 ? 44 : 24;
+    const small = await page.getByTestId("agents-view").evaluate((root, n) =>
+      [...root.querySelectorAll<HTMLElement>("button, select, summary, a[href]")]
+        .filter((e) => e.offsetParent !== null && !e.closest("[data-testid='agents-device']"))
+        .map((e) => ({ t: e.getAttribute("data-testid") ?? e.textContent?.trim().slice(0, 30), w: Math.round(e.getBoundingClientRect().width), h: Math.round(e.getBoundingClientRect().height) }))
+        .filter((x) => x.h < n || x.w < n),
+      least,
+    );
+    expect(small).toEqual([]);
   });
 }

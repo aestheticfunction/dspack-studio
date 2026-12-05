@@ -74,6 +74,10 @@ export function ConnectedAgents(p: AgentsProps) {
   const asking = state.busy === "observe";
   const busy = state.busy !== null || state.sessionChanged || !state.session;
   const answered = state.sessionChanged ? [] : state.observations;
+  // One ask at a time: when it is for another group, key or A2UI version, say which, so a disabled Ask now has a reason.
+  const inFlight = asking ? (Object.values(state.asks).find((a) => a.result === "asking") ?? null) : null;
+  const askingOther = inFlight && identityKey(inFlight) !== identityKey(identity) ? inFlight : null;
+  const labelOf = (i: Identity) => groups.find((g) => g.slug === i.group)?.keys.find((k) => k.kind === i.key)?.label ?? `${i.group}-${i.key}`;
 
   return (
     <div className="cl-ag" data-testid="agents-connected" data-group={group} data-key={key} data-a2ui={protocol} data-freshness={fresh.kind}>
@@ -122,6 +126,12 @@ export function ConnectedAgents(p: AgentsProps) {
         Test key <strong>{label}</strong>: {KEY_WORDS[key]}
         {keyInfo ? ` (scopes: ${keyInfo.scopes.join(", ")})` : ""}. What it is told holds for this key only, not for every agent in {group || "the group"}.
       </p>
+
+      {askingOther && (
+        <p className="cl-ag__state" role="status" data-testid="agents-asking-other">
+          Asking {askingOther.group} with {labelOf(askingOther)} in A2UI {askingOther.protocol} now. Ask now waits until that answer arrives.
+        </p>
+      )}
 
       {answered.length > 0 && <HeldAnswers state={state} current={identity} onPick={(i) => {
             setGroup(i.group);
@@ -360,7 +370,8 @@ function TaskCard({ t, view, p }: { t: GroupTask; view: GroupView; p: AgentsProp
         </p>
       )}
       {!t.ready && <p className="cl-dim">Not eligible to run while a step is missing a screen.</p>}
-      {t.confirmation && (
+      {/* Said once: when the authority's stop reason is the missing review, it already names the confirmation step. */}
+      {t.confirmation && !(t.eligibility && t.code === "no-confirmation-contract") && (
         <p className="cl-text" data-level="confirmation" data-value={t.confirmation.state}>
           {t.confirmation.text}.
         </p>
@@ -417,9 +428,12 @@ export const AGENTS_CSS = `
 .cl-ag__steps { margin: 0 0 6px; padding-left: 20px; font-size: 14px; line-height: 1.55; display: grid; gap: 4px; }
 .cl-ag__step-title { font-weight: 500; color: var(--fg); }
 .cl-ag__blocked { color: var(--fg-body); }
-.cl-ag__steps .cl-link, .cl-ag__offered .cl-link { min-height: 24px; }
+.cl-ag__ask .cl-preview-protocol select { min-height: max(40px, var(--cl-target)); font-size: 14px; padding: 0 10px; }
+.cl-ag__steps .cl-link, .cl-ag__offered .cl-link { display: inline-flex; align-items: center; justify-content: center; min-height: 24px; min-width: 24px; padding: 0 2px; }
+.cl-ag__staging > summary::before, .cl-agents__device > summary::before { content: "▸"; display: inline-block; width: 1.2em; color: var(--fg-dim); }
+.cl-ag__staging[open] > summary::before, .cl-agents__device[open] > summary::before { content: "▾"; }
 @media (max-width: 899px) {
-  .cl-ag__steps .cl-link, .cl-ag__offered .cl-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .cl-ag__steps .cl-link, .cl-ag__offered .cl-link { min-height: 44px; min-width: 44px; }
   .cl-ag__ask > label, .cl-ag__ask .cl-preview-protocol { flex: 1 1 100%; }
   .cl-ag__ask .cl-input { width: 100%; }
   .cl-ag__asknow { flex: 1 1 100%; }
