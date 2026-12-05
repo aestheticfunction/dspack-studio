@@ -12,8 +12,8 @@
  *   project's own insert list with native and wireframe drawing said, an interaction on the canvas, an action shown
  *   and not run, passing checks, a reload.
  * - AC54: From a block offers the active project's accepted Build surface, and never another project's.
- * - AC55, AC56: approval in a project is this device's, binds that project's version, and leaves another project's
- *   composition with the same id unaffected; no Playground, Agents, Send or Publish.
+ * - AC55, AC56: approval, withdrawal and restoration in a project are this device's, bind that project's version, and
+ *   leave another project's composition with the same id unaffected; no Playground, Agents, Send or Publish.
  * - AC57: a project never asks the local runner for anything.
  * - AC58: Delete states the count and removes the records; Duplicate says compositions are not copied; an Example
  *   says why it has none.
@@ -530,5 +530,71 @@ test.describe("D1.3a: responsive and accessible (AC60)", () => {
     expect((await page.getByTestId("promote-confirm-button").boundingBox())!.height).toBeGreaterThanOrEqual(44);
     const axe = await new AxeBuilder({ page }).withTags(TAGS).include('[data-testid="composition-library"]').analyze();
     expect(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+  });
+});
+
+test.describe("D1.3a: exact version identity in a project (AC55)", () => {
+  /** Approve the open composition's v1 on this device. */
+  async function approve(page: Page) {
+    await page.getByTestId("library-item-notification-settings").click();
+    await settled(page);
+    await page.locator('[data-primary="true"]').click();
+    await confirmApproval(page);
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "device");
+  }
+  /** Reopen a project's Compositions and its Notification settings. */
+  async function reopen(page: Page, id: string) {
+    await openProject(page, id);
+    await compositions(page);
+    await settled(page);
+    await openList(page);
+    await page.getByTestId("library-item-notification-settings").click();
+    await settled(page);
+  }
+
+  test("AC55: withdraw and restore bind the project's own version; the same id in another project keeps its approval", async ({ page }) => {
+    test.setTimeout(150_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    const a = await newProject(page, "Billing", "shadcn");
+    await compositions(page);
+    await newComposition(page, "Notification settings", "preference-settings");
+    await approve(page);
+    const b = await newProject(page, "Support", "shadcn");
+    await compositions(page);
+    await newComposition(page, "Notification settings", "preference-settings");
+    await approve(page);
+
+    // Withdraw in the first project: its v1 is withdrawn there, and nothing is shown from it.
+    await reopen(page, a);
+    if ((await lib(page).getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
+    await page.getByTestId("tab-publish").click();
+    await page.getByTestId("withdraw").click();
+    await page.getByTestId("withdraw-confirm-button").click();
+    await expect(page.getByTestId("approval-withdrawn")).toBeVisible();
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "withdrawn");
+    await expect(page.getByTestId("refusal")).toHaveAttribute("data-stage", "withdrawn");
+
+    // The second project's composition with the same id and version keeps its approval.
+    await reopen(page, b);
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "device");
+    await expect(pill(page)).toHaveAttribute("data-state", "pass");
+
+    // Restore in the first: an explicit decision whose checks run now; a reload keeps it.
+    await reopen(page, a);
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "withdrawn");
+    await page.getByTestId("refusal-restore").click();
+    await page.getByTestId("restore-confirm-button").click();
+    await expect(pill(page)).toHaveAttribute("data-state", "pass");
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "device");
+    await page.reload();
+    await expect(page.getByTestId("nav-compositions")).toHaveAttribute("aria-current", "page", { timeout: 30_000 });
+    await settled(page);
+    await openList(page);
+    await page.getByTestId("library-item-notification-settings").click();
+    await settled(page);
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "device");
+    // Nothing of either project's decisions reached the Sample's records.
+    for (const [k, v] of Object.entries(await sampleRecords(page))) expect(v.includes("notification-settings"), k).toBe(false);
   });
 });
