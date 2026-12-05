@@ -81,7 +81,7 @@ export async function editDraft(loaded: LoadedLibrary, id: string, version: numb
   if (!target || target.status !== "draft") return { ok: false, reason: "only a draft can be edited; create a draft first" };
   const r = editComposition(loaded.library, id, version, edit);
   if (!r.ok) return { ok: false, reason: r.reason };
-  const v = await validated(r.draft);
+  const v = await validated(r.draft, loaded.binding);
   if (!v.ok) return { ok: false, reason: v.issues[0]! };
   // The draft is kept exactly as the loader reads it back, so it hashes the same in this session and after a
   // reload (a definition's identity is the hash of its JSON).
@@ -132,7 +132,7 @@ export async function promoteBlockDraft(
 ): Promise<{ ok: true; loaded: LoadedLibrary; version: number; id: string; report: PromotionReport; warning?: string } | { ok: false; reason: string }> {
   const taken = new Set(loaded.library.entries.map((e) => e.id));
   const promoted = promoteBlock(block, { reference, taken });
-  const v = await validated(promoted.composition);
+  const v = await validated(promoted.composition, loaded.binding);
   if (!v.ok) return { ok: false, reason: `the block could not become a composition: ${v.issues[0]}` };
   // Kept exactly as the loader reads it back, so it hashes the same now and after a reload.
   const composition = v.definition;

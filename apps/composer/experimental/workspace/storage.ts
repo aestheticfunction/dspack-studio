@@ -41,11 +41,12 @@ export const KEYS = {
   appearance: `${NAMESPACE}appearance`,
   authorization: `${NAMESPACE}authorization`,
   promotions: `${NAMESPACE}promotions`,
+  context: `${NAMESPACE}context`,
 } as const;
 export type RecordKind = keyof typeof KEYS;
 
 /** The schema version this build reads and writes, per record. */
-export const VERSIONS: Record<RecordKind, number> = { library: 1, approvals: 1, drafts: 1, onboarding: 1, view: 1, versions: 1, appearance: 1, authorization: 1, promotions: 1 };
+export const VERSIONS: Record<RecordKind, number> = { library: 1, approvals: 1, drafts: 1, onboarding: 1, view: 1, versions: 1, appearance: 1, authorization: 1, promotions: 1, context: 1 };
 
 export interface LibraryPrefs {
   composition: string | null;
@@ -106,6 +107,11 @@ export interface Promotion {
   block: string;
   version: number;
   reference: string;
+  /**
+   * D1.3a, in a project only: the accepted Build surface the composition was promoted from (its example id in the
+   * project) and that surface's expansion digest, as its provenance record proved it. The sample never writes it.
+   */
+  source?: { surface: string; expansionDigest: string };
 }
 export interface StoredPromotions {
   promoted: Promotion[];
@@ -115,6 +121,9 @@ export interface StoredPromotions {
 export interface ViewRecord {
   library: boolean;
 }
+
+/** D1.3a: the context the workspace last showed, so a reload returns to it (context.ts). Global. */
+export type ContextRecord = { kind: "sample" } | { kind: "project"; id: string };
 
 interface Shapes {
   library: LibraryPrefs;
@@ -126,6 +135,7 @@ interface Shapes {
   appearance: AppearanceRecord;
   authorization: StoredAuthorization;
   promotions: StoredPromotions;
+  context: ContextRecord;
 }
 
 const DEFAULTS: { [K in RecordKind]: Shapes[K] } = {
@@ -137,6 +147,7 @@ const DEFAULTS: { [K in RecordKind]: Shapes[K] } = {
   versions: { approved: [], retired: [] },
   authorization: { withdrawn: [] },
   promotions: { promoted: [] },
+  context: { kind: "sample" },
   // Never used as such: a missing appearance record starts from the default build's preference (appearance.ts).
   appearance: {
     base: "default",
@@ -247,7 +258,12 @@ const VALIDATE: { [K in RecordKind]: (data: unknown) => { ok: true; value: Shape
     if (!isObject(data) || !onlyKeys(data, ["promoted"]) || !Array.isArray(data.promoted)) return { ok: false, reason: "promotions: not the promotions shape" };
     const seen = new Set<string>();
     for (const p of data.promoted) {
-      if (!isObject(p) || !onlyKeys(p, ["composition", "block", "version", "reference"])) return { ok: false, reason: "promotions: a promotion has unknown fields" };
+      if (!isObject(p) || !onlyKeys(p, ["composition", "block", "version", "reference", "source"])) return { ok: false, reason: "promotions: a promotion has unknown fields" };
+      if (p.source !== undefined) {
+        const src = p.source;
+        if (!isObject(src) || !onlyKeys(src, ["surface", "expansionDigest"]) || typeof src.surface !== "string" || !/^[A-Za-z0-9._-]{1,80}$/.test(src.surface) || typeof src.expansionDigest !== "string" || !HEX64.test(src.expansionDigest))
+          return { ok: false, reason: "promotions: a promotion's source is an accepted surface and its expansion digest" };
+      }
       if (typeof p.composition !== "string" || !/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(p.composition)) return { ok: false, reason: "promotions: a promotion does not name a composition" };
       if (typeof p.block !== "string" || !Number.isInteger(p.version) || (p.version as number) < 1 || typeof p.reference !== "string") return { ok: false, reason: "promotions: a promotion does not name its block" };
       if (seen.has(p.composition)) return { ok: false, reason: `promotions: ${p.composition} is listed twice` };
@@ -271,6 +287,11 @@ const VALIDATE: { [K in RecordKind]: (data: unknown) => { ok: true; value: Shape
   view(data) {
     if (!isObject(data) || !onlyKeys(data, ["library"]) || typeof data.library !== "boolean") return { ok: false, reason: "view: not the view shape" };
     return { ok: true, value: { library: data.library } };
+  },
+  context(data) {
+    if (isObject(data) && onlyKeys(data, ["kind"]) && data.kind === "sample") return { ok: true, value: { kind: "sample" } };
+    if (isObject(data) && onlyKeys(data, ["kind", "id"]) && data.kind === "project" && typeof data.id === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(data.id)) return { ok: true, value: { kind: "project", id: data.id } };
+    return { ok: false, reason: "context: the sample, or a project by its id" };
   },
   onboarding(data) {
     if (!isObject(data) || !onlyKeys(data, ["dismissed"]) || typeof data.dismissed !== "boolean") return { ok: false, reason: "onboarding: not the onboarding shape" };
