@@ -13,7 +13,7 @@
  */
 import { forwardRef, useEffect, useId, useImperativeHandle, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { dependenciesOf, findInStructure, structureOf, type CompositionDefinition, type Position, type StructureNode } from "@dspack-studio/composer-core/compositions";
-import { describeDependencies, insertOptions, moveTargets, siblingMove, type Insertable } from "./template-editing";
+import { describeDependencies, insertOptions, moveTargets, siblingMove, type Insertable, type PaletteId } from "./template-editing";
 import { elementName, elementSummary, type StructureShortcut } from "./structure-panel";
 import { componentIcon, Icon, type IconName } from "./icons";
 
@@ -61,7 +61,11 @@ function Tool({ icon, name, shortcut, keys, reason, onClick, testid, label, refE
   );
 }
 
-export const TemplateTools = forwardRef<TemplateToolsHandle, { definition: CompositionDefinition; contract: Json; stateId: string; selected: string | null; ops: TemplateOps; layout: "wide" | "medium" | "narrow"; extra?: ReactNode }>(function TemplateTools({ definition, contract, stateId, selected, ops, layout, extra }, handle) {
+/**
+ * `palette` is the design system whose insert list applies (D1.3a); `drawn` says how the canvas draws a component, read
+ * from its registry, or null to say nothing.
+ */
+export const TemplateTools = forwardRef<TemplateToolsHandle, { definition: CompositionDefinition; contract: Json; stateId: string; selected: string | null; ops: TemplateOps; layout: "wide" | "medium" | "narrow"; extra?: ReactNode; palette?: PaletteId; drawn?: (component: Insertable) => string | null }>(function TemplateTools({ definition, contract, stateId, selected, ops, layout, extra, palette = "astryx", drawn }, handle) {
   const [panel, setPanel] = useState<"add" | "move" | "remove" | null>(null);
   const [placement, setPlacement] = useState<Placement | null>(null);
   const [moves, setMoves] = useState<Record<string, string | null> | null>(null);
@@ -167,7 +171,7 @@ export const TemplateTools = forwardRef<TemplateToolsHandle, { definition: Compo
     const found = {} as Placement;
     for (const p of POSITIONS) {
       found[p] = await Promise.all(
-        insertOptions(definition, contract, stateId, selected, p).map(async (o) => {
+        insertOptions(definition, contract, stateId, selected, p, palette).map(async (o) => {
           if (o.blocked) return o;
           const reason = await ops.check({ key: selected, position: p }, o.component);
           return reason ? { ...o, blocked: reason } : o;
@@ -280,7 +284,14 @@ export const TemplateTools = forwardRef<TemplateToolsHandle, { definition: Compo
                 <input type="radio" name="tt-component" checked={component === o.component} onChange={() => setComponent(o.component)} data-testid={`tt-component-${o.component}`} ref={component === o.component ? (el) => void (firstField.current = el) : undefined} />
                 <Icon name={componentIcon(o.component)} />
                 <span className="cl-picker__name">{o.label}</span>
-                <span className="cl-picker__hint">{o.hint}</span>
+                <span className="cl-picker__hint">
+                  {o.hint}
+                  {drawn?.(o.component) && (
+                    <span className="cl-picker__drawn" data-testid={`tt-drawn-${o.component}`} data-native={String(drawn(o.component)!.startsWith("Drawn by"))}>
+                      {drawn(o.component)}
+                    </span>
+                  )}
+                </span>
               </label>
             ))}
             {no.length > 0 && <p className="cl-picker__group">Cannot go here</p>}

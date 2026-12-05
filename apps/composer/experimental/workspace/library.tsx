@@ -68,7 +68,9 @@ import { TemplateTools, type TemplateToolsHandle } from "./template-tools";
 import { ActionFlow, StatesEditor } from "./state-editor";
 import { Icon } from "./icons";
 import { emptyHistory, plan, record, restoreTracked, settle, type History } from "./undo-history";
-import { applyContent, applyInsert, assignId as assignElementId, contentProblem, moveNode, plainTemplateIssue, removeNode, renameId as renameElementId, statesShowing, type Insertable } from "./template-editing";
+import { applyContent, applyInsert, assignId as assignElementId, contentProblem, moveNode, paletteFor, plainTemplateIssue, removeNode, renameId as renameElementId, statesShowing, type Insertable } from "./template-editing";
+import { blankComposition, createComposition, drawnBy } from "./new-composition";
+import { NewComposition } from "./new-composition-form";
 import { promotionIssues, transitionIssues, uniqueId, type Position } from "@dspack-studio/composer-core/compositions";
 import { definitionDifferences, RULE_LEADS, SAMPLE_NAMES, VERSION_CHANGES } from "./presentation";
 import { browserStore, DEFAULT_PREFS, KEYS, readRecord, writeRecord, type LibraryPrefs, type ReadResult } from "./storage";
@@ -924,6 +926,40 @@ export function LibraryWorkspace({
     return null;
   };
 
+  /** D1.3a: a new composition from scratch, in a project (AC51). Stored as a draft and opened like a promotion. */
+  const createNow = async (input: { name: string; purpose: string }): Promise<string | null> => {
+    const current = readyRef.current ?? ready;
+    if (!current) return "The library is not loaded.";
+    let made: CompositionDefinition;
+    try {
+      made = blankComposition(binding, input, current.loaded.library.entries.map((e) => e.id));
+    } catch (e) {
+      return `${sentence((e as Error).message)}.`;
+    }
+    const r = await createComposition(current.loaded, made, deviceStore());
+    if (!r.ok) return `${sentence(r.reason)}.`;
+    const next = adopt(current, r.loaded);
+    // Its checks run as it opens (AC51), under the design system's own rules (a project has no try-out rules).
+    const k = versionKey(r.id, 1);
+    const created = r.loaded.library.get(r.id, 1);
+    const governor = next.governors.get("none");
+    if (created && governor) {
+      const check = await checkVersion(governor, created, deviceStore());
+      next.checks.get("none")?.set(k, check);
+      next.hosts.set(k, await hostFor(governor, check));
+    }
+    readyRef.current = next;
+    setReady(next);
+    persist({ ...prefs, composition: r.id, version: 1, scenario: null, state: null, panel: "inspector" });
+    setTab("checks");
+    setSelection(null);
+    setFilter("");
+    showInspector();
+    setNotice(r.warning ? { tone: "warn", text: r.warning } : { tone: "ok", text: `“${made.name}” is a new draft, v1, kept on this device for this project. Add to it with Structure; its checks say what it still needs.` });
+    setAnnounce(`Created ${made.name}, draft v1.`);
+    return null;
+  };
+
   const openDraft = (version: number) => {
     persist({ ...prefs, version, state: null });
     setAnnounce(`Showing draft v${version}.`);
@@ -1592,7 +1628,8 @@ export function LibraryWorkspace({
         {/* One scope label at every width (D1.1a, item 5): which compositions these are, and where their truth is kept.
             It does not pretend the Library is a project's. */}
         <span className="cl-head__scope" data-testid="scope-label" data-scope={!isSample ? "project" : LOCAL_RUNNER ? "local-runner" : "device"}>
-          {!isSample ? `${binding.label} · This device only` : LOCAL_RUNNER ? `Astryx sample · ${SCOPE_LABEL}` : "Astryx sample · This device only"}
+          {/* In a project the chip beside it already names the project and its design system (D1.3a). */}
+          {!isSample ? "This device only" : LOCAL_RUNNER ? `Astryx sample · ${SCOPE_LABEL}` : "Astryx sample · This device only"}
           {/* D1.1b: who the runner signed in, chosen in the harness chrome, never here. Inside the one label, so the
               header keeps its rows; the roles are in the Publish panel. */}
           <PersonLabel state={cstate} />
@@ -1784,11 +1821,27 @@ export function LibraryWorkspace({
     return null;
   };
   const contract = governor.contract as Json;
+  const palette = paletteFor(binding.referenceId);
+  /** What the insert list and its messages call a component: the Astryx names as before, the palette's own otherwise. */
+  const insertName = (component: Insertable) => (COMPONENT_LABEL[component] ?? palette.find((e) => e.component === component)?.label ?? component).toLowerCase();
+  /**
+   * D1.3a (AC52): in a project, how the canvas draws each insertable, read from the registry it draws with. The sample's
+   * insert list is unchanged.
+   */
+  const drawnText = (component: Insertable): string | null => {
+    if (isSample) return null;
+    const requires = palette.find((e) => e.component === component)?.requires ?? [component];
+    const d = drawnBy(binding.referenceId, requires, governor.catalog(a2uiVersion));
+    if (d.native) return `Drawn by ${binding.label}`;
+    if (d.wireframe.length === requires.length) return `Drawn as a wireframe: ${binding.label} has no renderer for it here`;
+    return `Partly a wireframe: no ${binding.label} renderer here for ${d.wireframe.join(", ")}`;
+  };
   const templateOps =
     editable && editState
       ? {
           insert: async (at: { key: string; position: Position }, component: Insertable, label: string) => {
-            const problem = await runTemplate((d) => applyInsert(d, { stateId: editState, at, component, label }), `Added a ${COMPONENT_LABEL[component]?.toLowerCase() ?? component}.`, COMPONENT_LABEL[component]?.toLowerCase());
+            const what = insertName(component);
+            const problem = await runTemplate((d) => applyInsert(d, { stateId: editState, at, component, label }, binding.referenceId), `Added ${/^[aeiou]/.test(what) ? "an" : "a"} ${what}.`, what);
             if (!problem && (component === "button" || component === "text-input") && open.inspector)
               setTimeout(() => document.querySelector<HTMLElement>(`[data-testid="element-inspector"] [data-group="${component === "button" ? "When pressed" : "What a person types"}"]`)?.scrollIntoView({ block: "start" }), 120);
             return problem;
@@ -1798,10 +1851,10 @@ export function LibraryWorkspace({
           /** Whether a component can go at a place: tried on a copy and validated by the loader, changing nothing. */
           check: async (at: { key: string; position: Position }, component: Insertable) => {
             const copy = structuredClone(definition) as CompositionDefinition;
-            const r = applyInsert(copy, { stateId: editState, at, component, label: "" });
+            const r = applyInsert(copy, { stateId: editState, at, component, label: "" }, binding.referenceId);
             if (!r.ok) return `${sentence(r.reason)}.`;
             const issues = await definitionIssues(copy, binding);
-            return issues.length ? plainTemplateIssue(issues[0]!, COMPONENT_LABEL[component]?.toLowerCase()) : null;
+            return issues.length ? plainTemplateIssue(issues[0]!, insertName(component)) : null;
           },
           checkMove: async (into: string) => {
             if (!selection) return "Select an element first.";
@@ -1882,7 +1935,7 @@ export function LibraryWorkspace({
           }}
           counts={counts}
           focus={treeFocus}
-          tools={templateOps && definition ? <TemplateTools ref={toolsRef} definition={definition} contract={contract} stateId={listedState} selected={selection && homeState === listedState ? selection.key : null} ops={templateOps} layout={layout} extra={layout === "narrow" && open.library ? historyControls : null} /> : undefined}
+          tools={templateOps && definition ? <TemplateTools ref={toolsRef} definition={definition} contract={contract} stateId={listedState} selected={selection && homeState === listedState ? selection.key : null} ops={templateOps} layout={layout} extra={layout === "narrow" && open.library ? historyControls : null} palette={binding.referenceId} drawn={drawnText} /> : undefined}
           onShortcut={templateOps ? (sc) => toolsRef.current?.shortcut(sc) : undefined}
           onEditStates={() => {
             setSelection(null);
@@ -1893,11 +1946,23 @@ export function LibraryWorkspace({
         />
       ) : (
       <>
-      <label className="cl-label" htmlFor="cl-filter">
-        Find a composition
-      </label>
-      <input id="cl-filter" className="af-input" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Name or purpose" />
-      {entries.length === 0 ? (
+      {!isSample && ready.loaded.library.entries.length === 0 ? (
+        <div data-testid="project-empty">
+          <Empty title="No compositions yet">
+            Compositions you make in {context.kind === "project" ? `“${context.name}”` : "this project"} are kept in this browser, for this project only. Start one from scratch
+            {blocks && blocks.length > 0 ? ", or from a block you accepted in Build" : ""}.
+          </Empty>
+        </div>
+      ) : (
+        <>
+          <label className="cl-label" htmlFor="cl-filter">
+            Find a composition
+          </label>
+          <input id="cl-filter" className="af-input" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Name or purpose" />
+        </>
+      )}
+      {!isSample && <NewComposition binding={binding} create={createNow} prominent={ready.loaded.library.entries.length === 0} />}
+      {!isSample && ready.loaded.library.entries.length === 0 ? null : entries.length === 0 ? (
         <Empty title="No composition matches">Clear the search to see all {ready.loaded.library.entries.length}.</Empty>
       ) : (
         <ul className="cl-list" data-testid="library-list">
@@ -1929,6 +1994,13 @@ export function LibraryWorkspace({
         </p>
       ))}
       {blocks && <BlockList blocks={blocks} taken={new Set(ready.loaded.library.entries.map((e) => e.id))} reference={binding.label} promote={promoteNow} />}
+      {/* D1.3a (AC56, DESIGN.md section 11): where a project's compositions are kept, what Export carries, and which
+          vocabulary they are checked against. */}
+      {!isSample && (
+        <p className="cl-dim" data-testid="project-scope-note">
+          Kept in this browser for this project. The project’s Export does not include compositions or their approvals. They are checked and drawn with {binding.label} as packaged: vocabulary changes made in Catalog or Governance do not apply to them.
+        </p>
+      )}
       {/* The list comes first; the guide follows it, compact, and can be put away and brought back (D0.1). The guide and
           the Corpus are the sample's (D1.3a). */}
       {!isSample ? null : guide ? (
@@ -2311,7 +2383,11 @@ export function LibraryWorkspace({
   const canvas = (
     <section className="cl-canvas" aria-labelledby="cl-canvas-title">
       {!definition || !entry ? (
-        <Empty title="Nothing selected">Choose a composition from the list.</Empty>
+        !isSample && ready.loaded.library.entries.length === 0 ? (
+          <Empty title="No compositions yet">Make one with New composition, in the Compositions list.</Empty>
+        ) : (
+          <Empty title="Nothing selected">Choose a composition from the list.</Empty>
+        )
       ) : (
         <>
           {toolbar}
@@ -3873,6 +3949,8 @@ const CSS = withWorkspaceChoices(`
 .cl[data-frame="fixed"] { height: calc(100dvh - var(--cl-top, 60px)); min-height: 0; overflow: hidden; }
 .cl :focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
 .cl-header-slot { display: flex; align-items: center; min-width: 0; }
+/* A project's one short label never shrinks under the project chip; the navigation wraps instead (D1.3a). */
+.cl-header-slot:has([data-scope="project"]) { flex: none; }
 .cl-head__protocol { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--fg-body); white-space: nowrap; }
 .cl-switched { position: fixed; z-index: 60; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: min(520px, calc(100vw - 32px)); display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.4; color: var(--fg-body); background: var(--bg-1); border: 1px solid var(--line); border-radius: 4px; padding: 4px 4px 4px 10px; box-shadow: var(--shadow-menu); white-space: normal; }
 .cl-switched > span { flex: 1; min-width: 0; }
@@ -4053,6 +4131,12 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
 .cl-badge { display: inline-block; font-size: 12px; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--fg-dim); vertical-align: middle; white-space: nowrap; }
 .cl-badge--ok { border-color: var(--green-deep); color: var(--green-bright); }
 .cl-blocks { margin: 4px 0 12px; }
+.cl-new { margin: 4px 0 12px; }
+.cl-new > .cl-tool, .cl-new > .st-btn { justify-self: start; }
+.cl-new .cl-bar { position: static; margin: 0; border: 1px solid var(--line); border-top: 2px solid var(--fg-dim); border-radius: 6px; }
+.cl-new .cl-label { margin-top: 4px; }
+.cl-picker__drawn { display: block; margin-top: 2px; }
+.cl-picker__drawn[data-native="false"] { color: var(--fg-body); }
 .cl-blocks .cl-list { margin-top: 6px; }
 .cl-block { display: grid; gap: 6px; padding: 12px; border: 1px dashed var(--line); border-radius: 6px; }
 .cl-block > .cl-tool { justify-self: start; }

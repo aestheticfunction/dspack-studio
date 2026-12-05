@@ -14,6 +14,8 @@ import {
   CONTAINERS,
   dependenciesOf,
   findInStructure,
+  elementKey,
+  idProblem,
   insertNode,
   locate,
   moveNode,
@@ -192,7 +194,22 @@ export const statesShowing = (c: CompositionDefinition, stateId: string, key: st
 
 // ---- Inserting components -----------------------------------------------------------------------------------
 
-export type Insertable = "text" | "badge" | "button" | "text-input" | "card" | "selectable-card" | "dialog" | "alert-dialog";
+/**
+ * What can be inserted: a component of the design system's own contract, or (shadcn/ui) a labelled control drawn as
+ * the contract composes it, a Field holding its label and its control.
+ */
+export type Insertable = string;
+
+/** The design system an insert list belongs to (D1.3a): each context's binding names one. */
+export type PaletteId = "astryx" | "shadcn";
+
+export interface PaletteEntry {
+  component: Insertable;
+  label: string;
+  hint: string;
+  /** The contract components it places: each must be the design system's own. */
+  requires: string[];
+}
 
 export const INSERTABLE: Array<{ component: Insertable; label: string; hint: string }> = [
   { component: "text", label: "Text", hint: "A line or paragraph of text." },
@@ -205,15 +222,69 @@ export const INSERTABLE: Array<{ component: Insertable; label: string; hint: str
   { component: "alert-dialog", label: "Confirmation dialog", hint: "Asks a person to confirm a destructive or irreversible action. It sends one consequential action, once." },
 ];
 
+/**
+ * shadcn/ui (D1.3a, DESIGN.md section 7): the components a blank composition can take with valid initial props. Each is
+ * placed whole, with what its contract and the emitter require (a control's label, a select's trigger and options).
+ */
+const SHADCN_INSERTABLE: PaletteEntry[] = [
+  { component: "card-description", label: "Description", hint: "A line under the card’s title.", requires: ["card-description"] },
+  { component: "shadcn-text-field", label: "Text field", hint: "A one-line field, labelled.", requires: ["input"] },
+  { component: "shadcn-textarea", label: "Long text field", hint: "A field for a few lines of text, labelled.", requires: ["textarea"] },
+  { component: "shadcn-checkbox", label: "Checkbox", hint: "An option a person ticks, saved with the form.", requires: ["checkbox"] },
+  { component: "shadcn-switch", label: "Switch", hint: "A setting that takes effect when it is flipped.", requires: ["switch"] },
+  { component: "shadcn-select", label: "Select", hint: "One value from a list of options.", requires: ["select", "select-trigger", "select-value", "select-content", "select-item"] },
+  { component: "button", label: "Button", hint: "Something a person presses. It sends an action, previewed only.", requires: ["button"] },
+  { component: "badge", label: "Badge", hint: "A short label, such as “New”.", requires: ["badge"] },
+  { component: "separator", label: "Separator", hint: "A line between groups of content.", requires: ["separator"] },
+  { component: "alert", label: "Alert", hint: "A message that stays on the page, with a title.", requires: ["alert", "alert-title", "alert-description"] },
+  { component: "card-footer", label: "Footer with a button", hint: "The card’s bottom row, holding its main button.", requires: ["card-footer", "button"] },
+];
+
+/** Every component and sub-component a contract names (a card's header, a field's label, a select's trigger, ...). */
+export function contractNames(contract: Json): Set<string> {
+  const out = new Set<string>();
+  for (const [name, spec] of Object.entries((contract.components ?? {}) as Record<string, Json>)) {
+    out.add(name);
+    for (const sub of ((spec?.composition?.subComponents ?? []) as Json[])) if (typeof sub?.id === "string") out.add(sub.id);
+  }
+  return out;
+}
+
+/** The insert list of a design system: only its own contract's components (D1.3a). */
+export function paletteFor(id: PaletteId): PaletteEntry[] {
+  return id === "shadcn" ? SHADCN_INSERTABLE : INSERTABLE.map((x) => ({ ...x, requires: [x.component] }));
+}
+
+/** shadcn/ui's elements that hold others, and where each insertable may go. */
+const SHADCN_CONTAINERS = new Set(["card", "card-header", "card-content", "card-footer"]);
+const shadcnPlace = (component: Insertable, parent: string | undefined, hasFooter: boolean): string | undefined => {
+  if (component === "card-description") return parent === "card-header" ? undefined : "A description goes in the card’s header, under its title.";
+  if (component === "card-footer") return parent !== "card" ? "A footer goes in the card itself, after its content." : hasFooter ? "This card already has a footer." : undefined;
+  if (component === "button" || component === "badge") return parent === "card-content" || parent === "card-footer" ? undefined : "It goes in the card’s content or its footer.";
+  return parent === "card-content" ? undefined : "It goes in the card’s content.";
+};
+
 /** Labels the contract forbids on a confirmation's action: it must say what it does (rule.alertdialog-action-label-specific). */
 export const GENERIC_CONFIRM_LABELS = ["OK", "Confirm", "Yes", "Continue"];
 
 /** Which components can go at a place, and why the others cannot. */
-export function insertOptions(c: CompositionDefinition, contract: Json, stateId: string, key: string, position: Position): Array<{ component: Insertable; label: string; hint: string; blocked?: string }> {
+export function insertOptions(c: CompositionDefinition, contract: Json, stateId: string, key: string, position: Position, palette: PaletteId = "astryx"): Array<{ component: Insertable; label: string; hint: string; blocked?: string }> {
   const state = c.states.find((s) => s.id === stateId);
   const trail = state && findInStructure(structureOf(state), key);
   const at = trail?.at(-1);
   const parent = position === "inside" ? at : trail?.at(-2);
+  if (palette === "shadcn") {
+    const hasFooter = !!state && JSON.stringify(state.template).includes('"component":"card-footer"');
+    const names = contractNames(contract);
+    return SHADCN_INSERTABLE.filter((x) => x.requires.every((r) => names.has(r))).map((x) => {
+      let blocked: string | undefined;
+      if (!at || (position !== "inside" && !parent)) blocked = "Nothing can be placed beside the outermost element.";
+      else if (position === "inside" && (at.kind !== "element" || !SHADCN_CONTAINERS.has(String(at.component)))) blocked = `A ${words(String(at.component ?? "repeat")).toLowerCase()} does not hold other elements here.`;
+      else if ((position === "inside" ? at : parent)?.kind === "repeat" || (at.within ?? []).length > 0) blocked = "It cannot be repeated for each item.";
+      else blocked = shadcnPlace(x.component, String((position === "inside" ? at : parent)?.component ?? ""), hasFooter);
+      return { component: x.component, label: x.label, hint: x.hint, ...(blocked ? { blocked } : {}) };
+    });
+  }
   const within = position === "inside" ? [...(at?.within ?? []), ...(at?.kind === "repeat" ? [at.repeat!] : [])] : (at?.within ?? []);
   // Dialogs (slice C): only where the contract's rules and the host's safeguards hold.
   const overlay = new Set<Insertable>(["dialog", "alert-dialog"]);
@@ -240,6 +311,66 @@ export function insertOptions(c: CompositionDefinition, contract: Json, stateId:
   });
 }
 
+/** A new shadcn/ui element with valid initial props, its label tied to its control by id (DESIGN.md, section 7). */
+function newShadcnElement(c: CompositionDefinition, component: Insertable, label: string): Json | null {
+  const text = label.trim();
+  // A control carries its own label as its text: the emitter draws it as the A2UI field's label (TextField, CheckBox,
+  // ...), the accessible name included. A separate Label would draw it twice.
+  const control = (base: string) => uniqueId(c, text || base);
+  switch (component) {
+    case "card-description":
+      return { component: "card-description", text: text || "Say what this screen is for." };
+    case "shadcn-text-field":
+      return { component: "input", id: control("field"), props: { type: "text" }, text: text || "New field" };
+    case "shadcn-textarea":
+      return { component: "textarea", id: control("notes"), props: { rows: 3 }, text: text || "Notes" };
+    case "shadcn-checkbox":
+      return { component: "checkbox", id: control("option"), props: { defaultChecked: false }, text: text || "New option" };
+    case "shadcn-switch":
+      return { component: "switch", id: control("setting"), props: { defaultChecked: false }, text: text || "New setting" };
+    case "shadcn-select":
+      return {
+        component: "select",
+        children: [
+          { component: "select-trigger", id: control("choice"), children: [{ component: "select-value", text: text || "Choose one" }] },
+          { component: "select-content", children: ["Daily", "Weekly", "Monthly"].map((o) => ({ component: "select-item", text: o })) },
+        ],
+      };
+    case "button":
+      return { component: "button", id: uniqueId(c, text || "button"), props: { variant: "default" }, text: text || "New button" };
+    case "badge":
+      return { component: "badge", props: { variant: "secondary" }, text: text || "New" };
+    case "separator":
+      return { component: "separator", props: { decorative: true, orientation: "horizontal" } };
+    case "alert":
+      return { component: "alert", children: [{ component: "alert-title", text: text || "Saved on this device only" }, { component: "alert-description", text: "Say what this means, and what to do next." }] };
+    case "card-footer":
+      return { component: "card-footer", children: [{ component: "button", id: uniqueId(c, text || "save"), props: { variant: "default" }, text: text || "Save" }] };
+  }
+  return null;
+}
+
+/** Insert inside a shadcn/ui container, at its end. composer-core's own containers are Astryx's; the rest is its own. */
+function insertInside(c: CompositionDefinition, stateId: string, key: string, node: Json): { ok: true; key: string } | { ok: false; reason: string } {
+  const state = c.states.find((s) => s.id === stateId);
+  if (!state) return { ok: false, reason: `there is no “${stateId}” state` };
+  for (const id of ids(node)) {
+    const problem = idProblem(c, id);
+    if (problem) return { ok: false, reason: problem };
+  }
+  const l = locate(state, key);
+  if (!l || l.kind !== "element" || !SHADCN_CONTAINERS.has(String(l.node.component))) return { ok: false, reason: "it cannot hold other elements" };
+  const children = ((l.node.children as Json[] | undefined) ??= []);
+  const fresh = structuredClone(node);
+  children.push(fresh);
+  return { ok: true, key: elementKey(state.id, l.path ? `${l.path}.${children.length - 1}` : String(children.length - 1), fresh) };
+}
+
+/** Every literal id in a new element, its own and its children's. */
+function ids(node: Json): string[] {
+  return [...(typeof node.id === "string" ? [node.id] : []), ...((node.children as Json[] | undefined) ?? []).flatMap(ids)];
+}
+
 /** A new element with valid initial props, and the declarations it needs. */
 function newElement(c: CompositionDefinition, component: Insertable, label: string): Json {
   const text = label.trim();
@@ -261,6 +392,8 @@ function newElement(c: CompositionDefinition, component: Insertable, label: stri
     case "alert-dialog":
       // The contract requires a title, a description and a specific action label; the action is declared with it.
       return { component: "alert-dialog", id: uniqueId(c, text || "confirm"), props: { title: `${text || "Delete this item"}?`, description: "Say what happens when this is confirmed, and what cannot be undone.", actionLabel: text || "Delete this item", cancelLabel: "Cancel" } };
+    default:
+      throw new Error(`a ${component} is not in this design system’s insert list`);
   }
 }
 
@@ -270,9 +403,23 @@ export type InsertChange = { stateId: string; at: { key: string; position: Posit
  * Insert, in one operation: the element, and for a button or a text field the action or typed input it needs,
  * so no button is ever left sending an undeclared action. Returns the new element's key.
  */
-export function applyInsert(draft: CompositionDefinition, change: InsertChange): { ok: true; key: string } | { ok: false; reason: string } {
+export function applyInsert(draft: CompositionDefinition, change: InsertChange, palette: PaletteId = "astryx"): { ok: true; key: string } | { ok: false; reason: string } {
+  if (palette === "shadcn") {
+    const node = newShadcnElement(draft, change.component, change.label);
+    if (!node) return { ok: false, reason: `a ${change.component} is not in this design system’s insert list` };
+    const r = change.at.position === "inside" ? insertInside(draft, change.stateId, change.at.key, node) : insertNode(draft, change.stateId, change.at, node);
+    if (!r.ok) return r;
+    // A button sends a declared action, so none is left sending an undeclared one (also inside a new footer).
+    const button = node.component === "button" ? node : ((node.children as Json[] | undefined) ?? []).find((n) => n.component === "button");
+    if (button) {
+      applyActionChange(draft, { op: "declare", node: button.id });
+      if (!draft.actions.some((a) => a.node === button.id)) return { ok: false, reason: "the button’s action could not be declared here" };
+    }
+    return r;
+  }
   if (change.component === "alert-dialog" && GENERIC_CONFIRM_LABELS.some((g) => g.toLowerCase() === change.label.trim().toLowerCase()))
     return { ok: false, reason: `a confirmation's action says what it does, for example “Release the hold”, not “${change.label.trim()}”` };
+  if (!INSERTABLE.some((e) => e.component === change.component)) return { ok: false, reason: `a ${change.component} is not in this design system’s insert list` };
   const node = newElement(draft, change.component, change.label);
   const r = insertNode(draft, change.stateId, change.at, node);
   if (!r.ok) return r;
