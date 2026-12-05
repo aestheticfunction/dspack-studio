@@ -244,6 +244,9 @@ test.describe("D1.3a: a project's own compositions", () => {
     // The blank data-collection screen is refused by the design system's own rule, which the canvas states.
     await expect(pill(page)).toHaveAttribute("data-state", "refused");
     await expect(page.getByTestId("refusal-rationale")).toContainText("a data-collection surface carries at least one input and an explicit action");
+    // What it lacks is in its structure, not its data, and the canvas does not send the designer to the data alone.
+    await expect(page.getByTestId("refusal")).toContainText("Not shown: it breaks a design rule");
+    await expect(page.getByTestId("refusal")).toContainText("add what the rule asks for in Structure");
 
     // The Astryx list: never a shadcn/ui component.
     await page.getByTestId("view-structure").click();

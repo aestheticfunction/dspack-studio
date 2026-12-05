@@ -3569,11 +3569,13 @@ function CanvasBody({
       <p>What you can do: choose another example, or create a draft to change this one.</p>
     );
   } else {
-    title = "Not shown: this data breaks a design rule";
+    // A rule judges what is drawn: the structure and the data together. A blank D1.3a draft is refused for what its
+    // structure lacks, which no change to its data can supply.
+    title = "Not shown: it breaks a design rule";
     body = <p className="cl-refusal__lead">{ruleText(rule).lead ?? String(refusal.reason)}</p>;
     next = editExample ? (
       <>
-        <p>What you can do: change this example&rsquo;s data so the rule holds, or expect the rule to refuse it.</p>
+        <p>What you can do: add what the rule asks for in Structure, or change this example&rsquo;s data so the rule holds, or expect the rule to refuse it.</p>
         <button className="cl-tool" onClick={editExample} data-testid="refusal-edit-example">
           Edit this example
         </button>
@@ -3607,7 +3609,7 @@ function whatToDo(s: { expect: "ok" | "refused"; outcome: "ok" | "refused"; refu
   if (s.expect === "ok") {
     if (s.stage === "data") return `Its data does not fit: ${plainDataReason(s.reason).join("; ") || "invalid data"}. Correct the data.`;
     if (s.stage === "state") return "Its state does not fit its data. Choose another state, or let the data choose it.";
-    return `A design rule refuses it: ${ruleText(rule).lead ?? humanize(rule ?? s.stage ?? "a rule")} Change its data so the rule holds, or expect the rule to refuse it.`;
+    return `A design rule refuses it: ${ruleText(rule).lead ?? humanize(rule ?? s.stage ?? "a rule")} Add what the rule asks for in Structure, or change its data so the rule holds, or expect the rule to refuse it.`;
   }
   if (s.outcome === "ok") return `It is shown, but it should be refused${s.refusedBy ? ` by “${humanize(s.refusedBy)}”` : ""}. Change its data so the rule applies, or expect it to be shown.`;
   return `It is refused by “${humanize(rule ?? s.stage ?? "another check")}”, not by “${humanize(s.refusedBy ?? "the rule chosen")}”. Choose that rule, or change its data.`;
