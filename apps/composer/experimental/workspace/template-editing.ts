@@ -235,10 +235,10 @@ export const INSERTABLE: Array<{ component: Insertable; label: string; hint: str
 const SHADCN_INSERTABLE: PaletteEntry[] = [
   { component: "card-description", label: "Description", hint: "A line under the card’s title.", requires: ["card-description"] },
   { component: "shadcn-text-field", label: "Text field", hint: "A one-line field, labelled.", requires: ["input"] },
-  { component: "shadcn-textarea", label: "Long text field", hint: "A field for a few lines of text, labelled.", requires: ["textarea"] },
-  { component: "shadcn-checkbox", label: "Checkbox", hint: "An option a person ticks, saved with the form.", requires: ["checkbox"] },
-  { component: "shadcn-switch", label: "Switch", hint: "A setting that takes effect when it is flipped.", requires: ["switch"] },
-  { component: "shadcn-select", label: "Select", hint: "One value from a list of options.", requires: ["select", "select-trigger", "select-value", "select-content", "select-item"] },
+  { component: "shadcn-textarea", label: "Long text field", hint: "A field for a few lines of text, labelled.", requires: ["field", "field-label", "textarea"] },
+  { component: "shadcn-checkbox", label: "Checkbox", hint: "An option a person ticks, saved with the form.", requires: ["field", "field-label", "checkbox"] },
+  { component: "shadcn-switch", label: "Switch", hint: "A setting that takes effect when it is flipped.", requires: ["field", "field-label", "switch"] },
+  { component: "shadcn-select", label: "Select", hint: "One value from a list of options.", requires: ["field", "field-label", "select", "select-trigger", "select-value", "select-content", "select-item"] },
   { component: "button", label: "Button", hint: "Something a person presses. It sends an action, previewed only.", requires: ["button"] },
   { component: "badge", label: "Badge", hint: "A short label, such as “New”.", requires: ["badge"] },
   { component: "separator", label: "Separator", hint: "A line between groups of content.", requires: ["separator"] },
@@ -320,28 +320,30 @@ export function insertOptions(c: CompositionDefinition, contract: Json, stateId:
 /** A new shadcn/ui element with valid initial props, its label tied to its control by id (DESIGN.md, section 7). */
 function newShadcnElement(c: CompositionDefinition, component: Insertable, label: string): Json | null {
   const text = label.trim();
-  // A control carries its own label as its text: the emitter draws it as the A2UI field's label (TextField, CheckBox,
-  // ...), the accessible name included. A separate Label would draw it twice.
+  // An input carries its own label as its text: the emitter draws it as the TextField's label, the accessible name
+  // included. The other controls have no text of their own (the emitter would drop it), so each sits in a Field whose
+  // FieldLabel the emitter gives to the control as its label (the profile's field donation).
   const control = (base: string) => uniqueId(c, text || base);
+  const labelled = (name: string, node: Json): Json => ({ component: "field", children: [{ component: "field-label", text: text || name }, node] });
   switch (component) {
     case "card-description":
       return { component: "card-description", text: text || "Say what this screen is for." };
     case "shadcn-text-field":
       return { component: "input", id: control("field"), props: { type: "text" }, text: text || "New field" };
     case "shadcn-textarea":
-      return { component: "textarea", id: control("notes"), props: { rows: 3 }, text: text || "Notes" };
+      return labelled("Notes", { component: "textarea", id: control("notes"), props: { rows: 3 } });
     case "shadcn-checkbox":
-      return { component: "checkbox", id: control("option"), props: { defaultChecked: false }, text: text || "New option" };
+      return labelled("New option", { component: "checkbox", id: control("option"), props: { defaultChecked: false } });
     case "shadcn-switch":
-      return { component: "switch", id: control("setting"), props: { defaultChecked: false }, text: text || "New setting" };
+      return labelled("New setting", { component: "switch", id: control("setting"), props: { defaultChecked: false } });
     case "shadcn-select":
-      return {
+      return labelled("Choose one", {
         component: "select",
         children: [
-          { component: "select-trigger", id: control("choice"), children: [{ component: "select-value", text: text || "Choose one" }] },
+          { component: "select-trigger", id: control("choice"), children: [{ component: "select-value", text: "Choose one" }] },
           { component: "select-content", children: ["Daily", "Weekly", "Monthly"].map((o) => ({ component: "select-item", text: o })) },
         ],
-      };
+      });
     case "button":
       return { component: "button", id: uniqueId(c, text || "button"), props: { variant: "default" }, text: text || "New button" };
     case "badge":

@@ -2651,7 +2651,7 @@ export function LibraryWorkspace({
                 trail={selectedTrail}
                 statesWith={statesOfSelected}
                 shownState={shownState}
-                onCanvas={selectedIds.length}
+                onCanvas={elements ? selectedIds.length : instance ? null : 0}
                 item={itemContext}
                 edit={(e) => applyTracked(e, "Change to what it does")}
                 select={(k) => selectElement(k)}

@@ -203,6 +203,13 @@ test.describe("D1.3a: a project's own compositions", () => {
     await insert(page, "start@", "inside", "card-footer", "Send a test email");
     await runChecks(page);
     await expect(pill(page)).toHaveAttribute("data-state", "pass");
+    // shadcn/ui's emitter folds a card's header, content and footer into the card, so the canvas cannot be mapped back
+    // to the template: the inspector does not claim the footer, drawn on the canvas, is missing from it, and Select
+    // says nothing can be selected.
+    await page.getByTestId("structure-start@2").click();
+    await expect(page.getByTestId("element-title")).toContainText("Card footer");
+    await expect(page.getByTestId("element-unavailable")).toHaveCount(0);
+    await expect(page.getByTestId("select-mode")).toBeDisabled();
     const select = canvas(page).getByRole("combobox");
     await expect(select).toBeVisible();
     await select.selectOption("Weekly");

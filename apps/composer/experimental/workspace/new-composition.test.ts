@@ -8,7 +8,7 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 import { installedToolchain } from "../../lib/toolchain.mjs";
 import { scopedStore, type WorkspaceContext } from "./context";
 import { blankComposition, createComposition, drawnBy, purposesFor } from "./new-composition";
-import { bindingFor, checkVersion, governorFor, loadLibrary, validated } from "./runtime";
+import { bindingFor, checkVersion, governorFor, hostFor, loadLibrary, validated } from "./runtime";
 import { applyInsert, contractNames, editableContent, insertOptions, paletteFor } from "./template-editing";
 import type { KeyValueStore } from "./storage";
 
@@ -145,6 +145,24 @@ describe("each design system's insert list (D1.3a, AC52)", () => {
       placed.push(entry.component);
     }
     expect(placed.length).toBe(paletteFor("shadcn").length);
+  });
+
+  it("draws each shadcn/ui control with the label the designer gave it, never silently dropping it", async () => {
+    const binding = bindingFor(shadcnP);
+    const governor = await governorFor("none", undefined, undefined, binding);
+    const expected: Record<string, string> = { "shadcn-text-field": "TextField", "shadcn-textarea": "Textarea", "shadcn-checkbox": "Checkbox", "shadcn-switch": "Switch", "shadcn-select": "Select" };
+    for (const [insertable, a2ui] of Object.entries(expected)) {
+      const def = blankComposition(binding, { name: "Notification settings", purpose: "preference-settings" }, []);
+      const r = applyInsert(def, { stateId: "start", at: { key: "start@1", position: "inside" }, component: insertable, label: "How often" }, "shadcn");
+      if (!r.ok) throw new Error(`${insertable}: ${r.reason}`);
+      const v = await validated(def, binding);
+      if (!v.ok) throw new Error(`${insertable}: ${v.issues.join("; ")}`);
+      const host = await hostFor(governor, await checkVersion(governor, v.definition, null));
+      const shown = await host.show(v.definition.id, { scenario: "example" } as never);
+      if (!shown.ok) throw new Error(`${insertable}: not shown`);
+      const drawn = shown.instance.messages.flatMap((m) => (m as { updateComponents?: { components?: Array<Record<string, unknown>> } }).updateComponents?.components ?? []).filter((c) => c.component === a2ui);
+      expect(drawn.map((c) => c.label), insertable).toEqual(["How often"]);
+    }
   });
 
   it("offers a shadcn/ui component's choices by their values, never as the contract's described objects", () => {
