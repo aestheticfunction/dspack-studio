@@ -6,6 +6,8 @@
 
 **Later (D1.2):** D1.1b was accepted and merged at its accepted head `63c5874` as `3667e86`, and verified on `main` and in production ([d11b/ACCEPTANCE.md](d11b/ACCEPTANCE.md)). The owner's decision "Final D1.1b acceptance and bounded D1.2 implementation" then authorized a lean D1.2 (section 3.3), on the local test authority only. The implementation, for independent review, is in [d12/](d12/README.md). It is not authorized for merge. D1.3 and every later milestone remain unauthorized.
 
+**Later (D1.3a):** D1.2 was accepted and merged at its accepted head `32489d9` as `c8039f6`, and verified on `main` and in production ([d12/ACCEPTANCE.md](d12/ACCEPTANCE.md)). The owner's decision "Final D1.2 acceptance and D1.3a creative workspace" then accepted the independent review's revised creative-authoring sequence and authorized one thin increment, D1.3a (section 3.4): one workspace, project-scoped device-local compositions, a new composition from scratch, and the promotion of a project's own accepted Build blocks. The authority-connected Playground, runner execution expansion and authoritative run history move out of the immediate D1.3 scope. D1.3a is not authorized for merge, and nothing after it is authorized.
+
 ## 1. Capability map
 
 | # | Capability | Category | Notes |
@@ -25,8 +27,8 @@
 | 13 | Local demonstration runner within the boundaries of PUBLICATION.md section 6 | **New: local tooling** | D1.1b, needs its own authorization. Dev-only, loopback-only, never deployed, a separate local-only artifact |
 | 14 | Review requests, reviewer notes | **New: authority** | Not proposed. D1.1b offers "Copy approval request" (clipboard only) |
 | 15 | Pinning a task step to a version, or fallback to a reviewed version | **New: authority** | Not proposed. Contradicts S3's accepted highest-matching-version rule |
-| 16 | Project-scoped compositions and one product navigation | **Experimental UI integration**, larger, plus contract work on both sides | D1.3 or later |
-| 17 | Run history for real runs (commitments, completeness) | **Experimental UI integration** later | Routes exist; D1.3 |
+| 16 | Project-scoped compositions and one product navigation | **Experimental UI integration** | D1.3a, device-local, for the two packaged design systems ([d13a/](d13a/README.md)). Server or exported compositions later |
+| 17 | Run history for real runs (commitments, completeness) | **Experimental UI integration** later | Routes exist; moved out of the immediate D1.3 scope by the owner |
 | 18 | Confirmation review inside Composer | **Future certification architecture** | PUBLICATION.md section 5. Not D1 |
 | 19 | A deployed authority and its hardening | **Deployment hardening** | Decisions 149, 159, 162, 192, 195, 198, 209 and 214 stand. Not D1 |
 | 20 | AI generation of drafts, a live model agent | **Live AI planning evaluation** | Hosted generation stays off in production. D1 depends on neither |
@@ -41,7 +43,8 @@ Each ends in something a designer can evaluate.
 | **D1.1a. A truthful workspace and a first success** | Section 3.1 | **Authorized** (decision 230). Experimental build only; no runner, no authority | "Is this a design tool, and do I know what state my screen is in?", by anyone with the static build | No |
 | **D1.1b. One real loop on the local test authority** | Section 3.2 | Separate authorization of the runner and of D1.1b (PD4). **Authorized** by the owner's "Final D1.1a acceptance and D1.1b implementation authorization"; accepted and merged as `3667e86` ([d11b/ACCEPTANCE.md](d11b/ACCEPTANCE.md)) | The walkthrough's goals G1 to G6 | No |
 | **D1.2. Agents and tasks, lean** | Section 3.3: the Agents view per group, A2UI version and test key, with the group's publication records; task inspection; exact-version navigation; the staging pattern; "publish what you tested" as a UX concept only | D1.1b. **Authorized** by the owner's "Final D1.1b acceptance and bounded D1.2 implementation"; accepted and merged as `c8039f6` at its accepted head `32489d9` ([d12/ACCEPTANCE.md](d12/ACCEPTANCE.md)) | Part C of the walkthrough, goals C1 to C7: "Can these agents do this job? If not, what stops it, and which composition needs attention?" | No |
-| **D1.3. One product** | Unified navigation; project-scoped persistence if the contract work is authorized; the Playground against the local authority with its completeness and run history | Decisions after D1.2 | Composer as one product | Decided then |
+| **D1.3a. One workspace, compositions that belong to a project** | Section 3.4: Compositions as a project destination; project-scoped device-local compositions under the project's stable identity; a new composition from scratch; a project's own accepted Build blocks promoted into compositions | **Authorized** by the owner's "Final D1.2 acceptance and D1.3a creative workspace"; for independent review, not for merge ([d13a/](d13a/README.md)) | "Can I make my own screen in my own design system, and keep it?" | No |
+| **D1.3, later steps** (revised sequence, none authorized) | Catalog expansion by composition archetype (shadcn's wireframe-only names, then Astryx in two tranches), planned in D1.3a; design-system repository integration once compositions belong to a project; composition portability as an additive export section, planned in D1.3a; live AI evaluation and pilot decisions last. The authority-connected Playground, runner execution expansion and run history are outside the immediate D1.3 scope | Each its own decision | Composer as a creative tool for a designer's own system | Decided then |
 | **Separate. Default-build cleanup** (PD9) | Remove the duplicate example banner; merge Preview and Flows or label the difference; move engineering terms behind Technical details | Its own authorization and production verification. **Not authorized** | The default build reads as a design tool | Yes, small |
 
 **Why D1.1 is split.** D1.1a depends on nothing that is not yet decided, subtracts before it adds, and makes later research trustworthy: publication is then added to a workspace that already tells the truth about scope and status. D1.1b is the original D1.1 with the missing send step added and the strip removed.
@@ -141,6 +144,26 @@ Recorded so that D1.1a does not foreclose it. It needs the runner (PD4) under th
 - D1.3.
 
 A planning-only assessment of what could follow, with the D1.3 sequence challenged, is in [d12/ROADMAP.md](d12/ROADMAP.md).
+
+### 3.4 D1.3a: one workspace, compositions that belong to a project (authorized; in progress)
+
+**Authorized** by the owner's "Final D1.2 acceptance and D1.3a creative workspace", after D1.2's post-merge
+verification passed. The design, the domain model, the navigation comparison and the acceptance criteria AC47 to AC60
+are in [d13a/DESIGN.md](d13a/DESIGN.md), written before implementation; the record is [d13a/README.md](d13a/README.md).
+
+> "The next objective is creative capability, not additional governance administration."
+
+- **One workspace.** Compositions becomes one of the project's destinations; the project's navigation stays visible in
+  it. The synthetic Astryx sample, with Playground and Agents and the connected demonstration, is reached as Sample.
+  No navigation layer is added.
+- **Project identity.** Compositions are stored under the project's UUID. Records written before D1.3a are the
+  sample's, by rule, and are read in place; nothing is moved.
+- **Creation.** A new composition from scratch, from the project's own contract, showing which components are drawn
+  natively and which as wireframes.
+- **Build to composition.** The project's own accepted Build blocks, through the existing promotion UI, with their
+  provenance.
+- **Boundaries.** Device-local, experimental build only; no authority, runner, catalog, renderer, contract or
+  protocol-baseline change; device approval is never server approval.
 
 ## 4. Acceptance criteria
 
@@ -297,7 +320,7 @@ Prefixed **PD** so that they cannot be confused with S0's O1 to O14 (R27). PD1 t
 
 ## 7. Deferred, recorded as decisions and not omissions
 
-- **Product, beyond D1.1a:** D1.1b itself; the full Agents view, staging pattern and "publish what you tested" (D1.2, now implemented for review in its lean form, section 3.3); within D1.2, persisted observations and fetching a version the device does not hold when navigating; unified navigation and project-scoped persistence (D1.3 or later); the Playground against an authority, run history and authoritative completeness (D1.3); draft execution in the Playground (PD16); release grouping; review-request infrastructure; dynamic confirmation certification; arbitrary task authoring; creating a composition from blank, from Build output or by import; full agent-group and credential administration; live AI inference.
+- **Product, beyond D1.1a:** D1.1b itself; the full Agents view, staging pattern and "publish what you tested" (D1.2, now implemented for review in its lean form, section 3.3); within D1.2, persisted observations and fetching a version the device does not hold when navigating; unified navigation and project-scoped persistence (D1.3a, device-local; server persistence later); the Playground against an authority, run history and authoritative completeness (moved out of the immediate D1.3 scope by the owner's D1.3a decision); draft execution in the Playground (PD16); release grouping; review-request infrastructure; dynamic confirmation certification; arbitrary task authoring; creating a composition by import (from blank and from Build output: D1.3a); full agent-group and credential administration; live AI inference.
 - **Would need new authority work, not proposed:** approval requests and notes; step pinning or reviewed fallback; atomic multi-version publication; person and time in state reads, a person directory, group display names; a person-facing read of offers, readiness or the reviewed list; a visible pending rules change; reading back a validation; runtime task authoring; contracts other than Astryx; write idempotency keys.
 - **Deferred with its own security design:** confirmation review or certification in Composer; credential issuance, rotation and group creation in the designer's interface.
 - **Maintenance, separate from any milestone (R18 of the D1.2 review):** the device evaluation's probe of `http://localhost:8787/` makes the browser log two Content Security Policy errors and a failed request on load. It happens in the deployable experimental build as well as the local-only artifact (D1.1b README section 7; D1.2 README O5; seen again in the R16 check, [d12/evidence/r16-c5-walkthrough.log.txt](d12/evidence/r16-c5-walkthrough.log.txt)). It is noise, not a failure, and no milestone changes it; fixing it needs its own small authorization, since it reaches the deployable build.
