@@ -19,9 +19,14 @@ export { approvalRequest } from "./model";
 export type { Connection, ConnectionState, Outcome, Target } from "./connection";
 export type { Place, Protocol, PublicationRecord, Status } from "./model";
 
-/** One connection per page. It is created, never configured: there is no address to set (boundary 6). */
+/**
+ * One connection per page. It is created, never configured: there is no address to set (boundary 6). The workspace
+ * is remounted when the A2UI version changes; the connection is not, so a write whose outcome is not known stays held,
+ * with its own A2UI version and target (B2).
+ */
+let page: Connection | null = null;
 export function createConnection(): Connection {
-  return new Connection();
+  return (page ??= new Connection());
 }
 
 const NONE = () => () => {};
@@ -82,9 +87,7 @@ export interface View {
   status: Status;
   /** The stored hash, when the version is on the authority with exactly this content. */
   sha: string | null;
-  /** The live publication the "Stop publishing" primary action ends. */
-  firstLive: PublicationRecord | null;
-  /** The group the "See what agents get" primary action asks about. */
+  /** The group the "See what agents get" primary action asks about. (Stop publishing ends `status.primary.record`.) */
   askGroup: string | null;
   newer: number | null;
   next: number;
@@ -98,13 +101,13 @@ export function viewOf(i: ViewInput): View {
   const sha = place.kind === "stored" ? place.sha : null;
   const live = sha ? recordsOf(s.publications, i.def.id, i.def.version, sha).filter((r) => r.state === "live" && r.protocolVersion === i.protocol) : [];
   const groups = live.map((r) => slugOf(s.publications, r.audienceId)).filter((g): g is string => !!g);
+  // The group asked most recently, among those this version is published to (B1): the sentence and its action are
+  // about that group, never the first record. Within it, an answer with a full key before a find-only one.
   let observed: View["observed"] = null;
-  for (const g of groups) {
-    const o = s.observations.find((x) => x.group === g && x.protocolVersion === i.protocol && x.key.kind === "full") ?? s.observations.find((x) => x.group === g && x.protocolVersion === i.protocol);
-    if (o) {
-      observed = { o, levels: levelsOf(o, i.def, sha, s.publications, i.names), current: o.liveKey === liveKey(s.publications) && !s.stale };
-      break;
-    }
+  const latest = s.observations.find((x) => groups.includes(x.group) && x.protocolVersion === i.protocol);
+  if (latest) {
+    const o = s.observations.find((x) => x.group === latest.group && x.protocolVersion === i.protocol && x.key.kind === "full") ?? latest;
+    observed = { o, levels: levelsOf(o, i.def, sha, s.publications, i.names), current: o.liveKey === liveKey(s.publications) && !s.stale };
   }
   const later = observed?.levels.tasks.find((t) => t.selected && t.selected.version > i.def.version)?.selected?.version ?? null;
   const newer = later !== null && i.versions.includes(later) ? later : null;
@@ -132,7 +135,7 @@ export function viewOf(i: ViewInput): View {
   });
   // Before the first answer, nothing the authority decides is drawn (loading), except a draft's device facts.
   const loading = !s.started && place.kind !== "draft" ? { kind: "loading", sentence: "Asking the authority…", primary: null } : null;
-  return { place, status: loading ?? status, sha, firstLive: live[0] ?? null, askGroup: groups[0] ?? null, newer, next, observed };
+  return { place, status: loading ?? status, sha, askGroup: groups[0] ?? null, newer, next, observed };
 }
 
 /**

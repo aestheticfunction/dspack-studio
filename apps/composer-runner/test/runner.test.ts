@@ -225,6 +225,27 @@ describe("writes are tied to the demonstration and the person shown", () => {
     expect((await harness("POST", "/harness/v1/person", { person: "ana" })).status).toBe(200);
   });
 
+  it("N12: a session read racing a person switch never pairs one person's roles with another's name or generation", async () => {
+    const base = await session();
+    expect(base.person.id).toBe("ana");
+    const roles = { ana: ["approver", "author", "publisher", "viewer"], ben: ["author", "viewer"] } as Record<string, string[]>;
+    const answers: Array<{ personGeneration: number; person: { id: string }; roles: string[] }> = [];
+    // Each switch starts while a session read is waiting on the authority: the person changes under it.
+    for (let i = 1; i <= 12; i++) {
+      const read = session();
+      const to = i % 2 === 1 ? "ben" : "ana";
+      expect((await harness("POST", "/harness/v1/person", { person: to })).status).toBe(200);
+      answers.push(await read);
+    }
+    expect(answers).toHaveLength(12);
+    for (const a of answers) {
+      // Persons alternate from Ana at the base generation, so the generation says who it was.
+      const who = (a.personGeneration - base.personGeneration) % 2 === 1 ? "ben" : "ana";
+      expect({ generation: a.personGeneration, person: a.person.id, roles: [...a.roles].sort() }).toEqual({ generation: a.personGeneration, person: who, roles: roles[who] });
+    }
+    expect((await session()).person.id).toBe("ana");
+  });
+
   it("the harness is chrome only: its header and its own origin are required, and the page cannot reach it", async () => {
     expect((await raw(hp, { path: "/harness/v1/state" })).status).toBe(403);
     expect((await harness("POST", "/harness/v1/person", { person: "ben" }, { Origin: runner.productOrigin })).status).toBe(403);

@@ -47,7 +47,7 @@ export const HARNESS_HTML = (productOrigin: string) => `<!doctype html>
   </div>
   <p class="status" id="status" role="status" data-testid="harness-status">Starting…</p>
 </header>
-<iframe id="product" title="Composer (local test authority)" src="${productOrigin}/" data-testid="harness-product"></iframe>
+<iframe id="product" title="Composer (local test authority)" src="${productOrigin}/" allow="clipboard-write ${productOrigin}" data-testid="harness-product"></iframe>
 </body>
 </html>
 `;

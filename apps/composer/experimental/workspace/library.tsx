@@ -75,6 +75,7 @@ import { actionDiagnostic } from "./action-diagnostic";
 import { approvedProtocols, approveProtocolChange, browserAuthority, protocolApproval, type Authority, type AuthorityRecord } from "./authority";
 import { agentEligibility, type Eligibility } from "./eligibility";
 import { safetyIssues } from "@dspack-studio/composer-core/authority";
+import { declarationsOf } from "@dspack-studio/composer-core/discovery";
 import { DiscoveryPanel, type LastResolution } from "./discovery-panel";
 import type { CompositionReference } from "./discovery";
 import { newKeep, PlaygroundView, type PlaygroundKeep, type PlaygroundLaunch } from "./playground";
@@ -107,7 +108,8 @@ type Layout = "wide" | "medium" | "narrow";
 type Panel = "library" | "inspector";
 /** A draft adds an Examples tab; its Design tab is editable (M1 authoring). Publish is the version's standing (D1.1a). */
 type Tab = "design" | "examples" | "checks" | "publish";
-type Notice = { tone: "ok" | "warn" | "bad"; text: string };
+/** `disconnected`: no answer arrived from the runner; superseded once the authority answers again (N8). */
+type Notice = { tone: "ok" | "warn" | "bad"; text: string; disconnected?: boolean };
 
 // ---- Plain language ----------------------------------------------------------------------------------------
 
@@ -1039,11 +1041,18 @@ export function LibraryWorkspace({
   /** Whether a version asks for a private value (R22): agents are never offered it, whatever its approval says. */
   const asksPrivate = (v: CompositionDefinition) => safetyIssues(v).some((i) => i.code === "private-unmasked");
   /**
+   * B3: the definition declares a private input, masked or not, as the authority classifies it. Never sent for
+   * publication to agents. On this device a masked one may still be approved and simulated (D1.1a, unchanged).
+   */
+  const declaresPrivate = (v: CompositionDefinition) => declarationsOf(v).inputs.some((i) => i.private);
+  /**
    * A version's standing in one place (D1.1a, decision 27): `short` for its row in the picker and the list, and the
    * status sentence's first clause. Exact about where an approval was given and for which A2UI version.
    */
   /** What an approved version keeps when a draft follows it, saying where its approval was given (AC10). */
   const staysApproved = (v: CompositionDefinition): string => {
+    // Connected, only the authority's approvals are shown (N15): the sample's or this device's are not stated.
+    if (connectedOn) return `v${v.version} is unchanged`;
     if (isWithdrawn(v)) return `v${v.version} is unchanged; its approval is withdrawn on this device`;
     const source = approvalSource(v, a2uiVersion) ?? (["0.9.1", "1.0"] as A2uiProtocol[]).map((line) => approvalSource(v, line)).find(Boolean);
     return source ? `v${v.version} stays approved ${source === "sample" ? "in the sample" : "on this device"} and unchanged` : `v${v.version} is unchanged`;
@@ -1132,9 +1141,14 @@ export function LibraryWorkspace({
   // ---- Connected (D1.1b): Send for approval (PD18) and the authority's steps ------------------------------------
 
   const notifyConnected = (o: ConnectedOutcome) => {
-    setNotice({ tone: o.tone, text: o.text });
+    setNotice({ tone: o.tone, text: o.text, ...(o.disconnected ? { disconnected: true } : {}) });
     setAnnounce(o.text);
   };
+  // N8: a "no answer arrived" notice says nothing once the authority has answered again.
+  const answeredAt = cstate && !cstate.stale ? cstate.readAt : null;
+  useEffect(() => {
+    if (answeredAt) setNotice((n) => (n?.disconnected ? null : n));
+  }, [answeredAt]);
 
   /**
    * Make a checked draft final on this device: it can't change after this, whatever the authority answers. No A2UI
@@ -1163,7 +1177,11 @@ export function LibraryWorkspace({
   const sendNow = async (next?: number): Promise<void> => {
     const current = readyRef.current ?? ready;
     if (!current || !definition || !connection) return;
-    if (asksPrivate(definition)) return notifyConnected({ tone: "bad", text: `Not sent: v${definition.version} asks for a private value. Agents are never offered a screen that does, so the authority would refuse it.` });
+    // Refused before anything changes: a draft refused here stays a draft (B3), and a version with a write whose
+    // outcome is not known sends nothing more (B1).
+    if (declaresPrivate(definition)) return notifyConnected({ tone: "bad", text: "Not sent. A masked private input may be approved and simulated on this device, but this definition cannot be sent for publication to agents." });
+    const held = connection.unresolvedFor({ id: definition.id, version: definition.version });
+    if (held) return notifyConnected(held);
     const id = definition.id;
     let state = current;
     let final = definition;
@@ -2022,7 +2040,7 @@ export function LibraryWorkspace({
           protocol: a2uiVersion,
           draftClause: definition.status === "draft" ? (draftState === "pass" ? "checks pass here" : checksClause) : null,
           draftReady: devicePrimary?.id === "draft-approve",
-          asksPrivate: asksPrivate(definition),
+          asksPrivate: declaresPrivate(definition),
           versions: entry.versions.map((v) => v.version),
           names: compositionName,
         })
@@ -2057,7 +2075,8 @@ export function LibraryWorkspace({
       case "open-newer":
         return cview.newer !== null ? { id: "connected-open-newer", label: p.label, run: () => persist({ ...prefs, version: cview.newer!, scenario: null, state: null }) } : null;
       case "stop-publishing":
-        return cview.firstLive ? { id: "connected-stop", label: p.label, run: () => openConnected({ kind: "stop", record: cview.firstLive! }) } : null;
+        // The one publication the status sentence names (B1); never the first of several.
+        return p.record ? { id: "connected-stop", label: p.label, run: () => openConnected({ kind: "stop", record: p.record! }) } : null;
       case "restore":
         return { id: "connected-restore", label: p.label, run: () => openConnected({ kind: "restore", protocol: a2uiVersion }) };
       case "check-now":
@@ -2565,7 +2584,7 @@ export function LibraryWorkspace({
                 name={definition.name}
                 place={cview.place}
                 protocol={a2uiVersion}
-                asksPrivate={asksPrivate(definition)}
+                asksPrivate={declaresPrivate(definition)}
                 deviceSha={connectedTarget?.sha || undefined}
                 draftDetails={draftDetails}
                 versionsList={

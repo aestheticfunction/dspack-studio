@@ -195,8 +195,10 @@ export function levelsOf(o: Observation, def: { id: string; version: number }, s
   const audienceId = pubs?.audiences.find((a) => a.slug === o.group)?.audienceId;
   const published = sha && audienceId ? recordsOf(pubs, def.id, def.version, sha).filter((r) => r.state === "live" && r.protocolVersion === o.protocolVersion && r.audienceId === audienceId) : [];
   const listed: Json[] = o.compositions.ok ? ((o.compositions.result?.compositions as Json[] | undefined) ?? []) : [];
-  const mine = listed.filter((c) => c.reference?.composition === def.id);
-  const offered = o.compositions.ok ? mine.some((c) => c.reference.version === def.version && (!sha || c.reference.definitionSha256 === sha)) : null;
+  // B4: discovery lists each exact version with the A2UI version it is offered in; only those for the A2UI version
+  // asked count. Without the stored content hash nothing is called this exact version.
+  const mine = listed.filter((c) => c.reference?.composition === def.id && c.protocolVersion === o.protocolVersion);
+  const offered = o.compositions.ok ? !!sha && mine.some((c) => c.reference.version === def.version && c.reference.definitionSha256 === sha) : null;
   const tasks: TaskLevel[] = [];
   for (const t of o.tasks) {
     const title = t.title ?? t.task;
@@ -227,7 +229,7 @@ export function levelsOf(o: Observation, def: { id: string; version: number }, s
       title,
       step: { id: step.step, title: step.title },
       selected,
-      selectedThis: !!selected && selected.version === def.version && (!sha || selected.definitionSha256 === sha),
+      selectedThis: !!selected && !!sha && selected.version === def.version && selected.definitionSha256 === sha,
       ready: r.ready === true,
       executable: r.executable === true,
       why,
@@ -261,10 +263,54 @@ export type PrimaryKind =
   | "try-again"
   | "reload";
 
-/** What happened to a write this page sent, for one version: kept in this session only. */
-export type Pending =
-  | { kind: "uncertain"; action: "send" | "validate" | "approve" | "withdraw" | "restore" | "publish" | "stop-publishing"; protocol?: Protocol; at: string }
-  | { kind: "partial"; protocol: Protocol; at: string };
+/**
+ * A write this page sent for one version whose answer never arrived (B1, B2): what it named, exactly, so that Check now
+ * reads that and nothing else, and the demonstration and person it was sent under, so that it is never read under
+ * another. Kept for this tab only (connection.ts).
+ */
+export interface Uncertain {
+  kind: "uncertain";
+  action: "send" | "validate" | "approve" | "withdraw" | "restore" | "publish" | "stop-publishing";
+  at: string;
+  /** The exact version: composition, number and content hash. */
+  target: { id: string; version: number; sha: string };
+  /** The A2UI version it named (for Send, the one its checks were asked for). */
+  protocol?: Protocol;
+  /** Publish and Stop publishing: the agent group it named. */
+  audience?: { id: string; slug: string };
+  /** Stop publishing: the exact publication record it named. */
+  publicationId?: string;
+  session: { instance: string; personGeneration: number };
+  /** Read back from this tab's session storage after the page reloaded. */
+  restored?: boolean;
+}
+
+/** What happened to a write this page sent, for one version: kept in this tab only. */
+export type Pending = Uncertain | { kind: "partial"; protocol: Protocol; at: string };
+
+/** The write, in words: "publishing v4 to concierge-staging for A2UI 0.9.1". */
+export function pendingWhat(p: Uncertain): string {
+  const v = p.target.version;
+  const to = p.audience ? ` to ${p.audience.slug}` : "";
+  const a2ui = p.protocol ? ` for A2UI ${p.protocol}` : "";
+  switch (p.action) {
+    case "send":
+      return `sending v${v} for approval`;
+    case "validate":
+      return `asking for the authority’s checks of v${v}${a2ui}`;
+    case "approve":
+      return `approving v${v}${a2ui}`;
+    case "withdraw":
+      return `withdrawing v${v}’s approval`;
+    case "restore":
+      return `restoring v${v}’s approval${a2ui}`;
+    case "publish":
+      return `publishing v${v}${to}${a2ui}`;
+    case "stop-publishing":
+      return `stopping the publication of v${v}${to}${a2ui}`;
+  }
+}
+export const capitalized = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export interface ValidationRecord {
   validationId: string;
@@ -279,7 +325,7 @@ export interface StatusInput {
   /** The device's own clause for a draft ("checks pass here", "2 examples fail"), and its own next step. */
   draftClause: string | null;
   draftReady: boolean;
-  /** The version asks for a private value (masked or not): never sent, never offered (R22). */
+  /** The definition declares a private input, masked or not (B3): it is never sent, and agents are never offered it. */
   asksPrivate: boolean;
   roles: readonly string[];
   /** The last answers, or null before the first. `stale`: the latest read went unanswered. */
@@ -301,7 +347,8 @@ export interface StatusInput {
 export interface Status {
   kind: string;
   sentence: string;
-  primary: { kind: PrimaryKind; label: string } | null;
+  /** `record`: the one publication a Stop publishing action ends, the one its sentence names (B1). */
+  primary: { kind: PrimaryKind; label: string; record?: PublicationRecord } | null;
 }
 
 const hhmm = (iso: string) => {
@@ -310,20 +357,26 @@ const hhmm = (iso: string) => {
 };
 export const timeOf = hhmm;
 
-const ACTION_NOUN: Record<Extract<Pending, { kind: "uncertain" }>["action"], string> = {
-  send: "Sending",
-  validate: "The authority’s checks",
-  approve: "Approval",
-  withdraw: "Withdrawal",
-  restore: "Restoration",
-  publish: "Publication",
-  "stop-publishing": "Stop publishing",
-};
+/** An unresolved write, in the status sentence: what it was, with its own A2UI version and group (N15). */
+function uncertainSentence(p: Uncertain): string {
+  const to = p.audience ? ` to ${p.audience.slug}` : "";
+  const a2ui = p.protocol ? ` for A2UI ${p.protocol}` : "";
+  const what = {
+    send: "Sent for approval",
+    validate: `The authority’s checks${a2ui} asked for`,
+    approve: `Approval${a2ui} sent`,
+    withdraw: "Withdrawal sent",
+    restore: `Restoration${a2ui} sent`,
+    publish: `Publication${to}${a2ui} sent`,
+    "stop-publishing": `Stop publishing${to}${a2ui} sent`,
+  }[p.action];
+  return `${what} · outcome not known`;
+}
 
 export function statusOf(s: StatusInput): Status {
   const v = s.def.version;
   if (s.sessionChanged) return { kind: "session-changed", sentence: "The demonstration changed · reload to continue", primary: { kind: "reload", label: "Reload" } };
-  if (s.pending?.kind === "uncertain") return { kind: "uncertain", sentence: `${ACTION_NOUN[s.pending.action]} sent · outcome not known`, primary: { kind: "check-now", label: "Check now" } };
+  if (s.pending?.kind === "uncertain") return { kind: "uncertain", sentence: uncertainSentence(s.pending), primary: { kind: "check-now", label: "Check now" } };
   const place = s.place;
   if (place.kind === "draft") {
     const draft = place.from === "device" ? "Draft on this device" : "Draft in the sample";
@@ -341,9 +394,9 @@ export function statusOf(s: StatusInput): Status {
     if (s.asksPrivate) return { kind: "private", sentence: `${where} · asks for a private value`, primary: null };
     return { kind: "not-sent", sentence: `${where} · not sent`, primary: { kind: "send", label: "Send for approval…" } };
   }
-  if (place.kind === "conflict") return { kind: "conflict", sentence: `Final on this device · a different v${v} is on the authority`, primary: { kind: "send-next", label: `Send as v${s.next}…` } };
+  if (place.kind === "conflict") return { kind: "conflict", sentence: `Final on this device · a different v${v} is on the authority`, primary: s.asksPrivate ? null : { kind: "send-next", label: `Send as v${s.next}…` } };
   // Stored on the authority with exactly this content.
-  if (s.pending?.kind === "partial" && s.pending.protocol === s.protocol) return { kind: "partial", sentence: "On the authority · its checks did not run", primary: { kind: "run-authority-checks", label: "Run the authority’s checks" } };
+  if (s.pending?.kind === "partial" && s.pending.protocol === s.protocol) return { kind: "partial", sentence: "On the authority · no result of its checks here", primary: { kind: "run-authority-checks", label: "Run the authority’s checks" } };
   const a = approvalOf(s.authority, s.def.id, v, place.sha, s.protocol) ?? { state: "none" as const };
   if (a.state === "withdrawn") return { kind: "withdrawn", sentence: "Approval withdrawn · no agent gets it", primary: { kind: "restore", label: "Restore approval…" } };
   if (a.state === "needs-recheck") return { kind: "needs-recheck", sentence: "Rules changed · approval needs checking again", primary: { kind: "check-again", label: "Check and approve again…" } };
@@ -355,18 +408,30 @@ export function statusOf(s: StatusInput): Status {
     return { kind: "not-approved", sentence, primary: approver ? { kind: "approve", label: `Approve for A2UI ${s.protocol}…` } : { kind: "copy-approval-request", label: "Copy approval request" } };
   }
   const live = recordsOf(s.publications, s.def.id, v, place.sha).filter((r) => r.state === "live" && r.protocolVersion === s.protocol);
-  if (live.length === 0) return { kind: "approved", sentence: `Approved for A2UI ${s.protocol} · not published`, primary: s.roles.includes("publisher") ? { kind: "publish", label: "Publish…" } : null };
+  // B3: a stored definition that declares a private input keeps its records' words, and is never said to reach agents.
+  const privately = s.asksPrivate ? " · asks for a private value" : "";
+  if (live.length === 0) return { kind: "approved", sentence: `Approved for A2UI ${s.protocol} · not published${privately}`, primary: s.roles.includes("publisher") && !s.asksPrivate ? { kind: "publish", label: "Publish…" } : null };
   const groups = [...new Set(live.map((r) => slugOf(s.publications, r.audienceId) ?? "a group"))];
   const to = `Published to ${groups.join(" and ")}`;
-  if (!s.observed || !s.observed.current) return { kind: "published", sentence: to, primary: { kind: "ask", label: "See what agents get" } };
-  const { levels } = s.observed;
+  if (s.asksPrivate) return { kind: "published", sentence: `${to} · agents aren’t offered it: it asks for a private value`, primary: null };
+  // With more than one group live, every clause about agents names the group it was asked about (B1).
+  const there = (g: string) => (groups.length > 1 ? `in ${g}, agents` : "agents there");
+  if (!s.observed || !s.observed.current) return { kind: "published", sentence: to, primary: { kind: "ask", label: groups.length > 1 ? `See what agents get in ${groups[0]}` : "See what agents get" } };
+  const { o, levels } = s.observed;
   const newer = levels.tasks.find((t) => t.selected && t.selected.version > v);
-  if (newer && s.newer !== null) return { kind: "superseded", sentence: `Published · agents get v${newer.selected!.version} instead`, primary: { kind: "open-newer", label: `Open v${newer.selected!.version}` } };
-  if (newer) return { kind: "superseded", sentence: `Published · agents get v${newer.selected!.version} instead`, primary: null };
+  const instead = newer ? (groups.length > 1 ? `${to} · in ${o.group}, agents get v${newer.selected!.version} instead` : `Published · agents get v${newer.selected!.version} instead`) : "";
+  if (newer && s.newer !== null) return { kind: "superseded", sentence: instead, primary: { kind: "open-newer", label: `Open v${newer.selected!.version}` } };
+  if (newer) return { kind: "superseded", sentence: instead, primary: null };
   const stopped = levels.tasks.find((t) => t.selectedThis && !t.executable);
-  if (stopped) return { kind: "not-eligible", sentence: `Published · agents are told they can’t run ${stopped.title}`, primary: s.roles.includes("publisher") ? { kind: "stop-publishing", label: `Stop publishing v${v}` } : null };
-  if (levels.offered) return { kind: "live", sentence: `${to} · agents get this version`, primary: null };
-  return { kind: "published", sentence: `${to} · agents aren’t offered it`, primary: null };
+  if (stopped) {
+    // Stop publishing ends the publication to the group the sentence names, and only when that is one record.
+    const audienceId = s.publications?.audiences.find((a) => a.slug === o.group)?.audienceId;
+    const mine = live.filter((r) => r.audienceId === audienceId);
+    const stop = s.roles.includes("publisher") && mine.length === 1 ? { kind: "stop-publishing" as const, label: `Stop publishing v${v} to ${o.group}…`, record: mine[0]! } : null;
+    return { kind: "not-eligible", sentence: `${to} · ${there(o.group)} are told they can’t run ${stopped.title}`, primary: stop };
+  }
+  if (levels.offered) return { kind: "live", sentence: groups.length > 1 ? `${to} · in ${o.group}, agents get this version` : `${to} · agents get this version`, primary: null };
+  return { kind: "published", sentence: groups.length > 1 ? `${to} · in ${o.group}, agents aren’t offered it` : `${to} · agents aren’t offered it`, primary: null };
 }
 
 /** The approval request an author copies for an approver (the handoff, critique §5.2 item 5): exact, and nothing more. */

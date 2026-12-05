@@ -184,16 +184,33 @@ export async function startRunner(o: RunnerOptions): Promise<Runner> {
     return { status: r.status, json };
   }
 
-  async function session(d: Demo) {
-    const r = await d.world.call(d.people[current], "GET", "/admin/v1/whoami");
-    const me = (r.json?.result?.people as Json[] | undefined)?.find((p) => p.tenantId === d.tenant.tenantId);
+  /**
+   * Who is signed in, as one consistent answer (N12): the demonstration, the person and the generation are taken
+   * together before the authority is asked, and the answer is used only if none of them changed meanwhile. Otherwise
+   * it is asked again, a few times at most; then the runner says it is unavailable rather than mix two answers.
+   */
+  async function session() {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const d = demo;
+      if (!d) return null;
+      const who = current;
+      const generation = personGeneration;
+      const r = await d.world.call(d.people[who], "GET", "/admin/v1/whoami");
+      if (demo !== d || current !== who || personGeneration !== generation) continue;
+      return sessionOf(d, who, generation, r.json);
+    }
+    return null;
+  }
+
+  function sessionOf(d: Demo, who: PersonId, generation: number, whoami: Json | undefined) {
+    const me = (whoami?.result?.people as Json[] | undefined)?.find((p) => p.tenantId === d.tenant.tenantId);
     const roles = (me?.projects as Json[] | undefined)?.find((p) => p.projectId === d.projectId)?.roles ?? [];
     return {
       ok: true,
       result: {
         instance: d.instance,
-        personGeneration,
-        person: { id: current, name: PEOPLE[current].name },
+        personGeneration: generation,
+        person: { id: who, name: PEOPLE[who].name },
         roles,
         seededAt: d.seededAt,
         groups: d.groups.map((g) => ({ slug: g.slug, keys: Object.entries(g.keys).map(([kind, k]) => ({ kind, label: k.label, scopes: k.scopes })) })),
@@ -250,7 +267,10 @@ export async function startRunner(o: RunnerOptions): Promise<Runner> {
     if (!d) return refuse(res, 503, "runner-unavailable");
     if (entry.method !== "GET" && (req.headers["x-runner-instance"] !== d.instance || req.headers["x-runner-person"] !== String(personGeneration))) return refuse(res, 409, "runner-session-changed");
     if (entry.target.kind === "runner") {
-      if (entry.target.op === "session") return send(res, 200, await session(d));
+      if (entry.target.op === "session") {
+        const answer = await session();
+        return answer ? send(res, 200, answer) : refuse(res, 503, "runner-unavailable");
+      }
       const r = await observe(d, parsed.body!);
       return send(res, r.status, r.json);
     }

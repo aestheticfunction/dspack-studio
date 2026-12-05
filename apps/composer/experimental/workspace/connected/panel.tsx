@@ -17,10 +17,12 @@ import { validationKey } from "./connection";
 import {
   approvalOf,
   approvalRequest,
+  capitalized,
   engineeringRequest,
   levelsOf,
   liveKey,
   openWithdrawals,
+  pendingWhat,
   PROTOCOLS,
   recordsOf,
   recordText,
@@ -155,11 +157,32 @@ export function ConnectedPanel(p: PanelProps) {
       )}
       {pending?.kind === "uncertain" && (
         <p className="cl-notice cl-notice--warn" data-testid="connected-uncertain">
-          Sent at {timeOf(pending.at)}, and no answer came: the outcome is not known. It may have happened.{" "}
-          <button className="cl-link" disabled={busy} onClick={() => void p.conn.checkNow({ id: def.id, version: v, name, sha: stored ?? p.deviceSha ?? "" }).then(p.notify)} data-testid="connected-check-now">
-            Check now
-          </button>
+          {pending.restored ? "Before this page reloaded: " : ""}
+          {capitalized(pendingWhat(pending))} was sent at {timeOf(pending.at)}, and no answer came: the outcome is not known.{" "}
+          {state.sessionChanged ? (
+            "Its outcome stays unknown: Composer doesn’t read it from another demonstration or as another person."
+          ) : (
+            <>
+              Nothing else is sent for v{v} until Check now has read the authority.{" "}
+              <button className="cl-link" disabled={busy} onClick={() => void p.conn.checkNow({ id: def.id, version: v }).then(p.notify)} data-testid="connected-check-now">
+                Check now
+              </button>
+            </>
+          )}
+          {state.unkept ? " This browser doesn’t let Composer keep it across a reload: after one, this page won’t know it was sent." : ""}
         </p>
+      )}
+      {state.earlier.length > 0 && (
+        <details className="cl-tech" data-testid="connected-earlier" open>
+          <summary>Sent before the demonstration or the test person changed · outcome not known</summary>
+          <ul className="cl-plain">
+            {state.earlier.map((m) => (
+              <li key={`${m.target.id}@${m.target.version}:${m.at}`}>
+                {p.names(m.target.id) ?? m.target.id} · {capitalized(pendingWhat(m))} was sent at {timeOf(m.at)}, and no answer came. Its outcome stays unknown: Composer doesn’t read it from another demonstration or as another person.
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
       <Section title="This version" testid="connected-this-version">
         <p className="cl-text" data-testid="publish-this-version">
@@ -179,7 +202,9 @@ export function ConnectedPanel(p: PanelProps) {
         </p>
         {p.asksPrivate && (
           <p className="cl-dim" data-testid="connected-private">
-            It asks for a private value. Agents are never offered a screen that does, so it can’t be sent; a version that leaves the value out can.
+            {place.kind === "stored"
+              ? `It declares a private input. The authority stores v${v} as shown above; agents aren’t offered a definition that asks for a private value.`
+              : "A masked private input may be approved and simulated on this device, but this definition cannot be sent for publication to agents."}
           </p>
         )}
         {p.draftDetails}
@@ -272,7 +297,7 @@ export function ConnectedPanel(p: PanelProps) {
           <li>The authority runs its own checks, per A2UI version. Passing here is not passing there.</li>
           <li>An approver approves it for an A2UI version.</li>
           <li>A publisher publishes it to an agent group.</li>
-          <li>What the group’s agents get is asked with a test key, and holds for the moment it was asked.</li>
+          <li>What the group’s agents get is asked with a test key, through several requests in turn: it is not one snapshot, and holds only for when it was asked.</li>
         </ol>
         <p className="cl-dim">This is a local test authority with synthetic people and agents. Nothing here is live.</p>
       </details>
@@ -286,7 +311,7 @@ function ApprovedFor(p: PanelProps & { sha: string; roles: string[]; busy: boole
   const approver = p.roles.includes("approver");
   const withdrawn = openWithdrawals(state.authority, def.id, v).length > 0;
   const anyApproved = PROTOCOLS.some((x) => approvalOf(state.authority, def.id, v, p.sha, x)?.state === "approved");
-  const canWrite = !p.busy && !state.stale;
+  const canWrite = !p.busy && !state.stale && state.pending[`${def.id}@${v}`]?.kind !== "uncertain";
   return (
     <>
       <dl className="cl-kv cl-approvals" data-testid="authority-approval-by-version">
@@ -301,7 +326,7 @@ function ApprovedFor(p: PanelProps & { sha: string; roles: string[]; busy: boole
                 {words}
                 <span className="cl-dim" data-testid={`authority-checks-${line}`}>
                   {" · "}
-                  {check ? `the authority’s checks ${check.ok ? "pass" : "fail"} (this session, ${timeOf(check.at)})` : "the authority’s checks: not run in this session"}
+                  {check ? `the authority’s checks ${check.ok ? "pass" : "fail"} (this session, ${timeOf(check.at)})` : "the authority’s checks: not held in this session"}
                 </span>
                 {a.state === "withdrawn" ? (
                   <button className="cl-tool cl-tool--inline" disabled={!canWrite} onClick={() => p.open({ kind: "restore", protocol: line })} data-testid={`restore-${line}`}>
@@ -351,7 +376,7 @@ function PublishedTo(p: PanelProps & { sha: string; roles: string[]; busy: boole
   const records = recordsOf(state.publications, def.id, v, p.sha);
   const groups = state.publications?.audiences ?? [];
   const approved = approvalOf(state.authority, def.id, v, p.sha, p.protocol)?.state === "approved";
-  const canWrite = !p.busy && !state.stale;
+  const canWrite = !p.busy && !state.stale && state.pending[`${def.id}@${v}`]?.kind !== "uncertain";
   return (
     <>
       <p className="cl-dim">From the authority’s publication records{state.readAt ? `, read at ${timeOf(state.readAt)}` : ""}. A record says what is published, not what an agent is offered.</p>
@@ -380,7 +405,9 @@ function PublishedTo(p: PanelProps & { sha: string; roles: string[]; busy: boole
           ))}
       </ul>
       {groups.length === 0 && <p className="cl-dim">This project has no agent groups. Creating one is a publisher’s step outside Composer.</p>}
-      {approved ? (
+      {p.asksPrivate ? (
+        <p className="cl-dim" data-testid="publish-private">Not offered for publishing: it asks for a private value.</p>
+      ) : approved ? (
         <button className="cl-tool" disabled={!canWrite || groups.length === 0} onClick={() => p.open({ kind: "publish", protocol: p.protocol })} data-testid="authority-publish">
           Publish to an agent group for A2UI {p.protocol}…
         </button>
@@ -427,7 +454,7 @@ function WhatAgentsGet(p: PanelProps & { sha: string | null; busy: boolean }) {
   const o = state.observations.find((x) => x.group === group && x.key.kind === key && x.protocolVersion === protocol);
   return (
     <>
-      <p className="cl-dim">Asked by the runner with a test key it keeps; the page never sees a key. Each answer holds for the moment it was asked. Whether an agent may start and act holds for that key only.</p>
+      <p className="cl-dim">Asked by the runner with a test key it keeps; the page never sees a key. Each answer is gathered through several requests in turn, not as one snapshot, and holds only for when it was asked. Whether an agent may start and act holds for that key only.</p>
       <div className="cl-agents-ask">
         <label>
           <span>Agent group</span>
@@ -634,8 +661,12 @@ export function ConnectedDialog(d: DialogProps) {
             <div data-voice="rule">
               <dt>Rule</dt>
               <dd>
-                For each task step, the authority answers with the newest version published to the group.{" "}
-                {newest > v ? `v${newest} is published to ${group} for A2UI ${p}, so the authority keeps answering with v${newest}.` : newest > 0 ? `v${newest} is published to ${group} for A2UI ${p}, so v${v} replaces it in the authority’s answer.` : `Nothing else of ${d.name} is published to ${group} for A2UI ${p}.`}
+                For each task step, the authority selects the highest-numbered matching version among those it actually offers the group.{" "}
+                {newest > v
+                  ? `v${newest} is also published to ${group} for A2UI ${p}: where the authority offers v${newest} for a step, it selects v${newest}, not v${v}.`
+                  : newest > 0
+                    ? `v${newest} is also published to ${group} for A2UI ${p}: where the authority offers v${v} for a step, it selects v${v} over v${newest}; where it doesn’t, publishing v${v} changes nothing there.`
+                    : `Nothing else of ${d.name} is published to ${group} for A2UI ${p}.`}
               </dd>
             </div>
             <div data-voice="not-known">

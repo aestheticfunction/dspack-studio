@@ -56,7 +56,8 @@ const observation = (o: { listed?: number[]; selected?: number | null; ready?: b
   protocolVersion: o.protocol ?? "0.9.1",
   group: "concierge-test",
   key: { kind: o.key ?? "full", label: `concierge-test-${o.key ?? "full"}`, scopes: o.key === "find-only" ? ["discover"] : ["discover", "session", "act"] },
-  compositions: { status: 200, ok: true, result: { compositions: (o.listed ?? [4]).map((v) => ({ reference: { composition: "hotel-results", version: v, definitionSha256: v === 4 ? A : B } })) } },
+  // The authority lists each exact version with the A2UI version it is offered in (agent/discovery.ts, `entry`).
+  compositions: { status: 200, ok: true, result: { compositions: (o.listed ?? [4]).map((v) => ({ protocolVersion: o.protocol ?? "0.9.1", reference: { composition: "hotel-results", version: v, definitionSha256: v === 4 ? A : B } })) } },
   tasks: [
     {
       task: "hotel-booking",
@@ -133,8 +134,9 @@ describe("the status sentence and its one primary action", () => {
 
   it("AC21: a write whose answer was lost reads outcome not known, with Check now, whatever else is held", () => {
     for (const action of ["send", "validate", "approve", "publish", "stop-publishing", "withdraw", "restore"] as const) {
-      const s = statusOf(input({ place: storedHere, pending: { kind: "uncertain", action, at: "2026-12-05T10:00:00Z" } }));
-      expect(s.sentence).toMatch(/ sent · outcome not known$/);
+      const s = statusOf(input({ place: storedHere, pending: { kind: "uncertain", action, at: "2026-12-05T10:00:00Z", target: { id: "hotel-results", version: 4, sha: A }, protocol: "0.9.1", ...(action === "publish" || action === "stop-publishing" ? { audience: { id: "aud", slug: "concierge-test" } } : {}), session: { instance: "i", personGeneration: 0 } } }));
+      expect(s.sentence).toMatch(/ · outcome not known$/);
+      expect(s.sentence).not.toMatch(/sent sent|Sending sent|happen|safe/i);
       expect(s.primary).toEqual({ kind: "check-now", label: "Check now" });
     }
   });
@@ -165,7 +167,8 @@ describe("the status sentence and its one primary action", () => {
 
   it("AC8: published and selected, but stopped by the confirmation step: not eligible, with Stop publishing", () => {
     const s = statusOf(input({ place: storedHere, publications: pubs([{}]), observed: observed(observation({ code: "no-confirmation-contract" })) }));
-    expect(s).toEqual({ kind: "not-eligible", sentence: "Published · agents are told they can’t run Hotel booking", primary: { kind: "stop-publishing", label: "Stop publishing v4" } });
+    expect(s).toMatchObject({ kind: "not-eligible", sentence: "Published to concierge-test · agents there are told they can’t run Hotel booking", primary: { kind: "stop-publishing", label: "Stop publishing v4 to concierge-test…" } });
+    expect(s.primary?.record?.audienceId).toBe(pubs([{}]).publications[0]!.audienceId);
   });
 
   it("superseded: agents get a newer version instead; Open it when the Library has it", () => {
@@ -239,7 +242,7 @@ describe("what agents get: the five levels (PD19)", () => {
 
   it("offered means this exact content: the same number with other content is not this version", () => {
     const o = observation({});
-    o.compositions = { status: 200, ok: true, result: { compositions: [{ reference: { composition: "hotel-results", version: 4, definitionSha256: B } }] } };
+    o.compositions = { status: 200, ok: true, result: { compositions: [{ protocolVersion: "0.9.1", reference: { composition: "hotel-results", version: 4, definitionSha256: B } }] } };
     expect(levelsOf(o, final(4), A, pubs([{}]), () => undefined).offered).toBe(false);
     expect(levelsOf(observation({}), final(4), A, pubs([{}]), () => undefined).offered).toBe(true);
   });
@@ -261,6 +264,88 @@ describe("what agents get: the five levels (PD19)", () => {
     const l = levelsOf(observation({ listed: [4, 5], selected: 5 }), final(4), A, pubs([{}]), () => undefined);
     expect(l.offeredVersions).toEqual([4, 5]);
     expect(l.tasks[0]).toMatchObject({ selectedThis: false, selected: { version: 5 } });
+  });
+});
+
+describe("B4: offered is per A2UI version, and needs the exact stored content", () => {
+  const names = (c: string) => (c === "hotel-results" ? "Hotel results" : undefined);
+  /** Discovery as the authority answers it for v4 approved and published for 0.9.1 only, asked in `asked`. */
+  const asked = (asked: "0.9.1" | "1.0", group = "concierge-test") => {
+    const o = observation({ protocol: asked });
+    o.group = group;
+    o.compositions = { status: 200, ok: true, result: { compositions: [{ protocolVersion: "0.9.1", reference: { composition: "hotel-results", version: 4, definitionSha256: A } }] } };
+    return o;
+  };
+
+  it("asked in 0.9.1: v4 is offered, exactly this version", () => {
+    const l = levelsOf(asked("0.9.1"), final(4), A, pubs([{}]), names);
+    expect(l.offered).toBe(true);
+    expect(l.offeredVersions).toEqual([4]);
+  });
+
+  it("asked in 1.0: v4 is not offered, and an entry for 0.9.1 is not listed as one for 1.0", () => {
+    const l = levelsOf(asked("1.0"), final(4), A, pubs([{}]), names);
+    expect(l.offered).toBe(false);
+    expect(l.offeredVersions).toEqual([]);
+  });
+
+  it("the same holds for concierge-staging: its own answer, in its own A2UI version", () => {
+    const staging = pubs([{ audienceId: id(11) }]);
+    expect(levelsOf(asked("0.9.1", "concierge-staging"), final(4), A, staging, names)).toMatchObject({ offered: true, offeredVersions: [4] });
+    expect(levelsOf(asked("1.0", "concierge-staging"), final(4), A, staging, names)).toMatchObject({ offered: false, offeredVersions: [] });
+  });
+
+  it("without the stored content hash, nothing is called this exact version", () => {
+    const l = levelsOf(observation({}), final(4), null, pubs([{}]), names);
+    expect(l.offered).toBe(false);
+    expect(l.tasks[0]!.selectedThis).toBe(false);
+  });
+});
+
+describe("B1: the status sentence and its Stop publishing action name the same group", () => {
+  const two = pubs([{}, { audienceId: id(11) }]);
+  const notEligible = (group: string) => {
+    const o = observation({ code: "no-confirmation-contract" });
+    o.group = group;
+    return { o, levels: levelsOf(o, final(4), A, two, (c) => (c === "hotel-results" ? "Hotel results" : undefined)), current: true };
+  };
+
+  it("one group: the sentence and the action name it", () => {
+    const s = statusOf(input({ place: storedHere, publications: pubs([{}]), observed: observed(observation({ code: "no-confirmation-contract" })) }));
+    expect(s.sentence).toBe("Published to concierge-test · agents there are told they can’t run Hotel booking");
+    expect(s.primary).toMatchObject({ kind: "stop-publishing", label: "Stop publishing v4 to concierge-test…", record: { publicationId: id(20) } });
+  });
+
+  it("two groups, concierge-staging asked: the sentence and the action are about concierge-staging, never the first record", () => {
+    const s = statusOf(input({ place: storedHere, publications: two, observed: notEligible("concierge-staging") }));
+    expect(s.sentence).toBe("Published to concierge-test and concierge-staging · in concierge-staging, agents are told they can’t run Hotel booking");
+    expect(s.primary).toMatchObject({ kind: "stop-publishing", label: "Stop publishing v4 to concierge-staging…", record: { publicationId: id(21), audienceId: id(11) } });
+  });
+
+  it("two groups, nobody asked: See what agents get names the group it asks", () => {
+    expect(statusOf(input({ place: storedHere, publications: two })).primary).toEqual({ kind: "ask", label: "See what agents get in concierge-test" });
+  });
+
+  it("two groups: what agents get is said for the group that was asked", () => {
+    const o = observation({ executable: true, confirmation: "reviewed" });
+    o.group = "concierge-staging";
+    const s = statusOf(input({ place: storedHere, publications: two, observed: { o, levels: levelsOf(o, final(4), A, two, () => undefined), current: true } }));
+    expect(s.sentence).toBe("Published to concierge-test and concierge-staging · in concierge-staging, agents get this version");
+  });
+
+  it("an unresolved write names what it was, with its own A2UI version and group", () => {
+    const at = "2026-12-05T10:00:00Z";
+    const target = { id: "hotel-results", version: 4, sha: A };
+    const session = { instance: "demo-1", personGeneration: 1 };
+    const cases: Array<[Parameters<typeof statusOf>[0]["pending"], string]> = [
+      [{ kind: "uncertain", action: "send", at, target, session, protocol: "0.9.1" }, "Sent for approval · outcome not known"],
+      [{ kind: "uncertain", action: "approve", at, target, session, protocol: "1.0" }, "Approval for A2UI 1.0 sent · outcome not known"],
+      [{ kind: "uncertain", action: "withdraw", at, target, session }, "Withdrawal sent · outcome not known"],
+      [{ kind: "uncertain", action: "restore", at, target, session, protocol: "0.9.1" }, "Restoration for A2UI 0.9.1 sent · outcome not known"],
+      [{ kind: "uncertain", action: "publish", at, target, session, protocol: "0.9.1", audience: { id: id(11), slug: "concierge-staging" } }, "Publication to concierge-staging for A2UI 0.9.1 sent · outcome not known"],
+      [{ kind: "uncertain", action: "stop-publishing", at, target, session, protocol: "0.9.1", audience: { id: id(11), slug: "concierge-staging" }, publicationId: id(21) }, "Stop publishing to concierge-staging for A2UI 0.9.1 sent · outcome not known"],
+    ];
+    for (const [pending, sentence] of cases) expect(statusOf(input({ place: storedHere, protocol: "1.0", pending })).sentence).toBe(sentence);
   });
 });
 

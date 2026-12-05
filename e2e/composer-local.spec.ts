@@ -206,15 +206,17 @@ test("the demonstration: send, approve and publish v5; agents can't run it; stop
   // nothing about the version's review status).
   await confirmWith(page, () => page.getByTestId("connected-publish").click(), (t) => {
     expect(t).toContain("Publish v5 to an agent group for A2UI 0.9.1?");
-    expect(t).toContain("the authority answers with the newest version published to the group");
-    expect(t).toContain("v4 is published to concierge-test for A2UI 0.9.1, so v5 replaces it in the authority’s answer");
+    // B3: the rule is conditional on what the authority actually offers; publishing replaces nothing by itself.
+    expect(t).toContain("the authority selects the highest-numbered matching version among those it actually offers the group");
+    expect(t).toContain("v4 is also published to concierge-test for A2UI 0.9.1: where the authority offers v5 for a step, it selects v5 over v4; where it doesn’t, publishing v5 changes nothing there.");
+    expect(t).not.toMatch(/replaces/);
     expect(t).toContain("Not known");
     expect(t).toContain("Last observed");
     expect(t).not.toMatch(/\b(is|was|been|not|un)\s?reviewed\b|reviewed list|review status|certif/i);
   });
   await expect(notice(page)).toContainText("Published v5 to concierge-test for A2UI 0.9.1");
   // AC8: agents are told they can't run the task; the reason is the confirmation step.
-  await expect(status(page)).toContainText("Published · agents are told they can’t run");
+  await expect(status(page)).toContainText("Published to concierge-test · agents there are told they can’t run");
   await openPanel(page);
   await expect(selectedTask(page).locator('[data-level="selected"]')).toHaveAttribute("data-value", "5");
   await expect(selectedTask(page).locator('[data-level="eligible"]')).toHaveAttribute("data-value", "false");
@@ -222,7 +224,7 @@ test("the demonstration: send, approve and publish v5; agents can't run it; stop
   await expect(page.getByTestId("confirmation-answer")).toHaveAttribute("data-confirmation", "missing");
 
   // Stop publishing v5: the next observation reads v4, eligible to run.
-  await expect(page.getByTestId("connected-stop")).toHaveText("Stop publishing v5");
+  await expect(page.getByTestId("connected-stop")).toHaveText("Stop publishing v5 to concierge-test…");
   await confirmWith(page, () => page.getByTestId("connected-stop").click(), (t) => expect(t).toContain("v5’s approval stands"));
   await expect(status(page)).toContainText("Approved for A2UI 0.9.1 · not published");
   await openPanel(page);
@@ -413,24 +415,26 @@ test("AC20: a different v5 already on the authority is a conflict, offered as v6
 });
 
 for (const [when, outcome, settled] of [
-  ["after-forwarding", "the approval happened", "Approved for A2UI 1.0 · not published"],
-  ["before-forwarding", "the approval did not happen", "Approved for A2UI 0.9.1 · not for A2UI 1.0"],
+  ["after-forwarding", "v4 is now approved for A2UI 1.0 on the authority.", "Approved for A2UI 1.0 · not published"],
+  ["before-forwarding", "v4 isn’t approved for A2UI 1.0 on the authority now.", "Approved for A2UI 0.9.1 · not for A2UI 1.0"],
 ] as const) {
-  test(`AC21: Approve's answer lost ${when}: outcome not known, until Check now reads that ${outcome}`, async ({ page, request }) => {
+  test(`AC21: Approve's answer lost ${when}: outcome not known, until Check now says what is true now`, async ({ page, request }) => {
     await openLibrary(page, { a2ui: "1.0" });
     await choose(page, "hotel-results", 4);
     await harness(request, "faults", { lose: when, loseOnly: "approve" });
     await confirmWith(page, () => page.getByTestId("connected-approve").click());
-    await expect(status(page)).toContainText("Approval sent · outcome not known");
+    await expect(status(page)).toContainText("Approval for A2UI 1.0 sent · outcome not known");
     await expect(notice(page)).toContainText("outcome not known");
     // The primary action, and the same action beside the notice in the Publish panel.
     await expect(primary(page)).toHaveAttribute("data-testid", "connected-check-now");
     await openPanel(page);
-    await expect(page.getByTestId("connected-uncertain")).toContainText("the outcome is not known. It may have happened.");
+    await expect(page.getByTestId("connected-uncertain")).toContainText("Approving v4 for A2UI 1.0 was sent at");
+    await expect(page.getByTestId("connected-uncertain")).toContainText("the outcome is not known.");
     for (const t of [await sentence(page), await notice(page).innerText()]) expect(t).not.toMatch(/nothing (changed|happened)|not approved|failed/i);
     await primary(page).click();
     await settle(page);
     await expect(notice(page)).toContainText(outcome);
+    expect(await notice(page).innerText()).not.toMatch(/happen|safe/i);
     await expect(status(page)).toContainText(settled);
   });
 }
@@ -446,8 +450,9 @@ test("partial: Send stores v5 and its checks get no answer; it reads stored, not
   await settle(page);
   await harness(request, "faults", { lose: "before-forwarding", loseOnly: "validate" });
   await confirmWith(page, () => page.getByTestId("connected-send").click());
-  await expect(notice(page)).toContainText("v5 is stored on the authority, but its checks did not run.");
-  await expect(status(page)).toContainText("On the authority · its checks did not run");
+  // B2: the checks' answer was lost; whether they ran isn't known, and their result can't be read back.
+  await expect(notice(page)).toContainText("v5 is stored on the authority. The authority’s checks for A2UI 0.9.1 were asked for, and no answer came. Their result can’t be read back: run them again.");
+  await expect(status(page)).toContainText("On the authority · no result of its checks here");
   await expect(primary(page)).toHaveAttribute("data-testid", "connected-run-checks");
   expect((await storedDefinitions(request)).some((d) => d.composition === "hotel-results" && d.version === 5)).toBe(true);
   await primary(page).click();
@@ -505,12 +510,15 @@ test("AC11: asking what agents get while the runner is not answering marks every
   await expect(status(page)).toContainText("Published to concierge-test");
   await harness(request, "faults", { offline: true });
   await page.getByTestId("connected-ask").click();
-  await expect(notice(page)).toContainText("The runner didn’t answer, so nothing was asked");
+  // N3: no answer arrived; whether the runner asked the authority is not known, so it is not said.
+  await expect(notice(page)).toContainText("No answer arrived from the runner. Earlier answers stay as they were, dated.");
   await expect(status(page)).toContainText(/^Can’t reach the authority · showing what it said at \d\d:\d\d/);
   await harness(request, "faults", { offline: false });
   await page.getByTestId("connected-try-again").click();
   await settle(page);
   await expect(status(page)).toContainText("Published to concierge-test");
+  // N8: once the authority answers again, the "no answer" notice is gone.
+  await expect(notice(page)).toHaveCount(0);
 });
 
 // The header keeps D1.1a's rows (AC15, AC24): who is signed in is said inside the one scope label, and the roles as
@@ -636,6 +644,36 @@ test("the harness: the person is switched outside the product, and a page left o
   await expect(product.locator("select, button").filter({ hasText: /^(Ana|Ben|Cara)$/ })).toHaveCount(0);
 });
 
+test("N1: inside the harness, Ben's Copy approval request reaches the clipboard, and sends nothing", async ({ page, context }) => {
+  // Reading the clipboard back needs the permission; writing it from the framed product needs the frame's delegation.
+  await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: HARNESS });
+  await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: PRODUCT });
+  await page.addInitScript(([d, v]) => {
+    localStorage.setItem("composer.experimental.workspace.onboarding", d);
+    sessionStorage.setItem("composer.experimental.workspace.a2uiVersion", v);
+  }, [DISMISSED, "1.0"] as const);
+  await page.goto(HARNESS + "/");
+  await expect(page.getByTestId("harness-product")).toHaveAttribute("allow", `clipboard-write ${PRODUCT}`);
+  await page.getByTestId("harness-person").selectOption("ben");
+  await expect(page.getByTestId("harness-status")).toContainText("Signed in to the product as Ben");
+  const product = page.frameLocator('[data-testid="harness-product"]');
+  await product.getByTestId("nav-library").click();
+  await expect(product.getByTestId("person-label")).toContainText("Ben");
+  const lib = product.getByTestId("composition-library");
+  if ((await lib.getAttribute("data-library")) !== "open") await product.getByTestId("toggle-library").click();
+  await product.getByTestId("library-item-hotel-results").click();
+  await product.getByTestId("version-select").selectOption("4");
+  await expect(product.getByTestId("version-status")).toContainText("Approved for A2UI 0.9.1 · not for A2UI 1.0");
+  const requests: string[] = [];
+  page.on("request", (r) => requests.push(r.url()));
+  await product.getByTestId("connected-copy-approval-request").click();
+  await expect(product.getByTestId("authoring-notice")).toContainText("Copied an approval request for Hotel results v4, A2UI 1.0");
+  expect(requests).toEqual([]);
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toContain("Please approve Hotel results v4 for A2UI 1.0, on the local test authority (synthetic).");
+  expect(copied).toContain("Asked by: Ben (test person)");
+});
+
 test("a page left open across a reset is told the demonstration changed, and sends nothing more", async ({ page, request }) => {
   await openLibrary(page, { a2ui: "1.0" });
   await choose(page, "hotel-results", 4);
@@ -645,4 +683,364 @@ test("a page left open across a reset is told the demonstration changed, and sen
   await expect(page.getByTestId("connected-reload")).toBeVisible();
   const a = await authority(request);
   expect(a.definitions.find((d) => d.composition === "hotel-results" && d.version === 4)!.protocols["1.0"].state).not.toBe("approved");
+});
+
+// ---- D1.1b remediation: B1 to B4, failing first against the reviewed head (edc731d) --------------------------------
+//
+// docs/repositioning/d1-publication/d11b/REMEDIATION.md records each failure at the reviewed head. Every case reads the
+// authority back on its own (the runner's same-origin reads), and counts the page's own writes: Check now sends none.
+
+interface Records {
+  audiences: Array<{ audienceId: string; slug: string }>;
+  publications: Array<{ publicationId: string; composition: string; version: number; protocolVersion: string; audienceId: string; state: string; revokeReason: string | null }>;
+}
+async function publications(request: APIRequestContext) {
+  const r = await request.get(`${PRODUCT}/runner/v1/publications`, { headers: { "X-Composer-Runner": "1" } });
+  return (await r.json()).result as Records;
+}
+/** The live publications of a version to one group, in one A2UI version, as the authority records them. */
+const liveTo = (p: Records, slug: string, o: { composition?: string; version?: number; a2ui?: string } = {}) =>
+  p.publications.filter((r) => r.composition === (o.composition ?? "hotel-results") && r.version === (o.version ?? 4) && r.protocolVersion === (o.a2ui ?? "0.9.1") && r.state === "live" && r.audienceId === p.audiences.find((a) => a.slug === slug)!.audienceId);
+/** Every write the page sends to the runner, as "METHOD path". */
+function writesOf(page: Page) {
+  const seen: string[] = [];
+  page.on("request", (r) => {
+    const u = new URL(r.url());
+    if (u.pathname.startsWith("/runner/v1/") && r.method() !== "GET") seen.push(`${r.method()} ${u.pathname.slice("/runner/v1/".length)}`);
+  });
+  return seen;
+}
+async function publishTo(page: Page, slug: string) {
+  await openPanel(page);
+  await page.getByTestId("authority-publish").click();
+  await expect(dialog(page)).toBeVisible();
+  await page.getByTestId("publish-group").selectOption(slug);
+  await page.getByTestId("connected-confirm").click();
+  await expect(dialog(page)).toBeHidden({ timeout: 60_000 });
+  await settle(page);
+}
+async function askIn(page: Page, slug: string) {
+  await openPanel(page);
+  await page.getByTestId("observe-group").selectOption(slug);
+  await page.getByTestId("observe-ask").click();
+  await settle(page);
+}
+async function switchA2ui(page: Page, to: "0.9.1" | "1.0") {
+  await page.getByTestId("a2ui-version-select").selectOption(to);
+  await expect(status(page)).toBeVisible();
+  await settle(page);
+}
+/** What Check now said: never a cause, never a promise about a retry. */
+async function settled(page: Page, expected: string) {
+  await primary(page).click();
+  await expect(notice(page)).toContainText(expected);
+  await settle(page);
+  expect(await notice(page).innerText()).not.toMatch(/happen|safe/i);
+}
+
+for (const [when, published] of [
+  ["before-forwarding", false],
+  ["after-forwarding", true],
+] as const) {
+  test(`B1: Publish v4 to concierge-staging while concierge-test is live, its answer lost ${when}: Check now reads concierge-staging's records only`, async ({ page, request }) => {
+    const sent = writesOf(page);
+    await openLibrary(page);
+    await choose(page, "hotel-results", 4);
+    await expect(status(page)).toContainText("Published to concierge-test");
+    await harness(request, "faults", { lose: when, loseOnly: "publish" });
+    await publishTo(page, "concierge-staging");
+    await expect(status(page)).toContainText("outcome not known");
+    await settled(page, published ? "The records now show v4 published to concierge-staging for A2UI 0.9.1." : "No live publication of v4 to concierge-staging for A2UI 0.9.1 is currently recorded.");
+    // The authority, read on its own.
+    const p = await publications(request);
+    expect(liveTo(p, "concierge-staging")).toHaveLength(published ? 1 : 0);
+    expect(liveTo(p, "concierge-test")).toHaveLength(1);
+    expect(sent.filter((s) => s === "POST publications")).toHaveLength(1);
+  });
+}
+
+for (const [when, ended] of [
+  ["before-forwarding", false],
+  ["after-forwarding", true],
+] as const) {
+  test(`B1: Stop publishing concierge-staging while concierge-test is live, its answer lost ${when}: Check now reads the targeted publication`, async ({ page, request }) => {
+    const sent = writesOf(page);
+    await openLibrary(page);
+    await choose(page, "hotel-results", 4);
+    await publishTo(page, "concierge-staging");
+    const [target] = liveTo(await publications(request), "concierge-staging");
+    expect(target).toBeDefined();
+    await harness(request, "faults", { lose: when, loseOnly: "stop-publishing" });
+    await openPanel(page);
+    await confirmWith(page, () => page.getByTestId("stop-concierge-staging-0.9.1").click(), (t) => expect(t).toContain("Stop publishing v4 to concierge-staging for A2UI 0.9.1?"));
+    await expect(status(page)).toContainText("outcome not known");
+    await settled(page, ended ? "The targeted publication of v4 to concierge-staging for A2UI 0.9.1 is now ended (ended by a person)." : "The targeted publication of v4 to concierge-staging for A2UI 0.9.1 is still live.");
+    const p = await publications(request);
+    expect(p.publications.find((r) => r.publicationId === target!.publicationId)!.state).toBe(ended ? "revoked" : "live");
+    expect(liveTo(p, "concierge-test")).toHaveLength(1);
+    expect(sent.filter((s) => s.startsWith("DELETE publications/"))).toEqual([`DELETE publications/${target!.publicationId}`]);
+  });
+}
+
+test("B1: the targeted publication ended, and another tab published v4 to the same group since: Check now tells the two records apart", async ({ page, request, context }) => {
+  await openLibrary(page);
+  await choose(page, "hotel-results", 4);
+  await publishTo(page, "concierge-staging");
+  const [target] = liveTo(await publications(request), "concierge-staging");
+  await harness(request, "faults", { lose: "after-forwarding", loseOnly: "stop-publishing" });
+  await openPanel(page);
+  await confirmWith(page, () => page.getByTestId("stop-concierge-staging-0.9.1").click());
+  await expect(status(page)).toContainText("outcome not known");
+  // Another tab publishes v4 to concierge-staging again: a new record, with its own id.
+  const other = await context.newPage();
+  await openLibrary(other);
+  await choose(other, "hotel-results", 4);
+  await publishTo(other, "concierge-staging");
+  await other.close();
+  const [again] = liveTo(await publications(request), "concierge-staging");
+  expect(again!.publicationId).not.toBe(target!.publicationId);
+  await settled(page, "The targeted publication of v4 to concierge-staging for A2UI 0.9.1 is now ended (ended by a person).");
+  await expect(notice(page)).toContainText("A different publication of v4 to concierge-staging for A2UI 0.9.1 is live now.");
+});
+
+test("B1: v4 live to both groups and concierge-staging asked: the status sentence and its Stop publishing action are both about concierge-staging", async ({ page, request }) => {
+  await openLibrary(page);
+  await choose(page, "hotel-results", 4);
+  await publishTo(page, "concierge-staging");
+  await askIn(page, "concierge-staging");
+  await expect(status(page)).toContainText("Published to concierge-test and concierge-staging · in concierge-staging, agents are told they can’t run");
+  await expect(page.getByTestId("connected-stop")).toHaveText("Stop publishing v4 to concierge-staging…");
+  await page.getByTestId("connected-stop").click();
+  await expect(dialog(page)).toContainText("Stop publishing v4 to concierge-staging for A2UI 0.9.1?");
+  await page.getByTestId("connected-cancel").click();
+  expect(liveTo(await publications(request), "concierge-staging")).toHaveLength(1);
+});
+
+test("B1: while a write's outcome is not known, no other write for the version can be sent; it stays the one named until Check now", async ({ page, request }) => {
+  const sent = writesOf(page);
+  await openLibrary(page);
+  await choose(page, "hotel-results", 4);
+  await harness(request, "faults", { lose: "before-forwarding", loseOnly: "publish" });
+  await publishTo(page, "concierge-staging");
+  await expect(status(page)).toContainText("outcome not known");
+  await openPanel(page);
+  for (const control of ["authority-publish", "authority-withdraw", "stop-concierge-test-0.9.1", "authority-approve-1.0"]) await expect(page.getByTestId(control), control).toBeDisabled();
+  // Reading is not a write: asking what agents get still works.
+  await expect(page.getByTestId("observe-ask")).toBeEnabled();
+  await expect(status(page)).toContainText("Publication to concierge-staging for A2UI 0.9.1 sent · outcome not known");
+  await expect(page.getByTestId("connected-uncertain")).toContainText("Publishing v4 to concierge-staging for A2UI 0.9.1 was sent at");
+  await settled(page, "No live publication of v4 to concierge-staging for A2UI 0.9.1 is currently recorded.");
+  expect(sent.filter((s) => !s.startsWith("POST observations"))).toEqual(["POST publications"]);
+});
+
+test("B2: an approval lost before forwarding, then made in another tab: Check now says what is true now, not which request did it", async ({ page, request, context }) => {
+  const sent = writesOf(page);
+  await openLibrary(page, { a2ui: "1.0" });
+  await choose(page, "hotel-results", 4);
+  await harness(request, "faults", { lose: "before-forwarding", loseOnly: "approve" });
+  await confirmWith(page, () => page.getByTestId("connected-approve").click());
+  await expect(status(page)).toContainText("outcome not known");
+  const other = await context.newPage();
+  await openLibrary(other, { a2ui: "1.0" });
+  await choose(other, "hotel-results", 4);
+  await confirmWith(other, () => other.getByTestId("connected-approve").click());
+  await expect(notice(other)).toContainText("Approved for A2UI 1.0 on the authority");
+  await other.close();
+  await settled(page, "v4 is now approved for A2UI 1.0 on the authority.");
+  expect((await authority(request)).definitions.find((d) => d.composition === "hotel-results" && d.version === 4)!.protocols["1.0"]!.state).toBe("approved");
+  expect(sent.filter((s) => s.endsWith("/approvals"))).toHaveLength(1);
+});
+
+test("B2: a publication lost after forwarding, then the demonstration is reset: nothing is settled from the new demonstration, before or after a reload", async ({ page, request }) => {
+  await openLibrary(page);
+  await choose(page, "hotel-results", 4);
+  await harness(request, "faults", { lose: "after-forwarding", loseOnly: "publish" });
+  await publishTo(page, "concierge-staging");
+  await expect(status(page)).toContainText("outcome not known");
+  await harness(request, "reset");
+  // Check now in the page left open: the demonstration changed, so the outcome stays unknown.
+  await primary(page).click();
+  await expect(notice(page)).toContainText("Its outcome stays unknown");
+  expect(await notice(page).innerText()).not.toMatch(/happen|safe/i);
+  await expect(status(page)).toContainText("The demonstration changed · reload to continue");
+  await openPanel(page);
+  await expect(page.getByTestId("connected-uncertain")).toContainText("Publishing v4 to concierge-staging for A2UI 0.9.1 was sent at");
+  // Reloaded: the new demonstration's own state, and the earlier write said to be unknown, not settled from it.
+  await page.reload();
+  await page.getByTestId("nav-library").click();
+  await settle(page);
+  await choose(page, "hotel-results", 4);
+  await expect(status(page)).toContainText("Published to concierge-test");
+  await openPanel(page);
+  await expect(page.getByTestId("connected-earlier")).toContainText("Publishing v4 to concierge-staging for A2UI 0.9.1 was sent at");
+  await expect(page.getByTestId("connected-earlier")).toContainText("Its outcome stays unknown");
+  expect(await page.getByTestId("connected-earlier").innerText()).not.toMatch(/happen|safe/i);
+  expect(liveTo(await publications(request), "concierge-staging")).toHaveLength(0);
+});
+
+test("B2: the test person changed while an approval's outcome is not known: Check now keeps it unknown", async ({ page, request }) => {
+  await openLibrary(page, { a2ui: "1.0" });
+  await choose(page, "hotel-results", 4);
+  await harness(request, "faults", { lose: "after-forwarding", loseOnly: "approve" });
+  await confirmWith(page, () => page.getByTestId("connected-approve").click());
+  await expect(status(page)).toContainText("outcome not known");
+  await harness(request, "person", { person: "ben" });
+  await primary(page).click();
+  await expect(notice(page)).toContainText("Its outcome stays unknown");
+  expect(await notice(page).innerText()).not.toMatch(/happen|safe/i);
+  await expect(status(page)).toContainText("The demonstration changed · reload to continue");
+});
+
+test("B2: an A2UI switch while an approval for 1.0 is not known: the marker stays, for 1.0, and Check now reads 1.0", async ({ page, request }) => {
+  const sent = writesOf(page);
+  await openLibrary(page, { a2ui: "1.0" });
+  await choose(page, "hotel-results", 4);
+  await harness(request, "faults", { lose: "before-forwarding", loseOnly: "approve" });
+  await confirmWith(page, () => page.getByTestId("connected-approve").click());
+  await expect(status(page)).toContainText("outcome not known");
+  await switchA2ui(page, "0.9.1");
+  await expect(page.getByTestId("version-select")).toHaveValue("4");
+  await expect(status(page)).toContainText("Approval for A2UI 1.0 sent · outcome not known");
+  await settled(page, "v4 isn’t approved for A2UI 1.0 on the authority now.");
+  await expect(status(page)).toContainText("Published to concierge-test");
+  expect(sent.filter((s) => s.endsWith("/approvals"))).toHaveLength(1);
+});
+
+test("B2: a reload, and another composition and back, while a publication's outcome is not known: still said, and Check now settles it from that group's records", async ({ page, request }) => {
+  const sent = writesOf(page);
+  await openLibrary(page);
+  await choose(page, "hotel-results", 4);
+  await harness(request, "faults", { lose: "before-forwarding", loseOnly: "publish" });
+  await publishTo(page, "concierge-staging");
+  await choose(page, "hotel-search", 2);
+  await choose(page, "hotel-results", 4);
+  await expect(status(page)).toContainText("outcome not known");
+  await page.reload();
+  await page.getByTestId("nav-library").click();
+  await settle(page);
+  await choose(page, "hotel-results", 4);
+  await expect(status(page)).toContainText("Publication to concierge-staging for A2UI 0.9.1 sent · outcome not known");
+  await openPanel(page);
+  await expect(page.getByTestId("connected-uncertain")).toContainText("Before this page reloaded");
+  await settled(page, "No live publication of v4 to concierge-staging for A2UI 0.9.1 is currently recorded.");
+  expect(sent.filter((s) => s === "POST publications")).toHaveLength(1);
+});
+
+for (const [when, expected, withdrawn] of [
+  ["before-forwarding", "v2’s approval isn’t withdrawn on the authority now.", false],
+  ["after-forwarding", "v2’s approval is now withdrawn on the authority. No live publication of v2 is recorded now.", true],
+] as const) {
+  test(`B2: Withdraw approval, its answer lost ${when}: Check now says the approval as it stands`, async ({ page, request }) => {
+    const sent = writesOf(page);
+    await openLibrary(page);
+    await choose(page, "hotel-search", 2);
+    await harness(request, "faults", { lose: when, loseOnly: "withdraw" });
+    await openPanel(page);
+    await page.getByTestId("authority-withdraw").click();
+    await page.getByTestId("withdraw-reason").selectOption("incorrect");
+    await page.getByTestId("connected-confirm").click();
+    await expect(dialog(page)).toBeHidden({ timeout: 60_000 });
+    await settle(page);
+    await expect(status(page)).toContainText("Withdrawal sent · outcome not known");
+    await settled(page, expected);
+    const state = (await authority(request)).definitions.find((d) => d.composition === "hotel-search" && d.version === 2)!;
+    expect(state.protocols["0.9.1"]!.state === "withdrawn").toBe(withdrawn);
+    expect(sent.filter((s) => s.endsWith("/withdrawals"))).toHaveLength(1);
+  });
+}
+
+for (const [when, expected, stored] of [
+  ["before-forwarding", "The authority doesn’t store a v5 now.", false],
+  ["after-forwarding", "The authority now stores v5 with exactly this content. Its checks for A2UI 0.9.1 haven’t run in this session.", true],
+] as const) {
+  test(`B2: Send, its answer lost ${when}: Check now says what the authority stores now`, async ({ page, request }) => {
+    const sent = writesOf(page);
+    await openLibrary(page);
+    await choose(page, "hotel-results", 4);
+    await page.getByTestId("version-menu").locator("summary").click();
+    await page.getByTestId("version-create-draft").click();
+    await settle(page);
+    await primary(page).click(); // Run checks, on this device
+    await expect(status(page)).toHaveAttribute("data-checks", "pass", { timeout: 60_000 });
+    await settle(page);
+    await harness(request, "faults", { lose: when, loseOnly: "send" });
+    await confirmWith(page, () => page.getByTestId("connected-send").click());
+    await expect(status(page)).toContainText("Sent for approval · outcome not known");
+    await settled(page, expected);
+    expect((await storedDefinitions(request)).some((d) => d.composition === "hotel-results" && d.version === 5)).toBe(stored);
+    expect(sent.filter((s) => s === "POST candidates")).toHaveLength(1);
+  });
+}
+
+/** A draft of Hotel search v1 (it asks for the private loyalty number), its field masked through the Checks fix, checked. */
+async function maskedDraftOfV1(page: Page) {
+  await choose(page, "hotel-search", 1);
+  await page.getByTestId("version-menu").locator("summary").click();
+  await page.getByTestId("version-create-draft").click();
+  await settle(page);
+  await expect(page.getByTestId("version-select")).toHaveValue("3");
+  if ((await page.getByTestId("composition-library").getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
+  await page.getByTestId("tab-design").click();
+  await page.getByTestId("mask-fix").click();
+  await page.getByTestId("run-checks").click();
+  await expect(page.getByTestId("authoring-bar")).toHaveAttribute("data-state", "pass", { timeout: 60_000 });
+  await settle(page);
+}
+const PRIVATE_WORDS = "A masked private input may be approved and simulated on this device, but this definition cannot be sent for publication to agents.";
+
+for (const a2ui of ["0.9.1", "1.0"] as const) {
+  test(`B3: in A2UI ${a2ui}, a draft of Hotel search v1 with its private field masked and its checks passing is never offered Send; nothing is submitted`, async ({ page, request }) => {
+    const sent = writesOf(page);
+    await openLibrary(page, a2ui === "1.0" ? { a2ui } : {});
+    await maskedDraftOfV1(page);
+    await expect(status(page)).toContainText("asks for a private value");
+    await expect(page.getByTestId("connected-send")).toHaveCount(0);
+    await expect(page.getByTestId("connected-send-next")).toHaveCount(0);
+    await openPanel(page);
+    await expect(page.getByTestId("connected-private")).toHaveText(PRIVATE_WORDS);
+    // Still the device's draft, as it was: refusing to send made nothing final.
+    await expect(status(page)).toHaveAttribute("data-standing", "private");
+    expect(sent.filter((s) => s === "POST candidates")).toEqual([]);
+    expect((await storedDefinitions(request)).filter((d) => d.composition === "hotel-search").map((d) => d.version)).toEqual([2]);
+  });
+}
+
+test("B3: a final, masked version of Hotel search approved on this device is never offered Send; nothing is submitted", async ({ page, request }) => {
+  const sent = writesOf(page);
+  await openLibrary(page);
+  await maskedDraftOfV1(page);
+  await page.getByTestId("approve").click();
+  await page.getByTestId("approve-confirm-button").click();
+  await settle(page);
+  await expect(page.getByTestId("version-select")).toHaveValue("3");
+  await expect(status(page)).toContainText("Final on this device · asks for a private value");
+  await expect(page.getByTestId("connected-send")).toHaveCount(0);
+  await openPanel(page);
+  await expect(page.getByTestId("connected-private")).toHaveText(PRIVATE_WORDS);
+  expect(sent.filter((s) => s === "POST candidates")).toEqual([]);
+  expect((await storedDefinitions(request)).filter((d) => d.composition === "hotel-search").map((d) => d.version)).toEqual([2]);
+});
+
+test("B4: v4 offered only for 0.9.1: asked in 1.0 it is never offered, in either group; asked in 0.9.1 it is, exactly", async ({ page }) => {
+  await openLibrary(page);
+  await choose(page, "hotel-results", 4);
+  // 0.9.1: concierge-staging is asked as part of publishing to it; then concierge-test.
+  await publishTo(page, "concierge-staging");
+  const observation = page.getByTestId("observation");
+  for (const group of ["concierge-staging", "concierge-test"]) {
+    await askIn(page, group);
+    await expect(observation).toHaveAttribute("data-group", group);
+    await expect(observation).toHaveAttribute("data-a2ui", "0.9.1");
+    await expect(observation.locator('[data-level="offered"]')).toHaveAttribute("data-value", "true");
+    await expect(observation).toContainText(`Offered to ${group}: v4, exactly this version.`);
+  }
+  await switchA2ui(page, "1.0");
+  for (const group of ["concierge-test", "concierge-staging"]) {
+    await askIn(page, group);
+    await expect(observation).toHaveAttribute("data-group", group);
+    await expect(observation).toHaveAttribute("data-a2ui", "1.0");
+    await expect(observation.locator('[data-level="offered"]')).toHaveAttribute("data-value", "false");
+    await expect(observation).toContainText(`Not offered to ${group}: v4.`);
+    await expect(observation).not.toContainText("Versions of this composition listed to the group");
+  }
 });
