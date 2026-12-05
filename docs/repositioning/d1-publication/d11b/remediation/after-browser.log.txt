@@ -1,0 +1,147 @@
+
+
+
+Running 43 tests using 1 worker
+
+[1/43] [composer-local] › e2e/composer-local.spec.ts:112:1 › the demonstration: send, approve and publish v5; agents can't run it; stop publishing and v4 is eligible again
+
+
+[2/43] [composer-local] › e2e/composer-local.spec.ts:281:1 › AC12: no file of the local-only artifact holds key material
+
+[3/43] [composer-local] › e2e/composer-local.spec.ts:292:1 › AC5: an author-only person is shown their roles and offered Copy approval request; the authority is unchanged
+
+
+[4/43] [composer-local] › e2e/composer-local.spec.ts:318:1 › AC4, AC26 and AC23: A2UI 1.0 is approved on its own; before then, a missing screen never reads eligible
+
+[5/43] [composer-local] › e2e/composer-local.spec.ts:350:1 › AC7: withdrawal needs a reason and ends every publication; restoring one A2UI version leaves the other voided
+
+[6/43] [composer-local] › e2e/composer-local.spec.ts:382:1 › AC20: a different v5 already on the authority is a conflict, offered as v6; nothing is overwritten
+
+[7/43] [composer-local] › e2e/composer-local.spec.ts:421:3 › AC21: Approve's answer lost after-forwarding: outcome not known, until Check now says what is true now
+
+
+
+[8/43] [composer-local] › e2e/composer-local.spec.ts:421:3 › AC21: Approve's answer lost before-forwarding: outcome not known, until Check now says what is true now
+
+
+
+[9/43] [composer-local] › e2e/composer-local.spec.ts:442:1 › partial: Send stores v5 and its checks get no answer; it reads stored, not checked, until Run the authority's checks
+
+
+
+[10/43] [composer-local] › e2e/composer-local.spec.ts:464:1 › AC11: the runner stops answering: the last answer stays, dated and marked old; it comes back when the runner does
+
+
+
+[11/43] [composer-local] › e2e/composer-local.spec.ts:487:1 › AC11: a runner that has not answered since the page opened: nothing from the authority is drawn, nothing is offered to send
+
+
+
+[12/43] [composer-local] › e2e/composer-local.spec.ts:507:1 › AC11: asking what agents get while the runner is not answering marks every earlier answer old
+
+
+
+[13/43] [composer-local] › e2e/composer-local.spec.ts:531:3 › AC15 and AC24 at 1280: the person is in the scope label, the roles in the panel; the canvas starts within 200 px
+
+[14/43] [composer-local] › e2e/composer-local.spec.ts:531:3 › AC15 and AC24 at 820: the person is in the scope label, the roles in the panel; the canvas starts within 300 px
+
+[15/43] [composer-local] › e2e/composer-local.spec.ts:531:3 › AC15 and AC24 at 390: the person is in the scope label, the roles in the panel; the canvas starts within 360 px
+
+[16/43] [composer-local] › e2e/composer-local.spec.ts:555:1 › AC15 and AC24 at 390 with the fallback faces: the local scope label keeps two lines; the canvas starts within 360 px
+
+[17/43] [composer-local] › e2e/composer-local.spec.ts:578:3 › no axe finding at 1440 px in the connected Publish panel, the stale state and the send dialog
+
+
+
+[18/43] [composer-local] › e2e/composer-local.spec.ts:578:3 › no axe finding at 820 px in the connected Publish panel, the stale state and the send dialog
+
+
+
+[19/43] [composer-local] › e2e/composer-local.spec.ts:578:3 › no axe finding at 390 px in the connected Publish panel, the stale state and the send dialog
+
+
+
+[20/43] [composer-local] › e2e/composer-local.spec.ts:613:1 › AC22: an observation names its source, time and key; the find-only key's answer is that key's
+
+[21/43] [composer-local] › e2e/composer-local.spec.ts:632:1 › the harness: the person is switched outside the product, and a page left open is told to reload
+
+
+[22/43] [composer-local] › e2e/composer-local.spec.ts:647:1 › N1: inside the harness, Ben's Copy approval request reaches the clipboard, and sends nothing
+
+
+[23/43] [composer-local] › e2e/composer-local.spec.ts:677:1 › a page left open across a reset is told the demonstration changed, and sends nothing more
+
+
+[24/43] [composer-local] › e2e/composer-local.spec.ts:745:3 › B1: Publish v4 to concierge-staging while concierge-test is live, its answer lost before-forwarding: Check now reads concierge-staging's records only
+
+
+
+[25/43] [composer-local] › e2e/composer-local.spec.ts:745:3 › B1: Publish v4 to concierge-staging while concierge-test is live, its answer lost after-forwarding: Check now reads concierge-staging's records only
+
+
+
+[26/43] [composer-local] › e2e/composer-local.spec.ts:766:3 › B1: Stop publishing concierge-staging while concierge-test is live, its answer lost before-forwarding: Check now reads the targeted publication
+
+
+
+[27/43] [composer-local] › e2e/composer-local.spec.ts:766:3 › B1: Stop publishing concierge-staging while concierge-test is live, its answer lost after-forwarding: Check now reads the targeted publication
+
+
+
+[28/43] [composer-local] › e2e/composer-local.spec.ts:785:1 › B1: the targeted publication ended, and another tab published v4 to the same group since: Check now tells the two records apart
+
+
+
+[29/43] [composer-local] › e2e/composer-local.spec.ts:806:1 › B1: v4 live to both groups and concierge-staging asked: the status sentence and its Stop publishing action are both about concierge-staging
+
+[30/43] [composer-local] › e2e/composer-local.spec.ts:819:1 › B1: while a write's outcome is not known, no other write for the version can be sent; it stays the one named until Check now
+
+
+
+[31/43] [composer-local] › e2e/composer-local.spec.ts:836:1 › B2: an approval lost before forwarding, then made in another tab: Check now says what is true now, not which request did it
+
+
+
+[32/43] [composer-local] › e2e/composer-local.spec.ts:854:1 › B2: a publication lost after forwarding, then the demonstration is reset: nothing is settled from the new demonstration, before or after a reload
+
+
+
+
+[33/43] [composer-local] › e2e/composer-local.spec.ts:881:1 › B2: the test person changed while an approval's outcome is not known: Check now keeps it unknown
+
+
+
+
+[34/43] [composer-local] › e2e/composer-local.spec.ts:894:1 › B2: an A2UI switch while an approval for 1.0 is not known: the marker stays, for 1.0, and Check now reads 1.0
+
+
+
+[35/43] [composer-local] › e2e/composer-local.spec.ts:909:1 › B2: a reload, and another composition and back, while a publication's outcome is not known: still said, and Check now settles it from that group's records
+
+
+
+[36/43] [composer-local] › e2e/composer-local.spec.ts:933:3 › B2: Withdraw approval, its answer lost before-forwarding: Check now says the approval as it stands
+
+
+
+[37/43] [composer-local] › e2e/composer-local.spec.ts:933:3 › B2: Withdraw approval, its answer lost after-forwarding: Check now says the approval as it stands
+
+
+
+[38/43] [composer-local] › e2e/composer-local.spec.ts:956:3 › B2: Send, its answer lost before-forwarding: Check now says what the authority stores now
+
+
+
+[39/43] [composer-local] › e2e/composer-local.spec.ts:956:3 › B2: Send, its answer lost after-forwarding: Check now says what the authority stores now
+
+
+
+[40/43] [composer-local] › e2e/composer-local.spec.ts:992:3 › B3: in A2UI 0.9.1, a draft of Hotel search v1 with its private field masked and its checks passing is never offered Send; nothing is submitted
+
+[41/43] [composer-local] › e2e/composer-local.spec.ts:992:3 › B3: in A2UI 1.0, a draft of Hotel search v1 with its private field masked and its checks passing is never offered Send; nothing is submitted
+
+[42/43] [composer-local] › e2e/composer-local.spec.ts:1008:1 › B3: a final, masked version of Hotel search approved on this device is never offered Send; nothing is submitted
+
+[43/43] [composer-local] › e2e/composer-local.spec.ts:1024:1 › B4: v4 offered only for 0.9.1: asked in 1.0 it is never offered, in either group; asked in 0.9.1 it is, exactly
+
+  43 passed (2.6m)

@@ -16,7 +16,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
-import { WRANGLER, activeVersion, checkAccess, checkArtifact, checkConfigs, readConfig } from "../scripts/check-experimental-deploy.mjs";
+import { RUNNER_MARKERS, WRANGLER, activeVersion, checkAccess, checkArtifact, checkConfigs, checkLocalArtifact, readConfig } from "../scripts/check-experimental-deploy.mjs";
 
 const repo = (rel) => fileURLToPath(new URL(`../../../${rel}`, import.meta.url));
 const production = () => readConfig(repo("wrangler.jsonc"));
@@ -168,6 +168,39 @@ describe("the artifact", () => {
   it("an experimental build without the beta switch is refused", () => {
     const dir = artifact({ "index.html": "<html></html>", "_next/static/chunks/a.js": 'x="blocksSidecar"' });
     expect(checkArtifact(dir).join("\n")).toMatch(/reference-not-in-beta/);
+  });
+
+  // D1.1b (AC2): the connected workspace's client is in the local-only artifact only.
+  const experimental = { "index.html": "<html></html>", "_next/static/chunks/a.js": 'x="blocksSidecar"', "_next/static/chunks/b.js": 'y="reference-not-in-beta"' };
+
+  it("an experimental build carrying any runner marker, in a chunk or a page, is refused, naming it", () => {
+    for (const marker of RUNNER_MARKERS) {
+      const inChunk = artifact({ ...experimental, "_next/static/chunks/c.js": `fetch(${JSON.stringify(marker)})` });
+      expect(checkArtifact(inChunk).join("\n")).toContain(marker);
+      const inPage = artifact({ ...experimental, "library/index.html": `<span>${marker}</span>` });
+      expect(checkArtifact(inPage).join("\n")).toContain(marker);
+    }
+  });
+
+  it("the local-only artifact passes only when it carries every runner marker (the positive control)", () => {
+    const all = artifact({ "index.html": "<html></html>", "_next/static/chunks/a.js": RUNNER_MARKERS.map((m) => JSON.stringify(m)).join(";") });
+    expect(checkLocalArtifact(all)).toEqual([]);
+    for (const missing of RUNNER_MARKERS) {
+      const dir = artifact({ "index.html": "<html></html>", "_next/static/chunks/a.js": RUNNER_MARKERS.filter((m) => m !== missing).map((m) => JSON.stringify(m)).join(";") });
+      expect(checkLocalArtifact(dir).join("\n")).toContain(missing);
+    }
+    expect(checkLocalArtifact(join(tmpdir(), "no-such-local-artifact")).join("\n")).toMatch(/build:local/);
+  });
+
+  it("the default artifact's scan refuses every runner marker too", () => {
+    const source = readFileSync(new URL("../scripts/check-default-artifact.mjs", import.meta.url), "utf8");
+    for (const marker of RUNNER_MARKERS) expect([marker, source.includes(JSON.stringify(marker))]).toEqual([marker, true]);
+  });
+
+  it("no deploy config names the local-only artifact", () => {
+    for (const file of ["wrangler.jsonc", "wrangler.composer-experimental.jsonc", "wrangler.exhibit.jsonc"]) {
+      expect([file, readFileSync(new URL(`../../../${file}`, import.meta.url), "utf8").includes("out-local")]).toEqual([file, false]);
+    }
   });
 });
 

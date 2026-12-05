@@ -23,6 +23,13 @@
  *     after; after a deploy a failing check is retried 50 times, 6 seconds
  *     apart.
  *
+ *   node apps/composer/scripts/check-experimental-deploy.mjs --local-artifact
+ *     The local-only artifact (D1.1b, PD4): apps/composer/out-local, built by
+ *     `pnpm --filter composer build:local` for the local demonstration runner
+ *     and served by nothing else, must carry every runner marker, so the
+ *     markers are known to survive minification; and the experimental artifact
+ *     must carry none of them. No config names out-local.
+ *
  *   wrangler deployments status --json ... | node apps/composer/scripts/check-experimental-deploy.mjs --active-version
  *     Prints the one version the latest deployment serves at 100%, the
  *     rollback anchor before a deploy, and refuses anything else.
@@ -52,6 +59,14 @@ const ARTIFACT_MARKERS = [
   ["blocksSidecar", "this is not an experimental build"],
   ["reference-not-in-beta", "this build has no beta switch"],
 ];
+
+/**
+ * The connected workspace's client (D1.1b, AC2): strings only the local-only artifact carries, each surviving
+ * minification. The deployable experimental artifact, like the default one (check-default-artifact.mjs), carries
+ * none of them; the local-only artifact carries all of them, the positive control that makes their absence mean
+ * something.
+ */
+export const RUNNER_MARKERS = Object.freeze(["/runner/v1/", "X-Composer-Runner", "X-Runner-Instance", "Local test authority (synthetic)"]);
 
 /** JSON with every object's keys sorted, so the order a config writes them in never matters. */
 const canonical = (value) =>
@@ -146,7 +161,21 @@ function chunkFiles(dir) {
   return files;
 }
 
-/** The built artifact is an experimental build that carries the beta switch. */
+/** Every text file an artifact serves: its pages, its chunks and whatever else it ships as text. */
+function textFiles(dir) {
+  const files = [];
+  const walk = (at) => {
+    for (const entry of readdirSync(at)) {
+      const path = join(at, entry);
+      if (statSync(path).isDirectory()) walk(path);
+      else if (/\.(js|mjs|html|txt|json|css|map)$/.test(entry)) files.push(path);
+    }
+  };
+  if (existsSync(dir)) walk(dir);
+  return files;
+}
+
+/** The built artifact is an experimental build that carries the beta switch, and no connected client (D1.1b). */
 export function checkArtifact(dir) {
   if (!existsSync(dir)) return [`${dir} is missing: run pnpm --filter composer build:experimental first`];
   const problems = [];
@@ -154,6 +183,24 @@ export function checkArtifact(dir) {
   const bodies = chunkFiles(dir).map((file) => readFileSync(file, "utf8"));
   for (const [marker, why] of ARTIFACT_MARKERS) {
     if (!bodies.some((body) => body.includes(marker))) problems.push(`no chunk under ${dir}/_next/static/chunks carries ${marker}: ${why}`);
+  }
+  for (const file of textFiles(dir)) {
+    const body = readFileSync(file, "utf8");
+    for (const marker of RUNNER_MARKERS) {
+      if (body.includes(marker)) problems.push(`${file.slice(dir.length + 1)} carries ${marker}: the local-only connected client, which no deploy may serve (D1.1b)`);
+    }
+  }
+  return problems;
+}
+
+/** The local-only artifact carries the connected client: every runner marker, in its chunks (the positive control). */
+export function checkLocalArtifact(dir) {
+  if (!existsSync(dir)) return [`${dir} is missing: run pnpm --filter composer build:local first`];
+  const problems = [];
+  if (!existsSync(join(dir, "index.html"))) problems.push(`${dir}/index.html is missing`);
+  const bodies = chunkFiles(dir).map((file) => readFileSync(file, "utf8"));
+  for (const marker of RUNNER_MARKERS) {
+    if (!bodies.some((body) => body.includes(marker))) problems.push(`no chunk under ${dir}/_next/static/chunks carries ${marker}: the marker did not survive the build, so its absence elsewhere proves nothing`);
   }
   return problems;
 }
@@ -250,6 +297,15 @@ async function main(argv) {
     return;
   }
   const access = argv.find((a) => a.startsWith("--access="))?.slice("--access=".length);
+  if (argv.includes("--local-artifact")) {
+    const problems = [...checkLocalArtifact(join(repo, "apps", "composer", "out-local")), ...checkArtifact(join(repo, "apps", "composer", "out-experimental"))];
+    if (problems.length > 0) {
+      console.error(`check-experimental-deploy: refusing:\n  ${problems.join("\n  ")}`);
+      process.exit(1);
+    }
+    console.log(`check-experimental-deploy: out-local carries all ${RUNNER_MARKERS.length} runner markers; out-experimental carries none`);
+    return;
+  }
   let problems;
   if (access !== undefined) {
     problems = await checkAccess(`https://${WORKER.hostname}`, { phase: access });

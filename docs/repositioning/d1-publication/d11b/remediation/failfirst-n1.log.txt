@@ -1,0 +1,40 @@
+
+
+
+Running 1 test using 1 worker
+
+
+
+[1/1] [composer-local] › e2e/composer-local.spec.ts:644:1 › N1: inside the harness, Ben's Copy approval request reaches the clipboard, and sends nothing
+
+  1) [composer-local] › e2e/composer-local.spec.ts:644:1 › N1: inside the harness, Ben's Copy approval request reaches the clipboard, and sends nothing 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByTestId('harness-product')
+    Expected: "clipboard-write http://127.0.0.1:4517"
+    Received: ""
+    Timeout:  30000ms
+
+    Call log:
+      - Expect "toHaveAttribute" with timeout 30000ms
+      - waiting for getByTestId('harness-product')
+        63 × locator resolved to <iframe id="product" src="http://127.0.0.1:4517/" data-testid="harness-product" title="Composer (local test authority)"></iframe>
+           - unexpected value "null"
+
+
+      651 |   }, [DISMISSED, "1.0"] as const);
+      652 |   await page.goto(HARNESS + "/");
+    > 653 |   await expect(page.getByTestId("harness-product")).toHaveAttribute("allow", `clipboard-write ${PRODUCT}`);
+          |                                                     ^
+      654 |   await page.getByTestId("harness-person").selectOption("ben");
+      655 |   await expect(page.getByTestId("harness-status")).toContainText("Signed in to the product as Ben");
+      656 |   const product = page.frameLocator('[data-testid="harness-product"]');
+        at e2e/composer-local.spec.ts:653:53
+
+    Error Context: test-results/composer-local-N1-inside-t-22674-clipboard-and-sends-nothing-composer-local/error-context.md
+
+
+  1 failed
+    [composer-local] › e2e/composer-local.spec.ts:644:1 › N1: inside the harness, Ben's Copy approval request reaches the clipboard, and sends nothing 
+exit 1

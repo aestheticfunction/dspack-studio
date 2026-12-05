@@ -55,7 +55,7 @@ describe("isolation from the default application", () => {
     const offenders: string[] = [];
     const walk = (dir: string) => {
       for (const name of readdirSync(dir)) {
-        if (["node_modules", ".next", "out", "out-experimental", "experimental"].includes(name)) continue;
+        if (["node_modules", ".next", "out", "out-experimental", "out-local", "experimental"].includes(name)) continue;
         const path = join(dir, name);
         if (statSync(path).isDirectory()) walk(path);
         else if (/\.(m?[jt]sx?)$/.test(name) && !name.endsWith(".test.mjs") && !path.endsWith("check-default-artifact.mjs")) {

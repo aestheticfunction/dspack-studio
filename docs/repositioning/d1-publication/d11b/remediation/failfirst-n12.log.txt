@@ -1,0 +1,64 @@
+
+ RUN  v3.2.7 apps/composer-runner
+
+ ❯ test/runner.test.ts (23 tests | 1 failed | 22 skipped) 1518ms
+   ↓ loopback, Host and origin (AC3) > listens on 127.0.0.1 and refuses a request whose Host names anything else
+   ↓ loopback, Host and origin (AC3) > refuses the API without its header, from another origin, or from another site
+   ↓ loopback, Host and origin (AC3) > a write needs the product's own origin, sent; a missing Origin is refused
+   ↓ loopback, Host and origin (AC3) > serves the page with a policy that lets it frame only in the harness and connect only to itself
+   ↓ exact routes and bodies (AC12) > answers an unknown route 404 and a known route's other method 405, as the runner's own refusal
+   ↓ exact routes and bodies (AC12) > never reaches a credential, agent or tenant route, under any spelling
+   ↓ exact routes and bodies (AC12) > answers the product's own server routes (/api/*) with a JSON refusal, never the page
+   ↓ exact routes and bodies (AC12) > serves files inside the artifact only
+   ↓ exact routes and bodies (AC12) > refuses a body that is not exactly its entry's: wrong media type, extra field, too large
+   ↓ what the page is told > the session names the test person, their roles and the groups' key labels, never a key
+   ↓ what the page is told > no answer the page or the harness can get holds key material (AC12)
+   ↓ what the page is told > an observation is the runner's: the source, the time asked, and the key it was asked with, by label
+   ↓ what the page is told > negative control: a response that would carry key material is refused whole
+   ↓ writes are tied to the demonstration and the person shown > a write naming another demonstration, or an earlier person, is refused before it reaches the authority
+   ↓ writes are tied to the demonstration and the person shown > a person switch in the harness changes who the authority sees, and ends the page's earlier person
+   × writes are tied to the demonstration and the person shown > N12: a session read racing a person switch never pairs one person's roles with another's name or generation 89ms
+     → expected { generation: 3, person: 'ben', …(1) } to deeply equal { generation: 3, person: 'ben', …(1) }
+   ↓ writes are tied to the demonstration and the person shown > the harness is chrome only: its header and its own origin are required, and the page cannot reach it
+   ↓ the fault switch and reset > lost before forwarding: no answer, and nothing stored
+   ↓ the fault switch and reset > lost after forwarding: no answer, but the authority applied it
+   ↓ the fault switch and reset > narrowed to one kind of write, the fault passes the others and takes that one
+   ↓ the fault switch and reset > offline: the API goes unanswered, the page is still served, and it answers again when back
+   ↓ the fault switch and reset > reset seeds a new demonstration: new instance, the seeded versions only, Ana, no faults, the old state removed
+   ↓ the fault switch and reset > another person storing a different v5 is a harness scenario, made through the authority's own route
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/runner.test.ts > writes are tied to the demonstration and the person shown > N12: a session read racing a person switch never pairs one person's roles with another's name or generation
+AssertionError: expected { generation: 3, person: 'ben', …(1) } to deeply equal { generation: 3, person: 'ben', …(1) }
+
+- Expected
++ Received
+
+  {
+    "generation": 3,
+    "person": "ben",
+    "roles": [
++     "approver",
+      "author",
++     "publisher",
+      "viewer",
+    ],
+  }
+
+ ❯ test/runner.test.ts:244:99
+    242|       // Persons alternate from Ana at the base generation, so the gen…
+    243|       const who = (a.personGeneration - base.personGeneration) % 2 ===…
+    244|       expect({ generation: a.personGeneration, person: a.person.id, ro…
+       |                                                                                                   ^
+    245|     }
+    246|     expect((await session()).person.id).toBe("ana");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 skipped (23)
+   Start at  12:23:20
+   Duration  2.31s (transform 181ms, setup 0ms, collect 620ms, tests 1.52s, environment 0ms, prepare 58ms)
+

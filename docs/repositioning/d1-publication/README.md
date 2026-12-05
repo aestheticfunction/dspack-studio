@@ -25,6 +25,7 @@ Keep the composition workspace as the designer's home and keep the canvas primar
 | [critique/](critique/) | The independent critique, preserved unedited: [CRITIQUE.md](critique/CRITIQUE.md), [EVIDENCE.md](critique/EVIDENCE.md), the disposable [prototype](critique/prototype/index.html), screens |
 | [screens/](screens/) | Eight screenshots from the audit |
 | [d11a/](d11a/README.md) | D1.1a as implemented (experimental build): changes by item, the acceptance matrix, before and after measurements and screens, deviations, and the [walkthrough](d11a/WALKTHROUGH.md) for human sessions, which have not taken place |
+| [d11b/](d11b/README.md) | D1.1b as implemented, for independent review, not merged. It covers:<br>- the local demonstration runner and the connected workspace in a local-only artifact;<br>- the runner's boundaries, the acceptance matrix, negative controls, measurements, a report-only design review and limitations;<br>- the [walkthrough](d11b/WALKTHROUGH.md) for human sessions, which have not taken place.<br>D1.1b was authorized by the owner after D1.1a's acceptance. |
 
 Deliverables 1 and 2 of the planning brief (the S3 merge, its production verification and the preserved final S3 review) are in [../s3/README.md](../s3/README.md), section 19, and [../s3/final-review/](../s3/final-review/).
 

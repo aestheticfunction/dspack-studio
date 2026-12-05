@@ -2,6 +2,8 @@
 
 **Revised after the independent critique** (decisions 219 to 230; [REVISION.md](REVISION.md)). The version the critique reviewed is at `aff1cdb`. **Only D1.1a is authorized.** D1.1b, the local runner, any authority connection, D1.2, D1.3 and every later milestone are not.
 
+**Later (D1.1b):** D1.1a was accepted and merged (`5bc4eff`). The owner's decision "Final D1.1a acceptance and D1.1b implementation authorization" then authorized D1.1b and its local runner (PD4), within the boundaries of [PUBLICATION.md](PUBLICATION.md) section 6, together with the one boundary-test allowlist change. The implementation, for independent review, is in [d11b/](d11b/README.md). It was not authorized for merge, authority deployment, or any connection from the public Composer. D1.2, D1.3 and every later milestone remain unauthorized.
+
 ## 1. Capability map
 
 | # | Capability | Category | Notes |
@@ -35,7 +37,7 @@ Each ends in something a designer can evaluate.
 |---|---|---|---|---|
 | **0. Prototype test** (optional) | The critique's prototype with designers: compact status against the strip, "publish" wording, "screens in place" and "eligible to run" | The owner's permission before any participant is contacted (decision 21). **Not authorized** | The largest open wording and layout questions, before more code | No |
 | **D1.1a. A truthful workspace and a first success** | Section 3.1 | **Authorized** (decision 230). Experimental build only; no runner, no authority | "Is this a design tool, and do I know what state my screen is in?", by anyone with the static build | No |
-| **D1.1b. One real loop on the local test authority** | Section 3.2 | Separate authorization of the runner and of D1.1b (PD4). **Not authorized** | The walkthrough's goals G1 to G6 | No |
+| **D1.1b. One real loop on the local test authority** | Section 3.2 | Separate authorization of the runner and of D1.1b (PD4). **Authorized** by the owner's "Final D1.1a acceptance and D1.1b implementation authorization"; implemented for review in [d11b/](d11b/README.md), not merged | The walkthrough's goals G1 to G6 | No |
 | **D1.2. Agents and tasks in full** | The Agents view per group, A2UI version and test key, with the group's publication records; the staging pattern; a prototype of "publish what you tested" | D1.1b | "Can agents do this job, and if not, why, and what can I do?" | No |
 | **D1.3. One product** | Unified navigation; project-scoped persistence if the contract work is authorized; the Playground against the local authority with its completeness and run history | Decisions after D1.2 | Composer as one product | Decided then |
 | **Separate. Default-build cleanup** (PD9) | Remove the duplicate example banner; merge Preview and Flows or label the difference; move engineering terms behind Technical details | Its own authorization and production verification. **Not authorized** | The default build reads as a design tool | Yes, small |
@@ -73,7 +75,9 @@ In the experimental build only. Nothing reaches an authority, and nothing simula
 
 **After the independent review of D1.1a** ([d11a-review/](d11a-review/), ACCEPT WITH CONDITIONS): conditions C1 and C2 and the authorized copy refinements are corrected ([d11a/REMEDIATION.md](d11a/REMEDIATION.md)). Recorded for later D1 maintenance, not part of D1.1a: where the sample-collision notices appear and how they read; focus after withdrawal, after leaving the Corpus and after closing the phone sheet; both panels at 1440; the Playground listing every blocking version of a task at once (D1.2); "Compositions" naming three controls; "What changed" calling a text edit structural; a desktop entry to the guide, after the walkthrough's guide-use observation; and the content editor's separate "Apply" for element text (REMEDIATION.md, section 6).
 
-### 3.2 D1.1b: one real loop on the local test authority (not authorized)
+### 3.2 D1.1b: one real loop on the local test authority (authorized; implemented for review)
+
+**Authorized** by the owner's "Final D1.1a acceptance and D1.1b implementation authorization", after D1.1a was accepted and merged. The implementation, its acceptance matrix, negative controls, measurements and limitations are in [d11b/README.md](d11b/README.md). It awaits independent review and is not merged. The text below is the plan as it was recorded before that authorization.
 
 Recorded so that D1.1a does not foreclose it. It needs the runner (PD4) under the boundaries in [PUBLICATION.md](PUBLICATION.md) section 6, and its own authorization.
 
@@ -200,7 +204,7 @@ Prefixed **PD** so that they cannot be confused with S0's O1 to O14 (R27). PD1 t
 | PD1 | Direction: composition-centric authoring with a secondary agent perspective; no permanent lifecycle strip; version picker, one status sentence, at most one primary action, contextual Publish panel; the canvas stays the primary surface | **Decided** (220) |
 | PD2 | Scope: one truthful scope label at every supported width; the Library does not pretend to project-scoped persistence; full project integration D1.3 or later | **Decided** (221) |
 | PD3 | Navigation: segments Compositions, Playground, Agents; Corpus into reference material; no duplicated project navigation, banners or conflicting labels in the Library; no "Tasks" or "Sharing" destinations | **Decided** (221) |
-| PD4 | The local runner: accepted in principle for D1.1b, within PUBLICATION.md section 6; a separate local-only artifact or an enforceable deployment exclusion | **Accepted in principle; not authorized for implementation** (227) |
+| PD4 | The local runner: accepted in principle for D1.1b, within PUBLICATION.md section 6; a separate local-only artifact or an enforceable deployment exclusion | **Accepted in principle; not authorized for implementation** (227). **Later authorized for D1.1b** by the owner's "Final D1.1a acceptance and D1.1b implementation authorization" ([d11b/](d11b/README.md)) |
 | PD5 | Test people: a default synthetic person with author, approver and publisher; switching only in harness chrome, outside the product | **Accepted for D1.1b** (227) |
 | PD6 | Version selection: the highest-matching-version rule stays; no pre-publication review warning; rule, not known and observed statements; "Stop publishing" as the recovery; no "keep v4" | **Decided** (225) |
 | PD7 | Words: "Publish to", "Published to", "Stop publishing", "Agent group"; "Screens in place" and "Eligible to run" (which never guarantees execution); "Confirmation step, reviewed by engineering". Provisional until evaluated with designers | **Decided** (222) |

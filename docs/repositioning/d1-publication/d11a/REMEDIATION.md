@@ -25,7 +25,7 @@
 | A composition that already has a draft | Neither the primary nor the menu offers "Create draft" on v4, v3 or v1; one draft stored |
 | 820 and 390 px | The menu in the inspector's head; its item is at least 44 px high; Enter creates the draft, which is editable |
 
-**Failing first.** Against the reviewed build: 9 failed, 1 skipped (the withdrawn case at 1.0, by design), 2 passed (the "already has a draft" case, which asserts an absence). Every failure was the missing menu item ([remediation/c1-before.log](remediation/c1-before.log)). After the correction: all pass ([remediation/c1-after.log](remediation/c1-after.log)).
+**Failing first.** Against the reviewed build: 9 failed, 1 skipped (the withdrawn case at 1.0, by design), 2 passed (the "already has a draft" case, which asserts an absence). Every failure was the missing menu item ([remediation/c1-before.log.txt](remediation/c1-before.log.txt)). After the correction: all pass ([remediation/c1-after.log.txt](remediation/c1-after.log.txt)).
 
 ## 2. C2: the canvas starts within 200 px at 1280 × 800
 
@@ -41,7 +41,7 @@
 
 **The layout matrix** (`composer-d11a-remediation`, "C2"): at 1280 × 800, every sample composition (Hotel search, Hotel results, Estimate review, Project setup, Conversion review); approved where it has an approved version, then a draft, unchecked and checked; with no panel, Compositions or the inspector open (one side panel at a time at 1280); at the browser's own text widths and with the examples, the pill and the status sentence widened by 0.16 em per letter, beyond the row's spare room. It runs in both A2UI projects, in default font hinting and, in a separately launched browser, full hinting. Each case asserts: the frame within 200 px; the pill and the tools on the examples' line; the examples on one row; the selected example fully visible; every example beyond an edge announced by that edge. A further test reproduces the review's two 214 px cases by name, and another drives the scrolling examples by keyboard and checks the selected one after a panel change and a reload.
 
-**Failing first.** Against the build with C1 and without C2, every C2 test failed in both projects ([remediation/c2-before.log](remediation/c2-before.log)). The matrix reproduced the review's cases independently:
+**Failing first.** Against the build with C1 and without C2, every C2 test failed in both projects ([remediation/c2-before.log.txt](remediation/c2-before.log.txt)). The matrix reproduced the review's cases independently:
 
 | Case at 1280 × 800 | Default hinting | Full hinting |
 |---|---|---|
@@ -147,11 +147,11 @@ Local, on the corrected head, against `apps/composer/out-experimental` built fro
 
 | Check | Result |
 |---|---|
-| C1 failing first | Before: 9 failed, 1 skipped by design, 2 passed (absence cases). After: all pass ([c1-before.log](remediation/c1-before.log), [c1-after.log](remediation/c1-after.log)) |
-| C2 failing first | Before: all 8 C2 tests failed (both A2UI projects); the 214 px cases reproduced ([c2-before.log](remediation/c2-before.log)). After: all pass |
+| C1 failing first | Before: 9 failed, 1 skipped by design, 2 passed (absence cases). After: all pass ([c1-before.log.txt](remediation/c1-before.log.txt), [c1-after.log.txt](remediation/c1-after.log.txt)) |
+| C2 failing first | Before: all 8 C2 tests failed (both A2UI projects); the 214 px cases reproduced ([c2-before.log.txt](remediation/c2-before.log.txt)). After: all pass |
 | Experimental browser suite, default hinting, both A2UI projects | **407 passed, 3 skipped**: the earlier skip, and two of this remediation's own by design (the withdrawn case and the device-approved Agents row need A2UI 0.9.1) |
-| The same, full font hinting | 375 passed, 1 skipped, 2 failed: both the AC1 test, which that run loaded before its superseded sentence was updated. Re-run with the remediation spec added: `composer-d11a` and `composer-d11a-remediation` **63 passed, 3 skipped** ([after-full-hinting-focused.log](remediation/after-full-hinting-focused.log)) |
-| Remediation, library and discovery specs, default hinting | 108 passed, 2 skipped ([after-default-focused.log](remediation/after-default-focused.log)) |
+| The same, full font hinting | 375 passed, 1 skipped, 2 failed: both the AC1 test, which that run loaded before its superseded sentence was updated. Re-run with the remediation spec added: `composer-d11a` and `composer-d11a-remediation` **63 passed, 3 skipped** ([after-full-hinting-focused.log.txt](remediation/after-full-hinting-focused.log.txt)) |
+| Remediation, library and discovery specs, default hinting | 108 passed, 2 skipped ([after-default-focused.log.txt](remediation/after-default-focused.log.txt)) |
 | Composer unit tests | 873 passed, including the sample world's AC18 hash test: Hotel results v3 and v4 still hash to the registry's entries |
 | Typecheck | clean |
 | Default build and `check-default-artifact` | 30 files clean of 85 markers: nothing experimental in the default artifact |

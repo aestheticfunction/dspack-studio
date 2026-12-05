@@ -1,0 +1,528 @@
+
+ RUN  v3.2.7 apps/composer
+
+ ✓ experimental/workspace/connected/model.test.ts > place (PD14): a version is its id, its number and its final content > a draft is a draft wherever it came from, and its hash is never compared 1ms
+ ✓ experimental/workspace/connected/model.test.ts > place (PD14): a version is its id, its number and its final content > a final version is not sent, stored with exactly this content, or in conflict; unknown before the first answer 0ms
+ ✓ experimental/workspace/connected/model.test.ts > the status sentence and its one primary action > AC10: a version final on this device reads not sent, with Send for approval 0ms
+ ✓ experimental/workspace/connected/model.test.ts > the status sentence and its one primary action > a version that asks for a private value is never offered Send 0ms
+ ✓ experimental/workspace/connected/model.test.ts > the status sentence and its one primary action > AC4 and AC26: approved for 0.9.1 and viewed in 1.0 reads approved for 0.9.1, not for 1.0, and Approve names 1.0 0ms
+ ✓ experimental/workspace/connected/model.test.ts > the status sentence and its one primary action > AC5: a person who may not approve is offered Copy approval request, never Approve 0ms
+ ✓ experimental/workspace/connected/model.test.ts > the status sentence and its one primary action > AC19 and AC20: a different version under the same number is a conflict, offered the next number 0ms
+ ✓ experimental/workspace/connected/model.test.ts > the status sentence and its one primary action > AC21: a write whose answer was lost reads outcome not known, with Check now, whatever else is held 0ms
+ ✓ experimental/workspace/connected/model.test.ts > the status sentence and its one primary action > a send whose second call did not run reads that the authority's checks did not run 0ms
+ ✓ experimental/workspace/connected/model.test.ts > the status sentence and its one primary action > AC11: unreachable, it keeps the last answer, dated and marked old 1ms
+ ✓ experimental/workspace/connected/model.test.ts > the status sentence and its one primary action > a page left open across a reset or person switch is told to reload, and nothing else 0ms
+ ✓ experimental/workspace/connected/model.test.ts > the status sentence and its one primary action > AC7: withdrawn reads no agent gets it, with Restore 0ms
+ ✓ experimental/workspace/connected/model.test.ts > the status sentence and its one primary action > published, before anyone asks: says so, and offers to ask (never 'agents get it') 0ms
+ ✓ experimental/workspace/connected/model.test.ts > the status sentence and its one primary action > AC8: published and selected, but stopped by the confirmation step: not eligible, with Stop publishing 0ms
+ ✓ experimental/workspace/connected/model.test.ts > the status sentence and its one primary action > superseded: agents get a newer version instead; Open it when the Library has it 0ms
+ ✓ experimental/workspace/connected/model.test.ts > the status sentence and its one primary action > an observation from before a publication change is not used for the sentence 0ms
+ ✓ experimental/workspace/connected/model.test.ts > the status sentence and its one primary action > AC26: a live publication in the other A2UI version does not make this one published 0ms
+ ✓ experimental/workspace/connected/model.test.ts > the status sentence and its one primary action > live only when agents are offered it and the task can run 0ms
+ ✓ experimental/workspace/connected/model.test.ts > the status sentence and its one primary action > AC9 and AC25: no primary action reviews or certifies anything 1ms
+ ✓ experimental/workspace/connected/model.test.ts > what agents get: the five levels (PD19) > published, offered, selected, ready, and not executable for want of a reviewed confirmation step 1ms
+ ✓ experimental/workspace/connected/model.test.ts > what agents get: the five levels (PD19) > AC23: a missing screen is never ready, and says it is missing 0ms
+ ✓ experimental/workspace/connected/model.test.ts > what agents get: the five levels (PD19) > AC22: a find-only key's refusal is held as that key's answer, not as the task's 0ms
+ ✓ experimental/workspace/connected/model.test.ts > what agents get: the five levels (PD19) > offered means this exact content: the same number with other content is not this version 0ms
+ ✓ experimental/workspace/connected/model.test.ts > what agents get: the five levels (PD19) > a confirmation state the page does not know is not drawn as any status (R29) 0ms
+ ✓ experimental/workspace/connected/model.test.ts > what agents get: the five levels (PD19) > discovery refused for the key: offered is unknown, not false 0ms
+ ✓ experimental/workspace/connected/model.test.ts > what agents get: the five levels (PD19) > a version not offered, or offered only as an older exact version, reads so 0ms
+ ✓ experimental/workspace/connected/model.test.ts > B4: offered is per A2UI version, and needs the exact stored content > asked in 0.9.1: v4 is offered, exactly this version 0ms
+ × experimental/workspace/connected/model.test.ts > B4: offered is per A2UI version, and needs the exact stored content > asked in 1.0: v4 is not offered, and an entry for 0.9.1 is not listed as one for 1.0 6ms
+   → expected true to be false // Object.is equality
+ × experimental/workspace/connected/model.test.ts > B4: offered is per A2UI version, and needs the exact stored content > the same holds for concierge-staging: its own answer, in its own A2UI version 3ms
+   → expected { published: [], offered: true, …(3) } to match object { offered: false, offeredVersions: [] }
+(3 matching properties omitted from actual)
+ × experimental/workspace/connected/model.test.ts > B4: offered is per A2UI version, and needs the exact stored content > without the stored content hash, nothing is called this exact version 0ms
+   → expected true to be false // Object.is equality
+ × experimental/workspace/connected/model.test.ts > B1: the status sentence and its Stop publishing action name the same group > one group: the sentence and the action name it 1ms
+   → expected 'Published · agents are told they can’…' to be 'Published to concierge-test · agents …' // Object.is equality
+ × experimental/workspace/connected/model.test.ts > B1: the status sentence and its Stop publishing action name the same group > two groups, concierge-staging asked: the sentence and the action are about concierge-staging, never the first record 2ms
+   → expected 'Published · agents are told they can’…' to be 'Published to concierge-test and conci…' // Object.is equality
+ × experimental/workspace/connected/model.test.ts > B1: the status sentence and its Stop publishing action name the same group > two groups, nobody asked: See what agents get names the group it asks 1ms
+   → expected { kind: 'ask', …(1) } to deeply equal { kind: 'ask', …(1) }
+ × experimental/workspace/connected/model.test.ts > B1: the status sentence and its Stop publishing action name the same group > two groups: what agents get is said for the group that was asked 0ms
+   → expected 'Published to concierge-test and conci…' to be 'Published to concierge-test and conci…' // Object.is equality
+ × experimental/workspace/connected/model.test.ts > B1: the status sentence and its Stop publishing action name the same group > an unresolved write names what it was, with its own A2UI version and group 0ms
+   → expected 'Sending sent · outcome not known' to be 'Sent for approval · outcome not known' // Object.is equality
+ ✓ experimental/workspace/connected/model.test.ts > the approval request (AC5) > names exactly what is asked: the composition, number, content hash and A2UI version, and that it is synthetic 0ms
+ × experimental/workspace/connected/connection.test.ts > B1: a lost Publish is settled by the intended group's records only > lost before forwarding while concierge-test is live: no live publication to concierge-staging is recorded 10ms
+   → expected 'The publication records show v4 publi…' to be 'No live publication of v4 to concierg…' // Object.is equality
+ × experimental/workspace/connected/connection.test.ts > B1: a lost Publish is settled by the intended group's records only > lost after forwarding: the records now show v4 published to concierge-staging 1ms
+   → expected 'The publication records show v4 publi…' to be 'The records now show v4 published to …' // Object.is equality
+ × experimental/workspace/connected/connection.test.ts > B1: a lost Stop publishing is settled by the targeted publication only > lost before forwarding, with concierge-test still live: The targeted publication of v4 to concierge-staging for A2UI 0.9.1 is still live. 2ms
+   → expected 'The publication records still show v4…' to be 'The targeted publication of v4 to con…' // Object.is equality
+ × experimental/workspace/connected/connection.test.ts > B1: a lost Stop publishing is settled by the targeted publication only > lost after forwarding, with concierge-test still live: The targeted publication of v4 to concierge-staging for A2UI 0.9.1 is now ended (ended by a person). 3ms
+   → expected 'The publication records still show v4…' to be 'The targeted publication of v4 to con…' // Object.is equality
+ × experimental/workspace/connected/connection.test.ts > B1: a lost Stop publishing is settled by the targeted publication only > the targeted publication ended, and another publication to the same group was made since: both are said, apart 1ms
+   → expected 'The publication records still show v4…' to be 'The targeted publication of v4 to con…' // Object.is equality
+ × experimental/workspace/connected/connection.test.ts > B1: one unresolved write per version; nothing else is sent for it until it is settled > every other write for the version is refused before it is sent, and the first marker stays as it was 2ms
+   → expected 14 to be 1 // Object.is equality
+ × experimental/workspace/connected/connection.test.ts > B2: a settlement says what is true now > an approval lost before forwarding, then made from another tab: v4 is now approved; nothing says which request did it 1ms
+   → expected 'The authority’s state reads v4 approv…' to be 'v4 is now approved for A2UI 1.0 on th…' // Object.is equality
+ × experimental/workspace/connected/connection.test.ts > B2: a settlement says what is true now > send lost before forwarding: The authority doesn’t store a v4 now. 0ms
+   → expected 'The authority doesn’t store v4: the s…' to be 'The authority doesn’t store a v4 now.' // Object.is equality
+ × experimental/workspace/connected/connection.test.ts > B2: a settlement says what is true now > send lost after forwarding: The authority now stores v4 with exactly this content. Its checks for A2UI 0.9.1 haven’t run in this session. 1ms
+   → expected 'The authority stores v4 with exactly …' to be 'The authority now stores v4 with exac…' // Object.is equality
+ × experimental/workspace/connected/connection.test.ts > B2: a settlement says what is true now > approve lost before forwarding: v4 isn’t approved for A2UI 1.0 on the authority now. 1ms
+   → expected 'The authority’s state reads v4 not ap…' to be 'v4 isn’t approved for A2UI 1.0 on the…' // Object.is equality
+ × experimental/workspace/connected/connection.test.ts > B2: a settlement says what is true now > approve lost after forwarding: v4 is now approved for A2UI 1.0 on the authority. 0ms
+   → expected 'The authority’s state reads v4 approv…' to be 'v4 is now approved for A2UI 1.0 on th…' // Object.is equality
+ × experimental/workspace/connected/connection.test.ts > B2: a settlement says what is true now > withdraw lost before forwarding: v4’s approval isn’t withdrawn on the authority now. 0ms
+   → expected 'The authority’s state reads v4 not wi…' to be 'v4’s approval isn’t withdrawn on the …' // Object.is equality
+ × experimental/workspace/connected/connection.test.ts > B2: a settlement says what is true now > withdraw lost after forwarding: v4’s approval is now withdrawn on the authority. No live publication of v4 is recorded now. 1ms
+   → expected 'The authority’s state reads v4’s appr…' to be 'v4’s approval is now withdrawn on the…' // Object.is equality
+ × experimental/workspace/connected/connection.test.ts > B2: a settlement says what is true now > restore lost before and after forwarding: the approval as it stands now 1ms
+   → expected 'The authority’s state reads v4 still …' to be 'v4’s approval is still withdrawn on t…' // Object.is equality
+ ✓ experimental/workspace/connected/connection.test.ts > B2: a settlement says what is true now > a validation can't be read back: a lost one is said so, leaves no marker, and a new check can be asked for 1ms
+ × experimental/workspace/connected/connection.test.ts > B2: nothing is settled against another demonstration or another person > after a demonstration reset, Check now keeps the marker and says the outcome stays unknown 1ms
+   → expected 'The publication records show v4 publi…' to be 'The demonstration was reset, or the t…' // Object.is equality
+ × experimental/workspace/connected/connection.test.ts > B2: nothing is settled against another demonstration or another person > after a person switch, Check now keeps the marker and says the outcome stays unknown 1ms
+   → expected 'The publication records show v4 publi…' to be 'The demonstration was reset, or the t…' // Object.is equality
+ × experimental/workspace/connected/connection.test.ts > B2: the marker survives an A2UI switch and a reload, in this tab only > the same connection serves the page across an A2UI switch: the marker keeps its own A2UI version and target 0ms
+   → expected 'The authority’s state reads v4 not ap…' to be 'v4 isn’t approved for A2UI 1.0 on the…' // Object.is equality
+ × experimental/workspace/connected/connection.test.ts > B2: the marker survives an A2UI switch and a reload, in this tab only > a reload in the same demonstration, as the same person: the marker is back, and Check now settles it 2ms
+   → expected undefined to match object { kind: 'uncertain', …(4) }
+ × experimental/workspace/connected/connection.test.ts > B2: the marker survives an A2UI switch and a reload, in this tab only > a reload after a reset: the earlier write is disclosed as unknown, never settled from the new demonstration, and blocks nothing 1ms
+   → expected undefined to deeply equal [ ObjectContaining{…} ]
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 27 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/workspace/connected/connection.test.ts > B1: a lost Publish is settled by the intended group's records only > lost before forwarding while concierge-test is live: no live publication to concierge-staging is recorded
+AssertionError: expected 'The publication records show v4 publi…' to be 'No live publication of v4 to concierg…' // Object.is equality
+
+Expected: "No live publication of v4 to concierge-staging for A2UI 0.9.1 is currently recorded."
+Received: "The publication records show v4 published for A2UI 0.9.1: the publication happened."
+
+ ❯ experimental/workspace/connected/connection.test.ts:138:20
+    136|     expect(pending(c)).toMatchObject({ kind: "uncertain", action: "pub…
+    137|     const o = await c.checkNow(T);
+    138|     expect(o.text).toBe("No live publication of v4 to concierge-stagin…
+       |                    ^
+    139|     expect(w.pubs.filter((r) => r.audienceId === STAGING)).toEqual([]);
+    140|     expect(pending(c)).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/27]⎯
+
+ FAIL  experimental/workspace/connected/connection.test.ts > B1: a lost Publish is settled by the intended group's records only > lost after forwarding: the records now show v4 published to concierge-staging
+AssertionError: expected 'The publication records show v4 publi…' to be 'The records now show v4 published to …' // Object.is equality
+
+Expected: "The records now show v4 published to concierge-staging for A2UI 0.9.1."
+Received: "The publication records show v4 published for A2UI 0.9.1: the publication happened."
+
+ ❯ experimental/workspace/connected/connection.test.ts:148:20
+    146|     await c.publish(T, "0.9.1", "concierge-staging");
+    147|     const o = await c.checkNow(T);
+    148|     expect(o.text).toBe("The records now show v4 published to concierg…
+       |                    ^
+    149|     expect(o.text).not.toMatch(CAUSAL);
+    150|     expect(staging(w)).toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/27]⎯
+
+ FAIL  experimental/workspace/connected/connection.test.ts > B1: a lost Stop publishing is settled by the targeted publication only > lost before forwarding, with concierge-test still live: The targeted publication of v4 to concierge-staging for A2UI 0.9.1 is still live.
+ FAIL  experimental/workspace/connected/connection.test.ts > B1: a lost Stop publishing is settled by the targeted publication only > lost after forwarding, with concierge-test still live: The targeted publication of v4 to concierge-staging for A2UI 0.9.1 is now ended (ended by a person).
+AssertionError: expected 'The publication records still show v4…' to be 'The targeted publication of v4 to con…' // Object.is equality
+
+Expected: "The targeted publication of v4 to concierge-staging for A2UI 0.9.1 is still live."
+Received: "The publication records still show v4 published for A2UI 0.9.1: stopping did not happen. Stopping again is safe."
+
+ ❯ experimental/workspace/connected/connection.test.ts:169:22
+    167|       expect(pending(c)).toMatchObject({ kind: "uncertain", action: "s…
+    168|       const o = await c.checkNow(T);
+    169|       expect(o.text).toBe(expected);
+       |                      ^
+    170|       expect(o.text).not.toMatch(CAUSAL);
+    171|       // The authority, read independently: only the targeted record c…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/27]⎯
+
+ FAIL  experimental/workspace/connected/connection.test.ts > B1: a lost Stop publishing is settled by the targeted publication only > the targeted publication ended, and another publication to the same group was made since: both are said, apart
+AssertionError: expected 'The publication records still show v4…' to be 'The targeted publication of v4 to con…' // Object.is equality
+
+Expected: "The targeted publication of v4 to concierge-staging for A2UI 0.9.1 is now ended (ended by a person). A different publication of v4 to concierge-staging for A2UI 0.9.1 is live now."
+Received: "The publication records still show v4 published for A2UI 0.9.1: stopping did not happen. Stopping again is safe."
+
+ ❯ experimental/workspace/connected/connection.test.ts:187:20
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/27]⎯
+
+ FAIL  experimental/workspace/connected/connection.test.ts > B1: one unresolved write per version; nothing else is sent for it until it is settled > every other write for the version is refused before it is sent, and the first marker stays as it was
+AssertionError: expected 14 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 14
+
+ ❯ experimental/workspace/connected/connection.test.ts:210:31
+    208|       await c.runChecks(T, "1.0"),
+    209|     ];
+    210|     expect(w.received.length).toBe(before);
+       |                               ^
+    211|     for (const a of attempts) expect(a.text).toMatch(/^Not sent: appro…
+    212|     expect(pending(c)).toEqual(first);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/27]⎯
+
+ FAIL  experimental/workspace/connected/connection.test.ts > B2: a settlement says what is true now > an approval lost before forwarding, then made from another tab: v4 is now approved; nothing says which request did it
+AssertionError: expected 'The authority’s state reads v4 approv…' to be 'v4 is now approved for A2UI 1.0 on th…' // Object.is equality
+
+Expected: "v4 is now approved for A2UI 1.0 on the authority."
+Received: "The authority’s state reads v4 approved for A2UI 1.0: the approval happened."
+
+ ❯ experimental/workspace/connected/connection.test.ts:225:20
+    223|     w.approvals["1.0"] = "approved"; // another tab
+    224|     const o = await c.checkNow(T);
+    225|     expect(o.text).toBe("v4 is now approved for A2UI 1.0 on the author…
+       |                    ^
+    226|   });
+    227| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/27]⎯
+
+ FAIL  experimental/workspace/connected/connection.test.ts > B2: a settlement says what is true now > send lost before forwarding: The authority doesn’t store a v4 now.
+AssertionError: expected 'The authority doesn’t store v4: the s…' to be 'The authority doesn’t store a v4 now.' // Object.is equality
+
+Expected: "The authority doesn’t store a v4 now."
+Received: "The authority doesn’t store v4: the send did not happen. Sending again is safe."
+
+ ❯ experimental/workspace/connected/connection.test.ts:244:22
+    242|       const writes = w.received.filter((r) => r.name === name).length;
+    243|       const o = await c.checkNow(T);
+    244|       expect(o.text).toBe(expected);
+       |                      ^
+    245|       expect(o.text).not.toMatch(CAUSAL);
+    246|       // Never retried: Check now reads, and sends nothing.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/27]⎯
+
+ FAIL  experimental/workspace/connected/connection.test.ts > B2: a settlement says what is true now > send lost after forwarding: The authority now stores v4 with exactly this content. Its checks for A2UI 0.9.1 haven’t run in this session.
+AssertionError: expected 'The authority stores v4 with exactly …' to be 'The authority now stores v4 with exac…' // Object.is equality
+
+Expected: "The authority now stores v4 with exactly this content. Its checks for A2UI 0.9.1 haven’t run in this session."
+Received: "The authority stores v4 with exactly this content: the send happened. Its checks have not run in this session."
+
+ ❯ experimental/workspace/connected/connection.test.ts:244:22
+    242|       const writes = w.received.filter((r) => r.name === name).length;
+    243|       const o = await c.checkNow(T);
+    244|       expect(o.text).toBe(expected);
+       |                      ^
+    245|       expect(o.text).not.toMatch(CAUSAL);
+    246|       // Never retried: Check now reads, and sends nothing.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/27]⎯
+
+ FAIL  experimental/workspace/connected/connection.test.ts > B2: a settlement says what is true now > approve lost before forwarding: v4 isn’t approved for A2UI 1.0 on the authority now.
+AssertionError: expected 'The authority’s state reads v4 not ap…' to be 'v4 isn’t approved for A2UI 1.0 on the…' // Object.is equality
+
+Expected: "v4 isn’t approved for A2UI 1.0 on the authority now."
+Received: "The authority’s state reads v4 not approved for A2UI 1.0: the approval did not happen. Approving again is safe."
+
+ ❯ experimental/workspace/connected/connection.test.ts:244:22
+    242|       const writes = w.received.filter((r) => r.name === name).length;
+    243|       const o = await c.checkNow(T);
+    244|       expect(o.text).toBe(expected);
+       |                      ^
+    245|       expect(o.text).not.toMatch(CAUSAL);
+    246|       // Never retried: Check now reads, and sends nothing.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/27]⎯
+
+ FAIL  experimental/workspace/connected/connection.test.ts > B2: a settlement says what is true now > approve lost after forwarding: v4 is now approved for A2UI 1.0 on the authority.
+AssertionError: expected 'The authority’s state reads v4 approv…' to be 'v4 is now approved for A2UI 1.0 on th…' // Object.is equality
+
+Expected: "v4 is now approved for A2UI 1.0 on the authority."
+Received: "The authority’s state reads v4 approved for A2UI 1.0: the approval happened."
+
+ ❯ experimental/workspace/connected/connection.test.ts:244:22
+    242|       const writes = w.received.filter((r) => r.name === name).length;
+    243|       const o = await c.checkNow(T);
+    244|       expect(o.text).toBe(expected);
+       |                      ^
+    245|       expect(o.text).not.toMatch(CAUSAL);
+    246|       // Never retried: Check now reads, and sends nothing.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/27]⎯
+
+ FAIL  experimental/workspace/connected/connection.test.ts > B2: a settlement says what is true now > withdraw lost before forwarding: v4’s approval isn’t withdrawn on the authority now.
+AssertionError: expected 'The authority’s state reads v4 not wi…' to be 'v4’s approval isn’t withdrawn on the …' // Object.is equality
+
+Expected: "v4’s approval isn’t withdrawn on the authority now."
+Received: "The authority’s state reads v4 not withdrawn: the withdrawal did not happen. Withdrawing again is safe."
+
+ ❯ experimental/workspace/connected/connection.test.ts:244:22
+    242|       const writes = w.received.filter((r) => r.name === name).length;
+    243|       const o = await c.checkNow(T);
+    244|       expect(o.text).toBe(expected);
+       |                      ^
+    245|       expect(o.text).not.toMatch(CAUSAL);
+    246|       // Never retried: Check now reads, and sends nothing.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/27]⎯
+
+ FAIL  experimental/workspace/connected/connection.test.ts > B2: a settlement says what is true now > withdraw lost after forwarding: v4’s approval is now withdrawn on the authority. No live publication of v4 is recorded now.
+AssertionError: expected 'The authority’s state reads v4’s appr…' to be 'v4’s approval is now withdrawn on the…' // Object.is equality
+
+Expected: "v4’s approval is now withdrawn on the authority. No live publication of v4 is recorded now."
+Received: "The authority’s state reads v4’s approval withdrawn: the withdrawal happened, and its publications ended."
+
+ ❯ experimental/workspace/connected/connection.test.ts:244:22
+    242|       const writes = w.received.filter((r) => r.name === name).length;
+    243|       const o = await c.checkNow(T);
+    244|       expect(o.text).toBe(expected);
+       |                      ^
+    245|       expect(o.text).not.toMatch(CAUSAL);
+    246|       // Never retried: Check now reads, and sends nothing.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/27]⎯
+
+ FAIL  experimental/workspace/connected/connection.test.ts > B2: a settlement says what is true now > restore lost before and after forwarding: the approval as it stands now
+AssertionError: expected 'The authority’s state reads v4 still …' to be 'v4’s approval is still withdrawn on t…' // Object.is equality
+
+Expected: "v4’s approval is still withdrawn on the authority."
+Received: "The authority’s state reads v4 still withdrawn: the restoration did not happen. Restoring again is safe now."
+
+ ❯ experimental/workspace/connected/connection.test.ts:261:42
+    259|       w.lose = { name: "restore", when };
+    260|       await c.restore(T, "0.9.1");
+    261|       expect((await c.checkNow(T)).text).toBe(expected);
+       |                                          ^
+    262|     }
+    263|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/27]⎯
+
+ FAIL  experimental/workspace/connected/connection.test.ts > B2: nothing is settled against another demonstration or another person > after a demonstration reset, Check now keeps the marker and says the outcome stays unknown
+ FAIL  experimental/workspace/connected/connection.test.ts > B2: nothing is settled against another demonstration or another person > after a person switch, Check now keeps the marker and says the outcome stays unknown
+AssertionError: expected 'The publication records show v4 publi…' to be 'The demonstration was reset, or the t…' // Object.is equality
+
+Expected: "The demonstration was reset, or the test person changed, after publishing v4 to concierge-staging for A2UI 0.9.1 was sent. Its outcome stays unknown: Composer doesn’t read it from another demonstration or as another person."
+Received: "The publication records show v4 published for A2UI 0.9.1: the publication happened."
+
+ ❯ experimental/workspace/connected/connection.test.ts:286:22
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/27]⎯
+
+ FAIL  experimental/workspace/connected/connection.test.ts > B2: the marker survives an A2UI switch and a reload, in this tab only > the same connection serves the page across an A2UI switch: the marker keeps its own A2UI version and target
+AssertionError: expected 'The authority’s state reads v4 not ap…' to be 'v4 isn’t approved for A2UI 1.0 on the…' // Object.is equality
+
+Expected: "v4 isn’t approved for A2UI 1.0 on the authority now."
+Received: "The authority’s state reads v4 not approved for A2UI 1.0: the approval did not happen. Approving again is safe."
+
+ ❯ experimental/workspace/connected/connection.test.ts:303:40
+    301|     await c.refresh();
+    302|     expect(pending(c)).toMatchObject({ action: "approve", protocol: "1…
+    303|     expect((await c.checkNow(T)).text).toBe("v4 isn’t approved for A2U…
+       |                                        ^
+    304|   });
+    305| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/27]⎯
+
+ FAIL  experimental/workspace/connected/connection.test.ts > B2: the marker survives an A2UI switch and a reload, in this tab only > a reload in the same demonstration, as the same person: the marker is back, and Check now settles it
+AssertionError: expected undefined to match object { kind: 'uncertain', …(4) }
+
+- Expected: 
+{
+  "action": "publish",
+  "audience": {
+    "slug": "concierge-staging",
+  },
+  "kind": "uncertain",
+  "protocol": "0.9.1",
+  "restored": true,
+}
+
++ Received: 
+undefined
+
+ ❯ experimental/workspace/connected/connection.test.ts:312:31
+    310|     const reloaded = new Connection(w.client(), storage as never);
+    311|     await reloaded.refresh();
+    312|     expect(pending(reloaded)).toMatchObject({ kind: "uncertain", actio…
+       |                               ^
+    313|     expect((await reloaded.checkNow(T)).text).toBe("No live publicatio…
+    314|     // Settled: a further reload has nothing to disclose.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/27]⎯
+
+ FAIL  experimental/workspace/connected/connection.test.ts > B2: the marker survives an A2UI switch and a reload, in this tab only > a reload after a reset: the earlier write is disclosed as unknown, never settled from the new demonstration, and blocks nothing
+AssertionError: expected undefined to deeply equal [ ObjectContaining{…} ]
+
+- Expected: 
+[
+  ObjectContaining {
+    "action": "publish",
+    "audience": ObjectContaining {
+      "slug": "concierge-staging",
+    },
+    "target": ObjectContaining {
+      "id": "hotel-results",
+      "version": 4,
+    },
+  },
+]
+
++ Received: 
+undefined
+
+ ❯ experimental/workspace/connected/connection.test.ts:329:41
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/27]⎯
+
+ FAIL  experimental/workspace/connected/model.test.ts > B4: offered is per A2UI version, and needs the exact stored content > asked in 1.0: v4 is not offered, and an entry for 0.9.1 is not listed as one for 1.0
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ experimental/workspace/connected/model.test.ts:286:23
+    284|   it("asked in 1.0: v4 is not offered, and an entry for 0.9.1 is not l…
+    285|     const l = levelsOf(asked("1.0"), final(4), A, pubs([{}]), names);
+    286|     expect(l.offered).toBe(false);
+       |                       ^
+    287|     expect(l.offeredVersions).toEqual([]);
+    288|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/27]⎯
+
+ FAIL  experimental/workspace/connected/model.test.ts > B4: offered is per A2UI version, and needs the exact stored content > the same holds for concierge-staging: its own answer, in its own A2UI version
+AssertionError: expected { published: [], offered: true, …(3) } to match object { offered: false, offeredVersions: [] }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "offered": false,
+-   "offeredVersions": [],
++   "offered": true,
++   "offeredVersions": [
++     4,
++   ],
+  }
+
+ ❯ experimental/workspace/connected/model.test.ts:293:86
+    291|     const staging = pubs([{ audienceId: id(11) }]);
+    292|     expect(levelsOf(asked("0.9.1", "concierge-staging"), final(4), A, …
+    293|     expect(levelsOf(asked("1.0", "concierge-staging"), final(4), A, st…
+       |                                                                                      ^
+    294|   });
+    295| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/27]⎯
+
+ FAIL  experimental/workspace/connected/model.test.ts > B4: offered is per A2UI version, and needs the exact stored content > without the stored content hash, nothing is called this exact version
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ experimental/workspace/connected/model.test.ts:298:23
+    296|   it("without the stored content hash, nothing is called this exact ve…
+    297|     const l = levelsOf(observation({}), final(4), null, pubs([{}]), na…
+    298|     expect(l.offered).toBe(false);
+       |                       ^
+    299|     expect(l.tasks[0]!.selectedThis).toBe(false);
+    300|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/27]⎯
+
+ FAIL  experimental/workspace/connected/model.test.ts > B1: the status sentence and its Stop publishing action name the same group > one group: the sentence and the action name it
+AssertionError: expected 'Published · agents are told they can’…' to be 'Published to concierge-test · agents …' // Object.is equality
+
+Expected: "Published to concierge-test · agents there are told they can’t run Hotel booking"
+Received: "Published · agents are told they can’t run Hotel booking"
+
+ ❯ experimental/workspace/connected/model.test.ts:313:24
+    311|   it("one group: the sentence and the action name it", () => {
+    312|     const s = statusOf(input({ place: storedHere, publications: pubs([…
+    313|     expect(s.sentence).toBe("Published to concierge-test · agents ther…
+       |                        ^
+    314|     expect(s.primary).toMatchObject({ kind: "stop-publishing", label: …
+    315|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/27]⎯
+
+ FAIL  experimental/workspace/connected/model.test.ts > B1: the status sentence and its Stop publishing action name the same group > two groups, concierge-staging asked: the sentence and the action are about concierge-staging, never the first record
+AssertionError: expected 'Published · agents are told they can’…' to be 'Published to concierge-test and conci…' // Object.is equality
+
+Expected: "Published to concierge-test and concierge-staging · in concierge-staging, agents are told they can’t run Hotel booking"
+Received: "Published · agents are told they can’t run Hotel booking"
+
+ ❯ experimental/workspace/connected/model.test.ts:319:24
+    317|   it("two groups, concierge-staging asked: the sentence and the action…
+    318|     const s = statusOf(input({ place: storedHere, publications: two, o…
+    319|     expect(s.sentence).toBe("Published to concierge-test and concierge…
+       |                        ^
+    320|     expect(s.primary).toMatchObject({ kind: "stop-publishing", label: …
+    321|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/27]⎯
+
+ FAIL  experimental/workspace/connected/model.test.ts > B1: the status sentence and its Stop publishing action name the same group > two groups, nobody asked: See what agents get names the group it asks
+AssertionError: expected { kind: 'ask', …(1) } to deeply equal { kind: 'ask', …(1) }
+
+- Expected
++ Received
+
+  {
+    "kind": "ask",
+-   "label": "See what agents get in concierge-test",
++   "label": "See what agents get",
+  }
+
+ ❯ experimental/workspace/connected/model.test.ts:324:79
+    322| 
+    323|   it("two groups, nobody asked: See what agents get names the group it…
+    324|     expect(statusOf(input({ place: storedHere, publications: two })).p…
+       |                                                                               ^
+    325|   });
+    326| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/27]⎯
+
+ FAIL  experimental/workspace/connected/model.test.ts > B1: the status sentence and its Stop publishing action name the same group > two groups: what agents get is said for the group that was asked
+AssertionError: expected 'Published to concierge-test and conci…' to be 'Published to concierge-test and conci…' // Object.is equality
+
+Expected: "Published to concierge-test and concierge-staging · in concierge-staging, agents get this version"
+Received: "Published to concierge-test and concierge-staging · agents get this version"
+
+ ❯ experimental/workspace/connected/model.test.ts:331:24
+    329|     o.group = "concierge-staging";
+    330|     const s = statusOf(input({ place: storedHere, publications: two, o…
+    331|     expect(s.sentence).toBe("Published to concierge-test and concierge…
+       |                        ^
+    332|   });
+    333| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/27]⎯
+
+ FAIL  experimental/workspace/connected/model.test.ts > B1: the status sentence and its Stop publishing action name the same group > an unresolved write names what it was, with its own A2UI version and group
+AssertionError: expected 'Sending sent · outcome not known' to be 'Sent for approval · outcome not known' // Object.is equality
+
+Expected: "Sent for approval · outcome not known"
+Received: "Sending sent · outcome not known"
+
+ ❯ experimental/workspace/connected/model.test.ts:346:128
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/27]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  27 failed | 29 passed (56)
+   Start at  12:20:08
+   Duration  1.50s (transform 2.06s, setup 0ms, collect 2.11s, tests 53ms, environment 0ms, prepare 597ms)
+

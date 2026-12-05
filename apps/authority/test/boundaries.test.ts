@@ -26,7 +26,7 @@ const REPO = join(ROOT, "../..");
 const read = (p: string) => readFileSync(join(REPO, p), "utf8");
 const sha = (p: string) => createHash("sha256").update(readFileSync(join(REPO, p))).digest("hex");
 const files = (dir: string, re: RegExp): string[] =>
-  readdirSync(join(REPO, dir), { withFileTypes: true }).flatMap((e) => (e.name === "node_modules" || e.name.startsWith(".") || e.name === "out" || e.name === "out-experimental" ? [] : e.isDirectory() ? files(join(dir, e.name), re) : re.test(e.name) ? [join(dir, e.name)] : []));
+  readdirSync(join(REPO, dir), { withFileTypes: true }).flatMap((e) => (e.name === "node_modules" || e.name.startsWith(".") || e.name === "out" || e.name === "out-experimental" || e.name === "out-local" ? [] : e.isDirectory() ? files(join(dir, e.name), re) : re.test(e.name) ? [join(dir, e.name)] : []));
 
 describe("the proposed configuration (wrangler.jsonc): local only, logs closed, refuses when unset", () => {
   const c = proposedConfig();
@@ -85,6 +85,28 @@ describe("boundaries: nothing deploys it, and the public Composer does not reach
       expect([f, importsAuthority(f)]).toEqual([f, false]);
     }
     for (const f of files("apps/authority/src", /\.ts$/)) expect([f, /\.\.\/\.\.\/(apps|composer)|apps\/composer/.test(read(f))]).toEqual([f, false]);
+  });
+
+  // D1.1b (PD4), the one allowlisted exception, authorized by the product owner: the local demonstration runner
+  // (apps/composer-runner) imports the authority's test harness and schema to run it on loopback. It is the only app
+  // that may; nothing imports the runner; it has no deploy script and no Wrangler; and it listens on 127.0.0.1 only.
+  it("the local demonstration runner is the one allowlisted importer, and nothing imports it", () => {
+    const runner = files("apps/composer-runner", /\.(ts|tsx|mjs|js)$/);
+    expect(runner.some(importsAuthority)).toBe(true);
+    const importsRunner = (file: string) =>
+      [...read(file).matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+|\brequire\s*\(\s*)["']([^"']+)["']/g)]
+        .map((m) => m[1]!)
+        .some((spec) => spec === "composer-runner" || spec.startsWith("composer-runner/") || (spec.startsWith(".") && resolve(dirname(join(REPO, file)), spec).startsWith(join(REPO, "apps/composer-runner"))));
+    for (const f of [...files("apps/composer", /\.(ts|tsx|mjs|js)$/), ...files("apps/web", /\.(ts|tsx|mjs|js)$/), ...files("apps/agent", /\.(ts|tsx|mjs|js)$/), ...files("packages", /\.(ts|tsx|mjs|js)$/), ...files("apps/authority", /\.(ts|tsx|mjs|js)$/)]) {
+      expect([f, importsRunner(f)]).toEqual([f, false]);
+    }
+    const pkg = JSON.parse(read("apps/composer-runner/package.json"));
+    expect(Object.keys(pkg.scripts).some((s) => /deploy|publish|release/.test(s))).toBe(false);
+    expect(pkg.private).toBe(true);
+    expect(readdirSync(join(REPO, "apps/composer-runner")).some((f) => /wrangler/i.test(f))).toBe(false);
+    const server = read("apps/composer-runner/src/server.ts");
+    expect(server).toMatch(/\.listen\(port, "127\.0\.0\.1"/);
+    for (const f of runner) expect([f, /0\.0\.0\.0|\.listen\([^)]*"localhost"/.test(read(f))]).toEqual([f, false]);
   });
 
   it("has no deploy script, no Wrangler, and no switch that skips verification", () => {

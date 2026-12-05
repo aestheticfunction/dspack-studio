@@ -1,0 +1,16 @@
+mutated audience apps/composer/experimental/workspace/connected/connection.ts
+== unit
+   × B1: a lost Publish is settled by the intended group's records only > lost before forwarding while concierge-test is live: no live publication to concierge-staging is recorded 11ms
+   × B2: the marker survives an A2UI switch and a reload, in this tab only > a reload in the same demonstration, as the same person: the marker is back, and Check now settles it 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 54 passed (56)
+== build
+build exit 0
+== browser
+browser exit 1
+  1) [composer-local] › e2e/composer-local.spec.ts:745:3 › B1: Publish v4 to concierge-staging while concierge-test is live, its answer lost before-forwarding: Check now reads concierge-staging's records only 
+    Expected substring: "No live publication of v4 to concierge-staging for A2UI 0.9.1 is currently recorded."
+    Received string:    "The records now show v4 published to concierge-staging for A2UI 0.9.1."
+  1 failed
+  1 passed (37.8s)
+restored: 0 changed files under apps

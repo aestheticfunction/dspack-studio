@@ -1,0 +1,15 @@
+mutated protocol apps/composer/experimental/workspace/connected/model.ts
+== unit
+   × B4: offered is per A2UI version, and needs the exact stored content > asked in 1.0: v4 is not offered, and an entry for 0.9.1 is not listed as one for 1.0 6ms
+   × B4: offered is per A2UI version, and needs the exact stored content > the same holds for concierge-staging: its own answer, in its own A2UI version 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 54 passed (56)
+== build
+build exit 0
+== browser
+browser exit 1
+  1) [composer-local] › e2e/composer-local.spec.ts:1024:1 › B4: v4 offered only for 0.9.1: asked in 1.0 it is never offered, in either group; asked in 0.9.1 it is, exactly 
+    Expected: "false"
+    Received: "true"
+  1 failed
+restored: 0 changed files under apps

@@ -1,0 +1,692 @@
+
+
+
+Running 20 tests using 1 worker
+
+[1/20] [composer-local] › e2e/composer-local.spec.ts:707:3 › B1: Publish v4 to concierge-staging while concierge-test is live, its answer lost before-forwarding: Check now reads concierge-staging's records only
+
+
+
+
+  1) [composer-local] › e2e/composer-local.spec.ts:707:3 › B1: Publish v4 to concierge-staging while concierge-test is live, its answer lost before-forwarding: Check now reads concierge-staging's records only 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('authoring-notice')
+    Expected substring: "No live publication of v4 to concierge-staging for A2UI 0.9.1 is currently recorded."
+    Received string:    "The publication records show v4 published for A2UI 0.9.1: the publication happened."
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 30000ms
+      - waiting for getByTestId('authoring-notice')
+        - locator resolved to <p role="status" data-testid="authoring-notice" class="cl-notice cl-notice--warn">Publication of v4 to concierge-staging sent · out…</p>
+        - unexpected value "Publication of v4 to concierge-staging sent · outcome not known. Check now reads the publication records."
+        63 × locator resolved to <p role="status" data-testid="authoring-notice" class="cl-notice cl-notice--ok">The publication records show v4 published for A2U…</p>
+           - unexpected value "The publication records show v4 published for A2UI 0.9.1: the publication happened."
+
+
+      696 | async function settled(page: Page, expected: string) {
+      697 |   await primary(page).click();
+    > 698 |   await expect(notice(page)).toContainText(expected);
+          |                              ^
+      699 |   await settle(page);
+      700 |   expect(await notice(page).innerText()).not.toMatch(/happen|safe/i);
+      701 | }
+        at settled (e2e/composer-local.spec.ts:698:30)
+        at e2e/composer-local.spec.ts:715:5
+
+    Error Context: test-results/composer-local-B1-Publish--17e5c-erge-staging-s-records-only-composer-local/error-context.md
+
+
+[2/20] [composer-local] › e2e/composer-local.spec.ts:707:3 › B1: Publish v4 to concierge-staging while concierge-test is live, its answer lost after-forwarding: Check now reads concierge-staging's records only
+
+
+
+  2) [composer-local] › e2e/composer-local.spec.ts:707:3 › B1: Publish v4 to concierge-staging while concierge-test is live, its answer lost after-forwarding: Check now reads concierge-staging's records only 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('authoring-notice')
+    Expected substring: "The records now show v4 published to concierge-staging for A2UI 0.9.1."
+    Received string:    "The publication records show v4 published for A2UI 0.9.1: the publication happened."
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 30000ms
+      - waiting for getByTestId('authoring-notice')
+        - locator resolved to <p role="status" data-testid="authoring-notice" class="cl-notice cl-notice--warn">Publication of v4 to concierge-staging sent · out…</p>
+        - unexpected value "Publication of v4 to concierge-staging sent · outcome not known. Check now reads the publication records."
+        63 × locator resolved to <p role="status" data-testid="authoring-notice" class="cl-notice cl-notice--ok">The publication records show v4 published for A2U…</p>
+           - unexpected value "The publication records show v4 published for A2UI 0.9.1: the publication happened."
+
+
+      696 | /** Every write the page sends to the runner, as "METHOD path". */
+      697 | function writesOf(page: Page) {
+    > 698 |   const seen: string[] = [];
+          |                             ^
+      699 |   page.on("request", (r) => {
+      700 |     const u = new URL(r.url());
+      701 |     if (u.pathname.startsWith("/runner/v1/") && r.method() !== "GET") seen.push(`${r.method()} ${u.pathname.slice("/runner/v1/".length)}`);
+        at settled (e2e/composer-local.spec.ts:698:30)
+        at e2e/composer-local.spec.ts:715:5
+
+    Error Context: test-results/composer-local-B1-Publish--211c6-erge-staging-s-records-only-composer-local/error-context.md
+
+
+[3/20] [composer-local] › e2e/composer-local.spec.ts:728:3 › B1: Stop publishing concierge-staging while concierge-test is live, its answer lost before-forwarding: Check now reads the targeted publication
+
+
+
+  3) [composer-local] › e2e/composer-local.spec.ts:728:3 › B1: Stop publishing concierge-staging while concierge-test is live, its answer lost before-forwarding: Check now reads the targeted publication 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('authoring-notice')
+    Expected substring: "The targeted publication of v4 to concierge-staging for A2UI 0.9.1 is still live."
+    Received string:    "The publication records still show v4 published for A2UI 0.9.1: stopping did not happen. Stopping again is safe."
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 30000ms
+      - waiting for getByTestId('authoring-notice')
+        2 × locator resolved to <p role="status" data-testid="authoring-notice" class="cl-notice cl-notice--warn">Stop publishing v4 to concierge-staging sent · ou…</p>
+          - unexpected value "Stop publishing v4 to concierge-staging sent · outcome not known. Check now reads the publication records."
+        62 × locator resolved to <p role="status" data-testid="authoring-notice" class="cl-notice cl-notice--ok">The publication records still show v4 published f…</p>
+           - unexpected value "The publication records still show v4 published for A2UI 0.9.1: stopping did not happen. Stopping again is safe."
+
+
+      696 | /** Every write the page sends to the runner, as "METHOD path". */
+      697 | function writesOf(page: Page) {
+    > 698 |   const seen: string[] = [];
+          |                             ^
+      699 |   page.on("request", (r) => {
+      700 |     const u = new URL(r.url());
+      701 |     if (u.pathname.startsWith("/runner/v1/") && r.method() !== "GET") seen.push(`${r.method()} ${u.pathname.slice("/runner/v1/".length)}`);
+        at settled (e2e/composer-local.spec.ts:698:30)
+        at e2e/composer-local.spec.ts:739:5
+
+    Error Context: test-results/composer-local-B1-Stop-pub-d9a95-ds-the-targeted-publication-composer-local/error-context.md
+
+
+[4/20] [composer-local] › e2e/composer-local.spec.ts:728:3 › B1: Stop publishing concierge-staging while concierge-test is live, its answer lost after-forwarding: Check now reads the targeted publication
+
+
+
+  4) [composer-local] › e2e/composer-local.spec.ts:728:3 › B1: Stop publishing concierge-staging while concierge-test is live, its answer lost after-forwarding: Check now reads the targeted publication 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('authoring-notice')
+    Expected substring: "The targeted publication of v4 to concierge-staging for A2UI 0.9.1 is now ended (ended by a person)."
+    Received string:    "The publication records still show v4 published for A2UI 0.9.1: stopping did not happen. Stopping again is safe."
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 30000ms
+      - waiting for getByTestId('authoring-notice')
+        - locator resolved to <p role="status" data-testid="authoring-notice" class="cl-notice cl-notice--warn">Stop publishing v4 to concierge-staging sent · ou…</p>
+        - unexpected value "Stop publishing v4 to concierge-staging sent · outcome not known. Check now reads the publication records."
+        63 × locator resolved to <p role="status" data-testid="authoring-notice" class="cl-notice cl-notice--ok">The publication records still show v4 published f…</p>
+           - unexpected value "The publication records still show v4 published for A2UI 0.9.1: stopping did not happen. Stopping again is safe."
+
+
+      696 | /** Every write the page sends to the runner, as "METHOD path". */
+      697 | function writesOf(page: Page) {
+    > 698 |   const seen: string[] = [];
+          |                             ^
+      699 |   page.on("request", (r) => {
+      700 |     const u = new URL(r.url());
+      701 |     if (u.pathname.startsWith("/runner/v1/") && r.method() !== "GET") seen.push(`${r.method()} ${u.pathname.slice("/runner/v1/".length)}`);
+        at settled (e2e/composer-local.spec.ts:698:30)
+        at e2e/composer-local.spec.ts:739:5
+
+    Error Context: test-results/composer-local-B1-Stop-pub-ef819-ds-the-targeted-publication-composer-local/error-context.md
+
+
+[5/20] [composer-local] › e2e/composer-local.spec.ts:747:1 › B1: the targeted publication ended, and another tab published v4 to the same group since: Check now tells the two records apart
+
+
+
+  5) [composer-local] › e2e/composer-local.spec.ts:747:1 › B1: the targeted publication ended, and another tab published v4 to the same group since: Check now tells the two records apart 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('authoring-notice')
+    Expected substring: "The targeted publication of v4 to concierge-staging for A2UI 0.9.1 is now ended (ended by a person)."
+    Received string:    "The publication records still show v4 published for A2UI 0.9.1: stopping did not happen. Stopping again is safe."
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 30000ms
+      - waiting for getByTestId('authoring-notice')
+        - locator resolved to <p role="status" data-testid="authoring-notice" class="cl-notice cl-notice--warn">Stop publishing v4 to concierge-staging sent · ou…</p>
+        - unexpected value "Stop publishing v4 to concierge-staging sent · outcome not known. Check now reads the publication records."
+        63 × locator resolved to <p role="status" data-testid="authoring-notice" class="cl-notice cl-notice--ok">The publication records still show v4 published f…</p>
+           - unexpected value "The publication records still show v4 published for A2UI 0.9.1: stopping did not happen. Stopping again is safe."
+
+
+      696 | /** Every write the page sends to the runner, as "METHOD path". */
+      697 | function writesOf(page: Page) {
+    > 698 |   const seen: string[] = [];
+          |                             ^
+      699 |   page.on("request", (r) => {
+      700 |     const u = new URL(r.url());
+      701 |     if (u.pathname.startsWith("/runner/v1/") && r.method() !== "GET") seen.push(`${r.method()} ${u.pathname.slice("/runner/v1/".length)}`);
+        at settled (e2e/composer-local.spec.ts:698:30)
+        at e2e/composer-local.spec.ts:764:3
+
+    Error Context: test-results/composer-local-B1-the-targ-2574a-tells-the-two-records-apart-composer-local/error-context.md
+
+
+[6/20] [composer-local] › e2e/composer-local.spec.ts:768:1 › B1: v4 live to both groups and concierge-staging asked: the status sentence and its Stop publishing action are both about concierge-staging
+
+  6) [composer-local] › e2e/composer-local.spec.ts:768:1 › B1: v4 live to both groups and concierge-staging asked: the status sentence and its Stop publishing action are both about concierge-staging 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('version-status')
+    Expected substring: "Published to concierge-test and concierge-staging · in concierge-staging, agents are told they can’t run"
+    Received string:    "Published · agents are told they can’t run Reserve a hotel"
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 30000ms
+      - waiting for getByTestId('version-status')
+        64 × locator resolved to <button data-connected="true" data-testid="version-status" data-standing="not-eligible" title="Details in the Publish panel" class="cl-status cl-status--not-eligible">…</button>
+           - unexpected value "Published · agents are told they can’t run Reserve a hotel"
+
+
+      771 |     expect(p.publications.find((r) => r.publicationId === target!.publicationId)!.state).toBe(ended ? "revoked" : "live");
+      772 |     expect(liveTo(p, "concierge-test")).toHaveLength(1);
+    > 773 |     expect(sent.filter((s) => s.startsWith("DELETE publications/"))).toEqual([`DELETE publications/${target!.publicationId}`]);
+          |                              ^
+      774 |   });
+      775 | }
+      776 |
+        at e2e/composer-local.spec.ts:773:30
+
+    Error Context: test-results/composer-local-B1-v4-live--7e61d-oth-about-concierge-staging-composer-local/error-context.md
+
+
+[7/20] [composer-local] › e2e/composer-local.spec.ts:781:1 › B1: while a write's outcome is not known, no other write for the version can be sent; it stays the one named until Check now
+
+
+
+  7) [composer-local] › e2e/composer-local.spec.ts:781:1 › B1: while a write's outcome is not known, no other write for the version can be sent; it stays the one named until Check now 
+
+    Error: authority-publish
+
+    expect(locator).toBeDisabled() failed
+
+    Locator:  getByTestId('authority-publish')
+    Expected: disabled
+    Received: enabled
+    Timeout:  30000ms
+
+    Call log:
+      - authority-publish with timeout 30000ms
+      - waiting for getByTestId('authority-publish')
+        64 × locator resolved to <button class="cl-tool" data-testid="authority-publish">Publish to an agent group for A2UI 0.9.1…</button>
+           - unexpected value "enabled"
+
+
+      787 |   const other = await context.newPage();
+      788 |   await openLibrary(other);
+    > 789 |   await choose(other, "hotel-results", 4);
+          |                                           ^
+      790 |   await publishTo(other, "concierge-staging");
+      791 |   await other.close();
+      792 |   const [again] = liveTo(await publications(request), "concierge-staging");
+        at e2e/composer-local.spec.ts:789:173
+
+    Error Context: test-results/composer-local-B1-while-a--220ff-e-one-named-until-Check-now-composer-local/error-context.md
+
+
+[8/20] [composer-local] › e2e/composer-local.spec.ts:798:1 › B2: an approval lost before forwarding, then made in another tab: Check now says what is true now, not which request did it
+
+
+
+  8) [composer-local] › e2e/composer-local.spec.ts:798:1 › B2: an approval lost before forwarding, then made in another tab: Check now says what is true now, not which request did it 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('authoring-notice')
+    Expected substring: "v4 is now approved for A2UI 1.0 on the authority."
+    Received string:    "The authority’s state reads v4 approved for A2UI 1.0: the approval happened."
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 30000ms
+      - waiting for getByTestId('authoring-notice')
+        - locator resolved to <p role="status" data-testid="authoring-notice" class="cl-notice cl-notice--warn">Approval of v4 for A2UI 1.0 sent · outcome not kn…</p>
+        - unexpected value "Approval of v4 for A2UI 1.0 sent · outcome not known. Check now reads the authority’s state before anything is sent again."
+        62 × locator resolved to <p role="status" data-testid="authoring-notice" class="cl-notice cl-notice--ok">The authority’s state reads v4 approved for A2UI …</p>
+           - unexpected value "The authority’s state reads v4 approved for A2UI 1.0: the approval happened."
+
+
+      696 | /** Every write the page sends to the runner, as "METHOD path". */
+      697 | function writesOf(page: Page) {
+    > 698 |   const seen: string[] = [];
+          |                             ^
+      699 |   page.on("request", (r) => {
+      700 |     const u = new URL(r.url());
+      701 |     if (u.pathname.startsWith("/runner/v1/") && r.method() !== "GET") seen.push(`${r.method()} ${u.pathname.slice("/runner/v1/".length)}`);
+        at settled (e2e/composer-local.spec.ts:698:30)
+        at e2e/composer-local.spec.ts:811:3
+
+    Error Context: test-results/composer-local-B2-an-appro-71124-ow-not-which-request-did-it-composer-local/error-context.md
+
+
+[9/20] [composer-local] › e2e/composer-local.spec.ts:816:1 › B2: a publication lost after forwarding, then the demonstration is reset: nothing is settled from the new demonstration, before or after a reload
+
+
+
+
+  9) [composer-local] › e2e/composer-local.spec.ts:816:1 › B2: a publication lost after forwarding, then the demonstration is reset: nothing is settled from the new demonstration, before or after a reload 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('authoring-notice')
+    Expected substring: "Its outcome stays unknown"
+    Received string:    "The publication records show v4 published for A2UI 0.9.1: the publication happened."
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 30000ms
+      - waiting for getByTestId('authoring-notice')
+        - locator resolved to <p role="status" data-testid="authoring-notice" class="cl-notice cl-notice--warn">Publication of v4 to concierge-staging sent · out…</p>
+        - unexpected value "Publication of v4 to concierge-staging sent · outcome not known. Check now reads the publication records."
+        63 × locator resolved to <p role="status" data-testid="authoring-notice" class="cl-notice cl-notice--ok">The publication records show v4 published for A2U…</p>
+           - unexpected value "The publication records show v4 published for A2UI 0.9.1: the publication happened."
+
+
+      823 |   await expect(page.getByTestId("connected-uncertain")).toContainText("Publishing v4 to concierge-staging for A2UI 0.9.1 was sent at");
+      824 |   await settled(page, "No live publication of v4 to concierge-staging for A2UI 0.9.1 is currently recorded.");
+    > 825 |   expect(sent.filter((s) => !s.startsWith("POST observations"))).toEqual(["POST publications"]);
+          |                              ^
+      826 | });
+      827 |
+      828 | test("B2: an approval lost before forwarding, then made in another tab: Check now says what is true now, not which request did it", async ({ page, request, context }) => {
+        at e2e/composer-local.spec.ts:825:30
+
+    Error Context: test-results/composer-local-B2-a-public-800b0-on-before-or-after-a-reload-composer-local/error-context.md
+
+
+[10/20] [composer-local] › e2e/composer-local.spec.ts:843:1 › B2: the test person changed while an approval's outcome is not known: Check now keeps it unknown
+
+
+
+
+  10) [composer-local] › e2e/composer-local.spec.ts:843:1 › B2: the test person changed while an approval's outcome is not known: Check now keeps it unknown 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('authoring-notice')
+    Expected substring: "Its outcome stays unknown"
+    Received string:    "The authority’s state reads v4 approved for A2UI 1.0: the approval happened."
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 30000ms
+      - waiting for getByTestId('authoring-notice')
+        - locator resolved to <p role="status" data-testid="authoring-notice" class="cl-notice cl-notice--warn">Approval of v4 for A2UI 1.0 sent · outcome not kn…</p>
+        - unexpected value "Approval of v4 for A2UI 1.0 sent · outcome not known. Check now reads the authority’s state before anything is sent again."
+        62 × locator resolved to <p role="status" data-testid="authoring-notice" class="cl-notice cl-notice--ok">The authority’s state reads v4 approved for A2UI …</p>
+           - unexpected value "The authority’s state reads v4 approved for A2UI 1.0: the approval happened."
+
+
+      849 |   await harness(request, "faults", { lose: "after-forwarding", loseOnly: "publish" });
+      850 |   await publishTo(page, "concierge-staging");
+    > 851 |   await expect(status(page)).toContainText("outcome not known");
+          |                              ^
+      852 |   await harness(request, "reset");
+      853 |   // Check now in the page left open: the demonstration changed, so the outcome stays unknown.
+      854 |   await primary(page).click();
+        at e2e/composer-local.spec.ts:851:30
+
+    Error Context: test-results/composer-local-B2-the-test-f74c0--Check-now-keeps-it-unknown-composer-local/error-context.md
+
+
+[11/20] [composer-local] › e2e/composer-local.spec.ts:856:1 › B2: an A2UI switch while an approval for 1.0 is not known: the marker stays, for 1.0, and Check now reads 1.0
+
+
+
+  11) [composer-local] › e2e/composer-local.spec.ts:856:1 › B2: an A2UI switch while an approval for 1.0 is not known: the marker stays, for 1.0, and Check now reads 1.0 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('version-status')
+    Expected substring: "Approval for A2UI 1.0 sent · outcome not known"
+    Received string:    "Published to concierge-test"
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 30000ms
+      - waiting for getByTestId('version-status')
+        64 × locator resolved to <button data-connected="true" data-standing="published" data-testid="version-status" title="Details in the Publish panel" class="cl-status cl-status--published">…</button>
+           - unexpected value "Published to concierge-test"
+
+
+      863 |   await settle(page);
+      864 |   await choose(page, "hotel-results", 4);
+    > 865 |   await expect(status(page)).toContainText("Published to concierge-test");
+          |                              ^
+      866 |   await openPanel(page);
+      867 |   await expect(page.getByTestId("connected-earlier")).toContainText("Publishing v4 to concierge-staging for A2UI 0.9.1 was sent at");
+      868 |   await expect(page.getByTestId("connected-earlier")).toContainText("Its outcome stays unknown");
+        at e2e/composer-local.spec.ts:865:30
+
+    Error Context: test-results/composer-local-B2-an-A2UI--a2d46-1-0-and-Check-now-reads-1-0-composer-local/error-context.md
+
+
+[12/20] [composer-local] › e2e/composer-local.spec.ts:871:1 › B2: a reload, and another composition and back, while a publication's outcome is not known: still said, and Check now settles it from that group's records
+
+
+
+  12) [composer-local] › e2e/composer-local.spec.ts:871:1 › B2: a reload, and another composition and back, while a publication's outcome is not known: still said, and Check now settles it from that group's records 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('version-status')
+    Expected substring: "Publication to concierge-staging for A2UI 0.9.1 sent · outcome not known"
+    Received string:    "Published to concierge-test"
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 30000ms
+      - waiting for getByTestId('version-status')
+        64 × locator resolved to <button data-connected="true" data-standing="published" data-testid="version-status" title="Details in the Publish panel" class="cl-status cl-status--published">…</button>
+           - unexpected value "Published to concierge-test"
+
+
+      882 |   expect(await notice(page).innerText()).not.toMatch(/happen|safe/i);
+      883 |   await expect(status(page)).toContainText("The demonstration changed · reload to continue");
+    > 884 | });
+          |    ^
+      885 |
+      886 | test("B2: an A2UI switch while an approval for 1.0 is not known: the marker stays, for 1.0, and Check now reads 1.0", async ({ page, request }) => {
+      887 |   const sent = writesOf(page);
+        at e2e/composer-local.spec.ts:884:30
+
+    Error Context: test-results/composer-local-B2-a-reload-40523-t-from-that-group-s-records-composer-local/error-context.md
+
+
+[13/20] [composer-local] › e2e/composer-local.spec.ts:895:3 › B2: Withdraw approval, its answer lost before-forwarding: Check now says the approval as it stands
+
+
+
+  13) [composer-local] › e2e/composer-local.spec.ts:895:3 › B2: Withdraw approval, its answer lost before-forwarding: Check now says the approval as it stands 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('authoring-notice')
+    Expected substring: "v2’s approval isn’t withdrawn on the authority now."
+    Received string:    "The authority’s state reads v2 not withdrawn: the withdrawal did not happen. Withdrawing again is safe."
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 30000ms
+      - waiting for getByTestId('authoring-notice')
+        - locator resolved to <p role="status" data-testid="authoring-notice" class="cl-notice cl-notice--warn">Withdrawal of v2 sent · outcome not known. Check …</p>
+        - unexpected value "Withdrawal of v2 sent · outcome not known. Check now reads the authority’s state."
+        63 × locator resolved to <p role="status" data-testid="authoring-notice" class="cl-notice cl-notice--ok">The authority’s state reads v2 not withdrawn: the…</p>
+           - unexpected value "The authority’s state reads v2 not withdrawn: the withdrawal did not happen. Withdrawing again is safe."
+
+
+      696 | /** Every write the page sends to the runner, as "METHOD path". */
+      697 | function writesOf(page: Page) {
+    > 698 |   const seen: string[] = [];
+          |                             ^
+      699 |   page.on("request", (r) => {
+      700 |     const u = new URL(r.url());
+      701 |     if (u.pathname.startsWith("/runner/v1/") && r.method() !== "GET") seen.push(`${r.method()} ${u.pathname.slice("/runner/v1/".length)}`);
+        at settled (e2e/composer-local.spec.ts:698:30)
+        at e2e/composer-local.spec.ts:907:5
+
+    Error Context: test-results/composer-local-B2-Withdraw-b7495-s-the-approval-as-it-stands-composer-local/error-context.md
+
+
+[14/20] [composer-local] › e2e/composer-local.spec.ts:895:3 › B2: Withdraw approval, its answer lost after-forwarding: Check now says the approval as it stands
+
+
+
+  14) [composer-local] › e2e/composer-local.spec.ts:895:3 › B2: Withdraw approval, its answer lost after-forwarding: Check now says the approval as it stands 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('authoring-notice')
+    Expected substring: "v2’s approval is now withdrawn on the authority. No live publication of v2 is recorded now."
+    Received string:    "The authority’s state reads v2’s approval withdrawn: the withdrawal happened, and its publications ended."
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 30000ms
+      - waiting for getByTestId('authoring-notice')
+        - locator resolved to <p role="status" data-testid="authoring-notice" class="cl-notice cl-notice--warn">Withdrawal of v2 sent · outcome not known. Check …</p>
+        - unexpected value "Withdrawal of v2 sent · outcome not known. Check now reads the authority’s state."
+        63 × locator resolved to <p role="status" data-testid="authoring-notice" class="cl-notice cl-notice--ok">The authority’s state reads v2’s approval withdra…</p>
+           - unexpected value "The authority’s state reads v2’s approval withdrawn: the withdrawal happened, and its publications ended."
+
+
+      696 | /** Every write the page sends to the runner, as "METHOD path". */
+      697 | function writesOf(page: Page) {
+    > 698 |   const seen: string[] = [];
+          |                             ^
+      699 |   page.on("request", (r) => {
+      700 |     const u = new URL(r.url());
+      701 |     if (u.pathname.startsWith("/runner/v1/") && r.method() !== "GET") seen.push(`${r.method()} ${u.pathname.slice("/runner/v1/".length)}`);
+        at settled (e2e/composer-local.spec.ts:698:30)
+        at e2e/composer-local.spec.ts:907:5
+
+    Error Context: test-results/composer-local-B2-Withdraw-9ca48-s-the-approval-as-it-stands-composer-local/error-context.md
+
+
+[15/20] [composer-local] › e2e/composer-local.spec.ts:918:3 › B2: Send, its answer lost before-forwarding: Check now says what the authority stores now
+
+
+
+  15) [composer-local] › e2e/composer-local.spec.ts:918:3 › B2: Send, its answer lost before-forwarding: Check now says what the authority stores now 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('version-status')
+    Expected substring: "Sent for approval · outcome not known"
+    Received string:    "Sending sent · outcome not known"
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 30000ms
+      - waiting for getByTestId('version-status')
+        64 × locator resolved to <button data-connected="true" data-standing="uncertain" data-testid="version-status" title="Details in the Publish panel" class="cl-status cl-status--uncertain">…</button>
+           - unexpected value "Sending sent · outcome not known"
+
+
+      928 |     await choose(page, "hotel-search", 2);
+      929 |     await harness(request, "faults", { lose: when, loseOnly: "withdraw" });
+    > 930 |     await openPanel(page);
+          |                           ^
+      931 |     await page.getByTestId("authority-withdraw").click();
+      932 |     await page.getByTestId("withdraw-reason").selectOption("incorrect");
+      933 |     await page.getByTestId("connected-confirm").click();
+        at e2e/composer-local.spec.ts:930:32
+
+    Error Context: test-results/composer-local-B2-Send-its-740ef-at-the-authority-stores-now-composer-local/error-context.md
+
+
+[16/20] [composer-local] › e2e/composer-local.spec.ts:918:3 › B2: Send, its answer lost after-forwarding: Check now says what the authority stores now
+
+
+
+  16) [composer-local] › e2e/composer-local.spec.ts:918:3 › B2: Send, its answer lost after-forwarding: Check now says what the authority stores now 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('version-status')
+    Expected substring: "Sent for approval · outcome not known"
+    Received string:    "Sending sent · outcome not known"
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 30000ms
+      - waiting for getByTestId('version-status')
+        64 × locator resolved to <button data-connected="true" data-standing="uncertain" data-testid="version-status" title="Details in the Publish panel" class="cl-status cl-status--uncertain">…</button>
+           - unexpected value "Sending sent · outcome not known"
+
+
+      928 |     await choose(page, "hotel-search", 2);
+      929 |     await harness(request, "faults", { lose: when, loseOnly: "withdraw" });
+    > 930 |     await openPanel(page);
+          |                           ^
+      931 |     await page.getByTestId("authority-withdraw").click();
+      932 |     await page.getByTestId("withdraw-reason").selectOption("incorrect");
+      933 |     await page.getByTestId("connected-confirm").click();
+        at e2e/composer-local.spec.ts:930:32
+
+    Error Context: test-results/composer-local-B2-Send-its-2b5ff-at-the-authority-stores-now-composer-local/error-context.md
+
+
+[17/20] [composer-local] › e2e/composer-local.spec.ts:954:3 › B3: in A2UI 0.9.1, a draft of Hotel search v1 with its private field masked and its checks passing is never offered Send; nothing is submitted
+
+  17) [composer-local] › e2e/composer-local.spec.ts:954:3 › B3: in A2UI 0.9.1, a draft of Hotel search v1 with its private field masked and its checks passing is never offered Send; nothing is submitted 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('version-status')
+    Expected substring: "asks for a private value"
+    Received string:    "Draft on this device · checks pass here"
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 30000ms
+      - waiting for getByTestId('version-status')
+        64 × locator resolved to <button data-checks="pass" data-standing="draft" data-connected="true" data-testid="version-status" class="cl-status cl-status--draft" title="Details in the Publish panel">…</button>
+           - unexpected value "Draft on this device · checks pass here"
+
+
+      956 |     await page.getByTestId("version-menu").locator("summary").click();
+      957 |     await page.getByTestId("version-create-draft").click();
+    > 958 |     await settle(page);
+          |                        ^
+      959 |     await primary(page).click(); // Run checks, on this device
+      960 |     await expect(status(page)).toHaveAttribute("data-checks", "pass", { timeout: 60_000 });
+      961 |     await settle(page);
+        at e2e/composer-local.spec.ts:958:32
+
+    Error Context: test-results/composer-local-B3-in-A2UI--58c8d-d-Send-nothing-is-submitted-composer-local/error-context.md
+
+
+[18/20] [composer-local] › e2e/composer-local.spec.ts:954:3 › B3: in A2UI 1.0, a draft of Hotel search v1 with its private field masked and its checks passing is never offered Send; nothing is submitted
+
+  18) [composer-local] › e2e/composer-local.spec.ts:954:3 › B3: in A2UI 1.0, a draft of Hotel search v1 with its private field masked and its checks passing is never offered Send; nothing is submitted 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('version-status')
+    Expected substring: "asks for a private value"
+    Received string:    "Draft on this device · checks pass here"
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 30000ms
+      - waiting for getByTestId('version-status')
+        64 × locator resolved to <button data-checks="pass" data-standing="draft" data-connected="true" data-testid="version-status" class="cl-status cl-status--draft" title="Details in the Publish panel">…</button>
+           - unexpected value "Draft on this device · checks pass here"
+
+
+      956 |     await choose(page, "hotel-results", 4);
+      957 |     await page.getByTestId("version-menu").locator("summary").click();
+    > 958 |     await page.getByTestId("version-create-draft").click();
+          |                                ^
+      959 |     await settle(page);
+      960 |     await primary(page).click(); // Run checks, on this device
+      961 |     await expect(status(page)).toHaveAttribute("data-checks", "pass", { timeout: 60_000 });
+        at e2e/composer-local.spec.ts:958:32
+
+    Error Context: test-results/composer-local-B3-in-A2UI--5bf0a-d-Send-nothing-is-submitted-composer-local/error-context.md
+
+
+[19/20] [composer-local] › e2e/composer-local.spec.ts:970:1 › B3: a final, masked version of Hotel search approved on this device is never offered Send; nothing is submitted
+
+  19) [composer-local] › e2e/composer-local.spec.ts:970:1 › B3: a final, masked version of Hotel search approved on this device is never offered Send; nothing is submitted 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('version-status')
+    Expected substring: "Final on this device · asks for a private value"
+    Received string:    "Final on this device · not sent"
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 30000ms
+      - waiting for getByTestId('version-status')
+        - locator resolved to <button data-checks="pass" data-standing="draft" data-connected="true" data-testid="version-status" class="cl-status cl-status--draft" title="Details in the Publish panel">…</button>
+        - unexpected value "Draft on this device · checks pass here"
+        63 × locator resolved to <button data-connected="true" data-standing="not-sent" data-testid="version-status" title="Details in the Publish panel" class="cl-status cl-status--not-sent">…</button>
+           - unexpected value "Final on this device · not sent"
+
+
+      976 |   await page.getByTestId("version-create-draft").click();
+      977 |   await settle(page);
+    > 978 |   await expect(page.getByTestId("version-select")).toHaveValue("3");
+          |                              ^
+      979 |   if ((await page.getByTestId("composition-library").getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
+      980 |   await page.getByTestId("tab-design").click();
+      981 |   await page.getByTestId("mask-fix").click();
+        at e2e/composer-local.spec.ts:978:30
+
+    Error Context: test-results/composer-local-B3-a-final--f112e-d-Send-nothing-is-submitted-composer-local/error-context.md
+
+
+[20/20] [composer-local] › e2e/composer-local.spec.ts:986:1 › B4: v4 offered only for 0.9.1: asked in 1.0 it is never offered, in either group; asked in 0.9.1 it is, exactly
+
+  20) [composer-local] › e2e/composer-local.spec.ts:986:1 › B4: v4 offered only for 0.9.1: asked in 1.0 it is never offered, in either group; asked in 0.9.1 it is, exactly 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByTestId('observation').locator('[data-level="offered"]')
+    Expected: "false"
+    Received: "true"
+    Timeout:  30000ms
+
+    Call log:
+      - Expect "toHaveAttribute" with timeout 30000ms
+      - waiting for getByTestId('observation').locator('[data-level="offered"]')
+        64 × locator resolved to <li data-value="true" data-level="offered">…</li>
+           - unexpected value "true"
+
+
+      1002 |   });
+      1003 | }
+    > 1004 |
+           | ^
+      1005 | test("B3: a final, masked version of Hotel search approved on this device is never offered Send; nothing is submitted", async ({ page, request }) => {
+      1006 |   const sent = writesOf(page);
+      1007 |   await openLibrary(page);
+        at e2e/composer-local.spec.ts:1004:65
+
+    Error Context: test-results/composer-local-B4-v4-offer-185b9-sked-in-0-9-1-it-is-exactly-composer-local/error-context.md
+
+
+  20 failed
+    [composer-local] › e2e/composer-local.spec.ts:707:3 › B1: Publish v4 to concierge-staging while concierge-test is live, its answer lost before-forwarding: Check now reads concierge-staging's records only 
+    [composer-local] › e2e/composer-local.spec.ts:707:3 › B1: Publish v4 to concierge-staging while concierge-test is live, its answer lost after-forwarding: Check now reads concierge-staging's records only 
+    [composer-local] › e2e/composer-local.spec.ts:728:3 › B1: Stop publishing concierge-staging while concierge-test is live, its answer lost before-forwarding: Check now reads the targeted publication 
+    [composer-local] › e2e/composer-local.spec.ts:728:3 › B1: Stop publishing concierge-staging while concierge-test is live, its answer lost after-forwarding: Check now reads the targeted publication 
+    [composer-local] › e2e/composer-local.spec.ts:747:1 › B1: the targeted publication ended, and another tab published v4 to the same group since: Check now tells the two records apart 
+    [composer-local] › e2e/composer-local.spec.ts:768:1 › B1: v4 live to both groups and concierge-staging asked: the status sentence and its Stop publishing action are both about concierge-staging 
+    [composer-local] › e2e/composer-local.spec.ts:781:1 › B1: while a write's outcome is not known, no other write for the version can be sent; it stays the one named until Check now 
+    [composer-local] › e2e/composer-local.spec.ts:798:1 › B2: an approval lost before forwarding, then made in another tab: Check now says what is true now, not which request did it 
+    [composer-local] › e2e/composer-local.spec.ts:816:1 › B2: a publication lost after forwarding, then the demonstration is reset: nothing is settled from the new demonstration, before or after a reload 
+    [composer-local] › e2e/composer-local.spec.ts:843:1 › B2: the test person changed while an approval's outcome is not known: Check now keeps it unknown 
+    [composer-local] › e2e/composer-local.spec.ts:856:1 › B2: an A2UI switch while an approval for 1.0 is not known: the marker stays, for 1.0, and Check now reads 1.0 
+    [composer-local] › e2e/composer-local.spec.ts:871:1 › B2: a reload, and another composition and back, while a publication's outcome is not known: still said, and Check now settles it from that group's records 
+    [composer-local] › e2e/composer-local.spec.ts:895:3 › B2: Withdraw approval, its answer lost before-forwarding: Check now says the approval as it stands 
+    [composer-local] › e2e/composer-local.spec.ts:895:3 › B2: Withdraw approval, its answer lost after-forwarding: Check now says the approval as it stands 
+    [composer-local] › e2e/composer-local.spec.ts:918:3 › B2: Send, its answer lost before-forwarding: Check now says what the authority stores now 
+    [composer-local] › e2e/composer-local.spec.ts:918:3 › B2: Send, its answer lost after-forwarding: Check now says what the authority stores now 
+    [composer-local] › e2e/composer-local.spec.ts:954:3 › B3: in A2UI 0.9.1, a draft of Hotel search v1 with its private field masked and its checks passing is never offered Send; nothing is submitted 
+    [composer-local] › e2e/composer-local.spec.ts:954:3 › B3: in A2UI 1.0, a draft of Hotel search v1 with its private field masked and its checks passing is never offered Send; nothing is submitted 
+    [composer-local] › e2e/composer-local.spec.ts:970:1 › B3: a final, masked version of Hotel search approved on this device is never offered Send; nothing is submitted 
+    [composer-local] › e2e/composer-local.spec.ts:986:1 › B4: v4 offered only for 0.9.1: asked in 1.0 it is never offered, in either group; asked in 0.9.1 it is, exactly 
+exit 1

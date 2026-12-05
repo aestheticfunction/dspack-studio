@@ -1,0 +1,18 @@
+mutated session apps/composer/experimental/workspace/connected/connection.ts
+== unit
+   × B2: nothing is settled against another demonstration or another person > after a demonstration reset, Check now keeps the marker and says the outcome stays unknown 8ms
+   × B2: nothing is settled against another demonstration or another person > after a person switch, Check now keeps the marker and says the outcome stays unknown 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 54 passed (56)
+== build
+build exit 0
+== browser
+browser exit 1
+  1) [composer-local] › e2e/composer-local.spec.ts:854:1 › B2: a publication lost after forwarding, then the demonstration is reset: nothing is settled from the new demonstration, before or after a reload 
+    Expected substring: "Its outcome stays unknown"
+    Received string:    "No live publication of v4 to concierge-staging for A2UI 0.9.1 is currently recorded."
+  2) [composer-local] › e2e/composer-local.spec.ts:881:1 › B2: the test person changed while an approval's outcome is not known: Check now keeps it unknown 
+    Expected substring: "Its outcome stays unknown"
+    Received string:    "v4 is now approved for A2UI 1.0 on the authority."
+  2 failed
+restored: 0 changed files under apps

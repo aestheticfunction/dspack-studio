@@ -1,0 +1,21 @@
+{
+  "name": "composer-runner",
+  "version": "0.1.0",
+  "private": true,
+  "description": "D1.1b, PD4: the local demonstration runner. Serves the local-only Composer artifact (apps/composer/out-local) and the local test authority on loopback, with synthetic people, agent groups and keys seeded fresh on every start. Never deployed: no Wrangler, no deploy script, no address but 127.0.0.1.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "start": "node ../authority/scripts/prepare-gates.mjs && tsx src/main.ts",
+    "test": "node ../authority/scripts/prepare-gates.mjs && vitest run",
+    "typecheck": "node ../authority/scripts/prepare-gates.mjs && tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261113.1",
+    "@types/node": "^22.0.0",
+    "authority": "workspace:*",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0"
+  }
+}
