@@ -63,7 +63,7 @@ export async function agentEligibility(input: {
   // R22 (D1.1a): a private value is never offered to agents, masked or not (the authority answers
   // private-input-unsupported for both), so the words never teach hiding the field as the way to agents.
   const isPrivate = evaluation.findings.some((f) => f.kind === "safety" && f.issue.code === "private-unmasked");
-  const headline = reasons.length === 0 ? "Eligible for agents on this device. Not published: no agent can find it yet." : isPrivate ? "Not usable by agents: it asks for a private value." : isSafety ? "Needs a safety update before agents can use it." : input.definition.status !== "approved" ? "Not eligible for agents: it is a draft." : "Not eligible for agents yet.";
+  const headline = reasons.length === 0 ? "They can use this version. Not published: no agent outside this page can find it." : isPrivate ? "Not usable by agents: it asks for a private value." : isSafety ? "Needs a safety update before agents can use it." : input.definition.status !== "approved" ? "Not eligible for agents: it is a draft." : "Not eligible for agents.";
   return { eligible: evaluation.eligible, headline, reasons, technical: evaluation.technical, protocol: evaluation.protocol };
 }
 

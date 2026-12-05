@@ -83,14 +83,14 @@ const machine = async (page: Page) => {
 };
 
 test.describe("local agent-facing discovery", () => {
-  test("the eight demonstrations, on the Library's own compositions", async ({ page }) => {
+  test("the eight demonstrations, on the Library's own compositions", async ({ page, a2uiVersion }) => {
     test.setTimeout(180_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     await openLibrary(page);
 
     // 1. Hotel results v1 is eligible and discoverable; a local agent resolves its exact reference.
     await agents(page);
-    await expect(page.getByTestId("discovery-eligible-hotel-results-1")).toContainText("Exact approved version available · not published");
+    await expect(page.getByTestId("discovery-eligible-hotel-results-1")).toContainText(`${a2uiVersion === "0.9.1" ? "Approved in the sample" : "Approved on this device"} · not published`);
     const first = await machine(page);
     expect(first).toMatchObject({ schema: "composer.local-discovery/1", scope: "local-synthetic", published: false });
     // The historical Hotel results v1 keeps its exact definition (D1.1a: the sample world adds versions, never edits one).

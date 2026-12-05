@@ -121,7 +121,8 @@ test.describe("D1.1a acceptance", () => {
       await chooseVersion(page, version);
       await openPublish(page);
       await expect(page.getByTestId("publication-note")).toHaveText(
-        "Not published. Publishing needs a connected authority, and this workspace isn’t connected to one. Nothing here is published, and no agent outside this page can find or use a version.",
+        // D1.1a remediation, refinement 2 (owner's decision): the authority is glossed once, as the server it is.
+        "Not published. Publishing needs a connected authority: the server that approves and publishes versions for agents. This workspace isn’t connected to one. Nothing here is published, and no agent outside this page can find or use a version.",
       );
       // No control sends or publishes: the Publish tab names a panel, and the panel has no control that acts.
       await expect(lib(page).getByRole("button", { name: /publish|send/i })).toHaveCount(0);

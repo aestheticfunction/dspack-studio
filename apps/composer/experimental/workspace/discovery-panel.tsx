@@ -12,7 +12,7 @@ const short = (sha: string) => `${sha.slice(0, 8)}…`;
 
 export type LastResolution = { ref: CompositionReference; title: string; resolution: Resolution } | null;
 
-export function DiscoveryPanel({ context, revision, open, openAny, test, last, setLast, standing }: { context: () => DiscoveryContext | null; revision: unknown; open: (composition: string, version: number) => void; openAny?: (composition: string, version: number) => void; test?: (composition: string, version: number) => void; last: LastResolution; setLast: (l: LastResolution) => void; standing?: (composition: string, version: number) => string }) {
+export function DiscoveryPanel({ context, revision, open, openAny, test, last, setLast, standing, approvedWhere }: { context: () => DiscoveryContext | null; revision: unknown; open: (composition: string, version: number) => void; openAny?: (composition: string, version: number) => void; test?: (composition: string, version: number) => void; last: LastResolution; setLast: (l: LastResolution) => void; standing?: (composition: string, version: number) => string; approvedWhere?: (composition: string, version: number) => "sample" | "device" | null }) {
   const [result, setResult] = useState<DiscoveryResult | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -59,7 +59,7 @@ export function DiscoveryPanel({ context, revision, open, openAny, test, last, s
               <span className="cl-item__name">
                 {e.title} <span className="cl-badge cl-badge--ok">v{e.reference.version}</span>
               </span>
-              <span className="cl-dim">Exact approved version available · not published</span>
+              <span className="cl-dim">{approvedWhere?.(e.reference.composition, e.reference.version) === "sample" ? "Approved in the sample" : approvedWhere?.(e.reference.composition, e.reference.version) === "device" ? "Approved on this device" : "Exact approved version"} · not published</span>
               <span className="cl-discovery__actions">
                 <button className="cl-tool" onClick={() => void run(e.reference, e.title)} data-testid={`discovery-resolve-${e.reference.composition}-${e.reference.version}`}>
                   Resolve as a local agent

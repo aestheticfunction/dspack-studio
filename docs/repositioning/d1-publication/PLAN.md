@@ -71,6 +71,8 @@ In the experimental build only. Nothing reaches an authority, and nothing simula
 
 **Design discipline** (decision 230). The critique's prototype is guidance, not source. Astryx renders the canvas; the shared theme compiler styles the workspace, independently of the canvas design system; no new workspace theme is hardcoded. Existing components, tokens and interaction patterns are used wherever they fit.
 
+**After the independent review of D1.1a** ([d11a-review/](d11a-review/), ACCEPT WITH CONDITIONS): conditions C1 and C2 and the authorized copy refinements are corrected ([d11a/REMEDIATION.md](d11a/REMEDIATION.md)). Recorded for later D1 maintenance, not part of D1.1a: where the sample-collision notices appear and how they read; focus after withdrawal, after leaving the Corpus and after closing the phone sheet; both panels at 1440; the Playground listing every blocking version of a task at once (D1.2); "Compositions" naming three controls; "What changed" calling a text edit structural; a desktop entry to the guide, after the walkthrough's guide-use observation; and the content editor's separate "Apply" for element text (REMEDIATION.md, section 6).
+
 ### 3.2 D1.1b: one real loop on the local test authority (not authorized)
 
 Recorded so that D1.1a does not foreclose it. It needs the runner (PD4) under the boundaries in [PUBLICATION.md](PUBLICATION.md) section 6, and its own authorization.
@@ -81,6 +83,14 @@ Recorded so that D1.1a does not foreclose it. It needs the runner (PD4) under th
 - **Approve per A2UI version, publish to an agent group, stop publishing, withdraw (with a reason), restore**, as the default synthetic test person, who holds author, approver and publisher (PD5). "Copy approval request" for an author-only person.
 - **What agents get for the version in view**, per the five-level model (PD19), each observation with its source, time and test key.
 - **All six trust states** (PD20), with reconciliation from an authoritative read before any deliberate retry.
+
+**Requirements from the independent review of D1.1a** (section 12; [d11a/REMEDIATION.md](d11a/REMEDIATION.md), section 7). They keep the runner's boundaries, the immutable submission workflow, the authoritative read-back, credential isolation, the confirmation restrictions and the device-versus-server distinction:
+
+1. Send refuses a version that asks for a private value, masked or not, before anything is sent, with the sentence the Publish panel already uses.
+2. "How a version reaches agents" gains the send step and stops saying that checks happen on the authority.
+3. The status sentence gains the authority's real states; the device wording ("on this device", "in the sample") stays distinct, and a device approval never satisfies a server one.
+4. The confirmation-review sentence shows the authority's actual answer.
+5. Fixture-created approvals are not the only A2UI 1.0 state the suites see once an authority can hold one.
 
 ## 4. Acceptance criteria
 

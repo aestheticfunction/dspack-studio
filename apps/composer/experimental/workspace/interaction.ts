@@ -146,7 +146,7 @@ export function interactionIssues(definition: CompositionDefinition): Array<{ no
 
 /** The designer's words for one safety issue, ending with the fix that resolves it. */
 export function safetyIssueText(issue: SafetyIssue): string {
-  if (issue.code === "private-unmasked") return `${words(issue.input)} is private, but its field shows what is typed. Mask it before this version can be approved.`;
+  if (issue.code === "private-unmasked") return `${words(issue.input)} is private, but its field shows what is typed. Mask it before this version can be approved. Masking lets it be approved and tried by simulated agents on this device; it does not make it eligible for publication to agents.`;
   if (issue.code === "password-not-private") return `${words(issue.input)} is drawn as a password but is not private, so what is typed could be recorded. Make it private before this version can be approved.`;
   return `The “${issue.node}” field is drawn as a password but takes no declared input. Declare it and make it private before this version can be approved.`;
 }

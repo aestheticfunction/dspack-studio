@@ -1,13 +1,15 @@
 # D1.1a: a truthful workspace and a first success
 
-**Status: implemented in the experimental build, ready for review as a draft pull request.** D1.1a is the only increment authorized (decision 230). Nothing reaches an authority and nothing simulates one: the public Composer and its default build are unchanged, and no authority, registry, protocol, deployment or infrastructure was touched. The next checkpoint is an independent designer-first browser critique of this implementation, then the human walkthrough in [WALKTHROUGH.md](WALKTHROUGH.md) if the owner authorizes it.
+**Status: implemented in the experimental build; independently reviewed (ACCEPT WITH CONDITIONS) and remediated, ready for a review confined to the remediation.** D1.1a is the only increment authorized (decision 230). Nothing reaches an authority and nothing simulates one: the public Composer and its default build are unchanged, and no authority, registry, protocol, deployment or infrastructure was touched. The independent designer-first review is preserved in [../d11a-review/](../d11a-review/); its two conditions and the authorized refinements are corrected as recorded in [REMEDIATION.md](REMEDIATION.md). Sections 1 to 9 below describe D1.1a as reviewed, with the owner's later decisions noted where they apply. The human walkthrough in [WALKTHROUGH.md](WALKTHROUGH.md) needs the owner's authorization.
 
 | | |
 |---|---|
 | Base | `main` at `8e86b83` (the merged D1 planning record, #162) |
 | Head | see the pull request; this document is part of the head commit |
 | Plan | [../PLAN.md](../PLAN.md), section 3.1 (items 1 to 12) and section 4 (AC1 to AC36) |
-| Walkthrough | [WALKTHROUGH.md](WALKTHROUGH.md): six uncoached goals, comprehension questions, observation sheet |
+| Walkthrough | [WALKTHROUGH.md](WALKTHROUGH.md): six uncoached goals, comprehension questions, observation sheet (revised after the review) |
+| Independent review | [../d11a-review/](../d11a-review/): ACCEPT WITH CONDITIONS, preserved unedited with its provenance |
+| Remediation | [REMEDIATION.md](REMEDIATION.md): conditions C1 and C2, the authorized copy refinements, the accepted deviations, the deferred refinements and the D1.1b requirements carried forward |
 | Screens | [screens/](screens/): before and after at 1440, 820 and 390 px |
 
 ## 1. What changed, by plan item
@@ -108,9 +110,9 @@ Fresh profile, every `/api` request refused, deviceScaleFactor 2. All in [screen
 
 Where a target is not fully met, the measured result and the reason are given; no measurement method was changed.
 
-**D1. One Tab stop over on a phone's or tablet's first visit (AC14).** At 820 and 390, before the guide has been opened or hidden, the guide's own entry ("New here? Try the guide") sits on the scope row, ahead of the version picker in reading order, so the primary action is the 11th stop. In every other case, at every width, it is the 10th. The entry is the phone's only way into the guide, which lives in the Compositions drawer, and it is what a first-time visitor is most likely to want. The alternative is to move it into the version bar after the primary action, as a compact Guide button: that meets 10 at the cost of a less visible first-run entry and a narrower title at 390. The test (`composer-d11a`: "AC14, first visit") holds the deviation to exactly that one stop. **Owner decision requested.**
+**D1. One Tab stop over on a phone's or tablet's first visit (AC14).** At 820 and 390, before the guide has been opened or hidden, the guide's own entry ("New here? Try the guide") sits on the scope row, ahead of the version picker in reading order, so the primary action is the 11th stop. In every other case, at every width, it is the 10th. The entry is the phone's only way into the guide, which lives in the Compositions drawer, and it is what a first-time visitor is most likely to want. The alternative is to move it into the version bar after the primary action, as a compact Guide button: that meets 10 at the cost of a less visible first-run entry and a narrower title at 390. The test (`composer-d11a`: "AC14, first visit") holds the deviation to exactly that one stop. **Accepted by the owner as a bounded, observed deviation, not a revised target** ([REMEDIATION.md](REMEDIATION.md), section 4).
 
-**D2. The frame starts at 362 px on a phone's first visit (AC15).** With the guide hidden it starts at 340, which meets the aim; on the first visit, the guide's entry is a 44 px target on the scope row and the frame starts 22 px lower. Every row above the frame is a 44 px target row except the scope label (section 4). The bound "no lower than today's 460" holds in both cases.
+**D2. The frame starts at 362 px on a phone's first visit (AC15).** With the guide hidden it starts at 340, which meets the aim; on the first visit, the guide's entry is a 44 px target on the scope row and the frame starts 22 px lower. Every row above the frame is a 44 px target row except the scope label (section 4). The bound "no lower than today's 460" holds in both cases. **Accepted by the owner as a bounded, observed deviation** ([REMEDIATION.md](REMEDIATION.md), section 4), as are 350 px with the longest status sentence on a returning profile and 373 px with both.
 
 **D3. The frame starts 4 px lower at 1280 and 1440 (176, before 172).** The version bar is 54 px high, with the 42 px picker, the status sentence and the primary action on one row, where the version radios stood. It stays within the 200 px bound.
 
@@ -176,12 +178,12 @@ Only expectations that D1.1a changes on purpose were updated; no test was skippe
 These are assumptions the automated checks cannot test. Each maps to a goal in [WALKTHROUGH.md](WALKTHROUGH.md).
 
 1. "Approved in the sample" is read as a convenience of the page, not as anyone's decision (A2, comprehension 2).
-2. "Not published" and "needs a connected authority" are understood without knowing what an authority is (A2, comprehension 3 and 5).
-3. Designers notice the A2UI version in the approval and remember it afterwards (A3, comprehension 4).
+2. "Not published" and "needs a connected authority" are understood without knowing what an authority is (A2, comprehension 3 and 6).
+3. Designers notice the A2UI version in the approval and remember it afterwards (A3, comprehension 4 and 5).
 4. One status sentence and one next action are enough to proceed without opening the inspector (A3).
 5. The first successful run is believed and understood as a simulation (A1).
 6. The scope label is noticed at all, at desktop and phone widths (A6).
-7. The confirmation-step sentence is not read as something the designer can or should do (comprehension 6).
+7. The confirmation-step sentence is not read as something the designer can or should do (comprehension 7).
 8. The private-value refusal is understood, and not read as an instruction to remove the field (A5).
 
 ## How to evaluate it

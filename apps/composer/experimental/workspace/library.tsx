@@ -428,6 +428,23 @@ export function LibraryWorkspace({
     const end = el.scrollLeft + el.clientWidth < el.scrollWidth - 1;
     setChipEdges((prev) => (prev.start === start && prev.end === end ? prev : { start, end }));
   }, []);
+  /** Scroll the selected example fully into the row, clear of the edges' chevrons (C2). Only the row scrolls. */
+  const revealSelectedChip = useCallback(() => {
+    const el = chipsRef.current;
+    const on = el?.querySelector<HTMLElement>(".cl-chip--on");
+    if (!el || !on) return;
+    const row = el.getBoundingClientRect();
+    const r = on.getBoundingClientRect();
+    const clear = 32;
+    if (r.left < row.left + (el.scrollLeft > 1 ? clear : 0)) el.scrollLeft -= row.left + clear - r.left;
+    else if (r.right > row.right) el.scrollLeft += r.right - row.right + clear;
+    measureChips();
+  }, [measureChips]);
+  /** A pointer pages the examples from an edge's chevron. */
+  const pageChips = (direction: 1 | -1) => {
+    const el = chipsRef.current;
+    if (el) el.scrollBy({ left: direction * Math.max(80, el.clientWidth - 72), behavior: "smooth" });
+  };
 
   useEffect(() => setSlot(document.getElementById("cl-header-slot")), []);
   // A notice is about the composition it was said for (T10).
@@ -498,11 +515,11 @@ export function LibraryWorkspace({
   useEffect(() => {
     const el = chipsRef.current;
     if (!el || typeof ResizeObserver === "undefined") return;
-    measureChips();
-    const observer = new ResizeObserver(measureChips);
+    revealSelectedChip();
+    const observer = new ResizeObserver(revealSelectedChip);
     observer.observe(el);
     return () => observer.disconnect();
-  }, [ready, prefs.composition, prefs.version, layout, open.library, open.inspector, measureChips]);
+  }, [ready, prefs.composition, prefs.version, prefs.scenario, layout, open.library, open.inspector, revealSelectedChip]);
 
   // Narrow screens start with the canvas alone.
   const narrowSeen = useRef(false);
@@ -1924,6 +1941,18 @@ export function LibraryWorkspace({
               </button>
             ))}
           </div>
+          {/* Wider screens: the edge's chevron pages the examples for a pointer. It is not a separate stop for the
+              keyboard, which reaches every example with Tab, nor for assistive technology, which lists them all. */}
+          {layout !== "narrow" && chipEdges.start && (
+            <span className="cl-chips-more cl-chips-more--start" aria-hidden="true" onClick={() => pageChips(-1)} data-testid="chips-more-start">
+              ‹
+            </span>
+          )}
+          {layout !== "narrow" && chipEdges.end && (
+            <span className="cl-chips-more cl-chips-more--end" aria-hidden="true" onClick={() => pageChips(1)} data-testid="chips-more-end">
+              ›
+            </span>
+          )}
         </div>
         {layout === "narrow" && selectTool}
       </div>
@@ -2048,7 +2077,8 @@ export function LibraryWorkspace({
    * A version's approvals, each A2UI version under where it was given: "Approved in the sample for A2UI 0.9.1 · on
    * this device for A2UI 1.0". A sample approval and a person's approval on this device are never folded into one.
    */
-  const approvalsOf = (v: CompositionDefinition): string => {
+  /** Where a version is approved, per A2UI version; `privateNote` adds that it asks for a private value. */
+  const approvalsOf = (v: CompositionDefinition, privateNote = true): string => {
     if (v.status !== "approved" || isWithdrawn(v)) return standingOf(v).short;
     const lines = protocolsOf(v) as A2uiProtocol[];
     const sample = lines.filter((line) => approvalSource(v, line) === "sample");
@@ -2057,7 +2087,7 @@ export function LibraryWorkspace({
     if (sample.length) parts.push(`Approved in the sample for A2UI ${sample.join(" and ")}`);
     if (device.length) parts.push(`${sample.length ? "on this device" : "Approved on this device"} for A2UI ${device.join(" and ")}`);
     if (!parts.length) parts.push(originOf(v) === "device" ? "Approved on this device" : "Approved in the sample");
-    if (asksPrivate(v)) parts.push("asks for a private value");
+    if (privateNote && asksPrivate(v)) parts.push("asks for a private value");
     return parts.join(" · ");
   };
   // Every version of this composition, each with its standing (D1.1a): never "a person approved" for a sample version.
@@ -2320,7 +2350,7 @@ export function LibraryWorkspace({
                     <div className="cl-protocol-approval" data-testid="protocol-approval">
                       <p className="cl-dim">
                         Each A2UI version is approved separately.{" "}
-                        {protocolsOf(definition).length ? `v${definition.version} is ${approvalsOf(definition).replace(/^A/, "a")}; that approval does not carry over.` : `v${definition.version} has no approval for any A2UI version on this device.`}
+                        {protocolsOf(definition).length ? `v${definition.version} is ${approvalsOf(definition, false).replace(/^A/, "a").replace(" · ", " and ")}; that approval does not carry over.` : `v${definition.version} has no approval for any A2UI version on this device.`}
                       </p>
                       <button
                         className="cl-tool"
@@ -2411,7 +2441,7 @@ export function LibraryWorkspace({
             </Section>
             <Section title="Publishing and agents">
               <p className="cl-text" data-testid="publication-note">
-                <strong>Not published.</strong> Publishing needs a connected authority, and this workspace isn&rsquo;t connected to one. Nothing here is published, and no agent outside this page can find or use a version.
+                <strong>Not published.</strong> Publishing needs a connected authority: the server that approves and publishes versions for agents. This workspace isn&rsquo;t connected to one. Nothing here is published, and no agent outside this page can find or use a version.
               </p>
               <p className="cl-dim">Approving a version on this device does not publish it, and neither does a version approved in the sample.</p>
               {definition.actions.some((a) => a.consequential) && (
@@ -2685,6 +2715,10 @@ export function LibraryWorkspace({
               const current = readyRef.current ?? ready;
               const authority = authorityRef.current;
               return current && authority ? { loaded: current.loaded, hosts: current.hosts, checks: current.checks.get("none")!, governor: current.governors.get("none")!, authority, approvalGen: current.approvalGen } : null;
+            }}
+            approvedWhere={(composition, version) => {
+              const v = ready.loaded.library.get(composition, version);
+              return v ? approvalSource(v, a2uiVersion) : null;
             }}
             standing={(composition, version) => {
               const v = ready.loaded.library.get(composition, version);
@@ -3648,11 +3682,12 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
   /* "Test", as in the wireframe (W1); the button's name stays "Test in Playground" for assistive technology. */
   .cl-test-pg__rest { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
-/* Wider screens: the examples, the example's outcome and the canvas tools share one row where they fit; the
-   examples wrap, so none is ever hidden, and the outcome and tools follow onto a row of their own when they don't. */
+/* Wider screens: the examples, the example's outcome and the canvas tools share one row (C2, D1.1a review). The
+   examples take the room the outcome and tools leave, up to their own width, and scroll within it when they need
+   more: they never push the outcome or the tools onto a row of their own, so the canvas keeps its place. */
 .cl:not([data-layout="narrow"]) .cl-toolbar { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 10px; padding: 8px 0; margin-bottom: 10px; }
 .cl:not([data-layout="narrow"]) .cl-toolbar > :not(.cl-toolbar__row) { flex: 1 1 100%; }
-.cl:not([data-layout="narrow"]) .cl-toolbar > .cl-toolbar__row--examples { flex: 0 1 auto; }
+.cl:not([data-layout="narrow"]) .cl-toolbar > .cl-toolbar__row--examples { flex: 1000 1 0%; max-width: max-content; min-width: min(100%, 12rem); }
 .cl:not([data-layout="narrow"]) .cl-toolbar > .cl-toolbar__row--tools { flex: 1 0 auto; min-height: var(--cl-target); }
 @container canvas (max-width: 1100px) {
   /* The examples speak for themselves here, so their outcome keeps their row; their group keeps its name for
@@ -3742,8 +3777,16 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
 .cl-draft__lead { font-weight: 600; color: var(--fg); }
 .cl-toolbar__row--examples { flex-wrap: nowrap; align-items: flex-start; }
 .cl-chips-wrap { position: relative; min-width: 0; flex: 1; }
-/* Wider screens wrap the examples, so none is ever hidden. */
-.cl-chips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; padding: 2px; }
+/* The examples keep one row and scroll sideways within it when they need more room than it has (C2): an edge with
+   more beyond it says so, a focused example is scrolled fully into view, clear of the edge, and so is the selected
+   one whenever the row changes. */
+.cl-chips { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: 32px; overscroll-behavior-x: contain; gap: 6px; min-width: 0; padding: 2px; }
+.cl-chips::-webkit-scrollbar { display: none; }
+/* Wider screens: a pointer can page the examples with the edge's chevron; the keyboard moves through them with Tab. */
+.cl-chips-more { position: absolute; top: 0; bottom: 0; z-index: 1; width: 36px; display: flex; align-items: center; font-size: 18px; line-height: 1; color: var(--fg); cursor: pointer; user-select: none; }
+.cl-chips-more--end { right: 0; justify-content: flex-end; padding-right: 4px; background: linear-gradient(to right, transparent, var(--bg) 60%); }
+.cl-chips-more--start { left: 0; padding-left: 4px; background: linear-gradient(to left, transparent, var(--bg) 60%); }
+.cl-chips-more:hover { color: var(--fg); text-shadow: 0 0 1px currentColor; }
 .cl-chip { flex: none; display: inline-flex; align-items: center; gap: 0.3em; font: inherit; font-size: 13px; min-height: var(--cl-target); padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg-body); cursor: pointer; white-space: nowrap; }
 .cl-chip:hover { border-color: var(--fg-faint); }
 .cl-chip--on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
@@ -3836,10 +3879,7 @@ p.cl-ok, p.cl-bad, p.cl-warn { font-size: 14px; line-height: 1.5; margin: 0 0 8p
   .cl-toolbar { padding: 4px 0; gap: 6px; margin-bottom: 6px; }
   .cl-title { font-size: 18px; }
   .cl-toolbar__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  /* On a phone the examples scroll sideways; faded edges and a chevron show there are more, and a focused
-     chip is scrolled fully into view, clear of the fades. */
-  .cl-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: 32px; overscroll-behavior-x: contain; }
-  .cl-chips::-webkit-scrollbar { display: none; }
+  /* On a phone the examples are swiped; faded edges and a chevron show there are more. */
   .cl-chips-wrap[data-more-end]::after, .cl-chips-wrap[data-more-start]::before { position: absolute; top: 0; bottom: 0; width: 36px; pointer-events: none; display: flex; align-items: center; font-size: 18px; color: var(--fg); }
   .cl-chips-wrap[data-more-end]::after { content: "›"; right: 0; justify-content: flex-end; padding-right: 2px; background: linear-gradient(to right, transparent, var(--bg) 70%); }
   .cl-chips-wrap[data-more-start]::before { content: "‹"; left: 0; z-index: 1; padding-left: 2px; background: linear-gradient(to left, transparent, var(--bg) 70%); }

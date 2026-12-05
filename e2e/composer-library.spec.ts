@@ -355,11 +355,24 @@ const toolbarState = (page: Page) =>
     const chips = document.querySelector('[data-testid="scenario-chips"]')!;
     const box = chips.getBoundingClientRect();
     const fit = document.querySelector('[data-testid="fit-width"]')?.getBoundingClientRect();
-    const hidden = [...chips.querySelectorAll("button")].filter((c) => {
+    // D1.1a remediation (C2): on wider screens too the examples scroll within their row. An example beyond an edge
+    // is not hidden when that edge says there is more and the keyboard reaches it; one under a control is.
+    const buttons = [...chips.querySelectorAll("button")];
+    const beyond = (c: Element) => {
       const r = c.getBoundingClientRect();
-      const under = fit && r.right > fit.left && r.left < fit.right && r.bottom > fit.top && r.top < fit.bottom;
-      return r.right > box.right + 1 || r.left < box.left - 1 || under;
+      return r.right > box.right + 1 || r.left < box.left - 1;
+    };
+    const wrap = chips.closest(".cl-chips-wrap")!;
+    const unmarked = buttons.filter((c) => {
+      const r = c.getBoundingClientRect();
+      return (r.right > box.right + 1 && !wrap.hasAttribute("data-more-end")) || (r.left < box.left - 1 && !wrap.hasAttribute("data-more-start"));
     }).length;
+    const under = buttons.filter((c) => {
+      const r = c.getBoundingClientRect();
+      return fit && r.right > fit.left && r.left < fit.right && r.bottom > fit.top && r.top < fit.bottom;
+    }).length;
+    const selected = buttons.find((c) => c.getAttribute("aria-pressed") === "true");
+    const hidden = unmarked + under + (selected && beyond(selected) ? 1 : 0);
     const mid = (r: DOMRect) => r.top + r.height / 2;
     const title = document.querySelector("#cl-canvas-title")!.getBoundingClientRect();
     const standing = ['[data-testid="version-select"]', '[data-testid="version-status"]', "[data-primary]"].map((q) => [q, document.querySelector(q)?.getBoundingClientRect()] as const).filter((x): x is readonly [string, DOMRect] => !!x[1]);
@@ -401,6 +414,9 @@ const contrast = (fg: string, bg: string) => {
 
 test.describe("D0.1: the independent audit's corrections", () => {
   test("toolbar state matrix: no example is hidden and the version's standing stays on the title's line, approved and draft, every panel configuration", async ({ page }) => {
+    // D1.1a remediation (C2, owner's decision): "hidden" now means under a control, beyond an edge that does not
+    // say so, or the selected example out of view. Superseded from D0.1: every example drawn inside the row on
+    // wider screens; they scroll within it, as on a phone, so the canvas tools keep the examples' line.
     // D1.1a (item 1, AC14, AC28): the title, the version picker, the status sentence and the one primary action
     // share the title's line in every panel configuration, so the next step is visible with the inspector closed.
     // Superseded from D0.1: the panel buttons on the title's line. They close the bar, with the preview controls,
