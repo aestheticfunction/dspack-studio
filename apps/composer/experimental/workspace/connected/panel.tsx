@@ -750,6 +750,13 @@ export const CONNECTED_CSS = `
   .cl-head__scope[data-scope="local-runner"] { display: inline-grid; line-height: 1.2; padding: 1px 8px; }
   .cl-head__scope[data-scope="local-runner"] .cl-head__sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+/* On a phone, the same two lines, and the row's width to hold them, so where the label wraps no longer depends on the
+   type's metrics (O8). In D1.1a's 60% pill its first line had 2.5 px to spare. The first visit's guide already takes the
+   next row beside this longer label, so nothing moves for it. */
+@media (max-width: 720px) {
+  .af-top__in:has(#cl-header-slot) .cl-head__scope[data-scope="local-runner"] { display: inline-grid; max-width: 100%; }
+  .af-top__in:has(#cl-header-slot) .cl-head__scope[data-scope="local-runner"] .cl-head__sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 .cl-record { display: inline-block; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--fg-dim); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; margin-right: 4px; }
 .cl-tool--inline { margin-left: 8px; min-height: 32px; }
 .cl-agents-ask { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin: 8px 0; }

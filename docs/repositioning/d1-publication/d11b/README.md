@@ -76,7 +76,7 @@
 | AC26 | **Met** | The demonstration and "AC4, AC26 and AC23": Approve's button, dialog and notice each name the A2UI version, at 0.9.1 and at 1.0. Model: "AC26: a live publication in the other A2UI version does not make this one published". |
 
 **Test counts at the head:**
-- `composer-local`: 21 browser tests;
+- `composer-local`: 22 browser tests;
 - `composer-runner`: 34 tests;
 - composer's unit suite: 907 tests, including 27 for the connected model;
 - authority boundaries: 17;
@@ -145,7 +145,7 @@ Each control mutates the code, runs the tests, and is undone. A control is caugh
 | A1 | An unnamed button inside the open send dialog | The axe test (`button-name: dialog > button`), so the dialog is inside the scanned region |
 | W1 | The page's own faces never load (every `.woff2` request refused) | "AC15 and AC24 at 390": "IBM Plex Sans is loaded before the header is measured", so a fallback layout is never measured as the designed one |
 
-**Failing first:** every test added in this increment was written before its fix and seen failing, including the three fixed during review (section 6). For example, the header test failed with "Expected: 'signed in as Ana' / element(s) not found" and a frame at 214 px. The never-answered test failed with "Received: 'Asking the authority…'".
+**Failing first:** every test added in this increment was written before its fix and seen failing, including the four fixed during review (section 6). For example, the header test failed with "Expected: 'signed in as Ana' / element(s) not found" and a frame at 214 px. The never-answered test failed with "Received: 'Asking the authority…'".
 
 ## 6. Measurements and design review (report-only)
 
@@ -166,7 +166,10 @@ These are measured with the Publish panel closed, unless noted. Raw values are i
 - **Tab stops:** with a primary action present (v5 sent; primary "Approve for A2UI 0.9.1…"), 10 stops from the skip link at 1280 and at 390. In order: brand, Projects, Library, Compositions, Playground, Agents, Settings, version picker, status sentence, primary.
 - **Dialogs:** send, approve, publish and stop publishing, at 1280 and 390. Each opens on Cancel. Twelve Tabs never reach a page element outside the dialog. Each returns focus to the next primary (Approve, Publish, Stop publishing, Publish).
 - **axe:** no finding at 1440, 820 or 390 (WCAG 2.0, 2.1 and 2.2, A and AA). Checked states: the Publish panel with an observation, the stale state and the send dialog. The test is `composer-local`, "no axe finding at …".
-- **Before the page's own faces load** (they are self-hosted with `font-display: swap`, so the first paint uses the fallback), the local scope label takes one more line at 820 and 390. The frame then starts at 308 and 371, and moves up to 290 and 355 when IBM Plex Sans arrives. D1.1a's shorter label does not move: 290 and 340 either way. At 1440, 1280 and 1024 the fallback changes nothing. The header test measures only once the face is loaded (control W1). This was found when the first CI run on this branch measured 371 at 390 before the face arrived (O8).
+- **The type's metrics:** the faces are self-hosted with `font-display: swap`, so the first paint uses the fallback, which is wider than IBM Plex Sans.
+  - At 1440, 1280 and 1024 the frame starts within a pixel of the same place with either. At 390 it is 355 either way, and 401 either way on a first visit, with the guide.
+  - At 820 the label takes one more line with the fallback: 308, then 290 when the face arrives. D1.1a's shorter label gives 290 either way (O8).
+  - The header tests measure once the face is loaded (control W1). A separate test measures 390 with the fallback, so the label's breaks cannot hang on a pixel there (F6).
 
 ### Design review
 
@@ -223,19 +226,20 @@ Goodwill: 70 ████████████████████░░�
 | F3 | A runner that never answered left the panel claiming "Not on the authority, so nothing is approved there", and "Asking the authority…" when nothing was asked | An authority state inferred from no answer | "Not known until the authority answers", and "Whether the authority stores v4 isn't known" |
 | F4 | The key-material scan covered responses, storage and the page, but not the console or the artifact's files | — | Both are scanned, with controls K1 and K2 |
 | F5 | No accessibility check covered the connected states | — | axe at three widths, with control A1 |
+| F6 | At 390 the local scope label wrapped wherever the text happened to break in D1.1a's 60% pill: its first line had 2.5 px to spare. The first CI run on this branch measured the frame at 371, with IBM Plex Sans loaded | 371 in CI; 371 locally with the fallback faces; 417 on a first visit with them | The label takes the row's width and the same two lines as at desktop widths, "Astryx sample · Local test authority (synthetic)" and "signed in as Ana": 355 with either face, 401 on a first visit. Test: "AC15 and AC24 at 390 with the fallback faces", failing first at 53 px for the label (three lines) |
 
 **Open findings, reported and not changed:**
 
 | # | Finding | Why it stands |
 |---|---|---|
 | O1 | At 1024 px the header takes a second row, so the frame starts 38 px lower than D1.1a's | "Local test authority (synthetic)" alone is wider than the room D1.1a's one row has at 1024. It matches D1.1a at 960 and 1100. Shortening the label would drop "synthetic", which G5 relies on. |
-| O2 | At 390 the frame starts at 355, 15 px below D1.1a's 340 with the guide hidden | The local scope label takes two lines in its 60% pill. The bound set for this increment, 360, holds. |
+| O2 | At 390 the frame starts at 355, 15 px below D1.1a's 340 with the guide hidden | The local scope label is two lines (F6) where D1.1a's is one. The bound set for this increment, 360, holds. |
 | O3 | On a published version, "Create draft" is in the version menu. The primary is "See what agents get" until asked, then none | That is the plan's primary for a published version. G1 will show whether designers find the draft. |
 | O4 | Ben (viewer and author) still sees "Approve for A2UI 1.0…" in the panel. His primary is "Copy approval request" | Deliberate: roles as last reported can lag, so the authority decides and its refusal is worded without a single cause (AC5). G6 will show whether it reads as an invitation to fail. |
 | O5 | The publish dialog's "Last observed" can be "Nothing asked …", with no way to ask from the dialog | Asking is in the panel. Adding it to the dialog would add a fourth action to a confirmation. |
 | O6 | The page cannot say before publishing whether a version's confirmation step is reviewed | The authority gives that answer only for a version it selects for an agent's key. Saying more would need a new authority read: new authority architecture, which this increment stops before. |
 | O7 | After a reload, the authority's validations and the observations are gone. A sent version that is not approved reads "On the authority · not approved", without saying its checks failed or did not run, and "Last observed" reads "Nothing asked" | The authority's state lists approvals, not validation runs, and observations are the runner's answers to one question. Keeping either would need a new authority read or storage that the authorization does not include (section 7). |
-| O8 | Until the page's own faces load, the local scope label takes one more line at 820 and 390, so the canvas moves up 18 and 16 px when they arrive | The label is longer than D1.1a's because it names the local authority, says it is synthetic and names the person. Fitting the fallback too would mean a smaller type size or a shorter label; "synthetic" stays, for G5. On loopback the faces arrive almost at once. |
+| O8 | At 820, until the page's own faces load, the local scope label takes a second line, so the canvas moves up 18 px when they arrive | With the face, the one-line label has about 11 px to spare in its row. Fitting the fallback would mean a smaller type size, a shorter label or a taller header; "synthetic" stays, for G5. On loopback the faces arrive almost at once. |
 
 ## 7. Limitations
 

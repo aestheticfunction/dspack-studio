@@ -542,6 +542,25 @@ for (const [w, h, bound] of [
   });
 }
 
+// The scope label's line breaks must not depend on the type's metrics (O8). The first CI run on this branch measured
+// 371 px at 390 with IBM Plex Sans loaded: the label's first line had 2.5 px to spare in its 60% pill, and the runner's
+// text rendering took it. The fallback faces are wider than any such difference, so the label is measured with them.
+test("AC15 and AC24 at 390 with the fallback faces: the local scope label keeps two lines; the canvas starts within 360 px", async ({ page }) => {
+  await page.route(/\.woff2$/, (r) => r.abort());
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openLibrary(page);
+  await choose(page, "hotel-results", 4);
+  await expect(page.locator('[data-scope="local-runner"] [data-testid="person-label"]')).toHaveText("signed in as Ana");
+  const frame = page.locator('[data-project-canvas="composer"]:not(.cl-frame--kept)').first();
+  await frame.waitFor({ state: "visible" });
+  expect(await page.evaluate(() => [...document.fonts].some((f) => f.family === "plexSans" && f.status === "loaded")), "measured with the fallback faces").toBe(false);
+  const label = await page.locator("[data-scope]").evaluate((e) => ({ height: Math.round(e.getBoundingClientRect().height), lineHeight: parseFloat(getComputedStyle(e).lineHeight) }));
+  expect(label.height, "two lines and the pill's padding and border").toBeLessThan(label.lineHeight * 3);
+  const top = await frame.evaluate((e) => Math.round(e.getBoundingClientRect().top));
+  expect(top, "canvas frame top at 390 × 844 with the fallback faces").toBeLessThanOrEqual(360);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+});
+
 // D1.1a's accessibility bar (AC14) over the connected states: the Publish panel with an observation, the stale state
 // and a confirmation dialog, at the three widths D1.1a measured.
 for (const [w, h] of [
