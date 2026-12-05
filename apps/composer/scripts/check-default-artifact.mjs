@@ -38,6 +38,11 @@ const markers = new Set([
   "compositionsSidecar",
   "composition-library",
   "NEXT_PUBLIC_COMPOSER_TOOLCHAIN",
+  // D1.1b: the local-only connected client (check-experimental-deploy.mjs, RUNNER_MARKERS). Only out-local carries it.
+  "/runner/v1/",
+  "X-Composer-Runner",
+  "X-Runner-Instance",
+  "Local test authority (synthetic)",
   // D0.1: the hub's pointer to the Library.
   "projects-library-entry",
   // M1 authoring (A1 to A4): the draft's authoring bar and its Create draft action.

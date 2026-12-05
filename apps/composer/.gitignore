@@ -2,4 +2,5 @@ app/demo/generated/
 .next/
 out/
 out-experimental/
+out-local/
 next-env.d.ts

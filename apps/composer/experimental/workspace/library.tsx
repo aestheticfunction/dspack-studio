@@ -80,6 +80,26 @@ import type { CompositionReference } from "./discovery";
 import { newKeep, PlaygroundView, type PlaygroundKeep, type PlaygroundLaunch } from "./playground";
 import { acceptedBeforeWithdrawal, keptCommitments, type ListableStore } from "./commitments";
 import { applyAuthority, restoreApproval, shaOf, withdrawApproval } from "./withdrawal";
+// D1.1b: the connected workspace. Only the local-only artifact carries it; every other build gets connected-off.ts in
+// its place (next.config.mjs), whose LOCAL_RUNNER is false and which draws nothing and asks nothing.
+import {
+  adoptStored,
+  approvalRequest,
+  approvedThere,
+  CONNECTED_CSS,
+  ConnectedDialog,
+  ConnectedPanel,
+  copyText,
+  createConnection,
+  LOCAL_RUNNER,
+  PersonLabel,
+  SCOPE_LABEL,
+  shortOf as connectedShort,
+  useConnectionState,
+  viewOf,
+  type DialogSpec,
+  type Outcome as ConnectedOutcome,
+} from "./connected";
 
 type Json = Record<string, any>;
 type WhatIf = "none" | "four-options";
@@ -359,6 +379,12 @@ export function LibraryWorkspace({
   // Approval lifecycle on an approved version (decision 34): an open confirmation, and an operation in progress.
   const [lifecycle, setLifecycle] = useState<"withdraw" | "restore" | null>(null);
   const [lifecycleBusy, setLifecycleBusy] = useState(false);
+  // D1.1b: one connection per page, in the local-only artifact; null (and nothing asked) in every other build.
+  const connection = useMemo(() => createConnection(), []);
+  const cstate = useConnectionState(connection);
+  const connectedOn = LOCAL_RUNNER && !!connection && !!cstate;
+  const [cdialog, setCdialog] = useState<{ spec: DialogSpec; busy: boolean } | null>(null);
+  const cdialogOpener = useRef<HTMLElement | null>(null);
   const [previewing, setPreviewing] = useState(false);
   // Advanced authoring: one selection shared by the structure, the canvas and the inspector. It names a template
   // element (definition-level, never a rendered id), and the item picked on the canvas when the element repeats.
@@ -460,7 +486,13 @@ export function LibraryWorkspace({
         const onboarding = readRecord("onboarding", store);
         const governor = await governorFor("none", undefined, a2uiVersion);
         // The sample world (D1.1a): the packaged versions, with the reviewed sample versions beside them.
-        const loaded = await loadLibrary(store, { world: "sample" });
+        let loaded = await loadLibrary(store, { world: "sample" });
+        // Connected (D1.1b, PD14): the authority's stored versions the device lacks join the Library before any check
+        // runs, so each is checked and shown like every other version.
+        if (connection) {
+          await connection.refresh();
+          loaded = (await adoptStored(loaded, connection.snapshot().definitions)).loaded;
+        }
         // The authority is read before any check runs: each approval below is bound to this generation (R2).
         const authority = await browserAuthority(store);
         authorityRef.current = authority;
@@ -777,6 +809,39 @@ export function LibraryWorkspace({
     return next;
   };
 
+  // Connected (D1.1b, PD14): a version the authority came to store after load (another person's) joins the Library,
+  // checked here like every other version. A number the device already holds is never replaced (adoptStored).
+  const storedList = cstate?.definitions ?? null;
+  useEffect(() => {
+    if (!connection || !ready || !storedList) return;
+    let live = true;
+    void (async () => {
+      const current = readyRef.current ?? ready;
+      const a = await adoptStored(current.loaded, storedList);
+      if (!live || a.added.length === 0) return;
+      const governor = current.governors.get("none")!;
+      const next = adopt(current, a.loaded);
+      const shas = new Map(next.shas);
+      for (const k of a.added) {
+        const [id, n] = [k.slice(0, k.lastIndexOf("@")), Number(k.slice(k.lastIndexOf("@") + 1))];
+        const v = a.loaded.library.get(id, n);
+        if (!v) continue;
+        const check = await checkVersion(governor, v, browserStore());
+        next.checks.get("none")!.set(k, check);
+        next.hosts.set(k, await hostFor(governor, check));
+        shas.set(k, await shaOf(v));
+      }
+      if (!live) return;
+      next.shas = shas;
+      readyRef.current = next;
+      setReady({ ...next });
+    })();
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [storedList, !!ready]);
+
   /** Open the inspector without touching the stored selection (the caller persists it). */
   const showInspector = () => {
     if (open.inspector) return;
@@ -1003,6 +1068,17 @@ export function LibraryWorkspace({
     return { kind: source === "sample" ? "sample" : "device", short: source === "sample" ? "Approved in the sample" : "Approved on this device", first: approved };
   };
 
+  /** A version's few words for the picker and lists: connected, from the authority's answers; else its standing here. */
+  const shortStanding = (v: CompositionDefinition): string => {
+    const k = versionKey(v.id, v.version);
+    return connectedOn && cstate ? connectedShort(cstate, v, v.status === "approved" ? ready?.shas.get(k) : undefined, ready?.loaded.origin.get(k), a2uiVersion) : standingOf(v).short;
+  };
+  /** The green badge: connected, approved on the authority for the A2UI version in view; else approved here. */
+  const badgeOk = (v: CompositionDefinition): boolean => {
+    const k = versionKey(v.id, v.version);
+    return connectedOn && cstate ? approvedThere(cstate, v, v.status === "approved" ? ready?.shas.get(k) : undefined, ready?.loaded.origin.get(k), a2uiVersion) : approvedHere(v);
+  };
+
   /**
    * A person approves the selected approved version for the A2UI version in use (P2b review). Everything agents
    * need except this approval must already hold, judged again now: a current passing check at this version, not
@@ -1051,6 +1127,126 @@ export function LibraryWorkspace({
     if (approving.kind === "draft") await approveNow();
     else await approveProtocolNow();
     closeApprove();
+  };
+
+  // ---- Connected (D1.1b): Send for approval (PD18) and the authority's steps ------------------------------------
+
+  const notifyConnected = (o: ConnectedOutcome) => {
+    setNotice({ tone: o.tone, text: o.text });
+    setAnnounce(o.text);
+  };
+
+  /**
+   * Make a checked draft final on this device: it can't change after this, whatever the authority answers. No A2UI
+   * approval is recorded on this device; connected, the only approval shown is the authority's.
+   */
+  const finalizeHere = async (current: Ready, v: CompositionDefinition, check: VersionCheck | undefined): Promise<{ ok: true; next: Ready; final: CompositionDefinition } | { ok: false; reason: string }> => {
+    const governor = current.governors.get("none")!;
+    const k = versionKey(v.id, v.version);
+    const r = await approveVersion(current.loaded, governor, v.id, v.version, check, browserStore());
+    if (!r.ok) return { ok: false, reason: r.reason };
+    forgetHistory(k);
+    const next = adopt(current, r.loaded);
+    const result: VersionCheck = { definition: r.approved, approval: r.approval, scenarios: r.scenarios, previous: { status: "none" } };
+    next.hosts.set(k, await hostFor(governor, result));
+    next.checks.get("none")!.set(k, result);
+    next.shas = new Map(next.shas).set(k, r.approval.pins.compositionSha256);
+    return { ok: true, next, final: r.approved };
+  };
+
+  /**
+   * Send for approval (PD18). A draft becomes final here first; with `next`, a different version already holds this
+   * number on the authority, so the next number is made from this one (same content), checked here, made final, and
+   * that is sent. Yours stays on this device as it is. Then the runner stores it on the authority and asks for the
+   * authority's own checks in the A2UI version in view: two calls, and either can stop (connection.ts).
+   */
+  const sendNow = async (next?: number): Promise<void> => {
+    const current = readyRef.current ?? ready;
+    if (!current || !definition || !connection) return;
+    if (asksPrivate(definition)) return notifyConnected({ tone: "bad", text: `Not sent: v${definition.version} asks for a private value. Agents are never offered a screen that does, so the authority would refuse it.` });
+    const id = definition.id;
+    let state = current;
+    let final = definition;
+    if (definition.status === "draft") {
+      const f = await finalizeHere(state, definition, state.checks.get("none")?.get(key));
+      if (!f.ok) return notifyConnected({ tone: "bad", text: `Not sent: ${f.reason}.` });
+      state = f.next;
+      final = f.final;
+    }
+    if (next !== undefined) {
+      const d = await createDraft(state.loaded, id, browserStore(), final.version);
+      if (!d.ok) {
+        readyRef.current = state;
+        setReady({ ...state });
+        return notifyConnected({ tone: "bad", text: `Not sent: ${d.reason}.` });
+      }
+      state = adopt(state, d.loaded);
+      const draft = state.loaded.library.get(id, d.version)!;
+      const check = await checkVersion(state.governors.get("none")!, draft, browserStore());
+      const f = await finalizeHere(state, draft, check);
+      if (!f.ok) {
+        readyRef.current = state;
+        setReady({ ...state });
+        persist({ ...prefs, version: d.version, scenario: null, state: null });
+        return notifyConnected({ tone: "bad", text: `Draft v${d.version} was made from v${final.version}, and not sent: ${f.reason}.` });
+      }
+      state = f.next;
+      final = f.final;
+    }
+    readyRef.current = state;
+    setReady({ ...state });
+    if (final.version !== definition.version) persist({ ...prefs, version: final.version, scenario: null, state: null });
+    const sha = state.shas.get(versionKey(id, final.version)) ?? (await shaOf(final));
+    const after = Math.max(final.version + 1, ...(state.loaded.library.entry(id)?.versions.map((v) => v.version + 1) ?? []), ...(cstate?.definitions ?? []).filter((d) => d.composition === id).map((d) => d.version + 1));
+    notifyConnected(await connection.send({ id, version: final.version, name: final.name, sha }, JSON.parse(JSON.stringify(final)), a2uiVersion, after));
+  };
+
+  const openConnected = (spec: DialogSpec) => {
+    cdialogOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setCdialog({ spec, busy: false });
+  };
+  const closeConnected = () => {
+    setCdialog(null);
+    // Back to what opened it; if that is gone (the step replaced it), to the status sentence.
+    setTimeout(() => {
+      const back = cdialogOpener.current;
+      (back && back.isConnected && !back.closest("[hidden]") && !(back as HTMLButtonElement).disabled ? back : statusButton.current)?.focus();
+    }, 0);
+  };
+  const confirmConnected = async (extra: { group?: string; reason?: string }) => {
+    if (!cdialog || cdialog.busy || !connection || !connectedTarget) return;
+    setCdialog({ ...cdialog, busy: true });
+    const spec = cdialog.spec;
+    const t = connectedTarget;
+    let o: ConnectedOutcome | null = null;
+    switch (spec.kind) {
+      case "send":
+        await sendNow(spec.next);
+        break;
+      case "approve":
+        o = await connection.approve(t, spec.protocol);
+        break;
+      case "publish":
+        o = extra.group ? await connection.publish(t, spec.protocol, extra.group) : null;
+        break;
+      case "stop":
+        o = await connection.stopPublishing(t, spec.record);
+        break;
+      case "withdraw":
+        o = extra.reason ? await connection.withdraw(t, extra.reason) : null;
+        break;
+      case "restore":
+        o = await connection.restore(t, spec.protocol);
+        break;
+    }
+    if (o) notifyConnected(o);
+    closeConnected();
+  };
+  const copyApprovalRequest = async () => {
+    if (!definition || !connectedTarget || !cstate) return;
+    const text = approvalRequest({ name: definition.name, id: definition.id, version: definition.version, sha: connectedTarget.sha, protocol: a2uiVersion, from: cstate.session?.person.name ?? "a test person" });
+    const ok = await copyText(text, () => undefined);
+    notifyConnected(ok ? { tone: "ok", text: `Copied an approval request for ${definition.name} v${definition.version}, A2UI ${a2uiVersion}, with its exact content hash. Composer sends it nowhere.` } : { tone: "warn", text: `The clipboard refused. Ask an approver to approve ${definition.id} v${definition.version} for A2UI ${a2uiVersion}, content ${connectedTarget.sha}.` });
   };
 
   const versionMenu = useRef<HTMLDetailsElement>(null);
@@ -1337,8 +1533,11 @@ export function LibraryWorkspace({
         </div>
         {/* One scope label at every width (D1.1a, item 5): which compositions these are, and where their truth is kept.
             It does not pretend the Library is a project's. */}
-        <span className="cl-head__scope" data-testid="scope-label">
-          Astryx sample · This device only
+        <span className="cl-head__scope" data-testid="scope-label" data-scope={LOCAL_RUNNER ? "local-runner" : "device"}>
+          {LOCAL_RUNNER ? `Astryx sample · ${SCOPE_LABEL}` : "Astryx sample · This device only"}
+          {/* D1.1b: who the runner signed in, chosen in the harness chrome, never here. Inside the one label, so the
+              header keeps its rows; the roles are in the Publish panel. */}
+          <PersonLabel state={cstate} />
         </span>
         {/* A phone's way into the guide, which lives in the Compositions drawer: on the scope's row, so the canvas
             keeps its place (AC15). */}
@@ -1473,7 +1672,7 @@ export function LibraryWorkspace({
   // J4: withdrawal and restoration through version management, whatever element is selected. Beside the status on
   // wider screens; in the inspector sheet's head on a phone, so the canvas header keeps its rows.
   const versionMenuNode =
-    definition && definition.status === "approved" && governed ? (
+    definition && definition.status === "approved" && governed && (!connectedOn || !entry?.draft) ? (
       <details className="cl-vmenu" data-testid="version-menu" ref={versionMenu}>
         <summary aria-label={`Version actions for v${definition.version}`} title="Version actions">
           <Icon name="more" />
@@ -1493,7 +1692,8 @@ export function LibraryWorkspace({
               Create draft from v{definition.version}
             </button>
           )}
-          {isWithdrawn(definition) ? (
+          {/* Connected, approval and withdrawal are the authority's, in the Publish panel; none is recorded here. */}
+          {connectedOn ? null : isWithdrawn(definition) ? (
             <button className="cl-tool" onClick={() => openLifecycle("restore")} data-testid="version-restore">
               Restore approval of v{definition.version}…
             </button>
@@ -1653,8 +1853,8 @@ export function LibraryWorkspace({
                   <span className="cl-item__summary">{shownVersion.summary}</span>
                   <span className="cl-item__versions">
                     {e.versions.map((v) => (
-                      <span key={v.version} className={`cl-badge${approvedHere(v) ? " cl-badge--ok" : ""}`}>
-                        v{v.version} · {standingOf(v).short}
+                      <span key={v.version} className={`cl-badge${badgeOk(v) ? " cl-badge--ok" : ""}`}>
+                        v{v.version} · {shortStanding(v)}
                       </span>
                     ))}
                   </span>
@@ -1782,13 +1982,13 @@ export function LibraryWorkspace({
     </button>
   );
   // Test in Playground: beside the status on wider screens; in the Publish panel on a phone, with the agents' answer.
-  const testButton = definition && eligibility?.key === key && eligibility.value.eligible && governed && (
+  const testButton = !connectedOn && definition && eligibility?.key === key && eligibility.value.eligible && governed && (
     <button className="cl-tool cl-test-pg" onClick={() => void testInPlayground(definition)} data-testid="test-in-playground" title="Run a simulated agent journey on this exact approved version">
       Test<span className="cl-test-pg__rest"> in Playground</span>
     </button>
   );
   /** The one next step for the version on screen, or none: "none" is a real state (decision 69). */
-  const primary: { id: string; label: string; run: () => void; tone?: "quiet" } | null =
+  const devicePrimary: { id: string; label: string; run: () => void; tone?: "quiet" } | null =
     !definition || !entry || !governed || !standing
       ? null
       : definition.status === "draft"
@@ -1810,6 +2010,68 @@ export function LibraryWorkspace({
             : !entry.draft
               ? { id: "create-draft", label: "Create draft", run: () => void startDraft(), tone: "quiet" }
               : null;
+  // ---- Connected (D1.1b): the status sentence and the one primary action come from the authority's answers ------
+  const compositionName = (id: string) => ready.loaded.library.entry(id)?.versions.at(-1)?.name;
+  const cview =
+    connectedOn && cstate && definition && entry && governed
+      ? viewOf({
+          state: cstate,
+          def: definition,
+          origin: ready.loaded.origin.get(key),
+          deviceSha: definition.status === "approved" ? ready.shas.get(key) : undefined,
+          protocol: a2uiVersion,
+          draftClause: definition.status === "draft" ? (draftState === "pass" ? "checks pass here" : checksClause) : null,
+          draftReady: devicePrimary?.id === "draft-approve",
+          asksPrivate: asksPrivate(definition),
+          versions: entry.versions.map((v) => v.version),
+          names: compositionName,
+        })
+      : null;
+  const connectedTarget = cview && definition ? { id: definition.id, version: definition.version, name: definition.name, sha: cview.sha ?? ready.shas.get(key) ?? "" } : null;
+  const connectedPrimary = ((): typeof devicePrimary => {
+    const p = cview?.status.primary;
+    if (!cview || !p || !connection || !connectedTarget) return null;
+    const t = connectedTarget;
+    switch (p.kind) {
+      // The draft's own steps (run checks, show what fails) stay the device's; approving here is never offered.
+      case "device":
+        return devicePrimary?.id === "draft-approve" ? null : devicePrimary;
+      case "send":
+        return { id: "connected-send", label: p.label, run: () => openConnected({ kind: "send" }) };
+      case "send-next":
+        return { id: "connected-send-next", label: p.label, run: () => openConnected({ kind: "send", next: cview.next }) };
+      case "start-next":
+        return entry?.draft ? { id: "open-draft", label: `Open draft v${entry.draft.version}`, run: () => openDraft(entry.draft!.version) } : { id: "connected-start-next", label: p.label, run: () => void startDraft() };
+      case "run-authority-checks":
+        return { id: "connected-run-checks", label: p.label, run: () => void connection.runChecks(t, a2uiVersion).then(notifyConnected) };
+      case "approve":
+        return { id: "connected-approve", label: p.label, run: () => openConnected({ kind: "approve", protocol: a2uiVersion }) };
+      case "check-again":
+        return { id: "connected-check-again", label: p.label, run: () => openConnected({ kind: "approve", protocol: a2uiVersion, again: true }) };
+      case "copy-approval-request":
+        return { id: "connected-copy-approval-request", label: p.label, run: () => void copyApprovalRequest() };
+      case "publish":
+        return { id: "connected-publish", label: p.label, run: () => openConnected({ kind: "publish", protocol: a2uiVersion }) };
+      case "ask":
+        return cview.askGroup ? { id: "connected-ask", label: p.label, run: () => void connection.observe(cview.askGroup!, "full", a2uiVersion).then(notifyConnected) } : null;
+      case "open-newer":
+        return cview.newer !== null ? { id: "connected-open-newer", label: p.label, run: () => persist({ ...prefs, version: cview.newer!, scenario: null, state: null }) } : null;
+      case "stop-publishing":
+        return cview.firstLive ? { id: "connected-stop", label: p.label, run: () => openConnected({ kind: "stop", record: cview.firstLive! }) } : null;
+      case "restore":
+        return { id: "connected-restore", label: p.label, run: () => openConnected({ kind: "restore", protocol: a2uiVersion }) };
+      case "check-now":
+        return { id: "connected-check-now", label: p.label, run: () => void connection.checkNow(t).then(notifyConnected) };
+      case "try-again":
+        return { id: "connected-try-again", label: p.label, run: () => void connection.refresh() };
+      case "reload":
+        return { id: "connected-reload", label: p.label, run: () => location.reload() };
+    }
+  })();
+  const primary = cview ? connectedPrimary : devicePrimary;
+  const statusKind = cview ? cview.status.kind : standing?.kind;
+  const statusText = cview ? cview.status.sentence : statusSentence;
+  const connectedBusy = !!cview && !!cstate?.busy;
   const toggleButton = (p: Panel) => {
     // The left toggle is named for what it shows now (5.2).
     const name = p === "library" ? (leftView === "structure" ? "Structure" : "Compositions") : "Inspector";
@@ -1830,7 +2092,7 @@ export function LibraryWorkspace({
     const newest = [...entry.versions].reverse();
     const groups: Array<{ label: string; versions: CompositionDefinition[] }> = [];
     for (const v of newest) {
-      const label = standingOf(v).short;
+      const label = shortStanding(v);
       const last = groups[groups.length - 1];
       if (last && last.label === label) last.versions.push(v);
       else groups.push({ label, versions: [v] });
@@ -1860,12 +2122,12 @@ export function LibraryWorkspace({
         </label>
       </div>
       {/* The one sentence that states this version's standing; it opens the one panel that details it (AC27). */}
-      <button ref={statusButton} className={`cl-status cl-status--${standing.kind}${draftState === "fail" ? " cl-status--fail" : ""}`} onClick={openPublish} title="Details in the Publish panel" data-testid="version-status" data-standing={standing.kind} data-checks={draftState ?? undefined}>
+      <button ref={statusButton} className={`cl-status cl-status--${statusKind}${draftState === "fail" ? " cl-status--fail" : ""}`} onClick={openPublish} title="Details in the Publish panel" data-testid="version-status" data-standing={statusKind} data-checks={draftState ?? undefined} data-connected={cview ? "true" : undefined}>
         <span className="cl-status__dot" aria-hidden="true" />
-        <span>{wrappingSentence(statusSentence)}</span>
+        <span>{wrappingSentence(statusText)}</span>
       </button>
       {primary && (
-        <button className={`cl-tool${primary.tone === "quiet" ? "" : " cl-tool--primary"} cl-vbar__primary`} onClick={primary.run} data-primary="true" data-testid={primary.id}>
+        <button className={`cl-tool${primary.tone === "quiet" ? "" : " cl-tool--primary"} cl-vbar__primary`} onClick={primary.run} disabled={connectedBusy && primary.id.startsWith("connected-")} data-primary="true" data-testid={primary.id}>
           {primary.label}
         </button>
       )}
@@ -2079,6 +2341,7 @@ export function LibraryWorkspace({
    */
   /** Where a version is approved, per A2UI version; `privateNote` adds that it asks for a private value. */
   const approvalsOf = (v: CompositionDefinition, privateNote = true): string => {
+    if (connectedOn) return shortStanding(v);
     if (v.status !== "approved" || isWithdrawn(v)) return standingOf(v).short;
     const lines = protocolsOf(v) as A2uiProtocol[];
     const sample = lines.filter((line) => approvalSource(v, line) === "sample");
@@ -2095,11 +2358,41 @@ export function LibraryWorkspace({
     <ul className="cl-versions" data-testid="versions">
       {[...entry.versions].reverse().map((v) => (
         <li key={v.version} className={v.version === definition.version ? "cl-versions__on" : undefined}>
-          <span className={`cl-badge${approvedHere(v) ? " cl-badge--ok" : ""}`}>v{v.version}</span> {approvalsOf(v)}
+          <span className={`cl-badge${badgeOk(v) ? " cl-badge--ok" : ""}`}>v{v.version}</span> {approvalsOf(v)}
           {v.version === definition.version ? " (shown)" : ""}
         </li>
       ))}
     </ul>
+  );
+
+  // A draft's own facts on this device (its checks, what changed): the same words, connected or not.
+  const draftDetails = definition && (
+    <>
+      {definition.status === "draft" && draftState !== "pass" && (
+        <p className="cl-dim" data-testid="draft-check-state">
+          {draftState === "checking" ? "Its checks are running." : draftState === "fail" ? "Its latest checks fail: open Checks to see which examples, and why." : cview ? "It is not checked as it is now. Run the checks before it can be sent." : "It is not checked as it is now. Run the checks before it can be approved."}
+        </p>
+      )}
+      {changes && (
+        <div data-testid="draft-note">
+          <p className="cl-draft__lead">What changed from v{approvedVersion}</p>
+          {changes.summary.length === 0 ? (
+            <p className="cl-text">Nothing yet: it is the same as v{approvedVersion}.</p>
+          ) : (
+            <ul className="cl-plain" data-testid="draft-changes">
+              {changes.summary.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+    </>
+  );
+  const openDraftButton = definition && definition.status === "approved" && governed && entry?.draft && (
+    <button className="cl-tool" onClick={() => openDraft(entry.draft!.version)} data-testid="open-draft">
+      Open draft v{entry.draft.version}
+    </button>
   );
 
   const inspector = (
@@ -2263,6 +2556,31 @@ export function LibraryWorkspace({
 </div>
 
           <div role="tabpanel" id="cl-tabpanel-publish" aria-labelledby="cl-tab-publish" hidden={activeTab !== "publish"} data-testid="tabpanel-publish">
+            {/* D1.1b: connected to the local test authority, this panel draws only from the authority's answers. */}
+            {cview && connection && cstate ? (
+              <ConnectedPanel
+                conn={connection}
+                state={cstate}
+                def={definition}
+                name={definition.name}
+                place={cview.place}
+                protocol={a2uiVersion}
+                asksPrivate={asksPrivate(definition)}
+                deviceSha={connectedTarget?.sha || undefined}
+                draftDetails={draftDetails}
+                versionsList={
+                  <>
+                    {versionsList}
+                    {openDraftButton}
+                  </>
+                }
+                names={compositionName}
+                open={openConnected}
+                notify={notifyConnected}
+                onOpenVersion={(v) => persist({ ...prefs, version: v, scenario: null, state: null })}
+              />
+            ) : (
+            <>
             {/* D1.1a, item 3: the one panel that details a version's standing, in device-only mode. It says what cannot
                 happen here, and why; it offers no publication control and never simulates one. */}
             <Section title="This version">
@@ -2275,31 +2593,9 @@ export function LibraryWorkspace({
                       ? `v${definition.version} was approved on this device. It can’t change; a further change needs a new draft.`
                       : `v${definition.version} came with the sample, approved in the sample. It can’t change; a further change needs a new draft.`}
               </p>
-              {definition.status === "draft" && draftState !== "pass" && (
-                <p className="cl-dim" data-testid="draft-check-state">
-                  {draftState === "checking" ? "Its checks are running." : draftState === "fail" ? "Its latest checks fail: open Checks to see which examples, and why." : "It is not checked as it is now. Run the checks before it can be approved."}
-                </p>
-              )}
-              {changes && (
-                <div data-testid="draft-note">
-                  <p className="cl-draft__lead">What changed from v{approvedVersion}</p>
-                  {changes.summary.length === 0 ? (
-                    <p className="cl-text">Nothing yet: it is the same as v{approvedVersion}.</p>
-                  ) : (
-                    <ul className="cl-plain" data-testid="draft-changes">
-                      {changes.summary.map((line) => (
-                        <li key={line}>{line}</li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              )}
+              {draftDetails}
               {versionsList}
-              {definition.status === "approved" && governed && entry?.draft && (
-                <button className="cl-tool" onClick={() => openDraft(entry.draft!.version)} data-testid="open-draft">
-                  Open draft v{entry.draft.version}
-                </button>
-              )}
+              {openDraftButton}
               {definition.status === "approved" && governed && (
                 <ApprovalLifecycle
                   version={definition.version}
@@ -2459,6 +2755,8 @@ export function LibraryWorkspace({
                 <p className="cl-dim">On a connected authority, all three happen there. On this device a version goes as far as approval, for the Playground.</p>
               </details>
             </Section>
+            </>
+            )}
           </div>
 
           {definition.status === "draft" && (
@@ -2817,6 +3115,20 @@ export function LibraryWorkspace({
           busy={approving.busy}
           approve={() => void confirmApprove()}
           cancel={closeApprove}
+        />
+      )}
+      {cdialog && cstate && definition && (
+        <ConnectedDialog
+          spec={cdialog.spec}
+          state={cstate}
+          def={definition}
+          name={definition.name}
+          sha={cview?.sha ?? null}
+          protocol={a2uiVersion}
+          names={compositionName}
+          busy={cdialog.busy}
+          confirm={(extra) => void confirmConnected(extra)}
+          cancel={closeConnected}
         />
       )}
       <div className="cl-sr" aria-live="polite">
@@ -3342,6 +3654,7 @@ function Frame({ layout, mode, top, open, paired = false, dest, children }: { la
       style={{ ["--cl-top" as string]: `${top}px` }}
     >
       <style>{CSS}</style>
+      {CONNECTED_CSS ? <style>{CONNECTED_CSS}</style> : null}
       <div className="cl-body">{children}</div>
     </div>
   );
