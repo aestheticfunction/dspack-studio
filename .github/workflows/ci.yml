@@ -84,6 +84,15 @@ jobs:
         run: pnpm --filter composer build:experimental
       - name: Playwright (composer experimental — interface blocks behind the build flag)
         run: pnpm exec playwright test --config playwright.composer-experimental.config.ts
+      # D1.1b (PD4): the LOCAL-ONLY artifact and the local demonstration runner, on loopback with synthetic people,
+      # groups and keys. Never deployed: the runner has no deploy script, and the check below refuses a deployable
+      # experimental artifact that carries any of the connected workspace.
+      - name: Composer local-only export (the local demonstration's artifact, never deployed)
+        run: pnpm --filter composer build:local
+      - name: Isolation (the local-only artifact carries the connected workspace; the deployable one does not)
+        run: node apps/composer/scripts/check-experimental-deploy.mjs --local-artifact
+      - name: Playwright (the local demonstration — the connected workspace against the local runner)
+        run: pnpm exec playwright test --config playwright.composer-local.config.ts
       - name: Upload Playwright report on failure
         if: failure()
         uses: actions/upload-artifact@v4
