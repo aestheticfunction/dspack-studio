@@ -1,14 +1,16 @@
 # D1.1a: a truthful workspace and a first success
 
-**Status: implemented in the experimental build; independently reviewed (ACCEPT WITH CONDITIONS) and remediated, ready for a review confined to the remediation.** D1.1a is the only increment authorized (decision 230). Nothing reaches an authority and nothing simulates one: the public Composer and its default build are unchanged, and no authority, registry, protocol, deployment or infrastructure was touched. The independent designer-first review is preserved in [../d11a-review/](../d11a-review/); its two conditions and the authorized refinements are corrected as recorded in [REMEDIATION.md](REMEDIATION.md). Sections 1 to 9 below describe D1.1a as reviewed, with the owner's later decisions noted where they apply. The human walkthrough in [WALKTHROUGH.md](WALKTHROUGH.md) needs the owner's authorization.
+**Status: accepted and integrated.** The final independent review of the remediation (ACCEPT) is preserved in [../d11a-review/remediation-review/](../d11a-review/remediation-review/); the owner accepted it, and PR #163 was merged at the accepted head `7932e2d` (merge commit `5bc4eff`) and verified on `main` and in production ([ACCEPTANCE.md](ACCEPTANCE.md)). Nothing reaches an authority and nothing simulates one: the public Composer and its default build are unchanged, and no authority, registry, protocol, deployment or infrastructure was touched. The first independent designer-first review is preserved in [../d11a-review/](../d11a-review/); its two conditions and the authorized refinements are corrected as recorded in [REMEDIATION.md](REMEDIATION.md). Sections 1 to 9 below describe D1.1a as reviewed, with the owner's later decisions noted where they apply. The human walkthrough in [WALKTHROUGH.md](WALKTHROUGH.md) needs the owner's authorization.
 
 | | |
 |---|---|
 | Base | `main` at `8e86b83` (the merged D1 planning record, #162) |
-| Head | see the pull request; this document is part of the head commit |
+| Head | `7932e2d`, accepted and merged as `5bc4eff` ([ACCEPTANCE.md](ACCEPTANCE.md)) |
 | Plan | [../PLAN.md](../PLAN.md), section 3.1 (items 1 to 12) and section 4 (AC1 to AC36) |
 | Walkthrough | [WALKTHROUGH.md](WALKTHROUGH.md): six uncoached goals, comprehension questions, observation sheet (revised after the review) |
 | Independent review | [../d11a-review/](../d11a-review/): ACCEPT WITH CONDITIONS, preserved unedited with its provenance |
+| Final review | [../d11a-review/remediation-review/](../d11a-review/remediation-review/): ACCEPT, on the remediation alone, preserved unedited with its provenance |
+| Acceptance | [ACCEPTANCE.md](ACCEPTANCE.md): the owner's acceptance, the integration and the production verification |
 | Remediation | [REMEDIATION.md](REMEDIATION.md): conditions C1 and C2, the authorized copy refinements, the accepted deviations, the deferred refinements and the D1.1b requirements carried forward |
 | Screens | [screens/](screens/): before and after at 1440, 820 and 390 px |
 

@@ -1,0 +1,18 @@
+
+Running 12 tests using 2 workers
+
+  ✓   2 [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:82:5 › C1: Create draft is reachable whenever a composition has no draft › without the 1.0 fixture's approvals › a fresh profile previewing A2UI 1.0 creates a real, editable draft from the version menu, and approves nothing (3.3s)
+  ✓   1 [composer-experimental-a2ui-1.0] › e2e/composer-d11a-remediation.spec.ts:82:5 › C1: Create draft is reachable whenever a composition has no draft › without the 1.0 fixture's approvals › a fresh profile previewing A2UI 1.0 creates a real, editable draft from the version menu, and approves nothing (3.3s)
+  -   4 [composer-experimental-a2ui-1.0] › e2e/composer-d11a-remediation.spec.ts:99:5 › C1: Create draft is reachable whenever a composition has no draft › without the 1.0 fixture's approvals › a withdrawn version without a draft: Create draft from the menu, and the version stays withdrawn
+  ✓   3 [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:99:5 › C1: Create draft is reachable whenever a composition has no draft › without the 1.0 fixture's approvals › a withdrawn version without a draft: Create draft from the menu, and the version stays withdrawn (3.4s)
+  ✓   5 [composer-experimental-a2ui-1.0] › e2e/composer-d11a-remediation.spec.ts:117:3 › C1: Create draft is reachable whenever a composition has no draft › an ordinary approved version: the primary action and the menu both create the one draft; then neither offers another (3.3s)
+  ✓   6 [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:117:3 › C1: Create draft is reachable whenever a composition has no draft › an ordinary approved version: the primary action and the menu both create the one draft; then neither offers another (3.4s)
+  ✓   7 [composer-experimental-a2ui-1.0] › e2e/composer-d11a-remediation.spec.ts:128:3 › C1: Create draft is reachable whenever a composition has no draft › a composition that already has a draft: no Create draft anywhere, on any of its approved versions (2.2s)
+  ✓   8 [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:128:3 › C1: Create draft is reachable whenever a composition has no draft › a composition that already has a draft: no Create draft anywhere, on any of its approved versions (2.0s)
+  ✓   9 [composer-experimental-a2ui-1.0] › e2e/composer-d11a-remediation.spec.ts:147:5 › C1: Create draft is reachable whenever a composition has no draft › at 820 px the version menu, in the inspector's head, creates the draft, by keyboard (1.9s)
+  ✓  10 [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:147:5 › C1: Create draft is reachable whenever a composition has no draft › at 820 px the version menu, in the inspector's head, creates the draft, by keyboard (1.8s)
+  ✓  11 [composer-experimental-a2ui-1.0] › e2e/composer-d11a-remediation.spec.ts:147:5 › C1: Create draft is reachable whenever a composition has no draft › at 390 px the version menu, in the inspector's head, creates the draft, by keyboard (2.0s)
+  ✓  12 [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:147:5 › C1: Create draft is reachable whenever a composition has no draft › at 390 px the version menu, in the inspector's head, creates the draft, by keyboard (1.9s)
+
+  1 skipped
+  11 passed (16.6s)

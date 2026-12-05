@@ -1,0 +1,237 @@
+
+Running 12 tests using 2 workers
+
+  ✘   2 [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:82:5 › C1: Create draft is reachable whenever a composition has no draft › without the 1.0 fixture's approvals › a fresh profile previewing A2UI 1.0 creates a real, editable draft from the version menu, and approves nothing (7.1s)
+  ✘   1 [composer-experimental-a2ui-1.0] › e2e/composer-d11a-remediation.spec.ts:82:5 › C1: Create draft is reachable whenever a composition has no draft › without the 1.0 fixture's approvals › a fresh profile previewing A2UI 1.0 creates a real, editable draft from the version menu, and approves nothing (6.7s)
+  -   4 [composer-experimental-a2ui-1.0] › e2e/composer-d11a-remediation.spec.ts:99:5 › C1: Create draft is reachable whenever a composition has no draft › without the 1.0 fixture's approvals › a withdrawn version without a draft: Create draft from the menu, and the version stays withdrawn
+  ✘   3 [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:99:5 › C1: Create draft is reachable whenever a composition has no draft › without the 1.0 fixture's approvals › a withdrawn version without a draft: Create draft from the menu, and the version stays withdrawn (6.8s)
+  ✘   5 [composer-experimental-a2ui-1.0] › e2e/composer-d11a-remediation.spec.ts:117:3 › C1: Create draft is reachable whenever a composition has no draft › an ordinary approved version: the primary action and the menu both create the one draft; then neither offers another (6.7s)
+  ✘   6 [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:117:3 › C1: Create draft is reachable whenever a composition has no draft › an ordinary approved version: the primary action and the menu both create the one draft; then neither offers another (6.5s)
+  ✓   8 [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:128:3 › C1: Create draft is reachable whenever a composition has no draft › a composition that already has a draft: no Create draft anywhere, on any of its approved versions (1.9s)
+  ✓   7 [composer-experimental-a2ui-1.0] › e2e/composer-d11a-remediation.spec.ts:128:3 › C1: Create draft is reachable whenever a composition has no draft › a composition that already has a draft: no Create draft anywhere, on any of its approved versions (2.1s)
+  ✘   9 [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:147:5 › C1: Create draft is reachable whenever a composition has no draft › at 820 px the version menu, in the inspector's head, creates the draft, by keyboard (1.0m)
+  ✘  10 [composer-experimental-a2ui-1.0] › e2e/composer-d11a-remediation.spec.ts:147:5 › C1: Create draft is reachable whenever a composition has no draft › at 820 px the version menu, in the inspector's head, creates the draft, by keyboard (1.0m)
+  ✘  11 [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:147:5 › C1: Create draft is reachable whenever a composition has no draft › at 390 px the version menu, in the inspector's head, creates the draft, by keyboard (1.0m)
+  ✘  12 [composer-experimental-a2ui-1.0] › e2e/composer-d11a-remediation.spec.ts:147:5 › C1: Create draft is reachable whenever a composition has no draft › at 390 px the version menu, in the inspector's head, creates the draft, by keyboard (1.0m)
+
+
+  1) [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:82:5 › C1: Create draft is reachable whenever a composition has no draft › without the 1.0 fixture's approvals › a fresh profile previewing A2UI 1.0 creates a real, editable draft from the version menu, and approves nothing 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('version-menu').getByTestId('version-create-draft')
+    Expected: "Create draft from v4"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('version-menu').getByTestId('version-create-draft')
+
+
+      58 |   const menu = await openVersionMenu(page);
+      59 |   const create = menu.getByTestId("version-create-draft");
+    > 60 |   await expect(create).toHaveText(`Create draft from v${from}`);
+         |                        ^
+      61 |   await create.click();
+      62 |   await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft");
+      63 |   const n = Number(await page.getByTestId("version-select").inputValue());
+        at createFromMenuAndEdit (/home/user/d11a/e2e/composer-d11a-remediation.spec.ts:60:24)
+        at /home/user/d11a/e2e/composer-d11a-remediation.spec.ts:87:17
+
+    Error Context: test-results/composer-d11a-remediation--10cd5-n-menu-and-approves-nothing-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:99:5 › C1: Create draft is reachable whenever a composition has no draft › without the 1.0 fixture's approvals › a withdrawn version without a draft: Create draft from the menu, and the version stays withdrawn 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('version-menu').getByTestId('version-create-draft')
+    Expected: "Create draft from v4"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('version-menu').getByTestId('version-create-draft')
+
+
+      58 |   const menu = await openVersionMenu(page);
+      59 |   const create = menu.getByTestId("version-create-draft");
+    > 60 |   await expect(create).toHaveText(`Create draft from v${from}`);
+         |                        ^
+      61 |   await create.click();
+      62 |   await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft");
+      63 |   const n = Number(await page.getByTestId("version-select").inputValue());
+        at createFromMenuAndEdit (/home/user/d11a/e2e/composer-d11a-remediation.spec.ts:60:24)
+        at /home/user/d11a/e2e/composer-d11a-remediation.spec.ts:109:17
+
+    Error Context: test-results/composer-d11a-remediation--0ac8e-the-version-stays-withdrawn-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:117:3 › C1: Create draft is reachable whenever a composition has no draft › an ordinary approved version: the primary action and the menu both create the one draft; then neither offers another 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('version-menu').getByTestId('version-create-draft')
+    Expected: "Create draft from v4"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('version-menu').getByTestId('version-create-draft')
+
+
+      120 |     await expect(primary(page)).toHaveAttribute("data-testid", "create-draft");
+      121 |     const menu = await openVersionMenu(page);
+    > 122 |     await expect(menu.getByTestId("version-create-draft")).toHaveText("Create draft from v4");
+          |                                                            ^
+      123 |     await expect(page.locator("[data-primary]")).toHaveCount(1);
+      124 |     const n = await createFromMenuAndEdit(page, 4);
+      125 |     expect(n).toBe(5);
+        at /home/user/d11a/e2e/composer-d11a-remediation.spec.ts:122:60
+
+    Error Context: test-results/composer-d11a-remediation--e2934-then-neither-offers-another-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:147:5 › C1: Create draft is reachable whenever a composition has no draft › at 820 px the version menu, in the inspector's head, creates the draft, by keyboard 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.boundingBox: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByTestId('version-menu').getByTestId('version-create-draft')
+
+
+      151 |       const menu = await openVersionMenu(page);
+      152 |       const create = menu.getByTestId("version-create-draft");
+    > 153 |       expect((await create.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+          |                            ^
+      154 |       await create.focus();
+      155 |       await page.keyboard.press("Enter");
+      156 |       await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft");
+        at /home/user/d11a/e2e/composer-d11a-remediation.spec.ts:153:28
+
+    Error Context: test-results/composer-d11a-remediation--13b63-eates-the-draft-by-keyboard-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:147:5 › C1: Create draft is reachable whenever a composition has no draft › at 390 px the version menu, in the inspector's head, creates the draft, by keyboard 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.boundingBox: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByTestId('version-menu').getByTestId('version-create-draft')
+
+
+      151 |       const menu = await openVersionMenu(page);
+      152 |       const create = menu.getByTestId("version-create-draft");
+    > 153 |       expect((await create.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+          |                            ^
+      154 |       await create.focus();
+      155 |       await page.keyboard.press("Enter");
+      156 |       await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft");
+        at /home/user/d11a/e2e/composer-d11a-remediation.spec.ts:153:28
+
+    Error Context: test-results/composer-d11a-remediation--e59b7-eates-the-draft-by-keyboard-composer-experimental/error-context.md
+
+  6) [composer-experimental-a2ui-1.0] › e2e/composer-d11a-remediation.spec.ts:82:5 › C1: Create draft is reachable whenever a composition has no draft › without the 1.0 fixture's approvals › a fresh profile previewing A2UI 1.0 creates a real, editable draft from the version menu, and approves nothing 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('version-menu').getByTestId('version-create-draft')
+    Expected: "Create draft from v4"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('version-menu').getByTestId('version-create-draft')
+
+
+      58 |   const menu = await openVersionMenu(page);
+      59 |   const create = menu.getByTestId("version-create-draft");
+    > 60 |   await expect(create).toHaveText(`Create draft from v${from}`);
+         |                        ^
+      61 |   await create.click();
+      62 |   await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft");
+      63 |   const n = Number(await page.getByTestId("version-select").inputValue());
+        at createFromMenuAndEdit (/home/user/d11a/e2e/composer-d11a-remediation.spec.ts:60:24)
+        at /home/user/d11a/e2e/composer-d11a-remediation.spec.ts:87:17
+
+    Error Context: test-results/composer-d11a-remediation--10cd5-n-menu-and-approves-nothing-composer-experimental-a2ui-1-0/error-context.md
+
+  7) [composer-experimental-a2ui-1.0] › e2e/composer-d11a-remediation.spec.ts:117:3 › C1: Create draft is reachable whenever a composition has no draft › an ordinary approved version: the primary action and the menu both create the one draft; then neither offers another 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('version-menu').getByTestId('version-create-draft')
+    Expected: "Create draft from v4"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('version-menu').getByTestId('version-create-draft')
+
+
+      120 |     await expect(primary(page)).toHaveAttribute("data-testid", "create-draft");
+      121 |     const menu = await openVersionMenu(page);
+    > 122 |     await expect(menu.getByTestId("version-create-draft")).toHaveText("Create draft from v4");
+          |                                                            ^
+      123 |     await expect(page.locator("[data-primary]")).toHaveCount(1);
+      124 |     const n = await createFromMenuAndEdit(page, 4);
+      125 |     expect(n).toBe(5);
+        at /home/user/d11a/e2e/composer-d11a-remediation.spec.ts:122:60
+
+    Error Context: test-results/composer-d11a-remediation--e2934-then-neither-offers-another-composer-experimental-a2ui-1-0/error-context.md
+
+  8) [composer-experimental-a2ui-1.0] › e2e/composer-d11a-remediation.spec.ts:147:5 › C1: Create draft is reachable whenever a composition has no draft › at 820 px the version menu, in the inspector's head, creates the draft, by keyboard 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.boundingBox: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByTestId('version-menu').getByTestId('version-create-draft')
+
+
+      151 |       const menu = await openVersionMenu(page);
+      152 |       const create = menu.getByTestId("version-create-draft");
+    > 153 |       expect((await create.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+          |                            ^
+      154 |       await create.focus();
+      155 |       await page.keyboard.press("Enter");
+      156 |       await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft");
+        at /home/user/d11a/e2e/composer-d11a-remediation.spec.ts:153:28
+
+    Error Context: test-results/composer-d11a-remediation--13b63-eates-the-draft-by-keyboard-composer-experimental-a2ui-1-0/error-context.md
+
+  9) [composer-experimental-a2ui-1.0] › e2e/composer-d11a-remediation.spec.ts:147:5 › C1: Create draft is reachable whenever a composition has no draft › at 390 px the version menu, in the inspector's head, creates the draft, by keyboard 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.boundingBox: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByTestId('version-menu').getByTestId('version-create-draft')
+
+
+      151 |       const menu = await openVersionMenu(page);
+      152 |       const create = menu.getByTestId("version-create-draft");
+    > 153 |       expect((await create.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+          |                            ^
+      154 |       await create.focus();
+      155 |       await page.keyboard.press("Enter");
+      156 |       await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft");
+        at /home/user/d11a/e2e/composer-d11a-remediation.spec.ts:153:28
+
+    Error Context: test-results/composer-d11a-remediation--e59b7-eates-the-draft-by-keyboard-composer-experimental-a2ui-1-0/error-context.md
+
+  9 failed
+    [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:82:5 › C1: Create draft is reachable whenever a composition has no draft › without the 1.0 fixture's approvals › a fresh profile previewing A2UI 1.0 creates a real, editable draft from the version menu, and approves nothing 
+    [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:99:5 › C1: Create draft is reachable whenever a composition has no draft › without the 1.0 fixture's approvals › a withdrawn version without a draft: Create draft from the menu, and the version stays withdrawn 
+    [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:117:3 › C1: Create draft is reachable whenever a composition has no draft › an ordinary approved version: the primary action and the menu both create the one draft; then neither offers another 
+    [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:147:5 › C1: Create draft is reachable whenever a composition has no draft › at 820 px the version menu, in the inspector's head, creates the draft, by keyboard 
+    [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:147:5 › C1: Create draft is reachable whenever a composition has no draft › at 390 px the version menu, in the inspector's head, creates the draft, by keyboard 
+    [composer-experimental-a2ui-1.0] › e2e/composer-d11a-remediation.spec.ts:82:5 › C1: Create draft is reachable whenever a composition has no draft › without the 1.0 fixture's approvals › a fresh profile previewing A2UI 1.0 creates a real, editable draft from the version menu, and approves nothing 
+    [composer-experimental-a2ui-1.0] › e2e/composer-d11a-remediation.spec.ts:117:3 › C1: Create draft is reachable whenever a composition has no draft › an ordinary approved version: the primary action and the menu both create the one draft; then neither offers another 
+    [composer-experimental-a2ui-1.0] › e2e/composer-d11a-remediation.spec.ts:147:5 › C1: Create draft is reachable whenever a composition has no draft › at 820 px the version menu, in the inspector's head, creates the draft, by keyboard 
+    [composer-experimental-a2ui-1.0] › e2e/composer-d11a-remediation.spec.ts:147:5 › C1: Create draft is reachable whenever a composition has no draft › at 390 px the version menu, in the inspector's head, creates the draft, by keyboard 
+  1 skipped
+  2 passed (2.5m)
