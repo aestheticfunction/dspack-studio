@@ -511,7 +511,15 @@ test.describe("D1.3a: responsive and accessible (AC60)", () => {
     await page.getByTestId("build-accept-1").click();
     await expect(page.getByTestId("build-accepted-1")).toBeVisible();
     await compositions(page);
-    await openList(page);
+    // An empty project on a phone: its list is one tap away, and closing the list returns focus there.
+    const show = page.getByTestId("empty-open-list");
+    await expect(show).toBeVisible();
+    expect((await show.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await show.click();
+    await expect(page.getByTestId("accepted-list")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(show).toBeFocused();
+    await show.click();
     const promote = page.getByTestId("accepted-list").locator('[data-testid^="promote-accepted-"]').first();
     await expect(promote).toBeVisible({ timeout: 20_000 });
     expect((await promote.boundingBox())!.height).toBeGreaterThanOrEqual(44);
