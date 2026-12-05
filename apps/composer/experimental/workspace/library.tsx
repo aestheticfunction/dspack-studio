@@ -403,6 +403,9 @@ export function LibraryWorkspace({
   const canvasHeading = useRef<HTMLHeadingElement>(null);
   const toggles = useRef<Record<Panel, HTMLButtonElement | null>>({ library: null, inspector: null });
   const panels = useRef<Record<Panel, HTMLElement | null>>({ library: null, inspector: null });
+  // D1.3a: an empty project's canvas has no toolbar, so no panel toggles; its own button opens the list instead, and
+  // takes focus back when the list closes (AC60: New composition is reachable on a phone).
+  const emptyOpen = useRef<HTMLButtonElement | null>(null);
   const tabRefs = useRef<Record<Tab, HTMLButtonElement | null>>({ design: null, examples: null, checks: null, publish: null });
   // Authoring (A1 to A4): the version being checked, a notice for the last authoring step, and an open
   // confirmation. Edits run one at a time against the latest library, so fast typing never loses a change.
@@ -797,7 +800,7 @@ export function LibraryWorkspace({
   const closeDrawer = (panel: Panel) => {
     setOpen({ ...open, [panel]: false });
     // After the commit: until then the toggle is still inert behind the modal sheet and cannot take focus.
-    setTimeout(() => toggles.current[panel]?.focus(), 0);
+    setTimeout(() => (toggles.current[panel] ?? (panel === "library" ? emptyOpen.current : null))?.focus(), 0);
   };
 
   /**
@@ -2413,7 +2416,14 @@ export function LibraryWorkspace({
     <section className="cl-canvas" aria-labelledby="cl-canvas-title">
       {!definition || !entry ? (
         !isSample && ready.loaded.library.entries.length === 0 ? (
-          <Empty title="No compositions yet">Make one with New composition, in the Compositions list.</Empty>
+          <>
+            <Empty title="No compositions yet">Make one with New composition, in the Compositions list.</Empty>
+            {!open.library && (
+              <button ref={emptyOpen} className="st-btn cl-empty-open" aria-controls="cl-library" aria-expanded={false} onClick={() => togglePanel("library")} data-testid="empty-open-list">
+                Show the Compositions list
+              </button>
+            )}
+          </>
         ) : (
           <Empty title="Nothing selected">Choose a composition from the list.</Empty>
         )
@@ -3980,6 +3990,7 @@ const CSS = withWorkspaceChoices(`
 .cl-header-slot { display: flex; align-items: center; min-width: 0; }
 /* A project's one short label never shrinks under the project chip; the navigation wraps instead (D1.3a). */
 .cl-header-slot:has([data-scope="project"]) { flex: none; }
+.cl-empty-open { display: block; margin: 12px auto 0; }
 .cl-head__protocol { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--fg-body); white-space: nowrap; }
 .cl-switched { position: fixed; z-index: 60; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: min(520px, calc(100vw - 32px)); display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.4; color: var(--fg-body); background: var(--bg-1); border: 1px solid var(--line); border-radius: 4px; padding: 4px 4px 4px 10px; box-shadow: var(--shadow-menu); white-space: normal; }
 .cl-switched > span { flex: 1; min-width: 0; }
@@ -4416,6 +4427,10 @@ p.cl-ok, p.cl-bad, p.cl-warn { font-size: 14px; line-height: 1.5; margin: 0 0 8p
   .af-top__in:has(#cl-header-slot) > .af-brand, .af-top__in:has(#cl-header-slot) .af-nav__link { min-height: 44px; }
   .af-top__in:has(#cl-header-slot) .af-nav__link { padding: 0 8px; }
   .af-top__in:has(#cl-header-slot) > .af-nav { order: 0; width: auto; flex: none; }
+  /* D1.3a: a project's Compositions shows the project's own navigation, which wraps on a row of its own, as in the
+     project's other views, so the header never scrolls sideways (AC60). */
+  .af-top__in:has(#cl-header-slot):has([data-scope="project"]) > .af-nav { order: 1; width: 100%; flex: 1 1 100%; }
+  .cl-new .af-input, .cl-new .st-btn, .cl-new .cl-tool, .cl-empty-open { min-height: 44px; }
   .af-top__in:has(#cl-header-slot) > .cl-header-slot, .af-top__in:has(#cl-header-slot) .cl-head { display: contents; }
   .af-top__in:has(#cl-header-slot) .cl-head__scope { order: 2; flex: 0 1 auto; max-width: 60%; white-space: normal; line-height: 1.3; }
   .af-top__in:has(#cl-header-slot) .cl-guide-strip { order: 2; margin-left: auto; }
