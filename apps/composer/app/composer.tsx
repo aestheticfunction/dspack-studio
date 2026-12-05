@@ -151,9 +151,10 @@ function Shell() {
             // project's is restored only once that same project is open again; never another project's.
             const last = readRecord("context").value;
             if (last.kind === "project") {
-              // Already open (it loaded first, and the lifecycle above sent it to Build): back to its Compositions.
-              // Not open yet: the lifecycle above restores it when it opens.
-              if (openProject.current.id === last.id && !openProject.current.example) setView("compositions");
+              // The lifecycle above has already handled this project (and sent it to Build): back to its
+              // Compositions. Otherwise it restores them when it handles the project, even if the project is already
+              // on screen: this can run after that render commits and before its effect, whose Build would win.
+              if (prevProjectId.current === last.id && !openProject.current.example) setView("compositions");
               else restoreCompositions.current = last.id;
               return;
             }
