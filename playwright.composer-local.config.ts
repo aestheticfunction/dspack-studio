@@ -8,6 +8,8 @@ import { defineConfig } from "@playwright/test";
  *   pnpm --filter composer build:local && \
  *   pnpm exec playwright test --config playwright.composer-local.config.ts
  *
+ * D1.2's Agents view has its own spec (composer-local-agents.spec.ts), against the same runner.
+ *
  * One worker: the specs share the runner, and each resets the demonstration (a fresh seed) before it starts.
  */
 export const PRODUCT_PORT = 4517;
@@ -24,7 +26,7 @@ export default defineConfig({
     contextOptions: { reducedMotion: "reduce" },
     trace: "off",
   },
-  projects: [{ name: "composer-local", testMatch: ["composer-local.spec.ts"] }],
+  projects: [{ name: "composer-local", testMatch: ["composer-local.spec.ts", "composer-local-agents.spec.ts"] }],
   webServer: [
     {
       command: `pnpm --filter composer-runner start -- --product-port ${PRODUCT_PORT} --harness-port ${HARNESS_PORT}`,
