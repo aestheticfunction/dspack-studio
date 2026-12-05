@@ -161,6 +161,8 @@ test.describe("D1.3a: a project's own compositions", () => {
     // AC56: no Playground, Agents, Send or Publish in a project.
     for (const id of ["seg-playground", "seg-agents", "seg-compositions"]) await expect(page.getByTestId(id)).toHaveCount(0);
     await expect(page.getByTestId("project-empty")).toContainText("No compositions yet");
+    // AC56: the project's Export does not carry its compositions, and the workspace says so.
+    await expect(page.getByTestId("project-scope-note")).toContainText("The project’s Export does not include compositions or their approvals.");
 
     // AC60: the form opens with focus on the name, refuses an empty one in words, and Escape returns focus.
     await page.getByTestId("new-composition-open").click();
@@ -288,6 +290,10 @@ test.describe("D1.3a: a project's own compositions", () => {
     await expect(page.getByTestId("approve-confirm")).toContainText(/this device/i);
     await confirmApproval(page);
     await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "device");
+    // AC56: a device approval goes nowhere, and says so.
+    await page.getByTestId("tab-publish").click();
+    await expect(page.getByTestId("project-approval-note")).toContainText("Nothing sends it to a server or an agent");
+    await expect(page.getByTestId("tabpanel-publish").getByRole("button", { name: /send for review|publish/i })).toHaveCount(0);
 
     // AC49: a second project on the same design system starts empty, and a composition with the same id there is its own.
     const b = await newProject(page, "Support", "shadcn");
