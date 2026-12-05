@@ -102,20 +102,23 @@ one panel open.
 
 ## 4. Verification
 
-At the head named in the pull request:
+Run locally on the final code. The commits after the code (this README) change documentation only. CI's run on the
+exact head is in the pull request.
 
 | Check | Result |
 |---|---|
-| Composer unit tests (`apps/composer`, vitest) | Pending |
-| Typecheck (`tsc --noEmit`) | Pending |
-| Repository tests (`pnpm test`) | Pending |
-| Experimental browser suite (both projects: A2UI 0.9.1 and 1.0) | Pending |
-| Local-only browser suite (D1.1b, D1.2, D1.3a) | Pending |
-| Default build: the artifact check (89 markers) | Pending |
-| Default build: no D1.3a marker in `out/` | Pending |
-| Smoke suite on the default build | Pending |
-| Protocol baselines, contracts, renderers, emitter, authority, runner | Pending |
-| CI on the exact head | In the pull request |
+| Workspace unit tests (`apps/composer/experimental/workspace`, vitest) | **419 passed** in 37 files |
+| Repository tests (`pnpm test`, every package) | **Pass.** The Composer app 1015 in 64 files; `composer-core` 937; the authority 418 and 3 skipped (unchanged); the runner 35; every other package passes |
+| Typecheck (`pnpm -r typecheck`, every package) | **Passes.** The authority's prepared gates artifact matches its lock |
+| Experimental browser suite, both projects (A2UI 0.9.1 and 1.0) | **418 passed, 3 skipped.** The three skips are D1.1a's existing A2UI 1.0 conditions (`test.skip(a2uiVersion !== "0.9.1", …)`); D1.3a adds none |
+| D1.3a's browser spec, run again after AC55's test was added | **12 passed** |
+| Local-only artifact, rebuilt from the final code: the isolation check | **Passes:** "out-local carries all 4 runner markers; out-experimental carries none" |
+| Local-only browser suite (D1.1b, D1.2 and D1.3a) | **56 passed:** D1.1b's 43, D1.2's 12 and D1.3a's isolation test |
+| Default build: the artifact check | **30 files clean of 89 markers** |
+| Default build: D1.3a in `out/` | **None of its strings.** Searched for `empty-open-list`, "Show the Compositions list", `new-composition`, `project-scope-note`, `project-approval-note`, "From a block", `nav-compositions`, "Kept in this browser for this project", `composer.experimental.workspace.project` and "Astryx sample": none found. The navigation compiles to `{id:"inventory",label:"Catalog"}`, with no divider and no Compositions entry. The one trace is the shared stylesheet's `.af-nav__link--group` rule, with a class conditional that is never true in this build |
+| Default build: the smoke and product suites | **50 passed** |
+| Default build: the agent-mode suite | **82 passed** |
+| Scope | `git diff c8039f6 -- apps/authority apps/composer-runner packages pnpm-lock.yaml .github` is empty. No protocol baseline, contract, profile, renderer, emitter or registry file is in the diff |
 
 ## 5. Deviations from DESIGN.md
 
