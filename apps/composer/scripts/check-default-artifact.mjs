@@ -118,6 +118,17 @@ const markers = new Set([
   "private-unmasked",
   "password-not-private",
   "password-undeclared",
+  // D1.1a (AC35): the truthful workspace's own strings, each present in the experimental artifact: the scope label,
+  // the Publish panel, the version bar, the sample world's collision notice, and the approval wording.
+  "This device only",
+  "Publishing needs a connected authority",
+  "publication-note",
+  "publish-this-version",
+  "version-bar",
+  "sample-skipped",
+  "draft-below",
+  "agent-eligibility-private",
+  "Approved in the sample",
 ]);
 for (const file of readdirSync(sidecars).filter((f) => f.endsWith(".blocks.json"))) {
   const doc = JSON.parse(readFileSync(join(sidecars, file), "utf8"));

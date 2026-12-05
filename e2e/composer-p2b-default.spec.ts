@@ -27,6 +27,6 @@ test("the default build draws Spinner and Skeleton through wireframe, and offers
   expect(listed).toEqual(expect.arrayContaining(["Spinner", "Skeleton"]));
   // Nothing of the experimental workspace.
   await expect(page.getByTestId("a2ui-version-select")).toHaveCount(0);
-  await expect(page.getByTestId("dest-corpus")).toHaveCount(0);
+  for (const id of ["seg-compositions", "seg-playground", "seg-agents", "open-corpus", "version-select"]) await expect(page.getByTestId(id)).toHaveCount(0);
   await expect(page.getByTestId("nav-library")).toHaveCount(0);
 });

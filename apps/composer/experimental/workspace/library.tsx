@@ -17,7 +17,13 @@
  * refusal and needs-a-new-check states as the host reports them, and the selection and first-run guide kept
  * in experimental storage (storage.ts).
  * Running a journey and its actions is the Playground (playground.tsx), the other destination of this frame.
- * Not here: publishing, named in the header as not yet available, never offered as a control.
+ *
+ * D1.1a (docs/repositioning/d1-publication/PLAN.md §3.1): the workspace says the truth about its scope and each
+ * version's standing. One scope label ("Astryx sample · This device only"); three segments (Compositions,
+ * Playground, Agents); one version picker, one status sentence that opens the Publish panel, and at most one
+ * primary action; approval names the A2UI version it records and says where it was given ("on this device", "in
+ * the sample"). The Library loads the sample world (sample-world.ts), so a fresh profile's first run succeeds.
+ * Not here: publishing. The Publish panel says it needs a connected authority and offers no control for it.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -48,6 +54,7 @@ import {
 } from "@dspack-studio/composer-core/compositions";
 import { canvasScopeFor, registryFor } from "./registries";
 import { checkVersion, definitionIssues, governorFor, hostFor, loadLibrary, promotableBlocks, promotionBlockers, promotionOf, type LoadedLibrary, type VersionCheck } from "./runtime";
+import { skipSentence } from "./sample-world";
 import { approveVersion, createDraft, discardDraftVersion, editDraft, plainDataReason, promoteBlockDraft } from "./authoring";
 import { BlockList, mapEdit, PromotionDetails, removeEdit } from "./promotion-panel";
 import type { BlockDefinition } from "@dspack-studio/composer-core/blocks";
@@ -65,8 +72,9 @@ import { promotionIssues, transitionIssues, uniqueId, type Position } from "@dsp
 import { definitionDifferences, RULE_LEADS, SAMPLE_NAMES, VERSION_CHANGES } from "./presentation";
 import { browserStore, DEFAULT_PREFS, KEYS, readRecord, writeRecord, type LibraryPrefs, type ReadResult } from "./storage";
 import { actionDiagnostic } from "./action-diagnostic";
-import { approvedProtocols, approveProtocolChange, browserAuthority, type Authority, type AuthorityRecord } from "./authority";
+import { approvedProtocols, approveProtocolChange, browserAuthority, protocolApproval, type Authority, type AuthorityRecord } from "./authority";
 import { agentEligibility, type Eligibility } from "./eligibility";
+import { safetyIssues } from "@dspack-studio/composer-core/authority";
 import { DiscoveryPanel, type LastResolution } from "./discovery-panel";
 import type { CompositionReference } from "./discovery";
 import { newKeep, PlaygroundView, type PlaygroundKeep, type PlaygroundLaunch } from "./playground";
@@ -77,8 +85,8 @@ type Json = Record<string, any>;
 type WhatIf = "none" | "four-options";
 type Layout = "wide" | "medium" | "narrow";
 type Panel = "library" | "inspector";
-/** A draft adds an Examples tab; its Design tab is editable (M1 authoring). */
-type Tab = "design" | "examples" | "checks";
+/** A draft adds an Examples tab; its Design tab is editable (M1 authoring). Publish is the version's standing (D1.1a). */
+type Tab = "design" | "examples" | "checks" | "publish";
 type Notice = { tone: "ok" | "warn" | "bad"; text: string };
 
 // ---- Plain language ----------------------------------------------------------------------------------------
@@ -101,6 +109,19 @@ function humanize(name: string): string {
     .trim();
 }
 const sentence = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+
+/**
+ * A status sentence that wraps as a sentence should: each "·" ends a line instead of starting the next, and an A2UI
+ * version's name ("A2UI 0.9.1") is never split. Only where lines may break changes; the text is the same.
+ */
+const KEEP_TOGETHER = /(A2UI [\d.]*\d ·|\S+ ·|A2UI [\d.]*\d)/;
+const KEPT = new RegExp(`^${KEEP_TOGETHER.source}$`);
+function wrappingSentence(s: string): ReactNode[] {
+  return s
+    .split(KEEP_TOGETHER)
+    .filter(Boolean)
+    .map((part, i) => (KEPT.test(part) ? <span key={i} className="cl-keep">{part}</span> : part));
+}
 /** An example's human name: its own `title`, else the sample label (presentation.ts), else its id in words. */
 const scenarioName = (s: Scenario, compositionId: string) => s.title ?? SAMPLE_NAMES[compositionId]?.[s.id] ?? sentence(humanize(s.id));
 
@@ -217,12 +238,15 @@ interface Ready {
   shas: Map<string, string>;
 }
 
-/** The four guided examples of the first-run guide: each changes the selection, nothing else. */
+/**
+ * The four guided examples of the first-run guide: each changes the selection, nothing else. They use the sample
+ * world's versions (D1.1a); where the device kept its own version instead, the composition's approved one is shown.
+ */
 const GUIDE: Array<{ id: string; title: string; detail: string; composition: string; version: number; scenario: string }> = [
-  { id: "data", title: "See a screen with real data", detail: "Hotel results, filled with three hotels an agent found.", composition: "hotel-results", version: 1, scenario: "three" },
-  { id: "rules", title: "See what the design rules prevent", detail: "The same screen with one hotel: not a real choice, so it is not shown.", composition: "hotel-results", version: 1, scenario: "one" },
-  { id: "draft", title: "Compare a draft with the approved version", detail: "Version 2 rewords two pieces of text; “What changed” beside its status lists them. Version 1 stays approved and unchanged.", composition: "hotel-results", version: 2, scenario: "three" },
-  { id: "confirm", title: "Try a confirmation step", detail: "Press Reserve: Composer shows what it would send. Nothing is booked.", composition: "hotel-results", version: 1, scenario: "confirm" },
+  { id: "data", title: "See a screen with real data", detail: "Hotel results, filled with three hotels an agent found.", composition: "hotel-results", version: 4, scenario: "three" },
+  { id: "rules", title: "See what the design rules prevent", detail: "The same screen with one hotel: not a real choice, so it is not shown.", composition: "hotel-results", version: 4, scenario: "one" },
+  { id: "private", title: "See why a version can’t reach agents", detail: "Hotel search v1 asks for a private member number, so agents can’t use it. v2 leaves it out.", composition: "hotel-search", version: 1, scenario: "ready" },
+  { id: "confirm", title: "Try a confirmation step", detail: "Choose a hotel, then press Reserve: Composer shows what it would send. Nothing is booked.", composition: "hotel-results", version: 4, scenario: "confirm" },
 ];
 
 /**
@@ -255,11 +279,18 @@ export function ProtocolWorkspace({ start = "library" }: { start?: Destination }
   return <LibraryWorkspace key={a2uiVersion} start={where.current} a2uiVersion={a2uiVersion} onVersion={choose} switched={switched} onDestination={(d) => void (where.current = d)} />;
 }
 
-type Destination = "library" | "playground" | "corpus";
+type Destination = "library" | "playground" | "agents" | "corpus";
+
+/** The workspace's three segments (D1.1a, item 7). The Corpus is reference material, reached from the Compositions panel. */
+const SEGMENTS: Array<[Destination, string]> = [
+  ["library", "Compositions"],
+  ["playground", "Playground"],
+  ["agents", "Agents"],
+];
 
 /** What a version switch reset, said once the new workspace is ready (P2b review N3). */
 export const switchedText = (from: string, to: string) =>
-  `Now showing A2UI ${to}. New sessions started: nothing on screen was carried over from ${from}. Agents use a composition only in an A2UI version a person approved it for.`;
+  `Now showing A2UI ${to}. New sessions started: nothing on screen was carried over from ${from}. Agents use a composition only in an A2UI version it is approved for.`;
 
 type A2uiProtocol = "0.9.1" | "1.0";
 
@@ -314,12 +345,17 @@ export function LibraryWorkspace({
   const canvasHeading = useRef<HTMLHeadingElement>(null);
   const toggles = useRef<Record<Panel, HTMLButtonElement | null>>({ library: null, inspector: null });
   const panels = useRef<Record<Panel, HTMLElement | null>>({ library: null, inspector: null });
-  const tabRefs = useRef<Record<Tab, HTMLButtonElement | null>>({ design: null, examples: null, checks: null });
+  const tabRefs = useRef<Record<Tab, HTMLButtonElement | null>>({ design: null, examples: null, checks: null, publish: null });
   // Authoring (A1 to A4): the version being checked, a notice for the last authoring step, and an open
   // confirmation. Edits run one at a time against the latest library, so fast typing never loses a change.
   const [checking, setChecking] = useState<string | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
-  const [confirm, setConfirm] = useState<"approve" | "discard" | null>(null);
+  const [confirm, setConfirm] = useState<"discard" | null>(null);
+  // The approval dialog (D1.1a, item 9): approving a draft, or an approved version for the A2UI version in use. It
+  // names that A2UI version in its title, its text and its button; focus returns to what opened it.
+  const [approving, setApproving] = useState<{ kind: "draft" | "protocol"; busy: boolean } | null>(null);
+  const approveOpener = useRef<HTMLElement | null>(null);
+  const statusButton = useRef<HTMLButtonElement | null>(null);
   // Approval lifecycle on an approved version (decision 34): an open confirmation, and an operation in progress.
   const [lifecycle, setLifecycle] = useState<"withdraw" | "restore" | null>(null);
   const [lifecycleBusy, setLifecycleBusy] = useState(false);
@@ -327,7 +363,7 @@ export function LibraryWorkspace({
   // Advanced authoring: one selection shared by the structure, the canvas and the inspector. It names a template
   // element (definition-level, never a rendered id), and the item picked on the canvas when the element repeats.
   const [selection, setSelection] = useState<{ key: string; item: number | null } | null>(null);
-  const [leftView, setLeftView] = useState<"compositions" | "structure" | "agents">("compositions");
+  const [leftView, setLeftView] = useState<"compositions" | "structure">("compositions");
   // The workspace destination (Interactive Playground): the Library, or the Playground, in the same frame.
   const [destination, setDestination] = useState<Destination>(start);
   useEffect(() => onDestination?.(destination), [destination, onDestination]);
@@ -342,7 +378,7 @@ export function LibraryWorkspace({
   // The Playground's session outlives a visit to the Library, until the designer starts another.
   const playgroundKeep = useRef<PlaygroundKeep>(newKeep());
   /** Change destination; on a phone, an open sheet belongs to the destination left behind, so it closes. */
-  const go = (to: "library" | "playground" | "corpus") => {
+  const go = (to: Destination) => {
     if (layout === "narrow") setOpen({ library: false, inspector: false });
     // A notice belongs to what the designer just did in the Library; it is not carried into another destination
     // or back, where the state it describes may since have changed (T10).
@@ -392,6 +428,23 @@ export function LibraryWorkspace({
     const end = el.scrollLeft + el.clientWidth < el.scrollWidth - 1;
     setChipEdges((prev) => (prev.start === start && prev.end === end ? prev : { start, end }));
   }, []);
+  /** Scroll the selected example fully into the row, clear of the edges' chevrons (C2). Only the row scrolls. */
+  const revealSelectedChip = useCallback(() => {
+    const el = chipsRef.current;
+    const on = el?.querySelector<HTMLElement>(".cl-chip--on");
+    if (!el || !on) return;
+    const row = el.getBoundingClientRect();
+    const r = on.getBoundingClientRect();
+    const clear = 32;
+    if (r.left < row.left + (el.scrollLeft > 1 ? clear : 0)) el.scrollLeft -= row.left + clear - r.left;
+    else if (r.right > row.right) el.scrollLeft += r.right - row.right + clear;
+    measureChips();
+  }, [measureChips]);
+  /** A pointer pages the examples from an edge's chevron. */
+  const pageChips = (direction: 1 | -1) => {
+    const el = chipsRef.current;
+    if (el) el.scrollBy({ left: direction * Math.max(80, el.clientWidth - 72), behavior: "smooth" });
+  };
 
   useEffect(() => setSlot(document.getElementById("cl-header-slot")), []);
   // A notice is about the composition it was said for (T10).
@@ -406,7 +459,8 @@ export function LibraryWorkspace({
         const stored = readRecord("library", store);
         const onboarding = readRecord("onboarding", store);
         const governor = await governorFor("none", undefined, a2uiVersion);
-        const loaded = await loadLibrary(store);
+        // The sample world (D1.1a): the packaged versions, with the reviewed sample versions beside them.
+        const loaded = await loadLibrary(store, { world: "sample" });
         // The authority is read before any check runs: each approval below is bound to this generation (R2).
         const authority = await browserAuthority(store);
         authorityRef.current = authority;
@@ -461,11 +515,11 @@ export function LibraryWorkspace({
   useEffect(() => {
     const el = chipsRef.current;
     if (!el || typeof ResizeObserver === "undefined") return;
-    measureChips();
-    const observer = new ResizeObserver(measureChips);
+    revealSelectedChip();
+    const observer = new ResizeObserver(revealSelectedChip);
     observer.observe(el);
     return () => observer.disconnect();
-  }, [ready, prefs.composition, prefs.version, layout, open.library, open.inspector, measureChips]);
+  }, [ready, prefs.composition, prefs.version, prefs.scenario, layout, open.library, open.inspector, revealSelectedChip]);
 
   // Narrow screens start with the canvas alone.
   const narrowSeen = useRef(false);
@@ -605,8 +659,10 @@ export function LibraryWorkspace({
   };
 
   const takeGuide = (step: (typeof GUIDE)[number]) => {
-    if (!ready?.loaded.library.get(step.composition, step.version)) return;
-    persist({ ...prefs, composition: step.composition, version: step.version, scenario: step.scenario, state: null });
+    // Where the device kept its own version in place of a sample one, the composition's approved version is shown.
+    const target = ready?.loaded.library.get(step.composition, step.version) ?? ready?.loaded.library.entry(step.composition)?.approved;
+    if (!target) return;
+    persist({ ...prefs, composition: step.composition, version: target.version, scenario: step.scenario, state: null });
     setAnnounce(step.detail);
     focusCanvasOnPhone();
   };
@@ -731,14 +787,15 @@ export function LibraryWorkspace({
 
   const startDraft = async () => {
     if (!ready || !definition) return;
-    const r = await createDraft(ready.loaded, definition.id, browserStore());
+    // From the version on screen (D1.1a): a sample version, or an older approved one, is the draft's starting point.
+    const r = await createDraft(ready.loaded, definition.id, browserStore(), definition.status === "approved" ? definition.version : undefined);
     if (!r.ok) return setNotice({ tone: "bad", text: sentence(r.reason) });
     forgetHistory(versionKey(definition.id, r.version));
     setReady(adopt(ready, r.loaded));
     persist({ ...prefs, version: r.version, scenario: null, state: null, panel: "inspector" });
     setTab("design");
     showInspector();
-    setNotice(r.warning ? { tone: "warn", text: r.warning } : { tone: "ok", text: `Draft v${r.version} created from v${definition.version}. ${isWithdrawn(definition) ? `v${definition.version} is unchanged; its approval is withdrawn.` : `v${definition.version} stays approved and unchanged.`}` });
+    setNotice(r.warning ? { tone: "warn", text: r.warning } : { tone: "ok", text: `Draft v${r.version} created from v${definition.version}. ${staysApproved(definition)}.` });
     setAnnounce(`Draft v${r.version} created. Edit it in the inspector.`);
   };
 
@@ -882,8 +939,10 @@ export function LibraryWorkspace({
     next.shas = new Map(next.shas).set(key, r.approval.pins.compositionSha256);
     if (authorityRef.current?.available) next.authority = await authorityRef.current.read();
     setReady({ ...next });
-    setNotice({ tone: r.warning ? "warn" : "ok", text: r.warning ?? `v${definition.version} is approved on this device. It cannot change now; v${(ready.loaded.library.entry(definition.id)?.approved?.version ?? 1)} stays available. It is not published.` });
-    setAnnounce(`Version ${definition.version} approved on this device.`);
+    // The notice names the A2UI version the approval records (R11), and where it was given.
+    const before = ready.loaded.library.entry(definition.id)?.approved?.version;
+    setNotice({ tone: r.warning ? "warn" : "ok", text: r.warning ?? `Approved on this device for A2UI ${a2uiVersion}: v${definition.version} can’t change now${before !== undefined ? `, and v${before} stays available` : ""}. Nothing is published.` });
+    setAnnounce(`Version ${definition.version} approved on this device for A2UI ${a2uiVersion}.`);
   };
 
   /** Whether this version's approval is withdrawn on this device: its host says so. */
@@ -895,18 +954,53 @@ export function LibraryWorkspace({
     const sha = ready.shas.get(k);
     return sha ? approvedProtocols(ready.authority, v, sha, ready.loaded.origin.get(k) === "device" ? "device" : "packaged") : [];
   };
-  /** Approved for the A2UI version in use: the one state labelled plainly "Approved". */
+  /** Approved for the A2UI version in use, and not withdrawn. */
   const approvedHere = (v: CompositionDefinition | undefined) => !!v && v.status === "approved" && !isWithdrawn(v) && protocolsOf(v).includes(a2uiVersion);
+  /** Where a version came from: with the sample, or made on this device. */
+  const originOf = (v: CompositionDefinition): "packaged" | "device" => (ready?.loaded.origin.get(versionKey(v.id, v.version)) === "device" ? "device" : "packaged");
   /**
-   * A version's status, exact about the protocol: "Approved" only when a person approved it for the A2UI version in
-   * use; otherwise the A2UI versions it is approved for, or that it still needs a person's approval for this one.
+   * Where the approval for A2UI `line` came from (D1.1a): "sample" for the approval a sample version comes with, at
+   * the A2UI version it was given for; "device" for one recorded on this device; null for none. Never a person's
+   * approval for a sample version, and never an authority's for either.
    */
-  const statusLabel = (v: CompositionDefinition, long = false): string => {
-    if (v.status !== "approved") return "Draft";
-    if (isWithdrawn(v)) return "Withdrawn";
-    const p = protocolsOf(v);
-    if (p.includes(a2uiVersion)) return long && ready?.loaded.origin.get(versionKey(v.id, v.version)) === "device" ? "Approved on this device" : "Approved";
-    return p.length ? `Approved for ${p.join(" and ")} only` : `Needs approval for ${a2uiVersion}`;
+  const approvalSource = (v: CompositionDefinition, line: A2uiProtocol): "sample" | "device" | null => {
+    if (!ready || v.status !== "approved") return null;
+    const k = versionKey(v.id, v.version);
+    const sha = ready.shas.get(k);
+    if (!sha) return null;
+    const p = protocolApproval(ready.authority, v, sha, line, originOf(v));
+    return p.approved ? (p.source === "packaged" ? "sample" : "device") : null;
+  };
+  /** Whether a version asks for a private value (R22): agents are never offered it, whatever its approval says. */
+  const asksPrivate = (v: CompositionDefinition) => safetyIssues(v).some((i) => i.code === "private-unmasked");
+  /**
+   * A version's standing in one place (D1.1a, decision 27): `short` for its row in the picker and the list, and the
+   * status sentence's first clause. Exact about where an approval was given and for which A2UI version.
+   */
+  /** What an approved version keeps when a draft follows it, saying where its approval was given (AC10). */
+  const staysApproved = (v: CompositionDefinition): string => {
+    if (isWithdrawn(v)) return `v${v.version} is unchanged; its approval is withdrawn on this device`;
+    const source = approvalSource(v, a2uiVersion) ?? (["0.9.1", "1.0"] as A2uiProtocol[]).map((line) => approvalSource(v, line)).find(Boolean);
+    return source ? `v${v.version} stays approved ${source === "sample" ? "in the sample" : "on this device"} and unchanged` : `v${v.version} is unchanged`;
+  };
+  const standingOf = (v: CompositionDefinition): { kind: "draft" | "sample" | "device" | "withdrawn" | "not-here" | "private"; short: string; first: string } => {
+    if (v.status !== "approved") {
+      const where = originOf(v) === "device" ? "on this device" : "in the sample";
+      return { kind: "draft", short: "Draft", first: `Draft ${where}` };
+    }
+    if (isWithdrawn(v)) return { kind: "withdrawn", short: "Approval withdrawn", first: "Approval withdrawn on this device" };
+    const source = approvalSource(v, a2uiVersion);
+    if (!source) {
+      const other = (["0.9.1", "1.0"] as A2uiProtocol[]).find((line) => line !== a2uiVersion && approvalSource(v, line));
+      const was = other ? `${approvalSource(v, other) === "sample" ? "Approved in the sample" : "Approved on this device"} for A2UI ${other}` : originOf(v) === "device" ? "Approved on this device" : "Approved in the sample";
+      // A private value keeps a version from agents in every A2UI version, so it is the clause that stays: the
+      // historical refusal is visible whichever version is previewed (D1.1a acceptance).
+      if (asksPrivate(v)) return { kind: "private", short: "Asks for a private value", first: was };
+      return { kind: "not-here", short: `Not approved for A2UI ${a2uiVersion}`, first: `${was} · not for A2UI ${a2uiVersion}` };
+    }
+    const approved = source === "sample" ? "Approved in the sample" : `Approved on this device for A2UI ${a2uiVersion}`;
+    if (asksPrivate(v)) return { kind: "private", short: "Asks for a private value", first: approved };
+    return { kind: source === "sample" ? "sample" : "device", short: source === "sample" ? "Approved in the sample" : "Approved on this device", first: approved };
   };
 
   /**
@@ -929,14 +1023,34 @@ export function LibraryWorkspace({
       setAnnounce(text);
     };
     if (blocking.length > 0) return say("bad", `Not approved for A2UI ${a2uiVersion}: ${blocking[0]!.text}`);
-    if (e.protocol?.approved) return say("ok", `v${definition.version} is already approved for A2UI ${a2uiVersion}.`);
+    if (e.protocol?.approved) return say("ok", `v${definition.version} is already approved for A2UI ${a2uiVersion} ${e.protocol.source === "packaged" ? "in the sample" : "on this device"}.`);
     const u = await authority.update(approveProtocolChange(definition, e.technical.compositionSha256, a2uiVersion, origin));
     if (!u.ok) return say("bad", `Not approved for A2UI ${a2uiVersion}: it could not be recorded on this device (${u.reason}).`);
     if (!u.changed) return say("bad", `Not approved for A2UI ${a2uiVersion}: it changed in another tab (withdrawn, or already approved). Nothing was recorded here.`);
     const next = { ...(readyRef.current ?? current), authority: u.record };
     readyRef.current = next;
     setReady(next);
-    say("ok", `v${definition.version} is approved for A2UI ${a2uiVersion} on this device. Its approval in any other A2UI version is unchanged. It is not published.`);
+    say("ok", `Approved on this device for A2UI ${a2uiVersion}: v${definition.version}. Its approval for any other A2UI version is unchanged. Nothing is published.`);
+  };
+
+  const openApprove = (kind: "draft" | "protocol") => {
+    approveOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setApproving({ kind, busy: false });
+  };
+  const closeApprove = () => {
+    setApproving(null);
+    // Back to what opened it; if that is gone (the next step replaced it), to the status sentence.
+    setTimeout(() => {
+      const back = approveOpener.current;
+      (back && back.isConnected && !back.closest("[hidden]") ? back : statusButton.current)?.focus();
+    }, 0);
+  };
+  const confirmApprove = async () => {
+    if (!approving || approving.busy) return;
+    setApproving({ ...approving, busy: true });
+    if (approving.kind === "draft") await approveNow();
+    else await approveProtocolNow();
+    closeApprove();
   };
 
   const versionMenu = useRef<HTMLDetailsElement>(null);
@@ -944,7 +1058,7 @@ export function LibraryWorkspace({
   const openLifecycle = (which: "withdraw" | "restore") => {
     if (versionMenu.current) versionMenu.current.open = false;
     setLifecycle(which);
-    setTab("design");
+    setTab("publish");
     showInspector();
     setTimeout(() => document.querySelector<HTMLElement>(which === "withdraw" ? '[data-testid="withdraw-confirm"] button:last-child' : '[data-testid="restore-confirm"] button:last-child')?.focus(), 0);
   };
@@ -1172,64 +1286,73 @@ export function LibraryWorkspace({
   }, [ready, filter]);
 
   const frameMode = layout !== "narrow" && tall ? "fixed" : "flow";
+  /**
+   * The A2UI version (D1.1a, item 9; WIREFRAMES W1 note 6): out of the header, a control of whichever segment is
+   * showing (only one is), named for what it does there. It decides what is previewed and run; it never silently
+   * decides what an approval records, since the approve action names its own A2UI version.
+   */
+  const protocolControl = (label: ReactNode, testid?: string) => (
+    <>
+    <label className="cl-preview-protocol" title="Switching starts new sessions in that version: nothing on screen is carried over" data-testid={testid}>
+      <span>{label}</span>
+      <select
+        ref={versionSelect}
+        className="af-select cl-input"
+        value={a2uiVersion}
+        onChange={(e) => onVersion?.(e.target.value === "1.0" ? "1.0" : "0.9.1")}
+        disabled={!onVersion}
+        aria-describedby="cl-protocol-help"
+        data-testid="a2ui-version-select"
+      >
+        <option value="0.9.1">0.9.1 (default)</option>
+        <option value="1.0">1.0 (experimental)</option>
+      </select>
+      <span id="cl-protocol-help" className="cl-sr">
+        Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.
+      </span>
+    </label>
+    {/* What a switch reset, right after the selector, so the next Tab reaches its Dismiss (N3). Fixed, so it never
+        moves the canvas; the live region in the header says it. */}
+    {switchNote && (
+      <span className="cl-switched" data-testid="version-switch-notice">
+        <span>{switchNote}</span>
+        <button className="cl-tool" onClick={() => setSwitchNote(null)} aria-label="Dismiss the version change notice" data-testid="version-switch-dismiss">
+          Dismiss
+        </button>
+      </span>
+    )}
+    </>
+  );
   const header =
     slot &&
     createPortal(
       <span className="cl-head" data-testid="library-scope">
-        {/* One header row (D0): a group of two destinations, not a second navigation landmark. */}
-        <div className="cl-dest" role="group" aria-label="Workspace destination">
-          <button className={`cl-dest__opt${destination === "library" ? " cl-dest__opt--on" : ""}`} aria-current={destination === "library" ? "page" : undefined} onClick={() => go("library")} data-testid="dest-library">
-            Library
-          </button>
-          <button className={`cl-dest__opt${destination === "playground" ? " cl-dest__opt--on" : ""}`} aria-current={destination === "playground" ? "page" : undefined} onClick={() => go("playground")} data-testid="dest-playground">
-            Playground
-          </button>
-          <button className={`cl-dest__opt${destination === "corpus" ? " cl-dest__opt--on" : ""}`} aria-current={destination === "corpus" ? "page" : undefined} onClick={() => go("corpus")} data-testid="dest-corpus" title="The reference surfaces of both design systems, at the selected A2UI version">
-            Corpus
-          </button>
+        {/* One header row (D0): three segments, a group and not a second navigation landmark (D1.1a, item 7). */}
+        <div className="cl-dest" role="group" aria-label="Workspace">
+          {SEGMENTS.map(([to, label]) => (
+            <button key={to} className={`cl-dest__opt${destination === to ? " cl-dest__opt--on" : ""}`} aria-current={destination === to ? "page" : undefined} onClick={() => go(to)} data-testid={`seg-${label.toLowerCase()}`}>
+              {label}
+            </button>
+          ))}
         </div>
-        <span className="cl-head__scope">Astryx sample</span>
-        {/* P2b: the A2UI version this workspace renders. 0.9.1 is every public build's; 1.0 is an opt-in here only.
-            Switching starts new sessions: a session, its hosts and their approvals are one version. */}
-        <label className="cl-head__protocol" title="Switching starts new sessions in that version: nothing on screen is carried over">
-          <span>A2UI</span>
-          <select
-            ref={versionSelect}
-            className="st-input"
-            value={a2uiVersion}
-            onChange={(e) => onVersion?.(e.target.value === "1.0" ? "1.0" : "0.9.1")}
-            disabled={!onVersion}
-            aria-describedby="cl-protocol-help"
-            data-testid="a2ui-version-select"
-          >
-            <option value="0.9.1">0.9.1 (default)</option>
-            <option value="1.0">1.0 (experimental)</option>
-          </select>
-          <span id="cl-protocol-help" className="cl-sr">
-            Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in a version a person approved it for.
+        {/* One scope label at every width (D1.1a, item 5): which compositions these are, and where their truth is kept.
+            It does not pretend the Library is a project's. */}
+        <span className="cl-head__scope" data-testid="scope-label">
+          Astryx sample · This device only
+        </span>
+        {/* A phone's way into the guide, which lives in the Compositions drawer: on the scope's row, so the canvas
+            keeps its place (AC15). */}
+        {layout === "narrow" && destination === "library" && guide && (
+          <span className="cl-guide-strip" data-testid="first-run-strip">
+            <button className="cl-link" onClick={openGuide}>
+              New here? Try the guide
+            </button>
           </span>
-        </label>
+        )}
         {/* Said through a live region that exists before its text changes, so it is announced (N3). */}
         <span className="cl-sr" aria-live="polite" data-testid="version-switch-announce">
           {switchSaid.current ? switchedText(switched!.from, switched!.to) : ""}
         </span>
-        {switchNote && (
-          <span className="cl-head__switched" data-testid="version-switch-notice">
-            <span>{switchNote}</span>
-            <button className="cl-tool" onClick={() => setSwitchNote(null)} aria-label="Dismiss the version change notice" data-testid="version-switch-dismiss">
-              Dismiss
-            </button>
-          </span>
-        )}
-        <details className="cl-head__next">
-          <summary>Coming next</summary>
-          <div className="cl-head__pop" role="note">
-            <p>
-              <strong>Publish</strong> is not available yet: nothing is published, and no agent outside this page can find a composition.
-            </p>
-            <p>In the Library you can look at compositions, try them with different data, author drafts, run their checks and approve them on this device. In the <strong>Playground</strong> a simulated agent runs a scripted journey on the approved versions, and you type and press as a person would. Everything there is simulated and local.</p>
-          </div>
-        </details>
       </span>,
       slot,
     );
@@ -1317,8 +1440,6 @@ export function LibraryWorkspace({
 
   // ---- Template editing (draft) ------------------------------------------------------------------------------
   const editable = !!definition && definition.status === "draft" && governed;
-  // With the inspector closed, approval is confirmed beside the draft chip, so approving never swaps panels.
-  const approveHere = !open.inspector && layout !== "narrow";
   // Slice D: a composition promoted from a block, and what is left to resolve before a draft of it is approved.
   const promotion = definition ? promotionOf(ready.loaded, definition.id) : undefined;
   const promotionBlock = promotion ? (blocks === null ? undefined : (blocks.find((b) => b.id === promotion.block && b.version === promotion.version) ?? null)) : undefined;
@@ -1358,6 +1479,20 @@ export function LibraryWorkspace({
           <Icon name="more" />
         </summary>
         <div className="cl-vmenu__pop" role="group" aria-label={`v${definition.version}`}>
+          {/* C1 (D1.1a review): a draft can always be started from here, whatever holds the primary action. One
+              draft per composition: none is offered while one exists. It approves and restores nothing. */}
+          {entry && !entry.draft && (
+            <button
+              className="cl-tool"
+              onClick={() => {
+                if (versionMenu.current) versionMenu.current.open = false;
+                void startDraft();
+              }}
+              data-testid="version-create-draft"
+            >
+              Create draft from v{definition.version}
+            </button>
+          )}
           {isWithdrawn(definition) ? (
             <button className="cl-tool" onClick={() => openLifecycle("restore")} data-testid="version-restore">
               Restore approval of v{definition.version}…
@@ -1454,7 +1589,7 @@ export function LibraryWorkspace({
       <div className="cl-panel__head">
         {/* The view switch below is the panel's visible heading; this names the panel (and the phone's sheet). */}
         <h2 className="cl-sr" id="cl-library-title">
-          {leftView === "structure" ? "Structure" : leftView === "agents" ? "Agents" : "Compositions"}
+          {leftView === "structure" ? "Structure" : "Compositions"}
         </h2>
       <div className="cl-switch" role="group" aria-label="Show in this panel">
         <button className={`cl-switch__opt${leftView === "compositions" ? " cl-switch__opt--on" : ""}`} aria-pressed={leftView === "compositions"} onClick={() => setLeftView("compositions")} data-testid="view-compositions">
@@ -1463,9 +1598,6 @@ export function LibraryWorkspace({
         <button className={`cl-switch__opt${leftView === "structure" ? " cl-switch__opt--on" : ""}`} aria-pressed={leftView === "structure"} onClick={() => setLeftView("structure")} disabled={!definition} data-testid="view-structure">
           Structure
         </button>
-        <button className={`cl-switch__opt${leftView === "agents" ? " cl-switch__opt--on" : ""}`} aria-pressed={leftView === "agents"} onClick={() => setLeftView("agents")} data-testid="view-agents">
-          Agents
-        </button>
       </div>
         {layout === "narrow" && (
           <button className="cl-tool" onClick={() => closeDrawer("library")}>
@@ -1473,32 +1605,7 @@ export function LibraryWorkspace({
           </button>
         )}
       </div>
-      {leftView === "agents" ? (
-        <DiscoveryPanel
-          last={discoveryLast}
-          setLast={setDiscoveryLast}
-          revision={ready}
-          context={() => {
-            const current = readyRef.current ?? ready;
-            const authority = authorityRef.current;
-            return current && authority ? { loaded: current.loaded, hosts: current.hosts, checks: current.checks.get("none")!, governor: current.governors.get("none")!, authority, approvalGen: current.approvalGen } : null;
-          }}
-          open={(composition, version) => {
-            persist({ ...prefs, composition, version, scenario: null, state: null });
-            setLeftView("compositions");
-          }}
-          openAny={(composition, version) => {
-            persist({ ...prefs, composition, version, scenario: null, state: null, panel: "inspector" });
-            setLeftView("compositions");
-            setTab("design");
-            setOpen(layout === "wide" ? { library: true, inspector: true } : { library: false, inspector: true });
-          }}
-          test={(composition, version) => {
-            const v = ready.loaded.library.get(composition, version);
-            if (v) void testInPlayground(v);
-          }}
-        />
-      ) : leftView === "structure" && definition && structure && listedState ? (
+      {leftView === "structure" && definition && structure && listedState ? (
         <StructurePanel
           definition={definition}
           structure={structure}
@@ -1547,7 +1654,7 @@ export function LibraryWorkspace({
                   <span className="cl-item__versions">
                     {e.versions.map((v) => (
                       <span key={v.version} className={`cl-badge${approvedHere(v) ? " cl-badge--ok" : ""}`}>
-                        v{v.version} · {statusLabel(v)}
+                        v{v.version} · {standingOf(v).short}
                       </span>
                     ))}
                   </span>
@@ -1557,6 +1664,12 @@ export function LibraryWorkspace({
           })}
         </ul>
       )}
+      {/* AC33: a sample version the device's own versions keep out is named, never silently dropped or overwritten. */}
+      {(ready.loaded.sample?.skipped ?? []).map((x) => (
+        <p key={x.key} className="cl-notice cl-notice--warn" data-testid="sample-skipped" data-key={x.key}>
+          {skipSentence(x, ready.loaded.library.entry(x.composition)?.versions[0]?.name ?? sentence(humanize(x.composition)))}
+        </p>
+      ))}
       {blocks && <BlockList blocks={blocks} taken={new Set(ready.loaded.library.entries.map((e) => e.id))} reference="Astryx" promote={promoteNow} />}
       {/* The list comes first; the guide follows it, compact, and can be put away and brought back (D0.1). */}
       {guide ? (
@@ -1577,7 +1690,14 @@ export function LibraryWorkspace({
               </li>
             ))}
           </ol>
-          <p className="cl-dim">To change a composition, choose “Create draft” on an approved version. Changing its layout is not available yet.</p>
+          <p className="cl-dim">To change a composition, choose “Create draft” on an approved version, then edit it in the inspector and in Structure.</p>
+          <p className="cl-dim">
+            Then watch a simulated agent use these screens:{" "}
+            <button className="cl-link" onClick={() => go("playground")} data-testid="guide-playground">
+              reserve a hotel in the Playground
+            </button>
+            .
+          </p>
           <button className="cl-tool" onClick={dismissGuide} data-testid="guide-dismiss">
             Hide the guide
           </button>
@@ -1587,11 +1707,16 @@ export function LibraryWorkspace({
           New here? Show the guide
         </button>
       )}
-      {layout === "narrow" && (
-        <p className="cl-dim" data-testid="coming-next-narrow">
-          Coming next: Publish is not available yet.
-        </p>
-      )}
+      {/* D1.1a, item 8: the Corpus is reference material, reached from here, with its content unchanged. */}
+      <section className="cl-reference" aria-labelledby="cl-reference-title">
+        <h3 className="cl-label" id="cl-reference-title">
+          Reference
+        </h3>
+        <button className="cl-link" onClick={() => go("corpus")} data-testid="open-corpus">
+          Reference corpus
+        </button>
+        <p className="cl-dim">The reference surfaces of both design systems, at the A2UI version previewed.</p>
+      </section>
       </>
       )}
       {ready.loaded.issues.length > 0 && (
@@ -1615,167 +1740,181 @@ export function LibraryWorkspace({
   const changes = definition?.status === "draft" ? (origin === "packaged" ? VERSION_CHANGES[key] : entry?.approved ? { summary: describeChanges(entry.approved, definition) } : undefined) : undefined;
   const approvedVersion = entry?.approved?.version;
   const draftState = definition?.status === "draft" ? (checking === key ? "checking" : !checkCurrent ? "unchecked" : check?.approval ? "pass" : "fail") : null;
-  const draftLabel = { checking: "Checking…", unchecked: "Not checked", fail: "Checks fail", pass: "Not approved" } as const;
-  const toolbar = definition && entry && (
-    <div className="cl-toolbar">
-      {/* One head row: what this is and its status on the left, view controls on the right. The view controls
-          never wrap away from the title; the status wraps below the title when the canvas is narrow (D0.1). */}
-      <div className="cl-toolbar__head">
+  // ---- The version bar (D1.1a, items 1, 2 and 9): one picker, one status sentence, one primary action or none ----
+  const standing = definition ? standingOf(definition) : null;
+  const failCount = definition?.status === "draft" && checkCurrent && check ? check.scenarios.filter((x) => !x.matches).length : 0;
+  // At most two clauses: where the version stands, then its checks (a draft) or why agents can't use it (decision 27).
+  const checksClause =
+    definition?.status === "draft"
+      ? draftState === "checking"
+        ? "checking…"
+        : draftState === "unchecked"
+          ? check
+            ? "changed since its last check"
+            : "not checked"
+          : draftState === "fail"
+            ? failCount === 1
+              ? "1 example fails"
+              : `${failCount} examples fail`
+            : "checks pass"
+      : standing?.kind === "private"
+        ? "asks for a private value"
+        : null;
+  const statusSentence = standing ? [standing.first, checksClause].filter(Boolean).join(" · ") : "";
+  const openPublish = () => {
+    setTab("publish");
+    showInspector();
+    setAnnounce("The Publish panel is open in the inspector.");
+  };
+  const showFails = () => {
+    setTab("checks");
+    showInspector();
+  };
+  const showLeft = () => {
+    setTab("design");
+    showInspector();
+    setTimeout(() => document.querySelector<HTMLElement>('[data-testid="authoring-bar"]')?.scrollIntoView({ block: "nearest" }), 120);
+  };
+  const fitTool = (
+    <button className="cl-tool" aria-pressed={fitWidth} onClick={() => setFitWidth(!fitWidth)} data-testid="fit-width" title="Fit width">
+      <Icon name="fit" />
+      <span className="cl-tool__text">Fit width</span>
+    </button>
+  );
+  // Test in Playground: beside the status on wider screens; in the Publish panel on a phone, with the agents' answer.
+  const testButton = definition && eligibility?.key === key && eligibility.value.eligible && governed && (
+    <button className="cl-tool cl-test-pg" onClick={() => void testInPlayground(definition)} data-testid="test-in-playground" title="Run a simulated agent journey on this exact approved version">
+      Test<span className="cl-test-pg__rest"> in Playground</span>
+    </button>
+  );
+  /** The one next step for the version on screen, or none: "none" is a real state (decision 69). */
+  const primary: { id: string; label: string; run: () => void; tone?: "quiet" } | null =
+    !definition || !entry || !governed || !standing
+      ? null
+      : definition.status === "draft"
+        ? unresolved.length > 0
+          ? { id: "draft-resolve", label: `Resolve from the block (${unresolved.length})`, run: showPromotion }
+          : draftState === "checking"
+            ? null
+            : draftState === "unchecked"
+              ? { id: "draft-run-checks", label: "Run checks", run: () => void recheckNow() }
+              : draftState === "fail"
+                ? { id: "draft-show-fails", label: "Show what fails", run: showFails }
+                : interactionIssues(definition).length > 0 || intentIssues.length > 0
+                  ? { id: "draft-show-left", label: "Show what’s left", run: showLeft }
+                  : { id: "draft-approve", label: `Approve for A2UI ${a2uiVersion}…`, run: () => openApprove("draft") }
+        : standing.kind === "withdrawn"
+          ? { id: "primary-restore", label: "Restore approval…", run: () => openLifecycle("restore") }
+          : standing.kind === "not-here" && eligibility?.key === key && eligibility.value.reasons.length > 0 && eligibility.value.reasons.every((r) => r.kind === "protocol")
+            ? { id: "primary-approve-protocol", label: `Approve for A2UI ${a2uiVersion}…`, run: () => openApprove("protocol") }
+            : !entry.draft
+              ? { id: "create-draft", label: "Create draft", run: () => void startDraft(), tone: "quiet" }
+              : null;
+  const toggleButton = (p: Panel) => {
+    // The left toggle is named for what it shows now (5.2).
+    const name = p === "library" ? (leftView === "structure" ? "Structure" : "Compositions") : "Inspector";
+    return (
+      <button key={p} ref={(el) => void (toggles.current[p] = el)} className="cl-tool cl-toggle" aria-expanded={open[p]} aria-controls={`cl-${p}`} onClick={() => togglePanel(p)} data-testid={`toggle-${p}`} title={name}>
+        <Icon name={p === "library" ? "panel-left" : "panel-right"} />
+        <span className="cl-tool__text">{name}</span>
+      </button>
+    );
+  };
+  /**
+   * The picker's versions, newest first, each under its standing ("Approved in the sample", "Draft on this device"):
+   * every row carries its standing, and the closed picker names only the version, since the status sentence beside
+   * it says the standing once (W1 notes 3 and 4).
+   */
+  const versionOptions = (() => {
+    if (!entry) return null;
+    const newest = [...entry.versions].reverse();
+    const groups: Array<{ label: string; versions: CompositionDefinition[] }> = [];
+    for (const v of newest) {
+      const label = standingOf(v).short;
+      const last = groups[groups.length - 1];
+      if (last && last.label === label) last.versions.push(v);
+      else groups.push({ label, versions: [v] });
+    }
+    return groups.map((g, i) => (
+      <optgroup key={`${i}-${g.label}`} label={g.label}>
+        {g.versions.map((v) => (
+          <option key={v.version} value={v.version}>
+            v{v.version}
+          </option>
+        ))}
+      </optgroup>
+    ));
+  })();
+  const bar = definition && entry && standing && (
+    <div className="cl-vbar" data-testid="version-bar">
+      <div className="cl-vbar__head">
         <h2 id="cl-canvas-title" className="cl-title" tabIndex={-1} ref={canvasHeading}>
           {definition.name}
         </h2>
-        <div className="cl-toolbar__versions">
-          {entry.versions.length > 2 ? (
-            <label className="cl-version-select">
-              <span className="cl-sr">Version</span>
-              <select className="af-select cl-input" value={definition.version} onChange={(e) => persist({ ...prefs, version: Number(e.target.value), state: null })} data-testid="version-select">
-                {[...entry.versions].reverse().map((v) => (
-                  <option key={v.version} value={v.version}>
-                    v{v.version} {statusLabel(v, true)}
-                  </option>
-                ))}
-              </select>
-            </label>
-          ) : entry.versions.length > 1 ? (
-            <fieldset className="cl-seg">
-              <legend className="cl-sr">Version</legend>
-              {entry.versions.map((v) => (
-                <label key={v.version} className={`cl-seg__opt${v.version === definition.version ? " cl-seg__opt--on" : ""}`}>
-                  <input type="radio" name="cl-version" checked={v.version === definition.version} onChange={() => persist({ ...prefs, version: v.version, state: null })} />
-                  v{v.version} {statusLabel(v)}
-                </label>
-              ))}
-            </fieldset>
-          ) : (
-            <span className={`cl-badge${approvedHere(definition) ? " cl-badge--ok" : ""}`}>
-              v{definition.version} · {statusLabel(definition)}
-            </span>
-          )}
+        {/* One picker for every number of versions; each row carries that version's standing (item 1). */}
+        <label className="cl-version-select">
+          <span className="cl-sr">Version</span>
+          <select className="af-select cl-input" value={definition.version} onChange={(e) => persist({ ...prefs, version: Number(e.target.value), state: null })} data-testid="version-select">
+            {versionOptions}
+          </select>
+        </label>
+      </div>
+      {/* The one sentence that states this version's standing; it opens the one panel that details it (AC27). */}
+      <button ref={statusButton} className={`cl-status cl-status--${standing.kind}${draftState === "fail" ? " cl-status--fail" : ""}`} onClick={openPublish} title="Details in the Publish panel" data-testid="version-status" data-standing={standing.kind} data-checks={draftState ?? undefined}>
+        <span className="cl-status__dot" aria-hidden="true" />
+        <span>{wrappingSentence(statusSentence)}</span>
+      </button>
+      {primary && (
+        <button className={`cl-tool${primary.tone === "quiet" ? "" : " cl-tool--primary"} cl-vbar__primary`} onClick={primary.run} data-primary="true" data-testid={primary.id}>
+          {primary.label}
+        </button>
+      )}
+      {layout !== "narrow" && testButton}
+      {layout !== "narrow" && versionMenuNode}
+      {layout === "narrow" ? (
+        // Both panel buttons end the bar, as on wider screens, so the picker, the status sentence and the primary
+        // action are the first Tab stops after the header (AC14).
+        <div className="cl-vbar__panels" role="group" aria-label="Panels">
+          {(["library", "inspector"] as Panel[]).map(toggleButton)}
         </div>
-        <div className="cl-toolbar__status">
-          {/* Checks only: whether a version is approved is said by its version status, never by this pill. */}
-          <span className={`cl-pill cl-pill--${outcome.tone}`} data-testid="check-pill" data-state={outcome.state}>
-            <span aria-hidden="true" className="cl-pill__icon">
-              {outcome.icon}
-            </span>{" "}
-            {outcome.pill}
-            {showing ? " · updating…" : ""}
-          </span>
-          {eligibility?.key === key && eligibility.value.eligible && governed && (
-            <button className="cl-tool cl-test-pg" onClick={() => void testInPlayground(definition)} data-testid="test-in-playground" title="Run a simulated agent journey on this exact approved version">
-              Test in Playground
-            </button>
-          )}
-          {definition.status === "draft" && (
-            <details className="cl-draft" data-testid="draft-note" data-draft={draftState ?? undefined}>
-              <summary>
-                <span className="cl-draft__status">{draftLabel[draftState!]}</span>
-                {changes ? (
-                  <span className="cl-draft__more">
-                    <span className="cl-draft__dot"> ·</span> What changed
-                  </span>
-                ) : null}
-              </summary>
-              <div className="cl-draft__pop" role="note">
-                <p>
-                  v{definition.version} is a draft, newer than {isWithdrawn(entry.approved ?? undefined) ? "" : "approved "}v{approvedVersion}. It is not approved for use by agents: passing checks does not approve it. {isWithdrawn(entry.approved ?? undefined) ? `v${approvedVersion} is unchanged; its approval is withdrawn.` : `v${approvedVersion} stays approved and unchanged.`}
-                </p>
-                {draftState !== "pass" && <p data-testid="draft-check-state">{draftState === "checking" ? "Its checks are running." : draftState === "fail" ? "Its latest checks fail: open Checks in the inspector to see which examples, and why." : "It has changed since its last check. Run the checks before it can be approved."}</p>}
-                {changes && (
-                  <>
-                    <p className="cl-draft__lead">What changed from v{approvedVersion}</p>
-                    {changes.summary.length === 0 ? (
-                      <p>Nothing yet: it is the same as v{approvedVersion}.</p>
-                    ) : (
-                      <ul data-testid="draft-changes">
-                        {changes.summary.map((line) => (
-                          <li key={line}>{line}</li>
-                        ))}
-                      </ul>
-                    )}
-                  </>
-                )}
-              </div>
-            </details>
-          )}
-          {/* The draft's next step when the inspector is closed (3.6): run its checks, or approve once they pass. With
-              the inspector open, and on a phone (where the inspector is one tap away as a sheet), its own authoring
-              bar offers the same two actions. */}
-          {definition.status === "draft" && governed && draftState && draftState !== "checking" && !open.inspector && layout !== "narrow" && (
-            unresolved.length > 0 ? (
-              <button className="cl-tool cl-draft__next" onClick={showPromotion} data-testid="draft-resolve">
-                Resolve from the block ({unresolved.length})
-              </button>
-            ) : draftState === "pass" && intentIssues.length === 0 ? (
-              <button
-                className="cl-tool cl-draft__next"
-                onClick={() => setConfirm("approve")}
-                aria-expanded={confirm === "approve"}
-                data-testid="draft-approve"
-              >
-                Approve…
-              </button>
-            ) : (
-              <button className="cl-tool cl-draft__next" onClick={() => void recheckNow()} data-testid="draft-run-checks">
-                Run checks
-              </button>
-            )
-          )}
-          {layout !== "narrow" && versionMenuNode}
-          {approveHere && confirm === "approve" && definition.status === "draft" && (
-            <ApproveConfirm className="cl-approve-pop" version={definition.version} approvedVersion={approvedVersion} approve={approveNow} cancel={() => setConfirm(null)} />
-          )}
-          {/* An existing draft is one choice away in the version control beside this; only creating one needs a button. */}
-          {definition.status === "approved" && governed && !entry.draft && (
-            <button className="cl-tool cl-tool--primary" onClick={startDraft} data-testid="create-draft">
-              Create draft
-            </button>
-          )}
-          {layout === "narrow" && guide && (
-            <span className="cl-guide-strip" data-testid="first-run-strip">
-              <button className="cl-link" onClick={openGuide}>
-                New here? Try the guide
-              </button>
-            </span>
-          )}
-        </div>
-        <div className="cl-toolbar__view">
-          {layout !== "narrow" && historyControls}
-          <button
-            className="cl-tool"
-            aria-pressed={selectMode}
-            onClick={() => {
-              const next = !selectMode;
-              setSelectMode(next);
-              setAnnounce(next ? "Select is on: click an element on the canvas to inspect it. Press Escape to turn it off." : "Select is off: the canvas can be used again.");
-            }}
-            disabled={!elements && !selectMode}
-            title={elements ? "Select elements on the canvas" : "Nothing on the canvas can be selected right now"}
-            data-testid="select-mode"
-          >
-            <Icon name="select" />
-            <span className="cl-tool__text">Select</span>
-          </button>
-          {layout !== "narrow" && (
-            <button className="cl-tool" aria-pressed={fitWidth} onClick={() => setFitWidth(!fitWidth)} data-testid="fit-width" title="Fit width">
-              <Icon name="fit" />
-              <span className="cl-tool__text">Fit width</span>
-            </button>
-          )}
+      ) : (
+        // The preview controls and the panel buttons end the bar together: when the bar wraps they move as one,
+        // and a panel button never sits on a row of its own.
+        <div className="cl-vbar__end">
+          <div className="cl-vbar__view">
+            {protocolControl(
+              <>
+                <span className="cl-preview-protocol__verb">Preview </span>A2UI
+              </>,
+            )}
+            {fitTool}
+          </div>
           <div className="cl-toolbar__panels" role="group" aria-label="Panels">
-            {(["library", "inspector"] as Panel[]).map((p) => {
-              // The left toggle is named for what it shows now (5.2).
-              const name = p === "library" ? (leftView === "structure" ? "Structure" : leftView === "agents" ? "Agents" : "Compositions") : "Inspector";
-              return (
-                <button key={p} ref={(el) => void (toggles.current[p] = el)} className="cl-tool cl-toggle" aria-expanded={open[p]} aria-controls={`cl-${p}`} onClick={() => togglePanel(p)} data-testid={`toggle-${p}`} title={name}>
-                  <Icon name={p === "library" ? "panel-left" : "panel-right"} />
-                  <span className="cl-tool__text">{name}</span>
-                </button>
-              );
-            })}
+            {(["library", "inspector"] as Panel[]).map(toggleButton)}
           </div>
         </div>
-      </div>
+      )}
+    </div>
+  );
+  const selectTool = (
+    <button
+      className="cl-tool"
+      aria-pressed={selectMode}
+      onClick={() => {
+        const next = !selectMode;
+        setSelectMode(next);
+        setAnnounce(next ? "Select is on: click an element on the canvas to inspect it. Press Escape to turn it off." : "Select is off: the canvas can be used again.");
+      }}
+      disabled={!elements && !selectMode}
+      title={elements ? "Select elements on the canvas" : "Nothing on the canvas can be selected right now"}
+      data-testid="select-mode"
+    >
+      <Icon name="select" />
+      <span className="cl-tool__text">Select</span>
+    </button>
+  );
+  const toolbar = definition && entry && (
+    <div className="cl-toolbar">
       {editable && editStatus && (
         <p className={`cl-toolbar__edit${editStatus.tone === "bad" ? " cl-toolbar__edit--bad" : ""}`} data-testid="tt-status">
           {editStatus.text}
@@ -1802,6 +1941,41 @@ export function LibraryWorkspace({
               </button>
             ))}
           </div>
+          {/* Wider screens: the edge's chevron pages the examples for a pointer. It is not a separate stop for the
+              keyboard, which reaches every example with Tab, nor for assistive technology, which lists them all. */}
+          {layout !== "narrow" && chipEdges.start && (
+            <span className="cl-chips-more cl-chips-more--start" aria-hidden="true" onClick={() => pageChips(-1)} data-testid="chips-more-start">
+              ‹
+            </span>
+          )}
+          {layout !== "narrow" && chipEdges.end && (
+            <span className="cl-chips-more cl-chips-more--end" aria-hidden="true" onClick={() => pageChips(1)} data-testid="chips-more-end">
+              ›
+            </span>
+          )}
+        </div>
+        {layout === "narrow" && selectTool}
+      </div>
+      {/* The canvas tools (R12): what this example shows, the A2UI version it is previewed in, and the view controls. */}
+      <div className="cl-toolbar__row cl-toolbar__row--tools">
+        {/* This example's outcome on the canvas: never the version's standing, which the status sentence says. */}
+        <span className={`cl-pill cl-pill--${outcome.tone}`} data-testid="check-pill" data-state={outcome.state}>
+          <span aria-hidden="true" className="cl-pill__icon">
+            {outcome.icon}
+          </span>{" "}
+          <span className="cl-pill__text">
+            {outcome.pill}
+            {showing ? " · updating…" : ""}
+          </span>
+        </span>
+        <div className="cl-toolbar__view">
+          {/* Item 9: the A2UI version is a preview control; approval names its own A2UI version. On a phone it sits
+              beside the example's outcome; on wider screens, in the canvas's own bar. */}
+          {layout === "narrow" && protocolControl("A2UI")}
+          {/* Undo and redo stay beside the canvas while the inspector is closed; with it open they move to its head,
+              as on a phone, so the examples and the canvas tools keep one row at 1280 px (decision 26). */}
+          {layout !== "narrow" && !open.inspector && historyControls}
+          {layout !== "narrow" && selectTool}
         </div>
       </div>
       {!governed && (
@@ -1845,7 +2019,7 @@ export function LibraryWorkspace({
             restoredElsewhere={ready.restoredElsewhere.has(key) ? () => void restoreNow() : undefined}
             openRestore={() => {
               setLifecycle("restore");
-              setTab("design");
+              setTab("publish");
               showInspector();
             }}
             selection={{ ids: selectedIds, primary: pickedId, selectMode: selectMode && !!elements, onPick: pickOnCanvas, label: "Click an element to select it" }}
@@ -1879,7 +2053,7 @@ export function LibraryWorkspace({
 
   // ---- Inspector --------------------------------------------------------------------------------------------
 
-  const tabs: Tab[] = definition?.status === "draft" ? ["design", "examples", "checks"] : ["design", "checks"];
+  const tabs: Tab[] = definition?.status === "draft" ? ["design", "examples", "checks", "publish"] : ["design", "checks", "publish"];
   const activeTab: Tab = tabs.includes(tab) ? tab : "design";
   const onTabKey = (e: ReactKeyboardEvent<HTMLButtonElement>) => {
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
@@ -1899,22 +2073,29 @@ export function LibraryWorkspace({
   const ruleLabel = (rule: string) => (rule === "data" ? "Invalid data (the data checks)" : rule === "state" ? "The chosen state does not fit (the state guard)" : (RULE_LEADS[rule] ? `${sentence(humanize(rule))}: ${RULE_LEADS[rule]}` : sentence(humanize(rule))));
   const draftResults = definition?.status === "draft" && checkCurrent && check ? new Map(check.scenarios.map((x) => [x.id, x])) : null;
 
+  /**
+   * A version's approvals, each A2UI version under where it was given: "Approved in the sample for A2UI 0.9.1 · on
+   * this device for A2UI 1.0". A sample approval and a person's approval on this device are never folded into one.
+   */
+  /** Where a version is approved, per A2UI version; `privateNote` adds that it asks for a private value. */
+  const approvalsOf = (v: CompositionDefinition, privateNote = true): string => {
+    if (v.status !== "approved" || isWithdrawn(v)) return standingOf(v).short;
+    const lines = protocolsOf(v) as A2uiProtocol[];
+    const sample = lines.filter((line) => approvalSource(v, line) === "sample");
+    const device = lines.filter((line) => approvalSource(v, line) === "device");
+    const parts: string[] = [];
+    if (sample.length) parts.push(`Approved in the sample for A2UI ${sample.join(" and ")}`);
+    if (device.length) parts.push(`${sample.length ? "on this device" : "Approved on this device"} for A2UI ${device.join(" and ")}`);
+    if (!parts.length) parts.push(originOf(v) === "device" ? "Approved on this device" : "Approved in the sample");
+    if (privateNote && asksPrivate(v)) parts.push("asks for a private value");
+    return parts.join(" · ");
+  };
+  // Every version of this composition, each with its standing (D1.1a): never "a person approved" for a sample version.
   const versionsList = entry && definition && (
     <ul className="cl-versions" data-testid="versions">
-      {entry.versions.map((v) => (
+      {[...entry.versions].reverse().map((v) => (
         <li key={v.version} className={v.version === definition.version ? "cl-versions__on" : undefined}>
-          <span className={`cl-badge${approvedHere(v) ? " cl-badge--ok" : ""}`}>v{v.version}</span>{" "}
-          {v.status === "approved" && isWithdrawn(v)
-            ? "Approval withdrawn on this device. It is unchanged, and nothing may use it, in any A2UI version, until approval is restored."
-            : v.status === "approved"
-            ? `${ready.loaded.origin.get(versionKey(v.id, v.version)) === "device" ? "Approved on this device: a person approved this exact version here, and it cannot change." : "Approved: a person approved this exact version, and it cannot change."} ${
-                protocolsOf(v).includes(a2uiVersion)
-                  ? `Approved for A2UI ${protocolsOf(v).join(" and ")}.`
-                  : protocolsOf(v).length
-                    ? `Approved for A2UI ${protocolsOf(v).join(" and ")} only: not yet for ${a2uiVersion}.`
-                    : `Not yet approved for A2UI ${a2uiVersion}.`
-              }`
-            : "Draft: not approved for use by agents."}
+          <span className={`cl-badge${approvedHere(v) ? " cl-badge--ok" : ""}`}>v{v.version}</span> {approvalsOf(v)}
           {v.version === definition.version ? " (shown)" : ""}
         </li>
       ))}
@@ -1935,7 +2116,7 @@ export function LibraryWorkspace({
         <h2 className="cl-h" id="cl-inspector-title">
           Inspector
         </h2>
-        {layout === "narrow" && open.inspector && historyControls}
+        {open.inspector && historyControls}
         {layout === "narrow" && open.inspector && versionMenuNode}
         {/* J2: from 1280 px a designer may keep Structure open beside the inspector, in compact widths. */}
         {layout === "medium" && pairable && (
@@ -1981,7 +2162,7 @@ export function LibraryWorkspace({
                 ref={(el) => void (tabRefs.current[t] = el)}
                 data-testid={`tab-${t}`}
               >
-                {t === "design" ? (definition.status === "draft" ? "Details" : "Design") : t === "examples" ? "Examples" : "Checks"}
+                {t === "design" ? (definition.status === "draft" ? "Details" : "Design") : t === "examples" ? "Examples" : t === "checks" ? "Checks" : "Publish"}
                 {t === "checks" && check && checkCurrent && !check.approval ? <span className="cl-tab__flag"> · fails</span> : null}
               </button>
             ))}
@@ -1993,22 +2174,6 @@ export function LibraryWorkspace({
             </p>
           )}
           <div role="tabpanel" id="cl-tabpanel-design" aria-labelledby="cl-tab-design" hidden={activeTab !== "design"} data-testid="tabpanel-design">
-            {/* Withdrawal and restoration are composition-level decisions, reachable from the version menu whatever
-                element is selected (J4): their confirmation shows here above the element. */}
-            {selectedTrail && lifecycle && definition.status === "approved" && governed && (
-              <div className="cl-lifecycle-over" data-testid="lifecycle-over">
-                <ApprovalLifecycle
-                  version={definition.version}
-                  withdrawn={isWithdrawn(definition)}
-                  origin={ready.loaded.origin.get(key) === "device" ? "device" : "packaged"}
-                  open={lifecycle}
-                  setOpen={setLifecycle}
-                  busy={lifecycleBusy}
-                  withdraw={withdrawNow}
-                  restore={restoreNow}
-                />
-              </div>
-            )}
             {selectedTrail ? (
               <ElementInspector
                 key={`${key}-${selectedTrail.at(-1)!.key}`}
@@ -2047,132 +2212,8 @@ export function LibraryWorkspace({
                 <p className="cl-text">{definition.summary}</p>
               </Section>
             )}
-            <Section title="Versions">
-              {versionsList}
-              {definition.status === "approved" && governed && entry && (
-                entry.draft ? (
-                  <button className="cl-tool" onClick={() => openDraft(entry.draft!.version)} data-testid="open-draft">
-                    Open draft v{entry.draft.version}
-                  </button>
-                ) : (
-                  <p className="cl-text">{isWithdrawn(definition) ? "To change this composition, create a draft from it." : `To change this composition, create a draft: v${definition.version} stays approved and unchanged while you work.`}</p>
-                )
-              )}
-              {definition.status === "approved" && governed && (
-                <ApprovalLifecycle
-                  version={definition.version}
-                  withdrawn={isWithdrawn(definition)}
-                  origin={ready.loaded.origin.get(key) === "device" ? "device" : "packaged"}
-                  open={lifecycle}
-                  setOpen={setLifecycle}
-                  busy={lifecycleBusy}
-                  withdraw={withdrawNow}
-                  restore={restoreNow}
-                />
-              )}
-              {authorityRef.current?.blockAll && (
-                <p className="cl-notice cl-notice--warn" data-testid="authority-unreadable">
-                  Approvals on this device cannot be used: {authorityRef.current.reason}. Nothing is eligible for agents and nothing can be restored until it can be read.
-                </p>
-              )}
-              {eligibility?.key === key && (
-                <div className={`cl-eligibility${eligibility.value.eligible ? " cl-eligibility--ok" : ""}`} data-testid="agent-eligibility" data-eligible={eligibility.value.eligible}>
-                  <p className="cl-eligibility__headline">
-                    <strong>Agents:</strong> {eligibility.value.headline}
-                  </p>
-                  {eligibility.value.reasons.length > 0 && (
-                    <ul className="cl-plain" data-testid="agent-eligibility-reasons">
-                      {eligibility.value.reasons.map((r) => (
-                        <li key={r.kind + r.text} data-kind={r.kind}>
-                          {r.text}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  {eligibility.value.reasons.some((r) => r.kind === "protocol") && definition.status === "approved" && (
-                    <div className="cl-protocol-approval" data-testid="protocol-approval">
-                      <p className="cl-dim">
-                        A person approves each A2UI version separately.{" "}
-                        {protocolsOf(definition).length ? `v${definition.version} is approved for A2UI ${protocolsOf(definition).join(" and ")}; that approval does not carry over.` : `v${definition.version} has no approval for any A2UI version on this device.`}
-                      </p>
-                      <button
-                        className="cl-tool cl-tool--primary"
-                        onClick={() => void approveProtocolNow()}
-                        disabled={eligibility.value.reasons.some((r) => r.kind !== "protocol")}
-                        aria-describedby={eligibility.value.reasons.some((r) => r.kind !== "protocol") ? "cl-protocol-approval-why" : undefined}
-                        data-testid="approve-protocol"
-                      >
-                        Approve v{definition.version} for A2UI {a2uiVersion}
-                      </button>
-                      {eligibility.value.reasons.some((r) => r.kind !== "protocol") && (
-                        <p className="cl-dim" id="cl-protocol-approval-why">
-                          Resolve the other reasons above first.
-                        </p>
-                      )}
-                    </div>
-                  )}
-                  {eligibility.value.reasons.some((r) => r.kind === "safety") && definition.status === "approved" && (
-                    <p className="cl-dim">This version stays as it was approved and can still be previewed here. Create a draft to make the update; the draft is approved on its own.</p>
-                  )}
-                  <details className="cl-tech" data-testid="agent-eligibility-technical">
-                    <summary>Technical details</summary>
-                    <dl className="cl-kv">
-                      <div>
-                        <dt>Definition</dt>
-                        <dd>{eligibility.value.technical.compositionSha256.slice(0, 12)}</dd>
-                      </div>
-                      <div>
-                        <dt>Authorization record</dt>
-                        <dd>generation {eligibility.value.technical.authorityGeneration}</dd>
-                      </div>
-                      <div>
-                        <dt>This tab's approval</dt>
-                        <dd>{eligibility.value.technical.approvalGeneration === null ? "none" : `from generation ${eligibility.value.technical.approvalGeneration}`}</dd>
-                      </div>
-                      <div>
-                        <dt>A2UI version</dt>
-                        <dd>{eligibility.value.technical.messageVersion}</dd>
-                      </div>
-                      <div>
-                        <dt>Person's approval at {eligibility.value.technical.messageVersion}</dt>
-                        <dd data-testid="protocol-approval-id">{eligibility.value.technical.protocolApproval ?? "none"}</dd>
-                      </div>
-                      {eligibility.value.technical.withdrawalGeneration !== null && (
-                        <div>
-                          <dt>Withdrawn at</dt>
-                          <dd>generation {eligibility.value.technical.withdrawalGeneration}</dd>
-                        </div>
-                      )}
-                    </dl>
-                  </details>
-                </div>
-              )}
-              {(() => {
-                // Commitments kept on this device for this version (R3): queried and settled by key, never sent again.
-                const kept = keptCommitments(browserStore() as ListableStore | null).filter((c) => c.composition === definition.id && c.version === definition.version);
-                if (kept.length === 0) return null;
-                return (
-                  <div className="cl-eligibility" data-testid="pending-commitments">
-                    <p className="cl-eligibility__headline">
-                      <strong>Outcomes on this device:</strong> {kept.filter((c) => c.status === "pending" || c.status === "unknown").length} still open
-                    </p>
-                    <ul className="cl-plain">
-                      {kept.map((c) => (
-                        <li key={c.key} data-status={c.status} data-before-withdrawal={acceptedBeforeWithdrawal(c, ready.authority)}>
-                          {sentence(humanize(c.action))}: {c.status === "pending" ? "outcome not known yet" : c.status === "unknown" ? "outcome unknown; ask by its key, never send again" : c.status}
-                          {acceptedBeforeWithdrawal(c, ready.authority) ? " · accepted before the approval was withdrawn" : ""}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                );
-              })()}
-              <p className="cl-text" data-testid="publication-note">
-                <strong>Published for agents: no.</strong> Publishing is not available yet. Passing checks or being approved does not publish a version.
-              </p>
-            </Section>
             {definition.status === "draft" && (
-              <p className="cl-dim cl-structure-note" data-testid="structure-note">To change what a person types into an element or what pressing it sends, select it on the canvas (Select) or in Structure. Adding, removing or moving elements is not available yet.</p>
+              <p className="cl-dim cl-structure-note" data-testid="structure-note">To change, add, move or remove an element, or what a person types into it or what pressing it sends, select it on the canvas (Select) or in Structure.</p>
             )}
             <Section title="Data it needs">
               <ul className="cl-plain">
@@ -2220,6 +2261,205 @@ export function LibraryWorkspace({
                       </>
             )}
 </div>
+
+          <div role="tabpanel" id="cl-tabpanel-publish" aria-labelledby="cl-tab-publish" hidden={activeTab !== "publish"} data-testid="tabpanel-publish">
+            {/* D1.1a, item 3: the one panel that details a version's standing, in device-only mode. It says what cannot
+                happen here, and why; it offers no publication control and never simulates one. */}
+            <Section title="This version">
+              <p className="cl-text" data-testid="publish-this-version">
+                {definition.status === "draft"
+                  ? `v${definition.version} is a draft ${originOf(definition) === "device" ? "on this device" : "in the sample"}${approvedVersion !== undefined ? `, newer than v${approvedVersion}` : ""}. Passing checks does not approve it.${entry?.approved ? ` ${staysApproved(entry.approved)}.` : ""}`
+                  : isWithdrawn(definition)
+                    ? `v${definition.version}'s approval is withdrawn on this device. v${definition.version} is unchanged, and nothing may use it, in any A2UI version, until its approval is restored.`
+                    : originOf(definition) === "device"
+                      ? `v${definition.version} was approved on this device. It can’t change; a further change needs a new draft.`
+                      : `v${definition.version} came with the sample, approved in the sample. It can’t change; a further change needs a new draft.`}
+              </p>
+              {definition.status === "draft" && draftState !== "pass" && (
+                <p className="cl-dim" data-testid="draft-check-state">
+                  {draftState === "checking" ? "Its checks are running." : draftState === "fail" ? "Its latest checks fail: open Checks to see which examples, and why." : "It is not checked as it is now. Run the checks before it can be approved."}
+                </p>
+              )}
+              {changes && (
+                <div data-testid="draft-note">
+                  <p className="cl-draft__lead">What changed from v{approvedVersion}</p>
+                  {changes.summary.length === 0 ? (
+                    <p className="cl-text">Nothing yet: it is the same as v{approvedVersion}.</p>
+                  ) : (
+                    <ul className="cl-plain" data-testid="draft-changes">
+                      {changes.summary.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
+              {versionsList}
+              {definition.status === "approved" && governed && entry?.draft && (
+                <button className="cl-tool" onClick={() => openDraft(entry.draft!.version)} data-testid="open-draft">
+                  Open draft v{entry.draft.version}
+                </button>
+              )}
+              {definition.status === "approved" && governed && (
+                <ApprovalLifecycle
+                  version={definition.version}
+                  withdrawn={isWithdrawn(definition)}
+                  origin={originOf(definition)}
+                  open={lifecycle}
+                  setOpen={setLifecycle}
+                  busy={lifecycleBusy}
+                  withdraw={withdrawNow}
+                  restore={restoreNow}
+                />
+              )}
+            </Section>
+            <Section title="Approval">
+              <p className="cl-dim">Approval here is on this device only. It lets the Playground use a version; it is not an authority&rsquo;s approval.</p>
+              <dl className="cl-kv cl-approvals" data-testid="approval-by-version">
+                {(["0.9.1", "1.0"] as A2uiProtocol[]).map((line) => {
+                  const source = approvalSource(definition, line);
+                  return (
+                    <div key={line} data-a2ui={line} data-approval={definition.status !== "approved" ? "draft" : isWithdrawn(definition) ? "withdrawn" : (source ?? "none")}>
+                      <dt>A2UI {line}</dt>
+                      <dd>{definition.status !== "approved" ? "Not approved: a draft" : isWithdrawn(definition) ? "Withdrawn on this device" : source === "sample" ? "Approved in the sample" : source === "device" ? "Approved on this device" : "Not approved"}</dd>
+                    </div>
+                  );
+                })}
+              </dl>
+              {authorityRef.current?.blockAll && (
+                <p className="cl-notice cl-notice--warn" data-testid="authority-unreadable">
+                  Approvals on this device cannot be used: {authorityRef.current.reason}. Nothing is eligible for agents and nothing can be restored until it can be read.
+                </p>
+              )}
+              {eligibility?.key === key && (
+                <div className={`cl-eligibility${eligibility.value.eligible ? " cl-eligibility--ok" : ""}`} data-testid="agent-eligibility" data-eligible={eligibility.value.eligible}>
+                  <p className="cl-eligibility__headline">
+                    <strong>Simulated agents on this device:</strong> {eligibility.value.headline}
+                  </p>
+                  {layout === "narrow" && testButton}
+                  {eligibility.value.reasons.length > 0 && (
+                    <ul className="cl-plain" data-testid="agent-eligibility-reasons">
+                      {eligibility.value.reasons.map((r) => (
+                        <li key={r.kind + r.text} data-kind={r.kind}>
+                          {r.text}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {eligibility.value.reasons.some((r) => r.kind === "protocol") && definition.status === "approved" && (
+                    <div className="cl-protocol-approval" data-testid="protocol-approval">
+                      <p className="cl-dim">
+                        Each A2UI version is approved separately.{" "}
+                        {protocolsOf(definition).length ? `v${definition.version} is ${approvalsOf(definition, false).replace(/^A/, "a").replace(" · ", " and ")}; that approval does not carry over.` : `v${definition.version} has no approval for any A2UI version on this device.`}
+                      </p>
+                      <button
+                        className="cl-tool"
+                        onClick={() => openApprove("protocol")}
+                        disabled={eligibility.value.reasons.some((r) => r.kind !== "protocol")}
+                        aria-describedby={eligibility.value.reasons.some((r) => r.kind !== "protocol") ? "cl-protocol-approval-why" : undefined}
+                        data-testid="approve-protocol"
+                      >
+                        Approve v{definition.version} for A2UI {a2uiVersion}…
+                      </button>
+                      {eligibility.value.reasons.some((r) => r.kind !== "protocol") && (
+                        <p className="cl-dim" id="cl-protocol-approval-why">
+                          Resolve the other reasons above first.
+                        </p>
+                      )}
+                    </div>
+                  )}
+                  {eligibility.value.reasons.some((r) => r.kind === "safety") && definition.status === "approved" && (
+                    <p className="cl-dim" data-testid="agent-eligibility-safety">v{definition.version} is unchanged and can still be previewed here.</p>
+                  )}
+                  {/* R22: each rule is said with its source. On this device a private field that shows nothing typed
+                      may reach simulated agents (decision 53); an authority never offers agents a screen that asks
+                      for a private value, masked or not. Never "hide the field" as the way to agents. */}
+                  {definition.inputs.some((i) => i.sensitive) && (
+                    <p className="cl-dim" data-testid="agent-eligibility-private">
+                      {eligibility.value.eligible
+                        ? "It asks for a private value. Simulated agents on this device may use it here; an authority never offers agents a screen that asks for one."
+                        : "A version that doesn’t ask for a private value can be offered to agents."}
+                    </p>
+                  )}
+                  <details className="cl-tech" data-testid="agent-eligibility-technical">
+                    <summary>Technical details</summary>
+                    <dl className="cl-kv">
+                      <div>
+                        <dt>Definition</dt>
+                        <dd>{eligibility.value.technical.compositionSha256.slice(0, 12)}</dd>
+                      </div>
+                      <div>
+                        <dt>Authorization record</dt>
+                        <dd>generation {eligibility.value.technical.authorityGeneration}</dd>
+                      </div>
+                      <div>
+                        <dt>This tab's approval</dt>
+                        <dd>{eligibility.value.technical.approvalGeneration === null ? "none" : `from generation ${eligibility.value.technical.approvalGeneration}`}</dd>
+                      </div>
+                      <div>
+                        <dt>A2UI version</dt>
+                        <dd>{eligibility.value.technical.messageVersion}</dd>
+                      </div>
+                      <div>
+                        {/* D1.1a: whose approval it is, never "a person's" for one that came with the sample. */}
+                        <dt>Approval for A2UI {eligibility.value.technical.messageVersion}</dt>
+                        <dd data-testid="protocol-approval-id">
+                          {eligibility.value.technical.protocolApproval ?? "none"}
+                          {eligibility.value.protocol?.approved ? (eligibility.value.protocol.source === "packaged" ? " · approved in the sample" : " · approved on this device") : null}
+                        </dd>
+                      </div>
+                      {eligibility.value.technical.withdrawalGeneration !== null && (
+                        <div>
+                          <dt>Withdrawn at</dt>
+                          <dd>generation {eligibility.value.technical.withdrawalGeneration}</dd>
+                        </div>
+                      )}
+                    </dl>
+                  </details>
+                </div>
+              )}
+              {(() => {
+                // Commitments kept on this device for this version (R3): queried and settled by key, never sent again.
+                const kept = keptCommitments(browserStore() as ListableStore | null).filter((c) => c.composition === definition.id && c.version === definition.version);
+                if (kept.length === 0) return null;
+                return (
+                  <div className="cl-eligibility" data-testid="pending-commitments">
+                    <p className="cl-eligibility__headline">
+                      <strong>Outcomes on this device:</strong> {kept.filter((c) => c.status === "pending" || c.status === "unknown").length} still open
+                    </p>
+                    <ul className="cl-plain">
+                      {kept.map((c) => (
+                        <li key={c.key} data-status={c.status} data-before-withdrawal={acceptedBeforeWithdrawal(c, ready.authority)}>
+                          {sentence(humanize(c.action))}: {c.status === "pending" ? "outcome not known yet" : c.status === "unknown" ? "outcome unknown; ask by its key, never send again" : c.status}
+                          {acceptedBeforeWithdrawal(c, ready.authority) ? " · accepted before the approval was withdrawn" : ""}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })()}
+            </Section>
+            <Section title="Publishing and agents">
+              <p className="cl-text" data-testid="publication-note">
+                <strong>Not published.</strong> Publishing needs a connected authority: the server that approves and publishes versions for agents. This workspace isn&rsquo;t connected to one. Nothing here is published, and no agent outside this page can find or use a version.
+              </p>
+              <p className="cl-dim">Approving a version on this device does not publish it, and neither does a version approved in the sample.</p>
+              {definition.actions.some((a) => a.consequential) && (
+                <p className="cl-dim" data-testid="confirmation-rule">
+                  This screen commits something. A connected authority lets agents run it only from a confirmation step that engineering has reviewed, outside Composer. Composer can&rsquo;t show whether this one has been, and approval here doesn&rsquo;t cover it.
+                </p>
+              )}
+              <details className="cl-tech" data-testid="how-versions-reach-agents">
+                <summary>How a version reaches agents</summary>
+                <ol className="cl-plain cl-steps">
+                  <li>A draft&rsquo;s checks pass.</li>
+                  <li>A person approves it for an A2UI version.</li>
+                  <li>It is published to an agent group.</li>
+                </ol>
+                <p className="cl-dim">On a connected authority, all three happen there. On this device a version goes as far as approval, for the Playground.</p>
+              </details>
+            </Section>
+          </div>
 
           {definition.status === "draft" && (
             <div role="tabpanel" id="cl-tabpanel-examples" aria-labelledby="cl-tab-examples" hidden={activeTab !== "examples"} data-testid="tabpanel-examples">
@@ -2411,10 +2651,11 @@ export function LibraryWorkspace({
               approvedVersion={approvedVersion}
               state={draftState!}
               failing={draftResults ? [...draftResults.values()].filter((x) => !x.matches).length : 0}
-              confirm={approveHere && confirm === "approve" ? null : confirm}
+              confirm={confirm}
               setConfirm={setConfirm}
               runChecks={recheckNow}
-              approve={approveNow}
+              askApprove={() => openApprove("draft")}
+              a2uiVersion={a2uiVersion}
               discard={discardNow}
               packaged={origin === "packaged"}
               blocking={interactionIssues(definition)}
@@ -2437,7 +2678,71 @@ export function LibraryWorkspace({
       <Frame layout={layout} mode={frameMode} top={headerHeight} open={{ library: false, inspector: false }}>
         {header}
         <h1 className="cl-sr">Reference corpus</h1>
+        {/* D1.1a, item 8: reference material, reached from the Compositions panel; no segment of its own. */}
+        <div className="cl-corpus-back">
+          <button className="cl-link" onClick={() => go("library")} data-testid="corpus-back">
+            Back to compositions
+          </button>
+          {protocolControl("Show in A2UI")}
+        </div>
         <CorpusView a2uiVersion={a2uiVersion} announce={setAnnounce} />
+        <div className="cl-sr" aria-live="polite">
+          {announce}
+        </div>
+      </Frame>
+    );
+
+  if (destination === "agents")
+    return (
+      <Frame layout={layout} mode={frameMode} top={headerHeight} open={{ library: false, inspector: false }} dest="agents">
+        {header}
+        {/* D1.1a, item 7: the Agents segment replaces the Compositions panel's Agents tab. It is a local evaluation,
+            labelled as such: what a simulated agent on this device could use now, never an authority's answer. */}
+        <section className="cl-agents" aria-labelledby="cl-agents-title" data-testid="agents-view">
+          <h1 className="cl-h cl-agents__title" id="cl-agents-title">
+            Agents on this device
+          </h1>
+          <p className="cl-dim" data-testid="agents-scope">
+            A local evaluation, from this device&rsquo;s approvals: which versions a simulated agent here could use now. It is not an authority&rsquo;s answer. Nothing is published, and no agent outside this page sees any of it.
+          </p>
+          {/* Approvals are per A2UI version, so the evaluation names the one it is for. */}
+          <p className="cl-agents__protocol">{protocolControl("Evaluated for A2UI")}</p>
+          <DiscoveryPanel
+            last={discoveryLast}
+            setLast={setDiscoveryLast}
+            revision={ready}
+            context={() => {
+              const current = readyRef.current ?? ready;
+              const authority = authorityRef.current;
+              return current && authority ? { loaded: current.loaded, hosts: current.hosts, checks: current.checks.get("none")!, governor: current.governors.get("none")!, authority, approvalGen: current.approvalGen } : null;
+            }}
+            approvedWhere={(composition, version) => {
+              const v = ready.loaded.library.get(composition, version);
+              return v ? approvalSource(v, a2uiVersion) : null;
+            }}
+            standing={(composition, version) => {
+              const v = ready.loaded.library.get(composition, version);
+              return v ? standingOf(v).short : "";
+            }}
+            open={(composition, version) => {
+              persist({ ...prefs, composition, version, scenario: null, state: null });
+              setLeftView("compositions");
+              setDestination("library");
+            }}
+            openAny={(composition, version) => {
+              // Where its reasons can be addressed: the Publish panel of that exact version (T10).
+              persist({ ...prefs, composition, version, scenario: null, state: null, panel: "inspector" });
+              setLeftView("compositions");
+              setTab("publish");
+              setDestination("library");
+              setOpen(layout === "wide" ? { library: true, inspector: true } : { library: false, inspector: true });
+            }}
+            test={(composition, version) => {
+              const v = ready.loaded.library.get(composition, version);
+              if (v) void testInPlayground(v);
+            }}
+          />
+        </section>
         <div className="cl-sr" aria-live="polite">
           {announce}
         </div>
@@ -2481,6 +2786,7 @@ export function LibraryWorkspace({
           }}
           catalog={ready.governors.get("none")!.catalog(a2uiVersion)}
           a2uiVersion={a2uiVersion}
+          protocolControl={protocolControl(layout === "narrow" ? "A2UI" : "Run in A2UI")}
           announce={setAnnounce}
         />
         <div className="cl-sr" aria-live="polite">
@@ -2490,13 +2796,29 @@ export function LibraryWorkspace({
     );
 
   return (
-    <Frame layout={layout} mode={frameMode} top={headerHeight} open={open} paired={paired}>
+    <Frame layout={layout} mode={frameMode} top={headerHeight} open={open} paired={paired} dest="library">
       {header}
       <h1 className="cl-sr">Composition Library</h1>
       {layout === "narrow" && (open.library || open.inspector) && <div className="cl-scrim" aria-hidden="true" onClick={() => closeDrawer(open.library ? "library" : "inspector")} />}
+      {/* The version bar comes first in reading and Tab order (D1.1a, AC14): picker, status and primary action are the
+          first stops after the header, whichever panels are open. It sits above the canvas, beside the panels. */}
+      {bar}
       {libraryPanel}
       {canvas}
       {inspector}
+      {approving && definition && (
+        <ApproveDialog
+          kind={approving.kind}
+          version={definition.version}
+          approvedVersion={approving.kind === "draft" ? approvedVersion : undefined}
+          a2uiVersion={a2uiVersion}
+          otherApprovals={definition.status === "approved" ? protocolsOf(definition).filter((line) => line !== a2uiVersion) : []}
+          consequential={definition.actions.some((a) => a.consequential)}
+          busy={approving.busy}
+          approve={() => void confirmApprove()}
+          cancel={closeApprove}
+        />
+      )}
       <div className="cl-sr" aria-live="polite">
         {announce}
       </div>
@@ -2525,7 +2847,9 @@ function describeOutcome(shown: ShowResult | null, scenario: Scenario | undefine
   if (shown.ok && previewing) return { state: "preview", tone: "neutral", icon: "○", pill: "Preview · not checked" };
   if (shown.ok) return { state: "pass", tone: "ok", icon: "✓", pill: "Passes the design rules" };
   const refusal = shown.refusal as Json;
-  if (refusal.stage === "withdrawn") return { state: "withdrawn", tone: "warn", icon: "⊘", pill: "Approval withdrawn" };
+  // The version's standing is said once, beside the picker (AC27); the pill says only that this example is not shown,
+  // and the canvas says why.
+  if (refusal.stage === "withdrawn") return { state: "withdrawn", tone: "warn", icon: "⊘", pill: "Not shown" };
   if (refusal.stage === "needs-recheck") return failing.length || (check && !check.approval) ? { state: "fail", tone: "bad", icon: "✗", pill: "Fails the changed rules" } : { state: "unchecked", tone: "warn", icon: "!", pill: "Needs a new check" };
   const rule = refusal.failures?.[0]?.rule as string | undefined;
   const expected = scenario?.expect === "refused" && !!scenario.refusedBy && (scenario.refusedBy === rule || scenario.refusedBy === refusal.stage);
@@ -2745,27 +3069,62 @@ function whatToDo(s: { expect: "ok" | "refused"; outcome: "ok" | "refused"; refu
  * it is in, and confirmations written out in full before anything irreversible happens.
  */
 /** The approval confirmation (A4): one decision by a person, with what it means said first. */
-function ApproveConfirm({ version: v, approvedVersion, approve, cancel, className = "cl-bar cl-bar--confirm" }: { version: number; approvedVersion: number | undefined; approve: () => void; cancel: () => void; className?: string }) {
+/**
+ * The approval dialog (D1.1a, item 9; W3): a modal dialog that contains focus, closes on Escape and returns focus to
+ * what opened it. It names the A2UI version it records in its title, its text and its button, and says where the
+ * approval is kept: on this device only. It never says a person approved anything for an authority.
+ */
+function ApproveDialog({ kind, version: v, approvedVersion, a2uiVersion, otherApprovals, consequential, busy, approve, cancel }: { kind: "draft" | "protocol"; version: number; approvedVersion: number | undefined; a2uiVersion: string; otherApprovals: string[]; consequential: boolean; busy: boolean; approve: () => void; cancel: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const cancelRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const d = ref.current;
+    if (d && !d.open) d.showModal();
+    cancelRef.current?.focus();
+    return () => {
+      if (d?.open) d.close();
+    };
+  }, []);
+  const other = a2uiVersion === "1.0" ? "0.9.1" : "1.0";
   return (
-      <div className={className} role="group" aria-labelledby="cl-approve-title" data-testid="approve-confirm">
-        <p className="cl-bar__title" id="cl-approve-title">
-          Approve v{v} on this device?
-        </p>
-        <ul className="cl-plain">
-          <li>v{v} becomes approved and can no longer change. Further changes need a new draft.</li>
-          {approvedVersion !== undefined && <li>v{approvedVersion} and every other approved version stay available.</li>}
-          <li>The approval is recorded on this device only.</li>
-          <li>It is not published: no external agent can use it.</li>
-        </ul>
-        <div className="cl-bar__actions">
-          <button className="cl-tool cl-tool--primary" onClick={approve} data-testid="approve-confirm-button">
-            Approve v{v} on this device
-          </button>
-          <button className="cl-tool" onClick={cancel} autoFocus>
-            Cancel
-          </button>
-        </div>
+    <dialog
+      ref={ref}
+      className="cl-dialog"
+      aria-labelledby="cl-approve-title"
+      onCancel={(e) => {
+        e.preventDefault();
+        if (!busy) cancel();
+      }}
+      data-testid="approve-confirm"
+      data-kind={kind}
+    >
+      <h2 className="cl-bar__title" id="cl-approve-title">
+        Approve v{v} on this device for A2UI {a2uiVersion}?
+      </h2>
+      <ul className="cl-plain">
+        {kind === "draft" ? (
+          <>
+            <li>v{v} becomes final: it can&rsquo;t change. A further change needs a new draft.</li>
+            {approvedVersion !== undefined && <li>v{approvedVersion} and every other approved version stay available.</li>}
+          </>
+        ) : (
+          <li>v{v} doesn&rsquo;t change. This records an approval of this exact version for A2UI {a2uiVersion}.</li>
+        )}
+        <li>
+          Recorded on this device only, for A2UI {a2uiVersion}. {otherApprovals.length ? `Its approval for A2UI ${otherApprovals.join(" and ")} is unchanged.` : `A2UI ${other} is approved separately.`}
+        </li>
+        <li>It lets the Playground use v{v}. Nothing is published, and no agent outside this page gets anything.</li>
+        {consequential && <li>This screen commits something. This approval does not cover a review of its confirmation step.</li>}
+      </ul>
+      <div className="cl-bar__actions">
+        <button className="cl-tool cl-tool--primary" onClick={approve} disabled={busy} aria-disabled={busy || undefined} data-testid="approve-confirm-button">
+          {busy ? "Approving…" : `Approve for A2UI ${a2uiVersion} on this device`}
+        </button>
+        <button className="cl-tool" ref={cancelRef} onClick={cancel} disabled={busy}>
+          Cancel
+        </button>
       </div>
+    </dialog>
   );
 }
 
@@ -2777,7 +3136,8 @@ function AuthoringBar({
   confirm,
   setConfirm,
   runChecks,
-  approve,
+  askApprove,
+  a2uiVersion,
   discard,
   packaged,
   blocking,
@@ -2795,19 +3155,16 @@ function AuthoringBar({
   approvedVersion: number | undefined;
   state: "checking" | "unchecked" | "pass" | "fail";
   failing: number;
-  confirm: "approve" | "discard" | null;
-  setConfirm: (c: "approve" | "discard" | null) => void;
+  confirm: "discard" | null;
+  setConfirm: (c: "discard" | null) => void;
   runChecks: () => void;
-  approve: () => void;
+  /** Opens the approval dialog, which names the A2UI version it records (D1.1a). */
+  askApprove: () => void;
+  a2uiVersion: string;
   discard: () => void;
   packaged: boolean;
 }) {
   const v = definition.version;
-  if (confirm === "approve") {
-    return (
-      <ApproveConfirm key="approve" version={v} approvedVersion={approvedVersion} approve={approve} cancel={() => setConfirm(null)} />
-    );
-  }
   if (confirm === "discard") {
     return (
       <div key="discard" className="cl-bar cl-bar--confirm" role="group" aria-labelledby="cl-discard-title" data-testid="discard-confirm">
@@ -2862,11 +3219,11 @@ function AuthoringBar({
       )}
       <div className="cl-bar__actions">
         {state === "pass" && blocking.length === 0 && unresolved.length === 0 && intentIssues.length === 0 ? (
-          <button className="cl-tool cl-tool--primary" onClick={() => setConfirm("approve")} data-testid="approve">
-            Approve version…
+          <button className="cl-tool" onClick={askApprove} data-testid="approve">
+            Approve for A2UI {a2uiVersion}…
           </button>
         ) : (
-          <button className="cl-tool cl-tool--primary" onClick={runChecks} disabled={state === "checking"} aria-disabled={state === "checking"} data-testid="run-checks">
+          <button className="cl-tool" onClick={runChecks} disabled={state === "checking"} aria-disabled={state === "checking"} data-testid="run-checks">
             {state === "checking" ? "Checking…" : "Run checks"}
           </button>
         )}
@@ -2898,7 +3255,7 @@ function ApprovalLifecycle({ version, withdrawn, origin, open, setOpen, busy, wi
           <li>v{version} stays exactly as it is: its definition and its recorded checks do not change.</li>
           <li>Nothing may use it until its approval is restored: nothing new is shown from it, and nothing on a screen already shown runs.</li>
           <li>No other version is used in its place.</li>
-          <li>{origin === "packaged" ? "It is a packaged approval: it is withdrawn on this device only, by a local record." : "It was approved on this device; the withdrawal is recorded here."}</li>
+          <li>{origin === "packaged" ? "It was approved in the sample: it is withdrawn on this device only, by a local record." : "It was approved on this device; the withdrawal is recorded here."}</li>
           <li>Restoring it later needs your decision and checks that pass at that time.</li>
         </ul>
         <div className="cl-bar__actions">
@@ -2971,7 +3328,7 @@ function describeChanges(base: CompositionDefinition, draft: CompositionDefiniti
   return out;
 }
 
-function Frame({ layout, mode, top, open, paired = false, children }: { layout: Layout; mode: "fixed" | "flow"; top: number; open: Record<Panel, boolean>; paired?: boolean; children: ReactNode }) {
+function Frame({ layout, mode, top, open, paired = false, dest, children }: { layout: Layout; mode: "fixed" | "flow"; top: number; open: Record<Panel, boolean>; paired?: boolean; dest?: Destination; children: ReactNode }) {
   return (
     <div
       className="cl"
@@ -2981,6 +3338,7 @@ function Frame({ layout, mode, top, open, paired = false, children }: { layout: 
       data-library={open.library ? "open" : "closed"}
       data-inspector={open.inspector ? "open" : "closed"}
       data-pair={paired ? "on" : undefined}
+      data-dest={dest}
       style={{ ["--cl-top" as string]: `${top}px` }}
     >
       <style>{CSS}</style>
@@ -3077,8 +3435,8 @@ const CSS = withWorkspaceChoices(`
 .cl :focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
 .cl-header-slot { display: flex; align-items: center; min-width: 0; }
 .cl-head__protocol { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--fg-body); white-space: nowrap; }
-.cl-head__switched { flex: 1 1 100%; display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.4; color: var(--fg-body); background: var(--bg-1); border: 1px solid var(--line); border-radius: 4px; padding: 4px 4px 4px 8px; white-space: normal; }
-.cl-head__switched > span { flex: 1; min-width: 0; }
+.cl-switched { position: fixed; z-index: 60; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: min(520px, calc(100vw - 32px)); display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.4; color: var(--fg-body); background: var(--bg-1); border: 1px solid var(--line); border-radius: 4px; padding: 4px 4px 4px 10px; box-shadow: var(--shadow-menu); white-space: normal; }
+.cl-switched > span { flex: 1; min-width: 0; }
 .cl-head__protocol select { font-size: 13px; padding: 2px 6px; min-height: 28px; color: var(--fg-body); background: var(--bg-1); border-color: var(--line); }
 .cl-corpus { grid-column: 1 / -1; }
 .cl-corpus__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 0 4px; }
@@ -3244,7 +3602,8 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
 .cl-guide__step-detail { color: var(--fg-dim); }
 .cl-guide-show { display: inline-flex; align-items: center; min-height: var(--cl-target); margin: 0 0 8px; }
 .cl-guide-strip { font-size: 14px; }
-.cl-guide-strip .cl-link { display: inline-flex; align-items: center; min-height: var(--cl-target); }
+/* The strip is in the app header, outside the workspace's own tokens, and only on narrow layouts: a 44 px target. */
+.cl-guide-strip .cl-link { display: inline-flex; align-items: center; min-height: 44px; }
 .cl-list { list-style: none; margin: 10px 0 12px; padding: 0; display: grid; gap: 8px; }
 .cl-item { width: 100%; text-align: left; display: grid; gap: 6px; padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .cl-item:hover { border-color: var(--fg-faint); }
@@ -3284,28 +3643,116 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
 .cl-promo__actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .cl-toolbar { position: sticky; top: 0; z-index: 6; background: var(--bg); padding: 12px 0 10px; display: grid; gap: 8px; border-bottom: 1px solid var(--line-soft); margin-bottom: 14px; }
 .cl[data-layout="narrow"] .cl-toolbar { position: static; }
-/* The head: title, status, and the view controls, which never wrap away from the title. */
-.cl-toolbar__head { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-areas: "title versions status view"; align-items: center; gap: 6px; min-width: 0; }
-.cl-title { grid-area: title; font-family: var(--sans); font-weight: 600; color: var(--fg); font-size: 20px; margin: 0; outline: none; line-height: 1.2; white-space: nowrap; }
-.cl-toolbar__versions { grid-area: versions; display: flex; align-items: center; min-width: 0; }
-.cl-toolbar__status { grid-area: status; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
-.cl-toolbar__view { grid-area: view; display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+/* D1.1a: the version bar sits above the canvas, beside the panels, first in reading and Tab order. Title, picker,
+   status sentence and primary action read as one line; the panel buttons keep to its end. */
+.cl[data-dest="library"][data-layout="wide"] .cl-body, .cl[data-dest="library"][data-layout="medium"] .cl-body { grid-template-rows: auto minmax(0, 1fr); }
+.cl[data-dest="library"] .cl-panel--library, .cl[data-dest="library"] .cl-panel--inspector { grid-row: 1 / span 2; }
+.cl[data-dest="library"] .cl-canvas { grid-row: 2; }
+.cl-vbar { grid-column: 2; grid-row: 1; container: vbar / inline-size; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; padding: 8px max(16px, env(safe-area-inset-left)) 4px; background: var(--bg); }
+.cl-vbar__end { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.cl-vbar__view { display: flex; align-items: center; gap: 4px; }
+.cl[data-layout="narrow"] .cl-vbar { grid-column: 1; }
+.cl[data-layout="narrow"][data-dest="library"] .cl-canvas { grid-row: 2; }
+.cl-title { font-family: var(--sans); font-weight: 600; color: var(--fg); font-size: 20px; margin: 0; outline: none; line-height: 1.2; white-space: nowrap; }
+.cl-vbar .cl-version-select select { min-width: 0; max-width: 100%; }
+.cl-status { display: inline-flex; align-items: center; gap: 6px; min-height: var(--cl-target); padding: 2px 10px 2px 8px; font: inherit; font-size: 13px; line-height: 1.25; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 16px; cursor: pointer; text-align: left; min-width: 0; }
+/* The status sentence gives way first: on a tight bar it wraps onto a second line of its own, so the bar's
+   controls stay on the title's line instead of moving to a row of their own (decision 26: the canvas position). */
+.cl:not([data-layout="narrow"]) .cl-vbar > .cl-status { flex: 1 1 150px; max-width: max-content; }
+.cl-status:hover { border-color: var(--fg-faint); }
+.cl-status > span:last-child { overflow-wrap: anywhere; }
+.cl-status__dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--fg-dim); }
+.cl-status--sample .cl-status__dot, .cl-status--device .cl-status__dot { background: var(--green-bright); }
+.cl-status--draft .cl-status__dot { background: transparent; border: 1.5px dashed var(--fg-dim); }
+.cl-status--withdrawn .cl-status__dot, .cl-status--private .cl-status__dot, .cl-status--not-here .cl-status__dot { background: var(--warn, #c9a35a); }
+.cl-status--fail .cl-status__dot { background: var(--err, #d9826b); border: 0; }
+.cl-toolbar__view { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-left: auto; }
 .cl-toolbar__panels { display: flex; gap: 4px; }
-@container canvas (max-width: 880px) {
-  .cl-toolbar__head { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "title title view" "versions status status"; }
-  /* The examples speak for themselves here; their group keeps its name for assistive technology. */
-  .cl-toolbar__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.cl-toolbar__row--tools { flex-wrap: wrap; }
+.cl-preview-protocol { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--fg-dim); white-space: nowrap; margin-right: 4px; }
+.cl-preview-protocol select { width: auto; min-height: var(--cl-target); font-size: 13px; padding: 0 6px; field-sizing: content; }
+.cl-vbar .cl-version-select select { field-sizing: content; }
+@container vbar (max-width: 1320px) {
+  /* A narrower bar keeps the panel and view buttons' icons; their names stay for assistive technology and as
+     tooltips, and the A2UI control its short name. */
+  .cl-vbar .cl-tool__text, .cl-preview-protocol__verb { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cl-vbar .cl-toggle, .cl-vbar__view .cl-tool { padding: 0; }
 }
-@container canvas (max-width: 480px) {
-  /* A phone: the title alone, then versions beside the panel buttons, then the status. */
-  .cl-toolbar__head { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title title" "versions view" "status status"; gap: 6px 8px; }
-  .cl-draft__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@container vbar (max-width: 1000px) {
+  /* "Test", as in the wireframe (W1); the button's name stays "Test in Playground" for assistive technology. */
+  .cl-test-pg__rest { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+/* Wider screens: the examples, the example's outcome and the canvas tools share one row (C2, D1.1a review). The
+   examples take the room the outcome and tools leave, up to their own width, and scroll within it when they need
+   more: they never push the outcome or the tools onto a row of their own, so the canvas keeps its place. */
+.cl:not([data-layout="narrow"]) .cl-toolbar { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 10px; padding: 8px 0; margin-bottom: 10px; }
+.cl:not([data-layout="narrow"]) .cl-toolbar > :not(.cl-toolbar__row) { flex: 1 1 100%; }
+.cl:not([data-layout="narrow"]) .cl-toolbar > .cl-toolbar__row--examples { flex: 1000 1 0%; max-width: max-content; min-width: min(100%, 12rem); }
+.cl:not([data-layout="narrow"]) .cl-toolbar > .cl-toolbar__row--tools { flex: 1 0 auto; min-height: var(--cl-target); }
+@container canvas (max-width: 1100px) {
+  /* The examples speak for themselves here, so their outcome keeps their row; their group keeps its name for
+     assistive technology. */
+  .cl-toolbar__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 }
 @container canvas (max-width: 1260px) {
   /* Narrower canvases keep the view controls' icons; their names stay for assistive technology and as tooltips. */
-  .cl-tool__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cl-toolbar__view .cl-tool__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .cl-toolbar__view .cl-tool { padding: 0; }
 }
+/* The Playground keeps its own toolbar head: title, version, status and the view controls, never wrapping away
+   from the title. */
+.cl-toolbar__head { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-areas: "title versions status view"; align-items: center; gap: 6px; min-width: 0; }
+.cl-toolbar__head .cl-title { grid-area: title; }
+.cl-toolbar__versions { grid-area: versions; display: flex; align-items: center; min-width: 0; }
+.cl-toolbar__status { grid-area: status; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
+.cl-toolbar__head .cl-toolbar__view { grid-area: view; flex-wrap: nowrap; }
+@container canvas (max-width: 880px) {
+  .cl-toolbar__head { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "title title view" "versions status status"; }
+}
+@container canvas (max-width: 480px) {
+  .cl-toolbar__head { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title title" "versions view" "status status"; gap: 6px 8px; }
+}
+.pg-protocol { display: flex; padding: 4px 0; }
+.cl-vbar__head { display: contents; }
+/* Narrow screens: the title, a short picker, the status and the one action; then the two panel buttons, which end
+   the bar as they do on wider screens. They come last in the reading and Tab order, so the picker, the status and
+   the primary action are the first stops after the header (AC14); on a phone-width bar they are drawn at the end
+   of the first row, so a long status never pushes them onto a row of their own. */
+.cl[data-layout="narrow"] .cl-vbar { padding: 4px max(16px, env(safe-area-inset-left)); }
+.cl[data-layout="narrow"] .cl-vbar__head { display: flex; align-items: center; gap: 6px; flex: 0 1 auto; min-width: 0; }
+.cl[data-layout="narrow"] .cl-vbar__panels { display: flex; gap: 6px; margin-left: auto; flex: none; }
+@container vbar (max-width: 560px) {
+  .cl[data-layout="narrow"] .cl-vbar__head { flex: 1 0 calc(100% - 106px); order: -2; }
+  .cl[data-layout="narrow"] .cl-vbar__panels { order: -1; margin-left: 0; }
+}
+/* The status sentence gives way here too: it shares its row with the primary action whatever its length and the
+   platform's text metrics (hinted text is a few pixels wider), wrapping inside its own 44 px pill, so the action
+   never moves to a row of its own and the canvas never moves down by one (AC15). */
+.cl[data-layout="narrow"] .cl-vbar > .cl-status { flex: 1 1 120px; max-width: max-content; }
+.cl[data-layout="narrow"] .cl-vbar > .cl-status > span:last-child { text-wrap: balance; }
+.cl-keep { white-space: nowrap; }
+.cl[data-layout="narrow"] .cl-vbar .cl-title { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 18px; }
+.cl[data-layout="narrow"] .cl-vbar .cl-version-select select { width: auto; }
+.cl[data-layout="narrow"] .cl-toolbar__row--tools { flex-wrap: nowrap; }
+.cl[data-layout="narrow"] .cl-toolbar__row--examples > .cl-tool { flex: none; padding: 0; }
+.cl[data-layout="narrow"] .cl-toolbar__row--examples > .cl-tool .cl-tool__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cl[data-layout="narrow"] .cl-toolbar__row--tools .cl-preview-protocol { margin-right: 0; }
+.cl-agents__protocol { margin: 8px 0 12px; }
+.cl-corpus-back { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+/* The approval dialog (D1.1a, item 9): modal, in the workspace's own surface and type. */
+.cl-dialog { width: min(460px, calc(100vw - 32px)); padding: 16px 18px; color: var(--fg-body); background: var(--bg-1); border: 1px solid var(--line); border-top: 2px solid var(--fg-dim); border-radius: 6px; box-shadow: var(--shadow-menu); font-family: var(--sans); font-size: 14px; line-height: 1.5; }
+.cl-dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+.cl-dialog h2 { font-size: 16px; margin: 0 0 8px; color: var(--fg); }
+.cl-dialog ul { margin: 0 0 12px; }
+/* The Agents segment, the Corpus's way back, and the Publish panel's details. */
+.cl-agents { grid-column: 1 / -1; min-height: 0; overflow: auto; padding: 16px max(16px, env(safe-area-inset-left)) 32px; }
+.cl-agents > * { max-width: 760px; }
+.cl-agents__title { font-size: 20px; margin: 0 0 4px; }
+.cl-corpus-back { grid-column: 1 / -1; margin: 10px 0 0; padding: 0 max(16px, env(safe-area-inset-left)); }
+.cl-reference { margin-top: 16px; border-top: 1px solid var(--line-soft); padding-top: 12px; }
+.cl-reference .cl-link { display: inline-flex; align-items: center; min-height: var(--cl-target); }
+.cl-approvals { margin: 8px 0; }
+.cl-steps { list-style: decimal; padding-left: 20px; }
 .cl-toolbar__row { display: flex; align-items: center; gap: 8px 10px; min-width: 0; }
 .cl-toolbar__label { font-size: 12px; font-weight: 600; color: var(--fg-dim); white-space: nowrap; align-self: flex-start; line-height: var(--cl-target); }
 .cl-seg { border: 0; padding: 0; margin: 0; display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; min-width: 0; }
@@ -3314,6 +3761,10 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
 .cl-seg__opt--on { border-color: var(--fg-dim); background: var(--bg-2); color: var(--fg); }
 .cl-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; padding: 3px 6px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; color: var(--fg-body); }
 .cl-pill--ok .cl-pill__icon { color: var(--green-bright); }
+/* The outcome may shorten, never push the row past the screen (a phone's tools row does not wrap). */
+.cl-pill { min-width: 0; }
+.cl-pill__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.cl[data-layout="narrow"] .cl-toolbar__row--tools .cl-pill { flex: 0 1 auto; }
 .cl-pill--bad { color: var(--err, #d9826b); border-color: color-mix(in srgb, var(--err, #d9826b) 60%, transparent); }
 .cl-pill--warn { color: var(--warn, #c9a35a); border-color: color-mix(in srgb, var(--warn, #c9a35a) 60%, transparent); }
 .cl-draft { position: relative; }
@@ -3326,11 +3777,23 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
 .cl-draft__lead { font-weight: 600; color: var(--fg); }
 .cl-toolbar__row--examples { flex-wrap: nowrap; align-items: flex-start; }
 .cl-chips-wrap { position: relative; min-width: 0; flex: 1; }
-/* Wider screens wrap the examples, so none is ever hidden. */
-.cl-chips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; padding: 2px; }
+/* The examples keep one row and scroll sideways within it when they need more room than it has (C2): an edge with
+   more beyond it says so, a focused example is scrolled fully into view, clear of the edge, and so is the selected
+   one whenever the row changes. */
+.cl-chips { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: 32px; overscroll-behavior-x: contain; gap: 6px; min-width: 0; padding: 2px; }
+.cl-chips::-webkit-scrollbar { display: none; }
+/* Wider screens: a pointer can page the examples with the edge's chevron; the keyboard moves through them with Tab. */
+.cl-chips-more { position: absolute; top: 0; bottom: 0; z-index: 1; width: 36px; display: flex; align-items: center; font-size: 18px; line-height: 1; color: var(--fg); cursor: pointer; user-select: none; }
+.cl-chips-more--end { right: 0; justify-content: flex-end; padding-right: 4px; background: linear-gradient(to right, transparent, var(--bg) 60%); }
+.cl-chips-more--start { left: 0; padding-left: 4px; background: linear-gradient(to left, transparent, var(--bg) 60%); }
+.cl-chips-more:hover { color: var(--fg); text-shadow: 0 0 1px currentColor; }
 .cl-chip { flex: none; display: inline-flex; align-items: center; gap: 0.3em; font: inherit; font-size: 13px; min-height: var(--cl-target); padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg-body); cursor: pointer; white-space: nowrap; }
 .cl-chip:hover { border-color: var(--fg-faint); }
 .cl-chip--on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+/* Wider screens: a little less side padding, the same height and type, so five examples and the canvas tools share
+   one row with a side panel open at 1280 px. */
+.cl:not([data-layout="narrow"]) .cl-chip { padding: 0 10px; }
+.cl:not([data-layout="narrow"]) .cl-chips { gap: 5px; }
 .cl-chip__note { opacity: 0.8; }
 .cl-ok { color: var(--green-bright); }
 .cl-bad { color: var(--err, #d9826b); }
@@ -3386,7 +3849,7 @@ p.cl-ok, p.cl-bad, p.cl-warn { font-size: 14px; line-height: 1.5; margin: 0 0 8p
   .cl-head__next { display: none; }
   .cl-dest__opt { min-height: 44px; padding: 0 12px; flex: 1; }
   .cl-head__protocol select { min-height: 44px; }
-  .cl-head__scope { display: none; }
+  .cl-head__scope { white-space: normal; }
 }
 /* On a phone the header keeps two rows: the brand and Settings, then the primary nav with the workspace's own
    Library and Playground switch beside it, where it fits. */
@@ -3395,35 +3858,38 @@ p.cl-ok, p.cl-bad, p.cl-warn { font-size: 14px; line-height: 1.5; margin: 0 0 8p
      A2UI version selector stacks on a row of its own below it (P2b review N2): the destinations never share their
      row with it, so none is clipped, and every label stays whole. */
   .cl-header-slot { order: 4; width: 100%; }
+  /* In the Library the header keeps three rows: the app's own navigation; the one scope label (and, on a first
+     visit, the guide); the segments. Every control in it is a 44 px target. */
+  .af-top__in:has(#cl-header-slot) { padding-top: 2px; padding-bottom: 6px; gap: 2px 4px; }
+  .af-top__in:has(#cl-header-slot) > .af-brand, .af-top__in:has(#cl-header-slot) .af-nav__link { min-height: 44px; }
+  .af-top__in:has(#cl-header-slot) .af-nav__link { padding: 0 8px; }
+  .af-top__in:has(#cl-header-slot) > .af-nav { order: 0; width: auto; flex: none; }
+  .af-top__in:has(#cl-header-slot) > .cl-header-slot, .af-top__in:has(#cl-header-slot) .cl-head { display: contents; }
+  .af-top__in:has(#cl-header-slot) .cl-head__scope { order: 2; flex: 0 1 auto; max-width: 60%; white-space: normal; line-height: 1.3; }
+  .af-top__in:has(#cl-header-slot) .cl-guide-strip { order: 2; margin-left: auto; }
+  .af-top__in:has(#cl-header-slot) .cl-dest { order: 3; }
   .cl-head { margin-left: 0; width: 100%; }
   .cl-dest { display: flex; width: 100%; flex: 1 1 100%; overflow: visible; }
   .cl-dest__opt { padding: 0 6px; white-space: nowrap; flex: 1 1 auto; }
   .cl-head__protocol { flex: 1 1 100%; min-height: 44px; }
   .cl-head__protocol select { flex: 1; min-height: 44px; }
-  .cl-head__switched .cl-tool { min-height: 44px; }
+  .cl-switched .cl-tool { min-height: 44px; }
   .cl-corpus__bar label { flex: 1 1 100%; }
   .cl-corpus__bar select { flex: 1; min-height: 44px; }
-  .cl-toolbar { padding: 8px 0 8px; gap: 6px; margin-bottom: 10px; }
+  .cl-toolbar { padding: 4px 0; gap: 6px; margin-bottom: 6px; }
   .cl-title { font-size: 18px; }
   .cl-toolbar__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  /* On a phone the examples scroll sideways; faded edges and a chevron show there are more, and a focused
-     chip is scrolled fully into view, clear of the fades. */
-  .cl-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: 32px; overscroll-behavior-x: contain; }
-  .cl-chips::-webkit-scrollbar { display: none; }
+  /* On a phone the examples are swiped; faded edges and a chevron show there are more. */
   .cl-chips-wrap[data-more-end]::after, .cl-chips-wrap[data-more-start]::before { position: absolute; top: 0; bottom: 0; width: 36px; pointer-events: none; display: flex; align-items: center; font-size: 18px; color: var(--fg); }
   .cl-chips-wrap[data-more-end]::after { content: "›"; right: 0; justify-content: flex-end; padding-right: 2px; background: linear-gradient(to right, transparent, var(--bg) 70%); }
   .cl-chips-wrap[data-more-start]::before { content: "‹"; left: 0; z-index: 1; padding-left: 2px; background: linear-gradient(to left, transparent, var(--bg) 70%); }
 }
+/* The wordmark gives way on a phone in the Library, so the app's navigation keeps one row; the brand keeps its
+   accessible name and its mark. */
+@media (max-width: 520px) {
+  .af-top__in:has(#cl-header-slot) .af-brand__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 @media (prefers-reduced-motion: reduce) { .cl * { transition: none !important; } }
-/* With Select in the toolbar, a narrower canvas keeps the title row's room by drawing the draft note as its status
-   alone; "What changed" stays in its name and opens with it. A phone draws "What changed" instead (above). */
-@container canvas (max-width: 1000px) {
-  .cl-draft__more { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-}
-@container canvas (max-width: 480px) {
-  .cl-draft__more { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
-  .cl-draft__dot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-}
 /* Advanced authoring: Structure, canvas selection and the element inspector. Chrome only: the selection layer
    sits beside the canvas frame, so nothing inside the canvas is restyled. */
 .cl-stage { position: relative; }

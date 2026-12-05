@@ -6,6 +6,7 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { chooseVersion, draftFrom, expectVersion } from "./workspace";
 
 const NS = "composer.experimental.workspace.";
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
@@ -30,8 +31,9 @@ const ready = (page: Page) => expect(page.getByTestId("check-pill")).not.toHaveA
 const canvas = (page: Page) => page.locator('[data-project-canvas="composer"]:not(.cl-frame--kept)');
 const tree = (page: Page, key: string) => page.getByTestId(`structure-${key}`);
 const lib = (page: Page) => page.getByTestId("composition-library");
+/** D1.1a: a draft of Hotel results v1 (v5), as the packaged v2 draft was. */
 async function draft(page: Page) {
-  await page.getByRole("radio", { name: /v2 Draft/i }).check();
+  expect(await draftFrom(page, 1)).toBe(5);
   await ready(page);
 }
 async function structure(page: Page) {
@@ -118,7 +120,7 @@ test.describe("Structure panel", () => {
 });
 
 test.describe("toolbar, history and shortcuts", () => {
-  test("one grouped toolbar row with names, tooltips and reasons; Undo and Redo with the canvas undo an inspector edit with no panel change", async ({ page }) => {
+  test("one grouped toolbar row with names, tooltips and reasons; Undo and Redo undo an inspector edit with no panel change", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await openLibrary(page);
     await draft(page);
@@ -139,9 +141,10 @@ test.describe("toolbar, history and shortcuts", () => {
     await page.getByTestId("content-label-text-0").fill("Search again");
     await page.getByTestId("content-label-apply").click();
     const before = await lib(page).getAttribute("data-library");
-    await expect(page.locator(".cl-toolbar__view").getByTestId("tt-undo")).toBeVisible();
+    // Decision 26 (D1.1a): with the inspector open, Undo and Redo are at its head, beside the edit.
+    await expect(page.getByTestId("inspector").getByTestId("tt-undo")).toBeVisible();
     await page.getByTestId("tt-undo").click();
-    await expect(canvas(page).getByRole("button", { name: "Change search" })).toBeVisible();
+    await expect(canvas(page).getByRole("button", { name: "New search" })).toBeVisible();
     expect(await lib(page).getAttribute("data-library")).toBe(before);
     await expect(page.getByTestId("tt-status")).toContainText("Undone: label change.");
     await expect(page.getByTestId("tt-redo")).toHaveAttribute("title", /Redo .*Ctrl\+Y/);
@@ -289,14 +292,14 @@ test.describe("status, versions and panels", () => {
     await expect(page.getByTestId("approve-confirm")).toBeVisible();
     await expect(page.getByRole("button", { name: "Cancel" })).toBeFocused();
     await page.getByTestId("approve-confirm-button").click();
-    await expect(page.getByRole("radio", { name: /v2 Approved/i })).toBeChecked();
+    await expectVersion(page, 5, "device");
     await expect(lib(page)).toHaveAttribute("data-inspector", "closed");
   });
 
   test("J4: withdrawal through the version menu while an element is selected, with its confirmation and safe default", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await openLibrary(page);
-    await page.getByRole("radio", { name: /v1 Approved/i }).check();
+    await chooseVersion(page, 1);
     await structure(page);
     await tree(page, "#new-search").click();
     await page.getByTestId("toggle-inspector").click().catch(() => {});
@@ -305,9 +308,12 @@ test.describe("status, versions and panels", () => {
     await page.getByTestId("version-withdraw").click();
     await expect(page.getByTestId("withdraw-confirm")).toBeVisible();
     await expect(page.getByRole("button", { name: "Keep it approved" })).toBeFocused();
-    await expect(page.getByTestId("element-inspector")).toBeVisible();
+    // D1.1a: the confirmation is in the Publish panel, beside the version's standing; the selection is kept.
+    await expect(page.getByTestId("tabpanel-publish")).toBeVisible();
     await page.getByTestId("withdraw-confirm-button").click();
-    await expect(page.getByRole("radio", { name: /v1 Withdrawn/i })).toBeChecked();
+    await expectVersion(page, 1, "withdrawn");
+    await page.getByTestId("tab-design").click();
+    await expect(page.getByTestId("element-inspector")).toHaveAttribute("data-key", "#new-search");
     // Withdraw is never part of the Structure toolbar.
     await expect(page.getByTestId("template-tools")).toHaveCount(0);
   });
@@ -325,7 +331,8 @@ test.describe("status, versions and panels", () => {
     await page.keyboard.press("Escape");
     await tree(page, "#new-search").click();
     if ((await lib(page).getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
-    await expect(page.getByTestId("inspector").getByText("Technical details", { exact: true })).toHaveCount(1);
+    // One where it is seen: the Publish panel keeps its own, on its own tab (D1.1a).
+    await expect(page.getByTestId("inspector").getByText("Technical details", { exact: true }).filter({ visible: true })).toHaveCount(1);
   });
 
   test("J2: from 1280 px both panels can be chosen, in compact widths; one panel stays the default; not below 1280", async ({ page }) => {

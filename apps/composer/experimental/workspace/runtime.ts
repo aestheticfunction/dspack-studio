@@ -33,6 +33,7 @@ import profileDoc from "../../astryx-project/astryx.profile.json";
 import { loadBlocks, type BlockDefinition } from "@dspack-studio/composer-core/blocks";
 import blocksSidecar from "../blocks/astryx.blocks.json";
 import sidecar from "../compositions/astryx.compositions.json";
+import { placeSample, sampleAdditions, SAMPLE_EXCLUDED, type SampleSkip } from "./sample-world";
 import { approvalRecordFor, readRecord, withApproval, writeRecord, type KeyValueStore, type Promotion, type ReadResult } from "./storage";
 
 type Json = Record<string, any>;
@@ -68,6 +69,11 @@ export interface LoadedLibrary {
   origin: Map<string, "packaged" | "device">;
   /** The packaged versions as loaded, before this device's changes. */
   packaged: CompositionDefinition[];
+  /**
+   * The sample world, when loaded (D1.1a): the versions it added, the sample versions this device's own versions kept
+   * out (each named in the Library), and the packaged draft it leaves out.
+   */
+  sample?: { added: string[]; skipped: SampleSkip[]; excluded: readonly { key: string; reason: string }[] };
   /** What the two authoring records held when read, and how they read. */
   stored: { drafts: CompositionDefinition[]; approved: CompositionDefinition[]; retired: string[]; promotions?: Promotion[]; status: { drafts: ReadResult<unknown>["status"]; versions: ReadResult<unknown>["status"] } };
 }
@@ -125,9 +131,17 @@ export async function validated(definition: CompositionDefinition): Promise<{ ok
  * The packaged versions, with this device's authoring applied: versions approved here, drafts kept here (a
  * draft created here, or an edited copy of a packaged draft), and packaged drafts discarded here. A stored
  * version that no longer validates is left out and reported; the packaged versions are never changed.
+ *
+ * `world: "sample"` is what the workspace shows (sample-world.ts): the packaged versions with the authority's
+ * synthetic, non-private and reviewed test definitions beside them, and without the packaged Hotel results v2 draft.
+ * A device version is never overwritten by a sample version; each one it keeps out is reported. The default,
+ * "packaged", is the sidecar alone.
  */
-export async function loadLibrary(store: KeyValueStore | null = null): Promise<LoadedLibrary> {
-  const loaded = await loadCompositions(sidecar, { baseContract: contractDoc as Json });
+export async function loadLibrary(store: KeyValueStore | null = null, options: { world?: "packaged" | "sample" } = {}): Promise<LoadedLibrary> {
+  const inSample = options.world === "sample";
+  const excluded = new Set(inSample ? SAMPLE_EXCLUDED.map((x) => x.key) : []);
+  const base = inSample ? { ...sidecar, compositions: sidecar.compositions.filter((c) => !excluded.has(versionKey(c.id, c.version))) } : sidecar;
+  const loaded = await loadCompositions(base, { baseContract: contractDoc as Json });
   const drafts = readRecord("drafts", store);
   const versions = readRecord("versions", store);
   const promotions = readRecord("promotions", store);
@@ -146,7 +160,17 @@ export async function loadLibrary(store: KeyValueStore | null = null): Promise<L
   // A draft left behind by an approval whose cleanup did not finish is superseded by the approved version.
   const storedDrafts = (await valid(drafts.value.drafts, "draft")).filter((c) => !approvedKeys.has(versionKey(c.id, c.version)));
   const replaced = new Set([...approvedKeys, ...storedDrafts.map((c) => versionKey(c.id, c.version)), ...versions.value.retired]);
-  const packaged = loaded.usable.filter((c) => !replaced.has(versionKey(c.id, c.version)));
+  let sample: LoadedLibrary["sample"];
+  let added: CompositionDefinition[] = [];
+  if (inSample) {
+    // Read through the same loader and document as the packaged versions, so each hashes as the authority's parse does.
+    const s = await loadCompositions({ ...sidecar, compositions: sampleAdditions(sidecar) }, { baseContract: contractDoc as Json });
+    issues.push(...s.issues, ...s.disabled.map((d) => `sample ${d.composition}: ${d.issues.join("; ")}`));
+    const placed = placeSample([...s.usable], { drafts: storedDrafts, approved });
+    added = placed.load;
+    sample = { added: added.map((c) => versionKey(c.id, c.version)), skipped: placed.skipped, excluded: SAMPLE_EXCLUDED };
+  }
+  const packaged = [...loaded.usable.filter((c) => !replaced.has(versionKey(c.id, c.version))), ...added];
   const { library, issues: versionRules } = createLibrary([...packaged, ...approved, ...storedDrafts]);
   const origin = new Map<string, "packaged" | "device">();
   for (const c of packaged) origin.set(versionKey(c.id, c.version), "packaged");
@@ -155,7 +179,8 @@ export async function loadLibrary(store: KeyValueStore | null = null): Promise<L
     library,
     issues: [...issues, ...versionRules.map((i) => `${i.key}: ${i.message}`)],
     origin,
-    packaged: loaded.usable,
+    packaged: [...loaded.usable, ...added],
+    ...(sample ? { sample } : {}),
     stored: { drafts: storedDrafts, approved, retired: versions.value.retired, promotions: promotions.value.promoted, status: { drafts: drafts.status, versions: versions.status } },
   };
 }

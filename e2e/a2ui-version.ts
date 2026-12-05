@@ -4,14 +4,16 @@
  * 1.0 (the selector's own session key, read when the workspace mounts); any other project leaves the default, 0.9.1.
  * A spec opts in by importing `test` and `expect` from here instead of from @playwright/test; nothing else changes.
  *
- * Human approval is protocol-specific (independent P2b review): the packaged Hotel results v1 was approved by a
- * person at 0.9.1 only, so at 1.0 no agent may use it until a person approves it for 1.0. The journeys at 1.0
- * assume that person has done so, as they assume at 0.9.1 that the packaged approval exists. So, once per worker,
- * a person approves it for 1.0 through the real Library (the "Approve v1 for A2UI 1.0" action, after the checks
- * the Library runs at 1.0 pass). What that writes to the device's authorization authority (IndexedDB) is what each
- * 1.0 test starts from; nothing else of that visit (no localStorage) is carried over. Drafts a journey approves at
- * 1.0 are approved for 1.0 by that journey, through the UI, as at 0.9.1. The approval itself is tested in
- * composer-p2b.spec.ts.
+ * Human approval is protocol-specific (independent P2b review): the sample's approvals count at 0.9.1 only, so at
+ * 1.0 no agent may use a sample version until a person approves it for 1.0. The journeys at 1.0 assume that person
+ * has done so, as they assume at 0.9.1 that the sample's approvals exist. So, once per worker, a person approves
+ * the sample's approved versions that agents may use for 1.0 through the real Library: Hotel results v1, v3 and v4
+ * and Hotel search v2 (D1.1a, decision 223; Hotel search v1 asks for a private value, so no approval makes it
+ * usable). Each goes through the version's primary action, "Approve for A2UI 1.0…", and the dialog that names the
+ * version, after the checks the Library runs at 1.0 pass. What that writes to the device's authorization authority
+ * (IndexedDB) is what each 1.0 test starts from; nothing else of that visit (no localStorage) is carried over.
+ * Drafts a journey approves at 1.0 are approved for 1.0 by that journey, through the UI, as at 0.9.1. The approval
+ * itself is tested in composer-p2b.spec.ts.
  */
 import { test as base, type BrowserContext } from "@playwright/test";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
@@ -21,8 +23,16 @@ import { join } from "node:path";
 export const A2UI_VERSION_KEY = "composer.experimental.workspace.a2uiVersion";
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
 
-/** A person approves packaged Hotel results v1 for A2UI `v` in the Library, as anyone would. */
-export async function approvePackagedFor(context: BrowserContext, v: string) {
+/** The sample's approved versions that agents may use, approved for a further A2UI version by the fixture. */
+export const SAMPLE_FOR_AGENTS: ReadonlyArray<readonly [string, number]> = [
+  ["hotel-results", 4],
+  ["hotel-results", 3],
+  ["hotel-results", 1],
+  ["hotel-search", 2],
+];
+
+/** A person approves the sample's versions for A2UI `v` in the Library, as anyone would. */
+export async function approvePackagedFor(context: BrowserContext, v: string, versions: ReadonlyArray<readonly [string, number]> = SAMPLE_FOR_AGENTS) {
   const page = await context.newPage();
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.route("**/api/**", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "unavailable" }) }));
@@ -33,13 +43,19 @@ export async function approvePackagedFor(context: BrowserContext, v: string) {
   await page.goto("/");
   await page.getByTestId("nav-library").click();
   await page.getByTestId("check-pill").and(page.locator(':not([data-state="loading"])')).waitFor({ timeout: 30_000 });
-  await page.getByTestId("library-item-hotel-results").click();
-  if ((await page.getByTestId("composition-library").getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
-  const approve = page.getByTestId("approve-protocol");
-  await approve.waitFor({ timeout: 30_000 });
-  if (!(await approve.isEnabled())) throw new Error("the packaged Hotel results v1 cannot be approved for this A2UI version");
-  await approve.click();
-  await page.getByTestId("agent-eligibility").and(page.locator('[data-eligible="true"]')).waitFor({ timeout: 30_000 });
+  for (const [composition, version] of versions) {
+    if ((await page.getByTestId("composition-library").getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
+    await page.getByTestId(`library-item-${composition}`).click();
+    await page.getByTestId("version-select").selectOption(String(version));
+    const approve = page.getByTestId("primary-approve-protocol");
+    await approve.waitFor({ timeout: 30_000 }).catch(() => {
+      throw new Error(`${composition} v${version} cannot be approved for A2UI ${v}: no "Approve for A2UI ${v}…" action`);
+    });
+    await approve.click();
+    await page.getByTestId("approve-confirm-button").click();
+    await page.getByTestId("approve-confirm").waitFor({ state: "hidden", timeout: 30_000 });
+    await page.getByTestId("version-status").and(page.locator('[data-standing="device"]')).waitFor({ timeout: 30_000 });
+  }
   await page.close();
 }
 

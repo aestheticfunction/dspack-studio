@@ -4,15 +4,17 @@
  * - N1, N1b and N4: a person approves each A2UI version separately. Hotel results v1 was approved at 0.9.1; at 1.0
  *   its checks pass, and that is evidence, not approval, until a person approves it for 1.0. The labels say which.
  * - Withdrawal applies in every version; a restoration approves the version it is made in.
- * - N2: at 320, 390 and 768 px, and on a desktop, every workspace destination is wholly visible and is the element
- *   under its own centre, so a pointer reaches it without any scrolling; the version selector sits on its own row
- *   on a phone. The page never scrolls sideways.
+ * - N2: at 320, 390 and 768 px, and on a desktop, every workspace segment is wholly visible and is the element
+ *   under its own centre, so a pointer reaches it without any scrolling. D1.1a (items 7 and 9): the segments are
+ *   Compositions, Playground and Agents, and the A2UI version is a preview control below them, in the canvas's own
+ *   bar, at a 44 px target on a phone or tablet. The page never scrolls sideways.
  * - N3: switching versions by keyboard keeps focus on the selector and says, visibly and to assistive technology,
  *   what was reset and what approval needs.
  * - B1: with reduced motion the native Spinner and Skeleton do not animate, measured from computed styles, never
  *   from a screenshot with animation frozen; without it they do.
  */
 import { expect, test, type Page } from "@playwright/test";
+import { chooseVersion, confirmApproval } from "./workspace";
 
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
 
@@ -31,39 +33,60 @@ async function switchTo(page: Page, v: "0.9.1" | "1.0") {
   await ready(page);
   await expect(select(page)).toHaveValue(v);
 }
+/** D1.1a: a version's agent eligibility and approvals are in the Publish panel. */
 async function inspector(page: Page) {
   if ((await page.getByTestId("composition-library").getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
-  await page.getByTestId("tab-design").click();
+  await page.getByTestId("tab-publish").click();
 }
-/** v1's status as the version control beside the title says it, whichever panel is open. */
-const v1 = (page: Page) => page.locator(".cl-seg__opt").first();
-/** The same status in the Compositions list. */
-const listed = (page: Page) => page.getByTestId("library-item-hotel-results").locator(".cl-badge").first();
+/** The version on screen's standing, as the one status sentence beside the version picker says it. */
+const status = (page: Page) => page.getByTestId("version-status");
+async function standing(page: Page, text: string, kind: string) {
+  await expect(status(page)).toHaveText(text);
+  await expect(status(page)).toHaveAttribute("data-standing", kind);
+}
+/** v1's standing in the Compositions list. */
+const listed = (page: Page) => page.getByTestId("library-item-hotel-results").locator(".cl-badge", { hasText: /^v1 ·/ });
+/** The reference corpus is reference material, reached from the Compositions panel (D1.1a, item 8). */
+async function corpus(page: Page) {
+  if ((await page.getByTestId("composition-library").getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
+  await page.getByTestId("open-corpus").click();
+  await expect(page.getByTestId("corpus")).toBeVisible();
+}
 
 test.describe("approval is protocol-specific (N1, N1b, N4)", () => {
   test("at 1.0 a passing check does not approve; a person approves v1 for 1.0, and its 0.9.1 approval is unchanged", async ({ page }) => {
     await open(page, "1.0");
     await page.getByTestId("library-item-hotel-results").click();
-    await expect(listed(page)).toHaveText("v1 · Approved for 0.9.1 only");
-    await expect(v1(page)).toHaveText("v1 Approved for 0.9.1 only");
+    await chooseVersion(page, 1);
+    await expect(listed(page)).toHaveText("v1 · Not approved for A2UI 1.0");
+    // Its approval came with the sample, for 0.9.1: said as such, never as a person's (D1.1a).
+    await standing(page, "Approved in the sample for A2UI 0.9.1 · not for A2UI 1.0", "not-here");
+    await expect(page.locator("[data-primary]")).toHaveText("Approve for A2UI 1.0…");
     await inspector(page);
     const gate = page.getByTestId("agent-eligibility");
     await expect(gate).toHaveAttribute("data-eligible", "false");
     await expect(page.getByTestId("agent-eligibility-reasons")).toHaveText("A person has not approved it for A2UI 1.0. Passing checks at 1.0 does not approve it.");
     await expect(page.getByTestId("device-record")).toContainText("at A2UI 1.0");
     await expect(page.getByTestId("device-record")).toContainText("Checks are evidence only.");
-    await expect(page.getByTestId("protocol-approval")).toContainText("v1 is approved for A2UI 0.9.1; that approval does not carry over.");
+    await expect(page.getByTestId("protocol-approval")).toContainText("v1 is approved in the sample for A2UI 0.9.1; that approval does not carry over.");
     await page.getByTestId("approve-protocol").click();
-    await expect(page.getByTestId("authoring-notice")).toContainText("v1 is approved for A2UI 1.0 on this device. Its approval in any other A2UI version is unchanged.");
+    // The dialog, its action and the result name the A2UI version (D1.1a, item 9).
+    await expect(page.getByTestId("approve-confirm")).toContainText("Approve v1 on this device for A2UI 1.0?");
+    await expect(page.getByTestId("approve-confirm")).toContainText("Its approval for A2UI 0.9.1 is unchanged.");
+    await confirmApproval(page);
+    await expect(page.getByTestId("authoring-notice")).toContainText("Approved on this device for A2UI 1.0: v1. Its approval for any other A2UI version is unchanged. Nothing is published.");
     await expect(gate).toHaveAttribute("data-eligible", "true");
-    await expect(v1(page)).toHaveText("v1 Approved");
-    await expect(listed(page)).toHaveText("v1 · Approved");
+    await standing(page, "Approved on this device for A2UI 1.0", "device");
+    await expect(listed(page)).toHaveText("v1 · Approved on this device");
     await expect(page.getByTestId("approve-protocol")).toHaveCount(0);
     await page.getByTestId("agent-eligibility-technical").locator("summary").click();
-    await expect(page.getByTestId("protocol-approval-id")).toHaveText(/^hotel-results@1#[0-9a-f]{12} A2UI 1\.0 g0$/);
-    // At 0.9.1 the packaged approval stands as it did, and the check records of both versions coexist.
+    await expect(page.getByTestId("protocol-approval-id")).toHaveText(/^hotel-results@1#[0-9a-f]{12} A2UI 1\.0 g0 · approved on this device$/);
+    // At 0.9.1 the sample's approval stands as it did, and the check records of both versions coexist.
     await switchTo(page, "0.9.1");
-    await expect(v1(page)).toHaveText("v1 Approved");
+    await standing(page, "Approved in the sample", "sample");
+    await inspector(page);
+    await page.getByTestId("agent-eligibility-technical").locator("summary").click();
+    await expect(page.getByTestId("protocol-approval-id")).toHaveText(/^hotel-results@1#[0-9a-f]{12} A2UI 0\.9\.1 g0 · approved in the sample$/);
     const records = (await page.evaluate(() => localStorage.getItem("composer.experimental.workspace.approvals"))) ?? "";
     expect(records).toContain('"messageVersion":"0.9.1"');
     expect(records).toContain('"messageVersion":"1.0"');
@@ -72,39 +95,44 @@ test.describe("approval is protocol-specific (N1, N1b, N4)", () => {
   test("withdrawn at 1.0, it is withdrawn at 0.9.1 too; restored at 1.0, 0.9.1 needs a person's approval again", async ({ page }) => {
     await open(page, "1.0");
     await page.getByTestId("library-item-hotel-results").click();
+    await chooseVersion(page, 1);
     await inspector(page);
     await page.getByTestId("approve-protocol").click();
-    await expect(v1(page)).toHaveText("v1 Approved");
+    await confirmApproval(page);
+    await standing(page, "Approved on this device for A2UI 1.0", "device");
     await page.getByTestId("withdraw").click();
     await page.getByTestId("withdraw-confirm-button").click();
     await expect(page.getByTestId("approval-withdrawn")).toBeVisible();
-    await expect(v1(page)).toHaveText("v1 Withdrawn");
+    await standing(page, "Approval withdrawn on this device", "withdrawn");
     await switchTo(page, "0.9.1");
-    await expect(v1(page)).toHaveText("v1 Withdrawn");
+    await standing(page, "Approval withdrawn on this device", "withdrawn");
     await switchTo(page, "1.0");
     await inspector(page);
     await page.getByTestId("refusal-restore").click();
     await page.getByTestId("restore-confirm-button").click();
     await expect(page.getByTestId("authoring-notice")).toContainText("Approval of v1 restored on this device: its checks pass now. It is approved for A2UI 1.0;");
-    await expect(v1(page)).toHaveText("v1 Approved");
+    await standing(page, "Approved on this device for A2UI 1.0", "device");
     await switchTo(page, "0.9.1");
-    await expect(v1(page)).toHaveText("v1 Approved for 1.0 only");
+    await standing(page, "Approved on this device for A2UI 1.0 · not for A2UI 0.9.1", "not-here");
+    await expect(listed(page)).toHaveText("v1 · Not approved for A2UI 0.9.1");
     await inspector(page);
     await expect(page.getByTestId("agent-eligibility-reasons")).toHaveText("Its approval for A2UI 0.9.1 ended when it was withdrawn. A person must approve it for A2UI 0.9.1 again.");
     await page.getByTestId("approve-protocol").click();
-    await expect(v1(page)).toHaveText("v1 Approved");
+    await expect(page.getByTestId("approve-confirm")).toContainText("Approve v1 on this device for A2UI 0.9.1?");
+    await confirmApproval(page);
+    await standing(page, "Approved on this device for A2UI 0.9.1", "device");
     await expect(page.getByTestId("agent-eligibility")).toHaveAttribute("data-eligible", "true");
   });
 });
 
 test.describe("workspace navigation at every width (N2)", () => {
   for (const width of [320, 390, 768, 1280]) {
-    test(`${width} px: every destination is whole, under its own centre, and reachable by pointer without scrolling`, async ({ page }) => {
+    test(`${width} px: every segment is whole, under its own centre, and reachable by pointer without scrolling`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });
       await open(page);
       const narrow = width <= 720;
-      for (const dest of ["library", "playground", "corpus"] as const) {
-        const b = page.getByTestId(`dest-${dest}`);
+      for (const dest of ["playground", "agents", "compositions"] as const) {
+        const b = page.getByTestId(`seg-${dest}`);
         const geometry = await b.evaluate((el) => {
           const r = el.getBoundingClientRect();
           const group = el.parentElement!.getBoundingClientRect();
@@ -125,25 +153,23 @@ test.describe("workspace navigation at every width (N2)", () => {
         await page.mouse.click(geometry.cx, geometry.cy);
         await expect(b).toHaveAttribute("aria-current", "page");
         expect(await page.evaluate(() => window.scrollX)).toBe(scrollX);
-        await expect(page.getByTestId("dest-library").locator("..").locator('[aria-current="page"]')).toHaveCount(1);
+        await expect(page.getByTestId("seg-compositions").locator("..").locator('[aria-current="page"]')).toHaveCount(1);
       }
+      // D1.1a, item 9: the A2UI version is a preview control of the composition on screen, below the segments (in the
+      // version bar, or beside the example's outcome on a phone), never in the navigation row.
       const sel = await select(page).boundingBox();
-      const dest = await page.getByTestId("dest-library").boundingBox();
-      expect(sel && dest).toBeTruthy();
+      const seg = await page.getByTestId("seg-compositions").boundingBox();
+      expect(sel && seg).toBeTruthy();
       expect(sel!.x).toBeGreaterThanOrEqual(0);
       expect(sel!.x + sel!.width).toBeLessThanOrEqual(width);
-      if (narrow) {
-        // Stacked: the selector on its own row below the destinations, at a 44 px target.
-        expect(sel!.y).toBeGreaterThanOrEqual(dest!.y + dest!.height - 1);
-        expect(sel!.height).toBeGreaterThanOrEqual(44);
-      } else if (width < 900) {
-        // A tablet: 44 px targets, the selector beside the destinations or wrapped below them, never over them.
-        expect(sel!.height).toBeGreaterThanOrEqual(44);
-        expect(sel!.y >= dest!.y + dest!.height - 1 || Math.abs(sel!.y - dest!.y) < 4).toBe(true);
-      } else {
-        // The desktop hierarchy: one row.
-        expect(Math.abs(sel!.y + sel!.height / 2 - (dest!.y + dest!.height / 2))).toBeLessThan(8);
-      }
+      expect(sel!.y).toBeGreaterThanOrEqual(seg!.y + seg!.height - 1);
+      const hit = await select(page).evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        const at = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return !!at && (at === el || el.contains(at));
+      });
+      expect(hit, "the selector is the element under its centre").toBe(true);
+      if (width < 900) expect(sel!.height).toBeGreaterThanOrEqual(44);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     });
   }
@@ -152,11 +178,11 @@ test.describe("workspace navigation at every width (N2)", () => {
 test.describe("switching versions by keyboard (N3)", () => {
   test("focus stays on the selector, the destination is kept, and the reset and the approval rule are shown and said", async ({ page }) => {
     await open(page);
-    await page.getByTestId("dest-corpus").click();
-    await expect(page.getByTestId("corpus")).toBeVisible();
+    await corpus(page);
     await select(page).focus();
     await expect(select(page)).toHaveAttribute("aria-describedby", "cl-protocol-help");
-    await expect(page.locator("#cl-protocol-help")).toContainText("agents use a composition only in a version a person approved it for");
+    // D1.1a: an approval may have come with the sample, so the help no longer says a person gave it.
+    await expect(page.locator("#cl-protocol-help")).toContainText("agents use a composition only in an A2UI version it is approved for");
     await page.keyboard.press("ArrowDown");
     await expect(select(page)).toHaveValue("1.0");
     const notice = page.getByTestId("version-switch-notice");
@@ -183,7 +209,7 @@ test.describe("reduced motion, computed (B1)", () => {
   for (const v of ["0.9.1", "1.0"] as const) {
     test(`${v}: the native Spinner and Skeleton animate only without reduced motion, and stay visible either way`, async ({ page }) => {
       await open(page, v);
-      await page.getByTestId("dest-corpus").click();
+      await corpus(page);
       await page.getByTestId("corpus-reference").selectOption("shadcn");
       await expect(page.getByTestId("corpus")).toHaveAttribute("data-loaded", "shadcn");
       const canvas = page.getByTestId("corpus-canvas");

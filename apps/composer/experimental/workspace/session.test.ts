@@ -189,8 +189,8 @@ describe("the simulated agent", () => {
     expect(snap.ended).toContain("Hotel search has no version agents can use");
     const found = last(s, "discovered")!;
     expect(found).toMatchObject({ step: "search", chosen: null, refused: expect.stringContaining("Hotel search has no version agents can use now") });
-    // The designer still sees why: Hotel search v1 needs a safety update (diagnostics, not agent input).
-    expect(found.excluded).toEqual([{ reference: expect.objectContaining({ composition: "hotel-search", version: 1 }), reasons: [{ kind: "safety", text: "Member number is private, but its field shows what is typed." }] }]);
+    // The designer still sees why: Hotel search v1 asks for a private value (diagnostics, not agent input).
+    expect(found.excluded).toEqual([{ reference: expect.objectContaining({ composition: "hotel-search", version: 1 }), reasons: [{ kind: "safety", text: "It asks for a private value (member number). Agents can't be offered screens that do." }] }]);
     const catalog = agentCatalog(await discover(ctx));
     const req = { ...HOTEL_TASK.steps.results!, actions: [...HOTEL_TASK.steps.results!.actions, { name: "cancel_booking" }] };
     expect(selectFor(catalog, req, "Hotel results")).toMatchObject({ ok: false, reason: expect.stringContaining("it declares no “cancel_booking” action") });
@@ -210,7 +210,7 @@ describe("read-only preflight (T2)", () => {
     const p = await preflight(fresh, HOTEL_TASK);
     expect(p.canStart).toBe(false);
     expect(p.steps.map((x) => [x.step, x.role, x.ok])).toEqual([["search", "entry", false], ["results", "later", true]]);
-    expect(p.steps[0]).toMatchObject({ title: "Hotel search", open: { composition: "hotel-search", version: 1 }, excluded: [{ reasons: [{ kind: "safety", text: "Member number is private, but its field shows what is typed." }] }] });
+    expect(p.steps[0]).toMatchObject({ title: "Hotel search", open: { composition: "hotel-search", version: 1 }, excluded: [{ reasons: [{ kind: "safety", text: "It asks for a private value (member number). Agents can't be offered screens that do." }] }] });
     expect(JSON.stringify(fresh.shared.record)).toBe(before);
     // Launched on Hotel results v1: the entry is the results, and it can start.
     const pinned = await preflight(fresh, HOTEL_TASK, { composition: "hotel-results", version: 1, definitionSha256: (await discover(fresh)).eligible[0]!.reference.definitionSha256 });

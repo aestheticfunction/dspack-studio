@@ -24,6 +24,7 @@ Keep the composition workspace as the designer's home and keep the canvas primar
 | [METHODOLOGY.md](METHODOLOGY.md) | gstack, pstack and tstack at recorded commits: applied, inspected, deferred |
 | [critique/](critique/) | The independent critique, preserved unedited: [CRITIQUE.md](critique/CRITIQUE.md), [EVIDENCE.md](critique/EVIDENCE.md), the disposable [prototype](critique/prototype/index.html), screens |
 | [screens/](screens/) | Eight screenshots from the audit |
+| [d11a/](d11a/README.md) | D1.1a as implemented (experimental build): changes by item, the acceptance matrix, before and after measurements and screens, deviations, and the [walkthrough](d11a/WALKTHROUGH.md) for human sessions, which have not taken place |
 
 Deliverables 1 and 2 of the planning brief (the S3 merge, its production verification and the preserved final S3 review) are in [../s3/README.md](../s3/README.md), section 19, and [../s3/final-review/](../s3/final-review/).
 

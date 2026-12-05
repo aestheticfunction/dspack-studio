@@ -39,6 +39,13 @@ export type PlaygroundLaunch = { reference: CompositionReference; title: string;
 type Launch = { task: string; request: string; pinned?: { reference: CompositionReference; title: string } };
 
 /** What outlives the view while the designer visits the Library: the run, its conditions, its mode and its launch. */
+/**
+ * The version each step would use when a run first looked, kept per run (not per mount: the Playground unmounts while
+ * the designer visits the Library and the run carries on). A version approved later is "newer"; one that was already
+ * the best match when the run started is not, whatever version the run was asked to use.
+ */
+const runBaselines = new WeakMap<object, Map<string, number>>();
+
 export interface PlaygroundKeep {
   session: PlaygroundSession | null;
   /** Each task's test conditions, as declared by its contract (tool answers, commitment outcome, …). */
@@ -77,6 +84,8 @@ export interface PlaygroundProps {
   catalog: Json;
   /** The A2UI version the run renders in (P2b): its catalog is `catalog`, and its hosts were created for it. */
   a2uiVersion?: "0.9.1" | "1.0";
+  /** The workspace's A2UI version control (D1.1a, item 9), drawn in this toolbar: the run renders in that version. */
+  protocolControl?: ReactNode;
   announce: (text: string) => void;
 }
 
@@ -182,6 +191,8 @@ export function PlaygroundView(props: PlaygroundProps) {
   const [example, setExample] = useState("");
   const [check, setCheck] = useState<Record<string, Preflight>>({});
   const [newer, setNewer] = useState<string | null>(null);
+  // What each step would have chosen when the current run started: only a version approved after that is "newer"
+  // (D1.1a). A run started on an older exact version on purpose (Test in Playground on v1) says nothing false.
   const frameRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const logRef = useRef<HTMLOListElement>(null);
@@ -201,13 +212,17 @@ export function PlaygroundView(props: PlaygroundProps) {
   }, [keep]);
 
   const begin = useCallback(
-    async (start: Launch | { text: string }) => {
+    async (start: Launch | { text: string }, again = false) => {
       const ctx = context();
       if (!ctx) return;
+      const previous = sessionRef.current;
       // The conditions are read at each step from what the designer set for this run's task (read through keep).
       const holder: { s: PlaygroundSession | null } = { s: null };
       const next = await PlaygroundSession.create(() => context() ?? ctx, { conditions: () => (holder.s?.task ? conditionsOf(keep, holder.s.task) : {}) });
       holder.s = next;
+      // Start again repeats the same run: a version approved after it first started is still newer.
+      const baseline = again && previous ? runBaselines.get(previous) : undefined;
+      if (baseline) runBaselines.set(next, baseline);
       sessionRef.current = next;
       keep.session = next;
       keep.typed = null;
@@ -279,10 +294,16 @@ export function PlaygroundView(props: PlaygroundProps) {
       const runTask = s?.task;
       if (!s || !runTask) return void (live && setNewer(null));
       const now = await preflight(ctx, runTask);
+      const run = sessionRef.current;
+      let atStart = run ? runBaselines.get(run) : undefined;
+      if (!atStart) {
+        atStart = new Map(now.steps.flatMap((x) => (x.chosen ? [[x.step, x.chosen.version] as const] : [])));
+        if (run) runBaselines.set(run, atStart);
+      }
       let note: string | null = null;
       for (const used of s.steps) {
         const step = now.steps.find((x) => x.step === used.step);
-        if (step?.chosen && step.chosen.version > used.reference.version) note = `${step.title} v${step.chosen.version} was approved after this run started. This run stays on v${used.reference.version}.`;
+        if (step?.chosen && step.chosen.version > used.reference.version && step.chosen.version > (atStart.get(used.step) ?? 0)) note = `${step.title} v${step.chosen.version} was approved on this device after this run started. This run stays on v${used.reference.version}.`;
       }
       const blocked = [...s.records].reverse().find((r) => r.kind === "discovered" && !r.chosen);
       if (!note && blocked && blocked.kind === "discovered" && !s.display) {
@@ -439,7 +460,7 @@ export function PlaygroundView(props: PlaygroundProps) {
 
   const restart = () => {
     const run = keep.run;
-    void begin(run ?? { task: TASKS[0]!.id, request: TASKS[0]!.title });
+    void begin(run ?? { task: TASKS[0]!.id, request: TASKS[0]!.title }, true);
   };
   const restartLabel = keep.run?.pinned ? `Start again on ${keep.run.pinned.title} v${keep.run.pinned.reference.version}` : "Start again";
 
@@ -691,8 +712,9 @@ export function PlaygroundView(props: PlaygroundProps) {
                   <button className="cl-tool cl-tool--primary" onClick={() => props.openInLibrary(entry.open!)} data-testid="pg-fix-in-library">
                     Open {entry.title} v{entry.open.version} in the Library
                   </button>
+                  {/* R21: this starts the same run as Start; its name says where that run will stop. */}
                   <button className="cl-tool" onClick={() => void begin({ task: t.id, request: t.title })} data-testid={`pg-start-${t.id}`}>
-                    Start anyway
+                    {p.canStart ? `Start and stop at ${later[0]?.title ?? "the missing step"}` : "Start and see where it stops"}
                   </button>
                 </>
               ) : (
@@ -898,6 +920,7 @@ export function PlaygroundView(props: PlaygroundProps) {
             <span className="pg-sim" data-testid="pg-simulated">{task?.wording.simulated ?? "Simulated"}</span>
           </div>
           <div className="cl-toolbar__view">
+            {layout !== "narrow" && props.protocolControl}
             <div className="cl-toolbar__panels" role="group" aria-label="Panels">
               {(["library", "inspector"] as Panel[]).map((p) => (
                 <button key={p} ref={(el) => props.toggleRef(p, el)} className="cl-tool cl-toggle" aria-expanded={open[p]} aria-controls={`cl-${p}`} onClick={() => props.togglePanel(p)} data-testid={`toggle-${p}`} title={p === "library" ? "Conversation" : "Inspector"}>
@@ -908,6 +931,7 @@ export function PlaygroundView(props: PlaygroundProps) {
             </div>
           </div>
         </div>
+        {layout === "narrow" && props.protocolControl && <div className="pg-protocol">{props.protocolControl}</div>}
         {session && (
           <div className="pg-controls">
             <div className="pg-mode" role="group" aria-label="Playground mode" data-testid="pg-mode">

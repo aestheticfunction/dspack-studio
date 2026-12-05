@@ -60,9 +60,15 @@ export async function agentEligibility(input: {
   const evaluation = await evaluateEligibility({ ...input, packagedApproval: browserPackagedApproval(input.origin) });
   const reasons = evaluation.findings.map((f): EligibilityReason => ({ kind: f.kind, text: textOf(f) }));
   const isSafety = reasons.some((r) => r.kind === "safety");
-  const headline = reasons.length === 0 ? "Eligible for agents on this device. Not published: no agent can find it yet." : isSafety ? "Needs a safety update before agents can use it." : input.definition.status !== "approved" ? "Not eligible for agents: it is a draft." : "Not eligible for agents yet.";
+  // R22 (D1.1a): a private value is never offered to agents, masked or not (the authority answers
+  // private-input-unsupported for both), so the words never teach hiding the field as the way to agents.
+  const isPrivate = evaluation.findings.some((f) => f.kind === "safety" && f.issue.code === "private-unmasked");
+  const headline = reasons.length === 0 ? "They can use this version. Not published: no agent outside this page can find it." : isPrivate ? "Not usable by agents: it asks for a private value." : isSafety ? "Needs a safety update before agents can use it." : input.definition.status !== "approved" ? "Not eligible for agents: it is a draft." : "Not eligible for agents.";
   return { eligible: evaluation.eligible, headline, reasons, technical: evaluation.technical, protocol: evaluation.protocol };
 }
+
+/** "memberNumber" -> "member number". */
+const privateWords = (name: string) => name.replace(/[_.-]+/g, " ").replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase().trim();
 
 function textOf(f: EligibilityFinding): string {
   switch (f.kind) {
@@ -77,6 +83,9 @@ function textOf(f: EligibilityFinding): string {
     case "checks":
       return "Its checks have not passed under the current rules, profile and toolchain.";
     case "safety":
+      // A private value (R22): what agents are told, not a fix. Masking the field is a device approval rule; it is
+      // never the way to agents, which are not offered screens that ask for a private value.
+      if (f.issue.code === "private-unmasked") return `It asks for a private value (${privateWords(f.issue.input)}). Agents can't be offered screens that do.`;
       // The designer's words for the issue, without the fix it names (the inspector offers that).
       return safetyIssueText(f.issue).replace(/ (Mask|Make|Declare) [^.]*before this version can be approved\.$/, "");
     case "promotion":

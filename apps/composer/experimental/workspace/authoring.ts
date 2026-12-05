@@ -52,13 +52,18 @@ function draftsWith(loaded: LoadedLibrary, draft: CompositionDefinition): Compos
   return [...loaded.stored.drafts.filter((d) => keyOf(d) !== keyOf(draft)), draft];
 }
 
-/** A1: a draft of an approved version, numbered above every version of its composition. */
-export async function createDraft(loaded: LoadedLibrary, id: string, store: KeyValueStore | null): Promise<AuthoringResult> {
+/**
+ * A1: a draft of an approved version, numbered above every version of its composition. `from` is the approved version
+ * it starts from (the one on screen); without it, the newest approved version.
+ */
+export async function createDraft(loaded: LoadedLibrary, id: string, store: KeyValueStore | null, from?: number): Promise<AuthoringResult> {
   const entry = loaded.library.entry(id);
   if (!entry) return { ok: false, reason: `no composition '${id}'` };
   if (entry.draft) return { ok: false, reason: `draft v${entry.draft.version} already exists; open it to keep editing` };
   if (!entry.approved) return { ok: false, reason: "there is no approved version to start a draft from" };
-  const r = editComposition(loaded.library, id, entry.approved.version, () => {});
+  const source = from === undefined ? entry.approved : loaded.library.get(id, from);
+  if (!source || source.status !== "approved") return { ok: false, reason: `v${from} is not an approved version to start a draft from` };
+  const r = editComposition(loaded.library, id, source.version, () => {});
   if (!r.ok) return { ok: false, reason: r.reason };
   const drafts = draftsWith(loaded, r.draft);
   const written = writeRecord("drafts", { drafts: drafts.map((d) => structuredClone(d)) }, store);

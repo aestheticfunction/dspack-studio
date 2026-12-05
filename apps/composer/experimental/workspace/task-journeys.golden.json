@@ -74,7 +74,7 @@
               "reasons": [
                 {
                   "kind": "safety",
-                  "text": "Member number is private, but its field shows what is typed."
+                  "text": "It asks for a private value (member number). Agents can't be offered screens that do."
                 }
               ]
             }
@@ -666,7 +666,7 @@
               "reasons": [
                 {
                   "kind": "safety",
-                  "text": "Member number is private, but its field shows what is typed."
+                  "text": "It asks for a private value (member number). Agents can't be offered screens that do."
                 }
               ]
             }
@@ -1264,7 +1264,7 @@
               "reasons": [
                 {
                   "kind": "safety",
-                  "text": "Member number is private, but its field shows what is typed."
+                  "text": "It asks for a private value (member number). Agents can't be offered screens that do."
                 }
               ]
             }
@@ -1783,7 +1783,7 @@
               "reasons": [
                 {
                   "kind": "safety",
-                  "text": "Member number is private, but its field shows what is typed."
+                  "text": "It asks for a private value (member number). Agents can't be offered screens that do."
                 }
               ]
             }
@@ -2308,7 +2308,7 @@
               "reasons": [
                 {
                   "kind": "safety",
-                  "text": "Member number is private, but its field shows what is typed."
+                  "text": "It asks for a private value (member number). Agents can't be offered screens that do."
                 }
               ]
             }
@@ -2820,7 +2820,7 @@
               "reasons": [
                 {
                   "kind": "safety",
-                  "text": "Member number is private, but its field shows what is typed."
+                  "text": "It asks for a private value (member number). Agents can't be offered screens that do."
                 }
               ]
             }
@@ -3227,7 +3227,7 @@
               "reasons": [
                 {
                   "kind": "safety",
-                  "text": "Member number is private, but its field shows what is typed."
+                  "text": "It asks for a private value (member number). Agents can't be offered screens that do."
                 }
               ]
             }
@@ -3574,7 +3574,7 @@
               "reasons": [
                 {
                   "kind": "safety",
-                  "text": "Member number is private, but its field shows what is typed."
+                  "text": "It asks for a private value (member number). Agents can't be offered screens that do."
                 }
               ]
             }
@@ -3793,7 +3793,7 @@
               "reasons": [
                 {
                   "kind": "safety",
-                  "text": "Member number is private, but its field shows what is typed."
+                  "text": "It asks for a private value (member number). Agents can't be offered screens that do."
                 }
               ]
             }
@@ -4059,7 +4059,7 @@
               "reasons": [
                 {
                   "kind": "safety",
-                  "text": "Member number is private, but its field shows what is typed."
+                  "text": "It asks for a private value (member number). Agents can't be offered screens that do."
                 }
               ]
             }
@@ -4385,7 +4385,7 @@
               "reasons": [
                 {
                   "kind": "safety",
-                  "text": "Member number is private, but its field shows what is typed."
+                  "text": "It asks for a private value (member number). Agents can't be offered screens that do."
                 }
               ]
             }
@@ -4711,7 +4711,7 @@
               "reasons": [
                 {
                   "kind": "safety",
-                  "text": "Member number is private, but its field shows what is typed."
+                  "text": "It asks for a private value (member number). Agents can't be offered screens that do."
                 }
               ]
             }
