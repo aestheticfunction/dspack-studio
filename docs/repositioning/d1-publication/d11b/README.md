@@ -1,6 +1,6 @@
 # D1.1b: one real loop on the local test authority
 
-**Status: a draft, remediated for a diff-only review of B1 to B4 and the authorized refinements.** Built under the owner's decision "Final D1.1a acceptance and D1.1b implementation authorization", then corrected under "D1.1b targeted correctness remediation" after the independent review ([../d11b-review/REVIEW.md](../d11b-review/REVIEW.md), CHANGES REQUIRED). The corrections and their evidence are in [REMEDIATION.md](REMEDIATION.md); the rows below that the review disputed (AC21, AC22, requirement 1, the 1024 px measurement) are corrected here and point there. Nothing is merged, deployed or connected to anything outside this computer.
+**Status: accepted and integrated.** The final independent diff-only review of the remediation (ACCEPT) is preserved in [../d11b-review/remediation-review/](../d11b-review/remediation-review/); the owner accepted it, and PR #164 was merged at the accepted head `63c5874` (merge commit `3667e86`) and verified on `main` and in production ([ACCEPTANCE.md](ACCEPTANCE.md)). Nothing is deployed or connected to anything outside the computer it runs on. The first independent review is preserved in [../d11b-review/](../d11b-review/REVIEW.md) (CHANGES REQUIRED); its blockers and the authorized refinements are corrected as recorded in [REMEDIATION.md](REMEDIATION.md). The sections below describe D1.1b as reviewed, before integration.
 - **Where it runs:** only in a separate local-only artifact (`apps/composer/out-local`), served by a local demonstration runner (`apps/composer-runner`) on 127.0.0.1, against the local test authority with synthetic people, agent groups and keys.
 - **What did not change:** the public Composer, its default build and the deployable experimental build contain no authority client. `apps/authority/src`, the confirmation registry and the shared packages are unchanged.
 - **People:** no participant has been recruited or contacted.
@@ -8,7 +8,7 @@
 | | |
 |---|---|
 | Base | `main` at `5bc4eff` (D1.1a, merged), plus `de3d6cf`, the final D1.1a review, kept as its own docs commit |
-| Head | The pull request's head, named there with its CI run |
+| Head | `63c5874`, accepted and merged as `3667e86` ([ACCEPTANCE.md](ACCEPTANCE.md)) |
 | Plan | [../PLAN.md](../PLAN.md), section 3.2, and section 4 (AC2 to AC13, AC16, AC19 to AC23, AC25, AC26) |
 | Boundaries | [../PUBLICATION.md](../PUBLICATION.md), section 6, boundaries 1 to 10 |
 | Walkthrough | [WALKTHROUGH.md](WALKTHROUGH.md): goals G1 to G6 for human sessions, which have not taken place |
