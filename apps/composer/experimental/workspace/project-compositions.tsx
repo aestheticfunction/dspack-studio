@@ -6,6 +6,8 @@
  * it. A project on a packaged design system opens the workspace in that project's own context; any other project
  * says why it has no compositions, and stores nothing.
  */
+import { useMemo } from "react";
+import { useComposer } from "../../app/state";
 import { ProtocolWorkspace } from "./library";
 import { projectContext } from "./context";
 
@@ -20,7 +22,14 @@ const REASON: Record<"example" | "source" | "id", string> = {
 
 export function ProjectCompositions({ project, example, onDuplicate }: { project: ProjectLike; example: boolean; onDuplicate: () => void }) {
   const resolved = projectContext(project, { example });
-  if (resolved.ok) return <ProtocolWorkspace context={resolved.context} />;
+  // What this project accepted in Build (AC54): its own provenance record, read by its id, and its own examples. No
+  // other project's record is read.
+  const { contract, blockProvenanceFor } = useComposer();
+  const accepted = useMemo(
+    () => ({ provenance: blockProvenanceFor(project.id), examples: ((contract?.examples as Array<{ id?: unknown; name?: unknown; surface?: unknown }> | undefined) ?? []) }),
+    [project.id, contract, blockProvenanceFor],
+  );
+  if (resolved.ok) return <ProtocolWorkspace context={resolved.context} accepted={accepted} />;
   return (
     <div className="af-page" style={{ paddingTop: "clamp(20px,3vw,32px)" }}>
       <h1 style={{ fontSize: 22, margin: "0 0 12px" }}>Compositions</h1>

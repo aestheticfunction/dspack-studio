@@ -11,6 +11,8 @@ import { useMemo, useState } from "react";
 import type { BlockDefinition } from "@dspack-studio/composer-core/blocks";
 import { constraintStandings, promoteBlock, promotionIssues, promotionMappings, promotionPartKey, removeNode, type CompositionDefinition, type PromotionMapping } from "@dspack-studio/composer-core/compositions";
 import { applyActionChange } from "./interaction";
+import { promoteBlockFrom } from "./authoring";
+import type { AcceptedSurface } from "./build-blocks";
 import type { Promotion } from "./storage";
 
 const words = (s: string) => s.replace(/[_.-]+/g, " ").replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase().trim();
@@ -19,6 +21,9 @@ const PURPOSE: Record<string, string> = {
   "data-collection": "asks a person for details",
   "record-collection": "shows many records of one kind",
   "structured-editing": "walks through a structured task",
+  // shadcn/ui's intents (D1.3a).
+  "structured-input": "asks a person for structured details",
+  "record-detail": "shows one record in detail",
 };
 
 /** The Compositions panel's list of blocks, each with its promotion confirmation. */
@@ -69,9 +74,63 @@ export function BlockList({ blocks, taken, reference, promote }: { blocks: Block
   );
 }
 
-function PromoteConfirm({ block, taken, reference, busy, problem, cancel, confirm }: { block: BlockDefinition; taken: ReadonlySet<string>; reference: string; busy: boolean; problem: string | null; cancel: () => void; confirm: () => void }) {
+/**
+ * D1.3a: a project's accepted Build surfaces that are a block's expansion, each promoted with the same confirmation.
+ * What was accepted becomes the draft's first example.
+ */
+export function AcceptedList({ surfaces, taken, reference, promote }: { surfaces: AcceptedSurface[]; taken: ReadonlySet<string>; reference: string; promote: (surface: AcceptedSurface) => Promise<string | null> }) {
+  const [open, setOpen] = useState<string | null>(null);
+  const [problem, setProblem] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  if (surfaces.length === 0) return null;
+  return (
+    <section className="cl-blocks" aria-labelledby="cl-accepted-title" data-testid="accepted-list">
+      <h3 className="cl-label" id="cl-accepted-title">
+        From a block you accepted in Build
+      </h3>
+      <p className="cl-dim">Surfaces this project accepted in Build that are exactly a {reference} block’s output. Promoting one makes a draft that opens with what you accepted; the surface and the block do not change.</p>
+      <ul className="cl-list">
+        {surfaces.map((s) => (
+          <li key={s.surface} className="cl-block" data-testid={`accepted-${s.surface}`}>
+            <span className="cl-item__name">{s.name}</span>
+            <span className="cl-item__summary">
+              Made with the {s.block.name} block, v{s.block.version}.
+            </span>
+            {open === s.surface ? (
+              <PromoteConfirm
+                block={s.block}
+                build={s}
+                taken={taken}
+                reference={reference}
+                busy={busy}
+                problem={problem}
+                cancel={() => {
+                  setOpen(null);
+                  setProblem(null);
+                }}
+                confirm={async () => {
+                  setBusy(true);
+                  const p = await promote(s);
+                  setBusy(false);
+                  setProblem(p);
+                  if (!p) setOpen(null);
+                }}
+              />
+            ) : (
+              <button className="cl-tool" onClick={() => setOpen(s.surface)} aria-expanded={false} data-testid={`promote-accepted-${s.surface}`}>
+                Promote to a composition…
+              </button>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function PromoteConfirm({ block, build, taken, reference, busy, problem, cancel, confirm }: { block: BlockDefinition; build?: AcceptedSurface; taken: ReadonlySet<string>; reference: string; busy: boolean; problem: string | null; cancel: () => void; confirm: () => void }) {
   // The same promotion the confirmation would make, on a copy: what is said here is what will happen.
-  const { composition, report } = useMemo(() => promoteBlock(block, { reference, taken }), [block, reference, taken]);
+  const { composition, report } = useMemo(() => promoteBlockFrom(block, reference, taken, build), [block, reference, taken, build]);
   const toResolve = promotionIssues(composition, block.actions ?? [], block.constraints).length;
   return (
     <div className="cl-bar cl-bar--confirm" role="group" aria-labelledby={`cl-promote-${block.id}`} data-testid="promote-confirm">
@@ -81,7 +140,8 @@ function PromoteConfirm({ block, taken, reference, busy, problem, cancel, confir
       <ul className="cl-plain">
         <li>A new draft, “{composition.name}” v1, that {PURPOSE[composition.states[0]!.purpose] ?? words(composition.states[0]!.purpose)}. Nothing is approved or published.</li>
         <li>
-          What the block was given ({composition.data.map((d) => words(String(d.name))).join(", ")}) becomes the data an agent provides; its {composition.scenarios.length === 1 ? "example becomes an example" : `${composition.scenarios.length} examples become examples`}.
+          What the block was given ({composition.data.map((d) => words(String(d.name))).join(", ")}) becomes the data an agent provides; its {composition.scenarios.length === 1 ? "example becomes an example" : `${composition.scenarios.length} examples become examples`}
+          {build ? ", the first being what you accepted in Build" : ""}.
         </li>
         <li data-testid="promote-to-resolve">
           {toResolve === 0 ? "Every action it has can be declared as it is." : `${toResolve} ${toResolve === 1 ? "thing" : "things"} to resolve before it can be approved: buttons and fields whose actions are not declared, or whose ids are computed from data. Nothing is mapped for you.`}
@@ -223,6 +283,12 @@ export function PromotionDetails({ definition, promotion, block, editable, ops, 
     <div className="cl-promo" data-testid="promotion-details" data-open={open}>
       <p className="cl-text" data-testid="promotion-source">
         Promoted on this device from the {promotion.reference} block “{block.name}” ({block.id} v{block.version}). The block is unchanged.
+        {/* D1.3a: in a project, the accepted Build surface it came from, as its provenance proved it. */}
+        {promotion.source && (
+          <span data-testid="promotion-build-source" data-surface={promotion.source.surface}>
+            {" "}It came from the surface you accepted in Build as {promotion.source.surface}; its first example is what you accepted.
+          </span>
+        )}
       </p>
       <p className={open ? "cl-warn" : "cl-ok"} data-testid="promotion-summary" role="status">
         {definition.status === "approved"

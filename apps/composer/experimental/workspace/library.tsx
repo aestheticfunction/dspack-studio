@@ -57,7 +57,8 @@ import { bindingFor, checkVersion, definitionIssues, governorFor, hostFor, loadL
 import { authorityDatabase, contextKey, SAMPLE_CONTEXT, scopedStore, type WorkspaceContext } from "./context";
 import { skipSentence } from "./sample-world";
 import { approveVersion, createDraft, discardDraftVersion, editDraft, plainDataReason, promoteBlockDraft } from "./authoring";
-import { BlockList, mapEdit, PromotionDetails, removeEdit } from "./promotion-panel";
+import { AcceptedList, BlockList, mapEdit, PromotionDetails, removeEdit } from "./promotion-panel";
+import { acceptedSurfaces, promoteAcceptedSurface, type AcceptedSurface } from "./build-blocks";
 import type { BlockDefinition } from "@dspack-studio/composer-core/blocks";
 import { DetailsEditor, ExamplesEditor, ParametersEditor } from "./editors";
 import { applyInputChange, describeInteractionChanges, interactionIssues, withoutMasks } from "./interaction";
@@ -283,7 +284,10 @@ const GUIDE: Array<{ id: string; title: string; detail: string; composition: str
  * public build renders; 1.0 is an opt-in inside this experimental workspace. The workspace is keyed on it, so a
  * switch starts new sessions with their own hosts: a session is one version (composer-core host.ts).
  */
-export function ProtocolWorkspace({ start = "library", context = SAMPLE_CONTEXT }: { start?: Destination; context?: WorkspaceContext } = {}) {
+/** What the open project accepted in Build (D1.3a): its own provenance record and its own examples, handed in by the shell. */
+export type BuildAccepted = { provenance: Record<string, unknown>; examples: ReadonlyArray<{ id?: unknown; name?: unknown; surface?: unknown }> };
+
+export function ProtocolWorkspace({ start = "library", context = SAMPLE_CONTEXT, accepted }: { start?: Destination; context?: WorkspaceContext; accepted?: BuildAccepted } = {}) {
   const [a2uiVersion, setVersion] = useState<A2uiProtocol>(() => {
     try {
       return sessionStorage.getItem(PROTOCOL_KEY) === "1.0" ? "1.0" : "0.9.1";
@@ -305,7 +309,7 @@ export function ProtocolWorkspace({ start = "library", context = SAMPLE_CONTEXT 
     setSwitched({ from: a2uiVersion, to: v });
     setVersion(v);
   };
-  return <LibraryWorkspace key={`${contextKey(context)}|${a2uiVersion}`} context={context} start={where.current} a2uiVersion={a2uiVersion} onVersion={choose} switched={switched} onDestination={(d) => void (where.current = d)} />;
+  return <LibraryWorkspace key={`${contextKey(context)}|${a2uiVersion}`} context={context} accepted={accepted} start={where.current} a2uiVersion={a2uiVersion} onVersion={choose} switched={switched} onDestination={(d) => void (where.current = d)} />;
 }
 
 type Destination = "library" | "playground" | "agents" | "corpus";
@@ -360,7 +364,8 @@ export function LibraryWorkspace({
   switched = null,
   onDestination,
   context = SAMPLE_CONTEXT,
-}: { start?: Destination; a2uiVersion?: A2uiProtocol; onVersion?: (v: A2uiProtocol) => void; switched?: { from: A2uiProtocol; to: A2uiProtocol } | null; onDestination?: (d: Destination) => void; context?: WorkspaceContext } = {}) {
+  accepted,
+}: { start?: Destination; a2uiVersion?: A2uiProtocol; onVersion?: (v: A2uiProtocol) => void; switched?: { from: A2uiProtocol; to: A2uiProtocol } | null; onDestination?: (d: Destination) => void; context?: WorkspaceContext; accepted?: BuildAccepted } = {}) {
   // D1.3a: the context this workspace works in, fixed for its lifetime (the shell keys the workspace on it). The sample
   // keeps everything it had; a project keeps its records under its own id, binds to its design system, and has no
   // Playground, Agents, connection or publication (DESIGN.md, sections 4 and 9).
@@ -462,7 +467,24 @@ export function LibraryWorkspace({
   // The blocks a designer can promote (slice D), read once; null until read.
   const [blocks, setBlocks] = useState<BlockDefinition[] | null>(null);
   // D1.3a: a project promotes only its own accepted Build blocks (unit 5); the sample keeps the packaged reference's.
-  useEffect(() => void (isSample ? promotableBlocks() : Promise.resolve([] as BlockDefinition[])).then(setBlocks, () => setBlocks([])), []);
+  // The blocks of this context's design system, as its binding loads them: the sample offers them to promote; a
+  // project promotes only what it accepted in Build (below), but its promoted drafts are checked against them.
+  useEffect(() => void promotableBlocks(binding).then(setBlocks, () => setBlocks([])), []);
+  // D1.3a (AC54): a project's own accepted Build surfaces that are a block's exact expansion. Read once, from what the
+  // shell handed in for the open project; the sample has none.
+  const [surfaces, setSurfaces] = useState<AcceptedSurface[]>([]);
+  useEffect(() => {
+    if (isSample || !accepted) return;
+    let live = true;
+    acceptedSurfaces(binding, accepted).then(
+      (s) => live && setSurfaces(s),
+      () => live && setSurfaces([]),
+    );
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [promoStatus, setPromoStatus] = useState<{ text: string; tone: "ok" | "bad" } | null>(null);
   // Agent eligibility (safeguards R4): evaluated whenever the library, the selection or the record changes, from
   // the authority as it is now; never stored.
@@ -908,10 +930,16 @@ export function LibraryWorkspace({
   };
 
   /** Slice D: promote a block into a new draft composition, then open it with its "From a block" section. */
-  const promoteNow = async (block: BlockDefinition): Promise<string | null> => {
+  const promoteNow = (block: BlockDefinition) => promoteWith(block.name, (loaded) => promoteBlockDraft(loaded, block, binding.label, deviceStore()));
+  /** D1.3a: an accepted Build surface of this project, promoted the same way, with where it came from recorded. */
+  const promoteSurfaceNow = (surface: AcceptedSurface) => promoteWith(surface.name, (loaded) => promoteAcceptedSurface(loaded, surface, deviceStore()));
+  const promoteWith = async (
+    named: string,
+    run: (loaded: LoadedLibrary) => Promise<{ ok: true; loaded: LoadedLibrary; id: string; version: number; warning?: string } | { ok: false; reason: string }>,
+  ): Promise<string | null> => {
     const current = readyRef.current ?? ready;
     if (!current) return "The library is not loaded.";
-    const r = await promoteBlockDraft(current.loaded, block, binding.label, deviceStore());
+    const r = await run(current.loaded);
     if (!r.ok) return sentence(r.reason);
     const next = adopt(current, r.loaded);
     readyRef.current = next;
@@ -920,8 +948,8 @@ export function LibraryWorkspace({
     setTab("design");
     setSelection(null);
     showInspector();
-    setNotice(r.warning ? { tone: "warn", text: r.warning } : { tone: "ok", text: `“${block.name}” is now a draft composition, v1. The block is unchanged. Resolve what the block’s actions need in the inspector before it can be approved.` });
-    setAnnounce(`Promoted ${block.name} to a draft composition.`);
+    setNotice(r.warning ? { tone: "warn", text: r.warning } : { tone: "ok", text: `“${named}” is now a draft composition, v1. The block is unchanged. Resolve what the block’s actions need in the inspector before it can be approved.` });
+    setAnnounce(`Promoted ${named} to a draft composition.`);
     setTimeout(() => document.getElementById("cl-promotion-section")?.scrollIntoView({ block: "start" }), 120);
     return null;
   };
@@ -1950,7 +1978,7 @@ export function LibraryWorkspace({
         <div data-testid="project-empty">
           <Empty title="No compositions yet">
             Compositions you make in {context.kind === "project" ? `“${context.name}”` : "this project"} are kept in this browser, for this project only. Start one from scratch
-            {blocks && blocks.length > 0 ? ", or from a block you accepted in Build" : ""}.
+            {surfaces.length > 0 ? ", or from a block you accepted in Build" : ""}.
           </Empty>
         </div>
       ) : (
@@ -1993,7 +2021,8 @@ export function LibraryWorkspace({
           {skipSentence(x, ready.loaded.library.entry(x.composition)?.versions[0]?.name ?? sentence(humanize(x.composition)))}
         </p>
       ))}
-      {blocks && <BlockList blocks={blocks} taken={new Set(ready.loaded.library.entries.map((e) => e.id))} reference={binding.label} promote={promoteNow} />}
+      {isSample && blocks && <BlockList blocks={blocks} taken={new Set(ready.loaded.library.entries.map((e) => e.id))} reference={binding.label} promote={promoteNow} />}
+      {!isSample && <AcceptedList surfaces={surfaces} taken={new Set(ready.loaded.library.entries.map((e) => e.id))} reference={binding.label} promote={promoteSurfaceNow} />}
       {/* D1.3a (AC56, DESIGN.md section 11): where a project's compositions are kept, what Export carries, and which
           vocabulary they are checked against. */}
       {!isSample && (
