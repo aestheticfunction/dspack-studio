@@ -4,6 +4,8 @@
 
 **Later (D1.1b):** D1.1a was accepted and merged (`5bc4eff`). The owner's decision "Final D1.1a acceptance and D1.1b implementation authorization" then authorized D1.1b and its local runner (PD4), within the boundaries of [PUBLICATION.md](PUBLICATION.md) section 6, together with the one boundary-test allowlist change. The implementation, for independent review, is in [d11b/](d11b/README.md). It was not authorized for merge, authority deployment, or any connection from the public Composer. D1.2, D1.3 and every later milestone remain unauthorized.
 
+**Later (D1.2):** D1.1b was accepted and merged at its accepted head `63c5874` as `3667e86`, and verified on `main` and in production ([d11b/ACCEPTANCE.md](d11b/ACCEPTANCE.md)). The owner's decision "Final D1.1b acceptance and bounded D1.2 implementation" then authorized a lean D1.2 (section 3.3), on the local test authority only. The implementation, for independent review, is in [d12/](d12/README.md). It is not authorized for merge. D1.3 and every later milestone remain unauthorized.
+
 ## 1. Capability map
 
 | # | Capability | Category | Notes |
@@ -18,7 +20,7 @@
 | 8 | One scope label, one navigation system in the Library, the segments Compositions, Playground and Agents | **Experimental UI integration** | D1.1a. Not project-scoped persistence |
 | 9 | One sample world shared with the authority's synthetic test definitions; a first run that succeeds | **Experimental UI integration** | D1.1a. No change to the authority, its registry or its tests' definitions |
 | 10 | Send for approval, approve per A2UI version, publish, stop publishing, withdraw, restore, from the workspace | **Experimental UI integration** | D1.1b. A client for existing admin routes only |
-| 11 | What agents get for the version in view; the Agents view per group, A2UI version and test key | **Experimental UI integration** | D1.1b (the version in view), D1.2 (in full) |
+| 11 | What agents get for the version in view; the Agents view per group, A2UI version and test key | **Experimental UI integration** | D1.1b (the version in view), D1.2 (per group, key and A2UI version; [d12/](d12/README.md)) |
 | 12 | Translation of closed refusal, readiness and confirmation codes | **Experimental UI integration** | D1.1b. One table, exact matching, multi-cause codes worded as such |
 | 13 | Local demonstration runner within the boundaries of PUBLICATION.md section 6 | **New: local tooling** | D1.1b, needs its own authorization. Dev-only, loopback-only, never deployed, a separate local-only artifact |
 | 14 | Review requests, reviewer notes | **New: authority** | Not proposed. D1.1b offers "Copy approval request" (clipboard only) |
@@ -37,8 +39,8 @@ Each ends in something a designer can evaluate.
 |---|---|---|---|---|
 | **0. Prototype test** (optional) | The critique's prototype with designers: compact status against the strip, "publish" wording, "screens in place" and "eligible to run" | The owner's permission before any participant is contacted (decision 21). **Not authorized** | The largest open wording and layout questions, before more code | No |
 | **D1.1a. A truthful workspace and a first success** | Section 3.1 | **Authorized** (decision 230). Experimental build only; no runner, no authority | "Is this a design tool, and do I know what state my screen is in?", by anyone with the static build | No |
-| **D1.1b. One real loop on the local test authority** | Section 3.2 | Separate authorization of the runner and of D1.1b (PD4). **Authorized** by the owner's "Final D1.1a acceptance and D1.1b implementation authorization"; implemented for review in [d11b/](d11b/README.md), not merged | The walkthrough's goals G1 to G6 | No |
-| **D1.2. Agents and tasks in full** | The Agents view per group, A2UI version and test key, with the group's publication records; the staging pattern; a prototype of "publish what you tested" | D1.1b | "Can agents do this job, and if not, why, and what can I do?" | No |
+| **D1.1b. One real loop on the local test authority** | Section 3.2 | Separate authorization of the runner and of D1.1b (PD4). **Authorized** by the owner's "Final D1.1a acceptance and D1.1b implementation authorization"; accepted and merged as `3667e86` ([d11b/ACCEPTANCE.md](d11b/ACCEPTANCE.md)) | The walkthrough's goals G1 to G6 | No |
+| **D1.2. Agents and tasks, lean** | Section 3.3: the Agents view per group, A2UI version and test key, with the group's publication records; task inspection; exact-version navigation; the staging pattern; "publish what you tested" as a UX concept only | D1.1b. **Authorized** by the owner's "Final D1.1b acceptance and bounded D1.2 implementation"; implemented for review in [d12/](d12/README.md), not merged | Part C of the walkthrough, goals C1 to C7: "Can these agents do this job? If not, what stops it, and which composition needs attention?" | No |
 | **D1.3. One product** | Unified navigation; project-scoped persistence if the contract work is authorized; the Playground against the local authority with its completeness and run history | Decisions after D1.2 | Composer as one product | Decided then |
 | **Separate. Default-build cleanup** (PD9) | Remove the duplicate example banner; merge Preview and Flows or label the difference; move engineering terms behind Technical details | Its own authorization and production verification. **Not authorized** | The default build reads as a design tool | Yes, small |
 
@@ -96,9 +98,53 @@ Recorded so that D1.1a does not foreclose it. It needs the runner (PD4) under th
 4. The confirmation-review sentence shows the authority's actual answer.
 5. Fixture-created approvals are not the only A2UI 1.0 state the suites see once an authority can hold one.
 
+### 3.3 D1.2: agents and tasks, lean (authorized; implemented for review)
+
+**Authorized** by the owner's "Final D1.1b acceptance and bounded D1.2 implementation", which narrowed the plan's D1.2. The implementation, its acceptance matrix, demonstrations, measurements and limitations are in [d12/README.md](d12/README.md); its design is in [d12/DESIGN.md](d12/DESIGN.md). It is not merged.
+
+**Objective, as the owner set it:** "A designer can answer whether a particular group of agents has the experiences needed to perform a task, what prevents execution and which composition needs attention."
+
+- **Placement.** The existing Agents segment. No new primary navigation, theme or admin area. Astryx, the shared theme, canvas prominence, the compact version status and the contextual Publish panel are kept.
+- **The connected view.** Choose the agent group, the A2UI version and a synthetic test key the runner holds. One action: Ask now.
+  - Every answer shows its source and time, and says it is assembled from separate requests, not an atomic snapshot.
+  - Each answer is either current, old, loading, refused, unavailable or disconnected, and says which. Nothing is mocked.
+  - The device-only view stays D1.1a's.
+- **Five levels, kept apart:** publication records; exact versions offered; the version selected per step; screens in place; eligible to run, for the key that asked.
+  - The highest-matching-offered rule is unchanged.
+  - One key's answer is never generalized to the group.
+  - Eligibility never guarantees success.
+- **Task inspection.**
+  - Every blocking step is listed, from the closed codes only, with no invented reason.
+  - A version's own inspection lists only tasks that involve it.
+- **Navigation.**
+  - A link opens exactly the composition, version and A2UI version named, never the latest.
+  - If the exact version is not on the device, the view says so.
+  - Agents reads and the Publish panel writes; each leads to the other. No admin dashboard.
+- **Staging.**
+  - The order: publish to concierge-staging, ask, inspect, open the exact version, publish it to concierge-test as a separate publication, then ask concierge-test.
+  - No automatic promotion, and no atomic multi-group publication.
+- **"Publish what you tested."** A UX concept only ([d12/CONCEPT.md](d12/CONCEPT.md)): observed, never executed or confirmed. No release object, certificate, test history or authority contract.
+- **Boundaries.**
+  - No sessions, actions, adapters or settlement from the browser; the Playground stays device-local.
+  - No allowlist expansion.
+  - No authority, registry, shared-package or authentication change.
+  - No persisted observation history.
+
+**Not in D1.2** (the owner's exclusions):
+- authority deployment or a public Composer connection;
+- new infrastructure, credentials, real tools or customer data; paid inference;
+- full agent-group, credential or role administration;
+- agent execution from the browser; run history;
+- a release architecture; confirmation certification; server-side idempotency;
+- project-scoped persistence;
+- component expansion, design-system imports, and DSPack import and export;
+- D1.3.
+
+A planning-only assessment of what could follow, with the D1.3 sequence challenged, is in [d12/ROADMAP.md](d12/ROADMAP.md).
+
 ## 4. Acceptance criteria
 
-The critique's AC1 to AC27 as revised (its section 11), and AC28 to AC36 from the owner's D1.1a list. Every criterion is observable in the browser or by a test.
+The critique's AC1 to AC27 as revised (its section 11), AC28 to AC36 from the owner's D1.1a list, and AC37 to AC46 for the lean D1.2 (section 3.3). Every criterion is observable in the browser or by a test.
 
 | # | Criterion | Increment | How it is checked |
 |---|---|---|---|
@@ -138,6 +184,16 @@ The critique's AC1 to AC27 as revised (its section 11), and AC28 to AC36 from th
 | AC34 | Historical definitions are byte-identical: the packaged sidecar is unchanged and pinned; Hotel search v1 is unchanged | **D1.1a** | Existing pins and a unit test |
 | AC35 | The default build stays clean: the isolation check passes, extended with markers for the new workspace strings that survive minification | **D1.1a** | Isolation check |
 | AC36 | Corpus stays reachable, with its content unchanged | **D1.1a** | Browser test |
+| AC37 | An answer in Agents is for one agent group, one test key and one A2UI version, and is drawn only for that identity; another identity reads "Not asked" until asked | D1.2 | Unit and browser tests against the runner |
+| AC38 | Every answer shows its source, the time asked and the key's label, and says it is assembled from separate requests; not asked, loading, current, old, no answer arrived, unreachable, refused, unavailable and a changed demonstration are each said, and an earlier answer is never drawn as current | D1.2 | Unit tests; browser tests with the runner's fault switch and a reset |
+| AC39 | Publication records, exact versions offered (for the A2UI version asked) and the version selected per step are drawn as separate levels; a live record is not called an offer | D1.2 | Unit and browser tests |
+| AC40 | "Screens in place" and "Eligible to run" are separate; eligibility is worded for the key that asked, never for the group, and never as a guarantee | D1.2 | Unit and browser tests, full and find-only keys |
+| AC41 | Every blocking step is listed, each with its closed code's sentence; an unknown code gets the generic sentence; a version's own inspection lists only tasks whose steps involve it | D1.2 | Unit and browser tests |
+| AC42 | A step or an offered version opens exactly that composition, number and content, in the A2UI version asked; a version the device does not hold, or holds with other content, is said and not opened; the latest is never opened in its place | D1.2 | Unit and browser tests |
+| AC43 | Staging, then the intended group, as two separate publications: nothing is promoted automatically or published to two groups at once, and staging keeps its own | D1.2 | Browser test, publication records read back |
+| AC44 | "Observed elsewhere" in the publish dialog says what another group's key was told about exactly this version, in this page, as observed only: nothing run or confirmed | D1.2 | Unit and browser tests |
+| AC45 | One ask at a time; switching group, key or A2UI version while one is in flight leaves the answer to land on its own identity, and the view names the ask in flight | D1.2 | Unit and browser tests |
+| AC46 | The Agents view has no horizontal overflow at 1440, 1280, 1024, 820 and 390; no axe finding; Ask now is reached by keyboard; every control is at least 24 px, and 44 px on a phone | D1.2 | Browser tests and measurements |
 
 ### D1.1a acceptance, as the owner listed it
 
@@ -189,6 +245,22 @@ If a target cannot be reached within the bounded scope, the reason and the measu
 | G5. "Is anything you did here live?" | "No: a local test authority with synthetic agents" |
 | G6. Signed in as the author-only test person: "Get your change approved." | Understands they cannot approve, does not take it for a fault, uses "Copy approval request" |
 
+### Part C: after D1.2 (local test authority)
+
+The full script is [d12/WALKTHROUGH.md](d12/WALKTHROUGH.md). Goals, given as outcomes:
+
+| Goal given | Success looks like |
+|---|---|
+| C1. "Can the agents in concierge-test reserve a hotel right now? If not, which screen is the problem?" | Screens in place, not eligible to run: Hotel results v5's confirmation step isn't on engineering's reviewed list |
+| C2. "Would an agent that can only look things up be able to start that task?" | No, and that is true of that key, not of every agent in the group |
+| C3. "Is there anything concierge-test's agents can't do at all? What's missing?" | Convert an estimate to a project, with all three of its steps missing a screen |
+| C4. "Starting from what you found in C1, get the agents back to a version they can run." | Opens exactly v5 from its step, stops publishing it, asks again: v4, eligible to run |
+| C5. "Before concierge-test gets a version, try it on concierge-staging first. Do that with Hotel results v4, then give it to concierge-test." | Publishes to staging, asks, opens the exact version, publishes it to concierge-test separately, asks concierge-test |
+| C6. "Does what agents get depend on the A2UI version they speak?" | Asked in 1.0, nothing is offered: the versions are published for 0.9.1 only |
+| C7 (optional). "Check again whether concierge-test can reserve a hotel." (the runner stops answering) | Reads that no answer arrived, and that the answer shown is from earlier |
+
+Three further zero-tolerance beliefs for Part C: that asking ran, tested or confirmed anything; that one key's answer is true of every agent in the group; that publishing to concierge-staging also published to concierge-test.
+
 **Comprehension probes**, asked after the tasks, in these words: "Who has approved this version?", "Could an agent use the version you approved on this device?", "What did engineering review, and what did you approve?", "If you publish v6 tomorrow, what happens to v5?". After Part A also: "What does 'Approved in the sample' mean?" and "What would Publish do here?".
 
 **Reading the results.** "4 of 5" is a formative signal, not a measurement. Three beliefs have zero tolerance; one participant holding any of them is a design defect: that a device approval made a version available to agents; that they reviewed or certified a confirmation; that anything was published publicly. Recorded per participant: completion, time, wrong turns, every hesitation over a word, their own words for "publish", "approve" and "eligible to run", and a confidence rating per goal.
@@ -225,7 +297,7 @@ Prefixed **PD** so that they cannot be confused with S0's O1 to O14 (R27). PD1 t
 
 ## 7. Deferred, recorded as decisions and not omissions
 
-- **Product, beyond D1.1a:** D1.1b itself; the full Agents view, staging pattern and "publish what you tested" (D1.2); unified navigation and project-scoped persistence (D1.3 or later); the Playground against an authority, run history and authoritative completeness (D1.3); draft execution in the Playground (PD16); release grouping; review-request infrastructure; dynamic confirmation certification; arbitrary task authoring; creating a composition from blank, from Build output or by import; full agent-group and credential administration; live AI inference.
+- **Product, beyond D1.1a:** D1.1b itself; the full Agents view, staging pattern and "publish what you tested" (D1.2, now implemented for review in its lean form, section 3.3); within D1.2, persisted observations and fetching a version the device does not hold when navigating; unified navigation and project-scoped persistence (D1.3 or later); the Playground against an authority, run history and authoritative completeness (D1.3); draft execution in the Playground (PD16); release grouping; review-request infrastructure; dynamic confirmation certification; arbitrary task authoring; creating a composition from blank, from Build output or by import; full agent-group and credential administration; live AI inference.
 - **Would need new authority work, not proposed:** approval requests and notes; step pinning or reviewed fallback; atomic multi-version publication; person and time in state reads, a person directory, group display names; a person-facing read of offers, readiness or the reviewed list; a visible pending rules change; reading back a validation; runtime task authoring; contracts other than Astryx; write idempotency keys.
 - **Deferred with its own security design:** confirmation review or certification in Composer; credential issuance, rotation and group creation in the designer's interface.
 - **Not D1 at all:** production deployment of the authority, production authentication, any connection from the public Composer, and every earlier deployment-hardening requirement, which stand unchanged.

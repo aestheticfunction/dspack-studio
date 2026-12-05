@@ -1,0 +1,9 @@
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+Agents on the local test authority         out-local=1 out-experimental=0 out=0
+Ask now waits until that answer arrives    out-local=1 out-experimental=0 out=0
+Observed elsewhere                         out-local=1 out-experimental=0 out=0
+Trying a version in staging first          out-local=1 out-experimental=0 out=0
+Put together from separate requests        out-local=1 out-experimental=0 out=0
+agents-asking-other                        out-local=1 out-experimental=0 out=0
+publish-observed-elsewhere                 out-local=1 out-experimental=0 out=0
+agents-cannot-open-                        out-local=1 out-experimental=0 out=0

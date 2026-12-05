@@ -1,0 +1,381 @@
+[WebServer] 
+[WebServer] > composer-runner@0.1.0 start <repo>/apps/composer-runner
+[WebServer] > node ../authority/scripts/prepare-gates.mjs && tsx src/main.ts -- --product-port 4517 --harness-port 4518
+[WebServer] 
+
+[WebServer] prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+
+
+Running 12 tests using 1 worker
+
+[1/12] [composer-local] › e2e/composer-local-agents.spec.ts:116:1 › ready and eligible with the full key; screens in place but not eligible with the find-only key; each answer is its own key's
+[WebServer] composer-runner: seeded demonstration 48ac0870 at 2026-12-05T15:18:32.468Z
+[WebServer] composer-runner: product on http://127.0.0.1:4517, harness on http://127.0.0.1:4518
+
+[WebServer] composer-runner: open http://127.0.0.1:4518/ (the product alone is at http://127.0.0.1:4517/)
+
+  1) [composer-local] › e2e/composer-local-agents.spec.ts:116:1 › ready and eligible with the full key; screens in place but not eligible with the find-only key; each answer is its own key's 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('agents-connected')
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 30000ms
+      - waiting for getByTestId('agents-connected')
+
+
+      94 |   await openLibrary(page);
+      95 |   await page.getByTestId("seg-agents").click();
+    > 96 |   await expect(page.getByTestId("agents-connected")).toBeVisible();
+         |                                                      ^
+      97 |   await expect(page.getByTestId("agents-group")).toHaveValue("concierge-test");
+      98 | }
+      99 | const view = (page: Page) => page.getByTestId("agents-connected");
+        at openAgents (<repo>/e2e/composer-local-agents.spec.ts:96:54)
+        at <repo>/e2e/composer-local-agents.spec.ts:121:3
+
+    Error Context: test-results/composer-local-agents-read-483c4-ach-answer-is-its-own-key-s-composer-local/error-context.md
+
+
+[2/12] [composer-local] › e2e/composer-local-agents.spec.ts:165:1 › several blocked steps are all listed; v5 without a reviewed confirmation step; v4 stays offered; stop publishing v5 and v4 is selected again
+[WebServer] composer-runner: seeded demonstration 8f044978 at 2026-12-05T15:19:06.079Z
+
+  2) [composer-local] › e2e/composer-local-agents.spec.ts:165:1 › several blocked steps are all listed; v5 without a reviewed confirmation step; v4 stays offered; stop publishing v5 and v4 is selected again 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('agents-connected')
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 30000ms
+      - waiting for getByTestId('agents-connected')
+
+
+      94 |   await openLibrary(page);
+      95 |   await page.getByTestId("seg-agents").click();
+    > 96 |   await expect(page.getByTestId("agents-connected")).toBeVisible();
+         |                                                      ^
+      97 |   await expect(page.getByTestId("agents-group")).toHaveValue("concierge-test");
+      98 | }
+      99 | const view = (page: Page) => page.getByTestId("agents-connected");
+        at openAgents (<repo>/e2e/composer-local-agents.spec.ts:96:54)
+        at <repo>/e2e/composer-local-agents.spec.ts:168:3
+
+    Error Context: test-results/composer-local-agents-seve-88b6a-v5-and-v4-is-selected-again-composer-local/error-context.md
+
+
+[3/12] [composer-local] › e2e/composer-local-agents.spec.ts:214:1 › published for A2UI 0.9.1 and not offered in 1.0; the 0.9.1 answer is kept for 0.9.1
+[WebServer] composer-runner: seeded demonstration 267278e6 at 2026-12-05T15:19:39.377Z
+
+  3) [composer-local] › e2e/composer-local-agents.spec.ts:214:1 › published for A2UI 0.9.1 and not offered in 1.0; the 0.9.1 answer is kept for 0.9.1 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('agents-connected')
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 30000ms
+      - waiting for getByTestId('agents-connected')
+
+
+      94 |   await openLibrary(page);
+      95 |   await page.getByTestId("seg-agents").click();
+    > 96 |   await expect(page.getByTestId("agents-connected")).toBeVisible();
+         |                                                      ^
+      97 |   await expect(page.getByTestId("agents-group")).toHaveValue("concierge-test");
+      98 | }
+      99 | const view = (page: Page) => page.getByTestId("agents-connected");
+        at openAgents (<repo>/e2e/composer-local-agents.spec.ts:96:54)
+        at <repo>/e2e/composer-local-agents.spec.ts:215:3
+
+    Error Context: test-results/composer-local-agents-publ-b0af7--1-answer-is-kept-for-0-9-1-composer-local/error-context.md
+
+
+[4/12] [composer-local] › e2e/composer-local-agents.spec.ts:236:1 › staging first: a composition missing in one group; open the exact version; publish it to the intended group separately; observe that group
+[WebServer] composer-runner: seeded demonstration 94ab0268 at 2026-12-05T15:20:12.582Z
+
+  4) [composer-local] › e2e/composer-local-agents.spec.ts:236:1 › staging first: a composition missing in one group; open the exact version; publish it to the intended group separately; observe that group 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('agents-connected')
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 30000ms
+      - waiting for getByTestId('agents-connected')
+
+
+      94 |   await openLibrary(page);
+      95 |   await page.getByTestId("seg-agents").click();
+    > 96 |   await expect(page.getByTestId("agents-connected")).toBeVisible();
+         |                                                      ^
+      97 |   await expect(page.getByTestId("agents-group")).toHaveValue("concierge-test");
+      98 | }
+      99 | const view = (page: Page) => page.getByTestId("agents-connected");
+        at openAgents (<repo>/e2e/composer-local-agents.spec.ts:96:54)
+        at <repo>/e2e/composer-local-agents.spec.ts:241:3
+
+    Error Context: test-results/composer-local-agents-stag-cd36d-parately-observe-that-group-composer-local/error-context.md
+
+
+[5/12] [composer-local] › e2e/composer-local-agents.spec.ts:290:1 › navigation opens only the exact version: a different v5 on this device is said, and nothing else is opened
+[WebServer] composer-runner: seeded demonstration 9bf6cb49 at 2026-12-05T15:20:46.141Z
+
+  5) [composer-local] › e2e/composer-local-agents.spec.ts:290:1 › navigation opens only the exact version: a different v5 on this device is said, and nothing else is opened 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.click: Test timeout of 45000ms exceeded.
+    Call log:
+      - waiting for getByTestId('agents-ask')
+
+
+      102 | const step = (page: Page, t: string, s: string) => task(page, t).locator(`[data-step="${s}"]`);
+      103 | async function ask(page: Page) {
+    > 104 |   await page.getByTestId("agents-ask").click();
+          |                                        ^
+      105 |   await expect(view(page)).toHaveAttribute("data-freshness", "current", { timeout: 60_000 });
+      106 |   await expect(answer(page)).toBeVisible();
+      107 | }
+        at ask (<repo>/e2e/composer-local-agents.spec.ts:104:40)
+        at <repo>/e2e/composer-local-agents.spec.ts:309:9
+
+    Error Context: test-results/composer-local-agents-navi-c0a6d--and-nothing-else-is-opened-composer-local/error-context.md
+
+
+[6/12] [composer-local] › e2e/composer-local-agents.spec.ts:320:1 › a lost observation keeps the earlier answer, dated, as not current; Ask now recovers; a changed publication makes an answer old
+[WebServer] composer-runner: seeded demonstration f301c9b6 at 2026-12-05T15:21:31.684Z
+
+  6) [composer-local] › e2e/composer-local-agents.spec.ts:320:1 › a lost observation keeps the earlier answer, dated, as not current; Ask now recovers; a changed publication makes an answer old 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('agents-connected')
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 30000ms
+      - waiting for getByTestId('agents-connected')
+
+
+      94 |   await openLibrary(page);
+      95 |   await page.getByTestId("seg-agents").click();
+    > 96 |   await expect(page.getByTestId("agents-connected")).toBeVisible();
+         |                                                      ^
+      97 |   await expect(page.getByTestId("agents-group")).toHaveValue("concierge-test");
+      98 | }
+      99 | const view = (page: Page) => page.getByTestId("agents-connected");
+        at openAgents (<repo>/e2e/composer-local-agents.spec.ts:96:54)
+        at <repo>/e2e/composer-local-agents.spec.ts:321:3
+
+    Error Context: test-results/composer-local-agents-a-lo-6c3f4-ication-makes-an-answer-old-composer-local/error-context.md
+
+
+[7/12] [composer-local] › e2e/composer-local-agents.spec.ts:346:1 › the demonstration changes: nothing asked before is drawn as this session's
+[WebServer] composer-runner: seeded demonstration b197ba87 at 2026-12-05T15:22:05.042Z
+
+  7) [composer-local] › e2e/composer-local-agents.spec.ts:346:1 › the demonstration changes: nothing asked before is drawn as this session's 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('agents-connected')
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 30000ms
+      - waiting for getByTestId('agents-connected')
+
+
+      94 |   await openLibrary(page);
+      95 |   await page.getByTestId("seg-agents").click();
+    > 96 |   await expect(page.getByTestId("agents-connected")).toBeVisible();
+         |                                                      ^
+      97 |   await expect(page.getByTestId("agents-group")).toHaveValue("concierge-test");
+      98 | }
+      99 | const view = (page: Page) => page.getByTestId("agents-connected");
+        at openAgents (<repo>/e2e/composer-local-agents.spec.ts:96:54)
+        at <repo>/e2e/composer-local-agents.spec.ts:347:3
+
+    Error Context: test-results/composer-local-agents-the--1467c--is-drawn-as-this-session-s-composer-local/error-context.md
+
+
+[8/12] [composer-local] › e2e/composer-local-agents.spec.ts:357:1 › switching group, key or A2UI version while an ask is in flight: the answer lands on its own identity only
+[WebServer] composer-runner: seeded demonstration 69b71276 at 2026-12-05T15:22:38.346Z
+
+  8) [composer-local] › e2e/composer-local-agents.spec.ts:357:1 › switching group, key or A2UI version while an ask is in flight: the answer lands on its own identity only 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('agents-connected')
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 30000ms
+      - waiting for getByTestId('agents-connected')
+
+
+      94 |   await openLibrary(page);
+      95 |   await page.getByTestId("seg-agents").click();
+    > 96 |   await expect(page.getByTestId("agents-connected")).toBeVisible();
+         |                                                      ^
+      97 |   await expect(page.getByTestId("agents-group")).toHaveValue("concierge-test");
+      98 | }
+      99 | const view = (page: Page) => page.getByTestId("agents-connected");
+        at openAgents (<repo>/e2e/composer-local-agents.spec.ts:96:54)
+        at <repo>/e2e/composer-local-agents.spec.ts:366:3
+
+    Error Context: test-results/composer-local-agents-swit-f0957-ds-on-its-own-identity-only-composer-local/error-context.md
+
+
+[9/12] [composer-local] › e2e/composer-local-agents.spec.ts:401:1 › the device's own evaluation stays, closed, under the group's answer; Agents and the Publish panel lead to each other
+[WebServer] composer-runner: seeded demonstration 5961833e at 2026-12-05T15:23:11.687Z
+
+  9) [composer-local] › e2e/composer-local-agents.spec.ts:401:1 › the device's own evaluation stays, closed, under the group's answer; Agents and the Publish panel lead to each other 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('agents-connected')
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 30000ms
+      - waiting for getByTestId('agents-connected')
+
+
+      94 |   await openLibrary(page);
+      95 |   await page.getByTestId("seg-agents").click();
+    > 96 |   await expect(page.getByTestId("agents-connected")).toBeVisible();
+         |                                                      ^
+      97 |   await expect(page.getByTestId("agents-group")).toHaveValue("concierge-test");
+      98 | }
+      99 | const view = (page: Page) => page.getByTestId("agents-connected");
+        at openAgents (<repo>/e2e/composer-local-agents.spec.ts:96:54)
+        at <repo>/e2e/composer-local-agents.spec.ts:402:3
+
+    Error Context: test-results/composer-local-agents-the--12619-sh-panel-lead-to-each-other-composer-local/error-context.md
+
+
+[10/12] [composer-local] › e2e/composer-local-agents.spec.ts:434:3 › the Agents view at 1440 px: no axe finding, no overflow, keyboard to Ask now, targets of 44 px on a phone
+[WebServer] composer-runner: seeded demonstration 9dce6cb5 at 2026-12-05T15:23:45.028Z
+
+  10) [composer-local] › e2e/composer-local-agents.spec.ts:434:3 › the Agents view at 1440 px: no axe finding, no overflow, keyboard to Ask now, targets of 44 px on a phone 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('agents-connected')
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 30000ms
+      - waiting for getByTestId('agents-connected')
+
+
+      94 |   await openLibrary(page);
+      95 |   await page.getByTestId("seg-agents").click();
+    > 96 |   await expect(page.getByTestId("agents-connected")).toBeVisible();
+         |                                                      ^
+      97 |   await expect(page.getByTestId("agents-group")).toHaveValue("concierge-test");
+      98 | }
+      99 | const view = (page: Page) => page.getByTestId("agents-connected");
+        at openAgents (<repo>/e2e/composer-local-agents.spec.ts:96:54)
+        at <repo>/e2e/composer-local-agents.spec.ts:436:5
+
+    Error Context: test-results/composer-local-agents-the--99656-targets-of-44-px-on-a-phone-composer-local/error-context.md
+
+
+[11/12] [composer-local] › e2e/composer-local-agents.spec.ts:434:3 › the Agents view at 820 px: no axe finding, no overflow, keyboard to Ask now, targets of 44 px on a phone
+[WebServer] composer-runner: seeded demonstration 029da3c6 at 2026-12-05T15:24:18.308Z
+
+  11) [composer-local] › e2e/composer-local-agents.spec.ts:434:3 › the Agents view at 820 px: no axe finding, no overflow, keyboard to Ask now, targets of 44 px on a phone 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('agents-connected')
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 30000ms
+      - waiting for getByTestId('agents-connected')
+
+
+      94 |   await openLibrary(page);
+      95 |   await page.getByTestId("seg-agents").click();
+    > 96 |   await expect(page.getByTestId("agents-connected")).toBeVisible();
+         |                                                      ^
+      97 |   await expect(page.getByTestId("agents-group")).toHaveValue("concierge-test");
+      98 | }
+      99 | const view = (page: Page) => page.getByTestId("agents-connected");
+        at openAgents (<repo>/e2e/composer-local-agents.spec.ts:96:54)
+        at <repo>/e2e/composer-local-agents.spec.ts:436:5
+
+    Error Context: test-results/composer-local-agents-the--8efb0-targets-of-44-px-on-a-phone-composer-local/error-context.md
+
+
+[12/12] [composer-local] › e2e/composer-local-agents.spec.ts:434:3 › the Agents view at 390 px: no axe finding, no overflow, keyboard to Ask now, targets of 44 px on a phone
+[WebServer] composer-runner: seeded demonstration bb758fa0 at 2026-12-05T15:24:51.474Z
+
+  12) [composer-local] › e2e/composer-local-agents.spec.ts:434:3 › the Agents view at 390 px: no axe finding, no overflow, keyboard to Ask now, targets of 44 px on a phone 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('agents-connected')
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 30000ms
+      - waiting for getByTestId('agents-connected')
+
+
+      94 |   await openLibrary(page);
+      95 |   await page.getByTestId("seg-agents").click();
+    > 96 |   await expect(page.getByTestId("agents-connected")).toBeVisible();
+         |                                                      ^
+      97 |   await expect(page.getByTestId("agents-group")).toHaveValue("concierge-test");
+      98 | }
+      99 | const view = (page: Page) => page.getByTestId("agents-connected");
+        at openAgents (<repo>/e2e/composer-local-agents.spec.ts:96:54)
+        at <repo>/e2e/composer-local-agents.spec.ts:436:5
+
+    Error Context: test-results/composer-local-agents-the--a828c-targets-of-44-px-on-a-phone-composer-local/error-context.md
+
+
+  12 failed
+    [composer-local] › e2e/composer-local-agents.spec.ts:116:1 › ready and eligible with the full key; screens in place but not eligible with the find-only key; each answer is its own key's 
+    [composer-local] › e2e/composer-local-agents.spec.ts:165:1 › several blocked steps are all listed; v5 without a reviewed confirmation step; v4 stays offered; stop publishing v5 and v4 is selected again 
+    [composer-local] › e2e/composer-local-agents.spec.ts:214:1 › published for A2UI 0.9.1 and not offered in 1.0; the 0.9.1 answer is kept for 0.9.1 
+    [composer-local] › e2e/composer-local-agents.spec.ts:236:1 › staging first: a composition missing in one group; open the exact version; publish it to the intended group separately; observe that group 
+    [composer-local] › e2e/composer-local-agents.spec.ts:290:1 › navigation opens only the exact version: a different v5 on this device is said, and nothing else is opened 
+    [composer-local] › e2e/composer-local-agents.spec.ts:320:1 › a lost observation keeps the earlier answer, dated, as not current; Ask now recovers; a changed publication makes an answer old 
+    [composer-local] › e2e/composer-local-agents.spec.ts:346:1 › the demonstration changes: nothing asked before is drawn as this session's 
+    [composer-local] › e2e/composer-local-agents.spec.ts:357:1 › switching group, key or A2UI version while an ask is in flight: the answer lands on its own identity only 
+    [composer-local] › e2e/composer-local-agents.spec.ts:401:1 › the device's own evaluation stays, closed, under the group's answer; Agents and the Publish panel lead to each other 
+    [composer-local] › e2e/composer-local-agents.spec.ts:434:3 › the Agents view at 1440 px: no axe finding, no overflow, keyboard to Ask now, targets of 44 px on a phone 
+    [composer-local] › e2e/composer-local-agents.spec.ts:434:3 › the Agents view at 820 px: no axe finding, no overflow, keyboard to Ask now, targets of 44 px on a phone 
+    [composer-local] › e2e/composer-local-agents.spec.ts:434:3 › the Agents view at 390 px: no axe finding, no overflow, keyboard to Ask now, targets of 44 px on a phone 

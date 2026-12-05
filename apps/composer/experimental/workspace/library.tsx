@@ -85,9 +85,12 @@ import { applyAuthority, restoreApproval, shaOf, withdrawApproval } from "./with
 // its place (next.config.mjs), whose LOCAL_RUNNER is false and which draws nothing and asks nothing.
 import {
   adoptStored,
+  AGENTS_CSS,
   approvalRequest,
   approvedThere,
+  chooseAgents,
   CONNECTED_CSS,
+  ConnectedAgents,
   ConnectedDialog,
   ConnectedPanel,
   copyText,
@@ -100,6 +103,7 @@ import {
   viewOf,
   type DialogSpec,
   type Outcome as ConnectedOutcome,
+  type Reference as ConnectedReference,
 } from "./connected";
 
 type Json = Record<string, any>;
@@ -303,6 +307,23 @@ export function ProtocolWorkspace({ start = "library" }: { start?: Destination }
 
 type Destination = "library" | "playground" | "agents" | "corpus";
 
+/**
+ * This device's own evaluation in the Agents segment (D1.1a). Connected (D1.2), it is kept, closed, under the group's
+ * answer: what the Playground on this device can use is a different question from what a group's agents are told.
+ */
+function DeviceEvaluation({ connected, a2uiVersion, children }: { connected: boolean; a2uiVersion: A2uiProtocol; children: ReactNode }) {
+  if (!connected) return <>{children}</>;
+  return (
+    <details className="cl-tech cl-agents__device" data-testid="agents-device">
+      <summary>What the Playground on this device can use</summary>
+      <p className="cl-dim" data-testid="agents-device-scope">
+        A local evaluation, from this device&rsquo;s approvals, for A2UI {a2uiVersion}: which versions a simulated agent in the Playground could use now. It is not the authority&rsquo;s answer, and no group&rsquo;s agents see it.
+      </p>
+      {children}
+    </details>
+  );
+}
+
 /** The workspace's three segments (D1.1a, item 7). The Corpus is reference material, reached from the Compositions panel. */
 const SEGMENTS: Array<[Destination, string]> = [
   ["library", "Compositions"],
@@ -477,6 +498,14 @@ export function LibraryWorkspace({
   useEffect(() => setSlot(document.getElementById("cl-header-slot")), []);
   // A notice is about the composition it was said for (T10).
   useEffect(() => setNotice(null), [prefs.composition]);
+  // D1.2: a version opened from the Agents view says which answer it was opened from, once it is in view.
+  const [fromAgents, setFromAgents] = useState<string | null>(null);
+  useEffect(() => {
+    if (!fromAgents) return;
+    setNotice({ tone: "ok", text: fromAgents });
+    setAnnounce(fromAgents);
+    setFromAgents(null);
+  }, [fromAgents, prefs.composition, prefs.version]);
 
   // Load: the packaged versions, each checked under the packaged rules, a host per version.
   useEffect(() => {
@@ -2597,6 +2626,10 @@ export function LibraryWorkspace({
                 open={openConnected}
                 notify={notifyConnected}
                 onOpenVersion={(v) => persist({ ...prefs, version: v, scenario: null, state: null })}
+                onAgents={(group, key) => {
+                  chooseAgents(group, key);
+                  setDestination("agents");
+                }}
               />
             ) : (
             <>
@@ -3016,14 +3049,43 @@ export function LibraryWorkspace({
         {/* D1.1a, item 7: the Agents segment replaces the Compositions panel's Agents tab. It is a local evaluation,
             labelled as such: what a simulated agent on this device could use now, never an authority's answer. */}
         <section className="cl-agents" aria-labelledby="cl-agents-title" data-testid="agents-view">
-          <h1 className="cl-h cl-agents__title" id="cl-agents-title">
-            Agents on this device
-          </h1>
-          <p className="cl-dim" data-testid="agents-scope">
-            A local evaluation, from this device&rsquo;s approvals: which versions a simulated agent here could use now. It is not an authority&rsquo;s answer. Nothing is published, and no agent outside this page sees any of it.
-          </p>
-          {/* Approvals are per A2UI version, so the evaluation names the one it is for. */}
-          <p className="cl-agents__protocol">{protocolControl("Evaluated for A2UI")}</p>
+          {/* D1.2: connected to the local test authority, the segment answers for a group's agents first; this device's
+              own evaluation stays, closed, below. The device-only build draws only the evaluation, as before. */}
+          {connectedOn && connection && cstate ? (
+            <ConnectedAgents
+              conn={connection}
+              state={cstate}
+              protocol={a2uiVersion}
+              protocolControl={protocolControl("A2UI")}
+              names={compositionName}
+              device={(composition: string, version: number) => {
+                const v = ready.loaded.library.get(composition, version);
+                return v ? { status: v.status, sha: v.status === "approved" ? ready.shas.get(versionKey(composition, version)) : undefined } : null;
+              }}
+              open={(r: ConnectedReference, why: string) => {
+                // Exactly this version: the Agents view calls this only when the device holds this number with this
+                // content. Its Publish panel, in the A2UI version the answer was for (the one in view).
+                persist({ ...prefs, composition: r.composition, version: r.version, scenario: null, state: null, panel: "inspector" });
+                setLeftView("compositions");
+                setTab("publish");
+                setDestination("library");
+                setOpen(layout === "wide" ? { library: true, inspector: true } : { library: false, inspector: true });
+                setFromAgents(`Opened ${compositionName(r.composition) ?? r.composition} v${r.version} from Agents: exactly the version ${why}.`);
+              }}
+            />
+          ) : (
+            <>
+              <h1 className="cl-h cl-agents__title" id="cl-agents-title">
+                Agents on this device
+              </h1>
+              <p className="cl-dim" data-testid="agents-scope">
+                A local evaluation, from this device&rsquo;s approvals: which versions a simulated agent here could use now. It is not an authority&rsquo;s answer. Nothing is published, and no agent outside this page sees any of it.
+              </p>
+              {/* Approvals are per A2UI version, so the evaluation names the one it is for. */}
+              <p className="cl-agents__protocol">{protocolControl("Evaluated for A2UI")}</p>
+            </>
+          )}
+          <DeviceEvaluation connected={connectedOn && !!connection && !!cstate} a2uiVersion={a2uiVersion}>
           <DiscoveryPanel
             last={discoveryLast}
             setLast={setDiscoveryLast}
@@ -3059,6 +3121,7 @@ export function LibraryWorkspace({
               if (v) void testInPlayground(v);
             }}
           />
+          </DeviceEvaluation>
         </section>
         <div className="cl-sr" aria-live="polite">
           {announce}
@@ -3674,6 +3737,7 @@ function Frame({ layout, mode, top, open, paired = false, dest, children }: { la
     >
       <style>{CSS}</style>
       {CONNECTED_CSS ? <style>{CONNECTED_CSS}</style> : null}
+      {AGENTS_CSS ? <style>{AGENTS_CSS}</style> : null}
       <div className="cl-body">{children}</div>
     </div>
   );

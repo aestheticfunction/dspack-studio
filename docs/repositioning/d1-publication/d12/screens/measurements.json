@@ -1,0 +1,253 @@
+[
+  {
+    "scene": "not asked",
+    "width": "1440×900",
+    "overflow": 0,
+    "innerHorizontalScrollers": [
+      "discovery-json"
+    ],
+    "viewWidth": 760,
+    "viewLeft": 16,
+    "askTop": 230,
+    "askHeight": 40,
+    "answerTop": null,
+    "firstTaskTop": null,
+    "targets": 5,
+    "under44": [
+      "agents-group (42)",
+      "agents-key (42)",
+      "a2ui-version-select (40)",
+      "agents-ask (40)",
+      "Trying a version in staging first (32)"
+    ],
+    "under24": [],
+    "axe": [],
+    "tabsFromSegmentToAsk": 5
+  },
+  {
+    "scene": "not asked",
+    "width": "1280×800",
+    "overflow": 0,
+    "innerHorizontalScrollers": [
+      "discovery-json"
+    ],
+    "viewWidth": 760,
+    "viewLeft": 16,
+    "askTop": 230,
+    "askHeight": 40,
+    "answerTop": null,
+    "firstTaskTop": null,
+    "targets": 5,
+    "under44": [
+      "agents-group (42)",
+      "agents-key (42)",
+      "a2ui-version-select (40)",
+      "agents-ask (40)",
+      "Trying a version in staging first (32)"
+    ],
+    "under24": [],
+    "axe": [],
+    "tabsFromSegmentToAsk": 5
+  },
+  {
+    "scene": "not asked",
+    "width": "1024×768",
+    "overflow": 0,
+    "innerHorizontalScrollers": [
+      "discovery-json"
+    ],
+    "viewWidth": 760,
+    "viewLeft": 16,
+    "askTop": 268,
+    "askHeight": 40,
+    "answerTop": null,
+    "firstTaskTop": null,
+    "targets": 5,
+    "under44": [
+      "agents-group (42)",
+      "agents-key (42)",
+      "a2ui-version-select (40)",
+      "agents-ask (40)",
+      "Trying a version in staging first (32)"
+    ],
+    "under24": [],
+    "axe": [],
+    "tabsFromSegmentToAsk": 5
+  },
+  {
+    "scene": "not asked",
+    "width": "820×1180",
+    "overflow": 0,
+    "innerHorizontalScrollers": [
+      "discovery-json"
+    ],
+    "viewWidth": 760,
+    "viewLeft": 16,
+    "askTop": 473,
+    "askHeight": 44,
+    "answerTop": null,
+    "firstTaskTop": null,
+    "targets": 5,
+    "under44": [],
+    "under24": [],
+    "axe": [],
+    "tabsFromSegmentToAsk": 5
+  },
+  {
+    "scene": "not asked",
+    "width": "390×844",
+    "overflow": 0,
+    "innerHorizontalScrollers": [
+      "discovery-json"
+    ],
+    "viewWidth": 358,
+    "viewLeft": 16,
+    "askTop": 554,
+    "askHeight": 44,
+    "answerTop": null,
+    "firstTaskTop": null,
+    "targets": 5,
+    "under44": [],
+    "under24": [],
+    "axe": [],
+    "tabsFromSegmentToAsk": 5
+  },
+  {
+    "scene": "concierge-test, full key, A2UI 0.9.1: asked",
+    "width": "1440×900",
+    "overflow": 0,
+    "innerHorizontalScrollers": [
+      "discovery-json"
+    ],
+    "viewWidth": 760,
+    "viewLeft": 16,
+    "askTop": 230,
+    "askHeight": 40,
+    "answerTop": 405,
+    "firstTaskTop": 484,
+    "targets": 10,
+    "under44": [
+      "agents-group (42)",
+      "agents-key (42)",
+      "a2ui-version-select (40)",
+      "agents-ask (40)",
+      "agents-held-concierge-test-full-0.9.1 (32)",
+      "agents-open-hotel-search-2 (24)",
+      "agents-open-hotel-results-4 (24)",
+      "agents-open-hotel-results-4 (24)",
+      "agents-open-hotel-search-2 (24)",
+      "Trying a version in staging first (32)"
+    ],
+    "under24": [],
+    "axe": [],
+    "askToAnswerMs": 117,
+    "keyMaterialInResponses": false,
+    "keyMaterialInPage": false
+  },
+  {
+    "scene": "concierge-test, full key, A2UI 0.9.1: asked",
+    "width": "1280×800",
+    "overflow": 0,
+    "innerHorizontalScrollers": [
+      "discovery-json"
+    ],
+    "viewWidth": 760,
+    "viewLeft": 16,
+    "askTop": 230,
+    "askHeight": 40,
+    "answerTop": 405,
+    "firstTaskTop": 484,
+    "targets": 10,
+    "under44": [
+      "agents-group (42)",
+      "agents-key (42)",
+      "a2ui-version-select (40)",
+      "agents-ask (40)",
+      "agents-held-concierge-test-full-0.9.1 (32)",
+      "agents-open-hotel-search-2 (24)",
+      "agents-open-hotel-results-4 (24)",
+      "agents-open-hotel-results-4 (24)",
+      "agents-open-hotel-search-2 (24)",
+      "Trying a version in staging first (32)"
+    ],
+    "under24": [],
+    "axe": [],
+    "askToAnswerMs": 126,
+    "keyMaterialInResponses": false,
+    "keyMaterialInPage": false
+  },
+  {
+    "scene": "concierge-test, full key, A2UI 0.9.1: asked",
+    "width": "1024×768",
+    "overflow": 0,
+    "innerHorizontalScrollers": [
+      "discovery-json"
+    ],
+    "viewWidth": 760,
+    "viewLeft": 16,
+    "askTop": 268,
+    "askHeight": 40,
+    "answerTop": 443,
+    "firstTaskTop": 522,
+    "targets": 10,
+    "under44": [
+      "agents-group (42)",
+      "agents-key (42)",
+      "a2ui-version-select (40)",
+      "agents-ask (40)",
+      "agents-held-concierge-test-full-0.9.1 (32)",
+      "agents-open-hotel-search-2 (24)",
+      "agents-open-hotel-results-4 (24)",
+      "agents-open-hotel-results-4 (24)",
+      "agents-open-hotel-search-2 (24)",
+      "Trying a version in staging first (32)"
+    ],
+    "under24": [],
+    "axe": [],
+    "askToAnswerMs": 122,
+    "keyMaterialInResponses": false,
+    "keyMaterialInPage": false
+  },
+  {
+    "scene": "concierge-test, full key, A2UI 0.9.1: asked",
+    "width": "820×1180",
+    "overflow": 0,
+    "innerHorizontalScrollers": [
+      "discovery-json"
+    ],
+    "viewWidth": 760,
+    "viewLeft": 16,
+    "askTop": 473,
+    "askHeight": 44,
+    "answerTop": 664,
+    "firstTaskTop": 743,
+    "targets": 10,
+    "under44": [],
+    "under24": [],
+    "axe": [],
+    "askToAnswerMs": 118,
+    "keyMaterialInResponses": false,
+    "keyMaterialInPage": false
+  },
+  {
+    "scene": "concierge-test, full key, A2UI 0.9.1: asked",
+    "width": "390×844",
+    "overflow": 0,
+    "innerHorizontalScrollers": [
+      "discovery-json"
+    ],
+    "viewWidth": 358,
+    "viewLeft": 16,
+    "askTop": 554,
+    "askHeight": 44,
+    "answerTop": 764,
+    "firstTaskTop": 882,
+    "targets": 10,
+    "under44": [],
+    "under24": [],
+    "axe": [],
+    "askToAnswerMs": 105,
+    "keyMaterialInResponses": false,
+    "keyMaterialInPage": false
+  }
+]

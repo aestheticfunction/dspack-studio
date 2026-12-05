@@ -1,0 +1,155 @@
+[WebServer] 
+[WebServer] > composer-runner@0.1.0 start <repo>/apps/composer-runner
+[WebServer] > node ../authority/scripts/prepare-gates.mjs && tsx src/main.ts -- --product-port 4517 --harness-port 4518
+[WebServer] 
+
+[WebServer] prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+
+
+Running 3 tests using 1 worker
+
+[1/3] [composer-local] › e2e/composer-local-agents.spec.ts:434:3 › the Agents view at 1440 px: no axe finding, no overflow, keyboard to Ask now, targets of 24 px, and 44 px on a phone
+[WebServer] composer-runner: seeded demonstration e0ec5c79 at 2026-12-05T15:32:15.290Z
+
+[WebServer] composer-runner: product on http://127.0.0.1:4517, harness on http://127.0.0.1:4518
+[WebServer] composer-runner: open http://127.0.0.1:4518/ (the product alone is at http://127.0.0.1:4517/)
+
+  1) [composer-local] › e2e/composer-local-agents.spec.ts:434:3 › the Agents view at 1440 px: no axe finding, no overflow, keyboard to Ask now, targets of 24 px, and 44 px on a phone 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 22
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "h": 24,
+    +     "t": "agents-open-hotel-search-2",
+    +     "w": 15,
+    +   },
+    +   Object {
+    +     "h": 24,
+    +     "t": "agents-open-hotel-results-4",
+    +     "w": 15,
+    +   },
+    +   Object {
+    +     "h": 24,
+    +     "t": "agents-open-hotel-results-4",
+    +     "w": 15,
+    +   },
+    +   Object {
+    +     "h": 24,
+    +     "t": "agents-open-hotel-search-2",
+    +     "w": 15,
+    +   },
+    + ]
+
+      459 |       least,
+      460 |     );
+    > 461 |     expect(small).toEqual([]);
+          |                   ^
+      462 |   });
+      463 | }
+      464 |
+        at <repo>/e2e/composer-local-agents.spec.ts:461:19
+
+    Error Context: test-results/composer-local-agents-the--19802--24-px-and-44-px-on-a-phone-composer-local/error-context.md
+
+
+[2/3] [composer-local] › e2e/composer-local-agents.spec.ts:434:3 › the Agents view at 820 px: no axe finding, no overflow, keyboard to Ask now, targets of 24 px, and 44 px on a phone
+[WebServer] composer-runner: seeded demonstration 39ff1620 at 2026-12-05T15:32:19.357Z
+
+  2) [composer-local] › e2e/composer-local-agents.spec.ts:434:3 › the Agents view at 820 px: no axe finding, no overflow, keyboard to Ask now, targets of 24 px, and 44 px on a phone 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 22
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "h": 44,
+    +     "t": "agents-open-hotel-search-2",
+    +     "w": 15,
+    +   },
+    +   Object {
+    +     "h": 44,
+    +     "t": "agents-open-hotel-results-4",
+    +     "w": 15,
+    +   },
+    +   Object {
+    +     "h": 44,
+    +     "t": "agents-open-hotel-results-4",
+    +     "w": 15,
+    +   },
+    +   Object {
+    +     "h": 44,
+    +     "t": "agents-open-hotel-search-2",
+    +     "w": 15,
+    +   },
+    + ]
+
+      459 |       least,
+      460 |     );
+    > 461 |     expect(small).toEqual([]);
+          |                   ^
+      462 |   });
+      463 | }
+      464 |
+        at <repo>/e2e/composer-local-agents.spec.ts:461:19
+
+    Error Context: test-results/composer-local-agents-the--2c5c7--24-px-and-44-px-on-a-phone-composer-local/error-context.md
+
+
+[3/3] [composer-local] › e2e/composer-local-agents.spec.ts:434:3 › the Agents view at 390 px: no axe finding, no overflow, keyboard to Ask now, targets of 24 px, and 44 px on a phone
+[WebServer] composer-runner: seeded demonstration 0adbbe91 at 2026-12-05T15:32:23.446Z
+
+  3) [composer-local] › e2e/composer-local-agents.spec.ts:434:3 › the Agents view at 390 px: no axe finding, no overflow, keyboard to Ask now, targets of 24 px, and 44 px on a phone 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 22
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "h": 44,
+    +     "t": "agents-open-hotel-search-2",
+    +     "w": 15,
+    +   },
+    +   Object {
+    +     "h": 44,
+    +     "t": "agents-open-hotel-results-4",
+    +     "w": 15,
+    +   },
+    +   Object {
+    +     "h": 44,
+    +     "t": "agents-open-hotel-results-4",
+    +     "w": 15,
+    +   },
+    +   Object {
+    +     "h": 44,
+    +     "t": "agents-open-hotel-search-2",
+    +     "w": 15,
+    +   },
+    + ]
+
+      459 |       least,
+      460 |     );
+    > 461 |     expect(small).toEqual([]);
+          |                   ^
+      462 |   });
+      463 | }
+      464 |
+        at <repo>/e2e/composer-local-agents.spec.ts:461:19
+
+    Error Context: test-results/composer-local-agents-the--ecbd1--24-px-and-44-px-on-a-phone-composer-local/error-context.md
+
+
+  3 failed
+    [composer-local] › e2e/composer-local-agents.spec.ts:434:3 › the Agents view at 1440 px: no axe finding, no overflow, keyboard to Ask now, targets of 24 px, and 44 px on a phone 
+    [composer-local] › e2e/composer-local-agents.spec.ts:434:3 › the Agents view at 820 px: no axe finding, no overflow, keyboard to Ask now, targets of 24 px, and 44 px on a phone 
+    [composer-local] › e2e/composer-local-agents.spec.ts:434:3 › the Agents view at 390 px: no axe finding, no overflow, keyboard to Ask now, targets of 24 px, and 44 px on a phone 

@@ -234,10 +234,13 @@ describe("what agents get: the five levels (PD19)", () => {
     expect(l.tasks[0]!.confirmation?.text).toBe("Missing a screen: no version is selected for the step that commits.");
   });
 
-  it("AC22: a find-only key's refusal is held as that key's answer, not as the task's", () => {
+  it("AC22: a find-only key's refusal is held as that key's answer, never as a task of this version (D1.2)", () => {
+    // A refused check carries no steps, so whether the task involves this composition is not known: it is counted for
+    // the key, and not listed among this version's tasks, where an unrelated task must not appear.
     const l = levelsOf(observation({ key: "find-only", taskRefused: "forbidden" }), final(4), A, pubs([{}]), () => undefined);
     expect(l.offered).toBe(true);
-    expect(l.tasks[0]).toMatchObject({ refused: "forbidden", ready: false, executable: false, step: null });
+    expect(l.tasks).toEqual([]);
+    expect(l.unanswered).toEqual([{ task: "hotel-booking", title: "Hotel booking", code: "forbidden" }]);
   });
 
   it("offered means this exact content: the same number with other content is not this version", () => {
@@ -353,5 +356,41 @@ describe("the approval request (AC5)", () => {
   it("names exactly what is asked: the composition, number, content hash and A2UI version, and that it is synthetic", () => {
     const t = approvalRequest({ name: "Hotel results", id: "hotel-results", version: 5, sha: A, protocol: "0.9.1", from: "Ben" });
     expect(t).toBe(["Please approve Hotel results v5 for A2UI 0.9.1, on the local test authority (synthetic).", "Composition: hotel-results", "Version: 5", `Exact content (SHA-256): ${A}`, "Asked by: Ben (test person)"].join("\n"));
+  });
+});
+
+describe("D1.2: the version in view lists every blocking step, and only its own tasks", () => {
+  const names = (c: string) => ({ "hotel-results": "Hotel results", "hotel-search": "Hotel search" })[c];
+
+  it("every step with no usable screen is listed, each with its own sentence, not only the first", () => {
+    const o = observation({ stepCode: "none", ready: false, protocol: "1.0", confirmation: "unresolved" });
+    const r = o.tasks[0]!.answer.result as Record<string, any>;
+    r.steps[0] = { step: "search", title: "Search", ok: false, code: "none", select: "fixed", composition: "hotel-search", candidates: [] };
+    const t = levelsOf(o, final(4), A, pubs([{}]), names).tasks[0]!;
+    expect(t.blocking.map((b) => b.sentence)).toEqual([
+      "Missing a screen: no version of Hotel search is offered to this group in A2UI 1.0.",
+      "Missing a screen: no version of Hotel results is offered to this group in A2UI 1.0.",
+    ]);
+    expect(t.why).toBe("Missing a screen: no version of Hotel search is offered to this group in A2UI 1.0.");
+  });
+
+  it("a ready task has no blocking step", () => {
+    expect(levelsOf(observation({ executable: true, confirmation: "reviewed" }), final(4), A, pubs([{}]), names).tasks[0]!.blocking).toEqual([]);
+  });
+
+  it("a task none of whose steps involves this composition is not in this version's inspection", () => {
+    const o = observation({});
+    o.tasks.push({ task: "convert-estimate", title: "Convert an estimate to a project", answer: { status: 200, ok: true, result: { ready: false, executable: false, code: "none", steps: [{ step: "estimate", title: "Estimate review", ok: false, code: "none", select: "fixed", composition: "estimate-review", candidates: [] }], consequential: { confirmation: "unresolved", reference: null } } } });
+    const l = levelsOf(o, final(4), A, pubs([{}]), names);
+    expect(l.tasks.map((t) => t.task)).toEqual(["hotel-booking"]);
+    expect(l.unanswered).toEqual([]);
+  });
+
+  it("a task check the authority refused is not listed as a task of this version", () => {
+    const o = observation({});
+    o.tasks.push({ task: "convert-estimate", title: "Convert an estimate to a project", answer: { status: 503, ok: false, refusal: { code: "authority-unavailable" } } });
+    const l = levelsOf(o, final(4), A, pubs([{}]), names);
+    expect(l.tasks.map((t) => t.task)).toEqual(["hotel-booking"]);
+    expect(l.unanswered).toEqual([{ task: "convert-estimate", title: "Convert an estimate to a project", code: "authority-unavailable" }]);
   });
 });

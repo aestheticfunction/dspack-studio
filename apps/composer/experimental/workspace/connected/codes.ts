@@ -121,6 +121,9 @@ export function refusalSentence(code: string, c: CodeContext = {}): string {
 /** Whether Composer has a sentence of its own for a refusal code (an unknown code shows the raw code in Technical details). */
 export const knownRefusal = (code: string) => Object.hasOwn(REFUSAL_SENTENCES, code);
 
+/** What a test key may do, as its scopes say (the runner reports the scopes; these are their words). */
+export const KEY_WORDS: Readonly<Record<"full" | "find-only", string>> = Object.freeze({ full: "may find, start and act", "find-only": "may only find" });
+
 // ---- What an agent's key was told (agent discovery and check_task, asked by the runner) -----------------------
 
 export interface StepContext {

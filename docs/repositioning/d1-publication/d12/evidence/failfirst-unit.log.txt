@@ -1,0 +1,641 @@
+
+ RUN  v3.2.7 <repo>/apps/composer
+
+ ❯ experimental/workspace/connected/agents.test.ts (27 tests | 27 failed) 14ms
+   × identity: an answer is for one agent group, one A2UI version and one test key > the answer drawn is exactly the one asked for that group, key and A2UI version 5ms
+     → (0 , identityOf) is not a function
+   × identity: an answer is for one agent group, one A2UI version and one test key > no other group's, key's or A2UI version's answer stands in for one not asked 0ms
+     → (0 , identityOf) is not a function
+   × freshness: current, old, loading, refused, unavailable, disconnected > an answer asked under the publications that stand now is current 0ms
+     → (0 , freshnessOf) is not a function
+   × freshness: current, old, loading, refused, unavailable, disconnected > asked before the latest change to the publications: old 0ms
+     → (0 , freshnessOf) is not a function
+   × freshness: current, old, loading, refused, unavailable, disconnected > being asked now, for this identity: loading 0ms
+     → (0 , freshnessOf) is not a function
+   × freshness: current, old, loading, refused, unavailable, disconnected > asking for another identity does not make this one loading 0ms
+     → (0 , freshnessOf) is not a function
+   × freshness: current, old, loading, refused, unavailable, disconnected > no answer arrived to the latest ask: disconnected, and the earlier answer is not current 0ms
+     → (0 , freshnessOf) is not a function
+   × freshness: current, old, loading, refused, unavailable, disconnected > the runner stopped answering its reads: disconnected 0ms
+     → (0 , freshnessOf) is not a function
+   × freshness: current, old, loading, refused, unavailable, disconnected > the latest ask was refused: refused, with its code 0ms
+     → (0 , freshnessOf) is not a function
+   × freshness: current, old, loading, refused, unavailable, disconnected > the authority or the runner could not answer now: unavailable, not refused 0ms
+     → (0 , freshnessOf) is not a function
+   × freshness: current, old, loading, refused, unavailable, disconnected > the authority refused this key's discovery: refused, as this key's answer 0ms
+     → (0 , freshnessOf) is not a function
+   × freshness: current, old, loading, refused, unavailable, disconnected > another demonstration or person: nothing held is drawn as this session's 0ms
+     → (0 , freshnessOf) is not a function
+   × freshness: current, old, loading, refused, unavailable, disconnected > never asked in this session 0ms
+     → (0 , freshnessOf) is not a function
+   × the group's tasks: screens in place and eligible to run stay apart, for the key that asked > Reserve a hotel with reviewed versions and the full key: screens in place, eligible to run, each step's exact version 0ms
+     → (0 , groupViewOf) is not a function
+   × the group's tasks: screens in place and eligible to run stay apart, for the key that asked > the same task with the find-only key: screens in place, not eligible, and the reason is this key's 0ms
+     → (0 , groupViewOf) is not a function
+   × the group's tasks: screens in place and eligible to run stay apart, for the key that asked > v5 selected without a reviewed confirmation contract: not eligible, the confirmation named for v5, and nothing more invented 0ms
+     → (0 , groupViewOf) is not a function
+   × the group's tasks: screens in place and eligible to run stay apart, for the key that asked > multiple blocked steps: every step the authority says has no usable screen is listed, each with its own sentence 0ms
+     → (0 , groupViewOf) is not a function
+   × the group's tasks: screens in place and eligible to run stay apart, for the key that asked > a required composition missing in one group: that step is blocked, the other keeps its exact version 0ms
+     → (0 , groupViewOf) is not a function
+   × the group's tasks: screens in place and eligible to run stay apart, for the key that asked > an unknown step code is never given a reason Composer made up 0ms
+     → (0 , groupViewOf) is not a function
+   × the group's tasks: screens in place and eligible to run stay apart, for the key that asked > a task the authority would not answer for this key is listed as this key's refusal, with no levels 2ms
+     → (0 , groupViewOf) is not a function
+   × records and offers: a live record is not an offer, and an offer is per A2UI version > published for 0.9.1, asked in 1.0: the record stands and nothing is offered 0ms
+     → (0 , groupViewOf) is not a function
+   × records and offers: a live record is not an offer, and an offer is per A2UI version > offered versions are listed per composition, exactly, for the A2UI version asked; v4 stays listed beside v5 0ms
+     → (0 , groupViewOf) is not a function
+   × records and offers: a live record is not an offer, and an offer is per A2UI version > only this group's records; ended ones say why, never who or when 0ms
+     → (0 , groupViewOf) is not a function
+   × records and offers: a live record is not an offer, and an offer is per A2UI version > discovery refused for the key: offers are unknown, not empty 0ms
+     → (0 , groupViewOf) is not a function
+   × navigation: only to the exact immutable version, never another > the device holds exactly that content: open it 0ms
+     → (0 , holdingOf) is not a function
+   × navigation: only to the exact immutable version, never another > the device's version of that number has other content: say so, open nothing 0ms
+     → (0 , holdingOf) is not a function
+   × navigation: only to the exact immutable version, never another > the device does not hold that number: say so, never the latest instead 0ms
+     → (0 , holdingOf) is not a function
+ ❯ experimental/workspace/connected/model.test.ts (40 tests | 5 failed) 23ms
+   ✓ place (PD14): a version is its id, its number and its final content > a draft is a draft wherever it came from, and its hash is never compared 2ms
+   ✓ place (PD14): a version is its id, its number and its final content > a final version is not sent, stored with exactly this content, or in conflict; unknown before the first answer 0ms
+   ✓ the status sentence and its one primary action > AC10: a version final on this device reads not sent, with Send for approval 0ms
+   ✓ the status sentence and its one primary action > a version that asks for a private value is never offered Send 0ms
+   ✓ the status sentence and its one primary action > AC4 and AC26: approved for 0.9.1 and viewed in 1.0 reads approved for 0.9.1, not for 1.0, and Approve names 1.0 0ms
+   ✓ the status sentence and its one primary action > AC5: a person who may not approve is offered Copy approval request, never Approve 0ms
+   ✓ the status sentence and its one primary action > AC19 and AC20: a different version under the same number is a conflict, offered the next number 0ms
+   ✓ the status sentence and its one primary action > AC21: a write whose answer was lost reads outcome not known, with Check now, whatever else is held 1ms
+   ✓ the status sentence and its one primary action > a send whose second call did not run reads that the authority's checks did not run 0ms
+   ✓ the status sentence and its one primary action > AC11: unreachable, it keeps the last answer, dated and marked old 1ms
+   ✓ the status sentence and its one primary action > a page left open across a reset or person switch is told to reload, and nothing else 0ms
+   ✓ the status sentence and its one primary action > AC7: withdrawn reads no agent gets it, with Restore 0ms
+   ✓ the status sentence and its one primary action > published, before anyone asks: says so, and offers to ask (never 'agents get it') 0ms
+   ✓ the status sentence and its one primary action > AC8: published and selected, but stopped by the confirmation step: not eligible, with Stop publishing 1ms
+   ✓ the status sentence and its one primary action > superseded: agents get a newer version instead; Open it when the Library has it 0ms
+   ✓ the status sentence and its one primary action > an observation from before a publication change is not used for the sentence 0ms
+   ✓ the status sentence and its one primary action > AC26: a live publication in the other A2UI version does not make this one published 0ms
+   ✓ the status sentence and its one primary action > live only when agents are offered it and the task can run 0ms
+   ✓ the status sentence and its one primary action > AC9 and AC25: no primary action reviews or certifies anything 0ms
+   ✓ what agents get: the five levels (PD19) > published, offered, selected, ready, and not executable for want of a reviewed confirmation step 1ms
+   ✓ what agents get: the five levels (PD19) > AC23: a missing screen is never ready, and says it is missing 0ms
+   × what agents get: the five levels (PD19) > AC22: a find-only key's refusal is held as that key's answer, never as a task of this version (D1.2) 7ms
+     → expected [ { task: 'hotel-booking', …(10) } ] to deeply equal []
+   ✓ what agents get: the five levels (PD19) > offered means this exact content: the same number with other content is not this version 0ms
+   ✓ what agents get: the five levels (PD19) > a confirmation state the page does not know is not drawn as any status (R29) 0ms
+   ✓ what agents get: the five levels (PD19) > discovery refused for the key: offered is unknown, not false 0ms
+   ✓ what agents get: the five levels (PD19) > a version not offered, or offered only as an older exact version, reads so 0ms
+   ✓ B4: offered is per A2UI version, and needs the exact stored content > asked in 0.9.1: v4 is offered, exactly this version 0ms
+   ✓ B4: offered is per A2UI version, and needs the exact stored content > asked in 1.0: v4 is not offered, and an entry for 0.9.1 is not listed as one for 1.0 0ms
+   ✓ B4: offered is per A2UI version, and needs the exact stored content > the same holds for concierge-staging: its own answer, in its own A2UI version 0ms
+   ✓ B4: offered is per A2UI version, and needs the exact stored content > without the stored content hash, nothing is called this exact version 0ms
+   ✓ B1: the status sentence and its Stop publishing action name the same group > one group: the sentence and the action name it 0ms
+   ✓ B1: the status sentence and its Stop publishing action name the same group > two groups, concierge-staging asked: the sentence and the action are about concierge-staging, never the first record 0ms
+   ✓ B1: the status sentence and its Stop publishing action name the same group > two groups, nobody asked: See what agents get names the group it asks 0ms
+   ✓ B1: the status sentence and its Stop publishing action name the same group > two groups: what agents get is said for the group that was asked 0ms
+   ✓ B1: the status sentence and its Stop publishing action name the same group > an unresolved write names what it was, with its own A2UI version and group 0ms
+   ✓ the approval request (AC5) > names exactly what is asked: the composition, number, content hash and A2UI version, and that it is synthetic 0ms
+   × D1.2: the version in view lists every blocking step, and only its own tasks > every step with no usable screen is listed, each with its own sentence, not only the first 0ms
+     → Cannot read properties of undefined (reading 'map')
+   × D1.2: the version in view lists every blocking step, and only its own tasks > a ready task has no blocking step 0ms
+     → expected undefined to deeply equal []
+   × D1.2: the version in view lists every blocking step, and only its own tasks > a task none of whose steps involves this composition is not in this version's inspection 0ms
+     → expected undefined to deeply equal []
+   × D1.2: the version in view lists every blocking step, and only its own tasks > a task check the authority refused is not listed as a task of this version 2ms
+     → expected [ 'hotel-booking', 'convert-estimate' ] to deeply equal [ 'hotel-booking' ]
+ ❯ experimental/workspace/connected/connection.test.ts (26 tests | 6 failed) 17ms
+   ✓ B1: a lost Publish is settled by the intended group's records only > lost before forwarding while concierge-test is live: no live publication to concierge-staging is recorded 3ms
+   ✓ B1: a lost Publish is settled by the intended group's records only > lost after forwarding: the records now show v4 published to concierge-staging 1ms
+   ✓ B1: a lost Stop publishing is settled by the targeted publication only > lost before forwarding, with concierge-test still live: The targeted publication of v4 to concierge-staging for A2UI 0.9.1 is still live. 1ms
+   ✓ B1: a lost Stop publishing is settled by the targeted publication only > lost after forwarding, with concierge-test still live: The targeted publication of v4 to concierge-staging for A2UI 0.9.1 is now ended (ended by a person). 0ms
+   ✓ B1: a lost Stop publishing is settled by the targeted publication only > the targeted publication ended, and another publication to the same group was made since: both are said, apart 0ms
+   ✓ B1: one unresolved write per version; nothing else is sent for it until it is settled > every other write for the version is refused before it is sent, and the first marker stays as it was 1ms
+   ✓ B2: a settlement says what is true now > an approval lost before forwarding, then made from another tab: v4 is now approved; nothing says which request did it 0ms
+   ✓ B2: a settlement says what is true now > send lost before forwarding: The authority doesn’t store a v4 now. 0ms
+   ✓ B2: a settlement says what is true now > send lost after forwarding: The authority now stores v4 with exactly this content. Its checks for A2UI 0.9.1 haven’t run in this session. 0ms
+   ✓ B2: a settlement says what is true now > approve lost before forwarding: v4 isn’t approved for A2UI 1.0 on the authority now. 0ms
+   ✓ B2: a settlement says what is true now > approve lost after forwarding: v4 is now approved for A2UI 1.0 on the authority. 0ms
+   ✓ B2: a settlement says what is true now > withdraw lost before forwarding: v4’s approval isn’t withdrawn on the authority now. 0ms
+   ✓ B2: a settlement says what is true now > withdraw lost after forwarding: v4’s approval is now withdrawn on the authority. No live publication of v4 is recorded now. 0ms
+   ✓ B2: a settlement says what is true now > restore lost before and after forwarding: the approval as it stands now 0ms
+   ✓ B2: a settlement says what is true now > a validation can't be read back: a lost one is said so, leaves no marker, and a new check can be asked for 0ms
+   ✓ B2: nothing is settled against another demonstration or another person > after a demonstration reset, Check now keeps the marker and says the outcome stays unknown 0ms
+   ✓ B2: nothing is settled against another demonstration or another person > after a person switch, Check now keeps the marker and says the outcome stays unknown 0ms
+   ✓ B2: the marker survives an A2UI switch and a reload, in this tab only > the same connection serves the page across an A2UI switch: the marker keeps its own A2UI version and target 0ms
+   ✓ B2: the marker survives an A2UI switch and a reload, in this tab only > a reload in the same demonstration, as the same person: the marker is back, and Check now settles it 0ms
+   ✓ B2: the marker survives an A2UI switch and a reload, in this tab only > a reload after a reset: the earlier write is disclosed as unknown, never settled from the new demonstration, and blocks nothing 0ms
+   × D1.2: each ask is held for its own agent group, A2UI version and test key > an answer is held for the identity it was asked for, and only that one 5ms
+     → c.ask is not a function
+   × D1.2: each ask is held for its own agent group, A2UI version and test key > Ask now reads the publication records just before it asks, so both are from this moment 1ms
+     → c.ask is not a function
+   × D1.2: each ask is held for its own agent group, A2UI version and test key > while an ask is in flight, it is loading for its own identity only; switching the selection changes nothing it holds 0ms
+     → c.ask is not a function
+   × D1.2: each ask is held for its own agent group, A2UI version and test key > no answer: the ask is lost, and the earlier answer for that identity is kept, dated, not replaced 0ms
+     → c.ask is not a function
+   × D1.2: each ask is held for its own agent group, A2UI version and test key > a refused ask is held as refused, with its code, for that identity 0ms
+     → c.ask is not a function
+   × D1.2: each ask is held for its own agent group, A2UI version and test key > one ask at a time: a second Ask now while one is in flight sends nothing 0ms
+     → c.ask is not a function
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 38 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > identity: an answer is for one agent group, one A2UI version and one test key > the answer drawn is exactly the one asked for that group, key and A2UI version
+TypeError: (0 , identityOf) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:107:12
+    105| 
+    106|   it("the answer drawn is exactly the one asked for that group, key an…
+    107|     expect(identityOf(held, { group: "concierge-test", key: "full", pr…
+       |            ^
+    108|     expect(identityOf(held, { group: "concierge-test", key: "find-only…
+    109|     expect(identityOf(held, { group: "concierge-staging", key: "full",…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/38]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > identity: an answer is for one agent group, one A2UI version and one test key > no other group's, key's or A2UI version's answer stands in for one not asked
+TypeError: (0 , identityOf) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:114:12
+    112| 
+    113|   it("no other group's, key's or A2UI version's answer stands in for o…
+    114|     expect(identityOf(held, { group: "concierge-staging", key: "find-o…
+       |            ^
+    115|     expect(identityOf(held, { group: "concierge-staging", key: "full",…
+    116|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/38]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > freshness: current, old, loading, refused, unavailable, disconnected > an answer asked under the publications that stand now is current
+TypeError: (0 , freshnessOf) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:125:12
+    123| 
+    124|   it("an answer asked under the publications that stand now is current…
+    125|     expect(freshnessOf(base).kind).toBe("current");
+       |            ^
+    126|   });
+    127|   it("asked before the latest change to the publications: old", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/38]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > freshness: current, old, loading, refused, unavailable, disconnected > asked before the latest change to the publications: old
+TypeError: (0 , freshnessOf) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:128:12
+    126|   });
+    127|   it("asked before the latest change to the publications: old", () => {
+    128|     expect(freshnessOf({ ...base, liveKey: "live-2" }).kind).toBe("old…
+       |            ^
+    129|   });
+    130|   it("being asked now, for this identity: loading", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/38]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > freshness: current, old, loading, refused, unavailable, disconnected > being asked now, for this identity: loading
+TypeError: (0 , freshnessOf) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:131:12
+    129|   });
+    130|   it("being asked now, for this identity: loading", () => {
+    131|     expect(freshnessOf({ ...base, ask: ask("asking") }).kind).toBe("lo…
+       |            ^
+    132|   });
+    133|   it("asking for another identity does not make this one loading", () …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/38]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > freshness: current, old, loading, refused, unavailable, disconnected > asking for another identity does not make this one loading
+TypeError: (0 , freshnessOf) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:134:12
+    132|   });
+    133|   it("asking for another identity does not make this one loading", () …
+    134|     expect(freshnessOf({ ...base, ask: null }).kind).toBe("current");
+       |            ^
+    135|   });
+    136|   it("no answer arrived to the latest ask: disconnected, and the earli…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/38]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > freshness: current, old, loading, refused, unavailable, disconnected > no answer arrived to the latest ask: disconnected, and the earlier answer is not current
+TypeError: (0 , freshnessOf) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:137:12
+    135|   });
+    136|   it("no answer arrived to the latest ask: disconnected, and the earli…
+    137|     expect(freshnessOf({ ...base, ask: ask("lost") })).toMatchObject({…
+       |            ^
+    138|   });
+    139|   it("the runner stopped answering its reads: disconnected", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/38]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > freshness: current, old, loading, refused, unavailable, disconnected > the runner stopped answering its reads: disconnected
+TypeError: (0 , freshnessOf) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:140:12
+    138|   });
+    139|   it("the runner stopped answering its reads: disconnected", () => {
+    140|     expect(freshnessOf({ ...base, stale: true }).kind).toBe("disconnec…
+       |            ^
+    141|   });
+    142|   it("the latest ask was refused: refused, with its code", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/38]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > freshness: current, old, loading, refused, unavailable, disconnected > the latest ask was refused: refused, with its code
+TypeError: (0 , freshnessOf) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:143:12
+    141|   });
+    142|   it("the latest ask was refused: refused, with its code", () => {
+    143|     expect(freshnessOf({ ...base, ask: ask("refused", "runner-invalid"…
+       |            ^
+    144|   });
+    145|   it("the authority or the runner could not answer now: unavailable, n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/38]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > freshness: current, old, loading, refused, unavailable, disconnected > the authority or the runner could not answer now: unavailable, not refused
+TypeError: (0 , freshnessOf) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:146:12
+    144|   });
+    145|   it("the authority or the runner could not answer now: unavailable, n…
+    146|     expect(freshnessOf({ ...base, ask: ask("refused", "runner-unavaila…
+       |            ^
+    147|     const o = observation({ discovery: { status: 503, ok: false, refus…
+    148|     expect(freshnessOf({ ...base, observation: o })).toEqual({ kind: "…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/38]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > freshness: current, old, loading, refused, unavailable, disconnected > the authority refused this key's discovery: refused, as this key's answer
+TypeError: (0 , freshnessOf) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:152:12
+    150|   it("the authority refused this key's discovery: refused, as this key…
+    151|     const o = observation({ discovery: { status: 401, ok: false, refus…
+    152|     expect(freshnessOf({ ...base, observation: o })).toEqual({ kind: "…
+       |            ^
+    153|   });
+    154|   it("another demonstration or person: nothing held is drawn as this s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/38]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > freshness: current, old, loading, refused, unavailable, disconnected > another demonstration or person: nothing held is drawn as this session's
+TypeError: (0 , freshnessOf) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:155:12
+    153|   });
+    154|   it("another demonstration or person: nothing held is drawn as this s…
+    155|     expect(freshnessOf({ ...base, sessionChanged: true }).kind).toBe("…
+       |            ^
+    156|   });
+    157|   it("never asked in this session", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/38]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > freshness: current, old, loading, refused, unavailable, disconnected > never asked in this session
+TypeError: (0 , freshnessOf) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:158:12
+    156|   });
+    157|   it("never asked in this session", () => {
+    158|     expect(freshnessOf({ ...base, observation: null, ask: null }).kind…
+       |            ^
+    159|   });
+    160| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/38]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > the group's tasks: screens in place and eligible to run stay apart, for the key that asked > Reserve a hotel with reviewed versions and the full key: screens in place, eligible to run, each step's exact version
+TypeError: (0 , groupViewOf) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:164:15
+    162| describe("the group's tasks: screens in place and eligible to run stay…
+    163|   it("Reserve a hotel with reviewed versions and the full key: screens…
+    164|     const v = groupViewOf(observation(), SEEDED, names);
+       |               ^
+    165|     const t = v.tasks.find((x) => x.task === "reserve-hotel")!;
+    166|     expect(t).toMatchObject({ ready: true, executable: true, blocking:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/38]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > the group's tasks: screens in place and eligible to run stay apart, for the key that asked > the same task with the find-only key: screens in place, not eligible, and the reason is this key's
+TypeError: (0 , groupViewOf) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:175:15
+    173| 
+    174|   it("the same task with the find-only key: screens in place, not elig…
+    175|     const v = groupViewOf(observation({ key: "find-only", hotel: hotel…
+       |               ^
+    176|     const t = v.tasks.find((x) => x.task === "reserve-hotel")!;
+    177|     expect(t).toMatchObject({ ready: true, executable: false, code: "f…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/38]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > the group's tasks: screens in place and eligible to run stay apart, for the key that asked > v5 selected without a reviewed confirmation contract: not eligible, the confirmation named for v5, and nothing more invented
+TypeError: (0 , groupViewOf) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:183:15
+    181| 
+    182|   it("v5 selected without a reviewed confirmation contract: not eligib…
+    183|     const v = groupViewOf(observation({ hotel: hotel({ results: 5, res…
+       |               ^
+    184|     const t = v.tasks.find((x) => x.task === "reserve-hotel")!;
+    185|     expect(t.eligibility).toBe("The confirmation step of Hotel results…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/38]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > the group's tasks: screens in place and eligible to run stay apart, for the key that asked > multiple blocked steps: every step the authority says has no usable screen is listed, each with its own sentence
+TypeError: (0 , groupViewOf) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:192:15
+    190| 
+    191|   it("multiple blocked steps: every step the authority says has no usa…
+    192|     const v = groupViewOf(observation(), SEEDED, names);
+       |               ^
+    193|     const t = v.tasks.find((x) => x.task === "convert-estimate")!;
+    194|     expect(t).toMatchObject({ ready: false, executable: false });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/38]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > the group's tasks: screens in place and eligible to run stay apart, for the key that asked > a required composition missing in one group: that step is blocked, the other keeps its exact version
+TypeError: (0 , groupViewOf) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:204:15
+    202| 
+    203|   it("a required composition missing in one group: that step is blocke…
+    204|     const v = groupViewOf(observation({ group: "concierge-staging", li…
+       |               ^
+    205|     const t = v.tasks.find((x) => x.task === "reserve-hotel")!;
+    206|     expect(t.blocking.map((s) => s.title)).toEqual(["Hotel search"]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/38]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > the group's tasks: screens in place and eligible to run stay apart, for the key that asked > an unknown step code is never given a reason Composer made up
+TypeError: (0 , groupViewOf) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:216:15
+    214|     h.code = "something-new";
+    215|     h.steps[0] = { step: "search", title: "Hotel search", select: "fix…
+    216|     const t = groupViewOf(observation({ hotel: h }), SEEDED, names).ta…
+       |               ^
+    217|     expect(t.blocking[0]!.sentence).toBe("The authority refused, with …
+    218|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/38]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > the group's tasks: screens in place and eligible to run stay apart, for the key that asked > a task the authority would not answer for this key is listed as this key's refusal, with no levels
+TypeError: (0 , groupViewOf) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:223:15
+    221|     const o = observation();
+    222|     o.tasks[1] = { task: "convert-estimate", title: "Convert an estima…
+    223|     const t = groupViewOf(o, SEEDED, names).tasks[1]!;
+       |               ^
+    224|     expect(t).toMatchObject({ refused: "forbidden", ready: false, exec…
+    225|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/38]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > records and offers: a live record is not an offer, and an offer is per A2UI version > published for 0.9.1, asked in 1.0: the record stands and nothing is offered
+TypeError: (0 , groupViewOf) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:230:15
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/38]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > records and offers: a live record is not an offer, and an offer is per A2UI version > offered versions are listed per composition, exactly, for the A2UI version asked; v4 stays listed beside v5
+TypeError: (0 , groupViewOf) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:239:15
+    237| 
+    238|   it("offered versions are listed per composition, exactly, for the A2…
+    239|     const v = groupViewOf(observation({ listed: [["hotel-search", 2, B…
+       |               ^
+    240|     expect(v.offered).toEqual([
+    241|       { composition: "hotel-results", name: "Hotel results", versions:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/38]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > records and offers: a live record is not an offer, and an offer is per A2UI version > only this group's records; ended ones say why, never who or when
+TypeError: (0 , groupViewOf) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:247:15
+    245| 
+    246|   it("only this group's records; ended ones say why, never who or when…
+    247|     const v = groupViewOf(observation(), pubs([{}, { audienceId: STAGI…
+       |               ^
+    248|     expect(v.records.map((r) => [r.version, r.state, r.text])).toEqual…
+    249|       [4, "live", "live"],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/38]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > records and offers: a live record is not an offer, and an offer is per A2UI version > discovery refused for the key: offers are unknown, not empty
+TypeError: (0 , groupViewOf) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:255:15
+    253| 
+    254|   it("discovery refused for the key: offers are unknown, not empty", (…
+    255|     const v = groupViewOf(observation({ discovery: { status: 403, ok: …
+       |               ^
+    256|     expect(v.offered).toBe(null);
+    257|     expect(v.offeredRefused).toBe("forbidden");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/38]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > navigation: only to the exact immutable version, never another > the device holds exactly that content: open it
+TypeError: (0 , holdingOf) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:263:12
+    261| describe("navigation: only to the exact immutable version, never anoth…
+    262|   it("the device holds exactly that content: open it", () => {
+    263|     expect(holdingOf(ref("hotel-results", 4, A), { status: "approved",…
+       |            ^
+    264|   });
+    265|   it("the device's version of that number has other content: say so, o…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/38]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > navigation: only to the exact immutable version, never another > the device's version of that number has other content: say so, open nothing
+TypeError: (0 , holdingOf) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:266:12
+    264|   });
+    265|   it("the device's version of that number has other content: say so, o…
+    266|     expect(holdingOf(ref("hotel-results", 5, C), { status: "approved",…
+       |            ^
+    267|     expect(holdingOf(ref("hotel-results", 5, C), { status: "draft" }))…
+    268|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/38]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > navigation: only to the exact immutable version, never another > the device does not hold that number: say so, never the latest instead
+TypeError: (0 , holdingOf) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:270:12
+    268|   });
+    269|   it("the device does not hold that number: say so, never the latest i…
+    270|     expect(holdingOf(ref("hotel-results", 6, C), null)).toBe("absent");
+       |            ^
+    271|   });
+    272| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/38]⎯
+
+ FAIL  experimental/workspace/connected/connection.test.ts > D1.2: each ask is held for its own agent group, A2UI version and test key > an answer is held for the identity it was asked for, and only that one
+TypeError: c.ask is not a function
+ ❯ experimental/workspace/connected/connection.test.ts:356:21
+    354|   it("an answer is held for the identity it was asked for, and only th…
+    355|     const { c } = await connected();
+    356|     expect((await c.ask("concierge-staging", "find-only", "1.0")).tone…
+       |                     ^
+    357|     expect(ask(c, "concierge-staging", "find-only", "1.0")).toMatchObj…
+    358|     expect(c.snapshot().observations.map((o) => [o.group, o.key.kind, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/38]⎯
+
+ FAIL  experimental/workspace/connected/connection.test.ts > D1.2: each ask is held for its own agent group, A2UI version and test key > Ask now reads the publication records just before it asks, so both are from this moment
+TypeError: c.ask is not a function
+ ❯ experimental/workspace/connected/connection.test.ts:367:13
+    365|     const { w, c } = await connected();
+    366|     w.pubs.push(w.record(21, STAGING));
+    367|     await c.ask("concierge-staging", "full", "0.9.1");
+       |             ^
+    368|     expect(c.snapshot().publications!.publications.map((r) => r.public…
+    369|     expect(c.snapshot().observations[0]!.liveKey).toBe([id(20), id(21)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/38]⎯
+
+ FAIL  experimental/workspace/connected/connection.test.ts > D1.2: each ask is held for its own agent group, A2UI version and test key > while an ask is in flight, it is loading for its own identity only; switching the selection changes nothing it holds
+TypeError: c.ask is not a function
+ ❯ experimental/workspace/connected/connection.test.ts:376:22
+    374|     let release!: () => void;
+    375|     w.hold = { name: "observe", until: new Promise<void>((r) => (relea…
+    376|     const asking = c.ask("concierge-test", "full", "0.9.1");
+       |                      ^
+    377|     await new Promise((r) => setTimeout(r, 0));
+    378|     expect(ask(c, "concierge-test", "full", "0.9.1")?.result).toBe("as…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/38]⎯
+
+ FAIL  experimental/workspace/connected/connection.test.ts > D1.2: each ask is held for its own agent group, A2UI version and test key > no answer: the ask is lost, and the earlier answer for that identity is kept, dated, not replaced
+TypeError: c.ask is not a function
+ ❯ experimental/workspace/connected/connection.test.ts:391:13
+    389|   it("no answer: the ask is lost, and the earlier answer for that iden…
+    390|     const { w, c } = await connected();
+    391|     await c.ask("concierge-test", "full", "0.9.1");
+       |             ^
+    392|     const earlier = c.snapshot().observations[0];
+    393|     w.lose = { name: "observe", when: "before" };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/38]⎯
+
+ FAIL  experimental/workspace/connected/connection.test.ts > D1.2: each ask is held for its own agent group, A2UI version and test key > a refused ask is held as refused, with its code, for that identity
+TypeError: c.ask is not a function
+ ❯ experimental/workspace/connected/connection.test.ts:403:23
+    401|     const { w, c } = await connected();
+    402|     w.refuse = { name: "observe", code: "runner-invalid" };
+    403|     const r = await c.ask("concierge-test", "full", "0.9.1");
+       |                       ^
+    404|     expect(r.code).toBe("runner-invalid");
+    405|     expect(ask(c, "concierge-test", "full", "0.9.1")).toMatchObject({ …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/38]⎯
+
+ FAIL  experimental/workspace/connected/connection.test.ts > D1.2: each ask is held for its own agent group, A2UI version and test key > one ask at a time: a second Ask now while one is in flight sends nothing
+TypeError: c.ask is not a function
+ ❯ experimental/workspace/connected/connection.test.ts:413:21
+    411|     let release!: () => void;
+    412|     w.hold = { name: "observe", until: new Promise<void>((r) => (relea…
+    413|     const first = c.ask("concierge-test", "full", "0.9.1");
+       |                     ^
+    414|     await new Promise((r) => setTimeout(r, 0));
+    415|     const before = w.received.length;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/38]⎯
+
+ FAIL  experimental/workspace/connected/model.test.ts > what agents get: the five levels (PD19) > AC22: a find-only key's refusal is held as that key's answer, never as a task of this version (D1.2)
+AssertionError: expected [ { task: 'hotel-booking', …(10) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "code": "forbidden",
++     "confirmation": null,
++     "executable": false,
++     "ready": false,
++     "refused": "forbidden",
++     "selected": null,
++     "selectedThis": false,
++     "step": null,
++     "task": "hotel-booking",
++     "title": "Hotel booking",
++     "why": null,
++   },
++ ]
+
+ ❯ experimental/workspace/connected/model.test.ts:242:21
+    240|     const l = levelsOf(observation({ key: "find-only", taskRefused: "f…
+    241|     expect(l.offered).toBe(true);
+    242|     expect(l.tasks).toEqual([]);
+       |                     ^
+    243|     expect(l.unanswered).toEqual([{ task: "hotel-booking", title: "Hot…
+    244|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/38]⎯
+
+ FAIL  experimental/workspace/connected/model.test.ts > D1.2: the version in view lists every blocking step, and only its own tasks > every step with no usable screen is listed, each with its own sentence, not only the first
+TypeError: Cannot read properties of undefined (reading 'map')
+ ❯ experimental/workspace/connected/model.test.ts:370:23
+    368|     r.steps[0] = { step: "search", title: "Search", ok: false, code: "…
+    369|     const t = levelsOf(o, final(4), A, pubs([{}]), names).tasks[0]!;
+    370|     expect(t.blocking.map((b) => b.sentence)).toEqual([
+       |                       ^
+    371|       "Missing a screen: no version of Hotel search is offered to this…
+    372|       "Missing a screen: no version of Hotel results is offered to thi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/38]⎯
+
+ FAIL  experimental/workspace/connected/model.test.ts > D1.2: the version in view lists every blocking step, and only its own tasks > a ready task has no blocking step
+AssertionError: expected undefined to deeply equal []
+
+- Expected: 
+[]
+
++ Received: 
+undefined
+
+ ❯ experimental/workspace/connected/model.test.ts:378:134
+    376| 
+    377|   it("a ready task has no blocking step", () => {
+    378|     expect(levelsOf(observation({ executable: true, confirmation: "rev…
+       |                                                                                                                                      ^
+    379|   });
+    380| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/38]⎯
+
+ FAIL  experimental/workspace/connected/model.test.ts > D1.2: the version in view lists every blocking step, and only its own tasks > a task none of whose steps involves this composition is not in this version's inspection
+AssertionError: expected undefined to deeply equal []
+
+- Expected: 
+[]
+
++ Received: 
+undefined
+
+ ❯ experimental/workspace/connected/model.test.ts:386:26
+    384|     const l = levelsOf(o, final(4), A, pubs([{}]), names);
+    385|     expect(l.tasks.map((t) => t.task)).toEqual(["hotel-booking"]);
+    386|     expect(l.unanswered).toEqual([]);
+       |                          ^
+    387|   });
+    388| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/38]⎯
+
+ FAIL  experimental/workspace/connected/model.test.ts > D1.2: the version in view lists every blocking step, and only its own tasks > a task check the authority refused is not listed as a task of this version
+AssertionError: expected [ 'hotel-booking', 'convert-estimate' ] to deeply equal [ 'hotel-booking' ]
+
+- Expected
++ Received
+
+  [
+    "hotel-booking",
++   "convert-estimate",
+  ]
+
+ ❯ experimental/workspace/connected/model.test.ts:393:40
+    391|     o.tasks.push({ task: "convert-estimate", title: "Convert an estima…
+    392|     const l = levelsOf(o, final(4), A, pubs([{}]), names);
+    393|     expect(l.tasks.map((t) => t.task)).toEqual(["hotel-booking"]);
+       |                                        ^
+    394|     expect(l.unanswered).toEqual([{ task: "convert-estimate", title: "…
+    395|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/38]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  38 failed | 55 passed (93)
+   Start at  15:02:33
+   Duration  409ms (transform 390ms, setup 0ms, collect 513ms, tests 54ms, environment 1ms, prepare 223ms)
+

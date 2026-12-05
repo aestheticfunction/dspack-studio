@@ -15,9 +15,10 @@ import { approvalOf, highestStored, levelsOf, liveKey, placeOf, recordsOf, slugO
 
 export const LOCAL_RUNNER = true;
 export { SCOPE_LABEL, ConnectedDialog, ConnectedPanel, PersonLabel, CONNECTED_CSS, copyText, type DialogSpec } from "./panel";
+export { ConnectedAgents, AGENTS_CSS, chooseAgents } from "./agents";
 export { approvalRequest } from "./model";
 export type { Connection, ConnectionState, Outcome, Target } from "./connection";
-export type { Place, Protocol, PublicationRecord, Status } from "./model";
+export type { KeyKind, Place, Protocol, PublicationRecord, Reference, Status } from "./model";
 
 /**
  * One connection per page. It is created, never configured: there is no address to set (boundary 6). The workspace

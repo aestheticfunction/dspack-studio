@@ -10,7 +10,8 @@ import type { Connection, ConnectionState, DialogSpec, View, ViewInput } from ".
 export const LOCAL_RUNNER = false;
 export const SCOPE_LABEL = "";
 export const CONNECTED_CSS = "";
-export type { Connection, ConnectionState, DialogSpec, Outcome, Place, Protocol, PublicationRecord, Status, Target } from "./connected/index";
+export const AGENTS_CSS = "";
+export type { Connection, ConnectionState, DialogSpec, KeyKind, Outcome, Place, Protocol, PublicationRecord, Reference, Status, Target } from "./connected/index";
 
 export function createConnection(): Connection | null {
   return null;
@@ -45,3 +46,7 @@ export function ConnectedDialog(_p: Record<string, unknown>): ReactNode {
 export function PersonLabel(_p: Record<string, unknown>): ReactNode {
   return null;
 }
+export function ConnectedAgents(_p: Record<string, unknown>): ReactNode {
+  return null;
+}
+export function chooseAgents(..._a: unknown[]): void {}

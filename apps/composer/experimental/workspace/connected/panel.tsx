@@ -11,7 +11,7 @@
  * the version being published (AC25).
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { knownRefusal, rolesText } from "./codes";
+import { KEY_WORDS, knownRefusal, rolesText } from "./codes";
 import type { Connection, ConnectionState, Outcome } from "./connection";
 import { validationKey } from "./connection";
 import {
@@ -21,6 +21,7 @@ import {
   engineeringRequest,
   levelsOf,
   liveKey,
+  observedElsewhere,
   openWithdrawals,
   pendingWhat,
   PROTOCOLS,
@@ -46,7 +47,6 @@ export type DialogSpec =
   | { kind: "withdraw" }
   | { kind: "restore"; protocol: Protocol };
 
-const KEY_WORDS: Record<KeyKind, string> = { full: "may find, start and act", "find-only": "may only find" };
 const REASONS: Array<[string, string]> = [
   ["incorrect", "It is incorrect"],
   ["superseded", "A newer version replaces it"],
@@ -104,6 +104,8 @@ interface PanelProps {
   open: (spec: DialogSpec) => void;
   notify: (o: Outcome) => void;
   onOpenVersion: (v: number) => void;
+  /** Show this group's answer, for this key, in the Agents view (D1.2): every task, not only this version's. */
+  onAgents?: (group: string, key: KeyKind) => void;
 }
 
 function Section({ title, children, testid }: { title: string; children: ReactNode; testid?: string }) {
@@ -481,6 +483,14 @@ function WhatAgentsGet(p: PanelProps & { sha: string | null; busy: boolean }) {
         </button>
       </div>
       {o ? <ObservationView o={o} levels={levelsOf(o, def, p.sha, state.publications, p.names)} current={o.liveKey === liveKey(state.publications)} def={def} stale={!!state.stale} onOpenVersion={p.onOpenVersion} /> : <p className="cl-dim" data-testid="observation-none">Not asked for {group} with this key in A2UI {protocol} in this session.</p>}
+      {p.onAgents && (
+        <p className="cl-dim" data-testid="observation-agents">
+          This shows only the tasks this version can fill.{" "}
+          <button className="cl-link" onClick={() => p.onAgents!(group, key)} data-testid="open-agents">
+            See every task for {group} in Agents
+          </button>
+        </p>
+      )}
     </>
   );
 }
@@ -514,9 +524,7 @@ export function ObservationView({ o, levels, current, def, stale, onOpenVersion 
         {levels.tasks.map((t) => (
           <li key={t.task} data-task={t.task} className="cl-level-task">
             <strong>{t.title}</strong>
-            {t.refused ? (
-              <span data-level="refused"> · This key’s answer: not authorized.</span>
-            ) : (
+            {(
               <ul className="cl-plain">
                 {t.step && (
                   <li data-level="selected" data-value={t.selected?.version ?? "none"}>
@@ -537,7 +545,22 @@ export function ObservationView({ o, levels, current, def, stale, onOpenVersion 
                   </li>
                 )}
                 <li data-level="screens" data-value={t.ready}>
-                  {t.ready ? "Screens in place: every step has exactly one usable screen." : (t.why ?? "Missing a screen.")}
+                  {t.ready ? (
+                    "Screens in place: every step has exactly one usable screen."
+                  ) : t.blocking.length > 1 ? (
+                    <>
+                      {t.blocking.length} steps are missing a screen:
+                      <ul className="cl-plain" data-testid="blocking-steps">
+                        {t.blocking.map((b) => (
+                          <li key={b.step} data-step={b.step}>
+                            {b.sentence}
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  ) : (
+                    (t.blocking[0]?.sentence ?? t.why ?? "Missing a screen.")
+                  )}
                 </li>
                 <li data-level="eligible" data-value={t.executable}>
                   {t.executable ? "Eligible to run, for this key, when asked. A run can still be refused." : t.ready ? `Not eligible to run, for this key: ${t.why ?? "the authority gave no reason."}` : "Not eligible to run: a screen is missing."}
@@ -552,6 +575,11 @@ export function ObservationView({ o, levels, current, def, stale, onOpenVersion 
           </li>
         ))}
         {levels.tasks.length === 0 && <li className="cl-dim">No task this group can be asked about has a step this composition can fill.</li>}
+        {levels.unanswered.length > 0 && (
+          <li className="cl-dim" data-level="unanswered" data-value={levels.unanswered.length}>
+            This key’s answer: {levels.unanswered.length === 1 ? "1 task was" : `${levels.unanswered.length} tasks were`} not answered for it. Whether {levels.unanswered.length === 1 ? "it involves" : "they involve"} this composition is not known from a refusal, so {levels.unanswered.length === 1 ? "it isn’t" : "they aren’t"} listed here.
+          </li>
+        )}
       </ul>
     </div>
   );
@@ -645,6 +673,8 @@ export function ConnectedDialog(d: DialogProps) {
       const seen = d.state.observations.find((o) => o.group === group && o.protocolVersion === p);
       const seenLevels = seen ? levelsOf(seen, d.def, d.sha, d.state.publications, d.names) : null;
       const seenTask = seenLevels?.tasks.find((t) => t.selected);
+      // Publish what you tested (D1.2, a concept only): what another group's agents were told about exactly this version.
+      const elsewhere = d.sha ? observedElsewhere(d.state.observations, { id: d.def.id, version: v, sha: d.sha }, group, p, liveKey(d.state.publications)) : [];
       body = (
         <>
           <label className="cl-field">
@@ -683,6 +713,20 @@ export function ConnectedDialog(d: DialogProps) {
                     : `Nothing asked for ${group} in A2UI ${p} in this session.`}
               </dd>
             </div>
+            {elsewhere.length > 0 && (
+              <div data-voice="observed-elsewhere" data-testid="publish-observed-elsewhere">
+                <dt>Observed elsewhere</dt>
+                <dd>
+                  {elsewhere.map((e) => (
+                    <span key={e.group} className="cl-voice-line">
+                      In {e.group} at {timeOf(e.askedAt)}, with {e.label}: {e.tasks.map((t) => `${t.title} selected exactly v${v}, ${t.executable ? "eligible to run for that key" : t.ready ? "screens in place, not eligible for that key" : "a step missing a screen"}`).join("; ")}.
+                      {e.current ? "" : " Asked before the latest change to the publications."}{" "}
+                    </span>
+                  ))}
+                  Observed only: nothing was run or confirmed. {group} is a separate group, and may be told something different; ask it after publishing.
+                </dd>
+              </div>
+            )}
           </dl>
           <p className="cl-dim">Agents that follow the authority’s answer are told what it selects. An agent that names an older exact version may still use it.</p>
         </>

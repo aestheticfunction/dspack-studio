@@ -165,10 +165,20 @@ export interface TaskLevel {
   executable: boolean;
   /** The designer sentence for the first thing that stops it (a step's, or the task's), when something does. */
   why: string | null;
+  /** Every step the authority says has no usable screen, each with its own sentence (D1.2), in the task's order. */
+  blocking: Blocking[];
   code: string | null;
   confirmation: { state: string; text: string } | null;
-  /** The answer could not be had for this task (refused for this key, or lost). */
+  /** Always null here: a task the authority would not answer is counted in `unanswered` (D1.2). */
   refused: string | null;
+}
+
+/** A step with no usable screen, as the authority's answer names it, in the closed code's words. */
+export interface Blocking {
+  step: string;
+  title: string;
+  code: string;
+  sentence: string;
 }
 
 export interface Levels {
@@ -181,9 +191,24 @@ export interface Levels {
   discoveryRefused: string | null;
   /** Levels 3 to 5, for each task that has a step this composition can fill. */
   tasks: TaskLevel[];
+  /**
+   * Task checks the authority would not answer for this key (D1.2). A refusal carries no steps, so whether the task
+   * involves this composition is not known: these are counted, never listed as this version's tasks.
+   */
+  unanswered: Array<{ task: string; title: string; code: string }>;
 }
 
 const stepNames = (step: Json, names: (id: string) => string | undefined) => (typeof step.composition === "string" ? names(step.composition) : undefined);
+
+/** Every failed step of a task's answer, each in the closed code's words (an unknown code gets the generic sentence). */
+function blockingOf(steps: readonly Json[], protocol: Protocol, names: (id: string) => string | undefined): Blocking[] {
+  return steps
+    .filter((s) => !s.ok)
+    .map((s) => {
+      const code = typeof s.code === "string" ? s.code : "";
+      return { step: String(s.step), title: String(s.title ?? s.step), code, sentence: stepSentence(code, { title: String(s.title ?? s.step), composition: stepNames(s, names), protocol }) };
+    });
+}
 
 function mentions(step: Json, id: string): boolean {
   if (step.composition === id) return true;
@@ -200,10 +225,11 @@ export function levelsOf(o: Observation, def: { id: string; version: number }, s
   const mine = listed.filter((c) => c.reference?.composition === def.id && c.protocolVersion === o.protocolVersion);
   const offered = o.compositions.ok ? !!sha && mine.some((c) => c.reference.version === def.version && c.reference.definitionSha256 === sha) : null;
   const tasks: TaskLevel[] = [];
+  const unanswered: Levels["unanswered"] = [];
   for (const t of o.tasks) {
     const title = t.title ?? t.task;
     if (!t.answer.ok) {
-      tasks.push({ task: t.task, title, step: null, selected: null, selectedThis: false, ready: false, executable: false, why: null, code: t.answer.refusal?.code ?? null, confirmation: null, refused: t.answer.refusal?.code ?? "no answer" });
+      unanswered.push({ task: t.task, title, code: t.answer.refusal?.code ?? "no answer" });
       continue;
     }
     const r = t.answer.result as Json;
@@ -233,13 +259,216 @@ export function levelsOf(o: Observation, def: { id: string; version: number }, s
       ready: r.ready === true,
       executable: r.executable === true,
       why,
+      blocking: blockingOf(steps, o.protocolVersion, names),
       code: r.code ?? null,
       // Only what the authority answered; "unresolved" is not a review status (R29), and is said as a missing screen.
       confirmation: state && Object.hasOwn(CONFIRMATION_SENTENCES, state) ? { state, text: confirmationSentence(state, ctx) } : null,
       refused: null,
     });
   }
-  return { published, offered, offeredVersions: [...new Set(mine.map((c) => c.reference.version as number))].sort((a, b) => a - b), discoveryRefused: o.compositions.ok ? null : (o.compositions.refusal?.code ?? "no answer"), tasks };
+  return { published, offered, offeredVersions: [...new Set(mine.map((c) => c.reference.version as number))].sort((a, b) => a - b), discoveryRefused: o.compositions.ok ? null : (o.compositions.refusal?.code ?? "no answer"), tasks, unanswered };
+}
+
+// ---- What a group's agents get, per agent group, A2UI version and test key (D1.2) ----------------------------
+
+/** One answer's identity: the agent group, the test key that asked and the A2UI version it asked in. */
+export interface Identity {
+  group: string;
+  key: KeyKind;
+  protocol: Protocol;
+}
+export const identityKey = (i: Identity) => `${i.group}|${i.key}|${i.protocol}`;
+
+/** The latest ask for one identity, in this page: being asked, answered, no answer, or refused by the runner. */
+export interface Ask extends Identity {
+  at: string;
+  result: "asking" | "answered" | "lost" | "refused";
+  code?: string;
+}
+
+/** The answer held for exactly this identity; never another group's, key's or A2UI version's. */
+export function identityOf<O extends Observation>(held: readonly O[], i: Identity): O | null {
+  return held.find((o) => o.group === i.group && o.key.kind === i.key && o.protocolVersion === i.protocol) ?? null;
+}
+
+export type Freshness =
+  | { kind: "not-asked" }
+  | { kind: "loading" }
+  | { kind: "current" }
+  /** Asked before the latest change to the publication records. */
+  | { kind: "old" }
+  /** No answer arrived (to this ask, or to the latest reads): what is held is from before. */
+  | { kind: "disconnected"; at?: string }
+  | { kind: "refused"; code: string }
+  /** The runner or the authority couldn't answer now: no refusal of this key. */
+  | { kind: "unavailable"; code: string }
+  /** The demonstration was reset, or the test person changed: nothing held is this session's. */
+  | { kind: "session-changed" };
+
+const UNAVAILABLE = new Set(["runner-unavailable", "authority-unavailable"]);
+
+/** How far to trust what is held for one identity (PD20, per identity): the latest ask first, then the answer itself. */
+export function freshnessOf(s: { identity: Identity; observation: (Observation & { liveKey: string }) | null; ask: Ask | null; liveKey: string; stale: boolean; sessionChanged: boolean }): Freshness {
+  if (s.sessionChanged) return { kind: "session-changed" };
+  if (s.ask?.result === "asking") return { kind: "loading" };
+  if (s.ask?.result === "lost") return { kind: "disconnected", at: s.ask.at };
+  if (s.ask?.result === "refused") {
+    const code = s.ask.code ?? "no answer";
+    return UNAVAILABLE.has(code) ? { kind: "unavailable", code } : { kind: "refused", code };
+  }
+  if (!s.observation) return { kind: "not-asked" };
+  if (s.stale) return { kind: "disconnected" };
+  if (!s.observation.compositions.ok) {
+    const code = s.observation.compositions.refusal?.code ?? "no answer";
+    return UNAVAILABLE.has(code) ? { kind: "unavailable", code } : { kind: "refused", code };
+  }
+  return s.observation.liveKey === s.liveKey ? { kind: "current" } : { kind: "old" };
+}
+
+export interface Reference {
+  composition: string;
+  version: number;
+  definitionSha256: string;
+}
+
+export interface GroupStep {
+  step: string;
+  title: string;
+  /** The composition the step names, when it names one. */
+  composition: string | null;
+  ok: boolean;
+  /** Level 3: the exact version the authority selected for this step, for this group, key and A2UI version. */
+  selected: Reference | null;
+  /** The closed code's sentence, when the step has no usable screen. */
+  sentence: string | null;
+}
+
+export interface GroupTask {
+  task: string;
+  title: string;
+  /** Level 4: every step has exactly one usable screen, for this group in this A2UI version. */
+  ready: boolean;
+  /** Level 5: eligible to run for the key that asked. Never a promise that a run succeeds. */
+  executable: boolean;
+  code: string | null;
+  steps: GroupStep[];
+  /** Every step with no usable screen, as the authority listed them. */
+  blocking: Blocking[];
+  /** Screens in place and not eligible for this key: the authority's first stop reason, in its code's words. */
+  eligibility: string | null;
+  /** The confirmation step, as the authority answered for the version it selected. */
+  confirmation: { state: string; text: string; reference: Reference } | null;
+  /** The authority would not answer this task for this key: its code, and no levels. */
+  refused: string | null;
+}
+
+export interface GroupRecord {
+  publicationId: string;
+  composition: string;
+  name: string;
+  version: number;
+  definitionSha256: string;
+  protocol: Protocol;
+  state: "live" | "ended";
+  text: string;
+}
+
+export interface GroupView {
+  identity: Identity;
+  /** The test key's facts, as the runner reported them: its label and what it may do. */
+  credential: Observation["key"];
+  askedAt: string;
+  /** Level 2: every exact version discovery listed to this group for the A2UI version asked (null when refused). */
+  offered: Array<{ composition: string; name: string; versions: Reference[] }> | null;
+  offeredRefused: string | null;
+  tasks: GroupTask[];
+  /** Level 1: this group's publication records, in every A2UI version, as the records read. Live first. */
+  records: GroupRecord[];
+}
+
+const refOf = (r: Json): Reference => ({ composition: r.composition as string, version: r.version as number, definitionSha256: r.definitionSha256 as string });
+
+/** One group's answer for one key and A2UI version, with the group's records beside it: the five levels kept apart. */
+export function groupViewOf(o: Observation, pubs: Publications | null, names: (id: string) => string | undefined): GroupView {
+  const p = o.protocolVersion;
+  const nameOf = (c: string) => names(c) ?? c;
+  let offered: GroupView["offered"] = null;
+  if (o.compositions.ok) {
+    const byComposition = new Map<string, Reference[]>();
+    for (const c of (o.compositions.result?.compositions as Json[] | undefined) ?? []) {
+      // B4: only what is offered in the A2UI version asked counts as offered.
+      if (c.protocolVersion !== p || typeof c.reference?.composition !== "string") continue;
+      const list = byComposition.get(c.reference.composition) ?? [];
+      list.push(refOf(c.reference));
+      byComposition.set(c.reference.composition, list);
+    }
+    offered = [...byComposition.entries()]
+      .map(([composition, versions]) => ({ composition, name: nameOf(composition), versions: versions.sort((a, b) => a.version - b.version) }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  }
+  const tasks: GroupTask[] = o.tasks.map((t) => {
+    const title = t.title ?? t.task;
+    if (!t.answer.ok) {
+      const code = t.answer.refusal?.code ?? "no answer";
+      return { task: t.task, title, ready: false, executable: false, code, steps: [], blocking: [], eligibility: null, confirmation: null, refused: code };
+    }
+    const r = t.answer.result as Json;
+    const raw: Json[] = r.steps ?? [];
+    const blocking = blockingOf(raw, p, names);
+    const steps: GroupStep[] = raw.map((s) => ({
+      step: String(s.step),
+      title: String(s.title ?? s.step),
+      composition: typeof s.composition === "string" ? s.composition : null,
+      ok: s.ok === true,
+      selected: s.ok && s.reference ? refOf(s.reference) : null,
+      sentence: s.ok ? null : (blocking.find((b) => b.step === String(s.step))?.sentence ?? null),
+    }));
+    const ref = (r.consequential?.reference as Json | null) ?? null;
+    const ctx = { name: ref ? names(ref.composition) : undefined, version: ref?.version as number | undefined };
+    const ready = r.ready === true;
+    const executable = r.executable === true;
+    const state = r.consequential?.confirmation as string | undefined;
+    // "unresolved" is a missing screen, already listed among the blocking steps; only a review status is shown here.
+    const confirmation = ref && (state === "reviewed" || state === "missing") ? { state, text: confirmationSentence(state, ctx), reference: refOf(ref) } : null;
+    return { task: t.task, title, ready, executable, code: (r.code as string | undefined) ?? null, steps, blocking, eligibility: ready && !executable && typeof r.code === "string" ? taskSentence(r.code, ctx) : null, confirmation, refused: null };
+  });
+  const audienceId = pubs?.audiences.find((a) => a.slug === o.group)?.audienceId;
+  const records: GroupRecord[] = (pubs?.publications ?? [])
+    .filter((r) => audienceId !== undefined && r.audienceId === audienceId)
+    .map((r) => ({ publicationId: r.publicationId, composition: r.composition, name: nameOf(r.composition), version: r.version, definitionSha256: r.definitionSha256, protocol: r.protocolVersion, state: r.state === "live" ? ("live" as const) : ("ended" as const), text: recordText(r) }))
+    .sort((a, b) => (a.state === b.state ? 0 : a.state === "live" ? -1 : 1) || a.name.localeCompare(b.name) || a.version - b.version || a.protocol.localeCompare(b.protocol));
+  return { identity: { group: o.group, key: o.key.kind, protocol: p }, credential: { ...o.key, scopes: [...o.key.scopes] }, askedAt: o.askedAt, offered, offeredRefused: o.compositions.ok ? null : (o.compositions.refusal?.code ?? "no answer"), tasks, records };
+}
+
+/**
+ * Publish what you tested (D1.2, a concept only): before publishing a version to a group, what another group's agents
+ * were told about exactly this version in this A2UI version, in this page. Observed only: it says what a key was told,
+ * never that anything ran or was confirmed, and the intended group may answer differently. No record is kept.
+ */
+export function observedElsewhere(held: ReadonlyArray<Observation & { liveKey: string }>, target: { id: string; version: number; sha: string }, group: string, protocol: Protocol, currentLiveKey: string): Array<{ group: string; label: string; askedAt: string; current: boolean; tasks: Array<{ title: string; ready: boolean; executable: boolean }> }> {
+  const out: ReturnType<typeof observedElsewhere> = [];
+  for (const o of held) {
+    if (o.group === group || o.protocolVersion !== protocol) continue;
+    const tasks: Array<{ title: string; ready: boolean; executable: boolean }> = [];
+    for (const t of o.tasks) {
+      if (!t.answer.ok) continue;
+      const r = t.answer.result as Json;
+      const exact = ((r.steps as Json[] | undefined) ?? []).some((s) => s.ok && s.reference?.composition === target.id && s.reference.version === target.version && s.reference.definitionSha256 === target.sha);
+      if (exact) tasks.push({ title: t.title ?? t.task, ready: r.ready === true, executable: r.executable === true });
+    }
+    if (tasks.length) out.push({ group: o.group, label: o.key.label, askedAt: o.askedAt, current: o.liveKey === currentLiveKey, tasks });
+  }
+  return out;
+}
+
+/**
+ * Whether this device holds exactly a version an agent was offered or selected: its number with this content hash,
+ * final. Navigation opens only that version; another content under the number, or no such number, is said, and the
+ * latest is never opened instead.
+ */
+export function holdingOf(target: Reference, device: { status: string; sha?: string } | null): "exact" | "other-content" | "absent" {
+  if (!device) return "absent";
+  return device.status === "approved" && device.sha === target.definitionSha256 ? "exact" : "other-content";
 }
 
 // ---- The status sentence and the one primary action (critique §6.3) ---------------------------------------

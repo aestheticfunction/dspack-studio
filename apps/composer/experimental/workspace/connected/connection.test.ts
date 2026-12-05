@@ -35,6 +35,10 @@ class World {
   lose: { name: WriteName; when: "before" | "after" } | null = null;
   /** Every write the authority received (lost-before writes never arrive). */
   received: Array<{ name: WriteName; params: Json; body?: Json }> = [];
+  /** The runner refuses the next write of this kind with this code (D1.2). */
+  refuse: { name: WriteName; code: string } | null = null;
+  /** The next write of this kind waits for this before it is answered: an ask in flight (D1.2). */
+  hold: { name: WriteName; until: Promise<void> } | null = null;
 
   record(n: number, audienceId: string, protocolVersion: Protocol = "0.9.1"): PublicationRecord {
     return { publicationId: id(n), composition: T.id, version: T.version, definitionSha256: A, protocolVersion, approvalId: id(1), approvalGeneration: 3, audienceId, seq: n, state: "live", revokeReason: null };
@@ -100,6 +104,16 @@ class World {
       read: async (name): Promise<Answer> => ({ kind: "ok", status: 200, result: this.reads[name]!() }),
       write: async (name, key: SessionKey, params, body): Promise<Answer> => {
         if (key.instance !== this.instance || key.personGeneration !== this.personGeneration) return { kind: "refused", status: 409, code: "runner-session-changed" };
+        if (this.refuse?.name === name) {
+          const code = this.refuse.code;
+          this.refuse = null;
+          return { kind: "refused", status: 400, code };
+        }
+        if (this.hold?.name === name) {
+          const until = this.hold.until;
+          this.hold = null;
+          await until;
+        }
         const lose = this.lose?.name === name ? this.lose.when : null;
         if (lose) this.lose = null;
         if (lose === "before") return { kind: "lost" };
@@ -331,5 +345,79 @@ describe("B2: the marker survives an A2UI switch and a reload, in this tab only"
     const before = w.received.length;
     await reloaded.publish(T, "0.9.1", "concierge-staging");
     expect(w.received.length).toBe(before + 2); // the publication, then the observation after it
+  });
+});
+
+describe("D1.2: each ask is held for its own agent group, A2UI version and test key", () => {
+  const ask = (c: Connection, group: string, key: string, p: string) => c.snapshot().asks[`${group}|${key}|${p}`];
+
+  it("an answer is held for the identity it was asked for, and only that one", async () => {
+    const { c } = await connected();
+    expect((await c.ask("concierge-staging", "find-only", "1.0")).tone).toBe("ok");
+    expect(ask(c, "concierge-staging", "find-only", "1.0")).toMatchObject({ result: "answered", group: "concierge-staging", key: "find-only", protocol: "1.0" });
+    expect(c.snapshot().observations.map((o) => [o.group, o.key.kind, o.protocolVersion])).toEqual([["concierge-staging", "find-only", "1.0"]]);
+    expect(ask(c, "concierge-test", "find-only", "1.0")).toBeUndefined();
+    expect(ask(c, "concierge-staging", "full", "1.0")).toBeUndefined();
+    expect(ask(c, "concierge-staging", "find-only", "0.9.1")).toBeUndefined();
+  });
+
+  it("Ask now reads the publication records just before it asks, so both are from this moment", async () => {
+    const { w, c } = await connected();
+    w.pubs.push(w.record(21, STAGING));
+    await c.ask("concierge-staging", "full", "0.9.1");
+    expect(c.snapshot().publications!.publications.map((r) => r.publicationId)).toContain(id(21));
+    expect(c.snapshot().observations[0]!.liveKey).toBe([id(20), id(21)].sort().join(","));
+  });
+
+  it("while an ask is in flight, it is loading for its own identity only; switching the selection changes nothing it holds", async () => {
+    const { w, c } = await connected();
+    let release!: () => void;
+    w.hold = { name: "observe", until: new Promise<void>((r) => (release = r)) };
+    const asking = c.ask("concierge-test", "full", "0.9.1");
+    await new Promise((r) => setTimeout(r, 0));
+    expect(ask(c, "concierge-test", "full", "0.9.1")?.result).toBe("asking");
+    // The page now shows another group, key or A2UI version: nothing is being asked for those.
+    expect(ask(c, "concierge-staging", "full", "0.9.1")).toBeUndefined();
+    expect(ask(c, "concierge-test", "find-only", "0.9.1")).toBeUndefined();
+    expect(ask(c, "concierge-test", "full", "1.0")).toBeUndefined();
+    release();
+    await asking;
+    expect(ask(c, "concierge-test", "full", "0.9.1")?.result).toBe("answered");
+    expect(c.snapshot().observations.map((o) => [o.group, o.key.kind, o.protocolVersion])).toEqual([["concierge-test", "full", "0.9.1"]]);
+  });
+
+  it("no answer: the ask is lost, and the earlier answer for that identity is kept, dated, not replaced", async () => {
+    const { w, c } = await connected();
+    await c.ask("concierge-test", "full", "0.9.1");
+    const earlier = c.snapshot().observations[0];
+    w.lose = { name: "observe", when: "before" };
+    const r = await c.ask("concierge-test", "full", "0.9.1");
+    expect(r).toMatchObject({ tone: "bad", disconnected: true });
+    expect(ask(c, "concierge-test", "full", "0.9.1")).toMatchObject({ result: "lost" });
+    expect(c.snapshot().observations[0]).toBe(earlier);
+  });
+
+  it("a refused ask is held as refused, with its code, for that identity", async () => {
+    const { w, c } = await connected();
+    w.refuse = { name: "observe", code: "runner-invalid" };
+    const r = await c.ask("concierge-test", "full", "0.9.1");
+    expect(r.code).toBe("runner-invalid");
+    expect(ask(c, "concierge-test", "full", "0.9.1")).toMatchObject({ result: "refused", code: "runner-invalid" });
+    expect(c.snapshot().observations).toEqual([]);
+  });
+
+  it("one ask at a time: a second Ask now while one is in flight sends nothing", async () => {
+    const { w, c } = await connected();
+    let release!: () => void;
+    w.hold = { name: "observe", until: new Promise<void>((r) => (release = r)) };
+    const first = c.ask("concierge-test", "full", "0.9.1");
+    await new Promise((r) => setTimeout(r, 0));
+    const before = w.received.length;
+    const second = await c.ask("concierge-staging", "full", "0.9.1");
+    expect(second.tone).toBe("warn");
+    expect(w.received.length).toBe(before);
+    expect(ask(c, "concierge-staging", "full", "0.9.1")).toBeUndefined();
+    release();
+    await first;
   });
 });

@@ -25,7 +25,7 @@
  */
 import { runnerClient, type Answer, type RunnerClient, type SessionKey } from "./client";
 import { refusalSentence, type CodeContext } from "./codes";
-import { approvalOf, capitalized, liveKey, openWithdrawals, pendingWhat, recordsOf, recordText, slugOf, timeOf, type AuthorityState, type KeyKind, type Observation, type Pending, type Protocol, type PublicationRecord, type Publications, type RunnerSession, type StoredDefinition, type Uncertain, type ValidationRecord } from "./model";
+import { approvalOf, capitalized, identityKey, liveKey, openWithdrawals, pendingWhat, recordsOf, recordText, slugOf, timeOf, type Ask, type AuthorityState, type KeyKind, type Observation, type Pending, type Protocol, type PublicationRecord, type Publications, type RunnerSession, type StoredDefinition, type Uncertain, type ValidationRecord } from "./model";
 
 type Json = Record<string, any>;
 
@@ -57,6 +57,11 @@ export interface ConnectionState {
   unkept: boolean;
   /** What agents' keys were told, newest first, each with the live publication set it was asked under. */
   observations: Array<Observation & { liveKey: string }>;
+  /**
+   * The latest ask for each agent group, test key and A2UI version, by `group|key|protocol` (D1.2): being asked, answered,
+   * no answer, or refused. An answer is held only for the identity it was asked for. In this page only; no history.
+   */
+  asks: Record<string, Ask>;
   /** What is being asked or sent now, if anything. */
   busy: string | null;
 }
@@ -109,7 +114,7 @@ function readUnresolved(store: TabStorage | null): Uncertain[] {
 }
 
 export class Connection {
-  private state: ConnectionState = { started: false, session: null, definitions: null, authority: null, publications: null, readAt: null, stale: null, refused: null, sessionChanged: false, validations: {}, pending: {}, earlier: [], unkept: false, observations: [], busy: null };
+  private state: ConnectionState = { started: false, session: null, definitions: null, authority: null, publications: null, readAt: null, stale: null, refused: null, sessionChanged: false, validations: {}, pending: {}, earlier: [], unkept: false, observations: [], asks: {}, busy: null };
   private listeners = new Set<() => void>();
   /** The demonstration and person generation this page loaded under: every write names them. */
   private key: SessionKey | null = null;
@@ -435,20 +440,49 @@ export class Connection {
 
   // ---- What agents get (asked by the runner with a key it keeps) -------------------------------------------
 
+  private asked(i: { group: string; key: KeyKind; protocol: Protocol }, result: Ask["result"], code?: string) {
+    this.set({ asks: { ...this.state.asks, [identityKey(i)]: { ...i, at: now(), result, ...(code ? { code } : {}) } } });
+  }
+
   async observe(slug: string, key: KeyKind, p: Protocol, own = true): Promise<Outcome> {
+    const identity = { group: slug, key, protocol: p };
     const run = async (): Promise<Outcome> => {
+      this.asked(identity, "asking");
       const a = await this.write("observe", {}, { protocolVersion: p, group: slug, key });
       // No answer: read again, so that if the runner is still not answering, every earlier answer is marked old (AC11).
       if (a.kind === "lost") await this.refresh();
       // N3: no answer arrived; whether the runner asked the authority is not known.
-      if (a.kind === "lost") return { tone: "bad", text: "No answer arrived from the runner. Earlier answers stay as they were, dated.", disconnected: true };
-      if (a.kind !== "ok") return { tone: "bad", text: refusalSentence(a.code), code: a.code };
+      if (a.kind === "lost") {
+        this.asked(identity, "lost");
+        return { tone: "bad", text: "No answer arrived from the runner. Earlier answers stay as they were, dated.", disconnected: true };
+      }
+      if (a.kind !== "ok") {
+        this.asked(identity, "refused", a.code);
+        return { tone: "bad", text: refusalSentence(a.code), code: a.code };
+      }
       const o = a.result as Observation;
+      // Held for the identity it answers (the runner names the group, key and A2UI version it asked with), replacing
+      // only that identity's earlier answer.
       const observations = [{ ...o, liveKey: liveKey(this.state.publications) }, ...this.state.observations.filter((x) => !(x.group === o.group && x.key.kind === o.key.kind && x.protocolVersion === o.protocolVersion))];
       this.set({ observations });
+      this.asked(identity, "answered");
       return { tone: "ok", text: `Asked with the test key ${o.key.label}, in A2UI ${p}.` };
     };
     return own ? this.busyWith("observe", run) : run();
+  }
+
+  /**
+   * The Agents view's Ask now (D1.2): the publication records read again, then the group's agents asked, so that the
+   * records and the answer shown beside them are from the same moment, though from separate requests. One ask at a
+   * time: while anything is being asked or sent, nothing more is sent.
+   */
+  ask(slug: string, key: KeyKind, p: Protocol): Promise<Outcome> {
+    if (this.state.busy !== null) return Promise.resolve({ tone: "warn", text: "Something is being asked or sent now. Ask again when it has finished." });
+    return this.busyWith("observe", async () => {
+      this.asked({ group: slug, key, protocol: p }, "asking");
+      await this.refresh();
+      return this.observe(slug, key, p, false);
+    });
   }
 
   // ---- Reconciliation: "Check now" (PUBLICATION.md §3) ------------------------------------------------------
