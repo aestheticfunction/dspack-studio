@@ -1,0 +1,96 @@
+
+ RUN  v3.2.7 <repo>/apps/composer
+
+ ❯ experimental/workspace/connected/agents.test.ts (31 tests | 4 failed) 23ms
+   ✓ identity: an answer is for one agent group, one A2UI version and one test key > the answer drawn is exactly the one asked for that group, key and A2UI version 1ms
+   ✓ identity: an answer is for one agent group, one A2UI version and one test key > no other group's, key's or A2UI version's answer stands in for one not asked 0ms
+   ✓ freshness: current, old, loading, refused, unavailable, disconnected > an answer asked under the publications that stand now is current 0ms
+   ✓ freshness: current, old, loading, refused, unavailable, disconnected > asked before the latest change to the publications: old 0ms
+   ✓ freshness: current, old, loading, refused, unavailable, disconnected > being asked now, for this identity: loading 0ms
+   ✓ freshness: current, old, loading, refused, unavailable, disconnected > asking for another identity does not make this one loading 0ms
+   ✓ freshness: current, old, loading, refused, unavailable, disconnected > no answer arrived to the latest ask: disconnected, and the earlier answer is not current 1ms
+   ✓ freshness: current, old, loading, refused, unavailable, disconnected > the runner stopped answering its reads: disconnected 0ms
+   ✓ freshness: current, old, loading, refused, unavailable, disconnected > the latest ask was refused: refused, with its code 0ms
+   ✓ freshness: current, old, loading, refused, unavailable, disconnected > the authority or the runner could not answer now: unavailable, not refused 0ms
+   ✓ freshness: current, old, loading, refused, unavailable, disconnected > the authority refused this key's discovery: refused, as this key's answer 0ms
+   ✓ freshness: current, old, loading, refused, unavailable, disconnected > another demonstration or person: nothing held is drawn as this session's 0ms
+   ✓ freshness: current, old, loading, refused, unavailable, disconnected > never asked in this session 0ms
+   ✓ the group's tasks: screens in place and eligible to run stay apart, for the key that asked > Reserve a hotel with reviewed versions and the full key: screens in place, eligible to run, each step's exact version 9ms
+   ✓ the group's tasks: screens in place and eligible to run stay apart, for the key that asked > the same task with the find-only key: screens in place, not eligible, and the reason is this key's 0ms
+   ✓ the group's tasks: screens in place and eligible to run stay apart, for the key that asked > v5 selected without a reviewed confirmation contract: not eligible, the confirmation named for v5, and nothing more invented 0ms
+   ✓ the group's tasks: screens in place and eligible to run stay apart, for the key that asked > multiple blocked steps: every step the authority says has no usable screen is listed, each with its own sentence 0ms
+   ✓ the group's tasks: screens in place and eligible to run stay apart, for the key that asked > a required composition missing in one group: that step is blocked, the other keeps its exact version 0ms
+   ✓ the group's tasks: screens in place and eligible to run stay apart, for the key that asked > an unknown step code is never given a reason Composer made up 0ms
+   ✓ the group's tasks: screens in place and eligible to run stay apart, for the key that asked > a task the authority would not answer for this key is listed as this key's refusal, with no levels 0ms
+   ✓ records and offers: a live record is not an offer, and an offer is per A2UI version > published for 0.9.1, asked in 1.0: the record stands and nothing is offered 0ms
+   ✓ records and offers: a live record is not an offer, and an offer is per A2UI version > offered versions are listed per composition, exactly, for the A2UI version asked; v4 stays listed beside v5 0ms
+   ✓ records and offers: a live record is not an offer, and an offer is per A2UI version > only this group's records; ended ones say why, never who or when 0ms
+   ✓ records and offers: a live record is not an offer, and an offer is per A2UI version > discovery refused for the key: offers are unknown, not empty 0ms
+   ✓ navigation: only to the exact immutable version, never another > the device holds exactly that content: open it 0ms
+   ✓ navigation: only to the exact immutable version, never another > the device's version of that number has other content: say so, open nothing 0ms
+   ✓ navigation: only to the exact immutable version, never another > the device does not hold that number: say so, never the latest instead 0ms
+   × publish what you tested: what another group's agents were told about exactly this version, and nothing more > observed in staging: the group, the key, the time and each task that selected exactly this version 5ms
+     → (0 , observedElsewhere) is not a function
+   × publish what you tested: what another group's agents were told about exactly this version, and nothing more > asked before the latest change to the publications: said as not current 0ms
+     → (0 , observedElsewhere) is not a function
+   × publish what you tested: what another group's agents were told about exactly this version, and nothing more > the intended group's own answer, another A2UI version, or another version selected: not said here 0ms
+     → (0 , observedElsewhere) is not a function
+   × publish what you tested: what another group's agents were told about exactly this version, and nothing more > the same number with other content is not this version 0ms
+     → (0 , observedElsewhere) is not a function
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > publish what you tested: what another group's agents were told about exactly this version, and nothing more > observed in staging: the group, the key, the time and each task that selected exactly this version
+TypeError: (0 , observedElsewhere) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:279:12
+    277| 
+    278|   it("observed in staging: the group, the key, the time and each task …
+    279|     expect(observedElsewhere([staging], v4, "concierge-test", "0.9.1",…
+       |            ^
+    280|       { group: "concierge-staging", label: "concierge-staging-full", a…
+    281|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > publish what you tested: what another group's agents were told about exactly this version, and nothing more > asked before the latest change to the publications: said as not current
+TypeError: (0 , observedElsewhere) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:284:12
+    282|   });
+    283|   it("asked before the latest change to the publications: said as not …
+    284|     expect(observedElsewhere([staging], v4, "concierge-test", "0.9.1",…
+       |            ^
+    285|   });
+    286|   it("the intended group's own answer, another A2UI version, or anothe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > publish what you tested: what another group's agents were told about exactly this version, and nothing more > the intended group's own answer, another A2UI version, or another version selected: not said here
+TypeError: (0 , observedElsewhere) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:290:12
+    288|     const other = observation({ group: "concierge-staging", protocol: …
+    289|     const v5 = observation({ group: "concierge-staging", hotel: hotel(…
+    290|     expect(observedElsewhere([own, other, v5], v4, "concierge-test", "…
+       |            ^
+    291|   });
+    292|   it("the same number with other content is not this version", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  experimental/workspace/connected/agents.test.ts > publish what you tested: what another group's agents were told about exactly this version, and nothing more > the same number with other content is not this version
+TypeError: (0 , observedElsewhere) is not a function
+ ❯ experimental/workspace/connected/agents.test.ts:293:12
+    291|   });
+    292|   it("the same number with other content is not this version", () => {
+    293|     expect(observedElsewhere([staging], { ...v4, sha: B }, "concierge-…
+       |            ^
+    294|   });
+    295| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 27 passed (31)
+   Start at  15:05:42
+   Duration  285ms (transform 85ms, setup 0ms, collect 93ms, tests 23ms, environment 0ms, prepare 39ms)
+

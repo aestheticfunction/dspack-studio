@@ -1,0 +1,9 @@
+# Files containing each D1.2 string, per built artifact (apps/composer), at the code under review
+Agents on the local test authority            out-local=1 out-experimental=0 out=0
+Put together from separate requests           out-local=1 out-experimental=0 out=0
+Ask now waits until that answer arrives       out-local=1 out-experimental=0 out=0
+Trying a version in staging first             out-local=1 out-experimental=0 out=0
+See every task for                            out-local=1 out-experimental=0 out=0
+Observed elsewhere                            out-local=1 out-experimental=0 out=0
+Observed only: nothing was run or confirmed   out-local=1 out-experimental=0 out=0
+would not answer this task for this key       out-local=1 out-experimental=0 out=0

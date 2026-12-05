@@ -114,6 +114,18 @@ The device dialog names its A2UI version in its title, its body and its button, 
 2. The agent's answer says only that there is no usable screen; any finer reason ("for 0.9.1 only") comes from the publication records and is labelled as a record.
 3. The group's publication records sit at the foot of this view, replacing the Sharing area. A live record is not always an offer (a version that asks for a private value is never offered).
 
+**As built in D1.2** ([d12/DESIGN.md](d12/DESIGN.md), section 3): the view is the existing Agents segment, and the ask row is Agent group, Test key, the workspace's own A2UI control and **Ask now** (the one primary action, replacing "Ask again"). Under it:
+- the key's fact;
+- earlier answers in this page, as chips;
+- the answer's source, its time, and "Put together from separate requests, one after another: not one snapshot".
+
+The answer itself comes in three parts:
+- **Tasks:** one card per task. Each step shows its exact selected version as a link, or its own blocking sentence; every blocking step is listed, not only the first.
+- **Offered:** per composition, the exact versions offered.
+- **Publication records.**
+
+The raw answer is not shown. The device's own evaluation stays, under a closed disclosure. At 820 and 390 px the ask row stacks.
+
 ## W5. Publication records (D1.2)
 
 The plan's project-level Sharing area is withdrawn (critique §4.5). A group's records are read where the group is looked at, in W4:
@@ -126,6 +138,8 @@ The plan's project-level Sharing area is withdrawn (critique §4.5). A group's r
 ```
 
 Records show why a publication ended (ended by a person, approval withdrawn, a rules change) and never who or when. Key counts appear only for a publisher or tenant admin, because the authority refuses that read to anyone else (PD11). Groups and keys are not administered here.
+
+**As built in D1.2:** records are a list under the answer, each labelled RECORD with its composition, version, A2UI version and state ("live", or why it ended), followed by "A record says what was published to the group. What its agents are offered also depends on the A2UI version asked and on each version's approval now." Key counts are not shown: the runner's session read reports each group's two synthetic keys by label and scope, and no administrator view was built.
 
 ## W6. Phone, 390 px (D1.1a)
 

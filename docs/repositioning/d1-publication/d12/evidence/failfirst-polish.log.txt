@@ -1,0 +1,87 @@
+[WebServer] 
+[WebServer] > composer-runner@0.1.0 start <repo>/apps/composer-runner
+[WebServer] > node ../authority/scripts/prepare-gates.mjs && tsx src/main.ts -- --product-port 4517 --harness-port 4518
+[WebServer] 
+
+[WebServer] prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+
+
+Running 5 tests using 1 worker
+
+[1/5] [composer-local] › e2e/composer-local-agents.spec.ts:165:1 › several blocked steps are all listed; v5 without a reviewed confirmation step; v4 stays offered; stop publishing v5 and v4 is selected again
+[WebServer] composer-runner: seeded demonstration b314c47b at 2026-12-05T15:33:29.209Z
+
+[WebServer] composer-runner: product on http://127.0.0.1:4517, harness on http://127.0.0.1:4518
+
+[WebServer] composer-runner: open http://127.0.0.1:4518/ (the product alone is at http://127.0.0.1:4517/)
+
+  1) [composer-local] › e2e/composer-local-agents.spec.ts:165:1 › several blocked steps are all listed; v5 without a reviewed confirmation step; v4 stays offered; stop publishing v5 and v4 is selected again 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('agents-answer').locator('[data-task="reserve-hotel"]').locator('[data-level="confirmation"]')
+    Expected: 0
+    Received: 1
+    Timeout:  30000ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 30000ms
+      - waiting for getByTestId('agents-answer').locator('[data-task="reserve-hotel"]').locator('[data-level="confirmation"]')
+        63 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      184 |   await expect(task(page, "reserve-hotel").getByTestId("agents-why-not")).toHaveText("The confirmation step of Hotel results v5 is not on engineering’s reviewed list.");
+      185 |   // Said once: the stop reason names the confirmation step, so no second line repeats it.
+    > 186 |   await expect(task(page, "reserve-hotel").locator('[data-level="confirmation"]')).toHaveCount(0);
+          |                                                                                    ^
+      187 |   // v4 is still offered, beside v5: an agent that names it may still use it.
+      188 |   const offered = page.getByTestId("agents-offered").locator('[data-composition="hotel-results"]');
+      189 |   await expect(offered).toContainText("Hotel results: v4, v5");
+        at <repo>/e2e/composer-local-agents.spec.ts:186:84
+
+    Error Context: test-results/composer-local-agents-seve-88b6a-v5-and-v4-is-selected-again-composer-local/error-context.md
+
+
+[2/5] [composer-local] › e2e/composer-local-agents.spec.ts:358:1 › switching group, key or A2UI version while an ask is in flight: the answer lands on its own identity only
+[WebServer] composer-runner: seeded demonstration c0140828 at 2026-12-05T15:34:03.388Z
+
+  2) [composer-local] › e2e/composer-local-agents.spec.ts:358:1 › switching group, key or A2UI version while an ask is in flight: the answer lands on its own identity only 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('agents-asking-other')
+    Expected: "Asking concierge-test with concierge-test-full in A2UI 0.9.1 now. Ask now waits until that answer arrives."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('agents-asking-other')
+
+
+      377 |   await expect(page.getByTestId("agents-ask")).toHaveText("Ask now");
+      378 |   // The disabled Ask now has its reason: which ask is in flight.
+    > 379 |   await expect(page.getByTestId("agents-asking-other")).toHaveText("Asking concierge-test with concierge-test-full in A2UI 0.9.1 now. Ask now waits until that answer arrives.");
+          |                                                         ^
+      380 |   await page.getByTestId("agents-key").selectOption("find-only");
+      381 |   await expect(view(page)).toHaveAttribute("data-freshness", "not-asked");
+      382 |   // Another A2UI version (the workspace is drawn again; the page's connection and choices stay).
+        at <repo>/e2e/composer-local-agents.spec.ts:379:57
+
+    Error Context: test-results/composer-local-agents-swit-f0957-ds-on-its-own-identity-only-composer-local/error-context.md
+
+
+[3/5] [composer-local] › e2e/composer-local-agents.spec.ts:439:3 › the Agents view at 1440 px: no axe finding, no overflow, keyboard to Ask now, targets of 24 px, and 44 px on a phone
+[WebServer] composer-runner: seeded demonstration e58ef8db at 2026-12-05T15:34:36.837Z
+
+[4/5] [composer-local] › e2e/composer-local-agents.spec.ts:439:3 › the Agents view at 820 px: no axe finding, no overflow, keyboard to Ask now, targets of 24 px, and 44 px on a phone
+[WebServer] composer-runner: seeded demonstration 1603f320 at 2026-12-05T15:34:40.485Z
+
+[5/5] [composer-local] › e2e/composer-local-agents.spec.ts:439:3 › the Agents view at 390 px: no axe finding, no overflow, keyboard to Ask now, targets of 24 px, and 44 px on a phone
+[WebServer] composer-runner: seeded demonstration 18b67dc2 at 2026-12-05T15:34:43.956Z
+
+  2 failed
+    [composer-local] › e2e/composer-local-agents.spec.ts:165:1 › several blocked steps are all listed; v5 without a reviewed confirmation step; v4 stays offered; stop publishing v5 and v4 is selected again 
+    [composer-local] › e2e/composer-local-agents.spec.ts:358:1 › switching group, key or A2UI version while an ask is in flight: the answer lands on its own identity only 
+  3 passed (1.3m)

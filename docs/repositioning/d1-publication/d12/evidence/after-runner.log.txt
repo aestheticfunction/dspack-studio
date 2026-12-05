@@ -1,0 +1,22 @@
+
+> composer-runner@0.1.0 test <repo>/apps/composer-runner
+> node ../authority/scripts/prepare-gates.mjs && vitest run
+
+prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+
+ RUN  v3.2.7 <repo>/apps/composer-runner
+
+ ✓ test/runner.test.ts (23 tests) 4979ms
+   ✓ the fault switch and reset > reset seeds a new demonstration: new instance, the seeded versions only, Ana, no faults, the old state removed  1365ms
+   ✓ the fault switch and reset > another person storing a different v5 is a harness scenario, made through the authority's own route  1469ms
+ ✓ test/signals.test.ts (2 tests) 4322ms
+   ✓ stopping the runner > Ctrl-C (SIGINT) removes the demonstration's state and frees the ports  2375ms
+   ✓ stopping the runner > SIGTERM removes it too  1945ms
+ ✓ test/codes.test.ts (6 tests) 10ms
+ ✓ test/allowlist.test.ts (4 tests) 7ms
+
+ Test Files  4 passed (4)
+      Tests  35 passed (35)
+   Start at  15:40:45
+   Duration  11.01s (transform 214ms, setup 0ms, collect 1.06s, tests 9.32s, environment 1ms, prepare 175ms)
+
