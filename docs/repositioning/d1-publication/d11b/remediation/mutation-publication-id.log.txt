@@ -1,0 +1,15 @@
+mutated publication-id apps/composer/experimental/workspace/connected/connection.ts
+== unit
+   × B1: a lost Stop publishing is settled by the targeted publication only > the targeted publication ended, and another publication to the same group was made since: both are said, apart 6ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 55 passed (56)
+== build
+build exit 0
+== browser
+browser exit 1
+  1) [composer-local] › e2e/composer-local.spec.ts:785:1 › B1: the targeted publication ended, and another tab published v4 to the same group since: Check now tells the two records apart 
+    Expected substring: "The targeted publication of v4 to concierge-staging for A2UI 0.9.1 is now ended (ended by a person)."
+    Received string:    "The targeted publication of v4 to concierge-staging for A2UI 0.9.1 is still live. A different publication of v4 to concierge-staging for A2UI 0.9.1 is live now."
+  1 failed
+  2 passed (43.3s)
+restored: 0 changed files under apps

@@ -1,0 +1,40 @@
+
+
+
+Running 1 test using 1 worker
+
+[1/1] [composer-local] › e2e/composer-local.spec.ts:644:1 › N1: inside the harness, Ben's Copy approval request reaches the clipboard, and sends nothing
+
+
+
+  1) [composer-local] › e2e/composer-local.spec.ts:644:1 › N1: inside the harness, Ben's Copy approval request reaches the clipboard, and sends nothing 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-testid="harness-product"]').contentFrame().getByTestId('authoring-notice')
+    Expected substring: "Copied an approval request for Hotel results v4, A2UI 1.0"
+    Received string:    "The clipboard refused. Ask an approver to approve hotel-results v4 for A2UI 1.0, content 1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26."
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 30000ms
+      - waiting for locator('[data-testid="harness-product"]').contentFrame().getByTestId('authoring-notice')
+        62 × locator resolved to <p role="status" data-testid="authoring-notice" class="cl-notice cl-notice--warn">The clipboard refused. Ask an approver to approve…</p>
+           - unexpected value "The clipboard refused. Ask an approver to approve hotel-results v4 for A2UI 1.0, content 1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26."
+
+
+      664 |   page.on("request", (r) => requests.push(r.url()));
+      665 |   await product.getByTestId("connected-copy-approval-request").click();
+    > 666 |   await expect(product.getByTestId("authoring-notice")).toContainText("Copied an approval request for Hotel results v4, A2UI 1.0");
+          |                                                         ^
+      667 |   expect(requests).toEqual([]);
+      668 |   const copied = await page.evaluate(() => navigator.clipboard.readText());
+      669 |   expect(copied).toContain("Please approve Hotel results v4 for A2UI 1.0, on the local test authority (synthetic).");
+        at e2e/composer-local.spec.ts:666:57
+
+    Error Context: test-results/composer-local-N1-inside-t-22674-clipboard-and-sends-nothing-composer-local/error-context.md
+
+
+  1 failed
+    [composer-local] › e2e/composer-local.spec.ts:644:1 › N1: inside the harness, Ben's Copy approval request reaches the clipboard, and sends nothing 
+exit 1

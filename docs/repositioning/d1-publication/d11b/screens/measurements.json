@@ -2,6 +2,29 @@
   {
     "scenario": "v4 published and asked",
     "width": "1440×900",
+    "beforeAsk": {
+      "frameTop": 176,
+      "overflow": 0,
+      "canvasShare": 1,
+      "status": "Published to concierge-test",
+      "primary": "See what agents get",
+      "scopeLabels": 1,
+      "under44": 15,
+      "under44List": [
+        "version-select",
+        "version-status",
+        "connected-ask",
+        "",
+        "version-create-draft",
+        "a2ui-version-select",
+        "fit-width",
+        "toggle-library",
+        "toggle-inspector",
+        "scenario-three",
+        "scenario-two",
+        "scenario-one"
+      ]
+    },
     "closed": {
       "frameTop": 176,
       "overflow": 0,
@@ -54,6 +77,29 @@
   {
     "scenario": "v4 published and asked",
     "width": "1280×800",
+    "beforeAsk": {
+      "frameTop": 176,
+      "overflow": 0,
+      "canvasShare": 1,
+      "status": "Published to concierge-test",
+      "primary": "See what agents get",
+      "scopeLabels": 1,
+      "under44": 15,
+      "under44List": [
+        "version-select",
+        "version-status",
+        "connected-ask",
+        "",
+        "version-create-draft",
+        "a2ui-version-select",
+        "fit-width",
+        "toggle-library",
+        "toggle-inspector",
+        "scenario-three",
+        "scenario-two",
+        "scenario-one"
+      ]
+    },
     "closed": {
       "frameTop": 176,
       "overflow": 0,
@@ -106,6 +152,29 @@
   {
     "scenario": "v4 published and asked",
     "width": "1024×768",
+    "beforeAsk": {
+      "frameTop": 214,
+      "overflow": 0,
+      "canvasShare": 1,
+      "status": "Published to concierge-test",
+      "primary": "See what agents get",
+      "scopeLabels": 1,
+      "under44": 15,
+      "under44List": [
+        "version-select",
+        "version-status",
+        "connected-ask",
+        "",
+        "version-create-draft",
+        "a2ui-version-select",
+        "fit-width",
+        "toggle-library",
+        "toggle-inspector",
+        "scenario-three",
+        "scenario-two",
+        "scenario-one"
+      ]
+    },
     "closed": {
       "frameTop": 214,
       "overflow": 0,
@@ -158,6 +227,16 @@
   {
     "scenario": "v4 published and asked",
     "width": "820×1180",
+    "beforeAsk": {
+      "frameTop": 290,
+      "overflow": 0,
+      "canvasShare": 1,
+      "status": "Published to concierge-test",
+      "primary": "See what agents get",
+      "scopeLabels": 1,
+      "under44": 0,
+      "under44List": []
+    },
     "closed": {
       "frameTop": 290,
       "overflow": 0,
@@ -184,6 +263,16 @@
   {
     "scenario": "v4 published and asked",
     "width": "390×844",
+    "beforeAsk": {
+      "frameTop": 355,
+      "overflow": 0,
+      "canvasShare": 1,
+      "status": "Published to concierge-test",
+      "primary": "See what agents get",
+      "scopeLabels": 1,
+      "under44": 0,
+      "under44List": []
+    },
     "closed": {
       "frameTop": 355,
       "overflow": 0,
@@ -206,6 +295,115 @@
     },
     "tabStops": 30,
     "stops": "brand-home → nav-projects → nav-library → seg-compositions → seg-playground → seg-agents → nav-settings → version-select → version-status → toggle-library → toggle-inspector → scenario-three → scenario-two → scenario-one → scenario-none → scenario-confirm → select-mode → a2ui-version-select → INPUT → BUTTON → INPUT → BUTTON → INPUT → BUTTON → BUTTON → BODY → skip-link → brand-home → nav-projects → nav-library"
+  },
+  {
+    "scenario": "first visit, guide showing",
+    "width": "1440×900",
+    "m": {
+      "frameTop": 176,
+      "overflow": 0,
+      "canvasShare": 1,
+      "status": "Published to concierge-test",
+      "primary": "See what agents get",
+      "scopeLabels": 1,
+      "under44": 15,
+      "under44List": [
+        "version-select",
+        "version-status",
+        "connected-ask",
+        "",
+        "version-create-draft",
+        "a2ui-version-select",
+        "fit-width",
+        "toggle-library",
+        "toggle-inspector",
+        "scenario-three",
+        "scenario-two",
+        "scenario-one"
+      ]
+    }
+  },
+  {
+    "scenario": "first visit, guide showing",
+    "width": "1280×800",
+    "m": {
+      "frameTop": 176,
+      "overflow": 0,
+      "canvasShare": 1,
+      "status": "Published to concierge-test",
+      "primary": "See what agents get",
+      "scopeLabels": 1,
+      "under44": 15,
+      "under44List": [
+        "version-select",
+        "version-status",
+        "connected-ask",
+        "",
+        "version-create-draft",
+        "a2ui-version-select",
+        "fit-width",
+        "toggle-library",
+        "toggle-inspector",
+        "scenario-three",
+        "scenario-two",
+        "scenario-one"
+      ]
+    }
+  },
+  {
+    "scenario": "first visit, guide showing",
+    "width": "1024×768",
+    "m": {
+      "frameTop": 214,
+      "overflow": 0,
+      "canvasShare": 1,
+      "status": "Published to concierge-test",
+      "primary": "See what agents get",
+      "scopeLabels": 1,
+      "under44": 15,
+      "under44List": [
+        "version-select",
+        "version-status",
+        "connected-ask",
+        "",
+        "version-create-draft",
+        "a2ui-version-select",
+        "fit-width",
+        "toggle-library",
+        "toggle-inspector",
+        "scenario-three",
+        "scenario-two",
+        "scenario-one"
+      ]
+    }
+  },
+  {
+    "scenario": "first visit, guide showing",
+    "width": "820×1180",
+    "m": {
+      "frameTop": 340,
+      "overflow": 0,
+      "canvasShare": 1,
+      "status": "Published to concierge-test",
+      "primary": "See what agents get",
+      "scopeLabels": 1,
+      "under44": 0,
+      "under44List": []
+    }
+  },
+  {
+    "scenario": "first visit, guide showing",
+    "width": "390×844",
+    "m": {
+      "frameTop": 401,
+      "overflow": 0,
+      "canvasShare": 1,
+      "status": "Published to concierge-test",
+      "primary": "See what agents get",
+      "scopeLabels": 1,
+      "under44": 0,
+      "under44List": []
+    }
   },
   {
     "scenario": "v5 draft, checks pass",
@@ -283,7 +481,7 @@
     "focus": "connected-cancel",
     "focusLeft": false,
     "returnedTo": "connected-stop",
-    "text": "Publish v5 to an agent group for A2UI 0.9.1?Local test authority (synthetic) · signed in as AnaAgent groupconcierge-testconcierge-stagingRuleFor each task step, the authority answers with the newest version published to the group. v4 is published to concierge-test for A2UI 0.9.1, so v5 replaces it in the authority’s answer.Not knownWhether engineering has reviewed v5’s confirmation step. Composer can’t check that before publishing.Last observedNothing asked for concierge-test in A2UI 0.9.1 in this session.Agents that follow the authority’s answer are told what it selects. An agent that names an older exact version may still use it.Publish to concierge-testCancel"
+    "text": "Publish v5 to an agent group for A2UI 0.9.1?Local test authority (synthetic) · signed in as AnaAgent groupconcierge-testconcierge-stagingRuleFor each task step, the authority selects the highest-numbered matching version among those it actually offers the group. v4 is also published to concierge-test for A2UI 0.9.1: where the authority offers v5 for a step, it selects v5 over v4; where it doesn’t, publishing v5 changes nothing there.Not knownWhether engineering has reviewed v5’s confirmation step. Composer can’t check that before publishing.Last observedNothing asked for concierge-test in A2UI 0.9.1 in this session.Agents that follow the authority’s answer are told what it selects. An agent that names an older exact version may still use it.Publish to concierge-testCancel"
   },
   {
     "scenario": "v5 published, not eligible",
@@ -292,8 +490,8 @@
       "frameTop": 176,
       "overflow": 0,
       "canvasShare": 1,
-      "status": "Published · agents are told they can’t run Reserve a hotel",
-      "primary": "Stop publishing v5",
+      "status": "Published to concierge-test · agents there are told they can’t run Reserve a hotel",
+      "primary": "Stop publishing v5 to concierge-test…",
       "scopeLabels": 1,
       "under44": 15,
       "under44List": [
@@ -396,17 +594,17 @@
     "focus": "connected-cancel",
     "focusLeft": false,
     "returnedTo": "connected-stop",
-    "text": "Publish v5 to an agent group for A2UI 0.9.1?Local test authority (synthetic) · signed in as AnaAgent groupconcierge-testconcierge-stagingRuleFor each task step, the authority answers with the newest version published to the group. v4 is published to concierge-test for A2UI 0.9.1, so v5 replaces it in the authority’s answer.Not knownWhether engineering has reviewed v5’s confirmation step. Composer can’t check that before publishing.Last observedNothing asked for concierge-test in A2UI 0.9.1 in this session.Agents that follow the authority’s answer are told what it selects. An agent that names an older exact version may still use it.Publish to concierge-testCancel"
+    "text": "Publish v5 to an agent group for A2UI 0.9.1?Local test authority (synthetic) · signed in as AnaAgent groupconcierge-testconcierge-stagingRuleFor each task step, the authority selects the highest-numbered matching version among those it actually offers the group. v4 is also published to concierge-test for A2UI 0.9.1: where the authority offers v5 for a step, it selects v5 over v4; where it doesn’t, publishing v5 changes nothing there.Not knownWhether engineering has reviewed v5’s confirmation step. Composer can’t check that before publishing.Last observedNothing asked for concierge-test in A2UI 0.9.1 in this session.Agents that follow the authority’s answer are told what it selects. An agent that names an older exact version may still use it.Publish to concierge-testCancel"
   },
   {
     "scenario": "v5 published, not eligible",
     "width": "390×844",
     "m": {
-      "frameTop": 355,
+      "frameTop": 405,
       "overflow": 0,
       "canvasShare": 1,
-      "status": "Published · agents are told they can’t run Reserve a hotel",
-      "primary": "Stop publishing v5",
+      "status": "Published to concierge-test · agents there are told they can’t run Reserve a hotel",
+      "primary": "Stop publishing v5 to concierge-test…",
       "scopeLabels": 1,
       "under44": 0,
       "under44List": []
@@ -440,7 +638,7 @@
       "frameTop": 176,
       "overflow": 0,
       "canvasShare": 0.734,
-      "status": "Approval sent · outcome not known",
+      "status": "Approval for A2UI 1.0 sent · outcome not known",
       "primary": "Check now",
       "scopeLabels": 1,
       "under44": 30,
@@ -467,7 +665,7 @@
       "frameTop": 176,
       "overflow": 0,
       "canvasShare": 0.734,
-      "status": "Can’t reach the authority · showing what it said at 05:15",
+      "status": "Can’t reach the authority · showing what it said at 13:05",
       "primary": "Try again",
       "scopeLabels": 1,
       "under44": 31,
@@ -540,5 +738,183 @@
         "scenario-one"
       ]
     }
+  },
+  {
+    "scenario": "B1: two groups, concierge-staging asked",
+    "width": "1280×800",
+    "m": {
+      "frameTop": 176,
+      "overflow": 0,
+      "canvasShare": 1,
+      "status": "Published to concierge-test and concierge-staging · in concierge-staging, agents are told they can’t run Reserve a hotel",
+      "primary": "Stop publishing v4 to concierge-staging…",
+      "scopeLabels": 1,
+      "under44": 15,
+      "under44List": [
+        "version-select",
+        "version-status",
+        "connected-stop",
+        "",
+        "version-create-draft",
+        "a2ui-version-select",
+        "fit-width",
+        "toggle-library",
+        "toggle-inspector",
+        "scenario-three",
+        "scenario-two",
+        "scenario-one"
+      ]
+    }
+  },
+  {
+    "scenario": "B1: an unresolved Stop publishing holds every write for v4",
+    "width": "1280×800",
+    "m": {
+      "frameTop": 176,
+      "overflow": 0,
+      "canvasShare": 0.734,
+      "status": "Stop publishing to concierge-staging for A2UI 0.9.1 sent · outcome not known",
+      "primary": "Check now",
+      "scopeLabels": 1,
+      "under44": 32,
+      "under44List": [
+        "version-select",
+        "version-status",
+        "connected-check-now",
+        "",
+        "version-create-draft",
+        "a2ui-version-select",
+        "fit-width",
+        "toggle-library",
+        "toggle-inspector",
+        "scenario-three",
+        "scenario-two",
+        "scenario-one"
+      ]
+    },
+    "disabled": [
+      [
+        "authority-publish",
+        true
+      ],
+      [
+        "authority-withdraw",
+        true
+      ],
+      [
+        "stop-concierge-test-0.9.1",
+        true
+      ],
+      [
+        "stop-concierge-staging-0.9.1",
+        true
+      ]
+    ],
+    "observeEnabled": true
+  },
+  {
+    "scenario": "B3: masked private draft",
+    "width": "1280×800",
+    "m": {
+      "frameTop": 176,
+      "overflow": 0,
+      "canvasShare": 0.734,
+      "status": "Draft on this device · asks for a private value",
+      "primary": null,
+      "scopeLabels": 1,
+      "under44": 24,
+      "under44List": [
+        "version-select",
+        "version-status",
+        "a2ui-version-select",
+        "fit-width",
+        "toggle-library",
+        "toggle-inspector",
+        "scenario-ready",
+        "scenario-invalid",
+        "select-mode",
+        "tt-undo",
+        "tt-redo",
+        "panels-both"
+      ]
+    }
+  },
+  {
+    "scenario": "N1: Ben copies inside the harness",
+    "width": "1440×900",
+    "notice": "Copied an approval request for Hotel results v4, A2UI 1.0, with its exact content hash. Composer sends it nowhere.",
+    "frameAllow": "clipboard-write http://127.0.0.1:4417"
+  },
+  {
+    "scenario": "O1 probe: v4, before asking, as chosen (Compositions panel as left by choosing)",
+    "width": "1024×768",
+    "frameTopInDocument": 252,
+    "primary": "See what agents get",
+    "compositionsPanel": "open",
+    "guideStrip": false,
+    "statusAndPrimary": "status and primary on one row"
+  },
+  {
+    "scenario": "O1 probe: v4, before asking, panels closed",
+    "width": "1024×768",
+    "frameTopInDocument": 214,
+    "primary": "See what agents get",
+    "compositionsPanel": "closed",
+    "guideStrip": false,
+    "statusAndPrimary": "status and primary on one row"
+  },
+  {
+    "scenario": "O1 probe: v4, before asking, Publish panel open, scrolled to top",
+    "width": "1024×768",
+    "frameTopInDocument": 252,
+    "primary": "See what agents get",
+    "compositionsPanel": "closed",
+    "guideStrip": false,
+    "statusAndPrimary": "status and primary on one row"
+  },
+  {
+    "scenario": "O1 probe: v4, asked, Publish panel open, scrolled to top",
+    "width": "1024×768",
+    "frameTopInDocument": 252,
+    "primary": null,
+    "compositionsPanel": "closed",
+    "guideStrip": false,
+    "statusAndPrimary": "no primary"
+  },
+  {
+    "scenario": "O1 probe: v4, asked, panels closed",
+    "width": "1024×768",
+    "frameTopInDocument": 214,
+    "primary": null,
+    "compositionsPanel": "closed",
+    "guideStrip": false,
+    "statusAndPrimary": "no primary"
+  },
+  {
+    "scenario": "O1 probe: A2UI 1.0, v4 (not approved for 1.0), panels closed",
+    "width": "1024×768",
+    "frameTopInDocument": 214,
+    "primary": "Approve for A2UI 1.0…",
+    "compositionsPanel": "closed",
+    "guideStrip": false,
+    "statusAndPrimary": "status and primary on one row"
+  },
+  {
+    "scenario": "O1 probe: first visit 820",
+    "width": "820×1180",
+    "frameTopInDocument": 340,
+    "primary": "See what agents get",
+    "compositionsPanel": "closed",
+    "guideStrip": true,
+    "statusAndPrimary": "status and primary on one row"
+  },
+  {
+    "scenario": "O1 probe: first visit 390",
+    "width": "390×844",
+    "frameTopInDocument": 401,
+    "primary": "See what agents get",
+    "compositionsPanel": "closed",
+    "guideStrip": true,
+    "statusAndPrimary": "status and primary on one row"
   }
 ]

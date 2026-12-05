@@ -1,0 +1,18 @@
+mutated unmasked apps/composer/experimental/workspace/library.tsx
+== unit
+      Tests  56 passed (56)
+== build
+build exit 0
+== browser
+browser exit 1
+  1) [composer-local] › e2e/composer-local.spec.ts:992:3 › B3: in A2UI 0.9.1, a draft of Hotel search v1 with its private field masked and its checks passing is never offered Send; nothing is submitted 
+    Expected substring: "asks for a private value"
+    Received string:    "Draft on this device · checks pass here"
+  2) [composer-local] › e2e/composer-local.spec.ts:992:3 › B3: in A2UI 1.0, a draft of Hotel search v1 with its private field masked and its checks passing is never offered Send; nothing is submitted 
+    Expected substring: "asks for a private value"
+    Received string:    "Draft on this device · checks pass here"
+  3) [composer-local] › e2e/composer-local.spec.ts:1008:1 › B3: a final, masked version of Hotel search approved on this device is never offered Send; nothing is submitted 
+    Expected substring: "Final on this device · asks for a private value"
+    Received string:    "Final on this device · not sent"
+  3 failed
+restored: 0 changed files under apps

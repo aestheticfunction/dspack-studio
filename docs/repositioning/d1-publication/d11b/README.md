@@ -1,6 +1,6 @@
 # D1.1b: one real loop on the local test authority
 
-**Status: a draft, for independent review.** Built under the owner's decision "Final D1.1a acceptance and D1.1b implementation authorization". Nothing is merged, deployed or connected to anything outside this computer.
+**Status: a draft, remediated for a diff-only review of B1 to B4 and the authorized refinements.** Built under the owner's decision "Final D1.1a acceptance and D1.1b implementation authorization", then corrected under "D1.1b targeted correctness remediation" after the independent review ([../d11b-review/REVIEW.md](../d11b-review/REVIEW.md), CHANGES REQUIRED). The corrections and their evidence are in [REMEDIATION.md](REMEDIATION.md); the rows below that the review disputed (AC21, AC22, requirement 1, the 1024 px measurement) are corrected here and point there. Nothing is merged, deployed or connected to anything outside this computer.
 - **Where it runs:** only in a separate local-only artifact (`apps/composer/out-local`), served by a local demonstration runner (`apps/composer-runner`) on 127.0.0.1, against the local test authority with synthetic people, agent groups and keys.
 - **What did not change:** the public Composer, its default build and the deployable experimental build contain no authority client. `apps/authority/src`, the confirmation registry and the shared packages are unchanged.
 - **People:** no participant has been recruited or contacted.
@@ -20,7 +20,7 @@
 |---|---|---|
 | **Connect** | Each request is a same-origin relative request to `/runner/v1/…`. The client has no address setting. The scope label says "Astryx sample · Local test authority (synthetic) · signed in as Ana". The roles, as the runner last reported them, are at the top of the Publish panel. | `connected/client.ts`, `connected/panel.tsx` (`PersonLabel`), `library.tsx` |
 | **The Library from the authority, joined with the device** (PD14) | A version is its composition id, its number and the hash of its final form. A stored version the device lacks is added and drawn like any other. The same number with other content is a conflict, offered as the next number and never merged. A draft's hash is never compared. | `connected/index.ts` (`adoptStored`), `connected/model.ts` (`placeOf`) |
-| **Send for approval** (PD18) | One dialog: "v5 becomes final on this device … Sending doesn't approve it." It finalizes on the device, stores on the authority, then runs the authority's checks. Each step's outcome is its own: a stored version whose checks got no answer reads "On the authority · its checks did not run", with "Run the authority's checks". A version that asks for a private value is never offered Send. | `library.tsx` (`finalizeHere`), `connected/connection.ts` |
+| **Send for approval** (PD18) | One dialog: "v5 becomes final on this device … Sending doesn't approve it." It finalizes on the device, stores on the authority, then runs the authority's checks. Each step's outcome is its own: a stored version whose checks got no answer reads "On the authority · no result of its checks here", with "Run the authority's checks" (their result can't be read back). A definition that declares a private input, masked or not, is never offered Send, and nothing is made final by refusing it (B3). | `library.tsx` (`finalizeHere`), `connected/connection.ts` |
 | **Approve, publish, stop publishing, withdraw, restore** | **Approve:** the button, the dialog and the notice name the A2UI version. **Publish:** the dialog has three labelled voices, Rule, Not known and Last observed, and says nothing about the version's review status. **Stop publishing:** keeps the approval. **Withdraw:** asks for a reason and ends every publication. **Restore:** works per A2UI version; the other version's publications stay voided. | `connected/panel.tsx` (`ConnectedDialog`), `library.tsx` (`connectedPrimary`) |
 | **Copy approval request** (PD8) | An author-only person's primary action. It copies a request naming the composition, the number, the content hash and the A2UI version, and says it is synthetic. It is clipboard only: nothing is sent anywhere. | `connected/model.ts` (`approvalRequest`) |
 | **What agents get** (PD19) | Asked with a test key the runner holds: full, or find-only. Each answer shows its source, the time asked and the key's label. It holds for that moment and that key. The five levels are each drawn from the answer: published record, offered, selected, screens in place, eligible to run. An answer from before a publication change is marked old and never drives the status sentence. | `connected/panel.tsx` (`WhatAgentsGet`, `ObservationView`), `connected/model.ts` (`levelsOf`) |
@@ -29,7 +29,7 @@
 | **The local demonstration runner** (PD4) | Section 2. The person is switched, the demonstration reset and faults set in a harness bar outside the product frame: "Demonstration harness · outside the product". | `apps/composer-runner/` |
 
 **The D1.1a review's requirements** (PLAN.md section 3.2, items 1 to 5):
-1. **Private values:** Send refuses a version that asks for a private value, before anything is sent, with the Publish panel's sentence (model test "a version that asks for a private value is never offered Send").
+1. **Private values:** a definition that declares a private input, masked or not, is never offered Send or "Send as vN", and the Send handler refuses it before anything is made final or sent. On this device a masked one may still be approved and simulated (D1.1a, unchanged); the panel says "A masked private input may be approved and simulated on this device, but this definition cannot be sent for publication to agents." **Corrected evidence:** at the reviewed head this was evidenced only by a model test given `asksPrivate: true`, and a masked derivative of Hotel search v1 could be sent (review B3, E2). It is now driven in the browser: a masked, checked draft in A2UI 0.9.1 and 1.0, and a final masked version approved on this device, are never offered Send and store nothing (`composer-local`, "B3: …", three tests; [REMEDIATION.md](REMEDIATION.md), section 3).
 2. **Send step:** "How a version reaches agents" now has the send step in six steps, and keeps "Passing here is not passing there".
 3. **Real states:** the status sentence draws the authority's real states. "On this device" and "in the sample" stay distinct. A device approval is never shown while connected: such a version reads "Final on this device · not sent" (AC10).
 4. **Confirmation answer:** the confirmation-step section shows the authority's actual answer for the selected version (`confirmation-answer`, `data-confirmation`). Before anyone asks, it says only where that answer comes from.
@@ -69,16 +69,16 @@
 | AC16 | **Met** | `codes.test.ts`, 6 tests, held against the authority's own closed sets read from its source: every code has its own sentence, `forbidden` asserts no single cause, and an unknown code gets the generic sentence and repeats nothing. |
 | AC19 | **Met** | The demonstration: after Send, the authority lists v5 with the edited summary and its hash, which the panel shows under Technical details. The device copy has no editor, and the number cannot take other content (model: "AC19 and AC20"). |
 | AC20 | **Met** | `composer-local`, "AC20: a different v5 already on the authority is a conflict, offered as v6; nothing is overwritten". |
-| AC21 | **Met** | `composer-local`, "AC21: Approve's answer lost before / after forwarding". Each reads "Approval sent · outcome not known" until "Check now" reads the outcome from the authority, both ways. No sentence ever says nothing changed. The runner's fault switch is the tool. |
-| AC22 | **Met** | `composer-local`, "AC22: an observation names its source, time and key; the find-only key's answer is that key's". Model: "AC22". |
+| AC21 | **Met after remediation** (the review found it not met beyond one group: B1, B2) | **Corrected evidence.** At the reviewed head, lost-write reconciliation was tested for Approve only, in one group, and `connection.ts` had no unit test (review E1); Check now settled a Publish or a Stop against any group's record, named a request's fate ("happened", "is safe"), and settled from a reset demonstration. Now each write whose answer is lost names exactly what it was sent for, holds every other write for that version until Check now, and is settled in words about what is true now, never across a reset or a person switch. Evidence: `composer-local`, "AC21: …" (two tests) and the 16 "B1: …" and "B2: …" tests (Send, Approve, Withdraw, Publish and Stop publishing, before and after forwarding; two groups; another tab; a reset, a person switch, an A2UI switch and a reload); `connection.test.ts` (20 tests on the real `Connection`, including Restore and Validate); [REMEDIATION.md](REMEDIATION.md), sections 1, 2 and 5. |
+| AC22 | **Met after remediation** (the review found it met in part: B4) | `composer-local`, "AC22: an observation names its source, time and key; the find-only key's answer is that key's". Model: "AC22". **Corrected evidence:** at the reviewed head "Offered" ignored the A2UI version, so v4, offered for 0.9.1 only, read offered when asked in 1.0 (review B4, E4). "Offered" and the list of offered versions now count a discovery entry only for the A2UI version asked and the exact composition, number and content hash: `composer-local`, "B4: …"; model, "B4: …" (4 tests); [REMEDIATION.md](REMEDIATION.md), section 4. |
 | AC23 | **Met** | `composer-local`, "AC4, AC26 and AC23": in A2UI 1.0, before 1.0 is approved, the step reads missing, never "screens in place" or "eligible to run". Model: "AC23". |
 | AC25 | **Met** | The demonstration asserts the publish dialog's whole text against review-status wording. Negative control P2 (section 5) catches a dialog that asserts one. |
 | AC26 | **Met** | The demonstration and "AC4, AC26 and AC23": Approve's button, dialog and notice each name the A2UI version, at 0.9.1 and at 1.0. Model: "AC26: a live publication in the other A2UI version does not make this one published". |
 
-**Test counts at the head:**
-- `composer-local`: 22 browser tests;
-- `composer-runner`: 34 tests;
-- composer's unit suite: 907 tests, including 27 for the connected model;
+**Test counts at the head (after remediation):**
+- `composer-local`: 43 browser tests (22 before; 20 for B1 to B4 and 1 for N1 added);
+- `composer-runner`: 35 tests (1 for N12 added);
+- composer's unit suite: 936 tests, including 56 for the connected client: 36 for the model and 20 for the connection (`connection.test.ts`, new);
 - authority boundaries: 17;
 - D1.1a's library and workspace browser suites: 68.
 
@@ -89,9 +89,9 @@
 | **Loading** | "Asking the authority…". Nothing the authority decides is drawn; a draft's device facts are. | Nothing | `statusOf` (`loading`) |
 | **Disconnected** (no answer since the page opened) | "Can't reach the authority · nothing to show yet". The panel says "Not known until the authority answers" and draws no authority state. | Try again | `composer-local`, "a runner that has not answered since the page opened"; model "AC11" |
 | **Stale** (an earlier answer, then none) | "Can't reach the authority · showing what it said at 09:41". Records and observations stay readable, marked old. | Try again; nothing can be sent | `composer-local`, AC11 (two tests); [14-stale-1280.jpg](screens/14-stale-1280.jpg) |
-| **Partial** | "On the authority · its checks did not run": v5 is stored, its checks got no answer. | Run the authority's checks | `composer-local`, "partial: …" |
+| **Partial** | "On the authority · no result of its checks here": v5 is stored; its checks were asked for and no answer came, so their result can't be read back. | Run the authority's checks | `composer-local`, "partial: …" |
 | **Refused** | The code's sentence. A role refusal names the roles as last reported, with no single cause. A page left open across a reset reads "The demonstration changed · reload to continue". | Copy approval request; Reload | `composer-local`, AC5 and "a page left open across a reset …" |
-| **Uncertain** | "Approval sent · outcome not known" | Check now, which reads the outcome before any retry; never "Send again" (PD20) | `composer-local`, AC21 (two tests); [12-uncertain-1280.jpg](screens/12-uncertain-1280.jpg), [13-uncertain-settled-1280.jpg](screens/13-uncertain-settled-1280.jpg) |
+| **Uncertain** | What was sent, with its A2UI version and group: "Approval for A2UI 1.0 sent · outcome not known", "Publication to concierge-staging for A2UI 0.9.1 sent · outcome not known". Every other write for that version waits; reading does not. Kept across an A2UI switch and a reload (this tab only); after a reset or a person switch it stays unknown, and is never settled from the new demonstration. | Check now, which reads exactly what was sent and says what is true now; never "Send again" (PD20) | `composer-local`, AC21 and "B1: …", "B2: …"; `connection.test.ts`; [12-uncertain-1280.jpg](screens/12-uncertain-1280.jpg), [13-uncertain-settled-1280.jpg](screens/13-uncertain-settled-1280.jpg), [20](screens/20-unresolved-guard-1280.jpg) to [23](screens/23-reloaded-earlier-write-1280.jpg) |
 
 ## 5. Negative controls
 
@@ -130,6 +130,8 @@ Each control mutates the code, runs the tests, and is undone. A control is caugh
 | M11 | A refused discovery read as "not offered" | "discovery refused for the key" |
 | M12 | A conflict drawn as stored | "AC19 and AC20" |
 
+**Remediation (R1 to R5), all caught:** the five controls the decision named, each run against the unit tests and the real runner. They are in [REMEDIATION.md](REMEDIATION.md), section 9.
+
 **Browser:** E1 to E4 and P1 to P2 ran at the earlier work-in-progress head. The code they mutate has not changed since. K1, K2, A1 and W1 ran at the head.
 
 | # | Mutation | Caught by |
@@ -151,13 +153,13 @@ Each control mutates the code, runs the tests, and is undone. A control is caugh
 
 ### Measurements
 
-These are measured with the Publish panel closed, unless noted. Raw values are in [measurements.json](screens/measurements.json).
+These are measured with the Publish panel closed and the first-visit guide dismissed, unless noted, and were recaptured at the corrected code. Raw values are in [measurements.json](screens/measurements.json). The 1024 states and the first visit are measured separately in [REMEDIATION.md](REMEDIATION.md), section 10. On a first visit, with the guide showing, the frame starts at 340 at 820 and 401 at 390 (176, 176 and 214 at the wider widths).
 
 | Width | Canvas frame top | D1.1a | Horizontal overflow | Canvas share, Publish panel open | Targets under 44 px |
 |---|---|---|---|---|---|
 | 1440 × 900 | 176 | 176 | 0 | 76.4% | Desktop targets are 32 px by design |
 | 1280 × 800 | 176 (bound 200) | 176 | 0 | 73.4% (floor 60%) | Desktop targets are 32 px by design |
-| 1024 × 768 | 214 | 176 | 0 | 66.8% | Desktop targets are 32 px by design |
+| 1024 × 768 | 214 with both side panels closed; **252** with the Compositions or Publish panel open (O1, E3) | 176 | 0 | 66.8% | Desktop targets are 32 px by design |
 | 820 × 1180 | 290 (bound 300) | 290 | 0 | The panel is a drawer | 0 |
 | 390 × 844 | 355 (bound 360) | 340, with the guide hidden | 0 | The panel is a drawer | 0 |
 
@@ -232,7 +234,7 @@ Goodwill: 70 ████████████████████░░�
 
 | # | Finding | Why it stands |
 |---|---|---|
-| O1 | At 1024 px the header takes a second row, so the frame starts 38 px lower than D1.1a's | "Local test authority (synthetic)" alone is wider than the room D1.1a's one row has at 1024. It matches D1.1a at 960 and 1100. Shortening the label would drop "synthetic", which G5 relies on. |
+| O1 | At 1024 px the header takes a second row, so the frame starts at 214 with the bar compact, 38 px lower than D1.1a's 176. With either side panel open, the Compositions panel (as it is when a person has just chosen a version) or the Publish panel, the narrower canvas column wraps the bar onto a second row and the frame starts at 252. The review measured 252 with a primary action beside the status; at the corrected code the condition is the open side panel ([REMEDIATION.md](REMEDIATION.md), section 10; review E3). This README said 214 only until the remediation | "Local test authority (synthetic)" alone is wider than the room D1.1a's one row has at 1024. It matches D1.1a at 960 and 1100. Shortening the label would drop "synthetic", which G5 relies on. Both values are accepted O1 deviations under the remediation decision; the layout is not redesigned for them. |
 | O2 | At 390 the frame starts at 355, 15 px below D1.1a's 340 with the guide hidden | The local scope label is two lines (F6) where D1.1a's is one. The bound set for this increment, 360, holds. |
 | O3 | On a published version, "Create draft" is in the version menu. The primary is "See what agents get" until asked, then none | That is the plan's primary for a published version. G1 will show whether designers find the draft. |
 | O4 | Ben (viewer and author) still sees "Approve for A2UI 1.0…" in the panel. His primary is "Copy approval request" | Deliberate: roles as last reported can lag, so the authority decides and its refusal is worded without a single cause (AC5). G6 will show whether it reads as an invitation to fail. |
@@ -345,3 +347,12 @@ All are in [screens/](screens/), captured against the runner at the head (JPEG f
 | `15-conflict-1280` | A different v5 on the authority, offered as v6 |
 | `16-ben-copy-approval-request-1280` | Ben, author only |
 | `17-harness-1440` | The harness bar outside the product frame |
+| `18-first-visit-{820,390}` | A first visit, with the guide (measured separately: section 6) |
+| `19-two-groups-staging-asked-1280` | v4 live to concierge-test and concierge-staging, concierge-staging asked: the sentence, its Stop publishing and the panel name the same group (B1) |
+| `20-unresolved-guard-1280` | Stop publishing v4 to concierge-staging, its answer lost before it was sent: Check now is the one primary, and every write for v4 is disabled while reading stays enabled (B1, B2) |
+| `21-unresolved-settled-1280` | The same, settled by Check now from that publication's own record (B2) |
+| `22-reset-outcome-unknown-1280` | A Publish to concierge-staging, its answer lost after the authority applied it, then a reset: Check now reads nothing, and the outcome stays unknown (B2) |
+| `23-reloaded-earlier-write-1280` | After a reset and a reload: the write is listed as earlier, outcome unknown, and holds nothing back (B2) |
+| `24-private-masked-draft-1280` | A draft (v3) made from Hotel search v1, its private field masked, checks passing: "asks for a private value", no Send, and the B3 sentence in the Publish panel |
+| `25-a2ui-1.0-not-offered-1280` | v4 offered for A2UI 0.9.1 only, asked in 1.0: not offered (B4) |
+| `26-harness-ben-copied-1440` | Inside the harness, Ben's Copy approval request reaches the clipboard (N1) |

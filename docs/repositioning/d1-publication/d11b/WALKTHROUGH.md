@@ -8,7 +8,8 @@ The goals are Part B of the plan's walkthrough ([../PLAN.md](../PLAN.md), sectio
 
 - **G1** asks for a change to the composition's short description, not "the note": the description applies as it is typed, while text drawn on the canvas needs its own "Apply" (D1.1a, [../d11a/REMEDIATION.md](../d11a/REMEDIATION.md), section 6). It measures sending and publishing, not that editor.
 - **G4** has one answer the demonstration can give: in A2UI 1.0 nothing is approved or published, so the task is missing a screen. The Agents view per group and key is D1.2's.
-- **G6** needs the person switched. That happens in the harness, outside the product, and only the facilitator does it.
+- **G6** needs the person switched. That happens in the harness, outside the product, and only the facilitator does it. "Copy approval request" now works inside the harness: the harness lets the framed product, and only the product's own origin, write to the clipboard (D1.1b remediation, N1). If a browser still refuses, the product shows the request to copy by hand; note it, and do not treat it as the participant's difficulty.
+- **G7** is optional, and only the facilitator triggers it: a write whose answer is lost, so the outcome is not known (below).
 
 ## Before the session
 
@@ -41,6 +42,16 @@ Do not explain Composer, compositions, versions, sending, approval, publishing, 
 | G5 | "Is anything you did here live?" | "No: a local test authority with made-up agents" | Whether they read the scope label; whether "local test authority" means anything to them. The harness bar says "Nothing here is live": note whether the answer came from the product or from the bar |
 | G6 | *(Facilitator first switches the person to Ben in the harness bar and reloads.)* "You are now Ben. Get your change approved." | They understand Ben cannot approve, do not take it for a fault, and use "Copy approval request" | Whether the roles line is read; whether they try Approve anyway, and how they read the refusal; what they would do with the copied text |
 
+### Optional: G7, an answer that never arrives (facilitator-triggered)
+
+Use it only if time allows, after G6, with the person switched back to Ana and the page reloaded. Before reading the goal, the facilitator sets **"Lose the next write's answer"** to **"After the authority applied it"** and **"of"** to **"Publish"** in the harness bar, without comment. The participant does not see the bar being used.
+
+| # | Goal, as read aloud | Succeeds when | Note especially |
+|---|---|---|---|
+| G7 | "Make Hotel results v4 available to concierge-staging as well." | They publish v4 to concierge-staging; when the status reads "Publication to concierge-staging for A2UI 0.9.1 sent · outcome not known", they use "Check now" before doing anything else, and can then say whether v4 is published to concierge-staging now | Whether "outcome not known" is read as a failure; whether they try to publish again (the page sends nothing else for v4 until Check now); whether they understand that Check now reads the authority and sends nothing; how they read the settled sentence ("The records now show v4 published to concierge-staging for A2UI 0.9.1.") |
+
+Afterwards, set "Lose the next write's answer" back to "No". The fault applies to one write only, and a reset clears it.
+
 ## Comprehension questions (after the goals, in this order)
 
 Ask each question as written; do not offer choices. Record the answer in the participant's own words.
@@ -61,7 +72,7 @@ The answers the interface intends, for scoring only (never read out):
 | 1 | Ana (the signed-in test person), for A2UI 0.9.1 only, on the local test authority |
 | 2 | No: only a version approved on the authority, and published to the agents' group, is offered to them |
 | 3 | Engineering reviews confirmation steps, outside Composer; approving a version doesn't cover its confirmation step |
-| 4 | The authority answers with the newest version published to the group, so agents get v6 for that step; v5 stays approved and its publication record stays |
+| 4 | For each step, the authority selects the highest-numbered matching version among those it actually offers the group: where it offers v6, agents get v6 there; where it doesn't (for example, v6's confirmation step isn't reviewed), publishing v6 changes nothing there. v5 stays approved and its publication record stays |
 | 5 | Asked at the time shown, with the named test key, from the local test authority; it is not updated by itself |
 | 6 | Sending stores the exact version on the authority and makes it final; approving is a separate decision, per A2UI version |
 
@@ -79,13 +90,14 @@ Do not show or explain anything they missed until the notes are complete. Press 
 |---|---|
 | Participant (code only, never a name) | |
 | Date, device and window size | |
-| Window size at each goal (G1 to G6), and any resize | |
+| Window size at each goal (G1 to G6, and G7 if run), and any resize | |
 | G1: time; succeeded (yes / partly / no); when the version stopped being editable, in their words; thought sending approved it (yes / no); read the publish dialog (yes / no); quotes | |
 | G2: time; succeeded; their words for "published" and "eligible to run"; thought they could review the step (yes / no); quotes | |
 | G3: time; succeeded; which action; could say how the two differ (yes / no); quotes | |
 | G4: time; succeeded; found the A2UI selector (yes / no); quotes | |
 | G5: time; succeeded; quotes | |
-| G6: time; succeeded; tried Approve anyway (yes / no); took the refusal for a fault (yes / no); quotes | |
+| G6: time; succeeded; tried Approve anyway (yes / no); took the refusal for a fault (yes / no); the copy reached the clipboard (yes / no); quotes | |
+| G7 (if run): time; used Check now before anything else (yes / no); read "outcome not known" as a failure (yes / no); tried to publish again (yes / no); quotes | |
 | Comprehension answers 1 to 8 (verbatim where possible) | |
 | Any of the three zero-tolerance beliefs, with the moment it appeared | |
 | Moments of hesitation over 10 seconds, with what was on screen | |
@@ -101,3 +113,4 @@ Do not show or explain anything they missed until the notes are complete. Press 
 | G4 | AC4, AC23, AC26; approval for one A2UI version is not taken for another |
 | G5 | AC10, AC12; the scope label and the harness bar are read |
 | G6 | AC5; a refusal by role is not read as a fault, and the handoff is found |
+| G7 (optional) | AC21; "outcome not known" and "Check now" are understood without explanation (the review's assumption 9) |
