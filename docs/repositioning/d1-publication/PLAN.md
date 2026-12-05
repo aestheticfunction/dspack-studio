@@ -145,7 +145,7 @@ Recorded so that D1.1a does not foreclose it. It needs the runner (PD4) under th
 
 A planning-only assessment of what could follow, with the D1.3 sequence challenged, is in [d12/ROADMAP.md](d12/ROADMAP.md).
 
-### 3.4 D1.3a: one workspace, compositions that belong to a project (authorized; in progress)
+### 3.4 D1.3a: one workspace, compositions that belong to a project (authorized; implemented for review)
 
 **Authorized** by the owner's "Final D1.2 acceptance and D1.3a creative workspace", after D1.2's post-merge
 verification passed. The design, the domain model, the navigation comparison and the acceptance criteria AC47 to AC60
