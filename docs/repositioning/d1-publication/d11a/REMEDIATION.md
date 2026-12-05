@@ -55,7 +55,33 @@ After the correction every case is within the bound; the measurements are in sec
 
 ## 3. Layout measurements after the correction
 
-*Pending: filled in from the final runs on the corrected head.*
+At 1280 × 800, from the C2 matrix on the corrected build: 288 cases (72 per run: four runs, A2UI 0.9.1 and 1.0, default and full font hinting). Raw values: [remediation/layout-after-default-0.9.1.json](remediation/layout-after-default-0.9.1.json), [-full-0.9.1](remediation/layout-after-full-0.9.1.json), [-default-1.0](remediation/layout-after-default-1.0.json), [-full-1.0](remediation/layout-after-full-1.0.json). Each row covers no panel, Compositions and the inspector.
+
+| Composition | Version | Frame top, all four runs, natural text | Widened text, highest | Cases where examples scroll |
+|---|---|---|---|---|
+| Hotel search | approved (v2) | 176 | 176 | 0 of 24 |
+| Hotel search | draft, unchecked / checked | 176 / 176 | 176 / 176 | 0 / 0 of 24 |
+| Hotel results | approved (v4) | 176 | 176 | 8 of 24 |
+| Hotel results | draft, unchecked / checked | 176 / 176 | 176 / 176 | 12 / 14 of 24 |
+| Estimate review | draft, unchecked / checked | 176 / 176 (**214** before) | 176 / 176 | 20 / 20 of 24 |
+| Project setup | draft, unchecked / checked | 176 / 176 | 176 / 176 | 0 / 0 of 24 |
+| Conversion review | draft, unchecked / checked | 176 / 176 | 189 / 189 | 0 / 0 of 24 |
+
+- **Every case is within 200 px**; the highest is 189 px. With natural text the frame starts at 176 px everywhere, as it did for Hotel results at the reviewed head. A checked Hotel results draft under full hinting, 214 px before, is 176.
+- In every case the pill and the canvas tools are on the examples' line, the examples are on one row, the selected example is fully visible, and every example beyond an edge is announced.
+- Conversion review's 189 px with widened text comes from its widened status sentence wrapping in the version bar above the toolbar, not from the toolbar, which stays one row. The bar's wrapping is D1.1a's accepted behaviour.
+- The reviewed head measured 172 px before D1.1a and 176 after on Hotel results (README, section 4); that figure stands.
+
+**Screens** ([remediation/screens/](remediation/screens/)), against the corrected build:
+
+| Screen | Shows |
+|---|---|
+| [c2-estimate-review-1280-compositions.jpg](remediation/screens/c2-estimate-review-1280-compositions.jpg) | The review's 214 px case: Estimate review with Compositions open, now 176. The fourth example runs under the edge's chevron; the pill and undo, redo and Select share its row. Compare [the review's screen](../d11a-review/screens/12-estimate-review-1280-canvas-at-214.jpg) |
+| [c2-estimate-review-1280-inspector-scrolling-examples.jpg](remediation/screens/c2-estimate-review-1280-inspector-scrolling-examples.jpg) | The same with the inspector open: a narrower row, the same line |
+| [c2-hotel-results-checked-draft-1280-full-hinting.jpg](remediation/screens/c2-hotel-results-checked-draft-1280-full-hinting.jpg) | The review's other 214 px case, under full hinting: 176 |
+| [c1-fresh-1.0-version-menu-1440.jpg](remediation/screens/c1-fresh-1.0-version-menu-1440.jpg) | A fresh profile at A2UI 1.0: the primary is "Approve for A2UI 1.0…" and the menu offers "Create draft from v4" |
+| [c1-version-menu-390.jpg](remediation/screens/c1-version-menu-390.jpg) | On a phone, the menu in the inspector's head, with 44 px items |
+| [copy-publish-panel-1440.jpg](remediation/screens/copy-publish-panel-1440.jpg), [copy-agents-view-1440.jpg](remediation/screens/copy-agents-view-1440.jpg) | The refined Publish panel and Agents view wording |
 
 ## 4. Accepted deviations
 
@@ -117,7 +143,26 @@ D1.1b is not authorized. When it is, these five requirements from the review (se
 
 ## 9. Verification
 
-*Pending: filled in from the final runs on the corrected head.*
+Local, on the corrected head, against `apps/composer/out-experimental` built from it:
+
+| Check | Result |
+|---|---|
+| C1 failing first | Before: 9 failed, 1 skipped by design, 2 passed (absence cases). After: all pass ([c1-before.log](remediation/c1-before.log), [c1-after.log](remediation/c1-after.log)) |
+| C2 failing first | Before: all 8 C2 tests failed (both A2UI projects); the 214 px cases reproduced ([c2-before.log](remediation/c2-before.log)). After: all pass |
+| Experimental browser suite, default hinting, both A2UI projects | **407 passed, 3 skipped**: the earlier skip, and two of this remediation's own by design (the withdrawn case and the device-approved Agents row need A2UI 0.9.1) |
+| The same, full font hinting | 375 passed, 1 skipped, 2 failed: both the AC1 test, which that run loaded before its superseded sentence was updated. Re-run with the remediation spec added: `composer-d11a` and `composer-d11a-remediation` **63 passed, 3 skipped** ([after-full-hinting-focused.log](remediation/after-full-hinting-focused.log)) |
+| Remediation, library and discovery specs, default hinting | 108 passed, 2 skipped ([after-default-focused.log](remediation/after-default-focused.log)) |
+| Composer unit tests | 873 passed, including the sample world's AC18 hash test: Hotel results v3 and v4 still hash to the registry's entries |
+| Typecheck | clean |
+| Default build and `check-default-artifact` | 30 files clean of 85 markers: nothing experimental in the default artifact |
+| `git diff 8e86b83 -- apps/authority packages` | empty: no authority or shared-package change |
+| `git diff e56377c` over the sample compositions, `sample-world.ts`, `authoring.ts`, `storage.ts` and `apps/composer/src` | empty: no sample, authoring-rule or storage change, so existing device drafts and approvals load as before; the persistence and migration suites pass unchanged |
+| A fresh profile's first Playground run | passes unchanged (`composer-d11a` AC17, `composer-playground`) |
+| Protocol baselines | unchanged; `protocol-p0` runs in CI |
+
+**Superseded expectations, all intentional and listed:** the D0.1 "no example hidden" definition (section 2), the authority sentence in `composer-d11a` AC1 and the Agents row in `composer-discovery` (section 5). No test was skipped, quarantined or loosened otherwise, and no threshold changed.
+
+CI on the exact corrected head is reported in the pull request.
 
 ## 10. Production
 
