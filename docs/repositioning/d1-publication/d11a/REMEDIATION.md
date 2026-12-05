@@ -92,7 +92,7 @@ The owner accepted each of these as a bounded, observed deviation. None is a rev
 | AD1 | Tab stops from the skip link to the primary action on a phone's or tablet's first visit: the guide's entry comes first | 11 | 10 | `composer-d11a`, "AC14, first visit" |
 | AD2 | The frame's top on a phone's first visit (390 × 844), with the guide's entry on the scope row | 362 px | 340 px | `composer-d11a`, AC15 |
 | AD3 | The frame's top on a phone for a returning profile, with the longest status sentence ("Approved in the sample for A2UI 0.9.1 · not for A2UI 1.0", three lines) | 350 px | 340 px | `composer-d11a`, "AC15, AC28: … whatever the text metrics" |
-| AD4 | AD2 and AD3 together: a first visit at A2UI 1.0 with that sentence | 373 px | 340 px | Observed by the review (section 4); recorded here |
+| AD4 | AD2 and AD3 together: a first visit at A2UI 1.0 with that sentence | 373 px | 340 px | `composer-d11a-remediation`, "accepted deviations …: AD4, a first visit" (AD3 is held there too, from a profile without the 1.0 fixture's approvals) |
 
 ## 5. Copy refinements
 
