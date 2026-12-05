@@ -247,6 +247,7 @@ test.describe("D1.3a: a project's own compositions", () => {
     // What it lacks is in its structure, not its data, and the canvas does not send the designer to the data alone.
     await expect(page.getByTestId("refusal")).toContainText("Not shown: it breaks a design rule");
     await expect(page.getByTestId("refusal")).toContainText("add what the rule asks for in Structure");
+    await expect(page.getByTestId("authoring-bar")).toContainText("Fix it in Structure or Examples, then run the checks again.");
 
     // The Astryx list: never a shadcn/ui component.
     await page.getByTestId("view-structure").click();

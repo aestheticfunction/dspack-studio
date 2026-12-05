@@ -3743,7 +3743,7 @@ function AuthoringBar({
       : state === "unchecked"
         ? "Changed since its last check. Run the checks before it can be approved."
         : state === "fail"
-          ? `Checks fail: ${failing === 1 ? "1 example does" : `${failing} examples do`} not behave as expected. Fix ${failing === 1 ? "it" : "them"} in Examples, then run the checks again.`
+          ? `Checks fail: ${failing === 1 ? "1 example does" : `${failing} examples do`} not behave as expected. Fix ${failing === 1 ? "it" : "them"} in Structure or Examples, then run the checks again.`
           : `Checks pass under the ${rulesLabel} rules. It can be approved; it is not approved yet.`;
   return (
     <div key="bar" className="cl-bar" data-testid="authoring-bar" data-state={state}>
