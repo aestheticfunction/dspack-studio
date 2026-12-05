@@ -528,6 +528,12 @@ for (const [w, h, bound] of [
     await expect(page.locator('[data-scope="local-runner"] [data-testid="person-label"]')).toHaveText("signed in as Ana");
     const frame = page.locator('[data-project-canvas="composer"]:not(.cl-frame--kept)').first();
     await frame.waitFor({ state: "visible" });
+    // Measure the page as it settles, in its own type. The faces are self-hosted with font-display: swap, so the first
+    // paint uses the fallback, whose wider metrics add a line to the local scope label at 820 and 390 (README, section 6,
+    // O8). A face that never loads fails here rather than being measured.
+    await expect
+      .poll(() => page.evaluate(async () => { await document.fonts.ready; return [...document.fonts].some((f) => f.family === "plexSans" && f.status === "loaded"); }), { message: "IBM Plex Sans is loaded before the header is measured" })
+      .toBe(true);
     const top = await frame.evaluate((e) => Math.round(e.getBoundingClientRect().top));
     expect(top, `canvas frame top at ${w} × ${h}`).toBeLessThanOrEqual(bound);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);

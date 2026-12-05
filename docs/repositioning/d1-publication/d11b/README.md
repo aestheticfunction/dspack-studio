@@ -130,7 +130,7 @@ Each control mutates the code, runs the tests, and is undone. A control is caugh
 | M11 | A refused discovery read as "not offered" | "discovery refused for the key" |
 | M12 | A conflict drawn as stored | "AC19 and AC20" |
 
-**Browser:** E1 to E4 and P1 to P2 ran at the earlier work-in-progress head. The code they mutate has not changed since. K1, K2 and A1 ran at the head.
+**Browser:** E1 to E4 and P1 to P2 ran at the earlier work-in-progress head. The code they mutate has not changed since. K1, K2, A1 and W1 ran at the head.
 
 | # | Mutation | Caught by |
 |---|---|---|
@@ -143,6 +143,7 @@ Each control mutates the code, runs the tests, and is undone. A control is caugh
 | K1 | A key-shaped string in a file of the local-only artifact | "AC12: no file …" |
 | K2 | A key-shaped console message from the page | The demonstration's diagnostics scan |
 | A1 | An unnamed button inside the open send dialog | The axe test (`button-name: dialog > button`), so the dialog is inside the scanned region |
+| W1 | The page's own faces never load (every `.woff2` request refused) | "AC15 and AC24 at 390": "IBM Plex Sans is loaded before the header is measured", so a fallback layout is never measured as the designed one |
 
 **Failing first:** every test added in this increment was written before its fix and seen failing, including the three fixed during review (section 6). For example, the header test failed with "Expected: 'signed in as Ana' / element(s) not found" and a frame at 214 px. The never-answered test failed with "Received: 'Asking the authority…'".
 
@@ -165,6 +166,7 @@ These are measured with the Publish panel closed, unless noted. Raw values are i
 - **Tab stops:** with a primary action present (v5 sent; primary "Approve for A2UI 0.9.1…"), 10 stops from the skip link at 1280 and at 390. In order: brand, Projects, Library, Compositions, Playground, Agents, Settings, version picker, status sentence, primary.
 - **Dialogs:** send, approve, publish and stop publishing, at 1280 and 390. Each opens on Cancel. Twelve Tabs never reach a page element outside the dialog. Each returns focus to the next primary (Approve, Publish, Stop publishing, Publish).
 - **axe:** no finding at 1440, 820 or 390 (WCAG 2.0, 2.1 and 2.2, A and AA). Checked states: the Publish panel with an observation, the stale state and the send dialog. The test is `composer-local`, "no axe finding at …".
+- **Before the page's own faces load** (they are self-hosted with `font-display: swap`, so the first paint uses the fallback), the local scope label takes one more line at 820 and 390. The frame then starts at 308 and 371, and moves up to 290 and 355 when IBM Plex Sans arrives. D1.1a's shorter label does not move: 290 and 340 either way. At 1440, 1280 and 1024 the fallback changes nothing. The header test measures only once the face is loaded (control W1). This was found when the first CI run on this branch measured 371 at 390 before the face arrived (O8).
 
 ### Design review
 
@@ -209,7 +211,7 @@ Goodwill: 70 ████████████████████░░�
 | 3. User journey and emotional arc | 7 | Publishing v5 ends in "agents are told they can't run Reserve a hotel", and the fix is outside Composer. The page cannot say whether a version's step is reviewed before publishing: the authority only answers that for a version it selects (O6). |
 | 4. AI slop risk | 9 | No card grids or decoration. Sentences are long in places (the publish dialog, the confirmation section). |
 | 5. Design system alignment | 8 | D1.1a's tokens, notices, status dots and pills. The local scope label's dashed border and two lines at desktop widths are new. |
-| 6. Responsive and accessibility | 8 | No overflow at five widths, 44 px targets at 820 and 390, dialogs that hold and return focus, 10 Tab stops and no axe finding. Two measured deviations remain (O1, O2). |
+| 6. Responsive and accessibility | 8 | No overflow at five widths, 44 px targets at 820 and 390, dialogs that hold and return focus, 10 Tab stops and no axe finding. Three measured deviations remain (O1, O2, O8). |
 | 7. Unresolved design decisions | — | O3 to O6 below, for the owner. |
 
 **Fixed during the review.** Each fix has a failing-first test:
@@ -232,6 +234,8 @@ Goodwill: 70 ████████████████████░░�
 | O4 | Ben (viewer and author) still sees "Approve for A2UI 1.0…" in the panel. His primary is "Copy approval request" | Deliberate: roles as last reported can lag, so the authority decides and its refusal is worded without a single cause (AC5). G6 will show whether it reads as an invitation to fail. |
 | O5 | The publish dialog's "Last observed" can be "Nothing asked …", with no way to ask from the dialog | Asking is in the panel. Adding it to the dialog would add a fourth action to a confirmation. |
 | O6 | The page cannot say before publishing whether a version's confirmation step is reviewed | The authority gives that answer only for a version it selects for an agent's key. Saying more would need a new authority read: new authority architecture, which this increment stops before. |
+| O7 | After a reload, the authority's validations and the observations are gone. A sent version that is not approved reads "On the authority · not approved", without saying its checks failed or did not run, and "Last observed" reads "Nothing asked" | The authority's state lists approvals, not validation runs, and observations are the runner's answers to one question. Keeping either would need a new authority read or storage that the authorization does not include (section 7). |
+| O8 | Until the page's own faces load, the local scope label takes one more line at 820 and 390, so the canvas moves up 18 and 16 px when they arrive | The label is longer than D1.1a's because it names the local authority, says it is synthetic and names the person. Fitting the fallback too would mean a smaller type size or a shorter label; "synthetic" stays, for G5. On loopback the faces arrive almost at once. |
 
 ## 7. Limitations
 
