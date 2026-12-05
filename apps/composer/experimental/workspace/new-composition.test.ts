@@ -9,7 +9,7 @@ import { installedToolchain } from "../../lib/toolchain.mjs";
 import { scopedStore, type WorkspaceContext } from "./context";
 import { blankComposition, createComposition, drawnBy, purposesFor } from "./new-composition";
 import { bindingFor, checkVersion, governorFor, loadLibrary, validated } from "./runtime";
-import { applyInsert, contractNames, insertOptions, paletteFor } from "./template-editing";
+import { applyInsert, contractNames, editableContent, insertOptions, paletteFor } from "./template-editing";
 import type { KeyValueStore } from "./storage";
 
 beforeAll(() => {
@@ -145,6 +145,19 @@ describe("each design system's insert list (D1.3a, AC52)", () => {
       placed.push(entry.component);
     }
     expect(placed.length).toBe(paletteFor("shadcn").length);
+  });
+
+  it("offers a shadcn/ui component's choices by their values, never as the contract's described objects", () => {
+    const contract = bindingFor(shadcnP).contract;
+    for (const component of ["switch", "button", "badge", "separator", "alert", "select"]) {
+      for (const control of editableContent(contract, { kind: "element", component, key: "start@0" } as never)) {
+        if (control.kind !== "enum") continue;
+        expect(control.values!.length, `${component}.${control.name}`).toBeGreaterThan(0);
+        for (const v of control.values!) expect(typeof v, `${component}.${control.name}`).toBe("string");
+      }
+    }
+    const size = editableContent(contract, { kind: "element", component: "switch", key: "start@0" } as never).find((c) => c.name === "size");
+    expect(size?.values).toEqual(["default", "sm"]);
   });
 
   it("says how each is drawn, from the registry the canvas uses: shadcn/ui's own renderers, or a wireframe", async () => {

@@ -121,6 +121,10 @@ function Shell() {
   const prevProjectId = useRef<string | null | undefined>(undefined);
   // Experimental only (D1.3a): the project whose Compositions were on screen before a reload, read from the context record.
   const restoreCompositions = useRef<string | null>(null);
+  // The open project as of the latest render, for the restore below, which resolves after an import and must not read
+  // the project from the render that started it.
+  const openProject = useRef<{ id: string | null; example: boolean }>({ id: null, example: false });
+  if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1") openProject.current = { id: state.activeProject?.id ?? null, example: !!state.isExample };
   useEffect(() => {
     const id = state.activeProject?.id ?? null;
     if (prevProjectId.current !== undefined && prevProjectId.current === id) return;
@@ -147,7 +151,9 @@ function Shell() {
             // project's is restored only once that same project is open again; never another project's.
             const last = readRecord("context").value;
             if (last.kind === "project") {
-              if (state.activeProject?.id === last.id && !state.isExample) setView("compositions");
+              // Already open (it loaded first, and the lifecycle above sent it to Build): back to its Compositions.
+              // Not open yet: the lifecycle above restores it when it opens.
+              if (openProject.current.id === last.id && !openProject.current.example) setView("compositions");
               else restoreCompositions.current = last.id;
               return;
             }

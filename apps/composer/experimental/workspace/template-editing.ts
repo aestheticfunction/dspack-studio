@@ -52,6 +52,12 @@ export interface PropControl {
 /** Props that are not edited as content: data-shaped props, and a field's type (masking follows "Private"). */
 const NOT_CONTENT = new Set(["items", "data", "columns", "type:text-input"]);
 
+/**
+ * A prop's choices as the values a template holds. Astryx's contract lists them as strings; shadcn/ui's lists each as
+ * `{ value, description }` (D1.3a).
+ */
+const choiceValues = (values: unknown[]): string[] => values.map((v) => (v && typeof v === "object" && "value" in v ? String((v as { value: unknown }).value) : String(v)));
+
 /** What a designer can set on an element: its text (for Text) and the contract's own props for its component. */
 export function editableContent(contract: Json, node: StructureNode): PropControl[] {
   if (node.kind !== "element") return [];
@@ -62,7 +68,7 @@ export function editableContent(contract: Json, node: StructureNode): PropContro
     if (NOT_CONTENT.has(name) || NOT_CONTENT.has(`${name}:${node.component}`)) continue;
     const kind = p.type === "enum" ? "enum" : p.type === "boolean" ? "boolean" : p.type === "string" ? "text" : null;
     if (!kind) continue;
-    out.push({ name, label: words(name), kind, ...(p.values ? { values: p.values as string[] } : {}), ...(p.description ? { description: String(p.description) } : {}), ...(p.default !== undefined ? { default: p.default } : {}) });
+    out.push({ name, label: words(name), kind, ...(p.values ? { values: choiceValues(p.values as unknown[]) } : {}), ...(p.description ? { description: String(p.description) } : {}), ...(p.default !== undefined ? { default: p.default } : {}) });
   }
   return out;
 }
