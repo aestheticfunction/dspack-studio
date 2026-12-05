@@ -1,0 +1,40 @@
+# R16: walkthrough C4, the facilitator's setup, then C5, driven in the product (2026-12-05)
+# Local-only artifact at the D1.2 merge's tree (out-local), served by the local runner on 127.0.0.1:4417/4418.
+# Script: r16-c5-walkthrough.cjs. Part C's starting state through the runner's allowlisted routes; C4, the setup and C5 in the page.
+# The localhost:8787 CSP lines are R18 (the device evaluation's probe), reported, not part of D1.2.
+
+Part C start: [{"id":"198e17e90a644b63935aa51e535c547e","what":"hotel-search v2","group":"concierge-test","protocol":"0.9.1"},{"id":"1964a84cd9774456b43a26855bb431bc","what":"hotel-results v4","group":"concierge-test","protocol":"0.9.1"},{"id":"cca89772183d4f5cbe3c438ea9906b3a","what":"hotel-results v5","group":"concierge-test","protocol":"0.9.1"}]
+  console: Connecting to 'http://localhost:8787/' violates the following Content Security Policy directive: "connect-src 'self'". The action has been blocked.
+  console: Fetch API cannot load http://localhost:8787/. Refused to connect because it violates the document's Content Security Policy.
+  console: Failed to load resource: the server responded with a status of 404 (Not Found)
+  ok: C4 opens exactly v5
+  C4 stop dialog: Stop publishing v5 to concierge-test for A2UI 0.9.1? Local test authority (synthetic) · signed in as Ana The publication record ends now. v5’s approval stands. 
+  C4 answer: Reserve a hotel Screens in place Eligible to run, for concierge-test-full Hotel search · selected: v2 Hotel results · selected: v4 Confirmation step reviewed by engineering for v4. The authority would let this key start it now. A run can still be refused.
+  ok: C4: v4 selected, eligible to run
+after C4: [{"id":"198e17e90a644b63935aa51e535c547e","what":"hotel-search v2","group":"concierge-test","protocol":"0.9.1"},{"id":"1964a84cd9774456b43a26855bb431bc","what":"hotel-results v4","group":"concierge-test","protocol":"0.9.1"}]
+  ok: after C4, v4 is live in concierge-test (the state the review found)
+  setup 1 (publish Hotel search v2 to concierge-staging): Publish v2 to an agent group for A2UI 0.9.1? Local test authority (synthetic) · signed in as Ana Agent group concierge-test concierge-staging RULE For each task
+  setup 2 (stop v4 to concierge-test): Stop publishing v4 to concierge-test for A2UI 0.9.1? Local test authority (synthetic) · signed in as Ana The publication record ends now. v4’s approval stands. 
+after setup: [{"id":"198e17e90a644b63935aa51e535c547e","what":"hotel-search v2","group":"concierge-test","protocol":"0.9.1"},{"id":"bc0f5af645af41a2b194839ce3d5599b","what":"hotel-search v2","group":"concierge-staging","protocol":"0.9.1"}]
+  ok: setup: Hotel search v2 live in concierge-staging
+  ok: setup: no live Hotel results v4 publication to concierge-test
+  ok: setup: no Hotel results in concierge-staging
+  console: Connecting to 'http://localhost:8787/' violates the following Content Security Policy directive: "connect-src 'self'". The action has been blocked.
+  console: Fetch API cannot load http://localhost:8787/. Refused to connect because it violates the document's Content Security Policy.
+  console: Failed to load resource: the server responded with a status of 404 (Not Found)
+  C5 publish v4 to staging: Publish v4 to an agent group for A2UI 0.9.1? Local test authority (synthetic) · signed in as Ana Agent group concierge-test concierge-staging RULE For each task step, the authority selects the highest
+  ok: C5: staging publication is new
+  C5 staging answer: Reserve a hotel Screens in place Eligible to run, for concierge-staging-full Hotel search · selected: v2 Hotel results · selected: v4 Confirmation step reviewed by engineering for v4. The authority would let this key start it now. A run can still be refused.
+  ok: C5: staging answers eligible to run, screens in place
+  ok: C5 opens exactly v4 from staging's answer
+  C5 observed elsewhere: OBSERVED ELSEWHERE In concierge-staging at 20:58, with concierge-staging-full: Reserve a hotel selected exactly v4, eligible to run for that key. Observed only: nothing was run or confirmed. concierge-test is a separate group, and may be told something different; ask it after publishing.
+  ok: C5: Observed elsewhere names staging's answer, not a missing screen
+  C5 publish v4 to test: Publish v4 to an agent group for A2UI 0.9.1? Local test authority (synthetic) · signed in as Ana Agent group concierge-test concierge-staging RULE For each task step, the authority selects the highest
+  status after publishing: Published to concierge-staging and concierge-test · in concierge-test, agents get this version
+  ok: C5: no 'it already was'
+after C5: [{"id":"198e17e90a644b63935aa51e535c547e","what":"hotel-search v2","group":"concierge-test","protocol":"0.9.1"},{"id":"bc0f5af645af41a2b194839ce3d5599b","what":"hotel-search v2","group":"concierge-staging","protocol":"0.9.1"},{"id":"3a0516476ad64d4496af7fb0296e8370","what":"hotel-results v4","group":"concierge-staging","protocol":"0.9.1"},{"id":"19ca8020e4f74e94b3860c13635958ab","what":"hotel-results v4","group":"concierge-test","protocol":"0.9.1"}]
+  ok: C5: two live v4 publications, staging and test, separate records
+  ok: C5: concierge-test's v4 record is new, not the one stopped in setup
+  C5 concierge-test answer: Reserve a hotel Screens in place Eligible to run, for concierge-test-full Hotel search · selected: v2 Hotel results · selected: v4 Confirmation step reviewed by engineering for v4. The authority would let this key start it now. A run can still be refused.
+  ok: C5: concierge-test answers eligible to run
+C5 verification: PASS

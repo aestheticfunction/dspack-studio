@@ -5,19 +5,28 @@ assessment of nine capabilities: what exists, the main constraint, the smallest 
 sequence, with the planned D1.3 sequence challenged. Facts are from this repository at D1.2's head; where a number is
 given, its source is named.
 
+**Later: corrected and superseded in part.** The independent review of D1.2 found two figures here overstated
+renderer coverage and one constraint misread a dependency (R17); section 1 and sections 2.1 and 2.3 are corrected in
+place, each marked. The owner then accepted the review's revised creative-authoring sequence, which supersedes the
+order in section 3: D1.3a joins one Composer workspace, a stable project identity for compositions, a new composition
+from scratch and the promotion of a project's own accepted Build blocks into one increment; the authority-connected
+Playground, runner execution and authoritative run history move outside the immediate D1.3 scope; no participant is
+recruited. The revised plan is in [../PLAN.md](../PLAN.md). Section 3 is kept as written,
+for the record.
+
 ## 1. Where things stand
 
 | Area | What exists | Where |
 |---|---|---|
-| Astryx catalog | The packaged Astryx contract describes **12 components**, each with a renderer (12 in `packages/astryx-renderers`). The upstream library it renders with, `@astryxdesign/core` 0.1.4, ships about **100 component modules** | `apps/composer/astryx-project/astryx.dspack.json`; the package's `dist` |
-| shadcn catalog | The shadcn/ui v3 contract describes **34 components**; **16** have renderers | `apps/composer/shadcn-v3-project/shadcn-ui.dspack.json`; `packages/shadcn-renderers/src/components` |
+| Astryx catalog | The packaged Astryx contract has **12 entries**, and the emitted A2UI catalog has **12 names**, but they are not the same set. The contract's `dropdown-menu` is not emitted and has no renderer. `Column`, a layout name, is emitted outside the contract's entries. `packages/astryx-renderers` draws all 12 emitted names. The upstream library, `@astryxdesign/core` 0.1.4, has **103 top-level modules**, and some of them are not components: `hooks`, `theme`, `utils`, `InteractiveRoleContext` and `SizeContext` | `apps/composer/astryx-project/astryx.dspack.json`; `apps/composer/app/demo/generated/emit.astryx.json`; the package's `dist` (corrected after the independent review, R17) |
+| shadcn catalog | The shadcn/ui v3 contract has **34 entries**, and the emitted production catalog has **27 names**. **13** of the 27 have native renderer mappings. Two of those 13, Spinner and Skeleton, are native only in an experimental build: default production draws them as wireframes, so it has **11** native names. The other **14** emitted names are wireframe-only: DropdownMenu, Popover, Sheet, Separator, Avatar, AspectRatio, Tabs, Label, Textarea, Checkbox, Switch, RadioGroup, Progress and Sonner. Three more renderer files (List, SelectableCard, MetadataList) serve the neutral catalog, not these names. The earlier "16 of 34" overstated native coverage | `apps/composer/shadcn-v3-project/shadcn-ui.dspack.json`; `apps/composer/app/demo/generated/emit.shadcn.json`; `packages/shadcn-renderers/src/registry.tsx` and `native-loading.ts` (corrected, R17) |
 | Any other catalog | Wireframe renderers that draw any A2UI catalog from its JSON alone, for presentation only | `packages/wireframe-renderers` |
 | Compositions | The packaged sample: Hotel search and Hotel results, and the estimate-conversion drafts. Drafts, checks, approval on the device, states, transitions, dialogs, Structure view, inputs and actions (M1 authoring) | `packages/composer-core/src/compositions`, `apps/composer/experimental/workspace` |
-| From a block | Promoting a Build block into a new draft composition, reporting what cannot be carried, never dropping it silently | `packages/composer-core/src/compositions/promotion.ts` |
+| From a block | Promoting a Build block into a new draft composition, reporting what cannot be carried, never dropping it silently. The model is in composer-core, and the experimental Library already has the interface: a block list, a promotion confirmation, a promotion report and a "From a block" inspector section. What is missing is the link to a project's own accepted Build blocks | `packages/composer-core/src/compositions/promotion.ts`; `apps/composer/experimental/workspace/promotion-panel.tsx` (corrected, R17) |
 | Build | Chat-driven creation from approved components through the governed pipeline (propose, S1 to S3, repair, emit). In production it runs scripted: hosted generation is off (`HOSTED_AI` "off") | `apps/composer/app/views/build-view.tsx`, `hosted-build.ts` |
 | Design-system authorship | Repository (rediscovery through `dspack-export`, an authorship progress model), Inventory (component lifecycle), Mapper (component plans; the emitter judges), Governance, Validate. Repository work needs the local agent | `apps/composer/app/views`, `apps/agent` |
 | Portability | Project export and import, format `composerProjectExport` **0.1**: identity plus the governed vocabulary (contract, mapping profile, design system), and flows | `apps/composer/app/project-portability.ts` |
-| Upstream packages | `@aestheticfunction/dspack-spec` ^0.4.4, `dspack-gen` 0.5 (and `dspack-gen-theme` 0.6.0 for the theme compiler), `dspack-emit` ^0.9.0, `dspack-export` ^0.5.0 | The workspaces' `package.json` files |
+| Upstream packages | `@aestheticfunction/dspack-spec` ^0.4.4, `dspack-gen` 0.5 (and `dspack-gen-theme` 0.6.0 for the theme compiler), `dspack-emit` ^0.9.0 everywhere except `packages/block-bench`, which is on ^0.7.0, and `dspack-export` ^0.5.0 | The workspaces' `package.json` files (block-bench corrected, R17) |
 | Publication | A local, synthetic test authority with publication, discovery, task readiness and confirmation contracts (S1 to S3); the local runner and the connected workspace (D1.1b, D1.2). Confirmation contracts exist for Astryx only | `apps/authority`, `apps/composer-runner` |
 | Navigation | Two worlds: the project workspace (default build) and the experimental Library ("Astryx sample · This device only"), joined only by the header | D1.1a, PD2 |
 
@@ -25,7 +34,7 @@ given, its source is named.
 
 ### 2.1 Expanded Astryx and shadcn catalogs
 
-- **Exists:** 12 of about 100 Astryx modules are in the contract; 16 of 34 shadcn components have renderers.
+- **Exists:** Astryx has 12 contract entries and 12 emitted names, which differ by `dropdown-menu` (not emitted, no renderer) and `Column` (emitted, not a contract entry). The upstream library has 103 top-level modules, not all components. shadcn has 27 emitted names, 13 of them native (11 in default production, without the experimental Spinner and Skeleton) and 14 wireframe-only.
 - **Main constraint:** a component is usable only when four things agree: its contract entry (with rules the gates
   enforce), a renderer for A2UI 0.9.1 and 1.0, the A2UI catalog export (`dspack-emit`) and the conformance baseline.
   On the authority side, a contract change is a rules change: the authority's prepared gates are pinned at build time
@@ -52,12 +61,13 @@ given, its source is named.
 ### 2.3 Editable compositions from Build output
 
 - **Exists:** block promotion (Build output to a composition draft) in composer-core, with an explicit report of what
-  is carried, what is mappable and what is unresolved.
+  is carried, what is mappable and what is unresolved. The experimental Library's promotion interface (block list,
+  confirmation, report, "From a block") is already implemented; it is not yet tied to a project's own accepted blocks.
 - **Main constraint:** Build output is a surface, not a definition: its actions and computed ids may not bind, and its
   cross-field constraints have no place in a 0.2 or 0.3 composition. The promotion report is honest about this; the
   designer needs a place to resolve it.
-- **Smallest increment:** in the experimental build, "Make a composition from this" on an accepted Build turn, opening
-  the promoted draft with its promotion report beside it.
+- **Smallest increment:** connect the existing promotion interface to the open project's own accepted Build blocks, so
+  that a promoted draft belongs to the project its block came from.
 - **Dependencies:** Build runs scripted in production (hosted generation off), so this is testable only with the
   scripted examples or the local agent.
 - **Sequence:** the strongest designer story after D1.2 ("I made a screen; now I want agents to use it"), but it lands

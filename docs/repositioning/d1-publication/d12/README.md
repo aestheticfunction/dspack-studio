@@ -1,6 +1,6 @@
 # D1.2: agents and tasks, against the local test authority
 
-**Status: implemented for independent review; not merged.** D1.2 extends D1.1b's connected workspace. In the existing Agents segment, a designer can now answer three questions:
+**Status: accepted and merged** (#165, merge commit `c8039f6`, at the accepted head `32489d9`). The independent review, the owner's decision and the post-merge verification are in [ACCEPTANCE.md](ACCEPTANCE.md); the review itself is preserved in [../d12-review/](../d12-review/). This record was corrected after the review (R16 to R18, and section 7's limitations) without changing D1.2's code. D1.2 extends D1.1b's connected workspace. In the existing Agents segment, a designer can now answer three questions:
 - whether one agent group has the experiences a task needs;
 - what prevents a task from running;
 - which composition, at which exact version, needs attention.
@@ -53,15 +53,15 @@ Some preconditions are made through the runner's allowlisted routes, with the pr
 | AC | Result | Evidence |
 |---|---|---|
 | AC37 Identity | **Met** | Browser: "ready and eligible with the full key; screens in place but not eligible with the find-only key; each answer is its own key's"; "published for A2UI 0.9.1 and not offered in 1.0; the 0.9.1 answer is kept for 0.9.1". Unit: "identity: …" (2 tests) |
-| AC38 Freshness | **Met** | Browser: "a lost observation keeps the earlier answer, dated, as not current; Ask now recovers; a changed publication makes an answer old"; "the demonstration changes: nothing asked before is drawn as this session's". Unit: "freshness: …" (11 tests) |
+| AC38 Freshness | **Met**, with the review's R1 and R2 (section 7) | Browser: "a lost observation keeps the earlier answer, dated, as not current; Ask now recovers; a changed publication makes an answer old"; "the demonstration changes: nothing asked before is drawn as this session's". Unit: "freshness: …" (11 tests) |
 | AC39 Records, offers and selection kept apart | **Met** | Browser: the v5 test (records, offers and selection per step), the A2UI 1.0 test (a live record, nothing offered). Unit: "records and offers: …" (4 tests) |
 | AC40 Screens in place and eligible to run, for the key that asked | **Met** | Browser: the find-only test: "Screens in place" and "Not eligible to run, for concierge-test-find-only", with the key's fact "may only find" and "holds for this key only, not for every agent in concierge-test". Unit: "the group's tasks: …" (7 tests) |
-| AC41 Every blocking step; no invented reason; only the version's own tasks | **Met** | Browser: "several blocked steps are all listed; …" (Convert an estimate to a project: all three steps). Unit: "multiple blocked steps …", "an unknown step code is never given a reason Composer made up", and D1.2's four `model.test.ts` tests for the version in view |
-| AC42 Exact-version navigation | **Met** | Browser: "navigation opens only the exact version: a different v5 on this device is said, and nothing else is opened"; the v5 and staging tests open exactly v5 and v4. Unit: "navigation: …" (3 tests) |
+| AC41 Every blocking step; no invented reason; only the version's own tasks | **Met**, with the review's R8: a task listed because the authority weighed this version for a capability step reads as unrelated | Browser: "several blocked steps are all listed; …" (Convert an estimate to a project: all three steps). Unit: "multiple blocked steps …", "an unknown step code is never given a reason Composer made up", and D1.2's four `model.test.ts` tests for the version in view |
+| AC42 Exact-version navigation | **Met**; the absent case by unit test only | Browser: "navigation opens only the exact version: a different v5 on this device is said, and nothing else is opened"; the v5 and staging tests open exactly v5 and v4. Unit: "navigation: …" (3 tests). A selected version absent from the device was unit-tested, not reproduced in the running product: each read adopts the authority's stored definitions, so it cannot be reached there (review R7) |
 | AC43 Staging, then the intended group, as two separate publications | **Met** | Browser: "staging first: a composition missing in one group; open the exact version; publish it to the intended group separately; observe that group". Staging's record stays live after the second publication |
-| AC44 Observed, not executed or confirmed | **Met** | Browser: the staging test reads "Observed elsewhere" in the dialog, including "Observed only: nothing was run or confirmed." Unit: "publish what you tested: …" (4 tests). No user-facing string in the connected workspace says "tested", "verified", "certified" or "safe" (a source search, not a test) |
+| AC44 Observed, not executed or confirmed | **Met**, with the review's R4 to R6: a later lost ask of the source group is not said; the time has no date; two keys of one group share a React key | Browser: the staging test reads "Observed elsewhere" in the dialog, including "Observed only: nothing was run or confirmed." Unit: "publish what you tested: …" (4 tests). No user-facing string in the connected workspace says "tested", "verified", "certified" or "safe" (a source search, not a test) |
 | AC45 One ask at a time; an answer lands on its own identity | **Met** | Browser: "switching group, key or A2UI version while an ask is in flight: the answer lands on its own identity only". Unit: `connection.test.ts`, "D1.2: each ask is held for its own agent group, A2UI version and test key" (6 tests, "one ask at a time: a second Ask now while one is in flight sends nothing" among them) |
-| AC46 Responsive and accessible | **Met** | Browser: "the Agents view at {1440, 820, 390} px: no axe finding, no overflow, keyboard to Ask now, targets of 24 px, and 44 px on a phone". Section 5: five widths measured |
+| AC46 Responsive and accessible | **Met for every control D1.2 adds** | Browser: "the Agents view at {1440, 820, 390} px: no axe finding, no overflow, keyboard to Ask now, targets of 24 px, and 44 px on a phone". Section 5: five widths measured. The older D1.1a device-evaluation controls ("What the Playground on this device can use") are excluded from that target-size assertion by selector; opened, they are 21 px high at every width (review R11) |
 
 **D1.1b's criteria stay met.** The D1.1b local suite (43 tests, the twelve-step journey among them) passes unchanged beside D1.2's 12 (section 6). One D1.1b unit expectation was deliberately changed (section 6).
 
@@ -204,7 +204,7 @@ Two smaller corrections, checked in the screens: the staging and device disclosu
 | O2 | An earlier answer is reached by its chip; the chips are easy to pass over | A history view is excluded. C5 will show whether designers find staging's answer again |
 | O3 | At 1280, with a long key label (concierge-staging-find-only), Ask now wraps under the row | It stays the last control in reading and tab order, and the row has no overflow |
 | O4 | The ask row's controls are 40 to 42 px high at desktop widths | Desktop targets follow D1.1b's (32 px and up); 44 px applies under 900 px |
-| O5 | The browser console shows CSP errors from the device evaluation's probe of `localhost:8787` | Pre-existing, documented in D1.1b (section 7 there). The runner's CSP allows `connect-src 'self'` only |
+| O5 | The browser console shows CSP errors from the device evaluation's probe of `localhost:8787` | Pre-existing, documented in D1.1b (section 7 there). The runner's CSP allows `connect-src 'self'` only. The review found the same probe in the deployable experimental build (R18); it is now a separate maintenance item ([../PLAN.md](../PLAN.md), section 7), not D1.2's work |
 | O6 | The publish dialog now has four voices before its button | Each says something the others don't, and "Observed elsewhere" appears only when this page holds such an answer. The walkthrough asks whether it is read |
 
 ## 6. Tests, regressions and isolation
@@ -235,11 +235,16 @@ CI runs the same checks at the pull request's exact head (recorded in the pull r
 ## 7. Limitations
 
 - **Answers are page-only.** They are gone on reload, by design: no observation history is persisted. So "Observed elsewhere" covers only answers asked in this page.
-- **An answer is not a snapshot.** Discovery, each task check and the records are separate requests, one after another. A publication changed between them can make the parts disagree; the view says so beside every answer, and a later change marks it old.
-- **"Old" is judged by the publication records only.** An answer is marked old when the records change. A change on the authority that the records do not show is not detected until the next ask.
+- **Publication changes are detected only after a relevant read.** An answer is marked old only once this page has read publication records that differ from those it held when the answer arrived. A change made elsewhere (another tab, another person) is not noticed while the page reads nothing: idle, switching key, or leaving Agents and coming back. The next Ask now, or another read of the records, shows it. (Corrected after the review's R1 and F7: this section used to say that a later change marks an answer old.)
+- **Separately gathered records and answers can disagree.** Discovery, each task check and the records are separate requests, one after another, not one snapshot. A publication changed between them can leave the records and the answer disagreeing within one ask, with nothing on the page to say so beyond the standing "not one snapshot" sentence beside every answer. The next ask reconciles them (review F6, R3).
+- **An in-flight answer across a reset may remain visible until the next read.** If the demonstration is reset, or the test person changes, while an answer is on its way back, that answer is drawn as a plain answer for the old demonstration until the page next reads; that read then shows "The demonstration was reset…". The observation carries no demonstration identity (review F8, R3).
+- **The absent-version case was unit-tested rather than reproduced in the running product.** A selected version that the device does not hold is named and not opened (`holdingOf` returns "absent"), but in the running product every read adopts the authority's stored definitions, so the case could not be reached (review R7).
+- **Older device-evaluation controls are excluded from D1.2's new target-size assertion.** The D1.1a controls under "What the Playground on this device can use" are 21 px high when opened, in the deployable build as well; D1.2's spec excludes that disclosure by selector (review R11).
 - **Eligibility never promises success.** "Eligible to run" is the authority's answer for that key at that time, and a run can still be refused. Nothing ran.
 - **Only the exact version opens.** A version the device does not hold, or holds with other content, is named and not opened. There is no way, from Agents, to fetch it onto this device.
 - **Two synthetic keys per group** (full and find-only), as seeded by D1.1b's runner. There is no key, group or role administration.
+
+These are accepted local-demonstration limitations, not production-readiness guarantees.
 
 ## 8. Not done
 
@@ -267,15 +272,15 @@ As directed:
 - A person-facing read of whether a version's confirmation step is reviewed before it is selected (D1.1b O6; new authority work).
 - Fetching a version the device does not hold, from the authority's stored definitions, when navigating.
 
-**Open decisions for the owner:**
+**Decisions for the owner, as the owner decided them** (ACCEPTANCE.md, section 1):
 
-| # | Decision | Recommendation |
-|---|---|---|
-| D1 | Accept "Observed elsewhere" as the extent of "publish what you tested" for D1 | Accept; test it in Part C (C5) before adding anything |
-| D2 | The 760 px column at desktop widths (O1) | Keep; revisit with unified navigation (D1.3a) |
-| D3 | Whether an earlier answer deserves more than a chip (O2) | Wait for C5's evidence |
-| D4 | The D1.3 sequence (ROADMAP.md, section 3): human sessions first, then one navigation and project-scoped compositions, with the Playground against the authority moved later | The owner decides; the assessment gives the reasons |
-| D5 | Permission to recruit three to five designers for Parts A to C | Grant, when the owner is ready; no evidence from people exists |
+| # | Decision | Recommendation | Decided |
+|---|---|---|---|
+| D1 | Accept "Observed elsewhere" as the extent of "publish what you tested" for D1 | Accept; test it in Part C (C5) before adding anything | Accepted as the full extent for D1 |
+| D2 | The 760 px column at desktop widths (O1) | Keep; revisit with unified navigation (D1.3a) | Accepted as provisional |
+| D3 | Whether an earlier answer deserves more than a chip (O2) | Wait for C5's evidence | Chips accepted; persistent observation history deferred |
+| D4 | The D1.3 sequence (ROADMAP.md, section 3): human sessions first, then one navigation and project-scoped compositions, with the Playground against the authority moved later | The owner decides; the assessment gives the reasons | The independent review's revised creative-authoring sequence is accepted: D1.3a joins one navigation, project identity, New composition and promotion of a project's own blocks. The authority-connected Playground, runner execution and authoritative run history move outside the immediate D1.3 scope |
+| D5 | Permission to recruit three to five designers for Parts A to C | Grant, when the owner is ready; no evidence from people exists | Not granted: no recruitment |
 
 ## 10. How to run it
 
