@@ -82,10 +82,14 @@ const catalogName = (component: string) => component.replace(/(^|-)([a-z])/g, (_
 
 /**
  * How the canvas draws an insertable: by the design system's own renderers, or (for the names it has none for) as a
- * wireframe. Read from the registry the canvas uses (app/registries.ts), never assumed.
+ * wireframe. Read from the registry the canvas uses (app/registries.ts), never assumed. Only what is drawn counts: a
+ * name the emitter folds into another (a field's label becomes its control's label; a select's trigger and options
+ * become the Select's) is not in the catalog and is drawn by nothing.
  */
-export function drawnBy(reference: Binding["referenceId"], requires: string[], catalog: unknown): { native: boolean; wireframe: string[] } {
+export function drawnBy(reference: Binding["referenceId"], requires: string[], catalog: unknown): { native: boolean; wireframe: string[]; drawn: string[] } {
+  const inCatalog = new Set(Object.keys(((catalog as { components?: Record<string, unknown> } | null)?.components ?? {}) as Record<string, unknown>));
   const fallback = new Set(wireframeFallbackNames(reference, catalog));
-  const wireframe = requires.map(catalogName).filter((n) => fallback.has(n));
-  return { native: wireframe.length === 0, wireframe };
+  const drawn = requires.map(catalogName).filter((n) => inCatalog.has(n));
+  const wireframe = drawn.filter((n) => fallback.has(n));
+  return { native: wireframe.length === 0, wireframe, drawn };
 }

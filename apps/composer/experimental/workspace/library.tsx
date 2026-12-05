@@ -1864,7 +1864,7 @@ export function LibraryWorkspace({
     const requires = palette.find((e) => e.component === component)?.requires ?? [component];
     const d = drawnBy(binding.referenceId, requires, governor.catalog(a2uiVersion));
     if (d.native) return `Drawn by ${binding.label}`;
-    if (d.wireframe.length === requires.length) return `Drawn as a wireframe: ${binding.label} has no renderer for it here`;
+    if (d.wireframe.length === d.drawn.length) return `Drawn as a wireframe: ${binding.label} has no renderer for it here`;
     return `Partly a wireframe: no ${binding.label} renderer here for ${d.wireframe.join(", ")}`;
   };
   const templateOps =
