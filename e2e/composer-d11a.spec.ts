@@ -23,7 +23,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { chooseVersion, confirmApproval, createDraft, openCorpus, openPublish } from "./workspace";
+import { chooseVersion, confirmApproval, createDraft, openCorpus, openPublish, openSample, openVersionMenu } from "./workspace";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
@@ -41,7 +41,7 @@ async function openLibrary(page: Page, options: { guide?: boolean } = {}) {
   await refuseApi(page);
   if (options.guide === false) await page.addInitScript((v) => localStorage.setItem("composer.experimental.workspace.onboarding", v), DISMISSED);
   await page.goto("/");
-  await page.getByTestId("nav-library").click();
+  await openSample(page);
   await expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
 }
 
@@ -429,7 +429,7 @@ test.describe("D1.1a acceptance", () => {
       await page.getByTestId("example-open-shadcn").click();
       await expect(page.getByTestId("example-banner")).toBeVisible();
       await expect(page.getByTestId("project-context")).toBeVisible();
-      await page.getByTestId("nav-library").click();
+      await openSample(page);
       await expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
       await expect(page.getByTestId("scope-label").filter({ visible: true })).toHaveText(["Astryx sample · This device only"]);
       // The project's navigation, chip, Export and banners belong to the project views, not to the Library.
@@ -466,14 +466,15 @@ test.describe("D1.1a acceptance", () => {
       "Your Hotel results draft v2 on this device would be numbered below the sample's v4. Your draft is kept; the sample's v4 is not loaded.",
     ]);
     await choose(page, "hotel-results");
-    const values = await page.getByTestId("version-select").locator("option").evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value));
+    await openVersionMenu(page);
+    const values = await page.getByTestId("version-menu").getByRole("menuitemradio").evaluateAll((os) => os.map((o) => o.getAttribute("data-testid")!.replace("version-option-", "")));
     expect(values.sort()).toEqual(["1", "2"]);
     await chooseVersion(page, 2);
     await expect(page.getByTestId("version-status")).toHaveText(/^Draft on this device/);
     // Kept exactly: the stored record is the one written, and a reload shows the same.
     expect(JSON.parse((await page.evaluate(() => localStorage.getItem("composer.experimental.workspace.drafts")))!).data.drafts[0].summary).toBe("My own wording, kept on this device.");
     await page.reload();
-    await page.getByTestId("nav-library").click().catch(() => {});
+    await openSample(page);
     await expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
     await openList(page);
     await expect(page.getByTestId("sample-skipped")).toHaveCount(2);

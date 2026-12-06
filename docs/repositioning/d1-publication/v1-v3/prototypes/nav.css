@@ -1,0 +1,73 @@
+/* Throwaway navigation prototypes for the V1 amendment (pstack: prototype before production code). The tokens are
+   Composer's own dark workspace appearance (apps/composer/app/globals.css). Nothing here is production code; the page
+   bodies are placeholders that say what each destination holds. */
+:root {
+  --bg: #131310; --bg-1: #181814; --bg-2: #1e1e19; --line: #2b2b24;
+  --fg: #e7dfd2; --fg-body: #c4bdb0; --fg-dim: #8f8a7c; --fg-faint: #6a665b;
+  --accent: #97b063; --target: 44px;
+  --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg-body); font: 14px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* The bar: identity, destinations, utilities. One row when it fits; otherwise identity and utilities on row 1 and the
+   destinations on row 2, scrolling sideways inside the bar only. */
+.bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "id dest util"; align-items: center; column-gap: 16px; padding-inline: max(16px, env(safe-area-inset-left)); border-bottom: 1px solid var(--line); background: var(--bg); }
+.bar--two { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "id util" "dest dest"; }
+.id { grid-area: id; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.mark { display: inline-flex; align-items: center; gap: 8px; min-height: var(--target); color: var(--fg); font-weight: 600; text-decoration: none; flex: none; }
+.mark i { width: 22px; height: 18px; background: var(--accent); clip-path: polygon(50% 0, 100% 0, 100% 100%, 0 100%); }
+.crumb { display: inline-flex; align-items: center; min-height: var(--target); padding: 0 6px; color: var(--fg-dim); text-decoration: none; flex: none; }
+.sep { color: var(--fg-faint); flex: none; }
+.chip { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 320px; min-height: var(--target); padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg-1); color: var(--fg); }
+.chip b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.chip span { font-size: 12px; color: var(--fg-dim); white-space: nowrap; }
+.local { font-size: 13px; color: var(--fg-dim); white-space: nowrap; flex: none; }
+.dest { grid-area: dest; display: flex; align-items: center; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.group { display: flex; align-items: center; gap: 2px; flex: none; }
+.group + .group { margin-left: 10px; padding-left: 10px; border-left: 1px solid var(--line); }
+.glabel { font-size: 12px; color: var(--fg-faint); margin-right: 6px; white-space: nowrap; }
+.dest a, .tabs a { display: inline-flex; align-items: center; min-height: var(--target); padding: 0 10px; color: var(--fg-dim); text-decoration: none; white-space: nowrap; border-radius: 4px; position: relative; }
+.dest a[aria-current="page"], .tabs a[aria-current="page"] { color: var(--fg); font-weight: 600; }
+.dest a[aria-current="page"]::after, .tabs a[aria-current="page"]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 6px; height: 2px; background: var(--accent); }
+.util { grid-area: util; display: flex; align-items: center; gap: 4px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; min-height: var(--target); min-width: var(--target); padding: 0 12px; border: 1px solid transparent; border-radius: 6px; background: transparent; cursor: pointer; white-space: nowrap; }
+.btn--line { border-color: var(--line); }
+.util .vr { width: 1px; height: 24px; background: var(--line); margin: 0 6px; }
+
+/* A second level (alternative B only): the destination's own views. */
+.tabs { display: flex; gap: 2px; padding-inline: max(16px, env(safe-area-inset-left)); border-bottom: 1px solid var(--line); background: var(--bg-1); overflow-x: auto; }
+
+/* A menu (alternative C only). */
+.menu { position: relative; flex: none; }
+.menu__list { position: absolute; top: 46px; left: 0; z-index: 2; min-width: 200px; margin: 0; padding: 6px; list-style: none; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-2); box-shadow: 0 8px 24px rgb(0 0 0 / 0.4); }
+.menu__list a { display: flex; min-height: var(--target); align-items: center; padding: 0 10px; color: var(--fg-body); text-decoration: none; border-radius: 4px; }
+
+.page { padding: 24px max(16px, env(safe-area-inset-left)); max-width: 860px; }
+.page h1 { margin: 0 0 8px; font-size: 20px; color: var(--fg); font-weight: 600; }
+.page p { margin: 0 0 8px; max-width: 64ch; }
+.note { font-size: 13px; color: var(--fg-dim); }
+
+/* Alternative C: let the open menu show outside the row (a prototype affordance only). */
+.dest:has(.menu) { overflow: visible; }
+
+/* Alternative A, refined: the chip carries where the work is kept under the project's name; the labels are text a
+   designer reads, not controls; a compact identity row (measured, not a breakpoint) drops the brand word and the
+   utilities' words, keeping their names. */
+.chip--two { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; line-height: 1.2; padding: 4px 12px; max-width: 240px; }
+.chip--two b, .chip--two > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip--two b { font-size: 13px; }
+.chip--two .here { color: var(--fg-body); }
+.glabel { color: var(--fg-dim); }
+.ico { width: 18px; height: 18px; flex: none; display: none; }
+.bar--compact .mark__word, .bar--compact .btn__word { display: none; }
+.bar--compact .ico { display: block; }
+.bar--compact .util .btn { padding: 0; justify-content: center; }
+.bar--compact .util .vr { margin: 0 2px; }
+.dest a[aria-current="page"], .tabs a[aria-current="page"] { font-weight: inherit; }
+.dest.fade-l { mask-image: linear-gradient(to right, transparent, #000 32px); }
+.dest.fade-r { mask-image: linear-gradient(to left, transparent, #000 32px); }
+.dest.fade-l.fade-r { mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent); }

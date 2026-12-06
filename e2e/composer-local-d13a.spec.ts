@@ -5,6 +5,7 @@
  */
 import type { APIRequestContext, Request } from "@playwright/test";
 import { expect, test } from "@playwright/test";
+import { openSample } from "./workspace";
 
 const HARNESS = "http://127.0.0.1:4518";
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
@@ -34,6 +35,8 @@ test("AC57: a project's Compositions asks the runner nothing; the Sample stays t
   const from = requests.length;
   await page.getByTestId("nav-compositions").click();
   await expect(page.getByTestId("scope-label")).toHaveAttribute("data-scope", "project");
+  // V1: the chip's scope label is the bar's in a project; the workspace says it is the project's, not the Sample's.
+  await expect(page.getByTestId("composition-library")).toHaveAttribute("data-context", "project");
   await page.getByTestId("new-composition-open").click();
   await page.getByTestId("new-composition-name").fill("Notification settings");
   await page.getByTestId("new-composition-purpose").selectOption("preference-settings");
@@ -51,7 +54,7 @@ test("AC57: a project's Compositions asks the runner nothing; the Sample stays t
 
   // The Sample is still the connected demonstration.
   const sample = requests.length;
-  await page.getByTestId("nav-library").click();
+  await openSample(page);
   await expect(page.getByTestId("scope-label")).toHaveAttribute("data-scope", "local-runner");
   await expect.poll(() => runner(sample).length, { timeout: 30_000 }).toBeGreaterThan(0);
 });

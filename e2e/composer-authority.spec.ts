@@ -7,7 +7,7 @@
  */
 import { expect, test } from "./a2ui-version";
 import type { BrowserContext, Page } from "@playwright/test";
-import { chooseVersion, createDraft } from "./workspace";
+import { chooseVersion, createDraft, openSample } from "./workspace";
 
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
 
@@ -17,7 +17,7 @@ async function openLibrary(page: Page) {
     if (!localStorage.getItem("composer.experimental.workspace.onboarding")) localStorage.setItem("composer.experimental.workspace.onboarding", v);
   }, DISMISSED);
   await page.goto("/");
-  await page.getByTestId("nav-library").click();
+  await openSample(page);
   await ready(page);
 }
 const shot = async (page: Page, name: string) => {
@@ -73,7 +73,7 @@ test.describe("cross-tab authorization integrity", () => {
     await a.reload();
     await ready(a);
     await choose(a, "hotel-results");
-    await expect(a.getByTestId("version-select")).toHaveValue("5");
+    await expect(a.getByTestId("version-select")).toHaveAttribute("data-version", "5");
     await expect(a.getByTestId("version-status")).toHaveAttribute("data-standing", "withdrawn");
     await expect(a.getByTestId("refusal")).toHaveAttribute("data-stage", "withdrawn");
     await choose(a, "hotel-search");

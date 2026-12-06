@@ -1,0 +1,148 @@
+[
+ {
+  "size": "1440×900",
+  "screen": "sample, approved version",
+  "counts": {
+   "device": 1,
+   "notApproved": 0,
+   "published": 0,
+   "runs": 0,
+   "checksPass": 1
+  },
+  "where": {
+   "device": [
+    "This device only"
+   ],
+   "notApproved": [],
+   "published": [],
+   "runs": [],
+   "checksPass": [
+    "Passes the design rules"
+   ]
+  }
+ },
+ {
+  "size": "1440×900",
+  "screen": "project, empty",
+  "counts": {
+   "device": 3,
+   "notApproved": 0,
+   "published": 0,
+   "runs": 0,
+   "checksPass": 0
+  },
+  "where": {
+   "device": [
+    "This device only · shadcn/ui",
+    "Compositions you make in “Leave” are kept in this browser, for this project only. Start one from scratch.",
+    "Kept in this browser for this project. The project’s Export does not include compositions or their approvals. They are checked and drawn wit"
+   ],
+   "notApproved": [],
+   "published": [],
+   "runs": [],
+   "checksPass": []
+  }
+ },
+ {
+  "size": "1440×900",
+  "screen": "project, new draft as opened",
+  "counts": {
+   "device": 5,
+   "notApproved": 1,
+   "published": 0,
+   "runs": 0,
+   "checksPass": 4
+  },
+  "where": {
+   "device": [
+    "This device only · shadcn/ui",
+    "Draft on this device · checks pass",
+    "Notification settings, made in Composer on this device.",
+    "Kept in this browser for this project. The project’s Export does not include compositions or their approvals. They are checked and drawn wit",
+    "On this device: these checks at A2UI 0.9.1 are recorded for the first time. Checks are evidence only."
+   ],
+   "notApproved": [
+    "Checks pass under the shadcn/ui rules. It can be approved; it is not approved yet."
+   ],
+   "published": [],
+   "runs": [],
+   "checksPass": [
+    "Draft on this device · checks pass",
+    "Passes the design rules",
+    "Checks pass: all 1 examples behave as expected under the shadcn/ui design rules.",
+    "Checks pass under the shadcn/ui rules. It can be approved; it is not approved yet."
+   ]
+  }
+ },
+ {
+  "size": "390×844",
+  "screen": "sample, approved version",
+  "counts": {
+   "device": 1,
+   "notApproved": 0,
+   "published": 0,
+   "runs": 0,
+   "checksPass": 1
+  },
+  "where": {
+   "device": [
+    "This device only"
+   ],
+   "notApproved": [],
+   "published": [],
+   "runs": [],
+   "checksPass": [
+    "Passes the design rules"
+   ]
+  }
+ },
+ {
+  "size": "390×844",
+  "screen": "project, empty",
+  "counts": {
+   "device": 1,
+   "notApproved": 0,
+   "published": 0,
+   "runs": 0,
+   "checksPass": 0
+  },
+  "where": {
+   "device": [
+    "This device only"
+   ],
+   "notApproved": [],
+   "published": [],
+   "runs": [],
+   "checksPass": []
+  }
+ },
+ {
+  "size": "390×844",
+  "screen": "project, new draft as opened",
+  "counts": {
+   "device": 3,
+   "notApproved": 1,
+   "published": 0,
+   "runs": 0,
+   "checksPass": 4
+  },
+  "where": {
+   "device": [
+    "This device only",
+    "Draft on this device · checks pass",
+    "On this device: these checks at A2UI 0.9.1 are recorded for the first time. Checks are evidence only."
+   ],
+   "notApproved": [
+    "Checks pass under the shadcn/ui rules. It can be approved; it is not approved yet."
+   ],
+   "published": [],
+   "runs": [],
+   "checksPass": [
+    "Draft on this device · checks pass",
+    "Passes the design rules",
+    "Checks pass: all 1 examples behave as expected under the shadcn/ui design rules.",
+    "Checks pass under the shadcn/ui rules. It can be approved; it is not approved yet."
+   ]
+  }
+ }
+]

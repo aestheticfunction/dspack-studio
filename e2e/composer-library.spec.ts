@@ -13,7 +13,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./a2ui-version";
 import type { Page } from "@playwright/test";
-import { chooseVersion, createDraft, openPublish } from "./workspace";
+import { chooseVersion, createDraft, openPublish, openSample } from "./workspace";
 
 const NS = "composer.experimental.workspace.";
 const SECRET = "SYN-LOYAL-7781";
@@ -31,7 +31,7 @@ async function openLibrary(page: Page, options: { guide?: boolean } = {}) {
       }
     }, DISMISSED);
   await page.goto("/");
-  await page.getByTestId("nav-library").click();
+  await openSample(page);
   await expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
 }
 
@@ -74,11 +74,15 @@ test.describe("the Composition Library", () => {
     // The Library's scope sits in the one app header row (D1.1a, item 5): one label, and it does not pretend the
     // Library belongs to a project. Superseded: the "Coming next" note (its content is the Publish panel's now) and
     // the Library, Playground and Corpus destinations (now the segments; Corpus is reference material, item 8).
-    const scope = page.locator("header.af-top").getByTestId("library-scope");
-    await expect(scope.getByTestId("scope-label")).toHaveText("Astryx sample · This device only");
-    await expect(scope.locator(".cl-head__pop")).toHaveCount(0);
+    // V1: the header is the one application bar; the label is the Sample's chip, the segments its destinations.
+    const header = page.locator("header.af-top");
+    const scope = header.getByTestId("library-scope");
+    await expect(header.getByTestId("scope-label")).toHaveText("Astryx sample · This device only");
+    await expect(header.locator(".cl-head__pop")).toHaveCount(0);
     // The only controls there are the segments; nothing is a control for an unavailable capability.
     await expect(scope.locator("button, a")).toHaveText(["Compositions", "Playground", "Agents"]);
+    // Nor anywhere else on the bar: the mark and Projects, the segments, and Settings.
+    await expect(header.locator("button, a")).toHaveText([/Composer/, "Projects", "Compositions", "Playground", "Agents", /Settings/]);
     await expect(page.getByTestId("seg-compositions")).toHaveAttribute("aria-current", "page");
     await expect(page.getByRole("navigation", { name: "Workspace" })).toHaveCount(0);
   });
@@ -87,7 +91,7 @@ test.describe("the Composition Library", () => {
     // D1.1a (decision 223): the sample world opens on Hotel results v4, and the packaged v2 draft is not loaded;
     // the designer makes a draft from the version on screen.
     await openLibrary(page);
-    await expect(page.getByTestId("version-select")).toHaveValue("4");
+    await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "4");
     expect(await createDraft(page)).toBe(5);
     await page.getByTestId("edit-name").fill("Hotel choices");
     await expect(page.locator("#cl-canvas-title")).toHaveText("Hotel choices");
@@ -203,7 +207,7 @@ test.describe("D0: designer-first", () => {
     await expect(page.getByTestId("refusal")).toHaveAttribute("data-expected", "true");
     await page.getByTestId("guide-private").click();
     await expect(page.getByTestId("library-item-hotel-search")).toHaveAttribute("aria-current", "true");
-    await expect(page.getByTestId("version-select")).toHaveValue("1");
+    await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "1");
     // The historical refusal stays visible in every A2UI version: a private value keeps v1 from agents in each.
     await expect(page.getByTestId("version-status")).toHaveText(a2uiVersion === "0.9.1" ? "Approved in the sample · asks for a private value" : "Approved in the sample for A2UI 0.9.1 · asks for a private value");
     await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "private");
@@ -212,7 +216,7 @@ test.describe("D0: designer-first", () => {
     await page.getByTestId("guide-dismiss").click();
     await expect(guide).toHaveCount(0);
     await page.reload();
-    await page.getByTestId("nav-library").click();
+    await openSample(page);
     await expect(pill(page)).not.toHaveAttribute("data-state", "loading");
     await expect(page.getByTestId("first-run")).toHaveCount(0);
     await page.getByTestId("guide-show").click();
@@ -315,7 +319,7 @@ test.describe("D0: designer-first", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     await page.evaluate(() => localStorage.removeItem("composer.experimental.workspace.onboarding"));
     await page.reload();
-    await page.getByTestId("nav-library").click();
+    await openSample(page);
     // The first run's way into the guide shares the header row with the scope label, as a 44 px target (AC31): that
     // row grows to 44 px on a first run only, which is where AC15's "where accessible targets allow" applies.
     await expect(page.getByTestId("first-run-strip")).toBeVisible();
@@ -328,6 +332,8 @@ test.describe("D0: designer-first", () => {
     const width = () => page.evaluate(() => Math.round(document.querySelector('[data-project-canvas="composer"]')!.getBoundingClientRect().width));
     const centred = await width();
     expect(centred).toBeLessThanOrEqual(760);
+    // V3.3: Fit width is a secondary tool, in More.
+    await page.getByTestId("more-tools").click();
     await page.getByTestId("fit-width").click();
     await expect(page.getByTestId("fit-width")).toHaveAttribute("aria-pressed", "true");
     expect(await width()).toBeGreaterThan(centred + 100);
@@ -490,7 +496,8 @@ test.describe("D0.1: the independent audit's corrections", () => {
             // Reading text in the guide and the inspector: paragraphs, list items, table cells and definitions.
             if (el.closest(".cl-guide, #cl-inspector") && el.closest("p, li, td, dd") && !el.closest("code, .cl-label, th") && size < 14) reading.push(`${size}px ${n.textContent!.trim().slice(0, 30)}`);
           }
-          for (const el of document.querySelectorAll(".cl-head *")) if (el.getClientRects().length && parseFloat(getComputedStyle(el).fontSize) < 12) small.push(`header ${el.textContent}`);
+          // V1: the workspace's part of the header is the application bar's chip and destinations.
+          for (const el of document.querySelectorAll("header.af-top *")) if (el.getClientRects().length && parseFloat(getComputedStyle(el).fontSize) < 12) small.push(`header ${el.textContent}`);
           const accent = getComputedStyle(document.documentElement).getPropertyValue("--green").trim().replace("#", "");
           const rgb = `rgb(${parseInt(accent.slice(0, 2), 16)}, ${parseInt(accent.slice(2, 4), 16)}, ${parseInt(accent.slice(4, 6), 16)})`;
           const solid = [...document.querySelectorAll(".cl button, .cl label, .cl summary")].filter((b) => !b.closest("[data-project-canvas]") && b.getClientRects().length && getComputedStyle(b).backgroundColor === rgb).map((b) => b.textContent);
@@ -583,7 +590,9 @@ test.describe("D0.1: the independent audit's corrections", () => {
     await openLibrary(page, { guide: false });
     await page.reload();
     await expect(page.getByTestId("composition-library")).toBeVisible();
-    await expect(page.getByTestId("nav-library")).toHaveAttribute("aria-current", "page");
+    // V1: the bar is the Sample's, on its own Compositions.
+    await expect(page.getByTestId("app-bar")).toHaveAttribute("data-context", "sample");
+    await expect(page.getByTestId("seg-compositions")).toHaveAttribute("aria-current", "page");
     await page.getByTestId("nav-projects").click();
     await page.reload();
     await expect(page.getByTestId("nav-projects")).toBeVisible();
@@ -612,7 +621,9 @@ test.describe("D0.1: the independent audit's corrections", () => {
     const entry = page.getByTestId("projects-library-entry");
     // D1.3a: the Library is the Astryx sample, named so beside a project's own Compositions.
     await expect(entry).toContainText("Astryx sample");
-    await expect(page.getByTestId("nav-library")).toHaveText("Sample");
+    // V1.10: the Sample has its own section, whose button is the way in.
+    await expect(entry.getByRole("heading", { name: "Sample" })).toBeVisible();
+    await expect(page.getByTestId("nav-library")).toHaveText("Open the Sample");
     await entry.getByRole("button", { name: "Open the Sample" }).click();
     await expect(pill(page)).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
   });
@@ -767,7 +778,7 @@ test.describe("experimental storage", () => {
     expect(JSON.parse(after[`${NS}library`]!)).toMatchObject({ schema: "composer.experimental.workspace/library", version: 1, data: { composition: "hotel-search", version: 2 } });
     expect(JSON.parse(after[`${NS}onboarding`]!)).toEqual({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
     await page.reload();
-    await page.getByTestId("nav-library").click();
+    await openSample(page);
     await expect(page.getByTestId("library-item-hotel-search")).toHaveAttribute("aria-current", "true");
   });
 
@@ -808,11 +819,17 @@ test.describe("keyboard, focus and layout", () => {
     await expect(page.getByTestId("library-item-hotel-search")).toBeFocused();
     await expect(canvas(page)).toContainText("Find a hotel");
     await page.getByTestId("library-item-hotel-results").click();
-    // D1.1a: one version picker, a native select, changed from the keyboard; v3 shows the reviewed confirmation's
-    // wording, v4 is the sample's newest.
+    // D1.1a: one version picker, changed from the keyboard; v3 shows the reviewed confirmation's wording, v4 is the
+    // sample's newest. V3.5: the picker is a menu button. Down opens it on the version shown (v4), Down moves to v3,
+    // and Enter chooses it and returns focus to the button (the native select took one Down for the same change).
     await page.getByTestId("version-select").focus();
     await page.keyboard.press("ArrowDown");
-    await expect(page.getByTestId("version-select")).toHaveValue("3");
+    await expect(page.getByTestId("version-option-4")).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await expect(page.getByTestId("version-option-3")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.getByTestId("version-menu")).toHaveCount(0);
+    await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "3");
     await expect(page.getByTestId("version-select")).toBeFocused();
     await expect(page.locator("#cl-canvas-title")).toHaveText("Hotel results");
     await page.getByTestId("scenario-two").focus();

@@ -88,7 +88,6 @@ export function AcceptedList({ surfaces, taken, reference, promote }: { surfaces
       <h3 className="cl-label" id="cl-accepted-title">
         From a block you accepted in Build
       </h3>
-      <p className="cl-dim">Surfaces this project accepted in Build that are exactly a {reference} block’s output. Promoting one makes a draft that opens with what you accepted; the surface and the block do not change.</p>
       <ul className="cl-list">
         {surfaces.map((s) => (
           <li key={s.surface} className="cl-block" data-testid={`accepted-${s.surface}`}>
@@ -147,6 +146,8 @@ function PromoteConfirm({ block, build, taken, reference, busy, problem, cancel,
         <li>
           A new draft, “{composition.name}” v1{build ? ", with what you accepted in Build as its first example" : ""}. Nothing is approved or published.
         </li>
+        {/* V2 (row 61): the list no longer says it, so the confirmation does, where promoting is decided. */}
+        {build && <li data-testid="promote-unchanged">The accepted surface and the block do not change.</li>}
         <li data-testid="promote-to-resolve">{toResolve === 0 ? "Every action it has can be declared as it is." : `${toResolve} ${toResolve === 1 ? "thing" : "things"} to resolve before it can be approved.`}</li>
         {report.notCarriedSummary.length > 0 && <li data-testid="promote-not-carried">Not carried: {report.notCarriedSummary.join(", ")}</li>}
       </ul>

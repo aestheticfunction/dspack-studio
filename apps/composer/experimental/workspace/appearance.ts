@@ -80,14 +80,24 @@ export type Resolved =
   | { ok: true; mode: "compiled"; scheme: "dark" | "light"; vars: Record<string, string>; header: "brand" | "plain"; constraints: number; repairs: number; compilerVersion: string; workspaceVersion: string }
   | { ok: false; reasons: string[] };
 
+/**
+ * The stage (V2): the surface the artboard sits on, the workspace's own ink laid over its own ground. It follows every
+ * appearance, governed or compiled, and is quiet: an 8% step keeps the workspace's dim text at 4.5:1 or better on it in
+ * each of the six (docs/repositioning/d1-publication/v1-v3/V2.md). The workspace rules fall back to it when no
+ * appearance has been stored.
+ */
+export const STAGE = "color-mix(in oklab, var(--bg) 92%, var(--fg) 8%)";
+
 /** The workspace-layer variables every appearance carries: density, text size, labels, canvas surround. */
-function workspaceVars(w: Required<WorkspaceOptions>, workspaceBg: string): Record<string, string> {
+function workspaceVars(w: Required<WorkspaceOptions>): Record<string, string> {
   return {
     "--cl-space": DENSITY_SCALE[w.density],
     "--cl-type": TEXT_SCALE[w.textScale],
     "--cl-label-transform": LABEL_CASE[w.labelCase].transform,
     "--cl-label-tracking": LABEL_CASE[w.labelCase].tracking,
-    "--cl-surround": w.surround === "workspace" ? workspaceBg : SURROUND[w.surround],
+    // "Same as workspace" is the workspace's stage; a chosen surround is the stage, and still the artboard's mat.
+    "--cl-stage": w.surround === "workspace" ? STAGE : SURROUND[w.surround],
+    "--cl-surround": w.surround === "workspace" ? "transparent" : SURROUND[w.surround],
     "--cl-surround-pad": w.surround === "workspace" ? "0px" : "16px",
   };
 }
@@ -95,7 +105,7 @@ function workspaceVars(w: Required<WorkspaceOptions>, workspaceBg: string): Reco
 /** What an appearance record becomes, or why it cannot apply. Pure: nothing is changed. */
 export function resolveAppearance(record: AppearanceRecord): Resolved {
   if ((LEGACY as readonly string[]).includes(record.base)) {
-    return { ok: true, mode: "legacy", theme: record.base as ThemeId, vars: workspaceVars(record.workspace, "var(--bg)"), header: record.workspace.display === "plain" ? "plain" : "brand" };
+    return { ok: true, mode: "legacy", theme: record.base as ThemeId, vars: workspaceVars(record.workspace), header: record.workspace.display === "plain" ? "plain" : "brand" };
   }
   const direction: CustomDirection = record.base === "custom" ? record.custom : { ...NEUTRAL, scheme: record.base === "neutral-light" ? "light" : "dark" };
   const out = compileWorkspace({ proposal: proposalFor(direction), scheme: direction.scheme, options: record.workspace });
@@ -103,7 +113,7 @@ export function resolveAppearance(record: AppearanceRecord): Resolved {
   const vars: Record<string, string> = {};
   for (const [name, token] of CHROME) vars[name] = out.tokens[token]!;
   vars["--err-soft"] = translucent(out.tokens["status.error"]!, 0.09);
-  Object.assign(vars, workspaceVars(record.workspace, out.tokens["surround.bg"]!));
+  Object.assign(vars, workspaceVars(record.workspace));
   return {
     ok: true,
     mode: "compiled",
@@ -124,6 +134,8 @@ const RULES_ID = "composer-workspace-rules";
 const RULES = `
 :root[data-ws-header="plain"] .af-nav__link { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: 14px; }
 :root[data-ws-header="plain"] .af-brand__name { font-family: var(--sans); text-transform: none; letter-spacing: 0; }
+/* V1: the application bar's destinations are always in sentence case; the plain header sets its wordmark the same way. */
+:root[data-ws-header="plain"] .ab__brandword { font-family: var(--sans); text-transform: none; letter-spacing: 0; }
 `;
 
 /**

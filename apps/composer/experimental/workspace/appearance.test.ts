@@ -2,10 +2,10 @@
  * Workspace appearance (experimental, T4): neutral and custom appearances compiled by the shared theme compiler,
  * stored as a closed-enum proposal, applied to Composer's chrome only.
  */
-import { contrastRatio, DEFAULT_WORKSPACE, WORKSPACE_OPTIONS } from "dspack-gen-theme/theme";
+import { contrastRatio, DEFAULT_WORKSPACE, SURROUND, WORKSPACE_OPTIONS } from "dspack-gen-theme/theme";
 import schema from "dspack-gen-theme/theme/theme-direction.v1.schema.json";
 import { describe, expect, it } from "vitest";
-import { BASES, CUSTOM_ENUMS, DEFAULT_CUSTOM, defaultRecord, NEUTRAL, proposalFor, resolveAppearance, WORKSPACE_ENUMS, type AppearanceRecord } from "./appearance";
+import { BASES, CUSTOM_ENUMS, DEFAULT_CUSTOM, defaultRecord, NEUTRAL, proposalFor, resolveAppearance, STAGE, WORKSPACE_ENUMS, type AppearanceRecord } from "./appearance";
 import { readRecord, writeRecord, type KeyValueStore } from "./storage";
 
 const props = (schema as { properties: Record<string, { properties?: Record<string, { enum?: string[] }> }> }).properties;
@@ -39,7 +39,9 @@ describe("appearances", () => {
     for (const theme of ["default", "ember", "slate"] as const) {
       const r = resolveAppearance(defaultRecord(theme));
       expect(r).toMatchObject({ ok: true, mode: "legacy", theme, header: "brand" });
-      if (r.ok) expect(r.vars).toEqual({ "--cl-space": "1", "--cl-type": "1", "--cl-label-transform": "none", "--cl-label-tracking": "0", "--cl-surround": "var(--bg)", "--cl-surround-pad": "0px" });
+      // V2: "Same as workspace" puts the canvas on the workspace's stage, derived from its own ground and ink; nothing
+      // is drawn between the stage and the artboard.
+      if (r.ok) expect(r.vars).toEqual({ "--cl-space": "1", "--cl-type": "1", "--cl-label-transform": "none", "--cl-label-tracking": "0", "--cl-stage": STAGE, "--cl-surround": "transparent", "--cl-surround-pad": "0px" });
     }
   });
 
@@ -83,6 +85,8 @@ describe("appearances", () => {
   it("the workspace choices map to the compiler's values", () => {
     const r = resolveAppearance({ ...defaultRecord("ember"), workspace: { density: "compact", textScale: "large", labelCase: "capitals", display: "plain", surround: "light" } });
     expect(r.ok && r.vars).toMatchObject({ "--cl-space": "0.8", "--cl-type": "1.125", "--cl-label-transform": "uppercase", "--cl-label-tracking": "0.06em", "--cl-surround-pad": "16px" });
+    // V2: a chosen surround is the stage itself, around the artboard and beyond it.
+    expect(r.ok && r.vars).toMatchObject({ "--cl-stage": SURROUND.light, "--cl-surround": SURROUND.light });
     expect(r.ok && r.header).toBe("plain");
     expect(DEFAULT_WORKSPACE).toEqual(defaultRecord().workspace);
   });

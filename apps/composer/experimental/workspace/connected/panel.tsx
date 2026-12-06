@@ -819,19 +819,13 @@ export function ConnectedDialog(d: DialogProps) {
 
 export const CONNECTED_CSS = `
 .cl-head__person { white-space: nowrap; }
-/* At desktop widths the local scope label is two short lines, where these compositions are kept and who is signed in,
-   so it stays on the header's one row beside the segments (AC15). The separator stays in the text, read but not drawn. */
-@media (min-width: 900px) {
-  .cl-head__scope[data-scope="local-runner"] { display: inline-grid; line-height: 1.2; padding: 1px 8px; }
-  .cl-head__scope[data-scope="local-runner"] .cl-head__sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-}
-/* On a phone, the same two lines, and the row's width to hold them, so where the label wraps no longer depends on the
-   type's metrics (O8). In D1.1a's 60% pill its first line had 2.5 px to spare. The first visit's guide already takes the
-   next row beside this longer label, so nothing moves for it. */
-@media (max-width: 720px) {
-  .af-top__in:has(#cl-header-slot) .cl-head__scope[data-scope="local-runner"] { display: inline-grid; max-width: 100%; }
-  .af-top__in:has(#cl-header-slot) .cl-head__scope[data-scope="local-runner"] .cl-head__sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-}
+/* V1: the local scope label is the Sample's chip in the application bar. Under its name, two short lines at every
+   width, where these compositions are kept and who is signed in, so where it wraps never depends on the type's metrics
+   (O8). The separator stays in the text, read but not drawn; the dashed edge says the authority is a local one. */
+.ab-chip:has([data-scope="local-runner"]) { border-style: dashed; max-width: 280px; }
+[data-scope="local-runner"] .ab-chip__meta { display: grid; }
+[data-scope="local-runner"] .ab-chip__meta > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[data-scope="local-runner"] .cl-head__sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .cl-record { display: inline-block; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--fg-dim); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; margin-right: 4px; }
 .cl-tool--inline { margin-left: 8px; min-height: 32px; }
 .cl-agents-ask { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin: 8px 0; }
@@ -849,7 +843,6 @@ export const CONNECTED_CSS = `
 .cl-status--not-sent .cl-status__dot, .cl-status--not-approved .cl-status__dot, .cl-status--loading .cl-status__dot { background: transparent; border: 1.5px solid var(--fg-dim); }
 .cl-status--stale .cl-status__dot, .cl-status--conflict .cl-status__dot, .cl-status--uncertain .cl-status__dot, .cl-status--partial .cl-status__dot, .cl-status--needs-recheck .cl-status__dot, .cl-status--not-eligible .cl-status__dot, .cl-status--superseded .cl-status__dot, .cl-status--session-changed .cl-status__dot { background: var(--warn, #c9a35a); }
 .cl-status--checks-fail .cl-status__dot { background: var(--err, #d9826b); }
-.cl-head__scope[data-scope="local-runner"] { border-style: dashed; }
 @media (max-width: 899px) {
   .cl-tool--inline { min-height: 44px; }
   .cl-voices > div { grid-template-columns: 1fr; gap: 2px; }

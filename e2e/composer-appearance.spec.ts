@@ -6,7 +6,7 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./a2ui-version";
-import { chooseVersion, createDraft } from "./workspace";
+import { chooseVersion, createDraft, openSample } from "./workspace";
 import type { Page } from "@playwright/test";
 
 const NS = "composer.experimental.workspace.";
@@ -26,7 +26,7 @@ async function open(page: Page) {
 }
 const ready = (page: Page) => expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
 async function library(page: Page) {
-  await page.getByTestId("nav-library").click();
+  await openSample(page);
   await ready(page);
 }
 async function settings(page: Page) {
@@ -205,7 +205,8 @@ test.describe("workspace choices", () => {
       page.evaluate(() => {
         const title = document.querySelector(".cl-title, .cl-head h2, .cl-head h1") as HTMLElement | null;
         const stage = document.querySelector(".cl-stage") as HTMLElement;
-        const nav = document.querySelector(".af-nav__link") as HTMLElement;
+        // V1: the application bar's destinations are always in sentence case; the header choice sets its wordmark.
+        const nav = document.querySelector(".ab__brandword") as HTMLElement;
         return {
           title: title ? parseFloat(getComputedStyle(title).fontSize) : 0,
           stagePad: getComputedStyle(stage).paddingTop,

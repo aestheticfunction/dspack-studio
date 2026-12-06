@@ -38,6 +38,18 @@ const ProjectCompositions =
     ? dynamic<{ project: CompositionsProject; example: boolean; onDuplicate: () => void }>(() => import("../experimental/workspace/project-compositions").then((m) => m.ProjectCompositions), { ssr: false })
     : null;
 
+/**
+ * V1: one application bar (docs/repositioning/d1-publication/v1-v3/PLAN.md, section 4), and the Sample's own section
+ * on the Projects page (V1.10). Experimental only, behind the same literal flag: a default build keeps the header
+ * below and folds these away.
+ */
+const AppBar =
+  process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? dynamic<import("../experimental/shell/app-bar").AppBarProps>(() => import("../experimental/shell/app-bar").then((m) => m.AppBar)) : null;
+const SampleEntry =
+  process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1"
+    ? dynamic<{ onOpen: () => void; onPlayground: () => void }>(() => import("../experimental/shell/sample-entry").then((m) => m.SampleEntry), { ssr: false })
+    : null;
+
 export type View =
   | "projects"
   | "build"
@@ -77,6 +89,9 @@ const WORK_NAV: Array<{ id: View; label: string; divider?: true }> = [
 function Shell() {
   const state = useComposer();
   const [view, setView] = useState<View>("projects");
+  // Experimental only (V3): the notice on screen when the person last chose a destination from the bar. Behind the
+  // literal flag, a build-time constant, so a build calls this hook on every render or on none; the default folds it away.
+  const leftNotice = process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? useRef<string | null>(null) : null;
   // Experimental only: which destination the Library workspace opens on (its Projects entry opens the Playground).
   const [libraryStart, setLibraryStart] = useState<"library" | "playground">("library");
   const hasProject = !!state.activeProject;
@@ -166,7 +181,10 @@ function Shell() {
         writeRecord("view", { library: workspace });
         if (view === "library") writeRecord("context", { kind: "sample" });
         else if (view === "compositions" && state.activeProject && !state.isExample) writeRecord("context", { kind: "project", id: state.activeProject.id });
-      });
+      })
+        // V1: the bar says once the reload's restore has run, so nothing waits on a context it is about to leave.
+        .then(() => import("../experimental/shell/app-bar"))
+        .then((m) => m.markSettled());
     }
   }, [view]);
 
@@ -194,6 +212,47 @@ function Shell() {
       <a className="af-skip" href="#main-content" data-testid="skip-link">
         Skip to content
       </a>
+      {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && AppBar ? (
+        <AppBar
+          input={{
+            view,
+            project: state.activeProject ? { name: state.activeProject.name, description: state.activeProject.description } : null,
+            example: state.isExample,
+            // An example's chip says it is not kept, and what it draws with.
+            system: state.isExample && source?.kind === "reference" ? (state.references.find((r) => r.id === source.referenceId)?.label ?? source.referenceId ?? "") : sourceKind,
+            agent: isAgentProject,
+            buildBlocked,
+            nav: WORK_NAV,
+          }}
+          // V3, experimental only: choosing a destination from the bar leaves the notice then on screen behind. Each
+          // handler is the flag's choice between two whole functions, so the default build keeps its own unchanged.
+          onProjects={
+            leftNotice
+              ? () => {
+                  leftNotice.current = state.notice;
+                  setView("projects");
+                }
+              : () => setView("projects")
+          }
+          onNavigate={
+            leftNotice
+              ? (id) => {
+                  leftNotice.current = state.notice;
+                  setView(id as View);
+                }
+              : (id) => setView(id as View)
+          }
+          onSettings={
+            leftNotice
+              ? () => {
+                  leftNotice.current = state.notice;
+                  setView("settings");
+                }
+              : () => setView("settings")
+          }
+          onExport={() => state.activeProject && state.exportProject(state.activeProject.id)}
+        />
+      ) : (
       <header className="af-top" ref={headerRef}>
         <div className="af-top__in">
           {/* Quiet ecosystem identity: the canonical Aesthetic Function mark
@@ -260,7 +319,8 @@ function Shell() {
             )}
           </nav>
 
-          {/* The Library's scope and what comes next sit here, in the one header row (D0). */}
+          {/* The Library's scope and what comes next sit here, in the one header row (D0). The experimental build draws
+              the application bar instead (V1), so this place is never shown; it stays so a default build is unchanged. */}
           {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && (view === "library" || view === "compositions") && <div id="cl-header-slot" className="cl-header-slot" />}
           <div className="af-spacer" />
 
@@ -293,6 +353,7 @@ function Shell() {
           </button>
         </div>
       </header>
+      )}
 
       <main id="main-content" tabIndex={-1}>
         {state.isExample && !inLibrary && (
@@ -323,7 +384,10 @@ function Shell() {
             </p>
           </div>
         )}
-        {state.notice && !inLibrary && (
+        {/* V3, experimental only: a notice belongs where it was raised. Once the person chooses another destination
+            from the bar, the notice on screen then is not shown again (it was said when it appeared); a new one is.
+            The default build takes the second branch, the condition it always had, and keeps every notice until the next. */}
+        {(process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? state.notice && !inLibrary && state.notice !== leftNotice?.current : state.notice && !inLibrary) && (
           <div style={{ maxWidth: "var(--maxw,1180px)", margin: "0 auto", padding: "12px var(--gut,24px) 0" }}>
             <p
               data-testid="notice"
@@ -353,30 +417,19 @@ function Shell() {
           </div>
         )}
 
-        {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && view === "projects" && (
-          // Experimental only: one contextual line pointing to the Library from the hub (D0.1).
-          <div className="af-page" style={{ paddingTop: 16, paddingBottom: 0 }}>
-            <p data-testid="projects-library-entry" style={{ margin: 0, fontSize: 14, color: "var(--fg-dim)", border: "1px solid var(--line)", borderRadius: 4, padding: "8px 12px" }}>
-              Experimental: the Astryx sample has screen designs to try with different data.{" "}
-              <button className="st-link" onClick={() => setView("library")} style={{ font: "inherit", minHeight: 24 }}>
-                Open the Sample
-              </button>
-              {" "}or{" "}
-              <button
-                className="st-link"
-                onClick={() => {
-                  // The Library workspace opens on its Playground destination (T13).
-                  setLibraryStart("playground");
-                  setView("library");
-                }}
-                style={{ font: "inherit", minHeight: 24 }}
-                data-testid="projects-playground-entry"
-              >
-                try a journey in the Playground
-              </button>
-              .
-            </p>
-          </div>
+        {/* V1: the Sample's own section on the Projects page, wherever the Projects page is shown (experimental only). */}
+        {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && SampleEntry && (view === "projects" || (!hasProject && view !== "connect" && view !== "settings" && view !== "library")) && (
+          <SampleEntry
+            onOpen={() => {
+              setLibraryStart("library");
+              setView("library");
+            }}
+            onPlayground={() => {
+              // The Sample opens on its Playground destination (T13).
+              setLibraryStart("playground");
+              setView("library");
+            }}
+          />
         )}
         {view === "projects" && <ProjectsView onOpen={() => setView("build")} onConnect={() => setView("connect")} />}
         {view === "connect" && <ProjectView onNavigate={(v) => setView(v as View)} />}
