@@ -38,6 +38,18 @@ const ProjectCompositions =
     ? dynamic<{ project: CompositionsProject; example: boolean; onDuplicate: () => void }>(() => import("../experimental/workspace/project-compositions").then((m) => m.ProjectCompositions), { ssr: false })
     : null;
 
+/**
+ * V1: one application bar (docs/repositioning/d1-publication/v1-v3/PLAN.md, section 4), and the Sample's own section
+ * on the Projects page (V1.10). Experimental only, behind the same literal flag: a default build keeps the header
+ * below and folds these away.
+ */
+const AppBar =
+  process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? dynamic<import("../experimental/shell/app-bar").AppBarProps>(() => import("../experimental/shell/app-bar").then((m) => m.AppBar)) : null;
+const SampleEntry =
+  process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1"
+    ? dynamic<{ onOpen: () => void; onPlayground: () => void }>(() => import("../experimental/shell/sample-entry").then((m) => m.SampleEntry), { ssr: false })
+    : null;
+
 export type View =
   | "projects"
   | "build"
@@ -166,7 +178,10 @@ function Shell() {
         writeRecord("view", { library: workspace });
         if (view === "library") writeRecord("context", { kind: "sample" });
         else if (view === "compositions" && state.activeProject && !state.isExample) writeRecord("context", { kind: "project", id: state.activeProject.id });
-      });
+      })
+        // V1: the bar says once the reload's restore has run, so nothing waits on a context it is about to leave.
+        .then(() => import("../experimental/shell/app-bar"))
+        .then((m) => m.markSettled());
     }
   }, [view]);
 
@@ -194,6 +209,24 @@ function Shell() {
       <a className="af-skip" href="#main-content" data-testid="skip-link">
         Skip to content
       </a>
+      {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && AppBar ? (
+        <AppBar
+          input={{
+            view,
+            project: state.activeProject ? { name: state.activeProject.name, description: state.activeProject.description } : null,
+            example: state.isExample,
+            // An example's chip says it is not kept, and what it draws with.
+            system: state.isExample && source?.kind === "reference" ? (state.references.find((r) => r.id === source.referenceId)?.label ?? source.referenceId ?? "") : sourceKind,
+            agent: isAgentProject,
+            buildBlocked,
+            nav: WORK_NAV,
+          }}
+          onProjects={() => setView("projects")}
+          onNavigate={(id) => setView(id as View)}
+          onSettings={() => setView("settings")}
+          onExport={() => state.activeProject && state.exportProject(state.activeProject.id)}
+        />
+      ) : (
       <header className="af-top" ref={headerRef}>
         <div className="af-top__in">
           {/* Quiet ecosystem identity: the canonical Aesthetic Function mark
@@ -260,7 +293,8 @@ function Shell() {
             )}
           </nav>
 
-          {/* The Library's scope and what comes next sit here, in the one header row (D0). */}
+          {/* The Library's scope and what comes next sit here, in the one header row (D0). The experimental build draws
+              the application bar instead (V1), so this place is never shown; it stays so a default build is unchanged. */}
           {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && (view === "library" || view === "compositions") && <div id="cl-header-slot" className="cl-header-slot" />}
           <div className="af-spacer" />
 
@@ -293,6 +327,7 @@ function Shell() {
           </button>
         </div>
       </header>
+      )}
 
       <main id="main-content" tabIndex={-1}>
         {state.isExample && !inLibrary && (
@@ -353,30 +388,19 @@ function Shell() {
           </div>
         )}
 
-        {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && view === "projects" && (
-          // Experimental only: one contextual line pointing to the Library from the hub (D0.1).
-          <div className="af-page" style={{ paddingTop: 16, paddingBottom: 0 }}>
-            <p data-testid="projects-library-entry" style={{ margin: 0, fontSize: 14, color: "var(--fg-dim)", border: "1px solid var(--line)", borderRadius: 4, padding: "8px 12px" }}>
-              Experimental: the Astryx sample has screen designs to try with different data.{" "}
-              <button className="st-link" onClick={() => setView("library")} style={{ font: "inherit", minHeight: 24 }}>
-                Open the Sample
-              </button>
-              {" "}or{" "}
-              <button
-                className="st-link"
-                onClick={() => {
-                  // The Library workspace opens on its Playground destination (T13).
-                  setLibraryStart("playground");
-                  setView("library");
-                }}
-                style={{ font: "inherit", minHeight: 24 }}
-                data-testid="projects-playground-entry"
-              >
-                try a journey in the Playground
-              </button>
-              .
-            </p>
-          </div>
+        {/* V1: the Sample's own section on the Projects page, wherever the Projects page is shown (experimental only). */}
+        {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && SampleEntry && (view === "projects" || (!hasProject && view !== "connect" && view !== "settings" && view !== "library")) && (
+          <SampleEntry
+            onOpen={() => {
+              setLibraryStart("library");
+              setView("library");
+            }}
+            onPlayground={() => {
+              // The Sample opens on its Playground destination (T13).
+              setLibraryStart("playground");
+              setView("library");
+            }}
+          />
         )}
         {view === "projects" && <ProjectsView onOpen={() => setView("build")} onConnect={() => setView("connect")} />}
         {view === "connect" && <ProjectView onNavigate={(v) => setView(v as View)} />}

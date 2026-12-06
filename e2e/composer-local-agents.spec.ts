@@ -17,6 +17,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { APIRequestContext, Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
+import { openSample } from "./workspace";
 
 const PRODUCT = "http://127.0.0.1:4517";
 const HARNESS = "http://127.0.0.1:4518";
@@ -86,7 +87,7 @@ async function settle(page: Page) {
 async function openLibrary(page: Page) {
   await page.addInitScript((d) => localStorage.setItem("composer.experimental.workspace.onboarding", d), DISMISSED);
   await page.goto("/");
-  await page.getByTestId("nav-library").click();
+  await openSample(page);
   await expect(page.getByTestId("version-status")).toBeVisible();
   await settle(page);
 }
@@ -304,7 +305,7 @@ test("navigation opens only the exact version: a different v5 on this device is 
   await publish(request, "hotel-results", 5, "concierge-test");
 
   await page.reload();
-  await page.getByTestId("nav-library").click();
+  await openSample(page);
   await settle(page);
   await page.getByTestId("seg-agents").click();
   await ask(page);

@@ -399,7 +399,9 @@ export function LibraryWorkspace({
   const [tab, setTab] = useState<Tab>("design");
   const [fitWidth, setFitWidth] = useState(false);
   const [guide, setGuide] = useState(false);
+  /** The application bar's places for the workspace (V1): its destinations and live region, and the Sample's chip. */
   const [slot, setSlot] = useState<HTMLElement | null>(null);
+  const [idSlot, setIdSlot] = useState<HTMLElement | null>(null);
   const request = useRef(0);
   const canvasHeading = useRef<HTMLHeadingElement>(null);
   const toggles = useRef<Record<Panel, HTMLButtonElement | null>>({ library: null, inspector: null });
@@ -453,6 +455,9 @@ export function LibraryWorkspace({
     setNotice(null);
     // The Playground opens in Experience on a first run: the conversation beside the screen (J3).
     if (to === "playground" && destination !== "playground" && layout !== "narrow") setOpen(playgroundKeep.current.mode === "inspect" ? { library: layout === "wide", inspector: true } : { library: true, inspector: false });
+    // Another destination opens at its own top (V1.11): the bar is sticky, so on a narrow layout, where the page
+    // scrolls, it can be pressed far down the last one.
+    if (to !== destination) window.scrollTo(0, 0);
     setDestination(to);
   };
   // The last reference a simulated agent resolved: kept while the designer works elsewhere, so it can be asked again.
@@ -534,7 +539,16 @@ export function LibraryWorkspace({
     if (el) el.scrollBy({ left: direction * Math.max(80, el.clientWidth - 72), behavior: "smooth" });
   };
 
-  useEffect(() => setSlot(document.getElementById("cl-header-slot")), []);
+  // The bar may load after the workspace, and changes its places with its context; it says so (app-bar.tsx).
+  useEffect(() => {
+    const find = () => {
+      setSlot(document.getElementById("cl-header-slot"));
+      setIdSlot(document.getElementById("cl-header-id"));
+    };
+    find();
+    document.addEventListener("ab:slots", find);
+    return () => document.removeEventListener("ab:slots", find);
+  }, []);
   // A notice is about the composition it was said for (T10).
   useEffect(() => setNotice(null), [prefs.composition]);
   // D1.2: a version opened from the Agents view says which answer it was opened from, once it is in view.
@@ -1655,48 +1669,57 @@ export function LibraryWorkspace({
     )}
     </>
   );
-  const header =
-    slot &&
-    createPortal(
-      <span className="cl-head" data-testid="library-scope">
-        {/* One header row (D0): three segments, a group and not a second navigation landmark (D1.1a, item 7). */}
-        {/* D1.3a: a project has one destination, its compositions, so it shows no segments (DESIGN.md, section 3). */}
-        {isSample && <div className="cl-dest" role="group" aria-label="Workspace">
-          {SEGMENTS.map(([to, label]) => (
-            <button key={to} className={`cl-dest__opt${destination === to ? " cl-dest__opt--on" : ""}`} aria-current={destination === to ? "page" : undefined} onClick={() => go(to)} data-testid={`seg-${label.toLowerCase()}`}>
-              {label}
-            </button>
-          ))}
-        </div>}
-        {/* One scope label at every width (D1.1a, item 5): which compositions these are, and where their truth is kept.
-            It does not pretend the Library is a project's. */}
-        <span className="cl-head__scope" data-testid="scope-label" data-scope={!isSample ? "project" : LOCAL_RUNNER ? "local-runner" : "device"}>
-          {/* In a project the chip beside it already names the project and its design system (D1.3a). */}
-          {!isSample ? "This device only" : LOCAL_RUNNER ? `Astryx sample · ${SCOPE_LABEL}` : "Astryx sample · This device only"}
-          {/* D1.1b: who the runner signed in, chosen in the harness chrome, never here. Inside the one label, so the
-              header keeps its rows; the roles are in the Publish panel. */}
-          <PersonLabel state={cstate} />
-        </span>
-        {/* A phone's way into the guide, which lives in the Compositions drawer: on the scope's row, so the canvas
-            keeps its place (AC15). */}
-        {layout === "narrow" && destination === "library" && guide && (
-          <span className="cl-guide-strip" data-testid="first-run-strip">
-            <button className="cl-link" onClick={openGuide}>
-              New here? Try the guide
-            </button>
-          </span>
+  /**
+   * V1: the workspace's part of the one application bar. In the Sample, its chip (which compositions these are, and
+   * where their truth is kept) and its three destinations, drawn as the bar draws a project's; in a project, whose
+   * chip and destinations are the bar's own, only the live region.
+   */
+  const scopeText = LOCAL_RUNNER ? SCOPE_LABEL : "This device only";
+  const header = (
+    <>
+      {isSample &&
+        idSlot &&
+        createPortal(
+          // One scope label at every width (D1.1a, item 5). It does not pretend the Sample is a project.
+          <span className="ab-chip__in" data-testid="scope-label" data-scope={LOCAL_RUNNER ? "local-runner" : "device"}>
+            <span className="ab-chip__name">Astryx sample</span>
+            <span className="ab-sr"> · </span>
+            <span className="ab-chip__meta ab-chip__kept">
+              <span className="ab-chip__scope">{scopeText}</span>
+              {/* D1.1b: who the runner signed in, chosen in the harness chrome, never here. The roles are in the
+                  Publish panel. */}
+              <PersonLabel state={cstate} />
+            </span>
+          </span>,
+          idSlot,
         )}
-        {/* Said through a live region that exists before its text changes, so it is announced (N3). */}
-        <span className="cl-sr" aria-live="polite" data-testid="version-switch-announce">
-          {switchSaid.current ? switchedText(switched!.from, switched!.to) : ""}
-        </span>
-      </span>,
-      slot,
-    );
+      {slot &&
+        createPortal(
+          <>
+            {/* Three destinations: a group, not a second navigation landmark (D1.1a, item 7). A project has one
+                destination here, its compositions, which the bar already shows (D1.3a). */}
+            {isSample && (
+              <div className="ab__group" role="group" aria-label="Workspace" data-testid="library-scope">
+                {SEGMENTS.map(([to, label]) => (
+                  <button key={to} className="ab__link" aria-current={destination === to ? "page" : undefined} onClick={() => go(to)} data-testid={`seg-${label.toLowerCase()}`}>
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
+            {/* Said through a live region that exists before its text changes, so it is announced (N3). */}
+            <span className="cl-sr" aria-live="polite" data-testid="version-switch-announce">
+              {switchSaid.current ? switchedText(switched!.from, switched!.to) : ""}
+            </span>
+          </>,
+          slot,
+        )}
+    </>
+  );
 
   if (failed) {
     return (
-      <Frame layout={layout} mode={frameMode} top={headerHeight} open={open}>
+      <Frame layout={layout} mode={frameMode} top={headerHeight} sample={isSample} open={open}>
         {header}
         <div className="cl-canvas" role="alert">
           <Empty title="The Library could not start">{failed}</Empty>
@@ -1706,7 +1729,7 @@ export function LibraryWorkspace({
   }
   if (!ready) {
     return (
-      <Frame layout={layout} mode={frameMode} top={headerHeight} open={open}>
+      <Frame layout={layout} mode={frameMode} top={headerHeight} sample={isSample} open={open}>
         {header}
         <div className="cl-canvas" aria-busy="true">
           <p className="cl-loading" role="status">
@@ -2286,6 +2309,16 @@ export function LibraryWorkspace({
   })();
   const bar = definition && entry && standing && (
     <div className="cl-vbar" data-testid="version-bar">
+      {/* A phone's or tablet's way into the guide, which lives in the Compositions drawer, on a first visit: a line of
+          its own at the head of the version bar, before the picker (AC15; D1.1a's one accepted extra Tab stop). The
+          application bar carries identity and destinations only (V1). */}
+      {layout === "narrow" && destination === "library" && guide && (
+        <p className="cl-guide-strip" data-testid="first-run-strip">
+          <button className="cl-link" onClick={openGuide}>
+            New here? Try the guide
+          </button>
+        </p>
+      )}
       <div className="cl-vbar__head">
         <h2 id="cl-canvas-title" className="cl-title" tabIndex={-1} ref={canvasHeading}>
           {definition.name}
@@ -3191,7 +3224,7 @@ export function LibraryWorkspace({
 
   if (destination === "corpus")
     return (
-      <Frame layout={layout} mode={frameMode} top={headerHeight} open={{ library: false, inspector: false }}>
+      <Frame layout={layout} mode={frameMode} top={headerHeight} sample={isSample} open={{ library: false, inspector: false }}>
         {header}
         <h1 className="cl-sr">Reference corpus</h1>
         {/* D1.1a, item 8: reference material, reached from the Compositions panel; no segment of its own. */}
@@ -3210,7 +3243,7 @@ export function LibraryWorkspace({
 
   if (destination === "agents")
     return (
-      <Frame layout={layout} mode={frameMode} top={headerHeight} open={{ library: false, inspector: false }} dest="agents">
+      <Frame layout={layout} mode={frameMode} top={headerHeight} sample={isSample} open={{ library: false, inspector: false }} dest="agents">
         {header}
         {/* D1.1a, item 7: the Agents segment replaces the Compositions panel's Agents tab. It is a local evaluation,
             labelled as such: what a simulated agent on this device could use now, never an authority's answer. */}
@@ -3297,7 +3330,7 @@ export function LibraryWorkspace({
 
   if (destination === "playground")
     return (
-      <Frame layout={layout} mode={frameMode} top={headerHeight} open={open}>
+      <Frame layout={layout} mode={frameMode} top={headerHeight} sample={isSample} open={open}>
         {header}
         <h1 className="cl-sr">Interactive Playground</h1>
         {layout === "narrow" && (open.library || open.inspector) && <div className="cl-scrim" aria-hidden="true" onClick={() => closeDrawer(open.library ? "library" : "inspector")} />}
@@ -3343,7 +3376,7 @@ export function LibraryWorkspace({
 
   return (
     <CheckRun.Provider value={checkRun}>
-    <Frame layout={layout} mode={frameMode} top={headerHeight} open={open} paired={paired} dest="library">
+    <Frame layout={layout} mode={frameMode} top={headerHeight} sample={isSample} open={open} paired={paired} dest="library">
       {header}
       <h1 className="cl-sr">Composition Library</h1>
       {layout === "narrow" && (open.library || open.inspector) && <div className="cl-scrim" aria-hidden="true" onClick={() => closeDrawer(open.library ? "library" : "inspector")} />}
@@ -3900,7 +3933,7 @@ function describeChanges(base: CompositionDefinition, draft: CompositionDefiniti
   return out;
 }
 
-function Frame({ layout, mode, top, open, paired = false, dest, children }: { layout: Layout; mode: "fixed" | "flow"; top: number; open: Record<Panel, boolean>; paired?: boolean; dest?: Destination; children: ReactNode }) {
+function Frame({ layout, mode, top, open, paired = false, dest, sample, children }: { layout: Layout; mode: "fixed" | "flow"; top: number; open: Record<Panel, boolean>; paired?: boolean; dest?: Destination; sample: boolean; children: ReactNode }) {
   return (
     <div
       className="cl"
@@ -3911,6 +3944,7 @@ function Frame({ layout, mode, top, open, paired = false, dest, children }: { la
       data-inspector={open.inspector ? "open" : "closed"}
       data-pair={paired ? "on" : undefined}
       data-dest={dest}
+      data-context={sample ? "sample" : "project"}
       style={{ ["--cl-top" as string]: `${top}px` }}
     >
       <style>{CSS}</style>
@@ -4007,9 +4041,6 @@ const CSS = withWorkspaceChoices(`
 .cl[data-layout="narrow"] { --cl-target: 44px; }
 .cl[data-frame="fixed"] { height: calc(100dvh - var(--cl-top, 60px)); min-height: 0; overflow: hidden; }
 .cl :focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
-.cl-header-slot { display: flex; align-items: center; min-width: 0; }
-/* A project's one short label never shrinks under the project chip; the navigation wraps instead (D1.3a). */
-.cl-header-slot:has([data-scope="project"]) { flex: none; }
 .cl-empty-open { display: block; margin: 12px auto 0; }
 .cl-head__protocol { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--fg-body); white-space: nowrap; }
 .cl-switched { position: fixed; z-index: 60; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: min(520px, calc(100vw - 32px)); display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.4; color: var(--fg-body); background: var(--bg-1); border: 1px solid var(--line); border-radius: 4px; padding: 4px 4px 4px 10px; box-shadow: var(--shadow-menu); white-space: normal; }
@@ -4021,15 +4052,8 @@ const CSS = withWorkspaceChoices(`
 .cl-corpus__bar label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; max-width: 100%; min-width: 0; }
 .cl-corpus__bar select { min-width: 0; max-width: 100%; }
 .cl-corpus code { overflow-wrap: anywhere; }
-.cl-head { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-left: 4px; position: relative; font-family: var(--sans); }
-.cl-dest { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
-.cl-dest__opt { font: inherit; font-size: 13px; padding: 3px 10px; min-height: 28px; background: transparent; border: 0; color: var(--fg-dim); cursor: pointer; }
-.cl-dest__opt + .cl-dest__opt { border-left: 1px solid var(--line); }
-.cl-dest__opt:hover { color: var(--fg); }
-.cl-dest__opt--on { background: var(--bg-2); color: var(--fg); font-weight: 600; }
 .cl-test-pg { margin-left: 6px; }
 /* On a phone, Test in Playground stays beside the status, at the phone's 44 px target (T11). */
-.cl-head__scope { font-size: 12px; color: var(--fg-dim); border: 1px solid var(--line); border-radius: 4px; padding: 2px 8px; white-space: nowrap; }
 .cl-head__next summary { list-style: none; cursor: pointer; font-size: 12px; color: var(--fg-dim); white-space: nowrap; padding: 4px 2px; }
 .cl-head__next summary:hover { color: var(--fg-body); }
 .cl-head__next summary::-webkit-details-marker { display: none; }
@@ -4178,8 +4202,8 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
 .cl-guide__step-title { color: var(--fg); font-weight: 600; }
 .cl-guide__step-detail { color: var(--fg-dim); }
 .cl-guide-show { display: inline-flex; align-items: center; min-height: var(--cl-target); margin: 0 0 8px; }
-.cl-guide-strip { font-size: 14px; }
-/* The strip is in the app header, outside the workspace's own tokens, and only on narrow layouts: a 44 px target. */
+.cl-guide-strip { margin: 0; font-size: 14px; flex: 1 0 100%; order: -3; }
+/* Only on narrow layouts: a 44 px target. */
 .cl-guide-strip .cl-link { display: inline-flex; align-items: center; min-height: 44px; }
 .cl-list { list-style: none; margin: 10px 0 12px; padding: 0; display: grid; gap: 8px; }
 .cl-item { width: 100%; text-align: left; display: grid; gap: 6px; padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
@@ -4226,6 +4250,8 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
 .cl-promo__actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .cl-toolbar { position: sticky; top: 0; z-index: 6; background: var(--bg); padding: 12px 0 10px; display: grid; gap: 8px; border-bottom: 1px solid var(--line-soft); margin-bottom: 14px; }
 .cl[data-layout="narrow"] .cl-toolbar { position: static; }
+/* Where the page flows, a sticky application bar is above it (V1.11). */
+.cl[data-frame="flow"] .cl-toolbar { top: var(--ab-offset, 0px); }
 /* D1.1a: the version bar sits above the canvas, beside the panels, first in reading and Tab order. Title, picker,
    status sentence and primary action read as one line; the panel buttons keep to its end. */
 .cl[data-dest="library"][data-layout="wide"] .cl-body, .cl[data-dest="library"][data-layout="medium"] .cl-body { grid-template-rows: auto minmax(0, 1fr); }
@@ -4436,34 +4462,12 @@ p.cl-ok, p.cl-bad, p.cl-warn { font-size: 14px; line-height: 1.5; margin: 0 0 8p
 .cl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 899px) {
   .cl-head__next { display: none; }
-  .cl-dest__opt { min-height: 44px; padding: 0 12px; flex: 1; }
   .cl-head__protocol select { min-height: 44px; }
-  .cl-head__scope { white-space: normal; }
 }
-/* On a phone the header keeps two rows: the brand and Settings, then the primary nav with the workspace's own
-   Library and Playground switch beside it, where it fits. */
+/* The application bar (V1) draws the workspace's destinations and chip at every width (experimental/shell/app-bar.tsx);
+   the A2UI version selector stacks on a row of its own (P2b review N2). */
 @media (max-width: 720px) {
-  /* J5: the Library and Playground switch keeps 44 px targets on its own row; the header is taller for it. The
-     A2UI version selector stacks on a row of its own below it (P2b review N2): the destinations never share their
-     row with it, so none is clipped, and every label stays whole. */
-  .cl-header-slot { order: 4; width: 100%; }
-  /* In the Library the header keeps three rows: the app's own navigation; the one scope label (and, on a first
-     visit, the guide); the segments. Every control in it is a 44 px target. */
-  .af-top__in:has(#cl-header-slot) { padding-top: 2px; padding-bottom: 6px; gap: 2px 4px; }
-  .af-top__in:has(#cl-header-slot) > .af-brand, .af-top__in:has(#cl-header-slot) .af-nav__link { min-height: 44px; }
-  .af-top__in:has(#cl-header-slot) .af-nav__link { padding: 0 8px; }
-  .af-top__in:has(#cl-header-slot) > .af-nav { order: 0; width: auto; flex: none; }
-  /* D1.3a: a project's Compositions shows the project's own navigation, which wraps on a row of its own, as in the
-     project's other views, so the header never scrolls sideways (AC60). */
-  .af-top__in:has(#cl-header-slot):has([data-scope="project"]) > .af-nav { order: 1; width: 100%; flex: 1 1 100%; }
   .cl-new .af-input, .cl-new .st-btn, .cl-new .cl-tool, .cl-empty-open { min-height: 44px; }
-  .af-top__in:has(#cl-header-slot) > .cl-header-slot, .af-top__in:has(#cl-header-slot) .cl-head { display: contents; }
-  .af-top__in:has(#cl-header-slot) .cl-head__scope { order: 2; flex: 0 1 auto; max-width: 60%; white-space: normal; line-height: 1.3; }
-  .af-top__in:has(#cl-header-slot) .cl-guide-strip { order: 2; margin-left: auto; }
-  .af-top__in:has(#cl-header-slot) .cl-dest { order: 3; }
-  .cl-head { margin-left: 0; width: 100%; }
-  .cl-dest { display: flex; width: 100%; flex: 1 1 100%; overflow: visible; }
-  .cl-dest__opt { padding: 0 6px; white-space: nowrap; flex: 1 1 auto; }
   .cl-head__protocol { flex: 1 1 100%; min-height: 44px; }
   .cl-head__protocol select { flex: 1; min-height: 44px; }
   .cl-switched .cl-tool { min-height: 44px; }
@@ -4476,11 +4480,6 @@ p.cl-ok, p.cl-bad, p.cl-warn { font-size: 14px; line-height: 1.5; margin: 0 0 8p
   .cl-chips-wrap[data-more-end]::after, .cl-chips-wrap[data-more-start]::before { position: absolute; top: 0; bottom: 0; width: 36px; pointer-events: none; display: flex; align-items: center; font-size: 18px; color: var(--fg); }
   .cl-chips-wrap[data-more-end]::after { content: "›"; right: 0; justify-content: flex-end; padding-right: 2px; background: linear-gradient(to right, transparent, var(--bg) 70%); }
   .cl-chips-wrap[data-more-start]::before { content: "‹"; left: 0; z-index: 1; padding-left: 2px; background: linear-gradient(to left, transparent, var(--bg) 70%); }
-}
-/* The wordmark gives way on a phone in the Library, so the app's navigation keeps one row; the brand keeps its
-   accessible name and its mark. */
-@media (max-width: 520px) {
-  .af-top__in:has(#cl-header-slot) .af-brand__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) { .cl * { transition: none !important; } }
 /* Advanced authoring: Structure, canvas selection and the element inspector. Chrome only: the selection layer

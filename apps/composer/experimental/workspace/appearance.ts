@@ -124,6 +124,8 @@ const RULES_ID = "composer-workspace-rules";
 const RULES = `
 :root[data-ws-header="plain"] .af-nav__link { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: 14px; }
 :root[data-ws-header="plain"] .af-brand__name { font-family: var(--sans); text-transform: none; letter-spacing: 0; }
+/* V1: the application bar's destinations are always in sentence case; the plain header sets its wordmark the same way. */
+:root[data-ws-header="plain"] .ab__brandword { font-family: var(--sans); text-transform: none; letter-spacing: 0; }
 `;
 
 /**

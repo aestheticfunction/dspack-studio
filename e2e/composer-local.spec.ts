@@ -24,6 +24,7 @@ import { fileURLToPath } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
 import type { APIRequestContext, Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
+import { openSample } from "./workspace";
 
 const PRODUCT = "http://127.0.0.1:4517";
 const HARNESS = "http://127.0.0.1:4518";
@@ -69,7 +70,7 @@ async function openLibrary(page: Page, o: { a2ui?: "1.0" } = {}) {
     if (v) sessionStorage.setItem("composer.experimental.workspace.a2uiVersion", v);
   }, [DISMISSED, o.a2ui ?? ""] as const);
   await page.goto("/");
-  await page.getByTestId("nav-library").click();
+  await openSample(page);
   await expect(status(page)).toBeVisible();
   await settle(page);
 }
@@ -195,7 +196,7 @@ test("the demonstration: send, approve and publish v5; agents can't run it; stop
 
   // AC4: reload; the approval is read back from the authority, for 0.9.1 only.
   await page.reload();
-  await page.getByTestId("nav-library").click();
+  await openSample(page);
   await choose(page, "hotel-results", 5);
   await expect(status(page)).toContainText("Approved for A2UI 0.9.1 · not published");
   await openPanel(page);
@@ -339,7 +340,7 @@ test("AC4, AC26 and AC23: A2UI 1.0 is approved on its own; before then, a missin
   await expect(notice(page)).toContainText("Approved for A2UI 1.0 on the authority: v4");
   await expect(status(page)).toContainText("Approved for A2UI 1.0 · not published");
   await page.reload();
-  await page.getByTestId("nav-library").click();
+  await openSample(page);
   await choose(page, "hotel-results", 4);
   await expect(status(page)).toContainText("Approved for A2UI 1.0 · not published");
   await openPanel(page);
@@ -634,11 +635,11 @@ test("the harness: the person is switched outside the product, and a page left o
   await page.goto(HARNESS + "/");
   await expect(page.getByTestId("harness-status")).toContainText("Signed in to the product as Ana");
   const product = page.frameLocator('[data-testid="harness-product"]');
-  await product.getByTestId("nav-library").click();
+  await openSample(product);
   await expect(product.getByTestId("person-label")).toContainText("Ana");
   await page.getByTestId("harness-person").selectOption("ben");
   await expect(page.getByTestId("harness-status")).toContainText("Signed in to the product as Ben");
-  await product.getByTestId("nav-library").click();
+  await openSample(product);
   await expect(product.getByTestId("person-label")).toContainText("Ben");
   // Nothing in the product switches the person.
   await expect(product.locator("select, button").filter({ hasText: /^(Ana|Ben|Cara)$/ })).toHaveCount(0);
@@ -657,7 +658,7 @@ test("N1: inside the harness, Ben's Copy approval request reaches the clipboard,
   await page.getByTestId("harness-person").selectOption("ben");
   await expect(page.getByTestId("harness-status")).toContainText("Signed in to the product as Ben");
   const product = page.frameLocator('[data-testid="harness-product"]');
-  await product.getByTestId("nav-library").click();
+  await openSample(product);
   await expect(product.getByTestId("person-label")).toContainText("Ben");
   const lib = product.getByTestId("composition-library");
   if ((await lib.getAttribute("data-library")) !== "open") await product.getByTestId("toggle-library").click();
@@ -867,7 +868,7 @@ test("B2: a publication lost after forwarding, then the demonstration is reset: 
   await expect(page.getByTestId("connected-uncertain")).toContainText("Publishing v4 to concierge-staging for A2UI 0.9.1 was sent at");
   // Reloaded: the new demonstration's own state, and the earlier write said to be unknown, not settled from it.
   await page.reload();
-  await page.getByTestId("nav-library").click();
+  await openSample(page);
   await settle(page);
   await choose(page, "hotel-results", 4);
   await expect(status(page)).toContainText("Published to concierge-test");
@@ -916,7 +917,7 @@ test("B2: a reload, and another composition and back, while a publication's outc
   await choose(page, "hotel-results", 4);
   await expect(status(page)).toContainText("outcome not known");
   await page.reload();
-  await page.getByTestId("nav-library").click();
+  await openSample(page);
   await settle(page);
   await choose(page, "hotel-results", 4);
   await expect(status(page)).toContainText("Publication to concierge-staging for A2UI 0.9.1 sent · outcome not known");

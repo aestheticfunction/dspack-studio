@@ -7,7 +7,7 @@
  */
 import { expect, test } from "./a2ui-version";
 import type { BrowserContext, Page } from "@playwright/test";
-import { chooseVersion, createDraft } from "./workspace";
+import { chooseVersion, createDraft, openSample } from "./workspace";
 
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
 
@@ -17,7 +17,7 @@ async function openLibrary(page: Page) {
     if (!localStorage.getItem("composer.experimental.workspace.onboarding")) localStorage.setItem("composer.experimental.workspace.onboarding", v);
   }, DISMISSED);
   await page.goto("/");
-  await page.getByTestId("nav-library").click();
+  await openSample(page);
   await ready(page);
 }
 const shot = async (page: Page, name: string) => {

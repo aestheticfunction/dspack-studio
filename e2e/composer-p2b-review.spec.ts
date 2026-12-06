@@ -14,7 +14,7 @@
  *   from a screenshot with animation frozen; without it they do.
  */
 import { expect, test, type Page } from "@playwright/test";
-import { chooseVersion, confirmApproval } from "./workspace";
+import { chooseVersion, confirmApproval, openSample } from "./workspace";
 
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
 
@@ -23,7 +23,7 @@ async function open(page: Page, version: "0.9.1" | "1.0" = "0.9.1") {
   await page.addInitScript((v) => localStorage.setItem("composer.experimental.workspace.onboarding", v), DISMISSED);
   if (version !== "0.9.1") await page.addInitScript((v) => sessionStorage.setItem("composer.experimental.workspace.a2uiVersion", v), version);
   await page.goto("/");
-  await page.getByTestId("nav-library").click();
+  await openSample(page);
   await ready(page);
 }
 const ready = (page: Page) => expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });

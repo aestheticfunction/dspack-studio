@@ -13,7 +13,7 @@
  */
 import type { Page } from "@playwright/test";
 import { A2UI_VERSION_KEY, expect, test } from "./a2ui-version";
-import { chooseVersion } from "./workspace";
+import { chooseVersion, openSample } from "./workspace";
 
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
 const lib = (page: Page) => page.getByTestId("composition-library");
@@ -29,7 +29,7 @@ async function openLibrary(page: Page, options: { a2ui?: string; firstVisit?: bo
     [options.firstVisit ? "" : DISMISSED, A2UI_VERSION_KEY, options.a2ui ?? ""] as const,
   );
   await page.goto("/");
-  await page.getByTestId("nav-library").click();
+  await openSample(page);
   await expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
 }
 
@@ -69,7 +69,7 @@ async function createFromMenuAndEdit(page: Page, from: number) {
   await name.fill("Hotel results, compact");
   await expect(page.locator("#cl-canvas-title")).toHaveText("Hotel results, compact");
   await page.reload();
-  await page.getByTestId("nav-library").click();
+  await openSample(page);
   await expect(page.getByTestId("version-select")).toHaveValue(String(n));
   await expect(page.locator("#cl-canvas-title")).toHaveText("Hotel results, compact");
   return n;
@@ -338,7 +338,7 @@ test.describe("C2: the canvas starts within 200 px at 1280 × 800", () => {
     await setPanels(page, "library");
     await expect.poll(() => fullyVisible(last)).toBe(true);
     await page.reload();
-    await page.getByTestId("nav-library").click();
+    await openSample(page);
     await page.addStyleTag({ content: WIDEN });
     await expect(chips.nth(last)).toHaveAttribute("aria-pressed", "true");
     await expect.poll(() => fullyVisible(last)).toBe(true);

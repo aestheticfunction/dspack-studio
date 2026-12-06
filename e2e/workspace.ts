@@ -11,7 +11,23 @@
  *   sample; the packaged Hotel results v2 draft is not loaded. A spec that needs a draft makes one from the version
  *   on screen, as a designer does.
  */
-import { expect, type Page } from "@playwright/test";
+import { expect, type FrameLocator, type Page } from "@playwright/test";
+
+/**
+ * V1 (docs/repositioning/d1-publication/v1-v3/PLAN.md, V1.10): the Sample left the application bar for its own section
+ * on the Projects page, whose "Open the Sample" keeps the test id `nav-library`. This opens the Sample from wherever the
+ * page is: nothing to do when it is already on screen (a reload restores it), otherwise through Projects, as a person
+ * does. The bar says when the reload's restore has run (`data-settled`) and which context it shows (`data-context`).
+ */
+export async function openSample(page: Page | FrameLocator) {
+  const bar = page.getByTestId("app-bar");
+  await expect(bar).toHaveAttribute("data-settled", "true");
+  if ((await bar.getAttribute("data-context")) === "sample") return;
+  const entry = page.getByTestId("nav-library");
+  if (!(await entry.isVisible())) await page.getByTestId("nav-projects").click();
+  await entry.click();
+  await expect(bar).toHaveAttribute("data-context", "sample");
+}
 
 /** Show version `n` of the composition on screen, through the one version picker. */
 export async function chooseVersion(page: Page, n: number) {
