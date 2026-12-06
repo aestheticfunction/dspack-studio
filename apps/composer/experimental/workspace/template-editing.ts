@@ -32,6 +32,9 @@ import { applyActionChange, applyInputChange, inputNameFor, plainInteractionIssu
 
 type Json = Record<string, any>;
 
+/** "An option", "A label": a control's name as the subject of a sentence. */
+const article = (label: string) => `${/^[aeiou]/i.test(label) ? "An" : "A"} ${label.toLowerCase()}`;
+
 const words = (s: string) => {
   const w = s.replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/[_.-]+/g, " ").toLowerCase();
   return w.charAt(0).toUpperCase() + w.slice(1);
@@ -47,7 +50,30 @@ export interface PropControl {
   description?: string;
   /** The design system's own value when the prop is not set. */
   default?: unknown;
+  /** It cannot be emptied: a person needs to know what it is (condition 5). */
+  required?: boolean;
+  /** Fixed text only, never a field (a select's options, condition 5). */
+  fixed?: boolean;
 }
+
+/**
+ * shadcn/ui's elements that show text of their own (D1.3a remediation, condition 5): the template's `text`, which the
+ * emitter draws as the element's text or, for a field's label, as its control's label. Edited through the same
+ * content editing as Astryx's Text. A component whose contract declares a `label` prop says what it shows that way
+ * instead (Astryx's button and badge), so it is not offered here. A select's placeholder (its select-value) is not
+ * offered: the emitter draws a Select from its options and its field's label, never the placeholder.
+ */
+const SHADCN_TEXT: Record<string, { label: string; fixed?: boolean }> = {
+  "card-title": { label: "Title" },
+  "card-description": { label: "Text" },
+  "field-label": { label: "Label" },
+  input: { label: "Label" },
+  "alert-title": { label: "Title" },
+  "alert-description": { label: "Text" },
+  "select-item": { label: "Option", fixed: true },
+  button: { label: "Label" },
+  badge: { label: "Text" },
+};
 
 /** Props that are not edited as content: data-shaped props, and a field's type (masking follows "Private"). */
 const NOT_CONTENT = new Set(["items", "data", "columns", "type:text-input"]);
@@ -64,6 +90,8 @@ export function editableContent(contract: Json, node: StructureNode): PropContro
   const spec = (contract.components ?? {})[node.component!] as Json | undefined;
   const out: PropControl[] = [];
   if (node.component === "text") out.push({ name: "text", label: "Text", kind: "text" });
+  const own = SHADCN_TEXT[node.component!];
+  if (own && !(spec?.props as Json | undefined)?.label && contractNames(contract).has(node.component!)) out.push({ name: "text", label: own.label, kind: "text", required: true, ...(own.fixed ? { fixed: true } : {}) });
   for (const [name, p] of Object.entries((spec?.props ?? {}) as Record<string, Json>)) {
     if (NOT_CONTENT.has(name) || NOT_CONTENT.has(`${name}:${node.component}`)) continue;
     const kind = p.type === "enum" ? "enum" : p.type === "boolean" ? "boolean" : p.type === "string" ? "text" : null;
@@ -168,6 +196,8 @@ export function contentProblem(c: CompositionDefinition, contract: Json, change:
         if (p.kind === "field" && !allowed.some((f) => f.path === p.path)) return structure.within.length ? `“${p.path}” is not a field this element can show: inside a repeat it can show the item's fields and the composition's.` : `“${p.path}” is not a declared field of this composition.`;
       }
       if (change.field === "label" && fromParts(parts) === "") return "A label cannot be empty: a person needs to know what this is.";
+      if (control.required && fromParts(parts) === "") return `${article(control.label)} cannot be empty: a person needs to know what this is. To show nothing here, remove the element.`;
+      if (control.fixed && parts.some((p) => p.kind === "field")) return `${article(control.label)} shows fixed text only.`;
     }
   }
   return null;
@@ -261,6 +291,9 @@ export function paletteFor(id: PaletteId): PaletteEntry[] {
   return id === "shadcn" ? SHADCN_INSERTABLE : INSERTABLE.map((x) => ({ ...x, requires: [x.component] }));
 }
 
+/** Another option in a shadcn/ui select (condition 5): offered beside an option, and only there. */
+export const SHADCN_OPTION: PaletteEntry = { component: "select-option", label: "Option", hint: "Another choice in this select.", requires: ["select-item"] };
+
 /** shadcn/ui's elements that hold others, and where each insertable may go. */
 const SHADCN_CONTAINERS = new Set(["card", "card-header", "card-content", "card-footer"]);
 const shadcnPlace = (component: Insertable, parent: string | undefined, hasFooter: boolean): string | undefined => {
@@ -282,6 +315,8 @@ export function insertOptions(c: CompositionDefinition, contract: Json, stateId:
   if (palette === "shadcn") {
     const hasFooter = !!state && JSON.stringify(state.template).includes('"component":"card-footer"');
     const names = contractNames(contract);
+    if (at?.component === "select-item" && names.has("select-item"))
+      return [{ ...SHADCN_OPTION, ...(position === "inside" ? { blocked: "An option holds no other elements; add one before or after it." } : (at.within ?? []).length > 0 ? { blocked: "It cannot be repeated for each item." } : {}) }];
     return SHADCN_INSERTABLE.filter((x) => x.requires.every((r) => names.has(r))).map((x) => {
       let blocked: string | undefined;
       if (!at || (position !== "inside" && !parent)) blocked = "Nothing can be placed beside the outermost element.";
@@ -354,6 +389,8 @@ function newShadcnElement(c: CompositionDefinition, component: Insertable, label
       return { component: "alert", children: [{ component: "alert-title", text: text || "Saved on this device only" }, { component: "alert-description", text: "Say what this means, and what to do next." }] };
     case "card-footer":
       return { component: "card-footer", children: [{ component: "button", id: uniqueId(c, text || "save"), props: { variant: "default" }, text: text || "Save" }] };
+    case "select-option":
+      return { component: "select-item", text: text || "New option" };
   }
   return null;
 }

@@ -680,6 +680,75 @@ test.describe("D1.3a remediation, condition 4: two statements made true", () => 
   });
 });
 
+test.describe("D1.3a remediation, condition 5: shadcn/ui text, edited in place", () => {
+  test("a label, an option, an alert's text and a button's label change on the canvas, keep their ids, and survive a reload", async ({ page }) => {
+    test.setTimeout(150_000);
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    const project = await newProject(page, "Settings", "shadcn");
+    await compositions(page);
+    await newComposition(page, "Notification settings", "preference-settings");
+    await insert(page, "start@1", "inside", "shadcn-select", "How often");
+    await insert(page, "start@1", "inside", "shadcn-switch", "Email me a summary");
+    await insert(page, "start@1", "inside", "alert", "Saved on this device only");
+    await insert(page, "start@", "inside", "card-footer", "Save preferences");
+    const before = await storedDraft(page, project, "notification-settings");
+
+    /** Select an element in Structure and set its text through the inspector. */
+    async function setText(key: string, label: string, value: string) {
+      await page.getByTestId(`structure-${key}`).click();
+      const editor = page.getByTestId("content-text");
+      await expect(editor.locator("legend")).toHaveText(label);
+      await page.getByTestId("content-text-text-0").fill(value);
+      await page.getByTestId("content-text-apply").click();
+      await expect(page.getByTestId("content-applied")).toBeVisible();
+    }
+    await setText("start@1.1.0", "Label", "Weekly digest");
+    await setText("start@1.0.1.1.2", "Option", "Quarterly");
+    // An option shows fixed text only: no field can be added to it.
+    await expect(page.getByTestId("content-text-add-field")).toHaveCount(0);
+    await setText("start@1.2.1", "Text", "Nothing leaves this browser.");
+    await setText("#save-preferences", "Label", "Save my choices");
+
+    // Another option, beside an option.
+    await page.getByTestId("structure-start@1.0.1.1.2").click();
+    await page.getByTestId("tt-add").click();
+    await page.getByTestId("tt-pos-after").check();
+    await page.getByTestId("tt-component-select-option").check();
+    await expect(page.getByTestId("tt-drawn-select-option")).toHaveText("Drawn by shadcn/ui");
+    await page.getByTestId("tt-label").fill("Yearly");
+    await page.getByTestId("tt-add-confirm").click();
+    await expect(page.getByTestId("tt-error")).toHaveCount(0);
+
+    await runChecks(page);
+    await expect(pill(page)).toHaveAttribute("data-state", "pass");
+    const surface = canvas(page);
+    await expect(surface).toContainText("Weekly digest");
+    await expect(surface).not.toContainText("Email me a summary");
+    await expect(surface).toContainText("Nothing leaves this browser.");
+    await expect(surface.getByRole("button", { name: "Save my choices" })).toBeVisible();
+    const options = await surface.getByRole("combobox").locator("option").allTextContents();
+    expect(options).toEqual(expect.arrayContaining(["Daily", "Weekly", "Quarterly", "Yearly"]));
+    expect(options).not.toContain("Monthly");
+
+    // Ids, the button's action and the heading's binding are as they were.
+    const after = await storedDraft(page, project, "notification-settings");
+    const ids = (d: Record<string, any>) => JSON.stringify(d.states[0].template).match(/"id":"[^"]+"/g);
+    expect(ids(after)).toEqual(ids(before));
+    expect(after.actions).toEqual(before.actions);
+    expect(JSON.stringify(after.states[0].template)).toContain('"text":{"$prop":"title"}');
+
+    await page.reload();
+    await expect(page.getByTestId("nav-compositions")).toHaveAttribute("aria-current", "page", { timeout: 30_000 });
+    await settled(page);
+    await expect(canvas(page)).toContainText("Weekly digest");
+    await expect(canvas(page).getByRole("button", { name: "Save my choices" })).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+});
+
 test.describe("D1.3a: responsive and accessible (AC60)", () => {
   for (const [w, h] of [
     [1440, 900],

@@ -96,9 +96,11 @@ function PartsEditor({ control, value, fields, apply }: { control: PropControl; 
         <button className="cl-tool" onClick={() => setParts([...parts, { kind: "text", value: "" }])} data-testid={`content-${control.name}-add-text`}>
           Add text
         </button>
-        <button className="cl-tool" onClick={() => fields[0] && setParts([...parts, { kind: "field", path: fields[0].path }])} disabled={fields.length === 0} data-testid={`content-${control.name}-add-field`}>
-          Add a field
-        </button>
+        {!control.fixed && (
+          <button className="cl-tool" onClick={() => fields[0] && setParts([...parts, { kind: "field", path: fields[0].path }])} disabled={fields.length === 0} data-testid={`content-${control.name}-add-field`}>
+            Add a field
+          </button>
+        )}
         <button className="cl-tool cl-tool--primary" onClick={() => apply(fromParts(parts))} disabled={!changed} data-testid={`content-${control.name}-apply`}>
           Apply
         </button>

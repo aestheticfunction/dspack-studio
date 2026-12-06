@@ -70,7 +70,7 @@ import { TemplateTools, type TemplateToolsHandle } from "./template-tools";
 import { ActionFlow, StatesEditor } from "./state-editor";
 import { Icon } from "./icons";
 import { emptyHistory, plan, record, restoreTracked, settle, type History } from "./undo-history";
-import { applyContent, applyInsert, assignId as assignElementId, contentProblem, moveNode, paletteFor, plainTemplateIssue, removeNode, renameId as renameElementId, statesShowing, type Insertable } from "./template-editing";
+import { applyContent, applyInsert, assignId as assignElementId, contentProblem, moveNode, paletteFor, plainTemplateIssue, removeNode, renameId as renameElementId, SHADCN_OPTION, statesShowing, type Insertable } from "./template-editing";
 import { blankComposition, createComposition, drawnBy } from "./new-composition";
 import { NewComposition } from "./new-composition-form";
 import { promotionIssues, transitionIssues, uniqueId, type Position } from "@dspack-studio/composer-core/compositions";
@@ -1874,7 +1874,7 @@ export function LibraryWorkspace({
    */
   const drawnText = (component: Insertable): string | null => {
     if (isSample) return null;
-    const requires = palette.find((e) => e.component === component)?.requires ?? [component];
+    const requires = [...palette, SHADCN_OPTION].find((e) => e.component === component)?.requires ?? [component];
     const d = drawnBy(binding.referenceId, requires, governor.catalog(a2uiVersion));
     if (d.native) return `Drawn by ${binding.label}`;
     if (d.wireframe.length === d.drawn.length) return `Drawn as a wireframe: ${binding.label} has no renderer for it here`;

@@ -9,7 +9,9 @@ import { installedToolchain } from "../../lib/toolchain.mjs";
 import { scopedStore, type WorkspaceContext } from "./context";
 import { blankComposition, createComposition, drawnBy, purposeGuide, purposesFor } from "./new-composition";
 import { bindingFor, checkVersion, governorFor, hostFor, loadLibrary, validated } from "./runtime";
-import { applyInsert, contractNames, editableContent, insertOptions, paletteFor } from "./template-editing";
+import { elementKey, type CompositionDefinition } from "@dspack-studio/composer-core/compositions";
+import { approveVersion, editDraft } from "./authoring";
+import { applyContent, applyInsert, contentProblem, contractNames, editableContent, insertOptions, paletteFor } from "./template-editing";
 import type { KeyValueStore } from "./storage";
 
 beforeAll(() => {
@@ -259,3 +261,146 @@ describe("each design system's insert list (D1.3a, AC52)", () => {
     for (const e of paletteFor("astryx")) expect(drawnBy("astryx", e.requires, astryxCatalog).native, e.component).toBe(true);
   });
 });
+
+describe("shadcn/ui text, editable in place (D1.3a remediation, condition 5)", () => {
+  /** A shadcn/ui form with every text-bearing insertable, as a designer would build it. */
+  function form() {
+    const binding = bindingFor(shadcnP);
+    const def = blankComposition(binding, { name: "Notification settings", purpose: "preference-settings" }, []);
+    const add = (at: string, component: string, label: string) => {
+      const r = applyInsert(def, { stateId: "start", at: { key: at, position: "inside" }, component, label }, "shadcn");
+      if (!r.ok) throw new Error(`${component}: ${r.reason}`);
+    };
+    add("start@0", "card-description", "Choose what we send you.");
+    add("start@1", "shadcn-select", "How often");
+    add("start@1", "shadcn-switch", "Email me a summary");
+    add("start@1", "shadcn-text-field", "Work email");
+    add("start@1", "alert", "Saved on this device only");
+    add("start@1", "badge", "New");
+    add("start@", "card-footer", "Save preferences");
+    return { binding, def };
+  }
+  /** The Structure key of the first element a test picks, as the inspector names it. */
+  function keyWhere(def: CompositionDefinition, test: (n: any) => boolean): string {
+    const find = (n: any, path: string): string | null => {
+      for (const [i, ch] of ((n.children ?? []) as any[]).entries()) {
+        const p = path ? `${path}.${i}` : String(i);
+        if (test(ch)) return elementKey("start", p, ch);
+        const deeper = find(ch, p);
+        if (deeper) return deeper;
+      }
+      return null;
+    };
+    return find(def.states[0]!.template, "")!;
+  }
+  const node = (def: CompositionDefinition, key: string) => ({ kind: "element", component: (() => {
+    let found: any = null;
+    const walk = (n: any, path: string) => ((n.children ?? []) as any[]).forEach((ch, i) => { const p = path ? `${path}.${i}` : String(i); if (elementKey("start", p, ch) === key) found = ch; walk(ch, p); });
+    walk(def.states[0]!.template, "");
+    return found?.component;
+  })(), key, within: [] }) as never;
+  async function drawn(binding: ReturnType<typeof bindingFor>, def: CompositionDefinition) {
+    const governor = await governorFor("none", undefined, undefined, binding);
+    const v = await validated(def, binding);
+    if (!v.ok) throw new Error(v.issues.join("; "));
+    const check = await checkVersion(governor, v.definition, null);
+    expect(check.approval, JSON.stringify(check.scenarios)).not.toBeNull();
+    const host = await hostFor(governor, check);
+    // The example's own data, as the canvas shows it.
+    const shown = await host.show(v.definition.id, { data: v.definition.scenarios[0]!.data as never });
+    if (!shown.ok) throw new Error(`not shown: ${JSON.stringify(shown).slice(0, 600)}`);
+    return JSON.stringify(shown.instance.messages);
+  }
+
+  it("offers a Text control, in a designer's words, for each shadcn/ui element that shows text, and none for Astryx's labelled props", () => {
+    const { binding, def } = form();
+    const label = (test: (n: any) => boolean) => editableContent(binding.contract, node(def, keyWhere(def, test))).find((c) => c.name === "text")?.label;
+    expect(label((n) => n.component === "card-description")).toBe("Text");
+    expect(label((n) => n.component === "field-label")).toBe("Label");
+    expect(label((n) => n.component === "input")).toBe("Label");
+    expect(label((n) => n.component === "select-item")).toBe("Option");
+    // A select's placeholder is not drawn (the emitter shows its options and its label), so it is not offered.
+    expect(label((n) => n.component === "select-value")).toBeUndefined();
+    expect(label((n) => n.component === "alert-title")).toBe("Title");
+    expect(label((n) => n.component === "alert-description")).toBe("Text");
+    expect(label((n) => n.component === "button")).toBe("Label");
+    expect(label((n) => n.component === "badge")).toBe("Text");
+    expect(label((n) => n.component === "card-title")).toBe("Title");
+    // Astryx's button and badge say what they show through their own label prop, which is edited as before.
+    const astryx = bindingFor(astryxP).contract;
+    for (const component of ["button", "badge"]) {
+      const controls = editableContent(astryx, { kind: "element", component, key: "start@0", within: [] } as never);
+      expect(controls.some((c) => c.name === "text"), component).toBe(false);
+      expect(controls.some((c) => c.name === "label"), component).toBe(true);
+    }
+  });
+
+  it("an edit changes what is drawn, and keeps every id, binding and declaration", async () => {
+    const { binding, def } = form();
+    const before = structuredClone(def);
+    const set = (test: (n: any) => boolean, value: unknown) => {
+      const change = { stateId: "start", key: keyWhere(def, test), field: "text", value };
+      expect(contentProblem(def, binding.contract, change)).toBeNull();
+      applyContent(def, change);
+    };
+    set((n) => n.component === "field-label" && n.text === "Email me a summary", "Weekly digest");
+    set((n) => n.component === "select-item" && n.text === "Monthly", "Quarterly");
+    set((n) => n.component === "alert-description", "Nothing leaves this browser.");
+    set((n) => n.component === "button", "Save my choices");
+    set((n) => n.component === "badge", "Beta");
+    set((n) => n.component === "input", "Email for summaries");
+    // A description can show a declared field beside fixed text.
+    set((n) => n.component === "card-description", { $concat: ["Settings for ", { $prop: "title" }] });
+    const shown = await drawn(binding, def);
+    for (const now of ["Weekly digest", "Quarterly", "Nothing leaves this browser.", "Save my choices", "Beta", "Email for summaries", "Settings for Notification settings"]) expect(shown, now).toContain(now);
+    for (const gone of ["Email me a summary", "Monthly", "Say what this means, and what to do next.", "Save preferences", "Work email"]) expect(shown, gone).not.toContain(gone);
+    // The heading is still bound to the composition's data; ids, actions and inputs are as they were.
+    expect(JSON.stringify(def.states[0]!.template)).toContain('{"component":"card-title","text":{"$prop":"title"}}');
+    const ids = (d: CompositionDefinition) => JSON.stringify(d.states[0]!.template).match(/"id":"[^"]+"/g);
+    expect(ids(def)).toEqual(ids(before));
+    expect(def.actions).toEqual(before.actions);
+    expect(def.inputs).toEqual(before.inputs);
+    expect(def.data).toEqual(before.data);
+  });
+
+  it("refuses an empty label or option, and a field inside an option, in words", () => {
+    const { binding, def } = form();
+    const option = keyWhere(def, (n) => n.component === "select-item");
+    expect(contentProblem(def, binding.contract, { stateId: "start", key: option, field: "text", value: "" })).toBe("An option cannot be empty: a person needs to know what this is. To show nothing here, remove the element.");
+    expect(contentProblem(def, binding.contract, { stateId: "start", key: option, field: "text", value: { $prop: "title" } })).toBe("An option shows fixed text only.");
+    const label = keyWhere(def, (n) => n.component === "field-label");
+    expect(contentProblem(def, binding.contract, { stateId: "start", key: label, field: "text", value: "" })).toBe("A label cannot be empty: a person needs to know what this is. To show nothing here, remove the element.");
+  });
+
+  it("adds an option beside an option, and only there", async () => {
+    const { binding, def } = form();
+    const option = keyWhere(def, (n) => n.component === "select-item" && n.text === "Monthly");
+    const after = insertOptions(def, binding.contract, "start", option, "after", "shadcn").find((o) => o.component === "select-option");
+    expect(after).toMatchObject({ label: "Option" });
+    expect(after!.blocked).toBeUndefined();
+    expect(insertOptions(def, binding.contract, "start", option, "inside", "shadcn").find((o) => o.component === "select-option")?.blocked).toBeTruthy();
+    expect(insertOptions(def, binding.contract, "start", "start@1", "inside", "shadcn").some((o) => o.component === "select-option")).toBe(false);
+    const r = applyInsert(def, { stateId: "start", at: { key: option, position: "after" }, component: "select-option", label: "Yearly" }, "shadcn");
+    if (!r.ok) throw new Error(r.reason);
+    const shown = await drawn(binding, def);
+    for (const o of ["Daily", "Weekly", "Monthly", "Yearly"]) expect(shown).toContain(o);
+  });
+
+  it("an approved version's text cannot be edited: a change needs a new draft", async () => {
+    const base = memory();
+    const { binding, def } = form();
+    const loaded = await loadLibrary(scopedStore(base, shadcnP), { binding });
+    const made = await createComposition(loaded, def, scopedStore(base, shadcnP));
+    if (!made.ok) throw new Error(made.reason);
+    const governor = await governorFor("none", undefined, undefined, binding);
+    const draft = made.loaded.library.get(def.id, 1)!;
+    const approved = await approveVersion(made.loaded, governor, def.id, 1, await checkVersion(governor, draft, null), scopedStore(base, shadcnP));
+    if (!approved.ok) throw new Error(approved.reason);
+    const frozen = JSON.stringify(approved.loaded.library.get(def.id, 1));
+    const key = keyWhere(def, (n) => n.component === "badge");
+    const r = await editDraft(approved.loaded, def.id, 1, (d) => applyContent(d, { stateId: "start", key, field: "text", value: "Changed" }), scopedStore(base, shadcnP));
+    expect(r.ok).toBe(false);
+    expect(JSON.stringify(approved.loaded.library.get(def.id, 1))).toBe(frozen);
+  });
+});
+
