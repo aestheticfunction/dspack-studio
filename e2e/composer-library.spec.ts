@@ -91,7 +91,7 @@ test.describe("the Composition Library", () => {
     // D1.1a (decision 223): the sample world opens on Hotel results v4, and the packaged v2 draft is not loaded;
     // the designer makes a draft from the version on screen.
     await openLibrary(page);
-    await expect(page.getByTestId("version-select")).toHaveValue("4");
+    await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "4");
     expect(await createDraft(page)).toBe(5);
     await page.getByTestId("edit-name").fill("Hotel choices");
     await expect(page.locator("#cl-canvas-title")).toHaveText("Hotel choices");
@@ -207,7 +207,7 @@ test.describe("D0: designer-first", () => {
     await expect(page.getByTestId("refusal")).toHaveAttribute("data-expected", "true");
     await page.getByTestId("guide-private").click();
     await expect(page.getByTestId("library-item-hotel-search")).toHaveAttribute("aria-current", "true");
-    await expect(page.getByTestId("version-select")).toHaveValue("1");
+    await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "1");
     // The historical refusal stays visible in every A2UI version: a private value keeps v1 from agents in each.
     await expect(page.getByTestId("version-status")).toHaveText(a2uiVersion === "0.9.1" ? "Approved in the sample · asks for a private value" : "Approved in the sample for A2UI 0.9.1 · asks for a private value");
     await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "private");
@@ -332,6 +332,8 @@ test.describe("D0: designer-first", () => {
     const width = () => page.evaluate(() => Math.round(document.querySelector('[data-project-canvas="composer"]')!.getBoundingClientRect().width));
     const centred = await width();
     expect(centred).toBeLessThanOrEqual(760);
+    // V3.3: Fit width is a secondary tool, in More.
+    await page.getByTestId("more-tools").click();
     await page.getByTestId("fit-width").click();
     await expect(page.getByTestId("fit-width")).toHaveAttribute("aria-pressed", "true");
     expect(await width()).toBeGreaterThan(centred + 100);
@@ -817,11 +819,17 @@ test.describe("keyboard, focus and layout", () => {
     await expect(page.getByTestId("library-item-hotel-search")).toBeFocused();
     await expect(canvas(page)).toContainText("Find a hotel");
     await page.getByTestId("library-item-hotel-results").click();
-    // D1.1a: one version picker, a native select, changed from the keyboard; v3 shows the reviewed confirmation's
-    // wording, v4 is the sample's newest.
+    // D1.1a: one version picker, changed from the keyboard; v3 shows the reviewed confirmation's wording, v4 is the
+    // sample's newest. V3.5: the picker is a menu button. Down opens it on the version shown (v4), Down moves to v3,
+    // and Enter chooses it and returns focus to the button (the native select took one Down for the same change).
     await page.getByTestId("version-select").focus();
     await page.keyboard.press("ArrowDown");
-    await expect(page.getByTestId("version-select")).toHaveValue("3");
+    await expect(page.getByTestId("version-option-4")).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await expect(page.getByTestId("version-option-3")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.getByTestId("version-menu")).toHaveCount(0);
+    await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "3");
     await expect(page.getByTestId("version-select")).toBeFocused();
     await expect(page.locator("#cl-canvas-title")).toHaveText("Hotel results");
     await page.getByTestId("scenario-two").focus();

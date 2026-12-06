@@ -1,7 +1,10 @@
 /**
  * D1.1a: the experimental Library workspace's own controls, in one place, for the specs written before it.
  *
- * - One version picker (`version-select`) replaces the version radios; it lists every version with its standing.
+ * - One version picker (`version-select`) replaces the version radios; it lists every version with its standing. V3.5:
+ *   it is a menu button (the same test id), whose menu (`version-menu`) lists each version (`version-option-N`) and
+ *   then the version's actions (`version-create-draft`, `version-withdraw`, `version-restore`); the version shown is
+ *   its `data-version`.
  * - The segments Compositions, Playground and Agents (`seg-*`) replace the Library, Playground and Corpus
  *   destinations; the reference corpus is reached from the Compositions panel (`open-corpus`).
  * - One primary next action (`[data-primary]`) sits beside the status sentence; its test id names the step
@@ -29,10 +32,26 @@ export async function openSample(page: Page | FrameLocator) {
   await expect(bar).toHaveAttribute("data-context", "sample");
 }
 
-/** Show version `n` of the composition on screen, through the one version picker. */
+/** Open the version menu (V3.5), if it is not open already. */
+export async function openVersionMenu(page: Page) {
+  const button = page.getByTestId("version-select");
+  if ((await button.getAttribute("aria-expanded")) !== "true") await button.click();
+  await expect(page.getByTestId("version-menu")).toBeVisible();
+}
+
+/** Show version `n` of the composition on screen, through the version menu. */
 export async function chooseVersion(page: Page, n: number) {
-  await page.getByTestId("version-select").selectOption(String(n));
-  await expect(page.getByTestId("version-select")).toHaveValue(String(n));
+  const button = page.getByTestId("version-select");
+  if ((await button.getAttribute("data-version")) !== String(n)) {
+    await openVersionMenu(page);
+    await page.getByTestId(`version-option-${n}`).click();
+  }
+  await expect(button).toHaveAttribute("data-version", String(n));
+}
+
+/** The number of the version on screen. */
+export async function shownVersion(page: Page) {
+  return Number(await page.getByTestId("version-select").getAttribute("data-version"));
 }
 
 /** Create a draft from the approved version on screen with its primary action; returns the draft's number. */
@@ -41,7 +60,7 @@ export async function createDraft(page: Page) {
   await expect(create).toHaveAttribute("data-primary", "true");
   await create.click();
   await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft");
-  return Number(await page.getByTestId("version-select").inputValue());
+  return shownVersion(page);
 }
 
 /** Open the inspector if it is closed. */
@@ -49,10 +68,13 @@ export async function showInspector(page: Page) {
   if ((await page.getByTestId("composition-library").getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
 }
 
-/** Open the Publish panel, the one panel that details a version's standing. */
+/**
+ * Open where a version's standing is detailed, from its status: the Sample's Publish panel, or a project's Approval
+ * section in Checks (V3.4). Both hold the same statements and actions, under the same test ids.
+ */
 export async function openPublish(page: Page) {
   await page.getByTestId("version-status").click();
-  await expect(page.getByTestId("tabpanel-publish")).toBeVisible();
+  await expect(page.getByTestId("tabpanel-publish").or(page.getByTestId("approval-section"))).toBeVisible();
 }
 
 /** Confirm the open approval dialog and wait for it to close. */
@@ -85,7 +107,7 @@ export async function draftFrom(page: Page, from = 1) {
 
 /** The version on screen is `n`, with standing `standing` (draft, sample, device, withdrawn, not-here, private). */
 export async function expectVersion(page: Page, n: number, standing: string) {
-  await expect(page.getByTestId("version-select")).toHaveValue(String(n));
+  await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", String(n));
   await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", standing);
 }
 

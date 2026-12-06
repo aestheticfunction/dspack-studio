@@ -9,7 +9,7 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { chooseVersion, createDraft, openPublish, openSample, showInspector } from "./workspace";
+import { chooseVersion, createDraft, openPublish, openSample, openVersionMenu, showInspector } from "./workspace";
 
 const NS = "composer.experimental.workspace.";
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
@@ -62,14 +62,14 @@ test.describe("A1: create and discard drafts", () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await openLibrary(page);
     await choose(page, "hotel-search");
-    await expect(page.getByTestId("version-select")).toHaveValue("2");
+    await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "2");
     const v2 = await definitionHash(page);
     expect(v2).toMatch(/^[0-9a-f]{12}$/);
     // D1.1a: Create draft is the approved version's one next step, in the quiet tone (W1 note 5).
     const create = page.getByTestId("create-draft");
     await expect(create).toHaveAttribute("data-primary", "true");
     await create.click();
-    await expect(page.getByTestId("version-select")).toHaveValue("3");
+    await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "3");
     await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft");
     await expect(page.getByTestId("authoring-notice")).toContainText("Draft v3 created from v2. v2 stays approved in the sample and unchanged.");
     await expect(page.getByTestId("tab-design")).toHaveText("Details");
@@ -87,7 +87,8 @@ test.describe("A1: create and discard drafts", () => {
     await page.reload();
     await ready(page);
     await choose(page, "hotel-search");
-    await expect(page.getByTestId("version-select").locator('option[value="3"]')).toHaveCount(1);
+    await openVersionMenu(page);
+    await expect(page.getByTestId("version-option-3")).toHaveCount(1);
     await chooseVersion(page, 2);
     expect(await definitionHash(page)).toBe(v2);
     const stored = await storage(page);
@@ -103,7 +104,7 @@ test.describe("A1: create and discard drafts", () => {
     await expect(page.locator("[data-primary]")).toHaveCount(0);
     await openPublish(page);
     await page.getByTestId("open-draft").click();
-    await expect(page.getByTestId("version-select")).toHaveValue("5");
+    await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "5");
   });
 
   test("Discard asks first; discarding a draft leaves the approved versions as they were, and a new draft can be made", async ({ page }) => {
@@ -117,11 +118,14 @@ test.describe("A1: create and discard drafts", () => {
     await expect(confirm).toContainText("Discard draft v5?");
     await expect(confirm).toContainText("The approved versions are not affected.");
     await confirm.getByRole("button", { name: "Keep the draft" }).click();
-    await expect(page.getByTestId("version-select")).toHaveValue("5");
+    await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "5");
     await page.getByTestId("discard").click();
     await page.getByTestId("discard-confirm-button").click();
     await expect(page.getByTestId("authoring-notice")).toContainText("Draft v5 discarded");
-    await expect(page.getByTestId("version-select").locator('option[value="5"]')).toHaveCount(0);
+    await openVersionMenu(page);
+    await expect(page.getByTestId("version-option-4")).toHaveCount(1);
+    await expect(page.getByTestId("version-option-5")).toHaveCount(0);
+    await page.keyboard.press("Escape");
     await expect(page.getByTestId("create-draft")).toBeVisible();
     expect(await definitionHash(page)).toBe(v4);
     await page.reload();
@@ -281,7 +285,7 @@ test.describe("A3 and A4: checks and approval", () => {
     await page.getByTestId("approve").click();
     await page.getByTestId("approve-confirm-button").click();
     await expect(page.getByTestId("authoring-notice")).toContainText("Approved on this device for A2UI 0.9.1: v5 can’t change now, and v4 stays available. Nothing is published.");
-    await expect(page.getByTestId("version-select")).toHaveValue("5");
+    await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "5");
     await expect(page.getByTestId("version-status")).toHaveText("Approved on this device for A2UI 0.9.1");
     await expect(page.getByTestId("check-pill")).toHaveAttribute("data-state", "pass");
     await openPublish(page);
@@ -299,8 +303,11 @@ test.describe("A3 and A4: checks and approval", () => {
     // Both stay approved; the next draft is v6, and the picker carries each version's standing.
     await chooseVersion(page, 5);
     expect(await createDraft(page)).toBe(6);
-    await expect(page.getByTestId("version-select").locator("option")).toHaveText(["v6", "v5", "v4", "v3", "v1"]);
-    expect(await page.getByTestId("version-select").locator("optgroup").evaluateAll((g) => g.map((x) => x.getAttribute("label")))).toEqual(["Draft", "Approved on this device", "Approved in the sample"]);
+    await openVersionMenu(page);
+    const menu = page.getByTestId("version-menu");
+    await expect(menu.locator(".cl-vmenu__v")).toHaveText(["v6", "v5", "v4", "v3", "v1"]);
+    await expect(menu.locator(".cl-vmenu__standing")).toHaveText(["Draft", "Approved on this device", "Approved in the sample", "Approved in the sample", "Approved in the sample"]);
+    await page.keyboard.press("Escape");
     const stored = JSON.parse((await storage(page))[`${NS}versions`]!).data;
     expect(stored.approved.map((c: { id: string; version: number; status: string }) => `${c.id}@${c.version}:${c.status}`)).toEqual(["hotel-results@5:approved"]);
   });
@@ -370,7 +377,7 @@ test.describe("the authoring walkthrough, keyboard, layout and accessibility", (
     await runChecks(page, "pass");
     await page.getByTestId("approve").click();
     await page.getByTestId("approve-confirm-button").click();
-    await expect(page.getByTestId("version-select")).toHaveValue("3");
+    await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "3");
     await expect(page.getByTestId("version-status")).toHaveText("Approved on this device for A2UI 0.9.1");
     await page.reload();
     await ready(page);
@@ -387,13 +394,24 @@ test.describe("the authoring walkthrough, keyboard, layout and accessibility", (
     await openLibrary(page);
     await page.getByTestId("create-draft").focus();
     await page.keyboard.press("Enter");
-    await expect(page.getByTestId("version-select")).toHaveValue("5");
+    await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "5");
     // The one version picker moves between versions from the keyboard: v4 sits below the draft, newest first.
+    // V3.5: the picker is a menu button. Down opens it on the version shown; Down or Up moves; Enter chooses and
+    // returns focus to the button (the native select took one Down, then one Up, for the same two changes).
     await page.getByTestId("version-select").focus();
     await page.keyboard.press("ArrowDown");
-    await expect(page.getByTestId("version-select")).toHaveValue("4");
+    await expect(page.getByTestId("version-option-5")).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await expect(page.getByTestId("version-option-4")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "4");
+    await expect(page.getByTestId("version-select")).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await expect(page.getByTestId("version-option-4")).toBeFocused();
     await page.keyboard.press("ArrowUp");
-    await expect(page.getByTestId("version-select")).toHaveValue("5");
+    await expect(page.getByTestId("version-option-5")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "5");
     if ((await page.getByTestId("composition-library").getAttribute("data-inspector")) !== "open") {
       await page.getByTestId("toggle-inspector").focus();
       await page.keyboard.press("Enter");
@@ -418,7 +436,7 @@ test.describe("the authoring walkthrough, keyboard, layout and accessibility", (
     await expect(page.getByTestId("approve-confirm-button")).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "device");
-    await expect(page.getByTestId("version-select")).toHaveValue("5");
+    await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "5");
   });
 
   test("on a phone the inspector sheet holds the editors and the authoring actions, without sideways scrolling", async ({ page }) => {

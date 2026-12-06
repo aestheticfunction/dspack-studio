@@ -89,6 +89,9 @@ const WORK_NAV: Array<{ id: View; label: string; divider?: true }> = [
 function Shell() {
   const state = useComposer();
   const [view, setView] = useState<View>("projects");
+  // Experimental only (V3): the notice on screen when the person last chose a destination from the bar. Behind the
+  // literal flag, a build-time constant, so a build calls this hook on every render or on none; the default folds it away.
+  const leftNotice = process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? useRef<string | null>(null) : null;
   // Experimental only: which destination the Library workspace opens on (its Projects entry opens the Playground).
   const [libraryStart, setLibraryStart] = useState<"library" | "playground">("library");
   const hasProject = !!state.activeProject;
@@ -221,9 +224,32 @@ function Shell() {
             buildBlocked,
             nav: WORK_NAV,
           }}
-          onProjects={() => setView("projects")}
-          onNavigate={(id) => setView(id as View)}
-          onSettings={() => setView("settings")}
+          // V3, experimental only: choosing a destination from the bar leaves the notice then on screen behind. Each
+          // handler is the flag's choice between two whole functions, so the default build keeps its own unchanged.
+          onProjects={
+            leftNotice
+              ? () => {
+                  leftNotice.current = state.notice;
+                  setView("projects");
+                }
+              : () => setView("projects")
+          }
+          onNavigate={
+            leftNotice
+              ? (id) => {
+                  leftNotice.current = state.notice;
+                  setView(id as View);
+                }
+              : (id) => setView(id as View)
+          }
+          onSettings={
+            leftNotice
+              ? () => {
+                  leftNotice.current = state.notice;
+                  setView("settings");
+                }
+              : () => setView("settings")
+          }
           onExport={() => state.activeProject && state.exportProject(state.activeProject.id)}
         />
       ) : (
@@ -358,7 +384,10 @@ function Shell() {
             </p>
           </div>
         )}
-        {state.notice && !inLibrary && (
+        {/* V3, experimental only: a notice belongs where it was raised. Once the person chooses another destination
+            from the bar, the notice on screen then is not shown again (it was said when it appeared); a new one is.
+            The default build takes the second branch, the condition it always had, and keeps every notice until the next. */}
+        {(process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? state.notice && !inLibrary && state.notice !== leftNotice?.current : state.notice && !inLibrary) && (
           <div style={{ maxWidth: "var(--maxw,1180px)", margin: "0 auto", padding: "12px var(--gut,24px) 0" }}>
             <p
               data-testid="notice"

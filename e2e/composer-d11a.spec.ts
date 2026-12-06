@@ -23,7 +23,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { chooseVersion, confirmApproval, createDraft, openCorpus, openPublish, openSample } from "./workspace";
+import { chooseVersion, confirmApproval, createDraft, openCorpus, openPublish, openSample, openVersionMenu } from "./workspace";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
@@ -466,7 +466,8 @@ test.describe("D1.1a acceptance", () => {
       "Your Hotel results draft v2 on this device would be numbered below the sample's v4. Your draft is kept; the sample's v4 is not loaded.",
     ]);
     await choose(page, "hotel-results");
-    const values = await page.getByTestId("version-select").locator("option").evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value));
+    await openVersionMenu(page);
+    const values = await page.getByTestId("version-menu").getByRole("menuitemradio").evaluateAll((os) => os.map((o) => o.getAttribute("data-testid")!.replace("version-option-", "")));
     expect(values.sort()).toEqual(["1", "2"]);
     await chooseVersion(page, 2);
     await expect(page.getByTestId("version-status")).toHaveText(/^Draft on this device/);

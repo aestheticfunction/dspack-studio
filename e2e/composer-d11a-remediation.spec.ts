@@ -13,7 +13,7 @@
  */
 import type { Page } from "@playwright/test";
 import { A2UI_VERSION_KEY, expect, test } from "./a2ui-version";
-import { chooseVersion, openSample } from "./workspace";
+import { chooseVersion, openSample, openVersionMenu as openTheVersionMenu } from "./workspace";
 
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
 const lib = (page: Page) => page.getByTestId("composition-library");
@@ -33,13 +33,10 @@ async function openLibrary(page: Page, options: { a2ui?: string; firstVisit?: bo
   await expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
 }
 
-/** The version menu, where it is at this width: beside the status, or in the inspector's head on a phone. */
+/** The version menu (V3.5: beside the composition's name at every width, a phone's included), open. */
 async function openVersionMenu(page: Page) {
-  if ((await lib(page).getAttribute("data-layout")) === "narrow" && (await lib(page).getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
-  const menu = page.getByTestId("version-menu");
-  await expect(menu).toBeVisible();
-  if ((await menu.getAttribute("open")) === null) await menu.locator("summary").click();
-  return menu;
+  await openTheVersionMenu(page);
+  return page.getByTestId("version-menu");
 }
 
 /** The drafts stored on this device, as "id@version". */
@@ -60,7 +57,7 @@ async function createFromMenuAndEdit(page: Page, from: number) {
   await expect(create).toHaveText(`Create draft from v${from}`);
   await create.click();
   await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft");
-  const n = Number(await page.getByTestId("version-select").inputValue());
+  const n = Number(await page.getByTestId("version-select").getAttribute("data-version"));
   expect(n).toBeGreaterThan(from);
   expect(await storedDrafts(page)).toContain(`hotel-results@${n}`);
   await page.getByTestId("tab-design").click();
@@ -70,7 +67,7 @@ async function createFromMenuAndEdit(page: Page, from: number) {
   await expect(page.locator("#cl-canvas-title")).toHaveText("Hotel results, compact");
   await page.reload();
   await openSample(page);
-  await expect(page.getByTestId("version-select")).toHaveValue(String(n));
+  await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", String(n));
   await expect(page.locator("#cl-canvas-title")).toHaveText("Hotel results, compact");
   return n;
 }

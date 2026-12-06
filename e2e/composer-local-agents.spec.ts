@@ -17,7 +17,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { APIRequestContext, Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
-import { openSample } from "./workspace";
+import { chooseVersion, openSample, openVersionMenu } from "./workspace";
 
 const PRODUCT = "http://127.0.0.1:4517";
 const HARNESS = "http://127.0.0.1:4518";
@@ -194,7 +194,7 @@ test("several blocked steps are all listed; v5 without a reviewed confirmation s
 
   // From the step, exactly v5, in its Publish panel; stop publishing it there.
   await step(page, "reserve-hotel", "results").getByTestId("agents-open-hotel-results-5").click();
-  await expect(page.getByTestId("version-select")).toHaveValue("5");
+  await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "5");
   await expect(page.getByTestId("authoring-notice")).toHaveText("Opened Hotel results v5 from Agents: exactly the version selected for “Hotel results” in Reserve a hotel, for concierge-test in A2UI 0.9.1.");
   await expect(page.getByTestId("connected-panel")).toBeVisible();
   await settle(page);
@@ -261,7 +261,7 @@ test("staging first: a composition missing in one group; open the exact version;
   await page.getByTestId("agents-held-concierge-staging-full-0.9.1").click();
   await expect(view(page)).toHaveAttribute("data-freshness", "current");
   await step(page, "reserve-hotel", "results").getByTestId("agents-open-hotel-results-4").click();
-  await expect(page.getByTestId("version-select")).toHaveValue("4");
+  await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "4");
   await expect(page.getByTestId("authoring-notice")).toContainText("Opened Hotel results v4 from Agents: exactly the version selected for “Hotel results” in Reserve a hotel, for concierge-staging in A2UI 0.9.1.");
   await settle(page);
 
@@ -295,12 +295,12 @@ test("navigation opens only the exact version: a different v5 on this device is 
   if (!(await page.getByTestId("library-item-hotel-results").isVisible())) await page.getByTestId("toggle-library").click();
   await page.getByTestId("library-item-hotel-results").click();
   await settle(page);
-  await page.getByTestId("version-select").selectOption("4");
+  await chooseVersion(page, 4);
   await settle(page);
-  await page.getByTestId("version-menu").locator("summary").click();
+  await openVersionMenu(page);
   await page.getByTestId("version-create-draft").click();
   await settle(page);
-  await expect(page.getByTestId("version-select")).toHaveValue("5");
+  await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "5");
   await harness(request, "scenarios/other-v5");
   await publish(request, "hotel-results", 5, "concierge-test");
 
@@ -420,7 +420,7 @@ test("the device's own evaluation stays, closed, under the group's answer; Agent
   if (!(await page.getByTestId("library-item-hotel-results").isVisible())) await page.getByTestId("toggle-library").click();
   await page.getByTestId("library-item-hotel-results").click();
   await settle(page);
-  await page.getByTestId("version-select").selectOption("4");
+  await chooseVersion(page, 4);
   await settle(page);
   await page.getByTestId("connected-ask").click();
   await settle(page);

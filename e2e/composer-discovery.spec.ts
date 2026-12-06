@@ -117,7 +117,7 @@ test.describe("local agent-facing discovery", () => {
     await inspector(page);
     await page.getByTestId("mask-fix").click();
     await checkAndApprove(page);
-    await expect(page.getByTestId("version-select")).toHaveValue("3");
+    await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "3");
     await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "device");
     await inspector(page, "publish");
     await expect(page.getByTestId("agent-eligibility")).toHaveAttribute("data-eligible", "true");

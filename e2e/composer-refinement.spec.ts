@@ -6,7 +6,7 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { chooseVersion, draftFrom, expectVersion, openSample } from "./workspace";
+import { chooseVersion, draftFrom, expectVersion, openSample, openVersionMenu } from "./workspace";
 
 const NS = "composer.experimental.workspace.";
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
@@ -304,7 +304,7 @@ test.describe("status, versions and panels", () => {
     await tree(page, "#new-search").click();
     await page.getByTestId("toggle-inspector").click().catch(() => {});
     await expect(page.getByTestId("element-inspector")).toBeVisible();
-    await page.getByTestId("version-menu").locator("summary").click();
+    await openVersionMenu(page);
     await page.getByTestId("version-withdraw").click();
     await expect(page.getByTestId("withdraw-confirm")).toBeVisible();
     await expect(page.getByRole("button", { name: "Keep it approved" })).toBeFocused();

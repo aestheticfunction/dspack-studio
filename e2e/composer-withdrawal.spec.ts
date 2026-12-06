@@ -6,7 +6,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./a2ui-version";
 import type { Page } from "@playwright/test";
-import { chooseVersion, createDraft, openSample } from "./workspace";
+import { chooseVersion, createDraft, openSample, openVersionMenu } from "./workspace";
 
 const NS = "composer.experimental.workspace.";
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
@@ -45,7 +45,7 @@ async function inspector(page: Page) {
 }
 /** The version on screen is withdrawn: its status sentence and its standing say so. */
 const isWithdrawnShown = async (page: Page, version: number) => {
-  await expect(page.getByTestId("version-select")).toHaveValue(String(version));
+  await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", String(version));
   await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "withdrawn");
   await expect(page.getByTestId("version-status")).toHaveText("Approval withdrawn on this device");
 };
@@ -107,7 +107,7 @@ test.describe("approval withdrawal", () => {
     await page.getByTestId("restore-confirm-button").click();
     await expect(page.getByTestId("authoring-notice")).toContainText("Approval of v1 restored on this device: its checks pass now.");
     await expect(page.getByTestId("check-pill")).toHaveAttribute("data-state", "pass");
-    await expect(page.getByTestId("version-select")).toHaveValue("1");
+    await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "1");
     await expect(page.getByTestId("version-status")).not.toHaveAttribute("data-standing", "withdrawn");
     expect((await authority(page)).withdrawn).toEqual([]);
     expect((await authority(page)).history).toEqual([expect.objectContaining({ composition: "hotel-results", version: 1, withdrawnGeneration: 1, restoredGeneration: 2 })]);
@@ -178,7 +178,9 @@ test.describe("approval withdrawal", () => {
     expect(overlap).toBe(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     // The picker carries the standing on v1's row; the other versions keep theirs.
-    await expect(page.getByTestId("version-select").locator('optgroup[label="Approval withdrawn"] option')).toHaveText(["v1"]);
+    await openVersionMenu(page);
+    await expect(page.getByTestId("version-menu").getByRole("menuitemradio").filter({ hasText: "Approval withdrawn" }).locator(".cl-vmenu__v")).toHaveText(["v1"]);
+    await page.keyboard.press("Escape");
     await inspector(page);
     const versions = page.getByTestId("versions");
     await expect(versions).toContainText("v1 Approval withdrawn (shown)");

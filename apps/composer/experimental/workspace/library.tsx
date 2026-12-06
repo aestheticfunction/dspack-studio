@@ -70,6 +70,8 @@ import { STAGE } from "./appearance";
 import { TemplateTools, type TemplateToolsHandle } from "./template-tools";
 import { ActionFlow, StatesEditor } from "./state-editor";
 import { Icon } from "./icons";
+import { checksClauseOf, standingOf as standingFor, versionStatus, type DraftFacts, type VersionFacts } from "./version-status";
+import { MoreTools, VersionMenu, type VersionAction } from "./version-menu";
 import { emptyHistory, plan, record, restoreTracked, settle, type History } from "./undo-history";
 import { applyContent, applyInsert, assignId as assignElementId, contentProblem, moveNode, paletteFor, plainTemplateIssue, removeNode, renameId as renameElementId, SHADCN_OPTION, statesShowing, type Insertable } from "./template-editing";
 import { blankComposition, createComposition, drawnBy } from "./new-composition";
@@ -116,6 +118,9 @@ type Json = Record<string, any>;
 type WhatIf = "none" | "four-options";
 type Layout = "wide" | "medium" | "narrow";
 type Panel = "library" | "inspector";
+/** V3.8: each side panel's width bounds, and the canvas's own minimum, which both panels together leave it. */
+const PANEL_BOUNDS: Record<Panel, readonly [number, number]> = { library: [220, 440], inspector: [280, 520] };
+const CANVAS_MIN = 480;
 /** A draft adds an Examples tab; its Design tab is editable (M1 authoring). Publish is the version's standing (D1.1a). */
 type Tab = "design" | "examples" | "checks" | "publish";
 /** `disconnected`: no answer arrived from the runner; superseded once the authority answers again (N8). */
@@ -143,10 +148,11 @@ function humanize(name: string): string {
 const sentence = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 
 /**
- * A status sentence that wraps as a sentence should: each "·" ends a line instead of starting the next, and an A2UI
- * version's name ("A2UI 0.9.1") is never split. Only where lines may break changes; the text is the same.
+ * A status sentence that wraps as a sentence should: each "·" ends a line instead of starting the next, an A2UI
+ * version's name ("A2UI 0.9.1") is never split, and a count stays with its noun ("1 example fails"; V3, decision 16).
+ * Only where lines may break changes; the text is the same.
  */
-const KEEP_TOGETHER = /(A2UI [\d.]*\d ·|\S+ ·|A2UI [\d.]*\d)/;
+const KEEP_TOGETHER = /(A2UI [\d.]*\d ·|\S+ ·|A2UI [\d.]*\d|\d+ examples? fails?)/;
 const KEPT = new RegExp(`^${KEEP_TOGETHER.source}$`);
 function wrappingSentence(s: string): ReactNode[] {
   return s
@@ -387,6 +393,26 @@ export function LibraryWorkspace({
   const [pairChosen, setPairChosen] = useState(false);
   const paired = layout === "medium" && pairable && pairChosen;
   const together = layout === "wide" || paired;
+  // V3 (decision 15): when the window narrows below where both panels may stay open together, the one opened last
+  // stays and the other closes, as opening one would; the canvas keeps its share (V3.6) and the toolbar its toggles.
+  // Until V3 both stayed open, and at 1024 px the canvas was 404 px wide and the inspector covered the toggles.
+  const lastOpened = useRef<Panel>("library");
+  const wasOpen = useRef(open);
+  useEffect(() => {
+    if (open.inspector && !wasOpen.current.inspector) lastOpened.current = "inspector";
+    else if (open.library && !wasOpen.current.library) lastOpened.current = "library";
+    wasOpen.current = open;
+    if (!together && open.library && open.inspector) setOpen(lastOpened.current === "inspector" ? { library: false, inspector: true } : { library: true, inspector: false });
+  }, [open, together]);
+  // V3.8: a side panel's width, as the designer set it with its handle (this session); null keeps the default.
+  const [panelWidth, setPanelWidth] = useState<Record<Panel, number | null>>({ library: null, inspector: null });
+  const [room, setRoom] = useState(() => (typeof document === "undefined" ? 1440 : document.documentElement.clientWidth));
+  useEffect(() => {
+    const measure = () => setRoom(document.documentElement.clientWidth);
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
   const [whatIf, setWhatIf] = useState<WhatIf>("none");
   const [shown, setShown] = useState<ShowResult | null>(null);
   // Which version the shown result belongs to: until a newly selected version's answer arrives, the last one
@@ -428,6 +454,12 @@ export function LibraryWorkspace({
   const connection = useMemo(() => (isSample ? createConnection() : null), []);
   const cstate = useConnectionState(connection);
   const connectedOn = LOCAL_RUNNER && !!connection && !!cstate;
+  /**
+   * V3.4: the Sample keeps its Publish panel, which says that publication needs a connected authority and, connected,
+   * draws only from the authority's answers. A project has no Approval tab: what it said is in the Checks tab's
+   * Approval section, after the checks it follows.
+   */
+  const publishTab = isSample || connectedOn;
   const [cdialog, setCdialog] = useState<{ spec: DialogSpec; busy: boolean } | null>(null);
   const cdialogOpener = useRef<HTMLElement | null>(null);
   const [previewing, setPreviewing] = useState(false);
@@ -1193,25 +1225,16 @@ export function LibraryWorkspace({
     const source = approvalSource(v, a2uiVersion) ?? (["0.9.1", "1.0"] as A2uiProtocol[]).map((line) => approvalSource(v, line)).find(Boolean);
     return source ? `v${v.version} stays approved ${source === "sample" ? "in the sample" : "on this device"} and unchanged` : `v${v.version} is unchanged`;
   };
-  const standingOf = (v: CompositionDefinition): { kind: "draft" | "sample" | "device" | "withdrawn" | "not-here" | "private"; short: string; first: string } => {
-    if (v.status !== "approved") {
-      const where = originOf(v) === "device" ? "on this device" : "in the sample";
-      return { kind: "draft", short: "Draft", first: `Draft ${where}` };
+  /** A version's facts, for the one function that says its standing, its status and its next step (V3.1). */
+  const factsOf = (v: CompositionDefinition): VersionFacts => {
+    const approvals: VersionFacts["approvals"] = {};
+    for (const line of ["0.9.1", "1.0"] as A2uiProtocol[]) {
+      const source = approvalSource(v, line);
+      if (source) approvals[line] = source;
     }
-    if (isWithdrawn(v)) return { kind: "withdrawn", short: "Approval withdrawn", first: "Approval withdrawn on this device" };
-    const source = approvalSource(v, a2uiVersion);
-    if (!source) {
-      const other = (["0.9.1", "1.0"] as A2uiProtocol[]).find((line) => line !== a2uiVersion && approvalSource(v, line));
-      const was = other ? `${approvalSource(v, other) === "sample" ? "Approved in the sample" : "Approved on this device"} for A2UI ${other}` : originOf(v) === "device" ? "Approved on this device" : "Approved in the sample";
-      // A private value keeps a version from agents in every A2UI version, so it is the clause that stays: the
-      // historical refusal is visible whichever version is previewed (D1.1a acceptance).
-      if (asksPrivate(v)) return { kind: "private", short: "Asks for a private value", first: was };
-      return { kind: "not-here", short: `Not approved for A2UI ${a2uiVersion}`, first: `${was} · not for A2UI ${a2uiVersion}` };
-    }
-    const approved = source === "sample" ? "Approved in the sample" : `Approved on this device for A2UI ${a2uiVersion}`;
-    if (asksPrivate(v)) return { kind: "private", short: "Asks for a private value", first: approved };
-    return { kind: source === "sample" ? "sample" : "device", short: source === "sample" ? "Approved in the sample" : "Approved on this device", first: approved };
+    return { status: v.status === "approved" ? "approved" : "draft", origin: originOf(v) === "device" ? "device" : "sample", withdrawn: isWithdrawn(v), approvals, asksPrivate: asksPrivate(v) };
   };
+  const standingOf = (v: CompositionDefinition) => standingFor(factsOf(v), a2uiVersion);
 
   /** A version's few words for the picker and lists: connected, from the authority's answers; else its standing here. */
   const shortStanding = (v: CompositionDefinition): string => {
@@ -1403,12 +1426,13 @@ export function LibraryWorkspace({
     notifyConnected(ok ? { tone: "ok", text: `Copied an approval request for ${definition.name} v${definition.version}, A2UI ${a2uiVersion}, with its exact content hash. Composer sends it nowhere.` } : { tone: "warn", text: `The clipboard refused. Ask an approver to approve ${definition.id} v${definition.version} for A2UI ${a2uiVersion}, content ${connectedTarget.sha}.` });
   };
 
-  const versionMenu = useRef<HTMLDetailsElement>(null);
-  /** Open the withdrawal or restoration confirmation from the version menu, whatever element is selected (J4). */
+  /**
+   * Open the withdrawal or restoration confirmation from the version menu, whatever element is selected (J4): in the
+   * Sample's Publish panel, or in a project's Approval section (V3.4).
+   */
   const openLifecycle = (which: "withdraw" | "restore") => {
-    if (versionMenu.current) versionMenu.current.open = false;
     setLifecycle(which);
-    setTab("publish");
+    setTab(publishTab ? "publish" : "checks");
     showInspector();
     setTimeout(() => document.querySelector<HTMLElement>(which === "withdraw" ? '[data-testid="withdraw-confirm"] button:last-child' : '[data-testid="restore-confirm"] button:last-child')?.focus(), 0);
   };
@@ -1842,42 +1866,21 @@ export function LibraryWorkspace({
     },
     inspect: (k: string) => selectElement(k),
   };
-  // J4: withdrawal and restoration through version management, whatever element is selected. Beside the status on
-  // wider screens; in the inspector sheet's head on a phone, so the canvas header keeps its rows.
-  const versionMenuNode =
-    definition && definition.status === "approved" && governed && (!connectedOn || !entry?.draft) ? (
-      <details className="cl-vmenu" data-testid="version-menu" ref={versionMenu}>
-        <summary aria-label={`Version actions for v${definition.version}`} title="Version actions">
-          <Icon name="more" />
-        </summary>
-        <div className="cl-vmenu__pop" role="group" aria-label={`v${definition.version}`}>
-          {/* C1 (D1.1a review): a draft can always be started from here, whatever holds the primary action. One
-              draft per composition: none is offered while one exists. It approves and restores nothing. */}
-          {entry && !entry.draft && (
-            <button
-              className="cl-tool"
-              onClick={() => {
-                if (versionMenu.current) versionMenu.current.open = false;
-                void startDraft();
-              }}
-              data-testid="version-create-draft"
-            >
-              Create draft from v{definition.version}
-            </button>
-          )}
-          {/* Connected, approval and withdrawal are the authority's, in the Publish panel; none is recorded here. */}
-          {connectedOn ? null : isWithdrawn(definition) ? (
-            <button className="cl-tool" onClick={() => openLifecycle("restore")} data-testid="version-restore">
-              Restore approval of v{definition.version}…
-            </button>
-          ) : (
-            <button className="cl-tool" onClick={() => openLifecycle("withdraw")} data-testid="version-withdraw">
-              Withdraw approval of v{definition.version}…
-            </button>
-          )}
-        </div>
-      </details>
-    ) : null;
+  // J4, V3.5: what can be done to the version on screen, in the version menu after its versions, whatever element is
+  // selected. C1 (D1.1a review): a draft can always be started from here, whatever holds the primary action; one draft
+  // per composition, so none is offered while one exists. Connected, approval and withdrawal are the authority's, in
+  // the Publish panel; none is recorded here.
+  const versionActions: VersionAction[] =
+    definition && definition.status === "approved" && governed && (!connectedOn || !entry?.draft)
+      ? [
+          ...(entry && !entry.draft ? [{ id: "version-create-draft", label: `Create draft from v${definition.version}`, run: () => void startDraft() }] : []),
+          ...(connectedOn
+            ? []
+            : isWithdrawn(definition)
+              ? [{ id: "version-restore", label: `Restore approval of v${definition.version}…`, run: () => openLifecycle("restore") }]
+              : [{ id: "version-withdraw", label: `Withdraw approval of v${definition.version}…`, run: () => openLifecycle("withdraw") }]),
+        ]
+      : [];
   // Undo and Redo: with the canvas controls on wider screens; on a phone, in whichever sheet is open, where the
   // editing happens, so the canvas header keeps its 44 px targets on two rows.
   const historyControls = editable ? <HistoryControls canUndo={!!history.current.get(key)?.past.length} canRedo={!!history.current.get(key)?.future.length} undo={() => stepHistory("undo")} redo={() => stepHistory("redo")} /> : null;
@@ -2152,31 +2155,28 @@ export function LibraryWorkspace({
   const changes = definition?.status === "draft" ? (origin === "packaged" ? VERSION_CHANGES[key] : entry?.approved ? { summary: describeChanges(entry.approved, definition) } : undefined) : undefined;
   const approvedVersion = entry?.approved?.version;
   const draftState = definition?.status === "draft" ? (checking === key ? "checking" : !checkCurrent ? "unchecked" : check?.approval ? "pass" : "fail") : null;
-  // ---- The version bar (D1.1a, items 1, 2 and 9): one picker, one status sentence, one primary action or none ----
+  // ---- The toolbar (V3.1, V3.2): one status and one primary action or none, from one function (version-status.ts) ----
   const standing = definition ? standingOf(definition) : null;
   const failCount = definition?.status === "draft" && checkCurrent && check ? check.scenarios.filter((x) => !x.matches).length : 0;
-  // At most two clauses: where the version stands, then its checks (a draft) or why agents can't use it (decision 27).
-  const checksClause =
+  const draftFacts: DraftFacts | null =
     definition?.status === "draft"
-      ? draftState === "checking"
-        ? "checking…"
-        : draftState === "unchecked"
-          ? check
-            ? "changed since its last check"
-            : "not checked"
-          : draftState === "fail"
-            ? failCount === 1
-              ? "1 example fails"
-              : `${failCount} examples fail`
-            : "checks pass"
-      : standing?.kind === "private"
-        ? "asks for a private value"
-        : null;
-  const statusSentence = standing ? [standing.first, checksClause].filter(Boolean).join(" · ") : "";
+      ? { checking: checking === key, checked: !!check, current: checkCurrent, passed: !!check?.approval, failing: failCount, unresolved: unresolved.length, left: interactionIssues(definition).length > 0 || intentIssues.length > 0 }
+      : null;
+  // A draft's checks, the second clause of its status (decision 27); the connected sentence says it its own way.
+  const checksClause = draftFacts ? checksClauseOf(draftFacts) : null;
+  // Agents can't use this approved version in this A2UI version, and its approval for it is the only reason.
+  const protocolOnly = eligibility?.key === key && eligibility.value.reasons.length > 0 && eligibility.value.reasons.every((r) => r.kind === "protocol");
+  const deviceStatus = definition && entry && standing ? versionStatus({ version: factsOf(definition), protocol: a2uiVersion, draft: draftFacts, hasDraft: !!entry.draft, governed, protocolOnly }) : null;
+  const statusSentence = deviceStatus?.sentence ?? "";
+  /** The status opens where the version's standing is detailed: the Sample's Publish panel, or a project's Approval section (V3.4). */
   const openPublish = () => {
-    setTab("publish");
+    setTab(publishTab ? "publish" : "checks");
     showInspector();
-    setAnnounce("The Publish panel is open in the inspector.");
+    if (publishTab) setAnnounce("The Publish panel is open in the inspector.");
+    else {
+      setAnnounce("The Approval section is open, in the inspector's Checks.");
+      setTimeout(() => document.getElementById("cl-approval-section")?.scrollIntoView({ block: "start" }), 60);
+    }
   };
   const showFails = () => {
     setTab("checks");
@@ -2193,35 +2193,25 @@ export function LibraryWorkspace({
       <span className="cl-tool__text">Fit width</span>
     </button>
   );
-  // Test in Playground: beside the status on wider screens; in the Publish panel on a phone, with the agents' answer.
+  // Test in Playground: in the toolbar's More on wider screens (V3.3); in the Publish panel on a phone, with the agents' answer.
   const testButton = isSample && !connectedOn && definition && eligibility?.key === key && eligibility.value.eligible && governed && (
     <button className="cl-tool cl-test-pg" onClick={() => void testInPlayground(definition)} data-testid="test-in-playground" title="Run a simulated agent journey on this exact approved version">
       Test<span className="cl-test-pg__rest"> in Playground</span>
     </button>
   );
+  /** What each primary action does here; which one is offered, and its words, come from versionStatus. */
+  const primaryRuns: Record<string, () => void> = {
+    "draft-resolve": showPromotion,
+    "draft-run-checks": () => void recheckNow(),
+    "draft-show-fails": showFails,
+    "draft-show-left": showLeft,
+    "draft-approve": () => openApprove("draft"),
+    "primary-restore": () => openLifecycle("restore"),
+    "primary-approve-protocol": () => openApprove("protocol"),
+    "create-draft": () => void startDraft(),
+  };
   /** The one next step for the version on screen, or none: "none" is a real state (decision 69). */
-  const devicePrimary: { id: string; label: string; run: () => void; tone?: "quiet" } | null =
-    !definition || !entry || !governed || !standing
-      ? null
-      : definition.status === "draft"
-        ? unresolved.length > 0
-          ? { id: "draft-resolve", label: `Resolve from the block (${unresolved.length})`, run: showPromotion }
-          : draftState === "checking"
-            ? null
-            : draftState === "unchecked"
-              ? { id: "draft-run-checks", label: "Run checks", run: () => void recheckNow() }
-              : draftState === "fail"
-                ? { id: "draft-show-fails", label: "Show what fails", run: showFails }
-                : interactionIssues(definition).length > 0 || intentIssues.length > 0
-                  ? { id: "draft-show-left", label: "Show what’s left", run: showLeft }
-                  : { id: "draft-approve", label: `Approve for A2UI ${a2uiVersion}…`, run: () => openApprove("draft") }
-        : standing.kind === "withdrawn"
-          ? { id: "primary-restore", label: "Restore approval…", run: () => openLifecycle("restore") }
-          : standing.kind === "not-here" && eligibility?.key === key && eligibility.value.reasons.length > 0 && eligibility.value.reasons.every((r) => r.kind === "protocol")
-            ? { id: "primary-approve-protocol", label: `Approve for A2UI ${a2uiVersion}…`, run: () => openApprove("protocol") }
-            : !entry.draft
-              ? { id: "create-draft", label: "Create draft", run: () => void startDraft(), tone: "quiet" }
-              : null;
+  const devicePrimary: { id: string; label: string; run: () => void; tone?: "quiet" } | null = deviceStatus?.primary ? { ...deviceStatus.primary, run: primaryRuns[deviceStatus.primary.id]! } : null;
   // ---- Connected (D1.1b): the status sentence and the one primary action come from the authority's answers ------
   const compositionName = (id: string) => ready.loaded.library.entry(id)?.versions.at(-1)?.name;
   const cview =
@@ -2281,9 +2271,15 @@ export function LibraryWorkspace({
         return { id: "connected-reload", label: p.label, run: () => location.reload() };
     }
   })();
+  // Connected, the authority's answer is the status, said through the same function and nothing of this device beside
+  // it (D1.1b, N15).
+  const shownStatus =
+    cview && definition && entry
+      ? versionStatus({ version: factsOf(definition), protocol: a2uiVersion, draft: draftFacts, hasDraft: !!entry.draft, governed, protocolOnly, authority: { kind: cview.status.kind, sentence: cview.status.sentence, primary: connectedPrimary } })
+      : deviceStatus;
   const primary = cview ? connectedPrimary : devicePrimary;
-  const statusKind = cview ? cview.status.kind : standing?.kind;
-  const statusText = cview ? cview.status.sentence : statusSentence;
+  const statusKind = shownStatus?.kind;
+  const statusText = shownStatus?.sentence ?? "";
   const connectedBusy = !!cview && !!cstate?.busy;
   const toggleButton = (p: Panel) => {
     // The left toggle is named for what it shows now (5.2).
@@ -2295,92 +2291,6 @@ export function LibraryWorkspace({
       </button>
     );
   };
-  /**
-   * The picker's versions, newest first, each under its standing ("Approved in the sample", "Draft on this device"):
-   * every row carries its standing, and the closed picker names only the version, since the status sentence beside
-   * it says the standing once (W1 notes 3 and 4).
-   */
-  const versionOptions = (() => {
-    if (!entry) return null;
-    const newest = [...entry.versions].reverse();
-    const groups: Array<{ label: string; versions: CompositionDefinition[] }> = [];
-    for (const v of newest) {
-      const label = shortStanding(v);
-      const last = groups[groups.length - 1];
-      if (last && last.label === label) last.versions.push(v);
-      else groups.push({ label, versions: [v] });
-    }
-    return groups.map((g, i) => (
-      <optgroup key={`${i}-${g.label}`} label={g.label}>
-        {g.versions.map((v) => (
-          <option key={v.version} value={v.version}>
-            v{v.version}
-          </option>
-        ))}
-      </optgroup>
-    ));
-  })();
-  const bar = definition && entry && standing && (
-    <div className="cl-vbar" data-testid="version-bar">
-      {/* A phone's or tablet's way into the guide, which lives in the Compositions drawer, on a first visit: a line of
-          its own at the head of the version bar, before the picker (AC15; D1.1a's one accepted extra Tab stop). The
-          application bar carries identity and destinations only (V1). */}
-      {layout === "narrow" && destination === "library" && guide && (
-        <p className="cl-guide-strip" data-testid="first-run-strip">
-          <button className="cl-link" onClick={openGuide}>
-            New here? Try the guide
-          </button>
-        </p>
-      )}
-      <div className="cl-vbar__head">
-        <h2 id="cl-canvas-title" className="cl-title" tabIndex={-1} ref={canvasHeading}>
-          {definition.name}
-        </h2>
-        {/* One picker for every number of versions; each row carries that version's standing (item 1). */}
-        <label className="cl-version-select">
-          <span className="cl-sr">Version</span>
-          <select className="af-select cl-input" value={definition.version} onChange={(e) => persist({ ...prefs, version: Number(e.target.value), state: null })} data-testid="version-select">
-            {versionOptions}
-          </select>
-        </label>
-      </div>
-      {/* The one sentence that states this version's standing; it opens the one panel that details it (AC27). */}
-      <button ref={statusButton} className={`cl-status cl-status--${statusKind}${draftState === "fail" ? " cl-status--fail" : ""}`} onClick={openPublish} title="Details in the Publish panel" data-testid="version-status" data-standing={statusKind} data-checks={draftState ?? undefined} data-connected={cview ? "true" : undefined}>
-        <span className="cl-status__dot" aria-hidden="true" />
-        <span>{wrappingSentence(statusText)}</span>
-      </button>
-      {primary && (
-        <button className={`cl-tool${primary.tone === "quiet" ? "" : " cl-tool--primary"} cl-vbar__primary`} onClick={primary.run} disabled={connectedBusy && primary.id.startsWith("connected-")} data-primary="true" data-testid={primary.id}>
-          {primary.label}
-        </button>
-      )}
-      {layout !== "narrow" && testButton}
-      {layout !== "narrow" && versionMenuNode}
-      {layout === "narrow" ? (
-        // Both panel buttons end the bar, as on wider screens, so the picker, the status sentence and the primary
-        // action are the first Tab stops after the header (AC14).
-        <div className="cl-vbar__panels" role="group" aria-label="Panels">
-          {(["library", "inspector"] as Panel[]).map(toggleButton)}
-        </div>
-      ) : (
-        // The preview controls and the panel buttons end the bar together: when the bar wraps they move as one,
-        // and a panel button never sits on a row of its own.
-        <div className="cl-vbar__end">
-          <div className="cl-vbar__view">
-            {protocolControl(
-              <>
-                <span className="cl-preview-protocol__verb">Preview </span>A2UI
-              </>,
-            )}
-            {fitTool}
-          </div>
-          <div className="cl-toolbar__panels" role="group" aria-label="Panels">
-            {(["library", "inspector"] as Panel[]).map(toggleButton)}
-          </div>
-        </div>
-      )}
-    </div>
-  );
   const selectTool = (
     <button
       className="cl-tool"
@@ -2398,6 +2308,75 @@ export function LibraryWorkspace({
       <Icon name="select" />
       <span className="cl-tool__text">Select</span>
     </button>
+  );
+  /** The version menu's rows, newest first, each with its standing ("Approved in the sample", "Draft"): W1 notes 3 and 4. */
+  const versionRows = entry ? [...entry.versions].reverse().map((v) => ({ version: v.version, standing: shortStanding(v) })) : [];
+  const panelGroup = (className: string) => (
+    <div className={className} role="group" aria-label="Panels">
+      {(["library", "inspector"] as Panel[]).map(toggleButton)}
+    </div>
+  );
+  /**
+   * V3: the creative toolbar, one row from 1024 px. Identity (the title and the version menu), state (the one status
+   * and the one primary action), then the tools: Select, Undo and Redo while the inspector is closed, More, and the
+   * panels. First in reading and Tab order: the version menu, the status and the primary action are the first stops
+   * after the application bar (D1.1a, AC14).
+   */
+  const bar = definition && entry && standing && (
+    <div className="cl-vbar" data-testid="version-bar">
+      {/* A phone's or tablet's way into the guide, which lives in the Compositions drawer, on a first visit: a line of
+          its own at the head of the toolbar, before the version menu (AC15; D1.1a's one accepted extra Tab stop). The
+          application bar carries identity and destinations only (V1). */}
+      {layout === "narrow" && destination === "library" && guide && (
+        <p className="cl-guide-strip" data-testid="first-run-strip">
+          <button className="cl-link" onClick={openGuide}>
+            New here? Try the guide
+          </button>
+        </p>
+      )}
+      <div className="cl-vbar__head">
+        <h2 id="cl-canvas-title" className="cl-title" tabIndex={-1} ref={canvasHeading} title={definition.name}>
+          {definition.name}
+        </h2>
+        {/* V3.5: one menu button names the version on screen, lists every version with its standing, and holds what can
+            be done to this version. */}
+        <VersionMenu name={definition.name} current={definition.version} rows={versionRows} actions={versionActions} choose={(n) => persist({ ...prefs, version: n, state: null })} />
+      </div>
+      {/* The one sentence that states this version's standing; it opens where that standing is detailed (AC27, V3.4). */}
+      <button
+        ref={statusButton}
+        className={`cl-status cl-status--${statusKind}${draftState === "fail" ? " cl-status--fail" : ""}`}
+        onClick={openPublish}
+        title={publishTab ? "Details in the Publish panel" : "Details in Checks, under Approval"}
+        data-testid="version-status"
+        data-standing={statusKind}
+        data-checks={draftState ?? undefined}
+        data-connected={cview ? "true" : undefined}
+      >
+        <span className="cl-status__dot" aria-hidden="true" />
+        <span>{wrappingSentence(statusText)}</span>
+      </button>
+      {primary && (
+        <button className={`cl-tool${primary.tone === "quiet" ? "" : " cl-tool--primary"} cl-vbar__primary`} onClick={primary.run} disabled={connectedBusy && primary.id.startsWith("connected-")} data-primary="true" data-testid={primary.id}>
+          {primary.label}
+        </button>
+      )}
+      {layout === "narrow" ? (
+        // Both panel buttons end the toolbar, as on wider screens, so the version menu, the status and the primary
+        // action are the first Tab stops after the application bar (AC14).
+        panelGroup("cl-vbar__panels")
+      ) : (
+        // The toolbar's own tools end the row: More, then the panels. The canvas tools (Select, and Undo and Redo while
+        // the inspector is closed) stay on the examples' line, beside the examples they act on (C2, D1.1a review).
+        <div className="cl-vbar__end">
+          <MoreTools>
+            {fitTool}
+            {testButton}
+          </MoreTools>
+          {panelGroup("cl-toolbar__panels")}
+        </div>
+      )}
+    </div>
   );
   const toolbar = definition && entry && (
     <div className="cl-toolbar">
@@ -2455,9 +2434,17 @@ export function LibraryWorkspace({
           </span>
         </span>
         <div className="cl-toolbar__view">
-          {/* Item 9: the A2UI version is a preview control; approval names its own A2UI version. On a phone it sits
-              beside the example's outcome; on wider screens, in the canvas's own bar. */}
-          {layout === "narrow" && protocolControl("A2UI")}
+          {/* Item 9: the A2UI version is a preview control; approval names its own A2UI version. It sits beside the
+              example's outcome at every width (V3.3: on the examples' line, never hidden in More). */}
+          {protocolControl(
+            layout === "narrow" ? (
+              "A2UI"
+            ) : (
+              <>
+                <span className="cl-preview-protocol__verb">Preview </span>A2UI
+              </>
+            ),
+          )}
           {/* Undo and redo stay beside the canvas while the inspector is closed; with it open they move to its head,
               as on a phone, so the examples and the canvas tools keep one row at 1280 px (decision 26). */}
           {layout !== "narrow" && !open.inspector && historyControls}
@@ -2536,7 +2523,7 @@ export function LibraryWorkspace({
             restoredElsewhere={ready.restoredElsewhere.has(key) ? () => void restoreNow() : undefined}
             openRestore={() => {
               setLifecycle("restore");
-              setTab("publish");
+              setTab(publishTab ? "publish" : "checks");
               showInspector();
             }}
             selection={{ ids: selectedIds, primary: pickedId, selectMode: selectMode && !!elements, onPick: pickOnCanvas, label: "Click an element to select it" }}
@@ -2571,7 +2558,8 @@ export function LibraryWorkspace({
 
   // ---- Inspector --------------------------------------------------------------------------------------------
 
-  const tabs: Tab[] = definition?.status === "draft" ? ["design", "examples", "checks", "publish"] : ["design", "checks", "publish"];
+  // V3.4: a project has no Approval tab; its approval is a section of Checks. The Sample keeps Publish.
+  const tabs: Tab[] = [...(definition?.status === "draft" ? (["design", "examples", "checks"] as Tab[]) : (["design", "checks"] as Tab[])), ...(publishTab ? (["publish"] as Tab[]) : [])];
   const activeTab: Tab = tabs.includes(tab) ? tab : "design";
   const onTabKey = (e: ReactKeyboardEvent<HTMLButtonElement>) => {
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
@@ -2651,199 +2639,13 @@ export function LibraryWorkspace({
     </button>
   );
 
-  const inspector = (
-    <aside
-      id="cl-inspector"
-      className={`cl-panel cl-panel--inspector${open.inspector ? " cl-panel--open" : ""}`}
-      {...drawerProps("inspector")}
-      hidden={!open.inspector}
-      tabIndex={-1}
-      ref={(el) => void (panels.current.inspector = el)}
-      data-testid="inspector"
-    >
-      <div className="cl-panel__head">
-        <h2 className="cl-h" id="cl-inspector-title">
-          Inspector
-        </h2>
-        {open.inspector && historyControls}
-        {layout === "narrow" && open.inspector && versionMenuNode}
-        {/* J2: from 1280 px a designer may keep Structure open beside the inspector, in compact widths. */}
-        {layout === "medium" && pairable && (
-          <button
-            className="cl-tool cl-pairing"
-            aria-pressed={pairChosen}
-            onClick={() => {
-              const next = !pairChosen;
-              setPairChosen(next);
-              setOpen(next ? { library: true, inspector: true } : { library: false, inspector: open.inspector });
-              setAnnounce(next ? "Structure and the inspector stay open together, in compact widths." : "One side panel at a time.");
-            }}
-            data-testid="panels-both"
-            title={pairChosen ? "Show one panel at a time" : "Keep the left panel open beside the inspector"}
-          >
-            <Icon name="panels-both" />
-            <span>Side by side</span>
-          </button>
-        )}
-        {layout === "narrow" && (
-          <button className="cl-tool" onClick={() => closeDrawer("inspector")}>
-            Close
-          </button>
-        )}
-      </div>
-      {definition && (
-        <>
-          <p className="cl-crumbs" aria-label="Inspecting">
-            {definition.name} · v{definition.version}
-          </p>
-          <div className="cl-tabs" role="tablist" aria-label="Inspector views">
-            {tabs.map((t) => (
-              <button
-                key={t}
-                role="tab"
-                id={`cl-tab-${t}`}
-                aria-selected={activeTab === t}
-                aria-controls={`cl-tabpanel-${t}`}
-                tabIndex={activeTab === t ? 0 : -1}
-                className={`cl-tab${activeTab === t ? " cl-tab--on" : ""}`}
-                onClick={() => setTab(t)}
-                onKeyDown={onTabKey}
-                ref={(el) => void (tabRefs.current[t] = el)}
-                data-testid={`tab-${t}`}
-              >
-                {t === "design" ? (definition.status === "draft" ? "Details" : "Design") : t === "examples" ? "Examples" : t === "checks" ? "Checks" : isSample ? "Publish" : "Approval"}
-                {t === "checks" && check && checkCurrent && !check.approval ? <span className="cl-tab__flag"> · fails</span> : null}
-              </button>
-            ))}
-          </div>
-
-          {notice && (
-            <p className={`cl-notice cl-notice--${notice.tone}`} role={notice.tone === "bad" ? "alert" : "status"} data-testid="authoring-notice">
-              {notice.text}
-            </p>
-          )}
-          <div role="tabpanel" id="cl-tabpanel-design" aria-labelledby="cl-tab-design" hidden={activeTab !== "design"} data-testid="tabpanel-design">
-            {selectedTrail ? (
-              <ElementInspector
-                key={`${key}-${selectedTrail.at(-1)!.key}`}
-                definition={definition}
-                editable={definition.status === "draft" && governed}
-                trail={selectedTrail}
-                statesWith={statesOfSelected}
-                shownState={shownState}
-                onCanvas={elements ? selectedIds.length : instance ? null : 0}
-                item={itemContext}
-                edit={(e) => applyTracked(e, "Change to what it does")}
-                select={(k) => selectElement(k)}
-                stateLabel={stateName}
-                componentIds={selectedIds}
-                contract={contract}
-                content={contentApi}
-                contentStates={selection && editState ? statesShowing(definition, editState, selection.key) : []}
-                suggestId={uniqueId(definition, selectedTrail.at(-1)!.component ?? "element")}
-              />
-            ) : (
+  /**
+   * D1.1a, item 3: what details a version's standing, in device-only mode. It says what cannot happen here, and why; it
+   * offers no publication control and never simulates one. The Sample's Publish panel; in a project, the Approval
+   * section of Checks (V3.4), every statement and action unchanged.
+   */
+  const approvalSections = definition && (
             <>
-            {promotion && (
-              <div id="cl-promotion-section" data-testid="promotion-section">
-                <Section title="From a block">
-                  <PromotionDetails definition={definition} promotion={promotion} block={promotionBlock} editable={editable} ops={promotionOps} status={promoStatus} />
-                </Section>
-              </div>
-            )}
-            {definition.status === "draft" ? (
-              <>
-                <DetailsEditor key={key} definition={definition} edit={applyEdit} />
-                <ParametersEditor key={`${key}-p`} definition={definition} edit={applyEdit} />
-              </>
-            ) : (
-              <Section title="What it is">
-                <p className="cl-text">{definition.summary}</p>
-              </Section>
-            )}
-            {definition.status === "draft" && (
-              <p className="cl-dim cl-structure-note" data-testid="structure-note">To change, add, move or remove an element, or what a person types into it or what pressing it sends, select it on the canvas (Select) or in Structure.</p>
-            )}
-            <Section title="Data it needs">
-              <ul className="cl-plain">
-                {[...definition.parameters, ...definition.data].map((p) => (
-                  <li key={String(p.name)}>
-                    <strong>{sentence(humanize(String(p.name)))}</strong>: {typeLabel(p as Json)}
-                    {(p as Json).required ? "" : ", optional"}
-                  </li>
-                ))}
-              </ul>
-            </Section>
-            <Section title="States">
-              <div id="cl-states-section" />
-              <StatesEditor
-                definition={definition}
-                contract={contract}
-                palette={binding.referenceId}
-                editable={editable}
-                edit={applyEdit}
-                selected={listedState}
-                select={(id) => setStructureState(id)}
-                preview={(id) => {
-                  setStructureState(id);
-                  persist({ ...prefs, state: id });
-                }}
-              />
-            </Section>
-            <Section title="What actions do">
-              <ActionFlow definition={definition} editable={editable} edit={applyEdit} inspect={(name) => selectElement(`#${definition.actions.find((a) => a.name === name)!.node}`)} />
-            </Section>
-            {definition.inputs.length > 0 && (
-              <Section title="What a person can type">
-                <ul className="cl-plain">
-                  {definition.inputs.map((i) => (
-                    <li key={i.name}>
-                      <button className="cl-link" onClick={() => selectElement(`#${i.node}`)} data-testid={`inspect-input-${i.name}`}>
-                        <strong>{sentence(humanize(i.name))}</strong>
-                      </button>
-                      {i.required ? "" : ", optional"}
-                      {i.sensitive ? ". Private: used once for its action, never kept or shown" : ""}
-                    </li>
-                  ))}
-                </ul>
-              </Section>
-            )}
-                      </>
-            )}
-</div>
-
-          <div role="tabpanel" id="cl-tabpanel-publish" aria-labelledby="cl-tab-publish" hidden={activeTab !== "publish"} data-testid="tabpanel-publish">
-            {/* D1.1b: connected to the local test authority, this panel draws only from the authority's answers. */}
-            {cview && connection && cstate ? (
-              <ConnectedPanel
-                conn={connection}
-                state={cstate}
-                def={definition}
-                name={definition.name}
-                place={cview.place}
-                protocol={a2uiVersion}
-                asksPrivate={declaresPrivate(definition)}
-                deviceSha={connectedTarget?.sha || undefined}
-                draftDetails={draftDetails}
-                versionsList={
-                  <>
-                    {versionsList}
-                    {openDraftButton}
-                  </>
-                }
-                names={compositionName}
-                open={openConnected}
-                notify={notifyConnected}
-                onOpenVersion={(v) => persist({ ...prefs, version: v, scenario: null, state: null })}
-                onAgents={(group, key) => {
-                  chooseAgents(group, key);
-                  setDestination("agents");
-                }}
-              />
-            ) : (
-            <>
-            {/* D1.1a, item 3: the one panel that details a version's standing, in device-only mode. It says what cannot
-                happen here, and why; it offers no publication control and never simulates one. */}
             <Section title="This version">
               <p className="cl-text" data-testid="publish-this-version">
                 {definition.status === "draft"
@@ -2874,7 +2676,9 @@ export function LibraryWorkspace({
               <p className="cl-dim" data-testid="approval-scope">
                 {isSample
                   ? <>Approval here is on this device only. It lets the Playground use a version; it is not an authority&rsquo;s approval.</>
-                  : <>Approval here is on this device only: a person&rsquo;s decision, kept in this browser for this project. It is not an authority&rsquo;s approval.</>}
+                  : // V3 (decision 12): where the project is kept is the bar's marker's to say ("This device only"), once
+                    // per screen (V2.4); now that this line shares Checks with the rest of the workspace it does not repeat it.
+                    <>Approval here is on this device only: a person&rsquo;s decision for this project. It is not an authority&rsquo;s approval.</>}
               </p>
               <dl className="cl-kv cl-approvals" data-testid="approval-by-version">
                 {(["0.9.1", "1.0"] as A2uiProtocol[]).map((line) => {
@@ -3040,8 +2844,202 @@ export function LibraryWorkspace({
             </Section>
             )}
             </>
+  );
+
+  const inspector = (
+    <aside
+      id="cl-inspector"
+      className={`cl-panel cl-panel--inspector${open.inspector ? " cl-panel--open" : ""}`}
+      {...drawerProps("inspector")}
+      hidden={!open.inspector}
+      tabIndex={-1}
+      ref={(el) => void (panels.current.inspector = el)}
+      data-testid="inspector"
+    >
+      <div className="cl-panel__head">
+        <h2 className="cl-h" id="cl-inspector-title">
+          Inspector
+        </h2>
+        {open.inspector && historyControls}
+        {/* J2: from 1280 px a designer may keep Structure open beside the inspector, in compact widths. */}
+        {layout === "medium" && pairable && (
+          <button
+            className="cl-tool cl-pairing"
+            aria-pressed={pairChosen}
+            onClick={() => {
+              const next = !pairChosen;
+              setPairChosen(next);
+              setOpen(next ? { library: true, inspector: true } : { library: false, inspector: open.inspector });
+              setAnnounce(next ? "Structure and the inspector stay open together, in compact widths." : "One side panel at a time.");
+            }}
+            data-testid="panels-both"
+            title={pairChosen ? "Show one panel at a time" : "Keep the left panel open beside the inspector"}
+          >
+            <Icon name="panels-both" />
+            <span>Side by side</span>
+          </button>
+        )}
+        {layout === "narrow" && (
+          <button className="cl-tool" onClick={() => closeDrawer("inspector")}>
+            Close
+          </button>
+        )}
+      </div>
+      {definition && (
+        <>
+          <p className="cl-crumbs" aria-label="Inspecting">
+            {definition.name} · v{definition.version}
+          </p>
+          <div className="cl-tabs" role="tablist" aria-label="Inspector views">
+            {tabs.map((t) => (
+              <button
+                key={t}
+                role="tab"
+                id={`cl-tab-${t}`}
+                aria-selected={activeTab === t}
+                aria-controls={`cl-tabpanel-${t}`}
+                tabIndex={activeTab === t ? 0 : -1}
+                className={`cl-tab${activeTab === t ? " cl-tab--on" : ""}`}
+                onClick={() => setTab(t)}
+                onKeyDown={onTabKey}
+                ref={(el) => void (tabRefs.current[t] = el)}
+                data-testid={`tab-${t}`}
+              >
+                {t === "design" ? (definition.status === "draft" ? "Details" : "Design") : t === "examples" ? "Examples" : t === "checks" ? "Checks" : isSample ? "Publish" : "Approval"}
+                {t === "checks" && check && checkCurrent && !check.approval ? <span className="cl-tab__flag"> · fails</span> : null}
+              </button>
+            ))}
+          </div>
+
+          {notice && (
+            <p className={`cl-notice cl-notice--${notice.tone}`} role={notice.tone === "bad" ? "alert" : "status"} data-testid="authoring-notice">
+              {notice.text}
+            </p>
+          )}
+          <div role="tabpanel" id="cl-tabpanel-design" aria-labelledby="cl-tab-design" hidden={activeTab !== "design"} data-testid="tabpanel-design">
+            {selectedTrail ? (
+              <ElementInspector
+                key={`${key}-${selectedTrail.at(-1)!.key}`}
+                definition={definition}
+                editable={definition.status === "draft" && governed}
+                trail={selectedTrail}
+                statesWith={statesOfSelected}
+                shownState={shownState}
+                onCanvas={elements ? selectedIds.length : instance ? null : 0}
+                item={itemContext}
+                edit={(e) => applyTracked(e, "Change to what it does")}
+                select={(k) => selectElement(k)}
+                stateLabel={stateName}
+                componentIds={selectedIds}
+                contract={contract}
+                content={contentApi}
+                contentStates={selection && editState ? statesShowing(definition, editState, selection.key) : []}
+                suggestId={uniqueId(definition, selectedTrail.at(-1)!.component ?? "element")}
+              />
+            ) : (
+            <>
+            {promotion && (
+              <div id="cl-promotion-section" data-testid="promotion-section">
+                <Section title="From a block">
+                  <PromotionDetails definition={definition} promotion={promotion} block={promotionBlock} editable={editable} ops={promotionOps} status={promoStatus} />
+                </Section>
+              </div>
+            )}
+            {definition.status === "draft" ? (
+              <>
+                <DetailsEditor key={key} definition={definition} edit={applyEdit} />
+                <ParametersEditor key={`${key}-p`} definition={definition} edit={applyEdit} />
+              </>
+            ) : (
+              <Section title="What it is">
+                <p className="cl-text">{definition.summary}</p>
+              </Section>
+            )}
+            {definition.status === "draft" && (
+              <p className="cl-dim cl-structure-note" data-testid="structure-note">To change, add, move or remove an element, or what a person types into it or what pressing it sends, select it on the canvas (Select) or in Structure.</p>
+            )}
+            <Section title="Data it needs">
+              <ul className="cl-plain">
+                {[...definition.parameters, ...definition.data].map((p) => (
+                  <li key={String(p.name)}>
+                    <strong>{sentence(humanize(String(p.name)))}</strong>: {typeLabel(p as Json)}
+                    {(p as Json).required ? "" : ", optional"}
+                  </li>
+                ))}
+              </ul>
+            </Section>
+            <Section title="States">
+              <div id="cl-states-section" />
+              <StatesEditor
+                definition={definition}
+                contract={contract}
+                palette={binding.referenceId}
+                editable={editable}
+                edit={applyEdit}
+                selected={listedState}
+                select={(id) => setStructureState(id)}
+                preview={(id) => {
+                  setStructureState(id);
+                  persist({ ...prefs, state: id });
+                }}
+              />
+            </Section>
+            <Section title="What actions do">
+              <ActionFlow definition={definition} editable={editable} edit={applyEdit} inspect={(name) => selectElement(`#${definition.actions.find((a) => a.name === name)!.node}`)} />
+            </Section>
+            {definition.inputs.length > 0 && (
+              <Section title="What a person can type">
+                <ul className="cl-plain">
+                  {definition.inputs.map((i) => (
+                    <li key={i.name}>
+                      <button className="cl-link" onClick={() => selectElement(`#${i.node}`)} data-testid={`inspect-input-${i.name}`}>
+                        <strong>{sentence(humanize(i.name))}</strong>
+                      </button>
+                      {i.required ? "" : ", optional"}
+                      {i.sensitive ? ". Private: used once for its action, never kept or shown" : ""}
+                    </li>
+                  ))}
+                </ul>
+              </Section>
+            )}
+                      </>
+            )}
+</div>
+
+          {publishTab && (
+          <div role="tabpanel" id="cl-tabpanel-publish" aria-labelledby="cl-tab-publish" hidden={activeTab !== "publish"} data-testid="tabpanel-publish">
+            {/* D1.1b: connected to the local test authority, this panel draws only from the authority's answers. */}
+            {cview && connection && cstate ? (
+              <ConnectedPanel
+                conn={connection}
+                state={cstate}
+                def={definition}
+                name={definition.name}
+                place={cview.place}
+                protocol={a2uiVersion}
+                asksPrivate={declaresPrivate(definition)}
+                deviceSha={connectedTarget?.sha || undefined}
+                draftDetails={draftDetails}
+                versionsList={
+                  <>
+                    {versionsList}
+                    {openDraftButton}
+                  </>
+                }
+                names={compositionName}
+                open={openConnected}
+                notify={notifyConnected}
+                onOpenVersion={(v) => persist({ ...prefs, version: v, scenario: null, state: null })}
+                onAgents={(group, key) => {
+                  chooseAgents(group, key);
+                  setDestination("agents");
+                }}
+              />
+            ) : (
+              approvalSections
             )}
           </div>
+          )}
 
           {definition.status === "draft" && (
             <div role="tabpanel" id="cl-tabpanel-examples" aria-labelledby="cl-tab-examples" hidden={activeTab !== "examples"} data-testid="tabpanel-examples">
@@ -3083,7 +3081,7 @@ export function LibraryWorkspace({
                   Checks fail under {rules}: {failing.map(nameOf).join(", ")} {failing.length === 1 ? "does" : "do"} not behave as expected. Nothing runs from this version under these rules.
                 </p>
               )}
-              {definition.status === "draft" && (
+              {definition.status === "draft" && publishTab && (
                 <p className="cl-dim" data-testid="draft-check-note">
                   Still a draft: passing checks does not approve it for agents. Approving a version is a separate, explicit decision.
                 </p>
@@ -3135,6 +3133,12 @@ export function LibraryWorkspace({
                 </p>
               )}
             </Section>
+            {!publishTab && (
+              // V3.4: a project's approval, after the checks it follows. The status opens the inspector here.
+              <div className="cl-approval" id="cl-approval-section" data-testid="approval-section">
+                {approvalSections}
+              </div>
+            )}
             <Section title="Show a specific state">
               <label className="cl-label" htmlFor="cl-state">
                 State
@@ -3408,9 +3412,40 @@ export function LibraryWorkspace({
       </Frame>
     );
 
+  // ---- V3.8: both panels, and resizing ------------------------------------------------------------------------
+  // Wherever the panels sit beside the canvas, each has a handle on its inner edge: dragged, or moved with the arrow
+  // keys, Home and End. Each keeps within its own bounds, and both together leave the canvas its minimum.
+  const resizable = layout !== "narrow";
+  const defaultWidth = (p: Panel) => (p === "library" ? (paired ? 248 : 280) : paired ? 312 : 340);
+  const rawWidth = (p: Panel) => Math.min(PANEL_BOUNDS[p][1], Math.max(PANEL_BOUNDS[p][0], panelWidth[p] ?? defaultWidth(p)));
+  const boundsOf = (p: Panel): [number, number] => {
+    const [min, max] = PANEL_BOUNDS[p];
+    const other: Panel = p === "library" ? "inspector" : "library";
+    const beside = open[other] ? rawWidth(other) : 0;
+    return [min, Math.max(min, Math.min(max, room - beside - CANVAS_MIN))];
+  };
+  const sizeOf = (p: Panel) => {
+    const [min, max] = boundsOf(p);
+    return Math.min(max, Math.max(min, rawWidth(p)));
+  };
+  const handle = (p: Panel) => {
+    const [min, max] = boundsOf(p);
+    return (
+      <ResizeHandle
+        key={`resize-${p}`}
+        panel={p}
+        name={p === "library" ? `${leftView === "structure" ? "Structure" : "Compositions"} panel width` : "Inspector width"}
+        width={sizeOf(p)}
+        min={min}
+        max={max}
+        set={(w) => setPanelWidth((was) => ({ ...was, [p]: Math.min(max, Math.max(min, Math.round(w))) }))}
+      />
+    );
+  };
+
   return (
     <CheckRun.Provider value={checkRun}>
-    <Frame layout={layout} mode={frameMode} top={headerHeight} sample={isSample} open={open} paired={paired} dest="library">
+    <Frame layout={layout} mode={frameMode} top={headerHeight} sample={isSample} open={open} paired={paired} dest="library" widths={resizable ? { library: panelWidth.library === null ? null : sizeOf("library"), inspector: panelWidth.inspector === null ? null : sizeOf("inspector") } : undefined}>
       {header}
       <h1 className="cl-sr">Composition Library</h1>
       {layout === "narrow" && (open.library || open.inspector) && <div className="cl-scrim" aria-hidden="true" onClick={() => closeDrawer(open.library ? "library" : "inspector")} />}
@@ -3418,7 +3453,9 @@ export function LibraryWorkspace({
           first stops after the header, whichever panels are open. It sits above the canvas, beside the panels. */}
       {bar}
       {libraryPanel}
+      {resizable && open.library && handle("library")}
       {canvas}
+      {resizable && open.inspector && handle("inspector")}
       {inspector}
       {approving && definition && (
         <ApproveDialog
@@ -3967,7 +4004,7 @@ function describeChanges(base: CompositionDefinition, draft: CompositionDefiniti
   return out;
 }
 
-function Frame({ layout, mode, top, open, paired = false, dest, sample, children }: { layout: Layout; mode: "fixed" | "flow"; top: number; open: Record<Panel, boolean>; paired?: boolean; dest?: Destination; sample: boolean; children: ReactNode }) {
+function Frame({ layout, mode, top, open, paired = false, dest, sample, widths, children }: { layout: Layout; mode: "fixed" | "flow"; top: number; open: Record<Panel, boolean>; paired?: boolean; dest?: Destination; sample: boolean; widths?: Record<Panel, number | null>; children: ReactNode }) {
   return (
     <div
       className="cl"
@@ -3979,13 +4016,70 @@ function Frame({ layout, mode, top, open, paired = false, dest, sample, children
       data-pair={paired ? "on" : undefined}
       data-dest={dest}
       data-context={sample ? "sample" : "project"}
-      style={{ ["--cl-top" as string]: `${top}px` }}
+      style={{
+        ["--cl-top" as string]: `${top}px`,
+        ...(widths?.library ? { ["--cl-panel-l" as string]: `${widths.library}px` } : {}),
+        ...(widths?.inspector ? { ["--cl-panel-r" as string]: `${widths.inspector}px` } : {}),
+      }}
     >
       <style>{CSS}</style>
       {CONNECTED_CSS ? <style>{CONNECTED_CSS}</style> : null}
       {AGENTS_CSS ? <style>{AGENTS_CSS}</style> : null}
       <div className="cl-body">{children}</div>
     </div>
+  );
+}
+
+/**
+ * V3.8: a side panel's handle, a window splitter (WAI-ARIA APG): a focusable separator whose value is the panel's width.
+ * The arrow keys move it 16 px (48 with Shift) towards or away from the panel, Home and End to its bounds; a pointer
+ * drags it. The library's handle is on its right edge, the inspector's on its left.
+ */
+function ResizeHandle({ panel, name, width, min, max, set }: { panel: Panel; name: string; width: number; min: number; max: number; set: (w: number) => void }) {
+  const sign = panel === "library" ? 1 : -1;
+  const drag = useRef<{ x: number; w: number } | null>(null);
+  const [dragging, setDragging] = useState(false);
+  return (
+    <div
+      role="separator"
+      aria-orientation="vertical"
+      aria-label={name}
+      aria-controls={`cl-${panel}`}
+      aria-valuenow={width}
+      aria-valuemin={min}
+      aria-valuemax={max}
+      tabIndex={0}
+      className={`cl-resize cl-resize--${panel}`}
+      data-dragging={dragging || undefined}
+      title={`${name}: drag, or use the arrow keys`}
+      onKeyDown={(e) => {
+        const step = e.shiftKey ? 48 : 16;
+        const next = e.key === "ArrowRight" ? width + sign * step : e.key === "ArrowLeft" ? width - sign * step : e.key === "Home" ? min : e.key === "End" ? max : null;
+        if (next === null) return;
+        e.preventDefault();
+        set(next);
+      }}
+      onPointerDown={(e) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        e.currentTarget.setPointerCapture(e.pointerId);
+        drag.current = { x: e.clientX, w: width };
+        setDragging(true);
+      }}
+      onPointerMove={(e) => {
+        if (drag.current) set(drag.current.w + sign * (e.clientX - drag.current.x));
+      }}
+      onPointerUp={(e) => {
+        drag.current = null;
+        setDragging(false);
+        if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
+      }}
+      onPointerCancel={() => {
+        drag.current = null;
+        setDragging(false);
+      }}
+      data-testid={`resize-${panel}`}
+    />
   );
 }
 
@@ -4129,12 +4223,39 @@ const CSS = withWorkspaceChoices(`
 .cl-toolbar__edit { margin: 0; font-size: 13px; line-height: 1.4; color: var(--green-bright); }
 .cl-toolbar__edit--bad { color: var(--err, #d9826b); }
 .cl-draft__next { font-size: 13px; padding: 0 6px; gap: 4px; }
-.cl-vmenu { position: relative; margin-left: 4px; }
-.cl-panel__head .cl-vmenu { margin-left: auto; }
-.cl-vmenu summary { list-style: none; display: inline-flex; align-items: center; justify-content: center; min-width: var(--cl-target); min-height: var(--cl-target); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; color: var(--fg-body); }
-.cl-vmenu summary::-webkit-details-marker { display: none; }
-.cl-vmenu__pop { position: absolute; z-index: 20; top: calc(100% + 6px); right: 0; min-width: 240px; padding: 8px; background: var(--bg-1); border: 1px solid var(--line); border-radius: 4px; box-shadow: var(--shadow-menu); display: grid; gap: 6px; }
-.cl-vmenu__pop .cl-tool { justify-content: flex-start; }
+/* V3.5: the version menu, a menu button beside the title. Its popup opens under it, held inside the window. */
+.cl-vmenu { position: relative; flex: none; }
+.cl-vmenu__button { display: inline-flex; align-items: center; gap: 2px; min-height: var(--cl-target); min-width: var(--cl-target); padding: 0 4px 0 9px; font: inherit; font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--fg); background: var(--bg-1); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; white-space: nowrap; }
+.cl-vmenu__button:hover { border-color: var(--fg-faint); }
+.cl-vmenu__button[aria-expanded="true"] { border-color: var(--green); }
+.cl-vmenu__chevron { transform: rotate(90deg); color: var(--fg-dim); }
+.cl-vmenu__pop { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; min-width: 260px; max-width: calc(100vw - 32px); padding: 4px; background: var(--bg-1); border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--shadow-menu); display: grid; gap: 0; }
+.cl-vmenu__item { display: flex; align-items: center; gap: 8px; min-height: var(--cl-target); padding: 0 12px 0 6px; font: inherit; font-size: 13px; text-align: left; color: var(--fg-body); background: transparent; border: 0; border-radius: 4px; cursor: pointer; white-space: nowrap; }
+.cl-vmenu__item:hover, .cl-vmenu__item:focus-visible { background: color-mix(in oklab, var(--fg) 8%, transparent); color: var(--fg); outline-offset: -2px; }
+.cl-vmenu__item[aria-checked="true"] { color: var(--fg); }
+.cl-vmenu__check { display: inline-flex; width: 16px; color: var(--green-bright); }
+.cl-vmenu__v { min-width: 2.2em; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--fg); }
+.cl-vmenu__standing { color: var(--fg-dim); }
+.cl-vmenu__item[aria-checked="true"] .cl-vmenu__standing { color: var(--fg-body); }
+.cl-vmenu__item--action { padding-left: 30px; }
+.cl-vmenu__sep { height: 1px; margin: 4px 6px; background: var(--line-soft); }
+/* V3.3: More, the toolbar's secondary tools; a disclosure of ordinary buttons, each with its name. */
+.cl-more { position: relative; flex: none; }
+.cl-more__pop { position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; min-width: 200px; padding: 4px; background: var(--bg-1); border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--shadow-menu); display: grid; gap: 2px; }
+.cl-more__pop[hidden] { display: none; }
+.cl-more__pop .cl-tool { justify-content: flex-start; width: 100%; padding: 0 10px; border-color: transparent; margin: 0; }
+.cl-more__pop .cl-tool[aria-pressed="true"] { border-color: var(--line); }
+.cl-vbar .cl-more__pop .cl-tool__text, .cl-vbar .cl-more__pop .cl-test-pg__rest { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+/* V3.8: a panel's handle, on its inner edge; a line shows on hover, focus and while dragging. */
+.cl-resize { position: relative; z-index: 8; width: 8px; align-self: stretch; cursor: col-resize; touch-action: none; }
+.cl-resize--library { grid-column: 1; grid-row: 1 / -1; justify-self: end; margin-right: -4px; }
+.cl-resize--inspector { grid-column: 3; grid-row: 1 / -1; justify-self: start; margin-left: -4px; }
+.cl-resize::after { content: ""; position: absolute; top: 0; bottom: 0; left: 3px; width: 2px; background: transparent; transition: background 0.12s; }
+.cl-resize:hover::after, .cl-resize[data-dragging]::after { background: var(--fg-faint); }
+.cl-resize:focus-visible { outline: none; }
+.cl-resize:focus-visible::after { background: var(--green-bright); }
+/* V3.4: a project's approval, after its checks. */
+.cl-approval { border-top: 1px solid var(--line-soft); margin-top: 4px; padding-top: 4px; }
 .cl-lifecycle-over { margin-bottom: 12px; }
 /* States and what actions do (slices A and B). */
 .cl-states { display: grid; gap: 10px; }
@@ -4293,15 +4414,23 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
 .cl[data-dest="library"] .cl-canvas { grid-row: 2; }
 .cl-vbar { grid-column: 2; grid-row: 1; container: vbar / inline-size; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; padding: 8px max(16px, env(safe-area-inset-left)) 4px; background: var(--bg); }
 .cl-vbar__end { display: flex; align-items: center; gap: 6px; margin-left: auto; }
-.cl-vbar__view { display: flex; align-items: center; gap: 4px; }
 .cl[data-layout="narrow"] .cl-vbar { grid-column: 1; }
 .cl[data-layout="narrow"][data-dest="library"] .cl-canvas { grid-row: 2; }
 .cl-title { font-family: var(--sans); font-weight: 600; color: var(--fg); font-size: 20px; margin: 0; outline: none; line-height: 1.2; white-space: nowrap; }
-.cl-vbar .cl-version-select select { min-width: 0; max-width: 100%; }
 .cl-status { display: inline-flex; align-items: center; gap: 6px; min-height: var(--cl-target); padding: 2px 10px 2px 8px; font: inherit; font-size: 13px; line-height: 1.25; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 16px; cursor: pointer; text-align: left; min-width: 0; }
-/* The status sentence gives way first: on a tight bar it wraps onto a second line of its own, so the bar's
-   controls stay on the title's line instead of moving to a row of their own (decision 26: the canvas position). */
-.cl:not([data-layout="narrow"]) .cl-vbar > .cl-status { flex: 1 1 150px; max-width: max-content; }
+/* V3.3: from 1024 px the toolbar is one row, and it never wraps. On a tight bar the composition's name gives way
+   first, with an ellipsis, down to 5em (its full name is its tooltip, the list's and the inspector's); only then does
+   the status sentence wrap inside its pill, so its words are never cut. The name is the document's label,
+   17 px, not a page heading: it does not compete with the status and the primary action beside it. A wrapped status
+   breaks "pretty" (no word alone on its last line), so its pill fits its first line (V3 inspection, section 8).
+   The order is strict: the name's flex basis is zero, so while it is above its minimum it is all that gives way, and
+   the status keeps its whole width. With shrink factors alone (the name's 1000, the status's 1) the status took its
+   share of any shortfall, a fraction of a pixel, and that was enough to wrap it (decision 14). */
+.cl:not([data-layout="narrow"]) .cl-vbar > .cl-status { flex: 0 1 auto; max-width: max-content; min-width: 7.5em; }
+.cl-vbar > .cl-status > span:last-child { text-wrap: pretty; }
+.cl:not([data-layout="narrow"]) .cl-vbar { flex-wrap: nowrap; }
+.cl:not([data-layout="narrow"]) .cl-vbar .cl-title { flex: 1 1 0%; max-width: max-content; min-width: 5em; overflow: hidden; text-overflow: ellipsis; font-size: 17px; }
+.cl:not([data-layout="narrow"]) .cl-vbar > .cl-vbar__primary, .cl-vbar__end { flex: none; }
 .cl-status:hover { border-color: var(--fg-faint); }
 .cl-status > span:last-child { overflow-wrap: anywhere; }
 .cl-status__dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--fg-dim); }
@@ -4314,12 +4443,11 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
 .cl-toolbar__row--tools { flex-wrap: wrap; }
 .cl-preview-protocol { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--fg-dim); white-space: nowrap; margin-right: 4px; }
 .cl-preview-protocol select { width: auto; min-height: var(--cl-target); font-size: 13px; padding: 0 6px; field-sizing: content; }
-.cl-vbar .cl-version-select select { field-sizing: content; }
 @container vbar (max-width: 1320px) {
   /* A narrower bar keeps the panel and view buttons' icons; their names stay for assistive technology and as
      tooltips, and the A2UI control its short name. */
   .cl-vbar .cl-tool__text, .cl-preview-protocol__verb { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .cl-vbar .cl-toggle, .cl-vbar__view .cl-tool { padding: 0; }
+  .cl-vbar .cl-toggle { padding: 0; }
 }
 @container vbar (max-width: 1000px) {
   /* "Test", as in the wireframe (W1); the button's name stays "Test in Playground" for assistive technology. */
@@ -4334,8 +4462,15 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
 .cl:not([data-layout="narrow"]) .cl-toolbar > .cl-toolbar__row--tools { flex: 1 0 auto; min-height: var(--cl-target); }
 @container canvas (max-width: 1100px) {
   /* The examples speak for themselves here, so their outcome keeps their row; their group keeps its name for
-     assistive technology. */
-  .cl-toolbar__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+     assistive technology. The A2UI control keeps its short name. */
+  .cl-toolbar__label, .cl-toolbar .cl-preview-protocol__verb { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+/* V3: on a tablet the examples' line is one row too: the examples, Select, the example's outcome and its A2UI version. */
+@container canvas (min-width: 600px) {
+  .cl[data-layout="narrow"] .cl-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  .cl[data-layout="narrow"] .cl-toolbar > :not(.cl-toolbar__row) { flex: 1 1 100%; }
+  .cl[data-layout="narrow"] .cl-toolbar > .cl-toolbar__row--examples { flex: 1000 1 0%; min-width: min(100%, 12rem); }
+  .cl[data-layout="narrow"] .cl-toolbar > .cl-toolbar__row--tools { flex: 1 0 auto; }
 }
 @container canvas (max-width: 1260px) {
   /* Narrower canvases keep the view controls' icons; their names stay for assistive technology and as tooltips. */
@@ -4361,7 +4496,7 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
    the bar as they do on wider screens. They come last in the reading and Tab order, so the picker, the status and
    the primary action are the first stops after the header (AC14); on a phone-width bar they are drawn at the end
    of the first row, so a long status never pushes them onto a row of their own. */
-.cl[data-layout="narrow"] .cl-vbar { padding: 4px max(16px, env(safe-area-inset-left)); }
+.cl[data-layout="narrow"] .cl-vbar { padding: 4px max(16px, env(safe-area-inset-left)) 2px; gap: 4px 6px; }
 .cl[data-layout="narrow"] .cl-vbar__head { display: flex; align-items: center; gap: 6px; flex: 0 1 auto; min-width: 0; }
 .cl[data-layout="narrow"] .cl-vbar__panels { display: flex; gap: 6px; margin-left: auto; flex: none; }
 @container vbar (max-width: 560px) {
@@ -4372,10 +4507,8 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
    platform's text metrics (hinted text is a few pixels wider), wrapping inside its own 44 px pill, so the action
    never moves to a row of its own and the canvas never moves down by one (AC15). */
 .cl[data-layout="narrow"] .cl-vbar > .cl-status { flex: 1 1 120px; max-width: max-content; }
-.cl[data-layout="narrow"] .cl-vbar > .cl-status > span:last-child { text-wrap: balance; }
 .cl-keep { white-space: nowrap; }
 .cl[data-layout="narrow"] .cl-vbar .cl-title { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 18px; }
-.cl[data-layout="narrow"] .cl-vbar .cl-version-select select { width: auto; }
 .cl[data-layout="narrow"] .cl-toolbar__row--tools { flex-wrap: nowrap; }
 .cl[data-layout="narrow"] .cl-toolbar__row--examples > .cl-tool { flex: none; padding: 0; }
 .cl[data-layout="narrow"] .cl-toolbar__row--examples > .cl-tool .cl-tool__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -4486,6 +4619,14 @@ p.cl-ok, p.cl-bad, p.cl-warn { font-size: 14px; line-height: 1.5; margin: 0 0 8p
 .cl-action { position: sticky; bottom: 12px; z-index: 5; display: flex; gap: 12px; align-items: center; justify-content: space-between; max-width: 760px; margin: 12px auto 0; padding: 10px 12px; border: 1px solid var(--line); border-left: 3px solid var(--fg-dim); border-radius: 4px; background: var(--bg-1); box-shadow: var(--shadow-menu); font-size: 14px; line-height: 1.5; }
 .cl-action p { margin: 0; min-width: 0; }
 .cl-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); margin: 6px 0 4px; }
+/* V3 inspection: the inspector's tabs stay in view while its content scrolls, so a section reached from elsewhere (the
+   Approval section from the status, a block's promotion report, the states) is read under the tab it belongs to, and
+   its own heading lands just below the tabs, not under them. They stick at the panel's edge, above its 14 px padding:
+   stuck inside it, the line scrolling past showed cut in half above them (V3 inspection, decision 16). A section
+   reached from elsewhere stops 7 px below them: tabs 33 px tall on a desktop, 45 px on a phone. */
+.cl-panel--inspector .cl-tabs { position: sticky; top: -14px; z-index: 3; background: var(--bg-1); }
+#cl-approval-section, #cl-promotion-section, #cl-states-section { scroll-margin-top: 40px; }
+.cl[data-layout="narrow"] :is(#cl-approval-section, #cl-promotion-section, #cl-states-section) { scroll-margin-top: 52px; }
 .cl-tab { font: inherit; font-size: 14px; min-height: var(--cl-target); padding: 0 12px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--fg-dim); cursor: pointer; margin-bottom: -1px; }
 .cl-tab--on { color: var(--fg); border-bottom-color: var(--fg); }
 .cl-tab__flag { color: var(--err, #d9826b); }
@@ -4525,15 +4666,19 @@ p.cl-ok, p.cl-bad, p.cl-warn { font-size: 14px; line-height: 1.5; margin: 0 0 8p
   .cl-switched .cl-tool { min-height: 44px; }
   .cl-corpus__bar label { flex: 1 1 100%; }
   .cl-corpus__bar select { flex: 1; min-height: 44px; }
-  .cl-toolbar { padding: 4px 0; gap: 6px; }
-  .cl-board { padding-top: 6px; }
+  .cl-toolbar { padding: 2px 0 4px; gap: 4px; }
+  .cl-board { padding-top: 4px; }
+  /* The examples' row is as tall as its 44 px targets: the room their focus ring needs is drawn over the gap. */
+  .cl-chips { margin: -2px; }
   .cl-title { font-size: 18px; }
   .cl-toolbar__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  /* On a phone the examples are swiped; faded edges and a chevron show there are more. */
-  .cl-chips-wrap[data-more-end]::after, .cl-chips-wrap[data-more-start]::before { position: absolute; top: 0; bottom: 0; width: 36px; pointer-events: none; display: flex; align-items: center; font-size: 18px; color: var(--fg); }
-  .cl-chips-wrap[data-more-end]::after { content: "›"; right: 0; justify-content: flex-end; padding-right: 2px; background: linear-gradient(to right, transparent, var(--bg) 70%); }
-  .cl-chips-wrap[data-more-start]::before { content: "‹"; left: 0; z-index: 1; padding-left: 2px; background: linear-gradient(to left, transparent, var(--bg) 70%); }
 }
+/* On a phone or a tablet the examples are swiped; faded edges and a chevron show there are more. Until V3 this was the
+   phone's alone: a tablet's examples wrapped. V3 put a tablet's examples' line on one row, so its examples scroll too,
+   and without these the Sample's last two were out of sight with nothing to say so (V3, decision 17). */
+.cl[data-layout="narrow"] .cl-chips-wrap[data-more-end]::after, .cl[data-layout="narrow"] .cl-chips-wrap[data-more-start]::before { position: absolute; top: 0; bottom: 0; width: 36px; pointer-events: none; display: flex; align-items: center; font-size: 18px; color: var(--fg); }
+.cl[data-layout="narrow"] .cl-chips-wrap[data-more-end]::after { content: "›"; right: 0; justify-content: flex-end; padding-right: 2px; background: linear-gradient(to right, transparent, var(--bg) 70%); }
+.cl[data-layout="narrow"] .cl-chips-wrap[data-more-start]::before { content: "‹"; left: 0; z-index: 1; padding-left: 2px; background: linear-gradient(to left, transparent, var(--bg) 70%); }
 @media (prefers-reduced-motion: reduce) { .cl * { transition: none !important; } }
 /* Advanced authoring: Structure, canvas selection and the element inspector. Chrome only: the selection layer
    sits beside the canvas frame, so nothing inside the canvas is restyled. */

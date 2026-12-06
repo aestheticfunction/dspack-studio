@@ -23,7 +23,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page, Request } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { confirmApproval, createDraft, openSample } from "./workspace";
+import { confirmApproval, createDraft, openPublish, openSample } from "./workspace";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
@@ -299,10 +299,12 @@ test.describe("D1.3a: a project's own compositions", () => {
     await expect(page.getByTestId("approve-confirm")).toContainText(/this device/i);
     await confirmApproval(page);
     await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "device");
-    // AC56: a device approval goes nowhere, and says so.
-    await page.getByTestId("tab-publish").click();
-    await expect(page.getByTestId("project-approval-note")).toContainText("Nothing sends it to a server or an agent");
-    await expect(page.getByTestId("tabpanel-publish").getByRole("button", { name: /send for review|publish/i })).toHaveCount(0);
+    // AC56: a device approval goes nowhere, and says so. V3.4: a project has no Publish tab; the same note is in the
+    // Approval section, in Checks, reached from the status.
+    await expect(page.getByTestId("tab-publish")).toHaveCount(0);
+    await openPublish(page);
+    await expect(page.getByTestId("approval-section").getByTestId("project-approval-note")).toContainText("Nothing sends it to a server or an agent");
+    await expect(page.getByTestId("approval-section").getByRole("button", { name: /send for review|publish/i })).toHaveCount(0);
 
     // AC49: a second project on the same design system starts empty, and a composition with the same id there is its own.
     const b = await newProject(page, "Support", "shadcn");
@@ -923,9 +925,9 @@ test.describe("D1.3a: exact version identity in a project (AC55)", () => {
 
     // Withdraw in the first project: its v1 is withdrawn there, and nothing is shown from it.
     await reopen(page, a);
-    if ((await lib(page).getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
-    await page.getByTestId("tab-publish").click();
-    await page.getByTestId("withdraw").click();
+    // V3.4: withdrawal is in the Approval section, in Checks, reached from the status.
+    await openPublish(page);
+    await page.getByTestId("approval-section").getByTestId("withdraw").click();
     await page.getByTestId("withdraw-confirm-button").click();
     await expect(page.getByTestId("approval-withdrawn")).toBeVisible();
     await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "withdrawn");

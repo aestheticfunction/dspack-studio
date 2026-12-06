@@ -73,7 +73,7 @@ test.describe("cross-tab authorization integrity", () => {
     await a.reload();
     await ready(a);
     await choose(a, "hotel-results");
-    await expect(a.getByTestId("version-select")).toHaveValue("5");
+    await expect(a.getByTestId("version-select")).toHaveAttribute("data-version", "5");
     await expect(a.getByTestId("version-status")).toHaveAttribute("data-standing", "withdrawn");
     await expect(a.getByTestId("refusal")).toHaveAttribute("data-stage", "withdrawn");
     await choose(a, "hotel-search");
