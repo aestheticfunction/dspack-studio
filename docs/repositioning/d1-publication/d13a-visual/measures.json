@@ -1,0 +1,292 @@
+[
+ {
+  "name": "01-sample-1440",
+  "width": 1440,
+  "header": 59,
+  "canvasTop": 176,
+  "canvasWidth": 760,
+  "navRows": 3,
+  "overflow": 0,
+  "words": 417
+ },
+ {
+  "name": "01-sample-820",
+  "width": 820,
+  "header": 101,
+  "canvasTop": 290,
+  "canvasWidth": 760,
+  "navRows": 5,
+  "overflow": 0,
+  "words": 141
+ },
+ {
+  "name": "01-sample-390",
+  "width": 390,
+  "header": 125,
+  "canvasTop": 340,
+  "canvasWidth": 358,
+  "navRows": 2,
+  "overflow": 0,
+  "words": 141
+ },
+ {
+  "name": "02-agents-1440",
+  "width": 1440,
+  "header": 59,
+  "canvasTop": null,
+  "canvasWidth": null,
+  "navRows": 3,
+  "overflow": 0,
+  "words": 295
+ },
+ {
+  "name": "03-build-long-name-1440",
+  "width": 1440,
+  "header": 97,
+  "canvasTop": null,
+  "canvasWidth": null,
+  "navRows": 4,
+  "overflow": 0,
+  "words": 180
+ },
+ {
+  "name": "04-empty-project-1440",
+  "width": 1440,
+  "header": 173,
+  "canvasTop": null,
+  "canvasWidth": null,
+  "navRows": 6,
+  "overflow": 0,
+  "words": 105
+ },
+ {
+  "name": "04-empty-project-1280",
+  "width": 1280,
+  "header": 173,
+  "canvasTop": null,
+  "canvasWidth": null,
+  "navRows": 6,
+  "overflow": 0,
+  "words": 105
+ },
+ {
+  "name": "04-empty-project-1024",
+  "width": 1024,
+  "header": 211,
+  "canvasTop": null,
+  "canvasWidth": null,
+  "navRows": 6,
+  "overflow": 0,
+  "words": 105
+ },
+ {
+  "name": "04-empty-project-820",
+  "width": 820,
+  "header": 401,
+  "canvasTop": null,
+  "canvasWidth": null,
+  "navRows": 12,
+  "overflow": 70,
+  "words": 40
+ },
+ {
+  "name": "04-empty-project-390",
+  "width": 390,
+  "header": 265,
+  "canvasTop": null,
+  "canvasWidth": null,
+  "navRows": 5,
+  "overflow": 0,
+  "words": 40
+ },
+ {
+  "name": "05-new-composition-1440",
+  "width": 1440,
+  "header": 173,
+  "canvasTop": null,
+  "canvasWidth": null,
+  "navRows": 6,
+  "overflow": 0,
+  "words": 158
+ },
+ {
+  "name": "05b-new-composition-purpose-1440",
+  "width": 1440,
+  "header": 173,
+  "canvasTop": null,
+  "canvasWidth": null,
+  "navRows": 6,
+  "overflow": 0,
+  "words": 172
+ },
+ {
+  "name": "06-new-draft-1440",
+  "width": 1440,
+  "header": 173,
+  "canvasTop": 378,
+  "canvasWidth": 760,
+  "navRows": 6,
+  "overflow": 0,
+  "words": 279
+ },
+ {
+  "name": "07-insert-1440",
+  "width": 1440,
+  "header": 173,
+  "canvasTop": 314,
+  "canvasWidth": 760,
+  "navRows": 6,
+  "overflow": 0,
+  "words": 496
+ },
+ {
+  "name": "08-structure-inspector-1440",
+  "width": 1440,
+  "header": 173,
+  "canvasTop": 328,
+  "canvasWidth": 760,
+  "navRows": 6,
+  "overflow": 0,
+  "words": 293
+ },
+ {
+  "name": "08-structure-inspector-1280",
+  "width": 1280,
+  "header": 173,
+  "canvasTop": 328,
+  "canvasWidth": 628,
+  "navRows": 6,
+  "overflow": 0,
+  "words": 296
+ },
+ {
+  "name": "09a-shadcn-list-open-1440",
+  "width": 1440,
+  "header": 173,
+  "canvasTop": 290,
+  "canvasWidth": 760,
+  "navRows": 6,
+  "overflow": 0,
+  "words": 182
+ },
+ {
+  "name": "09-shadcn-populated-1440",
+  "width": 1440,
+  "header": 173,
+  "canvasTop": 290,
+  "canvasWidth": 760,
+  "navRows": 6,
+  "overflow": 0,
+  "words": 123
+ },
+ {
+  "name": "09-shadcn-populated-1280",
+  "width": 1280,
+  "header": 173,
+  "canvasTop": 290,
+  "canvasWidth": 760,
+  "navRows": 6,
+  "overflow": 0,
+  "words": 123
+ },
+ {
+  "name": "09-shadcn-populated-1024",
+  "width": 1024,
+  "header": 211,
+  "canvasTop": 328,
+  "canvasWidth": 760,
+  "navRows": 6,
+  "overflow": 0,
+  "words": 123
+ },
+ {
+  "name": "09-shadcn-populated-820",
+  "width": 820,
+  "header": 401,
+  "canvasTop": 659,
+  "canvasWidth": 760,
+  "navRows": 12,
+  "overflow": 70,
+  "words": 120
+ },
+ {
+  "name": "09-shadcn-populated-390",
+  "width": 390,
+  "header": 265,
+  "canvasTop": 568,
+  "canvasWidth": 358,
+  "navRows": 5,
+  "overflow": 0,
+  "words": 120
+ },
+ {
+  "name": "10-narrow-drawer-390",
+  "width": 390,
+  "header": 265,
+  "canvasTop": 568,
+  "canvasWidth": 358,
+  "navRows": 5,
+  "overflow": 0,
+  "words": 180
+ },
+ {
+  "name": "11-approve-1440",
+  "width": 1440,
+  "header": 173,
+  "canvasTop": 340,
+  "canvasWidth": 760,
+  "navRows": 6,
+  "overflow": 0,
+  "words": 181
+ },
+ {
+  "name": "12-from-a-block-list-1440",
+  "width": 1440,
+  "header": 173,
+  "canvasTop": 290,
+  "canvasWidth": 760,
+  "navRows": 6,
+  "overflow": 0,
+  "words": 243
+ },
+ {
+  "name": "13-from-a-block-confirm-1440",
+  "width": 1440,
+  "header": 173,
+  "canvasTop": 290,
+  "canvasWidth": 760,
+  "navRows": 6,
+  "overflow": 0,
+  "words": 288
+ },
+ {
+  "name": "14-promoted-draft-1440",
+  "width": 1440,
+  "header": 173,
+  "canvasTop": null,
+  "canvasWidth": null,
+  "navRows": 6,
+  "overflow": 0,
+  "words": 796
+ },
+ {
+  "name": "15-astryx-refused-1440",
+  "width": 1440,
+  "header": 97,
+  "canvasTop": null,
+  "canvasWidth": null,
+  "navRows": 4,
+  "overflow": 0,
+  "words": 602
+ },
+ {
+  "name": "16-astryx-form-1440",
+  "width": 1440,
+  "header": 97,
+  "canvasTop": 252,
+  "canvasWidth": 760,
+  "navRows": 4,
+  "overflow": 0,
+  "words": 301
+ }
+]
