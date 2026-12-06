@@ -749,6 +749,68 @@ test.describe("D1.3a remediation, condition 5: shadcn/ui text, edited in place",
   });
 });
 
+test.describe("D1.3a remediation, condition 6: wireframes legible on the shadcn/ui canvas", () => {
+  /** The wireframes' own text on the canvas: its colour, and the canvas behind it. */
+  const wireColours = (page: Page) =>
+    canvas(page).evaluate((frame) =>
+      [...frame.querySelectorAll("[data-wireframe], [data-wireframe] *")].map((el) => `${el.getAttribute("data-wire") ?? el.getAttribute("data-wireframe")}:${getComputedStyle(el).color}:${getComputedStyle(el).borderTopColor}`),
+    );
+  async function contrast(page: Page) {
+    const axe = await new AxeBuilder({ page }).withRules(["color-contrast"]).include('[data-project-canvas="composer"]').analyze();
+    return {
+      violations: axe.violations.flatMap((v) => v.nodes.map((n) => `${n.target.join(" ")}: ${n.any.map((a) => a.message).join(" ")}`)),
+      undetermined: axe.incomplete.flatMap((v) => v.nodes.map((n) => `${n.target.join(" ")}: ${n.any.map((a) => a.message).join(" ")}`)),
+      checked: axe.passes.flatMap((v) => v.nodes).length,
+      /** The lowest ratio measured on a wireframe's own text. */
+      lowest: Math.min(
+        ...axe.passes
+          .flatMap((v) => v.nodes)
+          .filter((n) => n.target.join(" ").includes("wire"))
+          .map((n) => Number((n.any[0]?.data as { contrastRatio?: number } | undefined)?.contrastRatio)),
+      ),
+    };
+  }
+
+  test("a form with a wireframe text area, checkbox, switch and separator has no contrast finding, under a dark and a light workspace alike", async ({ page }) => {
+    test.setTimeout(150_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    await newProject(page, "Leave", "shadcn");
+    await compositions(page);
+    await newComposition(page, "Leave request", "preference-settings");
+    await insert(page, "start@1", "inside", "shadcn-textarea", "Reason for leave");
+    await insert(page, "start@1", "inside", "shadcn-checkbox", "I have told my team");
+    await insert(page, "start@1", "inside", "shadcn-switch", "Half day");
+    await insert(page, "start@1", "inside", "separator");
+    await runChecks(page);
+    const wireframes = canvas(page).locator("[data-wireframe]");
+    // The reviewer's point: the spec's earlier axe checks ran on a blank draft. This canvas has wireframes, with the designer's labels in them.
+    expect(await wireframes.count()).toBeGreaterThanOrEqual(3);
+    for (const label of ["Reason for leave", "I have told my team", "Half day"]) await expect(canvas(page)).toContainText(label);
+
+    const dark = await contrast(page);
+    expect(dark.violations).toEqual([]);
+    expect(dark.undetermined).toEqual([]);
+    expect(dark.checked).toBeGreaterThan(0);
+    expect(dark.lowest).toBeGreaterThanOrEqual(4.5);
+    test.info().annotations.push({ type: "lowest wireframe contrast", description: `${dark.lowest.toFixed(2)} to 1` });
+    const darkColours = await wireColours(page);
+
+    // The workspace's appearance is Composer's chrome; the canvas, wireframes included, is the design system's.
+    await page.getByTestId("nav-settings").click();
+    await page.getByTestId("theme-neutral-light").click();
+    await expect(page.getByTestId("appearance-status")).toHaveAttribute("data-ok", "true");
+    await compositions(page);
+    await settled(page);
+    await expect(wireframes.first()).toBeVisible();
+    const light = await contrast(page);
+    expect(light.violations).toEqual([]);
+    expect(light.undetermined).toEqual([]);
+    expect(light.lowest).toBe(dark.lowest);
+    expect(await wireColours(page)).toEqual(darkColours);
+  });
+});
+
 test.describe("D1.3a: responsive and accessible (AC60)", () => {
   for (const [w, h] of [
     [1440, 900],

@@ -4389,6 +4389,12 @@ p.cl-ok, p.cl-bad, p.cl-warn { font-size: 14px; line-height: 1.5; margin: 0 0 8p
 .cl-stage--fit { max-width: none; }
 .cl-frame { border: 1px solid var(--line); border-radius: 4px; padding: clamp(10px, 2.2vw, 22px); color: #111; }
 .cl-frame--kept { opacity: 0.55; margin-top: 8px; }
+/* A wireframe on a design system's canvas takes that canvas's own text colour, not the workspace's (D1.3a remediation,
+   condition 6). The wireframe renderer reads --fg, --line and --bg-1, which the workspace defines for its chrome: on the
+   white shadcn/ui canvas a dark workspace's --fg drew the designer's labels at 1.2 to 1. Set on what the frame holds, so
+   the frame's own edge keeps the workspace's line, and derived from the text colour the design system gives its canvas,
+   so no colour is fixed here and no workspace appearance reaches the canvas. */
+.cl-frame[data-design-system] > *, .cl-frame[data-astryx-canvas] > * { --fg: currentColor; --line: color-mix(in srgb, currentColor 32%, transparent); --bg-1: color-mix(in srgb, currentColor 5%, transparent); }
 .cl-refusal { max-width: 760px; margin: 0 auto 12px; border: 1px solid var(--line); border-left: 4px solid var(--fg-faint); border-radius: 4px; padding: 12px 14px; background: var(--bg-1); display: grid; gap: 8px; }
 .cl-refusal p { margin: 0; font-size: 14px; line-height: 1.55; }
 .cl-refusal--bad { border-left-color: var(--err, #d9826b); }
