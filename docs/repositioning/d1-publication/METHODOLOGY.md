@@ -48,6 +48,18 @@ S0 recorded that tstack could not be read then. It can now; the commit above is 
 | `council` | tstack | Three models from three providers: additional model calls |
 | `babysit-pr`, `full-send`, `full-stop`, `takeover`, `sol-loop`, `modernize`, `leaving-pr-comments` | tstack | PR monitoring, release and code-modernization workflows. Not invoked because none is needed for planning |
 
+## D1.3a
+
+Read again from the same clones, at the same commits; nothing installed, no hook, telemetry, additional model call,
+subagent, delegated reader, council or paid inference ([d13a/DESIGN.md](d13a/DESIGN.md), section 1).
+
+| Skill | Collection | Where |
+|---|---|---|
+| `office-hours` | gstack | Premises checked against the code, and alternatives for navigation and for the sample's place (DESIGN sections 2 and 3) |
+| `plan-design-review` | gstack | The seven passes over the design, "What already exists" and "Not in scope" (DESIGN sections 2 to 11) |
+| `design-review` | gstack | After implementation, report only ([d13a/README.md](d13a/README.md)) |
+| `principle-experience-first`, `principle-subtract-before-you-add`, `principle-model-the-domain`, `principle-boundary-discipline`, `principle-sequence-verifiable-units`, `principle-prove-it-works` | pstack | One context type decides storage, binding and features; no record format or migration that moves bytes; units in order, each verified in the real build (DESIGN sections 4, 5 and 10) |
+
 ## Where the methods disagreed with this project's rules
 
 - gstack's reviews assume they may fix what they find and ask one question per issue. Here the owner asked for report-only work and a single decision point, so findings are reported and decisions are listed.

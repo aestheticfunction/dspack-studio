@@ -81,8 +81,9 @@ export function ElementInspector({
   trail: StructureNode[];
   statesWith: string[];
   shownState: string | null;
-  /** How many rendered components show this element now (0 when not on the canvas). */
-  onCanvas: number;
+  /** How many times it is drawn in the shown example; null when the canvas cannot be mapped to the template (D1.3a:
+   *  shadcn/ui's emitter folds a card's header, content and footer into the card), so its presence is not known. */
+  onCanvas: number | null;
   item: ItemContext | null;
   edit: Edit;
   select: (key: string | null) => void;

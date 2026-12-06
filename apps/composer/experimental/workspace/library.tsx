@@ -53,10 +53,13 @@ import {
   type ShowResult,
 } from "@dspack-studio/composer-core/compositions";
 import { canvasScopeFor, registryFor } from "./registries";
-import { checkVersion, definitionIssues, governorFor, hostFor, loadLibrary, promotableBlocks, promotionBlockers, promotionOf, type LoadedLibrary, type VersionCheck } from "./runtime";
+import { bindingFor, checkVersion, definitionIssues, governorFor, hostFor, loadLibrary, promotableBlocks, promotionBlockers, promotionOf, type LoadedLibrary, type VersionCheck } from "./runtime";
+import { authorityDatabase, contextKey, SAMPLE_CONTEXT, scopedStore, type WorkspaceContext } from "./context";
 import { skipSentence } from "./sample-world";
 import { approveVersion, createDraft, discardDraftVersion, editDraft, plainDataReason, promoteBlockDraft } from "./authoring";
-import { BlockList, mapEdit, PromotionDetails, removeEdit } from "./promotion-panel";
+import { AcceptedList, BlockList, mapEdit, PromotionDetails, removeEdit } from "./promotion-panel";
+import { CheckRun } from "./content-editor";
+import { acceptedSurfaces, promoteAcceptedSurface, type AcceptedSurface } from "./build-blocks";
 import type { BlockDefinition } from "@dspack-studio/composer-core/blocks";
 import { DetailsEditor, ExamplesEditor, ParametersEditor } from "./editors";
 import { applyInputChange, describeInteractionChanges, interactionIssues, withoutMasks } from "./interaction";
@@ -67,7 +70,9 @@ import { TemplateTools, type TemplateToolsHandle } from "./template-tools";
 import { ActionFlow, StatesEditor } from "./state-editor";
 import { Icon } from "./icons";
 import { emptyHistory, plan, record, restoreTracked, settle, type History } from "./undo-history";
-import { applyContent, applyInsert, assignId as assignElementId, contentProblem, moveNode, plainTemplateIssue, removeNode, renameId as renameElementId, statesShowing, type Insertable } from "./template-editing";
+import { applyContent, applyInsert, assignId as assignElementId, contentProblem, moveNode, paletteFor, plainTemplateIssue, removeNode, renameId as renameElementId, SHADCN_OPTION, statesShowing, type Insertable } from "./template-editing";
+import { blankComposition, createComposition, drawnBy } from "./new-composition";
+import { NewComposition } from "./new-composition-form";
 import { promotionIssues, transitionIssues, uniqueId, type Position } from "@dspack-studio/composer-core/compositions";
 import { definitionDifferences, RULE_LEADS, SAMPLE_NAMES, VERSION_CHANGES } from "./presentation";
 import { browserStore, DEFAULT_PREFS, KEYS, readRecord, writeRecord, type LibraryPrefs, type ReadResult } from "./storage";
@@ -280,7 +285,10 @@ const GUIDE: Array<{ id: string; title: string; detail: string; composition: str
  * public build renders; 1.0 is an opt-in inside this experimental workspace. The workspace is keyed on it, so a
  * switch starts new sessions with their own hosts: a session is one version (composer-core host.ts).
  */
-export function ProtocolWorkspace({ start = "library" }: { start?: Destination } = {}) {
+/** What the open project accepted in Build (D1.3a): its own provenance record and its own examples, handed in by the shell. */
+export type BuildAccepted = { provenance: Record<string, unknown>; examples: ReadonlyArray<{ id?: unknown; name?: unknown; surface?: unknown }> };
+
+export function ProtocolWorkspace({ start = "library", context = SAMPLE_CONTEXT, accepted }: { start?: Destination; context?: WorkspaceContext; accepted?: BuildAccepted } = {}) {
   const [a2uiVersion, setVersion] = useState<A2uiProtocol>(() => {
     try {
       return sessionStorage.getItem(PROTOCOL_KEY) === "1.0" ? "1.0" : "0.9.1";
@@ -302,7 +310,7 @@ export function ProtocolWorkspace({ start = "library" }: { start?: Destination }
     setSwitched({ from: a2uiVersion, to: v });
     setVersion(v);
   };
-  return <LibraryWorkspace key={a2uiVersion} start={where.current} a2uiVersion={a2uiVersion} onVersion={choose} switched={switched} onDestination={(d) => void (where.current = d)} />;
+  return <LibraryWorkspace key={`${contextKey(context)}|${a2uiVersion}`} context={context} accepted={accepted} start={where.current} a2uiVersion={a2uiVersion} onVersion={choose} switched={switched} onDestination={(d) => void (where.current = d)} />;
 }
 
 type Destination = "library" | "playground" | "agents" | "corpus";
@@ -356,7 +364,15 @@ export function LibraryWorkspace({
   onVersion,
   switched = null,
   onDestination,
-}: { start?: Destination; a2uiVersion?: A2uiProtocol; onVersion?: (v: A2uiProtocol) => void; switched?: { from: A2uiProtocol; to: A2uiProtocol } | null; onDestination?: (d: Destination) => void } = {}) {
+  context = SAMPLE_CONTEXT,
+  accepted,
+}: { start?: Destination; a2uiVersion?: A2uiProtocol; onVersion?: (v: A2uiProtocol) => void; switched?: { from: A2uiProtocol; to: A2uiProtocol } | null; onDestination?: (d: Destination) => void; context?: WorkspaceContext; accepted?: BuildAccepted } = {}) {
+  // D1.3a: the context this workspace works in, fixed for its lifetime (the shell keys the workspace on it). The sample
+  // keeps everything it had; a project keeps its records under its own id, binds to its design system, and has no
+  // Playground, Agents, connection or publication (DESIGN.md, sections 4 and 9).
+  const isSample = context.kind === "sample";
+  const binding = bindingFor(context);
+  const deviceStore = () => scopedStore(browserStore() as (ListableStore & { removeItem?(key: string): void }) | null, context) as ReturnType<typeof browserStore>;
   const layout = useLayout();
   const headerHeight = useHeaderHeight();
   const tall = useTallEnough();
@@ -388,6 +404,9 @@ export function LibraryWorkspace({
   const canvasHeading = useRef<HTMLHeadingElement>(null);
   const toggles = useRef<Record<Panel, HTMLButtonElement | null>>({ library: null, inspector: null });
   const panels = useRef<Record<Panel, HTMLElement | null>>({ library: null, inspector: null });
+  // D1.3a: an empty project's canvas has no toolbar, so no panel toggles; its own button opens the list instead, and
+  // takes focus back when the list closes (AC60: New composition is reachable on a phone).
+  const emptyOpen = useRef<HTMLButtonElement | null>(null);
   const tabRefs = useRef<Record<Tab, HTMLButtonElement | null>>({ design: null, examples: null, checks: null, publish: null });
   // Authoring (A1 to A4): the version being checked, a notice for the last authoring step, and an open
   // confirmation. Edits run one at a time against the latest library, so fast typing never loses a change.
@@ -403,7 +422,7 @@ export function LibraryWorkspace({
   const [lifecycle, setLifecycle] = useState<"withdraw" | "restore" | null>(null);
   const [lifecycleBusy, setLifecycleBusy] = useState(false);
   // D1.1b: one connection per page, in the local-only artifact; null (and nothing asked) in every other build.
-  const connection = useMemo(() => createConnection(), []);
+  const connection = useMemo(() => (isSample ? createConnection() : null), []);
   const cstate = useConnectionState(connection);
   const connectedOn = LOCAL_RUNNER && !!connection && !!cstate;
   const [cdialog, setCdialog] = useState<{ spec: DialogSpec; busy: boolean } | null>(null);
@@ -414,7 +433,7 @@ export function LibraryWorkspace({
   const [selection, setSelection] = useState<{ key: string; item: number | null } | null>(null);
   const [leftView, setLeftView] = useState<"compositions" | "structure">("compositions");
   // The workspace destination (Interactive Playground): the Library, or the Playground, in the same frame.
-  const [destination, setDestination] = useState<Destination>(start);
+  const [destination, setDestination] = useState<Destination>(isSample ? start : "library");
   useEffect(() => onDestination?.(destination), [destination, onDestination]);
   // After a version switch (N3): focus goes back to the selector the person used, and the change is shown and said
   // once the new workspace is ready (a live region that exists before its text changes).
@@ -449,9 +468,29 @@ export function LibraryWorkspace({
   // The result of the latest element or structure edit, undo or redo: shown in the Structure toolbar and said
   // in its own live region, so a preview message never overwrites it (F6).
   const [editStatus, setEditStatus] = useState<{ text: string; tone: "ok" | "bad"; n: number } | null>(null);
+  // Condition 4: a check starting (or finishing on the draft as it is) makes "the checks need to run again" obsolete.
+  const [checkRun, setCheckRun] = useState(0);
   // The blocks a designer can promote (slice D), read once; null until read.
   const [blocks, setBlocks] = useState<BlockDefinition[] | null>(null);
-  useEffect(() => void promotableBlocks().then(setBlocks, () => setBlocks([])), []);
+  // D1.3a: a project promotes only its own accepted Build blocks (unit 5); the sample keeps the packaged reference's.
+  // The blocks of this context's design system, as its binding loads them: the sample offers them to promote; a
+  // project promotes only what it accepted in Build (below), but its promoted drafts are checked against them.
+  useEffect(() => void promotableBlocks(binding).then(setBlocks, () => setBlocks([])), []);
+  // D1.3a (AC54): a project's own accepted Build surfaces that are a block's exact expansion. Read once, from what the
+  // shell handed in for the open project; the sample has none.
+  const [surfaces, setSurfaces] = useState<AcceptedSurface[]>([]);
+  useEffect(() => {
+    if (isSample || !accepted) return;
+    let live = true;
+    acceptedSurfaces(binding, accepted).then(
+      (s) => live && setSurfaces(s),
+      () => live && setSurfaces([]),
+    );
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [promoStatus, setPromoStatus] = useState<{ text: string; tone: "ok" | "bad" } | null>(null);
   // Agent eligibility (safeguards R4): evaluated whenever the library, the selection or the record changes, from
   // the authority as it is now; never stored.
@@ -512,12 +551,12 @@ export function LibraryWorkspace({
     let cancelled = false;
     (async () => {
       try {
-        const store = browserStore();
+        const store = deviceStore();
         const stored = readRecord("library", store);
         const onboarding = readRecord("onboarding", store);
-        const governor = await governorFor("none", undefined, a2uiVersion);
+        const governor = await governorFor("none", undefined, a2uiVersion, binding);
         // The sample world (D1.1a): the packaged versions, with the reviewed sample versions beside them.
-        let loaded = await loadLibrary(store, { world: "sample" });
+        let loaded = await loadLibrary(store, { world: "sample", binding });
         // Connected (D1.1b, PD14): the authority's stored versions the device lacks join the Library before any check
         // runs, so each is checked and shown like every other version.
         if (connection) {
@@ -525,7 +564,7 @@ export function LibraryWorkspace({
           loaded = (await adoptStored(loaded, connection.snapshot().definitions)).loaded;
         }
         // The authority is read before any check runs: each approval below is bound to this generation (R2).
-        const authority = await browserAuthority(store);
+        const authority = await browserAuthority(store, authorityDatabase(context));
         authorityRef.current = authority;
         const generation = (await authority.read()).generation;
         const checks = new Map<string, VersionCheck>();
@@ -556,7 +595,8 @@ export function LibraryWorkspace({
           ? stored.value
           : { ...DEFAULT_PREFS, panel: stored.value.panel, composition: first?.id ?? null, version: first ? (first.approved ?? first.versions[0]!).version : null };
         setPrefs(start);
-        const firstRun = !onboarding.value.dismissed;
+        // The guide walks the sample's own compositions; a project has none of them (D1.3a).
+        const firstRun = isSample && !onboarding.value.dismissed;
         setGuide(firstRun);
         // A phone starts on the canvas alone. Wider screens reopen the side panel last used; on a first run, the
         // Compositions panel, where the guide is.
@@ -657,7 +697,7 @@ export function LibraryWorkspace({
 
   const persist = useCallback((next: LibraryPrefs) => {
     setPrefs(next);
-    writeRecord("library", next);
+    writeRecord("library", next, deviceStore());
   }, []);
 
   // Show the selection through its version's host. Late answers to earlier selections are dropped.
@@ -763,7 +803,7 @@ export function LibraryWorkspace({
   const closeDrawer = (panel: Panel) => {
     setOpen({ ...open, [panel]: false });
     // After the commit: until then the toggle is still inert behind the modal sheet and cannot take focus.
-    setTimeout(() => toggles.current[panel]?.focus(), 0);
+    setTimeout(() => (toggles.current[panel] ?? (panel === "library" ? emptyOpen.current : null))?.focus(), 0);
   };
 
   /**
@@ -774,7 +814,7 @@ export function LibraryWorkspace({
    */
   const changeRules = async (next: WhatIf) => {
     if (!ready) return;
-    const governor = ready.governors.get(next) ?? (await governorFor(next, undefined, a2uiVersion));
+    const governor = ready.governors.get(next) ?? (await governorFor(next, undefined, a2uiVersion, binding));
     ready.governors.set(next, governor);
     for (const e of ready.loaded.library.entries) {
       for (const v of e.versions) {
@@ -798,9 +838,12 @@ export function LibraryWorkspace({
     const governor = ready.governors.get(whatIf)!;
     setChecking(key);
     setNotice(null);
+    setCheckRun((n) => n + 1);
+    setEditStatus(null);
+    setPromoStatus(null);
     setAnnounce("Running the checks…");
     // A try-out is never stored: its check writes no record, and it is kept only for this session.
-    const [result] = await Promise.all([checkVersion(governor, definition, whatIf === "none" ? browserStore() : null), new Promise((r) => setTimeout(r, 250))]);
+    const [result] = await Promise.all([checkVersion(governor, definition, whatIf === "none" ? deviceStore() : null), new Promise((r) => setTimeout(r, 250))]);
     const latest = readyRef.current ?? ready;
     if (definition.status === "draft") latest.hosts.set(key, await hostFor(governor, result));
     else if (result.approval) latest.hosts.get(key)!.approve(definition.id, result.approval);
@@ -808,6 +851,12 @@ export function LibraryWorkspace({
     forRules.set(key, result);
     latest.checks.set(whatIf, forRules);
     setChecking(null);
+    // An edit made while the checks ran still needs them: only a check of the draft as it is clears what it said.
+    if (definition.status !== "draft" || JSON.stringify(latestDraft()) === JSON.stringify(definition)) {
+      setCheckRun((n) => n + 1);
+      setEditStatus(null);
+      setPromoStatus(null);
+    }
     const failed = result.scenarios.filter((x) => !x.matches).length;
     setAnnounce(result.approval ? `Checks pass: all ${result.scenarios.length} examples behave as expected.` : `Checks fail: ${failed} of ${result.scenarios.length} examples do not behave as expected.`);
     // A new object, so the selection is shown again through the (possibly re-approved) host.
@@ -857,7 +906,7 @@ export function LibraryWorkspace({
         const [id, n] = [k.slice(0, k.lastIndexOf("@")), Number(k.slice(k.lastIndexOf("@") + 1))];
         const v = a.loaded.library.get(id, n);
         if (!v) continue;
-        const check = await checkVersion(governor, v, browserStore());
+        const check = await checkVersion(governor, v, deviceStore());
         next.checks.get("none")!.set(k, check);
         next.hosts.set(k, await hostFor(governor, check));
         shas.set(k, await shaOf(v));
@@ -884,7 +933,7 @@ export function LibraryWorkspace({
   const startDraft = async () => {
     if (!ready || !definition) return;
     // From the version on screen (D1.1a): a sample version, or an older approved one, is the draft's starting point.
-    const r = await createDraft(ready.loaded, definition.id, browserStore(), definition.status === "approved" ? definition.version : undefined);
+    const r = await createDraft(ready.loaded, definition.id, deviceStore(), definition.status === "approved" ? definition.version : undefined);
     if (!r.ok) return setNotice({ tone: "bad", text: sentence(r.reason) });
     forgetHistory(versionKey(definition.id, r.version));
     setReady(adopt(ready, r.loaded));
@@ -896,10 +945,16 @@ export function LibraryWorkspace({
   };
 
   /** Slice D: promote a block into a new draft composition, then open it with its "From a block" section. */
-  const promoteNow = async (block: BlockDefinition): Promise<string | null> => {
+  const promoteNow = (block: BlockDefinition) => promoteWith(block.name, (loaded) => promoteBlockDraft(loaded, block, binding.label, deviceStore()));
+  /** D1.3a: an accepted Build surface of this project, promoted the same way, with where it came from recorded. */
+  const promoteSurfaceNow = (surface: AcceptedSurface) => promoteWith(surface.name, (loaded) => promoteAcceptedSurface(loaded, surface, deviceStore()));
+  const promoteWith = async (
+    named: string,
+    run: (loaded: LoadedLibrary) => Promise<{ ok: true; loaded: LoadedLibrary; id: string; version: number; warning?: string } | { ok: false; reason: string }>,
+  ): Promise<string | null> => {
     const current = readyRef.current ?? ready;
     if (!current) return "The library is not loaded.";
-    const r = await promoteBlockDraft(current.loaded, block, "Astryx", browserStore());
+    const r = await run(current.loaded);
     if (!r.ok) return sentence(r.reason);
     const next = adopt(current, r.loaded);
     readyRef.current = next;
@@ -908,9 +963,43 @@ export function LibraryWorkspace({
     setTab("design");
     setSelection(null);
     showInspector();
-    setNotice(r.warning ? { tone: "warn", text: r.warning } : { tone: "ok", text: `“${block.name}” is now a draft composition, v1. The block is unchanged. Resolve what the block’s actions need in the inspector before it can be approved.` });
-    setAnnounce(`Promoted ${block.name} to a draft composition.`);
+    setNotice(r.warning ? { tone: "warn", text: r.warning } : { tone: "ok", text: `“${named}” is now a draft composition, v1. The block is unchanged. Resolve what the block’s actions need in the inspector before it can be approved.` });
+    setAnnounce(`Promoted ${named} to a draft composition.`);
     setTimeout(() => document.getElementById("cl-promotion-section")?.scrollIntoView({ block: "start" }), 120);
+    return null;
+  };
+
+  /** D1.3a: a new composition from scratch, in a project (AC51). Stored as a draft and opened like a promotion. */
+  const createNow = async (input: { name: string; purpose: string }): Promise<string | null> => {
+    const current = readyRef.current ?? ready;
+    if (!current) return "The library is not loaded.";
+    let made: CompositionDefinition;
+    try {
+      made = blankComposition(binding, input, current.loaded.library.entries.map((e) => e.id));
+    } catch (e) {
+      return `${sentence((e as Error).message)}.`;
+    }
+    const r = await createComposition(current.loaded, made, deviceStore());
+    if (!r.ok) return `${sentence(r.reason)}.`;
+    const next = adopt(current, r.loaded);
+    // Its checks run as it opens (AC51), under the design system's own rules (a project has no try-out rules).
+    const k = versionKey(r.id, 1);
+    const created = r.loaded.library.get(r.id, 1);
+    const governor = next.governors.get("none");
+    if (created && governor) {
+      const check = await checkVersion(governor, created, deviceStore());
+      next.checks.get("none")?.set(k, check);
+      next.hosts.set(k, await hostFor(governor, check));
+    }
+    readyRef.current = next;
+    setReady(next);
+    persist({ ...prefs, composition: r.id, version: 1, scenario: null, state: null, panel: "inspector" });
+    setTab("checks");
+    setSelection(null);
+    setFilter("");
+    showInspector();
+    setNotice(r.warning ? { tone: "warn", text: r.warning } : { tone: "ok", text: `“${made.name}” is a new draft, v1, kept on this device for this project. Add to it with Structure; its checks say what it still needs.` });
+    setAnnounce(`Created ${made.name}, draft v1.`);
     return null;
   };
 
@@ -930,7 +1019,7 @@ export function LibraryWorkspace({
     const run = editQueue.current.then(async () => {
       const current = readyRef.current;
       if (!current) return "not loaded";
-      const r = await editDraft(current.loaded, id, version, edit, browserStore());
+      const r = await editDraft(current.loaded, id, version, edit, deviceStore());
       if (!r.ok) return sentence(r.reason);
       const next = adopt(current, r.loaded);
       readyRef.current = next;
@@ -1001,7 +1090,7 @@ export function LibraryWorkspace({
 
   const discardNow = async () => {
     if (!ready || !definition) return;
-    const r = await discardDraftVersion(ready.loaded, definition.id, definition.version, browserStore());
+    const r = await discardDraftVersion(ready.loaded, definition.id, definition.version, deviceStore());
     setConfirm(null);
     if (!r.ok) return setNotice({ tone: "bad", text: sentence(r.reason) });
     forgetHistory(key);
@@ -1019,7 +1108,7 @@ export function LibraryWorkspace({
     if (!ready || !definition) return;
     const governor = ready.governors.get("none")!;
     const generation = authorityRef.current ? (await authorityRef.current.read()).generation : 0;
-    const r = await approveVersion(ready.loaded, governor, definition.id, definition.version, ready.checks.get("none")?.get(key), browserStore(), authorityRef.current ?? undefined);
+    const r = await approveVersion(ready.loaded, governor, definition.id, definition.version, ready.checks.get("none")?.get(key), deviceStore(), authorityRef.current ?? undefined);
     setConfirm(null);
     if (!r.ok) {
       setNotice({ tone: "bad", text: `Not approved: ${r.reason}.` });
@@ -1186,7 +1275,7 @@ export function LibraryWorkspace({
   const finalizeHere = async (current: Ready, v: CompositionDefinition, check: VersionCheck | undefined): Promise<{ ok: true; next: Ready; final: CompositionDefinition } | { ok: false; reason: string }> => {
     const governor = current.governors.get("none")!;
     const k = versionKey(v.id, v.version);
-    const r = await approveVersion(current.loaded, governor, v.id, v.version, check, browserStore());
+    const r = await approveVersion(current.loaded, governor, v.id, v.version, check, deviceStore());
     if (!r.ok) return { ok: false, reason: r.reason };
     forgetHistory(k);
     const next = adopt(current, r.loaded);
@@ -1221,7 +1310,7 @@ export function LibraryWorkspace({
       final = f.final;
     }
     if (next !== undefined) {
-      const d = await createDraft(state.loaded, id, browserStore(), final.version);
+      const d = await createDraft(state.loaded, id, deviceStore(), final.version);
       if (!d.ok) {
         readyRef.current = state;
         setReady({ ...state });
@@ -1229,7 +1318,7 @@ export function LibraryWorkspace({
       }
       state = adopt(state, d.loaded);
       const draft = state.loaded.library.get(id, d.version)!;
-      const check = await checkVersion(state.governors.get("none")!, draft, browserStore());
+      const check = await checkVersion(state.governors.get("none")!, draft, deviceStore());
       const f = await finalizeHere(state, draft, check);
       if (!f.ok) {
         readyRef.current = state;
@@ -1571,17 +1660,19 @@ export function LibraryWorkspace({
     createPortal(
       <span className="cl-head" data-testid="library-scope">
         {/* One header row (D0): three segments, a group and not a second navigation landmark (D1.1a, item 7). */}
-        <div className="cl-dest" role="group" aria-label="Workspace">
+        {/* D1.3a: a project has one destination, its compositions, so it shows no segments (DESIGN.md, section 3). */}
+        {isSample && <div className="cl-dest" role="group" aria-label="Workspace">
           {SEGMENTS.map(([to, label]) => (
             <button key={to} className={`cl-dest__opt${destination === to ? " cl-dest__opt--on" : ""}`} aria-current={destination === to ? "page" : undefined} onClick={() => go(to)} data-testid={`seg-${label.toLowerCase()}`}>
               {label}
             </button>
           ))}
-        </div>
+        </div>}
         {/* One scope label at every width (D1.1a, item 5): which compositions these are, and where their truth is kept.
             It does not pretend the Library is a project's. */}
-        <span className="cl-head__scope" data-testid="scope-label" data-scope={LOCAL_RUNNER ? "local-runner" : "device"}>
-          {LOCAL_RUNNER ? `Astryx sample · ${SCOPE_LABEL}` : "Astryx sample · This device only"}
+        <span className="cl-head__scope" data-testid="scope-label" data-scope={!isSample ? "project" : LOCAL_RUNNER ? "local-runner" : "device"}>
+          {/* In a project the chip beside it already names the project and its design system (D1.3a). */}
+          {!isSample ? "This device only" : LOCAL_RUNNER ? `Astryx sample · ${SCOPE_LABEL}` : "Astryx sample · This device only"}
           {/* D1.1b: who the runner signed in, chosen in the harness chrome, never here. Inside the one label, so the
               header keeps its rows; the roles are in the Publish panel. */}
           <PersonLabel state={cstate} />
@@ -1631,7 +1722,7 @@ export function LibraryWorkspace({
   const governor = ready.governors.get(whatIf)!;
   const toolchain = governor.toolchain;
   const drawerProps = (panel: Panel) => (layout === "narrow" ? { role: "dialog", "aria-modal": true, "aria-labelledby": `cl-${panel}-title` } : { "aria-labelledby": `cl-${panel}-title` });
-  const rules = governed ? "the Astryx design rules" : "the stricter try-out rule";
+  const rules = governed ? `the ${binding.label} design rules` : "the stricter try-out rule";
   const failing = check && !check.approval ? check.scenarios.filter((s) => !s.matches).map((s) => s.id) : [];
   const nameOf = (id: string) => {
     const s = definition?.scenarios.find((x) => x.id === id);
@@ -1709,9 +1800,10 @@ export function LibraryWorkspace({
       setPromoStatus(refused ? { tone: "bad", text: `Not mapped: ${refused}` } : { tone: "ok", text: `Mapped: pressing “${node}” now sends its action. The checks need to run again.` });
     },
     remove: async (kind: "repeat" | "condition", field: string) => {
-      const edit = definition ? removeEdit(definition, kind, field) : null;
-      if (!edit) return setPromoStatus({ tone: "bad", text: "That part is no longer in this draft." });
-      const refused = await applyTracked(edit, "Remove a part from the block");
+      const r = definition ? removeEdit(definition, kind, field) : ({ ok: false, reason: "That part is no longer in this draft." } as const);
+      if (!r.ok) return setPromoStatus({ tone: "bad", text: r.reason });
+      // Condition 2: whatever happens is said; nothing is left uncaught.
+      const refused = await applyTracked(r.edit, "Remove a part from the block").catch((e: unknown) => (e instanceof Error ? e.message : String(e)));
       setPromoStatus(refused ? { tone: "bad", text: `Not removed: ${plainTemplateIssue(refused)}` } : { tone: "ok", text: `Removed the part ${kind === "repeat" ? `repeated for each item in “${humanize(field)}”` : `shown when “${humanize(field)}” is set`}. Undo brings it back. The checks need to run again.` });
     },
     inspect: (k: string) => selectElement(k),
@@ -1773,11 +1865,27 @@ export function LibraryWorkspace({
     return null;
   };
   const contract = governor.contract as Json;
+  const palette = paletteFor(binding.referenceId);
+  /** What the insert list and its messages call a component: the Astryx names as before, the palette's own otherwise. */
+  const insertName = (component: Insertable) => (COMPONENT_LABEL[component] ?? palette.find((e) => e.component === component)?.label ?? component).toLowerCase();
+  /**
+   * D1.3a (AC52): in a project, how the canvas draws each insertable, read from the registry it draws with. The sample's
+   * insert list is unchanged.
+   */
+  const drawnText = (component: Insertable): string | null => {
+    if (isSample) return null;
+    const requires = [...palette, SHADCN_OPTION].find((e) => e.component === component)?.requires ?? [component];
+    const d = drawnBy(binding.referenceId, requires, governor.catalog(a2uiVersion));
+    if (d.native) return `Drawn by ${binding.label}`;
+    if (d.wireframe.length === d.drawn.length) return `Drawn as a wireframe: ${binding.label} has no renderer for it here`;
+    return `Partly a wireframe: no ${binding.label} renderer here for ${d.wireframe.join(", ")}`;
+  };
   const templateOps =
     editable && editState
       ? {
           insert: async (at: { key: string; position: Position }, component: Insertable, label: string) => {
-            const problem = await runTemplate((d) => applyInsert(d, { stateId: editState, at, component, label }), `Added a ${COMPONENT_LABEL[component]?.toLowerCase() ?? component}.`, COMPONENT_LABEL[component]?.toLowerCase());
+            const what = insertName(component);
+            const problem = await runTemplate((d) => applyInsert(d, { stateId: editState, at, component, label }, binding.referenceId), `Added ${/^[aeiou]/.test(what) ? "an" : "a"} ${what}.`, what);
             if (!problem && (component === "button" || component === "text-input") && open.inspector)
               setTimeout(() => document.querySelector<HTMLElement>(`[data-testid="element-inspector"] [data-group="${component === "button" ? "When pressed" : "What a person types"}"]`)?.scrollIntoView({ block: "start" }), 120);
             return problem;
@@ -1787,17 +1895,17 @@ export function LibraryWorkspace({
           /** Whether a component can go at a place: tried on a copy and validated by the loader, changing nothing. */
           check: async (at: { key: string; position: Position }, component: Insertable) => {
             const copy = structuredClone(definition) as CompositionDefinition;
-            const r = applyInsert(copy, { stateId: editState, at, component, label: "" });
+            const r = applyInsert(copy, { stateId: editState, at, component, label: "" }, binding.referenceId);
             if (!r.ok) return `${sentence(r.reason)}.`;
-            const issues = await definitionIssues(copy);
-            return issues.length ? plainTemplateIssue(issues[0]!, COMPONENT_LABEL[component]?.toLowerCase()) : null;
+            const issues = await definitionIssues(copy, binding);
+            return issues.length ? plainTemplateIssue(issues[0]!, insertName(component)) : null;
           },
           checkMove: async (into: string) => {
             if (!selection) return "Select an element first.";
             const copy = structuredClone(definition) as CompositionDefinition;
             const r = moveNode(copy, editState, selection.key, { key: into, position: "inside" });
             if (!r.ok) return `${sentence(r.reason)}.`;
-            const issues = await definitionIssues(copy);
+            const issues = await definitionIssues(copy, binding);
             return issues.length ? plainTemplateIssue(issues[0]!) : null;
           },
         }
@@ -1871,7 +1979,7 @@ export function LibraryWorkspace({
           }}
           counts={counts}
           focus={treeFocus}
-          tools={templateOps && definition ? <TemplateTools ref={toolsRef} definition={definition} contract={contract} stateId={listedState} selected={selection && homeState === listedState ? selection.key : null} ops={templateOps} layout={layout} extra={layout === "narrow" && open.library ? historyControls : null} /> : undefined}
+          tools={templateOps && definition ? <TemplateTools ref={toolsRef} definition={definition} contract={contract} stateId={listedState} selected={selection && homeState === listedState ? selection.key : null} ops={templateOps} layout={layout} extra={layout === "narrow" && open.library ? historyControls : null} palette={binding.referenceId} drawn={drawnText} /> : undefined}
           onShortcut={templateOps ? (sc) => toolsRef.current?.shortcut(sc) : undefined}
           onEditStates={() => {
             setSelection(null);
@@ -1882,11 +1990,23 @@ export function LibraryWorkspace({
         />
       ) : (
       <>
-      <label className="cl-label" htmlFor="cl-filter">
-        Find a composition
-      </label>
-      <input id="cl-filter" className="af-input" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Name or purpose" />
-      {entries.length === 0 ? (
+      {!isSample && ready.loaded.library.entries.length === 0 ? (
+        <div data-testid="project-empty">
+          <Empty title="No compositions yet">
+            Compositions you make in {context.kind === "project" ? `“${context.name}”` : "this project"} are kept in this browser, for this project only. Start one from scratch
+            {surfaces.length > 0 ? ", or from a block you accepted in Build" : ""}.
+          </Empty>
+        </div>
+      ) : (
+        <>
+          <label className="cl-label" htmlFor="cl-filter">
+            Find a composition
+          </label>
+          <input id="cl-filter" className="af-input" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Name or purpose" />
+        </>
+      )}
+      {!isSample && <NewComposition binding={binding} create={createNow} prominent={ready.loaded.library.entries.length === 0} />}
+      {!isSample && ready.loaded.library.entries.length === 0 ? null : entries.length === 0 ? (
         <Empty title="No composition matches">Clear the search to see all {ready.loaded.library.entries.length}.</Empty>
       ) : (
         <ul className="cl-list" data-testid="library-list">
@@ -1917,15 +2037,24 @@ export function LibraryWorkspace({
           {skipSentence(x, ready.loaded.library.entry(x.composition)?.versions[0]?.name ?? sentence(humanize(x.composition)))}
         </p>
       ))}
-      {blocks && <BlockList blocks={blocks} taken={new Set(ready.loaded.library.entries.map((e) => e.id))} reference="Astryx" promote={promoteNow} />}
-      {/* The list comes first; the guide follows it, compact, and can be put away and brought back (D0.1). */}
-      {guide ? (
+      {isSample && blocks && <BlockList blocks={blocks} taken={new Set(ready.loaded.library.entries.map((e) => e.id))} reference={binding.label} promote={promoteNow} />}
+      {!isSample && <AcceptedList surfaces={surfaces} taken={new Set(ready.loaded.library.entries.map((e) => e.id))} reference={binding.label} promote={promoteSurfaceNow} />}
+      {/* D1.3a (AC56, DESIGN.md section 11): where a project's compositions are kept, what Export carries, and which
+          vocabulary they are checked against. */}
+      {!isSample && (
+        <p className="cl-dim" data-testid="project-scope-note">
+          Kept in this browser for this project. The project’s Export does not include compositions or their approvals. They are checked and drawn with {binding.label} as packaged: vocabulary changes made in Catalog or Governance do not apply to them.
+        </p>
+      )}
+      {/* The list comes first; the guide follows it, compact, and can be put away and brought back (D0.1). The guide and
+          the Corpus are the sample's (D1.3a). */}
+      {!isSample ? null : guide ? (
         <section className="cl-guide" aria-labelledby="cl-guide-title" data-testid="first-run" tabIndex={-1} ref={guideRef}>
           <h3 id="cl-guide-title" className="cl-guide__title">
             New here? Four quick examples
           </h3>
           <p>
-            Composer lets you design screens an AI agent can fill with real data, and keeps them on-brand. Each <strong>composition</strong> above is one screen design: an agent supplies the data, and Composer checks the result against the Astryx design system&rsquo;s rules before anyone sees it.
+            Composer lets you design screens an AI agent can fill with real data, and keeps them on-brand. Each <strong>composition</strong> above is one screen design: an agent supplies the data, and Composer checks the result against the {binding.label} design system&rsquo;s rules before anyone sees it.
           </p>
           <ol className="cl-guide__steps">
             {GUIDE.map((step) => (
@@ -1955,7 +2084,7 @@ export function LibraryWorkspace({
         </button>
       )}
       {/* D1.1a, item 8: the Corpus is reference material, reached from here, with its content unchanged. */}
-      <section className="cl-reference" aria-labelledby="cl-reference-title">
+      {isSample && <section className="cl-reference" aria-labelledby="cl-reference-title">
         <h3 className="cl-label" id="cl-reference-title">
           Reference
         </h3>
@@ -1963,12 +2092,12 @@ export function LibraryWorkspace({
           Reference corpus
         </button>
         <p className="cl-dim">The reference surfaces of both design systems, at the A2UI version previewed.</p>
-      </section>
+      </section>}
       </>
       )}
       {ready.loaded.issues.length > 0 && (
         <details className="cl-issues">
-          <summary>{ready.loaded.issues.length} packaged version(s) could not be loaded</summary>
+          <summary>{ready.loaded.issues.length} {isSample ? "packaged" : "stored"} version(s) could not be loaded</summary>
           <ul>
             {ready.loaded.issues.map((i) => (
               <li key={i}>{i}</li>
@@ -2029,7 +2158,7 @@ export function LibraryWorkspace({
     </button>
   );
   // Test in Playground: beside the status on wider screens; in the Publish panel on a phone, with the agents' answer.
-  const testButton = !connectedOn && definition && eligibility?.key === key && eligibility.value.eligible && governed && (
+  const testButton = isSample && !connectedOn && definition && eligibility?.key === key && eligibility.value.eligible && governed && (
     <button className="cl-tool cl-test-pg" onClick={() => void testInPlayground(definition)} data-testid="test-in-playground" title="Run a simulated agent journey on this exact approved version">
       Test<span className="cl-test-pg__rest"> in Playground</span>
     </button>
@@ -2290,7 +2419,7 @@ export function LibraryWorkspace({
       </div>
       {!governed && (
         <p className="cl-note cl-note--warn" role="status">
-          Try-out, this session only: a stricter rule needs four options in a review. Nothing is saved, and the Astryx rules are unchanged.
+          Try-out, this session only: a stricter rule needs four options in a review. Nothing is saved, and the {binding.label} rules are unchanged.
         </p>
       )}
     </div>
@@ -2299,7 +2428,18 @@ export function LibraryWorkspace({
   const canvas = (
     <section className="cl-canvas" aria-labelledby="cl-canvas-title">
       {!definition || !entry ? (
-        <Empty title="Nothing selected">Choose a composition from the list.</Empty>
+        !isSample && ready.loaded.library.entries.length === 0 ? (
+          <>
+            <Empty title="No compositions yet">Make one with New composition, in the Compositions list.</Empty>
+            {!open.library && (
+              <button ref={emptyOpen} className="st-btn cl-empty-open" aria-controls="cl-library" aria-expanded={false} onClick={() => togglePanel("library")} data-testid="empty-open-list">
+                Show the Compositions list
+              </button>
+            )}
+          </>
+        ) : (
+          <Empty title="Nothing selected">Choose a composition from the list.</Empty>
+        )
       ) : (
         <>
           {toolbar}
@@ -2310,6 +2450,7 @@ export function LibraryWorkspace({
             </p>
           )}
           <CanvasBody
+            reference={binding.referenceId}
             shown={shown}
             definition={definition}
             scenario={scenario}
@@ -2503,7 +2644,7 @@ export function LibraryWorkspace({
                 ref={(el) => void (tabRefs.current[t] = el)}
                 data-testid={`tab-${t}`}
               >
-                {t === "design" ? (definition.status === "draft" ? "Details" : "Design") : t === "examples" ? "Examples" : t === "checks" ? "Checks" : "Publish"}
+                {t === "design" ? (definition.status === "draft" ? "Details" : "Design") : t === "examples" ? "Examples" : t === "checks" ? "Checks" : isSample ? "Publish" : "Approval"}
                 {t === "checks" && check && checkCurrent && !check.approval ? <span className="cl-tab__flag"> · fails</span> : null}
               </button>
             ))}
@@ -2523,7 +2664,7 @@ export function LibraryWorkspace({
                 trail={selectedTrail}
                 statesWith={statesOfSelected}
                 shownState={shownState}
-                onCanvas={selectedIds.length}
+                onCanvas={elements ? selectedIds.length : instance ? null : 0}
                 item={itemContext}
                 edit={(e) => applyTracked(e, "Change to what it does")}
                 select={(k) => selectElement(k)}
@@ -2571,6 +2712,7 @@ export function LibraryWorkspace({
               <StatesEditor
                 definition={definition}
                 contract={contract}
+                palette={binding.referenceId}
                 editable={editable}
                 edit={applyEdit}
                 selected={listedState}
@@ -2662,7 +2804,11 @@ export function LibraryWorkspace({
               )}
             </Section>
             <Section title="Approval">
-              <p className="cl-dim">Approval here is on this device only. It lets the Playground use a version; it is not an authority&rsquo;s approval.</p>
+              <p className="cl-dim" data-testid="approval-scope">
+                {isSample
+                  ? <>Approval here is on this device only. It lets the Playground use a version; it is not an authority&rsquo;s approval.</>
+                  : <>Approval here is on this device only: a person&rsquo;s decision, kept in this browser for this project. It is not an authority&rsquo;s approval.</>}
+              </p>
               <dl className="cl-kv cl-approvals" data-testid="approval-by-version">
                 {(["0.9.1", "1.0"] as A2uiProtocol[]).map((line) => {
                   const source = approvalSource(definition, line);
@@ -2679,7 +2825,18 @@ export function LibraryWorkspace({
                   Approvals on this device cannot be used: {authorityRef.current.reason}. Nothing is eligible for agents and nothing can be restored until it can be read.
                 </p>
               )}
-              {eligibility?.key === key && (
+              {!isSample && eligibility?.key === key && eligibility.value.reasons.some((r) => r.kind === "protocol") && definition.status === "approved" && (
+                <div className="cl-protocol-approval" data-testid="protocol-approval">
+                  <p className="cl-dim">
+                    Each A2UI version is approved separately.{" "}
+                    {protocolsOf(definition).length ? `v${definition.version} is ${approvalsOf(definition, false).replace(/^A/, "a").replace(" · ", " and ")}; that approval does not carry over.` : `v${definition.version} has no approval for any A2UI version on this device.`}
+                  </p>
+                  <button className="cl-tool" onClick={() => openApprove("protocol")} disabled={eligibility.value.reasons.some((r) => r.kind !== "protocol")} data-testid="approve-protocol">
+                    Approve v{definition.version} for A2UI {a2uiVersion}…
+                  </button>
+                </div>
+              )}
+              {isSample && eligibility?.key === key && (
                 <div className={`cl-eligibility${eligibility.value.eligible ? " cl-eligibility--ok" : ""}`} data-testid="agent-eligibility" data-eligible={eligibility.value.eligible}>
                   <p className="cl-eligibility__headline">
                     <strong>Simulated agents on this device:</strong> {eligibility.value.headline}
@@ -2768,7 +2925,7 @@ export function LibraryWorkspace({
               )}
               {(() => {
                 // Commitments kept on this device for this version (R3): queried and settled by key, never sent again.
-                const kept = keptCommitments(browserStore() as ListableStore | null).filter((c) => c.composition === definition.id && c.version === definition.version);
+                const kept = keptCommitments(deviceStore() as ListableStore | null).filter((c) => c.composition === definition.id && c.version === definition.version);
                 if (kept.length === 0) return null;
                 return (
                   <div className="cl-eligibility" data-testid="pending-commitments">
@@ -2787,6 +2944,13 @@ export function LibraryWorkspace({
                 );
               })()}
             </Section>
+            {!isSample ? (
+              <Section title="Where this approval goes">
+                <p className="cl-text" data-testid="project-approval-note">
+                  Nowhere. Approving here records a person&rsquo;s decision in this browser, for this project. Nothing sends it to a server or an agent, and the project&rsquo;s export does not include compositions or approvals.
+                </p>
+              </Section>
+            ) : (
             <Section title="Publishing and agents">
               <p className="cl-text" data-testid="publication-note">
                 <strong>Not published.</strong> Publishing needs a connected authority: the server that approves and publishes versions for agents. This workspace isn&rsquo;t connected to one. Nothing here is published, and no agent outside this page can find or use a version.
@@ -2807,6 +2971,7 @@ export function LibraryWorkspace({
                 <p className="cl-dim">On a connected authority, all three happen there. On this device a version goes as far as approval, for the Playground.</p>
               </details>
             </Section>
+            )}
             </>
             )}
           </div>
@@ -2921,12 +3086,12 @@ export function LibraryWorkspace({
               </select>
               <p className="cl-dim">The example data normally chooses the state. A state an example cannot reach is refused, with the reason.</p>
             </Section>
-            <Section title="Try a rule change">
+            {isSample && <Section title="Try a rule change">
               <button className="cl-tool" aria-pressed={!governed} onClick={() => changeRules(governed ? "four-options" : "none")} data-testid="what-if">
-                {governed ? "Try a stricter rule (this session only)" : "Restore the Astryx rules"}
+                {governed ? "Try a stricter rule (this session only)" : `Restore the ${binding.label} rules`}
               </button>
               <p className="cl-dim">Requires four options in a review instead of two, to show what happens when the rules change. Nothing is stored.</p>
-            </Section>
+            </Section>}
           </div>
 
           {!selectedTrail && <details className="cl-tech" data-testid="technical-details">
@@ -2936,7 +3101,7 @@ export function LibraryWorkspace({
                 ["Composition id", <code key="id">{definition.id}</code>],
                 ["Version", `v${definition.version} · ${definition.status}`],
                 ["Definition hash", check?.approval ? short(check.approval.pins.compositionSha256) : "after checks pass"],
-                ["Contract", `Astryx reference · ${short(governor.contractSha256)}`],
+                ["Contract", `${binding.label} reference · ${short(governor.contractSha256)}`],
                 ["Toolchain", `lint ${toolchain.lint} · emit ${toolchain.emit} · runtime ${toolchain.runtime}`],
                 ["What runs", "The design system's rules (S1–S3) and the catalog gates (A1–A3)"],
                 ...(instance
@@ -2997,6 +3162,7 @@ export function LibraryWorkspace({
           )}
           {definition.status === "draft" && governed && (
             <AuthoringBar
+              rulesLabel={binding.label}
               definition={definition}
               approvedVersion={approvedVersion}
               state={draftState!}
@@ -3149,7 +3315,7 @@ export function LibraryWorkspace({
           context={() => {
             const current = readyRef.current ?? ready;
             const authority = authorityRef.current;
-            return current && authority ? { loaded: current.loaded, hosts: current.hosts, checks: current.checks.get("none")!, governor: current.governors.get("none")!, authority, approvalGen: current.approvalGen, store: browserStore() as ListableStore | null } : null;
+            return current && authority ? { loaded: current.loaded, hosts: current.hosts, checks: current.checks.get("none")!, governor: current.governors.get("none")!, authority, approvalGen: current.approvalGen, store: deviceStore() as ListableStore | null } : null;
           }}
           authority={authorityRef.current}
           launch={launch}
@@ -3176,6 +3342,7 @@ export function LibraryWorkspace({
     );
 
   return (
+    <CheckRun.Provider value={checkRun}>
     <Frame layout={layout} mode={frameMode} top={headerHeight} open={open} paired={paired} dest="library">
       {header}
       <h1 className="cl-sr">Composition Library</h1>
@@ -3197,6 +3364,7 @@ export function LibraryWorkspace({
           busy={approving.busy}
           approve={() => void confirmApprove()}
           cancel={closeApprove}
+          isSample={isSample}
         />
       )}
       {cdialog && cstate && definition && (
@@ -3221,6 +3389,7 @@ export function LibraryWorkspace({
         {editStatus?.text ?? ""}
       </div>
     </Frame>
+    </CheckRun.Provider>
   );
 }
 
@@ -3251,6 +3420,7 @@ function describeOutcome(shown: ShowResult | null, scenario: Scenario | undefine
 }
 
 function CanvasBody({
+  reference,
   shown,
   definition,
   scenario,
@@ -3271,6 +3441,8 @@ function CanvasBody({
   openRestore,
   restoredElsewhere,
 }: {
+  /** D1.3a: the design system the context is bound to; its registry and canvas scope draw the instance. */
+  reference: "astryx" | "shadcn";
   /** For a version whose approval is withdrawn: open its restore confirmation in the inspector. */
   openRestore?: () => void;
   /** For a version another tab restored: run this tab's own checks to use it here. */
@@ -3297,8 +3469,8 @@ function CanvasBody({
   /** The draft is shown as an unchecked preview of its edits. */
   previewing: boolean;
 }) {
-  const registry = useMemo(() => registryFor("astryx", catalog), [catalog]);
-  const scope = canvasScopeFor("astryx");
+  const registry = useMemo(() => registryFor(reference, catalog), [reference, catalog]);
+  const scope = canvasScopeFor(reference);
   const stageRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   // In Select mode the canvas is inert (nothing typed, pressed or focused in it); the layer beside it selects.
@@ -3414,11 +3586,13 @@ function CanvasBody({
       <p>What you can do: choose another example, or create a draft to change this one.</p>
     );
   } else {
-    title = "Not shown: this data breaks a design rule";
+    // A rule judges what is drawn: the structure and the data together. A blank D1.3a draft is refused for what its
+    // structure lacks, which no change to its data can supply.
+    title = "Not shown: it breaks a design rule";
     body = <p className="cl-refusal__lead">{ruleText(rule).lead ?? String(refusal.reason)}</p>;
     next = editExample ? (
       <>
-        <p>What you can do: change this example&rsquo;s data so the rule holds, or expect the rule to refuse it.</p>
+        <p>What you can do: add what the rule asks for in Structure, or change this example&rsquo;s data so the rule holds, or expect the rule to refuse it.</p>
         <button className="cl-tool" onClick={editExample} data-testid="refusal-edit-example">
           Edit this example
         </button>
@@ -3452,7 +3626,7 @@ function whatToDo(s: { expect: "ok" | "refused"; outcome: "ok" | "refused"; refu
   if (s.expect === "ok") {
     if (s.stage === "data") return `Its data does not fit: ${plainDataReason(s.reason).join("; ") || "invalid data"}. Correct the data.`;
     if (s.stage === "state") return "Its state does not fit its data. Choose another state, or let the data choose it.";
-    return `A design rule refuses it: ${ruleText(rule).lead ?? humanize(rule ?? s.stage ?? "a rule")} Change its data so the rule holds, or expect the rule to refuse it.`;
+    return `A design rule refuses it: ${ruleText(rule).lead ?? humanize(rule ?? s.stage ?? "a rule")} Add what the rule asks for in Structure, or change its data so the rule holds, or expect the rule to refuse it.`;
   }
   if (s.outcome === "ok") return `It is shown, but it should be refused${s.refusedBy ? ` by “${humanize(s.refusedBy)}”` : ""}. Change its data so the rule applies, or expect it to be shown.`;
   return `It is refused by “${humanize(rule ?? s.stage ?? "another check")}”, not by “${humanize(s.refusedBy ?? "the rule chosen")}”. Choose that rule, or change its data.`;
@@ -3468,7 +3642,7 @@ function whatToDo(s: { expect: "ok" | "refused"; outcome: "ok" | "refused"; refu
  * what opened it. It names the A2UI version it records in its title, its text and its button, and says where the
  * approval is kept: on this device only. It never says a person approved anything for an authority.
  */
-function ApproveDialog({ kind, version: v, approvedVersion, a2uiVersion, otherApprovals, consequential, busy, approve, cancel }: { kind: "draft" | "protocol"; version: number; approvedVersion: number | undefined; a2uiVersion: string; otherApprovals: string[]; consequential: boolean; busy: boolean; approve: () => void; cancel: () => void }) {
+function ApproveDialog({ kind, version: v, approvedVersion, a2uiVersion, otherApprovals, consequential, busy, approve, cancel, isSample }: { kind: "draft" | "protocol"; version: number; approvedVersion: number | undefined; a2uiVersion: string; otherApprovals: string[]; consequential: boolean; busy: boolean; approve: () => void; cancel: () => void; isSample: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -3507,7 +3681,8 @@ function ApproveDialog({ kind, version: v, approvedVersion, a2uiVersion, otherAp
         <li>
           Recorded on this device only, for A2UI {a2uiVersion}. {otherApprovals.length ? `Its approval for A2UI ${otherApprovals.join(" and ")} is unchanged.` : `A2UI ${other} is approved separately.`}
         </li>
-        <li>It lets the Playground use v{v}. Nothing is published, and no agent outside this page gets anything.</li>
+        {/* Condition 4: a project has no Playground; its approval is a decision kept in this browser for the project. */}
+        {isSample ? <li>It lets the Playground use v{v}. Nothing is published, and no agent outside this page gets anything.</li> : <li>It stays in this browser, for this project. Nothing is published, and no agent gets anything.</li>}
         {consequential && <li>This screen commits something. This approval does not cover a review of its confirmation step.</li>}
       </ul>
       <div className="cl-bar__actions">
@@ -3523,6 +3698,7 @@ function ApproveDialog({ kind, version: v, approvedVersion, a2uiVersion, otherAp
 }
 
 function AuthoringBar({
+  rulesLabel,
   definition,
   approvedVersion,
   state,
@@ -3540,6 +3716,8 @@ function AuthoringBar({
   showUnresolved,
   intentIssues,
 }: {
+  /** The design system whose rules the checks ran under (D1.3a). */
+  rulesLabel: string;
   definition: CompositionDefinition;
   blocking: Array<{ text: string; fixLabel?: string }>;
   unresolved: string[];
@@ -3583,8 +3761,8 @@ function AuthoringBar({
       : state === "unchecked"
         ? "Changed since its last check. Run the checks before it can be approved."
         : state === "fail"
-          ? `Checks fail: ${failing === 1 ? "1 example does" : `${failing} examples do`} not behave as expected. Fix ${failing === 1 ? "it" : "them"} in Examples, then run the checks again.`
-          : "Checks pass under the Astryx rules. It can be approved; it is not approved yet.";
+          ? `Checks fail: ${failing === 1 ? "1 example does" : `${failing} examples do`} not behave as expected. Fix ${failing === 1 ? "it" : "them"} in Structure or Examples, then run the checks again.`
+          : `Checks pass under the ${rulesLabel} rules. It can be approved; it is not approved yet.`;
   return (
     <div key="bar" className="cl-bar" data-testid="authoring-bar" data-state={state}>
       <p className={`cl-bar__line${state === "fail" ? " cl-bad" : state === "pass" ? " cl-ok" : ""}`} role="status">
@@ -3830,6 +4008,9 @@ const CSS = withWorkspaceChoices(`
 .cl[data-frame="fixed"] { height: calc(100dvh - var(--cl-top, 60px)); min-height: 0; overflow: hidden; }
 .cl :focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
 .cl-header-slot { display: flex; align-items: center; min-width: 0; }
+/* A project's one short label never shrinks under the project chip; the navigation wraps instead (D1.3a). */
+.cl-header-slot:has([data-scope="project"]) { flex: none; }
+.cl-empty-open { display: block; margin: 12px auto 0; }
 .cl-head__protocol { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--fg-body); white-space: nowrap; }
 .cl-switched { position: fixed; z-index: 60; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: min(520px, calc(100vw - 32px)); display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.4; color: var(--fg-body); background: var(--bg-1); border: 1px solid var(--line); border-radius: 4px; padding: 4px 4px 4px 10px; box-shadow: var(--shadow-menu); white-space: normal; }
 .cl-switched > span { flex: 1; min-width: 0; }
@@ -4010,6 +4191,12 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
 .cl-badge { display: inline-block; font-size: 12px; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--fg-dim); vertical-align: middle; white-space: nowrap; }
 .cl-badge--ok { border-color: var(--green-deep); color: var(--green-bright); }
 .cl-blocks { margin: 4px 0 12px; }
+.cl-new { margin: 4px 0 12px; }
+.cl-new > .cl-tool, .cl-new > .st-btn { justify-self: start; }
+.cl-new .cl-bar { position: static; margin: 0; border: 1px solid var(--line); border-top: 2px solid var(--fg-dim); border-radius: 6px; }
+.cl-new .cl-label { margin-top: 4px; }
+.cl-picker__drawn { display: block; margin-top: 2px; }
+.cl-picker__drawn[data-native="false"] { color: var(--fg-body); }
 .cl-blocks .cl-list { margin-top: 6px; }
 .cl-block { display: grid; gap: 6px; padding: 12px; border: 1px dashed var(--line); border-radius: 6px; }
 .cl-block > .cl-tool { justify-self: start; }
@@ -4202,6 +4389,12 @@ p.cl-ok, p.cl-bad, p.cl-warn { font-size: 14px; line-height: 1.5; margin: 0 0 8p
 .cl-stage--fit { max-width: none; }
 .cl-frame { border: 1px solid var(--line); border-radius: 4px; padding: clamp(10px, 2.2vw, 22px); color: #111; }
 .cl-frame--kept { opacity: 0.55; margin-top: 8px; }
+/* A wireframe on a design system's canvas takes that canvas's own text colour, not the workspace's (D1.3a remediation,
+   condition 6). The wireframe renderer reads --fg, --line and --bg-1, which the workspace defines for its chrome: on the
+   white shadcn/ui canvas a dark workspace's --fg drew the designer's labels at 1.2 to 1. Set on what the frame holds, so
+   the frame's own edge keeps the workspace's line, and derived from the text colour the design system gives its canvas,
+   so no colour is fixed here and no workspace appearance reaches the canvas. */
+.cl-frame[data-design-system] > *, .cl-frame[data-astryx-canvas] > * { --fg: currentColor; --line: color-mix(in srgb, currentColor 32%, transparent); --bg-1: color-mix(in srgb, currentColor 5%, transparent); }
 .cl-refusal { max-width: 760px; margin: 0 auto 12px; border: 1px solid var(--line); border-left: 4px solid var(--fg-faint); border-radius: 4px; padding: 12px 14px; background: var(--bg-1); display: grid; gap: 8px; }
 .cl-refusal p { margin: 0; font-size: 14px; line-height: 1.55; }
 .cl-refusal--bad { border-left-color: var(--err, #d9826b); }
@@ -4260,6 +4453,10 @@ p.cl-ok, p.cl-bad, p.cl-warn { font-size: 14px; line-height: 1.5; margin: 0 0 8p
   .af-top__in:has(#cl-header-slot) > .af-brand, .af-top__in:has(#cl-header-slot) .af-nav__link { min-height: 44px; }
   .af-top__in:has(#cl-header-slot) .af-nav__link { padding: 0 8px; }
   .af-top__in:has(#cl-header-slot) > .af-nav { order: 0; width: auto; flex: none; }
+  /* D1.3a: a project's Compositions shows the project's own navigation, which wraps on a row of its own, as in the
+     project's other views, so the header never scrolls sideways (AC60). */
+  .af-top__in:has(#cl-header-slot):has([data-scope="project"]) > .af-nav { order: 1; width: 100%; flex: 1 1 100%; }
+  .cl-new .af-input, .cl-new .st-btn, .cl-new .cl-tool, .cl-empty-open { min-height: 44px; }
   .af-top__in:has(#cl-header-slot) > .cl-header-slot, .af-top__in:has(#cl-header-slot) .cl-head { display: contents; }
   .af-top__in:has(#cl-header-slot) .cl-head__scope { order: 2; flex: 0 1 auto; max-width: 60%; white-space: normal; line-height: 1.3; }
   .af-top__in:has(#cl-header-slot) .cl-guide-strip { order: 2; margin-left: auto; }

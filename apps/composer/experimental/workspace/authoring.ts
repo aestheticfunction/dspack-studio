@@ -81,7 +81,7 @@ export async function editDraft(loaded: LoadedLibrary, id: string, version: numb
   if (!target || target.status !== "draft") return { ok: false, reason: "only a draft can be edited; create a draft first" };
   const r = editComposition(loaded.library, id, version, edit);
   if (!r.ok) return { ok: false, reason: r.reason };
-  const v = await validated(r.draft);
+  const v = await validated(r.draft, loaded.binding);
   if (!v.ok) return { ok: false, reason: v.issues[0]! };
   // The draft is kept exactly as the loader reads it back, so it hashes the same in this session and after a
   // reload (a definition's identity is the hash of its JSON).
@@ -124,15 +124,42 @@ export async function discardDraftVersion(loaded: LoadedLibrary, id: string, ver
  * where it came from is recorded on this device so approval can insist that every block action is resolved.
  * Nothing is approved or published.
  */
+/**
+ * What a promotion makes, without storing it: the block's composition and report. With an accepted Build surface
+ * (D1.3a), its intent comes first and its call's values are the first example, "As accepted in Build". The
+ * confirmation shows this same result, so what it says is what will happen.
+ */
+export function promoteBlockFrom(block: BlockDefinition, reference: string, taken: ReadonlySet<string>, build?: { intent: string; call: Record<string, unknown> }) {
+  const source: BlockDefinition = build
+    ? ({
+        ...block,
+        intents: [build.intent, ...block.intents.filter((i) => i !== build.intent)],
+        examples: [{ id: "as-accepted-in-build", intent: build.intent, call: structuredClone(build.call) }, ...block.examples],
+      } as BlockDefinition)
+    : block;
+  const promoted = promoteBlock(source, { reference, taken });
+  if (build) {
+    const first = promoted.composition.scenarios[0];
+    if (first) first.title = "As accepted in Build";
+  }
+  return promoted;
+}
+
 export async function promoteBlockDraft(
   loaded: LoadedLibrary,
   block: BlockDefinition,
   reference: string,
   store: KeyValueStore | null,
+  /**
+   * D1.3a, in a project: the accepted Build surface the block is promoted from. Its intent is the composition's
+   * state, its call's values the first example ("As accepted in Build"), and its id and expansion digest are recorded
+   * with the promotion. The sample never passes one.
+   */
+  build?: { surface: string; expansionDigest: string; intent: string; call: Record<string, unknown> },
 ): Promise<{ ok: true; loaded: LoadedLibrary; version: number; id: string; report: PromotionReport; warning?: string } | { ok: false; reason: string }> {
   const taken = new Set(loaded.library.entries.map((e) => e.id));
-  const promoted = promoteBlock(block, { reference, taken });
-  const v = await validated(promoted.composition);
+  const promoted = promoteBlockFrom(block, reference, taken, build);
+  const v = await validated(promoted.composition, loaded.binding);
   if (!v.ok) return { ok: false, reason: `the block could not become a composition: ${v.issues[0]}` };
   // Kept exactly as the loader reads it back, so it hashes the same now and after a reload.
   const composition = v.definition;
@@ -140,7 +167,7 @@ export async function promoteBlockDraft(
   const { library, issues: rules } = createLibrary([...loaded.library.entries.flatMap((e) => e.versions), composition]);
   if (rules.length > 0) return { ok: false, reason: rules[0]!.message };
   const drafts = draftsWith(loaded, composition);
-  const promotion: Promotion = { composition: composition.id, block: block.id, version: block.version, reference };
+  const promotion: Promotion = { composition: composition.id, block: block.id, version: block.version, reference, ...(build ? { source: { surface: build.surface, expansionDigest: build.expansionDigest } } : {}) };
   const promotions = [...(loaded.stored.promotions ?? []).filter((p) => p.composition !== composition.id), promotion];
   // Provenance first: a stored draft without it could later be approved without its block actions resolved.
   const recorded = writeRecord("promotions", { promoted: promotions.map((p) => ({ ...p })) }, store);

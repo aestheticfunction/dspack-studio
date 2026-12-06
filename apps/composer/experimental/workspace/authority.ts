@@ -157,15 +157,19 @@ export function migrateV1(store: KeyValueStore | null): { ok: true; record: Auth
 const DB = "composer.experimental.workspace";
 const STORE = "authority";
 const KEY = "authorization";
-const CHANNEL = "composer.experimental.workspace.authority";
 
-/** The browser's authority: one IndexedDB transaction per change, and a BroadcastChannel to tell other tabs. */
-export async function browserAuthority(store: KeyValueStore | null): Promise<Authority> {
+/**
+ * The browser's authority: one IndexedDB transaction per change, and a BroadcastChannel to tell other tabs. The sample
+ * keeps the existing database and channel; a project has its own of each (D1.3a, context.ts `authorityDatabase`), so
+ * an approval or withdrawal in one context is never read in another.
+ */
+export async function browserAuthority(store: KeyValueStore | null, database: string = DB): Promise<Authority> {
+  const CHANNEL = `${database}.authority`;
   if (typeof indexedDB === "undefined") return unavailableAuthority("this browser keeps no IndexedDB here, so withdrawals cannot be kept safely across tabs");
   let db: IDBDatabase;
   try {
     db = await new Promise<IDBDatabase>((resolve, reject) => {
-      const open = indexedDB.open(DB, 1);
+      const open = indexedDB.open(database, 1);
       open.onupgradeneeded = () => open.result.createObjectStore(STORE);
       open.onsuccess = () => resolve(open.result);
       open.onerror = () => reject(open.error);

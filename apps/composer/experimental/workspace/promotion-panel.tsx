@@ -7,10 +7,12 @@
  * authoring (interaction.ts); removing a part removes it through the ordinary template editing (composer-core
  * template.ts). Both are undoable edits to the draft, checked by the same loader as every other edit.
  */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { BlockDefinition } from "@dspack-studio/composer-core/blocks";
 import { constraintStandings, promoteBlock, promotionIssues, promotionMappings, promotionPartKey, removeNode, type CompositionDefinition, type PromotionMapping } from "@dspack-studio/composer-core/compositions";
 import { applyActionChange } from "./interaction";
+import { promoteBlockFrom } from "./authoring";
+import type { AcceptedSurface } from "./build-blocks";
 import type { Promotion } from "./storage";
 
 const words = (s: string) => s.replace(/[_.-]+/g, " ").replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase().trim();
@@ -19,6 +21,9 @@ const PURPOSE: Record<string, string> = {
   "data-collection": "asks a person for details",
   "record-collection": "shows many records of one kind",
   "structured-editing": "walks through a structured task",
+  // shadcn/ui's intents (D1.3a).
+  "structured-input": "asks a person for structured details",
+  "record-detail": "shows one record in detail",
 };
 
 /** The Compositions panel's list of blocks, each with its promotion confirmation. */
@@ -69,29 +74,98 @@ export function BlockList({ blocks, taken, reference, promote }: { blocks: Block
   );
 }
 
-function PromoteConfirm({ block, taken, reference, busy, problem, cancel, confirm }: { block: BlockDefinition; taken: ReadonlySet<string>; reference: string; busy: boolean; problem: string | null; cancel: () => void; confirm: () => void }) {
-  // The same promotion the confirmation would make, on a copy: what is said here is what will happen.
-  const { composition, report } = useMemo(() => promoteBlock(block, { reference, taken }), [block, reference, taken]);
-  const toResolve = promotionIssues(composition, block.actions ?? [], block.constraints).length;
+/**
+ * D1.3a: a project's accepted Build surfaces that are a block's expansion, each promoted with the same confirmation.
+ * What was accepted becomes the draft's first example.
+ */
+export function AcceptedList({ surfaces, taken, reference, promote }: { surfaces: AcceptedSurface[]; taken: ReadonlySet<string>; reference: string; promote: (surface: AcceptedSurface) => Promise<string | null> }) {
+  const [open, setOpen] = useState<string | null>(null);
+  const [problem, setProblem] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  if (surfaces.length === 0) return null;
   return (
-    <div className="cl-bar cl-bar--confirm" role="group" aria-labelledby={`cl-promote-${block.id}`} data-testid="promote-confirm">
-      <p className="cl-bar__title" id={`cl-promote-${block.id}`}>
-        Make “{block.name}” a composition?
-      </p>
-      <ul className="cl-plain">
-        <li>A new draft, “{composition.name}” v1, that {PURPOSE[composition.states[0]!.purpose] ?? words(composition.states[0]!.purpose)}. Nothing is approved or published.</li>
-        <li>
-          What the block was given ({composition.data.map((d) => words(String(d.name))).join(", ")}) becomes the data an agent provides; its {composition.scenarios.length === 1 ? "example becomes an example" : `${composition.scenarios.length} examples become examples`}.
-        </li>
-        <li data-testid="promote-to-resolve">
-          {toResolve === 0 ? "Every action it has can be declared as it is." : `${toResolve} ${toResolve === 1 ? "thing" : "things"} to resolve before it can be approved: buttons and fields whose actions are not declared, or whose ids are computed from data. Nothing is mapped for you.`}
-        </li>
-        {report.notCarried.map((n) => (
-          <li key={n} className="cl-dim">
-            Not carried: {n}
+    <section className="cl-blocks" aria-labelledby="cl-accepted-title" data-testid="accepted-list">
+      <h3 className="cl-label" id="cl-accepted-title">
+        From a block you accepted in Build
+      </h3>
+      <p className="cl-dim">Surfaces this project accepted in Build that are exactly a {reference} block’s output. Promoting one makes a draft that opens with what you accepted; the surface and the block do not change.</p>
+      <ul className="cl-list">
+        {surfaces.map((s) => (
+          <li key={s.surface} className="cl-block" data-testid={`accepted-${s.surface}`}>
+            <span className="cl-item__name">{s.name}</span>
+            <span className="cl-item__summary">
+              Made with the {s.block.name} block, v{s.block.version}.
+            </span>
+            {open === s.surface ? (
+              <PromoteConfirm
+                block={s.block}
+                build={s}
+                taken={taken}
+                reference={reference}
+                busy={busy}
+                problem={problem}
+                cancel={() => {
+                  setOpen(null);
+                  setProblem(null);
+                }}
+                confirm={async () => {
+                  setBusy(true);
+                  const p = await promote(s);
+                  setBusy(false);
+                  setProblem(p);
+                  if (!p) setOpen(null);
+                }}
+              />
+            ) : (
+              <button className="cl-tool" onClick={() => setOpen(s.surface)} aria-expanded={false} data-testid={`promote-accepted-${s.surface}`}>
+                Promote to a composition…
+              </button>
+            )}
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+function PromoteConfirm({ block, build, taken, reference, busy, problem, cancel, confirm }: { block: BlockDefinition; build?: AcceptedSurface; taken: ReadonlySet<string>; reference: string; busy: boolean; problem: string | null; cancel: () => void; confirm: () => void }) {
+  // The same promotion the confirmation would make, on a copy: what is said here is what will happen.
+  const { composition, report } = useMemo(() => promoteBlockFrom(block, reference, taken, build), [block, reference, taken, build]);
+  const toResolve = promotionIssues(composition, block.actions ?? [], block.constraints).length;
+  // Condition 3: the heading, the counts and the next action fit where the report opens; the detail is one step in.
+  const title = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    // A block body: the browser's scrollIntoView can return a promise, which an effect must never return.
+    title.current?.scrollIntoView({ block: "nearest" });
+  }, []);
+  return (
+    <div className="cl-bar cl-bar--confirm" role="group" aria-labelledby={`cl-promote-${block.id}`} data-testid="promote-confirm">
+      <p className="cl-bar__title" id={`cl-promote-${block.id}`} ref={title}>
+        Make “{block.name}” a composition?
+      </p>
+      <ul className="cl-plain">
+        <li>
+          A new draft, “{composition.name}” v1{build ? ", with what you accepted in Build as its first example" : ""}. Nothing is approved or published.
+        </li>
+        <li data-testid="promote-to-resolve">{toResolve === 0 ? "Every action it has can be declared as it is." : `${toResolve} ${toResolve === 1 ? "thing" : "things"} to resolve before it can be approved.`}</li>
+        {report.notCarriedSummary.length > 0 && <li data-testid="promote-not-carried">Not carried: {report.notCarriedSummary.join(", ")}</li>}
+      </ul>
+      <details className="cl-tech" data-testid="promote-details">
+        <summary>What this means</summary>
+        <ul className="cl-plain">
+          <li>It {PURPOSE[composition.states[0]!.purpose] ?? words(composition.states[0]!.purpose)}.</li>
+          <li>
+            What the block was given ({composition.data.map((d) => words(String(d.name))).join(", ")}) becomes the data an agent provides; its {composition.scenarios.length === 1 ? "example becomes an example" : `${composition.scenarios.length} examples become examples`}
+            {build ? ", the first being what you accepted in Build" : ""}.
+          </li>
+          {toResolve > 0 && <li>To resolve: buttons and fields whose actions are not declared, or whose ids are computed from data. Nothing is mapped for you.</li>}
+          {report.notCarried.map((n) => (
+            <li key={n} data-testid="promote-not-carried-detail">
+              Not carried: {n}
+            </li>
+          ))}
+        </ul>
+      </details>
       {problem && (
         <p className="cl-bad" role="alert">
           {problem}
@@ -186,13 +260,28 @@ export interface PromotionOps {
 /** The edit that declares a mapped button's action; refused by the loader if it would not be valid. */
 export const mapEdit = (node: string) => (d: CompositionDefinition) => applyActionChange(d, { op: "declare", node });
 
-/** The edit that removes the part an unresolved mapping sits in, or null if the draft no longer has it. */
-export function removeEdit(definition: CompositionDefinition, kind: "repeat" | "condition", field: string): ((d: CompositionDefinition) => void) | null {
+/**
+ * The edit that removes the part an unresolved mapping sits in (condition 2). It is tried on a copy first, so it never
+ * throws: a part that is gone, or that something else depends on, says why and what to do instead.
+ */
+export function removeEdit(definition: CompositionDefinition, kind: "repeat" | "condition", field: string): { ok: true; edit: (d: CompositionDefinition) => void } | { ok: false; reason: string } {
   const part = promotionPartKey(definition, kind, field);
-  if (!part) return null;
-  return (d) => {
-    const r = removeNode(d, part.state, part.key);
-    if (!r.ok) throw new Error(r.reason);
+  if (!part) return { ok: false, reason: "That part is no longer in this draft." };
+  const tried = removeNode(structuredClone(definition), part.state, part.key);
+  if (!tried.ok)
+    return {
+      ok: false,
+      reason:
+        tried.reason === "other declarations depend on it"
+          ? "Not removed: something else depends on that part. Select it in Structure to see what, and remove it there."
+          : `Not removed: ${tried.reason}. Select it in Structure and remove it there.`,
+    };
+  return {
+    ok: true,
+    edit: (d) => {
+      const r = removeNode(d, part.state, part.key);
+      if (!r.ok) throw new Error(r.reason);
+    },
   };
 }
 
@@ -223,6 +312,12 @@ export function PromotionDetails({ definition, promotion, block, editable, ops, 
     <div className="cl-promo" data-testid="promotion-details" data-open={open}>
       <p className="cl-text" data-testid="promotion-source">
         Promoted on this device from the {promotion.reference} block “{block.name}” ({block.id} v{block.version}). The block is unchanged.
+        {/* D1.3a: in a project, the accepted Build surface it came from, as its provenance proved it. */}
+        {promotion.source && (
+          <span data-testid="promotion-build-source" data-surface={promotion.source.surface}>
+            {" "}It came from the surface you accepted in Build as {promotion.source.surface}; its first example is what you accepted.
+          </span>
+        )}
       </p>
       <p className={open ? "cl-warn" : "cl-ok"} data-testid="promotion-summary" role="status">
         {definition.status === "approved"

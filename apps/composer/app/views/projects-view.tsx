@@ -45,6 +45,9 @@ export function ProjectsView({ onOpen, onConnect }: { onOpen: () => void; onConn
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameValue, setRenameValue] = useState("");
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
+  // Experimental only (D1.3a): how many compositions on this device go with the project, read when Remove is pressed;
+  // null when they could not be counted.
+  const [deleteCount, setDeleteCount] = useState<{ id: string; count: number | null } | null>(null);
   const [importError, setImportError] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -303,13 +306,24 @@ export function ProjectsView({ onOpen, onConnect }: { onOpen: () => void; onConn
                       }}
                       onBlur={() => setConfirmDelete(null)}
                       data-testid={`project-delete-confirm-${p.id}`}
+                      data-compositions={process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && deleteCount?.id === p.id ? String(deleteCount.count) : undefined}
                     >
-                      Really remove?
+                      {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && deleteCount?.id === p.id
+                        ? deleteCount.count === null
+                          ? "Really remove? Its compositions on this device go too"
+                          : deleteCount.count > 0
+                            ? `Really remove? ${deleteCount.count} composition${deleteCount.count === 1 ? "" : "s"} on this device go too`
+                            : "Really remove?"
+                        : "Really remove?"}
                     </button>
                   ) : (
                     <button
                       className="st-btn st-btn--dashed"
-                      onClick={() => setConfirmDelete(p.id)}
+                      onClick={() => {
+                        setConfirmDelete(p.id);
+                        if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1")
+                          void import("../../experimental/workspace/project-records").then((m) => setDeleteCount({ id: p.id, count: m.compositionCount(undefined, p.id) }));
+                      }}
                       data-testid={`project-delete-${p.id}`}
                     >
                       Remove

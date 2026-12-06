@@ -790,12 +790,18 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
   const duplicateProject = useCallback((id: string) => {
     const dup = dupStoredProject(id);
     setProjects(listProjects());
+    // Experimental only (D1.3a): a copy starts with no compositions and no approvals; an approval is a decision about
+    // one project, and is not transferred.
+    if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && dup) setNotice(`Duplicated as “${dup.name}”. Compositions and their approvals stay with the original; the copy starts with none.`);
     return dup;
   }, []);
 
   const deleteProject = useCallback(
     (id: string) => {
       rmStoredProject(id);
+      // Experimental only (D1.3a): the project's compositions and device approvals go after the project entry, so an
+      // interrupted delete leaves only unreachable records, never a listed project with its compositions missing.
+      if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1") void import("../experimental/workspace/project-records").then((m) => m.removeProjectRecords(undefined, id));
       setProjects(listProjects());
       if (id === activeProjectId) {
         setActiveProjectId(null);

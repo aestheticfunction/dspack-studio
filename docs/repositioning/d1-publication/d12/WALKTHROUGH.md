@@ -2,7 +2,7 @@
 
 **For:** three to five product designers who have not used Composer (decision 21). **Length:** about 25 minutes each,
 after D1.1b's goals ([../d11b/WALKTHROUGH.md](../d11b/WALKTHROUGH.md)) or on its own. **Status:** ready to use once
-the owner authorizes sessions. **No participant has been recruited or contacted, and none may be without the product
+the owner authorizes sessions; after D1.2's acceptance the owner decided not to recruit for now. **No participant has been recruited or contacted, and none may be without the product
 owner's explicit permission.** No session has taken place.
 
 This script is for human sessions only. An automated browser test, a scripted tour or an AI walkthrough is not a
@@ -22,6 +22,8 @@ steps.
   arrives: open Hotel results v4, create a draft (v5), change its short description, send it, approve it for A2UI
   0.9.1 and publish it to concierge-test. Then reload, and open Compositions. (After Part B's G1, this is already the
   state, unless G3 stopped publishing v5: then publish v5 to concierge-test again.)
+- **Between C4 and C5,** the facilitator changes the state in the product (below the goals table). Rehearse it once
+  before the session.
 - A window of about 1280 × 800. Record the window's size before each goal.
 
 ## Introduction (read aloud, if Part C runs on its own)
@@ -43,8 +45,26 @@ goal, answer only: "What would you do if I weren't here?"
 | C2 | "Would an agent that can only look things up be able to start that task?" | They choose the find-only key, ask, and say no, and that this is about that key, not every agent in the group | Whether they think the first answer applies to every agent; whether they notice the earlier answer is kept as a chip |
 | C3 | "Is there anything concierge-test's agents can't do at all? What's missing?" | They name Convert an estimate to a project, and all three of its steps missing a screen | Whether they stop at the first missing step; whether they think they could add the screens from here |
 | C4 | "Starting from what you found in C1, get the agents back to a version they can run." | They open v5 from its step (it opens exactly v5), stop publishing it, return to Agents and ask again: v4 is selected, eligible to run | Whether the link from the step is found; whether they notice which version opened; whether they ask again or assume the old answer changed by itself |
-| C5 | "Before concierge-test gets a version, try it on concierge-staging first. Do that with Hotel results v4, then give it to concierge-test." | They publish v4 to concierge-staging, ask about concierge-staging, open v4 from the answer, publish it to concierge-test as a second publication, and ask about concierge-test | Whether they read the staging disclosure; whether they read "Observed elsewhere" in the publish dialog; whether they believe staging's answer covers concierge-test; whether they look for a "promote" button |
+| C5 | "Before concierge-test gets a version, try it on concierge-staging first. Do that with Hotel results v4, then give it to concierge-test." | After the facilitator's setup below: they publish v4 to concierge-staging, ask about concierge-staging (screens in place, eligible to run), open v4 from the answer, publish it to concierge-test as a second publication, and ask about concierge-test. Succeeds only if the records then show v4 live in both groups as two separate publications | Whether they read the staging disclosure; whether they read "Observed elsewhere" in the publish dialog; whether they believe staging's answer covers concierge-test; whether they look for a "promote" button |
 | C6 | "Does what agents get depend on the A2UI version they speak?" | They switch to A2UI 1.0, ask, and read that nothing is offered there, because the versions are published for 0.9.1 only | Whether they find the A2UI control in the ask row; whether they think the 0.9.1 answer is shown for 1.0 |
+
+**Between C4 and C5: the facilitator's setup (R16).** C5 cannot succeed from the state C4 leaves: v4 is then still live
+in concierge-test, so publishing it there answers "(it already was)", and Hotel search is not published to
+concierge-staging, so staging's agents are missing a screen for Reserve a hotel. Before reading C5, out of the
+participant's view, the facilitator, as Ana in the product:
+
+1. opens Hotel search v2, opens its Publish panel, and publishes it to **concierge-staging**;
+2. opens Hotel results v4, and in its Publish panel stops publishing it to **concierge-test** (if v5 is still live in
+   concierge-test because C4 did not succeed, stops that too);
+3. reloads the page and opens Compositions.
+
+The starting state for C5 is then: Hotel search v2 live in concierge-test and concierge-staging; no Hotel results
+publication in either group. This sequence (Part C's starting state, C4 as written, this setup, then C5 as the
+participant would do it) was driven in the product against the local runner: staging answered "Screens in place" and
+"Eligible to run"; "Observed elsewhere" named staging's answer; and the records ended with v4 live in both groups as
+two publications with different identifiers, concierge-test's a new record, not the one ended in the setup
+([evidence/r16-c5-walkthrough.log.txt](evidence/r16-c5-walkthrough.log.txt)). That is an engineering check of the
+script, not a usability session.
 
 ### Optional: C7, an answer that never arrives (facilitator-triggered)
 

@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction B · Document</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Oswald:wght@500&display=swap">
+<link rel="stylesheet" href="proto.css"><style>:root{--chrome:57px}
+.doc{display:flex;align-items:center;gap:8px;min-height:56px;padding:0 12px 0 max(16px,env(safe-area-inset-left));border-bottom:1px solid var(--line);background:var(--bg);flex-wrap:wrap}
+.doc .mark{margin-right:4px}
+.doc__crumb{display:flex;align-items:center;gap:6px;min-width:0;color:var(--fg-dim)}
+.doc__crumb a{color:var(--fg-dim);text-decoration:none;display:inline-flex;align-items:center;gap:4px;min-height:var(--target);white-space:nowrap}
+.doc__crumb a:hover{color:var(--fg)}
+.doc__back svg{width:16px;height:16px;display:none}
+.doc__proj{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.doc__title{margin:0;font-size:16px;font-weight:600;color:var(--fg);white-space:nowrap}
+.ws{grid-template-columns:248px minmax(0,1fr) 320px}
+.center{grid-template-rows:minmax(0,1fr)}
+@media (max-width:1359px){:root{--chrome:106px}.doc{row-gap:0;padding-top:6px;padding-bottom:6px}.doc .brk.o3{display:block;flex-basis:100%;height:0}.doc .status{order:4}.doc .tb__group{order:5}.doc .tb__group.o7{margin-left:auto}.doc .primary{order:6;margin-left:0}.doc>.tb__spacer{display:none}}
+@media (max-width:1439px){.ws{grid-template-columns:248px minmax(0,1fr) 0}}
+@media (max-width:899px){.ws{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.doc__crumb .doc__up,.doc__crumb .crumb__sep,.doc__crumb .doc__proj{display:none}.doc__back svg{display:block}.doc__back{min-width:var(--target);justify-content:center}.doc .mark{display:none}.doc .brk.o6{display:block}.doc .primary{order:5;margin-left:auto}.doc .tb__group{order:7}.doc .tb__group.o7{margin-left:0;padding-left:0;border-left:0}}</style></head><body><header class="doc"><a class="mark o1" href="#" aria-label="Composer, all projects"><svg viewBox="0 0 243.11 200.33" fill="currentColor" aria-hidden="true"><path d="M142.91,102.32v-53.81l-30.32,53.81h30.32Z"/><path d="M118.22,0c-4.210,0-8.11,2.2-10.28,5.81L1.74,182.14c-4.82,8,.94,18.19,10.28,18.19h231.09V0h-124.89ZM223.34,49.15h-47.11v53.17h46.98v31.36h-46.98v47.81h-21.32c-6.630,0-12-5.37-12-12v-35.85l-39.83-.5c-4.31-.05-8.31,2.2-10.5,5.92l-21.46,36.52c-2.16,3.67-6.09,5.92-10.35,5.92h-8.37c-9.25,0-15.02-10.03-10.38-18.03L122,25.81c2.15-3.7,6.1-5.97,10.38-5.97h90.96v29.32h0Z"/></svg></a>
+<nav class="doc__crumb o1" aria-label="Breadcrumb"><a href="#" class="doc__back"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg><span class="doc__proj" title="Northwind Benefits Enrollment — Employee Self-Service">Northwind Benefits Enrollment — Employee Self-Service</span></a><span class="crumb__sep" aria-hidden="true">/</span><a href="#" class="doc__up">Compositions</a><span class="crumb__sep" aria-hidden="true">/</span></nav>
+<h1 class="doc__title o1">Notification settings</h1><select class="ver o2" aria-label="Version"><option>v1</option></select>
+<span class="brk o3"></span><span class="status o4" title="Kept in this browser for this project. Not approved, not published."><i></i><b>Draft</b> · checks pass · this device</span>
+<span class="tb__spacer"></span>
+<span class="brk o6"></span><div class="tb__group o7"><button class="tbtn tbtn--on" aria-pressed="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2.5 12.5 7 8 8.2 6.6 12.8Z"/></svg><span class="tb__label">Select</span></button><button class="tbtn" aria-label="Undo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h6a3 3 0 0 1 0 6H7"/><path d="M6 3.5 3.5 6 6 8.5"/></svg></button><button class="tbtn" aria-label="Redo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6H6a3 3 0 0 0 0 6h3"/><path d="M10 3.5 12.5 6 10 8.5"/></svg></button></div>
+<div class="tb__group o8"><button class="tbtn tbtn--on" aria-label="Layers panel"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M6 3v10"/></svg></button><button class="tbtn tbtn--on" aria-label="Inspector panel"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M10 3v10"/></svg></button><button class="tbtn" aria-label="More: A2UI version, fit width, discard draft"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></div>
+<button class="primary o5">Approve…</button></header><main class="ws"><aside class="panel panel--left" aria-label="Structure"><div class="panel__head"><span class="panel__title">Layers</span></div>
+<div class="field"><label class="label" for="st">State</label><select id="st" class="input"><option>Start</option></select></div>
+<div class="tools"><button class="tbtn tbtn--outline"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3v10M3 8h10"/></svg>Add</button><button class="tbtn" aria-label="Move up"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button><button class="tbtn" aria-label="Move down"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3v10M4 9l4 4 4-4"/></svg></button><button class="tbtn" aria-label="Remove"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.7 8.5h5.6l.7-8.5"/></svg></button></div>
+<ul class="tree" aria-label="Structure">
+<li style="padding-left:12px"><span class="c">Card</span></li>
+<li style="padding-left:28px">Card header</li>
+<li style="padding-left:44px"><span class="k">{ }</span> title</li>
+<li style="padding-left:28px">Card content</li>
+<li style="padding-left:44px">Field · How often</li>
+<li style="padding-left:60px">Select · Daily, Weekly, Monthly</li>
+<li style="padding-left:44px">Field · Switch</li>
+<li style="padding-left:60px" aria-selected="true">Email me a summary</li>
+<li style="padding-left:44px">Alert · Saved on this device only</li>
+<li style="padding-left:28px">Card footer</li>
+<li style="padding-left:44px">Button · Save preferences</li></ul></aside><section class="center" aria-label="Canvas"><div class="stage"><div class="artboard__meta"><label>Example data <select aria-label="Example data"><option>Example</option><option>Long labels</option></select></label><span>shadcn/ui · light · A2UI 0.9.1</span></div>
+<div class="artboard sh"><div class="sh-card"><div class="sh-head">Notification settings</div><div class="sh-body">
+<div><div class="sh-lab">How often</div><div class="sh-select"><span>Select…</span><span>⌄</span></div></div>
+<div class="wire sel" data-sel="Field label"><div class="wire__n">Switch</div><div>Email me a summary</div><span class="wire__chip">☐ defaultChecked</span></div>
+<div class="sh-alert"><b>Saved on this device only</b><span>Say what this means, and what to do next.</span></div>
+</div><div class="sh-foot"><button class="sh-btn">Save preferences</button></div></div></div></div></section><aside class="panel panel--right" aria-label="Inspector"><div class="tabs" role="tablist"><button role="tab" aria-selected="true">Element</button><button role="tab">Examples</button><button role="tab">Checks</button></div>
+<div class="insp__el"><div class="insp__path">Card content › Field › Field label</div><h2>Field label</h2></div>
+<div class="field"><label class="label" for="lab">Label</label><div class="row"><input id="lab" class="input" value="Email me a summary"><button class="tbtn tbtn--outline">Apply</button></div></div>
+<div class="field"><label class="label" for="idf">Id <span style="font-weight:400">· optional</span></label><input id="idf" class="input" placeholder="email-summary"><p class="hint">Needed to bind a typed field or an action.</p></div>
+<details class="tech"><summary>Technical details</summary><p class="hint">Component FieldLabel · path start@1.1.0</p></details></aside></main></body></html>

@@ -30,9 +30,13 @@ import {
 } from "@dspack-studio/composer-core/compositions";
 import contractDoc from "../../astryx-project/astryx.dspack.json";
 import profileDoc from "../../astryx-project/astryx.profile.json";
+import shadcnContract from "../../shadcn-v3-project/shadcn-ui.dspack.json";
+import shadcnProfile from "../../shadcn-v3-project/shadcn-v3.profile.json";
 import { loadBlocks, type BlockDefinition } from "@dspack-studio/composer-core/blocks";
 import blocksSidecar from "../blocks/astryx.blocks.json";
+import shadcnBlocksSidecar from "../blocks/shadcn-v3.blocks.json";
 import sidecar from "../compositions/astryx.compositions.json";
+import type { ReferenceId, WorkspaceContext } from "./context";
 import { placeSample, sampleAdditions, SAMPLE_EXCLUDED, type SampleSkip } from "./sample-world";
 import { approvalRecordFor, readRecord, withApproval, writeRecord, type KeyValueStore, type Promotion, type ReadResult } from "./storage";
 
@@ -47,21 +51,56 @@ export function buildToolchain(): Toolchain {
 
 export const lint = (surface: unknown, contract: Json) => lintSurface(surface, contract as never) as unknown as LintReport;
 
-/** The contract as packaged, or with one rule edited for a session-only what-if. Never stored. */
-export function contractFor(whatIf: "none" | "four-options"): Json {
-  const doc = structuredClone(contractDoc) as Json;
-  if (whatIf === "four-options") {
+/**
+ * D1.3a: what a context's compositions are bound to (docs/repositioning/d1-publication/d13a/DESIGN.md, section 4).
+ * The sample: the Astryx contract, its packaged compositions and the sample world. A project: its packaged
+ * reference's base contract, bound with the reference and base digest of that reference's bundled blocks sidecar
+ * (the binding Build's blocks already use), and no packaged compositions. Every validation, check, promotion and
+ * host goes through exactly one binding; nothing else decides which contract a composition belongs to.
+ */
+export interface Binding {
+  id: "sample" | ReferenceId;
+  referenceId: ReferenceId;
+  /** The design system's name, as a promotion records it. */
+  label: string;
+  contract: Json;
+  profile: Json;
+  /** The sidecar binding every composition in the context is validated against. */
+  reference: Json;
+  baseSha256: string;
+  /** The packaged compositions sidecar: the sample's; none for a project. */
+  packaged: typeof sidecar | null;
+  /** The reference's bundled blocks sidecar. */
+  blocks: Json;
+}
+
+export const SAMPLE_BINDING: Binding = Object.freeze({ id: "sample", referenceId: "astryx", label: "Astryx", contract: contractDoc as Json, profile: profileDoc as Json, reference: sidecar.reference as Json, baseSha256: sidecar.baseSha256, packaged: sidecar, blocks: blocksSidecar as Json });
+
+const PROJECT_BINDINGS: Record<ReferenceId, Binding> = {
+  astryx: Object.freeze({ ...SAMPLE_BINDING, id: "astryx", packaged: null }),
+  shadcn: Object.freeze({ id: "shadcn", referenceId: "shadcn", label: "shadcn/ui", contract: shadcnContract as unknown as Json, profile: shadcnProfile as unknown as Json, reference: shadcnBlocksSidecar.reference as Json, baseSha256: shadcnBlocksSidecar.baseSha256, packaged: null, blocks: shadcnBlocksSidecar as unknown as Json }),
+};
+
+/** The binding a context's compositions use. */
+export const bindingFor = (c: WorkspaceContext): Binding => (c.kind === "sample" ? SAMPLE_BINDING : PROJECT_BINDINGS[c.referenceId]);
+
+/** The contract as packaged, or with one rule edited for a session-only what-if (the sample's only). Never stored. */
+export function contractFor(whatIf: "none" | "four-options", binding: Binding = SAMPLE_BINDING): Json {
+  const doc = structuredClone(binding.contract) as Json;
+  if (whatIf === "four-options" && binding.id === "sample") {
     const rule = (doc.rules as Json[]).find((r) => r.id === "rule.review-offers-alternatives");
     if (rule) rule.requiredSubComponents[0].min = 4;
   }
   return doc;
 }
 
-export async function governorFor(whatIf: "none" | "four-options" = "none", toolchain: Toolchain = buildToolchain(), messageVersion?: "0.9.1" | "1.0"): Promise<Governor> {
-  return createGovernor({ contract: contractFor(whatIf), profileJson: profileDoc as Json, lintSurface: lint, toolchain, ...(messageVersion ? { messageVersion } : {}) });
+export async function governorFor(whatIf: "none" | "four-options" = "none", toolchain: Toolchain = buildToolchain(), messageVersion?: "0.9.1" | "1.0", binding: Binding = SAMPLE_BINDING): Promise<Governor> {
+  return createGovernor({ contract: contractFor(whatIf, binding), profileJson: binding.profile, lintSurface: lint, toolchain, ...(messageVersion ? { messageVersion } : {}) });
 }
 
 export interface LoadedLibrary {
+  /** What every version here is bound to (D1.3a). Absent only in records built before D1.3a: the sample's. */
+  binding?: Binding;
   library: CompositionLibrary;
   /** Anything the loader or the version rules left out, as reasons. */
   issues: string[];
@@ -82,10 +121,14 @@ export interface LoadedLibrary {
  * The blocks a designer can promote (slice D): the packaged Astryx blocks the blocks loader accepts against
  * the same contract the compositions are bound to. Read only; a promotion works on a copy.
  */
-let blocksCache: Promise<BlockDefinition[]> | null = null;
-export function promotableBlocks(): Promise<BlockDefinition[]> {
-  blocksCache ??= loadBlocks(blocksSidecar, { baseContract: contractDoc as Json }).then((l) => (l.binding === "ok" ? [...l.usable] : []));
-  return blocksCache;
+const blocksCache = new Map<string, Promise<BlockDefinition[]>>();
+export function promotableBlocks(binding: Binding = SAMPLE_BINDING): Promise<BlockDefinition[]> {
+  let cached = blocksCache.get(binding.id);
+  if (!cached) {
+    cached = loadBlocks(binding.blocks, { baseContract: binding.contract }).then((l) => (l.binding === "ok" ? [...l.usable] : []));
+    blocksCache.set(binding.id, cached);
+  }
+  return cached;
 }
 
 /** The block a composition was promoted from on this device, if any. */
@@ -102,7 +145,7 @@ export function promotionOf(loaded: LoadedLibrary, id: string): Promotion | unde
 export async function promotionBlockers(loaded: LoadedLibrary, definition: CompositionDefinition): Promise<string[]> {
   const p = promotionOf(loaded, definition.id);
   if (!p) return [];
-  const block = (await promotableBlocks()).find((b) => b.id === p.block && b.version === p.version);
+  const block = (await promotableBlocks(loaded.binding)).find((b) => b.id === p.block && b.version === p.version);
   if (!block) return [`The block it was promoted from (${p.block} v${p.version}) is not available, so its actions cannot be checked.`];
   return promotionIssues(definition, block.actions ?? [], block.constraints);
 }
@@ -111,8 +154,8 @@ export async function promotionBlockers(loaded: LoadedLibrary, definition: Compo
  * Whether one definition is a valid composition of the packaged reference: the same loader, contract and
  * checks a packaged composition goes through (loadCompositions), so authoring adds no second validator.
  */
-export async function definitionIssues(definition: CompositionDefinition): Promise<string[]> {
-  const r = await validated(definition);
+export async function definitionIssues(definition: CompositionDefinition, binding: Binding = SAMPLE_BINDING): Promise<string[]> {
+  const r = await validated(definition, binding);
   return r.ok ? [] : r.issues;
 }
 
@@ -120,9 +163,9 @@ export async function definitionIssues(definition: CompositionDefinition): Promi
  * The definition as the loader reads it back, or why it is not valid. The document version is the oldest that
  * can hold it (0.2 unless it uses a 0.3 field), so a 0.2 definition is judged exactly as before.
  */
-export async function validated(definition: CompositionDefinition): Promise<{ ok: true; definition: CompositionDefinition } | { ok: false; issues: string[] }> {
-  const probe = { compositionsSidecar: requiredSidecarVersion(definition), status: definition.status, reference: sidecar.reference, baseSha256: sidecar.baseSha256, blocks: [], compositions: [definition] };
-  const loaded = await loadCompositions(probe, { baseContract: contractDoc as Json });
+export async function validated(definition: CompositionDefinition, binding: Binding = SAMPLE_BINDING): Promise<{ ok: true; definition: CompositionDefinition } | { ok: false; issues: string[] }> {
+  const probe = { compositionsSidecar: requiredSidecarVersion(definition), status: definition.status, reference: binding.reference, baseSha256: binding.baseSha256, blocks: [], compositions: [definition] };
+  const loaded = await loadCompositions(probe, { baseContract: binding.contract });
   if (loaded.usable.length === 1) return { ok: true, definition: loaded.usable[0]! };
   return { ok: false, issues: [...loaded.issues, ...loaded.disabled.flatMap((d) => d.issues)] };
 }
@@ -137,11 +180,14 @@ export async function validated(definition: CompositionDefinition): Promise<{ ok
  * A device version is never overwritten by a sample version; each one it keeps out is reported. The default,
  * "packaged", is the sidecar alone.
  */
-export async function loadLibrary(store: KeyValueStore | null = null, options: { world?: "packaged" | "sample" } = {}): Promise<LoadedLibrary> {
-  const inSample = options.world === "sample";
+export async function loadLibrary(store: KeyValueStore | null = null, options: { world?: "packaged" | "sample"; binding?: Binding } = {}): Promise<LoadedLibrary> {
+  const binding = options.binding ?? SAMPLE_BINDING;
+  // The sample world belongs to the sample alone; a project starts from no packaged composition (D1.3a).
+  const inSample = options.world === "sample" && binding.packaged !== null;
   const excluded = new Set(inSample ? SAMPLE_EXCLUDED.map((x) => x.key) : []);
-  const base = inSample ? { ...sidecar, compositions: sidecar.compositions.filter((c) => !excluded.has(versionKey(c.id, c.version))) } : sidecar;
-  const loaded = await loadCompositions(base, { baseContract: contractDoc as Json });
+  const base = inSample ? { ...sidecar, compositions: sidecar.compositions.filter((c) => !excluded.has(versionKey(c.id, c.version))) } : binding.packaged;
+  // A project has no packaged sidecar (a sidecar must hold a composition): only what this device keeps for it.
+  const loaded = base ? await loadCompositions(base, { baseContract: binding.contract }) : { usable: [] as CompositionDefinition[], disabled: [] as Array<{ composition: string; issues: string[] }>, issues: [] as string[] };
   const drafts = readRecord("drafts", store);
   const versions = readRecord("versions", store);
   const promotions = readRecord("promotions", store);
@@ -149,7 +195,7 @@ export async function loadLibrary(store: KeyValueStore | null = null, options: {
   const valid = async (list: CompositionDefinition[], what: string) => {
     const kept: CompositionDefinition[] = [];
     for (const c of list) {
-      const found = await definitionIssues(c);
+      const found = await definitionIssues(c, binding);
       if (found.length === 0) kept.push(c);
       else issues.push(`${what} ${versionKey(c.id, c.version)} on this device was left out: ${found[0]}`);
     }
@@ -176,6 +222,7 @@ export async function loadLibrary(store: KeyValueStore | null = null, options: {
   for (const c of packaged) origin.set(versionKey(c.id, c.version), "packaged");
   for (const c of [...approved, ...storedDrafts]) origin.set(versionKey(c.id, c.version), "device");
   return {
+    binding,
     library,
     issues: [...issues, ...versionRules.map((i) => `${i.key}: ${i.message}`)],
     origin,

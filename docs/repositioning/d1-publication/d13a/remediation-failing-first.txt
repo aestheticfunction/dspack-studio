@@ -1,0 +1,106 @@
+D1.3a remediation: failing-first record
+Run at the remediated code with the eight implementation files the remediation touched put back to the reviewed head
+986b290aba23d2fc742bd1837fee75bf4184074d, keeping the new tests. Files restored afterwards; `git status` clean.
+
+Files put back:
+   .../experimental/workspace/content-editor.tsx      | 22 ++----
+   apps/composer/experimental/workspace/library.tsx   | 38 ++--------
+   .../workspace/new-composition-form.tsx             | 68 +++++-------------
+   .../experimental/workspace/new-composition.ts      | 48 -------------
+   .../experimental/workspace/promotion-panel.tsx     | 67 +++++------------
+   .../experimental/workspace/state-editor.tsx        | 83 +++++-----------------
+   .../experimental/workspace/template-editing.ts     | 37 ----------
+   .../composer-core/src/compositions/promotion.ts    | 19 ++---
+   8 files changed, 69 insertions(+), 313 deletions(-)
+
+== Unit, apps/composer (vitest)
+  ✓ experimental/workspace/promotion.test.ts > promoting a block on this device > offers the packaged Astryx blocks, and a promotion is a new stored draft with its provenance; nothing else changes
+  ✓ experimental/workspace/promotion.test.ts > promoting a block on this device > a stored promotion record that is not the promotions shape is set aside, not trusted
+  ✓ experimental/workspace/promotion.test.ts > approval waits until every block action is resolved > is refused while an action is unmapped or an element is computed, even with passing checks, and allowed once resolved
+  ✓ experimental/workspace/promotion.test.ts > approval waits until every block action is resolved > if the block it came from cannot be found, approval stays blocked
+  ✓ experimental/workspace/promotion.test.ts > approval waits until every block action is resolved > discarding a promoted draft removes it and its provenance; the block is still offered
+  × experimental/workspace/promotion.test.ts > “Remove them” on a shadcn/ui promotion (D1.3a remediation, condition 2) > removes the provider buttons repeated inside the footer's “Shown when” branch, keeping the branch
+  × experimental/workspace/promotion.test.ts > “Remove them” on a shadcn/ui promotion (D1.3a remediation, condition 2) > never throws: a part that is gone, or that other declarations depend on, says why and what to do
+  ✓ experimental/workspace/new-composition.test.ts > a new composition (D1.3a) > offers each design system's own purposes, never the other's
+  ✓ experimental/workspace/new-composition.test.ts > a new composition (D1.3a) > has a unique id from its name, the name given, one state, a card root bound to its data, and one example
+  ✓ experimental/workspace/new-composition.test.ts > a new composition (D1.3a) > refuses an empty name and a purpose that is not the design system's
+  ✓ experimental/workspace/new-composition.test.ts > a new composition (D1.3a) > is kept in its own project, and read back from it after a reload
+  ✓ experimental/workspace/new-composition.test.ts > a new composition (D1.3a) > can be honestly incomplete: a blank Astryx data-collection screen is refused by the rule, in its own words
+  ✓ experimental/workspace/new-composition.test.ts > a new composition (D1.3a) > a blank shadcn preference screen passes shadcn's checks
+  × experimental/workspace/new-composition.test.ts > what each purpose asks for, and whether it can be completed here (D1.3a remediation, condition 1) > marks exactly the purposes the insert list cannot complete, as the review observed (section 3.3)
+  × experimental/workspace/new-composition.test.ts > what each purpose asks for, and whether it can be completed here (D1.3a remediation, condition 1) > says in one line what each purpose's rule asks for, in a designer's words, and why an unavailable one cannot be completed
+  × experimental/workspace/new-composition.test.ts > what each purpose asks for, and whether it can be completed here (D1.3a remediation, condition 1) > is truthful: a purpose offered as possible passes once what it needs is inserted, and one marked unavailable cannot be
+  ✓ experimental/workspace/new-composition.test.ts > each design system's insert list (D1.3a, AC52) > holds only its own contract's components
+  ✓ experimental/workspace/new-composition.test.ts > each design system's insert list (D1.3a, AC52) > every shadcn/ui insertable, placed in a blank composition, passes shadcn's checks
+  ✓ experimental/workspace/new-composition.test.ts > each design system's insert list (D1.3a, AC52) > draws each shadcn/ui control with the label the designer gave it, never silently dropping it
+  ✓ experimental/workspace/new-composition.test.ts > each design system's insert list (D1.3a, AC52) > offers a shadcn/ui component's choices by their values, never as the contract's described objects
+  ✓ experimental/workspace/new-composition.test.ts > each design system's insert list (D1.3a, AC52) > says how each is drawn, from the registry the canvas uses: shadcn/ui's own renderers, or a wireframe
+  × experimental/workspace/new-composition.test.ts > shadcn/ui text, editable in place (D1.3a remediation, condition 5) > offers a Text control, in a designer's words, for each shadcn/ui element that shows text, and none for Astryx's labelled props
+  × experimental/workspace/new-composition.test.ts > shadcn/ui text, editable in place (D1.3a remediation, condition 5) > an edit changes what is drawn, and keeps every id, binding and declaration
+  × experimental/workspace/new-composition.test.ts > shadcn/ui text, editable in place (D1.3a remediation, condition 5) > refuses an empty label or option, and a field inside an option, in words
+  × experimental/workspace/new-composition.test.ts > shadcn/ui text, editable in place (D1.3a remediation, condition 5) > adds an option beside an option, and only there
+  ✓ experimental/workspace/new-composition.test.ts > shadcn/ui text, editable in place (D1.3a remediation, condition 5) > an approved version's text cannot be edited: a change needs a new draft
+  TypeError: (0 , purposeGuide) is not a function
+  TypeError: (0 , purposeGuide) is not a function
+  TypeError: (0 , purposeGuide) is not a function or its return value is not iterable
+  AssertionError: expected undefined to be 'Text' // Object.is equality
+  AssertionError: expected 'A field label has no “text” to set he…' to be null
+  AssertionError: expected 'A select item has no “text” to set he…' to be 'An option cannot be empty: a person n…' // Object.is equality
+  AssertionError: expected undefined to match object { label: 'Option' }
+  AssertionError: expected null to deeply equal { ok: false, …(1) }
+  Tests  9 failed | 17 passed (26)
+
+== Unit, packages/composer-core (vitest)
+  ✓ src/compositions/promotion.test.ts > promoting a block > auth-form becomes a new draft: props as data, one state for its intent, its example as an example; the block is unchanged
+  ✓ src/compositions/promotion.test.ts > promoting a block > each block action is mappable (a literal id), computed (an id built from data) or missing; typed fields likewise
+  ✓ src/compositions/promotion.test.ts > promoting a block > what a composition cannot carry is said, never dropped silently: records-table's cross-field check
+  ✓ src/compositions/promotion.test.ts > promoting a block > a second promotion takes the next free id
+  ✓ src/compositions/promotion.test.ts > approval stays blocked until every interaction is resolved > unmapped and computed interactions are issues; declaring the mappable actions and removing the computed elements clears them
+  ✓ src/compositions/promotion.test.ts > the part an unresolved mapping sits in > is found by its repeat or condition, and removing it by that key resolves the mapping
+  ✓ src/compositions/promotion.test.ts > checks between fields that a composition cannot carry (decision 82) > block approval while the composition still shows what they protect; are genuinely resolved once it does not
+  × src/compositions/promotion.test.ts > a part inside a “Shown when” branch (D1.3a remediation, condition 2) > is found by the key Structure uses, and removing it resolves the mapping within its branch
+  × src/compositions/promotion.test.ts > what is not carried, counted by kind (D1.3a remediation, condition 3) > says the count and kind in a few words, beside the full sentence
+  AssertionError: expected 'structured-input@2.0.1' to match /\.then\./
+  AssertionError: expected undefined to deeply equal [ '4 checks between fields' ]
+  Tests  2 failed | 7 passed (9)
+
+== Browser, composer-experimental (Playwright, retries 0), -g "D1.3a remediation"
+  ✘  1 [composer-experimental] › e2e/composer-d13a.spec.ts:479:3 › D1.3a remediation, condition 1: the first draft is never a dead end › shadcn/ui: no purpose is preselected, the two it cannot complete say why, and a destructive draft can be re-purposed (6.5s)
+  ✘  2 [composer-experimental] › e2e/composer-d13a.spec.ts:547:3 › D1.3a remediation, condition 1: the first draft is never a dead end › Astryx: a chosen purpose says what it needs, the rule still refuses until it has it, and the purpose can change and change back (6.4s)
+  ✘  3 [composer-experimental] › e2e/composer-d13a.spec.ts:592:3 › D1.3a remediation, conditions 2 and 3: a shadcn/ui promotion › the report fits with its heading, counts and Promote in view; “Remove them” removes the provider buttons inside their branch (7.4s)
+  ✘  4 [composer-experimental] › e2e/composer-d13a.spec.ts:646:3 › D1.3a remediation, condition 4: two statements made true › an edit's “checks need to run again” goes when a check starts; a project's approval never mentions a Playground (7.7s)
+  ✘  5 [composer-experimental] › e2e/composer-d13a.spec.ts:684:3 › D1.3a remediation, condition 5: shadcn/ui text, edited in place › a label, an option, an alert's text and a button's label change on the canvas, keep their ids, and survive a reload (8.0s)
+  ✘  6 [composer-experimental] › e2e/composer-d13a.spec.ts:774:3 › D1.3a remediation, condition 6: wireframes legible on the shadcn/ui canvas › a form with a wireframe text area, checkbox, switch and separator has no contrast finding, under a dark and a light workspace alike (3.4s)
+
+First failing assertion of each:
+  shadcn/ui: no purpose is preselected, the two it cannot complete say why, and a destructive draft can be re-purposed
+    Locator:  getByTestId('new-composition-purpose')
+    Expected: ""
+    Received: "destructive-action"
+    > 491 |     await expect(purpose).toHaveValue("");
+  Astryx: a chosen purpose says what it needs, the rule still refuses until it has it, and the purpose can change and change back
+    Locator:  getByTestId('new-composition-purpose')
+    Expected: ""
+    Received: "destructive-action"
+    > 558 |     await expect(purpose).toHaveValue("");
+  the report fits with its heading, counts and Promote in view; “Remove them” removes the provider buttons inside their branch
+    Locator:  getByTestId('promote-confirm').locator('.cl-bar__title')
+    Expected: in viewport
+    Received: viewport ratio 0
+    > 612 |     await expect(confirm.locator(".cl-bar__title")).toBeInViewport();
+  an edit's “checks need to run again” goes when a check starts; a project's approval never mentions a Playground
+    Locator:  getByTestId('tt-status')
+    Expected: 0
+    Received: 1
+    > 666 |     await expect(page.getByTestId("tt-status")).toHaveCount(0);
+  a label, an option, an alert's text and a button's label change on the canvas, keep their ids, and survive a reload
+    Locator: getByTestId('content-text').locator('legend')
+    Expected: "Label"
+    > 703 |       await expect(editor.locator("legend")).toHaveText(label);
+  a form with a wireframe text area, checkbox, switch and separator has no contrast finding, under a dark and a light workspace alike
+    > 792 |     expect(dark.violations).toEqual([]);
+    10 axe colour-contrast findings, for example:
+    +   "div[data-wireframe=\"Textarea\"] > div:nth-child(1): Element has insufficient color contrast of 1.19 (foreground color: #efeae2, background color: #ffffff, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1
+    +   "div[data-wireframe=\"Textarea\"] > div[data-wire-sketch=\"\"] > div[title=\"label\"][data-wire=\"text\"]: Element has insufficient color contrast of 1.32 (foreground color: #e7dfd2, background color: #ffffff, font size: 9.0pt (12px), f
+
+  6 failed
