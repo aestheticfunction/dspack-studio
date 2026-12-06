@@ -55,6 +55,8 @@ export interface PromotionReport {
   mappings: PromotionMapping[];
   /** What the 0.2 composition cannot carry, in plain words. */
   notCarried: string[];
+  /** The same, as a count and a kind each ("4 checks between fields"), for a line that stays visible (D1.3a, condition 3). */
+  notCarriedSummary: string[];
 }
 
 /** An interactive node of a template, with whether its id is literal and the repeat it sits in, if any. */
@@ -190,7 +192,12 @@ export function promoteBlock(block: BlockDefinition, options: { reference: strin
         : `The block's ${source.constraints.length} checks between its fields: ${source.constraints.map((k) => constraintWords(k as Json)).join("; ")}. Compositions cannot declare checks between fields yet, so data that breaks them is not refused.`,
     );
   if (rest.length) notCarried.push(`The block's other intents (${rest.map((s) => s.purpose).join(", ")}): the composition has one state, for ${first!.purpose}. Add states for the others if they are needed.`);
-  return { composition, report: { source: { block: source.id, version: source.version, reference: options.reference }, mappings: promotionMappings(composition, source.actions ?? []), notCarried } };
+  const checks = source.constraints?.length ?? 0;
+  const notCarriedSummary = [
+    ...(checks ? [`${checks} ${checks === 1 ? "check" : "checks"} between fields`] : []),
+    ...(rest.length ? [`${rest.length} other ${rest.length === 1 ? "purpose" : "purposes"}`] : []),
+  ];
+  return { composition, report: { source: { block: source.id, version: source.version, reference: options.reference }, mappings: promotionMappings(composition, source.actions ?? []), notCarried, notCarriedSummary } };
 }
 
 /**
@@ -277,16 +284,18 @@ export function promotionIssues(c: CompositionDefinition, blockActions: readonly
  */
 export function promotionPartKey(c: CompositionDefinition, kind: "repeat" | "condition", field: string): { state: string; key: string } | null {
   for (const s of c.states) {
-    const find = (n: Json, path: string): string | null => {
-      for (const [i, ch] of ((n.children ?? []) as Json[]).entries()) {
+    // Paths as Structure keys them (template.ts walk): a condition's contents sit under ".then" and ".else", so a part
+    // inside a "Shown when" branch (shadcn/ui's provider buttons, in the footer) is found by the key Structure uses.
+    const find = (list: Json[], path: string): string | null => {
+      for (const [i, ch] of list.entries()) {
         const p = path ? `${path}.${i}` : String(i);
         if (kind === "repeat" ? ch.$each === field : "$if" in ch && (typeof ch.$if === "string" ? ch.$if : JSON.stringify(ch.$if)) === field) return `${s.id}@${p}`;
-        const deeper = find(ch, p);
+        const deeper = "$if" in ch ? (find((ch.children ?? []) as Json[], `${p}.then`) ?? find((ch.else ?? []) as Json[], `${p}.else`)) : find((ch.children ?? []) as Json[], p);
         if (deeper) return deeper;
       }
       return null;
     };
-    const key = find(s.template as unknown as Json, "");
+    const key = find(((s.template as unknown as Json).children ?? []) as Json[], "");
     if (key) return { state: s.id, key };
   }
   return null;

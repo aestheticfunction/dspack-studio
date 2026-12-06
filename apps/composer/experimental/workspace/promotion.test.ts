@@ -11,6 +11,10 @@ import { applyActionChange, applyInputChange } from "./interaction";
 import { checkVersion, governorFor, loadLibrary, promotableBlocks, promotionBlockers } from "./runtime";
 import { KEYS, readRecord, type KeyValueStore } from "./storage";
 import { applyInsert } from "./template-editing";
+import { promoteBlock } from "@dspack-studio/composer-core/compositions";
+import { parseBlocksSidecar } from "@dspack-studio/composer-core/blocks";
+import shadcnBlocks from "../blocks/shadcn-v3.blocks.json";
+import { removeEdit } from "./promotion-panel";
 
 process.env.NEXT_PUBLIC_COMPOSER_TOOLCHAIN ??= JSON.stringify({ lint: "0.0.0-test", emit: "0.0.0-test", runtime: "test" });
 
@@ -132,3 +136,37 @@ describe("approval waits until every block action is resolved", () => {
     expect((await promotableBlocks()).some((b) => b.id === "auth-form")).toBe(true);
   });
 });
+
+describe("“Remove them” on a shadcn/ui promotion (D1.3a remediation, condition 2)", () => {
+  const shadcnAuth = () => {
+    const parsed = parseBlocksSidecar(shadcnBlocks as never);
+    if (!parsed.ok) throw new Error("the shadcn/ui blocks sidecar does not parse");
+    const block = parsed.sidecar.blocks.find((b) => b.id === "auth-form")!;
+    return promoteBlock(block, { reference: "shadcn/ui", taken: new Set() }).composition;
+  };
+
+  it("removes the provider buttons repeated inside the footer's “Shown when” branch, keeping the branch", () => {
+    const c = shadcnAuth();
+    const r = removeEdit(c, "repeat", "providers");
+    if (!r.ok) throw new Error(r.reason);
+    const d = structuredClone(c);
+    r.edit(d);
+    const t = JSON.stringify(d.states[0]!.template);
+    expect(t).not.toContain('"$each":"providers"');
+    expect(t).toContain('"$if":"providers"');
+    expect(t).toContain('"component":"card-footer"');
+  });
+
+  it("never throws: a part that is gone, or that other declarations depend on, says why and what to do", () => {
+    const c = shadcnAuth();
+    const gone = removeEdit(c, "repeat", "no-such-list");
+    expect(gone).toEqual({ ok: false, reason: "That part is no longer in this draft." });
+    // A designer declared the Forgot button's action by hand: removing the part it sits in is refused, in words.
+    const d = structuredClone(c);
+    d.actions.push({ name: "auth_forgot", node: "auth-forgot", states: [d.states[0]!.id] } as never);
+    const refused = removeEdit(d, "condition", "recovery");
+    expect(refused.ok).toBe(false);
+    if (!refused.ok) expect(refused.reason).toBe("Not removed: something else depends on that part. Select it in Structure to see what, and remove it there.");
+  });
+});
+

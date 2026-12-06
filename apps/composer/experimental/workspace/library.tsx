@@ -1788,9 +1788,10 @@ export function LibraryWorkspace({
       setPromoStatus(refused ? { tone: "bad", text: `Not mapped: ${refused}` } : { tone: "ok", text: `Mapped: pressing “${node}” now sends its action. The checks need to run again.` });
     },
     remove: async (kind: "repeat" | "condition", field: string) => {
-      const edit = definition ? removeEdit(definition, kind, field) : null;
-      if (!edit) return setPromoStatus({ tone: "bad", text: "That part is no longer in this draft." });
-      const refused = await applyTracked(edit, "Remove a part from the block");
+      const r = definition ? removeEdit(definition, kind, field) : ({ ok: false, reason: "That part is no longer in this draft." } as const);
+      if (!r.ok) return setPromoStatus({ tone: "bad", text: r.reason });
+      // Condition 2: whatever happens is said; nothing is left uncaught.
+      const refused = await applyTracked(r.edit, "Remove a part from the block").catch((e: unknown) => (e instanceof Error ? e.message : String(e)));
       setPromoStatus(refused ? { tone: "bad", text: `Not removed: ${plainTemplateIssue(refused)}` } : { tone: "ok", text: `Removed the part ${kind === "repeat" ? `repeated for each item in “${humanize(field)}”` : `shown when “${humanize(field)}” is set`}. Undo brings it back. The checks need to run again.` });
     },
     inspect: (k: string) => selectElement(k),
@@ -2699,6 +2700,7 @@ export function LibraryWorkspace({
               <StatesEditor
                 definition={definition}
                 contract={contract}
+                palette={binding.referenceId}
                 editable={editable}
                 edit={applyEdit}
                 selected={listedState}

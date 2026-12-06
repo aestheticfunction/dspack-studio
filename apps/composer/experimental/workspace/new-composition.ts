@@ -14,6 +14,7 @@ import { wireframeFallbackNames } from "../../app/registries";
 import { exampleId } from "./authoring";
 import { validated, type Binding, type LoadedLibrary } from "./runtime";
 import { writeRecord, type KeyValueStore } from "./storage";
+import { contractNames, paletteFor, type PaletteId } from "./template-editing";
 
 type Json = Record<string, any>;
 
@@ -21,6 +22,53 @@ type Json = Record<string, any>;
 export function purposesFor(binding: Binding): Array<{ id: string; label: string; description: string }> {
   return ((binding.contract.intents ?? []) as Json[]).map((i) => ({ id: String(i.id), label: String(i.name ?? i.id), description: String(i.description ?? "") }));
 }
+
+/** An intent's description is written for agents and can run long; a designer sees its first sentence. */
+export const firstSentence = (text: string) => text.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? text;
+
+const article = (w: string) => `${/^[aeiou]/i.test(w) ? "an" : "a"} ${w}`;
+const listed = (xs: string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
+const spoken = (id: string) => id.replace(/[-_]+/g, " ").toLowerCase();
+
+export interface PurposeGuide {
+  id: string;
+  label: string;
+  /** What it is for: the first sentence of the contract's own description. */
+  about: string;
+  /** The components its rules require (the contract's component-choice rules for this intent), by contract name. */
+  requires: string[];
+  /** One line saying what its rule will ask for, or "" when its rules ask for no particular component. */
+  needs: string;
+  /** What it needs that the insert list cannot place, in a designer's words ("an alert dialog"). */
+  missing: string[];
+  /** Why it cannot be completed with this design system's insert list, when it cannot. */
+  unavailable?: string;
+}
+
+/**
+ * What each purpose's rules will ask for, and whether the insert list can place it (D1.3a remediation, condition 1).
+ * Read from the contract's own component-choice rules and the design system's own insert list, never assumed: a purpose
+ * whose rule requires a component nothing here can place is marked, with its reason, the way the insert list marks
+ * a place something cannot go. Nothing is relaxed: the rules judge the draft as before.
+ */
+export function purposeGuideFor(contract: Json, paletteId: PaletteId): PurposeGuide[] {
+  const palette = paletteFor(paletteId);
+  const names = contractNames(contract);
+  const placeable = new Set(palette.filter((e) => e.requires.every((r) => names.has(r))).flatMap((e) => e.requires));
+  const nameOf = (component: string) => article((palette.find((e) => e.component === component)?.label ?? spoken(component)).toLowerCase());
+  const rules = ((contract.rules ?? []) as Json[]).filter((r) => r.type === "component-choice");
+  return ((contract.intents ?? []) as Json[]).map((i) => {
+    const id = String(i.id);
+    const requires = [...new Set(rules.filter((r) => ((r.appliesTo?.intents ?? []) as string[]).includes(id)).flatMap((r) => (r.require ?? []) as string[]))];
+    const missing = requires.filter((r) => !placeable.has(r)).map(nameOf);
+    const needs = requires.length > 0 ? `Needs ${listed(requires.map(nameOf))}` : "";
+    const unavailable = missing.length === 0 ? undefined : requires.length === 1 ? `${needs}, which can’t be added here yet.` : `${needs}; ${listed(missing)} can’t be added here yet.`;
+    return { id, label: String(i.name ?? id), about: firstSentence(String(i.description ?? "")), requires, needs: needs && `${needs}.`, missing, ...(unavailable ? { unavailable } : {}) };
+  });
+}
+
+/** The purposes of a context's design system, with what each needs (see purposeGuideFor). */
+export const purposeGuide = (binding: Binding): PurposeGuide[] => purposeGuideFor(binding.contract, binding.referenceId === "shadcn" ? "shadcn" : "astryx");
 
 /** The heading each design system's blank card starts with, bound to the composition's one data field. */
 function blankTemplate(referenceId: Binding["referenceId"]): Json {

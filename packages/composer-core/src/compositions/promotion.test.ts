@@ -142,3 +142,45 @@ describe("checks between fields that a composition cannot carry (decision 82)", 
     expect(constraintStandings(table, [{ kind: "something-new", path: "nothing" }])[0]!.status).toBe("blocking");
   });
 });
+
+describe("a part inside a “Shown when” branch (D1.3a remediation, condition 2)", () => {
+  it("is found by the key Structure uses, and removing it resolves the mapping within its branch", async () => {
+    const { promotionPartKey } = await import("./promotion");
+    const parsed = parseBlocksSidecar(readJson("apps/composer/experimental/blocks/shadcn-v3.blocks.json"));
+    if (!parsed.ok) throw new Error("the shadcn/ui blocks sidecar does not parse");
+    const block = parsed.sidecar.blocks.find((b) => b.id === "auth-form")!;
+    const { composition: c } = promoteBlock(block, { reference: "shadcn/ui", taken: new Set() });
+    // shadcn/ui's provider buttons repeat inside the footer, which is shown only when "providers" is set.
+    const part = promotionPartKey(c, "repeat", "providers")!;
+    expect(part.key).toMatch(/\.then\./);
+    const footer = () => JSON.stringify(c.states[0]!.template).includes('"component":"card-footer"');
+    expect(removeNode(c, part.state, part.key)).toMatchObject({ ok: true });
+    // The repeat is gone; its branch, the footer and its separator stay.
+    expect(promotionPartKey(c, "repeat", "providers")).toBeNull();
+    expect(footer()).toBe(true);
+    expect(JSON.stringify(c.states[0]!.template)).toContain('"$if":"providers"');
+    expect(promotionMappings(c, block.actions).filter((m) => m.repeat === "providers")).toEqual([]);
+    // A condition inside a branch is found the same way.
+    expect(promotionPartKey(c, "condition", "recovery")).not.toBeNull();
+    const recovery = promotionPartKey(c, "condition", "recovery")!;
+    expect(removeNode(c, recovery.state, recovery.key)).toMatchObject({ ok: true });
+  });
+});
+
+describe("what is not carried, counted by kind (D1.3a remediation, condition 3)", () => {
+  it("says the count and kind in a few words, beside the full sentence", () => {
+    const parsed = parseBlocksSidecar(readJson("apps/composer/experimental/blocks/shadcn-v3.blocks.json"));
+    if (!parsed.ok) throw new Error("the shadcn/ui blocks sidecar does not parse");
+    const auth = parsed.sidecar.blocks.find((b) => b.id === "auth-form")!;
+    const { report } = promoteBlock(auth, { reference: "shadcn/ui", taken: new Set() });
+    expect(report.notCarriedSummary).toEqual(["4 checks between fields"]);
+    expect(report.notCarried).toHaveLength(1);
+    const one = structuredClone(auth);
+    one.constraints = one.constraints!.slice(0, 1);
+    expect(promoteBlock(one, { reference: "shadcn/ui", taken: new Set() }).report.notCarriedSummary).toEqual(["1 check between fields"]);
+    const none = structuredClone(auth);
+    delete (none as { constraints?: unknown }).constraints;
+    expect(promoteBlock(none, { reference: "shadcn/ui", taken: new Set() }).report.notCarriedSummary).toEqual([]);
+  });
+});
+

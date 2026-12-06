@@ -7,7 +7,7 @@
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { installedToolchain } from "../../lib/toolchain.mjs";
 import { scopedStore, type WorkspaceContext } from "./context";
-import { blankComposition, createComposition, drawnBy, purposesFor } from "./new-composition";
+import { blankComposition, createComposition, drawnBy, purposeGuide, purposesFor } from "./new-composition";
 import { bindingFor, checkVersion, governorFor, hostFor, loadLibrary, validated } from "./runtime";
 import { applyInsert, contractNames, editableContent, insertOptions, paletteFor } from "./template-editing";
 import type { KeyValueStore } from "./storage";
@@ -106,6 +106,68 @@ describe("a new composition (D1.3a)", () => {
     const check = await checkVersion(await governorFor("none", undefined, undefined, binding), v.definition, null);
     expect(check.scenarios.map((s) => s.outcome)).toEqual(["ok"]);
     expect(check.approval).not.toBeNull();
+  });
+});
+
+describe("what each purpose asks for, and whether it can be completed here (D1.3a remediation, condition 1)", () => {
+  const byId = (c: WorkspaceContext) => Object.fromEntries(purposeGuide(bindingFor(c)).map((p) => [p.id, p]));
+
+  it("marks exactly the purposes the insert list cannot complete, as the review observed (section 3.3)", () => {
+    expect(purposeGuide(bindingFor(shadcnP)).filter((p) => p.unavailable).map((p) => p.id)).toEqual(["destructive-action", "record-collection"]);
+    expect(purposeGuide(bindingFor(astryxP)).filter((p) => p.unavailable).map((p) => p.id)).toEqual(["record-collection", "transactional-review"]);
+    // Every purpose is still listed, in the contract's order: nothing is hidden, and nothing is renamed.
+    expect(purposeGuide(bindingFor(shadcnP)).map((p) => p.id)).toEqual(purposesFor(bindingFor(shadcnP)).map((p) => p.id));
+    expect(purposeGuide(bindingFor(astryxP)).map((p) => p.id)).toEqual(purposesFor(bindingFor(astryxP)).map((p) => p.id));
+  });
+
+  it("says in one line what each purpose's rule asks for, in a designer's words, and why an unavailable one cannot be completed", () => {
+    const a = byId(astryxP);
+    expect(a["data-collection"]!.needs).toBe("Needs a text field and a button.");
+    expect(a["destructive-action"]!.needs).toBe("Needs a confirmation dialog.");
+    expect(a["scheduling"]!.needs).toBe("");
+    expect(a["record-collection"]!.unavailable).toBe("Needs a table, which can’t be added here yet.");
+    expect(a["transactional-review"]!.unavailable).toBe("Needs a list, a selectable card and a button; a list can’t be added here yet.");
+    const s = byId(shadcnP);
+    expect(s["destructive-action"]!.unavailable).toBe("Needs an alert dialog, which can’t be added here yet.");
+    expect(s["record-collection"]!.unavailable).toBe("Needs a table, which can’t be added here yet.");
+    expect(s["structured-input"]!.needs).toBe("");
+    for (const p of [...Object.values(a), ...Object.values(s)]) {
+      // What it is for: the description's first sentence, never the whole agent-facing paragraph.
+      expect(p.about.length, p.id).toBeGreaterThan(0);
+      expect(p.about.split(/(?<=[.!?])\s/).length, p.id).toBe(1);
+      for (const line of [p.needs, p.unavailable ?? ""]) expect(line, p.id).not.toMatch(/[a-z]+-[a-z]+(?:-[a-z]+)*(?![^“]*”)/);
+    }
+  });
+
+  it("is truthful: a purpose offered as possible passes once what it needs is inserted, and one marked unavailable cannot be", async () => {
+    for (const c of [shadcnP, astryxP]) {
+      const binding = bindingFor(c);
+      const palette = binding.referenceId === "shadcn" ? "shadcn" : "astryx";
+      const governor = await governorFor("none", undefined, undefined, binding);
+      for (const p of purposeGuide(binding)) {
+        const def = blankComposition(binding, { name: "First screen", purpose: p.id }, []);
+        const state = def.states[0]!.id;
+        for (const component of p.requires) {
+          const entry = paletteFor(palette).find((e) => e.requires.includes(component));
+          if (!entry) {
+            expect(p.unavailable, `${c.referenceId} ${p.id}: ${component} is not in the insert list`).toBeTruthy();
+            continue;
+          }
+          const keys = [`${state}@`, `${state}@0`, `${state}@1`];
+          const at = keys.find((key) => insertOptions(def, binding.contract, state, key, "inside", palette).some((o) => o.component === entry.component && !o.blocked));
+          // In an unavailable purpose a part can have no place either (a selectable card goes in a list).
+          if (!at && p.unavailable) continue;
+          expect(at, `${c.referenceId} ${p.id}: ${entry.component} has a place`).toBeDefined();
+          const r = applyInsert(def, { stateId: state, at: { key: at!, position: "inside" }, component: entry.component, label: entry.component === "alert-dialog" ? "Delete this item" : entry.label }, palette);
+          if (!r.ok) throw new Error(`${c.referenceId} ${p.id} ${entry.component}: ${r.reason}`);
+        }
+        const v = await validated(def, binding);
+        if (!v.ok) throw new Error(`${c.referenceId} ${p.id}: ${v.issues.join("; ")}`);
+        const check = await checkVersion(governor, v.definition, null);
+        if (p.unavailable) expect(check.approval, `${c.referenceId} ${p.id} cannot pass`).toBeNull();
+        else expect(check.approval, `${c.referenceId} ${p.id}: ${JSON.stringify(check.scenarios)}`).not.toBeNull();
+      }
+    }
   });
 });
 

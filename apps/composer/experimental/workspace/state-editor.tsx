@@ -37,6 +37,8 @@ import {
   type CompositionDefinition,
   type Guard,
 } from "@dspack-studio/composer-core/compositions";
+import { purposeGuideFor, type PurposeGuide } from "./new-composition";
+import type { PaletteId } from "./template-editing";
 
 type Json = Record<string, any>;
 type Edit = (edit: (draft: CompositionDefinition) => void) => Promise<string | null>;
@@ -148,9 +150,43 @@ function ConditionEditor({ definition, value, apply, idPrefix }: { definition: C
   );
 }
 
+/**
+ * A purpose, from the contract's own intents (condition 1). A purpose the insert list cannot complete is listed apart
+ * and cannot be chosen, with what it needs; a state that already has one keeps it, so it can be changed away from.
+ * The value is read when the choice is made, never after the edit has run.
+ */
+function PurposeSelect({ id, guide, value, onChange, testId, placeholder = false }: { id: string; guide: PurposeGuide[]; value: string; onChange: (value: string) => void; testId: string; placeholder?: boolean }) {
+  const available = guide.filter((p) => !p.unavailable);
+  const unavailable = guide.filter((p) => p.unavailable);
+  return (
+    <select id={id} className="af-select cl-input" value={value} onChange={(e) => onChange(e.target.value)} data-testid={testId}>
+      {placeholder && (
+        <option value="" disabled>
+          Choose a purpose
+        </option>
+      )}
+      {available.map((p) => (
+        <option key={p.id} value={p.id}>
+          {p.label}
+        </option>
+      ))}
+      {unavailable.length > 0 && (
+        <optgroup label="Can’t be completed here yet">
+          {unavailable.map((p) => (
+            <option key={p.id} value={p.id} disabled={p.id !== value}>
+              {`${p.label} — needs ${p.missing.join(" and ")}`}
+            </option>
+          ))}
+        </optgroup>
+      )}
+    </select>
+  );
+}
+
 export function StatesEditor({
   definition,
   contract,
+  palette,
   editable,
   edit,
   selected,
@@ -159,6 +195,8 @@ export function StatesEditor({
 }: {
   definition: CompositionDefinition;
   contract: Json;
+  /** The design system's insert list: whether a purpose's rule can be completed here (condition 1). */
+  palette: PaletteId;
   editable: boolean;
   edit: Edit;
   /** The state shown in Structure. */
@@ -168,14 +206,15 @@ export function StatesEditor({
   /** Preview a state on the canvas, as an example's request would. */
   preview: (id: string) => void;
 }) {
-  const intents = ((contract.intents ?? []) as Json[]).map((i) => ({ id: String(i.id), name: String(i.name ?? words(String(i.id))) }));
-  const intentName = (id: string) => intents.find((i) => i.id === id)?.name ?? words(id);
+  const guide = purposeGuideFor(contract, palette);
+  const intentName = (id: string) => guide.find((i) => i.id === id)?.label ?? words(id);
   const unreachable = new Set(unreachableStates(definition));
   const [result, setResult] = useState<{ error: string | null; done: string | null }>({ error: null, done: null });
   const [panel, setPanel] = useState<"new" | "duplicate" | "remove" | null>(null);
   const [rename, setRename] = useState("");
   const [newName, setNewName] = useState("");
-  const [newPurpose, setNewPurpose] = useState(intents[0]?.id ?? "");
+  // No purpose is chosen for the designer (condition 1): it decides which rule judges the state.
+  const [newPurpose, setNewPurpose] = useState("");
   const current = definition.states.find((s) => s.id === selected) ?? definition.states[0]!;
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -288,13 +327,22 @@ export function StatesEditor({
               <label className="cl-field__label" htmlFor="cl-state-purpose">
                 Purpose
               </label>
-              <select id="cl-state-purpose" className="af-select cl-input" value={current.purpose} onChange={(e) => void run((d) => setPurpose(d, current.id, e.target.value), () => `Now judged as ${intentName(e.target.value).toLowerCase()}.`)} data-testid="state-purpose">
-                {intents.map((i) => (
-                  <option key={i.id} value={i.id}>
-                    {i.name}
-                  </option>
-                ))}
-              </select>
+              <PurposeSelect
+                id="cl-state-purpose"
+                guide={guide}
+                value={current.purpose}
+                onChange={(value) => void run((d) => setPurpose(d, current.id, value), () => `Now judged as ${intentName(value).toLowerCase()}.`)}
+                testId="state-purpose"
+              />
+              {(() => {
+                const g = guide.find((x) => x.id === current.purpose);
+                const line = g?.unavailable ?? g?.needs;
+                return line ? (
+                  <p className="cl-field__hint" data-testid="state-purpose-needs">
+                    {line}
+                  </p>
+                ) : null;
+              })()}
             </div>
             <ConditionEditor key={current.id} definition={definition} value={current.guard} idPrefix="state-guard" apply={(g) => void run((d) => setGuard(d, current.id, g), () => `The condition now reads: shown ${describeCondition(g)}.`)} />
             <div className="cl-tt__actions" role="group" aria-label="Order and copies">
@@ -359,19 +407,14 @@ export function StatesEditor({
               <label className="cl-field__label" htmlFor="cl-state-new-purpose">
                 Purpose
               </label>
-              <select id="cl-state-new-purpose" className="af-select cl-input" value={newPurpose} onChange={(e) => setNewPurpose(e.target.value)} data-testid="state-new-purpose">
-                {intents.map((i) => (
-                  <option key={i.id} value={i.id}>
-                    {i.name}
-                  </option>
-                ))}
-              </select>
+              <PurposeSelect id="cl-state-new-purpose" guide={guide} value={newPurpose} onChange={setNewPurpose} testId="state-new-purpose" placeholder />
               <p className="cl-dim">It starts with a card and one line of text, before the first state that is always shown, and is shown always until you give it a condition. Then design it in Structure.</p>
               <div className="cl-tt__actions">
                 <button
                   className="cl-tool cl-tool--primary"
                   onClick={() => {
                     const id = (newName.trim() || uniqueStateId(definition, "new state")).toLowerCase().replace(/\s+/g, "-");
+                    if (!newPurpose) return setResult({ error: "Choose the new state’s purpose: it decides which design rules check it.", done: null });
                     void run((d) => addState(d, { id, purpose: newPurpose }), (x) => `${words(x)} is added. Give it a condition so the data can choose the states after it.`, (x) => {
                       setNewName("");
                       select(x);

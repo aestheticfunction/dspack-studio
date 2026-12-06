@@ -460,6 +460,183 @@ test.describe("D1.3a: a project's own compositions", () => {
   });
 });
 
+/** The stored draft of a composition in a project. */
+async function storedDraft(page: Page, projectId: string, id: string) {
+  const raw = await page.evaluate((k) => localStorage.getItem(k), `${PREFIX}project.${projectId}.drafts`);
+  return (JSON.parse(raw!).data.drafts as Array<Record<string, any>>).find((d) => d.id === id)!;
+}
+
+/** Open the States editor for the composition on the canvas. */
+async function states(page: Page) {
+  await openList(page);
+  await page.getByTestId("view-structure").click();
+  if ((await lib(page).getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
+  await page.getByTestId("edit-states").click();
+  await expect(page.getByTestId("states-editor")).toBeVisible();
+}
+
+test.describe("D1.3a remediation, condition 1: the first draft is never a dead end", () => {
+  test("shadcn/ui: no purpose is preselected, the two it cannot complete say why, and a destructive draft can be re-purposed", async ({ page }) => {
+    test.setTimeout(150_000);
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    const project = await newProject(page, "Members", "shadcn");
+    await compositions(page);
+    await openList(page);
+    await page.getByTestId("new-composition-open").click();
+    const purpose = page.getByTestId("new-composition-purpose");
+    // Nothing is chosen for the designer.
+    await expect(purpose).toHaveValue("");
+    await expect(page.getByTestId("new-composition-purpose-hint")).toHaveText("It decides which design rules check the screen.");
+    // The two purposes shadcn/ui's insert list cannot complete are listed, unavailable, with what they need.
+    const unavailable = purpose.locator("option:disabled:not([value=''])");
+    await expect(unavailable).toHaveText(["Destructive action — needs an alert dialog", "Record collection — needs a table"]);
+    await expect(purpose.locator("optgroup")).toHaveAttribute("label", "Can’t be completed here yet");
+    // Create, with a name and no purpose, says what is missing, and returns focus to the choice.
+    await page.getByTestId("new-composition-name").fill("Remove a member");
+    await page.getByTestId("new-composition-create").click();
+    await expect(page.getByTestId("new-composition-problem")).toHaveText("Choose what its first screen is for.");
+    await expect(purpose).toBeFocused();
+    // By keyboard: the first purpose that can be completed, then the one after it; the line under it follows.
+    await page.keyboard.press("ArrowDown");
+    await expect(purpose).toHaveValue("structured-input");
+    await expect(page.getByTestId("new-composition-problem")).toHaveCount(0);
+    await expect(page.getByTestId("new-composition-purpose-hint")).toHaveText(/^The requested UI collects structured values and commits them on an explicit action/);
+    await page.getByTestId("new-composition-create").click();
+    await expect(page.getByTestId("new-composition-form")).toHaveCount(0);
+    await settled(page);
+    await expect(pill(page)).toHaveAttribute("data-state", "pass");
+
+    // A draft made before this correction, judged as Destructive action, is refused and cannot be completed here.
+    const stored = await storedDraft(page, project, "remove-a-member");
+    expect(stored.states[0].purpose).toBe("structured-input");
+    await page.evaluate(
+      ([k]) => {
+        const r = JSON.parse(localStorage.getItem(k!)!);
+        r.data.drafts.find((d: { id: string }) => d.id === "remove-a-member").states[0].purpose = "destructive-action";
+        localStorage.setItem(k!, JSON.stringify(r));
+      },
+      [`${PREFIX}project.${project}.drafts`],
+    );
+    await page.reload();
+    await expect(page.getByTestId("nav-compositions")).toHaveAttribute("aria-current", "page", { timeout: 30_000 });
+    await settled(page);
+    await expect(pill(page)).toHaveAttribute("data-state", "refused");
+
+    // The state's Purpose applies the change: the designer changes course without discarding the draft.
+    await states(page);
+    const control = page.getByTestId("state-purpose");
+    await expect(control).toHaveValue("destructive-action");
+    // Its current purpose stays listed; the other it cannot complete is not offered.
+    await expect(control.locator('option[value="destructive-action"]')).toBeEnabled();
+    await expect(control.locator('option[value="record-collection"]')).toBeDisabled();
+    await control.selectOption("structured-input");
+    await expect(control).toHaveValue("structured-input");
+    await expect(page.getByTestId("state-applied")).toContainText("Now judged as structured input.");
+    await expect.poll(async () => (await storedDraft(page, project, "remove-a-member")).states[0].purpose).toBe("structured-input");
+    await runChecks(page);
+    await expect(pill(page)).toHaveAttribute("data-state", "pass");
+    // The same draft: nothing was discarded or made again.
+    expect((await storedDraft(page, project, "remove-a-member")).name).toBe("Remove a member");
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft");
+    expect(errors).toEqual([]);
+  });
+
+  test("Astryx: a chosen purpose says what it needs, the rule still refuses until it has it, and the purpose can change and change back", async ({ page }) => {
+    test.setTimeout(150_000);
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    const project = await newProject(page, "Onboarding", "astryx");
+    await compositions(page);
+    await openList(page);
+    await page.getByTestId("new-composition-open").click();
+    const purpose = page.getByTestId("new-composition-purpose");
+    await expect(purpose).toHaveValue("");
+    await expect(purpose.locator("option:disabled:not([value=''])")).toHaveText(["Record collection — needs a table", "Transactional review — needs a list"]);
+    // Destructive action is offered, but not chosen; choosing it says what its rule asks for.
+    await purpose.selectOption("destructive-action");
+    await expect(page.getByTestId("new-composition-purpose-hint")).toContainText("Needs a confirmation dialog.");
+    await purpose.selectOption("data-collection");
+    await expect(page.getByTestId("new-composition-purpose-hint")).toContainText("Needs a text field and a button.");
+    await page.getByTestId("new-composition-name").fill("Newsletter sign-up");
+    await page.getByTestId("new-composition-create").click();
+    await expect(page.getByTestId("new-composition-form")).toHaveCount(0);
+    await settled(page);
+    // The rule is not relaxed: the blank data-collection screen is refused.
+    await expect(pill(page)).toHaveAttribute("data-state", "refused");
+
+    // Changing course keeps the draft: Scheduling asks for no particular component, so the same draft passes.
+    await states(page);
+    const control = page.getByTestId("state-purpose");
+    await control.focus();
+    await control.selectOption({ label: "Scheduling" });
+    await expect(control).toHaveValue("scheduling");
+    await expect.poll(async () => (await storedDraft(page, project, "newsletter-sign-up")).states[0].purpose).toBe("scheduling");
+    await runChecks(page);
+    await expect(pill(page)).toHaveAttribute("data-state", "pass");
+    // And back: the rule judges it again, in its own words.
+    await control.selectOption("data-collection");
+    await expect.poll(async () => (await storedDraft(page, project, "newsletter-sign-up")).states[0].purpose).toBe("data-collection");
+    await runChecks(page);
+    await expect(pill(page)).toHaveAttribute("data-state", "refused");
+    await expect(page.getByTestId("refusal-rationale")).toContainText("a data-collection surface carries at least one input and an explicit action");
+    expect(errors).toEqual([]);
+  });
+});
+
+test.describe("D1.3a remediation, conditions 2 and 3: a shadcn/ui promotion", () => {
+  test("the report fits with its heading, counts and Promote in view; “Remove them” removes the provider buttons inside their branch", async ({ page }) => {
+    test.setTimeout(150_000);
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page, { blocks: true });
+    const project = await newProject(page, "Account", "shadcn");
+    await page.getByTestId("build-model").selectOption("scripted");
+    await page.getByTestId("build-intent").selectOption("structured-input");
+    await page.getByTestId("build-prompt").fill("a sign-in form with email and password");
+    await page.getByTestId("build-run").click();
+    await expect(page.getByTestId("build-gate-summary-1")).toBeVisible({ timeout: 30_000 });
+    await page.getByTestId("build-accept-1").click();
+    await expect(page.getByTestId("build-accepted-1")).toBeVisible();
+    await compositions(page);
+    await expect(page.getByTestId("accepted-list")).toBeVisible({ timeout: 20_000 });
+    await page.getByTestId("accepted-list").locator('[data-testid^="promote-accepted-"]').first().click();
+
+    // Condition 3: the heading, what is to resolve, what is not carried (count and kind) and Promote, all in view.
+    const confirm = page.getByTestId("promote-confirm");
+    await expect(confirm.locator(".cl-bar__title")).toBeInViewport();
+    await expect(page.getByTestId("promote-to-resolve")).toHaveText(/^\d+ things? to resolve before it can be approved\.$/);
+    await expect(page.getByTestId("promote-not-carried")).toHaveText("Not carried: 4 checks between fields");
+    await expect(page.getByTestId("promote-confirm-button")).toBeInViewport();
+    // The detail is one step in, and nothing of it is lost.
+    await expect(page.getByTestId("promote-details")).toHaveJSProperty("open", false);
+    await expect(page.getByTestId("promote-not-carried-detail")).toBeHidden();
+    await page.getByTestId("promote-details").locator("summary").click();
+    await expect(page.getByTestId("promote-not-carried-detail")).toContainText("Compositions cannot declare checks between fields yet, so data that breaks them is not refused.");
+    await page.getByTestId("promote-confirm-button").click();
+    await settled(page);
+
+    // Condition 2: "Remove them" removes the provider buttons, repeated inside the footer's "Shown when" branch.
+    await page.getByTestId("promotion-review").click();
+    const remove = page.getByTestId("promotion-remove-repeat-providers");
+    await expect(remove).toBeVisible();
+    await remove.click();
+    await expect(page.getByTestId("promotion-status")).toContainText("Removed the part repeated for each item in");
+    await expect(page.getByTestId("promotion-status")).toHaveClass(/cl-ok/);
+    await expect(remove).toHaveCount(0);
+    const draft = await storedDraft(page, project, "auth-form");
+    const template = JSON.stringify(draft.states[0].template);
+    expect(template).not.toContain('"$each":"providers"');
+    expect(template).toContain('"$if":"providers"');
+    expect(errors).toEqual([]);
+  });
+});
+
 test.describe("D1.3a: responsive and accessible (AC60)", () => {
   for (const [w, h] of [
     [1440, 900],
