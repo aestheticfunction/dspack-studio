@@ -65,7 +65,8 @@ import { DetailsEditor, ExamplesEditor, ParametersEditor } from "./editors";
 import { applyInputChange, describeInteractionChanges, interactionIssues, withoutMasks } from "./interaction";
 import { ElementInspector, type ItemContext } from "./element-inspector";
 import { SelectionLayer } from "./selection-layer";
-import { COMPONENT_LABEL, elementName, StructurePanel } from "./structure-panel";
+import { COMPONENT_LABEL, elementName, elementSummary, StructurePanel } from "./structure-panel";
+import { STAGE } from "./appearance";
 import { TemplateTools, type TemplateToolsHandle } from "./template-tools";
 import { ActionFlow, StatesEditor } from "./state-editor";
 import { Icon } from "./icons";
@@ -463,6 +464,9 @@ export function LibraryWorkspace({
   // The last reference a simulated agent resolved: kept while the designer works elsewhere, so it can be asked again.
   const [discoveryLast, setDiscoveryLast] = useState<LastResolution>(null);
   const [selectMode, setSelectMode] = useState(false);
+  // V2: whether an element has been picked on the canvas since Select was turned on. Until then the stage's line
+  // says what Select does, even when something is already selected from Structure.
+  const [pickedInSelect, setPickedInSelect] = useState(false);
   const [structureState, setStructureState] = useState<string | null>(null);
   // Visual template editing: where keyboard focus goes after an edit, and a session-only undo history per draft.
   const [treeFocus, setTreeFocus] = useState<{ key: string; n: number } | null>(null);
@@ -1775,6 +1779,12 @@ export function LibraryWorkspace({
   const selectedTrail = selection && definition && homeState ? findInStructure(structureOf(definition.states.find((x) => x.id === homeState)!), selection.key) : null;
   const selectedIds = selection && elements ? (elements.byKey.get(selection.key) ?? []) : [];
   const pickedId = selection?.item != null ? (selectedIds[selection.item] ?? null) : null;
+  // V2: the selected element's name, said on the stage above the artboard while its outline is drawn, never over it.
+  const selectedNode = selectedTrail?.at(-1) ?? null;
+  const selectionLabel =
+    selectedNode && selectedIds.length > 0
+      ? `${elementName(selectedNode)}${elementSummary(selectedNode) ? `: ${elementSummary(selectedNode)}` : ""}${selection?.item != null ? ` · item ${selection.item + 1} of ${selectedIds.length}` : ""}`
+      : null;
   const itemContext: ItemContext | null =
     selection?.item != null && instance && pickedId
       ? {
@@ -1792,6 +1802,7 @@ export function LibraryWorkspace({
     const origin = elements?.byComponent.get(componentId);
     if (!origin || !definition) return;
     selectElement(origin.key, origin.item?.index ?? null);
+    setPickedInSelect(true);
     showInspector();
     const trail = statesWithElement(definition, origin.key).length ? findInStructure(structureOf(definition.states.find((x) => x.id === instance!.state)!), origin.key) : null;
     const node = trail?.at(-1);
@@ -2054,6 +2065,15 @@ export function LibraryWorkspace({
           })}
         </ul>
       )}
+      {/* D1.3a (AC56, DESIGN.md section 11), V2 row 24: what Export carries and which vocabulary the project's
+          compositions are checked against, under them. Where they are kept is the bar's marker ("This device only"),
+          and the empty state's. Neither fact has another home yet: there is no Export dialog, and Catalog and
+          Governance do not speak of compositions. */}
+      {!isSample && (
+        <p className="cl-dim" data-testid="project-scope-note">
+          The project’s Export does not include compositions or their approvals. They are checked and drawn with {binding.label} as packaged: vocabulary changes made in Catalog or Governance do not apply to them.
+        </p>
+      )}
       {/* AC33: a sample version the device's own versions keep out is named, never silently dropped or overwritten. */}
       {(ready.loaded.sample?.skipped ?? []).map((x) => (
         <p key={x.key} className="cl-notice cl-notice--warn" data-testid="sample-skipped" data-key={x.key}>
@@ -2062,13 +2082,6 @@ export function LibraryWorkspace({
       ))}
       {isSample && blocks && <BlockList blocks={blocks} taken={new Set(ready.loaded.library.entries.map((e) => e.id))} reference={binding.label} promote={promoteNow} />}
       {!isSample && <AcceptedList surfaces={surfaces} taken={new Set(ready.loaded.library.entries.map((e) => e.id))} reference={binding.label} promote={promoteSurfaceNow} />}
-      {/* D1.3a (AC56, DESIGN.md section 11): where a project's compositions are kept, what Export carries, and which
-          vocabulary they are checked against. */}
-      {!isSample && (
-        <p className="cl-dim" data-testid="project-scope-note">
-          Kept in this browser for this project. The project’s Export does not include compositions or their approvals. They are checked and drawn with {binding.label} as packaged: vocabulary changes made in Catalog or Governance do not apply to them.
-        </p>
-      )}
       {/* The list comes first; the guide follows it, compact, and can be put away and brought back (D0.1). The guide and
           the Corpus are the sample's (D1.3a). */}
       {!isSample ? null : guide ? (
@@ -2375,6 +2388,7 @@ export function LibraryWorkspace({
       onClick={() => {
         const next = !selectMode;
         setSelectMode(next);
+        if (next) setPickedInSelect(false);
         setAnnounce(next ? "Select is on: click an element on the canvas to inspect it. Press Escape to turn it off." : "Select is off: the canvas can be used again.");
       }}
       disabled={!elements && !selectMode}
@@ -2476,11 +2490,30 @@ export function LibraryWorkspace({
       ) : (
         <>
           {toolbar}
-          {/* Select mode says what it does above the composition, where it is seen (5.3). */}
-          {selectMode && elements && (
-            <p className="cl-note cl-select-note" role="status" data-testid="select-note">
-              Select is on: click an element to inspect it. Buttons and fields do nothing until you turn Select off (Escape).
-            </p>
+          {/* V2: the stage, which the artboard sits on. Its line above the artboard is the select note's place (5.3):
+              it says what Select does, then names what is selected, and is never drawn over the design. At rest
+              there is no line, so the artboard starts where it did. While Select is on, the line keeps the
+              instructions' height whichever it shows, so picking an element moves nothing under the pointer. */}
+          <div className={`cl-board${fitWidth ? " cl-board--fit" : ""}`} data-testid="stage">
+          {((selectMode && elements) || selectionLabel) && (
+            <div className="cl-board__meta" data-testid="stage-line">
+              {selectMode && elements && (
+                <p className="cl-board__line" role="status" data-testid="select-note" data-shown={!(pickedInSelect && selectionLabel)} aria-hidden={pickedInSelect && selectionLabel ? true : undefined}>
+                  <span className="cl-board__key">Select is on:</span> click an element to inspect it. Buttons and fields do nothing until you turn Select off (Escape).
+                </p>
+              )}
+              {selectionLabel && (
+                <p
+                  className="cl-board__line"
+                  data-testid="selection-label"
+                  data-shown={!(selectMode && elements && !pickedInSelect)}
+                  aria-hidden={selectMode && elements && !pickedInSelect ? true : undefined}
+                >
+                  <span className="cl-board__key">Selected</span> {selectionLabel}
+                  {selectMode && elements && <span className="cl-board__key"> · Escape turns Select off</span>}
+                </p>
+              )}
+            </div>
           )}
           <CanvasBody
             reference={binding.referenceId}
@@ -2530,6 +2563,7 @@ export function LibraryWorkspace({
               </button>
             </div>
           )}
+          </div>
         </>
       )}
     </section>
@@ -4248,7 +4282,7 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
 .cl-promo__row--to-resolve .cl-promo__mark { color: var(--warn, #c9a35a); }
 .cl-promo__detail { font-size: 13px; color: var(--fg-body, var(--fg-dim)); line-height: 1.45; }
 .cl-promo__actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.cl-toolbar { position: sticky; top: 0; z-index: 6; background: var(--bg); padding: 12px 0 10px; display: grid; gap: 8px; border-bottom: 1px solid var(--line-soft); margin-bottom: 14px; }
+.cl-toolbar { position: sticky; top: 0; z-index: 6; background: var(--bg); padding: 12px 0 10px; display: grid; gap: 8px; border-bottom: 1px solid var(--line-soft); }
 .cl[data-layout="narrow"] .cl-toolbar { position: static; }
 /* Where the page flows, a sticky application bar is above it (V1.11). */
 .cl[data-frame="flow"] .cl-toolbar { top: var(--ab-offset, 0px); }
@@ -4294,7 +4328,7 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
 /* Wider screens: the examples, the example's outcome and the canvas tools share one row (C2, D1.1a review). The
    examples take the room the outcome and tools leave, up to their own width, and scroll within it when they need
    more: they never push the outcome or the tools onto a row of their own, so the canvas keeps its place. */
-.cl:not([data-layout="narrow"]) .cl-toolbar { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 10px; padding: 8px 0; margin-bottom: 10px; }
+.cl:not([data-layout="narrow"]) .cl-toolbar { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 10px; padding: 8px 0; }
 .cl:not([data-layout="narrow"]) .cl-toolbar > :not(.cl-toolbar__row) { flex: 1 1 100%; }
 .cl:not([data-layout="narrow"]) .cl-toolbar > .cl-toolbar__row--examples { flex: 1000 1 0%; max-width: max-content; min-width: min(100%, 12rem); }
 .cl:not([data-layout="narrow"]) .cl-toolbar > .cl-toolbar__row--tools { flex: 1 0 auto; min-height: var(--cl-target); }
@@ -4413,7 +4447,25 @@ p.cl-ok, p.cl-bad, p.cl-warn { font-size: 14px; line-height: 1.5; margin: 0 0 8p
 .cl-refusal code, .cl-table code, .cl-tech code { font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; }
 .cl-stage { max-width: 760px; margin: 0 auto; }
 .cl-stage--fit { max-width: none; }
-.cl-frame { border: 1px solid var(--line); border-radius: 4px; padding: clamp(10px, 2.2vw, 22px); color: #111; }
+/* V2: the stage. Below its toolbar the canvas column is one surface, derived from the workspace's own ground and ink
+   (STAGE in appearance.ts) or the surround the designer chose, reaching the column's edges; the artboard sits on it as
+   a sheet. Above the artboard, a line only while Select is on or something is selected. */
+.cl-canvas { display: flex; flex-direction: column; }
+/* The stage starts at the toolbar's edge and takes the gap the toolbar used to leave, so the artboard keeps its place. */
+.cl-board { flex: 1 0 auto; margin: 0 calc(-1 * max(16px, env(safe-area-inset-left))) -24px; padding: 14px max(16px, env(safe-area-inset-left)) 32px; background: var(--cl-stage, ${STAGE}); }
+.cl:not([data-layout="narrow"]) .cl-board { padding-top: 10px; }
+/* Where the page flows, the workspace ends with its content: below a short composition the stage still reaches the
+   window's bottom edge. A shadow, not a height, so the page grows by nothing; where the canvas scrolls by itself it
+   clips the shadow, and the stage already fills it. */
+.cl[data-frame="flow"] .cl-board { box-shadow: 0 50vh 0 50vh var(--cl-stage, ${STAGE}); }
+/* Its line: the two texts share one cell, so the line is as tall as the taller, whichever is shown. */
+.cl-board__meta { max-width: 760px; margin: 0 auto 8px; display: grid; align-items: center; font-size: 13px; line-height: 1.4; color: var(--fg-body); }
+.cl-board__meta > * { grid-area: 1 / 1; }
+.cl-board--fit .cl-board__meta { max-width: none; }
+.cl-board__line { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.cl-board__line[data-shown="false"] { visibility: hidden; }
+.cl-board__key { color: var(--fg-dim); }
+.cl-frame { border: 1px solid var(--line); border-radius: 4px; padding: clamp(10px, 2.2vw, 22px); color: #111; box-shadow: var(--shadow-menu); }
 .cl-frame--kept { opacity: 0.55; margin-top: 8px; }
 /* A wireframe on a design system's canvas takes that canvas's own text colour, not the workspace's (D1.3a remediation,
    condition 6). The wireframe renderer reads --fg, --line and --bg-1, which the workspace defines for its chrome: on the
@@ -4473,7 +4525,8 @@ p.cl-ok, p.cl-bad, p.cl-warn { font-size: 14px; line-height: 1.5; margin: 0 0 8p
   .cl-switched .cl-tool { min-height: 44px; }
   .cl-corpus__bar label { flex: 1 1 100%; }
   .cl-corpus__bar select { flex: 1; min-height: 44px; }
-  .cl-toolbar { padding: 4px 0; gap: 6px; margin-bottom: 6px; }
+  .cl-toolbar { padding: 4px 0; gap: 6px; }
+  .cl-board { padding-top: 6px; }
   .cl-title { font-size: 18px; }
   .cl-toolbar__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   /* On a phone the examples are swiped; faded edges and a chevron show there are more. */
@@ -4491,7 +4544,6 @@ p.cl-ok, p.cl-bad, p.cl-warn { font-size: 14px; line-height: 1.5; margin: 0 0 8p
 .cl-sel--also { outline: 1px dashed var(--fg-dim); }
 .cl-sel--hover { outline: 1px solid var(--fg-dim); }
 .cl-pick { position: absolute; z-index: 4; cursor: crosshair; background: transparent; }
-.cl-select-note { margin: 8px auto 0; max-width: 760px; }
 .cl-switch { display: inline-flex; gap: 4px; margin: 8px 0 12px; }
 .cl-panel__head .cl-switch { margin: 0; min-width: 0; }
 /* Three views (Compositions, Structure, Agents) in the panel's width: a little tighter than elsewhere. */
@@ -4534,7 +4586,9 @@ p.cl-ok, p.cl-bad, p.cl-warn { font-size: 14px; line-height: 1.5; margin: 0 0 8p
 /* Arrow-key help is for keyboards: touch screens do not show it. */
 @media (pointer: coarse) { .cl-keys { display: none; } }
 .cl-tree__badge, .cl-tree__count, .cl-src { font-size: 12px; padding: 0 6px; border: 1px solid var(--line); border-radius: 999px; color: var(--fg-dim); white-space: nowrap; }
-.cl-element__title { font-size: 16px; font-weight: 600; color: var(--fg); margin: 8px 0; }
+.cl-element__head { margin: 8px 0; }
+.cl-element__title { font-size: 16px; font-weight: 600; color: var(--fg); margin: 0; }
+.cl-element__kind { margin: 2px 0 0; font-size: 13px; line-height: 1.4; color: var(--fg-dim); }
 .cl-element__summary { font-weight: 400; color: var(--fg-body); }
 .cl-trail { font-size: 14px; color: var(--fg-dim); display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
 .cl-trail .cl-link { min-height: 24px; }
