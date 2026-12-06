@@ -60,7 +60,8 @@ export interface Authority {
   mf: Miniflare;
   logs: string[];
   dir: string;
-  request(method: string, path: string, init?: { token?: string; body?: unknown; raw?: string; headers?: Record<string, string> }): Promise<{ status: number; json: any; text: string }>;
+  /** `unread`: a body the server must refuse from its declared length without reading it (see `send`). */
+  request(method: string, path: string, init?: { token?: string; body?: unknown; raw?: string; headers?: Record<string, string>; unread?: boolean }): Promise<{ status: number; json: any; text: string }>;
   d1(): Promise<D1Database>;
   stub(tenantId: string, projectId: string): Promise<DurableObjectStub>;
   dispose(): Promise<void>;
@@ -88,6 +89,50 @@ export function issuer(serve: () => string | null) {
 }
 
 export const PRINCIPAL_ENV = { PRINCIPAL_TTL_MS: "10000", PRINCIPAL_FUTURE_TOLERANCE_MS: "1000" };
+
+export interface Answer {
+  status: number;
+  headers: Headers;
+  json: any;
+  text: string;
+}
+
+/**
+ * One request to the local runtime, its answer read to the end.
+ *
+ * `unread` is for a body the server must refuse from its declared length alone (413 `too-large`), before reading any
+ * of it. The local runtime sends that refusal as soon as the headers arrive and then closes the connection, so a client
+ * still writing the body can meet a write error (EPIPE) before it reads the answer: sent whole, an oversized body races
+ * its own refusal, and the request can fail instead of answering. So the length declared is the body's own, but only
+ * its first byte is sent (the HTTP client writes no headers without one); the rest is held back until the answer has
+ * been read, and is then dropped. Nothing is being written when the connection closes, and a server that waited for the
+ * body instead of refusing it unread would never answer: the test fails at its timeout rather than passing.
+ */
+export async function send(mf: Miniflare, method: string, path: string, init: { headers?: Record<string, string>; body?: string; unread?: boolean } = {}): Promise<Answer> {
+  const headers = { ...(init.headers ?? {}) };
+  let body: string | ReadableStream<Uint8Array> | undefined = init.body;
+  let answered = () => {};
+  if (init.unread) {
+    const bytes = new TextEncoder().encode(init.body ?? "");
+    if (bytes.byteLength < 2) throw new Error("an unread request needs a body to hold back");
+    const read = new Promise<void>((resolve) => (answered = resolve));
+    headers["content-length"] = String(bytes.byteLength);
+    body = new ReadableStream<Uint8Array>({ start: (c) => c.enqueue(bytes.subarray(0, 1)), pull: (c) => read.then(() => c.close()) }, { highWaterMark: 0 });
+  }
+  try {
+    const response = await mf.dispatchFetch(`http://authority.local${path}`, { method, headers, ...(body === undefined ? {} : { body, duplex: "half" }) });
+    const text = await response.text();
+    let json: unknown;
+    try {
+      json = JSON.parse(text);
+    } catch {
+      json = undefined;
+    }
+    return { status: response.status, headers: response.headers as unknown as Headers, json, text };
+  } finally {
+    answered();
+  }
+}
 
 export async function startAuthority(o: { file: string; dir: string; env?: Record<string, string>; keys?: Keys; omit?: "DIRECTORY" | "PROJECTS" | "ADAPTERS"; serve?: () => string | null }): Promise<Authority> {
   const logs: string[] = [];
@@ -121,15 +166,7 @@ export async function startAuthority(o: { file: string; dir: string; env?: Recor
         body = JSON.stringify({ schema: SCHEMA, ...(init.body as object) });
       }
       if (body !== undefined && headers["content-type"] === undefined) headers["content-type"] = "application/json";
-      const response = await mf.dispatchFetch(`http://authority.local${path}`, { method, headers, body });
-      const text = await response.text();
-      let json: unknown;
-      try {
-        json = JSON.parse(text);
-      } catch {
-        json = undefined;
-      }
-      return { status: response.status, json, text };
+      return send(mf, method, path, { headers, body, unread: init.unread });
     },
     d1: () => mf.getD1Database("DIRECTORY") as unknown as Promise<D1Database>,
     async stub(tenantId, projectId) {

@@ -2,6 +2,7 @@
  * Shared steps for the S3 tests: a request whose response headers are kept (the harness's `request` keeps only the
  * status and the body), and MCP messages at the pinned revision, posted exactly as a client would post them.
  */
+import { send } from "./harness";
 import type { World } from "./world";
 
 type Json = Record<string, any>;
@@ -16,17 +17,9 @@ export interface Raw {
   text: string;
 }
 
-/** One request as sent, with the response's headers. */
-export async function raw(w: World, method: string, path: string, init: { headers?: Record<string, string>; body?: string } = {}): Promise<Raw> {
-  const r = await w.a.mf.dispatchFetch(`http://authority.local${path}`, { method, headers: init.headers ?? {}, ...(init.body !== undefined ? { body: init.body } : {}) });
-  const text = await r.text();
-  let json: unknown;
-  try {
-    json = JSON.parse(text);
-  } catch {
-    json = undefined;
-  }
-  return { status: r.status, headers: r.headers as unknown as Headers, json, text };
+/** One request as sent, with the response's headers. `unread`: a body refused unread (harness `send`). */
+export function raw(w: World, method: string, path: string, init: { headers?: Record<string, string>; body?: string; unread?: boolean } = {}): Promise<Raw> {
+  return send(w.a.mf, method, path, init);
 }
 
 /** The per-request metadata the revision requires. */
@@ -37,9 +30,9 @@ export const toolCall = (name: string, args: Json = {}, id: string | number = 1)
 
 /**
  * One MCP request: the message posted as JSON with the headers the revision requires, mirrored from the body. A header
- * given as `null` is left out; `body` replaces the serialized message.
+ * given as `null` is left out; `body` replaces the serialized message; `unread` sends it as a body refused unread.
  */
-export function mcp(w: World, credential: string | null, message: Json | null, o: { headers?: Record<string, string | null>; body?: string; method?: string } = {}): Promise<Raw> {
+export function mcp(w: World, credential: string | null, message: Json | null, o: { headers?: Record<string, string | null>; body?: string; method?: string; unread?: boolean } = {}): Promise<Raw> {
   const base: Record<string, string | null> = {
     "content-type": "application/json",
     "MCP-Protocol-Version": MCP_VERSION,
@@ -50,7 +43,7 @@ export function mcp(w: World, credential: string | null, message: Json | null, o
   const headers: Record<string, string> = {};
   for (const [k, v] of Object.entries({ ...base, ...(o.headers ?? {}) })) if (v !== null && v !== undefined) headers[k] = v;
   const method = o.method ?? "POST";
-  return raw(w, method, MCP_PATH, { headers, ...(method === "GET" || method === "DELETE" ? {} : { body: o.body ?? JSON.stringify(message) }) });
+  return raw(w, method, MCP_PATH, { headers, ...(method === "GET" || method === "DELETE" ? {} : { body: o.body ?? JSON.stringify(message), unread: o.unread }) });
 }
 
 /** A tool call's structured result, or its refusal. */
