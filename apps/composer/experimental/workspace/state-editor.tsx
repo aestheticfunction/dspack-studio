@@ -13,7 +13,8 @@
  * confirmation, and what follows. In this architecture an action never moves the screen by itself: the agent
  * answers with data, and that data chooses the next state. The Library previews; nothing runs.
  */
-import { useEffect, useId, useState } from "react";
+import { useContext, useEffect, useId, useState } from "react";
+import { CheckRun } from "./content-editor";
 import {
   addState,
   duplicateState,
@@ -225,6 +226,9 @@ export function StatesEditor({
     setPanel(null);
   }, [current.id, current.title, current.description]);
   useEffect(() => setResult({ error: null, done: null }), [definition.id, definition.version]);
+  // Condition 4: once the checks start, an edit's "the checks need to run again" is no longer said.
+  const checkRun = useContext(CheckRun);
+  useEffect(() => setResult((r) => (r.done ? { ...r, done: null } : r)), [checkRun]);
 
   const run = async (op: (d: CompositionDefinition) => { ok: true; id: string } | { ok: false; reason: string }, done: (id: string) => string, then?: (id: string) => void) => {
     const dry = op(structuredClone(definition));

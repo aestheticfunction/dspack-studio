@@ -58,6 +58,7 @@ import { authorityDatabase, contextKey, SAMPLE_CONTEXT, scopedStore, type Worksp
 import { skipSentence } from "./sample-world";
 import { approveVersion, createDraft, discardDraftVersion, editDraft, plainDataReason, promoteBlockDraft } from "./authoring";
 import { AcceptedList, BlockList, mapEdit, PromotionDetails, removeEdit } from "./promotion-panel";
+import { CheckRun } from "./content-editor";
 import { acceptedSurfaces, promoteAcceptedSurface, type AcceptedSurface } from "./build-blocks";
 import type { BlockDefinition } from "@dspack-studio/composer-core/blocks";
 import { DetailsEditor, ExamplesEditor, ParametersEditor } from "./editors";
@@ -467,6 +468,8 @@ export function LibraryWorkspace({
   // The result of the latest element or structure edit, undo or redo: shown in the Structure toolbar and said
   // in its own live region, so a preview message never overwrites it (F6).
   const [editStatus, setEditStatus] = useState<{ text: string; tone: "ok" | "bad"; n: number } | null>(null);
+  // Condition 4: a check starting (or finishing on the draft as it is) makes "the checks need to run again" obsolete.
+  const [checkRun, setCheckRun] = useState(0);
   // The blocks a designer can promote (slice D), read once; null until read.
   const [blocks, setBlocks] = useState<BlockDefinition[] | null>(null);
   // D1.3a: a project promotes only its own accepted Build blocks (unit 5); the sample keeps the packaged reference's.
@@ -835,6 +838,9 @@ export function LibraryWorkspace({
     const governor = ready.governors.get(whatIf)!;
     setChecking(key);
     setNotice(null);
+    setCheckRun((n) => n + 1);
+    setEditStatus(null);
+    setPromoStatus(null);
     setAnnounce("Running the checks…");
     // A try-out is never stored: its check writes no record, and it is kept only for this session.
     const [result] = await Promise.all([checkVersion(governor, definition, whatIf === "none" ? deviceStore() : null), new Promise((r) => setTimeout(r, 250))]);
@@ -845,6 +851,12 @@ export function LibraryWorkspace({
     forRules.set(key, result);
     latest.checks.set(whatIf, forRules);
     setChecking(null);
+    // An edit made while the checks ran still needs them: only a check of the draft as it is clears what it said.
+    if (definition.status !== "draft" || JSON.stringify(latestDraft()) === JSON.stringify(definition)) {
+      setCheckRun((n) => n + 1);
+      setEditStatus(null);
+      setPromoStatus(null);
+    }
     const failed = result.scenarios.filter((x) => !x.matches).length;
     setAnnounce(result.approval ? `Checks pass: all ${result.scenarios.length} examples behave as expected.` : `Checks fail: ${failed} of ${result.scenarios.length} examples do not behave as expected.`);
     // A new object, so the selection is shown again through the (possibly re-approved) host.
@@ -3330,6 +3342,7 @@ export function LibraryWorkspace({
     );
 
   return (
+    <CheckRun.Provider value={checkRun}>
     <Frame layout={layout} mode={frameMode} top={headerHeight} open={open} paired={paired} dest="library">
       {header}
       <h1 className="cl-sr">Composition Library</h1>
@@ -3351,6 +3364,7 @@ export function LibraryWorkspace({
           busy={approving.busy}
           approve={() => void confirmApprove()}
           cancel={closeApprove}
+          isSample={isSample}
         />
       )}
       {cdialog && cstate && definition && (
@@ -3375,6 +3389,7 @@ export function LibraryWorkspace({
         {editStatus?.text ?? ""}
       </div>
     </Frame>
+    </CheckRun.Provider>
   );
 }
 
@@ -3627,7 +3642,7 @@ function whatToDo(s: { expect: "ok" | "refused"; outcome: "ok" | "refused"; refu
  * what opened it. It names the A2UI version it records in its title, its text and its button, and says where the
  * approval is kept: on this device only. It never says a person approved anything for an authority.
  */
-function ApproveDialog({ kind, version: v, approvedVersion, a2uiVersion, otherApprovals, consequential, busy, approve, cancel }: { kind: "draft" | "protocol"; version: number; approvedVersion: number | undefined; a2uiVersion: string; otherApprovals: string[]; consequential: boolean; busy: boolean; approve: () => void; cancel: () => void }) {
+function ApproveDialog({ kind, version: v, approvedVersion, a2uiVersion, otherApprovals, consequential, busy, approve, cancel, isSample }: { kind: "draft" | "protocol"; version: number; approvedVersion: number | undefined; a2uiVersion: string; otherApprovals: string[]; consequential: boolean; busy: boolean; approve: () => void; cancel: () => void; isSample: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -3666,7 +3681,8 @@ function ApproveDialog({ kind, version: v, approvedVersion, a2uiVersion, otherAp
         <li>
           Recorded on this device only, for A2UI {a2uiVersion}. {otherApprovals.length ? `Its approval for A2UI ${otherApprovals.join(" and ")} is unchanged.` : `A2UI ${other} is approved separately.`}
         </li>
-        <li>It lets the Playground use v{v}. Nothing is published, and no agent outside this page gets anything.</li>
+        {/* Condition 4: a project has no Playground; its approval is a decision kept in this browser for the project. */}
+        {isSample ? <li>It lets the Playground use v{v}. Nothing is published, and no agent outside this page gets anything.</li> : <li>It stays in this browser, for this project. Nothing is published, and no agent gets anything.</li>}
         {consequential && <li>This screen commits something. This approval does not cover a review of its confirmation step.</li>}
       </ul>
       <div className="cl-bar__actions">

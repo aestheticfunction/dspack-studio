@@ -5,7 +5,7 @@
  * Text is edited as parts, fixed text and declared fields, chosen from lists: never typed as an expression.
  * Enums offer the contract's values; booleans are on or off. Each change is applied on Apply, as one edit.
  */
-import { useEffect, useId, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
 import type { CompositionDefinition, StructureNode } from "@dspack-studio/composer-core/compositions";
 import { booleanValue, editableContent, fieldsInScope, fromParts, toParts, type Part, type PropControl } from "./template-editing";
 import { describeTemplateValue } from "./structure-panel";
@@ -141,11 +141,23 @@ function BoolEditor({ control, value, apply }: { control: PropControl; value: un
  * The result of an edit, placed by the control that made it and brought into view, clear of the sticky bar
  * (F6). A refusal is an alert; a success is a status message.
  */
+/**
+ * How many checks have started or finished on the draft on screen (condition 4). An edit's "the checks need to run
+ * again" is true until the checks run; once they start, it is no longer said.
+ */
+export const CheckRun = createContext(0);
+
 export function EditResult({ error, done, errorId, doneId, suffix = " The canvas shows it, and the checks need to run again." }: { error: string | null; done: string | null; errorId: string; doneId: string; suffix?: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
+  const run = useContext(CheckRun);
+  // The check run a success was said in: a later run makes it obsolete.
+  const [saidIn, setSaidIn] = useState(run);
   useEffect(() => {
+    setSaidIn(run);
     ref.current?.scrollIntoView?.({ block: "nearest" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [error, done]);
+  if (!error && done && run !== saidIn) return null;
   if (error)
     return (
       <p className="cl-field__error cl-result" role="alert" data-testid={errorId} ref={ref}>

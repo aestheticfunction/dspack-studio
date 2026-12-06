@@ -633,6 +633,49 @@ test.describe("D1.3a remediation, conditions 2 and 3: a shadcn/ui promotion", ()
     const template = JSON.stringify(draft.states[0].template);
     expect(template).not.toContain('"$each":"providers"');
     expect(template).toContain('"$if":"providers"');
+    // Condition 4: once the checks start, "the checks need to run again" is no longer said.
+    await expect(page.getByTestId("promotion-status")).toContainText("The checks need to run again.");
+    await page.getByTestId("run-checks").click();
+    await settled(page);
+    await expect(page.getByTestId("promotion-status")).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+});
+
+test.describe("D1.3a remediation, condition 4: two statements made true", () => {
+  test("an edit's “checks need to run again” goes when a check starts; a project's approval never mentions a Playground", async ({ page }) => {
+    test.setTimeout(150_000);
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    await newProject(page, "Settings", "shadcn");
+    await compositions(page);
+    await newComposition(page, "Notification settings", "preference-settings");
+    // An edit says the checks must run again; once they run and pass, that is no longer said beside the pass.
+    await insert(page, "start@1", "inside", "separator");
+    await expect(page.getByTestId("tt-status")).toContainText("The checks need to run again.");
+    await states(page);
+    await page.getByTestId("state-title-input").fill("Preferences");
+    await page.getByTestId("state-title-apply").click();
+    await expect(page.getByTestId("state-applied")).toContainText("The checks need to run again.");
+    await page.getByTestId("draft-run-checks").click();
+    await settled(page);
+    await expect(page.getByTestId("authoring-bar")).toHaveAttribute("data-state", "pass");
+    await expect(pill(page)).toHaveAttribute("data-state", "pass");
+    await expect(page.getByTestId("tt-status")).toHaveCount(0);
+    await expect(page.getByTestId("state-applied")).toHaveCount(0);
+    await expect(page.getByText("The checks need to run again.")).toHaveCount(0);
+
+    // Approval in a project: on this device, for this project; no Playground is named, because a project has none.
+    await page.getByTestId("draft-approve").click();
+    const dialog = page.getByTestId("approve-confirm");
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText("Recorded on this device only");
+    await expect(dialog).toContainText("It stays in this browser, for this project.");
+    await expect(dialog).not.toContainText("Playground");
+    await dialog.getByRole("button", { name: "Cancel" }).click();
+    await expect(dialog).toBeHidden();
     expect(errors).toEqual([]);
   });
 });
