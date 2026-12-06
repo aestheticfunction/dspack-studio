@@ -25,6 +25,12 @@ Each fix has a test that failed before it.
 
 ## 2. Open findings, for a later decision
 
+**Since this review** ([REMEDIATION.md](REMEDIATION.md)): **O1** is resolved by condition 1 (no preselected purpose);
+**O2** by condition 4 (the edit message clears when a check starts); **O7** by condition 3 (the report's detail behind
+a disclosure). For **O6**, condition 6 makes the wireframes legible; drawing them natively stays a catalog decision
+(CATALOG.md, A1 and A2). **O8, O9, O12 and O13** are taken up by the visual reassessment
+([../d13a-visual/](../d13a-visual/)) and its content inventory; none is changed yet. The table below is as reviewed.
+
 Ordered by how much they would help a designer. **[V]** verified in the build; **[P]** design preference;
 **[pre]** behaviour that existed before D1.3a and is unchanged by it.
 

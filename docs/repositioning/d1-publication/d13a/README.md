@@ -1,8 +1,12 @@
 # D1.3a: one workspace, project-scoped compositions
 
-**Status: complete for independent review. Not authorized for merge.** Authorized by the owner's decision "Final D1.2
-acceptance and D1.3a creative workspace", conditionally on D1.2's post-merge verification, which passed
-([../d12/ACCEPTANCE.md](../d12/ACCEPTANCE.md)).
+**Status: reviewed, accepted with conditions; the six conditions are remediated, for review. Not authorized for
+merge.** Authorized by the owner's decision "Final D1.2 acceptance and D1.3a creative workspace", conditionally on
+D1.2's post-merge verification, which passed ([../d12/ACCEPTANCE.md](../d12/ACCEPTANCE.md)). The independent review
+([../d13a-review/](../d13a-review/)) accepted D1.3a with six conditions; the owner's decision "Product-owner decision —
+D1.3a remediation and visual-experience reassessment" authorized their remediation and a visual reassessment
+(planning and prototyping only). **Remediation: [REMEDIATION.md](REMEDIATION.md). Visual reassessment:
+[../d13a-visual/](../d13a-visual/).**
 
 > "The next objective is creative capability, not additional governance administration."
 
@@ -24,15 +28,17 @@ connected demonstration.
 |---|---|
 | [DESIGN.md](DESIGN.md) | The design and domain model, the navigation comparison and AC47 to AC60, written before implementation |
 | [DESIGN-REVIEW.md](DESIGN-REVIEW.md) | The design review (report only): what it found and D1.3a fixed, and the open findings |
-| [CATALOG.md](CATALOG.md) | Plan only: shadcn/ui's 14 wireframe-only names, and Astryx in two tranches |
-| [PORTABILITY.md](PORTABILITY.md) | Plan only: compositions in the project export, with no approval ever transferred |
-| [screens/](screens/) | Seventeen screens from the experimental build |
+| [CATALOG.md](CATALOG.md) | Plan only: shadcn/ui's 14 wireframe-only names (native drawing and input collection kept apart, corrected after review), and Astryx in two tranches |
+| [PORTABILITY.md](PORTABILITY.md) | Plan only: compositions in the project export, with no approval ever transferred (eight points decided after review) |
+| [REMEDIATION.md](REMEDIATION.md) | The six review conditions: what changed, tests, failing-first record, limitations |
+| [screens/](screens/) | Seventeen screens from the experimental build, at the reviewed head |
+| [remediation-screens/](remediation-screens/) | Eight screens of the corrected behaviour |
 
 ## 1. Acceptance criteria
 
 The criteria are in [DESIGN.md, section 12](DESIGN.md#12-acceptance-criteria).
 
-- **Browser tests:** `e2e/composer-d13a.spec.ts`, experimental build, 12 tests; `e2e/composer-local-d13a.spec.ts`,
+- **Browser tests:** `e2e/composer-d13a.spec.ts`, experimental build, 12 tests at review, 18 with the six remediation tests; `e2e/composer-local-d13a.spec.ts`,
   local-only artifact.
 - **Unit tests:** in `apps/composer/experimental/workspace/`: `context.test.ts`, `project-binding.test.ts`,
   `project-records.test.ts`, `new-composition.test.ts` and `build-blocks.test.ts`.
@@ -144,9 +150,13 @@ Carried forward, and stated in the workspace where they matter:
 - **shadcn/ui on the canvas:**
   - canvas selection is unavailable, because the emitter folds a card's parts (Structure selection works);
   - a control's value is kept only until the next check or edit;
-  - Long text field, Checkbox, Switch and Separator are drawn as labelled wireframes.
+  - Long text field, Checkbox, Switch and Separator are drawn as labelled wireframes, legible on the light canvas
+    since condition 6, and printing implementation words ("SWITCH", "defaultChecked") from the shared wireframe
+    renderer;
+  - text is editable in place since condition 5, except a select's placeholder, which the emitter does not draw;
+  - only a text field's value can be bound and sent.
 
-  See [CATALOG.md](CATALOG.md), group A.
+  See [CATALOG.md](CATALOG.md), groups A1, A2 and A2c, and [REMEDIATION.md](REMEDIATION.md).
 - **Insert-list icons** are aliased to the nearest existing icon for some shadcn/ui components.
 - **Playground and Agents** remain the Sample's. A project has no tasks to run.
 - **No research with designers** was done. The demonstrations are scripted.
