@@ -72,7 +72,9 @@ test.describe("block promotion", () => {
     await expect(confirm).toContainText("A new draft, “Account access” v1");
     await expect(confirm).toContainText("Nothing is approved or published");
     await expect(page.getByTestId("promote-to-resolve")).toContainText("5 things to resolve");
-    await expect(page.getByTestId("promote-to-resolve")).toContainText("Nothing is mapped for you");
+    // D1.3a condition 3: the explanation sits behind "What this means"; the count stays visible above it.
+    await page.getByTestId("promote-details").locator("summary").click();
+    await expect(page.getByTestId("promote-details")).toContainText("Nothing is mapped for you");
     await shot(page, "02-promote-confirm");
     await page.getByTestId("promote-confirm-button").click();
 
