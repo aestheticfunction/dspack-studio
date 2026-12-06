@@ -77,9 +77,15 @@ carry it).
 
 - **A1** is the only group that is renderer-only in every sense.
 - **A2** turns D1.3a's preference form from part-wireframe into native, under one rule: **native appearance must not
-  imply input.** While a control's value is not collected, its insert entry says "Drawn by shadcn/ui · what is entered
-  is not sent", and the action note says what the button would send, as it does today ("would send nothing else"). A
-  native checkbox that can be ticked and is then ignored is worse than a wireframe.
+  imply input.** A native checkbox that can be ticked and is then ignored is worse than a wireframe.
+  - *Corrected after the final review (B7) and the owner's decision:* a sentence is not enough to keep that rule.
+    **Do not ship native controls whose look implies that their values are collected.** Either decide input semantics
+    (C5) before A2's controls become interactive, or draw them **non-interactively**, in a fixed state, until their
+    values are collected.
+  - While a control's value is not collected, its insert entry says so ("Drawn by shadcn/ui · what is entered is not
+    sent"), and the action note says what the button would send, as it does today.
+  - Today's Checkbox and Switch insert hints already contradict this rule ("An option a person ticks, saved with the
+    form"). The visual increment V2 corrects them ([../v1-v3/PLAN.md](../v1-v3/PLAN.md)); it changes no control.
 - **B** is display.
 - **C** goes last because overlays carry focus, dismissal and layering rules.
 
@@ -172,7 +178,7 @@ The workspace says so.
 | # | Decision | Recommendation |
 |---|---|---|
 | C1 | Start with shadcn/ui group A1 | Yes: Label and Separator are renderer-only, with no digest change. *Corrected:* the first version proposed all of group A as renderer-only |
-| C1b | Then A2, drawn only | Yes, with the rule that native appearance must not imply input, said in the insert list and the action note |
+| C1b | Then A2, drawn only | Yes, under the rule that native appearance must not imply input: decide C5 first, or draw A2's controls non-interactively until their values are collected. Saying it in the insert list and the action note is necessary but not sufficient (*corrected*, final review B7) |
 | C2 | How shadcn renderers reach the default build | Experimental activation first, as Spinner and Skeleton did. Then a separate production decision per group |
 | C3 | Astryx tranche 1 | Authorize as its own increment with its three reference compositions. It changes the contract, so it carries the approval re-check and is not authority-supported until a planned transition. Decide with C5 whether its controls collect values |
 | C4 | The authority transition for a new Astryx contract | A separate decision, after tranche 1 is accepted on its own terms |

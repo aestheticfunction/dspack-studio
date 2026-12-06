@@ -68,12 +68,18 @@ records. The exporter reads only definitions, so the excluded kinds are never re
 
 ```
     finalized: number[];                      // the version numbers whose content is immutable (were approved when exported)
-    unresolved?: PromotionReport;             // a promoted draft's things to resolve, so its approval gate travels with it
+    unresolved?: PromotionReport;             // new: a copy of the exporting device's report; it can only keep a gate closed
 ```
 
 `finalized` says which versions are immutable content. It is **not** an approval and is never read as one (section 3,
-"Finalized content"). `unresolved` is the report the device keeps today in its `promotions` record; without it, an
-imported promoted draft could arrive with its approval gate open.
+"Finalized content").
+
+`unresolved` would be a **new serialized record**. *Corrected after the final review (B7):* the first version called it
+"the report the device keeps today in its `promotions` record". It is not. The `promotions` record keeps the block, its
+version, the reference and the source digest; the report is **re-derived from the source block** each time it is
+needed, and never stored. So a travelling copy is only the exporting device's opinion. It can keep a promoted draft's
+approval gate closed, but it can **never open one on its own**: on the receiving device the gate opens only when that
+device re-derives the report from a block it holds and can verify, or when the items are resolved there.
 
 ### The receiving project's binding
 
@@ -103,7 +109,7 @@ set only when the file's `compositions.reference` is one of the two packaged sys
 | Hash | Each definition's content hash is recomputed. A mismatch refuses that composition, by name: "does not match its own hash". The hash proves the file is internally consistent, not who wrote it, so the product never says "verified". The others still import |
 | Base digest | Equal to the packaged system's: import. **Different**: import the content, mark every version "Made with a different release of shadcn/ui (or Astryx); run the checks here", and allow no approval until a check passes here. Never refused silently, never passed silently |
 | Promotion provenance | `promotedFrom` travels, but the receiving project holds neither the Build surface nor its example, so it cannot re-prove it. It reads "From a block, on another device: not verified here", unless the same file's `blockProvenance` and example verify on import. Whether `blockSchemaSha256` is part of that verification is decision P5 |
-| Unresolved promotion gates | A promoted draft's `unresolved` report travels with it, and its approval stays closed until each item is resolved here, as on the exporting device. A draft whose report is missing or cannot be re-derived keeps the gate **closed**, with the reason. The gate is never opened by default |
+| Unresolved promotion gates | The receiving device decides the gate. Where the file's block provenance verifies here, the report is **re-derived from that block**, as on the exporting device. A travelling `unresolved` copy can only keep the gate closed: it never opens one, and an empty or missing copy is not evidence that nothing is left to resolve. A promoted draft whose report cannot be re-derived here keeps the gate **closed**, with the reason. The gate is never opened by default. *Corrected after the final review (B7)* |
 | A version that does not validate in the receiving build | Kept and reported, never dropped (the existing loader behaviour) |
 | Duplicate ids within the file | The file is malformed: refused with a reason, as malformed `flows` are today |
 | Import report | Kept on the project, not only shown as a notice: each composition as imported or refused, with its reason, and the section's binding or why there is none. It survives a reload |
@@ -139,8 +145,8 @@ That separation is the reason the export carries content and hashes, and no deci
   renumbered.
 - A different `baseSha256` marks every version with the release note, and Approve stays unavailable until a check
   passes here.
-- A promoted draft with an `unresolved` report arrives with its gate closed and the same items; one without a report
-  arrives closed, with a reason.
+- A promoted draft with an `unresolved` copy arrives with its gate closed and the same items. A copy that lists nothing
+  does not open the gate. A promoted draft whose report cannot be re-derived here arrives closed, with a reason.
 - The import report is on the project after a reload.
 - A shadcn section in an Astryx project file is refused as a section, and the project still imports.
 - An export never contains approval, withdrawal, evidence, authority, session or credential fields. This is a
