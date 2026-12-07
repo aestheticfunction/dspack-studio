@@ -33,7 +33,30 @@ A shadcn/ui preference form, built from the insert list:
 | Gallery thumbnail | "Partly a wireframe" | A picture of the native form, with no wireframe note: none is left in it |
 | The design system's own examples (corpus) | RadioGroup, Switch, Checkbox, Textarea and Separator as wireframes | All native, at A2UI 0.9.1 and 1.0 alike |
 
-The screens are in [screens/before](screens/before) and [screens/after](screens/after) (section 7).
+### 1.1 The screens, before and after
+
+Before is V4.1's experimental build at `c4d3ba3`; after is this increment. Both are at one CSS pixel per pixel, taken by
+[evidence/shots-c5.cjs](evidence/shots-c5.cjs). The files are in [screens/before](screens/before) and
+[screens/after](screens/after).
+
+| | Before (V4.1) | After (C5a and C5b) |
+|---|---|---|
+| The preference form, 1440 px | ![Before: The preference form, 1440 px](screens/before/01-preference-form-1440.jpg) | ![After: The preference form, 1440 px](screens/after/01-preference-form-1440.jpg) |
+| The form on the canvas | ![Before: The form on the canvas](screens/before/02-preference-form-canvas-1440.jpg) | ![After: The form on the canvas](screens/after/02-preference-form-canvas-1440.jpg) |
+| The insert list | ![Before: The insert list](screens/before/04-insert-list-1440.jpg) | ![After: The insert list](screens/after/04-insert-list-1440.jpg) |
+| The gallery | ![Before: The gallery](screens/before/05-gallery-1440.jpg) | ![After: The gallery](screens/after/05-gallery-1440.jpg) |
+| The form at 390 px | ![Before: The form at 390 px](screens/before/06-preference-form-390.jpg) | ![After: The form at 390 px](screens/after/06-preference-form-390.jpg) |
+| The design system's example, notification preferences, A2UI 0.9.1 | ![Before: The design system's example, notification preferences, A2UI 0.9.1](screens/before/07-corpus-notification-preferences-091.jpg) | ![After: The design system's example, notification preferences, A2UI 0.9.1](screens/after/07-corpus-notification-preferences-091.jpg) |
+| The same example, A2UI 1.0 | ![Before: The same example, A2UI 1.0](screens/before/07-corpus-notification-preferences-10.jpg) | ![After: The same example, A2UI 1.0](screens/after/07-corpus-notification-preferences-10.jpg) |
+| The expense report example, A2UI 0.9.1 | ![Before: The expense report example, A2UI 0.9.1](screens/before/07-corpus-expense-report-form-091.jpg) | ![After: The expense report example, A2UI 0.9.1](screens/after/07-corpus-expense-report-form-091.jpg) |
+| The same example, A2UI 1.0 | ![Before: The same example, A2UI 1.0](screens/before/07-corpus-expense-report-form-10.jpg) | ![After: The same example, A2UI 1.0](screens/after/07-corpus-expense-report-form-10.jpg) |
+
+Pressing a shown Switch keeps it as it was, and the note under the canvas says why:
+
+![After: a pressed Switch and its note](screens/after/03-pressed-switch-1440.jpg)
+
+On a shadcn/ui canvas, the existing Button, Input, Select and Card renders lose their fill and borders beside the new
+controls: the pre-existing layer-order defect of section 9, visible in both columns.
 
 ## 2. The contract, corrected first
 
@@ -267,7 +290,7 @@ canvas, so the default shadcn/ui renders lose:
 - **the Button's fill:** a primary button draws white, not near-black;
 - **the Input's, Select's and Card's borders:** only their shadows remain.
 
-The screens in section 7 show it beside the new controls, which draw correctly. The cause is the import order in
+The screens in section 1.1 show it beside the new controls, which draw correctly. The cause is the import order in
 `apps/composer/app/layout.tsx` (section 3.3). It predates C5. No test caught it, because none compares a shadcn/ui
 render's computed style with shadcn/ui's.
 

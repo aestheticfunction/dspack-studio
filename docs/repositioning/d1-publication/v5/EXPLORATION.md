@@ -48,6 +48,8 @@ legacy Preview page opened in flow mode. From top to bottom, it shows:
 7. a numbered step bar with Prev and Next;
 8. finally, the screen.
 
+![Today: the Flows page at 1440 px](screens/00-today-flows-1440.jpg)
+
 Its problems:
 
 - **Where am I?** The step being shown is a highlighted button among others. The screen it shows is below the fold.
@@ -71,6 +73,10 @@ under **View** or **Technical details**.
 [390](screens/a-storyboard-390.jpg) · walkthrough: [a-walk.html](prototypes/a-walk.html),
 [1440](screens/a-walk-1440.jpg), [390](screens/a-walk-390.jpg)
 
+| Edit | Walk through |
+|---|---|
+| ![Direction A: the storyboard, in Edit](screens/a-storyboard-1440.jpg) | ![Direction A: Walk through](screens/a-walk-1440.jpg) |
+
 - **The list:** Build's left list holds the project's **Journeys** and **Screens**. The design system's examples sit
   behind a closed disclosure.
 - **The stage, for a journey:**
@@ -93,6 +99,8 @@ under **View** or **Technical details**.
 
 [b-map.html](prototypes/b-map.html) · [1440](screens/b-map-1440.jpg) · [390](screens/b-map-390.jpg)
 
+![Direction B: the journey map](screens/b-map-1440.jpg)
+
 - **The board:** the stage is a pannable, zoomable board of screen pictures, joined by labelled connections, with a
   minimap.
 - **Editing:** connections are drawn with Connect, and the Inspector lists "Connections out".
@@ -101,6 +109,8 @@ under **View** or **Technical details**.
 ### C. Journey script
 
 [c-script.html](prototypes/c-script.html) · [1440](screens/c-script-1440.jpg) · [390](screens/c-script-390.jpg)
+
+![Direction C: the journey script](screens/c-script-1440.jpg)
 
 - **The journey is a document:** a title and summary, then one section per step. Each section has the step's number,
   title, what happens, and "Moves on when …" in a sentence, beside its screen.
