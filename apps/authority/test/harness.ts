@@ -10,6 +10,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { buildIdentity } from "../src/build";
 import { join } from "node:path";
+import { ReadableStream } from "node:stream/web";
 import { exportJWK, generateKeyPair, SignJWT, type CryptoKey, type JWK } from "jose";
 import { convertV4MiniflareOptions, Miniflare } from "miniflare";
 // @ts-expect-error: a plain ES module shared with the scripts
@@ -97,6 +98,9 @@ export interface Answer {
   text: string;
 }
 
+/** How long a body held back waits for its refusal: a refusal takes milliseconds, and a test's timeout is 60 s. */
+const UNREAD_WAIT_MS = 20_000;
+
 /**
  * One request to the local runtime, its answer read to the end.
  *
@@ -105,22 +109,27 @@ export interface Answer {
  * still writing the body can meet a write error (EPIPE) before it reads the answer: sent whole, an oversized body races
  * its own refusal, and the request can fail instead of answering. So the length declared is the body's own, but only
  * its first byte is sent (the HTTP client writes no headers without one); the rest is held back until the answer has
- * been read, and is then dropped. Nothing is being written when the connection closes, and a server that waited for the
- * body instead of refusing it unread would never answer: the test fails at its timeout rather than passing.
+ * been read, and is then dropped. Nothing is being written when the connection closes. A server that waited for the body
+ * instead of refusing it unread would never answer: after UNREAD_WAIT_MS the request is aborted and fails with that
+ * reason, rather than passing or hanging until the test's timeout. (The stream is node:stream/web's, the type the
+ * runtime's fetch takes, whichever library a package type-checks this file with.)
  */
 export async function send(mf: Miniflare, method: string, path: string, init: { headers?: Record<string, string>; body?: string; unread?: boolean } = {}): Promise<Answer> {
   const headers = { ...(init.headers ?? {}) };
   let body: string | ReadableStream<Uint8Array> | undefined = init.body;
   let answered = () => {};
+  const abort = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
   if (init.unread) {
     const bytes = new TextEncoder().encode(init.body ?? "");
     if (bytes.byteLength < 2) throw new Error("an unread request needs a body to hold back");
     const read = new Promise<void>((resolve) => (answered = resolve));
     headers["content-length"] = String(bytes.byteLength);
     body = new ReadableStream<Uint8Array>({ start: (c) => c.enqueue(bytes.subarray(0, 1)), pull: (c) => read.then(() => c.close()) }, { highWaterMark: 0 });
+    timer = setTimeout(() => abort.abort(), UNREAD_WAIT_MS);
   }
   try {
-    const response = await mf.dispatchFetch(`http://authority.local${path}`, { method, headers, ...(body === undefined ? {} : { body, duplex: "half" }) });
+    const response = await mf.dispatchFetch(`http://authority.local${path}`, { method, headers, ...(body === undefined ? {} : { body, duplex: "half" }), ...(timer === undefined ? {} : { signal: abort.signal }) });
     const text = await response.text();
     let json: unknown;
     try {
@@ -129,7 +138,11 @@ export async function send(mf: Miniflare, method: string, path: string, init: { 
       json = undefined;
     }
     return { status: response.status, headers: response.headers as unknown as Headers, json, text };
+  } catch (error) {
+    if (abort.signal.aborted) throw new Error(`no answer within ${UNREAD_WAIT_MS} ms while the body was held back: the server waited for a body it should refuse unread`);
+    throw error;
   } finally {
+    clearTimeout(timer);
     answered();
   }
 }
