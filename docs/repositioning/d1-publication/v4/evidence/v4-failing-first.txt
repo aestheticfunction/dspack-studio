@@ -103,3 +103,90 @@ no projects-home, and no Explore section holding the Sample.
     Error: locator.click: Test timeout of 20000ms exceeded.
       - waiting for getByTestId('new-project-open')
     > 43 |   await page.getByTestId("new-project-open").click();
+
+## Browser: the corrections after the first full run and the visual inspection (V4.md, sections 8 and 10)
+
+Each assertion was added to e2e/composer-v4.spec.ts and run against the experimental build of the time, before
+the change it tests. Both pass on the final build.
+
+### A chosen purpose says it was chosen (C: a screen starter runs through the real pipeline)
+
+
+Running 1 test using 1 worker
+
+[1/1] [composer-experimental] › e2e/composer-v4.spec.ts:267:3 › C: Build's first run › a screen starter runs through the real pipeline, and the page becomes the workspace with the newest result first
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('build-context-1')
+    Expected substring: "Overlay task — Chosen for this build."
+    Received string:    "Purpose: Overlay task — Closest governed context to your request (Preference settings)."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('build-context-1')
+        14 × locator resolved to <p data-testid="build-context-1">…</p>
+           - unexpected value "Purpose: Overlay task — Closest governed context to your request (Preference settings)."
+  1 failed
+
+### A project card's menu: each item on top where it is drawn (B: a project's card opens it, and its menu ...)
+
+
+Running 1 test using 1 worker
+
+[1/1] [composer-experimental] › e2e/composer-v4.spec.ts:164:3 › B: Projects, the front door › a project's card opens it, and its menu renames, duplicates, exports and removes it after a confirmation
+    Error: menu items covered or clipped where they are drawn
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "Duplicate",
+    +   "Export",
+    +   "Remove…",
+    + ]
+
+      190 |           .map((el) => el.textContent),
+      191 |       );
+    > 192 |     expect(hidden, "menu items covered or clipped where they are drawn").toEqual([]);
+          |                                                                          ^
+  1 failed
+
+## Browser: earlier specs on the first V4 build (V4.md, sections 4 and 8)
+
+Two of the failures of the first run of the earlier specs on V4 were the product's, not the specs' way in.
+
+### Promotion: with its only draft of a block discarded, the Sample had no way back to the gallery
+
+  2) [composer-experimental] › e2e/composer-promotion.spec.ts:181:3 › block promotion › approval is refused until every block action is resolved; undo brings a removed part back 
+    Error: expect(locator).toBeVisible() failed
+    Locator: getByTestId('composition-gallery').or(getByTestId('gallery-open'))
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+    Call log:
+      - Expect "toBeVisible" with timeout 30000ms
+      - waiting for getByTestId('composition-gallery').or(getByTestId('gallery-open'))
+       at workspace.ts:86
+      84 |   const gallery = page.getByTestId("composition-gallery");
+
+### D1.3a at 390 px: New composition's fields were 40 px, under the 44 px target
+
+  3) [composer-experimental] › e2e/composer-d13a.spec.ts:849:5 › D1.3a: responsive and accessible (AC60) › 390 px: the header, New composition and the list, without overflow, and axe-clean 
+    Error: new-composition-name
+    expect(received).toBeGreaterThanOrEqual(expected)
+    Expected: >= 44
+    Received:    40
+      862 |         for (const id of ["new-composition-create", "new-composition-cancel", "new-composition-name", "new-composition-purpose"]) {
+      863 |           const box = (await page.getByTestId(id).boundingBox())!;
+    > 864 |           expect(box.height, id).toBeGreaterThanOrEqual(44);
+          |                                  ^
+      865 |         }
+      866 |       }
+      867 |       const axe = await new AxeBuilder({ page }).withTags(TAGS).include('[data-testid="composition-library"]').analyze();
+
+With the fields fixed, the same test then found that Escape in New composition also closed the phone's list sheet
+beneath it and lost focus. That run's output was not kept; the test's focus assertion is what failed.
