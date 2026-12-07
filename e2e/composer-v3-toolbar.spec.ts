@@ -19,7 +19,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { chooseVersion, confirmApproval, openSample, openVersionMenu } from "./workspace";
+import { chooseVersion, confirmApproval, openNewProject, openSample, openVersionMenu } from "./workspace";
 
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
 const LONG = "Northwind Benefits Enrollment — Employee Self-Service";
@@ -41,6 +41,7 @@ const settled = (page: Page) => expect(pill(page)).not.toHaveAttribute("data-sta
 
 async function newProject(page: Page, name: string, source: "shadcn" | "astryx") {
   await page.getByTestId("nav-projects").click();
+  await openNewProject(page); // V4: the form is in the New project dialog
   await page.getByTestId("new-project-name").fill(name);
   await page.getByTestId(`new-source-${source}`).click();
   await page.getByTestId("new-project-create").click();
@@ -54,6 +55,12 @@ async function compositions(page: Page) {
 
 async function openList(page: Page) {
   if ((await lib(page).getAttribute("data-library")) === "open") return;
+  // V4: a project's Compositions opens on its gallery while it has none; the gallery is then the list, and holds New
+  // composition.
+  // Wait for whichever the workspace shows once the project's list has loaded: the gallery, or the editor's opener.
+  const gallery = page.getByTestId("composition-gallery");
+  await expect(gallery.or(page.getByTestId("empty-open-list")).or(page.getByTestId("toggle-library")).first()).toBeVisible({ timeout: 30_000 });
+  if (await gallery.isVisible()) return;
   if ((await lib(page).getAttribute("data-layout")) === "narrow" && (await lib(page).getAttribute("data-inspector")) === "open") {
     await page.keyboard.press("Escape");
     await expect(lib(page)).toHaveAttribute("data-inspector", "closed");

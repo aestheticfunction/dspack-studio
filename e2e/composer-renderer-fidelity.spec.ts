@@ -10,7 +10,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { newProject } from "./support/composer-browser";
-import { openSample } from "./workspace";
+import { goToView, openSample } from "./workspace";
 
 const DIR = process.env.FIDELITY_DIR;
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
@@ -139,7 +139,10 @@ test.describe("renderer fidelity", () => {
       await page.route("**/api/**", (route) => route.fulfill({ status: 503, contentType: "application/json", body: "{}" }));
       await page.goto("/");
       await newProject(page, source, `Fidelity ${source}`);
-      await page.getByTestId("nav-surfaces").click();
+      await goToView(page, "nav-surfaces"); // V4: a view of its place
+      // V4: Build's first visit draws its starters' pictures with the project's preview registry, so a catalog may be
+      // built before the surface editor's (its wireframe registry) is: one build each, never one per surface.
+      const before = await defined();
       const ids = await page.locator('[data-testid="scenarios-reference"] [data-testid^="copy-"]').evaluateAll((els) => els.map((e) => e.getAttribute("data-testid")!.slice(5)));
       expect(ids.length).toBeGreaterThan(0);
       const refused: string[] = [];
@@ -157,8 +160,15 @@ test.describe("renderer fidelity", () => {
       }
       if (DIR) writeFileSync(`${DIR}/${source}-refused.txt`, refused.join("\n") + "\n");
       expect(errors).toEqual([]);
-      // Every surface opened a new draft and a new emit; none rebuilt the catalog (no suffixed element).
-      expect((await defined()).filter((n) => /-\d+$/.test(n))).toEqual([]);
+      // Every surface opened a new draft and a new emit; none rebuilt the catalog. Without starter pictures, no
+      // suffixed element; with them, the editor's own build is the second and last (only `-2`, never `-3` or more).
+      const all = await defined();
+      if (before.length === 0) expect(all.filter((n) => /-\d+$/.test(n))).toEqual([]);
+      else {
+        expect(before.filter((n) => /-\d+$/.test(n)), "the starters' build is the page's first").toEqual([]);
+        expect(all.filter((n) => /-\d+$/.test(n) && !/-2$/.test(n)), "one build per registry").toEqual([]);
+        expect(new Set(all).size, "no element is defined twice").toBe(all.length);
+      }
     });
   }
 });

@@ -1574,7 +1574,13 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
       } else {
         ({ plan, calls: planCalls } = await planGoal(input.goal, input.modelRef, contract, blockCtx && blockCtx.offered.length > 0 ? { blocks: blockCtx.offered } : {}));
         planMs = performance.now() - t0;
-        if (input.intentOverride) plan = { ...plan, intent: input.intentOverride, source: "model" };
+        if (input.intentOverride)
+          plan =
+            process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1"
+              ? // V4: a purpose chosen for the build (Options, a starter, a journey's step) replaces the planner's reason,
+                // which names the context it would have worked out from the words, not the one used.
+                { ...plan, intent: input.intentOverride, source: "model", reason: plan.intent === input.intentOverride ? plan.reason : "Chosen for this build." }
+              : { ...plan, intent: input.intentOverride, source: "model" };
         // The block choice is made on the FINAL context: scripted selects
         // deterministically; a hosted answer is re-checked after an override.
         if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && runtime && blockCtx) {

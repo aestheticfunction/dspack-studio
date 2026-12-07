@@ -14,6 +14,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { openNewProject, showBuildOptions } from "./workspace";
 
 type Json = Record<string, any>;
 const sidecar = JSON.parse(readFileSync(fileURLToPath(new URL("../apps/composer/experimental/blocks/shadcn-v3.blocks.json", import.meta.url)), "utf8")) as Json;
@@ -26,6 +27,7 @@ const scanOf = (page: Page, selector: string) =>
 
 async function newProject(page: Page, name: string) {
   await page.getByTestId("nav-projects").click();
+  await openNewProject(page); // V4: the form is in the New project dialog
   await page.getByTestId("new-project-name").fill(name);
   await page.getByTestId("new-source-shadcn").click();
   await page.getByTestId("new-project-create").click();
@@ -46,6 +48,7 @@ test("scripted: the beta receipt states each turn's split, exact budget and refi
   await page.goto("/");
   await newProject(page, "Receipts scripted");
   await page.getByTestId("build-model").selectOption("scripted");
+  await showBuildOptions(page); // V4: Build's settings are behind Options
   await page.getByTestId("build-intent").selectOption("structured-input");
 
   await scriptedBuild(page, 1, "a sign-in form with email and password");

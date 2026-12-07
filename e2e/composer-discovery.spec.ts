@@ -14,7 +14,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./a2ui-version";
 import type { Page } from "@playwright/test";
-import { chooseVersion, createDraft, openSample } from "./workspace";
+import { chooseVersion, createDraft, openFromBlock, openSample } from "./workspace";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
@@ -131,7 +131,7 @@ test.describe("local agent-facing discovery", () => {
     await shot(page, "03-corrected-discoverable");
 
     // 4. An unresolved promoted composition is excluded, with what is unresolved.
-    await compositions(page);
+    await openFromBlock(page); // V4: the Sample's blocks are New composition's
     await page.getByTestId("promote-auth-form").click();
     await page.getByTestId("promote-confirm-button").click();
     await expect(page.getByTestId("promotion-details")).toBeVisible();

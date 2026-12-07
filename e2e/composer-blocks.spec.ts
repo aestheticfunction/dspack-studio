@@ -8,6 +8,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { goToView, openNewProject, showBuildOptions } from "./workspace";
 
 type Json = Record<string, any>;
 const sidecar = JSON.parse(readFileSync(fileURLToPath(new URL("../apps/composer/experimental/blocks/shadcn-v3.blocks.json", import.meta.url)), "utf8")) as Json;
@@ -22,6 +23,7 @@ const scan = (page: Page) =>
 
 async function newProject(page: Page, name: string) {
   await page.getByTestId("nav-projects").click();
+  await openNewProject(page); // V4: the form is in the New project dialog
   await page.getByTestId("new-project-name").fill(name);
   await page.getByTestId("new-source-shadcn").click();
   await page.getByTestId("new-project-create").click();
@@ -87,6 +89,7 @@ test("scripted: a sign-in goal on shadcn expands auth-form at attempt 0, passes,
   await page.goto("/");
   await newProject(page, "Blocks scripted");
   await page.getByTestId("build-model").selectOption("scripted");
+  await showBuildOptions(page); // V4: Build's settings are behind Options
   await page.getByTestId("build-intent").selectOption("structured-input");
   await page.getByTestId("build-prompt").fill("a sign-in form with email and password");
   await page.getByTestId("build-run").click();
@@ -126,6 +129,7 @@ test("the beta's Catalog export carries the action manifest: the accepted auth-f
   await page.goto("/");
   await newProject(page, "Blocks export");
   await page.getByTestId("build-model").selectOption("scripted");
+  await showBuildOptions(page); // V4: Build's settings are behind Options
   await page.getByTestId("build-intent").selectOption("structured-input");
   await page.getByTestId("build-prompt").fill("a sign-in form with email and password");
   await page.getByTestId("build-run").click();
@@ -138,7 +142,7 @@ test("the beta's Catalog export carries the action manifest: the accepted auth-f
     .poll(() => page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("composer.project.blocks.")).length))
     .toBe(1);
 
-  await page.getByTestId("nav-preview").click();
+  await goToView(page, "nav-preview"); // V4: a view of its place
   const [download] = await Promise.all([page.waitForEvent("download"), page.getByTestId("export-catalog").click()]);
   const fs = await import("node:fs/promises");
   const bundle = JSON.parse(await fs.readFile((await download.path())!, "utf8")) as Json;
@@ -193,6 +197,7 @@ test("scripted: a refinement whose prior turn has no trace stays a refinement; i
   await page.goto("/");
   await newProject(page, "Blocks refine");
   await page.getByTestId("build-model").selectOption("scripted");
+  await showBuildOptions(page); // V4: Build's settings are behind Options
   await page.getByTestId("build-intent").selectOption("structured-input");
   await page.getByTestId("build-prompt").fill("a sign-in form with email and password");
   await page.getByTestId("build-run").click();
@@ -218,7 +223,8 @@ test("scripted: a refinement whose prior turn has no trace stays a refinement; i
   await expect(page.getByTestId("build-block-3")).toHaveCount(0);
   await expect(page.getByTestId("build-block-note-3")).toHaveCount(0);
   await expect(page.getByTestId("build-canvas-3")).toContainText("(refined 2)");
-  await expect(page.getByTestId("build-turn-3")).toContainText("refine ·");
+  // V4: the turn says what was asked in the studio's words ("Refinement · example replay"), not "refine · scripted".
+  await expect(page.getByTestId("build-turn-3")).toContainText("Refinement ·");
   expect((await scan(page)).violations).toEqual([]);
 });
 

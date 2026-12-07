@@ -5,7 +5,7 @@
  */
 import type { APIRequestContext, Request } from "@playwright/test";
 import { expect, test } from "@playwright/test";
-import { openSample } from "./workspace";
+import { openNewProject, openSample } from "./workspace";
 
 const HARNESS = "http://127.0.0.1:4518";
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
@@ -27,6 +27,8 @@ test("AC57: a project's Compositions asks the runner nothing; the Sample stays t
   await page.goto("/");
 
   await page.getByTestId("nav-projects").click();
+
+  await openNewProject(page); // V4: the form is in the New project dialog
   await page.getByTestId("new-project-name").fill("Settings");
   await page.getByTestId("new-source-shadcn").click();
   await page.getByTestId("new-project-create").click();

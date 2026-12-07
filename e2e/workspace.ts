@@ -32,6 +32,78 @@ export async function openSample(page: Page | FrameLocator) {
   await expect(bar).toHaveAttribute("data-context", "sample");
 }
 
+/**
+ * V4 (docs/repositioning/d1-publication/v4/V4.md, §2): a project is started from the New project dialog, which the
+ * Projects page opens from its "New project" button (`new-project-open`); the dialog keeps the form's test ids
+ * (`new-project-name`, `new-source-*`, `new-project-create`). Call it on the Projects page.
+ */
+export async function openNewProject(page: Page) {
+  await page.getByTestId("new-project-open").click();
+  await expect(page.getByTestId("new-project-name")).toBeVisible();
+}
+
+/**
+ * V4 (V4.md, §2): a project card's actions (Rename…, Duplicate, Export, Remove…) are in its menu (`project-menu-<id>`),
+ * each keeping its test id (`project-duplicate-<id>`, `project-delete-<id>`, …). This runs one of them.
+ */
+export async function projectAction(page: Page, id: string, action: "rename" | "duplicate" | "export" | "delete") {
+  await page.getByTestId(`project-menu-${id}`).click();
+  await page.getByTestId(`project-${action}-${id}`).click();
+}
+
+/**
+ * V4 (V4.md, §6): a project's bar holds three places, Build, Compositions and Design system. Build's own toolbar
+ * (`place-bar`) reaches Create, Surfaces, Preview and Flows; Design system's reaches Catalog, Governance, Checks and,
+ * for an agent project, Repository. Each keeps its test id (`nav-preview`, `nav-inventory`, …). This opens one of those
+ * views from anywhere in a project: through its place first when the place's toolbar is not on screen.
+ */
+const PLACE_OF: Record<string, "build" | "design-system"> = {
+  "nav-create": "build",
+  "nav-surfaces": "build",
+  "nav-preview": "build",
+  "nav-flows": "build",
+  "nav-inventory": "design-system",
+  "nav-governance": "design-system",
+  "nav-validate": "design-system",
+  "nav-repository": "design-system",
+};
+export async function goToView(page: Page, testId: keyof typeof PLACE_OF) {
+  const view = page.getByTestId(testId);
+  if (!(await view.isVisible())) await page.getByTestId(`nav-${PLACE_OF[testId]}`).click();
+  await view.click();
+}
+
+/**
+ * V4 (V4.md, §5): New composition is a dialog, opened from the Compositions gallery (`new-composition-open`); a project's
+ * has two tabs, Start blank and From a block, and the Sample's holds only its blocks (`block-list`). A project's blocks
+ * accepted in Build are its From a block (`accepted-list`), or, before there are any, where blocks come from
+ * (`from-block-empty`). This opens it at From a block, from the gallery or from a composition (through its toolbar's
+ * All compositions, `gallery-open`).
+ */
+export async function openFromBlock(page: Page) {
+  // From the Sample's Playground or Agents, its Compositions first.
+  const segment = page.getByTestId("seg-compositions");
+  if ((await segment.count()) && (await segment.getAttribute("aria-current")) !== "page") await segment.click();
+  const gallery = page.getByTestId("composition-gallery");
+  const toGallery = page.getByTestId("gallery-open");
+  await expect(gallery.or(toGallery)).toBeVisible({ timeout: 30_000 });
+  if (!(await gallery.isVisible())) await toGallery.click();
+  await gallery.getByTestId("new-composition-open").click();
+  await expect(page.getByTestId("new-composition-dialog")).toBeVisible();
+  const tab = page.getByTestId("new-composition-tab-block");
+  if (await tab.count()) await tab.click();
+}
+
+/**
+ * V4 (V4.md, §3.4): Build's settings (what the build is for, the A2UI version, the planner) are progressive
+ * disclosure, behind the Options button (`build-settings`). This opens them if they are not open already.
+ */
+export async function showBuildOptions(page: Page) {
+  const button = page.getByTestId("build-settings");
+  if ((await button.getAttribute("aria-expanded")) !== "true") await button.click();
+  await expect(button).toHaveAttribute("aria-expanded", "true");
+}
+
 /** Open the version menu (V3.5), if it is not open already. */
 export async function openVersionMenu(page: Page) {
   const button = page.getByTestId("version-select");

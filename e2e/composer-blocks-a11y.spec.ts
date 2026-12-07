@@ -29,6 +29,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { goToView, openNewProject } from "./workspace";
 
 type Json = Record<string, any>;
 type Variant = "example" | "min" | "max" | "long-token";
@@ -140,6 +141,7 @@ async function openProject(page: Page, reference: "astryx" | "shadcn", name: str
   await page.addInitScript(INSTALL_HELPERS);
   await page.goto("/");
   await page.getByTestId("nav-projects").click();
+  await openNewProject(page); // V4: the form is in the New project dialog
   await page.getByTestId("new-project-name").fill(name);
   await page.getByTestId(`new-source-${reference}`).click();
   await page.getByTestId("new-project-create").click();
@@ -581,6 +583,10 @@ for (const blockId of ["records-table", "auth-form", "guide-steps"]) {
         await resize(page, width, height);
         expect.soft(await reflow(page), `reflow at ${at}`).toEqual(FITS);
         expect.soft(await spaced(page), `text spacing at ${at}`).toEqual(SPACED_FITS);
+        // V4: the scan starts with the surface's top just below the bar (the page's scroll-padding). Left where the
+        // last pass scrolled it, a field could sit wholly beneath the sticky bar, and axe, which does not count the
+        // bar's background as covering it, then measured it against the bar's links as a crowded target (V4.md, 11).
+        await canvas.evaluate((e) => e.scrollIntoView({ block: "start" }));
         await axeAndContrast(page, `at ${at}`);
         await traverse(page, stops, { names: false, at });
       }
@@ -599,7 +605,7 @@ test("Astryx: an accepted block surface keeps its heading, its names and its foc
   await page.getByTestId("build-accept-1").click();
   await expect(page.getByTestId("build-accepted-1")).toContainText(/ex\.chat-\d+/);
   const id = (await page.getByTestId("build-accepted-1").innerText()).match(/ex\.chat-\d+/)![0];
-  await page.getByTestId("nav-preview").click();
+  await goToView(page, "nav-preview"); // V4: a view of its place
   await page.getByTestId(`surface-${id}`).click();
   const preview = page.locator(PREVIEW);
   await expect.soft(preview.getByRole("heading", { level: 2 }), "the title's heading").toHaveAccessibleName(call.title);
@@ -636,7 +642,7 @@ test("Astryx: every reference surface in Preview, at every size: axe, and nothin
   test.setTimeout(240_000);
   await page.setViewportSize({ width: 1280, height: 900 });
   await openProject(page, "astryx", "astryx references");
-  await page.getByTestId("nav-preview").click();
+  await goToView(page, "nav-preview"); // V4: a view of its place
   const ids = await page.locator('[data-testid^="surface-"]:not([data-testid^="surface-refused-"])').evaluateAll((els) => els.map((e) => e.getAttribute("data-testid")!.slice("surface-".length)));
   expect(ids.length).toBeGreaterThan(0);
   for (const id of ids) {
@@ -710,7 +716,7 @@ test("Astryx: surfaces beyond the blocks in Preview, at every size: axe, and not
   await page.getByTestId("nav-projects").click();
   await page.getByTestId("import-project-input").setInputFiles({ name: "beyond.composerproject.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(exported)) });
   await expect(page.getByTestId("build-prompt")).toBeVisible();
-  await page.getByTestId("nav-preview").click();
+  await goToView(page, "nav-preview"); // V4: a view of its place
   for (const { id } of BEYOND as Array<{ id: string }>) {
     await resize(page, 1280, 900);
     await page.getByTestId(`surface-${id}`).click();

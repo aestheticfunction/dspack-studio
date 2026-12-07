@@ -175,6 +175,21 @@ test.describe("B: Projects, the front door", () => {
     await menu.click();
     await expect(page.getByRole("menu")).toBeVisible();
     await expect(page.getByRole("menu").getByRole("menuitem")).toHaveText(["Rename…", "Duplicate", "Export", "Remove…"]);
+    // Each item is on top where it is drawn, as a pointer finds it. A click() would pass even when the card clipped its
+    // menu, since Playwright first scrolls the clipped card's content to bring the item out (V4.md, section 10).
+    const hidden = await page
+      .getByRole("menu")
+      .getByRole("menuitem")
+      .evaluateAll((items) =>
+        items
+          .filter((el) => {
+            const b = el.getBoundingClientRect();
+            const hit = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
+            return !(hit && el.contains(hit));
+          })
+          .map((el) => el.textContent),
+      );
+    expect(hidden, "menu items covered or clipped where they are drawn").toEqual([]);
     await page.keyboard.press("Escape");
     await expect(page.getByRole("menu")).toHaveCount(0);
     await expect(menu).toBeFocused();
@@ -271,6 +286,10 @@ test.describe("C: Build's first run", () => {
     await page.getByTestId("starter-ex.invite-teammates-dialog").click();
     await expect(page.getByTestId("build-turn-1")).toBeVisible({ timeout: 30_000 });
     await expect(page.getByTestId("build-replay-1")).toContainText("Invite teammates dialog");
+    // The starter chose the purpose: the result says so, rather than naming the context the planner would have worked
+    // out from the words (which differs here).
+    await expect(page.getByTestId("build-context-1")).toContainText("Overlay task — Chosen for this build.");
+    await expect(page.getByTestId("build-context-1")).not.toContainText("Closest governed context");
     await expect(page.getByTestId("build-canvas-1")).toBeVisible();
     await expect(page.getByTestId("build-home")).toHaveCount(0);
     await expect(page.getByTestId("build-workspace")).toBeVisible();
@@ -458,5 +477,56 @@ test.describe("E: New composition is a dialog", () => {
     const promote = page.getByRole("dialog", { name: "New composition" }).locator('[data-testid^="promote-"]').first();
     await promote.click();
     await expect(page.getByTestId("promote-confirm")).toBeVisible();
+  });
+
+  test("on a phone, opened from the list's sheet, its fields are 44 px and Escape closes it alone, giving focus back", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await start(page);
+    await newProject(page, "Phone dialog");
+    await page.getByTestId("nav-compositions").click();
+    await page.getByTestId("composition-gallery").getByTestId("new-composition-open").click();
+    await page.getByTestId("new-composition-name").fill("Phone settings");
+    await page.getByTestId("new-composition-purpose").selectOption("preference-settings");
+    await page.getByTestId("new-composition-create").click();
+    const lib = page.getByTestId("composition-library");
+    await expect(page.getByTestId("version-select")).toBeVisible();
+    // A new draft opens the inspector's sheet on its checks: close it, then open the list's sheet.
+    if ((await lib.getAttribute("data-inspector")) === "open") {
+      await page.keyboard.press("Escape");
+      await expect(lib).toHaveAttribute("data-inspector", "closed");
+    }
+    await page.getByTestId("toggle-library").click();
+    await expect(lib).toHaveAttribute("data-library", "open");
+    const open = page.getByTestId("new-composition-open");
+    await open.click();
+    const dialog = page.getByRole("dialog", { name: "New composition" });
+    await expect(dialog).toBeVisible();
+    for (const id of ["new-composition-name", "new-composition-purpose", "new-composition-cancel", "new-composition-create"]) {
+      expect((await page.getByTestId(id).boundingBox())!.height, id).toBeGreaterThanOrEqual(44);
+    }
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+    // The sheet under it stays open, so the button that opened the dialog takes focus back.
+    await expect(lib).toHaveAttribute("data-library", "open");
+    await expect(open).toBeFocused();
+  });
+
+  test("with nothing selected (the Sample's only draft of a block discarded), All compositions leads back to the gallery", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    await openSample(page);
+    await expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
+    await page.getByTestId("gallery-open").click();
+    await page.getByTestId("composition-gallery").getByTestId("new-composition-open").click();
+    await page.getByTestId("block-auth-form").getByTestId("promote-auth-form").click();
+    await page.getByTestId("promote-confirm-button").click();
+    await expect(page.getByTestId("promotion-details")).toBeVisible();
+    await openVersionMenu(page);
+    await page.getByTestId("version-discard").click();
+    await page.getByTestId("discard-confirm-button").click();
+    await expect(page.getByTestId("library-item-auth-form")).toHaveCount(0);
+    await expect(page.getByText("Nothing selected", { exact: true })).toBeVisible();
+    await page.getByTestId("gallery-open").click();
+    await expect(page.getByTestId("composition-gallery")).toBeVisible();
   });
 });

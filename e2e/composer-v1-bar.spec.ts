@@ -21,15 +21,25 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { openSample } from "./workspace";
+import { openNewProject, openSample } from "./workspace";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
 const LONG = "Northwind Benefits Enrollment — Employee Self-Service";
 const SHORT = "Leave";
-const WIDTHS = [1920, 1440, 1400, 1366, 1360, 1280, 1024, 820, 390, 320] as const;
-/** The project's destinations, in the bar's order: the screens, then the design system's. */
-const DESTINATIONS = ["build", "compositions", "preview", "surfaces", "flows", "inventory", "governance", "validate"] as const;
+// V4: 900 px is where the long name needs a second row and the short one does not (see V1.1 to V1.5 below).
+const WIDTHS = [1920, 1440, 1400, 1366, 1360, 1280, 1024, 900, 820, 390, 320] as const;
+/**
+ * V4 (docs/repositioning/d1-publication/v4/V4.md, §6): the project's places, in the bar's order. Each place's views are
+ * reached from its own toolbar in the page (`place-bar`), not from the bar: Build's Create, Surfaces, Preview and Flows,
+ * and Design system's Catalog, Governance and Checks.
+ */
+const DESTINATIONS = ["build", "compositions", "design-system"] as const;
+const VIEWS: Record<(typeof DESTINATIONS)[number], string[]> = {
+  build: ["create", "surfaces", "preview", "flows"],
+  compositions: [],
+  "design-system": ["inventory", "governance", "validate"],
+};
 
 const bar = (page: Page) => page.getByTestId("app-bar");
 
@@ -45,6 +55,7 @@ async function start(page: Page) {
 
 async function newProject(page: Page, name: string) {
   await page.getByTestId("nav-projects").click();
+  await openNewProject(page); // V4: the form is in the New project dialog
   await page.getByTestId("new-project-name").fill(name);
   await page.getByTestId("new-source-shadcn").click();
   await page.getByTestId("new-project-create").click();
@@ -167,11 +178,12 @@ test.describe("V1: one application bar", () => {
           await expect(page.getByTestId("scope-label"), where).toHaveText("This device only");
         }
       }
-      // The switch follows the content, not the width: the same 1366 px holds the short name on one row and needs a
-      // second for the long one; 1440 holds both.
+      // The switch follows the content, not the width. V4: with three places, 1024 px and wider hold both names on one
+      // row; the same 900 px holds the short name on one row and needs a second for the long one.
       expect(rows[1440]).toBe(1);
       expect(rows[1920]).toBe(1);
-      expect(rows[1366]).toBe(name === LONG ? 2 : 1);
+      expect(rows[1024]).toBe(1);
+      expect(rows[900]).toBe(name === LONG ? 2 : 1);
       expect(rows[390]).toBe(2);
     });
   }
@@ -189,14 +201,15 @@ test.describe("V1: one application bar", () => {
           const d = document.querySelector(`[data-testid="${id}"]`)!.getBoundingClientRect();
           return d.left >= n.left - 0.5 && d.right <= n.right + 0.5;
         }, id);
-      // At the start there is more only to the right.
-      await expect(nav).toHaveAttribute("data-more-end", "true");
+      // V4: the three places fit the row even at 320 px, so neither edge says there is more.
+      for (const d of DESTINATIONS) expect(await inView(`nav-${d}`), `nav-${d} at ${w} px`).toBe(true);
+      await expect(nav).not.toHaveAttribute("data-more-end", "true");
       await expect(nav).not.toHaveAttribute("data-more-start", "true");
-      // A late destination, opened, is wholly in view, and stays so when it is what the page opens on.
-      await page.getByTestId("nav-validate").click();
-      await expect(page.getByTestId("nav-validate")).toHaveAttribute("aria-current", "page");
-      await expect.poll(() => inView("nav-validate")).toBe(true);
-      await expect(nav).toHaveAttribute("data-more-start", "true");
+      // The last place, opened, is wholly in view, and stays so when it is what the page opens on.
+      await page.getByTestId("nav-design-system").click();
+      await expect(page.getByTestId("nav-design-system")).toHaveAttribute("aria-current", "page");
+      await expect.poll(() => inView("nav-design-system")).toBe(true);
+      await expect(nav).not.toHaveAttribute("data-more-start", "true");
       await expect(nav).not.toHaveAttribute("data-more-end", "true");
       await page.getByTestId("nav-compositions").click();
       await expect(page.getByTestId("composition-library")).toBeVisible();
@@ -211,7 +224,7 @@ test.describe("V1: one application bar", () => {
         const id = await page.evaluate(() => document.activeElement?.getAttribute("data-testid") ?? "");
         if (!id.startsWith("nav-") || id === "nav-settings") continue;
         expect(await inView(id), `${id} focused at ${w} px`).toBe(true);
-        if (id === "nav-validate") break;
+        if (id === "nav-design-system") break;
       }
     });
 
@@ -241,10 +254,11 @@ test.describe("V1: one application bar", () => {
     for (let i = 1; i < boxes.length; i++) expect(boxes[i]!, order[i]).toBeGreaterThan(boxes[i - 1]!);
     await expect(page.getByTestId("nav-build")).toHaveAttribute("aria-current", "page");
     await expect(bar(page).locator('[aria-current="page"]')).toHaveCount(1);
-    // The groups say what they hold: the screens, and the design system's destinations under a visible label.
-    await expect(bar(page).getByRole("group", { name: "Screens" }).getByRole("button")).toHaveText(["Build", "Compositions", "Preview", "Surfaces", "Flows"]);
-    await expect(bar(page).getByRole("group", { name: "Design system" }).getByRole("button")).toHaveText(["Catalog", "Governance", "Checks"]);
+    // V4: the bar holds the three places, ungrouped; each place's views are its own toolbar's, not the bar's.
+    await expect(bar(page).locator("nav").getByRole("button")).toHaveText(["Build", "Compositions", "Design system"]);
+    await expect(bar(page).getByRole("group")).toHaveCount(0);
     await expect(bar(page).getByText("Design system", { exact: true })).toBeVisible();
+    await expect(page.getByTestId("place-bar").getByRole("button")).toHaveText(["Create", "Surfaces", "Preview", "Flows"]);
   });
 
   for (const w of [1440, 1366, 820, 390] as const)
@@ -253,12 +267,20 @@ test.describe("V1: one application bar", () => {
       await start(page);
       await newProject(page, LONG);
       const heights: Record<string, number> = {};
+      // V4: every place, and every view of it from the place's own toolbar.
       for (const d of DESTINATIONS) {
         await page.getByTestId(`nav-${d}`).click();
         await expect(page.getByTestId(`nav-${d}`)).toHaveAttribute("aria-current", "page");
         if (d === "compositions") await expect(page.getByTestId("composition-library")).toBeVisible();
         await fitted(page);
         heights[d] = (await measure(page)).height;
+        for (const v of VIEWS[d]) {
+          await page.getByTestId("place-bar").getByTestId(`nav-${v}`).click();
+          await expect(page.getByTestId(`nav-${v}`)).toHaveAttribute("aria-current", "page");
+          await expect(page.getByTestId(`nav-${d}`)).toHaveAttribute("aria-current", "page");
+          await fitted(page);
+          heights[`${d}/${v}`] = (await measure(page)).height;
+        }
       }
       expect(new Set(Object.values(heights)).size, JSON.stringify(heights)).toBe(1);
       await openSample(page);
@@ -286,12 +308,13 @@ test.describe("V1: one application bar", () => {
       await expect(bar(page).locator("button")).toHaveCount(3);
       await expect(bar(page).getByTestId("project-context")).toHaveCount(0);
       await axe("Projects");
-      // A project: the crumb, the chip with where it is kept and its design system, eight destinations, Export.
+      // A project: the crumb, the chip with where it is kept and its design system, its three places (V4), Export.
       await newProject(page, LONG);
       await expect(page.getByTestId("project-context")).toContainText("shadcn/ui");
       await expect(page.getByTestId("scope-label")).toHaveAttribute("data-scope", "project");
       expect(await keptCut(page), "the project's marker is cut").toBeLessThanOrEqual(0);
       for (const d of DESTINATIONS) await expect(bar(page).getByTestId(`nav-${d}`)).toHaveCount(1);
+      for (const v of Object.values(VIEWS).flat()) await expect(bar(page).getByTestId(`nav-${v}`), `nav-${v} is not the bar's`).toHaveCount(0);
       await expect(bar(page).getByTestId("project-export")).toHaveCount(1);
       const style = (id: string) =>
         page.getByTestId(id).evaluate((e) => {
@@ -313,24 +336,27 @@ test.describe("V1: one application bar", () => {
       await axe("the Sample");
     });
 
-  test("V1.10: the Sample has its own section on Projects, between the designer's projects and the examples, and it opens the Sample and the Playground", async ({ page }) => {
+  // V4 (V4.md, §2): the Sample's entry is the first of Explore, after the designer's own work (Start here on a first
+  // visit, Your projects after) and before the read-only examples; it is not one of them.
+  test("V1.10: the Sample has its own entry on Projects, between the designer's projects and the examples, and it opens the Sample and the Playground", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await start(page);
     const section = page.getByTestId("projects-library-entry");
     await expect(section.getByRole("heading", { name: "Sample" })).toBeVisible();
     await expect(section).toContainText("Astryx sample");
     // Its own section: after the designer's projects, before the read-only examples, and neither of them.
-    const placed = async (where: string) => {
+    const placed = async (where: string, own = "your-projects-h") => {
       await expect(section, where).toHaveCount(1);
-      const order = await page.evaluate(() => {
-        const ids = ["your-projects-h", "projects-library-entry", "examples-section"];
+      const order = await page.evaluate((own) => {
+        const ids = [own, "projects-library-entry", "example-shadcn"];
         const nodes = ids.map((id) => document.getElementById(id) ?? document.querySelector(`[data-testid="${id}"]`));
         return nodes.slice(1).map((n, i) => !!(nodes[i]!.compareDocumentPosition(n!) & Node.DOCUMENT_POSITION_FOLLOWING));
-      });
+      }, own);
       expect(order, where).toEqual([true, true]);
     };
-    await placed("a first visit");
-    await expect(page.getByTestId("examples-section").getByTestId("projects-library-entry")).toHaveCount(0);
+    await placed("a first visit", "projects-start");
+    await expect(section).toContainText("Sample · this device only");
+    await expect(section.locator('[data-testid^="example-open-"]')).toHaveCount(0);
     // The bar has no Sample anywhere, in any context.
     await expect(bar(page).getByText("Sample", { exact: true })).toHaveCount(0);
     await expect(bar(page).getByTestId("nav-library")).toHaveCount(0);
@@ -356,7 +382,9 @@ test.describe("V1: one application bar", () => {
   for (const [w, h, sticky] of [
     [1440, 900, true],
     [390, 844, true],
-    [1280, 400, false],
+    // V4: three places hold one row at 1280 px, a fifth of 400 px or less; the long name's two rows at 900 px do not.
+    [1280, 400, true],
+    [900, 400, false],
     [390, 400, false],
     [320, 256, false],
   ] as const)
@@ -375,9 +403,10 @@ test.describe("V1: one application bar", () => {
       expect(state.pad).toBe(sticky ? `${Math.round(state.height) + 8}px` : "");
       if (sticky) {
         await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-        await page.getByTestId("new-project-name").focus();
-        const [field, b] = await page.evaluate(() => [document.querySelector('[data-testid="new-project-name"]')!.getBoundingClientRect().top, document.querySelector('[data-testid="app-bar"]')!.getBoundingClientRect().bottom]);
-        expect(field, "the focused field starts below the bar").toBeGreaterThanOrEqual(b!);
+        // V4: the Projects page's first control is its New project button (the form is in a dialog).
+        await page.getByTestId("new-project-open").focus();
+        const [field, b] = await page.evaluate(() => [document.querySelector('[data-testid="new-project-open"]')!.getBoundingClientRect().top, document.querySelector('[data-testid="app-bar"]')!.getBoundingClientRect().bottom]);
+        expect(field, "the focused control starts below the bar").toBeGreaterThanOrEqual(b!);
       }
     });
 
@@ -434,7 +463,7 @@ test.describe("V1: one application bar", () => {
       };
       // Settings and Projects are longer than the window at both sizes; Build may not be, so it is only arrived at.
       await press("nav-settings");
-      await fromFoot("nav-projects", "new-project-name", "Projects, from the foot of Settings");
+      await fromFoot("nav-projects", "new-project-open", "Projects, from the foot of Settings"); // V4: the form is in a dialog
       await fromFoot("nav-settings", "theme-neutral-light", "Settings, from the foot of Projects");
       await press("nav-projects");
       await fromFoot("nav-build", "build-prompt", "Build, from the foot of Projects");

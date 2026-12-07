@@ -442,9 +442,10 @@ const PROJECTS_CSS = `
 .ph-start__desc { font-size: 14px; line-height: 1.5; color: var(--fg-body); }
 .ph-start__go { margin-top: 10px; font-size: 14px; font-weight: 500; color: var(--green-bright); }
 .ph-start--quiet .ph-start__go { color: var(--fg); }
-.ph-card { position: relative; display: grid; grid-template-rows: auto 1fr; background: var(--bg-1); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; transition: border-color .18s var(--ease); }
+.ph-card { position: relative; display: grid; grid-template-rows: auto 1fr; background: var(--bg-1); border: 1px solid var(--line); border-radius: 10px; transition: border-color .18s var(--ease); }
+/* No overflow: hidden on the card: it would clip the card's menu (V4.md, section 10). The cover rounds its own corners. */
 .ph-card:hover { border-color: var(--fg-faint); }
-.ph-card__cover { height: 88px; border-bottom: 1px solid var(--line); background-color: var(--bg); background-image: radial-gradient(var(--line) 1px, transparent 1px); background-size: 14px 14px; display: flex; align-items: flex-end; padding: 12px 16px; }
+.ph-card__cover { height: 88px; border-radius: 9px 9px 0 0; border-bottom: 1px solid var(--line); background-color: var(--bg); background-image: radial-gradient(var(--line) 1px, transparent 1px); background-size: 14px 14px; display: flex; align-items: flex-end; padding: 12px 16px; }
 .ph-card__mark { display: inline-grid; place-items: center; min-width: 32px; height: 32px; padding: 0 6px; border-radius: 6px; background: var(--bg-2); border: 1px solid var(--line); color: var(--fg-body); font-size: 13px; font-weight: 600; }
 .ph-card__mark:empty { display: none; }
 .ph-card__body { padding: 14px 16px 16px; min-width: 0; }

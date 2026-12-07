@@ -1660,11 +1660,13 @@ export function LibraryWorkspace({
     };
   }, [layout, open.library, open.inspector]);
 
-  // Escape closes a sheet on a phone.
+  // Escape closes a sheet on a phone; not when it closes a dialog opened from the sheet (V4: New composition), whose
+  // opener must still be there to take focus back.
   useEffect(() => {
     if (layout !== "narrow") return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape" || e.defaultPrevented) return;
+      if (e.target instanceof Element && e.target.closest("dialog[open]")) return;
       const which = (Object.keys(open) as Panel[]).find((p) => open[p]);
       if (which) closeDrawer(which);
     };
@@ -2578,7 +2580,13 @@ export function LibraryWorkspace({
             )}
           </>
         ) : (
-          <Empty title="Nothing selected">Choose a composition from the list.</Empty>
+          // V4: with nothing selected (the one shown was discarded or removed), the way back to every composition.
+          <>
+            <Empty title="Nothing selected">Choose a composition from the list, or see them all.</Empty>
+            <button className="st-btn cl-empty-open" onClick={openGallery} data-testid="gallery-open">
+              All compositions
+            </button>
+          </>
         )
       ) : (
         <>

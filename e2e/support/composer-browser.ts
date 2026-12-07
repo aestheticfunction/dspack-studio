@@ -21,6 +21,10 @@ import { expect, type Page } from "@playwright/test";
 /** Start a fresh project from a governed reference and land in Build. */
 export async function newProject(page: Page, source: "shadcn" | "astryx", name: string): Promise<void> {
   await page.getByTestId("nav-projects").click();
+  // The experimental build (V4) puts the form in a New project dialog; the default build shows it on the page.
+  const opener = page.getByTestId("new-project-open");
+  await expect(opener.or(page.getByTestId("new-project-name"))).toBeVisible();
+  if (await opener.isVisible()) await opener.click();
   await page.getByTestId("new-project-name").fill(name);
   await page.getByTestId(`new-source-${source}`).click();
   await page.getByTestId("new-project-create").click();

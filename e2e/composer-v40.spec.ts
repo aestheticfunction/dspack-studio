@@ -17,7 +17,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { chooseVersion, confirmApproval, createDraft, openSample, openVersionMenu, showInspector } from "./workspace";
+import { chooseVersion, confirmApproval, createDraft, openNewProject, openSample, openVersionMenu, showInspector } from "./workspace";
 
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"];
@@ -197,15 +197,15 @@ test.describe("C3: the toolbar owns the status, Run checks and Approve; no autho
     await page.setViewportSize({ width: 1440, height: 900 });
     await start(page);
     await page.getByTestId("nav-projects").click();
+    await openNewProject(page); // V4: the form is in the New project dialog
     await page.getByTestId("new-project-name").fill("Onboarding");
     await page.getByTestId("new-source-astryx").click();
     await page.getByTestId("new-project-create").click();
     await expect(page.getByTestId("build-prompt")).toBeVisible();
     await page.getByTestId("nav-compositions").click();
     await expect(lib(page)).toHaveAttribute("data-context", "project");
-    const opener = page.getByTestId("empty-open-list").or(page.getByTestId("toggle-library"));
-    if ((await lib(page).getAttribute("data-library")) !== "open") await opener.click();
-    await page.getByTestId("new-composition-open").click();
+    // V4: an empty project's Compositions is its gallery, which holds New composition.
+    await page.getByTestId("composition-gallery").getByTestId("new-composition-open").click();
     await page.getByTestId("new-composition-name").fill("Newsletter sign-up");
     await page.getByTestId("new-composition-purpose").selectOption("data-collection");
     await page.getByTestId("new-composition-create").click();
