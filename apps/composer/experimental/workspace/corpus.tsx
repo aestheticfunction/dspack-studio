@@ -12,11 +12,13 @@
  *
  * Nothing runs here: an action is shown as the renderer-to-agent message the renderer wrote, never sent anywhere.
  */
-import { useEffect, useMemo, useState, type FC } from "react";
+import { useCallback, useEffect, useMemo, useState, type FC } from "react";
 import type { A2uiClientAction, OutboundActionMessage } from "@dspack-studio/a2ui-ingest";
 import { canvasScopeFor, registryFor } from "./registries";
 import { contextKeys } from "./action-diagnostic";
 import { ProtocolCanvas } from "./protocol-canvas";
+import { ShownNoteText, shownSentence, useShownPress } from "./shown-note";
+import type { ShownPress } from "@dspack-studio/shadcn-form-renderers";
 
 type Json = Record<string, any>;
 type Reference = "shadcn" | "astryx";
@@ -52,6 +54,9 @@ export const CorpusView: FC<{ a2uiVersion: "0.9.1" | "1.0"; announce: (text: str
   const [surfaceName, setSurfaceName] = useState<string | null>(null);
   // Only what is shown is kept: the version, the action's name and its context's keys, never a value (P2b review N6).
   const [sent, setSent] = useState<{ label: string; version: string; name: string; keys: string[] } | null>(null);
+  // C5b: a shown control's press, said where an action's message is (and replacing it).
+  const [shownPress, setShownPress] = useState<ShownPress | null>(null);
+  const [frame, setFrame] = useState<HTMLDivElement | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -68,8 +73,20 @@ export const CorpusView: FC<{ a2uiVersion: "0.9.1" | "1.0"; announce: (text: str
   const surface = emitted?.surfaces.find((s) => s.name === surfaceName) ?? null;
   const registry = useMemo(() => (emitted ? registryFor(reference, emitted.catalog) : null), [reference, emitted]);
   const scope = canvasScopeFor(reference);
+  const onShownPress = useCallback(
+    (press: ShownPress) => {
+      setSent(null);
+      setShownPress(press);
+      announce(shownSentence(press));
+    },
+    [announce],
+  );
+  useShownPress(frame, onShownPress);
+  // The note names a control of the surface shown: another surface, design system or version clears it.
+  useEffect(() => setShownPress(null), [reference, surfaceName, a2uiVersion]);
   const onAction = (action: A2uiClientAction, message?: OutboundActionMessage) => {
     const label = String((action as { name?: unknown }).name ?? "action");
+    setShownPress(null);
     if (message) {
       setSent({ label, version: String(message.version), name: String(message.action.name), keys: contextKeys(message.action.context) });
       announce(`${label}: shown as an A2UI ${message.version} action message, not sent.`);
@@ -115,9 +132,19 @@ export const CorpusView: FC<{ a2uiVersion: "0.9.1" | "1.0"; announce: (text: str
         </p>
       ) : (
         <div className="cl-stage">
-          <div {...scope.attrs} className="cl-frame" style={{ background: scope.background }} data-project-canvas="corpus" data-testid="corpus-canvas">
+          <div ref={setFrame} {...scope.attrs} className="cl-frame" style={{ background: scope.background }} data-project-canvas="corpus" data-testid="corpus-canvas">
             <ProtocolCanvas key={`${reference}:${surface.name}:${a2uiVersion}`} a2uiVersion={a2uiVersion} catalog={emitted.catalog} registry={registry} messages={surface.messages ?? []} onAction={onAction} />
           </div>
+        </div>
+      )}
+      {shownPress && (
+        <div className="cl-action" role="status" data-testid="corpus-shown">
+          <p>
+            <ShownNoteText press={shownPress} />
+          </p>
+          <button className="cl-tool" onClick={() => setShownPress(null)} aria-label="Dismiss the note">
+            Dismiss
+          </button>
         </div>
       )}
       {sent && (

@@ -8,11 +8,10 @@
  */
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { instantiate, surfaceIdFor, versionKey, type CompositionDefinition, type Governor, type Instance } from "@dspack-studio/composer-core/compositions";
-import { wireframeFallbackNames } from "../../app/registries";
 import { cardPlan, cardVersion, componentsIn, thumbNote, wireframeLabel, type ThumbState } from "./gallery";
 import { SHELL_CSS } from "../shell/shell-ui";
 import { ProtocolCanvas } from "./protocol-canvas";
-import { canvasScopeFor, registryFor } from "./registries";
+import { canvasScopeFor, registryFor, wireframeFallbackNames } from "./registries";
 
 type Entry = { id: string; approved?: CompositionDefinition | null; versions: readonly CompositionDefinition[] };
 type Drawn = { state: ThumbState; instance?: Instance; wire?: string | null };
