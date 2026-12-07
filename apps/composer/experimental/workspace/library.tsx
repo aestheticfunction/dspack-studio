@@ -296,7 +296,8 @@ const GUIDE: Array<{ id: string; title: string; detail: string; composition: str
 /** What the open project accepted in Build (D1.3a): its own provenance record and its own examples, handed in by the shell. */
 export type BuildAccepted = { provenance: Record<string, unknown>; examples: ReadonlyArray<{ id?: unknown; name?: unknown; surface?: unknown }> };
 
-export function ProtocolWorkspace({ start = "library", context = SAMPLE_CONTEXT, accepted }: { start?: Destination; context?: WorkspaceContext; accepted?: BuildAccepted } = {}) {
+/** `onBuild`: V4.1 (K4), the way from a project's Compositions back to its Build, where exploring happens. */
+export function ProtocolWorkspace({ start = "library", context = SAMPLE_CONTEXT, accepted, onBuild }: { start?: Destination; context?: WorkspaceContext; accepted?: BuildAccepted; onBuild?: () => void } = {}) {
   const [a2uiVersion, setVersion] = useState<A2uiProtocol>(() => {
     try {
       return sessionStorage.getItem(PROTOCOL_KEY) === "1.0" ? "1.0" : "0.9.1";
@@ -318,7 +319,7 @@ export function ProtocolWorkspace({ start = "library", context = SAMPLE_CONTEXT,
     setSwitched({ from: a2uiVersion, to: v });
     setVersion(v);
   };
-  return <LibraryWorkspace key={`${contextKey(context)}|${a2uiVersion}`} context={context} accepted={accepted} start={where.current} a2uiVersion={a2uiVersion} onVersion={choose} switched={switched} onDestination={(d) => void (where.current = d)} />;
+  return <LibraryWorkspace key={`${contextKey(context)}|${a2uiVersion}`} context={context} accepted={accepted} start={where.current} a2uiVersion={a2uiVersion} onVersion={choose} switched={switched} onDestination={(d) => void (where.current = d)} onBuild={onBuild} />;
 }
 
 type Destination = "library" | "playground" | "agents" | "corpus";
@@ -374,7 +375,8 @@ export function LibraryWorkspace({
   onDestination,
   context = SAMPLE_CONTEXT,
   accepted,
-}: { start?: Destination; a2uiVersion?: A2uiProtocol; onVersion?: (v: A2uiProtocol) => void; switched?: { from: A2uiProtocol; to: A2uiProtocol } | null; onDestination?: (d: Destination) => void; context?: WorkspaceContext; accepted?: BuildAccepted } = {}) {
+  onBuild,
+}: { start?: Destination; a2uiVersion?: A2uiProtocol; onVersion?: (v: A2uiProtocol) => void; switched?: { from: A2uiProtocol; to: A2uiProtocol } | null; onDestination?: (d: Destination) => void; context?: WorkspaceContext; accepted?: BuildAccepted; onBuild?: () => void } = {}) {
   // D1.3a: the context this workspace works in, fixed for its lifetime (the shell keys the workspace on it). The sample
   // keeps everything it had; a project keeps its records under its own id, binds to its design system, and has no
   // Playground, Agents, connection or publication (DESIGN.md, sections 4 and 9).
@@ -1264,6 +1266,12 @@ export function LibraryWorkspace({
     const k = versionKey(v.id, v.version);
     return connectedOn && cstate ? connectedShort(cstate, v, v.status === "approved" ? ready?.shas.get(k) : undefined, ready?.loaded.origin.get(k), a2uiVersion) : standingOf(v).short;
   };
+  /**
+   * A version's badge class. V4.1: a version that asks for a private value (its standing's kind is "private") is a
+   * caution, drawn in the warning tone, never in the approved green, whatever else is true of it.
+   */
+  const badgeClass = (v: CompositionDefinition): string =>
+    `cl-badge${!(connectedOn && cstate) && standingOf(v).kind === "private" ? " cl-badge--caution" : badgeOk(v) ? " cl-badge--ok" : ""}`;
   /** The green badge: connected, approved on the authority for the A2UI version in view; else approved here. */
   const badgeOk = (v: CompositionDefinition): boolean => {
     const k = versionKey(v.id, v.version);
@@ -2119,7 +2127,7 @@ export function LibraryWorkspace({
                   <span className="cl-item__summary">{shownVersion.summary}</span>
                   <span className="cl-item__versions">
                     {e.versions.map((v) => (
-                      <span key={v.version} className={`cl-badge${badgeOk(v) ? " cl-badge--ok" : ""}`}>
+                      <span key={v.version} className={badgeClass(v)}>
                         v{v.version} · {shortStanding(v)}
                       </span>
                     ))}
@@ -2716,7 +2724,7 @@ export function LibraryWorkspace({
     <ul className="cl-versions" data-testid="versions">
       {[...entry.versions].reverse().map((v) => (
         <li key={v.version} className={v.version === definition.version ? "cl-versions__on" : undefined}>
-          <span className={`cl-badge${badgeOk(v) ? " cl-badge--ok" : ""}`}>v{v.version}</span> {approvalsOf(v)}
+          <span className={badgeClass(v)}>v{v.version}</span> {approvalsOf(v)}
           {v.version === definition.version ? " (shown)" : ""}
         </li>
       ))}
@@ -3605,7 +3613,7 @@ export function LibraryWorkspace({
           }}
           versionBadges={(e) =>
             e.versions.map((v) => (
-              <span key={v.version} className={`cl-badge${badgeOk(v) ? " cl-badge--ok" : ""}`}>
+              <span key={v.version} className={badgeClass(v)}>
                 v{v.version} · {shortStanding(v)}
               </span>
             ))
@@ -3628,7 +3636,20 @@ export function LibraryWorkspace({
           empty={
             <div className="cg-empty" data-testid="project-empty">
               <h2 className="cg-empty__title">No compositions yet</h2>
-              <p>Start one blank, with a name and what its first screen is for, or from a block you accepted in Build. Its checks run as it opens, and nothing is approved until you approve it.</p>
+              <p>
+                A composition is a screen made to be reused: an agent fills it with different data, and each version is checked against {binding.label}&rsquo;s
+                rules and approved before agents use it. Start one blank, with a name and what its first screen is for, or from a block you accepted in Build.
+                Its checks run as it opens, and nothing is approved until you approve it.
+              </p>
+              {/* V4.1 (K4): exploring happens in Build; this is where what is worth reusing goes. */}
+              {onBuild && (
+                <p className="cg-empty__bridge">
+                  Still exploring? Build makes a checked screen from a starting point in moments.{" "}
+                  <button type="button" className="cg-empty__go" onClick={onBuild} data-testid="project-empty-build">
+                    Go to Build
+                  </button>
+                </p>
+              )}
             </div>
           }
           headingRef={galleryHeading}
@@ -4515,6 +4536,8 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
 .cl-item__versions { display: flex; gap: 6px; flex-wrap: wrap; }
 .cl-badge { display: inline-block; font-size: 12px; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--fg-dim); vertical-align: middle; white-space: nowrap; }
 .cl-badge--ok { border-color: var(--green-deep); color: var(--green-bright); }
+.cl-badge--caution { border-color: color-mix(in srgb, var(--warn) 60%, var(--line)); color: var(--fg-body); }
+.cl-badge--caution::before { content: "!"; content: "!" / ""; display: inline-grid; place-items: center; width: 13px; height: 13px; margin-right: 5px; font-size: 10px; font-weight: 700; line-height: 1; color: var(--bg); background: var(--warn); border-radius: 50%; vertical-align: -1px; }
 .cl-blocks { margin: 4px 0 12px; }
 .cl-new { margin: 4px 0 12px; }
 .cl-new > .cl-tool, .cl-new > .st-btn { justify-self: start; }

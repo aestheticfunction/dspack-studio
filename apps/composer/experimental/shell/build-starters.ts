@@ -21,6 +21,8 @@ export interface ScreenStarter {
   intent: string;
   /** The purpose's own name in the contract, e.g. "Overlay task". */
   intentName: string;
+  /** What the screen is for, in a designer's words (V4.1, K3), e.g. "A short task over the page"; else the purpose's name. */
+  subtitle: string;
   /** The worked example's id: the sample a replay names. */
   exampleId: string;
   /** The worked example's name, e.g. "Invite teammates dialog". */
@@ -36,7 +38,32 @@ const intentsOf = (contract: ContractLike | null | undefined): Array<{ id: strin
     .filter((i) => typeof i.id === "string" && i.id)
     .map((i) => ({ id: i.id as string, name: typeof i.name === "string" && i.name.trim() ? i.name : (i.id as string) }));
 
-/** One starter per purpose that has a worked example, in the contract's own order. */
+/**
+ * V4.1 (K3): each packaged purpose in a designer's words, and the order starters are offered in: something to make
+ * first, what removes things last. A purpose not listed here (a connected repository's own) keeps its contract name and
+ * its place in the contract's order, after these and before anything destructive.
+ */
+const PLAIN: ReadonlyArray<readonly [intent: string, words: string]> = [
+  ["overlay-task", "A short task over the page"],
+  ["data-collection", "Ask for a few details"],
+  ["structured-input", "A form to fill in and submit"],
+  ["scheduling", "Choose a time"],
+  ["record-detail", "One record, shown whole"],
+  ["record-collection", "A list to scan and act on"],
+  ["transactional-review", "Compare, then choose"],
+  ["structured-editing", "Edit something made of parts"],
+  ["preference-settings", "Settings that apply as you change them"],
+  ["panel-navigation", "One screen, several panels"],
+  ["supplementary-detail", "Help beside the work"],
+  ["status-feedback", "How an operation went"],
+  ["wayfinding", "Where you are, and the way back"],
+  ["loading-state", "While content loads"],
+];
+const DESTRUCTIVE = "destructive-action";
+const plainWords = new Map<string, string>([...PLAIN, [DESTRUCTIVE, "Confirm before something is lost"]]);
+const rank = (intent: string) => (intent === DESTRUCTIVE ? PLAIN.length + 2 : (PLAIN.findIndex(([id]) => id === intent) + 1 || PLAIN.length + 1));
+
+/** One starter per purpose that has a worked example: something to make first, anything destructive last (V4.1, K3). */
 export function screenStarters(contract: ContractLike | null | undefined): ScreenStarter[] {
   const examples = (Array.isArray(contract?.examples) ? contract!.examples : []) as ExampleLike[];
   const out: ScreenStarter[] = [];
@@ -44,9 +71,10 @@ export function screenStarters(contract: ContractLike | null | undefined): Scree
     const source = scriptedReplaySource(examples, intent.id);
     if (!source || !source.id || !source.example.surface) continue;
     const name = replayLabel(source);
-    out.push({ intent: intent.id, intentName: intent.name, exampleId: source.id, name, prompt: source.prompt ?? name, surface: source.example.surface });
+    out.push({ intent: intent.id, intentName: intent.name, subtitle: plainWords.get(intent.id) ?? intent.name, exampleId: source.id, name, prompt: source.prompt ?? name, surface: source.example.surface });
   }
-  return out;
+  // A stable sort: purposes of equal rank keep the contract's order.
+  return out.sort((a, b) => rank(a.intent) - rank(b.intent));
 }
 
 export interface JourneyStarter {
