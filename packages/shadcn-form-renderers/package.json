@@ -1,0 +1,35 @@
+{
+  "name": "@dspack-studio/shadcn-form-renderers",
+  "version": "0.1.0",
+  "private": true,
+  "description": "C5a and C5b: shadcn/ui's form parts (Label, Separator) and value-entry controls (Textarea, Checkbox, Switch, RadioGroup) drawn natively, and the presentation mode that keeps a control whose value no action carries shown rather than operable (the existing Select included). Activated only by Composer's experimental workspace; its own stylesheet, so the default artifact's shadcn/ui stylesheet is unchanged.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./dist/shadcn-forms.css"
+  },
+  "scripts": {
+    "build:css": "tailwindcss -i src/styles.css -o dist/shadcn-forms.css --minify",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@dspack-studio/a2ui-ingest": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": ">=19.0.0"
+  },
+  "devDependencies": {
+    "@aestheticfunction/dspack-emit": "^0.9.0",
+    "@dspack-studio/shadcn-renderers": "workspace:*",
+    "@tailwindcss/cli": "^4.1.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0"
+  }
+}

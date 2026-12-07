@@ -192,7 +192,11 @@ describe("validate", () => {
   });
 });
 
-describe("rediscover", () => {
+// Each test here re-scans the demo project's whole source, and restoredConflict does so five times. Alone on an idle
+// four-core machine it takes 4.3 to 4.8 s, against vitest's 5 s default; under the parallel load of `pnpm test` it
+// timed out in CI and locally (5.7 s with three busy cores). The budget is sized to the work, not to the assertions,
+// which are unchanged, and still fails a hang.
+describe("rediscover", { timeout: 30_000 }, () => {
   it("merges a real source change at ledger granularity: adds the new component, preserves enrichment", async () => {
     // A genuinely new component appears in source after enrichment.
     const { writeFileSync } = await import("node:fs");

@@ -419,7 +419,7 @@ test.describe("D: the Compositions gallery", () => {
   test("a thumbnail is never better than the canvas: a wireframe part is said, and a withdrawn approval is not drawn", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await start(page);
-    await newProject(page, "Honest thumbnails");
+    const project = await newProject(page, "Honest thumbnails");
     await page.getByTestId("nav-compositions").click();
     await page.getByTestId("new-composition-open").click();
     await page.getByTestId("new-composition-name").fill("Digest");
@@ -434,7 +434,28 @@ test.describe("D: the Compositions gallery", () => {
     await page.getByTestId("tt-component-shadcn-switch").check();
     await page.getByTestId("tt-label").fill("Email me a summary");
     await page.getByTestId("tt-add-confirm").click();
+    // C5a (docs/repositioning/d1-publication/c5/C5-RECORD.md): the switch is drawn natively now, on the canvas and in
+    // the thumbnail alike, so the card does not call it a wireframe. Was: "Partly a wireframe" for the switch.
     await page.getByTestId("gallery-open").click();
+    await expect(page.getByTestId("gallery-thumb-digest")).toHaveAttribute("data-state", "shown", { timeout: 20_000 });
+    await expect(page.getByTestId("gallery-thumb-digest").getByRole("switch", { includeHidden: true })).toHaveCount(1);
+    await expect(page.getByTestId("gallery-wireframe-digest")).toHaveCount(0);
+    // Nothing the insert list offers is a wireframe any more. A part the canvas still draws as one (a Progress bar,
+    // catalog group B) is put into the stored draft as an agent or an import could, and the card says so.
+    await page.evaluate(
+      ({ key }) => {
+        const record = JSON.parse(localStorage.getItem(key)!);
+        const draft = record.data.drafts.find((d: { id: string }) => d.id === "digest");
+        const card = draft.states[0].template;
+        const holder = (card.children as Array<{ children?: unknown[] }>)[1]!;
+        (holder.children ??= []).push({ component: "progress", props: { value: 40 } });
+        localStorage.setItem(key, JSON.stringify(record));
+      },
+      { key: `composer.experimental.workspace.project.${project}.drafts` },
+    );
+    await page.reload();
+    await expect(page.getByTestId("composition-gallery").or(page.getByTestId("version-select"))).toBeVisible({ timeout: 30_000 });
+    if (await page.getByTestId("version-select").isVisible()) await page.getByTestId("gallery-open").click();
     await expect(page.getByTestId("gallery-thumb-digest")).toHaveAttribute("data-state", "shown", { timeout: 20_000 });
     await expect(page.getByTestId("gallery-wireframe-digest")).toHaveText("Partly a wireframe");
 

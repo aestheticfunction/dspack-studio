@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V5 B · Journey map</title><link rel="stylesheet" href="v5.css">
+<style>
+.work { grid-template-columns: minmax(0, 1fr) 300px; }
+.board { background-color: var(--stage); background-image: radial-gradient(var(--line) 1px, transparent 1px); background-size: 18px 18px; position: relative; overflow: auto; padding: 40px; }
+.nodes { display: flex; align-items: center; gap: 0; min-width: 1060px; }
+.node { flex: none; width: 240px; display: grid; gap: 8px; }
+.node .paper { padding: 14px; display: grid; gap: 7px; transform-origin: top left; }
+.node[aria-current] .paper { outline: 2px solid var(--accent); outline-offset: 4px; }
+.node b { font-size: 13px; } .node small { color: var(--fg-3); }
+.node .paper .s-input { height: 20px; } .node .paper .s-btn { height: 22px; font-size: 11px; }
+.node .paper h3 { font-size: 13px; } .node .paper p, .node .paper .s-row, .node .paper .s-label { font-size: 11px; }
+.link { flex: none; width: 150px; text-align: center; color: var(--fg-2); font-size: 11px; position: relative; }
+.link::before { content: ""; position: absolute; left: 6px; right: 14px; top: 50%; border-top: 2px solid var(--line-2); }
+.link::after { content: ""; position: absolute; right: 6px; top: calc(50% - 5px); border: 6px solid transparent; border-left-color: var(--line-2); }
+.link span { position: relative; background: var(--stage); padding: 2px 8px; white-space: nowrap; border: 1px solid var(--line-2); border-radius: 99px; }
+.zoom { position: absolute; left: 16px; bottom: 16px; display: flex; gap: 6px; }
+.mini { position: absolute; right: 16px; bottom: 16px; width: 150px; height: 70px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--panel); }
+.ghost-branch { margin: 28px 0 0 300px; color: var(--fg-3); font-size: 12px; border: 1px dashed var(--line-2); border-radius: 8px; padding: 8px 12px; width: 320px; }
+</style></head><body>
+<header class="bar"><span class="mark"><i aria-hidden="true"></i>Composer</span><span class="crumb">Projects</span><span class="sep">/</span>
+<span class="chip"><b>Benefits enrollment</b><span>This device only · shadcn/ui</span></span>
+<nav class="places" aria-label="Project"><a href="#" aria-current="page">Build</a><a href="#">Compositions</a><a href="#">Design system</a></nav>
+<div class="util"><span>Export</span><span>Settings</span></div></header>
+<div class="tools"><button class="btn">☰ Screens</button><h1>Bring a teammate on board</h1><span class="pill">Map</span>
+<span class="spacer"></span><button class="btn">+ Screen</button><button class="btn">Connect</button><button class="btn btn--primary">Walk through</button></div>
+<div class="work">
+<main class="board" aria-label="Journey map">
+<div class="nodes">
+<div class="node"><div class="paper"><h3>Invite people to Northwind</h3><span class="s-label">Email addresses</span><div class="s-input"></div><div class="s-btn">Send invitations</div></div><b>1 · Invite a teammate</b><small>Start</small></div>
+<div class="link" aria-hidden="true"><span>Send invitations</span></div>
+<div class="node" aria-current="step"><div class="paper"><h3>Notification settings</h3><div class="s-row"><span class="s-sw"></span>Email me a summary</div><div class="s-row"><span class="s-sw off"></span>Include weekends</div><div class="s-btn">Save and continue</div></div><b>2 · Notification settings</b><small>Selected</small></div>
+<div class="link" aria-hidden="true"><span>Save and continue</span></div>
+<div class="node"><div class="paper"><h3>Northwind</h3><div class="s-tabs"><span>Overview</span><span>Activity</span><span>Access</span></div><p>Welcome to the project.</p></div><b>3 · The project</b><small>Last step</small></div>
+</div>
+<p class="ghost-branch">A second path (“Skip for now” → The project) would need branching, which flows reserve but do not run.</p>
+<div class="zoom"><button class="btn">−</button><button class="btn">100%</button><button class="btn">+</button></div>
+<div class="mini" aria-hidden="true"></div>
+</main>
+<aside class="insp" aria-label="Inspector">
+<h2>Notification settings</h2>
+<div class="field"><label>Step title</label><div class="input">Notification settings</div></div>
+<div class="field"><label>Screen</label><div class="item" style="padding:0"><span class="tiny"></span><span>Notification settings<small>Change…</small></span></div></div>
+<h2>Connections out</h2>
+<div class="check"><i class="on"></i>Save and continue → The project</div>
+<div class="check"><i></i>Back → Invite a teammate</div>
+<p class="note">A connection shows which screen a walkthrough opens next. It does not run anything, and no data travels along it.</p>
+<p class="disc">▸ Technical details</p>
+</aside></div>
+<span class="label">Exploration · not built</span>
+</body></html>

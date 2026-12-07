@@ -10,7 +10,7 @@
  * say what is missing in the rules' own words. A blank screen can be honestly incomplete.
  */
 import { createLibrary, versionKey, type CompositionDefinition } from "@dspack-studio/composer-core/compositions";
-import { wireframeFallbackNames } from "../../app/registries";
+import { wireframeFallbackNames } from "./registries";
 import { exampleId } from "./authoring";
 import { validated, type Binding, type LoadedLibrary } from "./runtime";
 import { writeRecord, type KeyValueStore } from "./storage";
@@ -130,7 +130,7 @@ const catalogName = (component: string) => component.replace(/(^|-)([a-z])/g, (_
 
 /**
  * How the canvas draws an insertable: by the design system's own renderers, or (for the names it has none for) as a
- * wireframe. Read from the registry the canvas uses (app/registries.ts), never assumed. Only what is drawn counts: a
+ * wireframe. Read from the registry the canvas uses (./registries.ts, the workspace's own), never assumed. Only what is drawn counts: a
  * name the emitter folds into another (a field's label becomes its control's label; a select's trigger and options
  * become the Select's) is not in the catalog and is drawn by nothing.
  */

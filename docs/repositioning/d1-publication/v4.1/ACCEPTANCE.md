@@ -46,3 +46,52 @@ heading and its note on results, and above the request box. Both places now say 
 review measured: K5 scrolls a new result to the top, which moves the sentence about 190 px above the visible area at
 the moment a result arrives. The sentence is not moved: V5 replaces it with a real action, under the conversion rules
 V5.0 sets.
+
+## 4. Integration of #171
+
+| | |
+|---|---|
+| Merged head | `094d4e5` (A1 on top of the review's preservation and V4.1), pinned with "only merge this head" |
+| Exact-head CI on `094d4e5` | Run [47919293195](https://github.com/aestheticfunction/dspack-studio/actions/runs/47919293195): `test`, `protocol-p0` and Workers Builds succeeded; `production-hosted-ai-off` is skipped on pull requests by design |
+| Merge | `1955170`, 2026-12-07 21:43 UTC, a merge commit. Its parents are `f7abcea` (V4's merge, then `main`) and `094d4e5`; its tree is `094d4e5`'s |
+| Automated review | Copilot's review of `094d4e5`, submitted after the merge (21:50 UTC), recommends two changes. Both are verified below (section 6). Neither touches the default build |
+
+## 5. Verification on `main` and in production
+
+**Main CI on the merge commit** (run [47926184525](https://github.com/aestheticfunction/dspack-studio/actions/runs/47926184525)):
+
+| Job | Result |
+|---|---|
+| `test` | Succeeded, every step, none flaky. Unit tests and type checks; the default export ("30 files clean of 89 markers"); the replay suite, 106 passed and 4 skipped; the Composer hosted and demo suite, 50 passed; agent mode, 82 passed; the experimental suite, 513 passed and 3 skipped; the isolation check ("out-local carries all 4 runner markers; out-experimental carries none"); the local demonstration, 56 passed |
+| `protocol-p0` | Succeeded: the historical A2UI protocol baselines are unchanged |
+| `production-hosted-ai-off` | Succeeded |
+| Workers Builds (`dspack-studio-composer`) | Succeeded |
+
+**Production.** This is the normal automatic deployment of the default Composer, the only deployment this
+authorization covers. Every check was read-only.
+
+| Check | Result |
+|---|---|
+| Deployment | One new deployment, `5d937feb-5a88-4d8a-99d7-0f438d61ee75` (2026-12-07 21:46 UTC), serving version `8761e6fa-7644-48c9-a999-3ba83c862f33` (number 510) at 100%. The previous, `50be0708-d415-4876-a3af-d772ff07a13b` (13:25 UTC, version `d73b7fa4-9336-4dcb-bd31-81cf458bd1cb`), was V4's |
+| `HOSTED_AI` | `"off"` (plain text) on the active version. Version 509, `4df22425-3bf5-4844-8c01-2612eb3c9683`, the preview upload the existing branch build made for `094d4e5` (21:10 UTC), is not deployed, and `HOSTED_AI` is `"off"` there too |
+| Hosted generation | Unavailable. `/api/models` answers `{"models":["scripted"]}`; `production-hosted-ai-off` succeeded on the merge commit; the smoke's hosted-generation checks passed |
+| What production serves | The page, 10 scripts (4 of them loaded on demand, found in the webpack runtime), 3 stylesheets and 6 fonts, compared with a default build of the merged tree. 17 are byte-identical, the four on-demand scripts among them. The page chunk loads the same module (46145) under the id 39060 rather than 1833, and `main-app` differs only in one build-dependent module id (48682 rather than 41582); the page names those two files and otherwise differs only in the build id and the render key. These are the same two ids as at V4: the build-dependent difference recorded since D1.1b. V4.1's changes to the shell sit behind the experimental flag and fold away |
+| Default artifact | `check-default-artifact` on a default build of the merged tree: "30 files clean of 89 markers" |
+| Markers in what production serves | The default-artifact check, run over those 20 files with #172's marker list (98 markers: `main`'s 89 and C5's), "20 files clean of 98 markers", the four runner markers among them |
+| A2UI 0.9.1 | Still the default. Production serves the default build of the merged tree, which renders A2UI 0.9.1 alone, and the smoke's default-build checks passed |
+| Isolation | The default and deployable experimental artifacts carry no runner marker; the local-only artifact carries all four and nothing deployed serves it (CI's isolation step on the merge commit; the scan above) |
+| Production smoke | 31 passed, 1 failed: the clean-load test, with one console error, `net::ERR_TUNNEL_CONNECTION_FAILED`. Loading production in a browser here fails exactly two requests: the Cloudflare Web Analytics beacon (`static.cloudflareinsights.com`), which this session's egress proxy refuses, and the default build's probe of a local agent at `localhost:8787`, which the test expects. The beacon is the accepted environmental exception ([../d11b/ACCEPTANCE.md](../d11b/ACCEPTANCE.md), section 3). Nothing was widened to hide it |
+| No authority | No authority Worker (the account's scripts are `af-site`, `dspack-studio`, `dspack-studio-composer` and `regular-superhero`). No D1 database. No authority Durable Object namespace (the one namespace is `af-site`'s). No Workers route, and no custom domain for one: `composer.aesthetic-function.com` is the Composer Worker's, as before. The active version's bindings are `AI`, `ASSETS`, `BETA_OPERATOR_LOG`, `HOSTED_AI` and `PROPOSE_RATE_LIMIT` |
+
+Nothing was changed in Cloudflare. The experimental build was not activated.
+
+## 6. Copilot's two findings on #171
+
+Both are in the experimental workspace, behind the flag; production does not serve them. Both are confirmed. Neither
+is fixed here: #172's scope is C5, and the stylesheet correction's scope is the layer order. Both become V5 acceptance
+criteria, each with a failing-first test, next to A2, A3 and B2.
+
+| Finding | Verified | Carried into V5 |
+|---|---|---|
+| **A late model list loses the request box's focus.** In an unstarted Build, `build-studio.tsx` places the request box first while availability is `unknown`, and inside "Or describe your own" once it is `replay-only`. The two are different positions in the tree, so the box is replaced | Yes. With `/api/models` held until after typing, then answering `{"models":["scripted"]}`: before, focus is on the box with characters 20 to 22 selected; after, the original box is gone from the document, focus is on the page's `body` and the selection is 0 to 0. What was typed is kept ([evidence/7-late-model-list-focus.txt](evidence/7-late-model-list-focus.txt), probe [evidence/7-late-model-list-probe.cjs](evidence/7-late-model-list-probe.cjs)) | The request box keeps one place in the tree whatever the availability, and the sections around it reorder. A test answers the model list late, while someone types, and checks focus and selection |
+| **"From a block" says a model must be connected.** Its empty state says a block is offered once Build makes a screen from one, "which needs a model connected". Blocks do not need a connected model: they need a packaged-reference project and the blocks beta switch, which `/api/models` reports and production's reply does not, and they run on the in-browser path, scripted or hosted (`chooseBlock` selects deterministically for `scripted`). A local model makes a project ineligible (`eligibility.ts`, reason `local-model`) | Yes, by reading `blocks-runtime.ts` and `packages/composer-core/src/blocks/eligibility.ts` | The empty state says when blocks are offered (the blocks beta, a packaged project) instead of naming a model. The assertion in `e2e/composer-v41.spec.ts` that it mentions "model" changes with it. [V4.1.md](V4.1.md) describes the wording as drawn, so it stays as V4.1's record; V5's record states the correction |

@@ -134,6 +134,20 @@ const markers = new Set([
   "draft-below",
   "agent-eligibility-private",
   "Approved in the sample",
+  // C5a and C5b (docs/repositioning/d1-publication/c5/C5-RECORD.md): shadcn/ui's form controls drawn natively, the
+  // shown mode, the note that says why a shown control does not change, and their stylesheet are experimental only.
+  // A default build draws those names through wireframe, and its Select as before. Each marker is present in the
+  // experimental artifact: the event's name, two of the renders' slots and one class list, the guard's attributes,
+  // the note's words and test ids, and a rule only the form controls' (prefixed) stylesheet compiles.
+  "dspack:shown-press",
+  '"data-slot":"radio-group"',
+  '"data-slot":"switch-thumb"',
+  "sf:aspect-square sf:h-4 sf:w-4 sf:shrink-0 sf:cursor-default sf:rounded-full",
+  "data-shown-component",
+  "Presented(Select)",
+  "Shown as designed",
+  "corpus-shown",
+  ".sf\\:translate-x-4{",
 ]);
 for (const file of readdirSync(sidecars).filter((f) => f.endsWith(".blocks.json"))) {
   const doc = JSON.parse(readFileSync(join(sidecars, file), "utf8"));

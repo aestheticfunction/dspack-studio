@@ -1,0 +1,50 @@
+/*
+ * C5a: the stylesheet of shadcn/ui's form parts and value-entry controls, compiled by Tailwind v4 from this package's
+ * own components only (build:css -> dist/shadcn-forms.css), and loaded only by Composer's experimental workspace.
+ *
+ * It is separate from @dspack-studio/shadcn-renderers' stylesheet on purpose: that one is compiled from the source in
+ * its own package and is served by the default artifact, so new class names there would change the default build.
+ * Here, as there: no preflight, and no colour of its own. The shadcn/ui theme variables (--background, --primary,
+ * --input, ...) are defined once, by shadcn-renderers' stylesheet, under [data-design-system="shadcn"]; this sheet maps
+ * them to Tailwind's colour names with the same `@theme inline` block, which a unit test keeps identical to
+ * shadcn-renderers' (styles-parity.test.ts).
+ *
+ * Two differences, both so that these controls look as shadcn/ui draws them without changing anything else:
+ *
+ * - Every class is prefixed `sf:`. A Tailwind utility applies to any element with its class name, so an unprefixed
+ *   `.bg-primary` here would also restyle the existing Button and Select renders on the same canvas. Prefixed, this
+ *   sheet styles only this package's elements.
+ * - Its utilities are not in a cascade layer. Composer's application loads shadcn-renderers' stylesheet (whose
+ *   utilities are in `@layer utilities`) before Astryx's reset (in `@layer reset`), so the reset's layer comes later
+ *   and wins: `:where(*){border:0 solid}` and `:where(button){background-color:transparent}` override every layered
+ *   utility on the canvas. Unlayered, these utilities win over every layer, and their single-class selectors win over
+ *   the application's own unlayered element rules. The default stylesheet's ordering, which also affects the existing
+ *   Button, Select and Card renders, is a separate, production decision (docs/repositioning/d1-publication/c5/C5-RECORD.md).
+ */
+@import "tailwindcss/theme.css" layer(theme) prefix(sf);
+@import "tailwindcss/utilities.css";
+@source "./components";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}

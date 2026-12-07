@@ -27,6 +27,9 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+// C5a: the stylesheet of shadcn/ui's form controls (./registries.ts), compiled from their own package and loaded only
+// here, the experimental workspace's root: every view that can draw them (Library, gallery, corpus, Playground) is in it.
+import "@dspack-studio/shadcn-form-renderers/styles.css";
 import { type A2uiClientAction, type OutboundActionMessage } from "@dspack-studio/a2ui-ingest";
 import { ProtocolCanvas } from "./protocol-canvas";
 import { CorpusView } from "./corpus";
@@ -53,6 +56,8 @@ import {
   type ShowResult,
 } from "@dspack-studio/composer-core/compositions";
 import { canvasScopeFor, registryFor } from "./registries";
+import { ShownNoteText, shownSentence, useShownPress } from "./shown-note";
+import type { ShownPress } from "@dspack-studio/shadcn-form-renderers";
 import { bindingFor, checkVersion, definitionIssues, governorFor, hostFor, loadLibrary, promotableBlocks, promotionBlockers, promotionOf, type LoadedLibrary, type VersionCheck } from "./runtime";
 import { authorityDatabase, contextKey, SAMPLE_CONTEXT, scopedStore, type WorkspaceContext } from "./context";
 import { skipSentence } from "./sample-world";
@@ -423,7 +428,10 @@ export function LibraryWorkspace({
   const [shownKey, setShownKey] = useState<string | null>(null);
   const [showing, setShowing] = useState(false);
   // `name` is null for a button that sends nothing (an Astryx confirmation's "Not now"): the note says so (D0.1).
-  const [lastAction, setLastAction] = useState<{ name: string | null; label: string | null; context: Json; consequential: boolean; envelope?: string } | null>(null);
+  // C5b: `shown` is set when a person tried to change a shown control (a value no action carries): the note says why
+  // nothing changed, in the same place, and a later press of a button replaces it.
+  const [lastAction, setLastAction] = useState<{ name: string | null; label: string | null; context: Json; consequential: boolean; envelope?: string; shown?: ShownPress } | null>(null);
+  const [stage, setStage] = useState<HTMLDivElement | null>(null);
   const [filter, setFilter] = useState("");
   const [announce, setAnnounce] = useState("");
   const [tab, setTab] = useState<Tab>("design");
@@ -1627,6 +1635,15 @@ export function LibraryWorkspace({
     }, 0);
   }, []);
 
+  // C5b: a shown control says it was pressed (dspack:shown-press, bubbling); the note says why it didn't change. It
+  // counts as the click's feedback, so the button note above does not replace it.
+  const onShownPress = useCallback((press: ShownPress) => {
+    actionSeen.current = true;
+    setLastAction({ name: null, label: press.label, context: {}, consequential: false, shown: press });
+    setAnnounce(shownSentence(press));
+  }, []);
+  useShownPress(stage, onShownPress);
+
   // On a phone an open panel is a modal sheet (R3): everything behind it is inert, and Tab stays inside it.
   // Wider screens keep side panels non-modal.
   useEffect(() => {
@@ -2603,7 +2620,7 @@ export function LibraryWorkspace({
               it says what Select does, then names what is selected, and is never drawn over the design. At rest
               there is no line, so the artboard starts where it did. While Select is on, the line keeps the
               instructions' height whichever it shows, so picking an element moves nothing under the pointer. */}
-          <div className={`cl-board${fitWidth ? " cl-board--fit" : ""}`} data-testid="stage">
+          <div ref={setStage} className={`cl-board${fitWidth ? " cl-board--fit" : ""}`} data-testid="stage">
           {((selectMode && elements) || selectionLabel) && (
             <div className="cl-board__meta" data-testid="stage-line">
               {selectMode && elements && (
@@ -2654,7 +2671,9 @@ export function LibraryWorkspace({
             // R4: pinned to the bottom of the visible canvas, so the feedback is seen where the button was pressed.
             <div className="cl-action" role="status" data-testid="action-note">
               <p>
-                {lastAction.name === null ? (
+                {lastAction.shown ? (
+                  <ShownNoteText press={lastAction.shown} />
+                ) : lastAction.name === null ? (
                   <>
                     <strong>Preview only.</strong> {lastAction.label ? <>&ldquo;{lastAction.label}&rdquo;</> : "That button"} sends nothing.
                   </>
@@ -2667,7 +2686,7 @@ export function LibraryWorkspace({
                   </>
                 )}
               </p>
-              <button className="cl-tool" onClick={() => setLastAction(null)} aria-label="Dismiss the action preview">
+              <button className="cl-tool" onClick={() => setLastAction(null)} aria-label={lastAction.shown ? "Dismiss the note" : "Dismiss the action preview"}>
                 Dismiss
               </button>
             </div>

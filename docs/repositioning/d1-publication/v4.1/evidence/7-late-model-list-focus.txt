@@ -1,0 +1,28 @@
+Copilot's post-merge finding on #171 (build-studio.tsx): a late /api/models answer while someone types in an unstarted Build.
+Probe: 7-late-model-list-probe.cjs, run against the experimental build of #172's head before the layer-order correction
+(9042e0f, which contains V4.1's Build unchanged), served locally. /api/models is held until after the typing, then answers
+{"models":["scripted"]}, so availability goes from "unknown" to "replay-only".
+
+{
+ "before": {
+  "focusedIsPrompt": true,
+  "active": "TEXTAREA#build-prompt",
+  "value": "a list of open tickets",
+  "selection": [
+   20,
+   22
+  ],
+  "firstInBuild": "Start from an example"
+ },
+ "after": {
+  "focusedIsPrompt": false,
+  "active": "BODY",
+  "value": "a list of open tickets",
+  "selection": [
+   0,
+   0
+  ],
+  "firstInBuild": "Start from an example"
+ },
+ "originalTextareaStillInDocument": false
+}

@@ -70,6 +70,9 @@ export default function composerConfig(phase) {
       "@dspack-studio/composer-core",
       "@dspack-studio/shadcn-renderers",
       "@dspack-studio/wireframe-renderers",
+      // C5a and C5b: shadcn/ui's form controls, drawn natively in the shown mode. Only the experimental workspace
+      // imports them, so only an experimental build is told about them: a default build's configuration is unchanged.
+      ...(flag === "1" ? ["@dspack-studio/shadcn-form-renderers"] : []),
     ],
     webpack: (config, { webpack }) => {
       config.resolve = config.resolve ?? {};

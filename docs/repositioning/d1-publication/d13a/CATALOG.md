@@ -75,6 +75,17 @@ carry it).
 
 **Order: A1, then A2, then B, then C. A2c is its own decision** (C5).
 
+> **A1 and A2 done in the experimental build (C5a and C5b, after V4.1).** All six names are drawn natively in the
+> experimental workspace, and every value-entry control is **shown**: drawn in the state the design gives it,
+> read-only to assistive technology, never disabled, and unchanged by anything a person does. The existing Select
+> joins them. They live in a sibling package, `packages/shadcn-form-renderers`, with its own stylesheet, so the
+> default build's renderers and stylesheet are unchanged.
+>
+> Steps 1 to 4 below are done: experimental activation, before-and-after screens, axe at 1440 and 390 px, and
+> emitted-prop parity. Step 5, the default build, is not. RadioGroup is drawn but not yet insertable.
+>
+> The record is [../c5/C5-RECORD.md](../c5/C5-RECORD.md).
+
 - **A1** is the only group that is renderer-only in every sense.
 - **A2** turns D1.3a's preference form from part-wireframe into native, under one rule: **native appearance must not
   imply input.** A native checkbox that can be ticked and is then ignored is worse than a wireframe.

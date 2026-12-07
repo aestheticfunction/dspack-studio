@@ -246,17 +246,19 @@ describe("each design system's insert list (D1.3a, AC52)", () => {
     const binding = bindingFor(shadcnP);
     const catalog = (await governorFor("none", undefined, undefined, binding)).catalog("0.9.1");
     const drawn = Object.fromEntries(paletteFor("shadcn").map((e) => [e.component, drawnBy("shadcn", e.requires, catalog)]));
-    // A button and a badge have shadcn/ui renderers here; a switch and a checkbox do not (R17: 14 of 27 are wireframes).
+    // A button and a badge have shadcn/ui renderers here.
     expect(drawn.button).toEqual({ native: true, wireframe: [], drawn: ["Button"] });
     expect(drawn.badge).toEqual({ native: true, wireframe: [], drawn: ["Badge"] });
-    expect(drawn["shadcn-switch"]!.native).toBe(false);
-    expect(drawn["shadcn-checkbox"]!.native).toBe(false);
-    // Only what the canvas draws counts: a field and its label fold into the control (its label), so a labelled switch
-    // is wholly a wireframe, not "partly" one; a select's trigger and options fold into the native Select.
-    for (const [c, name] of [["shadcn-textarea", "Textarea"], ["shadcn-checkbox", "Checkbox"], ["shadcn-switch", "Switch"]] as const) {
-      expect(drawn[c], c).toEqual({ native: false, wireframe: [name], drawn: [name] });
+    // C5a: the workspace's registry draws catalog groups A1 and A2 natively (they were wireframes before, R17), so the
+    // insert list says so. Only what the canvas draws counts: a field and its label fold into the control (its label),
+    // so a labelled switch is wholly native; a select's trigger and options fold into the native Select.
+    for (const [c, name] of [["shadcn-textarea", "Textarea"], ["shadcn-checkbox", "Checkbox"], ["shadcn-switch", "Switch"], ["separator", "Separator"]] as const) {
+      expect(drawn[c], c).toEqual({ native: true, wireframe: [], drawn: [name] });
     }
     expect(drawn["shadcn-select"]).toEqual({ native: true, wireframe: [], drawn: ["Select"] });
+    // The rule is unchanged: a name the workspace's registry has no render for is still a wireframe, and says so.
+    const tabs = drawnBy("shadcn", ["Tabs"], catalog);
+    expect(tabs).toEqual({ native: false, wireframe: ["Tabs"], drawn: ["Tabs"] });
     const astryxCatalog = (await governorFor("none", undefined, undefined, bindingFor(astryxP))).catalog("0.9.1");
     for (const e of paletteFor("astryx")) expect(drawnBy("astryx", e.requires, astryxCatalog).native, e.component).toBe(true);
   });

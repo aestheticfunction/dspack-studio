@@ -205,13 +205,15 @@ test.describe("D1.3a: a project's own compositions", () => {
     await page.getByTestId("tt-pos-inside").check();
     await expect(page.getByTestId("tt-drawn-shadcn-select")).toHaveAttribute("data-native", "true");
     await expect(page.getByTestId("tt-drawn-shadcn-select")).toHaveText("Drawn by shadcn/ui");
-    await expect(page.getByTestId("tt-drawn-shadcn-switch")).toHaveAttribute("data-native", "false");
-    await expect(page.getByTestId("tt-drawn-shadcn-switch")).toContainText("Drawn as a wireframe");
+    // C5a (docs/repositioning/d1-publication/c5/C5-RECORD.md): the experimental workspace draws the switch natively.
+    // Was: "Drawn as a wireframe". The default build's registry is unchanged (app/c5-isolation.test.ts).
+    await expect(page.getByTestId("tt-drawn-shadcn-switch")).toHaveAttribute("data-native", "true");
+    await expect(page.getByTestId("tt-drawn-shadcn-switch")).toHaveText("Drawn by shadcn/ui");
     for (const astryx of ["text", "text-input", "selectable-card"]) await expect(page.getByTestId(`tt-component-${astryx}`)).toHaveCount(0);
     await page.keyboard.press("Escape");
 
-    // AC53: a select a person can change on the canvas, a switch (a wireframe here), and a button whose action is
-    // shown and not run.
+    // AC53: a select, a switch, and a button whose action is shown and not run. C5b: the select and the switch are
+    // shown as designed, because no action carries their value (C5.md, rule 2 as corrected).
     await insert(page, "start@1", "inside", "shadcn-select", "How often");
     await insert(page, "start@1", "inside", "shadcn-switch", "Email me a summary");
     await insert(page, "start@", "inside", "card-footer", "Send a test email");
@@ -226,8 +228,12 @@ test.describe("D1.3a: a project's own compositions", () => {
     await expect(page.getByTestId("select-mode")).toBeDisabled();
     const select = canvas(page).getByRole("combobox");
     await expect(select).toBeVisible();
+    // Was: choosing "Weekly" changed it. Now it keeps the state the design gives it, and says why
+    // (e2e/composer-c5.spec.ts has the full check).
+    const before = await select.inputValue();
     await select.selectOption("Weekly");
-    await expect(select).toHaveValue("Weekly");
+    await expect(select).toHaveValue(before);
+    await expect(select).toHaveAttribute("aria-readonly", "true");
     await canvas(page).getByRole("button", { name: "Send a test email" }).click();
     await expect(page.getByTestId("action-note")).toContainText("Preview only");
     await expect(page.getByTestId("action-note")).toContainText("Send a test email");
@@ -780,12 +786,7 @@ test.describe("D1.3a remediation, condition 5: shadcn/ui text, edited in place",
   });
 });
 
-test.describe("D1.3a remediation, condition 6: wireframes legible on the shadcn/ui canvas", () => {
-  /** The wireframes' own text on the canvas: its colour, and the canvas behind it. */
-  const wireColours = (page: Page) =>
-    canvas(page).evaluate((frame) =>
-      [...frame.querySelectorAll("[data-wireframe], [data-wireframe] *")].map((el) => `${el.getAttribute("data-wire") ?? el.getAttribute("data-wireframe")}:${getComputedStyle(el).color}:${getComputedStyle(el).borderTopColor}`),
-    );
+test.describe("D1.3a remediation, condition 6: the shadcn/ui canvas legible under either workspace appearance", () => {
   async function contrast(page: Page) {
     const axe = await new AxeBuilder({ page }).withRules(["color-contrast"]).include('[data-project-canvas="composer"]').analyze();
     return {
@@ -802,7 +803,16 @@ test.describe("D1.3a remediation, condition 6: wireframes legible on the shadcn/
     };
   }
 
-  test("a form with a wireframe text area, checkbox, switch and separator has no contrast finding, under a dark and a light workspace alike", async ({ page }) => {
+  /** The design system's own colours on the canvas: each native part's text and border colour. */
+  const nativeColours = (page: Page) =>
+    canvas(page).evaluate((frame) => [...frame.querySelectorAll("[data-slot], [data-slot] *, label")].map((el) => `${el.getAttribute("data-slot") ?? el.tagName}:${getComputedStyle(el).color}:${getComputedStyle(el).borderTopColor}:${getComputedStyle(el).backgroundColor}`));
+
+  // C5a (docs/repositioning/d1-publication/c5/C5-RECORD.md): this condition's form was its wireframes (a text area, a
+  // checkbox, a switch and a separator). The experimental workspace now draws all four natively, so the same form is
+  // checked as native controls: legible under a dark and a light workspace, in the design system's colours either way.
+  // Was: at least 3 [data-wireframe] and the lowest wireframe contrast. The wireframes that remain (catalog groups B
+  // and later) keep that check, beside native controls, in e2e/composer-c5.spec.ts.
+  test("a form with a text area, checkbox, switch and separator, drawn natively since C5a, has no contrast finding, under a dark and a light workspace alike", async ({ page }) => {
     test.setTimeout(150_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     await start(page);
@@ -814,31 +824,30 @@ test.describe("D1.3a remediation, condition 6: wireframes legible on the shadcn/
     await insert(page, "start@1", "inside", "shadcn-switch", "Half day");
     await insert(page, "start@1", "inside", "separator");
     await runChecks(page);
-    const wireframes = canvas(page).locator("[data-wireframe]");
-    // The reviewer's point: the spec's earlier axe checks ran on a blank draft. This canvas has wireframes, with the designer's labels in them.
-    expect(await wireframes.count()).toBeGreaterThanOrEqual(3);
+    await expect(canvas(page).locator("[data-wireframe]")).toHaveCount(0);
+    const shown = canvas(page).locator('[data-presentation="shown"]');
+    expect(await shown.count()).toBeGreaterThanOrEqual(3);
+    await expect(canvas(page).locator('[data-slot="separator"]')).toHaveCount(1);
     for (const label of ["Reason for leave", "I have told my team", "Half day"]) await expect(canvas(page)).toContainText(label);
 
     const dark = await contrast(page);
     expect(dark.violations).toEqual([]);
     expect(dark.undetermined).toEqual([]);
     expect(dark.checked).toBeGreaterThan(0);
-    expect(dark.lowest).toBeGreaterThanOrEqual(4.5);
-    test.info().annotations.push({ type: "lowest wireframe contrast", description: `${dark.lowest.toFixed(2)} to 1` });
-    const darkColours = await wireColours(page);
+    const darkColours = await nativeColours(page);
+    expect(darkColours.length).toBeGreaterThan(4);
 
-    // The workspace's appearance is Composer's chrome; the canvas, wireframes included, is the design system's.
+    // The workspace's appearance is Composer's chrome; the canvas, its controls included, is the design system's.
     await page.getByTestId("nav-settings").click();
     await page.getByTestId("theme-neutral-light").click();
     await expect(page.getByTestId("appearance-status")).toHaveAttribute("data-ok", "true");
     await compositions(page);
     await settled(page);
-    await expect(wireframes.first()).toBeVisible();
+    await expect(shown.first()).toBeVisible();
     const light = await contrast(page);
     expect(light.violations).toEqual([]);
     expect(light.undetermined).toEqual([]);
-    expect(light.lowest).toBe(dark.lowest);
-    expect(await wireColours(page)).toEqual(darkColours);
+    expect(await nativeColours(page)).toEqual(darkColours);
   });
 });
 

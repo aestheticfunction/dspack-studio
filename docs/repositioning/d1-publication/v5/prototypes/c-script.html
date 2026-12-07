@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V5 C · Journey script</title><link rel="stylesheet" href="v5.css">
+<style>
+.work { grid-template-columns: 260px minmax(0, 1fr); }
+.doc { background: var(--stage); padding: 28px 40px; overflow: auto; }
+.doc > header { max-width: 900px; margin: 0 auto 18px; }
+.doc > header h2 { font-size: 24px; margin: 0 0 6px; font-weight: 600; }
+.doc > header p { color: var(--fg-2); margin: 0; }
+.step { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-top: 1px solid var(--line); }
+.step .n { font-size: 12px; color: var(--fg-3); text-transform: uppercase; letter-spacing: .06em; }
+.step h3 { margin: 4px 0 8px; font-size: 17px; }
+.step p { color: var(--fg-2); margin: 0 0 10px; }
+.step .next { font-size: 13px; color: var(--fg-2); border-left: 2px solid var(--accent); padding-left: 10px; }
+.step .paper { max-width: 440px; }
+.step .paper .screen { padding: 18px; }
+.insert { max-width: 900px; margin: 0 auto; text-align: center; color: var(--fg-3); font-size: 12px; padding: 2px 0; }
+.edit { display: flex; gap: 6px; margin-top: 10px; } .edit .btn { padding: 3px 8px; font-size: 12px; }
+@media (max-width: 720px) { .doc { padding: 16px; } .step { grid-template-columns: 1fr; gap: 12px; } }
+</style></head><body>
+<header class="bar"><span class="mark"><i aria-hidden="true"></i>Composer</span><span class="crumb">Projects</span><span class="sep">/</span>
+<span class="chip"><b>Benefits enrollment</b><span>This device only · shadcn/ui</span></span>
+<nav class="places" aria-label="Project"><a href="#" aria-current="page">Build</a><a href="#">Compositions</a><a href="#">Design system</a></nav>
+<div class="util"><span>Export</span><span>Settings</span></div></header>
+<div class="tools"><h1>Bring a teammate on board</h1><span class="pill">Script · 3 steps</span><span class="spacer"></span><button class="btn">Outline only</button><button class="btn btn--primary">Walk through</button></div>
+<div class="work">
+<aside class="list" aria-label="This project's work">
+<button class="btn btn--primary" style="width:100%">New…</button>
+<h2>Journeys</h2>
+<div class="item" aria-current="true"><span class="tiny"></span><span>Bring a teammate on board<small>3 steps</small></span></div>
+<h2>Screens</h2>
+<div class="item"><span class="tiny"></span><span>Invite teammates<small>Dialog</small></span></div>
+<div class="item"><span class="tiny"></span><span>Notification settings<small>Form</small></span></div>
+<div class="item"><span class="tiny"></span><span>The project<small>Panels</small></span></div>
+</aside>
+<main class="doc" aria-label="Journey">
+<header><h2>Bring a teammate on board</h2><p>An admin invites a teammate; the teammate sets their notifications and lands in the project.</p></header>
+<section class="step"><div><span class="n">Step 1</span><h3>Invite a teammate</h3><p>The admin enters an address and sends the invitation.</p><p class="next">Moves on when the admin presses “Send invitations”.</p><div class="edit"><button class="btn">Change screen</button><button class="btn">↑</button><button class="btn">↓</button></div></div>
+<div class="paper screen"><h3>Invite people to Northwind</h3><span class="s-label">Email addresses</span><div class="s-area"></div><div class="s-btn">Send invitations</div></div></section>
+<p class="insert">+ Add a step here</p>
+<section class="step"><div><span class="n">Step 2</span><h3>Notification settings</h3><p>The new teammate chooses how they hear about changes.</p><p class="next">Moves on when they press “Save and continue”.</p><div class="edit"><button class="btn">Change screen</button><button class="btn">↑</button><button class="btn">↓</button></div></div>
+<div class="paper screen"><h3>Notification settings</h3><div class="s-row"><span class="s-sw"></span>Email me a summary</div><div class="s-row"><span class="s-sw off"></span>Include weekends</div><div class="s-btn">Save and continue</div></div></section>
+<p class="insert">+ Add a step here</p>
+<section class="step"><div><span class="n">Step 3 · last</span><h3>The project</h3><p>They land in the project, on its overview.</p><div class="edit"><button class="btn">Change screen</button><button class="btn">↑</button><button class="btn">↓</button></div></div>
+<div class="paper screen"><h3>Northwind</h3><div class="s-tabs"><span>Overview</span><span>Activity</span><span>Access</span></div><p>Welcome to the project.</p></div></section>
+</main></div>
+<span class="label">Exploration · not built</span>
+</body></html>
