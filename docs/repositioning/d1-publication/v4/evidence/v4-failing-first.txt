@@ -1,0 +1,105 @@
+# V4 failing-first evidence
+
+## Unit: places.test.ts and bar-model.test.ts against V4.0's bar model (before the code change)
+
+places.ts did not exist, so its file failed to load. Five of bar-model's eight tests failed; the three that passed
+assert the chip and the contexts, which V4 does not change.
+
+   ✓ the application bar's model (V1, V4) > has three contexts: no project, a project, and the Sample 1ms
+   × the application bar's model (V1, V4) > has three places in a project, Build, Compositions and Design system, each reaching every view it holds (V4) 3ms
+   × the application bar's model (V1, V4) > makes the place that holds the view current, whichever of its views is open 1ms
+   × the application bar's model (V1, V4) > keeps three places for an agent project: Repository is one of Design system's views 0ms
+   × the application bar's model (V1, V4) > never disables Build: its Surfaces and Preview stay reachable, and Create says why it cannot build yet 0ms
+   × the application bar's model (V1, V4) > leaves Compositions out when the shell has no such destination 0ms
+   ✓ the application bar's model (V1, V4) > says where the work is kept on the chip: this device for a project, nothing kept for an example 0ms
+   ✓ the application bar's model (V1, V4) > puts the full name in the chip and its tooltip, with the description when there is one 0ms
+ FAIL  experimental/shell/places.test.ts [ experimental/shell/places.test.ts ]
+ FAIL  experimental/shell/bar-model.test.ts > the application bar's model (V1, V4) > has three places in a project, Build, Compositions and Design system, each reaching every view it holds (V4)
+ FAIL  experimental/shell/bar-model.test.ts > the application bar's model (V1, V4) > makes the place that holds the view current, whichever of its views is open
+ FAIL  experimental/shell/bar-model.test.ts > the application bar's model (V1, V4) > keeps three places for an agent project: Repository is one of Design system's views
+ FAIL  experimental/shell/bar-model.test.ts > the application bar's model (V1, V4) > never disables Build: its Surfaces and Preview stay reachable, and Create says why it cannot build yet
+ FAIL  experimental/shell/bar-model.test.ts > the application bar's model (V1, V4) > leaves Compositions out when the shell has no such destination
+
+## Browser: e2e/composer-v4.spec.ts against the V4.0 experimental build (before any V4 change)
+
+14 of 14 failed. Eleven failed in the spec's shared newProject helper, at its first V4 step: the Projects page has
+no New project button (new-project-open), because V4.0's Projects page shows the form inline. Each of those tests
+starts from a new project, so none reached its own assertions. The other three failed on their first assertion:
+no projects-home, and no Explore section holding the Sample.
+
+  ✘   1 [composer-experimental] › e2e/composer-v4.spec.ts:62:3 › A: three places in a project › the bar has Build, Compositions and Design system; Build's and Design system's views are reached from their own toolbars, and every route resolves
+  ✘   2 [composer-experimental] › e2e/composer-v4.spec.ts:112:3 › A: three places in a project › on a phone the three places fit without a scrolling row, and Build's views stay reachable
+  ✘   3 [composer-experimental] › e2e/composer-v4.spec.ts:127:3 › B: Projects, the front door › the first visit starts a project from a design system, in a dialog that keeps focus and gives it back
+  ✘   4 [composer-experimental] › e2e/composer-v4.spec.ts:164:3 › B: Projects, the front door › a project's card opens it, and its menu renames, duplicates, exports and removes it after a confirmation
+  ✘   5 [composer-experimental] › e2e/composer-v4.spec.ts:209:3 › B: Projects, the front door › the Sample and the read-only examples are one step away, under Explore
+  ✘   6 [composer-experimental] › e2e/composer-v4.spec.ts:225:3 › C: Build's first run › says what Composer makes, puts the prompt first, offers truthful starting points and keeps the technical settings one step away
+  ✘   7 [composer-experimental] › e2e/composer-v4.spec.ts:262:3 › C: Build's first run › a screen starter runs through the real pipeline, and the page becomes the workspace with the newest result first
+  ✘   8 [composer-experimental] › e2e/composer-v4.spec.ts:283:3 › C: Build's first run › a journey starter proposes an outline to edit before anything is built
+  ✘   9 [composer-experimental] › e2e/composer-v4.spec.ts:295:3 › C: Build's first run › the introduction can be put away and brought back, on this device
+  ✘  10 [composer-experimental] › e2e/composer-v4.spec.ts:307:3 › C: Build's first run › an optional guided first build walks through asking, looking and keeping
+  ✘  11 [composer-experimental] › e2e/composer-v4.spec.ts:324:3 › C: Build's first run › on a phone the prompt and its Build button are in the first view, with no sideways scroll
+  ✘  12 [composer-experimental] › e2e/composer-v4.spec.ts:335:3 › D: the Compositions gallery › a project's Compositions open on a gallery of inert, truthful thumbnails; a card opens the composition and the toolbar returns
+  ✘  13 [composer-experimental] › e2e/composer-v4.spec.ts:374:3 › D: the Compositions gallery › a thumbnail is never better than the canvas: a wireframe part is said, and a withdrawn approval is not drawn
+  ✘  14 [composer-experimental] › e2e/composer-v4.spec.ts:416:3 › E: New composition is a dialog › with a blank start and From a block inside it, keeping focus and giving it back
+  14 failed
+
+  1) [composer-experimental] › e2e/composer-v4.spec.ts:62:3 › A: three places in a project › the bar has Build, Compositions and Design system; Build's and Design system's views are reached from their own toolbars, and every route resolves 
+    Error: locator.click: Test timeout of 20000ms exceeded.
+      - waiting for getByTestId('new-project-open')
+    > 43 |   await page.getByTestId("new-project-open").click();
+  2) [composer-experimental] › e2e/composer-v4.spec.ts:112:3 › A: three places in a project › on a phone the three places fit without a scrolling row, and Build's views stay reachable 
+    Error: locator.click: Test timeout of 20000ms exceeded.
+      - waiting for getByTestId('new-project-open')
+    > 43 |   await page.getByTestId("new-project-open").click();
+  3) [composer-experimental] › e2e/composer-v4.spec.ts:127:3 › B: Projects, the front door › the first visit starts a project from a design system, in a dialog that keeps focus and gives it back 
+    Error: expect(locator).toBeVisible() failed
+    Locator: getByTestId('projects-home')
+    Error: element(s) not found
+      - waiting for getByTestId('projects-home')
+    > 131 |     await expect(home).toBeVisible();
+  4) [composer-experimental] › e2e/composer-v4.spec.ts:164:3 › B: Projects, the front door › a project's card opens it, and its menu renames, duplicates, exports and removes it after a confirmation 
+    Error: locator.click: Test timeout of 20000ms exceeded.
+      - waiting for getByTestId('new-project-open')
+    > 43 |   await page.getByTestId("new-project-open").click();
+  5) [composer-experimental] › e2e/composer-v4.spec.ts:209:3 › B: Projects, the front door › the Sample and the read-only examples are one step away, under Explore 
+    Error: expect(locator).toBeVisible() failed
+    Locator: getByTestId('explore-section').getByTestId('projects-library-entry')
+    Error: element(s) not found
+      - waiting for getByTestId('explore-section').getByTestId('projects-library-entry')
+    > 213 |     await expect(explore.getByTestId("projects-library-entry")).toBeVisible();
+  6) [composer-experimental] › e2e/composer-v4.spec.ts:225:3 › C: Build's first run › says what Composer makes, puts the prompt first, offers truthful starting points and keeps the technical settings one step away 
+    Error: locator.click: Test timeout of 20000ms exceeded.
+      - waiting for getByTestId('new-project-open')
+    > 43 |   await page.getByTestId("new-project-open").click();
+  7) [composer-experimental] › e2e/composer-v4.spec.ts:262:3 › C: Build's first run › a screen starter runs through the real pipeline, and the page becomes the workspace with the newest result first 
+    Error: locator.click: Test timeout of 20000ms exceeded.
+      - waiting for getByTestId('new-project-open')
+    > 43 |   await page.getByTestId("new-project-open").click();
+  8) [composer-experimental] › e2e/composer-v4.spec.ts:283:3 › C: Build's first run › a journey starter proposes an outline to edit before anything is built 
+    Error: locator.click: Test timeout of 20000ms exceeded.
+      - waiting for getByTestId('new-project-open')
+    > 43 |   await page.getByTestId("new-project-open").click();
+  9) [composer-experimental] › e2e/composer-v4.spec.ts:295:3 › C: Build's first run › the introduction can be put away and brought back, on this device 
+    Error: locator.click: Test timeout of 20000ms exceeded.
+      - waiting for getByTestId('new-project-open')
+    > 43 |   await page.getByTestId("new-project-open").click();
+  10) [composer-experimental] › e2e/composer-v4.spec.ts:307:3 › C: Build's first run › an optional guided first build walks through asking, looking and keeping 
+    Error: locator.click: Test timeout of 20000ms exceeded.
+      - waiting for getByTestId('new-project-open')
+    > 43 |   await page.getByTestId("new-project-open").click();
+  11) [composer-experimental] › e2e/composer-v4.spec.ts:324:3 › C: Build's first run › on a phone the prompt and its Build button are in the first view, with no sideways scroll 
+    Error: locator.click: Test timeout of 20000ms exceeded.
+      - waiting for getByTestId('new-project-open')
+    > 43 |   await page.getByTestId("new-project-open").click();
+  12) [composer-experimental] › e2e/composer-v4.spec.ts:335:3 › D: the Compositions gallery › a project's Compositions open on a gallery of inert, truthful thumbnails; a card opens the composition and the toolbar returns 
+    Error: locator.click: Test timeout of 20000ms exceeded.
+      - waiting for getByTestId('new-project-open')
+    > 43 |   await page.getByTestId("new-project-open").click();
+  13) [composer-experimental] › e2e/composer-v4.spec.ts:374:3 › D: the Compositions gallery › a thumbnail is never better than the canvas: a wireframe part is said, and a withdrawn approval is not drawn 
+    Error: locator.click: Test timeout of 20000ms exceeded.
+      - waiting for getByTestId('new-project-open')
+    > 43 |   await page.getByTestId("new-project-open").click();
+  14) [composer-experimental] › e2e/composer-v4.spec.ts:416:3 › E: New composition is a dialog › with a blank start and From a block inside it, keeping focus and giving it back 
+    Error: locator.click: Test timeout of 20000ms exceeded.
+      - waiting for getByTestId('new-project-open')
+    > 43 |   await page.getByTestId("new-project-open").click();

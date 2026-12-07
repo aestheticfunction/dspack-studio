@@ -39,16 +39,18 @@ const ProjectCompositions =
     : null;
 
 /**
- * V1: one application bar (docs/repositioning/d1-publication/v1-v3/PLAN.md, section 4), and the Sample's own section
- * on the Projects page (V1.10). Experimental only, behind the same literal flag: a default build keeps the header
- * below and folds these away.
+ * V1: one application bar (docs/repositioning/d1-publication/v1-v3/PLAN.md, section 4). Experimental only, behind the
+ * same literal flag: a default build keeps the header below and folds it away.
  */
 const AppBar =
   process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? dynamic<import("../experimental/shell/app-bar").AppBarProps>(() => import("../experimental/shell/app-bar").then((m) => m.AppBar)) : null;
-const SampleEntry =
-  process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1"
-    ? dynamic<{ onOpen: () => void; onPlayground: () => void }>(() => import("../experimental/shell/sample-entry").then((m) => m.SampleEntry), { ssr: false })
-    : null;
+/**
+ * V4: Projects, the front door, and a place's own toolbar above Build's and Design system's views (experimental only,
+ * behind the same literal flag). Both come through one import (experimental/shell/shell-part.tsx). A default build keeps
+ * its hub and its page.
+ */
+const ShellPart =
+  process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? dynamic<import("../experimental/shell/shell-part").ShellPartProps>(() => import("../experimental/shell/shell-part").then((m) => m.ShellPart), { ssr: false }) : null;
 
 export type View =
   | "projects"
@@ -417,10 +419,14 @@ function Shell() {
           </div>
         )}
 
-        {/* V1: the Sample's own section on the Projects page, wherever the Projects page is shown (experimental only). */}
-        {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && SampleEntry && (view === "projects" || (!hasProject && view !== "connect" && view !== "settings" && view !== "library")) && (
-          <SampleEntry
-            onOpen={() => {
+        {/* V4: Projects, the front door, wherever the Projects page is shown (experimental only). The Sample's entry is
+            its Explore section's. */}
+        {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && ShellPart && (view === "projects" || (!hasProject && view !== "connect" && view !== "settings" && view !== "library")) && (
+          <ShellPart
+            part="projects"
+            onOpen={() => setView("build")}
+            onConnect={() => setView("connect")}
+            onSample={() => {
               setLibraryStart("library");
               setView("library");
             }}
@@ -431,7 +437,8 @@ function Shell() {
             }}
           />
         )}
-        {view === "projects" && <ProjectsView onOpen={() => setView("build")} onConnect={() => setView("connect")} />}
+        {/* The default build's hub; the experimental build draws Projects above. */}
+        {(process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? false : view === "projects") && <ProjectsView onOpen={() => setView("build")} onConnect={() => setView("connect")} />}
         {view === "connect" && <ProjectView onNavigate={(v) => setView(v as View)} />}
         {view === "settings" && <SettingsView />}
         {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && view === "library" && LibraryWorkspace && <LibraryWorkspace start={libraryStart} />}
@@ -441,10 +448,24 @@ function Shell() {
 
         {/* Working views require a project; EVERY working route falls back to
             the hub otherwise — never a blank page. */}
-        {!hasProject && view !== "projects" && view !== "connect" && view !== "settings" && view !== "library" && (
+        {(process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? false : !hasProject && view !== "projects" && view !== "connect" && view !== "settings" && view !== "library") && (
           <ProjectsView onOpen={() => setView("build")} onConnect={() => setView("connect")} />
         )}
-        {hasProject && view !== "library" && view !== "compositions" && (
+        {hasProject && view !== "library" && view !== "compositions" && (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && ShellPart ? (
+          // V4: Build's and Design system's views are reached from the place's own toolbar, above the same views.
+          <ShellPart part="place" view={view} agent={isAgentProject} onNavigate={(v) => setView(v as View)}>
+            {view === "build" && <ShellPart part="build" onNavigate={(v) => setView(v as View)} />}
+            {view === "preview" && <PreviewView />}
+            {view === "flows" && <PreviewView focus="flows" />}
+            {view === "inventory" && <InventoryView onOpen={() => setView("component")} />}
+            {view === "component" && <ComponentView />}
+            {view === "mapper" && <MapperView />}
+            {view === "governance" && <GovernanceView />}
+            {view === "surfaces" && <ScenarioView />}
+            {view === "validate" && <ValidateView />}
+            {view === "repository" && <RepositoryView onNavigate={(v) => setView(v as View)} />}
+          </ShellPart>
+        ) : (
           <div className="af-page" style={{ paddingTop: "clamp(20px,3vw,32px)" }}>
             {view === "build" && <BuildView onNavigate={(v) => setView(v)} />}
             {view === "preview" && <PreviewView />}
@@ -457,7 +478,7 @@ function Shell() {
             {view === "validate" && <ValidateView />}
             {view === "repository" && <RepositoryView onNavigate={(v) => setView(v as View)} />}
           </div>
-        )}
+        ))}
       </main>
     </div>
   );

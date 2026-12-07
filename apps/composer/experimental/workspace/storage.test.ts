@@ -120,6 +120,17 @@ describe("schema versioning and recovery", () => {
     expect(store.touched.every((k) => k.startsWith(NAMESPACE))).toBe(true);
   });
 
+  it("Build's introduction record holds one flag and nothing else, and every context shares it (V4)", async () => {
+    const store = memoryStore();
+    expect(readRecord("buildIntro", store)).toEqual({ status: "missing", value: { dismissed: false } });
+    expect(writeRecord("buildIntro", { dismissed: true }, store)).toEqual({ ok: true });
+    expect(readRecord("buildIntro", store)).toEqual({ status: "ok", value: { dismissed: true } });
+    expect(writeRecord("buildIntro", { dismissed: true, step: 2 } as never, store)).toMatchObject({ ok: false });
+    expect(store.touched.every((k) => k.startsWith(NAMESPACE))).toBe(true);
+    const { GLOBAL_KINDS } = await import("./context");
+    expect(GLOBAL_KINDS.has("buildIntro")).toBe(true);
+  });
+
   it("the versions record keeps only approved versions in the composition language, and retired version keys (authoring)", async () => {
     const store = memoryStore();
     const packaged = (await import("../compositions/astryx.compositions.json")).default as { compositions: Array<Record<string, unknown>> };

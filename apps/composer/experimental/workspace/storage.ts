@@ -36,6 +36,7 @@ export const KEYS = {
   approvals: `${NAMESPACE}approvals`,
   drafts: `${NAMESPACE}drafts`,
   onboarding: `${NAMESPACE}onboarding`,
+  buildIntro: `${NAMESPACE}buildIntro`,
   view: `${NAMESPACE}view`,
   versions: `${NAMESPACE}versions`,
   appearance: `${NAMESPACE}appearance`,
@@ -46,7 +47,7 @@ export const KEYS = {
 export type RecordKind = keyof typeof KEYS;
 
 /** The schema version this build reads and writes, per record. */
-export const VERSIONS: Record<RecordKind, number> = { library: 1, approvals: 1, drafts: 1, onboarding: 1, view: 1, versions: 1, appearance: 1, authorization: 1, promotions: 1, context: 1 };
+export const VERSIONS: Record<RecordKind, number> = { library: 1, approvals: 1, drafts: 1, onboarding: 1, buildIntro: 1, view: 1, versions: 1, appearance: 1, authorization: 1, promotions: 1, context: 1 };
 
 export interface LibraryPrefs {
   composition: string | null;
@@ -69,6 +70,11 @@ export interface StoredDrafts {
 
 /** Whether the first-run guide was put away (D0). */
 export interface Onboarding {
+  dismissed: boolean;
+}
+
+/** Whether Build's introduction was put away (V4). One flag; every context shares it. */
+export interface BuildIntro {
   dismissed: boolean;
 }
 
@@ -130,6 +136,7 @@ interface Shapes {
   approvals: StoredApprovals;
   drafts: StoredDrafts;
   onboarding: Onboarding;
+  buildIntro: BuildIntro;
   view: ViewRecord;
   versions: DeviceVersions;
   appearance: AppearanceRecord;
@@ -143,6 +150,7 @@ const DEFAULTS: { [K in RecordKind]: Shapes[K] } = {
   approvals: { records: [] },
   drafts: { drafts: [] },
   onboarding: { dismissed: false },
+  buildIntro: { dismissed: false },
   view: { library: false },
   versions: { approved: [], retired: [] },
   authorization: { withdrawn: [] },
@@ -295,6 +303,10 @@ const VALIDATE: { [K in RecordKind]: (data: unknown) => { ok: true; value: Shape
   },
   onboarding(data) {
     if (!isObject(data) || !onlyKeys(data, ["dismissed"]) || typeof data.dismissed !== "boolean") return { ok: false, reason: "onboarding: not the onboarding shape" };
+    return { ok: true, value: { dismissed: data.dismissed } };
+  },
+  buildIntro(data) {
+    if (!isObject(data) || !onlyKeys(data, ["dismissed"]) || typeof data.dismissed !== "boolean") return { ok: false, reason: "buildIntro: not the introduction's shape" };
     return { ok: true, value: { dismissed: data.dismissed } };
   },
   drafts(data) {
