@@ -1,0 +1,210 @@
+
+Running 7 tests using 1 worker
+
+[1/7] [composer-experimental] › e2e/composer-c5.spec.ts:137:3 › C5b: a value no action carries is shown, not operable › the Select is drawn as shadcn/ui draws it, focusable and read-only, and nothing changes it
+  1) [composer-experimental] › e2e/composer-c5.spec.ts:137:3 › C5b: a value no action carries is shown, not operable › the Select is drawn as shadcn/ui draws it, focusable and read-only, and nothing changes it 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-project-canvas="composer"]').first().getByRole('combobox', { name: 'How often' })
+    Expected: "true"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" with timeout 5000ms
+      - waiting for locator('[data-project-canvas="composer"]').first().getByRole('combobox', { name: 'How often' })
+        14 × locator resolved to <select id="«r2t»" class="flex h-9 w-full items-center rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50">…</select>
+           - unexpected value "null"
+
+
+      145 |     await expect(select).toBeVisible();
+      146 |     // Read-only to assistive technology, and not unavailable: never disabled.
+    > 147 |     await expect(select).toHaveAttribute("aria-readonly", "true");
+          |                          ^
+      148 |     await expect(select).toBeEnabled();
+      149 |     const before = await select.inputValue();
+      150 |
+        at /home/user/d11a/e2e/composer-c5.spec.ts:147:26
+
+    Error Context: test-results/composer-c5-C5b-a-value-no-7d441-only-and-nothing-changes-it-composer-experimental/error-context.md
+
+
+[2/7] [composer-experimental] › e2e/composer-c5.spec.ts:172:3 › C5a: groups A1 and A2 drawn by shadcn/ui, in the shown mode › the preference form has no wireframe: Switch, Checkbox, Long text field and Separator are native, fixed and never disabled
+  2) [composer-experimental] › e2e/composer-c5.spec.ts:172:3 › C5a: groups A1 and A2 drawn by shadcn/ui, in the shown mode › the preference form has no wireframe: Switch, Checkbox, Long text field and Separator are native, fixed and never disabled 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByTestId('tt-drawn-shadcn-switch')
+    Expected: "true"
+    Received: "false"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" with timeout 5000ms
+      - waiting for getByTestId('tt-drawn-shadcn-switch')
+        14 × locator resolved to <span data-native="false" class="cl-picker__drawn" data-testid="tt-drawn-shadcn-switch">Drawn as a wireframe: shadcn/ui has no renderer f…</span>
+           - unexpected value "false"
+
+
+      184 |     await page.getByTestId("tt-pos-inside").check();
+      185 |     for (const component of ["shadcn-switch", "shadcn-checkbox", "shadcn-textarea", "separator", "shadcn-select"]) {
+    > 186 |       await expect(page.getByTestId(`tt-drawn-${component}`)).toHaveAttribute("data-native", "true");
+          |                                                               ^
+      187 |       await expect(page.getByTestId(`tt-drawn-${component}`)).toHaveText("Drawn by shadcn/ui");
+      188 |     }
+      189 |     for (const component of ["shadcn-switch", "shadcn-checkbox", "shadcn-textarea", "shadcn-select"])
+        at /home/user/d11a/e2e/composer-c5.spec.ts:186:63
+
+    Error Context: test-results/composer-c5-C5a-groups-A1--3d9cf-ve-fixed-and-never-disabled-composer-experimental/error-context.md
+
+
+[3/7] [composer-experimental] › e2e/composer-c5.spec.ts:243:5 › C5a: groups A1 and A2 drawn by shadcn/ui, in the shown mode › the design system's own examples draw the radio group, switches, separator, checkbox and long text natively, at A2UI 0.9.1
+  3) [composer-experimental] › e2e/composer-c5.spec.ts:243:5 › C5a: groups A1 and A2 drawn by shadcn/ui, in the shown mode › the design system's own examples draw the radio group, switches, separator, checkbox and long text natively, at A2UI 0.9.1 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('corpus-canvas').locator('[data-wireframe="Switch"]')
+    Expected: 0
+    Received: 3
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 5000ms
+      - waiting for getByTestId('corpus-canvas').locator('[data-wireframe="Switch"]')
+        14 × locator resolved to 3 elements
+           - unexpected value "3"
+
+
+      253 |
+      254 |       await page.getByTestId("corpus-surface").selectOption("ex.notification-preferences");
+    > 255 |       for (const name of ["Switch", "Separator", "RadioGroup", "Label"]) await expect(corpus.locator(`[data-wireframe="${name}"]`)).toHaveCount(0);
+          |                                                                                                                                     ^
+      256 |       const switches = corpus.getByRole("switch");
+      257 |       await expect(switches).toHaveCount(3);
+      258 |       // The example turns the first two on and leaves the third off: drawn in that state.
+        at /home/user/d11a/e2e/composer-c5.spec.ts:255:133
+
+    Error Context: test-results/composer-c5-C5a-groups-A1--83018-text-natively-at-A2UI-0-9-1-composer-experimental/error-context.md
+
+
+[4/7] [composer-experimental] › e2e/composer-c5.spec.ts:243:5 › C5a: groups A1 and A2 drawn by shadcn/ui, in the shown mode › the design system's own examples draw the radio group, switches, separator, checkbox and long text natively, at A2UI 1.0
+  4) [composer-experimental] › e2e/composer-c5.spec.ts:243:5 › C5a: groups A1 and A2 drawn by shadcn/ui, in the shown mode › the design system's own examples draw the radio group, switches, separator, checkbox and long text natively, at A2UI 1.0 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('corpus-canvas').locator('[data-wireframe="Switch"]')
+    Expected: 0
+    Received: 3
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 5000ms
+      - waiting for getByTestId('corpus-canvas').locator('[data-wireframe="Switch"]')
+        14 × locator resolved to 3 elements
+           - unexpected value "3"
+
+
+      253 |
+      254 |       await page.getByTestId("corpus-surface").selectOption("ex.notification-preferences");
+    > 255 |       for (const name of ["Switch", "Separator", "RadioGroup", "Label"]) await expect(corpus.locator(`[data-wireframe="${name}"]`)).toHaveCount(0);
+          |                                                                                                                                     ^
+      256 |       const switches = corpus.getByRole("switch");
+      257 |       await expect(switches).toHaveCount(3);
+      258 |       // The example turns the first two on and leaves the third off: drawn in that state.
+        at /home/user/d11a/e2e/composer-c5.spec.ts:255:133
+
+    Error Context: test-results/composer-c5-C5a-groups-A1--3a583-g-text-natively-at-A2UI-1-0-composer-experimental/error-context.md
+
+
+[5/7] [composer-experimental] › e2e/composer-c5.spec.ts:286:3 › C5: what does not change › a thumbnail is a picture: its native controls take no focus or pointer, and nothing is said from it
+  5) [composer-experimental] › e2e/composer-c5.spec.ts:286:3 › C5: what does not change › a thumbnail is a picture: its native controls take no focus or pointer, and nothing is said from it 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('gallery-thumb-notification-settings').getByRole('switch', { includeHidden: true })
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 5000ms
+      - waiting for getByTestId('gallery-thumb-notification-settings').getByRole('switch', { includeHidden: true })
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      296 |     });
+      297 |     // Drawn natively, as the canvas draws it, so the card no longer says it is partly a wireframe.
+    > 298 |     await expect(thumb.getByRole("switch", { includeHidden: true })).toHaveCount(1);
+          |                                                                      ^
+      299 |     await expect(page.getByTestId("gallery-wireframe-notification-settings")).toHaveCount(0);
+      300 |     // Inert and hidden from assistive technology, all of it.
+      301 |     for (const role of ["switch", "checkbox", "combobox", "textbox", "button"] as const) {
+        at /home/user/d11a/e2e/composer-c5.spec.ts:298:70
+
+    Error Context: test-results/composer-c5-C5-what-does-n-4e0da-and-nothing-is-said-from-it-composer-experimental/error-context.md
+
+
+[6/7] [composer-experimental] › e2e/composer-c5.spec.ts:318:5 › C5: what does not change › no axe finding on a canvas of native shown controls at 1440 px, and no horizontal overflow
+  6) [composer-experimental] › e2e/composer-c5.spec.ts:318:5 › C5: what does not change › no axe finding on a canvas of native shown controls at 1440 px, and no horizontal overflow 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-project-canvas="composer"]').first().getByRole('switch', { name: 'Email me a summary' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-project-canvas="composer"]').first().getByRole('switch', { name: 'Email me a summary' })
+
+
+      331 |         await expect(lib(page)).toHaveAttribute("data-library", "closed");
+      332 |       }
+    > 333 |       await expect(canvas(page).getByRole("switch", { name: "Email me a summary" })).toBeVisible();
+          |                                                                                      ^
+      334 |       const results = await new AxeBuilder({ page }).include('[data-project-canvas="composer"]').withTags(TAGS).analyze();
+      335 |       expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+      336 |       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+        at /home/user/d11a/e2e/composer-c5.spec.ts:333:86
+
+    Error Context: test-results/composer-c5-C5-what-does-n-609e9--and-no-horizontal-overflow-composer-experimental/error-context.md
+
+
+[7/7] [composer-experimental] › e2e/composer-c5.spec.ts:318:5 › C5: what does not change › no axe finding on a canvas of native shown controls at 390 px, and no horizontal overflow
+  7) [composer-experimental] › e2e/composer-c5.spec.ts:318:5 › C5: what does not change › no axe finding on a canvas of native shown controls at 390 px, and no horizontal overflow 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-project-canvas="composer"]').first().getByRole('switch', { name: 'Email me a summary' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-project-canvas="composer"]').first().getByRole('switch', { name: 'Email me a summary' })
+
+
+      331 |         await expect(lib(page)).toHaveAttribute("data-library", "closed");
+      332 |       }
+    > 333 |       await expect(canvas(page).getByRole("switch", { name: "Email me a summary" })).toBeVisible();
+          |                                                                                      ^
+      334 |       const results = await new AxeBuilder({ page }).include('[data-project-canvas="composer"]').withTags(TAGS).analyze();
+      335 |       expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+      336 |       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+        at /home/user/d11a/e2e/composer-c5.spec.ts:333:86
+
+    Error Context: test-results/composer-c5-C5-what-does-n-17cc3--and-no-horizontal-overflow-composer-experimental/error-context.md
+
+
+  7 failed
+    [composer-experimental] › e2e/composer-c5.spec.ts:137:3 › C5b: a value no action carries is shown, not operable › the Select is drawn as shadcn/ui draws it, focusable and read-only, and nothing changes it 
+    [composer-experimental] › e2e/composer-c5.spec.ts:172:3 › C5a: groups A1 and A2 drawn by shadcn/ui, in the shown mode › the preference form has no wireframe: Switch, Checkbox, Long text field and Separator are native, fixed and never disabled 
+    [composer-experimental] › e2e/composer-c5.spec.ts:243:5 › C5a: groups A1 and A2 drawn by shadcn/ui, in the shown mode › the design system's own examples draw the radio group, switches, separator, checkbox and long text natively, at A2UI 0.9.1 
+    [composer-experimental] › e2e/composer-c5.spec.ts:243:5 › C5a: groups A1 and A2 drawn by shadcn/ui, in the shown mode › the design system's own examples draw the radio group, switches, separator, checkbox and long text natively, at A2UI 1.0 
+    [composer-experimental] › e2e/composer-c5.spec.ts:286:3 › C5: what does not change › a thumbnail is a picture: its native controls take no focus or pointer, and nothing is said from it 
+    [composer-experimental] › e2e/composer-c5.spec.ts:318:5 › C5: what does not change › no axe finding on a canvas of native shown controls at 1440 px, and no horizontal overflow 
+    [composer-experimental] › e2e/composer-c5.spec.ts:318:5 › C5: what does not change › no axe finding on a canvas of native shown controls at 390 px, and no horizontal overflow 

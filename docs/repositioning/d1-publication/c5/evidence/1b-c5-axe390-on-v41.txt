@@ -1,0 +1,32 @@
+
+Running 1 test using 1 worker
+
+[1/1] [composer-experimental] › e2e/composer-c5.spec.ts:318:5 › C5: what does not change › no axe finding on a canvas of native shown controls at 390 px, and no horizontal overflow
+  1) [composer-experimental] › e2e/composer-c5.spec.ts:318:5 › C5: what does not change › no axe finding on a canvas of native shown controls at 390 px, and no horizontal overflow 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-project-canvas="composer"]').first().getByRole('switch', { name: 'Email me a summary' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-project-canvas="composer"]').first().getByRole('switch', { name: 'Email me a summary' })
+
+
+      331 |         await expect(lib(page)).toHaveAttribute("data-library", "closed");
+      332 |       }
+    > 333 |       await expect(canvas(page).getByRole("switch", { name: "Email me a summary" })).toBeVisible();
+          |                                                                                      ^
+      334 |       const results = await new AxeBuilder({ page }).include('[data-project-canvas="composer"]').withTags(TAGS).analyze();
+      335 |       expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+      336 |       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+        at /home/user/d11a/e2e/composer-c5.spec.ts:333:86
+
+    Error Context: test-results/composer-c5-C5-what-does-n-17cc3--and-no-horizontal-overflow-composer-experimental/error-context.md
+
+
+  1 failed
+    [composer-experimental] › e2e/composer-c5.spec.ts:318:5 › C5: what does not change › no axe finding on a canvas of native shown controls at 390 px, and no horizontal overflow 
