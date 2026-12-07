@@ -46,9 +46,9 @@ async function libraryInspector(page: Page) {
 }
 async function checkAndApprove(page: Page) {
   await libraryInspector(page);
-  await page.getByTestId("run-checks").click();
-  await expect(page.getByTestId("authoring-bar")).toHaveAttribute("data-state", "pass", { timeout: 20_000 });
-  await page.getByTestId("approve").click();
+  await page.getByTestId("draft-run-checks").click();
+  await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", "pass", { timeout: 20_000 });
+  await page.getByTestId("draft-approve").click();
   await page.getByTestId("approve-confirm-button").click();
 }
 async function compositions(page: Page) {
@@ -68,6 +68,8 @@ async function correctHotelSearch(page: Page) {
   await page.getByTestId("create-draft").click();
   await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft");
   await libraryInspector(page);
+  // V4.0 (C3): what is left before approval, with its fix, is where the status opens (it was in the Inspector's foot).
+  await page.getByTestId("version-status").click();
   await page.getByTestId("mask-fix").click();
   await checkAndApprove(page);
   await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "3");

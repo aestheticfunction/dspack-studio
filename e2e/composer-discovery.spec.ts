@@ -70,9 +70,9 @@ async function add(page: Page, position: string, component: string, label: strin
 const row = (page: Page, id: string) => page.getByTestId(`promotion-row-${id}`);
 async function checkAndApprove(page: Page) {
   await inspector(page);
-  await page.getByTestId("run-checks").click();
-  await expect(page.getByTestId("authoring-bar")).toHaveAttribute("data-state", "pass", { timeout: 20_000 });
-  await page.getByTestId("approve").click();
+  await page.getByTestId("draft-run-checks").click();
+  await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", "pass", { timeout: 20_000 });
+  await page.getByTestId("draft-approve").click();
   await page.getByTestId("approve-confirm-button").click();
 }
 const machine = async (page: Page) => {
@@ -115,6 +115,8 @@ test.describe("local agent-facing discovery", () => {
     await chooseVersion(page, 1);
     expect(await createDraft(page)).toBe(3);
     await inspector(page);
+    // V4.0 (C3): what is left before approval, with its fix, is where the status opens (it was in the Inspector's foot).
+    await page.getByTestId("version-status").click();
     await page.getByTestId("mask-fix").click();
     await checkAndApprove(page);
     await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "3");

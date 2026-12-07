@@ -981,10 +981,11 @@ async function maskedDraftOfV1(page: Page) {
   await settle(page);
   await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "3");
   if ((await page.getByTestId("composition-library").getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
-  await page.getByTestId("tab-design").click();
+  // V4.0 (C3): what is left before approval, with its fix, is where the status opens (it was in the Inspector's foot).
+  await page.getByTestId("version-status").click();
   await page.getByTestId("mask-fix").click();
-  await page.getByTestId("run-checks").click();
-  await expect(page.getByTestId("authoring-bar")).toHaveAttribute("data-state", "pass", { timeout: 60_000 });
+  await page.getByTestId("draft-run-checks").click();
+  await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", "pass", { timeout: 60_000 });
   await settle(page);
 }
 const PRIVATE_WORDS = "A masked private input may be approved and simulated on this device, but this definition cannot be sent for publication to agents.";
@@ -1010,7 +1011,9 @@ test("B3: a final, masked version of Hotel search approved on this device is nev
   const sent = writesOf(page);
   await openLibrary(page);
   await maskedDraftOfV1(page);
-  await page.getByTestId("approve").click();
+  // V4.0 (C3): connected, the toolbar never offers a draft's approval on this device; it is the draft's version action.
+  await openVersionMenu(page);
+  await page.getByTestId("version-approve").click();
   await page.getByTestId("approve-confirm-button").click();
   await settle(page);
   await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "3");

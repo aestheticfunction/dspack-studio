@@ -53,8 +53,8 @@ async function approveInLibrary(page: Page, ids: string[] = ENTERPRISE) {
     await ready(page);
     if ((await lib(page).getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
     await page.getByTestId("tab-design").click();
-    await expect(page.getByTestId("authoring-bar")).toHaveAttribute("data-state", "pass", { timeout: 20_000 });
-    await page.getByTestId("approve").click();
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", "pass", { timeout: 20_000 });
+    await page.getByTestId("draft-approve").click();
     await page.getByTestId("approve-confirm-button").click();
     await expect(page.getByTestId(`library-item-${id}`)).toContainText("v1 · Approved");
   }

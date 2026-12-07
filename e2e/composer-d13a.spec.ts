@@ -252,7 +252,11 @@ test.describe("D1.3a: a project's own compositions", () => {
     // What it lacks is in its structure, not its data, and the canvas does not send the designer to the data alone.
     await expect(page.getByTestId("refusal")).toContainText("Not shown: it breaks a design rule");
     await expect(page.getByTestId("refusal")).toContainText("add what the rule asks for in Structure");
-    await expect(page.getByTestId("authoring-bar")).toContainText("Fix it in Structure or Examples, then run the checks again.");
+    // V4.0 (C3): the toolbar says the draft fails and offers to show what fails, where each failing example says what to
+    // do; the Inspector's foot, which said it a fourth time, is gone.
+    await expect(page.getByTestId("version-status")).toHaveText("Draft · 1 example fails");
+    await expect(page.getByTestId("draft-show-fails")).toHaveAttribute("data-primary", "true");
+    await expect(page.locator('[data-testid^="check-why-"]')).toHaveCount(1);
 
     // The Astryx list: never a shadcn/ui component.
     await page.getByTestId("view-structure").click();
@@ -629,7 +633,8 @@ test.describe("D1.3a remediation, conditions 2 and 3: a shadcn/ui promotion", ()
     await settled(page);
 
     // Condition 2: "Remove them" removes the provider buttons, repeated inside the footer's "Shown when" branch.
-    await page.getByTestId("promotion-review").click();
+    // V4.0 (C3): "Review them" was the Inspector foot's; the toolbar's next step opens the same review.
+    await page.getByTestId("draft-resolve").click();
     const remove = page.getByTestId("promotion-remove-repeat-providers");
     await expect(remove).toBeVisible();
     await remove.click();
@@ -642,7 +647,10 @@ test.describe("D1.3a remediation, conditions 2 and 3: a shadcn/ui promotion", ()
     expect(template).toContain('"$if":"providers"');
     // Condition 4: once the checks start, "the checks need to run again" is no longer said.
     await expect(page.getByTestId("promotion-status")).toContainText("The checks need to run again.");
-    await page.getByTestId("run-checks").click();
+    // V4.0 (C3): while parts from the block are left to resolve, that is the toolbar's next step; the checks are in More.
+    await expect(page.getByTestId("draft-resolve")).toHaveAttribute("data-primary", "true");
+    await page.getByTestId("more-tools").click();
+    await page.getByTestId("run-checks-again").click();
     await settled(page);
     await expect(page.getByTestId("promotion-status")).toHaveCount(0);
     expect(errors).toEqual([]);
@@ -668,7 +676,7 @@ test.describe("D1.3a remediation, condition 4: two statements made true", () => 
     await expect(page.getByTestId("state-applied")).toContainText("The checks need to run again.");
     await page.getByTestId("draft-run-checks").click();
     await settled(page);
-    await expect(page.getByTestId("authoring-bar")).toHaveAttribute("data-state", "pass");
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", "pass");
     await expect(pill(page)).toHaveAttribute("data-state", "pass");
     await expect(page.getByTestId("tt-status")).toHaveCount(0);
     await expect(page.getByTestId("state-applied")).toHaveCount(0);

@@ -1,0 +1,63 @@
+# V4.0 failing-first evidence
+
+## Unit: version-status.test.ts against V3's wording (before the code change)
+
+   × a draft > incomplete: parts promoted from a block still need a decision, whatever its checks 9ms
+   × a draft > not checked 1ms
+   × a draft > checking: no action while the checks run 1ms
+   × a draft > passed: approval for the A2UI version in view is offered 1ms
+   × a draft > passed, with inputs, actions or transitions still to declare 1ms
+   × a draft > refused: one example, then several 1ms
+   × a draft > changed since its last check 0ms
+   × a draft > V4.0 (C2): a draft says only that it is a draft, whatever its origin; where the work is kept is the bar's to say 1ms
+   ✓ a draft > under a try-out of the rules, nothing is offered 0ms
+   ✓ an approved version > approved in the sample: a draft is offered, quietly, while there is none 0ms
+   ✓ an approved version > approved on this device names the A2UI version it was approved for 0ms
+   ✓ an approved version > withdrawn: restoring is the one step 0ms
+   ✓ an approved version > not approved for the A2UI version in view: says where it is approved, and offers approval when that is all that is missing 0ms
+   ✓ an approved version > asks for a private value: that clause stays, in every A2UI version 0ms
+   ✓ connected to a test authority > the authority's status and action are said instead, and nothing of this device beside them 0ms
+   ✓ a standing in a list > is short, and never folds a sample approval into a device approval 0ms
+   ✓ a standing in a list > a draft's checks in one word 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  experimental/workspace/version-status.test.ts > a draft > incomplete: parts promoted from a block still need a decision, whatever its checks
+ FAIL  experimental/workspace/version-status.test.ts > a draft > not checked
+ FAIL  experimental/workspace/version-status.test.ts > a draft > checking: no action while the checks run
+ FAIL  experimental/workspace/version-status.test.ts > a draft > passed: approval for the A2UI version in view is offered
+ FAIL  experimental/workspace/version-status.test.ts > a draft > passed, with inputs, actions or transitions still to declare
+ FAIL  experimental/workspace/version-status.test.ts > a draft > refused: one example, then several
+ FAIL  experimental/workspace/version-status.test.ts > a draft > changed since its last check
+ FAIL  experimental/workspace/version-status.test.ts > a draft > V4.0 (C2): a draft says only that it is a draft, whatever its origin; where the work is kept is the bar's to say
+      Tests  8 failed | 9 passed (17)
+
+## Browser: e2e/composer-v40.spec.ts against the V3 experimental build
+
+  1) [composer-experimental] › e2e/composer-v40.spec.ts:64:3 › C1: every version action is in the version menu › a draft's menu discards it, with the Inspector closed, through a modal confirmation that keeps and returns focus 
+    Error: expect(locator).toHaveText(expected) failed
+    Expected: "Discard draft v5…"
+    Error: element(s) not found
+  2) [composer-experimental] › e2e/composer-v40.spec.ts:104:3 › C1: every version action is in the version menu › an approved version with a newer draft opens it from its version menu, and offers no second draft 
+    Error: expect(locator).toHaveText(expected) failed
+    Expected: "Open draft v5"
+    Error: element(s) not found
+  3) [composer-experimental] › e2e/composer-v40.spec.ts:124:3 › C2: one short draft status, and approvals keep their qualifier › a draft says 'Draft' and its checks; an approval says where it holds; at 1024 px with the Inspector open the draft's status is one line 
+    Error: expect(locator).toHaveText(expected) failed
+    Expected: "Draft · not checked"
+    Received: "Draft on this device · not checked"
+  4) [composer-experimental] › e2e/composer-v40.spec.ts:141:3 › C2: one short draft status, and approvals keep their qualifier › on a phone the short draft status does not leave a dangling separator 
+    Error: expect(locator).toHaveText(expected) failed
+    Expected: "Draft · not checked"
+    Received: "Draft on this device · not checked"
+  5) [composer-experimental] › e2e/composer-v40.spec.ts:154:3 › C3: the toolbar owns the status, Run checks and Approve; no authoring foot › a draft through its states: no foot; what is left before approval is where the status opens, with its fix; Run checks again is in More 
+    Error: expect(locator).toHaveCount(expected) failed
+    Expected: 0
+    Received: 1
+  6) [composer-experimental] › e2e/composer-v40.spec.ts:195:3 › C3: the toolbar owns the status, Run checks and Approve; no authoring foot › in a project, the Approval section inside Checks says where the failing examples are without sending the person to Checks 
+    Error: expect(locator).toHaveText(expected) failed
+    Expected: "Draft · 1 example fails"
+    Received: "Draft on this device · 1 example fails"
+  7) [composer-experimental] › e2e/composer-v40.spec.ts:221:3 › C3: the toolbar owns the status, Run checks and Approve; no authoring foot › on a phone the Inspector sheet carries the toolbar's one next step, at a 44 px target, without sideways scrolling 
+    Error: expect(locator).toHaveCount(expected) failed
+    Expected: 0
+    Received: 1
+  7 failed

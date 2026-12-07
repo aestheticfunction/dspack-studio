@@ -442,6 +442,8 @@ export function LibraryWorkspace({
   const [checking, setChecking] = useState<string | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
   const [confirm, setConfirm] = useState<"discard" | null>(null);
+  /** The version menu's button: where focus returns after a version action that leaves the menu (V4.0, C1). */
+  const versionButton = useRef<HTMLButtonElement | null>(null);
   // The approval dialog (D1.1a, item 9): approving a draft, or an approved version for the A2UI version in use. It
   // names that A2UI version in its title, its text and its button; focus returns to what opened it.
   const [approving, setApproving] = useState<{ kind: "draft" | "protocol"; busy: boolean } | null>(null);
@@ -1866,21 +1868,6 @@ export function LibraryWorkspace({
     },
     inspect: (k: string) => selectElement(k),
   };
-  // J4, V3.5: what can be done to the version on screen, in the version menu after its versions, whatever element is
-  // selected. C1 (D1.1a review): a draft can always be started from here, whatever holds the primary action; one draft
-  // per composition, so none is offered while one exists. Connected, approval and withdrawal are the authority's, in
-  // the Publish panel; none is recorded here.
-  const versionActions: VersionAction[] =
-    definition && definition.status === "approved" && governed && (!connectedOn || !entry?.draft)
-      ? [
-          ...(entry && !entry.draft ? [{ id: "version-create-draft", label: `Create draft from v${definition.version}`, run: () => void startDraft() }] : []),
-          ...(connectedOn
-            ? []
-            : isWithdrawn(definition)
-              ? [{ id: "version-restore", label: `Restore approval of v${definition.version}…`, run: () => openLifecycle("restore") }]
-              : [{ id: "version-withdraw", label: `Withdraw approval of v${definition.version}…`, run: () => openLifecycle("withdraw") }]),
-        ]
-      : [];
   // Undo and Redo: with the canvas controls on wider screens; on a phone, in whichever sheet is open, where the
   // editing happens, so the canvas header keeps its 44 px targets on two rows.
   const historyControls = editable ? <HistoryControls canUndo={!!history.current.get(key)?.past.length} canRedo={!!history.current.get(key)?.future.length} undo={() => stepHistory("undo")} redo={() => stepHistory("redo")} /> : null;
@@ -2182,10 +2169,10 @@ export function LibraryWorkspace({
     setTab("checks");
     showInspector();
   };
+  /** V4.0 (C3): what is left before approval is said where the status opens, so "Show what's left" opens there. */
   const showLeft = () => {
-    setTab("design");
-    showInspector();
-    setTimeout(() => document.querySelector<HTMLElement>('[data-testid="authoring-bar"]')?.scrollIntoView({ block: "nearest" }), 120);
+    openPublish();
+    setTimeout(() => document.getElementById("cl-readiness")?.scrollIntoView({ block: "nearest" }), 120);
   };
   const fitTool = (
     <button className="cl-tool" aria-pressed={fitWidth} onClick={() => setFitWidth(!fitWidth)} data-testid="fit-width" title="Fit width">
@@ -2199,6 +2186,16 @@ export function LibraryWorkspace({
       Test<span className="cl-test-pg__rest"> in Playground</span>
     </button>
   );
+  /**
+   * V4.0 (C3): the toolbar owns Run checks. It is the primary action while the checks are the next step; otherwise,
+   * on a governed draft, running them (again) is a secondary tool in More.
+   */
+  const runChecksTool = (primaryId: string | undefined) =>
+    definition?.status === "draft" && governed && checking !== key && primaryId !== "draft-run-checks" ? (
+      <button className="cl-tool" onClick={() => void recheckNow()} data-testid="run-checks-again">
+        <span className="cl-tool__text">{check ? "Run checks again" : "Run checks"}</span>
+      </button>
+    ) : null;
   /** What each primary action does here; which one is offered, and its words, come from versionStatus. */
   const primaryRuns: Record<string, () => void> = {
     "draft-resolve": showPromotion,
@@ -2309,6 +2306,39 @@ export function LibraryWorkspace({
       <span className="cl-tool__text">Select</span>
     </button>
   );
+  // J4, V3.5: what can be done to the version on screen, in the version menu after its versions, whatever element is
+  // selected. V4.0 (C1, the V1–V3 review): every version action is here, whatever panel is open. A draft's menu
+  // discards it. An approved version offers a draft: a new one while there is none, otherwise the one that exists, to
+  // open (one draft per composition). Connected, approval and withdrawal of an approved version are the authority's,
+  // in the Publish panel; a draft's approval on this device, which the connected toolbar never offers, is here (C3).
+  const focusVersionButton = () => setTimeout(() => versionButton.current?.focus(), 0);
+  const versionActions: VersionAction[] =
+    !definition || !governed || !entry
+      ? []
+      : definition.status === "draft"
+        ? [
+            ...(connectedOn && devicePrimary?.id === "draft-approve" ? [{ id: "version-approve", label: `Approve v${definition.version} on this device for A2UI ${a2uiVersion}…`, run: () => openApprove("draft") }] : []),
+            { id: "version-discard", label: `Discard draft v${definition.version}…`, run: () => setConfirm("discard") },
+          ]
+        : [
+            ...(entry.draft
+              ? [
+                  {
+                    id: "version-open-draft",
+                    label: `Open draft v${entry.draft.version}`,
+                    run: () => {
+                      openDraft(entry.draft!.version);
+                      focusVersionButton();
+                    },
+                  },
+                ]
+              : [{ id: "version-create-draft", label: `Create draft from v${definition.version}`, run: () => void startDraft() }]),
+            ...(connectedOn
+              ? []
+              : isWithdrawn(definition)
+                ? [{ id: "version-restore", label: `Restore approval of v${definition.version}…`, run: () => openLifecycle("restore") }]
+                : [{ id: "version-withdraw", label: `Withdraw approval of v${definition.version}…`, run: () => openLifecycle("withdraw") }]),
+          ];
   /** The version menu's rows, newest first, each with its standing ("Approved in the sample", "Draft"): W1 notes 3 and 4. */
   const versionRows = entry ? [...entry.versions].reverse().map((v) => ({ version: v.version, standing: shortStanding(v) })) : [];
   const panelGroup = (className: string) => (
@@ -2340,7 +2370,7 @@ export function LibraryWorkspace({
         </h2>
         {/* V3.5: one menu button names the version on screen, lists every version with its standing, and holds what can
             be done to this version. */}
-        <VersionMenu name={definition.name} current={definition.version} rows={versionRows} actions={versionActions} choose={(n) => persist({ ...prefs, version: n, state: null })} />
+        <VersionMenu name={definition.name} current={definition.version} rows={versionRows} actions={versionActions} choose={(n) => persist({ ...prefs, version: n, state: null })} buttonRef={versionButton} />
       </div>
       {/* The one sentence that states this version's standing; it opens where that standing is detailed (AC27, V3.4). */}
       <button
@@ -2371,6 +2401,7 @@ export function LibraryWorkspace({
         <div className="cl-vbar__end">
           <MoreTools>
             {fitTool}
+            {runChecksTool(primary?.id)}
             {testButton}
           </MoreTools>
           {panelGroup("cl-toolbar__panels")}
@@ -2609,14 +2640,55 @@ export function LibraryWorkspace({
     </ul>
   );
 
+  /**
+   * V4.0 (C3): what must still be done before a governed draft can be approved, which only the Inspector's authoring
+   * foot used to say, with the one fix it offered. It is where the status opens, and "Show what's left" scrolls to it.
+   */
+  const blocking = definition?.status === "draft" ? interactionIssues(definition) : [];
+  const fixBlocking = () => {
+    const first = blocking[0];
+    if (first && definition) void applyEdit((d) => applyInputChange(d, first.fix)).then((problem) => setAnnounce(problem ? `Not applied: ${problem}` : `${first.fixLabel}: done. Run the checks again.`));
+  };
+  const readiness = definition?.status === "draft" && governed && (unresolved.length > 0 || intentIssues.length > 0 || blocking.length > 0) && (
+    <div className="cl-readiness" id="cl-readiness" data-testid="draft-readiness">
+      <p className="cl-readiness__lead">Before it can be approved</p>
+      <ul className="cl-plain">
+        {unresolved.length > 0 && (
+          <li data-testid="promotion-blocked">
+            {unresolved.length === 1 ? "1 thing" : `${unresolved.length} things`} from the block to resolve.{" "}
+            <button className="cl-link" onClick={showPromotion} data-testid="promotion-review">
+              Review them
+            </button>
+          </li>
+        )}
+        {intentIssues.length > 0 && <li data-testid="intent-blocked">{sentence(intentIssues[0]!)}.</li>}
+        {blocking.length > 0 && (
+          <li data-testid="approval-blocked">
+            {blocking[0]!.text}{" "}
+            <button className="cl-link" onClick={fixBlocking} data-testid="mask-fix">
+              {blocking[0]!.fixLabel ?? "Mask the field"}
+            </button>
+          </li>
+        )}
+      </ul>
+    </div>
+  );
   // A draft's own facts on this device (its checks, what changed): the same words, connected or not.
   const draftDetails = definition && (
     <>
       {definition.status === "draft" && draftState !== "pass" && (
         <p className="cl-dim" data-testid="draft-check-state">
-          {draftState === "checking" ? "Its checks are running." : draftState === "fail" ? "Its latest checks fail: open Checks to see which examples, and why." : cview ? "It is not checked as it is now. Run the checks before it can be sent." : "It is not checked as it is now. Run the checks before it can be approved."}
+          {draftState === "checking"
+            ? "Its checks are running."
+            : draftState === "fail"
+              ? // V4.0 (C2): in a project this sits in Checks, under the examples it means; only the Publish panel points there.
+                publishTab
+                ? "Its latest checks fail: open Checks to see which examples, and why."
+                : "Its latest checks fail: the examples above say which, and why."
+              : cview ? "It is not checked as it is now. Run the checks before it can be sent." : "It is not checked as it is now. Run the checks before it can be approved."}
         </p>
       )}
+      {readiness}
       {changes && (
         <div data-testid="draft-note">
           <p className="cl-draft__lead">What changed from v{approvedVersion}</p>
@@ -3231,29 +3303,18 @@ export function LibraryWorkspace({
               Drafts or approvals saved on this device could not be read, so they are not shown. They are kept as they are.
             </p>
           )}
-          {definition.status === "draft" && governed && (
-            <AuthoringBar
-              rulesLabel={binding.label}
-              definition={definition}
-              approvedVersion={approvedVersion}
-              state={draftState!}
-              failing={draftResults ? [...draftResults.values()].filter((x) => !x.matches).length : 0}
-              confirm={confirm}
-              setConfirm={setConfirm}
-              runChecks={recheckNow}
-              askApprove={() => openApprove("draft")}
-              a2uiVersion={a2uiVersion}
-              discard={discardNow}
-              packaged={origin === "packaged"}
-              blocking={interactionIssues(definition)}
-              unresolved={unresolved}
-              showUnresolved={showPromotion}
-              intentIssues={intentIssues}
-              fixBlocking={() => {
-                const first = interactionIssues(definition)[0];
-                if (first) void applyEdit((d) => applyInputChange(d, first.fix)).then((problem) => setAnnounce(problem ? `Not applied: ${problem}` : `${first.fixLabel}: done. Run the checks again.`));
-              }}
-            />
+          {/* V4.0 (C3): no authoring foot; the toolbar owns the status, Run checks and Approve. On a phone the inspector
+              is a modal sheet over the toolbar, so the sheet carries the toolbar's one next step, as Undo and Redo are
+              carried into whichever sheet is open. */}
+          {layout === "narrow" && definition.status === "draft" && governed && (
+            <div className="cl-bar cl-bar--next" data-testid="sheet-next">
+              <p className="cl-bar__line cl-dim">{statusText}</p>
+              {primary && (
+                <button className={`cl-tool${primary.tone === "quiet" ? "" : " cl-tool--primary"}`} onClick={primary.run} disabled={connectedBusy && primary.id.startsWith("connected-")} data-testid="sheet-primary" data-primary-id={primary.id}>
+                  {primary.label}
+                </button>
+              )}
+            </div>
           )}
         </>
       )}
@@ -3469,6 +3530,17 @@ export function LibraryWorkspace({
           approve={() => void confirmApprove()}
           cancel={closeApprove}
           isSample={isSample}
+        />
+      )}
+      {confirm === "discard" && definition?.status === "draft" && (
+        <DiscardDialog
+          version={definition.version}
+          packaged={origin === "packaged"}
+          discard={() => void discardNow()}
+          cancel={() => {
+            setConfirm(null);
+            focusVersionButton();
+          }}
         />
       )}
       {cdialog && cstate && definition && (
@@ -3746,6 +3818,51 @@ function whatToDo(s: { expect: "ok" | "refused"; outcome: "ok" | "refused"; refu
  * what opened it. It names the A2UI version it records in its title, its text and its button, and says where the
  * approval is kept: on this device only. It never says a person approved anything for an authority.
  */
+/**
+ * V4.0 (C1): discarding a draft, from its version menu, asks first in a modal dialog (as approving does). Focus starts
+ * on the safe choice, "Keep the draft"; Escape keeps it too, and focus goes back to the version menu's button.
+ */
+function DiscardDialog({ version: v, packaged, discard, cancel }: { version: number; packaged: boolean; discard: () => void; cancel: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const keepRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const d = ref.current;
+    if (d && !d.open) d.showModal();
+    keepRef.current?.focus();
+    return () => {
+      if (d?.open) d.close();
+    };
+  }, []);
+  return (
+    <dialog
+      ref={ref}
+      className="cl-dialog"
+      aria-labelledby="cl-discard-title"
+      aria-describedby="cl-discard-text"
+      onCancel={(e) => {
+        e.preventDefault();
+        cancel();
+      }}
+      data-testid="discard-confirm"
+    >
+      <h2 className="cl-bar__title" id="cl-discard-title">
+        Discard draft v{v}?
+      </h2>
+      <p className="cl-text" id="cl-discard-text">
+        {packaged ? "This sample draft is withdrawn on this device. " : "Its changes and examples are removed from this device. "}The approved versions are not affected. This cannot be undone here.
+      </p>
+      <div className="cl-bar__actions">
+        <button className="cl-tool cl-tool--danger" onClick={discard} data-testid="discard-confirm-button">
+          Discard draft v{v}
+        </button>
+        <button className="cl-tool" ref={keepRef} onClick={cancel}>
+          Keep the draft
+        </button>
+      </div>
+    </dialog>
+  );
+}
+
 function ApproveDialog({ kind, version: v, approvedVersion, a2uiVersion, otherApprovals, consequential, busy, approve, cancel, isSample }: { kind: "draft" | "protocol"; version: number; approvedVersion: number | undefined; a2uiVersion: string; otherApprovals: string[]; consequential: boolean; busy: boolean; approve: () => void; cancel: () => void; isSample: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
@@ -3798,121 +3915,6 @@ function ApproveDialog({ kind, version: v, approvedVersion, a2uiVersion, otherAp
         </button>
       </div>
     </dialog>
-  );
-}
-
-function AuthoringBar({
-  rulesLabel,
-  definition,
-  approvedVersion,
-  state,
-  failing,
-  confirm,
-  setConfirm,
-  runChecks,
-  askApprove,
-  a2uiVersion,
-  discard,
-  packaged,
-  blocking,
-  fixBlocking,
-  unresolved,
-  showUnresolved,
-  intentIssues,
-}: {
-  /** The design system whose rules the checks ran under (D1.3a). */
-  rulesLabel: string;
-  definition: CompositionDefinition;
-  blocking: Array<{ text: string; fixLabel?: string }>;
-  unresolved: string[];
-  showUnresolved: () => void;
-  intentIssues: string[];
-  fixBlocking: () => void;
-  approvedVersion: number | undefined;
-  state: "checking" | "unchecked" | "pass" | "fail";
-  failing: number;
-  confirm: "discard" | null;
-  setConfirm: (c: "discard" | null) => void;
-  runChecks: () => void;
-  /** Opens the approval dialog, which names the A2UI version it records (D1.1a). */
-  askApprove: () => void;
-  a2uiVersion: string;
-  discard: () => void;
-  packaged: boolean;
-}) {
-  const v = definition.version;
-  if (confirm === "discard") {
-    return (
-      <div key="discard" className="cl-bar cl-bar--confirm" role="group" aria-labelledby="cl-discard-title" data-testid="discard-confirm">
-        <p className="cl-bar__title" id="cl-discard-title">
-          Discard draft v{v}?
-        </p>
-        <p className="cl-text">{packaged ? "This sample draft is withdrawn on this device. " : "Its changes and examples are removed from this device. "}The approved versions are not affected. This cannot be undone here.</p>
-        <div className="cl-bar__actions">
-          <button className="cl-tool cl-tool--danger" onClick={discard} data-testid="discard-confirm-button">
-            Discard draft v{v}
-          </button>
-          <button className="cl-tool" onClick={() => setConfirm(null)} autoFocus>
-            Keep the draft
-          </button>
-        </div>
-      </div>
-    );
-  }
-  const line =
-    state === "checking"
-      ? "Running the checks…"
-      : state === "unchecked"
-        ? "Changed since its last check. Run the checks before it can be approved."
-        : state === "fail"
-          ? `Checks fail: ${failing === 1 ? "1 example does" : `${failing} examples do`} not behave as expected. Fix ${failing === 1 ? "it" : "them"} in Structure or Examples, then run the checks again.`
-          : `Checks pass under the ${rulesLabel} rules. It can be approved; it is not approved yet.`;
-  return (
-    <div key="bar" className="cl-bar" data-testid="authoring-bar" data-state={state}>
-      <p className={`cl-bar__line${state === "fail" ? " cl-bad" : state === "pass" ? " cl-ok" : ""}`} role="status">
-        {line}
-      </p>
-      {unresolved.length > 0 && (
-        <p className="cl-bar__line cl-warn" data-testid="promotion-blocked">
-          Not ready to approve: {unresolved.length === 1 ? "1 thing" : `${unresolved.length} things`} from the block to resolve.{" "}
-          <button className="cl-link" onClick={showUnresolved} data-testid="promotion-review">
-            Review them
-          </button>
-        </p>
-      )}
-      {intentIssues.length > 0 && (
-        <p className="cl-bar__line cl-warn" data-testid="intent-blocked">
-          Not ready to approve: {intentIssues[0]}.
-        </p>
-      )}
-      {blocking.length > 0 && (
-        <p className="cl-bar__line cl-warn" data-testid="approval-blocked">
-          {blocking[0]!.text}{" "}
-          <button className="cl-link" onClick={fixBlocking} data-testid="mask-fix">
-            {blocking[0]!.fixLabel ?? "Mask the field"}
-          </button>
-        </p>
-      )}
-      <div className="cl-bar__actions">
-        {state === "pass" && blocking.length === 0 && unresolved.length === 0 && intentIssues.length === 0 ? (
-          <button className="cl-tool" onClick={askApprove} data-testid="approve">
-            Approve for A2UI {a2uiVersion}…
-          </button>
-        ) : (
-          <button className="cl-tool" onClick={runChecks} disabled={state === "checking"} aria-disabled={state === "checking"} data-testid="run-checks">
-            {state === "checking" ? "Checking…" : "Run checks"}
-          </button>
-        )}
-        {state === "pass" && blocking.length === 0 && unresolved.length === 0 && intentIssues.length === 0 && (
-          <button className="cl-tool" onClick={runChecks} data-testid="run-checks-again">
-            Run checks again
-          </button>
-        )}
-        <button className="cl-tool" onClick={() => setConfirm("discard")} data-testid="discard">
-          Discard draft…
-        </button>
-      </div>
-    </div>
   );
 }
 
@@ -4345,6 +4347,13 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
 .cl-bar__title { margin: 0; font-size: 15px; font-weight: 600; color: var(--fg); }
 .cl-bar__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .cl-bar--confirm { border-top: 2px solid var(--fg-dim); }
+/* V4.0 (C3): on a phone, the sheet's one next step, on one line with the status it follows. */
+.cl-bar--next { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.cl-bar--next .cl-bar__line { font-size: 13px; }
+.cl-readiness { margin: 12px 0; padding: 10px 12px; border: 1px solid var(--line); border-left: 3px solid var(--warn, #c9a35a); border-radius: 6px; scroll-margin: 52px 0 16px; }
+.cl-readiness__lead { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--fg); }
+.cl-readiness ul { margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.45; }
+.cl-readiness li + li { margin-top: 4px; }
 .cl-guide { border: 1px solid var(--line); border-radius: 6px; padding: 12px; margin: 4px 0 12px; font-size: 14px; line-height: 1.5; background: var(--bg); outline: none; }
 .cl-guide:focus-visible { outline: 2px solid var(--green-bright); }
 .cl-guide p { margin: 0 0 8px; }

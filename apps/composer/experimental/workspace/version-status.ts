@@ -40,7 +40,11 @@ export interface Standing {
 
 /** Where a version stands for the A2UI version in use. A sample approval and a device approval are never one. */
 export function standingOf(v: VersionFacts, protocol: Protocol): Standing {
-  if (v.status !== "approved") return { kind: "draft", short: "Draft", first: `Draft ${v.origin === "device" ? "on this device" : "in the sample"}` };
+  // V4.0 (C2, the V1–V3 review): a draft says only that it is a draft. Where the work is kept ("This device only", the
+  // Sample) is the application bar's to say, once per screen; an approval keeps its qualifier, which is a real claim
+  // about how far it reaches. Connected, the authority's own sentence is said instead (it contrasts the device with
+  // the authority).
+  if (v.status !== "approved") return { kind: "draft", short: "Draft", first: "Draft" };
   if (v.withdrawn) return { kind: "withdrawn", short: "Approval withdrawn", first: "Approval withdrawn on this device" };
   const source = v.approvals[protocol];
   if (!source) {

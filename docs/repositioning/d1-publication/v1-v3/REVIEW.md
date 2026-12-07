@@ -101,10 +101,17 @@ What V1 to V3 taught changes what each should carry.
   the project's compositions, each with its standing); the version menu, status and primary action stay as V3 made
   them. Two V3 limitations resolve there: the 1024 px row with the inspector open (the name leaves the row's tightest part),
   and the selection line above the artboard, which document mode has the room to make permanent. Decide then whether
-  panel widths are stored, and whether the authoring bar's Approve stays beside the toolbar's.
+  panel widths are stored. (Whether the authoring bar's Approve stays beside the toolbar's was decided earlier, by
+  the review's condition C3: the toolbar owns Approve, and V4.0 removed the authoring bar. See
+  [../v4/V4.0.md](../v4/V4.0.md).)
 - **V6, the Sample and Agents on the same grid**, then a design-review pass at five widths for the owner, as planned.
   Include the local build's connected workspace, whose Publish panel V3 kept.
-- **Before V4, if the owner authorizes it**: a short moderated session with three to five designers on the V3
+- ~~**Before V4, if the owner authorizes it**: a short moderated session with three to five designers on the V3
   toolbar (does the one status say enough; is the primary action the next step they expected; do they find
-  approval in Checks). Participant recruitment is outside this work.
+  approval in Checks). Participant recruitment is outside this work.~~
+
+  **Amended at V4.0** (the review's condition C4): by the owner's direction, human evaluation is deferred to the
+  live pilot and is not a prerequisite for V4. The three questions above are carried to that pilot. The navigation
+  direction the owner took (three places: Build, Compositions, Design system) is recorded in
+  [../v4/ROADMAP.md](../v4/ROADMAP.md).
 

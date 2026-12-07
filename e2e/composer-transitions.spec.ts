@@ -92,10 +92,10 @@ test.describe("transition intent", () => {
     await page.getByTestId("action-leads-new_search-sold-out").check();
     await expect(page.getByTestId("action-evidence-new_search-sold-out")).toHaveAttribute("data-reached", "false");
     await expect(page.getByTestId("action-evidence-new_search-sold-out")).toContainText("No example reaches Sold out yet");
-    await page.getByTestId("run-checks").click();
-    await expect(page.getByTestId("authoring-bar")).toHaveAttribute("data-state", "pass", { timeout: 20_000 });
+    await page.getByTestId("draft-run-checks").click();
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", "pass", { timeout: 20_000 });
     await expect(page.getByTestId("intent-blocked")).toContainText("no example reaches that state");
-    await expect(page.getByTestId("approve")).toHaveCount(0);
+    await expect(page.getByTestId("draft-approve")).toHaveCount(0);
     await shot(page, "03-approval-waits");
 
     // Removing the state says the intent goes with it, and does it in the same step.

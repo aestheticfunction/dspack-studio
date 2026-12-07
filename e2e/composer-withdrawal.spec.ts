@@ -123,9 +123,9 @@ test.describe("approval withdrawal", () => {
     // D1.1a: the designer's own draft from v4 (the sample world has no packaged draft), checked and approved.
     expect(await createDraft(page)).toBe(5);
     await inspector(page);
-    await page.getByTestId("run-checks").click();
-    await expect(page.getByTestId("authoring-bar")).toHaveAttribute("data-state", "pass");
-    await page.getByTestId("approve").click();
+    await page.getByTestId("draft-run-checks").click();
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", "pass");
+    await page.getByTestId("draft-approve").click();
     await page.getByTestId("approve-confirm-button").click();
     await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "device");
     await withdraw(page);

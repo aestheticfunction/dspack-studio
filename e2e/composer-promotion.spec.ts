@@ -8,7 +8,7 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { openSample } from "./workspace";
+import { openSample, openVersionMenu } from "./workspace";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
@@ -114,7 +114,7 @@ test.describe("block promotion", () => {
     await expect(page.getByTestId("promotion-summary")).toContainText("2 things to resolve");
     // Approval is blocked with the reason while anything is unresolved, even before the checks.
     await expect(page.getByTestId("promotion-blocked")).toContainText("from the block to resolve");
-    await expect(page.getByTestId("approve")).toHaveCount(0);
+    await expect(page.getByTestId("draft-approve")).toHaveCount(0);
     // Replace the computed text fields with fields of their own, then remove the computed ones.
     await page.getByTestId("structure-#auth-submit").click();
     await add(page, "before", "text-input", "Email address");
@@ -150,12 +150,12 @@ test.describe("block promotion", () => {
     await expect(canvas(page).getByRole("button", { name: "Sign in" })).toBeVisible();
     await expect(canvas(page).getByLabel("Email address")).toBeVisible();
     await page.getByTestId("tab-design").click();
-    await page.getByTestId("run-checks").click();
-    await expect(page.getByTestId("authoring-bar")).toHaveAttribute("data-state", "pass", { timeout: 20_000 });
+    await page.getByTestId("draft-run-checks").click();
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", "pass", { timeout: 20_000 });
     await shot(page, "07-checked");
 
     // 8. Approve on this device.
-    await page.getByTestId("approve").click();
+    await page.getByTestId("draft-approve").click();
     await page.getByTestId("approve-confirm-button").click();
     await expect(page.getByTestId("promotion-summary")).toContainText("resolved before this version was approved");
     await compositions(page);
@@ -188,7 +188,9 @@ test.describe("block promotion", () => {
     await expect(row(page, "auth_forgot")).toHaveAttribute("data-status", "to-resolve");
     await expect(page.getByTestId("promotion-blocked")).toContainText("5 things");
     // Discarding the draft removes it and its provenance; the block is still offered.
-    await page.getByTestId("discard").click();
+    // V4.0 (C1): Discard is the draft's version action, in its version menu.
+    await openVersionMenu(page);
+    await page.getByTestId("version-discard").click();
     await page.getByTestId("discard-confirm-button").click();
     await expect(page.getByTestId("library-item-auth-form")).toHaveCount(0);
     await compositions(page);

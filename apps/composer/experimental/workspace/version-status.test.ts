@@ -19,30 +19,32 @@ const status = (over: Partial<StatusInput>) => {
 
 describe("a draft", () => {
   it("incomplete: parts promoted from a block still need a decision, whatever its checks", () => {
-    expect(status({ draft: { ...checked, current: false, passed: false, checked: false, unresolved: 3 } })).toEqual({ kind: "draft", checks: "unchecked", sentence: "Draft on this device · not checked", primary: "draft-resolve: Resolve from the block (3)" });
+    expect(status({ draft: { ...checked, current: false, passed: false, checked: false, unresolved: 3 } })).toEqual({ kind: "draft", checks: "unchecked", sentence: "Draft · not checked", primary: "draft-resolve: Resolve from the block (3)" });
   });
   it("not checked", () => {
-    expect(status({ draft: { ...checked, checked: false, current: false, passed: false } })).toEqual({ kind: "draft", checks: "unchecked", sentence: "Draft on this device · not checked", primary: "draft-run-checks: Run checks" });
+    expect(status({ draft: { ...checked, checked: false, current: false, passed: false } })).toEqual({ kind: "draft", checks: "unchecked", sentence: "Draft · not checked", primary: "draft-run-checks: Run checks" });
   });
   it("checking: no action while the checks run", () => {
-    expect(status({ draft: { ...checked, checking: true } })).toEqual({ kind: "draft", checks: "checking", sentence: "Draft on this device · checking…", primary: null });
+    expect(status({ draft: { ...checked, checking: true } })).toEqual({ kind: "draft", checks: "checking", sentence: "Draft · checking…", primary: null });
   });
   it("passed: approval for the A2UI version in view is offered", () => {
-    expect(status({})).toEqual({ kind: "draft", checks: "pass", sentence: "Draft on this device · checks pass", primary: "draft-approve: Approve for A2UI 0.9.1…" });
+    expect(status({})).toEqual({ kind: "draft", checks: "pass", sentence: "Draft · checks pass", primary: "draft-approve: Approve for A2UI 0.9.1…" });
     expect(status({ protocol: "1.0" }).primary).toBe("draft-approve: Approve for A2UI 1.0…");
   });
   it("passed, with inputs, actions or transitions still to declare", () => {
-    expect(status({ draft: { ...checked, left: true } })).toEqual({ kind: "draft", checks: "pass", sentence: "Draft on this device · checks pass", primary: "draft-show-left: Show what’s left" });
+    expect(status({ draft: { ...checked, left: true } })).toEqual({ kind: "draft", checks: "pass", sentence: "Draft · checks pass", primary: "draft-show-left: Show what’s left" });
   });
   it("refused: one example, then several", () => {
-    expect(status({ draft: { ...checked, passed: false, failing: 1 } })).toEqual({ kind: "draft", checks: "fail", sentence: "Draft on this device · 1 example fails", primary: "draft-show-fails: Show what fails" });
-    expect(status({ draft: { ...checked, passed: false, failing: 2 } }).sentence).toBe("Draft on this device · 2 examples fail");
+    expect(status({ draft: { ...checked, passed: false, failing: 1 } })).toEqual({ kind: "draft", checks: "fail", sentence: "Draft · 1 example fails", primary: "draft-show-fails: Show what fails" });
+    expect(status({ draft: { ...checked, passed: false, failing: 2 } }).sentence).toBe("Draft · 2 examples fail");
   });
   it("changed since its last check", () => {
-    expect(status({ draft: { ...checked, current: false } })).toEqual({ kind: "draft", checks: "unchecked", sentence: "Draft on this device · changed since its last check", primary: "draft-run-checks: Run checks" });
+    expect(status({ draft: { ...checked, current: false } })).toEqual({ kind: "draft", checks: "unchecked", sentence: "Draft · changed since its last check", primary: "draft-run-checks: Run checks" });
   });
-  it("a sample draft says it is in the sample", () => {
-    expect(status({ version: { ...draftV, origin: "sample" } }).sentence).toBe("Draft in the sample · checks pass");
+  it("V4.0 (C2): a draft says only that it is a draft, whatever its origin; where the work is kept is the bar's to say", () => {
+    expect(status({ version: { ...draftV, origin: "sample" } }).sentence).toBe("Draft · checks pass");
+    expect(standingOf({ ...draftV, origin: "sample" }, "0.9.1")).toEqual({ kind: "draft", short: "Draft", first: "Draft" });
+    expect(standingOf(draftV, "0.9.1")).toEqual({ kind: "draft", short: "Draft", first: "Draft" });
   });
   it("under a try-out of the rules, nothing is offered", () => {
     expect(status({ governed: false }).primary).toBeNull();
