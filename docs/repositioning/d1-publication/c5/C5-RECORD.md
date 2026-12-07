@@ -17,7 +17,10 @@ in this order:
 - **Activation:** experimental only. A default build never imports the new package.
 - **The default artifact** is byte-identical, except the three names that always change (section 6).
 - **Decision:** one finding needs the owner's decision, because fixing it changes a shared stylesheet in production
-  (section 9).
+  (section 9). The owner has since authorized it as its own pull request, from a corrected statement (section 9, B1).
+- **Every Select in the workspace stops changing.** On V4.1 the examples view's Select could be changed, though nothing
+  collected it; here it is shown. A bound Select would stay operable, but no Select is bound in Composer today
+  (section 3.2).
 - **C5c,** actually collecting booleans, choices and long text, is not part of this increment (section 10).
 
 ## 1. What a person sees
@@ -107,6 +110,13 @@ The owner asked that the existing renderer and catalog-builder seams be evaluate
 | Control | Shown when | Why |
 |---|---|---|
 | Select | It has no setter (`selectPresentation`) | The binder gives a Select a setter only when its value is bound to the surface's data model. Bound, its value is collected, so today's behaviour is kept. shadcn/ui v3's catalog gives a Select no bindable value, so every Select in a Composer shadcn/ui project is shown |
+
+**The bound Select, stated exactly** (corrected after review, B1). Its behaviour is preserved architecturally and by
+unit tests: given a setter, the registry's own Select is rendered unchanged, not a copy (`registry.test.tsx`). It is
+**not reachable through Composer's supported composition input model** today. The catalog gives a Select no bindable
+value, and a composition's inputs are text, date and integer, so no Select in a Composer shadcn/ui surface is handed a
+setter, and the browser spec does not exercise the operable branch. "Bound behaviour is preserved" therefore does not
+mean "Selects behave as before": every Select a person meets in the workspace is shown.
 | Textarea, Checkbox, Switch, RadioGroup | Always (`valueEntryPresentation`) | The catalog binds none of their values, and collecting a boolean, a choice or long text is C5c |
 
 A shown control:
@@ -142,9 +152,11 @@ compiled stylesheet, so their unit tests run before any CSS is built, as CI orde
 The first native draws were almost invisible. An off Switch had no track, and the Checkbox and radio items had no
 border. The cause is in the **default** stylesheet's cascade layers, not in the new renders:
 
-1. `app/layout.tsx` imports shadcn/ui's stylesheet (`@layer theme`, `@layer utilities`) **before** Astryx's
-   `reset.css` (`@layer reset`) and `astryx.css` (`@layer astryx`).
-2. A layer's precedence is fixed by its first declaration, so `reset` and `astryx` beat `utilities`.
+1. `app/layout.tsx` imports shadcn/ui's stylesheet (`@layer properties`, `@layer theme`, `@layer utilities`)
+   **before** Astryx's `reset.css` (`@layer reset`) and `astryx.css` (`@layer astryx-base`).
+2. A layer's precedence is fixed by its first declaration, so the built order is
+   `properties < theme < utilities < reset < astryx-base`, and `reset` and `astryx-base` beat `utilities`.
+   (Corrected after review, B1: this said `astryx`, a layer that does not exist.)
 3. Astryx's reset, `:where(*,:before,:after){border:0 solid}` and a transparent background for buttons, therefore
    overrides every layered Tailwind utility on the canvas that sets a border or a button's background.
 
@@ -173,7 +185,8 @@ The existing renders are unaffected, and so is the defect, which also shows in *
 ## 4. What does not change
 
 - **Bound values.** A Select with a setter renders exactly the registry's Select (`registry.test.tsx`: identical
-  markup).
+  markup). This is preserved by construction and in unit tests; no Select in a Composer surface is bound today
+  (section 3.2).
 - **Action semantics.** An action carries only declared, bound inputs, as before. The note after a button press lists
   what it would send, and never a shown control's state (`composer-c5.spec.ts`: the note does not contain "Weekly").
 - **The protocol.** The emitted A2UI messages, the catalog, the contract and its digest, and approvals are unchanged.
@@ -295,43 +308,57 @@ The screens in section 1.1 show it beside the new controls, which draw correctly
 `apps/composer/app/layout.tsx` (section 3.3). It predates C5. No test caught it, because none compares a shadcn/ui
 render's computed style with shadcn/ui's.
 
-**Proposed fix.** Declare the layer order explicitly, once, before the imports, so that shadcn/ui's utilities outrank
-Astryx's reset:
+**Corrected after review (B1).** This section first proposed `@layer reset, astryx, theme, base, components,
+utilities;`. It named three layers that do not exist, `astryx`, `base` and `components`, which it would create
+empty. Tested, it works in Chromium only by accident: it leaves `astryx-base` above the utilities and moves `properties` above them too
+([the review](../v41-c5-review/REVIEW.md), section 5.2). Do not use it.
 
-```css
-@layer reset, astryx, theme, base, components, utilities;
+**The stylesheet's real layers.** shadcn/ui's stylesheet declares `properties`, `theme` and `utilities`; Astryx's
+`reset.css` declares `reset` and `astryx.css` declares `astryx-base`. Built, in both artifacts:
+
+```
+properties < theme < utilities < reset < astryx-base
 ```
 
-The alternative is to import shadcn/ui's stylesheet after Astryx's in `layout.tsx`, which is the same order set
-implicitly and more fragile.
+**The corrected statement**, which names the five real layers and moves only `utilities`:
+
+```css
+@layer properties, theme, reset, astryx-base, utilities;
+```
+
+**It is subject to the correction's own record.** The owner authorized the correction as its own production pull
+request, starting from this statement. That pull request's record, not this section, settles the final statement,
+where it is declared and what it was verified against.
+
+**The change is larger than fills and borders** (the review, section 5.4). Text fields gain padding and go from 16 to
+14 px type; buttons gain padding and weight 500; card headings go to 18 px and weight 600. Content gets taller, and a
+fixed-height canvas can clip. The correction follows the review's six guards:
+
+1. computed-style tests of padding, type size, line height, weight, borders and backgrounds on a text field, a button
+   and a card heading;
+2. every fixed-height canvas, starting-point picture and gallery thumbnail re-measured;
+3. an Astryx no-change test over a fixed set of Astryx pages, and the application chrome checked unchanged;
+4. `apps/web`, which imports the same two stylesheets in another order, checked separately;
+5. `properties` kept below `utilities`, and the `@supports` fallback path checked for a browser without `@property`;
+6. the new package's unlayered utilities left as they are; moving them to the default layering belongs to
+   consolidation (B3).
 
 **Production impact.**
 
-- **Visible:** every default shadcn/ui render regains shadcn/ui's own borders and fills.
+- **Visible:** every default shadcn/ui render regains shadcn/ui's own borders, fills, padding and type.
 - **Who sees it:**
   - shadcn/ui projects on the public Composer;
   - the gallery's shadcn/ui thumbnails;
   - the Design system preview;
   - Build's shadcn/ui results.
 - **Astryx.** Composer's Astryx renders set no class names of their own; Astryx's components are styled by
-  `astryx.css`, in its own layer. It still has to be verified that reordering changes none of their computed styles.
+  `astryx.css`, in `astryx-base`. The review's experiment found no computed-style change on any Astryx page; a test
+  must keep it so.
 - **The workspace chrome** is styled by unlayered workspace CSS, so it is not affected.
 - **The default artifact's stylesheet changes,** so the byte-identity check would report it as an intended change.
 
-**Isolation strategy.**
-
-1. Its own small pull request, separate from C5.
-2. Before-and-after screens of every shadcn/ui render, and of the Astryx Sample, at 1440 and 390 px.
-3. A new test that compares computed styles with the expected values: the Button's background, and the Input's and
-   Card's borders.
-4. A computed-style comparison over the Astryx Sample's renders, expecting no difference.
-5. A byte diff of the default artifact limited to the stylesheet.
-6. Post-merge production verification.
-
-Once it lands, the new package could drop its unlayered utilities and use the default layering. Until then it does
-not depend on the fix.
-
-**Recommendation:** approve the fix as its own pull request, after this increment.
+**Recommendation, now the owner's decision:** the fix as its own pull request, after this increment, integrated before
+V5's visual baseline is set.
 
 ## 10. The C5c boundary
 
@@ -344,7 +371,8 @@ Nothing here collects a boolean, a choice or long text. The following are unchan
 
 A shown control's value is in no payload. Making any of these controls operable is C5c, which remains the owner's
 separate architectural decision. The presentation mode is the seam C5c would use: a value that becomes collected
-makes its control operable through the same mode, as a bound Select already is.
+makes its control operable through the same mode, as a bound Select would be (section 3.2). The four new renders have
+no operable branch yet: C5c writes it, and the review's B3 and B4 go into the C5c note.
 
 ## 11. Verification
 
