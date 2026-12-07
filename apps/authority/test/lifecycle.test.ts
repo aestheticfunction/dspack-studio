@@ -89,7 +89,10 @@ describe("AUTH-2 and AUTH-3: one definition per version, hashed by the server", 
     expect((await post(owner, "candidates", candidate(final, { baseSha256: "e".repeat(64) }))).json.refusal).toEqual({ code: "unsupported-contract" });
     expect((await post(owner, "candidates", candidate({ ...final, states: "none" }))).json.refusal).toEqual({ code: "invalid-definition" });
     expect((await post(owner, "candidates", candidate({ id: "x", version: 1, status: "approved" }))).json.refusal).toEqual({ code: "invalid-definition" });
-    expect((await post(owner, "candidates", candidate({ ...final, summary: "x".repeat(70 * 1024) }))).status).toBe(413);
+    // Refused from its declared length, unread: the harness holds the body back (harness.ts `send`).
+    const oversized = await w.a.request("POST", t.path(projectId, "candidates"), { token: await owner.token(), body: candidate({ ...final, summary: "x".repeat(70 * 1024) }), unread: true });
+    expect(oversized.status).toBe(413);
+    expect(oversized.json.refusal).toEqual({ code: "too-large" });
     expect((await post(owner, "candidates", candidate(final, { sidecarVersion: "0.9" }))).json.refusal).toEqual({ code: "invalid-request", fields: [{ field: "sidecarVersion", code: "range" }] });
   });
 

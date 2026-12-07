@@ -114,7 +114,10 @@ describe("request discipline", () => {
     expect((await raw(JSON.stringify({ slug: "ok-slug" }))).json.refusal).toEqual({ code: "unsupported-version", fields: [{ field: "schema", code: "required" }] });
     expect((await raw(JSON.stringify({ schema: "composer.authority/2", slug: "ok-slug" }))).json.refusal.code).toBe("unsupported-version");
     expect((await raw("{not json")).json.refusal).toEqual({ code: "invalid-request" });
-    expect((await raw(JSON.stringify({ schema: "composer.authority/1", slug: "x".repeat(17 * 1024) }))).status).toBe(413);
+    // Refused from its declared length, unread: the harness holds the body back (harness.ts `send`).
+    const tooLarge = await w.a.request("POST", `/admin/v1/t/${t.tenantId}/projects`, { token: tok, raw: JSON.stringify({ schema: "composer.authority/1", slug: "x".repeat(17 * 1024) }), unread: true });
+    expect(tooLarge.status).toBe(413);
+    expect(tooLarge.json.refusal).toEqual({ code: "too-large" });
     const unknown = await raw(JSON.stringify({ schema: "composer.authority/1", slug: "ok-slug-2", extra: 1, more: 2 }));
     expect(unknown.json.refusal).toEqual({ code: "invalid-request", unknownFields: 2 });
   });
