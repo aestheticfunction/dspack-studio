@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V5 A · Walking a journey</title><link rel="stylesheet" href="v5.css">
+<style>
+.walk { min-height: calc(100vh - 110px); background: var(--stage); display: grid; justify-items: center; align-content: start; gap: 18px; padding: 26px 20px; }
+.banner { width: min(720px, 100%); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--line-2); border-radius: 10px; padding: 10px 14px; }
+.banner b { font-size: 15px; } .banner span { color: var(--fg-2); font-size: 13px; }
+.dots { display: flex; gap: 8px; align-items: center; } .dots i { width: 28px; height: 4px; border-radius: 2px; background: var(--line-2); } .dots i.done { background: var(--fg-3); } .dots i.now { background: var(--accent); }
+.artboard { width: min(560px, 100%); }
+.hint { color: var(--fg-2); font-size: 13px; text-align: center; max-width: 560px; }
+.s-btn.next { outline: 2px solid var(--accent); outline-offset: 3px; }
+.nav { display: flex; gap: 10px; }
+</style></head><body>
+<header class="bar"><span class="mark"><i aria-hidden="true"></i>Composer</span><span class="crumb">Projects</span><span class="sep">/</span>
+<span class="chip"><b>Benefits enrollment</b><span>This device only · shadcn/ui</span></span>
+<nav class="places" aria-label="Project"><a href="#" aria-current="page">Build</a><a href="#">Compositions</a><a href="#">Design system</a></nav>
+<div class="util"><span>Export</span><span>Settings</span></div></header>
+<div class="tools"><h1>Bring a teammate on board</h1><span class="pill">Journey · 3 steps</span>
+<div class="seg" role="group" aria-label="Mode"><button aria-pressed="false">Edit</button><button aria-pressed="true">Walk through</button></div>
+<span class="spacer"></span><button class="btn">Exit walkthrough (Esc)</button></div>
+<main class="walk" aria-label="Walkthrough">
+<div class="banner" role="status"><b>Step 2 of 3 · Notification settings</b><div class="dots" aria-hidden="true"><i class="done"></i><i class="now"></i><i></i></div>
+<span>A walkthrough: each step shows its own screen and example. Nothing runs, and nothing carries from one step to the next.</span></div>
+<div class="artboard paper screen">
+<h3>Notification settings</h3><p>Choose how you hear about changes to Northwind.</p>
+<span class="s-label">How often</span><div class="s-input"></div>
+<div class="s-row"><span class="s-sw"></span>Email me a summary</div>
+<div class="s-row"><span class="s-sw off"></span>Include weekends</div>
+<div class="s-hr"></div>
+<div style="display:grid;grid-template-columns:1fr 2fr;gap:10px"><div class="s-btn ghost">Back</div><div class="s-btn next">Save and continue</div></div>
+</div>
+<p class="hint">“Save and continue” moves this walkthrough on, as the step says. The switches are shown as designed: they don’t change here.</p>
+<div class="nav"><button class="btn">← Previous step</button><button class="btn">Next step →</button></div>
+</main>
+<span class="label">Exploration · not built</span>
+</body></html>

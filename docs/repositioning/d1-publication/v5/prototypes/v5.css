@@ -1,0 +1,70 @@
+/* V5 design exploration: static wireframes, not an implementation. Composer's experimental workspace palette (dark). */
+:root {
+  --bg: #171714; --panel: #1f1f1b; --raise: #272722; --line: #34342d; --line-2: #45453c;
+  --fg: #ecebe4; --fg-2: #b9b7ab; --fg-3: #8d8b80; --accent: #9db46a; --accent-ink: #17200a;
+  --stage: #2a2a25; --paper: #ffffff; --ink: #18181b; --ink-2: #71717a; --ink-line: #e4e4e7; --warn: #d9a441;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.45 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+button { font: inherit; color: inherit; }
+.bar { display: flex; align-items: center; gap: 18px; height: 56px; padding: 0 20px; border-bottom: 1px solid var(--line); }
+.mark { font-weight: 700; letter-spacing: .04em; text-transform: uppercase; display: flex; gap: 8px; align-items: center; }
+.mark i { width: 22px; height: 18px; background: var(--accent); clip-path: polygon(0 100%, 40% 0, 100% 0, 60% 100%); display: inline-block; }
+.crumb { color: var(--fg-2); }
+.chip { border: 1px solid var(--line-2); border-radius: 6px; padding: 3px 10px; line-height: 1.2; }
+.chip b { display: block; font-size: 13px; } .chip span { font-size: 12px; color: var(--fg-2); }
+.places { display: flex; gap: 20px; margin-left: 12px; } .places a { color: var(--fg-2); text-decoration: none; padding: 16px 0; }
+.places a[aria-current] { color: var(--fg); box-shadow: inset 0 -2px var(--accent); }
+.util { margin-left: auto; display: flex; gap: 16px; color: var(--fg-2); }
+.tools { display: flex; align-items: center; gap: 10px; padding: 10px 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.tools h1 { font-size: 18px; margin: 0 6px 0 0; font-weight: 600; }
+.seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; }
+.seg button { background: none; border: 0; padding: 6px 12px; color: var(--fg-2); }
+.seg button[aria-pressed="true"] { background: var(--raise); color: var(--fg); }
+.btn { background: var(--raise); border: 1px solid var(--line-2); border-radius: 8px; padding: 6px 12px; }
+.btn--primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.pill { border: 1px solid var(--line-2); border-radius: 999px; padding: 3px 10px; font-size: 12px; color: var(--fg-2); }
+.spacer { flex: 1; }
+.work { display: grid; grid-template-columns: 260px minmax(0, 1fr) 300px; min-height: calc(100vh - 110px); }
+.list, .insp { background: var(--panel); border-right: 1px solid var(--line); padding: 14px; }
+.insp { border-right: 0; border-left: 1px solid var(--line); }
+.list h2, .insp h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--fg-3); margin: 14px 0 8px; font-weight: 600; }
+.item { display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 8px; color: var(--fg-2); }
+.item[aria-current] { background: var(--raise); color: var(--fg); }
+.item small { display: block; color: var(--fg-3); font-size: 12px; }
+.tiny { width: 40px; height: 30px; border-radius: 4px; background: var(--paper); flex: none; position: relative; overflow: hidden; }
+.tiny::before { content: ""; position: absolute; left: 6px; right: 10px; top: 7px; height: 3px; background: #a1a1aa; box-shadow: 0 7px #d4d4d8, 0 14px #d4d4d8; }
+.disc { color: var(--fg-3); font-size: 13px; margin-top: 10px; }
+.stage { background: var(--stage); padding: 22px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.field { display: grid; gap: 6px; margin-bottom: 14px; } .field label { font-size: 12px; color: var(--fg-2); }
+.input { background: var(--bg); border: 1px solid var(--line-2); border-radius: 8px; padding: 8px 10px; color: var(--fg); }
+.check { display: flex; gap: 8px; align-items: center; color: var(--fg-2); margin: 6px 0; }
+.check i { width: 14px; height: 14px; border: 1px solid var(--fg-2); border-radius: 3px; display: inline-block; }
+.check i.on { background: var(--accent); border-color: var(--accent); }
+.note { border-left: 3px solid var(--line-2); padding: 8px 12px; color: var(--fg-2); font-size: 13px; background: var(--raise); border-radius: 0 8px 8px 0; }
+.label { position: fixed; right: 12px; bottom: 12px; background: var(--warn); color: #1d1503; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px; }
+/* The design system's screens, drawn as simple pictures. */
+.paper { background: var(--paper); color: var(--ink); border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.screen { padding: 26px 28px; display: grid; gap: 12px; }
+.screen h3 { margin: 0; font-size: 18px; font-weight: 500; }
+.screen p { margin: 0; color: var(--ink-2); font-size: 13px; }
+.s-label { font-size: 13px; font-weight: 500; }
+.s-input { height: 34px; border: 1px solid var(--ink-line); border-radius: 6px; }
+.s-area { height: 64px; border: 1px solid var(--ink-line); border-radius: 6px; }
+.s-row { display: flex; gap: 10px; align-items: center; font-size: 13px; }
+.s-sw { width: 34px; height: 19px; border-radius: 99px; background: var(--ink); position: relative; flex: none; }
+.s-sw::after { content: ""; position: absolute; right: 2px; top: 2px; width: 15px; height: 15px; border-radius: 50%; background: #fff; }
+.s-sw.off { background: #e4e4e7; } .s-sw.off::after { right: auto; left: 2px; }
+.s-btn { height: 34px; border-radius: 6px; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 500; }
+.s-btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--ink-line); }
+.s-tabs { display: flex; gap: 4px; background: #f4f4f5; border-radius: 8px; padding: 3px; font-size: 12px; }
+.s-tabs span { padding: 4px 10px; border-radius: 6px; } .s-tabs span:first-child { background: #fff; }
+.s-hr { height: 1px; background: var(--ink-line); }
+@media (max-width: 720px) {
+  .places, .util, .crumb, .sep { display: none; }
+  .work { grid-template-columns: 1fr; }
+  .list, .insp { display: none; }
+  .stage { padding: 14px; }
+  .tools { padding: 10px 14px; }
+}

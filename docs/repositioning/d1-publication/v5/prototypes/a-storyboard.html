@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V5 A · Storyboard on the stage</title><link rel="stylesheet" href="v5.css">
+<style>
+.artboard { align-self: center; width: min(560px, 100%); }
+.where { display: flex; gap: 10px; align-items: baseline; color: var(--fg-2); }
+.where b { color: var(--fg); font-size: 15px; }
+.strip { display: flex; gap: 0; align-items: stretch; overflow-x: auto; padding: 4px 2px 8px; }
+.card { flex: none; width: 168px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--panel); padding: 8px; display: grid; gap: 6px; }
+.card[aria-current] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.card .thumb { height: 92px; border-radius: 6px; background: var(--paper); padding: 9px; display: grid; gap: 5px; align-content: start; }
+.thumb i { display: block; height: 4px; border-radius: 2px; background: #d4d4d8; } .thumb i.h { width: 60%; background: #71717a; height: 5px; }
+.thumb i.b { height: 10px; width: 45%; background: var(--ink); margin-top: 4px; } .thumb i.f { height: 12px; background: #fff; border: 1px solid #e4e4e7; }
+.card b { font-size: 13px; } .card small { color: var(--fg-3); font-size: 12px; }
+.arrow { flex: none; width: 92px; display: grid; place-items: center; text-align: center; color: var(--fg-3); font-size: 11px; position: relative; }
+.arrow::before { content: ""; position: absolute; left: 8px; right: 8px; top: 50%; border-top: 1px dashed var(--line-2); }
+.arrow span { background: var(--stage); padding: 2px 4px; position: relative; }
+.add { flex: none; width: 120px; margin-left: 16px; border: 1px dashed var(--line-2); border-radius: 10px; display: grid; place-items: center; color: var(--fg-2); }
+.handle { color: var(--fg-3); font-size: 12px; }
+</style></head><body>
+<header class="bar"><span class="mark"><i aria-hidden="true"></i>Composer</span><span class="crumb">Projects</span><span class="sep">/</span>
+<span class="chip"><b>Benefits enrollment</b><span>This device only · shadcn/ui</span></span>
+<nav class="places" aria-label="Project"><a href="#" aria-current="page">Build</a><a href="#">Compositions</a><a href="#">Design system</a></nav>
+<div class="util"><span>Export</span><span>Settings</span></div></header>
+<div class="tools"><h1>Bring a teammate on board</h1><span class="pill">Journey · 3 steps</span>
+<div class="seg" role="group" aria-label="Mode"><button aria-pressed="true">Edit</button><button aria-pressed="false">Walk through</button></div>
+<span class="spacer"></span><button class="btn">View</button><button class="btn btn--primary">Walk from the start</button></div>
+<div class="work">
+<aside class="list" aria-label="This project's work">
+<button class="btn btn--primary" style="width:100%">New…</button>
+<h2>Journeys</h2>
+<div class="item" aria-current="true"><span class="tiny"></span><span>Bring a teammate on board<small>3 steps</small></span></div>
+<h2>Screens</h2>
+<div class="item"><span class="tiny"></span><span>Invite teammates<small>Dialog · passes the rules</small></span></div>
+<div class="item"><span class="tiny"></span><span>Notification settings<small>Form · passes the rules</small></span></div>
+<div class="item"><span class="tiny"></span><span>The project<small>Panels · passes the rules</small></span></div>
+<p class="disc">▸ Examples from shadcn/ui (16)</p>
+</aside>
+<main class="stage" aria-label="Stage">
+<div class="where"><b>Step 2 of 3 · Notification settings</b><span>The new teammate chooses how they hear about changes.</span></div>
+<div class="artboard paper screen">
+<h3>Notification settings</h3><p>Choose how you hear about changes to Northwind.</p>
+<span class="s-label">How often</span><div class="s-input"></div>
+<div class="s-row"><span class="s-sw"></span>Email me a summary</div>
+<div class="s-row"><span class="s-sw off"></span>Include weekends</div>
+<div class="s-hr"></div>
+<div style="display:grid;grid-template-columns:1fr 2fr;gap:10px"><div class="s-btn ghost">Back</div><div class="s-btn">Save and continue</div></div>
+</div>
+<div class="strip" role="list" aria-label="Steps, in order">
+<div class="card" role="listitem"><div class="thumb"><i class="h"></i><i class="f"></i><i></i><i class="b"></i></div><b>1 · Invite a teammate</b><small class="handle">⋮⋮ Move</small></div>
+<div class="arrow" aria-hidden="true"><span>“Send invitations”</span></div>
+<div class="card" role="listitem" aria-current="step"><div class="thumb"><i class="h"></i><i class="f"></i><i></i><i></i><i class="b"></i></div><b>2 · Notification settings</b><small class="handle">⋮⋮ Move</small></div>
+<div class="arrow" aria-hidden="true"><span>“Save and continue”</span></div>
+<div class="card" role="listitem"><div class="thumb"><i class="h"></i><i></i><i></i><i></i><i></i></div><b>3 · The project</b><small>Last step</small></div>
+<div class="add">+ Add a step</div>
+</div>
+</main>
+<aside class="insp" aria-label="Inspector">
+<h2>Step 2</h2>
+<div class="field"><label>Title</label><div class="input">Notification settings</div></div>
+<div class="field"><label>What happens here</label><div class="input">The new teammate chooses how they hear about changes.</div></div>
+<div class="field"><label>Screen</label><div class="item" style="padding:0"><span class="tiny"></span><span>Notification settings<small>Change…</small></span></div></div>
+<h2>Moves on when the person presses</h2>
+<div class="check"><i class="on"></i>Save and continue</div>
+<div class="check"><i></i>Back</div>
+<p class="note">In a walkthrough, pressing it shows the next step. Nothing is saved or sent, and nothing carries to the next step.</p>
+<p class="disc">▸ Technical details</p>
+</aside></div>
+<span class="label">Exploration · not built</span>
+</body></html>
