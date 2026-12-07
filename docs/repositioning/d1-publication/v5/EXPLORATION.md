@@ -4,6 +4,9 @@
 start once the preceding increments are accepted and integrated, and allowed its design exploration to be prepared
 earlier. Those increments are V4.1 (#171) and C5a and C5b.
 
+**Next:** the owner approved direction A with C's step sentence and outline. [V5.0.md](V5.0.md) settles the review's
+D1 to D5 and layout findings and gives the amended plan and criteria; [CONVERSION.md](CONVERSION.md) holds V5-6's rules.
+
 > One significant concern from the V4 screenshots is the current Flows page. I find it overly complicated, visually
 > dated and difficult to understand. … V5 should fundamentally rethink it rather than simply relocate its controls into
 > the new workspace.
