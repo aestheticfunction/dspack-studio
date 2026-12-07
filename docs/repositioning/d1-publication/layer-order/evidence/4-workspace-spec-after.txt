@@ -1,0 +1,8 @@
+
+Running 4 tests using 1 worker
+
+[1/4] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:30:1 › the experimental build declares the same five layers, in the corrected order
+[2/4] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:36:1 › the layer order changes nothing on Projects, on the Sample's Astryx composition or in its gallery
+[3/4] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:60:1 › on Build's first visit to a shadcn/ui project only shadcn/ui's starting-point pictures change
+[4/4] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:74:1 › the design system's examples: shadcn/ui's canvas changes, the prefixed package's controls do not
+  4 passed (8.4s)

@@ -1,0 +1,7 @@
+
+Running 3 tests using 1 worker
+
+[1/3] [studio] › e2e/web-layer-order.spec.ts:27:1 › apps/web declares Astryx's layers before shadcn/ui's, so shadcn/ui's utilities already come after the reset
+[2/3] [studio] › e2e/web-layer-order.spec.ts:39:1 › the studio's shadcn/ui canvas draws an outline button as shadcn/ui specifies, and Composer's statement would not change it
+[3/3] [studio] › e2e/web-layer-order.spec.ts:57:1 › the negative control: Composer's previous order, declared first, would restyle the studio's shadcn/ui canvas
+  3 passed (4.7s)

@@ -1,0 +1,9 @@
+
+Running 5 tests using 1 worker
+
+[1/5] [composer-product] › e2e/composer-layer-order.spec.ts:31:1 › the document declares the five layers in the corrected order
+[2/5] [composer-product] › e2e/composer-layer-order.spec.ts:37:1 › shadcn/ui's utilities draw a text field, a button, a card and its heading as shadcn/ui specifies
+[3/5] [composer-product] › e2e/composer-layer-order.spec.ts:73:1 › the layer order changes shadcn/ui's canvas and nothing else on a shadcn/ui page
+[4/5] [composer-product] › e2e/composer-layer-order.spec.ts:84:1 › the layer order changes nothing on Projects or on an Astryx surface in Preview
+[5/5] [composer-product] › e2e/composer-layer-order.spec.ts:106:1 › the @supports fallback path, emulated, leaves shadcn/ui's canvas as drawn: properties stays below utilities
+  5 passed (6.0s)
