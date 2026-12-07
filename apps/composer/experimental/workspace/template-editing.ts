@@ -253,7 +253,7 @@ export const INSERTABLE: Array<{ component: Insertable; label: string; hint: str
   { component: "button", label: "Button", hint: "Something a person presses. It sends an action, previewed only." },
   { component: "text-input", label: "Text field", hint: "Something a person types into." },
   { component: "card", label: "Card", hint: "A box that groups other elements." },
-  { component: "selectable-card", label: "Selectable card", hint: "One option in a list a person chooses from." },
+  { component: "selectable-card", label: "Selectable card", hint: "One option in a list. Which one is selected comes from the data, and is not sent." },
   { component: "dialog", label: "Dialog", hint: "A window over the page, for information or a short form. Not for destructive confirmations." },
   { component: "alert-dialog", label: "Confirmation dialog", hint: "Asks a person to confirm a destructive or irreversible action. It sends one consequential action, once." },
 ];
@@ -265,10 +265,10 @@ export const INSERTABLE: Array<{ component: Insertable; label: string; hint: str
 const SHADCN_INSERTABLE: PaletteEntry[] = [
   { component: "card-description", label: "Description", hint: "A line under the card’s title.", requires: ["card-description"] },
   { component: "shadcn-text-field", label: "Text field", hint: "A one-line field, labelled.", requires: ["input"] },
-  { component: "shadcn-textarea", label: "Long text field", hint: "A field for a few lines of text, labelled.", requires: ["field", "field-label", "textarea"] },
+  { component: "shadcn-textarea", label: "Long text field", hint: "A field for a few lines of text, labelled. Its text is not sent.", requires: ["field", "field-label", "textarea"] },
   { component: "shadcn-checkbox", label: "Checkbox", hint: "An option to tick. Whether it is ticked is not sent.", requires: ["field", "field-label", "checkbox"] },
   { component: "shadcn-switch", label: "Switch", hint: "A setting to turn on or off. Whether it is on is not sent.", requires: ["field", "field-label", "switch"] },
-  { component: "shadcn-select", label: "Select", hint: "One value from a list of options.", requires: ["field", "field-label", "select", "select-trigger", "select-value", "select-content", "select-item"] },
+  { component: "shadcn-select", label: "Select", hint: "One value from a list of options. Which one is chosen is not sent.", requires: ["field", "field-label", "select", "select-trigger", "select-value", "select-content", "select-item"] },
   { component: "button", label: "Button", hint: "Something a person presses. It sends an action, previewed only.", requires: ["button"] },
   { component: "badge", label: "Badge", hint: "A short label, such as “New”.", requires: ["badge"] },
   { component: "separator", label: "Separator", hint: "A line between groups of content.", requires: ["separator"] },

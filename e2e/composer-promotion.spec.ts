@@ -8,7 +8,7 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { openSample } from "./workspace";
+import { openFromBlock, openSample, openVersionMenu } from "./workspace";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
@@ -48,7 +48,7 @@ async function add(page: Page, position: "before" | "after" | "inside", componen
 }
 const row = (page: Page, id: string) => page.getByTestId(`promotion-row-${id}`);
 async function promoteAuthForm(page: Page) {
-  await compositions(page);
+  await openFromBlock(page); // V4: the Sample's blocks are New composition's
   await page.getByTestId("block-auth-form").getByTestId("promote-auth-form").click();
   await page.getByTestId("promote-confirm-button").click();
   await expect(page.getByTestId("promotion-details")).toBeVisible();
@@ -59,8 +59,9 @@ test.describe("block promotion", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await openLibrary(page);
 
-    // 1. Open the block: the Compositions panel lists the blocks a composition can start from.
-    await compositions(page);
+    // 1. Open the block: New composition lists the blocks a composition can start from (V4: a dialog, opened from the
+    // Compositions gallery).
+    await openFromBlock(page);
     const block = page.getByTestId("block-auth-form");
     await block.scrollIntoViewIfNeeded();
     await expect(block).toContainText("Account access");
@@ -114,7 +115,7 @@ test.describe("block promotion", () => {
     await expect(page.getByTestId("promotion-summary")).toContainText("2 things to resolve");
     // Approval is blocked with the reason while anything is unresolved, even before the checks.
     await expect(page.getByTestId("promotion-blocked")).toContainText("from the block to resolve");
-    await expect(page.getByTestId("approve")).toHaveCount(0);
+    await expect(page.getByTestId("draft-approve")).toHaveCount(0);
     // Replace the computed text fields with fields of their own, then remove the computed ones.
     await page.getByTestId("structure-#auth-submit").click();
     await add(page, "before", "text-input", "Email address");
@@ -150,12 +151,12 @@ test.describe("block promotion", () => {
     await expect(canvas(page).getByRole("button", { name: "Sign in" })).toBeVisible();
     await expect(canvas(page).getByLabel("Email address")).toBeVisible();
     await page.getByTestId("tab-design").click();
-    await page.getByTestId("run-checks").click();
-    await expect(page.getByTestId("authoring-bar")).toHaveAttribute("data-state", "pass", { timeout: 20_000 });
+    await page.getByTestId("draft-run-checks").click();
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", "pass", { timeout: 20_000 });
     await shot(page, "07-checked");
 
     // 8. Approve on this device.
-    await page.getByTestId("approve").click();
+    await page.getByTestId("draft-approve").click();
     await page.getByTestId("approve-confirm-button").click();
     await expect(page.getByTestId("promotion-summary")).toContainText("resolved before this version was approved");
     await compositions(page);
@@ -188,10 +189,12 @@ test.describe("block promotion", () => {
     await expect(row(page, "auth_forgot")).toHaveAttribute("data-status", "to-resolve");
     await expect(page.getByTestId("promotion-blocked")).toContainText("5 things");
     // Discarding the draft removes it and its provenance; the block is still offered.
-    await page.getByTestId("discard").click();
+    // V4.0 (C1): Discard is the draft's version action, in its version menu.
+    await openVersionMenu(page);
+    await page.getByTestId("version-discard").click();
     await page.getByTestId("discard-confirm-button").click();
     await expect(page.getByTestId("library-item-auth-form")).toHaveCount(0);
-    await compositions(page);
+    await openFromBlock(page); // V4: the Sample's blocks are New composition's
     await expect(page.getByTestId("block-auth-form")).toBeVisible();
     const stored = await page.evaluate(() => localStorage.getItem("composer.experimental.workspace.promotions"));
     expect(JSON.parse(stored!).data.promoted).toEqual([]);
@@ -200,7 +203,7 @@ test.describe("block promotion", () => {
   test("records-table: what a composition cannot carry is said, not dropped", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await openLibrary(page);
-    await compositions(page);
+    await openFromBlock(page); // V4: the Sample's blocks are New composition's
     await page.getByTestId("promote-records-table").click();
     await expect(page.getByTestId("promote-confirm")).toContainText("Not carried: The block's check that columns and rows.*.cells have the same length");
     await page.getByTestId("promote-confirm-button").click();
@@ -212,10 +215,10 @@ test.describe("block promotion", () => {
     test(`promotion has no axe violations at ${width}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await openLibrary(page);
-      if (width === 390) await page.getByTestId("toggle-library").click();
-      await page.getByTestId("view-compositions").click();
+      // V4: the blocks and their confirmation are in New composition, a dialog: it is what is checked first.
+      await openFromBlock(page);
       await page.getByTestId("promote-auth-form").click();
-      let r = await new AxeBuilder({ page }).withTags(TAGS).include('[data-testid="composition-library"]').analyze();
+      let r = await new AxeBuilder({ page }).withTags(TAGS).include("dialog[open]").analyze();
       expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
       await page.getByTestId("promote-confirm-button").click();
       await expect(page.getByTestId("promotion-details")).toBeVisible();

@@ -153,7 +153,7 @@ The owner's decisions for V4 to V6, recorded so they are not lost.
 | The Sample | Keeps its identity: its own section in Projects, its own bar with Playground and Agents |
 | Narrow widths | The document keeps the project's identity, and the route to Projects, at narrow widths |
 | Sticky document chrome | The same rule as V1.11: at most a fifth of the viewport's height, otherwise static, with scroll padding |
-| Surfaces and Flows | **At the V3 checkpoint**, the owner decides whether Surfaces and Flows are destinations or views of Build ([NAVIGATION.md](NAVIGATION.md), section 7). "This is a product decision, not authorization to restructure those destinations now" |
+| Surfaces and Flows | **At the V3 checkpoint**, the owner decides whether Surfaces and Flows are destinations or views of Build ([NAVIGATION.md](NAVIGATION.md), section 7). "This is a product decision, not authorization to restructure those destinations now". **Decided at the V3 checkpoint** (amendment, V4.0): they are Build's views, not destinations. A project has three places, Build, Compositions and Design system; V4 reaches Build's views from Build's own toolbar, with no second global row and every route kept; V5 makes Surfaces Build's list, Preview its stage and Flow a stage mode ([../v4/ROADMAP.md](../v4/ROADMAP.md), section 2) |
 
 ## 9. Planning corrections
 

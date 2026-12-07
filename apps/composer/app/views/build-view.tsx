@@ -44,7 +44,7 @@ const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve,
  *  driver NEVER fires two builds concurrently, and model providers get 8s of
  *  air between steps. Scripted is deterministic with zero model calls — no
  *  provider to protect — so it runs back-to-back (still strictly sequential). */
-const stepSpacingMs = (modelRef: string): number => (modelRef === "scripted" ? 0 : 8000);
+export const stepSpacingMs = (modelRef: string): number => (modelRef === "scripted" ? 0 : 8000);
 
 const field = {
   fontFamily: "var(--mono)",
@@ -66,7 +66,7 @@ const GATE_MEANING: Record<string, string> = {
 };
 
 /** One-line, honest privacy/provenance note per provider. */
-function providerCopy(modelRef: string): string {
+export function providerCopy(modelRef: string): string {
   if (modelRef === "scripted") return "deterministic, zero model calls — nothing leaves this machine.";
   if (modelRef === "hosted-ai") return "managed Claude Haiku via the governed AI Gateway (no API key in your browser); every proposal is validated here before you see it.";
   if (modelRef.startsWith("ollama:")) return "your local Ollama model — nothing leaves your machine.";
@@ -122,7 +122,11 @@ function ContextChip({ turn, onChange }: { turn: BuildTurn; onChange?: () => voi
   const also = turn.plan.alsoConsidered.map((i) => intentLabel((contract ?? {}) as Record<string, unknown>, i));
   return (
     <p data-testid={`build-context-${turn.id}`} style={{ fontSize: 12, color: "var(--fg-dim)", margin: "2px 0 8px" }}>
-      <span style={{ fontFamily: "var(--mono)", textTransform: "uppercase", fontSize: 11 }}>Governance context:</span>{" "}
+      {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? (
+        <span>Purpose:</span>
+      ) : (
+        <span style={{ fontFamily: "var(--mono)", textTransform: "uppercase", fontSize: 11 }}>Governance context:</span>
+      )}{" "}
       <span style={{ color: "var(--info)" }}>{label}</span>
       {also.length > 0 && <span> (also touches {also.join(", ")})</span>}
       {turn.plan.reason && <span> — {turn.plan.reason}</span>}
@@ -356,7 +360,7 @@ function BetaReceipt({ turn }: { turn: BuildTurn }) {
   );
 }
 
-function TurnBlock({ turn, intoFlowStep }: { turn: BuildTurn; intoFlowStep?: StepBinding }) {
+export function TurnBlock({ turn, intoFlowStep }: { turn: BuildTurn; intoFlowStep?: StepBinding }) {
   const { acceptBuildTurn, buildBusy, busy, mode, isExample, contract } = useComposer();
   // What the saved surface is CALLED — read back from the project's own
   // record, so the confirmation says exactly what Preview and Surfaces say.
@@ -386,13 +390,23 @@ function TurnBlock({ turn, intoFlowStep }: { turn: BuildTurn; intoFlowStep?: Ste
 
   return (
     <article data-testid={`build-turn-${turn.id}`} style={{ borderTop: "1px solid var(--line)", padding: "14px 0" }} aria-label={`Turn ${turn.id}: ${turn.prompt}`}>
-      <p style={{ fontSize: 13, color: "var(--fg)" }}>
-        <span style={{ fontFamily: "var(--mono)", fontSize: 11, textTransform: "uppercase", color: "var(--fg-dim)" }}>
-          {turn.refinement ? "refine" : "goal"} · {turn.modelRef}
-        </span>
-        <br />
-        {turn.prompt}
-      </p>
+      {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? (
+        // V4: the request in the studio's own words; the model's id stays in the receipt and in Options.
+        <p style={{ fontSize: 15, lineHeight: 1.45, color: "var(--fg)", margin: "0 0 8px" }}>
+          <span style={{ display: "block", fontSize: 12, color: "var(--fg-dim)", marginBottom: 2 }}>
+            {turn.refinement ? "Refinement" : "You asked for"} · {turn.modelRef === "scripted" ? "example replay" : providerLabel(turn.modelRef)}
+          </span>
+          {turn.prompt}
+        </p>
+      ) : (
+        <p style={{ fontSize: 13, color: "var(--fg)" }}>
+          <span style={{ fontFamily: "var(--mono)", fontSize: 11, textTransform: "uppercase", color: "var(--fg-dim)" }}>
+            {turn.refinement ? "refine" : "goal"} · {turn.modelRef}
+          </span>
+          <br />
+          {turn.prompt}
+        </p>
+      )}
 
       <ContextChip turn={turn} />
       <ReplayNotice turn={turn} />
@@ -412,7 +426,9 @@ function TurnBlock({ turn, intoFlowStep }: { turn: BuildTurn; intoFlowStep?: Ste
             </p>
           )}
           <details style={{ marginBottom: 4 }}>
-            <summary style={{ cursor: "pointer", fontSize: 11, color: "var(--fg-dim)" }}>validation detail (gates, repairs, emit)</summary>
+            <summary style={{ cursor: "pointer", fontSize: 11, color: "var(--fg-dim)" }}>
+              {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? "Check details" : "validation detail (gates, repairs, emit)"}
+            </summary>
             <ol data-testid={`build-pipeline-${turn.id}`} style={{ listStyle: "none", padding: "4px 0 0", fontSize: 12, fontFamily: "var(--mono)" }}>
               {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && turn.progress.block && <BlockRow turn={turn} />}
               {turn.progress.attempts.map((attempt) => (

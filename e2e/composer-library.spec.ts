@@ -563,7 +563,7 @@ test.describe("D0.1: the independent audit's corrections", () => {
     await page.getByTestId("edit-summary").fill("Compares the hotels a search found.");
     await page.getByTestId("draft-run-checks").click();
     await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", "pass");
-    await expect(page.getByTestId("version-status")).toHaveText("Draft on this device · checks pass");
+    await expect(page.getByTestId("version-status")).toHaveText("Draft · checks pass");
     await expect(pill(page)).toHaveText(/^\W*Passes the design rules$/);
     expect(await compositionTop(page)).toBe(before);
     await openPublish(page);
@@ -637,7 +637,7 @@ test.describe("M1 workspace review corrections (R1 to R4)", () => {
     // their own clauses, and the Publish panel says passing checks does not approve it.
     await createDraft(page);
     await page.getByTestId("draft-run-checks").click();
-    await expect(page.getByTestId("version-status")).toHaveText("Draft on this device · checks pass");
+    await expect(page.getByTestId("version-status")).toHaveText("Draft · checks pass");
     await expect(pill(page)).toHaveText(/^\W*Passes the design rules$/);
     await openPublish(page);
     await expect(page.getByTestId("publish-this-version")).toContainText("Passing checks does not approve it.");

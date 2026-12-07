@@ -149,6 +149,14 @@ export const GLYPHS = {
       <path d="M5.5 2.5v11M10.5 2.5v11" />
     </>
   ),
+  gallery: (
+    <>
+      <rect x="2" y="2" width="5" height="5" rx="1" />
+      <rect x="9" y="2" width="5" height="5" rx="1" />
+      <rect x="2" y="9" width="5" height="5" rx="1" />
+      <rect x="9" y="9" width="5" height="5" rx="1" />
+    </>
+  ),
 } satisfies Record<IconName, ReactNode>;
 
 /** One icon: decorative, sized by the stylesheet (.cl-icon) so it follows the text-size choice. */

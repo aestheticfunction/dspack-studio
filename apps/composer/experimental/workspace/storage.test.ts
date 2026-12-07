@@ -111,6 +111,19 @@ describe("schema versioning and recovery", () => {
     expect(readRecord("library", store)).toEqual({ status: "ok", value: prefs });
   });
 
+  it("the library record may say whether Compositions last showed the gallery or a composition, and nothing else new (V4)", () => {
+    const store = memoryStore();
+    const prefs = { composition: "digest", version: 1, scenario: null, state: null, panel: "library" as const };
+    for (const opened of ["gallery", "editor"] as const) {
+      expect(writeRecord("library", { ...prefs, opened }, store)).toEqual({ ok: true });
+      expect(readRecord("library", store)).toEqual({ status: "ok", value: { ...prefs, opened } });
+    }
+    // A record written before V4 has no such field, and reads as it always did.
+    expect(writeRecord("library", prefs, store)).toEqual({ ok: true });
+    expect(readRecord("library", store)).toEqual({ status: "ok", value: prefs });
+    expect(writeRecord("library", { ...prefs, opened: "grid" } as never, store)).toMatchObject({ ok: false });
+  });
+
   it("the first-run record holds one flag and nothing else (D0)", () => {
     const store = memoryStore();
     expect(readRecord("onboarding", store)).toEqual({ status: "missing", value: { dismissed: false } });
@@ -118,6 +131,17 @@ describe("schema versioning and recovery", () => {
     expect(readRecord("onboarding", store)).toEqual({ status: "ok", value: { dismissed: true } });
     expect(writeRecord("onboarding", { dismissed: true, seen: ["x"] } as never, store)).toMatchObject({ ok: false });
     expect(store.touched.every((k) => k.startsWith(NAMESPACE))).toBe(true);
+  });
+
+  it("Build's introduction record holds one flag and nothing else, and every context shares it (V4)", async () => {
+    const store = memoryStore();
+    expect(readRecord("buildIntro", store)).toEqual({ status: "missing", value: { dismissed: false } });
+    expect(writeRecord("buildIntro", { dismissed: true }, store)).toEqual({ ok: true });
+    expect(readRecord("buildIntro", store)).toEqual({ status: "ok", value: { dismissed: true } });
+    expect(writeRecord("buildIntro", { dismissed: true, step: 2 } as never, store)).toMatchObject({ ok: false });
+    expect(store.touched.every((k) => k.startsWith(NAMESPACE))).toBe(true);
+    const { GLOBAL_KINDS } = await import("./context");
+    expect(GLOBAL_KINDS.has("buildIntro")).toBe(true);
   });
 
   it("the versions record keeps only approved versions in the composition language, and retired version keys (authoring)", async () => {

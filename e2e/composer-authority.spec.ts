@@ -57,9 +57,9 @@ test.describe("cross-tab authorization integrity", () => {
     // Tab B makes a draft of Hotel results (v5, D1.1a sample world), approves it on this device, then withdraws it.
     expect(await createDraft(b)).toBe(5);
     await inspector(b);
-    await b.getByTestId("run-checks").click();
-    await expect(b.getByTestId("authoring-bar")).toHaveAttribute("data-state", "pass");
-    await b.getByTestId("approve").click();
+    await b.getByTestId("draft-run-checks").click();
+    await expect(b.getByTestId("version-status")).toHaveAttribute("data-checks", "pass");
+    await b.getByTestId("draft-approve").click();
     await b.getByTestId("approve-confirm-button").click();
     await expect(b.getByTestId("version-status")).toHaveAttribute("data-standing", "device");
     await startWithdraw(b);

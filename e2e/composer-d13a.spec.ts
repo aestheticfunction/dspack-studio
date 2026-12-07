@@ -23,7 +23,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page, Request } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { confirmApproval, createDraft, openPublish, openSample } from "./workspace";
+import { confirmApproval, createDraft, openFromBlock, openNewProject, openPublish, openSample, projectAction, showBuildOptions } from "./workspace";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
@@ -49,6 +49,7 @@ async function start(page: Page, options: { blocks?: boolean } = {}): Promise<Re
 /** Create a project on a packaged design system; it opens on Build. Returns its id. */
 async function newProject(page: Page, name: string, source: "shadcn" | "astryx"): Promise<string> {
   await page.getByTestId("nav-projects").click();
+  await openNewProject(page); // V4: the form is in the New project dialog
   await page.getByTestId("new-project-name").fill(name);
   await page.getByTestId(`new-source-${source}`).click();
   await page.getByTestId("new-project-create").click();
@@ -85,6 +86,12 @@ async function compositions(page: Page) {
 
 async function openList(page: Page) {
   if ((await lib(page).getAttribute("data-library")) === "open") return;
+  // V4: a project's Compositions opens on its gallery while it has none (or when the gallery was last shown there); the
+  // gallery is then the list, and holds New composition.
+  // Wait for whichever the workspace shows once the project's list has loaded: the gallery, or the editor's opener.
+  const gallery = page.getByTestId("composition-gallery");
+  await expect(gallery.or(page.getByTestId("empty-open-list")).or(page.getByTestId("toggle-library")).first()).toBeVisible({ timeout: 30_000 });
+  if (await gallery.isVisible()) return;
   // On a phone the inspector is a modal sheet (a new draft opens it on its checks): close it first.
   if ((await lib(page).getAttribute("data-layout")) === "narrow" && (await lib(page).getAttribute("data-inspector")) === "open") {
     await page.keyboard.press("Escape");
@@ -252,7 +259,11 @@ test.describe("D1.3a: a project's own compositions", () => {
     // What it lacks is in its structure, not its data, and the canvas does not send the designer to the data alone.
     await expect(page.getByTestId("refusal")).toContainText("Not shown: it breaks a design rule");
     await expect(page.getByTestId("refusal")).toContainText("add what the rule asks for in Structure");
-    await expect(page.getByTestId("authoring-bar")).toContainText("Fix it in Structure or Examples, then run the checks again.");
+    // V4.0 (C3): the toolbar says the draft fails and offers to show what fails, where each failing example says what to
+    // do; the Inspector's foot, which said it a fourth time, is gone.
+    await expect(page.getByTestId("version-status")).toHaveText("Draft · 1 example fails");
+    await expect(page.getByTestId("draft-show-fails")).toHaveAttribute("data-primary", "true");
+    await expect(page.locator('[data-testid^="check-why-"]')).toHaveCount(1);
 
     // The Astryx list: never a shadcn/ui component.
     await page.getByTestId("view-structure").click();
@@ -335,7 +346,7 @@ test.describe("D1.3a: a project's own compositions", () => {
     // AC48: rename the first, reload, and everything is there, unchanged.
     const before = Object.fromEntries(ofA.map((k) => [k, all[k]]));
     await page.getByTestId("nav-projects").click();
-    await page.getByTestId(`project-rename-${a}`).click();
+    await projectAction(page, a, "rename"); // V4: through the card's menu
     await page.getByTestId(`project-rename-input-${a}`).fill("Billing and invoices");
     await page.getByTestId(`project-rename-input-${a}`).press("Enter");
     await expect(page.getByTestId(`project-${a}`)).toContainText("Billing and invoices");
@@ -378,13 +389,15 @@ test.describe("D1.3a: a project's own compositions", () => {
 
     // Duplicate says compositions are not copied, and the copy has none.
     await page.getByTestId("nav-projects").click();
-    await page.getByTestId(`project-duplicate-${id}`).click();
+    await projectAction(page, id, "duplicate"); // V4: through the card's menu
     await expect(page.getByTestId("notice")).toContainText("the copy starts with none");
 
     // Delete states how many compositions go, and removes every record after the project.
     await page.getByTestId("nav-projects").click();
-    await page.getByTestId(`project-delete-${id}`).click();
-    await expect(page.getByTestId(`project-delete-confirm-${id}`)).toHaveText("Really remove? 2 compositions on this device go too");
+    // V4: through the card's menu, then a dialog that says what goes.
+    await projectAction(page, id, "delete");
+    await expect(page.getByTestId("project-remove-dialog")).toContainText("2 compositions on this device go too.");
+    await expect(page.getByTestId(`project-delete-confirm-${id}`)).toHaveAttribute("data-compositions", "2");
     await page.getByTestId(`project-delete-confirm-${id}`).click();
     await expect(page.getByTestId(`project-${id}`)).toHaveCount(0);
     await expect.poll(async () => Object.keys(await storage(page)).filter((k) => k.includes(id))).toEqual([]);
@@ -405,6 +418,7 @@ test.describe("D1.3a: a project's own compositions", () => {
     await start(page, { blocks: true });
     const id = await newProject(page, "Account", "shadcn");
     await page.getByTestId("build-model").selectOption("scripted");
+    await showBuildOptions(page); // V4: Build's settings are behind Options
     await page.getByTestId("build-intent").selectOption("structured-input");
     await page.getByTestId("build-prompt").fill("a sign-in form with email and password");
     await page.getByTestId("build-run").click();
@@ -413,9 +427,11 @@ test.describe("D1.3a: a project's own compositions", () => {
     await expect(page.getByTestId("build-accepted-1")).toBeVisible();
 
     await compositions(page);
+    // V4: the empty gallery says where a composition can start, and From a block is New composition's, a dialog.
+    await expect(page.getByTestId("project-empty")).toContainText("or from a block you accepted in Build");
+    await openFromBlock(page);
     const list = page.getByTestId("accepted-list");
     await expect(list).toBeVisible({ timeout: 20_000 });
-    await expect(page.getByTestId("project-empty")).toContainText("or from a block you accepted in Build");
     await expect(list).toContainText(/Made with the .+ block, v1/);
     await list.locator('[data-testid^="promote-accepted-"]').first().click();
     await expect(page.getByTestId("promote-confirm")).toContainText("the first being what you accepted in Build");
@@ -436,7 +452,9 @@ test.describe("D1.3a: a project's own compositions", () => {
     await newProject(page, "Other", "shadcn");
     await compositions(page);
     await expect(page.getByTestId("project-empty")).toBeVisible({ timeout: 20_000 });
-    await expect(page.getByTestId("project-empty")).not.toContainText("accepted in Build");
+    // V4: its From a block has nothing to offer, and says where blocks come from.
+    await openFromBlock(page);
+    await expect(page.getByTestId("from-block-empty")).toBeVisible();
     await expect(page.getByTestId("accepted-list")).toHaveCount(0);
   });
 
@@ -604,6 +622,7 @@ test.describe("D1.3a remediation, conditions 2 and 3: a shadcn/ui promotion", ()
     await start(page, { blocks: true });
     const project = await newProject(page, "Account", "shadcn");
     await page.getByTestId("build-model").selectOption("scripted");
+    await showBuildOptions(page); // V4: Build's settings are behind Options
     await page.getByTestId("build-intent").selectOption("structured-input");
     await page.getByTestId("build-prompt").fill("a sign-in form with email and password");
     await page.getByTestId("build-run").click();
@@ -611,6 +630,7 @@ test.describe("D1.3a remediation, conditions 2 and 3: a shadcn/ui promotion", ()
     await page.getByTestId("build-accept-1").click();
     await expect(page.getByTestId("build-accepted-1")).toBeVisible();
     await compositions(page);
+    await openFromBlock(page); // V4: From a block is New composition's, a dialog
     await expect(page.getByTestId("accepted-list")).toBeVisible({ timeout: 20_000 });
     await page.getByTestId("accepted-list").locator('[data-testid^="promote-accepted-"]').first().click();
 
@@ -629,7 +649,8 @@ test.describe("D1.3a remediation, conditions 2 and 3: a shadcn/ui promotion", ()
     await settled(page);
 
     // Condition 2: "Remove them" removes the provider buttons, repeated inside the footer's "Shown when" branch.
-    await page.getByTestId("promotion-review").click();
+    // V4.0 (C3): "Review them" was the Inspector foot's; the toolbar's next step opens the same review.
+    await page.getByTestId("draft-resolve").click();
     const remove = page.getByTestId("promotion-remove-repeat-providers");
     await expect(remove).toBeVisible();
     await remove.click();
@@ -642,7 +663,10 @@ test.describe("D1.3a remediation, conditions 2 and 3: a shadcn/ui promotion", ()
     expect(template).toContain('"$if":"providers"');
     // Condition 4: once the checks start, "the checks need to run again" is no longer said.
     await expect(page.getByTestId("promotion-status")).toContainText("The checks need to run again.");
-    await page.getByTestId("run-checks").click();
+    // V4.0 (C3): while parts from the block are left to resolve, that is the toolbar's next step; the checks are in More.
+    await expect(page.getByTestId("draft-resolve")).toHaveAttribute("data-primary", "true");
+    await page.getByTestId("more-tools").click();
+    await page.getByTestId("run-checks-again").click();
     await settled(page);
     await expect(page.getByTestId("promotion-status")).toHaveCount(0);
     expect(errors).toEqual([]);
@@ -668,7 +692,7 @@ test.describe("D1.3a remediation, condition 4: two statements made true", () => 
     await expect(page.getByTestId("state-applied")).toContainText("The checks need to run again.");
     await page.getByTestId("draft-run-checks").click();
     await settled(page);
-    await expect(page.getByTestId("authoring-bar")).toHaveAttribute("data-state", "pass");
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", "pass");
     await expect(pill(page)).toHaveAttribute("data-state", "pass");
     await expect(page.getByTestId("tt-status")).toHaveCount(0);
     await expect(page.getByTestId("state-applied")).toHaveCount(0);
@@ -863,6 +887,7 @@ test.describe("D1.3a: responsive and accessible (AC60)", () => {
     await start(page, { blocks: true });
     await newProject(page, "Account", "shadcn");
     await page.getByTestId("build-model").selectOption("scripted");
+    await showBuildOptions(page); // V4: Build's settings are behind Options
     await page.getByTestId("build-intent").selectOption("structured-input");
     await page.getByTestId("build-prompt").fill("a sign-in form with email and password");
     await page.getByTestId("build-run").click();
@@ -870,15 +895,18 @@ test.describe("D1.3a: responsive and accessible (AC60)", () => {
     await page.getByTestId("build-accept-1").click();
     await expect(page.getByTestId("build-accepted-1")).toBeVisible();
     await compositions(page);
-    // An empty project on a phone: its list is one tap away, and closing the list returns focus there.
-    const show = page.getByTestId("empty-open-list");
+    // An empty project on a phone: V4: its Compositions is the gallery, whose New composition is one tap away, and
+    // closing the dialog returns focus there.
+    const show = page.getByTestId("composition-gallery").getByTestId("new-composition-open");
     await expect(show).toBeVisible();
     expect((await show.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     await show.click();
+    await page.getByTestId("new-composition-tab-block").click();
     await expect(page.getByTestId("accepted-list")).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(show).toBeFocused();
     await show.click();
+    await page.getByTestId("new-composition-tab-block").click();
     const promote = page.getByTestId("accepted-list").locator('[data-testid^="promote-accepted-"]').first();
     await expect(promote).toBeVisible({ timeout: 20_000 });
     expect((await promote.boundingBox())!.height).toBeGreaterThanOrEqual(44);
@@ -886,7 +914,7 @@ test.describe("D1.3a: responsive and accessible (AC60)", () => {
     await expect(page.getByTestId("promote-confirm")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
     expect((await page.getByTestId("promote-confirm-button").boundingBox())!.height).toBeGreaterThanOrEqual(44);
-    const axe = await new AxeBuilder({ page }).withTags(TAGS).include('[data-testid="composition-library"]').analyze();
+    const axe = await new AxeBuilder({ page }).withTags(TAGS).include("dialog[open]").analyze(); // V4: the dialog
     expect(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
   });
 });

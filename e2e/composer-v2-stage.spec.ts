@@ -16,7 +16,7 @@ import { inflateSync } from "node:zlib";
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { openSample } from "./workspace";
+import { openFromBlock, openNewProject, openSample, showBuildOptions } from "./workspace";
 
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
 const BLOCKS_ON = { enabled: true, references: ["shadcn", "astryx"], blocks: ["records-table", "auth-form", "guide-steps"] };
@@ -60,6 +60,7 @@ async function appearance(page: Page, base: (typeof APPEARANCES)[number]) {
 
 async function newProject(page: Page, name: string, source: "shadcn" | "astryx") {
   await page.getByTestId("nav-projects").click();
+  await openNewProject(page); // V4: the form is in the New project dialog
   await page.getByTestId("new-project-name").fill(name);
   await page.getByTestId(`new-source-${source}`).click();
   await page.getByTestId("new-project-create").click();
@@ -74,6 +75,12 @@ async function compositions(page: Page) {
 
 async function openList(page: Page) {
   if ((await lib(page).getAttribute("data-library")) === "open") return;
+  // V4: a project's Compositions opens on its gallery while it has none (or when the gallery was last shown there); the
+  // gallery is then the list, and holds New composition.
+  // Wait for whichever the workspace shows once the project's list has loaded: the gallery, or the editor's opener.
+  const gallery = page.getByTestId("composition-gallery");
+  await expect(gallery.or(page.getByTestId("empty-open-list")).or(page.getByTestId("toggle-library")).first()).toBeVisible({ timeout: 30_000 });
+  if (await gallery.isVisible()) return;
   if ((await lib(page).getAttribute("data-layout")) === "narrow" && (await lib(page).getAttribute("data-inspector")) === "open") {
     await page.keyboard.press("Escape");
     await expect(lib(page)).toHaveAttribute("data-inspector", "closed");
@@ -435,7 +442,10 @@ test.describe("V2.4 to V2.7 and V2.9, row 24: where a project's compositions are
     [1440, 900],
     [390, 844],
   ] as const) {
-    test(`${w} px: “kept in this browser” is said once, by the bar's marker and the empty state; Export and the vocabulary are said once, under the list`, async ({ page }) => {
+    // V4: the note moved from under the editor's list to the gallery, which is a project's Compositions list (V4.md,
+    // §4). It is still said once wherever it is said: in the gallery, empty or not, and not again in the editor, where
+    // the bar's marker says where compositions are kept.
+    test(`${w} px: “kept in this browser” is said once, by the bar's marker and the gallery's note; Export and the vocabulary are said once, in the gallery`, async ({ page }) => {
       test.setTimeout(150_000);
       await page.setViewportSize({ width: w, height: h });
       await start(page);
@@ -448,7 +458,7 @@ test.describe("V2.4 to V2.7 and V2.9, row 24: where a project's compositions are
       const EXPORT = "The project’s Export does not include compositions or their approvals.";
       const VOCABULARY = /vocabulary changes made in Catalog or Governance do not apply to them/;
 
-      // Empty: the empty state says where they are kept; the bar's marker says it of the project.
+      // Empty: the gallery's note says where they are kept, once; the bar's marker says it of the project.
       await expect(page.getByTestId("scope-label")).toHaveText("This device only");
       await expect(page.getByTestId("scope-label")).toBeVisible();
       // The empty state is drawn once the project's list has loaded: read the text only then.
@@ -458,18 +468,31 @@ test.describe("V2.4 to V2.7 and V2.9, row 24: where a project's compositions are
       await expect(note).toBeVisible();
       await expect(note).toContainText(EXPORT);
       await expect(note).toContainText(VOCABULARY);
-      await expect(note).not.toContainText("Kept in this browser");
+      await expect(page.getByTestId("project-empty")).not.toContainText("Kept in this browser");
 
-      // Populated: the note sits under the list, before anything else in the panel.
+      // In the editor: none of it is said again; the bar's marker stays.
       await newComposition(page, "Notification settings", "preference-settings");
-      await openList(page);
-      await page.getByTestId("view-compositions").click();
-      await expect(note).toBeVisible();
+      await expect(note).toHaveCount(0);
       text = await workspaceText();
       expect(count(text, /kept in this browser/gi)).toBe(0);
+      expect(count(text, /Export does not include compositions/g)).toBe(0);
+      expect(count(text, VOCABULARY)).toBe(0);
+      await expect(page.getByTestId("scope-label")).toBeVisible();
+
+      // Populated: back in the gallery, the note is said once, under its heading, before the cards. On a phone a new
+      // draft opens the inspector's sheet on its checks, which is modal: close it before using the toolbar.
+      if ((await lib(page).getAttribute("data-layout")) === "narrow" && (await lib(page).getAttribute("data-inspector")) === "open") {
+        await page.keyboard.press("Escape");
+        await expect(lib(page)).toHaveAttribute("data-inspector", "closed");
+      }
+      await page.getByTestId("gallery-open").click();
+      await expect(page.getByTestId("composition-gallery")).toBeVisible();
+      await expect(note).toBeVisible();
+      text = await workspaceText();
+      expect(count(text, /kept in this browser/gi)).toBe(1);
       expect(count(text, /Export does not include compositions/g)).toBe(1);
       expect(count(text, VOCABULARY)).toBe(1);
-      expect(await page.getByTestId("library-list").evaluate((list) => list.nextElementSibling?.getAttribute("data-testid"))).toBe("project-scope-note");
+      expect(await note.evaluate((n) => n.nextElementSibling?.classList.contains("cg-grid") ?? false)).toBe(true);
       await expect(page.getByTestId("scope-label")).toBeVisible();
     });
   }
@@ -508,6 +531,7 @@ test.describe("V2.4 and V2.5, row 61: From a block you accepted in Build", () =>
       await start(page, { blocks: true });
       await newProject(page, "Account", "shadcn");
       await page.getByTestId("build-model").selectOption("scripted");
+      await showBuildOptions(page); // V4: Build's settings are behind Options
       await page.getByTestId("build-intent").selectOption("structured-input");
       await page.getByTestId("build-prompt").fill("a sign-in form with email and password");
       await page.getByTestId("build-run").click();
@@ -515,13 +539,13 @@ test.describe("V2.4 and V2.5, row 61: From a block you accepted in Build", () =>
       await page.getByTestId("build-accept-1").click();
       await expect(page.getByTestId("build-accepted-1")).toBeVisible();
       await compositions(page);
-      await openList(page);
+      await openFromBlock(page); // V4: From a block is New composition's, a dialog over the gallery
       const list = page.getByTestId("accepted-list");
       await expect(list).toBeVisible({ timeout: 20_000 });
       await expect(list.getByRole("heading", { name: "From a block you accepted in Build" })).toBeVisible();
       await expect(list).not.toContainText("Surfaces this project accepted in Build");
       await expect(list).toContainText(/Made with the .+ block, v1\./);
-      // Row 24's note applies to the project's compositions: it sits with them, before From a block.
+      // Row 24's note applies to the project's compositions: it sits with them (V4: in the gallery), before From a block.
       expect(await page.getByTestId("project-scope-note").evaluate((n, l) => !!(n.compareDocumentPosition(l!) & Node.DOCUMENT_POSITION_FOLLOWING), await list.elementHandle())).toBe(true);
       await list.locator('[data-testid^="promote-accepted-"]').first().click();
       const confirm = page.getByTestId("promote-confirm");
@@ -550,7 +574,10 @@ test.describe("V2.8: the Checkbox and Switch insert hints", () => {
     const hint = (component: string) => page.getByTestId(`tt-component-${component}`).locator("xpath=..").locator(".cl-picker__hint");
     await expect(hint("shadcn-checkbox")).toContainText("An option to tick. Whether it is ticked is not sent.");
     await expect(hint("shadcn-switch")).toContainText("A setting to turn on or off. Whether it is on is not sent.");
-    for (const c of ["shadcn-checkbox", "shadcn-switch"]) {
+    // V4 review, K1: the Select and the Long text field say the same of theirs (C5.md, rule 4).
+    await expect(hint("shadcn-select")).toContainText("One value from a list of options. Which one is chosen is not sent.");
+    await expect(hint("shadcn-textarea")).toContainText("A field for a few lines of text, labelled. Its text is not sent.");
+    for (const c of ["shadcn-checkbox", "shadcn-switch", "shadcn-select", "shadcn-textarea"]) {
       await expect(hint(c)).not.toContainText("saved with the form");
       await expect(hint(c)).not.toContainText("takes effect");
     }

@@ -14,7 +14,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./a2ui-version";
 import type { Page } from "@playwright/test";
-import { chooseVersion, createDraft, openSample } from "./workspace";
+import { chooseVersion, createDraft, openFromBlock, openSample } from "./workspace";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
@@ -70,9 +70,9 @@ async function add(page: Page, position: string, component: string, label: strin
 const row = (page: Page, id: string) => page.getByTestId(`promotion-row-${id}`);
 async function checkAndApprove(page: Page) {
   await inspector(page);
-  await page.getByTestId("run-checks").click();
-  await expect(page.getByTestId("authoring-bar")).toHaveAttribute("data-state", "pass", { timeout: 20_000 });
-  await page.getByTestId("approve").click();
+  await page.getByTestId("draft-run-checks").click();
+  await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", "pass", { timeout: 20_000 });
+  await page.getByTestId("draft-approve").click();
   await page.getByTestId("approve-confirm-button").click();
 }
 const machine = async (page: Page) => {
@@ -115,6 +115,8 @@ test.describe("local agent-facing discovery", () => {
     await chooseVersion(page, 1);
     expect(await createDraft(page)).toBe(3);
     await inspector(page);
+    // V4.0 (C3): what is left before approval, with its fix, is where the status opens (it was in the Inspector's foot).
+    await page.getByTestId("version-status").click();
     await page.getByTestId("mask-fix").click();
     await checkAndApprove(page);
     await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "3");
@@ -129,7 +131,7 @@ test.describe("local agent-facing discovery", () => {
     await shot(page, "03-corrected-discoverable");
 
     // 4. An unresolved promoted composition is excluded, with what is unresolved.
-    await compositions(page);
+    await openFromBlock(page); // V4: the Sample's blocks are New composition's
     await page.getByTestId("promote-auth-form").click();
     await page.getByTestId("promote-confirm-button").click();
     await expect(page.getByTestId("promotion-details")).toBeVisible();

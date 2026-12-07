@@ -14,7 +14,7 @@ const NAV: BarInput["nav"] = [
 ];
 const base: BarInput = { view: "build", project: { name: "Northwind Benefits Enrollment — Employee Self-Service" }, example: false, system: "shadcn/ui", agent: false, nav: NAV };
 
-describe("the application bar's model (V1)", () => {
+describe("the application bar's model (V1, V4)", () => {
   it("has three contexts: no project, a project, and the Sample", () => {
     expect(barModel({ ...base, view: "projects", project: null }).context).toBe("projects");
     expect(barModel({ ...base, view: "settings", project: null }).context).toBe("projects");
@@ -27,26 +27,46 @@ describe("the application bar's model (V1)", () => {
     expect(barModel({ ...base, view: "library", project: null })).toEqual({ context: "sample" });
   });
 
-  it("keeps all eight destinations, in order, split into the screens and the design system's", () => {
+  it("has three places in a project, Build, Compositions and Design system, each reaching every view it holds (V4)", () => {
     const m = barModel(base);
     if (m.context !== "project") throw new Error("not a project");
-    expect(m.screens.map((d) => d.label)).toEqual(["Build", "Compositions", "Preview", "Surfaces", "Flows"]);
-    expect(m.designSystem.map((d) => d.label)).toEqual(["Catalog", "Governance", "Checks"]);
-    expect([...m.screens, ...m.designSystem].map((d) => d.id)).toEqual(NAV.map((d) => d.id));
+    expect(m.places.map((d) => [d.id, d.label, d.to])).toEqual([
+      ["build", "Build", "build"],
+      ["compositions", "Compositions", "compositions"],
+      ["design-system", "Design system", "inventory"],
+    ]);
   });
 
-  it("adds Repository to the design system's group for an agent project, and nothing else", () => {
+  it("makes the place that holds the view current, whichever of its views is open", () => {
+    const current = (view: string) => {
+      const m = barModel({ ...base, view });
+      if (m.context !== "project") throw new Error("not a project");
+      return m.places.filter((d) => d.current).map((d) => d.id);
+    };
+    for (const view of ["build", "surfaces", "preview", "flows"]) expect(current(view)).toEqual(["build"]);
+    expect(current("compositions")).toEqual(["compositions"]);
+    for (const view of ["inventory", "component", "mapper", "governance", "validate", "repository"]) expect(current(view)).toEqual(["design-system"]);
+    // Projects and Settings are utilities: no place is current there.
+    expect(current("projects")).toEqual([]);
+    expect(current("settings")).toEqual([]);
+  });
+
+  it("keeps three places for an agent project: Repository is one of Design system's views", () => {
     const m = barModel({ ...base, agent: true, system: "Local repository" });
     if (m.context !== "project") throw new Error("not a project");
-    expect(m.designSystem.map((d) => d.id)).toEqual(["inventory", "governance", "validate", "repository"]);
-    expect(m.screens).toHaveLength(5);
+    expect(m.places.map((d) => d.id)).toEqual(["build", "compositions", "design-system"]);
   });
 
-  it("says why Build is not ready, as the old navigation did", () => {
+  it("never disables Build: its Surfaces and Preview stay reachable, and Create says why it cannot build yet", () => {
     const m = barModel({ ...base, agent: true, buildBlocked: "no repository connected" });
     if (m.context !== "project") throw new Error("not a project");
-    expect(m.screens[0]).toEqual({ id: "build", label: "Build", disabled: true, title: "Not ready to build: no repository connected", ariaLabel: "Build — not ready: no repository connected" });
-    expect(m.screens.slice(1).every((d) => !d.disabled)).toBe(true);
+    expect(m.places.every((d) => !d.disabled)).toBe(true);
+  });
+
+  it("leaves Compositions out when the shell has no such destination", () => {
+    const m = barModel({ ...base, nav: NAV.filter((d) => d.id !== "compositions") });
+    if (m.context !== "project") throw new Error("not a project");
+    expect(m.places.map((d) => d.id)).toEqual(["build", "design-system"]);
   });
 
   it("says where the work is kept on the chip: this device for a project, nothing kept for an example", () => {
@@ -68,12 +88,5 @@ describe("the application bar's model (V1)", () => {
     expect(plain.title).toBe(plain.name);
     expect(described.title).toBe("Leave — Requests and approvals");
     expect(same.title).toBe("Leave");
-  });
-
-  it("treats a navigation with no divider as screens only", () => {
-    const m = barModel({ ...base, nav: NAV.map(({ id, label }) => ({ id, label })) });
-    if (m.context !== "project") throw new Error("not a project");
-    expect(m.screens).toHaveLength(8);
-    expect(m.designSystem).toEqual([]);
   });
 });

@@ -118,9 +118,9 @@ test.describe("state authoring walkthrough", () => {
     await page.getByTestId("element-back").click();
     await expect(page.getByTestId("action-flow-release_the_hold")).toContainText("Asked in Cancel hold");
     // 8. Checks pass; approve on this device.
-    await page.getByTestId("run-checks").click();
-    await expect(page.getByTestId("authoring-bar")).toHaveAttribute("data-state", "pass");
-    await page.getByTestId("approve").click();
+    await page.getByTestId("draft-run-checks").click();
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", "pass");
+    await page.getByTestId("draft-approve").click();
     await page.getByTestId("approve-confirm-button").click();
     await expectVersion(page, 5, "device");
     // The approved version is read-only: its states are shown, not editable.

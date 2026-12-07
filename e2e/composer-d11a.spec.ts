@@ -193,7 +193,7 @@ test.describe("D1.1a acceptance", () => {
     expect(unqualified([await page.getByTestId("authoring-notice").innerText()])).toEqual([]);
     await look(`hotel-results draft v${draft}`);
     await page.getByTestId("draft-run-checks").click();
-    await expect(page.getByTestId("version-status")).toHaveText("Draft on this device · checks pass");
+    await expect(page.getByTestId("version-status")).toHaveText("Draft · checks pass");
     await page.getByTestId("draft-approve").click();
     await confirmApproval(page);
     expect(unqualified([await page.getByTestId("authoring-notice").innerText()])).toEqual([]);
@@ -396,7 +396,7 @@ test.describe("D1.1a acceptance", () => {
         await closePanels(page);
       }
       await expect(page.getByTestId("version-status")).toHaveCount(1);
-      await expect(page.getByTestId("version-status")).toHaveText(step === "draft" ? /^Draft on this device/ : a2uiVersion === "0.9.1" ? "Approved in the sample" : `Approved on this device for A2UI ${a2uiVersion}`);
+      await expect(page.getByTestId("version-status")).toHaveText(step === "draft" ? /^Draft · / : a2uiVersion === "0.9.1" ? "Approved in the sample" : `Approved on this device for A2UI ${a2uiVersion}`);
       // Nothing else in the working area says it: not the toolbar, the canvas tools or the canvas's own notes.
       const elsewhere = await page.evaluate((source) => {
         const re = new RegExp(source, "i");
@@ -470,7 +470,7 @@ test.describe("D1.1a acceptance", () => {
     const values = await page.getByTestId("version-menu").getByRole("menuitemradio").evaluateAll((os) => os.map((o) => o.getAttribute("data-testid")!.replace("version-option-", "")));
     expect(values.sort()).toEqual(["1", "2"]);
     await chooseVersion(page, 2);
-    await expect(page.getByTestId("version-status")).toHaveText(/^Draft on this device/);
+    await expect(page.getByTestId("version-status")).toHaveText(/^Draft · /);
     // Kept exactly: the stored record is the one written, and a reload shows the same.
     expect(JSON.parse((await page.evaluate(() => localStorage.getItem("composer.experimental.workspace.drafts")))!).data.drafts[0].summary).toBe("My own wording, kept on this device.");
     await page.reload();

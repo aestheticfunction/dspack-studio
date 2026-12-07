@@ -13,6 +13,7 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { expect, test, type Page } from "@playwright/test";
+import { openNewProject } from "./workspace";
 
 type Json = Record<string, any>;
 const read = (rel: string) => JSON.parse(readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8")) as Json;
@@ -69,6 +70,7 @@ async function stubBeta(page: Page, initial: Reply, answer: (kind: "plan" | "blo
 
 async function newProject(page: Page, name: string, source: "astryx" | "shadcn") {
   await page.getByTestId("nav-projects").click();
+  await openNewProject(page); // V4: the form is in the New project dialog
   await page.getByTestId("new-project-name").fill(name);
   await page.getByTestId(`new-source-${source}`).click();
   await page.getByTestId("new-project-create").click();

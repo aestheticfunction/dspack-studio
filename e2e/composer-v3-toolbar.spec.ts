@@ -19,7 +19,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { chooseVersion, confirmApproval, openSample, openVersionMenu } from "./workspace";
+import { chooseVersion, confirmApproval, openNewProject, openSample, openVersionMenu } from "./workspace";
 
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
 const LONG = "Northwind Benefits Enrollment — Employee Self-Service";
@@ -41,6 +41,7 @@ const settled = (page: Page) => expect(pill(page)).not.toHaveAttribute("data-sta
 
 async function newProject(page: Page, name: string, source: "shadcn" | "astryx") {
   await page.getByTestId("nav-projects").click();
+  await openNewProject(page); // V4: the form is in the New project dialog
   await page.getByTestId("new-project-name").fill(name);
   await page.getByTestId(`new-source-${source}`).click();
   await page.getByTestId("new-project-create").click();
@@ -54,6 +55,12 @@ async function compositions(page: Page) {
 
 async function openList(page: Page) {
   if ((await lib(page).getAttribute("data-library")) === "open") return;
+  // V4: a project's Compositions opens on its gallery while it has none; the gallery is then the list, and holds New
+  // composition.
+  // Wait for whichever the workspace shows once the project's list has loaded: the gallery, or the editor's opener.
+  const gallery = page.getByTestId("composition-gallery");
+  await expect(gallery.or(page.getByTestId("empty-open-list")).or(page.getByTestId("toggle-library")).first()).toBeVisible({ timeout: 30_000 });
+  if (await gallery.isVisible()) return;
   if ((await lib(page).getAttribute("data-layout")) === "narrow" && (await lib(page).getAttribute("data-inspector")) === "open") {
     await page.keyboard.press("Escape");
     await expect(lib(page)).toHaveAttribute("data-inspector", "closed");
@@ -104,7 +111,7 @@ async function northwind(page: Page) {
   await insert(page, "start@1", "shadcn-select", "How often");
   await insert(page, "start@1", "shadcn-switch", "Email me a summary");
   await insert(page, "start@", "card-footer", "Send a test email");
-  await expect(status(page)).toContainText("Draft on this device · not checked");
+  await expect(status(page)).toContainText("Draft · not checked");
   await page.getByTestId("draft-run-checks").click();
   await expect(status(page)).toHaveAttribute("data-checks", "pass");
   await settled(page);
@@ -169,13 +176,13 @@ test.describe("V3.1 and V3.2: one status and one primary action, in the toolbar"
       if (action) await expect(primary).toHaveAttribute("data-testid", action);
       else await expect(primary).toHaveCount(0);
     };
-    await at("Draft on this device · checks pass", "draft-approve");
+    await at("Draft · checks pass", "draft-approve");
     await expect(primary).toHaveText(`Approve for A2UI ${a2uiVersion}…`);
     await insert(page, "start@1", "shadcn-switch", "Email me a summary");
     // An edit makes a new definition, which has not been checked (the words D1.1a gave this state).
-    await at("Draft on this device · not checked", "draft-run-checks");
+    await at("Draft · not checked", "draft-run-checks");
     await primary.click();
-    await at("Draft on this device · checks pass", "draft-approve");
+    await at("Draft · checks pass", "draft-approve");
     await primary.click();
     await confirmApproval(page);
     await at(`Approved on this device for A2UI ${a2uiVersion}`, "create-draft");
@@ -193,7 +200,7 @@ test.describe("V3.1 and V3.2: one status and one primary action, in the toolbar"
     await newProject(page, "Onboarding", "astryx");
     await compositions(page);
     await newComposition(page, "Newsletter sign-up", "data-collection");
-    await expect(toolbar(page).getByTestId("version-status")).toContainText("Draft on this device · 1 example fails");
+    await expect(toolbar(page).getByTestId("version-status")).toContainText("Draft · 1 example fails");
     await expect(toolbar(page).locator('[data-primary="true"]')).toHaveAttribute("data-testid", "draft-show-fails");
     // On a phone, where the status wraps, the count stays with its noun: "1 example fails" is never split across lines.
     await page.setViewportSize({ width: 390, height: 844 });
@@ -380,7 +387,7 @@ test.describe("V3.4: the approval ledger", () => {
     await expect(page.getByTestId("tab-publish")).toHaveCount(0);
     await expect(page.getByRole("tab", { name: /approval/i })).toHaveCount(0);
     // At rest, the standing is read in the toolbar, without opening anything.
-    await expect(status(page)).toContainText("Draft on this device · checks pass");
+    await expect(status(page)).toContainText("Draft · checks pass");
     // The status opens the Checks tab at its Approval section, which says what the Approval tab said.
     await status(page).click();
     await expect(page.getByTestId("tab-checks")).toHaveAttribute("aria-selected", "true");

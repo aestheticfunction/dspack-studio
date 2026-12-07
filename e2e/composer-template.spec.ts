@@ -4,7 +4,7 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { chooseVersion, draftFrom, expectVersion, openSample } from "./workspace";
+import { chooseVersion, draftFrom, expectVersion, openSample, openVersionMenu } from "./workspace";
 
 const NS = "composer.experimental.workspace.";
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
@@ -61,7 +61,7 @@ test.describe("visual template editing", () => {
     await page.getByTestId("content-label-apply").click();
     await expect(page.getByTestId("content-applied")).toContainText("Label changed.");
     await expect(canvas(page).getByRole("button", { name: "Start over" })).toBeVisible();
-    await expect(page.getByTestId("authoring-bar")).toHaveAttribute("data-state", "unchecked");
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", "unchecked");
     // An enum prop from the contract: the button's style.
     await page.getByTestId("content-variant").selectOption("primary");
     await expect(page.getByTestId("content-applied")).toContainText("Variant changed.");
@@ -116,9 +116,9 @@ test.describe("visual template editing", () => {
     await expect(page.getByTestId("action-note")).toContainText("Preview only, not run.");
     await expect(page.getByTestId("action-note")).toContainText("h-");
     // 10. Run checks and approve.
-    await page.getByTestId("run-checks").click();
-    await expect(page.getByTestId("authoring-bar")).toHaveAttribute("data-state", "pass");
-    await page.getByTestId("approve").click();
+    await page.getByTestId("draft-run-checks").click();
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", "pass");
+    await page.getByTestId("draft-approve").click();
     await page.getByTestId("approve-confirm-button").click();
     await expectVersion(page, 5, "device");
     // 11. Withdraw the local approval: the definition does not change.
@@ -298,7 +298,9 @@ test.describe("authoring review corrections (Priority 1)", () => {
     await page.getByTestId("content-label-apply").click();
     await expect(page.getByTestId("tt-undo")).toBeEnabled();
     await page.getByTestId("element-back").click();
-    await page.getByTestId("discard").click();
+    // V4.0 (C1): Discard is the draft's version action, in its version menu.
+    await openVersionMenu(page);
+    await page.getByTestId("version-discard").click();
     await page.getByTestId("discard-confirm-button").click();
     await expect(page.getByTestId("authoring-notice")).toContainText("discarded");
     await page.getByTestId("create-draft").click();
@@ -323,9 +325,9 @@ test.describe("authoring review corrections (Priority 1)", () => {
     await page.getByTestId("content-label-apply").click();
     await expect(page.getByTestId("tt-undo")).toBeEnabled();
     await page.getByTestId("element-back").click();
-    await page.getByTestId("run-checks").click();
-    await expect(page.getByTestId("authoring-bar")).toHaveAttribute("data-state", "pass");
-    await page.getByTestId("approve").click();
+    await page.getByTestId("draft-run-checks").click();
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", "pass");
+    await page.getByTestId("draft-approve").click();
     await page.getByTestId("approve-confirm-button").click();
     await expectVersion(page, 5, "device");
     await expect(page.getByTestId("template-tools")).toHaveCount(0);

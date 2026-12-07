@@ -60,8 +60,8 @@ async function pick(page: Page, componentId: string) {
   await page.mouse.click(p.x, p.y);
 }
 async function runChecks(page: Page, expected: "pass" | "fail") {
-  await page.getByTestId("run-checks").click();
-  await expect(page.getByTestId("authoring-bar")).toHaveAttribute("data-state", expected);
+  await page.getByTestId("draft-run-checks").click();
+  await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", expected);
 }
 
 test.describe("selection: one element shared by the canvas, Structure and the inspector", () => {
@@ -176,7 +176,7 @@ test.describe("authoring: typed input and actions on a draft", () => {
     await page.getByTestId("input-name").fill("arrival");
     await page.getByTestId("input-name").press("Enter");
     await expect(page.getByTestId("element-applied")).toContainText("Renamed “arrival”.");
-    await expect(page.getByTestId("authoring-bar")).toHaveAttribute("data-state", "unchecked");
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", "unchecked");
     await page.getByTestId("input-required").uncheck();
     await expect(page.getByTestId("element-applied")).toContainText("Now optional.");
     // The search button sends the renamed field: the reference followed the rename.
@@ -187,11 +187,13 @@ test.describe("authoring: typed input and actions on a draft", () => {
     await expect(page.getByTestId("input-sensitive")).toBeChecked();
     await expect(page.getByTestId("input-mask")).toBeVisible();
     await runChecks(page, "pass");
+    // V4.0 (C3): what is left before approval, with its fix, is where the status opens (it was in the Inspector's foot).
+    await page.getByTestId("version-status").click();
     await expect(page.getByTestId("approval-blocked")).toContainText("Member number is private, but its field shows what is typed");
-    await expect(page.getByTestId("approve")).toHaveCount(0);
+    await expect(page.getByTestId("draft-approve")).toHaveCount(0);
     await page.getByTestId("mask-fix").click();
     await expect(page.getByTestId("approval-blocked")).toHaveCount(0);
-    await expect(page.getByTestId("authoring-bar")).toHaveAttribute("data-state", "unchecked");
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", "unchecked");
     // 6. Preview: the masked field draws as a password field, and pressing Search shows what it would send.
     await selectOff(page);
     await expect(canvas(page).locator('input[type="password"]')).toHaveCount(1);
@@ -204,7 +206,7 @@ test.describe("authoring: typed input and actions on a draft", () => {
     await expect(note).not.toContainText("SECRET-123");
     // 8. Run checks; 9. approve on this device; reload.
     await runChecks(page, "pass");
-    await page.getByTestId("approve").click();
+    await page.getByTestId("draft-approve").click();
     await page.getByTestId("approve-confirm-button").click();
     await expect(page.getByTestId("authoring-notice")).toContainText(/^Approved on this device for A2UI [0-9.]+: v3 can’t change now/);
     const stored = await storage(page);

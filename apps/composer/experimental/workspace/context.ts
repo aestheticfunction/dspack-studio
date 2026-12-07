@@ -9,7 +9,7 @@
  * sample. So the sample keeps the legacy keys themselves (its store is the browser's, unwrapped), and a project reads
  * and writes only `composer.experimental.workspace.project.<its id>.<kind>`. Nothing is moved, copied or renamed, so
  * there is no migration that could be interrupted, and historical work is never given to whichever project is open.
- * Global records (onboarding, view, appearance, context) are shared by every context.
+ * Global records (onboarding, buildIntro, view, appearance, context) are shared by every context.
  */
 import { NAMESPACE, type KeyValueStore } from "./storage";
 
@@ -26,7 +26,7 @@ export const COMPOSABLE_REFERENCES: readonly ReferenceId[] = ["astryx", "shadcn"
 export const PROJECT_ID = /^[A-Za-z0-9_-]{1,64}$/;
 
 /** The records every context shares. Everything else is per context. */
-export const GLOBAL_KINDS: ReadonlySet<string> = new Set(["onboarding", "view", "appearance", "context"]);
+export const GLOBAL_KINDS: ReadonlySet<string> = new Set(["onboarding", "buildIntro", "view", "appearance", "context"]);
 
 /** One string per context: "sample", or "project:<id>". Never a name or a reference. */
 export const contextKey = (c: WorkspaceContext): string => (c.kind === "sample" ? "sample" : `project:${c.id}`);

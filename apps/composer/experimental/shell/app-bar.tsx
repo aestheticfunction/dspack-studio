@@ -4,11 +4,12 @@
  * V1: one application bar (docs/repositioning/d1-publication/v1-v3/PLAN.md, section 4; NAVIGATION.md, alternative A).
  * Experimental build only: the shell loads it behind the literal flag check, so a default build keeps its header.
  *
- * One grid, in sentence case, with five kinds of item drawn differently:
+ * One grid, in sentence case, with four kinds of item drawn differently:
  * - the project's identity: the Projects crumb, then the project's chip (its name; where its work is kept and what it
  *   draws with);
- * - the project's screens, a group: Build, Compositions, Preview, Surfaces, Flows;
- * - the design system's destinations, a group under a visible label: Catalog, Governance, Checks (and Repository);
+ * - the project's three places (V4, places.ts): Build, Compositions and Design system. Build's views (Create, Surfaces,
+ *   Preview, Flows) and Design system's (Catalog, Governance, Checks, Repository) are reached from the place's own
+ *   toolbar in the page (place-bar.tsx), not from a second row here;
  * - the project's action: Export;
  * - the application's settings, set apart.
  *
@@ -91,7 +92,7 @@ export function AppBar({ input, onProjects, onNavigate, onSettings, onExport }: 
   }, [place]);
   const current = (id: string) => (view === id ? ("page" as const) : undefined);
   const link = (d: BarDestination) => (
-    <button key={d.id} className="ab__link" aria-current={current(d.id)} onClick={() => onNavigate(d.id)} disabled={d.disabled} title={d.title} aria-label={d.ariaLabel} data-testid={`nav-${d.id}`}>
+    <button key={d.id} className="ab__link" aria-current={d.current ? "page" : undefined} onClick={() => onNavigate(d.to)} data-testid={`nav-${d.id}`}>
       {d.label}
     </button>
   );
@@ -129,21 +130,7 @@ export function AppBar({ input, onProjects, onNavigate, onSettings, onExport }: 
       </div>
       {model.context !== "projects" && (
         <nav className="ab__dest" aria-label="Primary">
-          {model.context === "project" && (
-            <>
-              <div className="ab__group" role="group" aria-label="Screens">
-                {model.screens.map(link)}
-              </div>
-              {model.designSystem.length > 0 && (
-                <div className="ab__group" role="group" aria-labelledby="ab-design-system">
-                  <span className="ab__glabel" id="ab-design-system" data-bar-item="">
-                    Design system
-                  </span>
-                  {model.designSystem.map(link)}
-                </div>
-              )}
-            </>
-          )}
+          {model.context === "project" && model.places.map(link)}
           {/* The workspace's place: the Sample's destinations, and the live region that says a version switch. */}
           <div key="slot" id="cl-header-slot" className="ab__slot" ref={slotChanged} />
         </nav>
@@ -380,12 +367,6 @@ const BAR_CSS = `
 .ab__dest[data-more-end] { mask-image: linear-gradient(to left, transparent, #000 32px); }
 .ab__dest[data-more-start][data-more-end] { mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent); }
 .ab__slot { display: contents; }
-.ab__group { display: flex; align-items: center; gap: 2px; flex: none; }
-.ab__group + .ab__group { position: relative; margin-left: 10px; padding-left: 10px; }
-/* The rule between the groups is as tall as the one among the utilities, not the 44 px row: on two rows the row's own
-   height reached up to the chip above it. */
-.ab__group + .ab__group::before { content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: 24px; margin-top: -12px; background: var(--line); }
-.ab__glabel { flex: none; margin: 0 6px 0 4px; font-size: 12px; color: var(--fg-dim); white-space: nowrap; }
 .ab__link { position: relative; display: inline-flex; align-items: center; flex: none; min-height: 44px; padding: 0 10px; background: none; border: 0; border-radius: 4px; color: var(--fg-dim); white-space: nowrap; cursor: pointer; }
 .ab__link[aria-current="page"], .ab__crumb[aria-current="page"], .ab__btn[aria-current="page"] { color: var(--fg); }
 .ab__link[aria-current="page"]::after, .ab__crumb[aria-current="page"]::after, .ab__btn[aria-current="page"]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 6px; height: 2px; border-radius: 1px; background: var(--green-bright); }
