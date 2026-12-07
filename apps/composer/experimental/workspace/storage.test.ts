@@ -111,6 +111,19 @@ describe("schema versioning and recovery", () => {
     expect(readRecord("library", store)).toEqual({ status: "ok", value: prefs });
   });
 
+  it("the library record may say whether Compositions last showed the gallery or a composition, and nothing else new (V4)", () => {
+    const store = memoryStore();
+    const prefs = { composition: "digest", version: 1, scenario: null, state: null, panel: "library" as const };
+    for (const opened of ["gallery", "editor"] as const) {
+      expect(writeRecord("library", { ...prefs, opened }, store)).toEqual({ ok: true });
+      expect(readRecord("library", store)).toEqual({ status: "ok", value: { ...prefs, opened } });
+    }
+    // A record written before V4 has no such field, and reads as it always did.
+    expect(writeRecord("library", prefs, store)).toEqual({ ok: true });
+    expect(readRecord("library", store)).toEqual({ status: "ok", value: prefs });
+    expect(writeRecord("library", { ...prefs, opened: "grid" } as never, store)).toMatchObject({ ok: false });
+  });
+
   it("the first-run record holds one flag and nothing else (D0)", () => {
     const store = memoryStore();
     expect(readRecord("onboarding", store)).toEqual({ status: "missing", value: { dismissed: false } });

@@ -75,7 +75,8 @@ import { MoreTools, VersionMenu, type VersionAction } from "./version-menu";
 import { emptyHistory, plan, record, restoreTracked, settle, type History } from "./undo-history";
 import { applyContent, applyInsert, assignId as assignElementId, contentProblem, moveNode, paletteFor, plainTemplateIssue, removeNode, renameId as renameElementId, SHADCN_OPTION, statesShowing, type Insertable } from "./template-editing";
 import { blankComposition, createComposition, drawnBy } from "./new-composition";
-import { NewComposition } from "./new-composition-form";
+import { FromBlockEmpty, NewCompositionDialog } from "./new-composition-form";
+import { CompositionGallery } from "./gallery-view";
 import { promotionIssues, transitionIssues, uniqueId, type Position } from "@dspack-studio/composer-core/compositions";
 import { definitionDifferences, RULE_LEADS, SAMPLE_NAMES, VERSION_CHANGES } from "./presentation";
 import { browserStore, DEFAULT_PREFS, KEYS, readRecord, writeRecord, type LibraryPrefs, type ReadResult } from "./storage";
@@ -442,6 +443,9 @@ export function LibraryWorkspace({
   const [checking, setChecking] = useState<string | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
   const [confirm, setConfirm] = useState<"discard" | null>(null);
+  // V4: the New composition dialog, and the gallery's heading, where focus goes when the gallery opens.
+  const [creating, setCreating] = useState(false);
+  const galleryHeading = useRef<HTMLHeadingElement>(null);
   /** The version menu's button: where focus returns after a version action that leaves the menu (V4.0, C1). */
   const versionButton = useRef<HTMLButtonElement | null>(null);
   // The approval dialog (D1.1a, item 9): approving a draft, or an approved version for the A2UI version in use. It
@@ -643,9 +647,12 @@ export function LibraryWorkspace({
         // Open on the first composition agents could use (one with an approved version), not on a packaged draft.
         const first = loaded.library.entries.find((e) => e.approved) ?? loaded.library.entries[0];
         const known = stored.value.composition ? loaded.library.get(stored.value.composition, stored.value.version ?? 0) : undefined;
+        // V4: Compositions opens where it was left, the gallery or a composition. A project starts on its gallery; the
+        // Sample on its first composition, where its guide begins.
+        const opened = stored.value.opened ?? (isSample ? "editor" : "gallery");
         const start: LibraryPrefs = known
-          ? stored.value
-          : { ...DEFAULT_PREFS, panel: stored.value.panel, composition: first?.id ?? null, version: first ? (first.approved ?? first.versions[0]!).version : null };
+          ? { ...stored.value, opened }
+          : { ...DEFAULT_PREFS, panel: stored.value.panel, composition: first?.id ?? null, version: first ? (first.approved ?? first.versions[0]!).version : null, opened };
         setPrefs(start);
         // The guide walks the sample's own compositions; a project has none of them (D1.3a).
         const firstRun = isSample && !onboarding.value.dismissed;
@@ -809,15 +816,29 @@ export function LibraryWorkspace({
   const select = (composition: string) => {
     if (!ready) return;
     const entry = ready.loaded.library.entry(composition)!;
-    persist({ ...prefs, composition, version: (entry.approved ?? entry.versions[0]!).version, scenario: null, state: null });
+    persist({ ...prefs, composition, version: (entry.approved ?? entry.versions[0]!).version, scenario: null, state: null, opened: "editor" });
     focusCanvasOnPhone();
+  };
+
+  /** V4: every composition as a gallery, remembered for the next visit; a card opens one in the editor. */
+  const openGallery = () => {
+    setSelectMode(false);
+    persist({ ...prefs, opened: "gallery" });
+    setAnnounce("Showing every composition.");
+    setTimeout(() => galleryHeading.current?.focus(), 0);
+  };
+  const openFromGallery = (composition: string) => {
+    if (!ready) return;
+    const entry = ready.loaded.library.entry(composition)!;
+    persist({ ...prefs, composition, version: (entry.approved ?? entry.versions[0]!).version, scenario: null, state: null, opened: "editor" });
+    setTimeout(() => canvasHeading.current?.focus(), 0);
   };
 
   const takeGuide = (step: (typeof GUIDE)[number]) => {
     // Where the device kept its own version in place of a sample one, the composition's approved version is shown.
     const target = ready?.loaded.library.get(step.composition, step.version) ?? ready?.loaded.library.entry(step.composition)?.approved;
     if (!target) return;
-    persist({ ...prefs, composition: step.composition, version: target.version, scenario: step.scenario, state: null });
+    persist({ ...prefs, composition: step.composition, version: target.version, scenario: step.scenario, state: null, opened: "editor" });
     setAnnounce(step.detail);
     focusCanvasOnPhone();
   };
@@ -1011,7 +1032,7 @@ export function LibraryWorkspace({
     const next = adopt(current, r.loaded);
     readyRef.current = next;
     setReady(next);
-    persist({ ...prefs, composition: r.id, version: r.version, scenario: null, state: null, panel: "inspector" });
+    persist({ ...prefs, composition: r.id, version: r.version, scenario: null, state: null, panel: "inspector", opened: "editor" });
     setTab("design");
     setSelection(null);
     showInspector();
@@ -1045,7 +1066,7 @@ export function LibraryWorkspace({
     }
     readyRef.current = next;
     setReady(next);
-    persist({ ...prefs, composition: r.id, version: 1, scenario: null, state: null, panel: "inspector" });
+    persist({ ...prefs, composition: r.id, version: 1, scenario: null, state: null, panel: "inspector", opened: "editor" });
     setTab("checks");
     setSelection(null);
     setFilter("");
@@ -1954,6 +1975,67 @@ export function LibraryWorkspace({
         }
       : undefined;
 
+  // ---- New composition (V4: a dialog) ------------------------------------------------------------------------
+
+  const newButton = (where: "gallery" | "panel") => (
+    <button className={where === "gallery" ? "sh-btn sh-btn--primary" : "cl-tool"} onClick={() => setCreating(true)} aria-haspopup="dialog" data-testid="new-composition-open">
+      New composition…
+    </button>
+  );
+  /** Close the dialog; after something was made, focus goes to the new draft's heading unless the inspector took it. */
+  const closeCreating = (made: boolean) => {
+    setCreating(false);
+    if (made)
+      setTimeout(() => {
+        const at = document.activeElement;
+        if (!at || at === document.body) canvasHeading.current?.focus();
+      }, 80);
+  };
+  const taken = new Set(ready?.loaded.library.entries.map((e) => e.id) ?? []);
+  const newDialog = creating && ready && (
+    <NewCompositionDialog
+      binding={binding}
+      sample={isSample}
+      create={async (input) => {
+        const p = await createNow(input);
+        if (!p) closeCreating(true);
+        return p;
+      }}
+      fromBlock={
+        isSample ? (
+          blocks && blocks.length > 0 ? (
+            <BlockList
+              blocks={blocks}
+              taken={taken}
+              reference={binding.label}
+              promote={async (b) => {
+                const p = await promoteNow(b);
+                if (!p) closeCreating(true);
+                return p;
+              }}
+            />
+          ) : (
+            <p className="nc-note">{blocks ? "There are no blocks to start from here." : "Reading the blocks…"}</p>
+          )
+        ) : surfaces.length > 0 ? (
+          <AcceptedList
+            surfaces={surfaces}
+            taken={taken}
+            reference={binding.label}
+            promote={async (x) => {
+              const p = await promoteSurfaceNow(x);
+              if (!p) closeCreating(true);
+              return p;
+            }}
+          />
+        ) : (
+          <FromBlockEmpty label={binding.label} />
+        )
+      }
+      onClose={() => closeCreating(false)}
+    />
+  );
+
   // ---- Compositions panel -----------------------------------------------------------------------------------
 
   const libraryPanel = (
@@ -2014,23 +2096,14 @@ export function LibraryWorkspace({
         />
       ) : (
       <>
-      {!isSample && ready.loaded.library.entries.length === 0 ? (
-        <div data-testid="project-empty">
-          <Empty title="No compositions yet">
-            Compositions you make in {context.kind === "project" ? `“${context.name}”` : "this project"} are kept in this browser, for this project only. Start one from scratch
-            {surfaces.length > 0 ? ", or from a block you accepted in Build" : ""}.
-          </Empty>
-        </div>
-      ) : (
-        <>
-          <label className="cl-label" htmlFor="cl-filter">
-            Find a composition
-          </label>
-          <input id="cl-filter" className="af-input" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Name or purpose" />
-        </>
-      )}
-      {!isSample && <NewComposition binding={binding} create={createNow} prominent={ready.loaded.library.entries.length === 0} />}
-      {!isSample && ready.loaded.library.entries.length === 0 ? null : entries.length === 0 ? (
+      {/* V4: a project with no composition opens on the gallery, which says so (project-empty); New composition is a
+          dialog, here and in the gallery, with From a block inside it. */}
+      <label className="cl-label" htmlFor="cl-filter">
+        Find a composition
+      </label>
+      <input id="cl-filter" className="af-input" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Name or purpose" />
+      <div className="cl-new">{newButton("panel")}</div>
+      {entries.length === 0 ? (
         <Empty title="No composition matches">Clear the search to see all {ready.loaded.library.entries.length}.</Empty>
       ) : (
         <ul className="cl-list" data-testid="library-list">
@@ -2055,23 +2128,15 @@ export function LibraryWorkspace({
           })}
         </ul>
       )}
-      {/* D1.3a (AC56, DESIGN.md section 11), V2 row 24: what Export carries and which vocabulary the project's
-          compositions are checked against, under them. Where they are kept is the bar's marker ("This device only"),
-          and the empty state's. Neither fact has another home yet: there is no Export dialog, and Catalog and
-          Governance do not speak of compositions. */}
-      {!isSample && (
-        <p className="cl-dim" data-testid="project-scope-note">
-          The project’s Export does not include compositions or their approvals. They are checked and drawn with {binding.label} as packaged: vocabulary changes made in Catalog or Governance do not apply to them.
-        </p>
-      )}
+      {/* V4: what Export carries and which vocabulary the project's compositions are checked against is said in the
+          gallery, with the compositions (D1.3a, AC56; V2 row 24). */}
       {/* AC33: a sample version the device's own versions keep out is named, never silently dropped or overwritten. */}
       {(ready.loaded.sample?.skipped ?? []).map((x) => (
         <p key={x.key} className="cl-notice cl-notice--warn" data-testid="sample-skipped" data-key={x.key}>
           {skipSentence(x, ready.loaded.library.entry(x.composition)?.versions[0]?.name ?? sentence(humanize(x.composition)))}
         </p>
       ))}
-      {isSample && blocks && <BlockList blocks={blocks} taken={new Set(ready.loaded.library.entries.map((e) => e.id))} reference={binding.label} promote={promoteNow} />}
-      {!isSample && <AcceptedList surfaces={surfaces} taken={new Set(ready.loaded.library.entries.map((e) => e.id))} reference={binding.label} promote={promoteSurfaceNow} />}
+      {/* V4: blocks are promoted from New composition's From a block, with the same confirmation (newDialog). */}
       {/* The list comes first; the guide follows it, compact, and can be put away and brought back (D0.1). The guide and
           the Corpus are the sample's (D1.3a). */}
       {!isSample ? null : guide ? (
@@ -2341,6 +2406,12 @@ export function LibraryWorkspace({
           ];
   /** The version menu's rows, newest first, each with its standing ("Approved in the sample", "Draft"): W1 notes 3 and 4. */
   const versionRows = entry ? [...entry.versions].reverse().map((v) => ({ version: v.version, standing: shortStanding(v) })) : [];
+  /** V4: back to every composition, as the gallery. A view control, beside the panels'. */
+  const galleryTool = (
+    <button className="cl-tool cl-gallery-tool" onClick={openGallery} aria-label="All compositions" title="All compositions" data-testid="gallery-open">
+      <Icon name="gallery" />
+    </button>
+  );
   const panelGroup = (className: string) => (
     <div className={className} role="group" aria-label="Panels">
       {(["library", "inspector"] as Panel[]).map(toggleButton)}
@@ -2393,8 +2464,11 @@ export function LibraryWorkspace({
       )}
       {layout === "narrow" ? (
         // Both panel buttons end the toolbar, as on wider screens, so the version menu, the status and the primary
-        // action are the first Tab stops after the application bar (AC14).
-        panelGroup("cl-vbar__panels")
+        // action are the first Tab stops after the application bar (AC14). V4: the gallery's button is before them.
+        <div className="cl-vbar__end">
+          {galleryTool}
+          {panelGroup("cl-vbar__panels")}
+        </div>
       ) : (
         // The toolbar's own tools end the row: More, then the panels. The canvas tools (Select, and Undo and Redo while
         // the inspector is closed) stay on the examples' line, beside the examples they act on (C2, D1.1a review).
@@ -2404,6 +2478,7 @@ export function LibraryWorkspace({
             {runChecksTool(primary?.id)}
             {testButton}
           </MoreTools>
+          {galleryTool}
           {panelGroup("cl-toolbar__panels")}
         </div>
       )}
@@ -3363,7 +3438,7 @@ export function LibraryWorkspace({
               open={(r: ConnectedReference, why: string) => {
                 // Exactly this version: the Agents view calls this only when the device holds this number with this
                 // content. Its Publish panel, in the A2UI version the answer was for (the one in view).
-                persist({ ...prefs, composition: r.composition, version: r.version, scenario: null, state: null, panel: "inspector" });
+                persist({ ...prefs, composition: r.composition, version: r.version, scenario: null, state: null, panel: "inspector", opened: "editor" });
                 setLeftView("compositions");
                 setTab("publish");
                 setDestination("library");
@@ -3402,13 +3477,13 @@ export function LibraryWorkspace({
               return v ? standingOf(v).short : "";
             }}
             open={(composition, version) => {
-              persist({ ...prefs, composition, version, scenario: null, state: null });
+              persist({ ...prefs, composition, version, scenario: null, state: null, opened: "editor" });
               setLeftView("compositions");
               setDestination("library");
             }}
             openAny={(composition, version) => {
               // Where its reasons can be addressed: the Publish panel of that exact version (T10).
-              persist({ ...prefs, composition, version, scenario: null, state: null, panel: "inspector" });
+              persist({ ...prefs, composition, version, scenario: null, state: null, panel: "inspector", opened: "editor" });
               setLeftView("compositions");
               setTab("publish");
               setDestination("library");
@@ -3455,7 +3530,7 @@ export function LibraryWorkspace({
           withdraw={withdrawExact}
           openInLibrary={(target) => {
             // The exact composition and version, with its inspector open, where its state and fixes are (T2, T10).
-            persist({ ...prefs, composition: target.composition, version: target.version, scenario: null, state: null, panel: "inspector" });
+            persist({ ...prefs, composition: target.composition, version: target.version, scenario: null, state: null, panel: "inspector", opened: "editor" });
             setLeftView("compositions");
             setTab("design");
             setDestination("library");
@@ -3504,6 +3579,59 @@ export function LibraryWorkspace({
     );
   };
 
+  // V4: the gallery, where Compositions opens for a project and wherever a designer last left it.
+  const galleryOn = destination === "library" && (prefs.opened === "gallery" || (!isSample && ready.loaded.library.entries.length === 0));
+  if (galleryOn)
+    return (
+      <Frame layout={layout} mode="flow" top={headerHeight} sample={isSample} open={{ library: false, inspector: false }}>
+        {header}
+        <CompositionGallery
+          entries={ready.loaded.library.entries}
+          reference={binding.referenceId}
+          label={binding.label}
+          governor={ready.governors.get("none")!}
+          a2uiVersion={a2uiVersion}
+          facts={(v) => {
+            const check = ready.checks.get("none")?.get(versionKey(v.id, v.version));
+            return { withdrawn: isWithdrawn(v), checksPass: check ? !!check.approval : undefined };
+          }}
+          versionBadges={(e) =>
+            e.versions.map((v) => (
+              <span key={v.version} className={`cl-badge${badgeOk(v) ? " cl-badge--ok" : ""}`}>
+                v{v.version} · {shortStanding(v)}
+              </span>
+            ))
+          }
+          open={openFromGallery}
+          newButton={newButton("gallery")}
+          heading="Compositions"
+          intro={
+            isSample
+              ? `The Sample’s screens, drawn with ${binding.label}. Open one to see it with its example data, its checks and its versions.`
+              : `Reusable screens for “${context.kind === "project" ? context.name : "this project"}”. An agent fills each with data, and every result is checked against ${binding.label}’s rules before anyone sees it.`
+          }
+          scopeNote={
+            isSample ? undefined : (
+              <p className="cg-scope" data-testid="project-scope-note">
+                Kept in this browser, for this project only. The project’s Export does not include compositions or their approvals. They are checked and drawn with {binding.label} as packaged: vocabulary changes made in Catalog or Governance do not apply to them.
+              </p>
+            )
+          }
+          empty={
+            <div className="cg-empty" data-testid="project-empty">
+              <h2 className="cg-empty__title">No compositions yet</h2>
+              <p>Start one blank, with a name and what its first screen is for, or from a block you accepted in Build. Its checks run as it opens, and nothing is approved until you approve it.</p>
+            </div>
+          }
+          headingRef={galleryHeading}
+        />
+        {newDialog}
+        <div className="cl-sr" aria-live="polite">
+          {announce}
+        </div>
+      </Frame>
+    );
+
   return (
     <CheckRun.Provider value={checkRun}>
     <Frame layout={layout} mode={frameMode} top={headerHeight} sample={isSample} open={open} paired={paired} dest="library" widths={resizable ? { library: panelWidth.library === null ? null : sizeOf("library"), inspector: panelWidth.inspector === null ? null : sizeOf("inspector") } : undefined}>
@@ -3532,6 +3660,7 @@ export function LibraryWorkspace({
           isSample={isSample}
         />
       )}
+      {newDialog}
       {confirm === "discard" && definition?.status === "draft" && (
         <DiscardDialog
           version={definition.version}
@@ -4507,10 +4636,12 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
    of the first row, so a long status never pushes them onto a row of their own. */
 .cl[data-layout="narrow"] .cl-vbar { padding: 4px max(16px, env(safe-area-inset-left)) 2px; gap: 4px 6px; }
 .cl[data-layout="narrow"] .cl-vbar__head { display: flex; align-items: center; gap: 6px; flex: 0 1 auto; min-width: 0; }
-.cl[data-layout="narrow"] .cl-vbar__panels { display: flex; gap: 6px; margin-left: auto; flex: none; }
+.cl[data-layout="narrow"] .cl-vbar__panels { display: flex; gap: 6px; flex: none; }
+.cl[data-layout="narrow"] .cl-vbar__end { gap: 6px; margin-left: auto; flex: none; }
+/* V4: the gallery's button joins the panels' at the end of the first row (three 44 px buttons and their gaps). */
 @container vbar (max-width: 560px) {
-  .cl[data-layout="narrow"] .cl-vbar__head { flex: 1 0 calc(100% - 106px); order: -2; }
-  .cl[data-layout="narrow"] .cl-vbar__panels { order: -1; margin-left: 0; }
+  .cl[data-layout="narrow"] .cl-vbar__head { flex: 1 0 calc(100% - 156px); order: -2; }
+  .cl[data-layout="narrow"] .cl-vbar__end { order: -1; margin-left: 0; }
 }
 /* The status sentence gives way here too: it shares its row with the primary action whatever its length and the
    platform's text metrics (hinted text is a few pixels wider), wrapping inside its own 44 px pill, so the action

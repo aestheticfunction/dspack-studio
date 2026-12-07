@@ -13,6 +13,8 @@ export const ICON_NAMES = [
   "add", "up", "down", "move-to", "remove", "undo", "redo", "more", "chevron", "check",
   // The view controls.
   "select", "fit", "panel-left", "panel-right", "panels-both",
+  // V4: back to every composition, as a gallery.
+  "gallery",
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];

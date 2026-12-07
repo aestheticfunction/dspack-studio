@@ -56,6 +56,8 @@ export interface LibraryPrefs {
   state: string | null;
   /** Which side panel was open: the rest of the layout follows the viewport. */
   panel: "library" | "inspector";
+  /** V4: whether Compositions last showed the gallery or a composition; absent, the context's own default. */
+  opened?: "gallery" | "editor";
 }
 
 export const DEFAULT_PREFS: LibraryPrefs = { composition: null, version: null, scenario: null, state: null, panel: "library" };
@@ -196,10 +198,13 @@ const nullableVersion = (v: unknown) => v === null || (Number.isSafeInteger(v) &
 /** Each validator returns the value, rebuilt from the fields it allows, or a reason. Unknown fields are refused. */
 const VALIDATE: { [K in RecordKind]: (data: unknown) => { ok: true; value: Shapes[K] } | { ok: false; reason: string } } = {
   library(data) {
-    if (!isObject(data) || !onlyKeys(data, ["composition", "version", "scenario", "state", "panel"])) return { ok: false, reason: "library: not the preferences shape" };
+    if (!isObject(data) || !onlyKeys(data, ["composition", "version", "scenario", "state", "panel", "opened"])) return { ok: false, reason: "library: not the preferences shape" };
     if (!nullableId(data.composition) || !nullableVersion(data.version) || !nullableId(data.scenario) || !nullableId(data.state)) return { ok: false, reason: "library: a selection field is invalid" };
     if (data.panel !== "library" && data.panel !== "inspector") return { ok: false, reason: "library: panel is invalid" };
-    return { ok: true, value: { composition: data.composition as string | null, version: data.version as number | null, scenario: data.scenario as string | null, state: data.state as string | null, panel: data.panel } };
+    if (data.opened !== undefined && data.opened !== "gallery" && data.opened !== "editor") return { ok: false, reason: "library: opened is invalid" };
+    const value: LibraryPrefs = { composition: data.composition as string | null, version: data.version as number | null, scenario: data.scenario as string | null, state: data.state as string | null, panel: data.panel };
+    if (data.opened !== undefined) value.opened = data.opened;
+    return { ok: true, value };
   },
   approvals(data) {
     if (!isObject(data) || !onlyKeys(data, ["records"]) || !Array.isArray(data.records)) return { ok: false, reason: "approvals: not the records shape" };
