@@ -29,7 +29,7 @@ export function PlacePage({ view, agent, onNavigate, children }: PlacePageProps)
       {views && (
         <div className="pl" data-testid="place-bar" data-place={place}>
           <div className="pl__in">
-            <nav className="pl__seg" aria-label={place === "build" ? "Build" : "Design system"}>
+            <nav className="pl__seg" aria-label={place === "build" ? "Build views" : "Design system views"}>
               {views.map((v) => (
                 <button key={v.id} className="pl__opt" aria-current={current === v.id ? "page" : undefined} onClick={() => onNavigate(v.id)} data-testid={v.testId}>
                   {v.label}
@@ -56,6 +56,6 @@ const PLACE_CSS = `
 .pl__opt:hover { color: var(--fg); }
 .pl__opt[aria-current="page"] { background: var(--bg-2); color: var(--fg); font-weight: 600; box-shadow: inset 0 0 0 1px var(--line); }
 .pl__opt:focus-visible { outline: 2px solid var(--green-bright); outline-offset: -2px; }
-@media (max-width: 480px) { .pl__seg { width: 100%; } .pl__opt { flex: 1 1 auto; justify-content: center; padding: 0 10px; } }
+@media (max-width: 480px) { .pl__seg { width: 100%; } .pl__opt { flex: 1 1 auto; justify-content: center; min-height: 44px; padding: 0 10px; } }
 @media (forced-colors: active) { .pl__opt[aria-current="page"] { outline: 2px solid CanvasText; outline-offset: -2px; } }
 `;

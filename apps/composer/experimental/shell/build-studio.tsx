@@ -112,6 +112,25 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
     }
   }, [flowPlan]);
 
+  // V4.1 (K5): a new result is brought into view and takes focus, wherever the build was started from (the prompt, the
+  // Build button, a starter, Starting points), so it is never off screen and focus never falls to the page. Results the
+  // studio already had when it opened are left where they are.
+  const seenTurns = useRef(buildTurns.length);
+  const newestTurn = buildTurns.at(-1)?.id;
+  useEffect(() => {
+    if (buildTurns.length <= seenTurns.current) {
+      seenTurns.current = buildTurns.length;
+      return;
+    }
+    seenTurns.current = buildTurns.length;
+    if (newestTurn === undefined) return;
+    const el = document.querySelector<HTMLElement>(`[data-testid="build-turn-${newestTurn}"]`);
+    if (!el) return;
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+    el.scrollIntoView({ block: "start" });
+    el.focus({ preventScroll: true });
+  }, [buildTurns.length, newestTurn]);
+
   const intoFlowStep = useMemo<StepBinding | undefined>(() => {
     const at = intoStepKey.indexOf("/");
     return at <= 0 ? undefined : { flowId: intoStepKey.slice(0, at), stepId: intoStepKey.slice(at + 1) };
@@ -128,12 +147,15 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
   const startScreen = (s: ScreenStarter) => {
     if (buildBusy) return;
     setKind("surface");
+    // V4.1 (K5): Starting points close once one is chosen, and the new result takes focus where it appears (below).
+    setMoreOpen(false);
     void runBuild({ goal: s.prompt, modelRef: activeModel, refine: false, intentOverride: s.intent });
     promptRef.current?.focus();
   };
 
   const startJourney = (j: JourneyStarter) => {
     if (planBusy || flowBuild?.running) return;
+    setMoreOpen(false);
     focusPlan.current = true;
     setFlowComposition((c) => ({ ...c, mode: "flow", goal: j.goal, plan: journeyPlan(j), planCalls: [], build: null }));
   };
@@ -224,19 +246,20 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
   const availability = replayOnly ? (
     <div className={`bs-avail${started ? " bs-avail--compact" : ""}`} role="note" data-testid="availability-build">
       <span className="bs-avail__mark" aria-hidden="true" />
-      <div>
-        <p className="bs-avail__title">Live AI generation is off here.</p>
+      <div className="bs-avail__body">
+        <p className="bs-avail__title">{started ? "No model is connected." : "No model is connected, so your own words build an example."}</p>
         {started ? (
           <p className="bs-avail__text">Each build replays {system}&rsquo;s closest worked example through the full checks; it does not follow your exact words.</p>
         ) : (
-          <p className="bs-avail__text">
-            You can still see how Composer works. A build replays {system}&rsquo;s closest worked example through the same checks a
-            generated screen goes through, so it shows what you would get without following your exact words.{" "}
-            <button type="button" className="bs-link" onClick={() => onNavigate("settings")} data-testid="availability-settings">
+          <>
+            <p className="bs-avail__text">
+              The starting points above build now, through the same checks a generated screen goes through. A request typed here builds {system}&rsquo;s closest
+              worked example instead of following your words.
+            </p>
+            <button type="button" className="sh-btn sh-btn--quiet bs-avail__go" onClick={() => onNavigate("settings")} data-testid="availability-settings">
               {agentUp ? "Choose a local model in Settings" : "Connect a local model in Settings"}
-            </button>{" "}
-            to build from your own words.
-          </p>
+            </button>
+          </>
         )}
       </div>
     </div>
@@ -285,11 +308,19 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
         )}
         {tourStep === 3 && (
           <>
-            <p className="bs-tour__title">Where kept screens go</p>
-            <p className="bs-tour__text">Everything you keep is in Surfaces, ready to preview or to put into a journey under Flows.</p>
-            <button type="button" className="sh-btn" onClick={() => onNavigate("surfaces")} data-testid="build-tour-surfaces">
-              Open Surfaces
-            </button>
+            <p className="bs-tour__title">Where your work goes next</p>
+            <p className="bs-tour__text">
+              Screens you keep are in Surfaces, to preview or to put into a journey. When a screen is worth reusing, start a composition for it in Compositions: an
+              agent fills it with different data, and each version is approved before agents use it.
+            </p>
+            <div className="bs-tour__actions">
+              <button type="button" className="sh-btn" onClick={() => onNavigate("compositions")} data-testid="build-tour-compositions">
+                Open Compositions
+              </button>
+              <button type="button" className="sh-btn sh-btn--quiet" onClick={() => onNavigate("surfaces")} data-testid="build-tour-surfaces">
+                Open Surfaces
+              </button>
+            </div>
           </>
         )}
       </div>
@@ -422,7 +453,8 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
                 Refine
               </button>
             )}
-            <button type="button" className="sh-btn sh-btn--primary" disabled={buildBusy || !prompt.trim()} onClick={() => submit(false)} aria-label="Build a governed surface for this goal" data-testid="build-run">
+            {/* V4.1 (K5): aria-disabled, not disabled, so pressing Build never drops focus to the page; submit() refuses. */}
+            <button type="button" className="sh-btn sh-btn--primary" aria-disabled={buildBusy || !prompt.trim()} onClick={() => submit(false)} aria-label="Build a governed surface for this goal" data-testid="build-run">
               {buildBusy ? "Building…" : "Build"}
             </button>
           </>
@@ -543,7 +575,7 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
                 {s.name}
               </button>
             </h3>
-            <p className="bs-card__meta">{s.intentName}</p>
+            <p className="bs-card__meta">{s.subtitle}</p>
           </div>
         </li>
       ))}
@@ -602,6 +634,84 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
         }`
       : "";
 
+  const examples = (
+    <section className={`bs-section${replayOnly ? " bs-section--lead" : ""}`} aria-labelledby={`${ids}-ex`}>
+      <h2 className="bs-h2" id={`${ids}-ex`}>
+        Start from an example
+      </h2>
+      {starterNote}
+      {starterGrid}
+      {unavailableNote}
+    </section>
+  );
+  const journeysSection = journeyGrid && (
+    <section className="bs-section" aria-labelledby={`${ids}-jr`}>
+      <h2 className="bs-h2" id={`${ids}-jr`}>
+        Or outline a whole journey
+      </h2>
+      <p className="bs-sub">An outline of several screens, written in advance for {system}. You edit it before anything is built.</p>
+      {journeyGrid}
+    </section>
+  );
+  const intro = (
+    <>
+      {introHidden === false && (
+        <section className="bs-intro" data-testid="build-intro" aria-labelledby={`${ids}-intro`}>
+          <div className="bs-intro__head">
+            <h2 className="bs-h2" id={`${ids}-intro`}>
+              How Build works
+            </h2>
+            <button type="button" className="sh-btn sh-btn--quiet" onClick={() => hideIntro(true)} data-testid="build-intro-dismiss">
+              Hide
+            </button>
+          </div>
+          <ol className="bs-intro__steps">
+            <li>
+              <span className="bs-intro__n" aria-hidden="true">
+                1
+              </span>
+              <p className="bs-intro__title">Describe it</p>
+              <p className="bs-intro__text">Say what the screen is for, in your own words, or start from an example.</p>
+            </li>
+            <li>
+              <span className="bs-intro__n" aria-hidden="true">
+                2
+              </span>
+              <p className="bs-intro__title">Built from {system}, then checked</p>
+              <p className="bs-intro__text">Only the design system&rsquo;s own components are used, and every result is checked against its rules.</p>
+            </li>
+            <li>
+              <span className="bs-intro__n" aria-hidden="true">
+                3
+              </span>
+              <p className="bs-intro__title">Keep what&rsquo;s right</p>
+              <p className="bs-intro__text">Accept a result to add it to the project&rsquo;s surfaces. Nothing is kept until you do.</p>
+            </li>
+          </ol>
+          {tourStarter && !tour && (
+            <button type="button" className="sh-btn" onClick={startTour} data-testid="build-tour-start">
+              Walk me through a first build
+            </button>
+          )}
+        </section>
+      )}
+      {introHidden === true && (
+        <p className="bs-sub">
+          <button type="button" className="bs-link" onClick={() => hideIntro(false)} data-testid="build-intro-show">
+            How Build works
+          </button>
+        </p>
+      )}
+    </>
+  );
+  const composing = (
+    <>
+      {tourPart}
+      {composerBox}
+      {availability}
+    </>
+  );
+
   return (
     <section className={`bs${started ? " bs--working" : ""}`} data-testid={started ? "build-workspace" : "build-home"} aria-labelledby={`${ids}-h1`}>
       <style>{SHELL_CSS + STUDIO_CSS}</style>
@@ -614,28 +724,45 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
           <button type="button" className="sh-btn sh-btn--quiet bs-head__more" aria-expanded={moreOpen} onClick={() => setMoreOpen((o) => !o)} data-testid="build-show-starters">
             Starting points
           </button>
+          {/* V4.1 (K4): how exploring here relates to reusable work, and the way there. The walkthrough's last step says
+              the same, so the two are never shown together. */}
+          {!tour && (
+          <p className="bs-bridge" data-testid="build-bridge">
+            Build is for exploring. When a screen is worth reusing, start a composition for it: an agent fills it with different data, and each version is
+            approved before agents use it.{" "}
+            <button type="button" className="bs-link" onClick={() => onNavigate("compositions")}>
+              Open Compositions
+            </button>
+          </p>
+          )}
         </header>
       ) : (
         <header className="bs-hero">
           <h1 className="bs-title" id={`${ids}-h1`}>
             What would you like to make?
           </h1>
-          <p className="bs-lead">
-            Describe a screen, or a journey across several, in your own words. Composer builds it from {system}&rsquo;s own components and checks it against the
-            system&rsquo;s rules before you keep anything.
-          </p>
+          {replayOnly ? (
+            <p className="bs-lead">
+              Start from one of {system}&rsquo;s worked examples. Composer builds it from the system&rsquo;s own components and checks it against its rules as you
+              watch. Nothing is kept until you accept it.
+            </p>
+          ) : (
+            <p className="bs-lead">
+              Describe a screen, or a journey across several, in your own words. Composer builds it from {system}&rsquo;s own components and checks it against the
+              system&rsquo;s rules before you keep anything.
+            </p>
+          )}
         </header>
       )}
-
-      {tourPart}
-      {composerBox}
-      {availability}
+      {/* One live region, in one place in every state, so the change from the first visit to the working view does not
+          remount it and lose an announcement. */}
       <p role="status" aria-live="polite" className="bs-status" data-testid="build-status">
         {statusText}
       </p>
 
       {started ? (
         <>
+          {composing}
           {moreOpen && (
             <div className="bs-more" data-testid="build-more">
               <h2 className="bs-h2">Start from an example</h2>
@@ -657,73 +784,26 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
             ))}
           </div>
         </>
+      ) : replayOnly ? (
+        // V4.1 (K3): with no model connected, what works comes first: the starting points, then a journey outline, then
+        // the prompt with what it does here, then how Build works.
+        <>
+          {examples}
+          {journeysSection}
+          <section className="bs-section" aria-labelledby={`${ids}-own`}>
+            <h2 className="bs-h2" id={`${ids}-own`}>
+              Or describe your own
+            </h2>
+            {composing}
+          </section>
+          {intro}
+        </>
       ) : (
         <>
-          {introHidden === false && (
-            <section className="bs-intro" data-testid="build-intro" aria-labelledby={`${ids}-intro`}>
-              <div className="bs-intro__head">
-                <h2 className="bs-h2" id={`${ids}-intro`}>
-                  How Build works
-                </h2>
-                <button type="button" className="sh-btn sh-btn--quiet" onClick={() => hideIntro(true)} data-testid="build-intro-dismiss">
-                  Hide
-                </button>
-              </div>
-              <ol className="bs-intro__steps">
-                <li>
-                  <span className="bs-intro__n" aria-hidden="true">
-                    1
-                  </span>
-                  <p className="bs-intro__title">Describe it</p>
-                  <p className="bs-intro__text">Say what the screen is for, in your own words, or start from an example below.</p>
-                </li>
-                <li>
-                  <span className="bs-intro__n" aria-hidden="true">
-                    2
-                  </span>
-                  <p className="bs-intro__title">Built from {system}, then checked</p>
-                  <p className="bs-intro__text">Only the design system&rsquo;s own components are used, and every result is checked against its rules.</p>
-                </li>
-                <li>
-                  <span className="bs-intro__n" aria-hidden="true">
-                    3
-                  </span>
-                  <p className="bs-intro__title">Keep what&rsquo;s right</p>
-                  <p className="bs-intro__text">Accept a result to add it to the project&rsquo;s surfaces. Nothing is kept until you do.</p>
-                </li>
-              </ol>
-              {tourStarter && !tour && (
-                <button type="button" className="sh-btn" onClick={startTour} data-testid="build-tour-start">
-                  Walk me through a first build
-                </button>
-              )}
-            </section>
-          )}
-          {introHidden === true && (
-            <p className="bs-sub">
-              <button type="button" className="bs-link" onClick={() => hideIntro(false)} data-testid="build-intro-show">
-                How Build works
-              </button>
-            </p>
-          )}
-
-          <section className="bs-section" aria-labelledby={`${ids}-ex`}>
-            <h2 className="bs-h2" id={`${ids}-ex`}>
-              Start from an example
-            </h2>
-            {starterNote}
-            {starterGrid}
-            {unavailableNote}
-          </section>
-          {journeyGrid && (
-            <section className="bs-section" aria-labelledby={`${ids}-jr`}>
-              <h2 className="bs-h2" id={`${ids}-jr`}>
-                Or outline a whole journey
-              </h2>
-              <p className="bs-sub">An outline of several screens, written in advance for {system}. You edit it before anything is built.</p>
-              {journeyGrid}
-            </section>
-          )}
+          {composing}
+          {intro}
+          {examples}
+          {journeysSection}
         </>
       )}
     </section>
@@ -817,12 +897,17 @@ const STUDIO_CSS = `
 .bs-avail--compact .bs-avail__title { display: inline; margin-right: 6px; }
 .bs-avail--compact .bs-avail__text { display: inline; font-size: 13px; color: var(--fg-dim); }
 .bs-status { min-height: 20px; margin: 8px 0 0; font-size: 13px; color: var(--fg-dim); }
+.bs-status:empty { min-height: 0; margin: 0; }
+.bs-avail__body { display: grid; gap: 6px; justify-items: start; min-width: 0; }
+.bs-avail__go { margin: 2px 0 0 -10px; padding: 0 10px; color: var(--green-bright); }
+.bs-bridge { flex: 1 1 100%; margin: 2px 0 0; font-size: 13px; line-height: 1.5; color: var(--fg-dim); max-width: 92ch; }
 
 .bs-tour { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 16px; margin: 0 0 12px; padding: 12px 14px; background: var(--bg-2); border: 1px solid var(--green); border-radius: 10px; }
 .bs-tour__count { flex: none; margin: 2px 0 0; font-size: 12px; font-weight: 600; color: var(--green-bright); white-space: nowrap; }
 .bs-tour__body { flex: 1 1 320px; display: grid; gap: 6px; justify-items: start; }
 .bs-tour__title { margin: 0; font-size: 14px; font-weight: 600; color: var(--fg); }
 .bs-tour__text { margin: 0; font-size: 14px; line-height: 1.5; color: var(--fg-body); max-width: 70ch; }
+.bs-tour__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .bs-intro { margin: 28px 0 0; padding: 18px 20px 20px; background: var(--bg-1); border: 1px solid var(--line); border-radius: 12px; }
 .bs-intro__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
@@ -833,6 +918,8 @@ const STUDIO_CSS = `
 .bs-intro__text { margin: 0; font-size: 14px; line-height: 1.5; color: var(--fg-dim); }
 
 .bs-section { margin: 36px 0 0; }
+.bs-section--lead { margin-top: 4px; }
+.bs-section > .bs-h2 + .bs-compose { margin-top: 10px; }
 .bs-more { margin: 18px 0 8px; padding: 16px 0 4px; border-top: 1px solid var(--line); }
 .bs-more .bs-h2 + .bs-sub { margin-bottom: 12px; }
 .bs-more .bs-grid + .bs-h2 { margin-top: 24px; }
@@ -874,7 +961,12 @@ const STUDIO_CSS = `
    composition stage's rule (library.tsx, .cl-frame), applied to Build's results and pictures. */
 .bs [data-project-canvas][data-design-system] > *, .bs [data-project-canvas][data-astryx-canvas] > * { --fg: currentColor; --line: color-mix(in srgb, currentColor 32%, transparent); --bg-1: color-mix(in srgb, currentColor 5%, transparent); }
 .bs-turns { margin-top: 8px; }
-.bs-turns > article { padding: 18px 0 !important; }
+.bs-turns > article { padding: 18px 0 !important; scroll-margin-top: 120px; }
+/* V4.1 (K5): the newest result is first; it is always tall enough to be scrolled to the top, so its picture comes into
+   view with it even while it is the only one and is still drawing. */
+.bs-turns > article:first-child { min-height: calc(100vh - 140px); }
+.bs-turns > article:focus { outline: none; }
+.bs-turns > article:focus-visible { outline: 2px solid var(--green-bright); outline-offset: 4px; border-radius: 4px; }
 
 @media (max-width: 760px) {
   .bs-step__fields { grid-template-columns: minmax(0, 1fr); }
@@ -887,6 +979,7 @@ const STUDIO_CSS = `
   .bs-compose__hint { display: none; }
   .bs-prompt { min-height: 64px; font-size: 16px; }
   .bs-compose__bar .sh-btn--primary { flex: 1 1 auto; }
+  .bs-kind [role="radio"], .bs-select, .bs-opt { min-height: 44px; }
   .bs-grid { grid-template-columns: minmax(0, 1fr); }
   .bs-step { grid-template-columns: auto minmax(0, 1fr); }
   .bs-step__actions { grid-column: 2; }

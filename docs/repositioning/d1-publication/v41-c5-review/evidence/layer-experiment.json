@@ -1,0 +1,623 @@
+[
+ {
+  "page": "projects-with-project",
+  "variant": "proposed",
+  "order": [
+   "reset",
+   "astryx",
+   "theme",
+   "base",
+   "components",
+   "utilities",
+   "properties",
+   "astryx-base"
+  ],
+  "elements": 194,
+  "changedBy": {},
+  "samples": {}
+ },
+ {
+  "page": "projects-with-project",
+  "variant": "minimal",
+  "order": [
+   "properties",
+   "theme",
+   "reset",
+   "astryx-base",
+   "utilities"
+  ],
+  "elements": 194,
+  "changedBy": {},
+  "samples": {}
+ },
+ {
+  "page": "build-first-shadcn",
+  "variant": "proposed",
+  "order": [
+   "reset",
+   "astryx",
+   "theme",
+   "base",
+   "components",
+   "utilities",
+   "properties",
+   "astryx-base"
+  ],
+  "elements": 757,
+  "changedBy": {
+   "chrome": 1,
+   "shadcn": 234
+  },
+  "samples": {
+   "chrome": [
+    {
+     "el": "section#build-home>section>ul#build-starters>li",
+     "cls": "bs-card",
+     "changed": [
+      "border-block-end-color: rgb(52, 52, 44) -> rgb(43, 43, 36)",
+      "border-block-start-color: rgb(52, 52, 44) -> rgb(43, 43, 36)",
+      "border-bottom-color: rgb(52, 52, 44) -> rgb(43, 43, 36)",
+      "border-inline-end-color: rgb(52, 52, 44) -> rgb(43, 43, 36)",
+      "border-inline-start-color: rgb(52, 52, 44) -> rgb(43, 43, 36)",
+      "border-left-color: rgb(52, 52, 44) -> rgb(43, 43, 36)"
+     ]
+    }
+   ],
+   "shadcn": [
+    {
+     "el": "ul#build-starters>li>div#starter-thumb-ex.invite-teammates-dialog>div",
+     "cls": "bs-thumb__scale",
+     "changed": [
+      "block-size: 376.562px -> 380.562px",
+      "height: 376.562px -> 380.562px",
+      "perspective-origin: 313.125px 188.281px -> 313.125px 190.281px"
+     ]
+    },
+    {
+     "el": "li>div#starter-thumb-ex.invite-teammates-dialog>div>div",
+     "cls": "",
+     "changed": [
+      "block-size: 328.562px -> 332.562px",
+      "grid-template-rows: 328.562px -> 332.562px",
+      "height: 328.562px -> 332.562px",
+      "perspective-origin: 289.125px 164.281px -> 289.125px 166.281px",
+      "transform-origin: 289.125px 164.281px -> 289.125px 166.281px"
+     ]
+    },
+    {
+     "el": "div#starter-thumb-ex.invite-teammates-dialog>div>div>div",
+     "cls": "",
+     "changed": [
+      "block-size: 328.562px -> 332.562px",
+      "height: 328.562px -> 332.562px",
+      "perspective-origin: 289.125px 164.281px -> 289.125px 166.281px",
+      "transform-origin: 289.125px 164.281px -> 289.125px 166.281px"
+     ]
+    },
+    {
+     "el": "div>a2ui-react-dialog-3>span>div",
+     "cls": "flex flex-col gap-4 rounded-lg border bg-background p-6 shadow-lg max-w-lg",
+     "changed": [
+      "block-size: 328.562px -> 332.562px",
+      "border-block-end-width: 0px -> 1px",
+      "border-block-start-width: 0px -> 1px",
+      "border-bottom-width: 0px -> 1px",
+      "border-inline-end-width: 0px -> 1px",
+      "border-inline-start-width: 0px -> 1px"
+     ]
+    },
+    {
+     "el": "a2ui-react-dialog-3>span>div>div",
+     "cls": "flex flex-col gap-1.5",
+     "changed": [
+      "block-size: 16px -> 18px",
+      "height: 16px -> 18px",
+      "inline-size: 464px -> 462px",
+      "perspective-origin: 232px 8px -> 231px 9px",
+      "transform-origin: 232px 8px -> 231px 9px",
+      "width: 464px -> 462px"
+     ]
+    },
+    {
+     "el": "span>div>div>h2",
+     "cls": "text-lg font-semibold leading-none tracking-tight",
+     "changed": [
+      "block-size: 16px -> 18px",
+      "font-size: 16px -> 18px",
+      "font-weight: 400 -> 600",
+      "height: 16px -> 18px",
+      "inline-size: 464px -> 462px",
+      "letter-spacing: -0.4px -> -0.45px"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "page": "build-first-shadcn",
+  "variant": "minimal",
+  "order": [
+   "properties",
+   "theme",
+   "reset",
+   "astryx-base",
+   "utilities"
+  ],
+  "elements": 757,
+  "changedBy": {
+   "chrome": 1,
+   "shadcn": 234
+  },
+  "samples": {
+   "chrome": [
+    {
+     "el": "section#build-home>section>ul#build-starters>li",
+     "cls": "bs-card",
+     "changed": [
+      "border-block-end-color: rgb(52, 52, 44) -> rgb(43, 43, 36)",
+      "border-block-start-color: rgb(52, 52, 44) -> rgb(43, 43, 36)",
+      "border-bottom-color: rgb(52, 52, 44) -> rgb(43, 43, 36)",
+      "border-inline-end-color: rgb(52, 52, 44) -> rgb(43, 43, 36)",
+      "border-inline-start-color: rgb(52, 52, 44) -> rgb(43, 43, 36)",
+      "border-left-color: rgb(52, 52, 44) -> rgb(43, 43, 36)"
+     ]
+    }
+   ],
+   "shadcn": [
+    {
+     "el": "ul#build-starters>li>div#starter-thumb-ex.invite-teammates-dialog>div",
+     "cls": "bs-thumb__scale",
+     "changed": [
+      "block-size: 376.562px -> 380.562px",
+      "height: 376.562px -> 380.562px",
+      "perspective-origin: 313.125px 188.281px -> 313.125px 190.281px"
+     ]
+    },
+    {
+     "el": "li>div#starter-thumb-ex.invite-teammates-dialog>div>div",
+     "cls": "",
+     "changed": [
+      "block-size: 328.562px -> 332.562px",
+      "grid-template-rows: 328.562px -> 332.562px",
+      "height: 328.562px -> 332.562px",
+      "perspective-origin: 289.125px 164.281px -> 289.125px 166.281px",
+      "transform-origin: 289.125px 164.281px -> 289.125px 166.281px"
+     ]
+    },
+    {
+     "el": "div#starter-thumb-ex.invite-teammates-dialog>div>div>div",
+     "cls": "",
+     "changed": [
+      "block-size: 328.562px -> 332.562px",
+      "height: 328.562px -> 332.562px",
+      "perspective-origin: 289.125px 164.281px -> 289.125px 166.281px",
+      "transform-origin: 289.125px 164.281px -> 289.125px 166.281px"
+     ]
+    },
+    {
+     "el": "div>a2ui-react-dialog-3>span>div",
+     "cls": "flex flex-col gap-4 rounded-lg border bg-background p-6 shadow-lg max-w-lg",
+     "changed": [
+      "block-size: 328.562px -> 332.562px",
+      "border-block-end-width: 0px -> 1px",
+      "border-block-start-width: 0px -> 1px",
+      "border-bottom-width: 0px -> 1px",
+      "border-inline-end-width: 0px -> 1px",
+      "border-inline-start-width: 0px -> 1px"
+     ]
+    },
+    {
+     "el": "a2ui-react-dialog-3>span>div>div",
+     "cls": "flex flex-col gap-1.5",
+     "changed": [
+      "block-size: 16px -> 18px",
+      "height: 16px -> 18px",
+      "inline-size: 464px -> 462px",
+      "perspective-origin: 232px 8px -> 231px 9px",
+      "transform-origin: 232px 8px -> 231px 9px",
+      "width: 464px -> 462px"
+     ]
+    },
+    {
+     "el": "span>div>div>h2",
+     "cls": "text-lg font-semibold leading-none tracking-tight",
+     "changed": [
+      "block-size: 16px -> 18px",
+      "font-size: 16px -> 18px",
+      "font-weight: 400 -> 600",
+      "height: 16px -> 18px",
+      "inline-size: 464px -> 462px",
+      "letter-spacing: -0.4px -> -0.45px"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "page": "composition-canvas-shadcn",
+  "variant": "proposed",
+  "order": [
+   "reset",
+   "astryx",
+   "theme",
+   "base",
+   "components",
+   "utilities",
+   "properties",
+   "astryx-base"
+  ],
+  "elements": 451,
+  "changedBy": {
+   "chrome": 1,
+   "shadcn": 19
+  },
+  "samples": {
+   "chrome": [
+    {
+     "el": "div>section>div#stage>div",
+     "cls": "cl-stage",
+     "changed": [
+      "block-size: 414.766px -> 423px",
+      "height: 414.766px -> 423px",
+      "perspective-origin: 380px 207.375px -> 380px 211.5px",
+      "transform-origin: 380px 207.383px -> 380px 211.5px"
+     ]
+    }
+   ],
+   "shadcn": [
+    {
+     "el": "section>div#stage>div>div",
+     "cls": "cl-frame",
+     "changed": [
+      "block-size: 414.766px -> 423px",
+      "height: 414.766px -> 423px",
+      "perspective-origin: 380px 207.375px -> 380px 211.5px",
+      "transform-origin: 380px 207.383px -> 380px 211.5px"
+     ]
+    },
+    {
+     "el": "div#stage>div>div>div",
+     "cls": "",
+     "changed": [
+      "block-size: 368.766px -> 377px",
+      "grid-template-rows: 368.766px -> 377px",
+      "height: 368.766px -> 377px",
+      "perspective-origin: 357px 184.375px -> 357px 188.5px",
+      "transform-origin: 357px 184.383px -> 357px 188.5px"
+     ]
+    },
+    {
+     "el": "div>div>div>div",
+     "cls": "",
+     "changed": [
+      "block-size: 368.766px -> 377px",
+      "height: 368.766px -> 377px",
+      "perspective-origin: 357px 184.375px -> 357px 188.5px",
+      "transform-origin: 357px 184.383px -> 357px 188.5px"
+     ]
+    },
+    {
+     "el": "div>a2ui-react-card>span>div",
+     "cls": "rounded-xl border text-card-foreground shadow p-6 bg-card",
+     "changed": [
+      "block-size: 368.766px -> 377px",
+      "border-block-end-width: 0px -> 1px",
+      "border-block-start-width: 0px -> 1px",
+      "border-bottom-width: 0px -> 1px",
+      "border-inline-end-width: 0px -> 1px",
+      "border-inline-start-width: 0px -> 1px"
+     ]
+    },
+    {
+     "el": "div>a2ui-react-column>span>div",
+     "cls": "flex flex-col gap-3 items-stretch",
+     "changed": [
+      "block-size: 320.766px -> 327px",
+      "height: 320.766px -> 327px",
+      "inline-size: 666px -> 664px",
+      "perspective-origin: 333px 160.375px -> 332px 163.5px",
+      "transform-origin: 333px 160.383px -> 332px 163.5px",
+      "width: 666px -> 664px"
+     ]
+    },
+    {
+     "el": "span>a2ui-react-text>span>h3",
+     "cls": "scroll-m-20 text-lg font-semibold tracking-tight block",
+     "changed": [
+      "block-size: 21.7656px -> 28px",
+      "font-size: 14px -> 18px",
+      "font-weight: 400 -> 600",
+      "height: 21.7656px -> 28px",
+      "inline-size: 666px -> 664px",
+      "letter-spacing: -0.35px -> -0.45px"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "page": "composition-canvas-shadcn",
+  "variant": "minimal",
+  "order": [
+   "properties",
+   "theme",
+   "reset",
+   "astryx-base",
+   "utilities"
+  ],
+  "elements": 451,
+  "changedBy": {
+   "chrome": 1,
+   "shadcn": 19
+  },
+  "samples": {
+   "chrome": [
+    {
+     "el": "div>section>div#stage>div",
+     "cls": "cl-stage",
+     "changed": [
+      "block-size: 414.766px -> 423px",
+      "height: 414.766px -> 423px",
+      "perspective-origin: 380px 207.375px -> 380px 211.5px",
+      "transform-origin: 380px 207.383px -> 380px 211.5px"
+     ]
+    }
+   ],
+   "shadcn": [
+    {
+     "el": "section>div#stage>div>div",
+     "cls": "cl-frame",
+     "changed": [
+      "block-size: 414.766px -> 423px",
+      "height: 414.766px -> 423px",
+      "perspective-origin: 380px 207.375px -> 380px 211.5px",
+      "transform-origin: 380px 207.383px -> 380px 211.5px"
+     ]
+    },
+    {
+     "el": "div#stage>div>div>div",
+     "cls": "",
+     "changed": [
+      "block-size: 368.766px -> 377px",
+      "grid-template-rows: 368.766px -> 377px",
+      "height: 368.766px -> 377px",
+      "perspective-origin: 357px 184.375px -> 357px 188.5px",
+      "transform-origin: 357px 184.383px -> 357px 188.5px"
+     ]
+    },
+    {
+     "el": "div>div>div>div",
+     "cls": "",
+     "changed": [
+      "block-size: 368.766px -> 377px",
+      "height: 368.766px -> 377px",
+      "perspective-origin: 357px 184.375px -> 357px 188.5px",
+      "transform-origin: 357px 184.383px -> 357px 188.5px"
+     ]
+    },
+    {
+     "el": "div>a2ui-react-card>span>div",
+     "cls": "rounded-xl border text-card-foreground shadow p-6 bg-card",
+     "changed": [
+      "block-size: 368.766px -> 377px",
+      "border-block-end-width: 0px -> 1px",
+      "border-block-start-width: 0px -> 1px",
+      "border-bottom-width: 0px -> 1px",
+      "border-inline-end-width: 0px -> 1px",
+      "border-inline-start-width: 0px -> 1px"
+     ]
+    },
+    {
+     "el": "div>a2ui-react-column>span>div",
+     "cls": "flex flex-col gap-3 items-stretch",
+     "changed": [
+      "block-size: 320.766px -> 327px",
+      "height: 320.766px -> 327px",
+      "inline-size: 666px -> 664px",
+      "perspective-origin: 333px 160.375px -> 332px 163.5px",
+      "transform-origin: 333px 160.383px -> 332px 163.5px",
+      "width: 666px -> 664px"
+     ]
+    },
+    {
+     "el": "span>a2ui-react-text>span>h3",
+     "cls": "scroll-m-20 text-lg font-semibold tracking-tight block",
+     "changed": [
+      "block-size: 21.7656px -> 28px",
+      "font-size: 14px -> 18px",
+      "font-weight: 400 -> 600",
+      "height: 21.7656px -> 28px",
+      "inline-size: 666px -> 664px",
+      "letter-spacing: -0.35px -> -0.45px"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "page": "design-system-catalog",
+  "variant": "proposed",
+  "order": [
+   "reset",
+   "astryx",
+   "theme",
+   "base",
+   "components",
+   "utilities",
+   "properties",
+   "astryx-base"
+  ],
+  "elements": 478,
+  "changedBy": {},
+  "samples": {}
+ },
+ {
+  "page": "design-system-catalog",
+  "variant": "minimal",
+  "order": [
+   "properties",
+   "theme",
+   "reset",
+   "astryx-base",
+   "utilities"
+  ],
+  "elements": 478,
+  "changedBy": {},
+  "samples": {}
+ },
+ {
+  "page": "settings",
+  "variant": "proposed",
+  "order": [
+   "reset",
+   "astryx",
+   "theme",
+   "base",
+   "components",
+   "utilities",
+   "properties",
+   "astryx-base"
+  ],
+  "elements": 165,
+  "changedBy": {},
+  "samples": {}
+ },
+ {
+  "page": "settings",
+  "variant": "minimal",
+  "order": [
+   "properties",
+   "theme",
+   "reset",
+   "astryx-base",
+   "utilities"
+  ],
+  "elements": 165,
+  "changedBy": {},
+  "samples": {}
+ },
+ {
+  "page": "gallery-sample-astryx",
+  "variant": "proposed",
+  "order": [
+   "reset",
+   "astryx",
+   "theme",
+   "base",
+   "components",
+   "utilities",
+   "properties",
+   "astryx-base"
+  ],
+  "elements": 480,
+  "changedBy": {},
+  "samples": {}
+ },
+ {
+  "page": "gallery-sample-astryx",
+  "variant": "minimal",
+  "order": [
+   "properties",
+   "theme",
+   "reset",
+   "astryx-base",
+   "utilities"
+  ],
+  "elements": 480,
+  "changedBy": {},
+  "samples": {}
+ },
+ {
+  "page": "composition-canvas-astryx",
+  "variant": "proposed",
+  "order": [
+   "reset",
+   "astryx",
+   "theme",
+   "base",
+   "components",
+   "utilities",
+   "properties",
+   "astryx-base"
+  ],
+  "elements": 624,
+  "changedBy": {},
+  "samples": {}
+ },
+ {
+  "page": "composition-canvas-astryx",
+  "variant": "minimal",
+  "order": [
+   "properties",
+   "theme",
+   "reset",
+   "astryx-base",
+   "utilities"
+  ],
+  "elements": 624,
+  "changedBy": {},
+  "samples": {}
+ },
+ {
+  "page": "seg-playground",
+  "variant": "proposed",
+  "order": [
+   "reset",
+   "astryx",
+   "theme",
+   "base",
+   "components",
+   "utilities",
+   "properties",
+   "astryx-base"
+  ],
+  "elements": 114,
+  "changedBy": {},
+  "samples": {}
+ },
+ {
+  "page": "seg-playground",
+  "variant": "minimal",
+  "order": [
+   "properties",
+   "theme",
+   "reset",
+   "astryx-base",
+   "utilities"
+  ],
+  "elements": 114,
+  "changedBy": {},
+  "samples": {}
+ },
+ {
+  "page": "seg-agents",
+  "variant": "proposed",
+  "order": [
+   "reset",
+   "astryx",
+   "theme",
+   "base",
+   "components",
+   "utilities",
+   "properties",
+   "astryx-base"
+  ],
+  "elements": 122,
+  "changedBy": {},
+  "samples": {}
+ },
+ {
+  "page": "seg-agents",
+  "variant": "minimal",
+  "order": [
+   "properties",
+   "theme",
+   "reset",
+   "astryx-base",
+   "utilities"
+  ],
+  "elements": 122,
+  "changedBy": {},
+  "samples": {}
+ }
+]

@@ -13,14 +13,35 @@
  * - **Explore** holds what is not the person's own work, one step away: the Sample (synthetic, with its Playground) and
  *   the read-only examples.
  *
+ * V4.1 (K2, docs/repositioning/d1-publication/v4.1/V4.1.md): a first visit opens on what Composer is for, why a designer
+ * would use it, and a live, inert picture of a journey made with it (sample-showcase.tsx), then how exploring becomes
+ * reusable, approved work. Once there are projects, the page leads with them and the Sample's card shows one screen.
+ * Explore is the Sample and one card for both read-only examples. Each design system's description says what is true
+ * of it here.
+ *
  * Every action is the hub's own (state.tsx): the same project records, the same import, export, duplicate and remove.
  * The default build keeps its hub unchanged (composer.tsx swaps this in behind the literal flag).
  */
-import { useRef, useState, type RefObject } from "react";
+import { lazy, Suspense, useRef, useState, type RefObject } from "react";
 import { useComposer } from "../../app/state";
 import { relativeTime } from "../../app/ui";
 import type { StoredProject } from "../../app/projects";
 import { ActionMenu, Modal, SHELL_CSS } from "./shell-ui";
+
+// V4.1 (K2): the pictures of what Composer makes are drawn by the compositions pipeline, loaded on its own so the page's
+// words and actions arrive first.
+const ShowcaseJourney = lazy(() => import("./sample-showcase").then((m) => ({ default: m.ShowcaseJourney })));
+const ShowcaseScreen = lazy(() => import("./sample-showcase").then((m) => ({ default: m.ShowcaseScreen })));
+
+/**
+ * V4.1: what each packaged design system is, as it is drawn here. The default hub's catalog line ("27 components, native
+ * React visuals") overstated shadcn/ui: many of its components are drawn as labelled wireframes in this workspace.
+ */
+const BLURBS: Record<string, string> = {
+  shadcn: "shadcn/ui v3’s components and rules. Its common controls are drawn natively here; the rest are drawn as labelled wireframes for now.",
+  astryx: "Astryx’s components, themes and rules, each component drawn natively.",
+};
+const blurbFor = (r: { id: string; blurb: string }) => BLURBS[r.id] ?? r.blurb;
 
 type Source = { kind: "reference"; id: string } | { kind: "connect" };
 
@@ -81,41 +102,98 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
   };
 
   const first = projects.length === 0;
+  const actions = (
+    <>
+      <input
+        ref={fileRef}
+        type="file"
+        accept=".json,application/json"
+        hidden
+        data-testid="import-project-input"
+        onChange={(e) => {
+          void onImportFile(e.target.files?.[0] ?? null);
+          e.target.value = "";
+        }}
+      />
+      <button ref={newRef} className="sh-btn sh-btn--primary" onClick={() => setCreating(null)} data-testid="new-project-open">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+          <path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+        New project
+      </button>
+      <button className="sh-btn" onClick={() => fileRef.current?.click()} data-testid="import-project">
+        Import…
+      </button>
+    </>
+  );
   return (
-    <div className="af-page ph" data-testid="projects-home">
+    <div className={`af-page ph${first ? " ph--first" : ""}`} data-testid="projects-home">
       <style>{SHELL_CSS + PROJECTS_CSS}</style>
-      <header className="ph__head">
-        <div className="ph__title">
-          <h1 className="ph__h1">Projects</h1>
-          <p className="ph__lead">A project is a set of screens and journeys made from one design system&rsquo;s own components, checked against its rules as you build.</p>
-        </div>
-        <div className="ph__actions">
-          <input
-            ref={fileRef}
-            type="file"
-            accept=".json,application/json"
-            hidden
-            data-testid="import-project-input"
-            onChange={(e) => {
-              void onImportFile(e.target.files?.[0] ?? null);
-              e.target.value = "";
-            }}
-          />
-          <button className="sh-btn" onClick={() => fileRef.current?.click()} data-testid="import-project">
-            Import…
-          </button>
-          <button ref={newRef} className="sh-btn sh-btn--primary" onClick={() => setCreating(null)} data-testid="new-project-open">
-            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
-              <path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-            </svg>
-            New project
-          </button>
-        </div>
-      </header>
+      {first ? (
+        // V4.1 (K2): a first visit opens on what Composer is for, and a picture of something made with it.
+        <section className="ph-hero" data-testid="projects-intro" aria-labelledby="ph-hero-h">
+          <div className="ph-hero__text">
+            <p className="ph-hero__kicker">For design-system teams</p>
+            <h1 className="ph-hero__h1" id="ph-hero-h">
+              Design the screens your agents show people.
+            </h1>
+            <p className="ph-hero__lead" data-testid="projects-intro-lead">
+              Compose each screen from your design system&rsquo;s real components, checked against its own rules as you work. Explore an idea, shape it into a
+              reusable design, and decide which versions an agent may use.
+            </p>
+            <div className="ph-hero__actions">{actions}</div>
+            <p className="ph-hero__note">Everything stays in this browser. No account, nothing to install.</p>
+          </div>
+          <div className="ph-hero__art">
+            <Suspense fallback={<div className="ph-art-wait" aria-hidden="true" />}>
+              <ShowcaseJourney onPlayground={onPlayground} />
+            </Suspense>
+          </div>
+        </section>
+      ) : (
+        <header className="ph__head">
+          <div className="ph__title">
+            <h1 className="ph__h1">Projects</h1>
+            <p className="ph__lead">Your screens and journeys, each made from one design system&rsquo;s own components and checked against its rules.</p>
+          </div>
+          <div className="ph__actions">{actions}</div>
+        </header>
+      )}
       {importError && (
         <p className="ph__error" role="alert" data-testid="import-error">
           {importError}
         </p>
+      )}
+
+      {first && (
+        <section className="ph__section ph-how" data-testid="projects-how" aria-labelledby="ph-how-h">
+          <h2 className="ph__h2" id="ph-how-h">
+            How Composer works
+          </h2>
+          <ol className="ph-how__steps">
+            <li>
+              <span className="ph-how__n" aria-hidden="true">
+                1
+              </span>
+              <h3 className="ph-how__title">Explore in Build</h3>
+              <p className="ph-how__text">Describe a screen or a whole journey, or start from an example. Each result is drawn with real components and checked before you keep it.</p>
+            </li>
+            <li>
+              <span className="ph-how__n" aria-hidden="true">
+                2
+              </span>
+              <h3 className="ph-how__title">Make it reusable in Compositions</h3>
+              <p className="ph-how__text">Give a screen example data, and the inputs and actions it needs, so one design serves every case an agent fills it for.</p>
+            </li>
+            <li>
+              <span className="ph-how__n" aria-hidden="true">
+                3
+              </span>
+              <h3 className="ph-how__title">Approve it for agents</h3>
+              <p className="ph-how__text">A person approves each version, and agents are only offered approved ones. Here, approvals stay on this device.</p>
+            </li>
+          </ol>
+        </section>
       )}
 
       {first ? (
@@ -132,7 +210,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
                     {MARKS[r.id] ?? r.label.slice(0, 2)}
                   </span>
                   <span className="ph-start__name">{r.label}</span>
-                  <span className="ph-start__desc">{r.blurb}</span>
+                  <span className="ph-start__desc">{blurbFor(r)}</span>
                   <span className="ph-start__go">Start with {r.label}</span>
                 </button>
               </li>
@@ -224,6 +302,11 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
         <p className="ph__sub">Try Composer before, or beside, your own work. Nothing here is kept as one of your projects.</p>
         <ul className="ph__explore">
           <li className="ph-ex ph-ex--sample" data-testid="projects-library-entry">
+            {!first && (
+              <Suspense fallback={<div className="ph-thumb-wait" aria-hidden="true" />}>
+                <ShowcaseScreen />
+              </Suspense>
+            )}
             <p className="ph-ex__kind">Sample · this device only</p>
             <h3 className="ph-ex__name">Astryx sample</h3>
             <p className="ph-ex__desc">Screen designs to try with different data, a Playground to walk a journey with a simulated agent, and what agents could use.</p>
@@ -236,35 +319,38 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
               </button>
             </div>
           </li>
-          {references.map((r) => (
-            <li key={r.id} className="ph-ex" data-testid={`example-${r.id}`}>
-              <p className="ph-ex__kind">Example · read-only</p>
-              <h3 className="ph-ex__name">{r.label} example</h3>
-              <p className="ph-ex__desc">{r.blurb}</p>
-              <div className="ph-ex__actions">
+          {/* V4.1: the read-only examples, one card for both (they open the same first visit as a new project). */}
+          <li className="ph-ex" data-testid="projects-examples">
+            <p className="ph-ex__kind">Examples · read-only</p>
+            <h3 className="ph-ex__name">Look around an example project</h3>
+            <p className="ph-ex__desc">An example project for each design system, to open and explore. Duplicate one to keep it as your own.</p>
+            <div className="ph-ex__actions">
+              {references.map((r) => (
                 <button
+                  key={r.id}
                   className="sh-btn"
                   onClick={() => {
                     openExample(r.id);
                     onOpen();
                   }}
                   data-testid={`example-open-${r.id}`}
+                  aria-label={`Open the ${r.label} example`}
                 >
-                  Open the example
+                  {r.label}
                 </button>
-              </div>
-            </li>
-          ))}
+              ))}
+            </div>
+          </li>
         </ul>
         <p className="ph__boundary" data-testid="hub-boundary">
-          Composer composes and governs interface representations: real components, real rules, walkable end to end. Binding them to live data and running the workflow come later.
+          Composer designs and checks what people see; it does not run anything. Connecting screens to live data and real actions comes later.
         </p>
       </section>
 
       {creating !== false && (
         <NewProjectDialog
           initial={creating}
-          references={references.map((r) => ({ id: r.id, label: r.label, blurb: r.blurb }))}
+          references={references.map((r) => ({ id: r.id, label: r.label, blurb: blurbFor(r) }))}
           onClose={() => setCreating(false)}
           onCreate={(input) => {
             newProject(input);
@@ -422,6 +508,27 @@ function NewProjectDialog({
 
 const PROJECTS_CSS = `
 .ph { font-family: var(--sans); padding-top: clamp(24px, 4vw, 48px); }
+.ph--first { padding-top: clamp(20px, 3.4vw, 44px); }
+.ph-hero { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 13fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding-bottom: clamp(24px, 3vw, 36px); border-bottom: 1px solid var(--line); }
+.ph-hero__text { min-width: 0; }
+.ph-hero__kicker { margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--green-bright); }
+.ph-hero__h1 { margin: 0; font-family: var(--sans); font-size: clamp(32px, 3.5vw, 48px); font-weight: 650; line-height: 1.08; letter-spacing: -0.025em; color: var(--fg); text-transform: none; text-wrap: balance; }
+.ph-hero__lead { margin: 16px 0 0; max-width: 46ch; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.55; color: var(--fg-body); }
+.ph-hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.ph-hero__note { margin: 12px 0 0; font-size: 13px; color: var(--fg-dim); }
+.ph-hero__art { min-width: 0; }
+.ph-art-wait { height: 380px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg-1); }
+.ph-thumb-wait { height: 150px; margin: -18px -20px 6px; border-bottom: 1px solid var(--line); border-radius: 9px 9px 0 0; background: var(--bg-2); }
+.ph-how__steps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.ph-how__steps > li { position: relative; padding: 18px 20px 20px; background: var(--bg-1); border: 1px solid var(--line); border-radius: 12px; }
+.ph-how__n { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-bottom: 10px; font-size: 13px; font-weight: 600; color: var(--green-bright); border: 1px solid var(--green); border-radius: 50%; }
+.ph-how__title { margin: 0 0 6px; font-family: var(--sans); font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--fg); text-transform: none; letter-spacing: 0; }
+.ph-how__text { margin: 0; font-size: 14px; line-height: 1.55; color: var(--fg-body); }
+@media (min-width: 900px) {
+  .ph-how__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  .ph-how__steps > li:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -19px; width: 10px; height: 10px; border-top: 1.5px solid var(--fg-faint); border-right: 1.5px solid var(--fg-faint); transform: translateY(-50%) rotate(45deg); }
+}
+@media (max-width: 900px) { .ph-hero { grid-template-columns: minmax(0, 1fr); } .ph-art-wait { height: 280px; } }
 .ph__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
 .ph__title { min-width: 0; flex: 1 1 360px; }
 .ph__h1 { margin: 0; font-family: var(--sans); font-size: clamp(26px, 3vw, 32px); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; color: var(--fg); text-transform: none; }

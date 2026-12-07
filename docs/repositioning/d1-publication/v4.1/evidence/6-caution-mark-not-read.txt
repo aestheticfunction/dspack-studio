@@ -1,0 +1,10 @@
+The caution chip's drawn mark (V4.1 refinement): a probe page in Chromium (Playwright 1.61.1) with the same text twice.
+.c draws the mark with CSS content: "!" / "" (empty alternative text), as the workspace now does; .d draws it with content: "!" only.
+Lines 1-2: Playwright's accessibility snapshot of each chip and its paragraph. Line 3: Chromium's own accessibility tree (CDP).
+Only .d's mark is read, so the test's assertion on the chip's snapshot (no "!") tells the two apart.
+
+.c "- text: v1 · Asks for a private value" "- paragraph: v1 · Asks for a private value"
+.d "- text: \"!v1 · Asks for a private value\"" "- paragraph: \"!v1 · Asks for a private value\""
+paragraph: | paragraph: | StaticText:v1 · Asks for a private value | StaticText:! | StaticText:v1 · Asks for a private value
+
+Probe script: 6-caution-mark-probe.cjs, beside this file (setContent, ariaSnapshot, Accessibility.getFullAXTree).

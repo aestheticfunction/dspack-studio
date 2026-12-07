@@ -1,0 +1,37 @@
+
+Running 3 tests using 1 worker
+
+[1/3] [composer-experimental] › e2e/composer-v41.spec.ts:166:3 › K4: Build and Compositions are connected › a Build result says where reusable work goes, and the link takes the designer there
+[2/3] [composer-experimental] › e2e/composer-v41.spec.ts:185:3 › K4: Build and Compositions are connected › the walkthrough ends in Compositions, not in a list nothing can be kept in
+  1) [composer-experimental] › e2e/composer-v41.spec.ts:185:3 › K4: Build and Compositions are connected › the walkthrough ends in Compositions, not in a list nothing can be kept in 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('build-bridge')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 5000ms
+      - waiting for getByTestId('build-bridge')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      196 |     await expect(page.getByTestId("build-tour")).toContainText("Compositions");
+      197 |     // The walkthrough's last step says what the bridge says, so the two are not shown together.
+    > 198 |     await expect(page.getByTestId("build-bridge")).toHaveCount(0);
+          |                                                    ^
+      199 |     expect(await axe(page)).toEqual([]);
+      200 |     await page.getByTestId("build-tour-compositions").click();
+      201 |     await expect(page.getByTestId("composition-gallery")).toBeVisible();
+        at /home/user/d11a/e2e/composer-v41.spec.ts:198:52
+
+    Error Context: test-results/composer-v41-K4-Build-and--50586-list-nothing-can-be-kept-in-composer-experimental/error-context.md
+
+
+[3/3] [composer-experimental] › e2e/composer-v41.spec.ts:204:3 › K4: Build and Compositions are connected › From a block, in a project with none, says how a block comes to be offered
+  1 failed
+    [composer-experimental] › e2e/composer-v41.spec.ts:185:3 › K4: Build and Compositions are connected › the walkthrough ends in Compositions, not in a list nothing can be kept in 
+  2 passed (20.1s)

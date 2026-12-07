@@ -348,7 +348,7 @@ test.describe("V1: one application bar", () => {
     const placed = async (where: string, own = "your-projects-h") => {
       await expect(section, where).toHaveCount(1);
       const order = await page.evaluate((own) => {
-        const ids = [own, "projects-library-entry", "example-shadcn"];
+        const ids = [own, "projects-library-entry", "projects-examples"];
         const nodes = ids.map((id) => document.getElementById(id) ?? document.querySelector(`[data-testid="${id}"]`));
         return nodes.slice(1).map((n, i) => !!(nodes[i]!.compareDocumentPosition(n!) & Node.DOCUMENT_POSITION_FOLLOWING));
       }, own);

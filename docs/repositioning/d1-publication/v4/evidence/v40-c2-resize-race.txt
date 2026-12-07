@@ -1,0 +1,27 @@
+composer-v40 C2 at 1024 px: main's CI (run 47829990472, attempt 1) failed once with 'Expected: 1, Received: 3' at line 134.
+Cause: the status is measured before the page has heard of the resize from 1440 to 1024 px, while both side panels
+are still open; the one-panel rule (decision 18) closes the Library a moment later. CPU throttling (20x) did not
+reproduce it; delaying the page's matchMedia 'change' listeners by 300 ms does.
+
+== The probe (temporary; applied to the test, never committed) ==
+    // TEMPORARY (failing-first): a slow runner, where the page hears of a resize 300 ms after it happens.
+    await page.addInitScript(() => {
+      const add = MediaQueryList.prototype.addEventListener;
+      MediaQueryList.prototype.addEventListener = function (this: MediaQueryList, type: string, fn: EventListenerOrEventListenerObject, o?: boolean | AddEventListenerOptions) {
+        return add.call(this, type, type === "change" && typeof fn === "function" ? (e: Event) => setTimeout(() => fn.call(this, e), 300) : fn, o);
+      } as typeof add;
+    });
+     await page.setViewportSize({ width: 1440, height: 900 });
+     await sample(page);
+     await createDraft(page);
+
+== 1. The test as on main, with the probe: fails ==
+    Error: expect(received).toBe(expected) // Object.is equality
+    Expected: 1
+    Received: 3
+    > 141 |     expect(await statusLines(page)).toBe(1);
+    Error Context: test-results/composer-v40-C2-one-short--5bc3f--draft-s-status-is-one-line-composer-experimental/error-context.md
+  1 failed
+
+== 2. The corrected test, with the probe, three runs: passes ==
+  3 passed (7.6s)

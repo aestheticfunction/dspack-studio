@@ -226,7 +226,8 @@ export function FromBlockEmpty({ label }: { label: string }) {
     <div className="nc-empty" data-testid="from-block-empty">
       <p className="nc-empty__title">No blocks to start from yet</p>
       <p className="nc-empty__text">
-        Blocks are reusable pieces of {label}. When you accept a screen in Build that was made from one of them, it appears here, ready to become a composition.
+        Blocks are ready-made patterns in {label}, such as a record manager or a step-by-step guide. When Build makes a screen from one of them, which needs a
+        model connected, and you accept it, it appears here, ready to become a composition. Until then, start blank.
       </p>
     </div>
   );

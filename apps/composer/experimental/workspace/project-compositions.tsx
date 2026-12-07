@@ -20,7 +20,7 @@ const REASON: Record<"example" | "source" | "id", string> = {
   id: "This project’s identifier cannot hold compositions on this device.",
 };
 
-export function ProjectCompositions({ project, example, onDuplicate }: { project: ProjectLike; example: boolean; onDuplicate: () => void }) {
+export function ProjectCompositions({ project, example, onDuplicate, onBuild }: { project: ProjectLike; example: boolean; onDuplicate: () => void; onBuild?: () => void }) {
   const resolved = projectContext(project, { example });
   // What this project accepted in Build (AC54): its own provenance record, read by its id, and its own examples. No
   // other project's record is read.
@@ -29,7 +29,7 @@ export function ProjectCompositions({ project, example, onDuplicate }: { project
     () => ({ provenance: blockProvenanceFor(project.id), examples: ((contract?.examples as Array<{ id?: unknown; name?: unknown; surface?: unknown }> | undefined) ?? []) }),
     [project.id, contract, blockProvenanceFor],
   );
-  if (resolved.ok) return <ProtocolWorkspace context={resolved.context} accepted={accepted} />;
+  if (resolved.ok) return <ProtocolWorkspace context={resolved.context} accepted={accepted} onBuild={onBuild} />;
   return (
     <div className="af-page" style={{ paddingTop: "clamp(20px,3vw,32px)" }}>
       <h1 style={{ fontSize: 22, margin: "0 0 12px" }}>Compositions</h1>

@@ -35,7 +35,7 @@ const LibraryWorkspace =
 type CompositionsProject = { id: string; name: string; source: { kind: string; referenceId?: string; [field: string]: unknown } };
 const ProjectCompositions =
   process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1"
-    ? dynamic<{ project: CompositionsProject; example: boolean; onDuplicate: () => void }>(() => import("../experimental/workspace/project-compositions").then((m) => m.ProjectCompositions), { ssr: false })
+    ? dynamic<{ project: CompositionsProject; example: boolean; onDuplicate: () => void; onBuild: () => void }>(() => import("../experimental/workspace/project-compositions").then((m) => m.ProjectCompositions), { ssr: false })
     : null;
 
 /**
@@ -389,7 +389,11 @@ function Shell() {
         {/* V3, experimental only: a notice belongs where it was raised. Once the person chooses another destination
             from the bar, the notice on screen then is not shown again (it was said when it appeared); a new one is.
             The default build takes the second branch, the condition it always had, and keeps every notice until the next. */}
-        {(process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? state.notice && !inLibrary && state.notice !== leftNotice?.current : state.notice && !inLibrary) && (
+        {/* V4.1, experimental only: the project's "Opened …" notice belongs to opening it, in Build. It is not repeated
+            above the Compositions gallery, where a reload restores the project and the notice came back each time. */}
+        {(process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1"
+          ? state.notice && !inLibrary && state.notice !== leftNotice?.current && !(view === "compositions" && state.notice.startsWith("Opened “"))
+          : state.notice && !inLibrary) && (
           <div style={{ maxWidth: "var(--maxw,1180px)", margin: "0 auto", padding: "12px var(--gut,24px) 0" }}>
             <p
               data-testid="notice"
@@ -443,7 +447,7 @@ function Shell() {
         {view === "settings" && <SettingsView />}
         {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && view === "library" && LibraryWorkspace && <LibraryWorkspace start={libraryStart} />}
         {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && view === "compositions" && state.activeProject && ProjectCompositions && (
-          <ProjectCompositions project={state.activeProject} example={state.isExample} onDuplicate={() => state.duplicateExample()} />
+          <ProjectCompositions project={state.activeProject} example={state.isExample} onDuplicate={() => state.duplicateExample()} onBuild={() => setView("build")} />
         )}
 
         {/* Working views require a project; EVERY working route falls back to

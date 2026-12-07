@@ -116,8 +116,42 @@ as its canvas previews it, checked or not. The Select still does not conform to 
 
 ## 4. Integration
 
-Recorded after the merge.
+| | |
+|---|---|
+| Merged head | `f6f676f` (the K1 record on top of K1, the review's preservation and V4), pinned with "only merge this head" |
+| Exact-head CI on `f6f676f` | `test`, `protocol-p0` and Workers Builds succeeded; `production-hosted-ai-off` is skipped on pull requests by design. The `test` job's browser suites: the experimental build, the default build, the Composer smoke, agent mode and the local demonstration, none flaky |
+| Merge | `f7abcea`, 2026-12-07 13:23 UTC, a merge commit |
+| Also on `main` | #168 (merged 10:25 UTC), which changes five authority test files only (`apps/authority/test/`). The merge's diff against `f6f676f` is those five files |
+| Automated review | Copilot's review of `f6f676f`, submitted after the merge, found "No actionable issues" |
 
 ## 5. Verification on `main` and in production
 
-Recorded after the merge.
+**Main CI on the merge commit** (run [47829990472](https://github.com/aestheticfunction/dspack-studio/actions/runs/47829990472)):
+
+| Job | Result |
+|---|---|
+| `test` | Succeeded on the second attempt. The first failed one test of the experimental suite, `composer-v40` C2 at 1024 px ("Expected: 1, Received: 3"; 498 passed, 1 failed, 3 skipped). Every step before it passed; the three after it (the local-only export, the isolation check and the local demonstration) did not run. The fault is a timing race in the test, not in what it checks: it measured the draft's status before the page had applied the one-panel rule after a resize. Delaying the page's resize notice reproduces it ([evidence/v40-c2-resize-race.txt](evidence/v40-c2-resize-race.txt)). The rerun, on the same commit, passed every step: the experimental suite 499 passed and 3 skipped, and the isolation check and the local demonstration ran and passed. The test is corrected in V4.1's pull request, in its own first commit (`2242739`) |
+| `protocol-p0` | Succeeded: the historical A2UI protocol baselines are unchanged |
+| `production-hosted-ai-off` | Succeeded |
+| Workers Builds (`dspack-studio-composer`) | Succeeded |
+
+**Production.** This is the normal automatic deployment of the default Composer, the only deployment this
+authorization covers. Every check was read-only.
+
+| Check | Result |
+|---|---|
+| Deployment | One new deployment, `50be0708-d415-4876-a3af-d772ff07a13b` (2026-12-07 13:25 UTC), serving version `d73b7fa4-9336-4dcb-bd31-81cf458bd1cb` (number 503) at 100%. The previous, `1f4cf9df-a52b-4088-b832-5d0b5d860102` (10:26 UTC), was #168's |
+| `HOSTED_AI` | `"off"` (plain text) on the active version. Version 502, `68f32c2e-9fe2-45f2-bab7-f3f4b86eed21`, is the preview upload the existing branch build made for `f6f676f`; it is not deployed, and `HOSTED_AI` is `"off"` there too |
+| Hosted generation | Unavailable. `/api/models` answers `{"models":["scripted"]}`; `production-hosted-ai-off` succeeded on the merge commit; the smoke's hosted-generation checks passed |
+| What production serves | The page, 10 scripts (4 of them loaded on demand, found in the webpack runtime), 3 stylesheets and 6 fonts, compared with a default build of the merged tree. 17 are byte-identical. The page chunk loads the same module (46145) under the id 39060 rather than 1833, and `main-app` differs only in one build-dependent module id (48682 rather than 41582); the page names those two files and otherwise differs only in the build id and the render key. This is the build-dependent difference recorded since D1.1b. V4's changes to the shell sit behind the experimental flag and fold away |
+| Default artifact | A default build of the merged tree against V3's default: 30 files each, 26 byte-identical, every script and stylesheet among them; the webpack runtime has identical content under another name; the three page files differ only in that name, the build id and the render key. `check-default-artifact`: "30 files clean of 89 markers" |
+| Markers in what production serves | The default-artifact check, run over those 20 files: "20 files clean of 89 markers", the four runner markers among them |
+| A2UI 0.9.1 | Still the default. Production serves the default build of the merged tree, which renders A2UI 0.9.1 alone, and the smoke's default-build checks passed |
+| Historical protocol baselines | Unchanged. No baseline, fixture or protocol file is in the merge's scope, and `protocol-p0` succeeded on the merge commit |
+| Isolation | The default and deployable experimental artifacts carry no runner marker. The local-only artifact carries all four and nothing deployed serves it (CI's isolation step on the merge commit; the scan above) |
+| Production smoke | 31 passed, 1 failed: the clean-load test. Loading production in a browser here fails exactly two requests: the Cloudflare Web Analytics beacon (`static.cloudflareinsights.com`), which this session's egress proxy refuses, and the default build's probe of a local agent at `localhost:8787`, which the test expects. The beacon is the accepted environmental exception ([../d11b/ACCEPTANCE.md](../d11b/ACCEPTANCE.md), section 3). Nothing was widened to hide it |
+| No authority | No authority Worker (the account's scripts are `af-site`, `dspack-studio`, `dspack-studio-composer` and `regular-superhero`). No D1 database. No authority Durable Object namespace (the one namespace is `af-site`'s). No Workers route on any zone, and no custom domain for one: `composer.aesthetic-function.com` is the Composer Worker's, as before. The active version's bindings are `AI`, `ASSETS`, `BETA_OPERATOR_LOG`, `HOSTED_AI` and `PROPOSE_RATE_LIMIT` |
+
+Nothing was changed in Cloudflare. The experimental build was not activated.
+
+V4.1 began after this gate, on its own branch: [../v4.1/V4.1.md](../v4.1/V4.1.md).

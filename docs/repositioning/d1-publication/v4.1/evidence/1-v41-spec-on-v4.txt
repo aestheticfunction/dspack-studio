@@ -1,0 +1,418 @@
+
+Running 13 tests using 1 worker
+
+[1/13] [composer-experimental] › e2e/composer-v41.spec.ts:66:3 › K2: Projects says what Composer is, and shows something made › a first visit opens on what Composer is for, a live picture of screens made with it, and how exploring becomes reusable work
+  1) [composer-experimental] › e2e/composer-v41.spec.ts:66:3 › K2: Projects says what Composer is, and shows something made › a first visit opens on what Composer is for, a live picture of screens made with it, and how exploring becomes reusable work 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('projects-home').getByTestId('projects-intro')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('projects-home').getByTestId('projects-intro')
+
+
+      69 |     const home = page.getByTestId("projects-home");
+      70 |     const intro = home.getByTestId("projects-intro");
+    > 71 |     await expect(intro).toBeVisible();
+         |                         ^
+      72 |     // What Composer is, for whom, in the page's one heading.
+      73 |     await expect(home.getByRole("heading", { level: 1 })).toHaveText(/agent/i);
+      74 |     await expect(intro.getByTestId("projects-intro-lead")).toContainText("real components");
+        at /home/user/d11a/e2e/composer-v41.spec.ts:71:25
+
+    Error Context: test-results/composer-v41-K2-Projects-s-2938c-oring-becomes-reusable-work-composer-experimental/error-context.md
+
+
+[2/13] [composer-experimental] › e2e/composer-v41.spec.ts:111:3 › K2: Projects says what Composer is, and shows something made › on a phone, the introduction and its picture come first, without sideways scrolling
+  2) [composer-experimental] › e2e/composer-v41.spec.ts:111:3 › K2: Projects says what Composer is, and shows something made › on a phone, the introduction and its picture come first, without sideways scrolling 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('projects-showcase').locator('[data-project-canvas]')
+    Expected: 3
+    Received: 0
+    Timeout:  30000ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 30000ms
+      - waiting for getByTestId('projects-showcase').locator('[data-project-canvas]')
+        63 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      114 |     await expect(page.getByTestId("projects-home").getByRole("heading", { level: 1 })).toBeInViewport();
+      115 |     const show = page.getByTestId("projects-showcase");
+    > 116 |     await expect(show.locator("[data-project-canvas]")).toHaveCount(3, { timeout: 30_000 });
+          |                                                         ^
+      117 |     expect(await noSideways(page)).toBe(true);
+      118 |     expect(await axe(page)).toEqual([]);
+      119 |   });
+        at /home/user/d11a/e2e/composer-v41.spec.ts:116:57
+
+    Error Context: test-results/composer-v41-K2-Projects-s-c8adb--without-sideways-scrolling-composer-experimental/error-context.md
+
+
+[3/13] [composer-experimental] › e2e/composer-v41.spec.ts:121:3 › K2: Projects says what Composer is, and shows something made › once there are projects, the page leads with them, and the Sample's card still shows something made
+  3) [composer-experimental] › e2e/composer-v41.spec.ts:121:3 › K2: Projects says what Composer is, and shows something made › once there are projects, the page leads with them, and the Sample's card still shows something made 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('projects-sample-thumb').locator('[data-project-canvas]')
+    Expected: 1
+    Received: 0
+    Timeout:  30000ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 30000ms
+      - waiting for getByTestId('projects-sample-thumb').locator('[data-project-canvas]')
+        63 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      129 |     await expect(page.getByTestId("projects-grid")).toBeInViewport();
+      130 |     const thumb = page.getByTestId("projects-sample-thumb");
+    > 131 |     await expect(thumb.locator("[data-project-canvas]")).toHaveCount(1, { timeout: 30_000 });
+          |                                                          ^
+      132 |     await expect(thumb).toHaveAttribute("aria-hidden", "true");
+      133 |     expect(await axe(page)).toEqual([]);
+      134 |   });
+        at /home/user/d11a/e2e/composer-v41.spec.ts:131:58
+
+    Error Context: test-results/composer-v41-K2-Projects-s-c327a--still-shows-something-made-composer-experimental/error-context.md
+
+
+[4/13] [composer-experimental] › e2e/composer-v41.spec.ts:143:5 › K3: with no model connected, Build leads with what works › at 1440 px, the first starting point is on the first screen, constructive, and described in plain words
+  4) [composer-experimental] › e2e/composer-v41.spec.ts:143:5 › K3: with no model connected, Build leads with what works › at 1440 px, the first starting point is on the first screen, constructive, and described in plain words 
+
+    Error: the first starter's name is on the first screen
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 900
+    Received:   1245.53125
+
+      148 |       await expect(first.locator("[data-project-canvas]")).toBeVisible({ timeout: 20_000 });
+      149 |       const box = await first.locator("button").first().boundingBox();
+    > 150 |       expect(box!.y + box!.height, "the first starter's name is on the first screen").toBeLessThan(height);
+          |                                                                                       ^
+      151 |       await expect(first).not.toContainText(/delete|remove/i);
+      152 |       // Plain subtitles, not the contract's purpose names.
+      153 |       const subtitles = await page.getByTestId("build-starters").locator(".bs-card__meta").allInnerTexts();
+        at /home/user/d11a/e2e/composer-v41.spec.ts:150:87
+
+    Error Context: test-results/composer-v41-K3-with-no-mo-86982-nd-described-in-plain-words-composer-experimental/error-context.md
+
+
+[5/13] [composer-experimental] › e2e/composer-v41.spec.ts:143:5 › K3: with no model connected, Build leads with what works › at 820 px, the first starting point is on the first screen, constructive, and described in plain words
+  5) [composer-experimental] › e2e/composer-v41.spec.ts:143:5 › K3: with no model connected, Build leads with what works › at 820 px, the first starting point is on the first screen, constructive, and described in plain words 
+
+    Error: the first starter's name is on the first screen
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 1180
+    Received:   1381.453125
+
+      148 |       await expect(first.locator("[data-project-canvas]")).toBeVisible({ timeout: 20_000 });
+      149 |       const box = await first.locator("button").first().boundingBox();
+    > 150 |       expect(box!.y + box!.height, "the first starter's name is on the first screen").toBeLessThan(height);
+          |                                                                                       ^
+      151 |       await expect(first).not.toContainText(/delete|remove/i);
+      152 |       // Plain subtitles, not the contract's purpose names.
+      153 |       const subtitles = await page.getByTestId("build-starters").locator(".bs-card__meta").allInnerTexts();
+        at /home/user/d11a/e2e/composer-v41.spec.ts:150:87
+
+    Error Context: test-results/composer-v41-K3-with-no-mo-875cb-nd-described-in-plain-words-composer-experimental/error-context.md
+
+
+[6/13] [composer-experimental] › e2e/composer-v41.spec.ts:143:5 › K3: with no model connected, Build leads with what works › at 390 px, the first starting point is on the first screen, constructive, and described in plain words
+  6) [composer-experimental] › e2e/composer-v41.spec.ts:143:5 › K3: with no model connected, Build leads with what works › at 390 px, the first starting point is on the first screen, constructive, and described in plain words 
+
+    Error: the first starter's name is on the first screen
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 844
+    Received:   1639.328125
+
+      148 |       await expect(first.locator("[data-project-canvas]")).toBeVisible({ timeout: 20_000 });
+      149 |       const box = await first.locator("button").first().boundingBox();
+    > 150 |       expect(box!.y + box!.height, "the first starter's name is on the first screen").toBeLessThan(height);
+          |                                                                                       ^
+      151 |       await expect(first).not.toContainText(/delete|remove/i);
+      152 |       // Plain subtitles, not the contract's purpose names.
+      153 |       const subtitles = await page.getByTestId("build-starters").locator(".bs-card__meta").allInnerTexts();
+        at /home/user/d11a/e2e/composer-v41.spec.ts:150:87
+
+    Error Context: test-results/composer-v41-K3-with-no-mo-82cd4-nd-described-in-plain-words-composer-experimental/error-context.md
+
+
+[7/13] [composer-experimental] › e2e/composer-v41.spec.ts:166:3 › K4: Build and Compositions are connected › a Build result says where reusable work goes, and the link takes the designer there
+  7) [composer-experimental] › e2e/composer-v41.spec.ts:166:3 › K4: Build and Compositions are connected › a Build result says where reusable work goes, and the link takes the designer there 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByTestId('build-starters').locator('[data-starter] button').first()
+        - locator resolved to <button type="button" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <button type="button" class="bs-card__go" aria-label="Start from Delete project confirmation" data-testid="starter-ex.delete-project-confirmation">Delete project confirmation</button> from <div class="bs-card__body">…</div> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <button type="button" class="bs-card__go" aria-label="Start from Delete project confirmation" data-testid="starter-ex.delete-project-confirmation">Delete project confirmation</button> from <div class="bs-card__body">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        112 × waiting for element to be visible, enabled and stable
+            - element is visible, enabled and stable
+            - scrolling into view if needed
+            - done scrolling
+            - <button type="button" class="bs-card__go" aria-label="Start from Delete project confirmation" data-testid="starter-ex.delete-project-confirmation">Delete project confirmation</button> from <div class="bs-card__body">…</div> subtree intercepts pointer events
+          - retrying click action
+            - waiting 500ms
+
+
+      168 |     await start(page);
+      169 |     await newProject(page, "Bridge");
+    > 170 |     await page.getByTestId("build-starters").locator("[data-starter] button").first().click();
+          |                                                                                       ^
+      171 |     await expect(page.getByTestId("build-turn-1")).toBeVisible({ timeout: 30_000 });
+      172 |     const bridge = page.getByTestId("build-bridge");
+      173 |     await expect(bridge).toContainText("Compositions");
+        at /home/user/d11a/e2e/composer-v41.spec.ts:170:87
+
+    Error Context: test-results/composer-v41-K4-Build-and--a247b-nk-takes-the-designer-there-composer-experimental/error-context.md
+
+
+[8/13] [composer-experimental] › e2e/composer-v41.spec.ts:183:3 › K4: Build and Compositions are connected › the walkthrough ends in Compositions, not in a list nothing can be kept in
+  8) [composer-experimental] › e2e/composer-v41.spec.ts:183:3 › K4: Build and Compositions are connected › the walkthrough ends in Compositions, not in a list nothing can be kept in 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('build-tour')
+    Expected substring: "Compositions"
+    Received string:    "3 of 3Where kept screens goEverything you keep is in Surfaces, ready to preview or to put into a journey under Flows.Open SurfacesDone"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('build-tour')
+        14 × locator resolved to <div role="region" data-step="3" class="bs-tour" data-testid="build-tour" aria-label="Guided first build">…</div>
+           - unexpected value "3 of 3Where kept screens goEverything you keep is in Surfaces, ready to preview or to put into a journey under Flows.Open SurfacesDone"
+
+
+      192 |     else await page.getByTestId("build-accept-1").click();
+      193 |     await expect(page.getByTestId("build-tour")).toHaveAttribute("data-step", "3");
+    > 194 |     await expect(page.getByTestId("build-tour")).toContainText("Compositions");
+          |                                                  ^
+      195 |     await page.getByTestId("build-tour-compositions").click();
+      196 |     await expect(page.getByTestId("composition-gallery")).toBeVisible();
+      197 |   });
+        at /home/user/d11a/e2e/composer-v41.spec.ts:194:50
+
+    Error Context: test-results/composer-v41-K4-Build-and--50586-list-nothing-can-be-kept-in-composer-experimental/error-context.md
+
+
+[9/13] [composer-experimental] › e2e/composer-v41.spec.ts:199:3 › K4: Build and Compositions are connected › From a block, in a project with none, says how a block comes to be offered
+  9) [composer-experimental] › e2e/composer-v41.spec.ts:199:3 › K4: Build and Compositions are connected › From a block, in a project with none, says how a block comes to be offered 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('from-block-empty')
+    Expected substring: "model"
+    Received string:    "No blocks to start from yetBlocks are reusable pieces of shadcn/ui. When you accept a screen in Build that was made from one of them, it appears here, ready to become a composition."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('from-block-empty')
+        14 × locator resolved to <div class="nc-empty" data-testid="from-block-empty">…</div>
+           - unexpected value "No blocks to start from yetBlocks are reusable pieces of shadcn/ui. When you accept a screen in Build that was made from one of them, it appears here, ready to become a composition."
+
+
+      204 |     await page.getByTestId("new-composition-open").click();
+      205 |     await page.getByRole("tab", { name: "From a block" }).click();
+    > 206 |     await expect(page.getByTestId("from-block-empty")).toContainText("model");
+          |                                                        ^
+      207 |   });
+      208 | });
+      209 |
+        at /home/user/d11a/e2e/composer-v41.spec.ts:206:56
+
+    Error Context: test-results/composer-v41-K4-Build-and--5702a-a-block-comes-to-be-offered-composer-experimental/error-context.md
+
+
+[10/13] [composer-experimental] › e2e/composer-v41.spec.ts:211:3 › K5: a new result comes into view and takes focus › from a starter, the Build button and Starting points, the result is on screen and focused; focus never falls to the page
+  10) [composer-experimental] › e2e/composer-v41.spec.ts:211:3 › K5: a new result comes into view and takes focus › from a starter, the Build button and Starting points, the result is on screen and focused; focus never falls to the page 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByTestId('build-starters').locator('[data-starter] button').first()
+        - locator resolved to <button type="button" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <button type="button" class="bs-card__go" aria-label="Start from Delete project confirmation" data-testid="starter-ex.delete-project-confirmation">Delete project confirmation</button> from <div class="bs-card__body">…</div> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <button type="button" class="bs-card__go" aria-label="Start from Delete project confirmation" data-testid="starter-ex.delete-project-confirmation">Delete project confirmation</button> from <div class="bs-card__body">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        111 × waiting for element to be visible, enabled and stable
+            - element is visible, enabled and stable
+            - scrolling into view if needed
+            - done scrolling
+            - <button type="button" class="bs-card__go" aria-label="Start from Delete project confirmation" data-testid="starter-ex.delete-project-confirmation">Delete project confirmation</button> from <div class="bs-card__body">…</div> subtree intercepts pointer events
+          - retrying click action
+            - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      214 |     await newProject(page, "Focus");
+      215 |     // A starter, from the first visit.
+    > 216 |     await page.getByTestId("build-starters").locator("[data-starter] button").first().click();
+          |                                                                                       ^
+      217 |     await expect(page.getByTestId("build-turn-1")).toBeVisible({ timeout: 30_000 });
+      218 |     await expect.poll(() => focused(page)).toBe("build-turn-1");
+      219 |     expect(await inView(page, "build-turn-1")).toBe(true);
+        at /home/user/d11a/e2e/composer-v41.spec.ts:216:87
+
+    Error Context: test-results/composer-v41-K5-a-new-resu-2051c-cus-never-falls-to-the-page-composer-experimental/error-context.md
+
+
+[11/13] [composer-experimental] › e2e/composer-v41.spec.ts:240:3 › K5: a new result comes into view and takes focus › on a phone, the first result is brought into view
+  11) [composer-experimental] › e2e/composer-v41.spec.ts:240:3 › K5: a new result comes into view and takes focus › on a phone, the first result is brought into view 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByTestId('build-starters').locator('[data-starter] button').first()
+        - locator resolved to <button type="button" data-size="md" data-variant="destructive" class="astryx-button destructive md x1n2onr6 x3nfvp2 x6s0dn4 xl56j7k x1txdalj xce4md1 xrrkdod xc342km xng3xce x1jxw6zd xjb2p0i xcr08ib x1kq96og x1e4wzip xuxw1ft x1ypdohk xrafxwg xuedmi6 x12w9bfk xlr8y92 x1ueg155 x1pjz0fi x1m024r3 x1ilzqfv xq8i9tn x1p73he7 xkzo27j x1wfwxd8 x13aywxo x3oybdh xk4oym4">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <button type="button" class="bs-card__go" aria-label="Start from Delete project confirmation" data-testid="starter-ex.delete-project-confirmation">Delete project confirmation</button> from <div class="bs-card__body">…</div> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <button type="button" class="bs-card__go" aria-label="Start from Delete project confirmation" data-testid="starter-ex.delete-project-confirmation">Delete project confirmation</button> from <div class="bs-card__body">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        113 × waiting for element to be visible, enabled and stable
+            - element is visible, enabled and stable
+            - scrolling into view if needed
+            - done scrolling
+            - <button type="button" class="bs-card__go" aria-label="Start from Delete project confirmation" data-testid="starter-ex.delete-project-confirmation">Delete project confirmation</button> from <div class="bs-card__body">…</div> subtree intercepts pointer events
+          - retrying click action
+            - waiting 500ms
+
+
+      242 |     await start(page);
+      243 |     await newProject(page, "Phone focus", "astryx");
+    > 244 |     await page.getByTestId("build-starters").locator("[data-starter] button").first().click();
+          |                                                                                       ^
+      245 |     await expect(page.getByTestId("build-turn-1")).toBeVisible({ timeout: 30_000 });
+      246 |     await expect.poll(() => focused(page)).toBe("build-turn-1");
+      247 |     expect(await inView(page, "build-turn-1")).toBe(true);
+        at /home/user/d11a/e2e/composer-v41.spec.ts:244:87
+
+    Error Context: test-results/composer-v41-K5-a-new-resu-d9fba-result-is-brought-into-view-composer-experimental/error-context.md
+
+
+[12/13] [composer-experimental] › e2e/composer-v41.spec.ts:252:3 › Refinements › Build's views are a named landmark, and its controls are 44 px on a phone
+  12) [composer-experimental] › e2e/composer-v41.spec.ts:252:3 › Refinements › Build's views are a named landmark, and its controls are 44 px on a phone 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('navigation', { name: 'Build views' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByRole('navigation', { name: 'Build views' })
+
+
+      254 |     await start(page);
+      255 |     await newProject(page, "Targets");
+    > 256 |     await expect(page.getByRole("navigation", { name: "Build views" })).toBeVisible();
+          |                                                                         ^
+      257 |     for (const id of ["nav-create", "build-kind-screen", "build-kind-flow", "build-model", "build-settings", "availability-settings"]) {
+      258 |       const box = await page.getByTestId(id).boundingBox();
+      259 |       expect(box!.height, `${id} is at least 44 px tall`).toBeGreaterThanOrEqual(44);
+        at /home/user/d11a/e2e/composer-v41.spec.ts:256:73
+
+    Error Context: test-results/composer-v41-Refinements-B-2d17a-ntrols-are-44-px-on-a-phone-composer-experimental/error-context.md
+
+
+[13/13] [composer-experimental] › e2e/composer-v41.spec.ts:263:3 › Refinements › a version that asks for a private value is marked as a caution, not in the approved green
+  13) [composer-experimental] › e2e/composer-v41.spec.ts:263:3 › Refinements › a version that asks for a private value is marked as a caution, not in the approved green 
+
+    Error: expect(locator).not.toHaveClass(expected) failed
+
+    Locator: getByTestId('gallery-card-hotel-search').locator('.cl-badge').filter({ hasText: 'private value' })
+    Expected pattern: not /cl-badge--ok/
+    Received string: "cl-badge cl-badge--ok"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "not toHaveClass" with timeout 5000ms
+      - waiting for getByTestId('gallery-card-hotel-search').locator('.cl-badge').filter({ hasText: 'private value' })
+        14 × locator resolved to <span class="cl-badge cl-badge--ok">v1 · Asks for a private value</span>
+           - unexpected value "cl-badge cl-badge--ok"
+
+
+      271 |     const chip = card.locator(".cl-badge", { hasText: "private value" });
+      272 |     await expect(chip).toHaveCount(1);
+    > 273 |     await expect(chip).not.toHaveClass(/cl-badge--ok/);
+          |                            ^
+      274 |     await expect(chip).toHaveClass(/cl-badge--caution/);
+      275 |   });
+      276 | });
+        at /home/user/d11a/e2e/composer-v41.spec.ts:273:28
+
+    Error Context: test-results/composer-v41-Refinements-a-02c39-n-not-in-the-approved-green-composer-experimental/error-context.md
+
+
+  13 failed
+    [composer-experimental] › e2e/composer-v41.spec.ts:66:3 › K2: Projects says what Composer is, and shows something made › a first visit opens on what Composer is for, a live picture of screens made with it, and how exploring becomes reusable work 
+    [composer-experimental] › e2e/composer-v41.spec.ts:111:3 › K2: Projects says what Composer is, and shows something made › on a phone, the introduction and its picture come first, without sideways scrolling 
+    [composer-experimental] › e2e/composer-v41.spec.ts:121:3 › K2: Projects says what Composer is, and shows something made › once there are projects, the page leads with them, and the Sample's card still shows something made 
+    [composer-experimental] › e2e/composer-v41.spec.ts:143:5 › K3: with no model connected, Build leads with what works › at 1440 px, the first starting point is on the first screen, constructive, and described in plain words 
+    [composer-experimental] › e2e/composer-v41.spec.ts:143:5 › K3: with no model connected, Build leads with what works › at 820 px, the first starting point is on the first screen, constructive, and described in plain words 
+    [composer-experimental] › e2e/composer-v41.spec.ts:143:5 › K3: with no model connected, Build leads with what works › at 390 px, the first starting point is on the first screen, constructive, and described in plain words 
+    [composer-experimental] › e2e/composer-v41.spec.ts:166:3 › K4: Build and Compositions are connected › a Build result says where reusable work goes, and the link takes the designer there 
+    [composer-experimental] › e2e/composer-v41.spec.ts:183:3 › K4: Build and Compositions are connected › the walkthrough ends in Compositions, not in a list nothing can be kept in 
+    [composer-experimental] › e2e/composer-v41.spec.ts:199:3 › K4: Build and Compositions are connected › From a block, in a project with none, says how a block comes to be offered 
+    [composer-experimental] › e2e/composer-v41.spec.ts:211:3 › K5: a new result comes into view and takes focus › from a starter, the Build button and Starting points, the result is on screen and focused; focus never falls to the page 
+    [composer-experimental] › e2e/composer-v41.spec.ts:240:3 › K5: a new result comes into view and takes focus › on a phone, the first result is brought into view 
+    [composer-experimental] › e2e/composer-v41.spec.ts:252:3 › Refinements › Build's views are a named landmark, and its controls are 44 px on a phone 
+    [composer-experimental] › e2e/composer-v41.spec.ts:263:3 › Refinements › a version that asks for a private value is marked as a caution, not in the approved green 
