@@ -1,0 +1,48 @@
+
+ RUN  v3.2.7 /home/user/d11a/apps/agent
+
+ ✓ src/project.test.ts > connect > returns manifest, ledger states, and the surface inventory 64ms
+ ✓ src/project.test.ts > connect > refuses a relative path and a directory without project.json 1ms
+ ✓ src/project.test.ts > emit > runs the real gates, writes out/, and reports the casualty refusal as a finding 196ms
+ ✓ src/project.test.ts > emit > is the shared emit seam plus file writing: same verdict, same findings, same A2UI versions 253ms
+ ✓ src/project.test.ts > acknowledged casualties (#30) > stops acknowledging when the authored reason is removed, without touching other findings 99ms
+ ✓ src/project.test.ts > acknowledged casualties (#30) > never acknowledges a refusal caused by an unknown component 124ms
+ ✓ src/project.test.ts > validate > passes the contract harness and distinguishes vocabulary from profile casualties 232ms
+ ✓ src/project.test.ts > rediscover > merges a real source change at ledger granularity: adds the new component, preserves enrichment 4837ms
+ ✓ src/project.test.ts > rediscover > refuses a malformed restoreTopLevel with 400 before touching the project 1ms
+ ✓ src/project.test.ts > rediscover > skip-and-ask: a hand-deleted entry is never silently restored; tombstoning ends the asking 3399ms
+ ✓ src/project.test.ts > rediscover > restoredConflict: authored sub-component blocks re-add until the explicit restore-top-level intent 5745ms
+ ✓ src/project.test.ts > save > refuses dropping the bootstrap ledger 1ms
+ ✓ src/project.test.ts > save > accepts a harness-valid contract edit and reports the new ledger state 2ms
+ ✓ src/project.test.ts > save > refuses a schema-invalid profile with pathed findings 1ms
+ ✓ src/project.test.ts > build runs (/project/run, scripted) > streams a deterministic fail->repair->pass run scoped to the project 138ms
+ ✓ src/project.test.ts > build runs (/project/run, scripted) > accepts HttpAgent-shaped bodies (RunAgentInput.forwardedProps) 112ms
+ ✓ src/project.test.ts > build runs (/project/run, scripted) > refinement is non-vacuous under scripted: the refined surface differs ONLY when the prior surface is supplied 289ms
+ ✓ src/project.test.ts > build runs (/project/run, scripted) > refuses a malformed conversation with 400 before running anything 1ms
+ ✓ src/project.test.ts > accepting a build result (/project/save-example, fail-closed) > rejects lint-invalid surfaces server-side with the gate findings 1ms
+ ✓ src/project.test.ts > accepting a build result (/project/save-example, fail-closed) > rejects a surface the EMITTER refuses, even though every S-gate passes 75ms
+ ✓ src/project.test.ts > accepting a build result (/project/save-example, fail-closed) > rejects unknown intents and malformed ids 1ms
+ ✓ src/project.test.ts > accepting a build result (/project/save-example, fail-closed) > accepts a governed surface, preserves the ledger, and feeds the next run's few-shot + scripted playback 146ms
+ ✓ src/project.test.ts > safe worked-example persistence (#42) and honest scripted absence (#43) > mints a collision-free id from the contract on disk when the client supplies none 148ms
+ ✓ src/project.test.ts > safe worked-example persistence (#42) and honest scripted absence (#43) > REFUSES an explicit id that already exists rather than overwriting it 1ms
+ ✓ src/project.test.ts > safe worked-example persistence (#42) and honest scripted absence (#43) > the newly accepted example is consumable as few-shot and scripted plays the latest without replacing older ones 91ms
+ ✓ src/project.test.ts > safe worked-example persistence (#42) and honest scripted absence (#43) > an intent with no matching example never borrows another intent's: scripted refuses honestly 2ms
+ ✓ src/project.test.ts > flows in the manifest + /project/save-flow (P4 Phase B) > save-flow validates, writes project.json atomically, and preserves every other field verbatim 1ms
+ ✓ src/project.test.ts > flows in the manifest + /project/save-flow (P4 Phase B) > connect carries the manifest flows to the client (repository parity) 5ms
+ ✓ src/project.test.ts > flows in the manifest + /project/save-flow (P4 Phase B) > refuses malformed flows with the ProjectError idiom and touches nothing 1ms
+ ✓ src/project.test.ts > flows in the manifest + /project/save-flow (P4 Phase B) > an EMPTY array removes the flows key — the browser store's empty-removes-key rule 1ms
+ ✓ src/project.test.ts > write operations: settle, fencing and duplicate deliveries > settle reports an applied save as applied 2ms
+ ✓ src/project.test.ts > write operations: settle, fencing and duplicate deliveries > an operation settled before it arrives is fenced: a late delivery writes nothing 1ms
+ ✓ src/project.test.ts > write operations: settle, fencing and duplicate deliveries > a duplicate delivery of an applied save does not write again, so it cannot undo a later save 4ms
+ ✓ src/project.test.ts > write operations: settle, fencing and duplicate deliveries > a profile save is fenced the same way 1ms
+ ✓ src/project.test.ts > write operations: settle, fencing and duplicate deliveries > a flow save is fenced the same way, and a duplicate delivery does not write again 1ms
+ ✓ src/project.test.ts > write operations: settle, fencing and duplicate deliveries > an acceptance under a stable id is made once: retrying it with identical content is answered as made 106ms
+ ✓ src/project.test.ts > write operations: settle, fencing and duplicate deliveries > a different example under an existing id is refused, never overwritten 1ms
+ ✓ src/project.test.ts > write operations: settle, fencing and duplicate deliveries > an acceptance settled before it arrives writes nothing 114ms
+ ✓ src/project.test.ts > write operations: settle, fencing and duplicate deliveries > settle needs a well-formed opId 1ms
+
+ Test Files  1 passed (1)
+      Tests  39 passed (39)
+   Start at  15:48:25
+   Duration  18.19s (transform 430ms, setup 0ms, collect 1.55s, tests 16.22s, environment 0ms, prepare 86ms)
+
