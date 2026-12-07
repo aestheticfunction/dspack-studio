@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 import { approveVersion, createDraft, editDraft } from "./authoring";
 import { checkVersion, contractFor, governorFor, loadLibrary } from "./runtime";
 import type { KeyValueStore } from "./storage";
-import { applyContent, applyInsert, contentProblem, editableContent, fieldsInScope, fromParts, insertOptions, plainTemplateIssue, removeNode, statesShowing, toParts } from "./template-editing";
+import { applyContent, applyInsert, contentProblem, editableContent, fieldsInScope, fromParts, insertOptions, paletteFor, plainTemplateIssue, removeNode, statesShowing, toParts } from "./template-editing";
 
 process.env.NEXT_PUBLIC_COMPOSER_TOOLCHAIN ??= JSON.stringify({ lint: "0.0.0-test", emit: "0.0.0-test", runtime: "test" });
 
@@ -145,5 +145,27 @@ describe("approval after editing", () => {
     expect(JSON.stringify(approved.ok && approved.loaded.library.get("hotel-results", 1))).toBe(v1);
     const copy = structuredClone(d);
     expect(removeNode(copy, "ready", "#new-search")).toEqual({ ok: false, reason: "other declarations depend on it" });
+  });
+});
+
+describe("insert entries say what is not sent (C5.md, rule 4; V4 review, K1)", () => {
+  // A control whose value nothing collects yet: a boolean, a choice, long text. Its entry says so, in one form.
+  const uncollected: Record<string, string> = {
+    "shadcn-checkbox": "An option to tick. Whether it is ticked is not sent.",
+    "shadcn-switch": "A setting to turn on or off. Whether it is on is not sent.",
+    "shadcn-select": "One value from a list of options. Which one is chosen is not sent.",
+    "shadcn-textarea": "A field for a few lines of text, labelled. Its text is not sent.",
+  };
+  // Astryx's selectable card draws a selection the data delivers; pressing it changes nothing and no action carries it.
+  const astryxUncollected: Record<string, string> = {
+    "selectable-card": "One option in a list. Which one is selected comes from the data, and is not sent.",
+  };
+  it("the Select's, Long text field's, Checkbox's, Switch's and selectable card's entries end by saying their value is not sent", () => {
+    const hints = (id: "shadcn" | "astryx", names: string[]) => Object.fromEntries(names.map((c) => [c, paletteFor(id).find((e) => e.component === c)?.hint]));
+    expect({ shadcn: hints("shadcn", Object.keys(uncollected)), astryx: hints("astryx", Object.keys(astryxUncollected)) }).toEqual({ shadcn: uncollected, astryx: astryxUncollected });
+  });
+  it("no entry says a value is saved, submitted or kept", () => {
+    for (const id of ["shadcn", "astryx"] as const)
+      for (const e of paletteFor(id)) expect(e.hint, `${id} ${e.component}`).not.toMatch(/\b(saved|submitted|kept|stored|takes effect)\b/i);
   });
 });

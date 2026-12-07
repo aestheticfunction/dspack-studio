@@ -1,0 +1,36 @@
+=== K1 (V4 review, section 8.2): the insert entries say what is not sent (C5.md, rule 4) ===
+
+Run against template-editing.ts at 9ac312f (the reviewed head), with the new test:
+
+ FAIL  experimental/workspace/template-editing.test.ts > insert entries say what is not sent (C5.md, rule 4; V4 review, K1) > the Select's, Long text field's, Checkbox's, Switch's and selectable card's entries end by saying their value is not sent
+AssertionError: expected { shadcn: { …(4) }, astryx: { …(1) } } to deeply equal { shadcn: { …(4) }, astryx: { …(1) } }
+
+- Expected
++ Received
+
+  {
+    "astryx": {
+-     "selectable-card": "One option in a list. Which one is selected comes from the data, and is not sent.",
++     "selectable-card": "One option in a list a person chooses from.",
+    },
+    "shadcn": {
+      "shadcn-checkbox": "An option to tick. Whether it is ticked is not sent.",
+-     "shadcn-select": "One value from a list of options. Which one is chosen is not sent.",
++     "shadcn-select": "One value from a list of options.",
+      "shadcn-switch": "A setting to turn on or off. Whether it is on is not sent.",
+-     "shadcn-textarea": "A field for a few lines of text, labelled. Its text is not sent.",
++     "shadcn-textarea": "A field for a few lines of text, labelled.",
+    },
+  }
+
+ ❯ experimental/workspace/template-editing.test.ts:165:124
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 1 passed | 10 skipped (12)
+
+After the change:
+  template-editing.test.ts: 12 passed
+  pnpm --filter composer test: 69 files, 1071 passed
+  e2e composer-v2-stage, composer-v4, composer-v40 (experimental build): 35 passed, including
+    "V2.8: the Checkbox and Switch insert hints", which now also checks the Select and Long text field in the insert list
+  Default build: check-default-artifact 30 files clean of 89 markers; against V3's default, the same three name,
+    build-id and render-key differences as at 9ac312f, and nothing else

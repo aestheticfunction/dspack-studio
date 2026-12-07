@@ -574,7 +574,10 @@ test.describe("V2.8: the Checkbox and Switch insert hints", () => {
     const hint = (component: string) => page.getByTestId(`tt-component-${component}`).locator("xpath=..").locator(".cl-picker__hint");
     await expect(hint("shadcn-checkbox")).toContainText("An option to tick. Whether it is ticked is not sent.");
     await expect(hint("shadcn-switch")).toContainText("A setting to turn on or off. Whether it is on is not sent.");
-    for (const c of ["shadcn-checkbox", "shadcn-switch"]) {
+    // V4 review, K1: the Select and the Long text field say the same of theirs (C5.md, rule 4).
+    await expect(hint("shadcn-select")).toContainText("One value from a list of options. Which one is chosen is not sent.");
+    await expect(hint("shadcn-textarea")).toContainText("A field for a few lines of text, labelled. Its text is not sent.");
+    for (const c of ["shadcn-checkbox", "shadcn-switch", "shadcn-select", "shadcn-textarea"]) {
       await expect(hint(c)).not.toContainText("saved with the form");
       await expect(hint(c)).not.toContainText("takes effect");
     }
