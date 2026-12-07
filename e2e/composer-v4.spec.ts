@@ -23,9 +23,10 @@ import { openSample, openVersionMenu } from "./workspace";
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"];
 
-async function start(page: Page) {
+/** `models`: what `/api/models` lists. The default is no model to build from; "hosted-ai" makes generation available (no call is made). */
+async function start(page: Page, models: string[] = ["scripted"]) {
   await page.route("**/api/**", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "unavailable" }) }));
-  await page.route("**/api/models", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ models: ["scripted"] }) }));
+  await page.route("**/api/models", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ models }) }));
   await page.addInitScript((v) => {
     if (!localStorage.getItem("composer.experimental.workspace.onboarding")) localStorage.setItem("composer.experimental.workspace.onboarding", v);
   }, DISMISSED);
@@ -73,7 +74,7 @@ test.describe("A: three places in a project", () => {
     // Build's toolbar sits in the page, not in the bar: it is not a second global row.
     await expect(placeBar(page)).toHaveAttribute("data-place", "build");
     expect(await placeBar(page).evaluate((el) => !!el.closest("main") && getComputedStyle(el).position !== "fixed")).toBe(true);
-    const buildViews = placeBar(page).getByRole("navigation", { name: "Build" }).getByRole("button");
+    const buildViews = placeBar(page).getByRole("navigation", { name: "Build views" }).getByRole("button");
     await expect(buildViews).toHaveText(["Create", "Surfaces", "Preview", "Flows"]);
     await expect(page.getByTestId("nav-create")).toHaveAttribute("aria-current", "page");
     for (const [id, title] of [
@@ -94,7 +95,7 @@ test.describe("A: three places in a project", () => {
     await page.getByTestId("nav-design-system").click();
     await expect(page.getByTestId("nav-design-system")).toHaveAttribute("aria-current", "page");
     await expect(placeBar(page)).toHaveAttribute("data-place", "design-system");
-    await expect(placeBar(page).getByRole("navigation", { name: "Design system" }).getByRole("button")).toHaveText(["Catalog", "Governance", "Checks"]);
+    await expect(placeBar(page).getByRole("navigation", { name: "Design system views" }).getByRole("button")).toHaveText(["Catalog", "Governance", "Checks"]);
     await expect(page.getByTestId("catalog-summary")).toBeVisible();
     await page.getByTestId("nav-governance").click();
     await expect(page.getByTestId("governance-summary")).toBeVisible();
@@ -129,7 +130,8 @@ test.describe("B: Projects, the front door", () => {
     await start(page);
     const home = page.getByTestId("projects-home");
     await expect(home).toBeVisible();
-    await expect(home.getByRole("heading", { level: 1 })).toHaveText("Projects");
+    // V4.1 (K2): a first visit's heading says what Composer is for; "Projects" names the page once there are projects.
+    await expect(home.getByRole("heading", { level: 1 })).toHaveText("Design the screens your agents show people.");
     // With no project yet, the page offers the packaged design systems and a repository as starting points.
     const startHere = page.getByTestId("projects-start");
     await expect(startHere).toBeVisible();
@@ -226,8 +228,9 @@ test.describe("B: Projects, the front door", () => {
     await start(page);
     const explore = page.getByTestId("explore-section");
     await expect(explore.getByTestId("projects-library-entry")).toBeVisible();
-    await expect(explore.getByTestId("example-shadcn")).toBeVisible();
-    await expect(explore.getByTestId("example-astryx")).toBeVisible();
+    // V4.1: one card for both read-only examples.
+    await expect(explore.getByTestId("projects-examples").getByTestId("example-open-shadcn")).toBeVisible();
+    await expect(explore.getByTestId("projects-examples").getByTestId("example-open-astryx")).toBeVisible();
     await explore.getByTestId("example-open-astryx").click();
     await expect(page.getByTestId("example-banner")).toBeVisible();
     await page.getByTestId("nav-projects").click();
@@ -247,7 +250,7 @@ test.describe("C: Build's first run", () => {
     await expect(page.getByTestId("build-intro")).toBeVisible();
     await expect(page.getByTestId("build-intro").getByRole("listitem")).toHaveCount(3);
     // Live generation is off here, and the page says what happens instead before anything is typed.
-    await expect(page.getByTestId("availability-build")).toContainText("Live AI generation is off here");
+    await expect(page.getByTestId("availability-build")).toContainText("No model is connected");
     // A screen or a whole journey.
     await expect(page.getByTestId("build-kind-screen")).toHaveAttribute("aria-checked", "true");
     await expect(page.getByTestId("build-kind-flow")).toHaveAttribute("aria-checked", "false");
@@ -361,9 +364,11 @@ test.describe("C: Build's first run", () => {
     await expect(tour).toHaveCount(0);
   });
 
-  test("on a phone the prompt and its Build button are in the first view, with no sideways scroll", async ({ page }) => {
+  test("on a phone, with a model to build from, the prompt and its Build button are in the first view, with no sideways scroll", async ({ page }) => {
+    // V4.1 (K3): with no model to build from, the first view leads with the starting points instead, which build now
+    // (composer-v41.spec.ts). With a model that follows the designer's own words, the prompt still comes first.
     await page.setViewportSize({ width: 390, height: 844 });
-    await start(page);
+    await start(page, ["scripted", "hosted-ai"]);
     await newProject(page, "Phone");
     await expect(page.getByTestId("build-prompt")).toBeInViewport();
     await expect(page.getByTestId("build-run")).toBeInViewport();

@@ -15,17 +15,47 @@ const drawable = (reference: "shadcn" | "astryx", intent: string) => {
 };
 
 describe("Build's screen starters (V4)", () => {
-  it("offer one worked example per purpose, in the contract's order, for both packaged design systems", () => {
+  it("offer one worked example per purpose, for both packaged design systems", () => {
     for (const contract of [shadcn, astryx]) {
       const starters = screenStarters(contract);
       const intents = (contract.intents as Array<{ id: string }>).map((i) => i.id);
-      expect(starters.map((s) => s.intent)).toEqual(intents);
+      expect([...starters.map((s) => s.intent)].sort()).toEqual([...intents].sort());
       for (const s of starters) {
         expect(s.surface).toBeTruthy();
         expect(s.prompt.trim().length).toBeGreaterThan(0);
         expect(s.intentName).not.toBe(s.intent);
       }
     }
+  });
+
+  // V4.1 (K3): the first thing offered is something to make, not something to delete, and each is described in plain
+  // words rather than by the contract's purpose names ("Destructive action", "Overlay task").
+  it("lead with something to make, put what removes things last, and describe each in plain words", () => {
+    for (const contract of [shadcn, astryx]) {
+      const starters = screenStarters(contract);
+      expect(starters[0]!.intent).not.toBe("destructive-action");
+      expect(starters.at(-1)!.intent).toBe("destructive-action");
+      for (const s of starters) {
+        expect(s.subtitle.trim().length).toBeGreaterThan(0);
+        expect(s.subtitle).not.toBe(s.intentName);
+      }
+    }
+    expect(screenStarters(shadcn)[0]!.exampleId).toBe("ex.invite-teammates-dialog");
+    expect(screenStarters(astryx)[0]!.exampleId).toBe("ex.signup-basic");
+  });
+
+  it("keep the contract's order among purposes Composer has no plain words for, and use the purpose's name for them", () => {
+    const contract = {
+      intents: [
+        { id: "zeta", name: "Zeta things" },
+        { id: "destructive-action", name: "Destructive action" },
+        { id: "alpha", name: "Alpha things" },
+      ],
+      examples: ["zeta", "destructive-action", "alpha"].map((intent) => ({ id: `ex.${intent}`, intent, name: intent, prompt: intent, surface: { root: "x" } })),
+    };
+    const starters = screenStarters(contract);
+    expect(starters.map((s) => s.intent)).toEqual(["zeta", "alpha", "destructive-action"]);
+    expect(starters[0]!.subtitle).toBe("Zeta things");
   });
 
   it("picture exactly the surface a replay for that purpose plays, and name the sample the replay names", () => {

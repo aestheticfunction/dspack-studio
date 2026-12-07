@@ -160,15 +160,24 @@ test.describe("renderer fidelity", () => {
       }
       if (DIR) writeFileSync(`${DIR}/${source}-refused.txt`, refused.join("\n") + "\n");
       expect(errors).toEqual([]);
-      // Every surface opened a new draft and a new emit; none rebuilt the catalog. Without starter pictures, no
-      // suffixed element; with them, the editor's own build is the second and last (only `-2`, never `-3` or more).
+      // Every surface opened a new draft and a new emit; none rebuilt the catalog. `@a2ui/react` names a component's
+      // element once per catalog build that includes it (`a2ui-react-table`, then `-2`, `-3`), counting builds that
+      // never draw it: a picture drawn before the editor opens (V4: Build's starters; V4.1: the first-visit Projects
+      // showcase, drawn with Astryx) can take a name without defining it. So the editor's build is one build, after
+      // every one before it: it defines each component once, each later than any earlier element of that component,
+      // and nothing is defined twice.
       const all = await defined();
-      if (before.length === 0) expect(all.filter((n) => /-\d+$/.test(n))).toEqual([]);
-      else {
-        expect(before.filter((n) => /-\d+$/.test(n)), "the starters' build is the page's first").toEqual([]);
-        expect(all.filter((n) => /-\d+$/.test(n) && !/-2$/.test(n)), "one build per registry").toEqual([]);
-        expect(new Set(all).size, "no element is defined twice").toBe(all.length);
-      }
+      const base = (n: string) => n.replace(/-\d+$/, "");
+      const build = (n: string) => Number(/-(\d+)$/.exec(n)?.[1] ?? 1);
+      const added = all.slice(before.length);
+      expect(all.slice(0, before.length), "nothing defined before is lost").toEqual(before);
+      expect(added.length, "the editor built its catalog").toBeGreaterThan(0);
+      expect(new Set(added.map(base)).size, "the editor defines each component once: one build, not one per surface").toBe(added.length);
+      expect(
+        added.filter((n) => before.some((b) => base(b) === base(n) && build(b) >= build(n))),
+        "each of the editor's elements comes from a later build than any earlier element of its component",
+      ).toEqual([]);
+      expect(new Set(all).size, "no element is defined twice").toBe(all.length);
     });
   }
 });
