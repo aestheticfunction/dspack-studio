@@ -1,0 +1,50 @@
+
+Running 2 tests using 1 worker
+
+[1/2] [composer-experimental] › e2e/composer-v41.spec.ts:224:3 › K5: a new result comes into view and takes focus › from a starter, the Build button and Starting points, the result is on screen and focused; focus never falls to the page
+  1) [composer-experimental] › e2e/composer-v41.spec.ts:224:3 › K5: a new result comes into view and takes focus › from a starter, the Build button and Starting points, the result is on screen and focused; focus never falls to the page 
+
+    Error: {"turnTop":606,"pictureTop":860,"height":900}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 315
+    Received:   606
+
+      234 |     // The first result is the only one, and drawn after it arrives: it still starts near the top, picture on screen.
+      235 |     const first = await resultPlacement(page, "build-turn-1");
+    > 236 |     expect(first.turnTop, JSON.stringify(first)).toBeLessThan(first.height * 0.35);
+          |                                                  ^
+      237 |     expect(first.pictureTop, JSON.stringify(first)).toBeLessThan(first.height);
+      238 |
+      239 |     // The Build button.
+        at /home/user/d11a/e2e/composer-v41.spec.ts:236:50
+
+    Error Context: test-results/composer-v41-K5-a-new-resu-2051c-cus-never-falls-to-the-page-composer-experimental/error-context.md
+
+
+[2/2] [composer-experimental] › e2e/composer-v41.spec.ts:257:3 › K5: a new result comes into view and takes focus › on a phone, the first result is brought into view
+  2) [composer-experimental] › e2e/composer-v41.spec.ts:257:3 › K5: a new result comes into view and takes focus › on a phone, the first result is brought into view 
+
+    Error: {"turnTop":471,"pictureTop":872,"height":844}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 295.4
+    Received:   471
+
+      264 |     expect(await inView(page, "build-turn-1")).toBe(true);
+      265 |     const placed = await resultPlacement(page, "build-turn-1");
+    > 266 |     expect(placed.turnTop, JSON.stringify(placed)).toBeLessThan(placed.height * 0.35);
+          |                                                    ^
+      267 |     expect(placed.pictureTop, JSON.stringify(placed)).toBeLessThan(placed.height);
+      268 |   });
+      269 | });
+        at /home/user/d11a/e2e/composer-v41.spec.ts:266:52
+
+    Error Context: test-results/composer-v41-K5-a-new-resu-d9fba-result-is-brought-into-view-composer-experimental/error-context.md
+
+
+  2 failed
+    [composer-experimental] › e2e/composer-v41.spec.ts:224:3 › K5: a new result comes into view and takes focus › from a starter, the Build button and Starting points, the result is on screen and focused; focus never falls to the page 
+    [composer-experimental] › e2e/composer-v41.spec.ts:257:3 › K5: a new result comes into view and takes focus › on a phone, the first result is brought into view 
