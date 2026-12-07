@@ -190,3 +190,63 @@ Two of the failures of the first run of the earlier specs on V4 were the product
 
 With the fields fixed, the same test then found that Escape in New composition also closed the phone's list sheet
 beneath it and lost focus. That run's output was not kept; the test's focus assertion is what failed.
+
+
+=== The starter picture read in its drawing window (V4.md, section 11) ===
+
+CI on 2a517a6, job 146356609300: 1 failed, 3 skipped, 498 passed. The failure:
+
+1) [composer-experimental] › e2e/composer-v4.spec.ts:282:3 › C: Build's first run › a screen starter runs through the real pipeline, and the page becomes the workspace with the newest result first 
+
+  Error: expect(received).toBe(expected) // Object.is equality
+
+  Expected: "Invite people to Northwind
+  TEXTAREA
+  Email addresses
+  maya@example.com, sam@example.com
+  3
+  invitees
+  Separate addresses with a comma. Up to 20 people per invitation.
+  Role
+  Member — can read and comment
+  Editor — can change project settings
+  Admin — can manage members and billing
+  Everyone in this invitation gets the same role. You can change it later."
+  Received: ""
+
+    302 |     const thumb = page.getByTestId("starter-thumb-ex.invite-teammates-dialog").locator("[data-project-canvas]");
+    303 |     await expect(thumb).toBeVisible({ timeout: 20_000 });
+  > 304 |     expect(await thumb.innerText()).toBe(await page.getByTestId("build-canvas-1").innerText());
+
+node evidence/thumb-race-probe.cjs on the same build (read 0 characters while the frame was visible; 345 once drawn):
+
+[
+ {
+  "when": "same task as the click",
+  "mounted": false,
+  "visible": false,
+  "textLength": -1
+ },
+ {
+  "when": "next task",
+  "mounted": true,
+  "visible": true,
+  "textLength": 0
+ },
+ {
+  "when": "next frame",
+  "mounted": true,
+  "visible": true,
+  "textLength": 0
+ },
+ {
+  "when": "200 ms later",
+  "mounted": true,
+  "visible": true,
+  "textLength": 345
+ }
+]
+
+After the change (the picture is compared once it has drawn; the comparison is unchanged):
+  --repeat-each 6 -g "a screen starter runs": 6 passed (9.2s)
+  e2e/composer-v4.spec.ts: 16 passed (44.5s)

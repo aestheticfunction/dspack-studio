@@ -301,7 +301,11 @@ test.describe("C: Build's first run", () => {
     await page.getByTestId("build-show-starters").click();
     const thumb = page.getByTestId("starter-thumb-ex.invite-teammates-dialog").locator("[data-project-canvas]");
     await expect(thumb).toBeVisible({ timeout: 20_000 });
-    expect(await thumb.innerText()).toBe(await page.getByTestId("build-canvas-1").innerText());
+    // The canvas draws its messages in an effect after it mounts, so the frame is on screen a moment before its text:
+    // the comparison waits for the drawing (CI once read the frame in that moment and got nothing).
+    const canvasText = await page.getByTestId("build-canvas-1").innerText();
+    expect(canvasText).toContain("Invite people to Northwind");
+    await expect.poll(() => thumb.innerText(), { timeout: 20_000 }).toBe(canvasText);
 
     await page.getByTestId("build-prompt").fill("a queue of open support tickets");
     await page.getByTestId("build-run").click();
