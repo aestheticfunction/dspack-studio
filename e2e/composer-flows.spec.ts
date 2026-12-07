@@ -286,3 +286,42 @@ test("a step over a surface the emitter refuses shows the refusal, not a blank c
   await page.getByTestId("run-validate").click();
   await expect(page.getByTestId("flows-summary")).toContainText("1 flow · 1 step · flow checks PASS");
 });
+
+test("the flow editor keeps a step's sentence it does not show: editing a step's title never drops it (D4)", async ({ page }) => {
+  await page.goto("/");
+  await newProject(page, "shadcn", "Step sentence");
+  await buildAndAccept(page, "record-detail", "show one order in full detail");
+
+  await page.getByTestId("nav-preview").click();
+  await page.getByTestId("new-flow").click();
+  await page.getByTestId("flow-name").fill("Order walkthrough");
+  await page.getByTestId("flow-step-surface").selectOption("ex.chat-1");
+  await page.getByTestId("flow-add-step").click();
+  await page.getByTestId("flow-step-title-0").fill("Review the order");
+  await page.getByTestId("flow-save").click();
+  await expect(page.getByTestId("flow-editor")).toHaveCount(0);
+
+  // The experimental Build writes a step's sentence; the default build has no field for it. Put one in the stored
+  // journey, as the experimental build would, and read it back through the default build's own parser.
+  const key = await page.evaluate(() => Object.keys(localStorage).find((k) => k.startsWith("composer.project.flows.")) ?? null);
+  expect(key).not.toBeNull();
+  await page.evaluate((k) => {
+    const flows = JSON.parse(localStorage.getItem(k)!) as Array<{ steps: Array<Record<string, unknown>> }>;
+    flows[0]!.steps[0]!.description = "Check the order before it ships.";
+    localStorage.setItem(k, JSON.stringify(flows));
+  }, key!);
+  await page.reload();
+  await expect(page.getByTestId("build-prompt")).toBeVisible();
+  await page.getByTestId("nav-preview").click();
+
+  // Pick the journey, edit only its step's title, and save.
+  await page.getByTestId("flow-flow.flow-1").click();
+  await page.getByTestId("flow-edit-flow.flow-1").click();
+  await expect(page.getByTestId("flow-step-title-0")).toHaveValue("Review the order");
+  await page.getByTestId("flow-step-title-0").fill("Review the order in full");
+  await page.getByTestId("flow-save").click();
+  await expect(page.getByTestId("flow-editor")).toHaveCount(0);
+
+  const step = await page.evaluate((k) => (JSON.parse(localStorage.getItem(k)!) as Array<{ steps: Array<Record<string, unknown>> }>)[0]!.steps[0], key!);
+  expect(step).toMatchObject({ title: "Review the order in full", surfaceId: "ex.chat-1", description: "Check the order before it ships." });
+});
