@@ -13,6 +13,7 @@ import {
   type Flow,
 } from "./flows";
 import { createProject, duplicateProject, removeProject } from "./projects";
+import { FLOW_SHAPE_ACCEPTED, FLOW_SHAPE_REFUSED } from "@dspack-studio/composer-core/flow-fixtures";
 
 /**
  * P4 Phase A — flows as project-layer data (fail-first).
@@ -421,5 +422,28 @@ describe("bindStepSurface — accept-into-step (P4 Phase B)", () => {
     const staleStep = bindStepSurface(flows, { flowId: "flow.flow-1", stepId: "step.deleted" }, "ex.chat-9");
     expect(staleStep.step).toBeNull();
     expect(staleStep.flows).toEqual(flows);
+  });
+});
+
+/* V5.0 D4: the step's sentence. The same cases composer-core's flowSchema is checked against (flow-fixtures.ts). */
+describe("parseFlow — the shared shape cases (parity with composer-core's flowSchema)", () => {
+  for (const c of FLOW_SHAPE_ACCEPTED) {
+    it(`accepts ${c.name}`, () => {
+      expect(parseFlow(c.value)).toEqual(c.parsed);
+    });
+  }
+  for (const c of FLOW_SHAPE_REFUSED) {
+    it(`refuses ${c.name}`, () => {
+      expect(parseFlow(c.value)).toBeNull();
+    });
+  }
+
+  it("a saved step keeps its sentence through the store, and Accept-into-a-step keeps it too", () => {
+    const flow: Flow = { id: "flow.flow-1", name: "Teammate", steps: [{ id: "step.invite", title: "Invite", surfaceId: "", description: "Invite a teammate by email." }] };
+    expect(saveFlows("p-d4", [flow])).toBe(true);
+    expect(loadFlows("p-d4")).toEqual([flow]);
+    const bound = bindStepSurface([flow], { flowId: "flow.flow-1", stepId: "step.invite" }, "ex.invite-teammates-dialog");
+    expect(bound.step?.description).toBe("Invite a teammate by email.");
+    expect(bound.flows[0]!.steps[0]).toEqual({ id: "step.invite", title: "Invite", surfaceId: "ex.invite-teammates-dialog", description: "Invite a teammate by email." });
   });
 });
