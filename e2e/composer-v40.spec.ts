@@ -129,9 +129,14 @@ test.describe("C2: one short draft status, and approvals keep their qualifier", 
     await page.getByTestId("draft-run-checks").click();
     await expect(status(page)).toHaveText("Draft · checks pass");
     await page.setViewportSize({ width: 1024, height: 768 });
+    // Below 1440 px one side panel stays open (decision 18). The page applies that once it hears of the resize, which
+    // on a slow runner comes after this test's next read: wait for it, then open the Inspector and measure.
+    await expect(lib(page)).toHaveAttribute("data-layout", "medium");
+    await expect.poll(async () => (await lib(page).getAttribute("data-library")) === "open" && (await lib(page).getAttribute("data-inspector")) === "open").toBe(false);
     await showInspector(page);
     await expect(lib(page)).toHaveAttribute("data-inspector", "open");
-    expect(await statusLines(page)).toBe(1);
+    await expect(lib(page)).toHaveAttribute("data-library", "closed");
+    await expect.poll(() => statusLines(page)).toBe(1);
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.getByTestId("draft-approve").click();
     await confirmApproval(page);
