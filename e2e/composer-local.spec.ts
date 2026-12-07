@@ -24,6 +24,7 @@ import { fileURLToPath } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
 import type { APIRequestContext, Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
+import { chooseVersion, openSample, openVersionMenu } from "./workspace";
 
 const PRODUCT = "http://127.0.0.1:4517";
 const HARNESS = "http://127.0.0.1:4518";
@@ -69,7 +70,7 @@ async function openLibrary(page: Page, o: { a2ui?: "1.0" } = {}) {
     if (v) sessionStorage.setItem("composer.experimental.workspace.a2uiVersion", v);
   }, [DISMISSED, o.a2ui ?? ""] as const);
   await page.goto("/");
-  await page.getByTestId("nav-library").click();
+  await openSample(page);
   await expect(status(page)).toBeVisible();
   await settle(page);
 }
@@ -82,8 +83,8 @@ async function choose(page: Page, composition: string, version?: number) {
   await item.click();
   await settle(page);
   if (version !== undefined) {
-    await page.getByTestId("version-select").selectOption(String(version));
-    await expect(page.getByTestId("version-select")).toHaveValue(String(version));
+    await chooseVersion(page, version);
+    await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", String(version));
     await settle(page);
   }
 }
@@ -153,10 +154,10 @@ test("the demonstration: send, approve and publish v5; agents can't run it; stop
   await expect(records.locator('[data-group="concierge-test"][data-a2ui="1.0"]')).toContainText("Record Not published to concierge-test for A2UI 1.0");
 
   // A v5 draft, edited and checked here.
-  await page.getByTestId("version-menu").locator("summary").click();
+  await openVersionMenu(page);
   await page.getByTestId("version-create-draft").click();
   await settle(page);
-  await expect(page.getByTestId("version-select")).toHaveValue("5");
+  await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "5");
   await expect(status(page)).toContainText("Draft on this device");
   const edited = "Compares the hotels a search found, lets the person choose one, and confirms it. Edited for v5.";
   await page.getByTestId("edit-summary").fill(edited);
@@ -195,7 +196,7 @@ test("the demonstration: send, approve and publish v5; agents can't run it; stop
 
   // AC4: reload; the approval is read back from the authority, for 0.9.1 only.
   await page.reload();
-  await page.getByTestId("nav-library").click();
+  await openSample(page);
   await choose(page, "hotel-results", 5);
   await expect(status(page)).toContainText("Approved for A2UI 0.9.1 · not published");
   await openPanel(page);
@@ -229,7 +230,7 @@ test("the demonstration: send, approve and publish v5; agents can't run it; stop
   await expect(status(page)).toContainText("Approved for A2UI 0.9.1 · not published");
   await openPanel(page);
   await expect(selectedTask(page).locator('[data-level="selected"]')).toHaveAttribute("data-value", "4");
-  await page.getByTestId("version-select").selectOption("4");
+  await chooseVersion(page, 4);
   await settle(page);
   await expect(status(page)).toContainText("Published to concierge-test · agents get this version");
   await openPanel(page);
@@ -339,7 +340,7 @@ test("AC4, AC26 and AC23: A2UI 1.0 is approved on its own; before then, a missin
   await expect(notice(page)).toContainText("Approved for A2UI 1.0 on the authority: v4");
   await expect(status(page)).toContainText("Approved for A2UI 1.0 · not published");
   await page.reload();
-  await page.getByTestId("nav-library").click();
+  await openSample(page);
   await choose(page, "hotel-results", 4);
   await expect(status(page)).toContainText("Approved for A2UI 1.0 · not published");
   await openPanel(page);
@@ -382,10 +383,10 @@ test("AC7: withdrawal needs a reason and ends every publication; restoring one A
 test("AC20: a different v5 already on the authority is a conflict, offered as v6; nothing is overwritten", async ({ page, request }) => {
   await openLibrary(page);
   await choose(page, "hotel-results", 4);
-  await page.getByTestId("version-menu").locator("summary").click();
+  await openVersionMenu(page);
   await page.getByTestId("version-create-draft").click();
   await settle(page);
-  await expect(page.getByTestId("version-select")).toHaveValue("5");
+  await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "5");
   await primary(page).click(); // Run checks, on this device
   await expect(status(page)).toHaveAttribute("data-checks", "pass", { timeout: 60_000 });
   await settle(page);
@@ -403,13 +404,13 @@ test("AC20: a different v5 already on the authority is a conflict, offered as v6
     expect(t).toContain("Send as v6?");
     expect(t).toContain("Yours stays on this device as it is");
   });
-  await expect(page.getByTestId("version-select")).toHaveValue("6");
+  await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "6");
   await expect(status(page)).toContainText("On the authority · not approved");
   const after = await storedDefinitions(request);
   expect(after.find((d) => d.version === 5 && d.composition === "hotel-results")!.definitionSha256).toBe(theirs.definitionSha256);
   expect(after.some((d) => d.version === 6 && d.composition === "hotel-results")).toBe(true);
   // Your v5 is still on this device, unchanged, and still says so.
-  await page.getByTestId("version-select").selectOption("5");
+  await chooseVersion(page, 5);
   await settle(page);
   await expect(status(page)).toContainText("a different v5 is on the authority");
 });
@@ -442,7 +443,7 @@ for (const [when, outcome, settled] of [
 test("partial: Send stores v5 and its checks get no answer; it reads stored, not checked, until Run the authority's checks", async ({ page, request }) => {
   await openLibrary(page);
   await choose(page, "hotel-results", 4);
-  await page.getByTestId("version-menu").locator("summary").click();
+  await openVersionMenu(page);
   await page.getByTestId("version-create-draft").click();
   await settle(page);
   await primary(page).click(); // Run checks, on this device
@@ -634,11 +635,11 @@ test("the harness: the person is switched outside the product, and a page left o
   await page.goto(HARNESS + "/");
   await expect(page.getByTestId("harness-status")).toContainText("Signed in to the product as Ana");
   const product = page.frameLocator('[data-testid="harness-product"]');
-  await product.getByTestId("nav-library").click();
+  await openSample(product);
   await expect(product.getByTestId("person-label")).toContainText("Ana");
   await page.getByTestId("harness-person").selectOption("ben");
   await expect(page.getByTestId("harness-status")).toContainText("Signed in to the product as Ben");
-  await product.getByTestId("nav-library").click();
+  await openSample(product);
   await expect(product.getByTestId("person-label")).toContainText("Ben");
   // Nothing in the product switches the person.
   await expect(product.locator("select, button").filter({ hasText: /^(Ana|Ben|Cara)$/ })).toHaveCount(0);
@@ -657,12 +658,12 @@ test("N1: inside the harness, Ben's Copy approval request reaches the clipboard,
   await page.getByTestId("harness-person").selectOption("ben");
   await expect(page.getByTestId("harness-status")).toContainText("Signed in to the product as Ben");
   const product = page.frameLocator('[data-testid="harness-product"]');
-  await product.getByTestId("nav-library").click();
+  await openSample(product);
   await expect(product.getByTestId("person-label")).toContainText("Ben");
   const lib = product.getByTestId("composition-library");
   if ((await lib.getAttribute("data-library")) !== "open") await product.getByTestId("toggle-library").click();
   await product.getByTestId("library-item-hotel-results").click();
-  await product.getByTestId("version-select").selectOption("4");
+  await chooseVersion(product, 4);
   await expect(product.getByTestId("version-status")).toContainText("Approved for A2UI 0.9.1 · not for A2UI 1.0");
   const requests: string[] = [];
   page.on("request", (r) => requests.push(r.url()));
@@ -867,7 +868,7 @@ test("B2: a publication lost after forwarding, then the demonstration is reset: 
   await expect(page.getByTestId("connected-uncertain")).toContainText("Publishing v4 to concierge-staging for A2UI 0.9.1 was sent at");
   // Reloaded: the new demonstration's own state, and the earlier write said to be unknown, not settled from it.
   await page.reload();
-  await page.getByTestId("nav-library").click();
+  await openSample(page);
   await settle(page);
   await choose(page, "hotel-results", 4);
   await expect(status(page)).toContainText("Published to concierge-test");
@@ -899,7 +900,7 @@ test("B2: an A2UI switch while an approval for 1.0 is not known: the marker stay
   await confirmWith(page, () => page.getByTestId("connected-approve").click());
   await expect(status(page)).toContainText("outcome not known");
   await switchA2ui(page, "0.9.1");
-  await expect(page.getByTestId("version-select")).toHaveValue("4");
+  await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "4");
   await expect(status(page)).toContainText("Approval for A2UI 1.0 sent · outcome not known");
   await settled(page, "v4 isn’t approved for A2UI 1.0 on the authority now.");
   await expect(status(page)).toContainText("Published to concierge-test");
@@ -916,7 +917,7 @@ test("B2: a reload, and another composition and back, while a publication's outc
   await choose(page, "hotel-results", 4);
   await expect(status(page)).toContainText("outcome not known");
   await page.reload();
-  await page.getByTestId("nav-library").click();
+  await openSample(page);
   await settle(page);
   await choose(page, "hotel-results", 4);
   await expect(status(page)).toContainText("Publication to concierge-staging for A2UI 0.9.1 sent · outcome not known");
@@ -957,7 +958,7 @@ for (const [when, expected, stored] of [
     const sent = writesOf(page);
     await openLibrary(page);
     await choose(page, "hotel-results", 4);
-    await page.getByTestId("version-menu").locator("summary").click();
+    await openVersionMenu(page);
     await page.getByTestId("version-create-draft").click();
     await settle(page);
     await primary(page).click(); // Run checks, on this device
@@ -975,10 +976,10 @@ for (const [when, expected, stored] of [
 /** A draft of Hotel search v1 (it asks for the private loyalty number), its field masked through the Checks fix, checked. */
 async function maskedDraftOfV1(page: Page) {
   await choose(page, "hotel-search", 1);
-  await page.getByTestId("version-menu").locator("summary").click();
+  await openVersionMenu(page);
   await page.getByTestId("version-create-draft").click();
   await settle(page);
-  await expect(page.getByTestId("version-select")).toHaveValue("3");
+  await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "3");
   if ((await page.getByTestId("composition-library").getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
   await page.getByTestId("tab-design").click();
   await page.getByTestId("mask-fix").click();
@@ -1012,7 +1013,7 @@ test("B3: a final, masked version of Hotel search approved on this device is nev
   await page.getByTestId("approve").click();
   await page.getByTestId("approve-confirm-button").click();
   await settle(page);
-  await expect(page.getByTestId("version-select")).toHaveValue("3");
+  await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "3");
   await expect(status(page)).toContainText("Final on this device · asks for a private value");
   await expect(page.getByTestId("connected-send")).toHaveCount(0);
   await openPanel(page);

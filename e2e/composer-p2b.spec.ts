@@ -18,7 +18,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { inflateSync } from "node:zlib";
 import { expect, test, type Browser, type Locator, type Page } from "@playwright/test";
 import { approvePackagedFor } from "./a2ui-version";
-import { chooseVersion, openCorpus } from "./workspace";
+import { chooseVersion, openCorpus, openSample } from "./workspace";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
@@ -45,7 +45,7 @@ async function open(page: Page, version: "0.9.1" | "1.0" = "0.9.1") {
   await page.addInitScript((v) => localStorage.setItem("composer.experimental.workspace.onboarding", v), DISMISSED);
   if (version !== "0.9.1") await page.addInitScript((v) => sessionStorage.setItem("composer.experimental.workspace.a2uiVersion", v), version);
   await page.goto("/");
-  await page.getByTestId("nav-library").click();
+  await openSample(page);
   await ready(page);
 }
 const ready = (page: Page) => expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
@@ -264,7 +264,7 @@ test.describe("the A2UI version selector", () => {
     expect(await page.locator("[data-a2ui-surface]").first().getAttribute("data-a2ui-surface")).not.toBe(before);
     // The choice holds for this tab's session, and going back gives 0.9.1 again.
     await page.reload();
-    await page.getByTestId("nav-library").click();
+    await openSample(page);
     await ready(page);
     await expect(select(page)).toHaveValue("1.0");
     await switchTo(page, "0.9.1");

@@ -18,6 +18,7 @@
 import { test as base, type BrowserContext } from "@playwright/test";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
+import { chooseVersion, openSample } from "./workspace";
 import { join } from "node:path";
 
 export const A2UI_VERSION_KEY = "composer.experimental.workspace.a2uiVersion";
@@ -41,12 +42,12 @@ export async function approvePackagedFor(context: BrowserContext, v: string, ver
     localStorage.setItem("composer.experimental.workspace.onboarding", d);
   }, [A2UI_VERSION_KEY, v, DISMISSED] as const);
   await page.goto("/");
-  await page.getByTestId("nav-library").click();
+  await openSample(page);
   await page.getByTestId("check-pill").and(page.locator(':not([data-state="loading"])')).waitFor({ timeout: 30_000 });
   for (const [composition, version] of versions) {
     if ((await page.getByTestId("composition-library").getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
     await page.getByTestId(`library-item-${composition}`).click();
-    await page.getByTestId("version-select").selectOption(String(version));
+    await chooseVersion(page, version);
     const approve = page.getByTestId("primary-approve-protocol");
     await approve.waitFor({ timeout: 30_000 }).catch(() => {
       throw new Error(`${composition} v${version} cannot be approved for A2UI ${v}: no "Approve for A2UI ${v}…" action`);

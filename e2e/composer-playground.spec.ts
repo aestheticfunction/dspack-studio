@@ -14,7 +14,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./a2ui-version";
 import type { Page } from "@playwright/test";
-import { chooseVersion } from "./workspace";
+import { chooseVersion, openSample } from "./workspace";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
@@ -26,7 +26,7 @@ async function openLibrary(page: Page) {
     if (!localStorage.getItem("composer.experimental.workspace.onboarding")) localStorage.setItem("composer.experimental.workspace.onboarding", v);
   }, DISMISSED);
   await page.goto("/");
-  await page.getByTestId("nav-library").click();
+  await openSample(page);
   await ready(page);
 }
 const ready = (page: Page) => expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
@@ -70,7 +70,7 @@ async function correctHotelSearch(page: Page) {
   await libraryInspector(page);
   await page.getByTestId("mask-fix").click();
   await checkAndApprove(page);
-  await expect(page.getByTestId("version-select")).toHaveValue("3");
+  await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "3");
   await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "device");
 }
 /** Hotel results v5, a draft of the sample's v4: Choose intended to lead to Confirm, Back to Ready; checked and approved. */
@@ -87,7 +87,7 @@ async function approveResultsWithIntent(page: Page) {
   await page.getByTestId("action-leads-choose-confirm").check();
   await page.getByTestId("action-leads-back-ready").check();
   await checkAndApprove(page);
-  await expect(page.getByTestId("version-select")).toHaveValue("5");
+  await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "5");
   await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "device");
 }
 async function playground(page: Page) {
@@ -348,7 +348,7 @@ test.describe("Interactive Playground", () => {
     await shot(page, "12-withdrawn-record");
     // Real: the Library shows it withdrawn; restoring stays there.
     await page.getByTestId("pg-withdrawn-open").click();
-    await expect(page.getByTestId("version-select")).toHaveValue("3");
+    await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "3");
     await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "withdrawn");
   });
 
@@ -361,7 +361,9 @@ test.describe("Interactive Playground", () => {
     await page.getByTestId("library-item-hotel-results").click();
     await ready(page);
     // D1.1a: Hotel results opens on v4, the sample's newest approved version.
-    await expect(page.getByTestId("version-select")).toHaveValue("4");
+    await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "4");
+    // V3.3: at this width Test in Playground is a secondary tool, in More.
+    await page.getByTestId("more-tools").click();
     await page.getByTestId("test-in-playground").click();
     await expect(frame(page)).toHaveAttribute("data-composition", "hotel-results");
     await expect(page.getByTestId("pg-version")).toHaveText("v4 · exact version");
@@ -375,7 +377,7 @@ test.describe("Interactive Playground", () => {
     await page.getByTestId("pg-tab-screen").click();
     await page.getByTestId("pg-open-library").click();
     await expect(page.getByTestId("library-item-hotel-results")).toHaveAttribute("aria-current", "true");
-    await expect(page.getByTestId("version-select")).toHaveValue("4");
+    await expect(page.getByTestId("version-select")).toHaveAttribute("data-version", "4");
     await approveResultsWithIntent(page);
     await playground(page);
     await expect(page.getByTestId("pg-version")).toHaveText("v4 · exact version");
@@ -639,7 +641,7 @@ test.describe("Interactive Playground", () => {
         await page.getByTestId("custom-surfaceHue").selectOption("amber");
         await expect(page.getByTestId("appearance-status")).toHaveAttribute("data-ok", "true");
       }
-      await page.getByTestId("nav-library").click();
+      await openSample(page);
       await ready(page);
       await page.getByTestId("seg-agents").click();
       await page.getByTestId("discovery-test-hotel-results-1").click();

@@ -6,7 +6,7 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { chooseVersion, draftFrom, expectVersion } from "./workspace";
+import { chooseVersion, draftFrom, expectVersion, openSample, openVersionMenu } from "./workspace";
 
 const NS = "composer.experimental.workspace.";
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
@@ -24,7 +24,7 @@ async function openLibrary(page: Page, appearance?: { base: string; custom?: Rec
     [DISMISSED, appearance ? JSON.stringify({ schema: "composer.experimental.workspace/appearance", version: 1, data: { base: appearance.base, custom: { ...CUSTOM, ...appearance.custom }, workspace: { ...WORKSPACE, ...appearance.workspace } } }) : null] as const,
   );
   await page.goto("/");
-  await page.getByTestId("nav-library").click();
+  await openSample(page);
   await ready(page);
 }
 const ready = (page: Page) => expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
@@ -304,7 +304,7 @@ test.describe("status, versions and panels", () => {
     await tree(page, "#new-search").click();
     await page.getByTestId("toggle-inspector").click().catch(() => {});
     await expect(page.getByTestId("element-inspector")).toBeVisible();
-    await page.getByTestId("version-menu").locator("summary").click();
+    await openVersionMenu(page);
     await page.getByTestId("version-withdraw").click();
     await expect(page.getByTestId("withdraw-confirm")).toBeVisible();
     await expect(page.getByRole("button", { name: "Keep it approved" })).toBeFocused();

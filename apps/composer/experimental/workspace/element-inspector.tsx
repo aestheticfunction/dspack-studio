@@ -130,10 +130,18 @@ export function ElementInspector({
           </span>
         ))}
       </nav>
-      <h3 className="cl-element__title" data-testid="element-title">
-        {elementName(node)}
-        {elementSummary(node) ? <span className="cl-element__summary">: {elementSummary(node)}</span> : null}
-      </h3>
+      {/* V2 (row 52): what kind of element it is belongs to its heading, once; nothing says it again below. */}
+      <hgroup className="cl-element__head">
+        <h3 className="cl-element__title" data-testid="element-title">
+          {elementName(node)}
+          {elementSummary(node) ? <span className="cl-element__summary">: {elementSummary(node)}</span> : null}
+        </h3>
+        {role.kind === "content" && node.kind === "element" && (
+          <p className="cl-element__kind" data-testid="element-kind">
+            Content only: a person can’t type into it or press it
+          </p>
+        )}
+      </hgroup>
 
       {/* Instance or definition: a repeated element is always edited as the reusable definition. */}
       {loop && (
@@ -221,7 +229,6 @@ export function ElementInspector({
         </Group>
       )}
 
-      {role.kind === "content" && node.kind === "element" && <p className="cl-dim">This element shows content only: a person cannot type into it or press it.</p>}
 
       {!editable && (role.kind === "input" || role.kind === "action") && (
         <p className="cl-dim" data-testid="element-readonly">

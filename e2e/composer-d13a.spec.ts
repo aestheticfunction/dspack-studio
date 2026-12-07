@@ -23,7 +23,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page, Request } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { confirmApproval, createDraft } from "./workspace";
+import { confirmApproval, createDraft, openPublish, openSample } from "./workspace";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
@@ -79,6 +79,8 @@ async function compositions(page: Page) {
   await page.getByTestId("nav-compositions").click();
   await expect(lib(page)).toBeVisible();
   await expect(page.getByTestId("scope-label")).toHaveAttribute("data-scope", "project");
+  // V1: the chip's scope label is the bar's in a project; the workspace says it is the project's, not the Sample's.
+  await expect(lib(page)).toHaveAttribute("data-context", "project");
 }
 
 async function openList(page: Page) {
@@ -151,9 +153,12 @@ test.describe("D1.3a: a project's own compositions", () => {
     await newProject(page, "Settings", "shadcn");
 
     // AC47: Compositions is one of the project's destinations, beside Build; the project's chip and Export stay; the
-    // sample is Sample.
+    // sample is Sample. V1: the Sample is reached from its own section on Projects, never from a project's bar (V1.10).
     await expect(page.getByTestId("nav-compositions")).toBeVisible();
-    await expect(page.getByTestId("nav-library")).toHaveText("Sample");
+    await expect(page.getByTestId("app-bar").getByTestId("nav-library")).toHaveCount(0);
+    await page.getByTestId("nav-projects").click();
+    await expect(page.getByTestId("projects-library-entry").getByRole("heading", { name: "Sample" })).toBeVisible();
+    await expect(page.getByTestId("nav-library")).toHaveText("Open the Sample");
     await compositions(page);
     await expect(page.getByTestId("project-context")).toContainText("Settings");
     await expect(page.getByTestId("project-export")).toBeVisible();
@@ -294,10 +299,12 @@ test.describe("D1.3a: a project's own compositions", () => {
     await expect(page.getByTestId("approve-confirm")).toContainText(/this device/i);
     await confirmApproval(page);
     await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "device");
-    // AC56: a device approval goes nowhere, and says so.
-    await page.getByTestId("tab-publish").click();
-    await expect(page.getByTestId("project-approval-note")).toContainText("Nothing sends it to a server or an agent");
-    await expect(page.getByTestId("tabpanel-publish").getByRole("button", { name: /send for review|publish/i })).toHaveCount(0);
+    // AC56: a device approval goes nowhere, and says so. V3.4: a project has no Publish tab; the same note is in the
+    // Approval section, in Checks, reached from the status.
+    await expect(page.getByTestId("tab-publish")).toHaveCount(0);
+    await openPublish(page);
+    await expect(page.getByTestId("approval-section").getByTestId("project-approval-note")).toContainText("Nothing sends it to a server or an agent");
+    await expect(page.getByTestId("approval-section").getByRole("button", { name: /send for review|publish/i })).toHaveCount(0);
 
     // AC49: a second project on the same design system starts empty, and a composition with the same id there is its own.
     const b = await newProject(page, "Support", "shadcn");
@@ -309,7 +316,7 @@ test.describe("D1.3a: a project's own compositions", () => {
     await expect(page.getByTestId("library-item-notification-settings-2")).toHaveCount(0);
 
     // The sample has none of them.
-    await page.getByTestId("nav-library").click();
+    await openSample(page);
     await settled(page);
     await openList(page);
     await expect(page.getByTestId("scope-label")).not.toHaveAttribute("data-scope", "project");
@@ -355,7 +362,7 @@ test.describe("D1.3a: a project's own compositions", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await start(page);
     // The sample's own work, as a designer leaves it: a draft of Hotel results.
-    await page.getByTestId("nav-library").click();
+    await openSample(page);
     await settled(page);
     await createDraft(page);
     const legacy = await sampleRecords(page);
@@ -918,9 +925,9 @@ test.describe("D1.3a: exact version identity in a project (AC55)", () => {
 
     // Withdraw in the first project: its v1 is withdrawn there, and nothing is shown from it.
     await reopen(page, a);
-    if ((await lib(page).getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
-    await page.getByTestId("tab-publish").click();
-    await page.getByTestId("withdraw").click();
+    // V3.4: withdrawal is in the Approval section, in Checks, reached from the status.
+    await openPublish(page);
+    await page.getByTestId("approval-section").getByTestId("withdraw").click();
     await page.getByTestId("withdraw-confirm-button").click();
     await expect(page.getByTestId("approval-withdrawn")).toBeVisible();
     await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "withdrawn");

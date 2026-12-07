@@ -10,6 +10,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { newProject } from "./support/composer-browser";
+import { openSample } from "./workspace";
 
 const DIR = process.env.FIDELITY_DIR;
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
@@ -73,7 +74,7 @@ test.describe("renderer fidelity", () => {
     await page.route("**/api/**", (route) => route.fulfill({ status: 503, contentType: "application/json", body: "{}" }));
     await page.addInitScript((v) => localStorage.setItem("composer.experimental.workspace.onboarding", v), DISMISSED);
     await page.goto("/");
-    await page.getByTestId("nav-library").click();
+    await openSample(page);
     const lib = page.getByTestId("composition-library");
     const ready = () => expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
     await ready();
@@ -106,7 +107,7 @@ test.describe("renderer fidelity", () => {
     await page.addInitScript((v) => localStorage.setItem("composer.experimental.workspace.onboarding", v), DISMISSED);
     const defined = await trackDefinitions(page);
     await page.goto("/");
-    await page.getByTestId("nav-library").click();
+    await openSample(page);
     const ready = () => expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
     await ready();
     const lib = page.getByTestId("composition-library");
@@ -119,7 +120,7 @@ test.describe("renderer fidelity", () => {
         await ready();
       }
       await page.getByTestId("nav-settings").click();
-      await page.getByTestId("nav-library").click();
+      await openSample(page);
       await ready();
     };
     await round();
