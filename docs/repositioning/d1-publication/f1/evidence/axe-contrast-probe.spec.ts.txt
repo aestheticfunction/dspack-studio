@@ -1,0 +1,25 @@
+/** F1 probe (temporary): the color-contrast nodes axe reports inside Preview's canvas, at 390 and 1440 px. */
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+import { newProject } from "./support/composer-browser";
+for (const width of [390, 1440])
+  test(`contrast at ${width}`, { timeout: 120_000 }, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/");
+    await newProject(page, "shadcn", "Axe");
+    await page.getByTestId("nav-preview").click();
+    await page.getByTestId("registry-shadcn").click();
+    const rows: string[] = [];
+    for (const id of ["ex.expense-report-form", "ex.order-detail-summary"]) {
+      await page.getByTestId(`surface-${id}`).click();
+      await expect.poll(() => page.locator('[data-project-canvas="composer"]').evaluate((f) => f.querySelectorAll("*").length)).toBeGreaterThan(5);
+      const r = await new AxeBuilder({ page }).include('[data-project-canvas="composer"]').withRules(["color-contrast"]).analyze();
+      for (const v of r.violations) for (const n of v.nodes) {
+        const d = (n.any[0]?.data ?? {}) as { fgColor?: string; bgColor?: string; contrastRatio?: number };
+        const text = await page.locator(n.target[0] as string).first().evaluate((e) => { const r = e.getBoundingClientRect(); return `${(e.textContent ?? "").trim().slice(0, 30)} @x ${Math.round(r.left)}..${Math.round(r.right)}`; }).catch(() => "?");
+        rows.push(`${width}\t${id}\t${text}\tfg ${d.fgColor} bg ${d.bgColor} ratio ${d.contrastRatio}`);
+      }
+      rows.push(`${width}\t${id}\tincomplete ${r.incomplete.reduce((s, v) => s + v.nodes.length, 0)}`);
+    }
+    console.log("\n" + rows.join("\n"));
+  });

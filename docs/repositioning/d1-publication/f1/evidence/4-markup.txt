@@ -1,0 +1,37 @@
+# The canvas frame of every reference surface, unfixed default build (main at 264c435) against F1's, in Chromium.
+# Markup: the frame's outerHTML, the whole drawn surface included. Computed style: every property of the frame, sorted.
+
+1440	shadcn	ex.delete-account-confirmation	overflow 0	markup identical (1977 chars)	computed style identical
+1440	shadcn	ex.delete-project-confirmation	overflow 0	markup identical (5217 chars)	computed style identical
+1440	shadcn	ex.support-ticket-queue	overflow 0	markup identical (2045 chars)	computed style identical
+1440	shadcn	ex.expense-report-form	overflow 0	markup identical (10035 chars)	computed style identical
+1440	shadcn	ex.notification-preferences	overflow 0	markup identical (9526 chars)	computed style identical
+1440	shadcn	ex.order-detail-summary	overflow 0	markup identical (7131 chars)	computed style identical
+1440	shadcn	ex.invite-teammates-dialog	overflow 0	markup identical (3675 chars)	computed style identical
+1440	shadcn	ex.project-workspace-panels	overflow 0	markup identical (3793 chars)	computed style identical
+1440	shadcn	ex.customer-context-sheet	overflow 0	markup identical (5921 chars)	computed style identical
+1440	shadcn	ex.import-run-status	overflow 0	markup identical (5972 chars)	computed style identical
+1440	shadcn	ex.orders-table-loading	overflow 0	markup identical (3812 chars)	computed style identical
+1440	astryx	ex.delete-project-confirmation	overflow 0	markup identical (5580 chars)	computed style identical
+1440	astryx	ex.book-consultation	overflow 0	markup identical (7253 chars)	computed style identical
+1440	astryx	ex.recipe-creator	overflow 0	markup identical (9697 chars)	computed style identical
+1440	astryx	ex.support-ticket-triage	overflow 0	markup identical (7444 chars)	computed style identical
+1440	astryx	ex.signup-basic	overflow 0	markup identical (4848 chars)	computed style identical
+1440	astryx	ex.plan-comparison	overflow 0	markup identical (7634 chars)	computed style identical
+390	shadcn	ex.delete-account-confirmation	overflow 0	markup identical (1977 chars)	computed style identical
+390	shadcn	ex.delete-project-confirmation	overflow 67	markup DIFFERS (5217 chars)	computed style DIFFERS	first difference at 186: before «-radius: 4px; padding: 20px; background: rgb(255, 255, 255);"><div style="display: grid; gap: 16px;"><div data-a2ui-surface="destructive_act» after «-radius: 4px; padding: 20px; background: rgb(255, 255, 255); overflow-x: auto;" tabindex="0" role="region" ari
+390	shadcn	ex.support-ticket-queue	overflow 0	markup identical (2045 chars)	computed style identical
+390	shadcn	ex.expense-report-form	overflow 82	markup DIFFERS (10035 chars)	computed style DIFFERS	first difference at 186: before «-radius: 4px; padding: 20px; background: rgb(255, 255, 255);"><div style="display: grid; gap: 16px;"><div data-a2ui-surface="structured_inpu» after «-radius: 4px; padding: 20px; background: rgb(255, 255, 255); overflow-x: auto;" tabindex="0" role="region" aria-label
+390	shadcn	ex.notification-preferences	overflow 0	markup identical (9526 chars)	computed style identical
+390	shadcn	ex.order-detail-summary	overflow 25	markup DIFFERS (7131 chars)	computed style DIFFERS	first difference at 186: before «-radius: 4px; padding: 20px; background: rgb(255, 255, 255);"><div style="display: grid; gap: 16px;"><div data-a2ui-surface="record_detail">» after «-radius: 4px; padding: 20px; background: rgb(255, 255, 255); overflow-x: auto;" tabindex="0" role="region" aria-label
+390	shadcn	ex.invite-teammates-dialog	overflow 0	markup identical (3675 chars)	computed style identical
+390	shadcn	ex.project-workspace-panels	overflow 0	markup identical (3793 chars)	computed style identical
+390	shadcn	ex.customer-context-sheet	overflow 0	markup identical (5921 chars)	computed style identical
+390	shadcn	ex.import-run-status	overflow 0	markup identical (5972 chars)	computed style identical
+390	shadcn	ex.orders-table-loading	overflow 0	markup identical (3812 chars)	computed style identical
+390	astryx	ex.delete-project-confirmation	overflow 0	markup identical (5580 chars)	computed style identical
+390	astryx	ex.book-consultation	overflow 0	markup identical (7253 chars)	computed style identical
+390	astryx	ex.recipe-creator	overflow 0	markup identical (9697 chars)	computed style identical
+390	astryx	ex.support-ticket-triage	overflow 0	markup identical (7444 chars)	computed style identical
+390	astryx	ex.signup-basic	overflow 0	markup identical (4848 chars)	computed style identical
+390	astryx	ex.plan-comparison	overflow 0	markup identical (7634 chars)	computed style identical
