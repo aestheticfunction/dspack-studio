@@ -1,0 +1,37 @@
+## M1 no universal rule
+  8 failed, 2 passed
+  caught by: L1: the comparison restyles a page that nothing else restyles
+  caught by: L2: every comparison proves, with a canary, that the order took effect and was undone
+  caught by: L2: the comparison fails, and says why, when the shipped order is not restored
+  caught by: L3 and L4: a value that moves on its own is reported, not counted, and the cascade's change on the same element still is
+  caught by: L3: a value that moves on its own fails the comparison unless its element is named as moving, and only for its size
+  caught by: P1 removal: elements removed while it is read ───
+  caught by: P2 swap: one added and one removed each frame ───
+  caught by: the comparison fails, and says what, when the page adds or removes elements while it is read
+## M2 emulation unchecked
+  1 failed, 9 passed
+  caught by: L2: the comparison fails, and says why, when its order never takes effect
+## M3 restoration unchecked
+  1 failed, 9 passed
+  caught by: L2: the comparison fails, and says why, when the shipped order is not restored
+## M4 unsettled values counted
+  2 failed, 8 passed
+  caught by: L3 and L4: a value that moves on its own is reported, not counted, and the cascade's change on the same element still is
+  caught by: L4: emulating the shipped order itself counts nothing
+## M5 unnamed movers allowed
+  1 failed, 9 passed
+  caught by: L3: a value that moves on its own fails the comparison unless its element is named as moving, and only for its size
+## M6 any property allowed
+  1 failed, 9 passed
+  caught by: L3: a value that moves on its own fails the comparison unless its element is named as moving, and only for its size
+## M7 page change unchecked
+  3 failed, 7 passed
+  caught by: P1 removal: elements removed while it is read ───
+  caught by: P2 swap: one added and one removed each frame ───
+  caught by: the comparison fails, and says what, when the page adds or removes elements while it is read
+## R1 only removal unchecked
+  1 failed, 9 passed
+  caught by: P1 removal: elements removed while it is read ───
+## R2 only addition unchecked
+  1 failed, 9 passed
+  caught by: the comparison fails, and says what, when the page adds or removes elements while it is read

@@ -1,0 +1,34 @@
+import { expect, test, type Page } from "@playwright/test";
+const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
+async function start(page: Page) {
+  await page.route("**/api/**", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "unavailable" }) }));
+  await page.route("**/api/models", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ models: ["scripted"] }) }));
+  await page.addInitScript((v) => {
+    if (!localStorage.getItem("composer.experimental.workspace.onboarding")) localStorage.setItem("composer.experimental.workspace.onboarding", v);
+    // record every element added or removed anywhere in the body, with a timestamp
+    (window as any).__log = [];
+    const go = () => new MutationObserver((rs) => { for (const r of rs) { let a = 0, d = 0; r.addedNodes.forEach((n) => n.nodeType === 1 && (a += 1 + (n as Element).querySelectorAll("*").length)); r.removedNodes.forEach((n) => n.nodeType === 1 && (d += 1 + (n as Element).querySelectorAll("*").length)); if (a || d) (window as any).__log.push({ t: Math.round(performance.now()), a, d, where: (r.target as Element).closest?.("[data-testid]")?.getAttribute("data-testid") ?? (r.target as Element).tagName }); } }).observe(document.documentElement, { childList: true, subtree: true });
+    if (document.documentElement) go(); else document.addEventListener("readystatechange", go, { once: true });
+  }, DISMISSED);
+  await page.setViewportSize({ width: 1440, height: 900 });
+}
+for (const rate of [1, 4, 8]) for (const rep of [1, 2, 3])
+  test(`wait probe throttle ${rate} #${rep}`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await start(page);
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("Emulation.setCPUThrottlingRate", { rate });
+    await page.goto("/");
+    await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true", { timeout: 60_000 });
+    const tBar = await page.evaluate(() => ({ t: Math.round(performance.now()), n: document.body.querySelectorAll("*").length, canv: document.querySelectorAll("[data-project-canvas]").length, state: document.querySelector('[data-testid="projects-showcase"]')?.getAttribute("data-state") ?? "absent" }));
+    const show = page.getByTestId("projects-showcase");
+    await expect(show).toHaveAttribute("data-state", "shown", { timeout: 60_000 });
+    const tShown = await page.evaluate(() => ({ t: Math.round(performance.now()), n: document.body.querySelectorAll("*").length, canv: document.querySelectorAll("[data-project-canvas]").length, text: [...document.querySelectorAll("[data-project-canvas]")].map((e) => (e.textContent ?? "").trim().length) }));
+    await expect(show.locator("[data-project-canvas]")).toHaveCount(3, { timeout: 60_000 });
+    await expect.poll(() => show.locator("[data-project-canvas]").evaluateAll((els) => els.every((e) => (e.textContent ?? "").trim() !== "")), { timeout: 60_000 }).toBe(true);
+    const tReady = await page.evaluate(() => ({ t: Math.round(performance.now()), n: document.body.querySelectorAll("*").length, per: [...document.querySelectorAll("[data-project-canvas]")].map((e) => e.querySelectorAll("*").length), text: [...document.querySelectorAll("[data-project-canvas]")].map((e) => (e.textContent ?? "").trim().length) }));
+    await page.waitForTimeout(rate === 1 ? 3000 : 6000);
+    const after = await page.evaluate((t0) => ({ n: document.body.querySelectorAll("*").length, per: [...document.querySelectorAll("[data-project-canvas]")].map((e) => e.querySelectorAll("*").length), late: (window as any).__log.filter((m: any) => m.t > t0), lastBefore: (window as any).__log.filter((m: any) => m.t <= t0).slice(-3) }), tReady.t);
+    console.log("PROBE " + JSON.stringify({ rate, rep, tBar, tShown, tReady, after }));
+    expect(after.late).toEqual([]);
+  });
