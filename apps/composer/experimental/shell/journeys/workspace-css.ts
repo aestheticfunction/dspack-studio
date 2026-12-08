@@ -175,7 +175,6 @@ export const WORKSPACE_CSS = `
 
 /* Overview: every step as a card, or as Outline. */
 .bw-overview-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; }
-.bw-overview-bar__count { color: var(--fg-dim); font-size: 13px; }
 .bw-overview { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(176px, calc(50% - 4px)), 1fr)); gap: 8px; padding: 3px; border-radius: 6px; }
 .bw-overview .bw-card { width: auto; }
 .bw-outline { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 4px; max-width: 760px; }

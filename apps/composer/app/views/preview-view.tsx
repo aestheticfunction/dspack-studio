@@ -383,7 +383,9 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
         lead={
           focus === "flows"
             ? "Your surfaces, composed into a walkable workflow. Pick a flow to walk it step by step, or compose a new one from the surfaces you have built."
-            : "Your surfaces, drawn in your own design system — or in the wireframe, the universal fallback. Export the catalog to take it anywhere."
+            : process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1"
+              ? "Your surfaces, drawn in your own design system — or in the wireframe, the universal fallback."
+              : "Your surfaces, drawn in your own design system — or in the wireframe, the universal fallback. Export the catalog to take it anywhere."
         }
       />
       {/* The honest 1.0 boundary, stated once where it applies (C10b). */}
@@ -417,7 +419,8 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
             </>
           )}
         </span>
-        <button
+        {/* V5 (experimental, criterion 6): Export catalog is in Design system's toolbar (experimental/shell/place-bar.tsx). */}
+        {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? null : <button
           className="st-btn st-btn--dashed"
           style={{ marginLeft: "auto" }}
           onClick={() => emit && exportCatalog(emit, manifest?.name ?? "a2ui")}
@@ -425,7 +428,7 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
           title="Download the emitted A2UI catalog + surface messages as JSON"
         >
           ↓ export catalog
-        </button>
+        </button>}
       </div>
 
       <div style={{ display: "grid", gap: 8, marginBottom: 14 }}>

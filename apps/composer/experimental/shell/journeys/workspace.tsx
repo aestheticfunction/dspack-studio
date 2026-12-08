@@ -213,6 +213,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
       (rest[Math.min(at, rest.length - 1)] ?? document.getElementById(`${ids}-list-title`))?.focus();
     });
   };
+  // A result's checks are mentioned only when one stopped it (criterion 6): one that passed says nothing of them.
   const turnStatus = (t: BuildTurn) =>
     !settled(t)
       ? "Building…"
@@ -221,7 +222,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
         : t.progress.outcome === "passed"
           ? alreadyKept(t, contract)
             ? "Already one of this project’s screens"
-            : "Passed the checks"
+            : ""
           : "Stopped at a check";
 
   const list = (
@@ -277,7 +278,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
               <li key={t.id} className="bw-item bw-item--turn">
                 <button type="button" className="bw-item__go" aria-current={isCurrent({ kind: "turn", id: t.id }) || undefined} onClick={() => showTurn(t)} data-testid={`bw-unkept-${t.id}`}>
                   <span className="bw-item__name">{t.prompt}</span>
-                  <span className="bw-item__meta">{turnStatus(t)}</span>
+                  {turnStatus(t) && <span className="bw-item__meta">{turnStatus(t)}</span>}
                 </button>
                 <span className="bw-item__actions">
                   {keepable(t, contract) && (

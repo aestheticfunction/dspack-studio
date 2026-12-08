@@ -631,9 +631,7 @@ function Overview({
             Outline
           </button>
         </div>
-        <span className="bw-overview-bar__count">
-          {views.length} step{views.length === 1 ? "" : "s"}
-        </span>
+        {/* The step count is the list's to say (criterion 6), once. */}
         <span className="bw-spacer" />
         {addButton}
       </div>

@@ -721,8 +721,10 @@ test.describe("V5: progressive disclosure (section 11)", () => {
 
     // On the page: the request, its purpose, the picture and Keep. Not the replay box, an id, the timing line or a ✓.
     const shown = await shownText(turn);
-    expect(shown).not.toMatch(/Demo replay/i);
-    expect(shown).not.toMatch(/\bex\.[\w.-]+|auth-form/);
+    // The replay box's sentence (the name a sample is saved under still says "(demo replay)", beside Keep).
+    expect(shown).not.toMatch(/Demo replay[,:]|not generated from your request/);
+    // Screen ids. (A block sample's saved name, "The auth-form block's example", is made by the default build's naming.)
+    expect(shown).not.toMatch(/\bex\.[\w.-]+/);
     expect(shown).not.toMatch(/\d+\.\d s\b|model calls?/);
     expect(shown).not.toMatch(/✓|Structurally valid|Uses only approved components|Follows your design-system rules|Renders in your design system/);
     for (const id of ["build-replay-1", "build-receipt-1", "build-example-id-1", "build-block-note-1"]) await expect(page.getByTestId(id)).toBeHidden();
@@ -737,7 +739,8 @@ test.describe("V5: progressive disclosure (section 11)", () => {
     await expect(technical).toContainText("Demo replay");
 
     // The list names the result and what can be done with it; a check is mentioned only when one stopped it.
-    await expect(page.getByTestId("bw-unkept-1")).not.toContainText(/pass|check/i);
+    await expect(page.getByTestId("bw-unkept-1")).toContainText("a sign-in form with email and password");
+    await expect(page.getByTestId("bw-unkept-1")).not.toContainText(/\bpass(ed|es)?\b|\bchecks?\b/i);
     expect(await new AxeBuilder({ page }).withTags(TAGS).include('[data-testid="build-turn-1"]').analyze().then((r) => r.violations)).toEqual([]);
 
     // Kept: the confirmation names the screen, not its id.
