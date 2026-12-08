@@ -12,17 +12,24 @@
  * - **Screen** (3): the artboard at up to 760 px; the strip folds to one line with Previous, Next and the position.
  *
  * The board scrolls inside the stage, so a tall screen never pushes the strip out of reach. A step in one of the three
- * states (waiting, removed, refused) says so in plain words, with its ways out, and nothing is drawn. Walk through is
- * V5-4's.
+ * states (waiting, removed, refused) says so in plain words, with its ways out, and nothing is drawn.
+ *
+ * **Walk through** (V5.0 section 10) is the experience, one screen at a time, with no stops: the artboard is operable, a
+ * control that moves the step on shows the next step, any other says "Preview only, not run" once, where it was
+ * pressed. A quiet bar holds Previous, the position, Next and Start over; after the last step, the end state. Every step
+ * is drawn afresh, so nothing typed or chosen is kept between steps. Focus goes to each step's heading, which is
+ * announced; the toolbar's switch is the only way in and out (workspace.tsx).
  */
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import type { Flow } from "@dspack-studio/composer-core";
+import type { ShownPress } from "@dspack-studio/shadcn-form-renderers";
 import { useComposer } from "../../../app/state";
 import type { Layout } from "../../workspace/frame";
 import { Artboard } from "./artboard";
 import { LazyThumb } from "./canvas";
 import { useJourneyEdits } from "./edits";
-import { STATE_WORDS, patchStep, stepLabel, stepViews, type StepView } from "./model";
+import { ShownNoteText, useShownPress } from "../../workspace/shown-note";
+import { STATE_WORDS, WALK_INTRO, movesOnRows, nameInWords, patchStep, quoted, stepLabel, stepViews, walkEndDetail, walkNext, walkPosition, type StepView } from "./model";
 import { ScreenPicker } from "./picker";
 import type { Screens } from "./screens";
 import { overviewChoice, rememberOverview, type Mode, type Stop } from "./selection";
@@ -50,7 +57,19 @@ const overviewScroll = new Map<string, number>();
 /** Focus an element once the next frame has drawn it. */
 const focusSoon = (find: () => HTMLElement | null | undefined) => requestAnimationFrame(() => requestAnimationFrame(() => find()?.focus()));
 
-export function JourneyStage({ journey, at, onSelectStep, screens, registryId, stop, setStop, onBuildForStep, onOpenScreen }: JourneyStageProps) {
+/** Whether Walk through's full sentence has been said in this session: it is said once, on first entry. */
+let walkIntroSaid = false;
+
+/** What a press in Walk through says when it does not move the step on. */
+type WalkNote = { kind: "press"; words: string } | { kind: "shown"; press: ShownPress };
+
+/** The action name an A2UI action carries. */
+const sentName = (action: unknown): string | null => {
+  const name = action && typeof action === "object" ? (action as { name?: unknown }).name : null;
+  return typeof name === "string" && name ? name : null;
+};
+
+export function JourneyStage({ journey, at, onSelectStep, screens, registryId, stop, setStop, mode, setMode, onBuildForStep, onOpenScreen }: JourneyStageProps) {
   const { flows, saveFlows } = useComposer();
   const ids = useId();
   const optionId = (where: "strip" | "overview", i: number) => `${ids}-${where}-${i}`;
@@ -96,6 +115,85 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
     target?.focus({ preventScroll: true });
   }, [stop]);
 
+  /* ------------------------------------------- Walk through ------------------------------------------- */
+
+  const walking = mode === "walk";
+  const [ended, setEnded] = useState(false);
+  const [note, setNote] = useState<WalkNote | null>(null);
+  const [announce, setAnnounce] = useState("");
+  const [intro, setIntro] = useState(false);
+  // Each visit to a step draws it afresh: nothing typed or chosen is kept between steps, or on Start over.
+  const [visit, setVisit] = useState(0);
+  const walkHead = useRef<HTMLHeadingElement>(null);
+  const endHead = useRef<HTMLHeadingElement>(null);
+  const [pressArea, setPressArea] = useState<HTMLDivElement | null>(null);
+  const actionSeen = useRef(false);
+  const pressedWords = useRef<string | null>(null);
+
+  // Entering puts focus on the step's heading; the full sentence is said the first time only. Leaving clears the walk.
+  const enteredOnce = useRef(false);
+  useLayoutEffect(() => {
+    if (!walking && !enteredOnce.current) return;
+    enteredOnce.current = true;
+    setEnded(false);
+    setNote(null);
+    setAnnounce("");
+    if (!walking) {
+      setIntro(false);
+      return;
+    }
+    setIntro(!walkIntroSaid);
+    walkIntroSaid = true;
+    setVisit((v) => v + 1);
+    focusSoon(() => walkHead.current);
+  }, [walking]);
+
+  const walkTo = (i: number) => {
+    onSelectStep(i);
+    setEnded(false);
+    setNote(null);
+    setVisit((v) => v + 1);
+    setAnnounce(walkPosition(i, views.length, views[i]?.name ?? ""));
+    focusSoon(() => walkHead.current);
+  };
+  /** A press on the artboard (an action's name), or Next (null). */
+  const walkOn = (pressed: string | null) => {
+    actionSeen.current = true;
+    const move = walkNext(journey, index, pressed);
+    if (move.kind === "step") walkTo(move.at);
+    else if (move.kind === "end") {
+      setEnded(true);
+      setNote(null);
+      setAnnounce("");
+      focusSoon(() => endHead.current);
+    } else {
+      const drawn = views[index]?.screen?.drawn;
+      const row = pressed && drawn?.ok ? movesOnRows(drawn.emitted.messages, journey.steps[index]?.advanceOn).rows.find((r) => r.name === pressed) : undefined;
+      const words = pressedWords.current ? `“${pressedWords.current}”` : row ? quoted(row.words) : `“${nameInWords(pressed ?? "")}”`;
+      setNote({ kind: "press", words });
+    }
+  };
+  // The canvas keeps the first handler it is given, so a press reaches the walk as it is now.
+  const walkOnNow = useRef(walkOn);
+  walkOnNow.current = walkOn;
+  // A control that sends nothing (a dialog's opener or cancel) still says it was not run; a shown control says why it
+  // doesn't change (C5b), as Compositions does.
+  const onPressCapture = (target: HTMLElement) => {
+    const button = target.closest("button");
+    if (!button) return;
+    actionSeen.current = false;
+    pressedWords.current = button.textContent?.trim() || null;
+    setTimeout(() => {
+      if (!actionSeen.current) setNote({ kind: "press", words: pressedWords.current ? `“${pressedWords.current}”` : "That control" });
+      pressedWords.current = null;
+    }, 0);
+  };
+  const onShown = useCallback((press: ShownPress) => {
+    actionSeen.current = true;
+    setNote({ kind: "shown", press });
+  }, []);
+  useShownPress(pressArea, onShown);
+
   const add = async () => {
     if (!(await edits.add())) return;
     // Say what the new step is for, where the Inspector is open; otherwise the strip, on the new step.
@@ -140,6 +238,106 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
     onSelectStep(i);
     setStop("storyboard");
   };
+
+  if (walking) {
+    const first = index === 0;
+    const introId = `${ids}-walk-intro`;
+    return (
+      <div ref={root} className="bw-journey bw-walk" data-testid="bw-journey" data-mode="walk" data-state={ended ? "end" : state}>
+        <div ref={main} className="bw-journey__main" data-testid="bw-walk">
+          {intro && !ended && (
+            <p id={introId} className="bw-walk__intro" data-testid="bw-walk-intro">
+              {WALK_INTRO}
+            </p>
+          )}
+          {ended ? (
+            <section className="bw-walk__end" data-testid="bw-walk-end" aria-labelledby={`${ids}-walk-end`}>
+              <h2 ref={endHead} id={`${ids}-walk-end`} className="bw-walk__end-head" tabIndex={-1}>
+                End of the journey
+              </h2>
+              <p>{walkEndDetail(total)}</p>
+              <ol className="bw-walk__steps">
+                {views.map((v) => (
+                  <li key={v.step.id}>{v.name}</li>
+                ))}
+              </ol>
+              <div className="bw-actions">
+                <button type="button" className="sh-btn sh-btn--primary" onClick={() => walkTo(0)} data-testid="bw-walk-again">
+                  Start over
+                </button>
+                <button type="button" className="sh-btn" onClick={() => setMode("edit")} data-testid="bw-walk-back">
+                  Back to editing step {index + 1}
+                </button>
+              </div>
+            </section>
+          ) : (
+            <>
+              <div className="bw-line">
+                <h2 ref={walkHead} className="bw-line__head" tabIndex={-1} aria-describedby={intro ? introId : undefined} data-testid="bw-walk-heading">
+                  <span className="bw-line__what">
+                    Step {index + 1}
+                    <span className="bw-sr"> of {total},</span>
+                  </span>
+                  <span className="bw-line__what" aria-hidden="true">
+                    ·
+                  </span>
+                  <span className="bw-line__name">{name}</span>
+                </h2>
+                {state === "ready" && sentence && <p className="bw-line__sentence">{sentence}</p>}
+              </div>
+              {state === "ready" && screen ? (
+                <div ref={setPressArea} onClickCapture={(e) => onPressCapture(e.target as HTMLElement)}>
+                  <Artboard key={`${step.id}-${visit}`} drawn={screen.drawn} registryId={registryId} name={screen.name} width={560} operable onAction={(a) => walkOnNow.current(sentName(a))} />
+                </div>
+              ) : (
+                // Waiting, removed and refused steps are walked as their sentence, with Next.
+                <div className="bw-artboard bw-artboard--state" data-testid="bw-walk-sentence" style={{ ["--bw-board" as string]: "560px" }}>
+                  <p className="bw-artboard__lead">{STATE_WORDS[state]}</p>
+                  <p>{sentence || "Nothing is drawn for this step yet."}</p>
+                </div>
+              )}
+              {note && (
+                <div className="bw-walk__note" role="status" data-testid="bw-walk-note">
+                  <p>
+                    {note.kind === "shown" ? (
+                      <ShownNoteText press={note.press} />
+                    ) : (
+                      <>
+                        <strong>Preview only, not run.</strong> {note.words} doesn’t move this journey on.
+                      </>
+                    )}
+                  </p>
+                  <button type="button" className="bw-tool" onClick={() => setNote(null)} aria-label="Dismiss the note">
+                    Dismiss
+                  </button>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+        {!ended && (
+          <div className="bw-dock bw-walkbar" role="group" aria-label="Walk through" data-testid="bw-walkbar">
+            <button type="button" className="bw-tool" aria-disabled={first || undefined} onClick={() => !first && walkTo(index - 1)} data-testid="bw-walk-previous">
+              <span aria-hidden="true">←</span> Previous
+            </button>
+            <p className="bw-walkbar__where">
+              Step {index + 1} of {total}
+            </p>
+            <button type="button" className="bw-tool" onClick={() => walkOn(null)} data-testid="bw-walk-next">
+              Next <span aria-hidden="true">→</span>
+            </button>
+            <span className="bw-spacer" />
+            <button type="button" className="bw-tool" onClick={() => walkTo(0)} data-testid="bw-walk-start-over">
+              Start over
+            </button>
+          </div>
+        )}
+        <p className="bw-sr" aria-live="polite" data-testid="bw-walk-announce">
+          {announce}
+        </p>
+      </div>
+    );
+  }
 
   const chooser = (words: string) => (
     <button ref={chooseButton} type="button" className="sh-btn" onClick={() => setPicking(true)} data-testid="bw-stage-choose">

@@ -20,12 +20,21 @@ export const WORKSPACE_CSS = `
 .bw-toolbar__title { margin: 0; font-family: var(--sans); font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--fg); text-transform: none; letter-spacing: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bw-spacer { flex: 1 1 auto; }
 .bw-toolbar__panels { display: inline-flex; gap: 4px; margin-left: auto; }
-/* V5-2: the focus stops, a group of their own before the panel toggles. On a phone the name takes the first row and
-   the stops and toggles share the second, so what is seen is the order Tab follows. */
+/* V5-2 and V5-4: after the name, the switch between Edit and Walk through; in Walk through its label; the focus stops,
+   a group of their own, before the panel toggles. At narrow widths the name and the switch take the first row and the
+   rest the second, so what is seen is the order Tab follows. */
+.bw-mode { display: inline-flex; flex: none; }
+.bw-mode .bw-tool { border-radius: 0; }
+.bw-mode .bw-tool:first-child { border-radius: 4px 0 0 4px; }
+.bw-mode .bw-tool:last-child { border-radius: 0 4px 4px 0; margin-left: -1px; }
+.bw-walk-label { flex: none; margin: 0; display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border: 1px solid var(--green); border-radius: 999px; color: var(--green-bright); font-size: 12px; line-height: 1.2; white-space: nowrap; }
+.bw-toolbar__break { display: none; }
 .bw-stops { display: inline-flex; flex-wrap: wrap; gap: 4px; }
 .bw-stops .bw-tool { padding: 0 8px; }
-.bw[data-layout="narrow"] .bw-toolbar[data-stops] .bw-toolbar__name { flex: 1 0 100%; }
-.bw[data-layout="narrow"] .bw-toolbar[data-stops] .bw-spacer { display: none; }
+.bw[data-layout="narrow"] .bw-toolbar[data-journey] .bw-toolbar__name { flex: 1 1 0; }
+.bw[data-layout="narrow"] .bw-toolbar[data-journey] .bw-toolbar__title { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.bw[data-layout="narrow"] .bw-toolbar[data-journey] .bw-toolbar__break { display: block; flex: 0 0 100%; height: 0; }
+.bw[data-layout="narrow"] .bw-toolbar[data-journey] .bw-spacer { display: none; }
 
 /* Tools and links, as Compositions draws them. */
 .bw-tool { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: var(--bw-target); min-width: var(--bw-target); padding: 0 10px; font: inherit; font-size: 13px; font-weight: 500; color: var(--fg-body); background: transparent; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; white-space: nowrap; }
@@ -152,6 +161,18 @@ export const WORKSPACE_CSS = `
 .bw-fold { flex: 1 1 auto; display: flex; align-items: center; gap: 8px; min-width: 0; }
 .bw-fold__where { flex: 1 1 auto; min-width: 0; margin: 0; text-align: center; font-size: 13px; color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+/* V5-4: Walk through. The experience, one screen at a time: no strip, no Inspector, a quiet bar under the artboard. */
+.bw-walk__intro { max-width: 560px; margin: 0 auto 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg-1); font-size: 13px; line-height: 1.5; color: var(--fg-body); }
+.bw-walk__note { position: sticky; bottom: 8px; z-index: 2; max-width: 560px; margin: 12px auto 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg-2); box-shadow: var(--shadow-menu); font-size: 13px; line-height: 1.5; color: var(--fg-body); }
+.bw-walk__note p { margin: 0; min-width: 0; }
+.bw-walk__note strong { color: var(--fg); }
+.bw-walkbar__where { margin: 0; font-size: 13px; color: var(--fg-dim); white-space: nowrap; }
+.bw-walk__end { max-width: 440px; margin: 8vh auto 0; padding: 20px 22px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-1); color: var(--fg-body); }
+.bw-walk__end-head { margin: 0 0 8px; font-family: var(--sans); font-size: 18px; font-weight: 600; line-height: 1.3; color: var(--fg); text-transform: none; letter-spacing: 0; outline: none; }
+.bw-walk__end p { margin: 0 0 12px; font-size: 14px; line-height: 1.5; }
+.bw-walk__steps { margin: 0 0 16px; padding-left: 1.6em; list-style: decimal; font-size: 13px; line-height: 1.6; }
+.bw-walk__steps li { display: list-item; }
+
 /* Overview: every step as a card, or as Outline. */
 .bw-overview-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; }
 .bw-overview-bar__count { color: var(--fg-dim); font-size: 13px; }
@@ -222,6 +243,9 @@ export const WORKSPACE_CSS = `
 
 @media (max-width: 480px) {
   .bw-toolbar { padding-block: 4px; }
+  /* The stops show their pictures; their words stay their names. */
+  .bw-stop__words { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .bw-walkbar .bw-tool { padding: 0 8px; }
   .bw-add__words { display: none; }
   .bw-outline__row { grid-template-columns: 2em minmax(0, 1fr); }
   .bw-outline__state { grid-column: 2; text-align: left; }

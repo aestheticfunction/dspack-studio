@@ -19,6 +19,7 @@ import {
   toggleMovesOn,
   uniqueJourneyName,
   usedIn,
+  walkEndDetail,
   walkEndSentence,
   walkNext,
   walkPosition,
@@ -225,6 +226,7 @@ describe("walking through (V5.0 section 10)", () => {
     expect(walkPosition(3, 12, "Sign up")).toBe("Step 4 of 12, Sign up");
     expect(walkEndSentence(3)).toBe("End of the journey. You walked all 3 steps. Nothing was sent, and nothing was kept between steps.");
     expect(walkEndSentence(1)).toBe("End of the journey. You walked its one step. Nothing was sent, and nothing was kept between steps.");
+    expect(walkEndDetail(3)).toBe("You walked all 3 steps. Nothing was sent, and nothing was kept between steps.");
   });
 });
 

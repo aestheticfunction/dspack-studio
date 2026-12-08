@@ -343,8 +343,16 @@ export function walkPosition(at: number, total: number, title: string): string {
 }
 
 export function walkEndSentence(total: number): string {
-  return `End of the journey. ${total === 1 ? "You walked its one step." : `You walked all ${total} steps.`} Nothing was sent, and nothing was kept between steps.`;
+  return `End of the journey. ${walkEndDetail(total)}`;
 }
+
+/** What the end state says under its heading, "End of the journey". */
+export function walkEndDetail(total: number): string {
+  return `${total === 1 ? "You walked its one step." : `You walked all ${total} steps.`} Nothing was sent, and nothing was kept between steps.`;
+}
+
+/** The full sentence, said once, the first time Walk through is entered (V5.0 section 10). */
+export const WALK_INTRO = "Walk through it as someone would. Pressing what moves a step on shows the next step; anything else says it wasn’t run. Nothing is sent, and nothing is kept between steps.";
 
 /* ----------------------------------------------- unkept ----------------------------------------------- */
 

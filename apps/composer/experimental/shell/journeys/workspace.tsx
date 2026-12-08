@@ -53,6 +53,10 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
   );
   const [stop, setStop] = useState<Stop>("storyboard");
   const [mode, setMode] = useState<Mode>("edit");
+  const phone = usePhone();
+  // Whether the list was open when Walk through began, to put it back on the way out; and the switch's Edit button.
+  const listBeforeWalk = useRef<boolean | null>(null);
+  const editButton = useRef<HTMLButtonElement>(null);
   const [seed, setSeed] = useState<StudioSeed | null>(null);
   // The journey step the studio points the next Keep at, so Keep in the list does the same (V4.1's binding).
   const [intoStep, setIntoStep] = useState<StepBinding | undefined>(undefined);
@@ -96,7 +100,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
   };
   const togglePanel = (which: Panel) => (open[which] ? closePanel(which, false) : openPanel(which));
 
-  const sheet = narrow ? (open.list ? "list" : open.inspector ? "inspector" : null) : null;
+  const sheet = narrow ? (open.list ? "list" : open.inspector && mode !== "walk" ? "inspector" : null) : null;
   useModalSheet(narrow, sheet, (p) => panels.current[p as Panel] ?? null, "bw-scrim");
   useSheetEscape(narrow, sheet ? () => closePanel(sheet as Panel) : null);
 
@@ -104,6 +108,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
   const choose = (next: Selection) => {
     setSel(next);
     setMode("edit");
+    listBeforeWalk.current = null;
     const inspects = next.kind !== "build" && next.kind !== "turn";
     if (narrow) setOpen({ list: false, inspector: false });
     else if (layout === "medium") setOpen(inspects ? { list: false, inspector: true } : { list: false, inspector: false });
@@ -146,6 +151,25 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
       el.scrollIntoView({ block: "start" });
       el.focus({ preventScroll: true });
     });
+  };
+
+  /* -------------------------------------------- Walk through -------------------------------------------- */
+
+  // The switch is the one way in and out (V5.0 section 10). Going in closes the list (it can be opened again); coming
+  // out puts it back as it was and gives focus to the switch.
+  const switchMode = (next: Mode) => {
+    if (next === mode) return;
+    if (next === "walk") {
+      listBeforeWalk.current = open.list;
+      setOpen((o) => ({ list: false, inspector: narrow ? false : o.inspector }));
+      setMode("walk");
+      return;
+    }
+    setMode("edit");
+    const list = listBeforeWalk.current;
+    listBeforeWalk.current = null;
+    if (list !== null && !narrow) setOpen((o) => (layout === "wide" ? { ...o, list } : list ? { list: true, inspector: false } : o));
+    requestAnimationFrame(() => editButton.current?.focus());
   };
 
   /* ------------------------------------------------ New… ------------------------------------------------ */
@@ -360,7 +384,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
           stop={stop}
           setStop={setStop}
           mode={mode}
-          setMode={setMode}
+          setMode={switchMode}
           layout={layout}
           onBuildForStep={buildForStep}
           onOpenScreen={(id) => choose({ kind: screens.byId.get(id)?.reference ? "example" : "screen", id })}
@@ -414,6 +438,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
   // 1, 2 and 3 change the stop, and Escape leaves Screen, when a journey is on the stage in Edit and focus is not in a
   // text field, a dialog or a sheet (V5.0 section 8).
   const showingJourney = journey !== null && mode === "edit";
+  const walking = journey !== null && mode === "walk";
   useEffect(() => {
     if (!showingJourney) return;
     const onKey = (e: KeyboardEvent) => {
@@ -431,6 +456,26 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
     return () => document.removeEventListener("keydown", onKey);
   }, [showingJourney, stop]);
 
+  // Escape in Walk through (V5.0 section 10): an open menu, select or dialog inside the artboard takes it first (it says
+  // so by handling the key); then an open sheet; then Walk through returns to Edit, on the step that was showing.
+  // Escape never leaves the journey.
+  const toEdit = useRef(switchMode);
+  toEdit.current = switchMode;
+  useEffect(() => {
+    if (!walking) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      if (document.querySelector("dialog[open]")) return;
+      if (Array.from(document.querySelectorAll('[aria-modal="true"]')).some((el) => el.getClientRects().length > 0)) return;
+      const target = e.target instanceof Element ? e.target : null;
+      if (target?.closest('[data-project-canvas] [aria-expanded="true"]')) return;
+      e.preventDefault();
+      toEdit.current("edit");
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [walking]);
+
   const frameMode = tall ? "fixed" : "flow";
   const toolbarTitle = onStage === "build" ? (
     <p className="bw-toolbar__title">{title}</p>
@@ -443,21 +488,47 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
   return (
     <div ref={frameRef} className="bw" data-testid="build-frame" data-layout={layout} data-frame={frameMode} data-mode={mode} style={{ ["--bw-top" as string]: `${top}px` }}>
       <style>{WORKSPACE_CSS}</style>
-      <div className="bw-toolbar" data-testid="build-toolbar" data-stops={showingJourney || undefined}>
+      <div className="bw-toolbar" data-testid="build-toolbar" data-stops={showingJourney || undefined} data-journey={journey ? true : undefined}>
         <div className="bw-toolbar__name">{toolbarTitle}</div>
+        {journey && (
+          <div className="bw-mode" role="group" aria-label="Mode" data-testid="bw-mode">
+            <button ref={editButton} type="button" className="bw-tool" aria-pressed={mode === "edit"} onClick={() => switchMode("edit")} data-testid="bw-mode-edit">
+              Edit
+            </button>
+            <button
+              type="button"
+              className="bw-tool"
+              aria-pressed={mode === "walk"}
+              aria-disabled={journey.steps.length === 0 || undefined}
+              title={journey.steps.length === 0 ? "Add a step to walk through it" : undefined}
+              onClick={() => journey.steps.length > 0 && switchMode("walk")}
+              data-testid="bw-mode-walk"
+            >
+              Walk through
+            </button>
+          </div>
+        )}
+        {/* On a phone the name and the switch take the first row; what follows, the second. */}
+        {journey && <span className="bw-toolbar__break" aria-hidden="true" />}
+        {walking && (
+          <p className="bw-walk-label" data-testid="bw-walk-label">
+            {phone ? "Nothing is sent" : "Walkthrough · nothing is sent"}
+          </p>
+        )}
         <span className="bw-spacer" />
         {showingJourney && (
           <div className="bw-stops" role="group" aria-label="Focus level" data-testid="bw-stops">
             {STOPS.map(([which, words, key]) => (
               <button key={which} type="button" className="bw-tool" aria-pressed={stop === which} aria-keyshortcuts={key} title={`${words} (${key})`} onClick={() => setStop(which)} data-testid={`bw-stop-${which}`}>
-                {words}
+                <StopIcon which={which} />
+                <span className="bw-stop__words">{words}</span>
               </button>
             ))}
           </div>
         )}
         <div className="bw-toolbar__panels">
           <PanelToggle which="list" open={open.list} controls={`${ids}-list`} onToggle={() => togglePanel("list")} refFor={(el) => (toggles.current.list = el)} />
-          <PanelToggle which="inspector" open={open.inspector && mode !== "walk"} controls={`${ids}-inspector`} onToggle={() => togglePanel("inspector")} refFor={(el) => (toggles.current.inspector = el)} />
+          {!walking && <PanelToggle which="inspector" open={open.inspector} controls={`${ids}-inspector`} onToggle={() => togglePanel("inspector")} refFor={(el) => (toggles.current.inspector = el)} />}
         </div>
       </div>
       <div className="bw-body">
@@ -475,6 +546,35 @@ const STOPS: ReadonlyArray<readonly [Stop, string, string]> = [
   ["storyboard", "Storyboard", "2"],
   ["screen", "Screen", "3"],
 ];
+
+/** A phone's width, where the walkthrough's label is short and the stops show their pictures only. */
+function usePhone(): boolean {
+  const query = "(max-width: 480px)";
+  const [phone, setPhone] = useState(() => typeof window !== "undefined" && window.matchMedia(query).matches);
+  useEffect(() => {
+    const q = window.matchMedia(query);
+    const update = () => setPhone(q.matches);
+    update();
+    q.addEventListener("change", update);
+    return () => q.removeEventListener("change", update);
+  }, []);
+  return phone;
+}
+
+/** Each stop's picture: every step, the strip under one, one screen. Its words stay its name. */
+function StopIcon({ which }: { which: Stop }) {
+  return (
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+      {which === "overview" ? (
+        <path d="M2.5 2.5h4.5v4.5h-4.5zM9 2.5h4.5v4.5h-4.5zM2.5 9h4.5v4.5h-4.5zM9 9h4.5v4.5h-4.5z" fill="none" stroke="currentColor" strokeWidth="1.2" />
+      ) : which === "storyboard" ? (
+        <path d="M2.5 2.5h11v7h-11zM2.5 12h3M6.5 12h3M10.5 12h3" fill="none" stroke="currentColor" strokeWidth="1.2" />
+      ) : (
+        <path d="M2.5 2.5h11v11h-11z" fill="none" stroke="currentColor" strokeWidth="1.2" />
+      )}
+    </svg>
+  );
+}
 
 function PanelToggle({ which, open, controls, onToggle, refFor }: { which: Panel; open: boolean; controls: string; onToggle: () => void; refFor: (el: HTMLButtonElement | null) => void }) {
   const label = which === "list" ? "List" : "Inspector";
