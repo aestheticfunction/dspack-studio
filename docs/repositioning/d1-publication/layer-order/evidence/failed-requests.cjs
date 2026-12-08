@@ -1,4 +1,4 @@
-const { chromium } = require(require("module").createRequire("./package.json").resolve("@playwright/test"));
+const { chromium } = require(require("module").createRequire(process.cwd() + "/package.json").resolve("@playwright/test"));
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage(); const failed = [];
   p.on("requestfailed", (r) => failed.push(`${r.url().replace(/\?.*/, "")} ${r.failure()?.errorText}`));

@@ -1,0 +1,6 @@
+
+Running 2 tests using 2 workers
+
+[1/2] [production] › e2e/composer-flows.spec.ts:290:1 › the flow editor keeps a step's sentence it does not show: editing a step's title never drops it (D4)
+[2/2] [production] › e2e/composer-flows.spec.ts:290:1 › the flow editor keeps a step's sentence it does not show: editing a step's title never drops it (D4)
+  2 passed (6.6s)

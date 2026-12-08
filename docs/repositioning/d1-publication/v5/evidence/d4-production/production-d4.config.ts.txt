@@ -1,0 +1,10 @@
+import { defineConfig } from "@playwright/test";
+// Temporary, not part of the repository's configuration: D4's default-build test against the deployed site, read-only
+// (it creates a project and a journey in the browser's own storage; nothing is sent to the server).
+export default defineConfig({
+  testDir: "e2e",
+  timeout: 60_000,
+  retries: 0,
+  use: { baseURL: "https://composer.aesthetic-function.com", contextOptions: { reducedMotion: "reduce" } },
+  projects: [{ name: "production", testMatch: "composer-flows.spec.ts" }],
+});

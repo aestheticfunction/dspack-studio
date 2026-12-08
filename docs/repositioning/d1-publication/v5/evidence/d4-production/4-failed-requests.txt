@@ -1,0 +1,3 @@
+# node failed-requests.cjs (run from the repository root), against production after #174's merge
+https://static.cloudflareinsights.com/beacon.min.js/… net::ERR_TUNNEL_CONNECTION_FAILED
+http://localhost:8787/ net::ERR_CONNECTION_REFUSED

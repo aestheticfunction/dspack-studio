@@ -1,0 +1,33 @@
+# What production serves after #174's merge (264c435), compared file by file with a default build of the merged tree
+# (built locally at 2669438, whose tree f2eba28 is the merge commit's). Production: composer.aesthetic-function.com,
+# version 7c23ea35-6009-464c-be06-727e3281ff70 (number 532). Read-only fetches.
+
+identical /_next/static/media/26d4368bf94c0ec4.p.woff2
+identical /_next/static/media/295ddeef6cfadcce.p.woff2
+identical /_next/static/media/98e207f02528a563.p.woff2
+identical /_next/static/media/d3ebbfd689654d3a.p.woff2
+identical /_next/static/media/db96af6b531dc71f.p.woff2
+identical /_next/static/media/dd843ebd3ff03195.p.woff2
+identical /_next/static/css/343127325d7dd169.css
+identical /_next/static/css/187a16d83569bf31.css
+identical /_next/static/css/bd69822ffaa2e6c5.css
+identical /_next/static/chunks/webpack-18495a7671f52716.js
+identical /_next/static/chunks/fa638812-86c14648ca955a2a.js
+identical /_next/static/chunks/306-9f4e5b9dbc23e6f8.js
+renamed   /_next/static/chunks/main-app-392e6a9158150230.js <-> /_next/static/chunks/main-app-8cadccee2fd14a66.js  bytes 530/530  equal-modulo-module-ids=true
+renamed   /_next/static/chunks/app/page-42af97e8de52181c.js <-> /_next/static/chunks/app/page-8add87fdebdd43b3.js  bytes 3559/3557  equal-modulo-module-ids=false
+identical /_next/static/chunks/polyfills-42372ed130431b0a.js
+prod refs 15 local refs 15
+
+# Loaded on demand (named in the webpack runtime), fetched from production and compared with the local build:
+identical /_next/static/chunks/c76334c5.bc46fd541d8533cf.js
+identical /_next/static/chunks/451.7a183b919f63287f.js
+identical /_next/static/chunks/624.7674837e33d141af.js
+identical /_next/static/chunks/690246ab.f7be032e2720f66b.js
+
+# The page chunk's one difference: the same module (46145) under a build-dependent id, so in another place in the map
+#   production: 39060:(e,t,n)=>{Promise.resolve().then(n.bind(n,46145))}
+#   local:      1833:(e,t,n)=>{Promise.resolve().then(n.bind(n,46145))}
+
+# The default-artifact check over the 20 files production serves:
+check-default-artifact: 20 files clean of 98 markers
