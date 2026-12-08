@@ -1,0 +1,56 @@
+# #178 in production: what the deployed site serves, compared with a default build of the merge commit e2ef6c7
+# (its tree is b1d6686's, aa0c21c; built in a clean checkout). Read-only. Account ids redacted.
+
+## The page's references (served-refs.mjs)
+identical /_next/static/media/26d4368bf94c0ec4.p.woff2
+identical /_next/static/media/295ddeef6cfadcce.p.woff2
+identical /_next/static/media/98e207f02528a563.p.woff2
+identical /_next/static/media/d3ebbfd689654d3a.p.woff2
+identical /_next/static/media/db96af6b531dc71f.p.woff2
+identical /_next/static/media/dd843ebd3ff03195.p.woff2
+identical /_next/static/css/343127325d7dd169.css
+identical /_next/static/css/187a16d83569bf31.css
+identical /_next/static/css/bd69822ffaa2e6c5.css
+identical /_next/static/chunks/webpack-3ed67f01d154927d.js
+identical /_next/static/chunks/fa638812-86c14648ca955a2a.js
+identical /_next/static/chunks/306-9f4e5b9dbc23e6f8.js
+renamed   /_next/static/chunks/main-app-392e6a9158150230.js <-> /_next/static/chunks/main-app-33efce41e8feb207.js  bytes 530/530  equal-modulo-module-ids=true
+renamed   /_next/static/chunks/app/page-7a4e8ecb006f40db.js <-> /_next/static/chunks/app/page-0f58c414e850cdbe.js  bytes 3559/3559  equal-modulo-module-ids=false
+identical /_next/static/chunks/polyfills-42372ed130431b0a.js
+prod refs 15 local refs 15
+
+## Every file of the local default artifact, fetched from production (prod-compare.mjs)
+{
+ "identical": 22,
+ "differ": [
+  "404.html",
+  "index.html",
+  "index.txt"
+ ],
+ "missing": [
+  "_next/static/QegK9BUUI2Y6D3qSuGQO4/_buildManifest.js 404",
+  "_next/static/QegK9BUUI2Y6D3qSuGQO4/_ssgManifest.js 404",
+  "_next/static/chunks/app/layout-b203a04e19dc8bc3.js 404",
+  "_next/static/chunks/app/page-0f58c414e850cdbe.js 404",
+  "_next/static/chunks/main-app-33efce41e8feb207.js 404"
+ ],
+ "markerHits": []
+}
+# differ: the three pages carry the build id. missing: files named by the build id, and the main-app, page and layout
+# chunks, which production serves under other names (above: main-app equal modulo one module id; the page chunk
+# loads module 46145 under id 39060 rather than 68028, the build-dependent difference recorded since D1.1b).
+
+## The page chunk, production against local
+delete  ...},39060:(e,t,n)=>{Promise.resolve().then(n.bind(n,46145))},44042:...
+insert  ...,68028:(e,t,n)=>{Promise.resolve().then(n.bind(n,46145))}},...
+replace e.O(0,[964,306,358],()=>t(39060)) -> e.O(0,[964,306,358],()=>t(68028))  (twice)
+
+## The chunk that holds #178's DialogRender and ButtonRender
+201.7f9e4e5bacbdea57.js: production 684561 bytes, sha256 49348c4e4bfc3f0f...; local 49348c4e4bfc3f0f...: identical
+
+## Bindings and hosted generation (active and latest version), the marker scan, the model list
+version 3e7a68b3 [('BETA_OPERATOR_LOG', 'off'), ('HOSTED_AI', 'off')]
+version 3e7a68b3 [('BETA_OPERATOR_LOG', 'off'), ('HOSTED_AI', 'off')]
+active=3e7a68b3
+clean: no experimental markers
+models: {"models":["scripted"]}
