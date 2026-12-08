@@ -16,11 +16,17 @@
  * - 2 The strip is one tab stop, a listbox: the arrow keys, Home and End move the selection, and the line above the
  *     artboard, the artboard and the Inspector follow; Enter takes focus to the step on the stage.
  * - Steps are added at the end of the strip, moved earlier or later, and removed after one question, in place.
+ *
+ * V5-3, what moves a step on and the end (D2, D3):
+ * - 3 One row per action name, in the quoted words of the controls that send it; a dialog's confirmation is a row and
+ *     its trigger and cancel are named as unable to move on; a screen with nothing to press says only Next moves on;
+ *     a stale name is shown, kept through a reload, and dropped only by Remove. The cards say what moves each step on.
+ *     No control writes `terminal`; a step that has it keeps it, and `on`, through edits, saves and moves.
  */
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { fixtureProject, FLOWS, newProject, start, storedFlows, storedScreens } from "./v5";
+import { fixtureProject, FLOWS, newProject, screen, SCREENS, seed, start, storedFlows, storedScreens, type SeedFlow } from "./v5";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"];
 const list = (page: Page) => page.getByTestId("bw-list");
@@ -361,5 +367,151 @@ test.describe("V5-2: the strip", () => {
     await expect(strip(page)).toBeFocused();
     onboard = (await storedFlows(page, id)).find((f) => f.id === "flow.onboard")!;
     expect(onboard.steps.map((s) => s.id).slice(0, 2)).toEqual(["notify", "project"]);
+  });
+});
+
+/* ------------------------------------------- V5-3: what moves a step on ------------------------------------------- */
+
+const movesOn = (page: Page) => page.getByTestId("bw-moves-on");
+const card = (page: Page, i: number) => strip(page).getByRole("option").nth(i);
+const stepIn = async (page: Page, id: string, flowId: string, stepId: string) => (await storedFlows(page, id)).find((f) => f.id === flowId)!.steps.find((s) => s.id === stepId)!;
+
+/** The fixture, plus shadcn/ui's delete confirmation (an AlertDialog) and its ticket queue (nothing to press). */
+async function movesProject(page: Page, name: string) {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await start(page);
+  const id = await newProject(page, name);
+  const moves: SeedFlow = {
+    id: "flow.moves",
+    name: "What moves on",
+    steps: [
+      { id: "delete", title: "Delete a project", surfaceId: "ex.kept-delete" },
+      { id: "queue", title: "Support tickets", surfaceId: "ex.kept-queue", advanceOn: ["continue"] },
+      { id: "expense", title: "Expense report", surfaceId: "ex.kept-expense", advanceOn: ["submit_for_approval"] },
+    ],
+  };
+  const ends: SeedFlow = {
+    id: "flow.ends",
+    name: "Ends early",
+    steps: [
+      { id: "invite", title: "Invite a teammate", surfaceId: "ex.kept-invite", advanceOn: ["send_invitations"], terminal: true, on: [{ event: "send_invitations", to: "notify" }] },
+      { id: "notify", title: "Notification settings", surfaceId: "ex.kept-notify" },
+    ],
+  };
+  await seed(page, id, {
+    screens: [...SCREENS(), screen("ex.delete-project-confirmation", "ex.kept-delete", "Delete a project"), screen("ex.support-ticket-queue", "ex.kept-queue", "Support tickets")],
+    flows: [...FLOWS(), moves, ends],
+  });
+  return id;
+}
+
+test.describe("V5-3: what moves a step on", () => {
+  test("3: one row per action, in the quoted words of its controls; ticking adds the name once and says where it goes; the cards follow", async ({ page }) => {
+    const id = await fixtureProject(page, "Rows");
+    await page.getByTestId("bw-journey-flow.onboard").click();
+    await expect(line(page)).toContainText("Step 1 of 3");
+    const field = movesOn(page);
+    await expect(field).toHaveAccessibleName("Moves on when someone presses");
+    await expect(field.getByRole("checkbox")).toHaveCount(1);
+    const send = field.getByRole("checkbox", { name: /“Send invitations”/ });
+    await expect(send).not.toBeChecked();
+    await expect(card(page, 0)).toContainText("Next moves on");
+
+    await send.check();
+    await expect(send).toBeChecked();
+    await expect(send).toBeFocused();
+    await expect(send).toHaveAccessibleName("“Send invitations” · goes to step 2");
+    expect((await stepIn(page, id, "flow.onboard", "invite")).advanceOn).toEqual(["send_invitations"]);
+    await expect(card(page, 0)).toContainText("Moves on: “Send invitations”");
+    await expect(card(page, 0)).toHaveAccessibleName(/Moves on: “Send invitations”/);
+
+    // The action's name is only under Technical details.
+    await expect(field).not.toContainText("send_invitations");
+    const technical = inspector(page).getByTestId("bw-technical");
+    await technical.locator("summary").click();
+    await expect(technical).toContainText("send_invitations");
+
+    // Unticking removes it whole.
+    await send.uncheck();
+    expect((await stepIn(page, id, "flow.onboard", "invite")).advanceOn ?? []).toEqual([]);
+    await expect(card(page, 0)).toContainText("Next moves on");
+
+    // Two controls, two rows.
+    await page.getByTestId("bw-journey-flow.teammate-2").click();
+    await expect(movesOn(page).getByRole("checkbox")).toHaveCount(2);
+    await expect(movesOn(page).getByRole("checkbox", { name: /“Save draft”/ })).toBeVisible();
+    await expect(movesOn(page).getByRole("checkbox", { name: /“Submit for approval”/ })).toBeVisible();
+  });
+
+  test("3: a dialog's confirmation is a row, its trigger and cancel can't move on; nothing to press says only Next; a stale name stays until Remove", async ({ page }) => {
+    const id = await movesProject(page, "Dialogs");
+    await page.getByTestId("bw-journey-flow.moves").click();
+    await expect(line(page)).toContainText("Step 1 of 3");
+    const field = movesOn(page);
+    await expect(field.getByRole("checkbox")).toHaveCount(2);
+    await expect(field.getByRole("checkbox", { name: "“Cancel”" })).toBeVisible();
+    await expect(field.getByRole("checkbox", { name: "“Delete project and all data”" })).toBeVisible();
+    await expect(field).toContainText("“Delete project” and “Keep project” open and close a dialog on this screen, so they can’t move on.");
+    expect(await new AxeBuilder({ page }).include('[data-testid="bw-inspector"]').withTags(TAGS).analyze().then((r) => r.violations.map((v) => v.id))).toEqual([]);
+
+    // Nothing to press, and a name the screen no longer sends: shown, ignored by the card, kept through a reload.
+    await strip(page).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(line(page)).toContainText("Step 2 of 3");
+    await expect(field.getByRole("checkbox")).toHaveCount(0);
+    await expect(field).toContainText("Nothing on this screen sends anything, so only Next moves on.");
+    const stale = field.getByTestId("bw-moves-on-stale");
+    await expect(stale).toContainText("“Continue” is no longer on this screen.");
+    await expect(card(page, 1)).toContainText("Next moves on");
+    await page.reload();
+    await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+    expect((await stepIn(page, id, "flow.moves", "queue")).advanceOn).toEqual(["continue"]);
+    await page.getByTestId("bw-journey-flow.moves").click();
+    await strip(page).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(stale).toContainText("“Continue” is no longer on this screen.");
+    await stale.getByRole("button", { name: "Remove “Continue”" }).click();
+    await expect(stale).toHaveCount(0);
+    expect((await stepIn(page, id, "flow.moves", "queue")).advanceOn ?? []).toEqual([]);
+    await expect(field.getByRole("heading", { name: "Moves on when someone presses" })).toBeFocused();
+
+    // On the last step, a ticked row ends the journey.
+    await strip(page).focus();
+    await page.keyboard.press("End");
+    await expect(line(page)).toContainText("Step 3 of 3");
+    await expect(field.getByRole("checkbox", { name: /“Submit for approval”/ })).toBeChecked();
+    await expect(field.getByRole("checkbox", { name: /“Submit for approval”/ })).toHaveAccessibleName("“Submit for approval” · ends the journey");
+    await expect(field.getByRole("checkbox", { name: /“Save draft”/ })).not.toBeChecked();
+    await expect(card(page, 2)).toContainText("Moves on: “Submit for approval”");
+  });
+
+  test("3: no control writes terminal; a step that has it keeps it, and its branching note, through edits, saves and a move", async ({ page }) => {
+    const id = await movesProject(page, "The end");
+    await page.getByTestId("bw-journey-flow.ends").click();
+    await expect(line(page)).toContainText("Step 1 of 2");
+    const field = movesOn(page);
+    const send = field.getByRole("checkbox", { name: /“Send invitations”/ });
+    await expect(send).toBeChecked();
+    // Honest about what it does: this step ends the walkthrough when it moves on, set elsewhere.
+    await expect(send).toHaveAccessibleName("“Send invitations” · ends the journey");
+    await expect(inspector(page).getByRole("checkbox", { name: /\bend|last/i })).toHaveCount(0);
+    await expect(inspector(page).getByRole("switch")).toHaveCount(0);
+    const technical = inspector(page).getByTestId("bw-technical");
+    await technical.locator("summary").click();
+    await expect(page.getByTestId("bw-terminal")).toHaveText("Ends the walkthrough when it moves on (set elsewhere)");
+
+    await page.getByTestId("bw-step-sentence").fill("Send the invitations.");
+    await page.getByTestId("bw-step-title").focus();
+    await send.uncheck();
+    await send.check();
+    let step = await stepIn(page, id, "flow.ends", "invite");
+    expect(step).toMatchObject({ description: "Send the invitations.", advanceOn: ["send_invitations"], terminal: true, on: [{ event: "send_invitations", to: "notify" }] });
+
+    await page.getByTestId("bw-step-later").click();
+    await expect(line(page)).toContainText("Step 2 of 2");
+    const ends = (await storedFlows(page, id)).find((f) => f.id === "flow.ends")!;
+    expect(ends.steps.map((s) => s.id)).toEqual(["notify", "invite"]);
+    step = ends.steps[1]!;
+    expect(step).toMatchObject({ terminal: true, on: [{ event: "send_invitations", to: "notify" }] });
   });
 });
