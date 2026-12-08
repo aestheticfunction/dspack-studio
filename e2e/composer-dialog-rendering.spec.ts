@@ -10,6 +10,7 @@
  * confirmation (AlertDialog) is not changed, and is checked unchanged. See
  * docs/repositioning/d1-publication/dialog-rendering/DIALOG.md.
  */
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { newProject } from "./support/composer-browser";
 
@@ -162,6 +163,33 @@ test("emphasis: a button the catalog calls default is not drawn as the primary o
   expect(c.fill).not.toBe(s.fill);
   expect(c.border).toBe("1px solid");
   expect(s.fill).toBe(submit.fill);
+});
+
+/**
+ * Every button the correction draws differently, on every surface that has one: its text is legible where it is drawn.
+ * A button that sets no ink of its own takes the colour of what it sits in, and "Open full profile" sits in a Sheet the
+ * default build draws as a wireframe, whose ink is pale: 1.32:1 on white.
+ */
+const REDRAWN: Array<[surface: string, button: string]> = [
+  ["ex.invite-teammates-dialog", "Send invitations"],
+  ["ex.expense-report-form", "Save draft"],
+  ["ex.delete-project-confirmation", "Cancel"],
+  ["ex.notification-preferences", "Restore defaults"],
+  ["ex.order-detail-summary", "Download invoice"],
+  ["ex.customer-context-sheet", "Open full profile"],
+  ["ex.import-run-status", "Pause import"],
+];
+
+test("every button drawn differently keeps its text legible where it is drawn (axe color-contrast)", async ({ page }) => {
+  const canvas = await preview(page, REDRAWN[0]![0]);
+  const failures: string[] = [];
+  for (const [surface, button] of REDRAWN) {
+    await page.getByTestId(`surface-${surface}`).click();
+    await expect(canvas.getByRole("button", { name: button, exact: true })).toBeVisible();
+    const result = await new AxeBuilder({ page }).include(`${CANVAS} button`).withRules(["color-contrast"]).analyze();
+    for (const v of result.violations) for (const n of v.nodes) failures.push(`${surface}: ${n.failureSummary?.split("\n").pop()?.trim()} in ${n.html}`);
+  }
+  expect(failures).toEqual([]);
 });
 
 test("the confirmation is unchanged: its trigger, cancel and confirm, and the confirm's action", async ({ page }) => {

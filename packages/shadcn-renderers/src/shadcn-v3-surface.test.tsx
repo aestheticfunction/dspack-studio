@@ -164,6 +164,10 @@ describe("shipped shadcn/ui v3 examples render their real content", () => {
  */
 const buttons = (html: string) => [...html.matchAll(/<button([^>]*)>([\s\S]*?)<\/button>/g)].map((m) => ({ attrs: m[1]!, text: text(m[2]!) }));
 const attr = (attrs: string, name: string) => attrs.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
+/** A button's own ink: one of the theme's text colours, set on the button itself. Without one it takes the colour of
+ *  whatever it is drawn in: "Open full profile", inside the Sheet the default build draws as a wireframe, came out in
+ *  the wireframe's pale ink, 1.32:1 on white. */
+const OWN_INK = /(^|\s)text-(foreground|primary-foreground|secondary-foreground|destructive-foreground)(\s|$)/;
 
 describe.each(["0.9.1", "1.0"] as const)("the dialog and the buttons' emphasis, A2UI %s", (version) => {
   it("ex.invite-teammates-dialog: the trigger, the description, the close control and the footer's action are drawn", () => {
@@ -191,6 +195,8 @@ describe.each(["0.9.1", "1.0"] as const)("the dialog and the buttons' emphasis, 
     // the catalog's default, primary.
     expect(close!.attrs).not.toContain("bg-primary");
     expect(send!.attrs).toContain("bg-primary");
+    // The trigger and the close control set their own ink, as the footer's action does.
+    for (const b of [trigger!, close!, send!]) expect(attr(b.attrs, "class"), b.text).toMatch(OWN_INK);
   });
 
   it("ex.expense-report-form: a `default` button is not drawn as the primary one", () => {
@@ -228,5 +234,11 @@ describe("the catalog's Button vocabulary keeps each emphasis distinct", () => {
     expect(secondary).toContain("bg-secondary");
     expect(ghost).toContain("hover:bg-accent");
     expect(destructive).toContain("bg-destructive");
+  });
+
+  it("every emphasis sets its own ink, so none takes the colour of what it is drawn in", () => {
+    for (const variant of ["primary", "default", "borderless", "secondary", "ghost", "destructive", undefined]) {
+      expect(attr(buttons(draw(variant))[0]!.attrs, "class"), String(variant)).toMatch(OWN_INK);
+    }
   });
 });
