@@ -37,9 +37,10 @@
 import { useEffect, useId, useRef, useState, type FC, type KeyboardEvent } from "react";
 import { cn } from "../cn";
 
-/** The outline treatment AlertDialog's trigger and cancel already use. */
+/** The outline treatment AlertDialog's trigger and cancel use, with its own ink (`text-foreground`), as Button's
+ *  outline has: inherited, it would be whatever the dialog is drawn in. */
 const OUTLINE =
-  "inline-flex h-9 items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground";
+  "inline-flex h-9 items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground";
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 const present = (value: unknown) => value != null && value !== "";
