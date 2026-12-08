@@ -1,0 +1,2 @@
+import base from "./playwright.composer-smoke.config";
+export default { ...base, projects: [{ name: "d4-older", testMatch: "zz-d4-older.spec.ts" }] };

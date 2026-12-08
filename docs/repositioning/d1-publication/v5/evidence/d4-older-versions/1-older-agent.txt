@@ -1,0 +1,17 @@
+
+ RUN  v3.2.7 /home/user/lo173/packages/composer-core
+
+stdout | src/zz-older-agent.test.ts > an older agent's flow schema, given D4's shapes > reports what it does with the shapes D4 refuses
+a sentence that is a number: accepted, the sentence dropped
+a sentence that is a list: accepted, the sentence dropped
+a sentence that is null: accepted, the sentence dropped
+a step without a surfaceId: refused
+a flow description that is a number: refused
+
+ ✓ src/zz-older-agent.test.ts (6 tests) 6ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  13:12:38
+   Duration  763ms (transform 509ms, setup 0ms, collect 444ms, tests 6ms, environment 0ms, prepare 135ms)
+

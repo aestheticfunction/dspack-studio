@@ -1,0 +1,8 @@
+
+Running 1 test using 1 worker
+
+[1/1] [d4-older] › e2e/zz-d4-older.spec.ts:9:1 › an older build's legacy editor save drops only the step sentences
+[d4-older] › e2e/zz-d4-older.spec.ts:9:1 › an older build's legacy editor save drops only the step sentences
+saved: [{"id":"flow.flow-1","name":"Order walkthrough","description":"Review the order, then finish.","steps":[{"id":"step.review","title":"Review the order in full","surfaceId":"ex.chat-1","advanceOn":["confirm"],"on":[{"event":"confirm","to":"step.done"}]},{"id":"step.done","title":"Done","surfaceId":"ex.chat-1","terminal":true}]}]
+
+  1 passed (4.7s)
