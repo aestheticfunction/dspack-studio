@@ -46,11 +46,13 @@ const field = {
 } as const;
 
 /** One step in the flow editor: advanceOn edits as comma-separated text; the
- *  reserved `on` annotation and `terminal` ride through untouched (F4). */
+ *  reserved `on` annotation, `terminal` and the step's sentence (`description`,
+ *  V5.0 D4, which this editor does not show) ride through untouched (F4). */
 interface DraftStep {
   id?: string;
   title: string;
   surfaceId: string;
+  description?: string;
   advanceOn: string;
   on?: FlowStep["on"];
   terminal?: boolean;
@@ -71,6 +73,7 @@ const draftFrom = (flow: Flow): FlowDraft => ({
     id: s.id,
     title: s.title,
     surfaceId: s.surfaceId,
+    ...(s.description !== undefined ? { description: s.description } : {}),
     advanceOn: (s.advanceOn ?? []).join(", "),
     ...(s.on !== undefined ? { on: s.on } : {}),
     ...(s.terminal !== undefined ? { terminal: s.terminal } : {}),
@@ -296,6 +299,7 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
         id: stepId,
         title: s.title.trim() || s.surfaceId,
         surfaceId: s.surfaceId,
+        ...(s.description !== undefined ? { description: s.description } : {}),
         ...(advanceOn.length > 0 ? { advanceOn } : {}),
         ...(s.on !== undefined ? { on: s.on } : {}),
         ...(s.terminal !== undefined ? { terminal: s.terminal } : {}),
