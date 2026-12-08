@@ -1,0 +1,83 @@
+// F1 dynamic content: switching surfaces, content that changes without a resize, appearance, registry, Build turns, resize.
+const H = require('./lib.cjs');
+const build = process.argv[2];
+const m = async (s, sel) => { const x = await H.measure(s, sel); return `page=${x.page} frame=${x.frame} ${x.ox} tab=${x.tab} role=${x.role} sl=${x.sl} label=${x.label}`; };
+(async () => {
+  await H.run(build, { w: 390, h: 844 }, async s => {
+    await H.preview(s, 'shadcn');
+    // identity of the frame element across switches
+    await H.show(s, 'ex.delete-project-confirmation');
+    await s.page.evaluate(sel => { window.__f = document.querySelector(sel); }, H.CANVAS);
+    const same = () => s.page.evaluate(sel => window.__f === document.querySelector(sel), H.CANVAS);
+    console.log('wide A at rest      ', await m(s));
+    await s.page.locator(H.CANVAS).evaluate(f => f.scrollLeft = f.scrollWidth);
+    console.log('wide A scrolled end ', await m(s));
+    await H.show(s, 'ex.expense-report-form');
+    console.log('-> wide B           ', await m(s), 'same element', await same());
+    await H.show(s, 'ex.notification-preferences');
+    console.log('-> fits             ', await m(s), 'same element', await same());
+    await H.show(s, 'ex.order-detail-summary');
+    console.log('-> wide C           ', await m(s), 'same element', await same());
+    // focus inside, then switch to a surface that fits: where does focus go, is anything left behind
+    await s.page.locator(H.CANVAS).focus();
+    await H.show(s, 'ex.notification-preferences');
+    console.log('frame focused, then -> fits:', await m(s), 'active', await s.page.evaluate(() => document.activeElement.getAttribute('data-testid') || document.activeElement.tagName));
+    // content changes with no resize of the frame or of its direct children's boxes (the record's stated limit)
+    const r = await s.page.locator(H.CANVAS).evaluate(async f => {
+      const out = {};
+      const kids = [...f.children].map(c => c.tagName + ':' + Math.round(c.getBoundingClientRect().width));
+      out.kids = kids;
+      const deep = f.querySelector('button') || f.querySelector('*');
+      const wait = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      // (1) a descendant made wider by style
+      deep.style.minWidth = '900px'; await wait();
+      out.styleWiden = { ox: getComputedStyle(f).overflowX, frame: f.scrollWidth - f.clientWidth, page: document.documentElement.scrollWidth - document.documentElement.clientWidth, tab: f.getAttribute('tabindex') };
+      deep.style.minWidth = ''; await wait();
+      out.styleBack = { ox: getComputedStyle(f).overflowX, frame: f.scrollWidth - f.clientWidth, tab: f.getAttribute('tabindex') };
+      // (2) text inserted (a mutation the observer sees)
+      const t = document.createElement('div'); t.style.whiteSpace = 'nowrap'; t.textContent = 'x'.repeat(200); deep.parentElement.appendChild(t); await wait();
+      out.textAdded = { ox: getComputedStyle(f).overflowX, frame: f.scrollWidth - f.clientWidth, page: document.documentElement.scrollWidth - document.documentElement.clientWidth, tab: f.getAttribute('tabindex') };
+      t.remove(); await wait();
+      out.textRemoved = { ox: getComputedStyle(f).overflowX, frame: f.scrollWidth - f.clientWidth, tab: f.getAttribute('tabindex') };
+      // (3) characterData change
+      const n = document.createElement('div'); n.style.whiteSpace = 'nowrap'; n.textContent = 'a'; deep.parentElement.appendChild(n); await wait();
+      n.firstChild.data = 'y'.repeat(200); await wait();
+      out.charData = { ox: getComputedStyle(f).overflowX, frame: f.scrollWidth - f.clientWidth, page: document.documentElement.scrollWidth - document.documentElement.clientWidth, tab: f.getAttribute('tabindex') };
+      n.remove(); await wait();
+      // (4) class change on a descendant (attribute mutation only)
+      const st = document.createElement('style'); st.textContent = '.__wide{min-width:900px!important}'; document.head.appendChild(st);
+      deep.classList.add('__wide'); await wait();
+      out.classWiden = { ox: getComputedStyle(f).overflowX, frame: f.scrollWidth - f.clientWidth, page: document.documentElement.scrollWidth - document.documentElement.clientWidth, tab: f.getAttribute('tabindex') };
+      deep.classList.remove('__wide'); st.remove(); await wait();
+      out.classBack = { ox: getComputedStyle(f).overflowX, frame: f.scrollWidth - f.clientWidth, tab: f.getAttribute('tabindex') };
+      return out;
+    });
+    for (const [k, v] of Object.entries(r)) console.log('  synthetic', k, JSON.stringify(v));
+    // appearance (canvas mode) and registry at 390
+    const modes = await s.page.locator('[data-testid^="canvas-mode-"], [data-testid^="appearance-"], [data-testid*="mode"]').evaluateAll(els => els.map(e => e.getAttribute('data-testid')));
+    console.log('mode controls', modes.join(','));
+    await H.show(s, 'ex.delete-project-confirmation');
+    for (const id of modes.filter(x => /dark|light/.test(x))) { await s.T(id).click(); await s.page.waitForTimeout(200); console.log('  after', id, await m(s), 'same element', await same()); }
+    // resize across the threshold several times
+    for (const w of [1440, 390, 600, 420, 300, 1440, 390]) { await s.page.setViewportSize({ width: w, height: 844 }); await s.page.waitForTimeout(150); console.log('  width', w, await m(s)); }
+    // zoomed text (a user's larger default font size)
+    await s.page.setViewportSize({ width: 390, height: 844 });
+    await s.page.evaluate(() => { document.documentElement.style.fontSize = '24px'; }); await s.page.waitForTimeout(200);
+    console.log('  root font 24px', await m(s));
+    await s.page.evaluate(() => { document.documentElement.style.fontSize = ''; });
+  });
+  // Build: two turns, two frames, their names
+  await H.run(build, { w: 390, h: 844 }, async s => {
+    await H.newProject(s, 'shadcn', 'Build probe');
+    const buildOnce = async (intent, goal, turn) => { await s.T('build-model').selectOption('scripted'); await s.T('build-intent').selectOption(intent); await s.T('build-prompt').fill(goal); await s.T('build-run').click(); await s.T('build-gate-summary-' + turn).waitFor({ timeout: 30000 }); await s.page.waitForTimeout(500); };
+    const intents = await s.T('build-intent').locator('option').evaluateAll(o => o.map(x => x.value));
+    console.log('intents', intents.join(','));
+    await buildOnce('destructive-action', 'let people delete their project', 1);
+    console.log('build turn 1', await m(s, '[data-testid="build-canvas-1"]'));
+    await buildOnce(intents.find(i => i !== 'destructive-action' && i) , 'another screen', 2);
+    for (const n of [1, 2]) if (await s.T('build-canvas-' + n).count()) console.log('build turn', n, await m(s, `[data-testid="build-canvas-${n}"]`));
+    const regions = await s.page.evaluate(() => [...document.querySelectorAll('[role="region"]')].map(e => e.getAttribute('aria-label') || e.getAttribute('aria-labelledby')));
+    console.log('regions on the page', JSON.stringify(regions));
+    await s.T('build-canvas-1').scrollIntoViewIfNeeded(); await s.shot('f1-build-390-turn1.jpg');
+  });
+})();

@@ -1,0 +1,47 @@
+const { chromium, devices } = require('playwright');
+const W = '/tmp/claude-0/s/849537705084/scratchpad/r14';
+const PORT = { main: 3601, f1: 3602, dlg: 3603, combo: 3604, mainx: 3611, f1x: 3612, dlgx: 3613, combox: 3614, webmain: 3621, webdlg: 3623 };
+async function open(build, o = {}) {
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: o.w || 1440, height: o.h || 900 }, deviceScaleFactor: o.dsf || 1, hasTouch: !!o.touch, isMobile: !!o.mobile, reducedMotion: 'reduce', ...(o.ctx || {}) });
+  const page = await ctx.newPage();
+  const log = [];
+  page.on('console', m => { if (m.type() === 'error') log.push('console ' + m.text().slice(0, 300)); });
+  page.on('pageerror', e => log.push('pageerror ' + e.message.slice(0, 300)));
+  await page.route('**/api/**', r => r.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"offline"}' }));
+  await page.route('**/api/models', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ models: ['scripted'] }) }));
+  if (o.init) await page.addInitScript(o.init);
+  await page.goto('http://localhost:' + PORT[build] + '/', { waitUntil: 'networkidle' });
+  const T = id => page.getByTestId(id);
+  const shot = (name, a = {}) => page.screenshot({ path: W + '/shots/' + name, ...(name.endsWith('.jpg') ? { type: 'jpeg', quality: 82 } : {}), ...a });
+  return { browser, ctx, page, T, shot, log, close: () => browser.close() };
+}
+async function newProject(s, source, name) {
+  await s.T('nav-projects').click();
+  const opener = s.T('new-project-open');
+  await opener.or(s.T('new-project-name')).first().waitFor();
+  if (await opener.isVisible()) await opener.click();
+  await s.T('new-project-name').fill(name);
+  await s.T('new-source-' + source).click();
+  await s.T('new-project-create').click();
+  await s.T('build-prompt').waitFor();
+}
+const CANVAS = '[data-project-canvas="composer"]';
+async function preview(s, source, name = 'Probe') {
+  await newProject(s, source, name);
+  await s.T('nav-preview').click();
+  await s.T('registry-' + source).click();
+}
+async function show(s, id) {
+  await s.T('surface-' + id).click();
+  await s.page.waitForFunction(sel => { const f = document.querySelector(sel); return f && f.querySelectorAll('*').length > 5; }, CANVAS);
+  await s.page.waitForTimeout(150);
+  return s.page.locator(CANVAS);
+}
+const surfaces = s => s.page.locator('[data-testid^="surface-ex."]').evaluateAll(els => els.map(e => e.getAttribute('data-testid').slice('surface-'.length)));
+const measure = (s, sel = CANVAS) => s.page.evaluate(sel => {
+  const f = document.querySelector(sel), d = document.documentElement, cs = getComputedStyle(f), r = f.getBoundingClientRect();
+  return { page: d.scrollWidth - d.clientWidth, frame: f.scrollWidth - f.clientWidth, down: f.scrollHeight - f.clientHeight, ox: cs.overflowX, oy: cs.overflowY, tab: f.getAttribute('tabindex'), role: f.getAttribute('role'), label: f.getAttribute('aria-label'), sl: f.scrollLeft, w: +r.width.toFixed(2), h: +r.height.toFixed(2), sx: window.scrollX };
+}, sel);
+async function run(build, o, fn) { const s = await open(build, o); try { await fn(s); } catch (e) { console.log('ERR', String(e.stack || e).slice(0, 900)); try { await s.shot('error-' + Date.now() + '.png'); } catch {} } finally { if (s.log.length) console.log('LOG', [...new Set(s.log)].slice(0, 8).join(' || ')); await s.close(); } }
+module.exports = { open, run, newProject, preview, show, surfaces, measure, CANVAS, W, PORT, devices };

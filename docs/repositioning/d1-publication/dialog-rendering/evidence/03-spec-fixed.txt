@@ -1,0 +1,8 @@
+  ✓  1 [composer-product] › e2e/composer-dialog-rendering.spec.ts:45:1 › the invitation dialog draws its trigger, description, close control and action, each named (1.4s)
+  ✓  2 [composer-product] › e2e/composer-dialog-rendering.spec.ts:61:1 › the dialog's action is its own: Send invitations dispatches send_invitations; the close control dispatches nothing (1.4s)
+  ✓  3 [composer-product] › e2e/composer-dialog-rendering.spec.ts:71:1 › keyboard and dismissal: Cancel and Escape close the dialog and return focus to the trigger, which opens it again (1.4s)
+  ✓  4 [composer-product] › e2e/composer-dialog-rendering.spec.ts:116:1 › a journey moves on through the dialog's own action (1.3s)
+  ✓  5 [composer-product] › e2e/composer-dialog-rendering.spec.ts:151:1 › emphasis: a button the catalog calls default is not drawn as the primary one (1.3s)
+  ✓  6 [composer-product] › e2e/composer-dialog-rendering.spec.ts:183:1 › every button drawn differently keeps its text legible where it is drawn (axe color-contrast) (3.5s)
+  ✓  7 [composer-product] › e2e/composer-dialog-rendering.spec.ts:195:1 › the confirmation is unchanged: its trigger, cancel and confirm, and the confirm's action (1.5s)
+  7 passed (13.0s)

@@ -1,0 +1,26 @@
+M1: no footer: the dialog's actions are not built. Replaced in DialogRender.tsx: {props.footer ? buildChild(props.footer) : null}
+   × the dialog and the buttons' emphasis, A2UI 0.9.1 > ex.invite-teammates-dialog: the trigger, the description, the close control and the footer's action are drawn 45ms
+   × the dialog and the buttons' emphasis, A2UI 1.0 > ex.invite-teammates-dialog: the trigger, the description, the close control and the footer's action are drawn 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 12 passed (14)
+
+M2: never dismissed: the close control and Escape do nothing. Replaced in DialogRender.tsx: if (!hasTrigger) return;
+    moveFocus.current = "trigger";
+      Tests  14 passed (14)
+
+M3: the trigger of an open dialog leaves focus where it is. Replaced in DialogRender.tsx: if (open) return focusPanel();
+      Tests  14 passed (14)
+
+M4: a `default` button drawn as the primary one again. Replaced in ButtonRender.tsx: default: "outline",
+   × the dialog and the buttons' emphasis, A2UI 0.9.1 > ex.expense-report-form: a `default` button is not drawn as the primary one 14ms
+   × the dialog and the buttons' emphasis, A2UI 1.0 > ex.expense-report-form: a `default` button is not drawn as the primary one 5ms
+   × the catalog's Button vocabulary keeps each emphasis distinct > shadcn/ui v3 (A2UI basic): default, primary and borderless are three different buttons; omitted is primary 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 11 passed (14)
+
+M5: the description is not the dialog's accessible description. Replaced in DialogRender.tsx: aria-describedby={hasDescription ? descriptionId : undefined}
+   × the dialog and the buttons' emphasis, A2UI 0.9.1 > ex.invite-teammates-dialog: the trigger, the description, the close control and the footer's action are drawn 11ms
+   × the dialog and the buttons' emphasis, A2UI 1.0 > ex.invite-teammates-dialog: the trigger, the description, the close control and the footer's action are drawn 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 12 passed (14)
+

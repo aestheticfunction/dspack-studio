@@ -1,0 +1,15 @@
+main	delete-account-confirmation	Delete account	outlined	bg 255,255,255	ink 9,9,11	border 1px	contrast 19.90	trigger
+main	delete-account-confirmation	Cancel	outlined	bg 255,255,255	ink 9,9,11	border 1px	contrast 19.90	in alertdialog
+main	delete-account-confirmation	Delete account	filled-dark	bg 24,24,27	ink 250,250,250	border 0px	contrast 16.97	in alertdialog
+main	delete-project-confirmation	Cancel	filled-dark	bg 24,24,27	ink 250,250,250	border 0px	contrast 16.97	
+main	delete-project-confirmation	Delete project	outlined	bg 255,255,255	ink 9,9,11	border 1px	contrast 19.90	trigger
+main	delete-project-confirmation	Keep project	outlined	bg 255,255,255	ink 9,9,11	border 1px	contrast 19.90	in alertdialog
+main	delete-project-confirmation	Delete project and all data	filled-dark	bg 24,24,27	ink 250,250,250	border 0px	contrast 16.97	in alertdialog
+main	expense-report-form	Save draft	filled-dark	bg 24,24,27	ink 250,250,250	border 0px	contrast 16.97	
+main	expense-report-form	Submit for approval	filled-dark	bg 24,24,27	ink 250,250,250	border 0px	contrast 16.97	
+main	notification-preferences	Restore defaults	filled-dark	bg 24,24,27	ink 250,250,250	border 0px	contrast 16.97	
+main	order-detail-summary	Download invoice	filled-dark	bg 24,24,27	ink 250,250,250	border 0px	contrast 16.97	
+main	order-detail-summary	Start a return	filled-dark	bg 24,24,27	ink 250,250,250	border 0px	contrast 16.97	
+main	customer-context-sheet	Open full profile	filled-dark	bg 24,24,27	ink 250,250,250	border 0px	contrast 16.97	
+main	import-run-status	Pause import	filled-dark	bg 24,24,27	ink 250,250,250	border 0px	contrast 16.97	
+main	import-run-status	Retry rejected rows	filled-dark	bg 24,24,27	ink 250,250,250	border 0px	contrast 16.97	

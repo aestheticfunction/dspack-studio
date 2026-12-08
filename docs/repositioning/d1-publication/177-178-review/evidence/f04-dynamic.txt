@@ -1,0 +1,28 @@
+### node f04.cjs f1
+wide A at rest       page=0 frame=67 auto tab=0 role=region sl=0 label=Delete project confirmation canvas
+wide A scrolled end  page=0 frame=67 auto tab=0 role=region sl=67 label=Delete project confirmation canvas
+-> wide B            page=0 frame=82 auto tab=0 role=region sl=0 label=Expense report submission canvas same element true
+-> fits              page=0 frame=0 visible tab=null role=null sl=0 label=null same element true
+-> wide C            page=0 frame=25 auto tab=0 role=region sl=0 label=Customer order detail canvas same element true
+frame focused, then -> fits: page=0 frame=0 visible tab=null role=null sl=0 label=null active surface-ex.notification-preferences
+  synthetic kids ["DIV:308"]
+  synthetic styleWiden {"ox":"auto","frame":622,"page":0,"tab":"0"}
+  synthetic styleBack {"ox":"visible","frame":0,"tab":null}
+  synthetic textAdded {"ox":"auto","frame":1469,"page":0,"tab":"0"}
+  synthetic textRemoved {"ox":"visible","frame":0,"tab":null}
+  synthetic charData {"ox":"auto","frame":1520,"page":0,"tab":"0"}
+  synthetic classWiden {"ox":"auto","frame":622,"page":0,"tab":"0"}
+  synthetic classBack {"ox":"visible","frame":0,"tab":null}
+mode controls 
+  width 1440 page=0 frame=0 visible tab=null role=null sl=0 label=null
+  width 390 page=0 frame=67 auto tab=0 role=region sl=0 label=Delete project confirmation canvas
+  width 600 page=0 frame=0 visible tab=null role=null sl=0 label=null
+  width 420 page=0 frame=39 auto tab=0 role=region sl=0 label=Delete project confirmation canvas
+  width 300 page=0 frame=157 auto tab=0 role=region sl=0 label=Delete project confirmation canvas
+  width 1440 page=0 frame=0 visible tab=null role=null sl=0 label=null
+  width 390 page=0 frame=67 auto tab=0 role=region sl=0 label=Delete project confirmation canvas
+  root font 24px page=0 frame=261 auto tab=0 role=region sl=0 label=Delete project confirmation canvas
+intents ,destructive-action,record-collection,structured-input,preference-settings,record-detail,overlay-task,panel-navigation,wayfinding,supplementary-detail,status-feedback,loading-state
+build turn 1 page=0 frame=63 auto tab=0 role=region sl=0 label=Turn 1 result canvas
+build turn 1 page=0 frame=63 auto tab=0 role=region sl=0 label=Turn 1 result canvas
+regions on the page ["Turn 1 result canvas"]

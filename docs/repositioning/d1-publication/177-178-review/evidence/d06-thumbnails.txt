@@ -1,0 +1,4 @@
+### node d06.cjs mainx
+mainx starters box {"x":186,"y":426.78125,"width":1068,"height":473.21875} overflow of thumb hidden
+### node d06.cjs dlgx
+dlgx starters box {"x":186,"y":426.78125,"width":1068,"height":473.21875} overflow of thumb hidden

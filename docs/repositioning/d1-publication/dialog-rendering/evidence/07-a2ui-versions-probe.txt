@@ -1,0 +1,5 @@
+0.9.1: buttons Invite people | Cancel | Send invitations; corpus-action: (none shown at this version)
+  ✓  1 [probe] › e2e/zz-dialog-a2ui-versions.spec.ts:17:3 › A2UI 0.9.1: the invitation dialog's parts, and Send invitations' message (2.0s)
+1.0: buttons Invite people | Cancel | Send invitations; corpus-action: Not sent. send_invitations, as an A2UI 1.0 action message the renderer wrote, its context's fields named and no value shown: {"version":"1.0","action":{"name":"send_invitations","context":[]}} Dismiss
+  ✓  2 [probe] › e2e/zz-dialog-a2ui-versions.spec.ts:17:3 › A2UI 1.0: the invitation dialog's parts, and Send invitations' message (2.1s)
+  2 passed (4.9s)

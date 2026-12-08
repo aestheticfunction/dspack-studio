@@ -1,0 +1,77 @@
+// F1 reachability: wheel, touch swipe, keyboard, Tab in both directions, at 390 with touch emulation and without.
+const H = require('./lib.cjs');
+const build = process.argv[2];
+const WIDE = ['ex.delete-project-confirmation', 'ex.expense-report-form', 'ex.order-detail-summary'];
+const state = s => s.page.evaluate(sel => { const f = document.querySelector(sel); const a = document.activeElement; return { sl: Math.round(f.scrollLeft), max: f.scrollWidth - f.clientWidth, st: f.scrollTop, sx: window.scrollX, sy: Math.round(window.scrollY), active: a === f ? 'FRAME' : (a.getAttribute('aria-label') || a.innerText || a.getAttribute('id') || a.tagName).slice(0, 40) }; }, H.CANVAS);
+(async () => {
+  // 1. pointer: wheel sideways over the frame (desktop, narrow window)
+  await H.run(build, { w: 390, h: 844 }, async s => {
+    await H.preview(s, 'shadcn');
+    for (const id of WIDE) {
+      const frame = await H.show(s, id); await frame.scrollIntoViewIfNeeded();
+      const b = await frame.boundingBox();
+      await s.page.mouse.move(b.x + b.width / 2, b.y + Math.min(b.height / 2, 300));
+      await s.page.mouse.wheel(400, 0); await s.page.waitForTimeout(300);
+      const a = await state(s);
+      await s.page.mouse.wheel(-400, 0); await s.page.waitForTimeout(300);
+      const z = await state(s);
+      // vertical wheel over the frame scrolls the page, not the frame
+      const y0 = (await state(s)).sy; await s.page.mouse.wheel(0, 300); await s.page.waitForTimeout(300); const y1 = await state(s);
+      await s.page.mouse.wheel(0, -300); await s.page.waitForTimeout(200);
+      const sb = await frame.evaluate(f => ({ scrollbarH: f.offsetHeight - f.clientHeight - 2, cs: getComputedStyle(f).scrollbarWidth }));
+      console.log('wheel', id, 'right->', JSON.stringify(a), 'left->', JSON.stringify(z), 'vertical wheel: pageY', y0, '->', y1.sy, 'frame st', y1.st, 'scrollbar', JSON.stringify(sb));
+    }
+  });
+  // 2. touch: swipe sideways inside the frame; swipe vertically starting on the frame
+  await H.run(build, { w: 390, h: 844, touch: true, mobile: true, dsf: 2 }, async s => {
+    await H.preview(s, 'shadcn');
+    const cdp = await s.ctx.newCDPSession(s.page);
+    for (const id of WIDE) {
+      const frame = await H.show(s, id); await frame.scrollIntoViewIfNeeded();
+      const b = await frame.boundingBox(); const x = Math.round(b.x + b.width / 2), y = Math.round(b.y + Math.min(b.height / 2, 200));
+      await cdp.send('Input.synthesizeScrollGesture', { x, y, xDistance: -300, yDistance: 0, gestureSourceType: 'touch', speed: 800 });
+      await s.page.waitForTimeout(400); const a = await state(s);
+      if (id === WIDE[0]) await s.shot('f1-touch-390-delete-project-swiped.jpg');
+      await cdp.send('Input.synthesizeScrollGesture', { x, y, xDistance: 300, yDistance: 0, gestureSourceType: 'touch', speed: 800 });
+      await s.page.waitForTimeout(400); const z = await state(s);
+      const y0 = z.sy;
+      await cdp.send('Input.synthesizeScrollGesture', { x, y, xDistance: 0, yDistance: -250, gestureSourceType: 'touch', speed: 800 });
+      await s.page.waitForTimeout(400); const v = await state(s);
+      await cdp.send('Input.synthesizeScrollGesture', { x, y: Math.max(60, y - 250), xDistance: 0, yDistance: 250, gestureSourceType: 'touch', speed: 800 });
+      await s.page.waitForTimeout(300);
+      const sb = await frame.evaluate(f => f.offsetHeight - f.clientHeight - 2);
+      console.log('touch', id, 'swipe left->', JSON.stringify(a), 'swipe right->', JSON.stringify(z), 'swipe up on frame: pageY', y0, '->', v.sy, 'frame st', v.st, 'sx', v.sx, 'scrollbar', sb);
+    }
+  });
+  // 3. keyboard: Tab through every control forwards then backwards; each fully inside the frame's inner box when focused
+  await H.run(build, { w: 390, h: 844 }, async s => {
+    await H.preview(s, 'shadcn');
+    for (const id of WIDE) {
+      const frame = await H.show(s, id);
+      await s.T('surface-' + id).focus();
+      const seen = [];
+      const visit = async (key) => {
+        for (let i = 0; i < 40; i++) {
+          await s.page.keyboard.press(key);
+          const r = await s.page.evaluate(sel => { const f = document.querySelector(sel), a = document.activeElement; if (!f.contains(a)) return null; const fb = f.getBoundingClientRect(), ab = a.getBoundingClientRect(); const L = fb.left + f.clientLeft, R = L + f.clientWidth; return { what: a === f ? 'FRAME' : (a.innerText || a.getAttribute('aria-label') || a.id || a.tagName).slice(0, 30), in: a === f ? true : ab.left >= L - 0.5 && ab.right <= R + 0.5, wide: ab.width > f.clientWidth, left: Math.round(ab.left - L), right: Math.round(R - ab.right), sl: Math.round(f.scrollLeft), sx: window.scrollX, st: f.scrollTop, ring: getComputedStyle(a).outlineStyle + ' ' + getComputedStyle(a).outlineWidth + ' / ' + getComputedStyle(a).boxShadow.slice(0, 60) }; }, H.CANVAS);
+          if (r) seen.push(key + ' ' + JSON.stringify(r)); else if (seen.length && seen[seen.length - 1] !== key + ' (left frame)') { seen.push(key + ' (left frame)'); break; }
+        }
+      };
+      await visit('Tab');
+      await s.shot('f1-kbd-390-' + id.replace('ex.', '') + '-last-tab.jpg');
+      await visit('Shift+Tab');
+      console.log('keyboard', id); for (const l of seen) console.log('   ', l);
+    }
+    // frame focus + keys
+    const frame = await H.show(s, 'ex.order-detail-summary');
+    await frame.focus();
+    const out = [];
+    for (const k of ['ArrowRight', 'ArrowRight', 'End', 'Home', 'ArrowLeft', 'ArrowDown', 'PageDown', 'Space']) { const y0 = (await state(s)).sy; await s.page.keyboard.press(k); await s.page.waitForTimeout(250); const st = await state(s); out.push(k + ': sl=' + st.sl + '/' + st.max + ' pageY ' + y0 + '->' + st.sy); }
+    console.log('frame keys', out.join(' | '));
+    await frame.evaluate(f => f.scrollLeft = 0); await s.page.evaluate(() => window.scrollTo(0, 0));
+    await s.T('surface-ex.order-detail-summary').focus(); await s.page.keyboard.press('Tab');
+    const fv = await s.page.evaluate(sel => { const f = document.querySelector(sel); const cs = getComputedStyle(f); return { isFrame: document.activeElement === f, focusVisible: f.matches(':focus-visible'), outline: cs.outlineStyle + ' ' + cs.outlineWidth + ' ' + cs.outlineColor, offset: cs.outlineOffset, shadow: cs.boxShadow }; }, H.CANVAS);
+    console.log('frame focus by Tab', JSON.stringify(fv));
+    await frame.scrollIntoViewIfNeeded(); await s.shot('f1-kbd-390-order-detail-frame-focused.jpg');
+  });
+})();

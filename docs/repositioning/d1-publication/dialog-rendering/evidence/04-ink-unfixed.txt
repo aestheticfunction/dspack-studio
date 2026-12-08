@@ -1,0 +1,20 @@
+== unit, renderer as committed at 13ccc1e (outline and ghost set no ink) ==
+   × the dialog and the buttons' emphasis, A2UI 0.9.1 > ex.invite-teammates-dialog: the trigger, the description, the close control and the footer's action are drawn 13ms
+   × the dialog and the buttons' emphasis, A2UI 1.0 > ex.invite-teammates-dialog: the trigger, the description, the close control and the footer's action are drawn 4ms
+   × the catalog's Button vocabulary keeps each emphasis distinct > every emphasis sets its own ink, so none takes the colour of what it is drawn in 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: Invite people: expected 'mb-3 inline-flex h-9 items-center jus…' to match /(^|\s)text-(foreground|primary-foregr…/
+AssertionError: default: expected 'inline-flex items-center justify-cent…' to match /(^|\s)text-(foreground|primary-foregr…/
+      Tests  3 failed | 8 passed (11)
+
+== browser, default build of 13ccc1e (out-dlg-after) ==
+  ✓  1 [composer-product] › e2e/composer-dialog-rendering.spec.ts:45:1 › the invitation dialog draws its trigger, description, close control and action, each named (1.2s)
+  ✓  2 [composer-product] › e2e/composer-dialog-rendering.spec.ts:61:1 › the dialog's action is its own: Send invitations dispatches send_invitations; the close control dispatches nothing (1.4s)
+  ✓  3 [composer-product] › e2e/composer-dialog-rendering.spec.ts:71:1 › keyboard and dismissal: Cancel and Escape close the dialog and return focus to the trigger, which opens it again (1.5s)
+  ✓  4 [composer-product] › e2e/composer-dialog-rendering.spec.ts:116:1 › a journey moves on through the dialog's own action (1.6s)
+  ✓  5 [composer-product] › e2e/composer-dialog-rendering.spec.ts:151:1 › emphasis: a button the catalog calls default is not drawn as the primary one (1.5s)
+  ✘  6 [composer-product] › e2e/composer-dialog-rendering.spec.ts:183:1 › every button drawn differently keeps its text legible where it is drawn (axe color-contrast) (3.5s)
+  ✓  7 [composer-product] › e2e/composer-dialog-rendering.spec.ts:195:1 › the confirmation is unchanged: its trigger, cancel and confirm, and the confirm's action (1.5s)
+    +   "ex.customer-context-sheet: Element has insufficient color contrast of 1.32 (foreground color: #e7dfd2, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1 in <p class=\"text-sm leading-6 block\">Open full profile</p>",
+  1 failed
+  6 passed (13.9s)

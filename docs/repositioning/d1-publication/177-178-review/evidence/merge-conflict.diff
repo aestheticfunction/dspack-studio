@@ -1,0 +1,16 @@
+diff --cc playwright.composer-smoke.config.ts
+index 58b48ea,9edff14..0000000
+--- a/playwright.composer-smoke.config.ts
++++ b/playwright.composer-smoke.config.ts
+@@@ -33,7 -33,7 +33,11 @@@ export default defineConfig(
+      { name: "composer-smoke", testMatch: "composer-prod-smoke.spec.ts" },
+      {
+        name: "composer-product",
+++<<<<<<< HEAD
+ +      testMatch: ["composer-surfaces.spec.ts", "composer-flows.spec.ts", "composer-governance.spec.ts", "composer-p2b-default.spec.ts", "composer-layer-order.spec.ts", "composer-canvas-containment.spec.ts"],
+++=======
++       testMatch: ["composer-surfaces.spec.ts", "composer-flows.spec.ts", "composer-governance.spec.ts", "composer-p2b-default.spec.ts", "composer-layer-order.spec.ts", "composer-dialog-rendering.spec.ts"],
+++>>>>>>> 056a275c2ea2441733fdc2fd0f43a58ab7bdc629
+      },
+    ],
+    webServer: [

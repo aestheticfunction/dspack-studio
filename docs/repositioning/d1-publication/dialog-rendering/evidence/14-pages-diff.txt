@@ -1,0 +1,17 @@
+The page files of the default build, main (264c435) vs corrected (1a12ae4), once the build id and the webpack
+runtime's file name are set aside. What is left is listed, token by token.
+
+index.html: 1 token difference(s)
+  'p9nM07b-9DrfS-QYQifho' -> 'wgc4BpgekTrV59FUoqEdS'
+
+404.html: 1 token difference(s)
+  'cBu_m6_406K0scPUm5vGi' -> 'maXsIslEIMAvjYaXVZ230'
+
+index.txt: 1 token difference(s)
+  'p9nM07b-9DrfS-QYQifho' -> 'wgc4BpgekTrV59FUoqEdS'
+
+The same corrected commit (1a12ae4) built a second time, against its first build: build id bGoPa10iXVlNxHFyxIIwq against JrKS2pHczHn_KhWBfWnD9.
+files: 30 and 30; byte-identical at the same path: 25; only in the first build: ['_next/static/JrKS2pHczHn_KhWBfWnD9/_buildManifest.js', '_next/static/JrKS2pHczHn_KhWBfWnD9/_ssgManifest.js']; only in the second: ['_next/static/bGoPa10iXVlNxHFyxIIwq/_buildManifest.js', '_next/static/bGoPa10iXVlNxHFyxIIwq/_ssgManifest.js']
+index.html: 1 token difference(s) 'wgc4BpgekTrV59FUoqEdS' -> '-TIh-CDHHzCBpqz2vuYxA'
+404.html: 1 token difference(s) 'maXsIslEIMAvjYaXVZ230' -> 'MZKltmaz7gjAe09QjfjpL'
+index.txt: 1 token difference(s) 'wgc4BpgekTrV59FUoqEdS' -> '-TIh-CDHHzCBpqz2vuYxA'

@@ -1,0 +1,16 @@
+const H = require('./lib.cjs');
+const build = process.argv[2];
+const DISMISSED = JSON.stringify({ schema: 'composer.experimental.workspace/onboarding', version: 1, data: { dismissed: true } });
+(async () => {
+  await H.run(build, { w: 1440, h: 900, dsf: 2, init: `localStorage.setItem('composer.experimental.workspace.onboarding', ${JSON.stringify(DISMISSED)});` }, async s => {
+    const page = s.page;
+    await s.T('nav-projects').click(); await s.T('new-project-open').click(); await s.T('new-project-name').fill('Thumbs'); await s.T('new-source-shadcn').click(); await s.T('new-project-create').click();
+    await s.T('build-prompt').waitFor(); await page.locator('[data-testid^="starter-thumb-"]').first().waitFor(); await page.waitForTimeout(1500);
+    await page.locator('[data-testid^="starter-thumb-"]').first().scrollIntoViewIfNeeded();
+    const box = await page.evaluate(() => { let l = 1e9, t = 1e9, r = 0, b = 0; for (const e of document.querySelectorAll('[data-testid^="starter-thumb-"]')) { const c = (e.closest('button, a, li, [data-testid^="starter-"]:not([data-testid^="starter-thumb-"])') || e).getBoundingClientRect(); l = Math.min(l, c.left); t = Math.min(t, c.top); r = Math.max(r, c.right); b = Math.max(b, c.bottom); } return { x: Math.max(0, l - 8), y: Math.max(0, t - 8), width: Math.min(1440, r - l + 16), height: Math.min(900 - Math.max(0, t - 8), b - t + 16) }; });
+    await page.screenshot({ path: `${H.W}/shots/exp-${build}-starters.jpg`, type: 'jpeg', quality: 85, clip: box });
+    const t = page.locator('[data-testid="starter-thumb-ex.invite-teammates-dialog"]'); const tb = await t.boundingBox();
+    await page.screenshot({ path: `${H.W}/shots/exp-${build}-starter-invite.png`, clip: tb });
+    console.log(build, 'starters box', JSON.stringify(box), 'overflow of thumb', await t.evaluate(e => getComputedStyle(e).overflow));
+  });
+})();

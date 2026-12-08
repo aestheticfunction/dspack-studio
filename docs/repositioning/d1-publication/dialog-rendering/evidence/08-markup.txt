@@ -1,0 +1,34 @@
+1440	shadcn	ex.delete-account-confirmation	markup identical (1977 → 1977 chars)
+1440	shadcn	ex.delete-project-confirmation	markup DIFFERS (5217 → 5260 chars)	components whose own markup differs: button
+1440	shadcn	ex.support-ticket-queue	markup identical (2045 → 2045 chars)
+1440	shadcn	ex.expense-report-form	markup DIFFERS (10035 → 10078 chars)	components whose own markup differs: button
+1440	shadcn	ex.notification-preferences	markup DIFFERS (9526 → 9569 chars)	components whose own markup differs: button
+1440	shadcn	ex.order-detail-summary	markup DIFFERS (7131 → 7217 chars)	components whose own markup differs: button, button_2
+1440	shadcn	ex.invite-teammates-dialog	markup DIFFERS (3675 → 5189 chars)	components whose own markup differs: root
+1440	shadcn	ex.project-workspace-panels	markup identical (3793 → 3793 chars)
+1440	shadcn	ex.customer-context-sheet	markup DIFFERS (5921 → 5964 chars)	components whose own markup differs: button
+1440	shadcn	ex.import-run-status	markup DIFFERS (5972 → 6015 chars)	components whose own markup differs: button
+1440	shadcn	ex.orders-table-loading	markup identical (3812 → 3812 chars)
+1440	astryx	ex.delete-project-confirmation	markup identical (5580 → 5580 chars)
+1440	astryx	ex.book-consultation	markup identical (7253 → 7253 chars)
+1440	astryx	ex.recipe-creator	markup identical (9697 → 9697 chars)
+1440	astryx	ex.support-ticket-triage	markup identical (7444 → 7444 chars)
+1440	astryx	ex.signup-basic	markup identical (4848 → 4848 chars)
+1440	astryx	ex.plan-comparison	markup identical (7634 → 7634 chars)
+390	shadcn	ex.delete-account-confirmation	markup identical (1977 → 1977 chars)
+390	shadcn	ex.delete-project-confirmation	markup DIFFERS (5217 → 5260 chars)	components whose own markup differs: button
+390	shadcn	ex.support-ticket-queue	markup identical (2045 → 2045 chars)
+390	shadcn	ex.expense-report-form	markup DIFFERS (10035 → 10078 chars)	components whose own markup differs: button
+390	shadcn	ex.notification-preferences	markup DIFFERS (9526 → 9569 chars)	components whose own markup differs: button
+390	shadcn	ex.order-detail-summary	markup DIFFERS (7131 → 7217 chars)	components whose own markup differs: button, button_2
+390	shadcn	ex.invite-teammates-dialog	markup DIFFERS (3675 → 5189 chars)	components whose own markup differs: root
+390	shadcn	ex.project-workspace-panels	markup identical (3793 → 3793 chars)
+390	shadcn	ex.customer-context-sheet	markup DIFFERS (5921 → 5964 chars)	components whose own markup differs: button
+390	shadcn	ex.import-run-status	markup DIFFERS (5972 → 6015 chars)	components whose own markup differs: button
+390	shadcn	ex.orders-table-loading	markup identical (3812 → 3812 chars)
+390	astryx	ex.delete-project-confirmation	markup identical (5580 → 5580 chars)
+390	astryx	ex.book-consultation	markup identical (7253 → 7253 chars)
+390	astryx	ex.recipe-creator	markup identical (9697 → 9697 chars)
+390	astryx	ex.support-ticket-triage	markup identical (7444 → 7444 chars)
+390	astryx	ex.signup-basic	markup identical (4848 → 4848 chars)
+390	astryx	ex.plan-comparison	markup identical (7634 → 7634 chars)

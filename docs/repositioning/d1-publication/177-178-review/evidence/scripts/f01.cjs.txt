@@ -1,0 +1,18 @@
+// F1 sweep: every reference surface, both systems, many widths: page overflow, frame overflow, frame state.
+const H = require('./lib.cjs');
+const build = process.argv[2]; const dsf = +(process.argv[3] || 1);
+const WIDTHS = (process.argv[4] || '320,344,360,375,390,393,412,430,480,540,600,720,768,820,1024,1280,1440').split(',').map(Number);
+(async () => {
+  for (const source of ['shadcn', 'astryx']) await H.run(build, { w: 1440, h: 844, dsf }, async s => {
+    await H.preview(s, source);
+    const ids = await H.surfaces(s);
+    for (const w of WIDTHS) {
+      await s.page.setViewportSize({ width: w, height: 844 });
+      for (const id of ids) {
+        await H.show(s, id);
+        const m = await H.measure(s);
+        console.log([build, 'dsf' + dsf, source, w, id, 'page=' + m.page, 'frame=' + m.frame, 'down=' + m.down, m.ox + '/' + m.oy, 'tab=' + m.tab, 'role=' + m.role, 'label=' + m.label, 'h=' + m.h].join('\t'));
+      }
+    }
+  });
+})();
