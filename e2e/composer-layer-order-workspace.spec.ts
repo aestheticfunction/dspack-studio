@@ -86,7 +86,7 @@ test("the design system's examples: shadcn/ui's canvas changes, the prefixed pac
   expect(changes.filter((c) => c.scope !== "shadcn" && !followsCanvas(c))).toEqual([]);
 });
 
-// V5 (V5.md, section 3): the comparison counts only what the order changes. Exact-head CI on V5 once saw a closed
+// V5 (V5.md, sections 4 and 5): the comparison counts only what the order changes. Exact-head CI on V5 once saw a closed
 // list in Build's sidebar read 0 px in the shipped snapshot and 614 px in the other, with its height unchanged: a read
 // that was not yet settled, not the cascade. A value that moves under the shipped order on its own is not counted. The
 // tests above, which require shadcn/ui's canvases to change, show that what the order does change is still counted.
