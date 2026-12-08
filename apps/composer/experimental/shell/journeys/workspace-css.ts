@@ -13,6 +13,9 @@ export const WORKSPACE_CSS = `
 /* The toolbar: the name first, the panel toggles last. */
 .bw-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 48px; padding: 6px max(16px, env(safe-area-inset-right, 0px)) 6px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--line-soft); background: var(--bg); position: relative; z-index: 6; }
 .bw[data-frame="flow"] .bw-toolbar { position: sticky; top: var(--ab-offset, 0px); }
+/* As Compositions' toolbar (library.tsx): on a narrow, short screen it scrolls with the page, so it never covers the
+   control that has focus (SC 2.4.11; the blocks a11y spec at 640 x 512 and 320 x 256). */
+.bw[data-layout="narrow"][data-frame="flow"] .bw-toolbar { position: static; }
 .bw-toolbar__name { min-width: 0; flex: 0 1 auto; }
 .bw-toolbar__title { margin: 0; font-family: var(--sans); font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--fg); text-transform: none; letter-spacing: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bw-spacer { flex: 1 1 auto; }
@@ -25,7 +28,8 @@ export const WORKSPACE_CSS = `
 .bw-tool:disabled { opacity: 0.6; cursor: not-allowed; }
 .bw-tool--icon { padding: 0; }
 .bw-link { background: none; border: 0; padding: 0; color: var(--green-bright); font: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.bw :is(button, summary, input, textarea, [tabindex]):focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
+/* The workspace's own controls only: a drawn screen keeps its design system's focus indicator (blocks a11y, SC 1.4.11). */
+.bw :is(button, summary, input, textarea, [tabindex]):not([data-project-canvas] *):focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
 
 /* The body: list, stage, Inspector. */
 .bw-body { position: relative; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; }
@@ -101,6 +105,8 @@ export const WORKSPACE_CSS = `
 .bw-stage__studio { padding: 16px max(16px, env(safe-area-inset-right, 0px)) 32px max(16px, env(safe-area-inset-left, 0px)); }
 .bw-stage__studio[hidden] { display: none; }
 .bw-stage:not([data-showing="build"]) { background: ${STAGE}; }
+/* K5 in the frame: the stage scrolls, not the page, so a result is brought to the stage's top, not below a sticky bar. */
+.bw .bs-turns > article { scroll-margin-top: 8px; }
 .bw-board { flex: 1 0 auto; padding: 14px max(16px, env(safe-area-inset-right, 0px)) 32px max(16px, env(safe-area-inset-left, 0px)); min-width: 0; }
 .bw-board--empty { max-width: 560px; margin: 0 auto; }
 .bw-journey { display: flex; flex-direction: column; flex: 1 0 auto; min-height: 0; min-width: 0; }
