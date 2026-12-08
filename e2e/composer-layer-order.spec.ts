@@ -124,3 +124,92 @@ test("the @supports fallback path, emulated, leaves shadcn/ui's canvas as drawn:
   const rejected = await shadcnStyles(page);
   expect(rejected.filter((s, i) => s !== drawn[i]).length).toBeGreaterThan(0);
 });
+
+/*
+ * The comparison itself (the V5 checkpoint review, section 2.4, conditions L1 to L4). Each test draws a page of its
+ * own: the five layers declared as Composer declares them, and no `@property` rule, so nothing but the comparison's
+ * own sheet can restyle it. "both" takes its padding from whichever of `reset` and `utilities` comes last, and, when
+ * asked, its height grows on every frame. "still" changes with nothing.
+ */
+const BOTH = '[data-testid="both"]';
+
+async function controls(page: Page, opts: { moving?: boolean; sabotage?: "emulation" | "restoration"; movingColour?: boolean } = {}) {
+  await page.setContent(`<style>@layer ${CORRECTED_ORDER.join(", ")};
+    @layer reset { ${BOTH} { padding: 3px } }
+    @layer utilities { ${BOTH} { padding: 7px } }</style>
+    <div data-testid="both" style="box-sizing: border-box; width: 100px; height: 40px">Both</div>
+    <p data-testid="still">Still</p>`);
+  await page.evaluate((opts) => {
+    const both = document.querySelector<HTMLElement>('[data-testid="both"]')!;
+    const still = document.querySelector<HTMLElement>('[data-testid="still"]')!;
+    let n = 0;
+    const tick = () => {
+      n++;
+      if (opts.moving) both.style.height = `${40 + n}px`;
+      if (opts.movingColour) still.style.color = `rgb(${n % 250}, 0, 0)`;
+      requestAnimationFrame(tick);
+    };
+    if (opts.moving || opts.movingColour) requestAnimationFrame(tick);
+    // A page that undoes the comparison's own sheet: at once (the emulation never takes effect), or by putting it back
+    // when it is removed (the shipped order is never restored).
+    if (opts.sabotage)
+      new MutationObserver((records) => {
+        for (const r of records) {
+          if (opts.sabotage === "emulation") r.addedNodes.forEach((n) => (n as Element).id === "lo-order" && (n as Element).remove());
+          if (opts.sabotage === "restoration") r.removedNodes.forEach((n) => (n as Element).id === "lo-order" && document.head.prepend(n));
+        }
+      }).observe(document.head, { childList: true });
+  }, opts);
+}
+
+test("L1: the comparison restyles a page that nothing else restyles", async ({ page }) => {
+  await controls(page);
+  const { changes } = await compareWithOrder(page, PREVIOUS_ORDER);
+  expect(changes.map((c) => c.path)).toEqual(["div#both"]);
+  expect(changes[0]!.changed).toContain("padding-top: 7px -> 3px");
+});
+
+test("L2: every comparison proves, with a canary, that the order took effect and was undone", async ({ page }) => {
+  await controls(page);
+  const { canary } = await compareWithOrder(page, PREVIOUS_ORDER);
+  expect(canary).toEqual({ pair: ["utilities", "reset"], shipped: "utilities", emulated: "reset", restored: "utilities" });
+});
+
+test("L2: the comparison fails, and says why, when its order never takes effect", async ({ page }) => {
+  await controls(page, { sabotage: "emulation" });
+  await expect(compareWithOrder(page, PREVIOUS_ORDER)).rejects.toThrow(/did not take effect/);
+});
+
+test("L2: the comparison fails, and says why, when the shipped order is not restored", async ({ page }) => {
+  await controls(page, { sabotage: "restoration" });
+  await expect(compareWithOrder(page, PREVIOUS_ORDER)).rejects.toThrow(/not restored/);
+});
+
+test("L3 and L4: a value that moves on its own is reported, not counted, and the cascade's change on the same element still is", async ({ page }) => {
+  await controls(page, { moving: true });
+  const { changes, unsettled } = await compareWithOrder(page, PREVIOUS_ORDER, { moving: [BOTH] });
+  // Counted: the padding the order decides, and nothing that moved on its own.
+  expect(changes.map((c) => c.path)).toEqual(["div#both"]);
+  expect(changes[0]!.props.every((p) => p.startsWith("padding"))).toBe(true);
+  expect(changes[0]!.changed).toContain("padding-top: 7px -> 3px");
+  // Reported: the height that grew between the reads, on the element named as moving, with what it would have counted.
+  expect(unsettled.map((u) => u.path)).toEqual(["div#both"]);
+  expect(unsettled[0]!.props).toContain("height");
+  expect(unsettled[0]!.excluded).toContain("height");
+  expect(unsettled[0]!.props.every((p) => p === "height" || p === "block-size" || p.endsWith("-origin"))).toBe(true);
+});
+
+test("L4: emulating the shipped order itself counts nothing", async ({ page }) => {
+  await controls(page, { moving: true });
+  const { changes, unsettled, canary } = await compareWithOrder(page, CORRECTED_ORDER, { moving: [BOTH] });
+  expect(changes).toEqual([]);
+  expect(unsettled.map((u) => u.path)).toEqual(["div#both"]);
+  expect(canary).toEqual({ pair: ["utilities", "reset"], shipped: "utilities", emulated: "utilities", restored: "utilities" });
+});
+
+test("L3: a value that moves on its own fails the comparison unless its element is named as moving, and only for its size", async ({ page }) => {
+  await controls(page, { moving: true });
+  await expect(compareWithOrder(page, PREVIOUS_ORDER)).rejects.toThrow(/moved on its own/);
+  await controls(page, { movingColour: true });
+  await expect(compareWithOrder(page, PREVIOUS_ORDER, { moving: ['[data-testid="still"]'] })).rejects.toThrow(/moved on its own/);
+});
