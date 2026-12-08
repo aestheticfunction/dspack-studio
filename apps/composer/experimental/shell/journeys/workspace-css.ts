@@ -189,7 +189,8 @@ export const WORKSPACE_CSS = `
 .bw-outline__state--removed, .bw-outline__state--refused { color: var(--warn); }
 .bw-artboard { max-width: var(--bw-board, 760px); margin: 0 auto; min-width: 0; }
 .bw-artboard__wire { margin: 0 0 8px; padding: 6px 10px; border: 1px dashed var(--line); border-radius: 4px; font-size: 12px; line-height: 1.45; color: var(--fg-dim); }
-.bw-canvas { border: 1px solid var(--line); border-radius: 4px; padding: clamp(10px, 2.2vw, 22px); color: #111; box-shadow: var(--shadow-menu); overflow: auto; max-width: 100%; box-sizing: border-box; }
+.bw-canvas { border: 1px solid var(--line); border-radius: 4px; padding: clamp(10px, 2.2vw, 22px); color: #111; box-shadow: var(--shadow-menu); max-width: 100%; box-sizing: border-box; }
+.bw-screen { min-width: 0; }
 .bw-artboard__refused, .bw-artboard--state { border: 1px solid var(--line); border-left: 4px solid var(--fg-faint); border-radius: 4px; padding: 14px 16px; background: var(--bg-1); display: grid; gap: 8px; }
 .bw-artboard--state { max-width: var(--bw-board, 560px); }
 .bw-artboard__refused p, .bw-artboard--state p { margin: 0; line-height: 1.5; }

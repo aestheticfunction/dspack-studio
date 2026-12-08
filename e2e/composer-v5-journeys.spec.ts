@@ -42,6 +42,15 @@
  * - V3 An artboard says when it is drawn partly or wholly as a wireframe; shadcn/ui's Tabs shows its titles and no
  *      ids; in a project with no native drawing, a control drawn as a wireframe is never offered as what moves a step
  *      on, a name ticked earlier is kept with Remove, the sketch shows no action name, and Next moves on.
+ *
+ * The V5 review's integration checks, now that #178 draws the invitation dialog whole and F1 (#177) contains canvases:
+ * - The Inspector and the walk agree: Send invitations moves the step on; the opener and Cancel are named as unable to.
+ * - Escape inside the dialog closes it and stays in Walk through, focus on its opener; on the opener of the open dialog,
+ *   which takes Escape only from inside its panel, Escape returns to Edit, as from any control that doesn't take it.
+ * - By keyboard, Cancel doesn't move on, the opener reopens the dialog with focus inside, and Send invitations moves
+ *   on with focus on the next step's heading, announced (the review's M2).
+ * - At 320 and 300 px the walked dialog stays inside its frame, F1's CanvasFrame, which scrolls and is a named region
+ *   exactly while it overflows; a focused control is shown whole; the page never scrolls sideways (the review's M5).
  */
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
@@ -548,27 +557,28 @@ const walkLabel = (page: Page) => page.getByTestId("bw-walk-label");
 const walkHeading = (page: Page) => page.getByTestId("bw-walk-heading");
 const walkBoard = (page: Page) => page.getByTestId("bw-walk").getByTestId("bw-artboard");
 
-/** The fixture's screens, and a journey to walk: a step that moves on when Submit for approval is pressed (and not when
- * Save draft is), one that only Next moves on, and one that waits for its screen. The invitation dialog is not used:
- * shadcn/ui's Dialog renderer draws its title and body only, not its footer, so its Send invitations is never drawn. */
-async function walkProject(page: Page, name: string, size = { width: 1440, height: 900 }) {
+/** The journey walked by default: a step that moves on when Submit for approval is pressed (and not when Save draft
+ * is), one that only Next moves on, and one that waits for its screen. */
+const WALK: SeedFlow = {
+  id: "flow.walk",
+  name: "Bring a teammate in",
+  steps: [
+    { id: "expense", title: "Expense report", surfaceId: "ex.kept-expense", advanceOn: ["submit_for_approval"] },
+    { id: "notify", title: "Notification settings", surfaceId: "ex.kept-notify", description: "A settings panel for notification preferences." },
+    { id: "project", title: "The project", surfaceId: "", description: "Show them the project they were invited to." },
+  ],
+};
+
+/** The fixture's screens and a journey to walk (WALK unless given), opened on its first step in Edit. */
+async function walkProject(page: Page, name: string, size = { width: 1440, height: 900 }, walk: SeedFlow = WALK) {
   await page.setViewportSize(size);
   await start(page);
   const id = await newProject(page, name);
-  const walk: SeedFlow = {
-    id: "flow.walk",
-    name: "Bring a teammate in",
-    steps: [
-      { id: "expense", title: "Expense report", surfaceId: "ex.kept-expense", advanceOn: ["submit_for_approval"] },
-      { id: "notify", title: "Notification settings", surfaceId: "ex.kept-notify", description: "A settings panel for notification preferences." },
-      { id: "project", title: "The project", surfaceId: "", description: "Show them the project they were invited to." },
-    ],
-  };
   await seed(page, id, { screens: SCREENS(), flows: [walk] });
   if (size.width >= 900 && (await page.getByTestId("bw-toggle-list").getAttribute("aria-expanded")) !== "true") await page.getByTestId("bw-toggle-list").click();
   if (size.width < 900) await page.getByTestId("bw-toggle-list").click();
-  await page.getByTestId("bw-journey-flow.walk").click();
-  await expect(line(page)).toContainText("Step 1 of 3");
+  await page.getByTestId(`bw-journey-${walk.id}`).click();
+  await expect(line(page)).toContainText(`Step 1 of ${walk.steps.length}`);
   return id;
 }
 
@@ -1005,5 +1015,204 @@ test.describe("The V5 review, condition V3: honest artboards", () => {
     await expect(field.getByRole("heading", { name: "Moves on when someone presses" })).toBeFocused();
     expect((await stepIn(page, id, "flow.sketch", "invite")).advanceOn ?? []).toEqual([]);
     await expect(field.getByTestId("bw-moves-on-wireframed")).toHaveText("“Send invitations” is drawn as a wireframe here, so it can’t be pressed: only Next moves on.");
+  });
+});
+
+
+/* ------------------------- The V5 review's integration checks: #178's dialog in Walk through ------------------------- */
+
+/** A journey through the invitation dialog, which #178 draws whole: its Send invitations moves the first step on. */
+const INVITE: SeedFlow = {
+  id: "flow.invite",
+  name: "Invite and notify",
+  steps: [
+    { id: "invite", title: "Invite a teammate", surfaceId: "ex.kept-invite", advanceOn: ["send_invitations"] },
+    { id: "notify", title: "Notification settings", surfaceId: "ex.kept-notify" },
+  ],
+};
+const invitation = (page: Page) => {
+  const board = walkBoard(page);
+  const dialog = board.getByRole("dialog", { name: "Invite people to Northwind" });
+  return {
+    board,
+    frame: board.locator("[data-project-canvas]"),
+    trigger: board.getByRole("button", { name: "Invite people", exact: true }),
+    dialog,
+    role: dialog.getByRole("combobox", { name: "Role" }),
+    cancel: dialog.getByRole("button", { name: "Cancel", exact: true }),
+    send: dialog.getByRole("button", { name: "Send invitations", exact: true }),
+  };
+};
+
+/** Whether a control is shown whole inside its frame's visible box, keeping F1's room for its focus ring. */
+async function wholeIn(frame: Locator, control: Locator) {
+  const handle = await control.elementHandle();
+  return frame.evaluate((f, c) => {
+    const box = f.getBoundingClientRect();
+    const r = c!.getBoundingClientRect();
+    const left = box.left + f.clientLeft;
+    return r.left >= left + 4 - 0.5 && r.right <= left + f.clientWidth - 4 + 0.5;
+  }, handle);
+}
+
+/** The frame is F1's: it scrolls sideways, and is a named region a keyboard can reach, exactly while it overflows. */
+async function frameAgrees(frame: Locator) {
+  const seen = await frame.evaluate((f) => ({
+    overflows: f.scrollWidth > f.clientWidth,
+    scrolls: getComputedStyle(f).overflowX === "auto",
+    region: f.getAttribute("role") === "region" && f.getAttribute("tabindex") === "0",
+  }));
+  expect(seen.scrolls, "the frame scrolls exactly while it overflows").toBe(seen.overflows);
+  expect(seen.region, "the frame is a region exactly while it overflows").toBe(seen.overflows);
+  return seen.overflows;
+}
+
+test.describe("The V5 review's integration checks: the invitation dialog (#178) in Walk through", () => {
+  test("the Inspector and the walk agree: Send invitations moves the step on; the opener and Cancel can't", async ({ page }) => {
+    await walkProject(page, "Dialog rows", undefined, INVITE);
+    const field = movesOn(page);
+    await expect(field.getByRole("checkbox")).toHaveCount(1);
+    await expect(field.getByRole("checkbox", { name: /“Send invitations”/ })).toBeChecked();
+    await expect(field).toContainText("“Cancel” and “Invite people” open and close a dialog on this screen, so they can’t move on.");
+    await expect(card(page, 0)).toContainText("Moves on: “Send invitations”");
+  });
+
+  test("Escape inside the dialog closes it and stays in Walk through, focus on its opener; the next Escape returns to Edit", async ({ page }) => {
+    await walkProject(page, "Dialog Escape", undefined, INVITE);
+    await page.getByTestId("bw-mode-walk").click();
+    await expect(walkHeading(page)).toBeFocused();
+    const d = invitation(page);
+    await expect(d.dialog).toBeVisible();
+    await expect(d.trigger).toHaveAttribute("aria-expanded", "true");
+
+    await d.role.focus();
+    await page.keyboard.press("Escape");
+    await expect(d.dialog).toBeHidden();
+    await expect(d.trigger).toBeFocused();
+    await expect(d.trigger).toHaveAttribute("aria-expanded", "false");
+    await expect(page.getByTestId("bw-mode-walk")).toHaveAttribute("aria-pressed", "true");
+    await expect(walkHeading(page)).toContainText("Step 1");
+    await expect(page.getByTestId("bw-walk-note")).toHaveCount(0);
+
+    // On the opener of a closed dialog nothing in the artboard takes Escape: Edit, on the same step, focus on the switch.
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("bw-mode-edit")).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByTestId("bw-mode-edit")).toBeFocused();
+    await expect(line(page)).toContainText("Step 1 of 2");
+  });
+
+  test("Escape on the opener of the open dialog returns to Edit: the dialog takes the key only from inside its panel", async ({ page }) => {
+    await walkProject(page, "Opener Escape", undefined, INVITE);
+    await page.getByTestId("bw-mode-walk").click();
+    const d = invitation(page);
+    await expect(d.dialog).toBeVisible();
+    // Shift+Tab from the dialog's first control reaches the opener, which says the dialog is open.
+    await d.dialog.locator("textarea, button, [role=combobox]").first().focus();
+    await page.keyboard.press("Shift+Tab");
+    await expect(d.trigger).toBeFocused();
+    await expect(d.trigger).toHaveAttribute("aria-expanded", "true");
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("bw-mode-edit")).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByTestId("bw-mode-edit")).toBeFocused();
+    await expect(line(page)).toContainText("Step 1 of 2");
+  });
+
+  test("by keyboard: Cancel closes the dialog and doesn't move on; the opener reopens it; Send invitations moves on, focus on the next step's heading, announced", async ({ page }) => {
+    await walkProject(page, "Dialog keys", undefined, INVITE);
+    await page.getByTestId("bw-mode-walk").click();
+    const d = invitation(page);
+    const note = page.getByTestId("bw-walk-note");
+    await expect(d.dialog).toBeVisible();
+    expect(await new AxeBuilder({ page }).withTags(TAGS).include('[data-testid="bw-walk"]').analyze().then((r) => r.violations.map((v) => v.id))).toEqual([]);
+
+    await d.cancel.focus();
+    await page.keyboard.press("Enter");
+    await expect(d.dialog).toBeHidden();
+    await expect(d.trigger).toBeFocused();
+    await expect(walkHeading(page)).toContainText("Step 1");
+    await expect(page.getByTestId("bw-walk-announce")).toHaveText("");
+    await expect(note).toContainText("“Cancel” doesn’t move this journey on.");
+
+    await page.keyboard.press("Enter");
+    await expect(d.dialog).toBeVisible();
+    await expect(d.trigger).toHaveAttribute("aria-expanded", "true");
+    expect(await d.dialog.evaluate((el) => el.contains(document.activeElement) && el !== document.activeElement)).toBe(true);
+    await expect(walkHeading(page)).toContainText("Step 1");
+
+    for (let i = 0; i < 8 && !(await d.send.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press("Tab");
+    await expect(d.send).toBeFocused();
+    await page.keyboard.press("Enter");
+    // The review's M2: after a step moves on by keyboard, focus is on the next step's heading, never on the page.
+    await expect(walkHeading(page)).toBeFocused();
+    await expect(walkHeading(page)).toContainText("Step 2");
+    await expect(walkHeading(page)).toContainText("Notification settings");
+    await expect(page.getByTestId("bw-walk-announce")).toHaveText("Step 2 of 2, Notification settings");
+    await expect(note).toHaveCount(0);
+    // Previous draws the dialog afresh, open, as it was first drawn.
+    await page.getByTestId("bw-walkbar").getByRole("button", { name: "Previous" }).click();
+    await expect(walkHeading(page)).toBeFocused();
+    await expect(d.dialog).toBeVisible();
+  });
+
+  test("320 px: the walked dialog stays inside its frame, which is F1's; the page never scrolls sideways", async ({ page }) => {
+    await walkProject(page, "Dialog 320", { width: 320, height: 720 }, INVITE);
+    await page.getByTestId("bw-mode-walk").click();
+    const d = invitation(page);
+    await expect(d.dialog).toBeVisible();
+    // The dialog's actions make it wider than the frame's content box: it runs into the frame's padding (on this
+    // machine, a pixel past it, so the frame scrolls). Either way the frame contains it and says so consistently.
+    expect(await d.frame.evaluate((f) => {
+      const panel = f.querySelector('[role="dialog"]')!.getBoundingClientRect().width;
+      const s = getComputedStyle(f);
+      return panel > f.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+    })).toBe(true);
+    await frameAgrees(d.frame);
+    expect(await noSideways(page)).toBe(true);
+    await expect(d.board.getByRole("group", { name: "Invite a teammate" })).toBeVisible();
+
+    for (const control of [d.role, d.cancel, d.send]) {
+      await control.focus();
+      expect(await wholeIn(d.frame, control), "a focused control is shown whole").toBe(true);
+    }
+    expect(await noSideways(page)).toBe(true);
+    await page.keyboard.press("Enter");
+    await expect(walkHeading(page)).toBeFocused();
+    await expect(walkHeading(page)).toContainText("Step 2");
+    await frameAgrees(walkBoard(page).locator("[data-project-canvas]"));
+    expect(await noSideways(page)).toBe(true);
+  });
+
+  test("300 px: the dialog is clearly wider than its frame, which scrolls as a named region; Cancel ends the overflow, the opener brings it back", async ({ page }) => {
+    await walkProject(page, "Dialog 300", { width: 300, height: 720 }, INVITE);
+    await page.getByTestId("bw-mode-walk").click();
+    const d = invitation(page);
+    await expect(d.dialog).toBeVisible();
+    expect(await frameAgrees(d.frame)).toBe(true);
+    await expect(d.frame).toHaveAccessibleName("Invite a teammate canvas");
+    expect(await noSideways(page)).toBe(true);
+
+    // Every control is shown whole as it takes focus; only the frame may scroll, never the page.
+    for (const control of [d.role, d.cancel, d.send]) {
+      await control.focus();
+      expect(await wholeIn(d.frame, control), "a focused control is shown whole").toBe(true);
+    }
+    expect(await page.evaluate(() => window.scrollX)).toBe(0);
+
+    await d.cancel.focus();
+    await page.keyboard.press("Enter");
+    await expect(d.dialog).toBeHidden();
+    await expect(d.trigger).toBeFocused();
+    expect(await frameAgrees(d.frame)).toBe(false);
+    await expect(d.frame).not.toHaveAttribute("role", "region");
+
+    await page.keyboard.press("Enter");
+    await expect(d.dialog).toBeVisible();
+    expect(await frameAgrees(d.frame)).toBe(true);
+    await d.send.focus();
+    expect(await wholeIn(d.frame, d.send)).toBe(true);
+    await page.keyboard.press("Enter");
+    await expect(walkHeading(page)).toBeFocused();
+    await expect(walkHeading(page)).toContainText("Step 2");
+    expect(await noSideways(page)).toBe(true);
   });
 });

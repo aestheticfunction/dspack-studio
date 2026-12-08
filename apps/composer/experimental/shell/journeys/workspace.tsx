@@ -477,16 +477,24 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
   // Escape in Walk through (V5.0 section 10): an open menu, select or dialog inside the artboard takes it first (it says
   // so by handling the key); then an open sheet; then Walk through returns to Edit, on the step that was showing.
   // Escape never leaves the journey.
+  //
+  // The V5 review's integration checks (#178): a control in the artboard says it handled the key by preventing its
+  // default or by stopping it. React listens on the document, so a key a renderer stops still reaches the other
+  // listeners on the document, this one among them: stopped, it reads `cancelBubble`. The invitation dialog stops
+  // Escape from inside its panel: it closes, focus returns to its opener, and the walk stays.
+  // A control that says it is expanded keeps Escape too (a menu or list open from it handles the key there), except a
+  // dialog's opener: an open dialog takes Escape only from inside its panel, so on its opener the key would do nothing,
+  // and the walk returns to Edit as it does from any other control.
   const toEdit = useRef(switchMode);
   toEdit.current = switchMode;
   useEffect(() => {
     if (!walking) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || e.defaultPrevented) return;
+      if (e.key !== "Escape" || e.defaultPrevented || e.cancelBubble) return;
       if (document.querySelector("dialog[open]")) return;
       if (Array.from(document.querySelectorAll('[aria-modal="true"]')).some((el) => el.getClientRects().length > 0)) return;
       const target = e.target instanceof Element ? e.target : null;
-      if (target?.closest('[data-project-canvas] [aria-expanded="true"]')) return;
+      if (target?.closest('[data-project-canvas] [aria-expanded="true"]:not([aria-haspopup="dialog"])')) return;
       e.preventDefault();
       toEdit.current("edit");
     };

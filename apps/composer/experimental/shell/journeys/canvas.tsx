@@ -16,6 +16,7 @@ import "@dspack-studio/shadcn-form-renderers/styles.css";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { A2uiCanvas } from "@dspack-studio/a2ui-ingest";
 import { useComposer, type BuildTurn } from "../../../app/state";
+import { CanvasFrame } from "../../../app/canvas-frame";
 import { browserEmit } from "../../../app/validation";
 import { componentsIn, wireframeLabel } from "../../workspace/gallery";
 import { canvasScopeFor, registryFor, wireframedNames } from "../../workspace/registries";
@@ -102,7 +103,15 @@ export function useRegistryId(): string | undefined {
   return useComposer().manifest?.previewRegistry as string | undefined;
 }
 
-/** One screen, drawn at its real size. `operable` false draws it inert: readable, never pressed or typed into. */
+/**
+ * One screen, drawn at its real size. `operable` false draws it inert: readable, never pressed or typed into.
+ *
+ * The V5 review's integration checks: the frame is F1's (../../../app/canvas-frame.tsx), as Preview's and Build's are,
+ * so a screen wider than the stage (at 320 px, the invitation dialog's row of buttons) scrolls sideways inside its
+ * frame, a control taking focus there is scrolled fully into view, and a frame whose overflow holds no control is a
+ * named region a keyboard can reach. A screen that fits is a plain frame. In Walk through the screen is also a group
+ * named for it, around the frame.
+ */
 export function ScreenCanvas({
   emitted,
   registryId,
@@ -119,19 +128,25 @@ export function ScreenCanvas({
   label?: string;
 }) {
   const scope = canvasScopeFor(registryId);
-  return (
-    <div
+  const frame = (
+    <CanvasFrame
       className="bw-canvas"
       data-testid={testId}
       data-project-canvas="build"
       {...scope.attrs}
+      label={`${label ?? "Screen"} canvas`}
       style={{ background: scope.background }}
       inert={!operable || undefined}
-      aria-label={label}
-      role={label ? "group" : undefined}
     >
       <A2uiCanvas key={drawingKey(emitted)} catalog={emitted.catalog as never} registry={registryFor(registryId, emitted.catalog)} messages={emitted.messages as never} onAction={(a: unknown) => onAction?.(a)} />
+    </CanvasFrame>
+  );
+  return label ? (
+    <div role="group" aria-label={label} className="bw-screen">
+      {frame}
     </div>
+  ) : (
+    frame
   );
 }
 
@@ -224,12 +239,17 @@ export function TurnCanvas({ turn }: { turn: BuildTurn }) {
   const { contract, profile } = useComposer();
   const registryId = useRegistryId();
   const drawn = turn.progress.surface ? drawScreen(contract, profile, `build-${turn.id}`, turn.progress.surface) : null;
-  const ref = useRef<HTMLDivElement>(null);
   if (!drawn?.ok) return null;
   const scope = canvasScopeFor(registryId);
   return (
-    <div ref={ref} data-testid={`build-canvas-${turn.id}`} data-project-canvas="build" {...scope.attrs} style={{ border: "1px solid var(--line)", borderRadius: 4, padding: 16, marginTop: 8, background: scope.background }}>
+    <CanvasFrame
+      data-testid={`build-canvas-${turn.id}`}
+      data-project-canvas="build"
+      {...scope.attrs}
+      label={`Turn ${turn.id} result canvas`}
+      style={{ border: "1px solid var(--line)", borderRadius: 4, padding: 16, marginTop: 8, background: scope.background }}
+    >
       <A2uiCanvas catalog={drawn.emitted.catalog as never} registry={registryFor(registryId, drawn.emitted.catalog)} messages={drawn.emitted.messages as never} onAction={() => undefined} />
-    </div>
+    </CanvasFrame>
   );
 }
