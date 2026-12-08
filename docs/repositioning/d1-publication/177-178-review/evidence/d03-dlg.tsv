@@ -1,0 +1,18 @@
+dlg	delete-account-confirmation	Delete account	outlined	bg 255,255,255	ink 9,9,11	border 1px	contrast 19.90	trigger
+dlg	delete-account-confirmation	Cancel	outlined	bg 255,255,255	ink 9,9,11	border 1px	contrast 19.90	in alertdialog
+dlg	delete-account-confirmation	Delete account	filled-dark	bg 24,24,27	ink 250,250,250	border 0px	contrast 16.97	in alertdialog
+dlg	delete-project-confirmation	Cancel	outlined	bg 255,255,255	ink 9,9,11	border 1px	contrast 19.90	
+dlg	delete-project-confirmation	Delete project	outlined	bg 255,255,255	ink 9,9,11	border 1px	contrast 19.90	trigger
+dlg	delete-project-confirmation	Keep project	outlined	bg 255,255,255	ink 9,9,11	border 1px	contrast 19.90	in alertdialog
+dlg	delete-project-confirmation	Delete project and all data	filled-dark	bg 24,24,27	ink 250,250,250	border 0px	contrast 16.97	in alertdialog
+dlg	expense-report-form	Save draft	outlined	bg 255,255,255	ink 9,9,11	border 1px	contrast 19.90	
+dlg	expense-report-form	Submit for approval	filled-dark	bg 24,24,27	ink 250,250,250	border 0px	contrast 16.97	
+dlg	notification-preferences	Restore defaults	outlined	bg 255,255,255	ink 9,9,11	border 1px	contrast 19.90	
+dlg	order-detail-summary	Download invoice	outlined	bg 255,255,255	ink 9,9,11	border 1px	contrast 19.90	
+dlg	order-detail-summary	Start a return	outlined	bg 255,255,255	ink 9,9,11	border 1px	contrast 19.90	
+dlg	invite-teammates-dialog	Invite people	outlined	bg 255,255,255	ink 9,9,11	border 1px	contrast 19.90	trigger
+dlg	invite-teammates-dialog	Cancel	outlined	bg 255,255,255	ink 9,9,11	border 1px	contrast 19.90	in dialog
+dlg	invite-teammates-dialog	Send invitations	filled-dark	bg 24,24,27	ink 250,250,250	border 0px	contrast 16.97	in dialog
+dlg	customer-context-sheet	Open full profile	outlined	bg 255,255,255	ink 9,9,11	border 1px	contrast 19.90	
+dlg	import-run-status	Pause import	outlined	bg 255,255,255	ink 9,9,11	border 1px	contrast 19.90	
+dlg	import-run-status	Retry rejected rows	filled-dark	bg 24,24,27	ink 250,250,250	border 0px	contrast 16.97	

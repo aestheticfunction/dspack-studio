@@ -1,0 +1,27 @@
+// The exhibit (apps/web) in its shadcn/ui mode: every button drawn, its treatment, on main and on the trial merge.
+const { chromium } = require('playwright');
+(async () => {
+  const out = {};
+  for (const [name, port] of [['webmain', 3621], ['webcombo', 3623]]) {
+    const b = await chromium.launch(); const p = await (await b.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' })).newPage();
+    await p.route('**/api/**', r => r.fulfill({ status: 503, body: '{}' }));
+    await p.goto('http://localhost:' + port + '/', { waitUntil: 'networkidle' });
+    const rows = [];
+    const scen = await p.locator('[data-testid^="scenario-"]').evaluateAll(els => els.map(e => e.getAttribute('data-testid')));
+    for (const sc of scen) {
+      const el = p.getByTestId(sc).first(); if (await el.isDisabled().catch(() => true)) continue;
+      await el.click(); await p.getByTestId('view-canvas').click().catch(() => {});
+      const ds = p.getByTestId('design-system-shadcn'); if (!(await ds.count())) { rows.push(sc + ' (no design-system switch)'); continue; }
+      await ds.click(); await p.waitForTimeout(500);
+      const btns = await p.locator('[data-design-system="shadcn"] button').evaluateAll(els => els.map(e => { const cs = getComputedStyle(e); return (e.textContent || '').trim().slice(0, 28) + ' | ' + cs.backgroundColor + ' | ' + cs.color + ' | ' + cs.borderTopWidth; }));
+      const dlg = await p.locator('[data-design-system="shadcn"] [role=dialog], [data-design-system="shadcn"] [role=alertdialog]').count();
+      rows.push(sc + ' buttons=' + btns.length + ' dialogs=' + dlg); for (const r of btns) rows.push('   ' + r);
+      if (sc === scen[0]) await p.locator('[data-design-system="shadcn"]').first().screenshot({ path: '/tmp/claude-0/s/849537705084/scratchpad/r14/shots/' + name + '-' + sc + '.png' }).catch(() => {});
+    }
+    out[name] = rows; await b.close();
+  }
+  const a = out.webmain, c = out.webcombo;
+  console.log('rows main', a.length, 'combo', c.length, 'identical', JSON.stringify(a) === JSON.stringify(c));
+  for (let i = 0; i < Math.max(a.length, c.length); i++) if (a[i] !== c[i]) console.log('DIFF\n  main : ' + a[i] + '\n  combo: ' + c[i]);
+  console.log(a.join('\n'));
+})();

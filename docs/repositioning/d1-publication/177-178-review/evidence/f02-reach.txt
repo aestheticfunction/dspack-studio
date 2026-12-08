@@ -1,0 +1,90 @@
+### node f02.cjs main
+wheel ex.delete-project-confirmation right-> {"sl":0,"max":67,"st":0,"sx":46,"sy":1427,"active":"Delete project confirmation\nEX.DELETE-PR"} left-> {"sl":0,"max":67,"st":0,"sx":0,"sy":1427,"active":"Delete project confirmation\nEX.DELETE-PR"} vertical wheel: pageY 1427 -> 1509 frame st 0 scrollbar {"scrollbarH":0,"cs":"auto"}
+wheel ex.expense-report-form right-> {"sl":0,"max":82,"st":0,"sx":61,"sy":1500,"active":"Expense report submission\nEX.EXPENSE-REP"} left-> {"sl":0,"max":82,"st":0,"sx":0,"sy":1500,"active":"Expense report submission\nEX.EXPENSE-REP"} vertical wheel: pageY 1500 -> 1656 frame st 0 scrollbar {"scrollbarH":0,"cs":"auto"}
+wheel ex.order-detail-summary right-> {"sl":0,"max":25,"st":0,"sx":4,"sy":1410,"active":"Customer order detail\nEX.ORDER-DETAIL-SU"} left-> {"sl":0,"max":25,"st":0,"sx":0,"sy":1410,"active":"Customer order detail\nEX.ORDER-DETAIL-SU"} vertical wheel: pageY 1410 -> 1534 frame st 0 scrollbar {"scrollbarH":0,"cs":"auto"}
+touch ex.delete-project-confirmation swipe left-> {"sl":0,"max":67,"st":0,"sx":0,"sy":1327,"active":"Delete project confirmation\nEX.DELETE-PR"} swipe right-> {"sl":0,"max":67,"st":0,"sx":0,"sy":1327,"active":"Delete project confirmation\nEX.DELETE-PR"} swipe up on frame: pageY 1327 -> 1327 frame st 0 sx 0 scrollbar 0
+touch ex.expense-report-form swipe left-> {"sl":0,"max":82,"st":0,"sx":0,"sy":1367,"active":"Expense report submission\nEX.EXPENSE-REP"} swipe right-> {"sl":0,"max":82,"st":0,"sx":0,"sy":1367,"active":"Expense report submission\nEX.EXPENSE-REP"} swipe up on frame: pageY 1367 -> 1367 frame st 0 sx 0 scrollbar 0
+touch ex.order-detail-summary swipe left-> {"sl":0,"max":25,"st":0,"sx":0,"sy":1401,"active":"Customer order detail\nEX.ORDER-DETAIL-SU"} swipe right-> {"sl":0,"max":25,"st":0,"sx":0,"sy":1401,"active":"Customer order detail\nEX.ORDER-DETAIL-SU"} swipe up on frame: pageY 1401 -> 1401 frame st 0 sx 0 scrollbar 0
+keyboard ex.delete-project-confirmation
+    Tab {"what":"«r0»","in":false,"wide":false,"left":45,"right":-42,"sl":0,"sx":21,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Tab {"what":"Cancel","in":false,"wide":false,"left":45,"right":-42,"sl":0,"sx":21,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Tab {"what":"Delete project","in":false,"wide":false,"left":45,"right":-42,"sl":0,"sx":21,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Tab {"what":"Keep project","in":true,"wide":false,"left":70,"right":197,"sl":0,"sx":21,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Tab {"what":"Delete project and all data","in":false,"wide":false,"left":159,"right":-17,"sl":0,"sx":21,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Tab (left frame)
+    Shift+Tab {"what":"Delete project and all data","in":false,"wide":false,"left":159,"right":-17,"sl":0,"sx":21,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Shift+Tab {"what":"Keep project","in":true,"wide":false,"left":70,"right":197,"sl":0,"sx":21,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Shift+Tab {"what":"Delete project","in":false,"wide":false,"left":45,"right":-42,"sl":0,"sx":21,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Shift+Tab {"what":"Cancel","in":false,"wide":false,"left":45,"right":-42,"sl":0,"sx":21,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Shift+Tab {"what":"«r0»","in":false,"wide":false,"left":45,"right":-42,"sl":0,"sx":21,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Shift+Tab (left frame)
+keyboard ex.expense-report-form
+    Tab {"what":"«r4»","in":false,"wide":true,"left":20,"right":-82,"sl":0,"sx":41,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Tab {"what":"«r5»","in":false,"wide":true,"left":20,"right":-82,"sl":0,"sx":41,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Tab {"what":"«r6»","in":false,"wide":true,"left":20,"right":-82,"sl":0,"sx":41,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Tab {"what":"Save draft","in":false,"wide":true,"left":20,"right":-82,"sl":0,"sx":41,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Tab {"what":"Submit for approval","in":false,"wide":true,"left":20,"right":-82,"sl":0,"sx":41,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Tab (left frame)
+    Shift+Tab {"what":"Submit for approval","in":false,"wide":true,"left":20,"right":-82,"sl":0,"sx":41,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Shift+Tab {"what":"Save draft","in":false,"wide":true,"left":20,"right":-82,"sl":0,"sx":41,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Shift+Tab {"what":"«r6»","in":false,"wide":true,"left":20,"right":-82,"sl":0,"sx":41,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Shift+Tab {"what":"«r5»","in":false,"wide":true,"left":20,"right":-82,"sl":0,"sx":41,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Shift+Tab {"what":"«r4»","in":false,"wide":true,"left":20,"right":-82,"sl":0,"sx":41,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Shift+Tab (left frame)
+keyboard ex.order-detail-summary
+    Tab {"what":"Download invoice","in":true,"wide":false,"left":45,"right":0,"sl":0,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Tab {"what":"Start a return","in":true,"wide":false,"left":45,"right":0,"sl":0,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Tab (left frame)
+    Shift+Tab {"what":"Start a return","in":true,"wide":false,"left":45,"right":0,"sl":0,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Shift+Tab {"what":"Download invoice","in":true,"wide":false,"left":45,"right":0,"sl":0,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Shift+Tab (left frame)
+frame keys ArrowRight: sl=0/25 pageY 981->981 | ArrowRight: sl=0/25 pageY 981->981 | End: sl=0/25 pageY 981->1534 | Home: sl=0/25 pageY 1534->0 | ArrowLeft: sl=0/25 pageY 0->0 | ArrowDown: sl=0/25 pageY 0->40 | PageDown: sl=0/25 pageY 40->778 | Space: sl=0/25 pageY 778->778
+frame focus by Tab {"isFrame":false,"focusVisible":false,"outline":"none 3px oklch(0.141 0.005 285.823)","offset":"0px","shadow":"none"}
+### node f02.cjs f1
+wheel ex.delete-project-confirmation right-> {"sl":67,"max":67,"st":0,"sx":0,"sy":1427,"active":"Delete project confirmation\nEX.DELETE-PR"} left-> {"sl":0,"max":67,"st":0,"sx":0,"sy":1427,"active":"Delete project confirmation\nEX.DELETE-PR"} vertical wheel: pageY 1427 -> 1509 frame st 0 scrollbar {"scrollbarH":0,"cs":"auto"}
+wheel ex.expense-report-form right-> {"sl":82,"max":82,"st":0,"sx":0,"sy":1500,"active":"Expense report submission\nEX.EXPENSE-REP"} left-> {"sl":0,"max":82,"st":0,"sx":0,"sy":1500,"active":"Expense report submission\nEX.EXPENSE-REP"} vertical wheel: pageY 1500 -> 1656 frame st 0 scrollbar {"scrollbarH":0,"cs":"auto"}
+wheel ex.order-detail-summary right-> {"sl":25,"max":25,"st":0,"sx":0,"sy":1409,"active":"Customer order detail\nEX.ORDER-DETAIL-SU"} left-> {"sl":0,"max":25,"st":0,"sx":0,"sy":1409,"active":"Customer order detail\nEX.ORDER-DETAIL-SU"} vertical wheel: pageY 1409 -> 1534 frame st 0 scrollbar {"scrollbarH":0,"cs":"auto"}
+touch ex.delete-project-confirmation swipe left-> {"sl":0,"max":67,"st":0,"sx":0,"sy":1427,"active":"Delete project confirmation\nEX.DELETE-PR"} swipe right-> {"sl":0,"max":67,"st":0,"sx":0,"sy":1427,"active":"Delete project confirmation\nEX.DELETE-PR"} swipe up on frame: pageY 1427 -> 1427 frame st 0 sx 0 scrollbar 0
+touch ex.expense-report-form swipe left-> {"sl":0,"max":82,"st":0,"sx":0,"sy":1500,"active":"Expense report submission\nEX.EXPENSE-REP"} swipe right-> {"sl":0,"max":82,"st":0,"sx":0,"sy":1500,"active":"Expense report submission\nEX.EXPENSE-REP"} swipe up on frame: pageY 1500 -> 1500 frame st 0 sx 0 scrollbar 0
+touch ex.order-detail-summary swipe left-> {"sl":0,"max":25,"st":0,"sx":0,"sy":1409,"active":"Customer order detail\nEX.ORDER-DETAIL-SU"} swipe right-> {"sl":0,"max":25,"st":0,"sx":0,"sy":1409,"active":"Customer order detail\nEX.ORDER-DETAIL-SU"} swipe up on frame: pageY 1409 -> 1409 frame st 0 sx 0 scrollbar 0
+keyboard ex.delete-project-confirmation
+    Tab {"what":"FRAME","in":true,"wide":true,"left":-1,"right":-1,"sl":0,"sx":0,"st":0,"ring":"solid 2px / none"}
+    Tab {"what":"«r0»","in":false,"wide":false,"left":4,"right":-1,"sl":41,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Tab {"what":"Cancel","in":false,"wide":false,"left":4,"right":-1,"sl":41,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Tab {"what":"Delete project","in":false,"wide":false,"left":4,"right":-1,"sl":41,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Tab {"what":"Keep project","in":true,"wide":false,"left":29,"right":238,"sl":41,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Tab {"what":"Delete project and all data","in":true,"wide":false,"left":118,"right":24,"sl":41,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Tab (left frame)
+    Shift+Tab {"what":"Delete project and all data","in":true,"wide":false,"left":118,"right":24,"sl":41,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Shift+Tab {"what":"Keep project","in":true,"wide":false,"left":29,"right":238,"sl":41,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Shift+Tab {"what":"Delete project","in":false,"wide":false,"left":4,"right":-1,"sl":41,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Shift+Tab {"what":"Cancel","in":false,"wide":false,"left":4,"right":-1,"sl":41,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Shift+Tab {"what":"«r0»","in":false,"wide":false,"left":4,"right":-1,"sl":41,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Shift+Tab {"what":"FRAME","in":true,"wide":true,"left":-1,"right":-1,"sl":41,"sx":0,"st":0,"ring":"solid 2px / none"}
+    Shift+Tab (left frame)
+keyboard ex.expense-report-form
+    Tab {"what":"FRAME","in":true,"wide":true,"left":-1,"right":-1,"sl":0,"sx":0,"st":0,"ring":"solid 2px / none"}
+    Tab {"what":"«r4»","in":false,"wide":true,"left":4,"right":-66,"sl":16,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Tab {"what":"«r5»","in":false,"wide":true,"left":4,"right":-66,"sl":16,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Tab {"what":"«r6»","in":false,"wide":true,"left":4,"right":-66,"sl":16,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Tab {"what":"Save draft","in":false,"wide":true,"left":4,"right":-66,"sl":16,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Tab {"what":"Submit for approval","in":false,"wide":true,"left":4,"right":-66,"sl":16,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Tab (left frame)
+    Shift+Tab {"what":"Submit for approval","in":false,"wide":true,"left":4,"right":-66,"sl":16,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Shift+Tab {"what":"Save draft","in":false,"wide":true,"left":4,"right":-66,"sl":16,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Shift+Tab {"what":"«r6»","in":false,"wide":true,"left":4,"right":-66,"sl":16,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Shift+Tab {"what":"«r5»","in":false,"wide":true,"left":4,"right":-66,"sl":16,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Shift+Tab {"what":"«r4»","in":false,"wide":true,"left":4,"right":-66,"sl":16,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Shift+Tab {"what":"FRAME","in":true,"wide":true,"left":-1,"right":-1,"sl":16,"sx":0,"st":0,"ring":"solid 2px / none"}
+    Shift+Tab (left frame)
+keyboard ex.order-detail-summary
+    Tab {"what":"FRAME","in":true,"wide":true,"left":-1,"right":-1,"sl":0,"sx":0,"st":0,"ring":"solid 2px / none"}
+    Tab {"what":"Download invoice","in":true,"wide":false,"left":41,"right":4,"sl":4,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Tab {"what":"Start a return","in":true,"wide":false,"left":41,"right":4,"sl":4,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Tab (left frame)
+    Shift+Tab {"what":"Start a return","in":true,"wide":false,"left":41,"right":4,"sl":4,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Shift+Tab {"what":"Download invoice","in":true,"wide":false,"left":41,"right":4,"sl":4,"sx":0,"st":0,"ring":"solid 2px / rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"}
+    Shift+Tab {"what":"FRAME","in":true,"wide":true,"left":-1,"right":-1,"sl":4,"sx":0,"st":0,"ring":"solid 2px / none"}
+    Shift+Tab (left frame)
+frame keys ArrowRight: sl=25/25 pageY 1409->1409 | ArrowRight: sl=25/25 pageY 1409->1409 | End: sl=25/25 pageY 1409->1534 | Home: sl=25/25 pageY 1534->0 | ArrowLeft: sl=0/25 pageY 0->0 | ArrowDown: sl=0/25 pageY 0->40 | PageDown: sl=0/25 pageY 40->778 | Space: sl=0/25 pageY 778->1516
+frame focus by Tab {"isFrame":false,"focusVisible":false,"outline":"none 3px oklch(0.141 0.005 285.823)","offset":"0px","shadow":"none"}

@@ -1,0 +1,59 @@
+## M1 the footer is not built
+  6 failed, 1 passed
+  caught by: the invitation dialog draws its trigger, description, close control and action, each named
+  caught by: the dialog's action is its own: Send invitations dispatches send_invitations; the close control dispatches nothing
+  caught by: keyboard and dismissal: Cancel and Escape close the dialog and return focus to the trigger, which opens it again
+  caught by: a journey moves on through the dialog's own action
+  caught by: emphasis: a button the catalog calls default is not drawn as the primary one
+  caught by: every button drawn differently keeps its text legible where it is drawn
+## M2 never dismissed
+  1 failed, 6 passed
+  caught by: keyboard and dismissal: Cancel and Escape close the dialog and return focus to the trigger, which opens it again
+## M3 the trigger of an open dialog leaves focus where it is
+  1 failed, 6 passed
+  caught by: keyboard and dismissal: Cancel and Escape close the dialog and return focus to the trigger, which opens it again
+## M4 default drawn as the primary button again
+  1 failed, 6 passed
+  caught by: emphasis: a button the catalog calls default is not drawn as the primary one
+## M5 the description is not the accessible description
+  1 failed, 6 passed
+  caught by: the invitation dialog draws its trigger, description, close control and action, each named
+## M6 dismissing does not return focus to the trigger
+  1 failed, 6 passed
+  caught by: keyboard and dismissal: Cancel and Escape close the dialog and return focus to the trigger, which opens it again
+## R1 the close control dispatches the footer action too
+  2 failed, 5 passed
+  caught by: the dialog's action is its own: Send invitations dispatches send_invitations; the close control dispatches nothing
+  caught by: keyboard and dismissal: Cancel and Escape close the dialog and return focus to the trigger, which opens it again
+## R2 drawing the dialog takes focus
+  1 failed, 6 passed
+  caught by: the invitation dialog draws its trigger, description, close control and action, each named
+## R3 dismissed by removing it (what was chosen is lost)
+  1 failed, 6 passed
+  caught by: keyboard and dismissal: Cancel and Escape close the dialog and return focus to the trigger, which opens it again
+## R4 Escape does nothing
+  1 failed, 6 passed
+  caught by: keyboard and dismissal: Cancel and Escape close the dialog and return focus to the trigger, which opens it again
+## R5 the trigger does not say whether it is open
+  2 failed, 5 passed
+  caught by: the invitation dialog draws its trigger, description, close control and action, each named
+  caught by: keyboard and dismissal: Cancel and Escape close the dialog and return focus to the trigger, which opens it again
+## R6 the dialog starts closed
+  5 failed, 2 passed
+  caught by: the invitation dialog draws its trigger, description, close control and action, each named
+  caught by: the dialog's action is its own: Send invitations dispatches send_invitations; the close control dispatches nothing
+  caught by: a journey moves on through the dialog's own action
+  caught by: emphasis: a button the catalog calls default is not drawn as the primary one
+  caught by: every button drawn differently keeps its text legible where it is drawn
+## R7 outline loses its own ink
+  1 failed, 6 passed
+  caught by: every button drawn differently keeps its text legible where it is drawn
+## R8 the close control is not drawn
+  4 failed, 3 passed
+  caught by: the invitation dialog draws its trigger, description, close control and action, each named
+  caught by: the dialog's action is its own: Send invitations dispatches send_invitations; the close control dispatches nothing
+  caught by: keyboard and dismissal: Cancel and Escape close the dialog and return focus to the trigger, which opens it again
+  caught by: emphasis: a button the catalog calls default is not drawn as the primary one
+## R9 reopening leaves focus on the trigger
+  1 failed, 6 passed
+  caught by: keyboard and dismissal: Cancel and Escape close the dialog and return focus to the trigger, which opens it again

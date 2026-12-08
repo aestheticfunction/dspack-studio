@@ -1,0 +1,48 @@
+// A journey through the invitation dialog (default build), and the dialog at 390 px (with and without F1).
+const H = require('./lib.cjs');
+const build = process.argv[2];
+const log = async s => (await s.T('action-log').count()) ? (await s.T('action-log').innerText()).replace(/\s+/g, ' ') : '(no action log)';
+(async () => {
+  await H.run(build, { w: 1440, h: 900 }, async s => {
+    await H.newProject(s, 'shadcn', 'Invite journey');
+    await s.T('nav-preview').click();
+    await s.T('new-flow').click();
+    await s.T('flow-name').fill('Bring the team in');
+    await s.T('flow-step-surface').selectOption('ex.invite-teammates-dialog'); await s.T('flow-add-step').click();
+    await s.T('flow-step-title-0').fill('Invite the team'); await s.T('flow-step-advance-0').fill('send_invitations');
+    await s.T('flow-step-surface').selectOption('ex.order-detail-summary'); await s.T('flow-add-step').click();
+    await s.T('flow-step-title-1').fill('Review the order');
+    await s.T('flow-save').click(); await s.T('flow-navigator').waitFor();
+    await s.T('registry-shadcn').click(); await s.page.waitForTimeout(300);
+    const canvas = s.page.locator(H.CANVAS);
+    const st = async what => { const steps = await s.page.locator('[data-testid^="flow-step-step."]').evaluateAll(els => els.map(e => e.getAttribute('data-testid').replace('flow-step-step.', '') + (e.className.includes('st-btn--active') ? '*' : ''))); console.log('  ' + what.padEnd(46), '| steps', steps.join(' '), '| dialog', (await canvas.getByRole('dialog').count()) ? ((await canvas.getByRole('dialog').isVisible()) ? 'shown' : 'hidden') : 'absent', '| buttons', (await canvas.getByRole('button').allInnerTexts()).join(','), '| log:', await log(s)); };
+    await st('journey opened');
+    await canvas.getByRole('button', { name: 'Cancel', exact: true }).click(); await st('Cancel pressed');
+    await canvas.getByRole('button', { name: 'Invite people', exact: true }).click(); await st('trigger pressed');
+    await s.shot('dlg-journey-step1.jpg');
+    await canvas.getByRole('button', { name: 'Send invitations' }).click(); await s.page.waitForTimeout(300); await st('Send invitations pressed');
+    await s.shot('dlg-journey-step2.jpg');
+    await s.T('flow-step-step.invite-the-team').click(); await s.page.waitForTimeout(300); await st('back to step 1');
+    await canvas.getByRole('button', { name: 'Cancel', exact: true }).click(); await st('Cancel on return');
+    await s.T('flow-step-step.review-the-order').click(); await s.page.waitForTimeout(200);
+    await s.T('flow-step-step.invite-the-team').click(); await s.page.waitForTimeout(300); await st('away and back after Cancel');
+    await canvas.getByRole('button', { name: 'Send invitations' }).focus(); await s.page.keyboard.press('Enter'); await s.page.waitForTimeout(300); await st('Enter on Send invitations');
+    console.log('  focus after the step changed:', await s.page.evaluate(() => { const a = document.activeElement; return a.tagName + ' ' + (a.getAttribute('data-testid') || a.innerText || '').slice(0, 40); }));
+  });
+  for (const w of [390, 320]) await H.run(build, { w, h: 844, dsf: 2 }, async s => {
+    await H.preview(s, 'shadcn');
+    const canvas = await H.show(s, 'ex.invite-teammates-dialog');
+    console.log(`at ${w}px`, JSON.stringify(await H.measure(s)));
+    await canvas.scrollIntoViewIfNeeded();
+    await s.shot(`dlg-${build}-${w}-invite.jpg`, { clip: await canvas.boundingBox() });
+    const trigger = canvas.getByRole('button', { name: 'Invite people', exact: true });
+    await trigger.focus(); await s.page.keyboard.press('Enter'); await s.page.keyboard.press('Tab'); await s.page.keyboard.press('Tab');
+    const m1 = await H.measure(s);
+    const vis = await canvas.getByRole('button', { name: 'Send invitations' }).evaluate((b, sel) => { const f = document.querySelector(sel).getBoundingClientRect(), r = b.getBoundingClientRect(); return { focused: document.activeElement === b, left: Math.round(r.left - f.left), right: Math.round(f.right - r.right), inViewport: r.right <= innerWidth && r.left >= 0 }; }, H.CANVAS);
+    console.log('   Tab to Send invitations', JSON.stringify(vis), 'frame sl', m1.sl, 'page sx', m1.sx, 'page', m1.page);
+    await s.page.keyboard.press('Escape'); await s.page.waitForTimeout(200);
+    console.log('   dismissed', JSON.stringify(await H.measure(s)), 'focus', await s.page.evaluate(() => document.activeElement.innerText));
+    await s.page.keyboard.press('Enter'); await s.page.waitForTimeout(200);
+    console.log('   reopened ', JSON.stringify(await H.measure(s)), 'focus', await s.page.evaluate(() => document.activeElement.tagName));
+  });
+})();

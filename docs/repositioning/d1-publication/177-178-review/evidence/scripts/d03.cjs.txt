@@ -1,0 +1,17 @@
+// Every button on every shadcn/ui reference surface: how it is drawn. main vs corrected.
+const H = require('./lib.cjs');
+const build = process.argv[2];
+(async () => {
+  await H.run(build, { w: 1440, h: 900 }, async s => {
+    await H.preview(s, 'shadcn');
+    const ids = await H.surfaces(s);
+    for (const id of ids) {
+      const canvas = await H.show(s, id);
+      const rows = await canvas.evaluate(c => {
+        const lum = v => { const cv = document.createElement('canvas'); cv.width = cv.height = 1; const x = cv.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#fff'; x.fillRect(0, 0, 1, 1); x.fillStyle = v; x.fillRect(0, 0, 1, 1); const [r, g, b] = x.getImageData(0, 0, 1, 1).data; const f = u => { u /= 255; return u <= 0.03928 ? u / 12.92 : ((u + 0.055) / 1.055) ** 2.4; }; return { rgb: [r, g, b].join(','), L: 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b) }; };
+        return [...c.querySelectorAll('button')].map(b => { const cs = getComputedStyle(b); const bg = lum(cs.backgroundColor), ink = lum(cs.color); const ratio = (Math.max(bg.L, ink.L) + 0.05) / (Math.min(bg.L, ink.L) + 0.05); const treat = cs.backgroundColor.includes('0.21') || bg.L < 0.05 ? 'filled-dark' : parseFloat(cs.borderTopWidth) >= 1 ? 'outlined' : bg.L > 0.9 ? 'plain' : 'other'; return [(b.innerText || b.getAttribute('aria-label') || '').replace(/\s+/g, ' ').slice(0, 30), treat, 'bg ' + bg.rgb, 'ink ' + ink.rgb, 'border ' + cs.borderTopWidth, 'contrast ' + ratio.toFixed(2), b.getAttribute('aria-haspopup') ? 'trigger' : (b.closest('[role=alertdialog]') ? 'in alertdialog' : b.closest('[role=dialog]') ? 'in dialog' : '')].join('\t'); });
+      });
+      for (const r of rows) console.log(build + '\t' + id.replace('ex.', '') + '\t' + r);
+    }
+  });
+})();

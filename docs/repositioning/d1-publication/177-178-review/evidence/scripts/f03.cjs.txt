@@ -1,0 +1,31 @@
+// F1 touch: real touch sequences through CDP (touchStart, touchMove..., touchEnd), in a touch + mobile context.
+const H = require('./lib.cjs');
+const build = process.argv[2];
+const WIDE = ['ex.delete-project-confirmation', 'ex.expense-report-form', 'ex.order-detail-summary'];
+const state = s => s.page.evaluate(sel => { const f = document.querySelector(sel); return { sl: Math.round(f.scrollLeft), max: f.scrollWidth - f.clientWidth, st: f.scrollTop, sx: Math.round(window.scrollX), sy: Math.round(window.scrollY), vv: Math.round(visualViewport.pageLeft) }; }, H.CANVAS);
+async function swipe(cdp, page, x0, y0, dx, dy) {
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x0, y: y0 }] });
+  for (let i = 1; i <= 12; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x0 + dx * i / 12, y: y0 + dy * i / 12 }] }); await page.waitForTimeout(16); }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await page.waitForTimeout(700);
+}
+(async () => {
+  await H.run(build, { w: 390, h: 844, touch: true, mobile: true, dsf: 2 }, async s => {
+    await H.preview(s, 'shadcn');
+    const cdp = await s.ctx.newCDPSession(s.page);
+    for (const id of WIDE) {
+      const frame = await H.show(s, id);
+      await frame.evaluate(f => f.scrollIntoView({ block: 'start' })); await s.page.waitForTimeout(200);
+      const b = await frame.boundingBox(); const x = Math.round(b.x + b.width / 2), y = Math.round(Math.max(b.y, 0) + 200);
+      const s0 = await state(s);
+      await swipe(cdp, s.page, x + 100, y, -220, 0); const a = await state(s);
+      if (id === WIDE[0]) await s.shot('f1-touch-390-delete-project-swiped.jpg');
+      await swipe(cdp, s.page, x + 100, y, -220, 0); const a2 = await state(s);   // at its end: does the page move?
+      await swipe(cdp, s.page, x - 100, y, 220, 0); const z = await state(s);
+      await swipe(cdp, s.page, x, y + 100, 0, -200); const v = await state(s);     // vertical swipe starting on the frame
+      await swipe(cdp, s.page, x, y, 0, 200);
+      await swipe(cdp, s.page, x, y + 60, -150, -150); const dgl = await state(s);  // diagonal
+      console.log('touch', id, 'box', JSON.stringify({ x: Math.round(b.x), y: Math.round(b.y), w: b.width, h: Math.round(b.height) }), '\n   rest', JSON.stringify(s0), '\n   swipe left', JSON.stringify(a), '\n   swipe left again at end', JSON.stringify(a2), '\n   swipe right', JSON.stringify(z), '\n   swipe up on frame', JSON.stringify(v), '\n   diagonal', JSON.stringify(dgl));
+    }
+  });
+})();
