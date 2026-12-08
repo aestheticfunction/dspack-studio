@@ -1,0 +1,24 @@
+/** F1 probe (temporary): axe over Preview's canvas frame for the three wide shadcn/ui surfaces and Build's wide result, at 390 px. */
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+import { newProject, scriptedBuild } from "./support/composer-browser";
+const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+test("axe at 390 px", { timeout: 120_000 }, async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await newProject(page, "shadcn", "Axe");
+  await page.getByTestId("nav-preview").click();
+  await page.getByTestId("registry-shadcn").click();
+  const rows: string[] = [];
+  for (const id of ["ex.delete-project-confirmation", "ex.expense-report-form", "ex.order-detail-summary"]) {
+    await page.getByTestId(`surface-${id}`).click();
+    await expect.poll(() => page.locator('[data-project-canvas="composer"]').evaluate((f) => f.querySelectorAll("*").length)).toBeGreaterThan(5);
+    const r = await new AxeBuilder({ page }).include('[data-project-canvas="composer"]').withTags(TAGS).analyze();
+    rows.push(`${id}\tviolations ${r.violations.map((v) => `${v.id}(${v.nodes.length})`).join(", ") || "none"}\tscrollable-region-focusable: ${r.passes.some((p) => p.id === "scrollable-region-focusable") ? "pass" : r.inapplicable.some((p) => p.id === "scrollable-region-focusable") ? "inapplicable" : "not run"}`);
+  }
+  await page.getByTestId("nav-build").click();
+  await scriptedBuild(page, "destructive-action", "let people delete their project");
+  const r = await new AxeBuilder({ page }).include('[data-testid="build-canvas-1"]').withTags(TAGS).analyze();
+  rows.push(`build-canvas-1\tviolations ${r.violations.map((v) => `${v.id}(${v.nodes.length})`).join(", ") || "none"}\tscrollable-region-focusable: ${r.passes.some((p) => p.id === "scrollable-region-focusable") ? "pass" : r.inapplicable.some((p) => p.id === "scrollable-region-focusable") ? "inapplicable" : "not run"}`);
+  console.log("\n" + rows.join("\n"));
+});

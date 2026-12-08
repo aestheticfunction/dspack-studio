@@ -1,0 +1,14 @@
+// F1: what happens to focus when the frame stops overflowing while it holds focus.
+const H = require('./lib.cjs');
+(async () => { await H.run(process.argv[2], { w: 390, h: 844 }, async s => {
+  const p = s.page; await H.preview(s, 'shadcn'); await H.show(s, 'ex.delete-project-confirmation');
+  await p.locator(H.CANVAS).focus();
+  const st = () => p.evaluate(sel => { const f = document.querySelector(sel), a = document.activeElement; return { active: a === f ? 'frame' : a.tagName, tab: f.getAttribute('tabindex'), role: f.getAttribute('role'), over: f.scrollWidth - f.clientWidth }; }, H.CANVAS);
+  console.log('focused at 390', JSON.stringify(await st()));
+  await p.setViewportSize({ width: 1440, height: 900 }); await p.waitForTimeout(400);
+  console.log('after widening to 1440', JSON.stringify(await st()));
+  await p.keyboard.press('Tab');
+  console.log('next Tab lands on', await p.evaluate(sel => { const a = document.activeElement, f = document.querySelector(sel); return (f.contains(a) ? 'inside frame: ' : 'outside frame: ') + a.tagName + ' ' + (a.textContent || a.getAttribute('aria-label') || '').slice(0, 30); }, H.CANVAS));
+  await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(400);
+  console.log('back at 390', JSON.stringify(await st()));
+}); })();

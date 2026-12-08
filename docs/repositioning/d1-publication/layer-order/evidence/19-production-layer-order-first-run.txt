@@ -1,0 +1,39 @@
+
+Running 13 tests using 1 worker
+
+[1/13] [production] › e2e/composer-layer-order.spec.ts:34:1 › the document declares the five layers in the corrected order
+[2/13] [production] › e2e/composer-layer-order.spec.ts:40:1 › shadcn/ui's utilities draw a text field, a button, a card and its heading as shadcn/ui specifies
+[3/13] [production] › e2e/composer-layer-order.spec.ts:76:1 › the layer order changes shadcn/ui's canvas and nothing else on a shadcn/ui page
+[4/13] [production] › e2e/composer-layer-order.spec.ts:96:1 › the layer order changes nothing on Projects or on an Astryx surface in Preview
+  1) [production] › e2e/composer-layer-order.spec.ts:96:1 › the layer order changes nothing on Projects or on an Astryx surface in Preview 
+
+    Error: compareWithOrder: the page changed while it was compared (2 element(s) added, 0 removed); wait for it to settle first:
+      added main>div>header>p#availability-hub
+
+       at support/layer-order.ts:270
+
+      268 |     throw new Error(`compareWithOrder: the shipped order was not restored: ${said} "${restored}" after the comparison, where the shipped order gives "${expected.shipped}"`);
+      269 |   if (r.pageChange.added || r.pageChange.removed)
+    > 270 |     throw new Error(
+          |           ^
+      271 |       `compareWithOrder: the page changed while it was compared (${r.pageChange.added} element(s) added, ${r.pageChange.removed} removed); ` +
+      272 |         `wait for it to settle first:\n  ${r.pageChange.seen.join("\n  ")}`,
+      273 |     );
+        at compareWithOrder (/home/user/lo173/e2e/support/layer-order.ts:270:11)
+        at /home/user/lo173/e2e/composer-layer-order.spec.ts:100:20
+
+    Error Context: test-results/composer-layer-order-the-l-e9b74-n-Astryx-surface-in-Preview-production/error-context.md
+
+
+[5/13] [production] › e2e/composer-layer-order.spec.ts:122:1 › the @supports fallback path, emulated, leaves shadcn/ui's canvas as drawn: properties stays below utilities
+[6/13] [production] › e2e/composer-layer-order.spec.ts:183:1 › L1: the comparison restyles a page that nothing else restyles
+[7/13] [production] › e2e/composer-layer-order.spec.ts:190:1 › L2: every comparison proves, with a canary, that the order took effect and was undone
+[8/13] [production] › e2e/composer-layer-order.spec.ts:196:1 › L2: the comparison fails, and says why, when its order never takes effect
+[9/13] [production] › e2e/composer-layer-order.spec.ts:201:1 › L2: the comparison fails, and says why, when the shipped order is not restored
+[10/13] [production] › e2e/composer-layer-order.spec.ts:206:1 › L3 and L4: a value that moves on its own is reported, not counted, and the cascade's change on the same element still is
+[11/13] [production] › e2e/composer-layer-order.spec.ts:220:1 › L4: emulating the shipped order itself counts nothing
+[12/13] [production] › e2e/composer-layer-order.spec.ts:228:1 › L3: a value that moves on its own fails the comparison unless its element is named as moving, and only for its size
+[13/13] [production] › e2e/composer-layer-order.spec.ts:235:1 › the comparison fails, and says what, when the page adds or removes elements while it is read
+  1 failed
+    [production] › e2e/composer-layer-order.spec.ts:96:1 › the layer order changes nothing on Projects or on an Astryx surface in Preview 
+  12 passed (12.6s)

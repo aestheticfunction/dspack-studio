@@ -1,6 +1,6 @@
 # The stylesheet's cascade-layer order: a production rendering-fidelity correction
 
-**Status.** Proposed in its own pull request, for targeted independent acceptance before it merges. The owner authorized this correction in the V4.1 and C5 acceptance (decision 2, [v4.1/ACCEPTANCE.md](../v4.1/ACCEPTANCE.md)): "This is a rendering-fidelity correction, not authorization to activate the experimental workspace." It must be integrated before V5's visual baseline is set.
+**Status.** Proposed in its own pull request, for targeted independent acceptance before it merges. The V5 checkpoint review ([v5-review/REVIEW.md](../v5-review/REVIEW.md), section 2) accepted the production change as it stands, on four conditions for the comparison helper, L1 to L4, which the owner accepted. They are implemented in test code only (section 9), for targeted acceptance of L1 to L4 before this merges. The owner authorized this correction in the V4.1 and C5 acceptance (decision 2, [v4.1/ACCEPTANCE.md](../v4.1/ACCEPTANCE.md)): "This is a rendering-fidelity correction, not authorization to activate the experimental workspace." It must be integrated before V5's visual baseline is set.
 
 **In one sentence.** Composer's production stylesheet let Astryx's reset outrank every shadcn/ui utility, so shadcn/ui canvases drew without padding, borders, type sizes or button backgrounds; one `@layer` statement, declared before the stylesheets, puts shadcn/ui's utilities last and fixes that without changing anything outside shadcn/ui's canvases.
 
@@ -95,7 +95,7 @@ Both builds were served side by side and measured at 1440 and 390 px ([evidence/
 
 ### Guard 3. Astryx and the application's chrome do not change
 
-The comparison declares the previous order first in the running page, snapshots every element's computed style (custom properties aside), removes it, and lists every element that differs, with where it is: inside a shadcn/ui canvas, inside an Astryx canvas, or the chrome.
+The comparison declares the previous order first in the running page, snapshots every element's computed style (custom properties aside), removes it, and lists every element that differs, with where it is: inside a shadcn/ui canvas, inside an Astryx canvas, or the chrome. Section 9 describes how each comparison now proves that the order took effect and was undone.
 
 - **Projects** (default and experimental), **an Astryx surface in Preview** (`ex.signup-basic`), **the Sample's Astryx composition** and **its gallery**: no element differs.
 - **On a shadcn/ui page** (Preview, Build's starting points, the design system's examples): only shadcn/ui's canvases differ. Outside them, the only differences follow the canvas's content: a container's size, and the used position of what sits below it. Nothing about Astryx or the chrome is restyled.
@@ -187,6 +187,8 @@ Built before and after with `pnpm --filter composer build` ([evidence/7-default-
 
 ## 8. Evidence
 
+Sections 1 to 7 and their evidence (1 to 11) are as reviewed at `5b74274`. Section 9's evidence is 12 to 17.
+
 | File | What |
 |---|---|
 | [evidence/1-layer-order-spec-before.txt](evidence/1-layer-order-spec-before.txt) | Default spec on the build before the correction: fails |
@@ -200,5 +202,42 @@ Built before and after with `pnpm --filter composer build` ([evidence/7-default-
 | [evidence/9-web-layer-order-spec.txt](evidence/9-web-layer-order-spec.txt) | apps/web spec: 3 passed |
 | [evidence/10-accessibility-tree.txt](evidence/10-accessibility-tree.txt) | Accessibility tree and markup, 11 of 11 identical |
 | [evidence/11-guard1-values.txt](evidence/11-guard1-values.txt) | Guard 1's values, before and after, read from both builds |
+| [evidence/12-helper-controls-before.txt](evidence/12-helper-controls-before.txt) | The L1 to L4 controls against the previous helper: 7 of 7 fail |
+| [evidence/13-helper-page-change-before.txt](evidence/13-helper-page-change-before.txt) | The page-change control against the previous helper: fails |
+| [evidence/14-helper-mutations.txt](evidence/14-helper-mutations.txt) | Seven mutations of the hardened helper, each caught ([evidence/mutate.py](evidence/mutate.py)) |
+| [evidence/15-workspace-page-change.txt](evidence/15-workspace-page-change.txt) | What the page-change check found on Projects, before the spec waited for the showcase |
+| [evidence/16-workspace-spec-repeats.txt](evidence/16-workspace-spec-repeats.txt) | Workspace spec, hardened: 24 passed (6 repeats) |
+| [evidence/17-default-spec-repeats.txt](evidence/17-default-spec-repeats.txt) | Default spec, hardened, with the controls: 39 passed (3 repeats) |
 | `evidence/*.cjs` | The measurement and probe scripts (run against local builds; not part of any suite) |
 | `screens/before/`, `screens/after/` | Fourteen pairs, named the same in both folders: Preview at 1440 and 390, Build's canvas, the starting points, the gallery, the design system's examples, and F1 at 390 |
+
+## 9. The comparison helper, hardened (L1 to L4)
+
+The review found that Guard 3's comparison held in Composer by accident ([v5-review/REVIEW.md](../v5-review/REVIEW.md), section 2.2). Chromium does not restyle existing elements when a sheet holding only `@layer` statements is inserted or removed. It does when something else invalidates them, and Tailwind's `@property` rules happen to. On a page without them, the comparison would have reported "nothing changed" without comparing anything, and nothing would have said so. The owner accepted the review's four conditions. They change `e2e/support/layer-order.ts` and the two specs that use it, and nothing else: no production code, stylesheet or artifact.
+
+| | Condition | What the helper does now |
+|---|---|---|
+| **L1** | The inserted sheet carries `* {}` | The sheet is `@layer <order>;` and an empty `* {}`. Inserting and removing it restyles every element, with or without `@property` |
+| **L2** | A canary on every call | Before reading, the helper draws one element outside the page's body, styled by one rule in each of two layers. It chooses the first two of the page's layers that the emulated order swaps: `utilities` and `reset` for the previous order. It reads which rule wins under the shipped order, the emulated order and the shipped order again, and throws "did not take effect" or "not restored" unless each read is what that order gives. When the emulated order swaps nothing, all three reads must be the shipped winner |
+| **L3** | The unsettled filter, reported and constrained | A property counts only when the emulated read differs and the two shipped reads agree. Every value that differs between the two shipped reads is returned in `unsettled`, with its three reads and the properties it would otherwise have counted (`excluded`). The helper throws "moved on its own" unless the element matches a selector the caller passes in `opts.moving`, and only its size or position moved (`SIZE_ONLY`, `POSITION_ONLY`) |
+| **L4** | Positive and negative controls | Eight tests on a page of their own: the five layers declared as Composer declares them, no `@property` rule, and the canary. An element takes its padding from whichever of `reset` and `utilities` comes last and, in some tests, grows taller on every frame. Its padding is still counted while its height is reported and excluded. Emulating the shipped order counts nothing. The comparison fails, saying why, when its order is undone at once, when the shipped order is put back by the page, when an unnamed element moves, when a named element's colour moves, and when the page adds elements while it is read |
+
+**The page-change check, beyond L1 to L4.** The previous helper read the page's elements afresh for each snapshot and compared them by position, so an element added between reads would have misaligned the comparison silently. The three reads now cover one fixed list. The helper throws, naming what was added or removed, if that list changed while it was read. On its first runs this check found a real case ([evidence/15-workspace-page-change.txt](evidence/15-workspace-page-change.txt)). Projects' picture of the Sample (`figure#projects-showcase`) mounts after the application bar reports settled, so in 3 of 11 runs the Projects comparison started before the picture existed (the evidence holds the two batches that failed; a third, of 4, passed). The workspace spec now waits for the picture's three Astryx screens to be drawn, so they are compared too: none changes.
+
+**The real pages.** Every comparison on a real page now asserts the canary's reads (`utilities`, `reset`, `utilities`) and an empty `unsettled`. They are: Projects and an Astryx surface in Preview in the default build; Projects with its picture, the Sample's composition, its gallery, Build's starting points and the design system's examples in the experimental build. The shadcn/ui page in Preview adds the review's negative control: the shipped order, emulated, changes nothing. The `@supports` control's own inserted sheet carries `* {}` as well.
+
+**Failing first, and mutations.** The eight controls were committed first and failed against the previous helper: 7 of 7 L1 to L4 controls, and the page-change control ([evidence/12](evidence/12-helper-controls-before.txt), [evidence/13](evidence/13-helper-page-change-before.txt)). Then each safeguard was disabled in turn and the controls run ([evidence/14](evidence/14-helper-mutations.txt)):
+
+| Mutation | Caught by |
+|---|---|
+| M1: no `* {}` | Six controls, each failing with "did not take effect": without it the order never reaches this page |
+| M2: the emulated read unchecked | The order-never-takes-effect control |
+| M3: the restored read unchecked | The order-not-restored control |
+| M4: unsettled values counted | The self-moving positive control and the shipped-order negative control |
+| M5: unnamed moving elements allowed | The moving-element control |
+| M6: any property of a named element allowed | The moving-element control, on its colour case |
+| M7: page changes unchecked | The page-change control |
+
+**Results.** The default spec, 13 tests (Guards 1, 3 and 5 and the eight controls): 39 passed over 3 repeats ([evidence/17](evidence/17-default-spec-repeats.txt)). The workspace spec, 4 tests: 24 passed over 6 repeats ([evidence/16](evidence/16-workspace-spec-repeats.txt)). Both ran on local builds of this branch.
+
+**What this does not cover.** The helper compares elements, not their `::before` and `::after` boxes, as before. The canary proves that the order reached one element outside the body, drawn and restyled with the rest; it does not read every element twice. `opts.moving` is not used by any real-page spec today. When V5 takes this helper in place of its own change (`535bc90`), its workspace spec must wait for the examples list that was still loading in its CI run on `184bef8`. It may name that list as moving only if nothing but its size moves; elements added while it is read fail the comparison either way.

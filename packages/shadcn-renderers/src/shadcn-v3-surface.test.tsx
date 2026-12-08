@@ -31,11 +31,11 @@ const contract = read("../../contracts/shadcn-v3.dspack.json") as {
 };
 const profile = loadProfile(read("../../contracts/shadcn-v3.profile.json"));
 
-/** Emit one shipped example and index its A2UI components by id. */
-function emitExample(id: string): { byId: Map<string, any>; rootId: string } {
+/** Emit one shipped example (in A2UI 0.9.1 unless asked) and index its A2UI components by id. */
+function emitExample(id: string, a2uiVersion: "0.9.1" | "1.0" = "0.9.1"): { byId: Map<string, any>; rootId: string } {
   const example = contract.examples.find((e) => e.id === id);
   if (!example?.surface) throw new Error(`shipped example '${id}' not found in the shadcn/ui v3 contract`);
-  const { messages } = emitSurface(example.surface as never, contract as never, { profile });
+  const { messages } = emitSurface(example.surface as never, contract as never, { profile, a2uiVersion });
   const byId = new Map<string, any>();
   let rootId = "";
   for (const message of messages as Array<Record<string, any>>) {
@@ -74,8 +74,8 @@ function renderSurface(byId: Map<string, any>, rootId: string): string {
   return renderToStaticMarkup(createElement("div", null, build(rootId)));
 }
 
-const renderExample = (id: string) => {
-  const { byId, rootId } = emitExample(id);
+const renderExample = (id: string, a2uiVersion: "0.9.1" | "1.0" = "0.9.1") => {
+  const { byId, rootId } = emitExample(id, a2uiVersion);
   return renderSurface(byId, rootId);
 };
 
@@ -150,6 +150,95 @@ describe("shipped shadcn/ui v3 examples render their real content", () => {
     expect([...fallbacks]).toEqual(["Spinner"]);
     for (const name of ["Table", "Button", "AlertDialog", "Card", "Column", "Text", "Alert", "TextField"]) {
       expect(shadcnRegistry.custom[name]).toBeTypeOf("function");
+    }
+  });
+});
+
+/**
+ * THE DIALOG AND THE BUTTONS' EMPHASIS (the dialog-rendering correction). The catalog's Dialog carries a trigger, a
+ * description, a close control and a footer of actions besides its title and body; DialogRender drew the title and the
+ * body alone, so the invitation dialog had no button at all, and nothing a journey could move on with. And the
+ * catalog's Button carries the A2UI basic vocabulary (`default`, `primary`, `borderless`), into which the emitter
+ * projects shadcn/ui's variants; ButtonRender knew only the neutral catalog's names, so every shadcn/ui button was
+ * drawn as the primary one. Both A2UI versions, emitted from the same shipped example.
+ */
+const buttons = (html: string) => [...html.matchAll(/<button([^>]*)>([\s\S]*?)<\/button>/g)].map((m) => ({ attrs: m[1]!, text: text(m[2]!) }));
+const attr = (attrs: string, name: string) => attrs.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
+/** A button's own ink: one of the theme's text colours, set on the button itself. Without one it takes the colour of
+ *  whatever it is drawn in: "Open full profile", inside the Sheet the default build draws as a wireframe, came out in
+ *  the wireframe's pale ink, 1.32:1 on white. */
+const OWN_INK = /(^|\s)text-(foreground|primary-foreground|secondary-foreground|destructive-foreground)(\s|$)/;
+
+describe.each(["0.9.1", "1.0"] as const)("the dialog and the buttons' emphasis, A2UI %s", (version) => {
+  it("ex.invite-teammates-dialog: the trigger, the description, the close control and the footer's action are drawn", () => {
+    const html = renderExample("ex.invite-teammates-dialog", version);
+    // Every control the dialog declares, in the order a person meets them: the trigger, then the close control and
+    // the footer's action, in the footer.
+    expect(buttons(html).map((b) => b.text)).toEqual(["Invite people", "Cancel", "Send invitations"]);
+    const [trigger, close, send] = buttons(html);
+    // The trigger says what it opens, and that it is open.
+    expect(attr(trigger!.attrs, "aria-haspopup")).toBe("dialog");
+    expect(attr(trigger!.attrs, "aria-expanded")).toBe("true");
+    const dialog = html.match(/<div([^>]*role="dialog"[^>]*)>/)?.[1] ?? "";
+    expect(attr(dialog, "id"), "the trigger names the dialog it controls").toBe(attr(trigger!.attrs, "aria-controls"));
+    // The description is drawn, and is the dialog's accessible description.
+    const describedBy = attr(dialog, "aria-describedby");
+    expect(describedBy).toBeTruthy();
+    expect(text(html.match(new RegExp(`<p[^>]*id="${describedBy}"[^>]*>([\\s\\S]*?)</p>`))?.[1] ?? "")).toBe(
+      "Each person receives an email invitation that expires in seven days.",
+    );
+    // The close control and the footer's action are inside the dialog, after its body.
+    const panel = html.slice(html.indexOf('role="dialog"'));
+    expect(panel.indexOf("Email addresses")).toBeLessThan(panel.indexOf(">Cancel<"));
+    expect(panel.indexOf(">Cancel<")).toBeLessThan(panel.indexOf("Send invitations"));
+    // Emphasis: the close control is not the primary action; the footer's action, which declares no variant, is
+    // the catalog's default, primary.
+    expect(close!.attrs).not.toContain("bg-primary");
+    expect(send!.attrs).toContain("bg-primary");
+    // The trigger and the close control set their own ink, as the footer's action does.
+    for (const b of [trigger!, close!, send!]) expect(attr(b.attrs, "class"), b.text).toMatch(OWN_INK);
+  });
+
+  it("ex.expense-report-form: a `default` button is not drawn as the primary one", () => {
+    const html = renderExample("ex.expense-report-form", version);
+    const byText = new Map(buttons(html).map((b) => [b.text, b.attrs]));
+    // shadcn/ui's outline "Save draft" reaches the catalog as `default`; "Submit for approval" declares no variant,
+    // the catalog's default, `primary`.
+    expect(byText.get("Save draft")).toBeDefined();
+    expect(byText.get("Save draft")).not.toContain("bg-primary");
+    expect(byText.get("Save draft")).toContain("border-input");
+    expect(byText.get("Submit for approval")).toContain("bg-primary");
+  });
+});
+
+describe("the catalog's Button vocabulary keeps each emphasis distinct", () => {
+  const draw = (variant: string | undefined) => {
+    const Visual = (shadcnRegistry.custom as Record<string, any>).Button;
+    return renderToStaticMarkup(createElement(Visual, { props: { label: "Go", variant, action: () => {} }, buildChild: () => null, context: { componentModel: { id: "b" } } }));
+  };
+
+  it("shadcn/ui v3 (A2UI basic): default, primary and borderless are three different buttons; omitted is primary", () => {
+    const [def, primary, borderless] = ["default", "primary", "borderless"].map(draw);
+    expect(new Set([def, primary, borderless]).size).toBe(3);
+    expect(primary).toContain("bg-primary");
+    expect(def).not.toContain("bg-primary");
+    expect(borderless).not.toContain("bg-primary");
+    expect(borderless).not.toContain("border-input");
+    expect(draw(undefined)).toBe(primary);
+  });
+
+  it("the neutral catalog's names keep the emphasis they had: primary, secondary, ghost and destructive", () => {
+    const [primary, secondary, ghost, destructive] = ["primary", "secondary", "ghost", "destructive"].map(draw);
+    expect(new Set([primary, secondary, ghost, destructive]).size).toBe(4);
+    expect(primary).toContain("bg-primary");
+    expect(secondary).toContain("bg-secondary");
+    expect(ghost).toContain("hover:bg-accent");
+    expect(destructive).toContain("bg-destructive");
+  });
+
+  it("every emphasis sets its own ink, so none takes the colour of what it is drawn in", () => {
+    for (const variant of ["primary", "default", "borderless", "secondary", "ghost", "destructive", undefined]) {
+      expect(attr(buttons(draw(variant))[0]!.attrs, "class"), String(variant)).toMatch(OWN_INK);
     }
   });
 });

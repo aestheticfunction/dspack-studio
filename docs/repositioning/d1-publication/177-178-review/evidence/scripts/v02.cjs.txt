@@ -1,0 +1,24 @@
+// Escape inside the invitation dialog, drawn in the experimental build's corpus: who takes the key.
+const H = require('./lib.cjs');
+const build = process.argv[2];
+(async () => {
+  const init = `(() => { try { if (!localStorage.getItem('composer.experimental.workspace.onboarding')) localStorage.setItem('composer.experimental.workspace.onboarding', ${JSON.stringify(process.env.DISMISSED)}); } catch {} })()`;
+  await H.run(build, { w: 1440, h: 900, init }, async s => {
+    const p = s.page, T = s.T;
+    await p.waitForFunction(() => document.querySelector('[data-testid=app-bar]')?.getAttribute('data-settled') === 'true');
+    if (await T('app-bar').getAttribute('data-context') !== 'sample') { if (!(await T('nav-library').isVisible())) await T('nav-projects').click(); await T('nav-library').click(); }
+    await p.waitForFunction(() => document.querySelector('[data-testid=app-bar]')?.getAttribute('data-context') === 'sample');
+    if (await T('seg-compositions').getAttribute('aria-current') !== 'page') await T('seg-compositions').click();
+    if (await T('composition-library').getAttribute('data-library') !== 'open') await T('toggle-library').click();
+    await T('open-corpus').click(); await T('corpus').waitFor();
+    await T('corpus-reference').selectOption('shadcn');
+    await T('corpus-surface').selectOption('ex.invite-teammates-dialog'); await p.waitForTimeout(400);
+    const c = T('corpus-canvas');
+    const st = async l => console.log(`[${build}] ${l}: ` + JSON.stringify(await p.evaluate(() => { const c = document.querySelector('[data-testid=corpus-canvas]'); const d = c && c.querySelector('[role=dialog]'); const a = document.activeElement; return { corpusShown: !!document.querySelector('[data-testid=corpus]') && document.querySelector('[data-testid=corpus]').getClientRects().length > 0, dialogShown: !!d && getComputedStyle(d).display !== 'none', focus: a.tagName + ':' + (a.textContent || a.getAttribute('aria-label') || '').trim().slice(0, 18) }; })));
+    await st('opened');
+    if (!(await c.getByRole('button', { name: 'Cancel', exact: true }).count())) { console.log(`[${build}] no close control drawn (main)`); await c.getByRole('combobox').first().focus(); await p.keyboard.press('Escape'); await p.waitForTimeout(250); await st('Escape with focus in the dialog body'); return; }
+    await c.getByRole('button', { name: 'Send invitations', exact: true }).focus();
+    await p.keyboard.press('Escape'); await p.waitForTimeout(250); await st('Escape with focus on Send invitations');
+    await p.keyboard.press('Escape'); await p.waitForTimeout(250); await st('second Escape, focus on the trigger, dialog dismissed');
+  });
+})();

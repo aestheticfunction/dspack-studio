@@ -1,0 +1,39 @@
+/** Dialog correction probe (temporary, not committed): the invitation dialog in the experimental build's corpus, at
+ *  A2UI 0.9.1 and at 1.0: its parts, and what Send invitations writes in each version. */
+import { expect, test, type Page } from "@playwright/test";
+import { openCorpus, openSample } from "./workspace";
+
+const DISMISSED = "dismissed";
+async function open(page: Page, version: "0.9.1" | "1.0") {
+  await page.route("**/api/**", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "unavailable" }) }));
+  await page.addInitScript((v) => localStorage.setItem("composer.experimental.workspace.onboarding", v), DISMISSED);
+  if (version !== "0.9.1") await page.addInitScript((v) => sessionStorage.setItem("composer.experimental.workspace.a2uiVersion", v), version);
+  await page.goto("/");
+  await openSample(page);
+  await expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
+}
+
+for (const version of ["0.9.1", "1.0"] as const) {
+  test(`A2UI ${version}: the invitation dialog's parts, and Send invitations' message`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page, version);
+    await openCorpus(page);
+    await page.getByTestId("corpus-reference").selectOption("shadcn");
+    await page.getByTestId("corpus-surface").selectOption("ex.invite-teammates-dialog");
+    const canvas = page.getByTestId("corpus-canvas");
+    await expect(page.getByTestId("a2ui-version-select")).toHaveValue(version);
+    if (version === "1.0") await expect(canvas.locator("[data-a2ui-version]").first()).toHaveAttribute("data-a2ui-version", "1.0");
+    const dialog = canvas.getByRole("dialog", { name: "Invite people to Northwind" });
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveAccessibleDescription("Each person receives an email invitation that expires in seven days.");
+    await expect(canvas.getByRole("button")).toHaveText(["Invite people", "Cancel", "Send invitations"]);
+    await canvas.getByRole("button", { name: "Send invitations" }).click();
+    // The corpus shows the message the renderer wrote at 1.0 only (as composer-p2b's own corpus test expects); at
+    // 0.9.1 the dispatch is shown by the default build's spec (the action log: send_invitations).
+    const note = page.getByTestId("corpus-action");
+    if (version === "1.0") await expect(note).toBeVisible();
+    const text = (await note.count()) ? await note.innerText() : "(none shown at this version)";
+    console.log(`\n${version}: buttons Invite people | Cancel | Send invitations; corpus-action: ${text.replace(/\s+/g, " ").slice(0, 400)}`);
+    if (version === "1.0") expect(text).toContain('{"version":"1.0","action":{"name":"send_invitations"');
+  });
+}

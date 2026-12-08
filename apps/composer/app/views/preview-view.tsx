@@ -22,6 +22,7 @@ import { catalogBundle, downloadCatalog } from "../catalog-export";
 import { useComposer } from "../state";
 import { saveIssue } from "../save-outcome";
 import { ViewHeader } from "../ui";
+import { CanvasFrame } from "../canvas-frame";
 import { isPendingStep, mintStepId, missingSurfaceMessage, nextFlowId, pendingStepMessage, type Flow, type FlowStep } from "../flows";
 import { partitionSurfaces, surfaceEntriesById, surfaceTitle } from "../surface-identity";
 import {
@@ -342,9 +343,10 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
             Reference surface from {manifest?.name ?? "the design system"} — teaching material, not part of your project&rsquo;s work.
           </p>
         )}
-        <div
+        <CanvasFrame
           {...canvasScopeFor(activeRegistryId, canvasMode).attrs}
           data-project-canvas="composer"
+          label={`${titleOf(surf.name)} canvas`}
           style={{
             border: "1px solid var(--line)",
             borderRadius: 4,
@@ -359,7 +361,7 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
             messages={surf.messages!}
             onAction={handleAction}
           />
-        </div>
+        </CanvasFrame>
       </>
     );
     // Interface blocks (experimental): what the surface's block provenance

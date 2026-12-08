@@ -1,0 +1,15 @@
+The renderer chunk (451), main vs corrected: 681682 -> 683393 bytes (+1711).
+282 differences are a minified name only (the same code once names of one to three characters are set aside): the minifier renumbers the names that follow the ones the change added.
+12 differences are code, all of them in ButtonRender's variant table and DialogRender:
+  replace: «ghost:"hover:bg-accent hover:text-accent-foreground",» -> «outline:"border border-input bg-background text-foreground shadow-sm hover:bg-accent hover:text-accent-foreground",ghost:"text-foreground hover:bg-accent hover:text-accent-foreground",»
+  replace: «destructive:"destructive"}» -> «destructive:"destructive",default:"outline",borderless:"ghost"}»
+  replace: «n_={» -> «n_="inline-flex h-9 items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground",nH=e=>null!=e&&""!==e,n$={»
+  replace: «s="fullscreen"===n.variant;» -> «s=(0,r.useId)(),l=(0,r.useId)(),d="fullscreen"===n.variant,c=nH(n.triggerLabel),p=nH(n.description),u=nH(n.closeLabel),[h,m]=(0,r.useState)(!0),g=(0,r.useRef)(null),f=(0,r.useRef)(null),b=(0,r.useRef)(null),v=()=>{var e;let t=f.current;t&&(null!=(e=t.querySelector('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))?e:t).focus()};(0,r.useEffect)(()=>{var e;let t=b.current;b.current=null,"trigger"===t&&(null==(e=g.current)||e.focus()),"panel"===t&&v()},[h]);let y=()=>{c&&(b.current="trigger",m(!1))};»
+  insert: «» -> «i.jsxs)(i.Fragment,{children:[c&&(0,i.jsx)("button",{ref:g,type:"button",className:nC("mb-3",n_),"aria-haspopup":"dialog","aria-expanded":h,"aria-controls":l,onClick:()=>{if(h)return v();b.current="panel",m(!0)},children:String(n.triggerLabel)}),(0,»
+  insert: «» -> «ref:f,id:c?l:void 0,»
+  insert: «» -> «"aria-describedby":p?s:void 0,»
+  insert: «» -> «tabIndex:c?-1:void 0,onKeyDown:c?e=>{"Escape"===e.key&&c&&h&&(e.stopPropagation(),y())}:void 0,style:h?void 0:{display:"none"},»
+  replace: «s?"w-full":"max-w-lg"),children:[n.title&&(0,i.jsx)("div",» -> «d?"w-full":"max-w-lg"),children:[(n.title||p)&&(0,i.jsxs)("div",»
+  replace: «children:(0,» -> «children:[n.title&&(0,»
+  delete: «)}» -> «»
+  replace: «n.child?o(n.child):null]}» -> «p&&(0,i.jsx)("p",{id:s,className:"text-sm text-muted-foreground",children:String(n.description)})]}),n.child?o(n.child):null,(u||n.footer)&&(0,i.jsxs)("div",{className:"flex justify-end gap-2",children:[u&&(0,i.jsx)("button",{type:"button",className:n_,onClick:y,children:String(n.closeLabel)}),n.footer?o(n.footer):null]})]})]}»

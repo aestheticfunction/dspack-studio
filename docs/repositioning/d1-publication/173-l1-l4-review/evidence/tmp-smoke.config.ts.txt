@@ -1,0 +1,11 @@
+import { defineConfig } from "@playwright/test";
+import base from "./playwright.composer-smoke.config";
+export default defineConfig({
+  ...base,
+  retries: 0,
+  use: { ...base.use, launchOptions: { executablePath: "/opt/pw-browsers/chromium" } },
+  projects: [
+    { name: "composer-product", testMatch: ["composer-layer-order.spec.ts"] },
+    { name: "mut", testDir: "e2e/tmp-r173", testMatch: ["*.spec.ts"] },
+  ],
+});

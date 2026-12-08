@@ -1,0 +1,4 @@
+focused at 390 {"active":"frame","tab":"0","role":"region","over":67}
+after widening to 1440 {"active":"BODY","tab":null,"role":null,"over":0}
+next Tab lands on inside frame: INPUT 
+back at 390 {"active":"INPUT","tab":"0","role":"region","over":67}

@@ -33,6 +33,7 @@ import type { BuildTurn, FlowBuildState } from "../state";
 import { useComposer } from "../state";
 import { blockingFindings, surfaceEntriesById, surfaceTitle } from "../surface-identity";
 import { Eyebrow } from "../ui";
+import { CanvasFrame } from "../canvas-frame";
 import { GenerationAvailability } from "./availability";
 import { browserEmit } from "../validation";
 
@@ -259,14 +260,15 @@ function TurnCanvas({ turn }: { turn: BuildTurn }) {
   const registry = registryFor(registryId, emitted.catalog);
   const scope = canvasScopeFor(registryId);
   return (
-    <div
+    <CanvasFrame
       data-testid={`build-canvas-${turn.id}`}
       data-project-canvas="build"
       {...scope.attrs}
+      label={`Turn ${turn.id} result canvas`}
       style={{ border: "1px solid var(--line)", borderRadius: 4, padding: 16, marginTop: 8, background: scope.background }}
     >
       <A2uiCanvas catalog={emitted.catalog as never} registry={registry} messages={emitted.messages as never} onAction={() => undefined} />
-    </div>
+    </CanvasFrame>
   );
 }
 
