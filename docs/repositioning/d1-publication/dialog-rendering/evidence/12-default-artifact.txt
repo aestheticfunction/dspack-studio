@@ -1,0 +1,21 @@
+Default artifact, main (264c435) vs corrected (1a12ae4), each built with pnpm --filter composer build
+
+files: 30 before, 30 after
+byte-identical at the same path: 23
+
+only in before:
+  ./_next/static/chunks/451.7a183b919f63287f.js 681682 bytes
+  ./_next/static/chunks/webpack-18495a7671f52716.js 3587 bytes
+  ./_next/static/fkgDos64EI2wk5Q_w3OAb/_buildManifest.js 505 bytes
+  ./_next/static/fkgDos64EI2wk5Q_w3OAb/_ssgManifest.js 80 bytes
+only in after:
+  ./_next/static/JrKS2pHczHn_KhWBfWnD9/_buildManifest.js 505 bytes
+  ./_next/static/JrKS2pHczHn_KhWBfWnD9/_ssgManifest.js 80 bytes
+  ./_next/static/chunks/451.0122cb2dd0b1e2a4.js 683393 bytes
+  ./_next/static/chunks/webpack-312635a0a5ce7f57.js 3587 bytes
+same path, different bytes:
+  ./404.html 10065 -> 10065 bytes
+  ./index.html 7891 -> 7891 bytes
+  ./index.txt 4507 -> 4507 bytes
+
+stylesheets: before 1ff69b769a9ccfd3, after 1ff69b769a9ccfd3
