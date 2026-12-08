@@ -11,6 +11,18 @@
  * `label` rendered every shadcn/ui v3 button with no text at all, including
  * the "Cancel" on the flagship delete-confirmation surface. Both are honored:
  * a literal label when the catalog gives one, the built child otherwise.
+ *
+ * TWO CATALOGS, TWO VOCABULARIES FOR THE EMPHASIS. The neutral catalog names
+ * shadcn's own treatments (primary, secondary, ghost, destructive). shadcn/ui
+ * v3 carries A2UI's basic vocabulary instead, into which the emitter projects
+ * shadcn's six variants: `primary` (shadcn's default), `default` (outline,
+ * secondary and destructive) and `borderless` (ghost and link). Knowing only
+ * the neutral names drew every shadcn/ui v3 button as the primary one, a
+ * "Cancel" beside "Delete" included. `default` is drawn as shadcn's outline,
+ * the treatment most of the buttons it stands for have; `borderless` as ghost.
+ * Which of outline, secondary or destructive a `default` button was is not in
+ * what the emitter sends, so it cannot be drawn
+ * (docs/repositioning/d1-publication/dialog-rendering/DIALOG.md, section 4).
  */
 import type { FC } from "react";
 import { cva } from "class-variance-authority";
@@ -23,6 +35,7 @@ const buttonVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
+        outline: "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
       },
@@ -36,12 +49,15 @@ const buttonVariants = cva(
   },
 );
 
-/** Catalog variant -> shadcn variant. */
-const VARIANT: Record<string, "default" | "secondary" | "ghost" | "destructive"> = {
+/** Catalog variant -> shadcn variant: the neutral catalog's names, then A2UI basic's (shadcn/ui v3). An omitted
+ *  variant is the catalog's declared default, `primary`, in both. */
+const VARIANT: Record<string, "default" | "secondary" | "outline" | "ghost" | "destructive"> = {
   primary: "default",
   secondary: "secondary",
   ghost: "ghost",
   destructive: "destructive",
+  default: "outline",
+  borderless: "ghost",
 };
 const SIZE: Record<string, "default" | "sm" | "lg"> = { sm: "sm", md: "default", lg: "lg" };
 
