@@ -1,0 +1,70 @@
+/**
+ * The V5 review, condition V3: a wireframe in the workspace shows no component ids (honest-wireframe.tsx). shadcn/ui's
+ * Tabs is the one catalog entry whose values reference children; its sketch in the workspace shows each section's
+ * title and draws the panels as children, and never prints a panel's id or a section's key. The application's own
+ * wireframe, which the default build draws with, is unchanged.
+ */
+import { readFileSync } from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { wireframeRegistryFor } from "@dspack-studio/wireframe-renderers";
+import { registryFor as applicationRegistryFor } from "../../app/registries";
+import { PANELS, reshapeProps, slotsOf, withHonestWireframes } from "./honest-wireframe";
+import { registryFor } from "./registries";
+
+const catalog = (v: "v0_9_1" | "v1_0") => JSON.parse(readFileSync(new URL(`../../../../packages/contracts/out/catalog.shadcn-v3.${v}.json`, import.meta.url), "utf8"));
+
+/** The settings screen's Tabs, as the shadcn/ui contract's example emits it. */
+const tabs = {
+  sections: [
+    { title: "Overview", value: "overview", child: "card_5" },
+    { title: "Activity", value: "activity", child: "activity_col" },
+  ],
+  defaultValue: "overview",
+};
+
+const draw = (Component: unknown) =>
+  renderToStaticMarkup(
+    createElement(Component as never, {
+      props: tabs,
+      buildChild: (id: string) => createElement("em", { key: id, "data-panel": "" }, "a panel"),
+    }),
+  );
+
+describe.each(["v0_9_1", "v1_0"] as const)("an honest wireframe, shadcn/ui catalog %s", (v) => {
+  const cat = catalog(v);
+
+  it("reads which values reference a child from the catalog alone", () => {
+    expect(slotsOf(cat.components.Tabs)).toEqual([{ prop: "sections", child: "child", label: "title", keys: ["value"] }]);
+    // Nothing else in the catalog references a child from inside a value.
+    const others = Object.keys(cat.components).filter((n) => n !== "Tabs" && slotsOf(cat.components[n]).length > 0);
+    expect(others).toEqual([]);
+  });
+
+  it("keeps each section's title, makes the panels one child list, and drops the key that only names a section", () => {
+    const slots = slotsOf(cat.components.Tabs);
+    expect(reshapeProps(tabs, slots)).toEqual({ sections: [{ title: "Overview" }, { title: "Activity" }], [PANELS]: ["card_5", "activity_col"] });
+    // A value that names no section is content, and stays.
+    expect(reshapeProps({ ...tabs, defaultValue: "billing" }, slots).defaultValue).toBe("billing");
+  });
+
+  it("draws Tabs in the workspace with its titles and its panels, and no id or key", () => {
+    const html = draw(registryFor("shadcn", cat).custom.Tabs);
+    expect(html).toContain("Overview");
+    expect(html).toContain("Activity");
+    expect(html.match(/data-panel=""/g)?.length).toBe(2);
+    for (const raw of ["card_5", "activity_col", "overview", "activity\"", PANELS]) expect(html, raw).not.toContain(raw);
+  });
+
+  it("leaves the application's wireframe, and so the default build, as it was", () => {
+    const html = draw(applicationRegistryFor("shadcn", cat).custom.Tabs);
+    expect(html).toContain("card_5");
+    expect(registryFor("shadcn", cat).custom.Tabs).not.toBe(applicationRegistryFor("shadcn", cat).custom.Tabs);
+  });
+
+  it("returns a registry unchanged when nothing it draws as a wireframe references a child", () => {
+    const base = wireframeRegistryFor(cat);
+    expect(withHonestWireframes(base, cat, () => ["Button", "Card"])).toBe(base);
+  });
+});

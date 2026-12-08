@@ -6,7 +6,7 @@
  * Walk through it is operable. A screen the design system refuses now is not drawn: the reason is, in plain words.
  */
 import type { ReactNode } from "react";
-import { ScreenCanvas, refusalWords, type Drawn } from "./canvas";
+import { ScreenCanvas, drawnAs, refusalWords, wireframeWords, type Drawn } from "./canvas";
 import type { Screen } from "./screens";
 
 export function Artboard({
@@ -29,8 +29,15 @@ export function Artboard({
   width?: number;
   children?: ReactNode;
 }) {
+  // The V5 review, condition V3: a screen drawn partly or wholly as a wireframe says so above its artboard.
+  const wire = drawnAs(drawn, registryId);
   return (
-    <div className="bw-artboard" data-testid="bw-artboard" style={width ? { ["--bw-board" as string]: `${width}px` } : undefined}>
+    <div className="bw-artboard" data-testid="bw-artboard" data-drawn={wire ? (wire === "Drawn as a wireframe" ? "wireframe" : "partly-wireframe") : drawn?.ok ? "native" : undefined} style={width ? { ["--bw-board" as string]: `${width}px` } : undefined}>
+      {wire && (
+        <p className="bw-artboard__wire" data-testid="bw-artboard-wire">
+          {wireframeWords(wire, system)}
+        </p>
+      )}
       {drawn?.ok ? (
         <ScreenCanvas emitted={drawn.emitted} registryId={registryId} operable={operable} onAction={onAction} label={operable ? name : undefined} />
       ) : (

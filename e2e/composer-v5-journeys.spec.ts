@@ -784,7 +784,8 @@ test.describe("V5: progressive disclosure (section 11)", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await start(page);
     await newProject(page, "Export");
-    for (const view of ["nav-create", "nav-surfaces", "nav-preview", "nav-flows"] as const) {
+    // Build, and its two older pages (the V5 review, V1: Flows has no link from Build any more).
+    for (const view of ["nav-create", "nav-surfaces", "nav-preview"] as const) {
       await goToView(page, view);
       await expect(page.getByTestId("export-catalog"), view).toHaveCount(0);
     }

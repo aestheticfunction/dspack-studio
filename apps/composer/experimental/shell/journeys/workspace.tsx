@@ -20,13 +20,14 @@ import { useComposer, type BuildTurn } from "../../../app/state";
 import { useLayout, useModalSheet, usePageTop, useSheetEscape, useTallEnough } from "../../workspace/frame";
 import { BuildStudio, type StudioSeed } from "../build-studio";
 import { Artboard, ScreenLine } from "./artboard";
-import { Inspector } from "./inspector";
+import { OLDER_PAGES } from "../places";
+import { Inspector, Technical } from "./inspector";
 import { JourneyStage } from "./journey-stage";
 import { journeyMeta, uniqueJourneyName } from "./model";
 import { useScreens, type Screen } from "./screens";
 import { keepSelection, lastSelection, type Mode, type Selection, type Stop } from "./selection";
 import { alreadyKept, discard, isDiscarded, keepable, notKept, settled, useDiscardVersion } from "./unkept";
-import { LazyThumb, useRegistryId } from "./canvas";
+import { LazyThumb, drawnAs, useRegistryId } from "./canvas";
 import { WORKSPACE_CSS } from "./workspace-css";
 
 type Panel = "list" | "inspector";
@@ -354,6 +355,22 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
           </ul>
         </details>
       )}
+
+      {/* The V5 review, condition V1: Build's older pages are not on a toolbar; the two that still hold what Build does
+          not show are opened from here. */}
+      <Technical testId="bw-older-pages">
+        <p className="bw-older__lead">Two older pages hold what Build does not show yet.</p>
+        <ul className="bw-plain bw-older">
+          {OLDER_PAGES.map((p) => (
+            <li key={p.id}>
+              <button type="button" className="bw-link" onClick={() => onNavigate(p.id)} data-testid={p.testId}>
+                {p.action}
+              </button>
+              <span className="bw-older__holds">{p.holds}</span>
+            </li>
+          ))}
+        </ul>
+      </Technical>
     </aside>
   );
 
@@ -590,6 +607,8 @@ function PanelToggle({ which, open, controls, onToggle, refFor }: { which: Panel
 }
 
 function ScreenItem({ screen, registryId, current, onChoose, testId, example }: { screen: Screen; registryId: string | undefined; current: boolean; onChoose: () => void; testId: string; example?: boolean }) {
+  // The V5 review, condition V3: a screen drawn partly or wholly as a wireframe says so, as Compositions' gallery does.
+  const wire = drawnAs(screen.drawn, registryId);
   return (
     <li className="bw-item bw-item--screen">
       <button type="button" className="bw-item__go" aria-current={current || undefined} onClick={onChoose} data-testid={testId}>
@@ -598,7 +617,18 @@ function ScreenItem({ screen, registryId, current, onChoose, testId, example }: 
         </span>
         <span className="bw-item__text">
           <span className="bw-item__name">{screen.name}</span>
-          {example ? <span className="bw-item__meta">Example{screen.purpose ? ` · ${screen.purpose}` : ""}</span> : !screen.drawn.ok ? <span className="bw-item__meta bw-item__meta--warn">Doesn’t pass the rules now</span> : null}
+          {example ? (
+            <span className="bw-item__meta">
+              Example{screen.purpose ? ` · ${screen.purpose}` : ""}
+              {wire ? ` · ${wire}` : ""}
+            </span>
+          ) : !screen.drawn.ok ? (
+            <span className="bw-item__meta bw-item__meta--warn">Doesn’t pass the rules now</span>
+          ) : wire ? (
+            <span className="bw-item__meta" data-testid={`${testId}-wire`}>
+              {wire}
+            </span>
+          ) : null}
         </span>
       </button>
     </li>

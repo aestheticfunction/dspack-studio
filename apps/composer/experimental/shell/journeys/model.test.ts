@@ -23,6 +23,7 @@ import {
   walkEndSentence,
   walkNext,
   walkPosition,
+  wireframedSentence,
 } from "./model";
 
 /** An A2UI 0.9 message stream holding these components, as the browser emits them. */
@@ -108,8 +109,8 @@ describe("what moves a step on (V5.0 D2)", () => {
     const m = movesOnRows(screen({ id: "t", component: "Text", text: "Hello" }), undefined);
     expect(m.rows).toEqual([]);
     expect(m.none).toBe(true);
+    expect(m.wireframed).toEqual([]);
   });
-
   it("keeps a stale name, shows it, and drops it only when someone removes it", () => {
     const m = movesOnRows(screen({ id: "b", component: "Button", label: "Next", action: { event: { name: "next" } } }), ["continue", "next"]);
     expect(m.stale).toEqual(["continue"]);
@@ -126,6 +127,61 @@ describe("what moves a step on (V5.0 D2)", () => {
     expect(toggleMovesOn(undefined, "save", true)).toEqual(["save"]);
     expect(toggleMovesOn(["save"], "save", true)).toEqual(["save"]);
     expect(toggleMovesOn(["save", "next"], "save", false)).toEqual(["next"]);
+  });
+});
+
+describe("the V5 review, condition V3: only a control the design system draws can move a step on", () => {
+  // The invitation dialog, as a project whose design system has no drawing for any of it shows it: every control is a
+  // disabled wireframe sketch.
+  const invitation = screen(
+    { id: "root", component: "Dialog", triggerLabel: "Invite people", closeLabel: "Cancel", child: "send" },
+    { id: "send", component: "Button", label: "Send invitations", action: { event: { name: "send_invitations" } } },
+  );
+
+  it("offers no row for a control drawn as a wireframe, and names it as such instead", () => {
+    const m = movesOnRows(invitation, [], new Set(["Dialog", "Button"]));
+    expect(m.rows).toEqual([]);
+    expect(m.wireframed).toEqual([{ name: "send_invitations", words: ["Send invitations"], checked: false }]);
+    // Something on the screen does send: it just can't be pressed here, which the wireframe sentence says.
+    expect(m.none).toBe(false);
+    // A dialog drawn as a wireframe has no opener or close to press, so nothing says it opens or closes one.
+    expect(m.unable).toEqual([]);
+  });
+
+  it("keeps a name ticked earlier as ticked, not as gone from the screen, and moves nothing on with it", () => {
+    const m = movesOnRows(invitation, ["send_invitations"], new Set(["Dialog", "Button"]));
+    expect(m.wireframed).toEqual([{ name: "send_invitations", words: ["Send invitations"], checked: true }]);
+    expect(m.stale).toEqual([]);
+    const invite = { id: "ex.invite", name: "Invite a teammate", intent: "", purpose: "", surface: {}, reference: false, drawn: { ok: true as const, emitted: { messages: invitation, catalog: {} } } };
+    expect(movesOnWords(step({ advanceOn: ["send_invitations"] }), { ...invite, wireframed: new Set(["Dialog", "Button"]) })).toBe("Next moves on");
+    // Where the design system draws it, the same name is a ticked row again.
+    expect(movesOnWords(step({ advanceOn: ["send_invitations"] }), { ...invite, wireframed: new Set<string>() })).toBe("Moves on: “Send invitations”");
+  });
+
+  it("keeps a row whose name a drawn control also sends, in the drawn control's words only", () => {
+    const m = movesOnRows(
+      screen(
+        { id: "a", component: "Button", label: "Save", action: { event: { name: "save" } } },
+        { id: "b", component: "Toolbar", label: "Save from the toolbar", action: { event: { name: "save" } } },
+      ),
+      ["save"],
+      new Set(["Toolbar"]),
+    );
+    expect(m.rows).toEqual([{ name: "save", words: ["Save"], checked: true }]);
+    expect(m.wireframed).toEqual([]);
+  });
+
+  it("reads the same screen apart for each set of wireframed names", () => {
+    const drawn = movesOnRows(invitation, []);
+    const sketched = movesOnRows(invitation, [], new Set(["Dialog", "Button"]));
+    expect(drawn.rows.map((r) => r.name)).toEqual(["send_invitations"]);
+    expect(drawn.unable).toEqual(["Cancel", "Invite people"]);
+    expect(sketched.rows).toEqual([]);
+  });
+
+  it("says in one sentence that a wireframe can't be pressed, and that only Next moves on when nothing else can", () => {
+    expect(wireframedSentence(["Send invitations"], true)).toBe("“Send invitations” is drawn as a wireframe here, so it can’t be pressed: only Next moves on.");
+    expect(wireframedSentence(["Save", "Export"], false)).toBe("“Save” and “Export” are drawn as a wireframe here, so they can’t be pressed.");
   });
 });
 
@@ -258,7 +314,7 @@ describe("V5-2: adding, removing and showing steps", () => {
 
   it("names each step and its state as the strip and Outline show it", () => {
     const drawn = { ok: true as const, emitted: { messages: [], catalog: {} } };
-    const invite = { id: "ex.invite", name: "Invite a teammate", intent: "", purpose: "", surface: {}, reference: false, drawn };
+    const invite = { id: "ex.invite", name: "Invite a teammate", intent: "", purpose: "", surface: {}, reference: false, drawn, wireframed: new Set<string>() };
     const screens = { kept: [invite], examples: [], byId: new Map([["ex.invite", invite]]) };
     const views = stepViews(three, screens);
     expect(views.map((v) => [v.state, v.name, v.own])).toEqual([
@@ -279,7 +335,7 @@ describe("V5-3: what a card says moves its step on", () => {
     { id: "later", component: "Button", label: "Invite later", action: { event: { name: "invite_later" } } },
   );
   const drawn = { ok: true as const, emitted: { messages, catalog: {} } };
-  const invite = { id: "ex.invite", name: "Invite a teammate", intent: "", purpose: "", surface: {}, reference: false, drawn };
+  const invite = { id: "ex.invite", name: "Invite a teammate", intent: "", purpose: "", surface: {}, reference: false, drawn, wireframed: new Set<string>() };
 
   it("names the ticked rows in their quoted words, or says Next moves on", () => {
     expect(movesOnWords(step({ advanceOn: ["send_invitations"] }), invite)).toBe("Moves on: “Send invitations”");

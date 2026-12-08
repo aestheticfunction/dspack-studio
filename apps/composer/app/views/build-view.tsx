@@ -707,7 +707,7 @@ export function TurnBlock({ turn, intoFlowStep }: { turn: BuildTurn; intoFlowSte
           <p data-testid={`build-already-${turn.id}`} style={{ fontSize: 12, color: "var(--fg-dim)", margin: 0 }}>
             Already in your project as {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? (already.name ? <>&ldquo;{already.name}&rdquo;</> : "one of its screens") : already.name ? <>&ldquo;{already.name}&rdquo; </> : null}
             {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? null : <code>{already.id}</code>}. A demo replay of it adds nothing new, so nothing is saved.
-            {binding ? " The flow step can show the existing surface." : ""}
+            {binding ? (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? " The journey step can show the existing screen." : " The flow step can show the existing surface.") : ""}
           </p>
           {binding && (
             <button
@@ -717,7 +717,7 @@ export function TurnBlock({ turn, intoFlowStep }: { turn: BuildTurn; intoFlowSte
               onClick={() => void acceptBuildTurn(turn.id, undefined, binding)}
               data-testid={`build-accept-${turn.id}`}
             >
-              Use it for this flow step
+              {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? "Use it for this journey step" : "Use it for this flow step"}
             </button>
           )}
         </div>
@@ -736,11 +736,12 @@ export function TurnBlock({ turn, intoFlowStep }: { turn: BuildTurn; intoFlowSte
             <button
               className="st-btn"
               disabled={locked}
-              aria-label={`Accept turn ${turn.id} into the project${exampleId ? ` with id ${exampleId}` : ""}`}
+              // The V5 review, condition V1: in the workspace the button's words are its name, and they say keep, as the list does.
+              aria-label={process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? undefined : `Accept turn ${turn.id} into the project${exampleId ? ` with id ${exampleId}` : ""}`}
               onClick={() => void acceptBuildTurn(turn.id, exampleId.trim() || undefined, binding)}
               data-testid={`build-accept-${turn.id}`}
             >
-              {turn.modelRef === "scripted" ? "Add this sample to project" : "Add to project"}
+              {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? (turn.modelRef === "scripted" ? "Keep this sample" : "Keep this screen") : turn.modelRef === "scripted" ? "Add this sample to project" : "Add to project"}
             </button>
           </div>
           <p data-testid={`build-accept-note-${turn.id}`} style={{ fontSize: 12, color: "var(--fg-dim)", marginTop: 6 }}>
@@ -761,9 +762,11 @@ export function TurnBlock({ turn, intoFlowStep }: { turn: BuildTurn; intoFlowSte
               ? "Saves this surface into your repository's contract on disk."
               : isExample
                 ? "Kept for this session only — duplicate this example into your projects to keep what you build."
-                : "Saves this surface to your project in your browser — it appears in Preview, Surfaces, and any flow you compose, and it becomes context the next build learns from."}
+                : process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1"
+                  ? "Saves this screen to your project in your browser: it appears in Build\u2019s list, ready to put into a journey, and it becomes context the next build learns from."
+                  : "Saves this surface to your project in your browser — it appears in Preview, Surfaces, and any flow you compose, and it becomes context the next build learns from."}
             {!intoFlowStep && turn.flowStepHint && (
-              <> Accepting also points flow step &ldquo;{turn.flowStepHint.title}&rdquo; at this surface.</>
+              process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? <> Keeping it also puts it into journey step &ldquo;{turn.flowStepHint.title}&rdquo;.</> : <> Accepting also points flow step &ldquo;{turn.flowStepHint.title}&rdquo; at this surface.</>
             )}
           </p>
         </div>
@@ -968,10 +971,10 @@ export function BuildView({ onNavigate }: { onNavigate?: (view: "surfaces" | "va
                     className="st-link"
                     style={{ marginLeft: 8, fontSize: 12 }}
                     onClick={() => onNavigate("surfaces")}
-                    title={`Open Surfaces, where “${group[0].title}” is listed`}
+                    title={process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? `Open the surface editor, where “${group[0].title}” is listed` : `Open Surfaces, where “${group[0].title}” is listed`}
                     data-testid={`build-blocker-open-${id}`}
                   >
-                    open in Surfaces
+                    {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? "open in the surface editor" : "open in Surfaces"}
                   </button>
                 )}
                 {group.map((b, i) => (

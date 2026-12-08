@@ -172,6 +172,7 @@ export function BuildStudio({
   }, [intoStepKey]);
   useEffect(() => onIntoStep?.(intoFlowStep), [intoFlowStep, onIntoStep]);
 
+  const focusBox = useRef<"surface" | "flow" | null>(null);
   // V5: the workspace's New… and a waiting step's "Build this screen" start the studio here, with focus where typing
   // starts. A screen opens the starting points beside the request; a waiting step's sentence is put in the request and
   // the next Keep is pointed at that step.
@@ -185,10 +186,30 @@ export function BuildStudio({
         setOptionsOpen(true);
       } else setMoreOpen(true);
     }
-    requestAnimationFrame(() => (seed.kind === "flow" ? goalRef : promptRef).current?.focus());
+    focusBox.current = seed.kind;
     // A new nonce is a new request; the rest of the seed comes with it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [seed?.nonce]);
+
+  // The V5 review, condition V2: the request box takes focus, in view, once it is drawn. A journey's box is drawn only
+  // after the kind changes, a render later than the seed, so the focus waits for that render rather than a frame;
+  // without a model the box can sit below the starting points, so it is brought into view as it takes focus.
+  useEffect(() => {
+    const want = focusBox.current;
+    if (!want) return;
+    if (!readiness.ready) {
+      focusBox.current = null;
+      return;
+    }
+    const box = (want === "flow" ? goalRef : promptRef).current;
+    if (!box) return;
+    focusBox.current = null;
+    // A frame later, as before, so what the seed opened beside the box (the starting points, Options) is laid out.
+    requestAnimationFrame(() => {
+      box.focus();
+      box.scrollIntoView({ block: "nearest" });
+    });
+  });
 
   if (!readiness.ready) return <BuildView onNavigate={onNavigate} />;
 
@@ -386,15 +407,13 @@ export function BuildStudio({
               Where your work goes next
             </p>
             <p className="bs-tour__text">
-              Screens you keep are in Surfaces, to preview or to put into a journey. When a screen is worth reusing, start a composition for it in Compositions: an
-              agent fills it with different data, and each version is approved before agents use it.
+              Screens you keep are in Build&rsquo;s list, beside your journeys: choose one to see it on the stage, or put it into a journey. When a screen is
+              worth reusing, start a composition for it in Compositions: an agent fills it with different data, and each version is approved before agents use
+              it.
             </p>
             <div className="bs-tour__actions">
               <button type="button" className="sh-btn" onClick={() => onNavigate("compositions")} data-testid="build-tour-compositions">
                 Open Compositions
-              </button>
-              <button type="button" className="sh-btn sh-btn--quiet" onClick={() => onNavigate("surfaces")} data-testid="build-tour-surfaces">
-                Open Surfaces
               </button>
             </div>
           </>
@@ -778,7 +797,7 @@ export function BuildStudio({
                 3
               </span>
               <p className="bs-intro__title">Keep what&rsquo;s right</p>
-              <p className="bs-intro__text">Accept a result to add it to the project&rsquo;s surfaces. Nothing is kept until you do.</p>
+              <p className="bs-intro__text">Keep a result to add it to the project&rsquo;s screens. Nothing is kept until you do.</p>
             </li>
           </ol>
           {tourStarter && !tour && (

@@ -314,12 +314,12 @@ test.describe("K5: a new result comes into view and takes focus", () => {
 });
 
 test.describe("Refinements", () => {
-  test("Build's views are a named landmark, and its controls are 44 px on a phone", async ({ page }) => {
+  test("Build's controls are 44 px on a phone, and it has no toolbar of older views (the V5 review, V1)", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await start(page);
     await newProject(page, "Targets");
-    await expect(page.getByRole("navigation", { name: "Build views" })).toBeVisible();
-    for (const id of ["nav-create", "build-kind-screen", "build-kind-flow", "build-model", "build-settings", "availability-settings"]) {
+    await expect(page.getByRole("navigation", { name: "Build views" })).toHaveCount(0);
+    for (const id of ["build-kind-screen", "build-kind-flow", "build-model", "build-settings", "availability-settings"]) {
       const box = await page.getByTestId(id).boundingBox();
       expect(box!.height, `${id} is at least 44 px tall`).toBeGreaterThanOrEqual(44);
     }

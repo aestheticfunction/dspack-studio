@@ -9,11 +9,13 @@
  *   or on one an existing `terminal` marks. No control writes `terminal`.
  * - Controls that send nothing are named as unable to move on; a screen with nothing to press says only Next moves on.
  * - A stale name (lint `unknown-action`) is shown with Remove, the only way one leaves `advanceOn`.
+ * - The V5 review, condition V3: a control drawn as a wireframe can't be pressed, so it is named as such and is never a
+ *   row; a name ticked earlier stays, with Remove, and is a row again wherever the design system draws its control.
  * - Action names themselves are shown only under Technical details (inspector.tsx).
  */
 import { useRef } from "react";
 import type { FlowStep } from "@dspack-studio/composer-core";
-import { nameInWords, quoted, removeStaleName, toggleMovesOn, unableSentence, type MovesOn } from "./model";
+import { nameInWords, quoted, removeStaleName, toggleMovesOn, unableSentence, wireframedSentence, type MovesOn } from "./model";
 
 export function MovesOnField({ step, number, total, moves, titleId, onSave }: { step: FlowStep; number: number; total: number; moves: MovesOn | null; titleId: string; onSave: (patch: Partial<FlowStep>) => Promise<void> }) {
   const heading = useRef<HTMLHeadingElement>(null);
@@ -43,7 +45,33 @@ export function MovesOnField({ step, number, total, moves, titleId, onSave }: { 
         </ul>
       )}
       {moves.none && <p className="bw-dim">Nothing on this screen sends anything, so only Next moves on.</p>}
+      {moves.wireframed.length > 0 && (
+        <p className="bw-dim" data-testid="bw-moves-on-wireframed">
+          {wireframedSentence(
+            moves.wireframed.flatMap((r) => r.words),
+            moves.rows.length === 0,
+          )}
+        </p>
+      )}
       {moves.unable.length > 0 && <p className="bw-dim">{unableSentence(moves.unable)}</p>}
+      {moves.wireframed
+        .filter((row) => row.checked)
+        .map((row) => (
+          <div className="bw-stale" key={row.name} data-testid="bw-moves-on-wireframed-ticked">
+            <p>{quoted(row.words)} was chosen to move this step on, but it can’t be pressed here.</p>
+            <button
+              type="button"
+              className="sh-btn sh-btn--quiet"
+              aria-label={`Remove ${quoted(row.words)}`}
+              onClick={async () => {
+                await save(removeStaleName(step.advanceOn, row.name));
+                requestAnimationFrame(() => heading.current?.focus());
+              }}
+            >
+              Remove
+            </button>
+          </div>
+        ))}
       {moves.stale.map((name) => {
         const words = nameInWords(name);
         return (

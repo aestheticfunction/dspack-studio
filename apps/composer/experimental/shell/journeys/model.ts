@@ -6,6 +6,8 @@
  * - D2: what moves a step on is read from the screen's own emitted messages, one row per action name, labelled with
  *   the words of every control that sends it; controls that send nothing are named as unable to move on; a name the
  *   screen no longer sends is kept and shown until someone removes it.
+ * - The V5 review, condition V3: only a control the design system draws can be pressed. One drawn as a wireframe is a
+ *   disabled sketch, so it is never a row; it is named as drawn as a wireframe, and a name ticked earlier is kept.
  * - D3: there is no end marker to set. The last step in order is the end; an existing `terminal` is honoured.
  * - D5: waiting, removed and refused steps; unique new names; existing duplicates told apart, never renamed.
  */
@@ -119,6 +121,9 @@ export interface MovesOn {
   stale: string[];
   /** Nothing on the screen sends anything: only Next moves on. */
   none: boolean;
+  /** Actions sent only by controls drawn as a wireframe here (the V5 review, V3): they can't be pressed, so they are
+   * not rows. A name ticked earlier stays ticked, shown with Remove, and is a row again where it is drawn. */
+  wireframed: MovesOnRow[];
 }
 
 type Component = Record<string, unknown> & { id?: string; component?: unknown };
@@ -182,36 +187,48 @@ function actionName(c: Component): string | null {
   return typeof name === "string" && name ? name : null;
 }
 
+const NO_NAMES: ReadonlySet<string> = new Set();
+
 /**
  * The rows the Inspector shows for one screen. An AlertDialog sends one action, its confirmation; its trigger and
- * cancel send nothing. A Dialog's trigger and close send nothing.
+ * cancel send nothing. A Dialog's trigger and close send nothing. `wireframed` holds the component names drawn as a
+ * wireframe here (screens.ts): their controls are disabled sketches, so what only they send is not a row.
  */
-export function movesOnRows(messages: unknown[], advanceOn: readonly string[] | undefined): MovesOn {
-  const { rows, unable } = sentBy(messages);
+export function movesOnRows(messages: unknown[], advanceOn: readonly string[] | undefined, wireframed: ReadonlySet<string> = NO_NAMES): MovesOn {
+  const { rows, unable, sketched } = sentBy(messages, wireframed);
   const ticked = new Set(advanceOn ?? []);
   return {
     rows: [...rows].map(([name, words]) => ({ name, words, checked: ticked.has(name) })),
     unable,
-    stale: (advanceOn ?? []).filter((n) => !rows.has(n)),
-    none: rows.size === 0,
+    stale: (advanceOn ?? []).filter((n) => !rows.has(n) && !sketched.has(n)),
+    none: rows.size === 0 && sketched.size === 0,
+    wireframed: [...sketched].map(([name, words]) => ({ name, words, checked: ticked.has(name) })),
   };
 }
 
-/** What a screen's controls send, read once per screen: its messages are cached with its drawing. */
-const sentByMessages = new WeakMap<object, { rows: Map<string, string[]>; unable: string[] }>();
-function sentBy(messages: unknown[]): { rows: Map<string, string[]>; unable: string[] } {
-  const known = sentByMessages.get(messages);
+type Sent = { rows: Map<string, string[]>; unable: string[]; sketched: Map<string, string[]> };
+
+/** What a screen's controls send, read once per screen and set of wireframed names: its messages are cached with its
+ * drawing, and the set with the screen's catalog and registry. */
+const sentByMessages = new WeakMap<object, WeakMap<ReadonlySet<string>, Sent>>();
+function sentBy(messages: unknown[], wireframed: ReadonlySet<string>): Sent {
+  let bySet = sentByMessages.get(messages);
+  if (!bySet) sentByMessages.set(messages, (bySet = new WeakMap()));
+  const known = bySet.get(wireframed);
   if (known) return known;
   const comps = componentsOf(messages);
   const byId = new Map(comps.filter((c) => typeof c.id === "string").map((c) => [c.id as string, c]));
   const rows = new Map<string, string[]>();
+  const sketched = new Map<string, string[]>();
   const unable: string[] = [];
   const say = (list: string[], words: string) => {
     if (words && !list.includes(words)) list.push(words);
   };
   for (const c of comps) {
     const kind = typeof c.component === "string" ? c.component : "";
-    if (kind === "AlertDialog" || kind === "Dialog") {
+    const drawn = !wireframed.has(kind);
+    // A dialog drawn as a wireframe has no opener or close to press: its sketch says nothing about them.
+    if (drawn && (kind === "AlertDialog" || kind === "Dialog")) {
       say(unable, literal(c.triggerLabel));
       say(unable, literal(c.cancelLabel));
       say(unable, literal(c.closeLabel));
@@ -219,19 +236,22 @@ function sentBy(messages: unknown[]): { rows: Map<string, string[]>; unable: str
     const name = actionName(c);
     if (!name) continue;
     const words = kind === "AlertDialog" ? literal(c.confirmLabel) || literal(c.actionLabel) : wordsOf(c, byId);
-    const list = rows.get(name) ?? [];
+    const into = drawn ? rows : sketched;
+    const list = into.get(name) ?? [];
     say(list, words || nameInWords(name));
-    rows.set(name, list);
+    into.set(name, list);
   }
-  const read = { rows, unable: unable.filter((w) => ![...rows.values()].some((list) => list.includes(w))).sort((a, b) => a.localeCompare(b)) };
-  sentByMessages.set(messages, read);
+  // A name some drawn control sends is a row: its wireframed senders add nothing a press could reach.
+  for (const name of rows.keys()) sketched.delete(name);
+  const read = { rows, sketched, unable: unable.filter((w) => ![...rows.values()].some((list) => list.includes(w))).sort((a, b) => a.localeCompare(b)) };
+  bySet.set(wireframed, read);
   return read;
 }
 
 /** A card's words for what moves its step on: the ticked rows' words, or Next; "" while the screen cannot be drawn. */
 export function movesOnWords(step: FlowStep, screen: Screen | null): string {
   if (!screen || !screen.drawn.ok) return "";
-  const ticked = movesOnRows(screen.drawn.emitted.messages, step.advanceOn).rows.filter((r) => r.checked);
+  const ticked = movesOnRows(screen.drawn.emitted.messages, step.advanceOn, screen.wireframed).rows.filter((r) => r.checked);
   return ticked.length > 0 ? `Moves on: ${quoted(ticked.flatMap((r) => r.words))}` : "Next moves on";
 }
 
@@ -249,6 +269,14 @@ export function removeStaleName(advanceOn: readonly string[] | undefined, name: 
 /** “Choose Basic” or “Choose Team”: one row's label. */
 export function quoted(words: readonly string[]): string {
   return words.map((w) => `“${w}”`).join(" or ");
+}
+
+/** The controls drawn as a wireframe here, in one sentence: they can't be pressed, so they can't move on. */
+export function wireframedSentence(words: readonly string[], onlyNext: boolean): string {
+  const q = words.map((w) => `“${w}”`);
+  const list = q.length <= 1 ? (q[0] ?? "") : `${q.slice(0, -1).join(", ")} and ${q.at(-1)}`;
+  const is = q.length === 1 ? `${list} is drawn as a wireframe here, so it can’t be pressed` : `${list} are drawn as a wireframe here, so they can’t be pressed`;
+  return onlyNext ? `${is}: only Next moves on.` : `${is}.`;
 }
 
 /** The controls that send nothing, in one sentence. */

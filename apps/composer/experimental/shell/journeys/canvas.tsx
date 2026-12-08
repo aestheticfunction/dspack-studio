@@ -17,7 +17,8 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { A2uiCanvas } from "@dspack-studio/a2ui-ingest";
 import { useComposer, type BuildTurn } from "../../../app/state";
 import { browserEmit } from "../../../app/validation";
-import { canvasScopeFor, registryFor } from "../../workspace/registries";
+import { componentsIn, wireframeLabel } from "../../workspace/gallery";
+import { canvasScopeFor, registryFor, wireframedNames } from "../../workspace/registries";
 
 export type Emitted = { messages: unknown[]; catalog: unknown };
 /** A screen as drawn: its messages, or why the design system refuses it now. */
@@ -58,6 +59,29 @@ export function refusalWords(drawn: Drawn, system: string): string {
   if (drawn.ok) return "";
   if (drawn.casualties.length) return `It uses ${drawn.casualties.join(", ")}, which ${system} can’t draw here, so nothing is drawn.`;
   return `It doesn’t pass ${system}’s rules now, so nothing is drawn.`;
+}
+
+/**
+ * The V5 review, condition V3: whether a screen is drawn natively, partly as a wireframe or wholly as one, in the words
+ * Compositions' gallery uses (gallery.ts, wireframeLabel), so a dashed box is never taken for the design system's own
+ * component. Read once per screen and registry.
+ */
+const drawnAsBy = new WeakMap<object, Map<string, ReturnType<typeof wireframeLabel>>>();
+export function drawnAs(drawn: Drawn | null, registryId: string | undefined): ReturnType<typeof wireframeLabel> {
+  if (!drawn?.ok) return null;
+  const key = drawn.emitted.messages as object;
+  let byRegistry = drawnAsBy.get(key);
+  if (!byRegistry) drawnAsBy.set(key, (byRegistry = new Map()));
+  const id = registryId ?? "";
+  if (!byRegistry.has(id)) byRegistry.set(id, wireframeLabel(componentsIn(drawn.emitted.messages), new Set(wireframedNames(registryId, drawn.emitted.catalog))));
+  return byRegistry.get(id)!;
+}
+
+/** What a wireframe note says beside a screen drawn partly or wholly as one. */
+export function wireframeWords(label: NonNullable<ReturnType<typeof wireframeLabel>>, system: string): string {
+  return label === "Drawn as a wireframe"
+    ? `Drawn as a wireframe: ${system} has no drawing here for what this screen uses.`
+    : `Partly a wireframe: the dashed boxes stand for components ${system} has no drawing for here.`;
 }
 
 /**

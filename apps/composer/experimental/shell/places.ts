@@ -1,10 +1,10 @@
 /**
  * V4: a project's three places (docs/repositioning/d1-publication/v4/ROADMAP.md, section 2). The bar shows Build,
- * Compositions and Design system. The existing routes stay as they are: Build holds Create (the shell's `build` view),
- * Surfaces, Preview and Flows; Design system holds Catalog (with its component and mapper pages), Governance, Checks
- * and, for an agent project, Repository. Each place's own toolbar reaches its views (place-bar.tsx). This is V4's
- * interim arrangement: in V5 Surfaces becomes Build's list, Preview its stage and Flows a mode of it; in V6 Design system
- * becomes one destination with three tabs.
+ * Compositions and Design system. The existing routes stay as they are: Build holds its workspace (the shell's `build`
+ * view) and the older Surfaces, Preview and Flows; Design system holds Catalog (with its component and mapper pages),
+ * Governance, Checks and, for an agent project, Repository. Design system's own toolbar reaches its views
+ * (place-bar.tsx). In V5 Surfaces became Build's list, Preview its stage and Flows its journeys, so Build has no such
+ * toolbar (the V5 review, condition V1); in V6 Design system becomes one destination with three tabs.
  *
  * Nothing here renders. The shell and the bar read it.
  */
@@ -17,12 +17,25 @@ export interface PlaceView {
   testId: string;
 }
 
-/** Build's views, in the order its toolbar shows them. "Create" is the shell's `build` route: the prompt. */
-export const BUILD_VIEWS: readonly PlaceView[] = [
-  { id: "build", label: "Create", testId: "nav-create" },
-  { id: "surfaces", label: "Surfaces", testId: "nav-surfaces" },
-  { id: "preview", label: "Preview", testId: "nav-preview" },
-  { id: "flows", label: "Flows", testId: "nav-flows" },
+/** One of Build's older pages, opened from its Technical details: what it still holds that Build does not show. */
+export interface OlderPage {
+  id: string;
+  label: string;
+  action: string;
+  holds: string;
+  testId: string;
+}
+
+/**
+ * The V5 review, condition V1: Build's list, stage and Inspector replace Surfaces, Preview and Flows, so no toolbar
+ * shows them. They stay routes. Two still hold what Build does not show yet, so the Technical details at the foot of
+ * Build's list open them: Preview (the renderer and wireframe options, and where a screen came from) and the surface
+ * editor (a screen's text and its scenarios). Flows is Preview's flow focus and holds nothing a journey lacks, so
+ * nothing links to it.
+ */
+export const OLDER_PAGES: readonly OlderPage[] = [
+  { id: "preview", label: "Preview", action: "Open Preview", holds: "the renderer and wireframe options, and where a screen came from", testId: "bw-open-preview" },
+  { id: "surfaces", label: "The surface editor", action: "Open the surface editor", holds: "a screen\u2019s text and its scenarios", testId: "bw-open-surfaces" },
 ];
 
 /** Design system's views; Repository belongs to an agent project only. */

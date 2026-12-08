@@ -277,7 +277,7 @@ function StepFields({
   };
   const uses = screen ? usedIn(flows, screen.id) : [];
   const stepSentence = step.description?.trim() || step.title;
-  const moves = screen?.drawn.ok ? movesOnRows(screen.drawn.emitted.messages, step.advanceOn) : null;
+  const moves = screen?.drawn.ok ? movesOnRows(screen.drawn.emitted.messages, step.advanceOn, screen.wireframed) : null;
   return (
     <>
       <div className="bw-panel__head">

@@ -167,8 +167,8 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
       setAnnounce("");
       focusSoon(() => endHead.current);
     } else {
-      const drawn = views[index]?.screen?.drawn;
-      const row = pressed && drawn?.ok ? movesOnRows(drawn.emitted.messages, journey.steps[index]?.advanceOn).rows.find((r) => r.name === pressed) : undefined;
+      const screen = views[index]?.screen;
+      const row = pressed && screen?.drawn.ok ? movesOnRows(screen.drawn.emitted.messages, journey.steps[index]?.advanceOn, screen.wireframed).rows.find((r) => r.name === pressed) : undefined;
       const words = pressedWords.current ? `“${pressedWords.current}”` : row ? quoted(row.words) : `“${nameInWords(pressed ?? "")}”`;
       setNote({ kind: "press", words });
     }
