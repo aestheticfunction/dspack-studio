@@ -18,7 +18,8 @@ import { A2uiCanvas } from "@dspack-studio/a2ui-ingest";
 import { canAcceptTurn, canRefineTurn, describeCalls, existingExampleFor, flowPlanSourceNote, intentLabel, planDeterministic, type FlowPlan } from "@dspack-studio/composer-core";
 import { mintStepId, nextFlowId, type StepBinding } from "../../app/flows";
 import { planFlow } from "../../app/planning";
-import { canvasScopeFor, registryFor } from "../../app/registries";
+// V5-5: starting points draw with the registry Compositions and the rest of Build draw with (V5.0 criterion 10).
+import { canvasScopeFor, registryFor } from "../workspace/registries";
 import { useComposer, type BuildTurn, type FlowBuildState } from "../../app/state";
 import { browserEmit } from "../../app/validation";
 import { BuildView, TurnBlock, providerCopy, stepSpacingMs } from "../../app/views/build-view";

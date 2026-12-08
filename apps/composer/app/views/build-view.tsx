@@ -12,7 +12,7 @@
  * approved is named as a VOCABULARY GAP (the future Component Workshop
  * hook), never silently invented.
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { A2uiCanvas } from "@dspack-studio/a2ui-ingest";
 import { registryFor, canvasScopeFor } from "../registries";
 import {
@@ -275,6 +275,33 @@ function TurnCanvas({ turn }: { turn: BuildTurn }) {
       <A2uiCanvas catalog={emitted.catalog as never} registry={registry} messages={emitted.messages as never} onAction={() => undefined} />
     </div>
   );
+}
+
+/**
+ * V5-5 (experimental; docs/repositioning/d1-publication/v5/V5.0.md, criterion 10): a result drawn by the registry the
+ * workspace draws with everywhere else (experimental/shell/journeys/canvas.tsx), read through the guarded import, as
+ * the beta's receipt is. A default build never renders it: the literal flag check folds it away, and TurnCanvas above
+ * draws its results as before.
+ */
+let workspaceTurnCanvas: ((props: { turn: BuildTurn }) => ReactNode) | null = null;
+function WorkspaceTurnCanvas({ turn }: { turn: BuildTurn }) {
+  const [Canvas, setCanvas] = useState(() => workspaceTurnCanvas);
+  useEffect(() => {
+    let cancelled = false;
+    if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1") {
+      if (!Canvas)
+        void import("../../experimental/shell/journeys/canvas")
+          .then((m) => {
+            workspaceTurnCanvas = m.TurnCanvas;
+            if (!cancelled) setCanvas(() => m.TurnCanvas);
+          })
+          .catch(() => undefined);
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [Canvas]);
+  return Canvas ? <Canvas turn={turn} /> : null;
 }
 
 /**
@@ -541,7 +568,7 @@ export function TurnBlock({ turn, intoFlowStep }: { turn: BuildTurn; intoFlowSte
         </p>
       )}
 
-      <TurnCanvas turn={turn} />
+      {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? <WorkspaceTurnCanvas turn={turn} /> : <TurnCanvas turn={turn} />}
 
       {canAcceptTurn(turn.progress) && !turn.accepted && already && (
         <div style={{ marginTop: 10 }}>
