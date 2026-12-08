@@ -247,7 +247,8 @@ test.describe("K4: Build and Compositions are connected", () => {
     await page.getByTestId("nav-compositions").click();
     await page.getByTestId("new-composition-open").click();
     await page.getByRole("tab", { name: "From a block" }).click();
-    await expect(page.getByTestId("from-block-empty")).toContainText("model");
+    await expect(page.getByTestId("from-block-empty")).not.toContainText(/model/i); // V5 (criterion 16): it says when blocks are offered instead
+    await expect(page.getByTestId("from-block-empty")).toContainText("interface blocks beta");
   });
 });
 

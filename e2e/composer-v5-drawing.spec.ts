@@ -9,6 +9,11 @@
  *
  * - 11 The budget for long journeys, on the strip and Overview that V5-2 adds: a twelve-step Astryx journey and a
  *      twenty-step stress case. See BUDGET below for what is measured and held.
+ *
+ * - 13 The first visit is not regressed (section 11): a new project opens on its starting points and a new result is
+ *      selected, in view and focused (V4.1, K3 and K5); the guided first build keeps its card whole and on screen above
+ *      the result and moves focus to its next step (A2); an empty Build press says why, beside the button and to
+ *      assistive technology, and the button keeps focus (A3).
  */
 import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
@@ -173,5 +178,100 @@ test.describe("V5-5: the budget for long journeys", () => {
     console.log(`V5 budget: ${JSON.stringify(record)}`);
     await info.attach("v5-budget.json", { body: JSON.stringify(record, null, 2), contentType: "application/json" });
     for (const [what, value, limit] of held) expect(value, `${what}: ${value.toFixed(2)} against at most ${limit.toFixed(2)}`).toBeLessThanOrEqual(limit);
+  });
+});
+
+/** Where the guided build's card and its result are against the window. */
+const tourPlacement = (page: Page) =>
+  page.evaluate(() => {
+    const card = document.querySelector('[data-testid="build-tour"]')!.getBoundingClientRect();
+    const turn = document.querySelector('[data-testid="build-turn-1"]')!.getBoundingClientRect();
+    return { top: Math.round(card.top), bottom: Math.round(card.bottom), turnTop: Math.round(turn.top), height: innerHeight };
+  });
+
+test.describe("V5: the first visit is not regressed (criterion 13)", () => {
+  test("13: a new project opens on its starting points; a new result is selected in the list, in view and focused", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    await newProject(page, "First visit");
+    await expect(page.getByTestId("build-starters")).toBeVisible();
+    await page.getByTestId("build-starters").locator("[data-starter] .bs-card__go").first().click();
+    await expect(page.getByTestId("build-turn-1")).toBeFocused({ timeout: 30_000 });
+    await expect(page.getByTestId("build-turn-1")).toBeInViewport();
+    await expect(page.getByTestId("bw-unkept-1")).toHaveAttribute("aria-current", "true");
+  });
+
+  for (const size of [
+    { width: 1440, height: 900 },
+    { width: 390, height: 844 },
+  ]) {
+    test(`13 (A2): at ${size.width} px the guided build's card stays in view above its result, and Next moves focus to its next step`, async ({ page }) => {
+      test.setTimeout(90_000);
+      await page.setViewportSize(size);
+      await start(page);
+      await newProject(page, `Guided ${size.width}`);
+      await page.getByTestId("build-tour-start").click();
+      await page.getByTestId("build-run").click();
+      const tour = page.getByTestId("build-tour");
+      await expect(tour).toHaveAttribute("data-step", "2", { timeout: 30_000 });
+      await expect(tour).toContainText("Look at the result", { timeout: 30_000 });
+      // The result still takes focus (K5); the card that describes it is whole and on screen, right above it.
+      await expect(page.getByTestId("build-turn-1")).toBeFocused();
+      const at2 = await tourPlacement(page);
+      expect(at2.top, JSON.stringify(at2)).toBeGreaterThanOrEqual(0);
+      expect(at2.bottom, JSON.stringify(at2)).toBeLessThanOrEqual(at2.height);
+      expect(at2.turnTop, JSON.stringify(at2)).toBeGreaterThanOrEqual(at2.bottom);
+      expect(at2.turnTop, JSON.stringify(at2)).toBeLessThan(at2.height);
+
+      // Next: the card moves on, stays in view, and focus goes to its next step, not to the page.
+      await tour.getByTestId("build-tour-next").click();
+      await expect(tour).toHaveAttribute("data-step", "3");
+      await expect(page.locator(":focus")).toHaveText("Where your work goes next");
+      await expect(tour).toBeInViewport({ ratio: 1 });
+
+      // Done: the card goes, and focus goes to the request, not to the page.
+      await page.getByTestId("build-tour-done").click();
+      await expect(tour).toHaveCount(0);
+      await expect(page.getByTestId("build-prompt")).toBeFocused();
+    });
+  }
+
+  test("13 (A3): an empty Build press says why, next to the button and to assistive technology; the button keeps focus", async ({ page }) => {
+    test.setTimeout(90_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    await newProject(page, "Empty press");
+    const run = page.getByTestId("build-run");
+    const note = page.getByTestId("build-empty-note");
+    await expect(run).toHaveAttribute("aria-disabled", "true");
+    await expect(note).toHaveText("");
+
+    await run.focus();
+    await page.keyboard.press("Enter");
+    // No model here, so the examples come first: the sentence points the way they are.
+    await expect(note).toHaveText("Say what the screen is for first, or start from an example above.");
+    await expect(note).toHaveAttribute("role", "status");
+    await expect(run).toHaveAccessibleDescription("Say what the screen is for first, or start from an example above.");
+    await expect(run).toBeFocused();
+    await expect(run).toHaveAttribute("aria-disabled", "true");
+    await expect(page.getByTestId("build-turn-1")).toHaveCount(0);
+    const [button, said] = [(await run.boundingBox())!, (await note.boundingBox())!];
+    expect(Math.abs(said.y - (button.y + button.height)), "directly under the button").toBeLessThan(24);
+    expect(said.x + said.width, "ending where the button ends").toBeGreaterThan(button.x);
+
+    // Typing takes the sentence away; a pointer press says it again.
+    await page.getByTestId("build-prompt").fill("a list of invoices");
+    await expect(note).toHaveText("");
+    await page.getByTestId("build-prompt").fill("");
+    await run.click({ force: true });
+    await expect(note).toHaveText("Say what the screen is for first, or start from an example above.");
+
+    // Once there are results, the examples are behind Starting points, and the sentence says so.
+    await page.getByTestId("build-starters").locator("[data-starter] .bs-card__go").first().click();
+    await expect(page.getByTestId("build-turn-1")).toBeFocused({ timeout: 30_000 });
+    await run.focus();
+    await page.keyboard.press("Enter");
+    await expect(note).toHaveText("Say what the screen is for first, or start from an example in Starting points.");
+    await expect(run).toBeFocused();
   });
 });

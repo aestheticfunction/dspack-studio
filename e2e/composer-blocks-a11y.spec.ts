@@ -604,7 +604,7 @@ test("Astryx: an accepted block surface keeps its heading, its names and its foc
   await buildBlock(page, "astryx", block, call);
   await page.getByTestId("build-accept-1").click();
   await expect(page.getByTestId("build-accepted-1")).toContainText(/ex\.chat-\d+/);
-  const id = (await page.getByTestId("build-accepted-1").innerText()).match(/ex\.chat-\d+/)![0];
+  const id = (await page.getByTestId("build-accepted-1").textContent())!.match(/ex\.chat-\d+/)![0];
   await goToView(page, "nav-preview"); // V4: a view of its place
   await page.getByTestId(`surface-${id}`).click();
   const preview = page.locator(PREVIEW);

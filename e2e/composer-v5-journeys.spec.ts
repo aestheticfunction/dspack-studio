@@ -28,11 +28,19 @@
  *     run" once, where it was pressed; Previous, Next, the end state and Start over; Escape's precedence; focus on each
  *     step's heading, announced, and back on the switch when leaving.
  * - 5 One persistent label, the full sentence on first entry only, and no honesty note in Edit.
+ *
+ * Section 11, the rest of Build:
+ * - 6 Progressive disclosure: a result's replay notice, identifiers, timing line and passed checks are under Technical
+ *     details; a check is mentioned only when it stopped a result; a journey's step count is shown once, in the list;
+ *     Export catalog is in Design system, not in Build.
+ * - 16 The request box keeps its place in the tree when the model list answers late, so focus and selection stay in
+ *     it; From a block says when blocks are offered without naming a model.
  */
 import AxeBuilder from "@axe-core/playwright";
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
 import { fixtureProject, FLOWS, newProject, noSidewaysScroll as noSideways, screen, SCREENS, seed, start, storedFlows, storedScreens, type SeedFlow } from "./v5";
+import { goToView } from "./workspace";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"];
 const list = (page: Page) => page.getByTestId("bw-list");
@@ -690,5 +698,162 @@ test.describe("V5-4: Walk through", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await expect(walkLabel(page)).toHaveText("Nothing is sent");
     expect(await noSideways(page)).toBe(true);
+  });
+});
+
+/** What a person sees: the element's rendered text, without what a closed disclosure holds. */
+const shownText = (where: Locator) => where.innerText();
+
+test.describe("V5: progressive disclosure (section 11)", () => {
+  test("6: a result's replay notice, ids, timing and passed checks are under Technical details; the list says nothing of checks that pass", async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page, { blocks: true });
+    await newProject(page, "Disclosure");
+    await page.getByTestId("build-model").selectOption("scripted");
+    await page.getByTestId("build-settings").click();
+    await page.getByTestId("build-intent").selectOption("structured-input");
+    await page.getByTestId("build-prompt").fill("a sign-in form with email and password");
+    await page.getByTestId("build-run").click();
+    const turn = page.getByTestId("build-turn-1");
+    await expect(turn.locator('[data-project-canvas="build"]')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByTestId("build-accept-1")).toBeVisible();
+
+    // On the page: the request, its purpose, the picture and Keep. Not the replay box, an id, the timing line or a ✓.
+    const shown = await shownText(turn);
+    expect(shown).not.toMatch(/Demo replay/i);
+    expect(shown).not.toMatch(/\bex\.[\w.-]+|auth-form/);
+    expect(shown).not.toMatch(/\d+\.\d s\b|model calls?/);
+    expect(shown).not.toMatch(/✓|Structurally valid|Uses only approved components|Follows your design-system rules|Renders in your design system/);
+    for (const id of ["build-replay-1", "build-receipt-1", "build-example-id-1", "build-block-note-1"]) await expect(page.getByTestId(id)).toBeHidden();
+
+    // Technical details holds each of them, and opens.
+    const technical = turn.locator("details.bs-technical");
+    await expect(technical).toHaveCount(1);
+    await expect(technical.locator(":scope > summary")).toHaveText("Technical details");
+    await technical.locator(":scope > summary").click();
+    for (const id of ["build-replay-1", "build-receipt-1", "build-example-id-1", "build-block-note-1"]) await expect(technical.getByTestId(id)).toBeVisible();
+    await expect(technical).toContainText("Follows your design-system rules");
+    await expect(technical).toContainText("Demo replay");
+
+    // The list names the result and what can be done with it; a check is mentioned only when one stopped it.
+    await expect(page.getByTestId("bw-unkept-1")).not.toContainText(/pass|check/i);
+    expect(await new AxeBuilder({ page }).withTags(TAGS).include('[data-testid="build-turn-1"]').analyze().then((r) => r.violations)).toEqual([]);
+
+    // Kept: the confirmation names the screen, not its id.
+    await page.getByTestId("build-accept-1").click();
+    await expect(page.getByTestId("build-accepted-1")).toBeVisible();
+    expect(await shownText(page.getByTestId("build-accepted-1"))).not.toMatch(/\bex\.[\w.-]+/);
+  });
+
+  test("6: a replay of a screen the project has says so without its id", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    await newProject(page, "Replay");
+    await page.getByTestId("build-prompt").fill("the detail view for a single customer order");
+    await page.getByTestId("build-run").click();
+    await expect(page.getByTestId("build-already-1")).toBeVisible({ timeout: 30_000 });
+    expect(await shownText(page.getByTestId("build-already-1"))).toMatch(/^Already in your project as “[^”]+”\. /);
+    expect(await shownText(page.getByTestId("build-turn-1"))).not.toMatch(/\bex\.[\w.-]+|Demo replay|\d+\.\d s\b/);
+  });
+
+  test("6: a journey's step count is shown once, in the list, at every focus stop", async ({ page }) => {
+    await fixtureProject(page, "Count");
+    await page.getByTestId("bw-journey-flow.onboard").click();
+    for (const which of ["overview", "storyboard", "screen"]) {
+      await page.getByTestId(`bw-stop-${which}`).click();
+      await expect(page.getByTestId(`bw-stop-${which}`)).toHaveAttribute("aria-pressed", "true");
+      // Outside the list (where another journey also has three steps), the count is not repeated.
+      const outside = await page.evaluate(() => {
+        const list = document.querySelector<HTMLElement>('[data-testid="bw-list"]')!;
+        const count = (t: string) => (t.match(/\b\d+ steps?\b/g) ?? []).length;
+        return count(document.body.innerText) - count(list.innerText);
+      });
+      expect(outside, which).toBe(0);
+      await expect(page.getByTestId("bw-journey-flow.onboard")).toContainText("3 steps");
+    }
+  });
+
+  test("6: Export catalog is in Design system and not in Build; it downloads the catalog", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    await newProject(page, "Export");
+    for (const view of ["nav-create", "nav-surfaces", "nav-preview", "nav-flows"] as const) {
+      await goToView(page, view);
+      await expect(page.getByTestId("export-catalog"), view).toHaveCount(0);
+    }
+    for (const view of ["nav-inventory", "nav-governance", "nav-validate"] as const) {
+      await goToView(page, view);
+      await expect(page.getByTestId("export-catalog"), view).toBeVisible();
+    }
+    await expect(page.getByTestId("export-catalog")).toHaveText("Export catalog");
+    const [download] = await Promise.all([page.waitForEvent("download"), page.getByTestId("export-catalog").click()]);
+    const fs = await import("node:fs/promises");
+    const bundle = JSON.parse(await fs.readFile((await download.path())!, "utf8")) as Record<string, unknown>;
+    expect(Object.keys(bundle)).toEqual(expect.arrayContaining(["a2uiCatalog", "surfaces", "exportedAt"]));
+    expect((bundle.surfaces as unknown[]).length).toBeGreaterThan(0);
+  });
+});
+
+test.describe("V5: carried findings (section 11)", () => {
+  test("16: the model list answering late leaves the request box where it is, with focus and selection; the sections around it reorder", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    // The model list is held until the request has been typed into.
+    let answer!: () => void;
+    const held = new Promise<void>((resolve) => (answer = resolve));
+    await page.route("**/api/**", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "unavailable" }) }));
+    await page.route("**/api/models", async (route) => {
+      await held;
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ models: ["scripted"] }) });
+    });
+    await page.addInitScript(() => {
+      if (!localStorage.getItem("composer.experimental.workspace.onboarding"))
+        localStorage.setItem("composer.experimental.workspace.onboarding", JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } }));
+    });
+    await page.goto("/");
+    await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+    await newProject(page, "Late");
+    const prompt = page.getByTestId("build-prompt");
+    await prompt.click();
+    await page.keyboard.type("a list of overdue invoices");
+    await prompt.evaluate((el: HTMLTextAreaElement) => {
+      el.setSelectionRange(10, 18);
+      (el as unknown as { mark: string }).mark = "the same box";
+    });
+    const before = await page.evaluate(() => {
+      const box = document.querySelector('[data-testid="build-prompt"]')!;
+      const starters = document.querySelector('[data-testid="build-starters"]')!;
+      return box.compareDocumentPosition(starters) & Node.DOCUMENT_POSITION_FOLLOWING ? "box first" : "starters first";
+    });
+
+    answer();
+    // No model: the starting points now lead (V4.1, K3), and the box they lead to is the one being typed in.
+    await expect(page.getByRole("heading", { name: "Or describe your own" })).toBeVisible({ timeout: 10_000 });
+    const after = await page.evaluate(() => {
+      const box = document.querySelector<HTMLTextAreaElement>('[data-testid="build-prompt"]')!;
+      const starters = document.querySelector('[data-testid="build-starters"]')!;
+      return {
+        same: (box as unknown as { mark?: string }).mark === "the same box",
+        focused: document.activeElement === box,
+        selection: [box.selectionStart, box.selectionEnd],
+        value: box.value,
+        order: box.compareDocumentPosition(starters) & Node.DOCUMENT_POSITION_FOLLOWING ? "box first" : "starters first",
+      };
+    });
+    expect(before).toBe("box first");
+    expect(after).toEqual({ same: true, focused: true, selection: [10, 18], value: "a list of overdue invoices", order: "starters first" });
+  });
+
+  test("16: From a block, in a project with none, says when blocks are offered, without naming a model", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    await newProject(page, "Blocks");
+    await page.getByTestId("nav-compositions").click();
+    await page.getByTestId("new-composition-open").click();
+    await page.getByRole("tab", { name: "From a block" }).click();
+    const empty = page.getByTestId("from-block-empty");
+    await expect(empty).toContainText("interface blocks beta");
+    await expect(empty).toContainText("packaged design system");
+    await expect(empty).not.toContainText(/model/i);
   });
 });

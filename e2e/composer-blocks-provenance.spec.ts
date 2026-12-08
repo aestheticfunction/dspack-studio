@@ -43,7 +43,7 @@ async function acceptAuthForm(page: Page, turn = 1): Promise<string> {
   await expect(page.getByTestId(`build-block-${turn}`)).toContainText("block auth-form v1");
   await page.getByTestId(`build-accept-${turn}`).click();
   await expect(page.getByTestId(`build-accepted-${turn}`)).toContainText(/ex\.chat-\d+/);
-  return (await page.getByTestId(`build-accepted-${turn}`).innerText()).match(/ex\.chat-\d+/)![0];
+  return (await page.getByTestId(`build-accepted-${turn}`).textContent())!.match(/ex\.chat-\d+/)![0];
 }
 
 /** Every provenance map in this browser, by storage key. */
