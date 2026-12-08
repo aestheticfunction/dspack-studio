@@ -1,0 +1,10 @@
+import { defineConfig } from "@playwright/test";
+// Temporary, not part of the repository's configuration: the default build's canvas-containment spec (F1) against
+// production, read-only (everything it does stays in the browser). Removed after the run.
+export default defineConfig({
+  testDir: "e2e",
+  timeout: 60_000,
+  retries: 0,
+  use: { baseURL: "https://composer.aesthetic-function.com", contextOptions: { reducedMotion: "reduce" } },
+  projects: [{ name: "production", testMatch: "composer-canvas-containment.spec.ts" }],
+});
