@@ -7,8 +7,10 @@
  * folder, whose testMatch is "shots-v5.mts", with one worker and reduced motion, and whose web server is
  * `COMPOSER_OUT_DIR=out-experimental node e2e/serve-composer.mjs`.
  */
+import { readFileSync } from "node:fs";
 import { test, expect, type Page } from "@playwright/test";
 import { fixtureProject, longJourney, newProject, seed, screen, start, SCREENS, FLOWS } from "../../../../../e2e/v5.ts";
+import { showOlderPages } from "../../../../../e2e/workspace.ts";
 
 const OUT = process.env.SHOTS_OUT ?? "shots-v5";
 test.use({ deviceScaleFactor: 2 });
@@ -245,4 +247,114 @@ test.describe("Design system's Export catalog (criterion 6) and From a block (cr
     await expect(page.getByTestId("from-block-empty")).toBeVisible();
     await shot(page, "20-from-a-block-1440", 400);
   });
+});
+
+/* The V5 review's conditions V1 to V3, and its integration checks with #177 (F1) and #178 (the dialog). */
+
+/** A project imported with no native registry, as the journeys spec makes one: everything is drawn as a wireframe. */
+async function wireframeProject(page: Page, name: string) {
+  const json = (file: string) => JSON.parse(readFileSync(new URL(`../../../../../packages/contracts/${file}`, import.meta.url), "utf8"));
+  const file = { composerProjectExport: "0.1", exportedAt: "2026-12-08T00:00:00.000Z", name, description: "", previewRegistry: "wireframe", contract: json("shadcn-v3.dspack.json"), profile: json("shadcn-v3.profile.json") };
+  await page.getByTestId("nav-projects").click();
+  await page.getByTestId("import-project-input").setInputFiles({ name: "wireframe.composerproject.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(file)) });
+  await expect(page.getByTestId("build-prompt")).toBeAttached();
+  return page.evaluate((n) => (JSON.parse(localStorage.getItem("composer.projects.v1") ?? "[]") as Array<{ id: string; name: string }>).filter((p) => p.name === n).at(-1)!.id, name);
+}
+
+const INVITE = {
+  id: "flow.invite",
+  name: "Invite and notify",
+  steps: [
+    { id: "invite", title: "Invite a teammate", surfaceId: "ex.kept-invite", advanceOn: ["send_invitations"] },
+    { id: "notify", title: "Notification settings", surfaceId: "ex.kept-notify" },
+  ],
+};
+
+test.describe("the review's V1: one way through Build", () => {
+  for (const size of [WIDE, PHONE]) {
+    test(`Build's older pages under Technical details at ${size.width}`, async ({ page }) => {
+      await fixtureProject(page, `Older pages ${size.width}`, size);
+      await showOlderPages(page);
+      await page.getByTestId("bw-older-pages").scrollIntoViewIfNeeded();
+      await shot(page, `21-build-older-pages-${size.width}`);
+    });
+  }
+});
+
+test.describe("the review's V2: New… brings its request box into view", () => {
+  for (const size of [WIDE, PHONE]) {
+    test(`A journey, outlined, with no model, at ${size.width}`, async ({ page }) => {
+      await fixtureProject(page, `New journey ${size.width}`, size);
+      await openList(page);
+      await page.getByTestId("bw-journey-flow.onboard").click();
+      if (!(await page.getByTestId("bw-new").isVisible())) await page.getByTestId("bw-toggle-list").click();
+      await page.getByTestId("bw-new").click();
+      await page.getByTestId("bw-new-journey").click();
+      await expect(page.getByTestId("build-flow-goal")).toBeFocused();
+      await page.keyboard.type("Compare the plans, then sign up");
+      await shot(page, `22-new-journey-${size.width}`);
+    });
+  }
+});
+
+test.describe("the review's V3: honest artboards", () => {
+  test("Tabs, partly a wireframe", async ({ page }) => {
+    await page.setViewportSize(WIDE);
+    await start(page);
+    await newProject(page, "Honest artboards");
+    await page.getByTestId("bw-examples").locator("summary").click();
+    await page.getByTestId("bw-example-ex.project-workspace-panels").click();
+    await expect(page.getByTestId("bw-artboard")).toHaveAttribute("data-drawn", "partly-wireframe");
+    await shot(page, "23-tabs-partly-wireframe-1440");
+  });
+
+  test("a project with no native drawing: what moves the step on, and Walk through", async ({ page }) => {
+    await page.setViewportSize(WIDE);
+    await start(page);
+    const id = await wireframeProject(page, "Sketches only");
+    await seed(page, id, {
+      screens: [screen("ex.invite-teammates-dialog", "ex.kept-invite", "Invite a teammate")],
+      flows: [{ ...INVITE, id: "flow.sketch", name: "Invite, sketched", steps: [INVITE.steps[0]!, { id: "after", title: "After", surfaceId: "", description: "What they see next." }] }],
+    });
+    await page.getByTestId("bw-journey-flow.sketch").click();
+    await expect(page.getByTestId("bw-artboard")).toHaveAttribute("data-drawn", "wireframe");
+    await shot(page, "23b-wireframe-moves-on-1440");
+    await page.getByTestId("bw-mode-walk").click();
+    await expect(page.getByTestId("bw-walk-heading")).toBeFocused();
+    await shot(page, "23c-wireframe-walk-1440");
+  });
+});
+
+test.describe("the review's integration checks: the invitation dialog in Walk through", () => {
+  for (const size of [WIDE, { width: 320, height: 720 }]) {
+    test(`the dialog walked at ${size.width}`, async ({ page }) => {
+      await page.setViewportSize(size);
+      await start(page);
+      const id = await newProject(page, `Dialog ${size.width}`);
+      await seed(page, id, { screens: SCREENS(), flows: [INVITE] });
+      if (size.width >= 900) await openList(page);
+      else await page.getByTestId("bw-toggle-list").click();
+      await page.getByTestId("bw-journey-flow.invite").click();
+      await page.getByTestId("bw-mode-walk").click();
+      const board = page.getByTestId("bw-walk");
+      const dialog = board.getByRole("dialog", { name: "Invite people to Northwind" });
+      await expect(dialog).toBeVisible();
+      await shot(page, `24-walk-dialog-${size.width}`);
+      if (size.width < 900) {
+        // Send invitations takes focus inside the frame, which scrolls alone.
+        await dialog.getByRole("button", { name: "Send invitations", exact: true }).focus();
+        await shot(page, `24-walk-dialog-send-focused-${size.width}`, 300);
+        return;
+      }
+      await dialog.getByRole("button", { name: "Cancel", exact: true }).focus();
+      await page.keyboard.press("Enter");
+      await expect(page.getByTestId("bw-walk-note")).toBeVisible();
+      await shot(page, `24b-walk-dialog-cancel-${size.width}`, 300);
+      await page.keyboard.press("Enter");
+      await dialog.getByRole("button", { name: "Send invitations", exact: true }).focus();
+      await page.keyboard.press("Enter");
+      await expect(page.getByTestId("bw-walk-heading")).toBeFocused();
+      await shot(page, `24c-walk-dialog-sent-${size.width}`, 300);
+    });
+  }
 });
