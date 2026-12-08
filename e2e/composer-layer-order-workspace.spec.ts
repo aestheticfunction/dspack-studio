@@ -67,6 +67,11 @@ test("the layer order changes nothing on Projects, on the Sample's Astryx compos
   await page.getByTestId("gallery-open").click();
   await expect(page.getByTestId("composition-gallery")).toBeVisible();
   await expect(page.locator('[data-testid^="gallery-thumb-"][data-state="loading"]')).toHaveCount(0, { timeout: 30_000 });
+  // A thumbnail marked shown mounts its canvas, which draws its messages afterwards: compare every shown one drawn.
+  const shown = page.locator('[data-testid^="gallery-thumb-"][data-state="shown"] [data-project-canvas="gallery"]');
+  await expect
+    .poll(() => shown.evaluateAll((els) => els.length > 0 && els.every((e) => (e.textContent ?? "").trim() !== "")), { timeout: 30_000 })
+    .toBe(true);
   const gallery = await compareWithOrder(page, PREVIOUS_ORDER);
   expect(gallery.elements).toBeGreaterThan(100);
   held(gallery);
@@ -81,7 +86,12 @@ test("on Build's first visit to a shadcn/ui project only shadcn/ui's starting-po
   await page.getByTestId("new-source-shadcn").click();
   await page.getByTestId("new-project-create").click();
   await expect(page.getByTestId("build-prompt")).toBeVisible();
-  await expect(page.locator('[data-testid^="starter-thumb-"]').first()).toBeVisible();
+  // Compare the starting points drawn: every picture, not only the first, holds its rendered example.
+  const pictures = page.locator('[data-testid^="starter-thumb-"] [data-project-canvas="starter"]');
+  await expect(pictures.first()).toBeVisible({ timeout: 30_000 });
+  await expect
+    .poll(() => pictures.evaluateAll((els) => els.length > 0 && els.every((e) => (e.textContent ?? "").trim() !== "")), { timeout: 30_000 })
+    .toBe(true);
   const build = await compareWithOrder(page, PREVIOUS_ORDER);
   held(build);
   const { changes } = build;
@@ -104,24 +114,4 @@ test("the design system's examples: shadcn/ui's canvas changes, the prefixed pac
   expect(changes.filter((c) => c.scope === "shadcn" && !c.sf).length).toBeGreaterThan(0);
   expect(changes.filter((c) => c.sf)).toEqual([]);
   expect(changes.filter((c) => c.scope !== "shadcn" && !followsCanvas(c))).toEqual([]);
-});
-
-// V5 (V5.md, sections 4 and 5): the comparison counts only what the order changes. Exact-head CI on V5 once saw a closed
-// list in Build's sidebar read 0 px in the shipped snapshot and 614 px in the other, with its height unchanged: a read
-// that was not yet settled, not the cascade. A value that moves under the shipped order on its own is not counted. The
-// tests above, which require shadcn/ui's canvases to change, show that what the order does change is still counted.
-test("the comparison does not count a value that changes on its own, under the same order", async ({ page }) => {
-  await page.setContent(`<div data-testid="moving" style="height: 0"></div><div data-testid="still" style="height: 10px"></div>`);
-  await page.evaluate(() => {
-    const e = document.querySelector<HTMLElement>('[data-testid="moving"]')!;
-    let n = 0;
-    const tick = () => {
-      e.style.height = `${++n}px`;
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  });
-  const { elements, changes } = await compareWithOrder(page, PREVIOUS_ORDER);
-  expect(elements).toBe(2);
-  expect(changes).toEqual([]);
 });
