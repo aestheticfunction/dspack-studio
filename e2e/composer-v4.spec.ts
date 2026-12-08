@@ -18,7 +18,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { openOlderPage, openSample, openVersionMenu } from "./workspace";
+import { openOlderPage, openSample, openVersionMenu, showOlderPages } from "./workspace";
 
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"];
@@ -89,7 +89,7 @@ test.describe("A: three places in a project", () => {
       await page.getByTestId("place-older-back").click();
       await expect(page.getByTestId("build-prompt")).toBeVisible();
     }
-    await expect(page.getByTestId("bw-older-pages").getByRole("button")).toHaveText(["Open Preview", "Open the surface editor"]);
+    await expect((await showOlderPages(page)).getByRole("button")).toHaveText(["Open Preview", "Open the surface editor"]);
 
     // Design system opens on Catalog; Governance and Checks are its views.
     await page.getByTestId("nav-design-system").click();

@@ -84,14 +84,20 @@ export async function goToView(page: Page, testId: keyof typeof PLACE_OF) {
   await openOlderPage(page, older);
 }
 
-/** Open one of Build's older pages from the Technical details under its list, showing the list first if it is hidden. */
-export async function openOlderPage(page: Page, testId: string) {
-  const link = page.getByTestId(testId);
+/** Show the links to Build's older pages, under the Technical details below its list; the list is shown first if hidden. */
+export async function showOlderPages(page: Page) {
   const details = page.getByTestId("bw-older-pages");
-  await expect(page.getByTestId("bw-toggle-list").or(details)).toBeVisible({ timeout: 30_000 });
+  // Build's workspace is drawn: its list toggle, its list, or both (on a wide screen) are in sight.
+  await expect(page.getByTestId("bw-toggle-list").or(details).first()).toBeVisible({ timeout: 30_000 });
   if (!(await details.isVisible())) await page.getByTestId("bw-toggle-list").click();
-  if (!(await link.isVisible())) await details.locator("summary").click();
-  await link.click();
+  // The disclosure is closed whenever Build is drawn afresh, as after an older page's Back.
+  if (!(await details.getByTestId("bw-open-preview").isVisible())) await details.locator("summary").click();
+  return details;
+}
+
+/** Open one of Build's older pages from the Technical details under its list. */
+export async function openOlderPage(page: Page, testId: string) {
+  await (await showOlderPages(page)).getByTestId(testId).click();
 }
 
 /**

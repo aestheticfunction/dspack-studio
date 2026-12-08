@@ -35,8 +35,16 @@
  *     Export catalog is in Design system, not in Build.
  * - 16 The request box keeps its place in the tree when the model list answers late, so focus and selection stay in
  *     it; From a block says when blocks are offered without naming a model.
+ *
+ * The V5 review's conditions (V1 is held by the V4, V4.1, V5 and V1-bar specs: Build has no toolbar of older views):
+ * - V2 New…, A journey, outlined and A screen put focus in their request box, in view, with no model (at 1440 and
+ *      390) and with one, from a stage that showed a journey.
+ * - V3 An artboard says when it is drawn partly or wholly as a wireframe; shadcn/ui's Tabs shows its titles and no
+ *      ids; in a project with no native drawing, a control drawn as a wireframe is never offered as what moves a step
+ *      on, a name ticked earlier is kept with Remove, the sketch shows no action name, and Next moves on.
  */
 import AxeBuilder from "@axe-core/playwright";
+import { readFileSync } from "node:fs";
 import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
 import { fixtureProject, FLOWS, newProject, noSidewaysScroll as noSideways, screen, SCREENS, seed, start, storedFlows, storedScreens, type SeedFlow } from "./v5";
@@ -862,5 +870,140 @@ test.describe("V5: carried findings (section 11)", () => {
     await expect(empty).toContainText("interface blocks beta");
     await expect(empty).toContainText("packaged design system");
     await expect(empty).not.toContainText(/model/i);
+  });
+});
+
+/* -------------------------------------------- the V5 review, V2 and V3 -------------------------------------------- */
+
+test.describe("The V5 review, condition V2: New… puts focus in its request box, in view", () => {
+  for (const c of [
+    { what: "no model", models: ["scripted"], size: { width: 1440, height: 900 } },
+    { what: "no model, on a phone", models: ["scripted"], size: { width: 390, height: 844 } },
+    { what: "a model", models: ["scripted", "hosted-ai"], size: { width: 1440, height: 900 } },
+  ]) {
+    test(`V2: with ${c.what}, from a journey on the stage, A journey, outlined and A screen each focus their box, in view`, async ({ page }) => {
+      await page.setViewportSize(c.size);
+      await start(page, { models: c.models });
+      await newProject(page, `New, ${c.what}`);
+      const openNew = async () => {
+        if (!(await page.getByTestId("bw-new").isVisible())) await page.getByTestId("bw-toggle-list").click();
+        await page.getByTestId("bw-new").click();
+      };
+      // The stage shows a journey first, so New… has to bring the request back.
+      await openNew();
+      await page.getByTestId("bw-new-empty").click();
+      await expect(page.getByTestId("bw-stage")).toHaveAttribute("data-showing", "journey");
+
+      await openNew();
+      await page.getByTestId("bw-new-journey").click();
+      const goal = page.getByTestId("build-flow-goal");
+      await expect(goal).toBeFocused();
+      await expect(goal).toBeInViewport({ ratio: 1 });
+      await page.keyboard.type("Compare the plans, then sign up");
+      await expect(goal).toHaveValue("Compare the plans, then sign up");
+
+      await openNew();
+      await page.getByTestId("bw-new-screen").click();
+      const prompt = page.getByTestId("build-prompt");
+      await expect(prompt).toBeFocused();
+      await expect(prompt).toBeInViewport({ ratio: 1 });
+      expect(await noSideways(page)).toBe(true);
+    });
+  }
+});
+
+/** A project imported with no native registry: everything it shows is drawn as a wireframe. Returns its id. */
+async function wireframeProject(page: Page, name: string) {
+  const json = (file: string) => JSON.parse(readFileSync(new URL(`../packages/contracts/${file}`, import.meta.url), "utf8"));
+  const file = { composerProjectExport: "0.1", exportedAt: "2026-12-08T00:00:00.000Z", name, description: "", previewRegistry: "wireframe", contract: json("shadcn-v3.dspack.json"), profile: json("shadcn-v3.profile.json") };
+  await page.getByTestId("nav-projects").click();
+  await page.getByTestId("import-project-input").setInputFiles({ name: "wireframe.composerproject.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(file)) });
+  await expect(page.getByTestId("build-prompt")).toBeAttached();
+  const id = await page.evaluate((n) => (JSON.parse(localStorage.getItem("composer.projects.v1") ?? "[]") as Array<{ id: string; name: string }>).filter((p) => p.name === n).at(-1)?.id ?? null, name);
+  if (!id) throw new Error(`no project named ${name}`);
+  return id;
+}
+
+test.describe("The V5 review, condition V3: honest artboards", () => {
+  test("V3: shadcn/ui's Tabs is drawn partly as a wireframe and says so, with its titles and no ids; the invitation is drawn natively", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    await newProject(page, "Honest artboards");
+    await page.getByTestId("bw-examples").locator("summary").click();
+    const tabs = page.getByTestId("bw-example-ex.project-workspace-panels");
+    await expect(tabs).toContainText("Partly a wireframe");
+    await tabs.click();
+    const board = page.getByTestId("bw-stage").getByTestId("bw-artboard");
+    await expect(board).toHaveAttribute("data-drawn", "partly-wireframe");
+    await expect(board.getByTestId("bw-artboard-wire")).toHaveText("Partly a wireframe: the dashed boxes stand for components the design system has no drawing for here.");
+    const sketch = board.locator('[data-wireframe="Tabs"]').first();
+    for (const title of ["Overview", "Activity", "Access"]) await expect(sketch).toContainText(title);
+    for (const raw of ["card_5", "activity_col", "__panels"]) await expect(board).not.toContainText(raw);
+    // The section keys and the panel ids are not printed as values: only titles and the panels' own content.
+    expect(await sketch.evaluate((el) => [...el.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent?.trim()).filter(Boolean))).not.toContain("card");
+    await expect(sketch).not.toContainText(/\boverview\b|\bactivity\b|\baccess\b/);
+
+    await page.getByTestId("bw-example-ex.invite-teammates-dialog").click();
+    await expect(board).toHaveAttribute("data-drawn", "native");
+    await expect(board.getByTestId("bw-artboard-wire")).toHaveCount(0);
+    await expect(board.locator("[data-wireframe]")).toHaveCount(0);
+  });
+
+  test("V3: with no native drawing, a sketched control never moves a step on; a name ticked earlier is kept with Remove; the sketch names no action; Next moves on", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    const id = await wireframeProject(page, "Sketches only");
+    await seed(page, id, {
+      screens: [screen("ex.invite-teammates-dialog", "ex.kept-invite", "Invite a teammate")],
+      flows: [
+        {
+          id: "flow.sketch",
+          name: "Invite, sketched",
+          steps: [
+            { id: "invite", title: "Invite a teammate", surfaceId: "ex.kept-invite", advanceOn: ["send_invitations"] },
+            { id: "after", title: "After", surfaceId: "", description: "What they see next." },
+          ],
+        },
+      ],
+    });
+    await expect(page.getByTestId("bw-screen-ex.kept-invite-wire")).toHaveText("Drawn as a wireframe");
+    await page.getByTestId("bw-journey-flow.sketch").click();
+    await expect(line(page)).toContainText("Step 1 of 2");
+    const board = page.getByTestId("bw-stage").getByTestId("bw-artboard");
+    await expect(board).toHaveAttribute("data-drawn", "wireframe");
+    await expect(board.getByTestId("bw-artboard-wire")).toContainText("Drawn as a wireframe:");
+
+    // Nothing on this screen can be pressed, so nothing is offered; the earlier tick is kept and said.
+    const field = movesOn(page);
+    await expect(field.getByRole("checkbox")).toHaveCount(0);
+    await expect(field.getByTestId("bw-moves-on-wireframed")).toHaveText("“Send invitations” is drawn as a wireframe here, so it can’t be pressed: only Next moves on.");
+    await expect(field.getByTestId("bw-moves-on-wireframed-ticked")).toContainText("“Send invitations” was chosen to move this step on, but it can’t be pressed here.");
+    await expect(field.getByTestId("bw-moves-on-stale")).toHaveCount(0);
+    await expect(field).not.toContainText("send_invitations");
+    await expect(card(page, 0)).toContainText("Next moves on");
+    expect((await stepIn(page, id, "flow.sketch", "invite")).advanceOn).toEqual(["send_invitations"]);
+
+    // Walk through: the sketch's action is disabled and unnamed; Next moves on.
+    await page.getByTestId("bw-mode-walk").click();
+    await expect(walkHeading(page)).toBeFocused();
+    const sketch = walkBoard(page);
+    await expect(sketch.locator('[data-wire="action"]').first()).toBeDisabled();
+    await expect(sketch).toContainText("Send invitations");
+    await expect(sketch).not.toContainText("send_invitations");
+    await expect(sketch.getByRole("button", { name: "Send invitations", exact: true })).toHaveCount(0);
+    await page.getByTestId("bw-walkbar").getByRole("button", { name: "Next" }).click();
+    await expect(walkHeading(page)).toBeFocused();
+    await expect(walkHeading(page)).toContainText("Step 2");
+
+    // Back in Edit, Remove drops the name and returns focus to the field's heading.
+    await page.getByTestId("bw-mode-edit").click();
+    await strip(page).focus();
+    await page.keyboard.press("Home");
+    await expect(line(page)).toContainText("Step 1 of 2");
+    await field.getByTestId("bw-moves-on-wireframed-ticked").getByRole("button", { name: "Remove “Send invitations”" }).click();
+    await expect(field.getByTestId("bw-moves-on-wireframed-ticked")).toHaveCount(0);
+    await expect(field.getByRole("heading", { name: "Moves on when someone presses" })).toBeFocused();
+    expect((await stepIn(page, id, "flow.sketch", "invite")).advanceOn ?? []).toEqual([]);
+    await expect(field.getByTestId("bw-moves-on-wireframed")).toHaveText("“Send invitations” is drawn as a wireframe here, so it can’t be pressed: only Next moves on.");
   });
 });
