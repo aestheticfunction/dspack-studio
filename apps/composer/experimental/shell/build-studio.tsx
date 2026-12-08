@@ -218,7 +218,9 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
     const flowSteps = plan.steps.map((s) => {
       const stepId = mintStepId(s.title, taken);
       taken.add(stepId);
-      return { id: stepId, title: s.title, surfaceId: "" };
+      // V5.0 D4: the outline's goal for a step is its sentence, kept while the step waits for its screen and after.
+      const description = s.goal.trim().slice(0, 240);
+      return { id: stepId, title: s.title, surfaceId: "", ...(description ? { description } : {}) };
     });
     const created = await saveFlows([...flows, { id: flowId, name: plan.name.trim() || "Untitled flow", description: flowGoal.trim().slice(0, 240), steps: flowSteps }]);
     if (!created.saved) return;

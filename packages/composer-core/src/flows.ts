@@ -9,8 +9,9 @@
  *     route applies parseFlows before writing project.json.
  *
  * The rules, in one place: required id/name/steps (steps require
- * id/title/surfaceId); optional description string, advanceOn string[],
- * terminal boolean; `on` is the RESERVED linear-v1 branching annotation
+ * id/title/surfaceId); optional description string (on the flow, and on a
+ * step: the one sentence saying what the step is for, V5.0 D4), advanceOn
+ * string[], terminal boolean; `on` is the RESERVED linear-v1 branching annotation
  * (F4) — [{event, to}] validated when present, never executed. Unknown keys
  * are DROPPED, not refused (zod's default strip mode — matching the browser
  * parser), and wrong TYPES refuse. Deliberately no min-length constraints:
@@ -25,6 +26,9 @@ export const flowStepSchema = z.object({
   title: z.string(),
   /** The example id of an existing surface in the project's merged corpus. */
   surfaceId: z.string(),
+  /** One sentence saying what the step is for (V5.0 D4). Optional and unbounded, like the flow's own description:
+   *  the experimental Build seeds it from the outline's goal, at most 240 characters. */
+  description: z.string().optional(),
   /** Emitted action names that MEAN "this step completes" (Preview advances). */
   advanceOn: z.array(z.string()).optional(),
   /** RESERVED branching annotation (F4): validated when present, unimplemented. */

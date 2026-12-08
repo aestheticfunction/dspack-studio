@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { FLOW_SHAPE_ACCEPTED, FLOW_SHAPE_REFUSED } from "./flow-fixtures";
 import { flowSchema, parseFlows, type Flow } from "./flows";
 
 /**
@@ -96,4 +97,26 @@ describe("parseFlows — the array gate the agent's save-flow route applies", ()
       expect(result.issues.some((i) => i.path.startsWith("1"))).toBe(true);
     }
   });
+});
+
+/* V5.0 D4: the step's sentence. The cases are shared with the browser's parseFlow (flow-fixtures.ts), so the two gates
+ * are checked against one list. */
+
+describe("flowSchema — the shared shape cases (parity with the browser's parseFlow)", () => {
+  for (const c of FLOW_SHAPE_ACCEPTED) {
+    it(`accepts ${c.name}`, () => {
+      const parsed = flowSchema.safeParse(c.value);
+      expect(parsed.success).toBe(true);
+      if (parsed.success) expect(parsed.data).toEqual(c.parsed);
+      const asArray = parseFlows([c.value]);
+      expect(asArray.ok).toBe(true);
+      if (asArray.ok) expect(asArray.flows).toEqual([c.parsed]);
+    });
+  }
+  for (const c of FLOW_SHAPE_REFUSED) {
+    it(`refuses ${c.name}`, () => {
+      expect(flowSchema.safeParse(c.value).success).toBe(false);
+      expect(parseFlows([c.value]).ok).toBe(false);
+    });
+  }
 });
