@@ -1,0 +1,25 @@
+# Three mutations of apps/composer/app/canvas-frame.tsx, each built into the default artifact and run against the spec.
+# Each replaced one line of the committed file; the file was restored byte for byte afterwards (cmp).
+
+## M1: no focus reveal. Replaced: frame.addEventListener("focusin", reveal);
+  ✘   3 [composer-product] › e2e/composer-canvas-containment.spec.ts:76:1 › tabbing to a control that reaches past the canvas's edge shows all of it, by scrolling the canvas alone (1.5s)
+  1 failed
+  9 passed (17.8s)
+
+## M2: never a focusable region. Replaced: {...(overflows ? { tabIndex: 0, role: "region", "aria-label": label } : {})}
+  ✘   4 [composer-product] › e2e/composer-canvas-containment.spec.ts:96:1 › a canvas that scrolls can be reached and scrolled with the keyboard, and says what it is; one that does not adds no tab stop (6.2s)
+  ✘   5 [composer-product] › e2e/composer-canvas-containment.spec.ts:114:1 › Build's result canvas contains a wide result the same way (6.3s)
+  ✘  10 [composer-product] › e2e/composer-canvas-containment.spec.ts:153:1 › the frame follows the window: contained at a phone's width, as it was at a desktop's, and back (6.1s)
+    Error: expect(locator).toHaveAttribute(expected) failed
+    Error: expect(locator).toHaveAttribute(expected) failed
+  3 failed
+  7 passed (32.5s)
+
+## M3: every frame a scroll box (the first design). Replaced: frame.style.overflowX = wide ? "auto" : "";  with  frame.style.overflowX = "auto";
+  ✘   6 [composer-product] › e2e/composer-canvas-containment.spec.ts:134:3 › where nothing overflows, nothing changes: shadcn at 1440 px (1.2s)
+  ✘   7 [composer-product] › e2e/composer-canvas-containment.spec.ts:134:3 › where nothing overflows, nothing changes: astryx at 1440 px (1.1s)
+  ✘   8 [composer-product] › e2e/composer-canvas-containment.spec.ts:134:3 › where nothing overflows, nothing changes: shadcn at 390 px (1.4s)
+  ✘   9 [composer-product] › e2e/composer-canvas-containment.spec.ts:134:3 › where nothing overflows, nothing changes: astryx at 390 px (1.3s)
+  ✘  10 [composer-product] › e2e/composer-canvas-containment.spec.ts:153:1 › the frame follows the window: contained at a phone's width, as it was at a desktop's, and back (1.3s)
+  5 failed
+  5 passed (15.9s)
