@@ -1,0 +1,23 @@
+  ✓   1 [mut] › e2e/tmp-r173/controls.spec.ts:187:1 › L1: the comparison restyles a page that nothing else restyles (256ms)
+  ✓   2 [mut] › e2e/tmp-r173/controls.spec.ts:194:1 › L2: every comparison proves, with a canary, that the order took effect and was undone (208ms)
+  ✓   3 [mut] › e2e/tmp-r173/controls.spec.ts:200:1 › L2: the comparison fails, and says why, when its order never takes effect (201ms)
+  ✓   4 [mut] › e2e/tmp-r173/controls.spec.ts:205:1 › L2: the comparison fails, and says why, when the shipped order is not restored (190ms)
+  ✓   5 [mut] › e2e/tmp-r173/controls.spec.ts:210:1 › L3 and L4: a value that moves on its own is reported, not counted, and the cascade's change on the same element still is (175ms)
+  ✓   6 [mut] › e2e/tmp-r173/controls.spec.ts:224:1 › L4: emulating the shipped order itself counts nothing (194ms)
+  ✓   7 [mut] › e2e/tmp-r173/controls.spec.ts:232:1 › L3: a value that moves on its own fails the comparison unless its element is named as moving, and only for its size (307ms)
+  ✓   8 [mut] › e2e/tmp-r173/controls.spec.ts:239:1 › the comparison fails, and says what, when the page adds or removes elements while it is read (208ms)
+P1 threw: compareWithOrder: the page changed while it was compared (0 element(s) added, 6 removed); wait for it to settle first:
+  ✓   9 [mut] › e2e/tmp-r173/controls.spec.ts:245:1 › P1 removal: elements removed while it is read (808ms)
+P2 threw: compareWithOrder: the page changed while it was compared (5 element(s) added, 5 removed); wait for it to settle first:
+  ✓  10 [mut] › e2e/tmp-r173/controls.spec.ts:251:1 › P2 swap: one added and one removed each frame (217ms)
+P3 {"changes":[["div#both",["padding-block-end","padding-block-start","padding-bottom","padding-inline-end","padding-inline-start","padding-left","padding-right","padding-top"]]],"unsettled":[{"scope":"chrome","path":"div#both","named":true,"props":["inline-size","perspective-origin","transform-origin","width"],"excluded":["inline-size","perspective-origin","transform-origin","width"],"values":["inline-size: 103px -> 105px -> 107px","perspective-origin: 51.5px 20px -> 52.5px 20px -> 53.5px 20px","transform-origin: 51.5px 20px -> 52.5px 20px -> 53.5px 20px","width: 103px -> 105px -> 107px"]}]}
+  ✓  11 [mut] › e2e/tmp-r173/controls.spec.ts:257:1 › P3 named mover, width: allowed and reported (203ms)
+P4 {"left":["lo-still"],"a":1,"b":1,"elA":2,"elB":2}
+  ✘  12 [mut] › e2e/tmp-r173/controls.spec.ts:264:1 › P4 twice in a row on one page: second call still valid, nothing left behind (338ms)
+P5 {"left":["lo-still"],"order":["properties","theme","reset","astryx-base","utilities"]}
+  ✘  13 [mut] › e2e/tmp-r173/controls.spec.ts:273:1 › P5 after a throw nothing is left behind and the order is the page's own (258ms)
+P6 {"props":0,"before":"7px","bare":"7px","withRule":"3px"}
+  ✓  14 [mut] › e2e/tmp-r173/controls.spec.ts:281:1 › P6 control page has no @property and a bare @layer sheet does not restyle it (174ms)
+  2 failed
+  12 passed (5.9s)
+exit:1

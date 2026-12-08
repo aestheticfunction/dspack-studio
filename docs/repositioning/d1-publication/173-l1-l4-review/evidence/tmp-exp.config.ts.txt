@@ -1,0 +1,8 @@
+import { defineConfig } from "@playwright/test";
+import base from "./playwright.composer-experimental.config";
+export default defineConfig({
+  ...base,
+  retries: 0,
+  use: { ...base.use, launchOptions: { executablePath: "/opt/pw-browsers/chromium" } },
+  projects: [...(base.projects ?? []), { name: "probe", testDir: "e2e/tmp-r173", testMatch: ["waitprobe.spec.ts"] }],
+});

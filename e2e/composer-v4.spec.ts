@@ -333,6 +333,45 @@ test.describe("C: Build's first run", () => {
     for (const n of [1, 2, 3]) await expect(page.getByTestId(`build-canvas-${n}`)).toBeVisible();
   });
 
+  test("accepting a journey's outline keeps each step's goal as its sentence, while the step waits for its screen (D4)", async ({ page }) => {
+    // V5.0 D4: a step's description is seeded from the outline's goal, the words its screen is built from, so the
+    // journey says what a step is for before its screen exists and after. The designer's own words are kept,
+    // trimmed; a goal left empty gives the step no sentence at all. The default build's Build is unchanged.
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    const projectId = await newProject(page, "Step sentences");
+    await page.getByTestId("journey-teammate-onboarding").click();
+    await expect(page.getByTestId("flow-plan-editor")).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByTestId("flow-plan-goal-0")).toHaveValue("a dialog for inviting teammates to the workspace");
+    await page.getByTestId("flow-plan-goal-1").fill("  a settings panel for notification preferences, by channel  ");
+    await page.getByTestId("flow-plan-goal-2").fill("");
+    await page.getByTestId("flow-plan-accept").click();
+    await expect(page.getByTestId("flow-drive-status")).toContainText("The steps ran", { timeout: 60_000 });
+
+    type StoredStep = { title: string; surfaceId: string; description?: string };
+    const stored = () =>
+      page.evaluate((key) => (JSON.parse(localStorage.getItem(key) ?? "[]") as Array<{ steps: StoredStep[] }>)[0]?.steps ?? [], `composer.project.flows.${projectId}`);
+    const steps = await stored();
+    expect(steps.map((s) => s.title)).toEqual(["Invite a teammate", "Notification settings", "The project"]);
+    // A scripted step replays a screen the project already has, so nothing is kept and each step still waits for its
+    // screen: the sentence is what says what it is for. (Binding a kept screen keeps the sentence: app/flows.test.ts.)
+    for (const s of steps) expect(s.surfaceId).toBe("");
+    expect(steps.map((s) => (Object.hasOwn(s, "description") ? s.description : null))).toEqual([
+      "a dialog for inviting teammates to the workspace",
+      "a settings panel for notification preferences, by channel",
+      null,
+    ]);
+    // A reload reads the journey back through the browser's own parser: the sentences survive it.
+    await page.reload();
+    await expect(bar(page)).toHaveAttribute("data-settled", "true");
+    expect((await stored()).map((s) => s.description ?? null)).toEqual([
+      "a dialog for inviting teammates to the workspace",
+      "a settings panel for notification preferences, by channel",
+      null,
+    ]);
+  });
+
   test("the introduction can be put away and brought back, on this device", async ({ page }) => {
     await start(page);
     await newProject(page, "Intro");

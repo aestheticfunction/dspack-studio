@@ -13,7 +13,8 @@
     "./tasks": "./src/tasks/index.ts",
     "./discovery": "./src/discovery/index.ts",
     "./prepared": "./src/prepared/index.ts",
-    "./prepared/build": "./src/prepared/build.ts"
+    "./prepared/build": "./src/prepared/build.ts",
+    "./flow-fixtures": "./src/flow-fixtures.ts"
   },
   "scripts": {
     "test": "vitest run",

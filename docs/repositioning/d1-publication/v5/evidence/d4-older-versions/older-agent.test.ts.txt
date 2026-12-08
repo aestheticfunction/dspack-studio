@@ -1,0 +1,23 @@
+/**
+ * D4's older-version path 2: an older local agent (composer-core before D4) reads and writes a journey that carries
+ * step sentences. Run, as a temporary file, in a checkout of main without D4. Expected: only the step sentences are
+ * lost; every other field, the flow's own description among them, is kept, and nothing is refused that D4 accepts.
+ */
+import { describe, expect, it } from "vitest";
+import { flowSchema } from "./flows";
+import { FLOW_SHAPE_ACCEPTED, FLOW_SHAPE_REFUSED } from "./zz-flow-fixtures";
+
+const withoutSentences = (f: any) => ({ ...f, steps: f.steps.map(({ description, ...s }: any) => s) });
+
+describe("an older agent's flow schema, given D4's shapes", () => {
+  for (const c of FLOW_SHAPE_ACCEPTED)
+    it(`keeps every field but the step's sentence: ${c.name}`, () => {
+      const r = flowSchema.safeParse(c.value);
+      expect(r.success).toBe(true);
+      expect(r.success && r.data).toEqual(withoutSentences(c.parsed));
+    });
+  it("reports what it does with the shapes D4 refuses", () => {
+    const seen = FLOW_SHAPE_REFUSED.map((c) => `${c.name}: ${flowSchema.safeParse(c.value).success ? "accepted, the sentence dropped" : "refused"}`);
+    console.log(seen.join("\n"));
+  });
+});
