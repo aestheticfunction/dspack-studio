@@ -71,6 +71,10 @@ test.describe("V5-5: thumbnails are pictures", () => {
     await fixtureProject(page, "Quiet");
     await page.getByTestId("bw-examples").locator("summary").click();
     await expect(list(page).locator('.bw-thumb[data-mounted="true"]').first()).toBeAttached({ timeout: 20_000 });
+    // shadcn/ui's delete confirmation draws an Alert, which is a live region where it is used: in a thumbnail it is
+    // drawn, and stays quiet. Wait for it, so the check below never runs before the examples are drawn.
+    const alerting = list(page).getByTestId("bw-example-ex.delete-project-confirmation").locator('.bw-thumb[data-mounted="true"]');
+    await expect(alerting).toContainText("Deleting Northwind Checkout is permanent", { timeout: 20_000 });
     const quiet = await quietInside(page, ".bw-thumb");
     expect(quiet.roots).toBeGreaterThan(4);
     expect(quiet).toMatchObject({ focusable: 0, live: 0, notInert: 0, notHidden: 0 });

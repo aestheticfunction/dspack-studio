@@ -8,7 +8,8 @@
  * says so, and a Select is operable only in the bound case C5 allows. No new renderer.
  *
  * Thumbnails follow the gallery's rule (gallery-view.tsx): inert and hidden from assistive technology, nothing
- * focusable inside, no announcement from inside. They are mounted only near the visible area.
+ * focusable inside, no announcement from inside (a live region drawn inside is silenced: see useHushed). They are
+ * mounted only near the visible area.
  */
 // The stylesheet of shadcn/ui's form controls, as Compositions loads it (library.tsx): the registry below draws them.
 import "@dspack-studio/shadcn-form-renderers/styles.css";
@@ -114,10 +115,38 @@ export function ScreenCanvas({
  * A thumbnail: the screen drawn live by the same registry, scaled, inert and hidden from assistive technology. `near`
  * says whether it is close enough to the visible area to be mounted; otherwise only its frame is drawn.
  */
+const LIVE = '[aria-live]:not([aria-live="off"]), [role="alert"], [role="status"], [role="log"]';
+const LIVE_ROLES = new Set(["alert", "status", "log"]);
+
+/**
+ * A picture says nothing. A design system's Alert or status message is a live region where it is used; drawn in a
+ * thumbnail it is silenced as it appears (its role removed, its live setting off), on top of the thumbnail being
+ * hidden and inert, so no browser or assistive technology can announce it.
+ */
+function useHushed() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = ref.current;
+    if (!root) return;
+    const hush = () => {
+      for (const el of root.querySelectorAll(LIVE)) {
+        el.setAttribute("aria-live", "off");
+        if (LIVE_ROLES.has(el.getAttribute("role") ?? "")) el.setAttribute("role", "none");
+      }
+    };
+    hush();
+    const watch = new MutationObserver(hush);
+    watch.observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ["role", "aria-live"] });
+    return () => watch.disconnect();
+  }, []);
+  return ref;
+}
+
 export function Thumb({ drawn, registryId, near = true, sentence, style, testId }: { drawn: Drawn | null; registryId: string | undefined; near?: boolean; sentence?: string; style?: CSSProperties; testId?: string }) {
   const scope = canvasScopeFor(registryId);
+  const hushed = useHushed();
   return (
-    <div className="bw-thumb" aria-hidden="true" inert data-testid={testId} data-mounted={drawn?.ok && near ? "true" : "false"} style={drawn?.ok ? { background: scope.background, ...style } : style}>
+    <div ref={hushed} className="bw-thumb" aria-hidden="true" inert data-testid={testId} data-mounted={drawn?.ok && near ? "true" : "false"} style={drawn?.ok ? { background: scope.background, ...style } : style}>
       {drawn?.ok && near ? (
         <div className="bw-thumb__scale" data-project-canvas="thumb" {...scope.attrs} style={{ background: scope.background }}>
           <A2uiCanvas key={drawingKey(drawn.emitted)} catalog={drawn.emitted.catalog as never} registry={registryFor(registryId, drawn.emitted.catalog)} messages={drawn.emitted.messages as never} onAction={() => undefined} />
