@@ -1,0 +1,44 @@
+### node d04.cjs dlg
+  journey opened                                 | steps invite-the-team* review-the-order | dialog shown | buttons Invite people,Cancel,Send invitations | log: (no action log)
+  Cancel pressed                                 | steps invite-the-team* review-the-order | dialog absent | buttons Invite people | log: (no action log)
+  trigger pressed                                | steps invite-the-team* review-the-order | dialog shown | buttons Invite people,Cancel,Send invitations | log: (no action log)
+  Send invitations pressed                       | steps invite-the-team review-the-order* | dialog absent | buttons Download invoice,Start a return | log: actions dispatched: send_invitations
+  back to step 1                                 | steps invite-the-team* review-the-order | dialog shown | buttons Invite people,Cancel,Send invitations | log: actions dispatched: send_invitations
+  Cancel on return                               | steps invite-the-team* review-the-order | dialog absent | buttons Invite people | log: actions dispatched: send_invitations
+  away and back after Cancel                     | steps invite-the-team* review-the-order | dialog shown | buttons Invite people,Cancel,Send invitations | log: actions dispatched: send_invitations
+  Enter on Send invitations                      | steps invite-the-team review-the-order* | dialog absent | buttons Download invoice,Start a return | log: actions dispatched: send_invitations, send_invitations
+  focus after the step changed: BODY Skip to content
+COMPOSER
+PROJECTS
+BUILD
+
+at 390px {"page":0,"frame":0,"down":0,"ox":"visible","oy":"visible","tab":null,"role":null,"label":null,"sl":0,"w":350,"h":577.95,"sx":0}
+   Tab to Send invitations {"focused":true,"left":165,"right":46,"inViewport":true} frame sl 0 page sx 0 page 0
+   dismissed {"page":0,"frame":0,"down":0,"ox":"visible","oy":"visible","tab":null,"role":null,"label":null,"sl":0,"w":350,"h":90,"sx":0} focus Invite people
+   reopened  {"page":0,"frame":0,"down":0,"ox":"visible","oy":"visible","tab":null,"role":null,"label":null,"sl":0,"w":350,"h":577.95,"sx":0} focus SELECT
+at 320px {"page":0,"frame":19,"down":0,"ox":"visible","oy":"visible","tab":null,"role":null,"label":null,"sl":0,"w":280,"h":617.95,"sx":0}
+   Tab to Send invitations {"focused":true,"left":134,"right":7,"inViewport":true} frame sl 0 page sx 0 page 0
+   dismissed {"page":0,"frame":0,"down":0,"ox":"visible","oy":"visible","tab":null,"role":null,"label":null,"sl":0,"w":280,"h":90,"sx":0} focus Invite people
+   reopened  {"page":0,"frame":19,"down":0,"ox":"visible","oy":"visible","tab":null,"role":null,"label":null,"sl":0,"w":280,"h":617.95,"sx":0} focus SELECT
+### node d04.cjs combo
+  journey opened                                 | steps invite-the-team* review-the-order | dialog shown | buttons Invite people,Cancel,Send invitations | log: (no action log)
+  Cancel pressed                                 | steps invite-the-team* review-the-order | dialog absent | buttons Invite people | log: (no action log)
+  trigger pressed                                | steps invite-the-team* review-the-order | dialog shown | buttons Invite people,Cancel,Send invitations | log: (no action log)
+  Send invitations pressed                       | steps invite-the-team review-the-order* | dialog absent | buttons Download invoice,Start a return | log: actions dispatched: send_invitations
+  back to step 1                                 | steps invite-the-team* review-the-order | dialog shown | buttons Invite people,Cancel,Send invitations | log: actions dispatched: send_invitations
+  Cancel on return                               | steps invite-the-team* review-the-order | dialog absent | buttons Invite people | log: actions dispatched: send_invitations
+  away and back after Cancel                     | steps invite-the-team* review-the-order | dialog shown | buttons Invite people,Cancel,Send invitations | log: actions dispatched: send_invitations
+  Enter on Send invitations                      | steps invite-the-team review-the-order* | dialog absent | buttons Download invoice,Start a return | log: actions dispatched: send_invitations, send_invitations
+  focus after the step changed: BODY Skip to content
+COMPOSER
+PROJECTS
+BUILD
+
+at 390px {"page":0,"frame":0,"down":0,"ox":"visible","oy":"visible","tab":null,"role":null,"label":null,"sl":0,"w":350,"h":577.95,"sx":0}
+   Tab to Send invitations {"focused":true,"left":165,"right":46,"inViewport":true} frame sl 0 page sx 0 page 0
+   dismissed {"page":0,"frame":0,"down":0,"ox":"visible","oy":"visible","tab":null,"role":null,"label":null,"sl":0,"w":350,"h":90,"sx":0} focus Invite people
+   reopened  {"page":0,"frame":0,"down":0,"ox":"visible","oy":"visible","tab":null,"role":null,"label":null,"sl":0,"w":350,"h":577.95,"sx":0} focus SELECT
+at 320px {"page":0,"frame":19,"down":0,"ox":"auto","oy":"auto","tab":"0","role":"region","label":"Invite teammates dialog canvas","sl":0,"w":280,"h":617.95,"sx":0}
+   Tab to Send invitations {"focused":true,"left":134,"right":7,"inViewport":true} frame sl 0 page sx 0 page 0
+   dismissed {"page":0,"frame":0,"down":0,"ox":"visible","oy":"visible","tab":null,"role":null,"label":null,"sl":0,"w":280,"h":90,"sx":0} focus Invite people
+   reopened  {"page":0,"frame":19,"down":0,"ox":"auto","oy":"auto","tab":"0","role":"region","label":"Invite teammates dialog canvas","sl":0,"w":280,"h":617.95,"sx":0} focus SELECT

@@ -1,0 +1,21 @@
+rows main 20 combo 20 identical true
+scenario-recipe-creator buttons=4 dialogs=0
+   Fewer servings | oklch(0.967 0.001 286.375) | oklch(0.21 0.006 285.885) | 0px
+   More servings | oklch(0.967 0.001 286.375) | oklch(0.21 0.006 285.885) | 0px
+   Apply constraint | oklch(0.967 0.001 286.375) | oklch(0.21 0.006 285.885) | 0px
+   Regenerate recipe | oklch(0.21 0.006 285.885) | oklch(0.985 0 0) | 0px
+scenario-appointment-booking buttons=6 dialogs=0
+   Mon 9:00 AM | oklch(0.967 0.001 286.375) | oklch(0.21 0.006 285.885) | 0px
+   Tue 10:30 AM | oklch(0.967 0.001 286.375) | oklch(0.21 0.006 285.885) | 0px
+   Wed 2:00 PM | oklch(0.967 0.001 286.375) | oklch(0.21 0.006 285.885) | 0px
+   Thu 9:30 AM | oklch(0.967 0.001 286.375) | oklch(0.21 0.006 285.885) | 0px
+   Confirm booking | oklch(0.21 0.006 285.885) | oklch(0.985 0 0) | 0px
+   Start over | rgba(0, 0, 0, 0) | oklch(0.141 0.005 285.823) | 0px
+scenario-project-deletion buttons=2 dialogs=1
+   Cancel | oklch(1 0 0) | oklch(0.141 0.005 285.823) | 1px
+   Delete Account | oklch(0.577 0.245 27.325) | oklch(0.985 0 0) | 0px
+scenario-support-triage buttons=0 dialogs=0
+scenario-onboarding buttons=1 dialogs=0
+   Join now | oklch(0.21 0.006 285.885) | oklch(0.985 0 0) | 0px
+scenario-hotel-reservations buttons=1 dialogs=0
+   Book Hotel | oklch(0.21 0.006 285.885) | oklch(0.985 0 0) | 0px

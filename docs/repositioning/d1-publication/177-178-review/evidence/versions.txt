@@ -1,0 +1,32 @@
+[mainx 0.9.1] corpus version=0.9.1; - dialog "Invite people to Northwind": ; - heading "Invite people to Northwind" [level=2] ; - combobox "Role":
+[mainx 0.9.1] Invite people absent | Cancel absent | Send invitations absent
+[mainx 0.9.1] confirmation: Delete project oklch(1 0 0)/oklch(0.141 0.005 285.823)/1px | Cancel oklch(0.21 0.006 285.885)/oklch(0.985 0 0)/0px
+LOG console Failed to load resource: net::ERR_CONNECTION_REFUSED
+[mainx 1.0] corpus version=1.0; - dialog "Invite people to Northwind": ; - heading "Invite people to Northwind" [level=2] ; - combobox "Role":
+[mainx 1.0] Invite people absent | Cancel absent | Send invitations absent
+[mainx 1.0] confirmation: Delete project oklch(1 0 0)/oklch(0.141 0.005 285.823)/1px | Cancel oklch(0.21 0.006 285.885)/oklch(0.985 0 0)/0px
+LOG console Failed to load resource: net::ERR_CONNECTION_REFUSED
+[dlgx 0.9.1] corpus version=0.9.1; - button "Invite people" [expanded] ; - dialog "Invite people to Northwind": ; - heading "Invite people to Northwind" [level=2] ; - paragraph: Each person receives an email invitation that expires in seven days. ; - combobox "Role": ; - button "Cancel" ; - button "Send invitations": ; - paragraph: Send invitations
+[dlgx 0.9.1] Invite people oklch(1 0 0)/oklch(0.141 0.005 285.823)/1px | Cancel oklch(1 0 0)/oklch(0.141 0.005 285.823)/1px | Send invitations oklch(0.21 0.006 285.885)/oklch(0.985 0 0)/0px
+[dlgx 0.9.1] after Cancel: {"dlgVisible":false,"expanded":"false","focus":"Invite people"} | action note: (no corpus-action element)
+[dlgx 0.9.1] after Send invitations: action note: (no corpus-action element)
+[dlgx 0.9.1] confirmation: Delete project oklch(1 0 0)/oklch(0.141 0.005 285.823)/1px | Cancel oklch(1 0 0)/oklch(0.141 0.005 285.823)/1px
+LOG console Failed to load resource: net::ERR_CONNECTION_REFUSED
+[dlgx 1.0] corpus version=1.0; - button "Invite people" [expanded] ; - dialog "Invite people to Northwind": ; - heading "Invite people to Northwind" [level=2] ; - paragraph: Each person receives an email invitation that expires in seven days. ; - combobox "Role": ; - button "Cancel" ; - button "Send invitations": ; - paragraph: Send invitations
+[dlgx 1.0] Invite people oklch(1 0 0)/oklch(0.141 0.005 285.823)/1px | Cancel oklch(1 0 0)/oklch(0.141 0.005 285.823)/1px | Send invitations oklch(0.21 0.006 285.885)/oklch(0.985 0 0)/0px
+[dlgx 1.0] after Cancel: {"dlgVisible":false,"expanded":"false","focus":"Invite people"} | action note: (no corpus-action element)
+[dlgx 1.0] after Send invitations: action note: Not sent. send_invitations, as an A2UI 1.0 action message the renderer wrote, its context's fields named and no value shown: {"version":"1.0","action":{"name":"send_invitations","context":[]}} Dismiss
+[dlgx 1.0] confirmation: Delete project oklch(1 0 0)/oklch(0.141 0.005 285.823)/1px | Cancel oklch(1 0 0)/oklch(0.141 0.005 285.823)/1px
+LOG console Failed to load resource: net::ERR_CONNECTION_REFUSED
+[combox 0.9.1] corpus version=0.9.1; - button "Invite people" [expanded] ; - dialog "Invite people to Northwind": ; - heading "Invite people to Northwind" [level=2] ; - paragraph: Each person receives an email invitation that expires in seven days. ; - combobox "Role": ; - button "Cancel" ; - button "Send invitations": ; - paragraph: Send invitations
+[combox 0.9.1] Invite people oklch(1 0 0)/oklch(0.141 0.005 285.823)/1px | Cancel oklch(1 0 0)/oklch(0.141 0.005 285.823)/1px | Send invitations oklch(0.21 0.006 285.885)/oklch(0.985 0 0)/0px
+[combox 0.9.1] after Cancel: {"dlgVisible":false,"expanded":"false","focus":"Invite people"} | action note: (no corpus-action element)
+[combox 0.9.1] after Send invitations: action note: (no corpus-action element)
+[combox 0.9.1] confirmation: Delete project oklch(1 0 0)/oklch(0.141 0.005 285.823)/1px | Cancel oklch(1 0 0)/oklch(0.141 0.005 285.823)/1px
+LOG console Failed to load resource: net::ERR_CONNECTION_REFUSED
+[combox 1.0] corpus version=1.0; - button "Invite people" [expanded] ; - dialog "Invite people to Northwind": ; - heading "Invite people to Northwind" [level=2] ; - paragraph: Each person receives an email invitation that expires in seven days. ; - combobox "Role": ; - button "Cancel" ; - button "Send invitations": ; - paragraph: Send invitations
+[combox 1.0] Invite people oklch(1 0 0)/oklch(0.141 0.005 285.823)/1px | Cancel oklch(1 0 0)/oklch(0.141 0.005 285.823)/1px | Send invitations oklch(0.21 0.006 285.885)/oklch(0.985 0 0)/0px
+[combox 1.0] after Cancel: {"dlgVisible":false,"expanded":"false","focus":"Invite people"} | action note: (no corpus-action element)
+[combox 1.0] after Send invitations: action note: Not sent. send_invitations, as an A2UI 1.0 action message the renderer wrote, its context's fields named and no value shown: {"version":"1.0","action":{"name":"send_invitations","context":[]}} Dismiss
+[combox 1.0] confirmation: Delete project oklch(1 0 0)/oklch(0.141 0.005 285.823)/1px | Cancel oklch(1 0 0)/oklch(0.141 0.005 285.823)/1px
+LOG console Failed to load resource: net::ERR_CONNECTION_REFUSED

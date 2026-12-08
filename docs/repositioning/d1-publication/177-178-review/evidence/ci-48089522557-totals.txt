@@ -1,0 +1,44 @@
+packages/a2ui-versions test:  Test Files  1 passed[
+packages/a2ui-versions test:       Tests  2 passed[
+packages/contracts test:  Test Files  1 passed 
+packages/contracts test:       Tests  2 passed 
+packages/agui-bridge test:  Test Files  3 passed[90
+packages/agui-bridge test:       Tests  10 passed[9
+packages/a2ui-ingest test:  Test Files  4 passed[90
+packages/a2ui-ingest test:       Tests  24 passed[9
+packages/composer-core test:  Test Files  48 passed
+packages/composer-core test:       Tests  949 passed
+packages/replay test:  Test Files  6 passed (6)
+packages/replay test:       Tests  25 passed (2
+packages/shadcn-renderers test:  Test Files  5 passed[22
+packages/shadcn-renderers test:       Tests  32 passed[2
+packages/wireframe-renderers test:  Test Files  1 passed
+packages/wireframe-renderers test:       Tests  11 passed
+packages/worker-runtime test:  Test Files  1 passed
+packages/worker-runtime test:       Tests  19 passed
+packages/block-bench test:  Test Files  19 passed[9
+packages/block-bench test:       Tests  292 passed[
+apps/authority test:  ✓ test/s3-interop.test.ts (4 test
+apps/authority test:  Test Files  40 passed (40
+apps/authority test:       Tests  418 passed | 
+packages/scenarios test:  Test Files  1 passed 
+packages/scenarios test:       Tests  5 passed 
+packages/shadcn-form-renderers test:  Test Files  5 passed[39
+packages/shadcn-form-renderers test:       Tests  37 passed[3
+apps/composer-runner test:  Test Files  4 passed[90
+apps/composer-runner test:       Tests  35 passed[9
+apps/web test:  Test Files  1 passed (1)
+apps/web test:       Tests  6 passed (6)
+apps/agent test:  Test Files  4 passed (4)
+apps/agent test:       Tests  60 passed (60)[3
+apps/composer test:  Test Files  71 passed (71)
+apps/composer test:       Tests  1105 passed (1
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+  4 skipped
+  109 passed (1.6m)
+  74 passed (1.1m)
+  82 passed (2.9m)
+  3 skipped
+  526 passed (16.9m)
+  56 passed (3.8m)

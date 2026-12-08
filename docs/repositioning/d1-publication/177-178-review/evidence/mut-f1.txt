@@ -1,0 +1,37 @@
+## M1 no focus reveal
+  1 failed, 9 passed
+  caught by: tabbing to a control that reaches past the canvas's edge shows all of it, by scrolling the canvas alone
+## M2 never a focusable region
+  3 failed, 7 passed
+  caught by: a canvas that scrolls can be reached and scrolled with the keyboard, and says what it is; one that does not adds no tab stop
+  caught by: Build's result canvas contains a wide result the same way
+  caught by: the frame follows the window: contained at a phone's width, as it was at a desktop's, and back
+## M3 every frame a scroll box
+  5 failed, 5 passed
+  caught by: where nothing overflows, nothing changes: shadcn at 1440 px
+  caught by: where nothing overflows, nothing changes: astryx at 1440 px
+  caught by: where nothing overflows, nothing changes: shadcn at 390 px
+  caught by: where nothing overflows, nothing changes: astryx at 390 px
+  caught by: the frame follows the window: contained at a phone's width, as it was at a desktop's, and back
+## R1 no MutationObserver (content changes unseen)
+  10 passed
+  NOT CAUGHT by the spec
+## R2 no ResizeObserver (window and content size unseen)
+  10 passed
+  NOT CAUGHT by the spec
+## R3 no accessible name
+  1 failed, 9 passed
+  caught by: a canvas that scrolls can be reached and scrolled with the keyboard, and says what it is; one that does not adds no tab stop
+## R4 no role
+  1 failed, 9 passed
+  caught by: a canvas that scrolls can be reached and scrolled with the keyboard, and says what it is; one that does not adds no tab stop
+## R5 focus reveal without the ring margin
+  10 passed
+  NOT CAUGHT by the spec
+## R6 focus reveal scrolls the page too (scrollIntoView)
+  10 passed
+  NOT CAUGHT by the spec
+## R7 containment without scrolling (overflow hidden)
+  2 failed, 8 passed
+  caught by: a canvas that scrolls can be reached and scrolled with the keyboard, and says what it is; one that does not adds no tab stop
+  caught by: the frame follows the window: contained at a phone's width, as it was at a desktop's, and back

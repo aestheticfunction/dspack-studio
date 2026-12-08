@@ -1,0 +1,108 @@
+### node d01.cjs main
+focus before / after drawing: page:button "SHADCN" / page:button "Invite teammates dialog EX.INV"
+ARIA
+   - dialog "Invite people to Northwind":
+     - heading "Invite people to Northwind" [level=2]
+     - text: Textarea Email addresses maya@example.com, sam@example.com 3 invitees Separate addresses with a comma. Up to 20 people per invitation. Role
+     - combobox "Role":
+       - option "Member — can read and comment" [selected]
+       - option "Editor — can change project settings"
+       - option "Admin — can manage members and billing"
+     - text: Everyone in this invitation gets the same role. You can change it later.
+ERR page.evaluate: TypeError: Cannot read properties of null (reading 'getAttribute')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:466)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /tmp/claude-0/s/849537705084/scratchpad/r14/scripts/d01.cjs:14:32
+    at async Object.run (/tmp/claude-0/s/849537705084/scratchpad/r14/scripts/lib.cjs:46:74)
+    at async /tmp/claude-0/s/849537705084/scratchpad/r14/scripts/d01.cjs:7:3
+### node d01.cjs dlg
+focus before / after drawing: page:button "SHADCN" / page:button "Invite teammates dialog EX.INV"
+ARIA
+   - button "Invite people" [expanded]
+   - dialog "Invite people to Northwind":
+     - heading "Invite people to Northwind" [level=2]
+     - paragraph: Each person receives an email invitation that expires in seven days.
+     - text: Textarea Email addresses maya@example.com, sam@example.com 3 invitees Separate addresses with a comma. Up to 20 people per invitation. Role
+     - combobox "Role":
+       - option "Member — can read and comment" [selected]
+       - option "Editor — can change project settings"
+       - option "Admin — can manage members and billing"
+     - text: Everyone in this invitation gets the same role. You can change it later.
+     - button "Cancel"
+     - button "Send invitations":
+       - paragraph: Send invitations
+attrs {"dialog":{"id":"«r2»","modal":"false","labelledby":"«r0»","describedby":"«r1»","tabindex":"-1","purpose":null},"trigger":{"haspopup":"dialog","expanded":"true","controls":"«r2»","type":"button"},"labelTargets":["Invite people to Northwind","Each person receives an email invitation that expires in seven days."],"dupIds":[],"order":["button:Invite people","div:Invite people to Northwi","select:Member — can read and co","button:Cancel","button:Send invitations"]}
+  Escape with focus on the page (outside)                    | dialog shown  | expanded true | focus page:button "Invite teammates dialog EX.INV" | log: (no action log)
+  Tab to the trigger; Escape on the trigger                  | dialog shown  | expanded true | focus canvas:button "Invite people" | log: (no action log)
+  Enter on the trigger while open                            | dialog shown  | expanded true | focus canvas:select "Role" | log: (no action log)
+  Tab                                                        | dialog shown  | expanded true | focus canvas:button "Cancel" | log: (no action log)
+  Tab                                                        | dialog shown  | expanded true | focus canvas:button "Send invitations" | log: (no action log)
+  Tab (leaves the dialog: not modal)                         | dialog shown  | expanded true | focus page:summary "13 emit warnings (nothing is s" | log: (no action log)
+  Shift+Tab x2 to Cancel, Space                              | dialog hidden | expanded false | focus canvas:button "Invite people" | log: (no action log)
+  dismissed ARIA: - button "Invite people"
+  Tab while dismissed (next stop)                            | dialog hidden | expanded false | focus page:summary "13 emit warnings (nothing is s" | log: (no action log)
+  Shift+Tab back to trigger, Escape while dismissed          | dialog hidden | expanded false | focus canvas:button "Invite people" | log: (no action log)
+  Space on the trigger (reopen)                              | dialog shown  | expanded true | focus canvas:select "Role" | log: (no action log)
+  choose Editor in Role                                      | dialog shown  | expanded true | focus canvas:select "Role" | log: (no action log)
+  Escape from the Role select                                | dialog hidden | expanded false | focus canvas:button "Invite people" | log: (no action log)
+  click the trigger (pointer) to reopen                      | dialog shown  | expanded true | focus canvas:select "Role" | log: (no action log)
+  role kept: Editor — can change project settings
+  click Cancel (pointer)                                     | dialog hidden | expanded false | focus canvas:button "Invite people" | log: (no action log)
+  click the trigger (pointer)                                | dialog shown  | expanded true | focus canvas:select "Role" | log: (no action log)
+  click the trigger again while open (pointer)               | dialog shown  | expanded true | focus canvas:select "Role" | log: (no action log)
+  Escape with focus on Send invitations                      | dialog hidden | expanded false | focus canvas:button "Invite people" | log: (no action log)
+  reopen, Enter on Send invitations                          | dialog shown  | expanded true | focus canvas:button "Send invitations" | log: actions dispatched: send_invitations
+  Space on Send invitations                                  | dialog shown  | expanded true | focus canvas:button "Send invitations" | log: actions dispatched: send_invitations, send_invitations
+  click Send invitations                                     | dialog shown  | expanded true | focus canvas:button "Send invitations" | log: actions dispatched: send_invitations, send_invitations, send_invitations
+  click Cancel after sending                                 | dialog hidden | expanded false | focus canvas:button "Invite people" | log: actions dispatched: send_invitations, send_invitations, send_invitations
+focus indicators
+   trigger: focus-visible outline solid 2px rgb(9, 9, 11) offset 2px shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0
+   Role: focus-visible outline solid 2px rgb(9, 9, 11) offset 2px shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0
+   Cancel: focus-visible outline solid 2px rgb(9, 9, 11) offset 2px shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0
+   Send: focus-visible outline solid 2px rgb(250, 250, 250) offset 2px shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0
+### node d01.cjs combo
+focus before / after drawing: page:button "SHADCN" / page:button "Invite teammates dialog EX.INV"
+ARIA
+   - button "Invite people" [expanded]
+   - dialog "Invite people to Northwind":
+     - heading "Invite people to Northwind" [level=2]
+     - paragraph: Each person receives an email invitation that expires in seven days.
+     - text: Textarea Email addresses maya@example.com, sam@example.com 3 invitees Separate addresses with a comma. Up to 20 people per invitation. Role
+     - combobox "Role":
+       - option "Member — can read and comment" [selected]
+       - option "Editor — can change project settings"
+       - option "Admin — can manage members and billing"
+     - text: Everyone in this invitation gets the same role. You can change it later.
+     - button "Cancel"
+     - button "Send invitations":
+       - paragraph: Send invitations
+attrs {"dialog":{"id":"«r2»","modal":"false","labelledby":"«r0»","describedby":"«r1»","tabindex":"-1","purpose":null},"trigger":{"haspopup":"dialog","expanded":"true","controls":"«r2»","type":"button"},"labelTargets":["Invite people to Northwind","Each person receives an email invitation that expires in seven days."],"dupIds":[],"order":["button:Invite people","div:Invite people to Northwi","select:Member — can read and co","button:Cancel","button:Send invitations"]}
+  Escape with focus on the page (outside)                    | dialog shown  | expanded true | focus page:button "Invite teammates dialog EX.INV" | log: (no action log)
+  Tab to the trigger; Escape on the trigger                  | dialog shown  | expanded true | focus canvas:button "Invite people" | log: (no action log)
+  Enter on the trigger while open                            | dialog shown  | expanded true | focus canvas:select "Role" | log: (no action log)
+  Tab                                                        | dialog shown  | expanded true | focus canvas:button "Cancel" | log: (no action log)
+  Tab                                                        | dialog shown  | expanded true | focus canvas:button "Send invitations" | log: (no action log)
+  Tab (leaves the dialog: not modal)                         | dialog shown  | expanded true | focus page:summary "13 emit warnings (nothing is s" | log: (no action log)
+  Shift+Tab x2 to Cancel, Space                              | dialog hidden | expanded false | focus canvas:button "Invite people" | log: (no action log)
+  dismissed ARIA: - button "Invite people"
+  Tab while dismissed (next stop)                            | dialog hidden | expanded false | focus page:summary "13 emit warnings (nothing is s" | log: (no action log)
+  Shift+Tab back to trigger, Escape while dismissed          | dialog hidden | expanded false | focus canvas:button "Invite people" | log: (no action log)
+  Space on the trigger (reopen)                              | dialog shown  | expanded true | focus canvas:select "Role" | log: (no action log)
+  choose Editor in Role                                      | dialog shown  | expanded true | focus canvas:select "Role" | log: (no action log)
+  Escape from the Role select                                | dialog hidden | expanded false | focus canvas:button "Invite people" | log: (no action log)
+  click the trigger (pointer) to reopen                      | dialog shown  | expanded true | focus canvas:select "Role" | log: (no action log)
+  role kept: Editor — can change project settings
+  click Cancel (pointer)                                     | dialog hidden | expanded false | focus canvas:button "Invite people" | log: (no action log)
+  click the trigger (pointer)                                | dialog shown  | expanded true | focus canvas:select "Role" | log: (no action log)
+  click the trigger again while open (pointer)               | dialog shown  | expanded true | focus canvas:select "Role" | log: (no action log)
+  Escape with focus on Send invitations                      | dialog hidden | expanded false | focus canvas:button "Invite people" | log: (no action log)
+  reopen, Enter on Send invitations                          | dialog shown  | expanded true | focus canvas:button "Send invitations" | log: actions dispatched: send_invitations
+  Space on Send invitations                                  | dialog shown  | expanded true | focus canvas:button "Send invitations" | log: actions dispatched: send_invitations, send_invitations
+  click Send invitations                                     | dialog shown  | expanded true | focus canvas:button "Send invitations" | log: actions dispatched: send_invitations, send_invitations, send_invitations
+  click Cancel after sending                                 | dialog hidden | expanded false | focus canvas:button "Invite people" | log: actions dispatched: send_invitations, send_invitations, send_invitations
+focus indicators
+   trigger: focus-visible outline solid 2px rgb(9, 9, 11) offset 2px shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0
+   Role: focus-visible outline solid 2px rgb(9, 9, 11) offset 2px shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0
+   Cancel: focus-visible outline solid 2px rgb(9, 9, 11) offset 2px shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0
+   Send: focus-visible outline solid 2px rgb(250, 250, 250) offset 2px shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0

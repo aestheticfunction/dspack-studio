@@ -1,0 +1,39 @@
+// The invitation dialog and the confirmation in the experimental build's corpus, at A2UI 0.9.1 and 1.0.
+const H = require('./lib.cjs');
+const build = process.argv[2];
+const DISMISSED = JSON.stringify({ dismissed: true, version: 1, seen: true, done: true });
+(async () => {
+  for (const version of ['0.9.1', '1.0']) {
+    const init = `(() => { try { if (!localStorage.getItem('composer.experimental.workspace.onboarding')) localStorage.setItem('composer.experimental.workspace.onboarding', ${JSON.stringify(process.env.DISMISSED || DISMISSED)}); ${version === '1.0' ? "sessionStorage.setItem('composer.experimental.workspace.a2uiVersion','1.0');" : ''} } catch {} })()`;
+    await H.run(build, { w: 1440, h: 900, init }, async s => {
+      const p = s.page, T = s.T;
+      await p.waitForFunction(() => document.querySelector('[data-testid=app-bar]')?.getAttribute('data-settled') === 'true');
+      if (await T('app-bar').getAttribute('data-context') !== 'sample') { if (!(await T('nav-library').isVisible())) await T('nav-projects').click(); await T('nav-library').click(); }
+      await p.waitForFunction(() => document.querySelector('[data-testid=app-bar]')?.getAttribute('data-context') === 'sample');
+      if (await T('seg-compositions').getAttribute('aria-current') !== 'page') await T('seg-compositions').click();
+      if (await T('composition-library').getAttribute('data-library') !== 'open') await T('toggle-library').click();
+      await T('open-corpus').click(); await T('corpus').waitFor();
+      const ver = await T('corpus').getAttribute('data-version');
+      await T('corpus-reference').selectOption('shadcn');
+      const c = T('corpus-canvas');
+      await T('corpus-surface').selectOption('ex.invite-teammates-dialog'); await p.waitForTimeout(400);
+      const snap = (await c.ariaSnapshot()).split('\n').filter(l => /button|dialog|heading|paragraph|combobox/.test(l)).map(l => l.trim()).join(' ; ');
+      console.log(`[${build} ${version}] corpus version=${ver}; ${snap.slice(0, 420)}`);
+      const b = async n => c.getByRole('button', { name: n, exact: true });
+      const cls = async n => { const l = await b(n); return (await l.count()) ? await l.first().evaluate(e => { const cs = getComputedStyle(e); return cs.backgroundColor + '/' + cs.color + '/' + cs.borderTopWidth; }) : 'absent'; };
+      console.log(`[${build} ${version}] Invite people ${await cls('Invite people')} | Cancel ${await cls('Cancel')} | Send invitations ${await cls('Send invitations')}`);
+      const note = async () => (await T('corpus-action').count()) ? (await T('corpus-action').innerText()).replace(/\s+/g, ' ').slice(0, 200) : '(no corpus-action element)';
+      if (await (await b('Send invitations')).count()) {
+        await (await b('Cancel')).click();
+        const st1 = await c.evaluate(e => ({ dlgVisible: !!e.querySelector('[role=dialog]') && getComputedStyle(e.querySelector('[role=dialog]')).display !== 'none', expanded: e.querySelector('[aria-haspopup=dialog]')?.getAttribute('aria-expanded'), focus: document.activeElement?.textContent?.slice(0, 20) }));
+        console.log(`[${build} ${version}] after Cancel: ${JSON.stringify(st1)} | action note: ${await note()}`);
+        await (await b('Invite people')).click();
+        await (await b('Send invitations')).click(); await p.waitForTimeout(200);
+        console.log(`[${build} ${version}] after Send invitations: action note: ${await note()}`);
+        await s.shot(`ver-${build}-${version}-invite.jpg`, { clip: await c.boundingBox() });
+      }
+      await T('corpus-surface').selectOption('ex.delete-project-confirmation'); await p.waitForTimeout(400);
+      console.log(`[${build} ${version}] confirmation: Delete project ${await cls('Delete project')} | Cancel ${await cls('Cancel')}`);
+    });
+  }
+})();

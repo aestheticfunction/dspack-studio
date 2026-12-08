@@ -1,0 +1,6 @@
+combo rows 289 ; page overflow rows 0 ; frames overflowing 35 ; fitting frames altered 0
+frame overflow differs between #177 alone and the trial merge in 1 cases:
+   (('shadcn', 'ex.invite-teammates-dialog', '320'), '0', '19', '489.95', '617.95')
+frame height differs in 17 cases; surfaces: ['ex.invite-teammates-dialog']
+#178 alone, narrow widths: rows 136 ; page overflow differs from main in: []
+#178 alone: frame overflow differs from main in: [(('shadcn', 'ex.invite-teammates-dialog', '320'), '0', '19')]

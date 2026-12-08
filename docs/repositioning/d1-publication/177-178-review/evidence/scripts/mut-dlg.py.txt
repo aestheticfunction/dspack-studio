@@ -1,0 +1,44 @@
+"""Mutations of the dialog and button renderers, applied to a copy of the built default artifact, each run against the
+dialog spec (all seven tests). The tracked source is never changed. M1 to M6 are the record's; R1 to R8 the reviewer's."""
+import subprocess, sys, re, shutil, pathlib, glob, os
+W = pathlib.Path('/tmp/claude-0/s/849537705084/scratchpad/r14'); REPO = pathlib.Path('/home/user/dspack-studio')
+src = W / 'dlg/art/default'; out = REPO / 'apps/composer/out-r14mut'
+chunk = pathlib.Path(glob.glob(str(src / '_next/static/chunks/451.*.js'))[0]).name
+good = (src / '_next/static/chunks' / chunk).read_text()
+M = {
+ 'M1 the footer is not built': ('n.footer?o(n.footer):null]})]})]})', 'null]})]})]})'),
+ 'M2 never dismissed': ('let y=()=>{c&&(b.current="trigger",m(!1))}', 'let y=()=>{}'),
+ 'M3 the trigger of an open dialog leaves focus where it is': ('onClick:()=>{if(h)return v();b.current="panel",m(!0)}', 'onClick:()=>{if(h)return;b.current="panel",m(!0)}'),
+ 'M4 default drawn as the primary button again': ('default:"outline",borderless:"ghost"', 'default:"default",borderless:"ghost"'),
+ 'M5 the description is not the accessible description': ('"aria-describedby":p?s:void 0,"data-purpose"', '"aria-describedby":void 0,"data-purpose"'),
+ 'M6 dismissing does not return focus to the trigger': ('"trigger"===t&&(null==(e=g.current)||e.focus()),', ''),
+ 'R1 the close control dispatches the footer action too': ('className:n_,onClick:y,children:String(n.closeLabel)', 'className:n_,onClick:()=>{y();let e=f.current.querySelectorAll("button");e[e.length-1].click()},children:String(n.closeLabel)'),
+ 'R2 drawing the dialog takes focus': ('(0,r.useEffect)(()=>{var e;let t=b.current;b.current=null,', '(0,r.useEffect)(()=>{v()},[]),(0,r.useEffect)(()=>{var e;let t=b.current;b.current=null,'),
+ 'R3 dismissed by removing it (what was chosen is lost)': ('n.child?o(n.child):null,(u||n.footer)', '(h&&n.child)?o(n.child):null,(u||n.footer)'),
+ 'R4 Escape does nothing': ('"Escape"===e.key&&c&&h&&(e.stopPropagation(),y())', '!1'),
+ 'R5 the trigger does not say whether it is open': ('"aria-haspopup":"dialog","aria-expanded":h,', '"aria-haspopup":"dialog",'),
+ 'R6 the dialog starts closed': ('TOKEN_STATE', None),
+ 'R7 outline loses its own ink': ('TOKEN_INK', None),
+ 'R8 the close control is not drawn': ('u&&(0,i.jsx)("button",{type:"button",className:n_,onClick:y,children:String(n.closeLabel)}),', ''),
+ 'R9 reopening leaves focus on the trigger': ('if(h)return v();b.current="panel",m(!0)', 'if(h)return v();m(!0)'),
+}
+only = sys.argv[1:] or list(M)
+for name in only:
+    a, b = M[name]; s = good
+    if a == 'TOKEN_STATE':
+        m = re.search(r'\[h,m\]=\(0,r\.useState\)\(!0\),g=\(0,r\.useRef\)\(null\),f=\(0,r\.useRef\)\(null\),b=', s); assert m, name
+        s = s.replace(m.group(0), m.group(0).replace('useState)(!0)', 'useState)(!1)'))
+    elif a == 'TOKEN_INK':
+        a2 = 'border border-input bg-background text-foreground shadow-sm hover:bg-accent hover:text-accent-foreground'
+        assert s.count(a2) >= 1, (name, s.count(a2)); s = s.replace(a2, a2.replace(' text-foreground', ''))
+    else:
+        assert s.count(a) == 1, (name, s.count(a)); s = s.replace(a, b)
+    shutil.rmtree(out, ignore_errors=True); shutil.copytree(src, out)
+    (out / '_next/static/chunks' / chunk).write_text(s)
+    r = subprocess.run(['pnpm','exec','playwright','test','--config','tmp-r14-smoke.config.ts','--project=composer-product','e2e/composer-dialog-rendering.spec.ts','--trace','off','--reporter','list','--timeout','12000'], capture_output=True, text=True, timeout=900, cwd=REPO, env={**os.environ, 'COMPOSER_OUT_DIR': 'out-r14mut', 'COMPOSER_SMOKE_PORT': '3317'})
+    txt = re.sub(r'\x1b\[[0-9;]*m', '', r.stdout)
+    failed = re.findall(r'^\s+✘\s+\d+ \[composer-product\] › e2e/composer-dialog-rendering.spec.ts:\d+:\d+ › (.*?) \(', txt, re.M)
+    summary = re.findall(r'^\s+(\d+ (?:passed|failed)).*$', txt, re.M)
+    line = f"## {name}\n  {', '.join(summary)}\n" + ''.join(f"  caught by: {f[:120]}\n" for f in failed) + ('' if failed else '  NOT CAUGHT by the browser spec\n')
+    print(line, flush=True); open(W / 'out/mut-dlg.txt', 'a').write(line)
+shutil.rmtree(out, ignore_errors=True)

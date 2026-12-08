@@ -1,0 +1,9 @@
+f01-main-dsf1.tsv: rows 289; rows with page overflow 28; frames overflowing 34 (scroll regions with a tab stop: 0); frames that fit 255 (altered: 0)
+f01-f1-dsf1.tsv: rows 289; rows with page overflow 0; frames overflowing 34 (scroll regions with a tab stop: 34); frames that fit 255 (altered: 0)
+f01-f1-dsf1.5.tsv: rows 153; rows with page overflow 0; frames overflowing 18 (scroll regions with a tab stop: 18); frames that fit 135 (altered: 0)
+f01-f1-dsf2.625.tsv: rows 153; rows with page overflow 0; frames overflowing 18 (scroll regions with a tab stop: 18); frames that fit 135 (altered: 0)
+f01-f1-dsf3.tsv: rows 153; rows with page overflow 0; frames overflowing 18 (scroll regions with a tab stop: 18); frames that fit 135 (altered: 0)
+same keys True ; frame overflow identical in 289 of 289 ; frame height identical in 289
+main at 390, overflowing (surface, frame px, page px): [('ex.delete-project-confirmation', '67', '46'), ('ex.expense-report-form', '82', '61'), ('ex.order-detail-summary', '25', '4')]
+main at 320, overflowing (surface, frame px, page px): [('ex.delete-account-confirmation', '63', '42'), ('ex.delete-project-confirmation', '137', '116'), ('ex.expense-report-form', '152', '131'), ('ex.notification-preferences', '44', '23'), ('ex.order-detail-summary', '95', '74'), ('ex.orders-table-loading', '37', '16'), ('ex.support-ticket-queue', '29', '8')]
+widths with any overflow on main: [320, 344, 360, 375, 390, 393, 412, 430]
