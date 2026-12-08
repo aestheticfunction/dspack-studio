@@ -1,0 +1,126 @@
+
+== default 1440px ==
+ [buildIntent] destructive-action -> destructive-action
+ [buildCanvas]
+  buildCanvas                              size 840x605->840x650 | clipped 0->0 | sideways False->False
+ [refusedNotDrawn] 3 -> 3
+ [preview]
+  ex.delete-account-confirmation           size 1052x283->1052x318 | clipped 0->0 | sideways False->False
+  ex.delete-project-confirmation           size 1052x591->1052x635 | clipped 0->0 | sideways False->False
+  ex.support-ticket-queue                  size 1052x190->1052x195 | clipped 0->0 | sideways False->False
+  ex.expense-report-form                   size 1052x888->1052x888 | clipped 0->0 | sideways False->False
+  ex.notification-preferences              size 1052x811->1052x816 | clipped 0->0 | sideways False->False
+  ex.order-detail-summary                  size 1052x627->1052x644 | clipped 0->0 | sideways False->False
+  ex.invite-teammates-dialog               size 1052x371->1052x375 | clipped 0->0 | sideways False->False
+  ex.project-workspace-panels              size 1052x178->1052x178 | clipped 0->0 | sideways False->False
+  ex.customer-context-sheet                size 1052x542->1052x576 | clipped 0->0 | sideways False->False
+  ex.import-run-status                     size 1052x536->1052x550 | clipped 0->0 | sideways False->False
+  ex.orders-table-loading                  size 1052x337->1052x346 | clipped 0->0 | sideways False->False
+
+== exp 1440px ==
+ [projectsShowcase]
+  0                                        box 198.2x257.9->198.2x257.9 | content h 357.3->357.3 | shown 0.722->0.722 | controls whole 5/8->5/8 | right-overflow False->False
+  1                                        box 164.5x250->164.5x250 | content h 146.5->146.5 | shown 1->1 | controls whole 5/5->5/5 | right-overflow False->False
+  2                                        box 198.2x257.9->198.2x257.9 | content h 198.3->198.3 | shown 1->1 | controls whole 4/4->4/4 | right-overflow False->False
+ [starters]
+  ex.invite-teammates-dialog               box 250.5x150->250.5x150 | content h 141->142.6 | shown 1->1 | controls whole 1/1->1/1 | right-overflow False->False
+  ex.expense-report-form                   box 250.5x150->250.5x150 | content h 347.8->347.8 | shown 0.431->0.431 | controls whole 3/5->3/5 | right-overflow False->False
+  ex.order-detail-summary                  box 250.5x150->250.5x150 | content h 252.7->259.4 | shown 0.594->0.578 | controls whole 0/2->0/2 | right-overflow False->False
+  ex.notification-preferences              box 250.5x150->250.5x150 | content h 317->319.1 | shown 0.473->0.47 | controls whole 0/1->0/1 | right-overflow False->False
+  ex.project-workspace-panels              box 250.5x150->250.5x150 | content h 64->64 | shown 1->1 | controls whole 0/0->0/0 | right-overflow False->False
+  ex.customer-context-sheet                box 250.5x150->250.5x150 | content h 217.4->231 | shown 0.69->0.649 | controls whole 0/1->0/1 | right-overflow False->False
+  ex.import-run-status                     box 250.5x150->250.5x150 | content h 216.5->221.7 | shown 0.693->0.677 | controls whole 0/2->0/2 | right-overflow False->False
+  ex.orders-table-loading                  box 250.5x150->250.5x150 | content h 127.5->131.3 | shown 1->1 | controls whole 0/0->0/0 | right-overflow False->False
+  ex.delete-project-confirmation           box 250.5x150->250.5x150 | content h 246.1->263.8 | shown 0.61->0.569 | controls whole 2/5->1/5 | right-overflow False->False
+ [buildCanvas]
+  buildCanvas                              size 1052x363->1052x367 | clipped 0->0 | sideways False->False
+ [compositionCanvas]
+  compositionCanvas                        size 760x116->760x124 | clipped 0->0 | sideways False->False
+ [galleryPurposes] ['structured-input', 'preference-settings', 'record-detail'] -> ['structured-input', 'preference-settings', 'record-detail']
+ [gallery]
+  measure-1                                box 267.5x176->267.5x176 | content h 39.1->42.4 | shown 1->1 | controls whole 0/0->0/0 | right-overflow False->False
+  measure-2                                box 267.5x176->267.5x176 | content h 39.1->42.4 | shown 1->1 | controls whole 0/0->0/0 | right-overflow False->False
+  measure-3                                box 267.5x176->267.5x176 | content h 39.1->42.4 | shown 1->1 | controls whole 0/0->0/0 | right-overflow False->False
+ [corpus]
+  ex.delete-account-confirmation           size 606x284->608x322 | clipped 0->0 | sideways False->False
+  ex.delete-project-confirmation           size 760x611->760x662 | clipped 0->0 | sideways False->False
+  ex.support-ticket-queue                  size 548x194->550x199 | clipped 0->0 | sideways False->False
+  ex.workspace-members-directory: not drawn -> not drawn
+  ex.expense-report-form                   size 509x742->509x742 | clipped 0->0 | sideways False->False
+  ex.notification-preferences              size 372x453->374x461 | clipped 0->0 | sideways False->False
+  ex.order-detail-summary                  size 760x597->760x616 | clipped 0->0 | sideways False->False
+  ex.invite-teammates-dialog               size 552x354->554x360 | clipped 0->0 | sideways False->False
+  ex.project-workspace-panels              size 301x182->301x182 | clipped 0->0 | sideways False->False
+  ex.docs-article-trail: not drawn -> not drawn
+  ex.usage-help-affordances: not drawn -> not drawn
+  ex.customer-context-sheet                size 672x546->674x580 | clipped 0->0 | sideways False->False
+  ex.import-run-status                     size 760x506->760x522 | clipped 0->0 | sideways False->False
+  ex.orders-table-loading                  size 337x276->341x289 | clipped 0->0 | sideways False->False
+  probe.spinner-default                    size 62x62->62x62 | clipped 0->0 | sideways False->False
+  probe.spinner-labelled                   size 62x62->62x62 | clipped 0->0 | sideways False->False
+  probe.spinner-hidden                     size 62x62->62x62 | clipped 0->0 | sideways False->False
+  probe.skeleton-plain                     size 206x62->206x62 | clipped 0->0 | sideways False->False
+  probe.skeleton-hidden                    size 206x62->206x62 | clipped 0->0 | sideways False->False
+
+== default 390px ==
+ [buildIntent] destructive-action -> destructive-action
+ [buildCanvas]
+  buildCanvas                              size 350x728->350x752 | clipped 0->0 | sideways True->True
+ [refusedNotDrawn] 3 -> 3
+ [preview]
+  ex.delete-account-confirmation           size 350x323->350x338 | clipped 0->0 | sideways False->False
+  ex.delete-project-confirmation           size 350x736->350x760 | clipped 0->0 | sideways True->True
+  ex.support-ticket-queue                  size 350x330->350x335 | clipped 0->0 | sideways False->False
+  ex.expense-report-form                   size 350x908->350x908 | clipped 0->0 | sideways True->True
+  ex.notification-preferences              size 350x828->350x833 | clipped 0->0 | sideways False->False
+  ex.order-detail-summary                  size 350x769->350x786 | clipped 0->0 | sideways True->True
+  ex.invite-teammates-dialog               size 350x428->350x432 | clipped 0->0 | sideways False->False
+  ex.project-workspace-panels              size 350x178->350x178 | clipped 0->0 | sideways False->False
+  ex.customer-context-sheet                size 350x676->350x757 | clipped 0->0 | sideways False->False
+  ex.import-run-status                     size 350x645->350x658 | clipped 0->0 | sideways False->False
+  ex.orders-table-loading                  size 350x337->350x346 | clipped 0->0 | sideways False->False
+
+== exp 390px ==
+ [projectsShowcase]
+  0                                        box 129.3x185.1->129.3x185.1 | content h 231.5->231.5 | shown 0.8->0.8 | controls whole 7/8->7/8 | right-overflow False->False
+  1                                        box 106.7x180->106.7x180 | content h 95.2->95.2 | shown 1->1 | controls whole 5/5->5/5 | right-overflow False->False
+  2                                        box 129.3x185.1->129.3x185.1 | content h 128.6->128.6 | shown 1->1 | controls whole 4/4->4/4 | right-overflow False->False
+ [starters]
+  ex.invite-teammates-dialog               box 348x150->348x150 | content h 141->142.6 | shown 1->1 | controls whole 1/1->1/1 | right-overflow False->False
+  ex.expense-report-form                   box 348x150->348x150 | content h 347.8->347.8 | shown 0.431->0.431 | controls whole 3/5->3/5 | right-overflow False->False
+  ex.order-detail-summary                  box 348x150->348x150 | content h 243.6->250.3 | shown 0.616->0.599 | controls whole 0/2->0/2 | right-overflow False->False
+  ex.notification-preferences              box 348x150->348x150 | content h 317->319.1 | shown 0.473->0.47 | controls whole 0/1->0/1 | right-overflow False->False
+  ex.project-workspace-panels              box 348x150->348x150 | content h 64->64 | shown 1->1 | controls whole 0/0->0/0 | right-overflow False->False
+  ex.customer-context-sheet                box 348x150->348x150 | content h 209.4->223 | shown 0.716->0.6729999999999999 | controls whole 0/1->0/1 | right-overflow False->False
+  ex.import-run-status                     box 348x150->348x150 | content h 216.5->221.7 | shown 0.693->0.677 | controls whole 0/2->0/2 | right-overflow False->False
+  ex.orders-table-loading                  box 348x150->348x150 | content h 127.5->131.3 | shown 1->1 | controls whole 0/0->0/0 | right-overflow False->False
+  ex.delete-project-confirmation           box 348x150->348x150 | content h 238.1->255.8 | shown 0.63->0.586 | controls whole 2/5->2/5 | right-overflow False->False
+ [buildCanvas]
+  buildCanvas                              size 350x403->350x407 | clipped 0->0 | sideways False->False
+ [compositionCanvas]
+  compositionCanvas                        size 358x92->358x100 | clipped 0->0 | sideways False->False
+ [galleryPurposes] ['structured-input', 'preference-settings', 'record-detail'] -> ['structured-input', 'preference-settings', 'record-detail']
+ [gallery]
+  measure-1                                box 356x156->356x156 | content h 39.1->42.4 | shown 1->1 | controls whole 0/0->0/0 | right-overflow False->False
+  measure-2                                box 356x156->356x156 | content h 39.1->42.4 | shown 1->1 | controls whole 0/0->0/0 | right-overflow False->False
+  measure-3                                box 356x156->356x156 | content h 39.1->42.4 | shown 1->1 | controls whole 0/0->0/0 | right-overflow False->False
+ [corpus]
+  ex.delete-account-confirmation           size 358x280->358x318 | clipped 0->0 | sideways False->False
+  ex.delete-project-confirmation           size 358x747->417x740 | clipped 0->0 | sideways False->False
+  ex.support-ticket-queue                  size 358x290->358x295 | clipped 0->0 | sideways False->False
+  ex.workspace-members-directory: not drawn -> not drawn
+  ex.expense-report-form                   size 358x798->358x798 | clipped 0->0 | sideways False->False
+  ex.notification-preferences              size 348x429->350x437 | clipped 0->0 | sideways False->False
+  ex.order-detail-summary                  size 371x691->375x712 | clipped 0->0 | sideways False->False
+  ex.invite-teammates-dialog               size 358x370->358x376 | clipped 0->0 | sideways False->False
+  ex.project-workspace-panels              size 277x158->277x158 | clipped 0->0 | sideways False->False
+  ex.docs-article-trail: not drawn -> not drawn
+  ex.usage-help-affordances: not drawn -> not drawn
+  ex.customer-context-sheet                size 358x656->358x737 | clipped 0->0 | sideways False->False
+  ex.import-run-status                     size 358x568->358x584 | clipped 0->0 | sideways False->False
+  ex.orders-table-loading                  size 313x252->317x265 | clipped 0->0 | sideways False->False
+  probe.spinner-default                    size 38x38->38x38 | clipped 0->0 | sideways False->False
+  probe.spinner-labelled                   size 38x38->38x38 | clipped 0->0 | sideways False->False
+  probe.spinner-hidden                     size 38x38->38x38 | clipped 0->0 | sideways False->False
+  probe.skeleton-plain                     size 182x38->182x38 | clipped 0->0 | sideways False->False
+  probe.skeleton-hidden                    size 182x38->182x38 | clipped 0->0 | sideways False->False

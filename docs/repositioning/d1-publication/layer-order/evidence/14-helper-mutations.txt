@@ -1,0 +1,30 @@
+# Seven mutations of the hardened helper (7d2f846), each disabling one safeguard, run against the eight controls (-g 'L1|L2|L3|L4|adds or removes'), then reverted. Each is caught. Script: evidence/mutate.py
+----
+
+## M1 L1: no universal rule
+  6 failed, 2 passed
+  caught by: L1: the comparison restyles a page that nothing else restyles
+  caught by: L2: every comparison proves, with a canary, that the order took effect and was undone
+  caught by: L2: the comparison fails, and says why, when the shipped order is not restored
+  caught by: L3 and L4: a value that moves on its own is reported, not counted, and the cascade's change on the same element still is
+  caught by: L3: a value that moves on its own fails the comparison unless its element is named as moving, and only for its size
+  caught by: the comparison fails, and says what, when the page adds or removes elements while it is read
+## M2 L2: emulation unchecked
+  1 failed, 7 passed
+  caught by: L2: the comparison fails, and says why, when its order never takes effect
+## M3 L2: restoration unchecked
+  1 failed, 7 passed
+  caught by: L2: the comparison fails, and says why, when the shipped order is not restored
+## M4 L3: unsettled values counted
+  2 failed, 6 passed
+  caught by: L3 and L4: a value that moves on its own is reported, not counted, and the cascade's change on the same element still is
+  caught by: L4: emulating the shipped order itself counts nothing
+## M5 L3: unnamed movers allowed
+  1 failed, 7 passed
+  caught by: L3: a value that moves on its own fails the comparison unless its element is named as moving, and only for its size
+## M6 L3: any property allowed
+  1 failed, 7 passed
+  caught by: L3: a value that moves on its own fails the comparison unless its element is named as moving, and only for its size
+## M7 page change unchecked
+  1 failed, 7 passed
+  caught by: the comparison fails, and says what, when the page adds or removes elements while it is read

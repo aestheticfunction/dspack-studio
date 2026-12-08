@@ -1,0 +1,31 @@
+# The workspace spec at 7d2f846, experimental build, both checks waiting for the showcase: 24 passed (4 tests, 6 repeats). pnpm exec playwright test --config playwright.composer-experimental.config.ts --project=composer-experimental e2e/composer-layer-order-workspace.spec.ts --repeat-each 6
+----
+
+
+Running 24 tests using 2 workers
+
+[1/24] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:36:1 › the experimental build declares the same five layers, in the corrected order
+[2/24] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:36:1 › the experimental build declares the same five layers, in the corrected order
+[3/24] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:42:1 › the layer order changes nothing on Projects, on the Sample's Astryx composition or in its gallery
+[4/24] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:42:1 › the layer order changes nothing on Projects, on the Sample's Astryx composition or in its gallery
+[5/24] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:76:1 › on Build's first visit to a shadcn/ui project only shadcn/ui's starting-point pictures change
+[6/24] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:76:1 › on Build's first visit to a shadcn/ui project only shadcn/ui's starting-point pictures change
+[7/24] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:92:1 › the design system's examples: shadcn/ui's canvas changes, the prefixed package's controls do not
+[8/24] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:92:1 › the design system's examples: shadcn/ui's canvas changes, the prefixed package's controls do not
+[9/24] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:36:1 › the experimental build declares the same five layers, in the corrected order
+[10/24] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:36:1 › the experimental build declares the same five layers, in the corrected order
+[11/24] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:42:1 › the layer order changes nothing on Projects, on the Sample's Astryx composition or in its gallery
+[12/24] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:42:1 › the layer order changes nothing on Projects, on the Sample's Astryx composition or in its gallery
+[13/24] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:76:1 › on Build's first visit to a shadcn/ui project only shadcn/ui's starting-point pictures change
+[14/24] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:76:1 › on Build's first visit to a shadcn/ui project only shadcn/ui's starting-point pictures change
+[15/24] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:92:1 › the design system's examples: shadcn/ui's canvas changes, the prefixed package's controls do not
+[16/24] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:92:1 › the design system's examples: shadcn/ui's canvas changes, the prefixed package's controls do not
+[17/24] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:36:1 › the experimental build declares the same five layers, in the corrected order
+[18/24] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:36:1 › the experimental build declares the same five layers, in the corrected order
+[19/24] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:42:1 › the layer order changes nothing on Projects, on the Sample's Astryx composition or in its gallery
+[20/24] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:42:1 › the layer order changes nothing on Projects, on the Sample's Astryx composition or in its gallery
+[21/24] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:76:1 › on Build's first visit to a shadcn/ui project only shadcn/ui's starting-point pictures change
+[22/24] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:76:1 › on Build's first visit to a shadcn/ui project only shadcn/ui's starting-point pictures change
+[23/24] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:92:1 › the design system's examples: shadcn/ui's canvas changes, the prefixed package's controls do not
+[24/24] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:92:1 › the design system's examples: shadcn/ui's canvas changes, the prefixed package's controls do not
+  24 passed (46.2s)

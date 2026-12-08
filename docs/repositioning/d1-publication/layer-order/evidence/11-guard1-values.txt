@@ -1,0 +1,8 @@
+before input  padding=0px font-size=16px line-height=24px border-top-width=0px border-top-style=solid height=36px
+before button padding=0px font-size=16px line-height=24px font-weight=400 background-color=rgba(0, 0, 0, 0) color=oklch(0.141 0.005 285.823) height=36px
+before card   border-top-width=0px border-top-style=solid padding-top=24px
+before h3     font-size=16px line-height=24.8889px font-weight=400
+after input  padding=4px 12px font-size=14px line-height=20px border-top-width=1px border-top-style=solid height=36px
+after button padding=8px 16px font-size=14px line-height=20px font-weight=500 background-color=oklch(0.21 0.006 285.885) color=oklch(0.985 0 0) height=36px
+after card   border-top-width=1px border-top-style=solid padding-top=24px
+after h3     font-size=18px line-height=28px font-weight=600
