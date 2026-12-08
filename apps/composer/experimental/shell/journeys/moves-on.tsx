@@ -1,9 +1,68 @@
 "use client";
 
-/** V5-3 (V5.0 section 3): what moves a step on. Drawn in the step's Inspector. */
-import type { Flow, FlowStep } from "@dspack-studio/composer-core";
-import type { Screen } from "./screens";
+/**
+ * V5-3 (V5.0 section 3, D2 and D3): what moves a step on, drawn in the step's Inspector.
+ *
+ * - One row per action name, labelled with the quoted words of every control that sends it; ticking adds the name to
+ *   `advanceOn` once, unticking removes it whole.
+ * - The label carries the honesty: after a ticked row, "· goes to step N", or "· ends the journey" on the last step
+ *   or on one an existing `terminal` marks. No control writes `terminal`.
+ * - Controls that send nothing are named as unable to move on; a screen with nothing to press says only Next moves on.
+ * - A stale name (lint `unknown-action`) is shown with Remove, the only way one leaves `advanceOn`.
+ * - Action names themselves are shown only under Technical details (inspector.tsx).
+ */
+import { useRef } from "react";
+import type { FlowStep } from "@dspack-studio/composer-core";
+import { nameInWords, quoted, removeStaleName, toggleMovesOn, unableSentence, type MovesOn } from "./model";
 
-export function MovesOnField(_: { journey: Flow; step: FlowStep; number: number; screen: Screen | null; onSave: (patch: Partial<FlowStep>) => Promise<void> }) {
-  return null;
+export function MovesOnField({ step, number, total, moves, titleId, onSave }: { step: FlowStep; number: number; total: number; moves: MovesOn | null; titleId: string; onSave: (patch: Partial<FlowStep>) => Promise<void> }) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  // A step whose screen cannot be drawn keeps its names untouched; there is nothing to choose from until it can.
+  if (!moves) return null;
+  const where = step.terminal || number === total ? "ends the journey" : `goes to step ${number + 1}`;
+  const save = (next: string[]) => onSave({ advanceOn: next.length > 0 ? next : undefined });
+  const headId = `${titleId}-moves`;
+  return (
+    <section className="bw-field-group bw-moves" role="group" aria-labelledby={headId} data-testid="bw-moves-on">
+      <h3 className="bw-label" id={headId} ref={heading} tabIndex={-1}>
+        Moves on when someone presses
+      </h3>
+      {moves.rows.length > 0 && (
+        <ul className="bw-moves__rows">
+          {moves.rows.map((row) => (
+            <li key={row.name}>
+              <label className="bw-check">
+                <input type="checkbox" checked={row.checked} onChange={(e) => void save(toggleMovesOn(step.advanceOn, row.name, e.target.checked))} />
+                <span>
+                  {quoted(row.words)}
+                  {row.checked && <span className="bw-moves__where"> · {where}</span>}
+                </span>
+              </label>
+            </li>
+          ))}
+        </ul>
+      )}
+      {moves.none && <p className="bw-dim">Nothing on this screen sends anything, so only Next moves on.</p>}
+      {moves.unable.length > 0 && <p className="bw-dim">{unableSentence(moves.unable)}</p>}
+      {moves.stale.map((name) => {
+        const words = nameInWords(name);
+        return (
+          <div className="bw-stale" key={name} data-testid="bw-moves-on-stale">
+            <p>“{words}” is no longer on this screen.</p>
+            <button
+              type="button"
+              className="sh-btn sh-btn--quiet"
+              aria-label={`Remove “${words}”`}
+              onClick={async () => {
+                await save(removeStaleName(step.advanceOn, name));
+                requestAnimationFrame(() => heading.current?.focus());
+              }}
+            >
+              Remove
+            </button>
+          </div>
+        );
+      })}
+    </section>
+  );
 }

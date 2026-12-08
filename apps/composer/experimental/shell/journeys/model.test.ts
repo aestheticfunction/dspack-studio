@@ -6,6 +6,7 @@ import {
   journeyNameTaken,
   leaveSentence,
   movesOnRows,
+  movesOnWords,
   moveStep,
   patchStep,
   removalSentence,
@@ -264,7 +265,38 @@ describe("V5-2: adding, removing and showing steps", () => {
       ["waiting", "Plan", "Plan"],
     ]);
     expect(views[2]!.sentence).toBe("Pick a plan.");
-    expect(stepLabel(views[0]!, 3)).toBe("Step 1 of 3: Invite a teammate");
+    // V5-3: a step that is drawn says what moves it on (here nothing is pressed, so Next).
+    expect(stepLabel(views[0]!, 3)).toBe("Step 1 of 3: Invite a teammate. Next moves on");
     expect(stepLabel(views[1]!, 3)).toBe("Step 2 of 3: Notify. Screen removed");
+  });
+});
+
+describe("V5-3: what a card says moves its step on", () => {
+  const messages = screen(
+    { id: "send", component: "Button", label: "Send invitations", action: { event: { name: "send_invitations" } } },
+    { id: "later", component: "Button", label: "Invite later", action: { event: { name: "invite_later" } } },
+  );
+  const drawn = { ok: true as const, emitted: { messages, catalog: {} } };
+  const invite = { id: "ex.invite", name: "Invite a teammate", intent: "", purpose: "", surface: {}, reference: false, drawn };
+
+  it("names the ticked rows in their quoted words, or says Next moves on", () => {
+    expect(movesOnWords(step({ advanceOn: ["send_invitations"] }), invite)).toBe("Moves on: “Send invitations”");
+    expect(movesOnWords(step({ advanceOn: ["invite_later", "send_invitations"] }), invite)).toBe("Moves on: “Send invitations” or “Invite later”");
+    expect(movesOnWords(step(), invite)).toBe("Next moves on");
+    // A stale name moves nothing on: the walkthrough ignores it.
+    expect(movesOnWords(step({ advanceOn: ["continue"] }), invite)).toBe("Next moves on");
+  });
+
+  it("says nothing while the screen cannot be drawn", () => {
+    expect(movesOnWords(step({ surfaceId: "" }), null)).toBe("");
+    expect(movesOnWords(step(), { ...invite, drawn: { ok: false, reason: "refused", casualties: [] } })).toBe("");
+  });
+
+  it("reads a screen's controls once, and each step's ticks on their own", () => {
+    const first = movesOnRows(messages, ["send_invitations"]);
+    const second = movesOnRows(messages, []);
+    expect(first.rows.map((r) => r.checked)).toEqual([true, false]);
+    expect(second.rows.map((r) => r.checked)).toEqual([false, false]);
+    expect(first.rows.map((r) => r.words)).toEqual(second.rows.map((r) => r.words));
   });
 });

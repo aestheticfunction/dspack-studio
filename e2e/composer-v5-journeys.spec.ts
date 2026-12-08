@@ -494,8 +494,12 @@ test.describe("V5-3: what moves a step on", () => {
     await expect(send).toBeChecked();
     // Honest about what it does: this step ends the walkthrough when it moves on, set elsewhere.
     await expect(send).toHaveAccessibleName("“Send invitations” · ends the journey");
-    await expect(inspector(page).getByRole("checkbox", { name: /\bend|last/i })).toHaveCount(0);
+    // The Inspector's only checkboxes are the field's rows; no switch, radio or button marks an end or a last step.
+    await expect(field.getByRole("checkbox")).toHaveCount(1);
+    await expect(inspector(page).getByRole("checkbox")).toHaveCount(1);
     await expect(inspector(page).getByRole("switch")).toHaveCount(0);
+    await expect(inspector(page).getByRole("radio")).toHaveCount(0);
+    await expect(inspector(page).getByRole("button", { name: /\bend|last/i })).toHaveCount(0);
     const technical = inspector(page).getByTestId("bw-technical");
     await technical.locator("summary").click();
     await expect(page.getByTestId("bw-terminal")).toHaveText("Ends the walkthrough when it moves on (set elsewhere)");

@@ -196,6 +196,15 @@ export const WORKSPACE_CSS = `
 .bw-dl dt { color: var(--fg-dim); }
 .bw-dl dd { margin: 0; overflow-wrap: anywhere; }
 .bw-step-screen { display: grid; gap: 6px; }
+/* V5-3: what moves a step on. */
+.bw-moves__rows { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; }
+.bw-check { display: flex; align-items: flex-start; gap: 10px; min-height: var(--bw-target); padding: 6px 0; box-sizing: border-box; line-height: 1.45; color: var(--fg); cursor: pointer; }
+.bw-check input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--green-bright); cursor: pointer; }
+.bw-moves__where { color: var(--fg-dim); font-size: 13px; }
+.bw-stale { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0 0; padding: 8px 10px; border: 1px dashed var(--line); border-radius: 6px; }
+.bw-stale p { margin: 0; min-width: 0; line-height: 1.45; color: var(--fg-body); }
+.bw-stale .sh-btn { flex: none; }
+.bw-plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .bw-state { margin: 0; font-weight: 600; color: var(--fg); }
 .bw-state--warn { color: var(--warn); }
 .bw-screen-card { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px; text-align: left; font: inherit; color: var(--fg-body); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }

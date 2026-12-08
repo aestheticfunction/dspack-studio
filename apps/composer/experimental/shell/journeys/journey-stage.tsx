@@ -276,7 +276,7 @@ function StepCard({ id, view, total, selected, onSelect, onOpen, registryId, mar
         <span className="bw-card__n">{view.index + 1}</span> <span className="bw-card__name">{view.name}</span>
       </span>
       {wide && view.sentence && view.state !== "waiting" && <span className="bw-card__sentence">{view.sentence}</span>}
-      <span className={`bw-card__state bw-card__state--${view.state}`}>{words}</span>
+      <span className={`bw-card__state bw-card__state--${view.state}`}>{words || view.moves}</span>
     </div>
   );
 }

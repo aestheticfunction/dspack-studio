@@ -12,7 +12,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Flow, FlowStep } from "@dspack-studio/composer-core";
 import { useComposer } from "../../../app/state";
 import { LazyThumb, refusalWords } from "./canvas";
-import { journeyNameTaken, patchStep, removalSentence, stepState, titleShown, usedIn, type Use } from "./model";
+import { journeyNameTaken, movesOnRows, patchStep, quoted, removalSentence, stepState, titleShown, usedIn, type Use } from "./model";
 import { ScreenPicker } from "./picker";
 import type { Screen, Screens } from "./screens";
 import type { Selection } from "./selection";
@@ -277,6 +277,7 @@ function StepFields({
   };
   const uses = screen ? usedIn(flows, screen.id) : [];
   const stepSentence = step.description?.trim() || step.title;
+  const moves = screen?.drawn.ok ? movesOnRows(screen.drawn.emitted.messages, step.advanceOn) : null;
   return (
     <>
       <div className="bw-panel__head">
@@ -346,7 +347,7 @@ function StepFields({
         </div>
       </section>
 
-      <MovesOnField journey={journey} step={step} number={number} screen={screen} onSave={onSave} />
+      <MovesOnField step={step} number={number} total={journey.steps.length} moves={moves} titleId={titleId} onSave={onSave} />
 
       <StepOrder number={number} total={journey.steps.length} name={title.trim() || screen?.name || step.title} hasScreen={screen !== null} titleId={titleId} onMove={onMove} onRemove={onRemove} />
 
@@ -365,6 +366,25 @@ function StepFields({
               <dt>Screen id</dt>
               <dd>
                 <code>{step.surfaceId}</code>
+              </dd>
+            </>
+          )}
+          {moves && moves.rows.length + moves.stale.length > 0 && (
+            <>
+              <dt>Actions</dt>
+              <dd data-testid="bw-step-actions">
+                <ul className="bw-plain">
+                  {moves.rows.map((r) => (
+                    <li key={r.name}>
+                      <code>{r.name}</code> · {quoted(r.words)}
+                    </li>
+                  ))}
+                  {moves.stale.map((name) => (
+                    <li key={name}>
+                      <code>{name}</code> · no longer sent
+                    </li>
+                  ))}
+                </ul>
               </dd>
             </>
           )}

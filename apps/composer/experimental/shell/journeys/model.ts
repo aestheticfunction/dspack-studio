@@ -79,6 +79,9 @@ export interface StepView {
   /** What the step is called: its own title, or its screen's name. */
   name: string;
   sentence: string;
+  /** What moves it on, as its card says (V5.0 section 7): "Moves on: “Send invitations”", or "Next moves on"; "" while
+   * its screen cannot be drawn. */
+  moves: string;
 }
 
 export function stepViews(flow: Flow, screens: Screens): StepView[] {
@@ -87,13 +90,14 @@ export function stepViews(flow: Flow, screens: Screens): StepView[] {
   return flow.steps.map((step, index) => {
     const screen = step.surfaceId ? screens.byId.get(step.surfaceId) ?? null : null;
     const own = titleShown(step, screen?.name ?? null);
-    return { step, index, screen, state: stepState(step, known, refused), own, name: own || screen?.name || step.title, sentence: step.description?.trim() || "" };
+    return { step, index, screen, state: stepState(step, known, refused), own, name: own || screen?.name || step.title, sentence: step.description?.trim() || "", moves: movesOnWords(step, screen) };
   });
 }
 
-/** How a card or an Outline row names a step for assistive technology: its number, its name and its state. */
+/** How a card or an Outline row names a step for assistive technology: its number, its name, and its state or what
+ * moves it on. */
 export function stepLabel(view: StepView, total: number): string {
-  const words = STATE_WORDS[view.state];
+  const words = STATE_WORDS[view.state] || view.moves;
   return `Step ${view.index + 1} of ${total}: ${view.name}${words ? `. ${words}` : ""}`;
 }
 
@@ -140,8 +144,9 @@ function literal(value: unknown): string {
   return "";
 }
 
-/** "book_a_call" → "Book a call": the last resort, when a control carries no words of its own. */
-function nameInWords(name: string): string {
+/** "book_a_call" → "Book a call": the last resort, when a control carries no words of its own, and how a stale name
+ * is shown. */
+export function nameInWords(name: string): string {
   const s = name.replace(/[_\-.]+/g, " ").trim();
   return s ? s[0]!.toUpperCase() + s.slice(1) : name;
 }
@@ -182,6 +187,21 @@ function actionName(c: Component): string | null {
  * cancel send nothing. A Dialog's trigger and close send nothing.
  */
 export function movesOnRows(messages: unknown[], advanceOn: readonly string[] | undefined): MovesOn {
+  const { rows, unable } = sentBy(messages);
+  const ticked = new Set(advanceOn ?? []);
+  return {
+    rows: [...rows].map(([name, words]) => ({ name, words, checked: ticked.has(name) })),
+    unable,
+    stale: (advanceOn ?? []).filter((n) => !rows.has(n)),
+    none: rows.size === 0,
+  };
+}
+
+/** What a screen's controls send, read once per screen: its messages are cached with its drawing. */
+const sentByMessages = new WeakMap<object, { rows: Map<string, string[]>; unable: string[] }>();
+function sentBy(messages: unknown[]): { rows: Map<string, string[]>; unable: string[] } {
+  const known = sentByMessages.get(messages);
+  if (known) return known;
   const comps = componentsOf(messages);
   const byId = new Map(comps.filter((c) => typeof c.id === "string").map((c) => [c.id as string, c]));
   const rows = new Map<string, string[]>();
@@ -203,14 +223,16 @@ export function movesOnRows(messages: unknown[], advanceOn: readonly string[] | 
     say(list, words || nameInWords(name));
     rows.set(name, list);
   }
-  const ticked = new Set(advanceOn ?? []);
-  const sent = new Set(rows.keys());
-  return {
-    rows: [...rows].map(([name, words]) => ({ name, words, checked: ticked.has(name) })),
-    unable: unable.filter((w) => ![...rows.values()].some((list) => list.includes(w))).sort((a, b) => a.localeCompare(b)),
-    stale: (advanceOn ?? []).filter((n) => !sent.has(n)),
-    none: rows.size === 0,
-  };
+  const read = { rows, unable: unable.filter((w) => ![...rows.values()].some((list) => list.includes(w))).sort((a, b) => a.localeCompare(b)) };
+  sentByMessages.set(messages, read);
+  return read;
+}
+
+/** A card's words for what moves its step on: the ticked rows' words, or Next; "" while the screen cannot be drawn. */
+export function movesOnWords(step: FlowStep, screen: Screen | null): string {
+  if (!screen || !screen.drawn.ok) return "";
+  const ticked = movesOnRows(screen.drawn.emitted.messages, step.advanceOn).rows.filter((r) => r.checked);
+  return ticked.length > 0 ? `Moves on: ${quoted(ticked.flatMap((r) => r.words))}` : "Next moves on";
 }
 
 /** Tick or untick one row: the name is added once, or removed whole. */
