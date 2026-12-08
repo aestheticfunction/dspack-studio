@@ -1,0 +1,280 @@
+/**
+ * V5: journeys in Build, the rules a designer sees, as data (docs/repositioning/d1-publication/v5/V5.0.md). Nothing
+ * here renders or stores: the workspace (workspace.tsx) reads these, and the flows themselves are saved through the
+ * project's one flow funnel (`saveFlows`), so the default build's Flows page keeps working on the same data.
+ *
+ * - D2: what moves a step on is read from the screen's own emitted messages, one row per action name, labelled with
+ *   the words of every control that sends it; controls that send nothing are named as unable to move on; a name the
+ *   screen no longer sends is kept and shown until someone removes it.
+ * - D3: there is no end marker to set. The last step in order is the end; an existing `terminal` is honoured.
+ * - D5: waiting, removed and refused steps; unique new names; existing duplicates told apart, never renamed.
+ */
+import type { Flow, FlowStep } from "@dspack-studio/composer-core";
+
+/* ------------------------------------------------ steps ------------------------------------------------ */
+
+export type StepState = "ready" | "waiting" | "removed" | "refused";
+
+/**
+ * Waiting: no screen yet (lint `pending-step`). Removed: its screen is gone (lint `dangling-surface`). Refused: the
+ * screen exists and the design system refuses it now. Ready otherwise.
+ */
+export function stepState(step: FlowStep, screens: ReadonlySet<string>, refused: (id: string) => boolean): StepState {
+  if (step.surfaceId === "") return "waiting";
+  if (!screens.has(step.surfaceId)) return "removed";
+  return refused(step.surfaceId) ? "refused" : "ready";
+}
+
+/** A step's title, shown only where it differs from its screen's name (the Title field's placeholder says so). */
+export function titleShown(step: FlowStep, screenName: string | null): string {
+  if (screenName !== null && step.title.trim().toLowerCase() === screenName.trim().toLowerCase()) return "";
+  return step.title;
+}
+
+/** The project's journeys with one step changed; every other journey and step stays as it is. */
+export function patchStep(flows: readonly Flow[], flowId: string, stepId: string, patch: Partial<FlowStep>): Flow[] {
+  return flows.map((f) => (f.id === flowId ? { ...f, steps: f.steps.map((s) => (s.id === stepId ? { ...s, ...patch } : s)) } : f));
+}
+
+/** One step moved earlier (-1) or later (1); the same flow when it is already at that end. */
+export function moveStep(flow: Flow, at: number, delta: -1 | 1): Flow {
+  const to = at + delta;
+  if (at < 0 || at >= flow.steps.length || to < 0 || to >= flow.steps.length) return flow;
+  const steps = flow.steps.slice();
+  [steps[at], steps[to]] = [steps[to]!, steps[at]!];
+  return { ...flow, steps };
+}
+
+/* -------------------------------------------- moves on (D2) -------------------------------------------- */
+
+export interface MovesOnRow {
+  /** The action name `advanceOn` holds. Shown only under Technical details. */
+  name: string;
+  /** The words of every control that sends it, in the order they appear. */
+  words: string[];
+  checked: boolean;
+}
+
+export interface MovesOn {
+  rows: MovesOnRow[];
+  /** The words of controls that send nothing: a dialog's trigger, close or cancel. */
+  unable: string[];
+  /** Names `advanceOn` holds that this screen no longer sends (lint `unknown-action`). */
+  stale: string[];
+  /** Nothing on the screen sends anything: only Next moves on. */
+  none: boolean;
+}
+
+type Component = Record<string, unknown> & { id?: string; component?: unknown };
+
+/** The flat components of an A2UI 0.9 or 1.0 message stream, by id. */
+function componentsOf(messages: unknown[]): Component[] {
+  const out: Component[] = [];
+  for (const m of messages) {
+    if (!m || typeof m !== "object") continue;
+    const update = (m as Record<string, unknown>).updateComponents ?? (m as Record<string, unknown>).surfaceUpdate;
+    const list = update && typeof update === "object" ? (update as { components?: unknown }).components : undefined;
+    if (Array.isArray(list)) for (const c of list) if (c && typeof c === "object") out.push(c as Component);
+  }
+  return out;
+}
+
+function literal(value: unknown): string {
+  if (typeof value === "string") return value.trim();
+  if (value && typeof value === "object") {
+    const v = value as Record<string, unknown>;
+    if (typeof v.literalString === "string") return v.literalString.trim();
+  }
+  return "";
+}
+
+/** "book_a_call" → "Book a call": the last resort, when a control carries no words of its own. */
+function nameInWords(name: string): string {
+  const s = name.replace(/[_\-.]+/g, " ").trim();
+  return s ? s[0]!.toUpperCase() + s.slice(1) : name;
+}
+
+function childIds(c: Component): string[] {
+  if (typeof c.child === "string") return [c.child];
+  const kids = c.children;
+  if (Array.isArray(kids)) return kids.filter((k): k is string => typeof k === "string");
+  if (kids && typeof kids === "object" && Array.isArray((kids as { explicitList?: unknown }).explicitList)) {
+    return ((kids as { explicitList: unknown[] }).explicitList).filter((k): k is string => typeof k === "string");
+  }
+  return [];
+}
+
+/** What a component says: its own text or label, else its children's words. */
+function wordsOf(c: Component | undefined, byId: Map<string, Component>, depth = 0): string {
+  if (!c || depth > 6) return "";
+  const own = literal(c.text) || literal(c.label);
+  if (own) return own;
+  return childIds(c)
+    .map((id) => wordsOf(byId.get(id), byId, depth + 1))
+    .filter(Boolean)
+    .join(" ")
+    .trim();
+}
+
+function actionName(c: Component): string | null {
+  const action = c.action;
+  if (!action || typeof action !== "object") return null;
+  const event = (action as Record<string, unknown>).event;
+  if (!event || typeof event !== "object") return null;
+  const name = (event as Record<string, unknown>).name;
+  return typeof name === "string" && name ? name : null;
+}
+
+/**
+ * The rows the Inspector shows for one screen. An AlertDialog sends one action, its confirmation; its trigger and
+ * cancel send nothing. A Dialog's trigger and close send nothing.
+ */
+export function movesOnRows(messages: unknown[], advanceOn: readonly string[] | undefined): MovesOn {
+  const comps = componentsOf(messages);
+  const byId = new Map(comps.filter((c) => typeof c.id === "string").map((c) => [c.id as string, c]));
+  const rows = new Map<string, string[]>();
+  const unable: string[] = [];
+  const say = (list: string[], words: string) => {
+    if (words && !list.includes(words)) list.push(words);
+  };
+  for (const c of comps) {
+    const kind = typeof c.component === "string" ? c.component : "";
+    if (kind === "AlertDialog" || kind === "Dialog") {
+      say(unable, literal(c.triggerLabel));
+      say(unable, literal(c.cancelLabel));
+      say(unable, literal(c.closeLabel));
+    }
+    const name = actionName(c);
+    if (!name) continue;
+    const words = kind === "AlertDialog" ? literal(c.confirmLabel) || literal(c.actionLabel) : wordsOf(c, byId);
+    const list = rows.get(name) ?? [];
+    say(list, words || nameInWords(name));
+    rows.set(name, list);
+  }
+  const ticked = new Set(advanceOn ?? []);
+  const sent = new Set(rows.keys());
+  return {
+    rows: [...rows].map(([name, words]) => ({ name, words, checked: ticked.has(name) })),
+    unable: unable.filter((w) => ![...rows.values()].some((list) => list.includes(w))).sort((a, b) => a.localeCompare(b)),
+    stale: (advanceOn ?? []).filter((n) => !sent.has(n)),
+    none: rows.size === 0,
+  };
+}
+
+/** Tick or untick one row: the name is added once, or removed whole. */
+export function toggleMovesOn(advanceOn: readonly string[] | undefined, name: string, on: boolean): string[] {
+  const rest = (advanceOn ?? []).filter((n) => n !== name);
+  return on ? [...rest, name] : rest;
+}
+
+/** Remove a stale name, the only way one leaves `advanceOn`. */
+export function removeStaleName(advanceOn: readonly string[] | undefined, name: string): string[] {
+  return (advanceOn ?? []).filter((n) => n !== name);
+}
+
+/** “Choose Basic” or “Choose Team”: one row's label. */
+export function quoted(words: readonly string[]): string {
+  return words.map((w) => `“${w}”`).join(" or ");
+}
+
+/** The controls that send nothing, in one sentence. */
+export function unableSentence(unable: readonly string[]): string {
+  const q = unable.map((w) => `“${w}”`);
+  const list = q.length <= 1 ? (q[0] ?? "") : `${q.slice(0, -1).join(", ")} and ${q.at(-1)}`;
+  return q.length === 1 ? `${list} opens or closes a dialog on this screen, so it can’t move on.` : `${list} open and close a dialog on this screen, so they can’t move on.`;
+}
+
+/* ---------------------------------------------- names (D5) ---------------------------------------------- */
+
+const norm = (s: string) => s.trim().toLowerCase();
+
+/** A new journey's name, unique among the project's: "Name", then "Name 2", "Name 3"… */
+export function uniqueJourneyName(name: string, existing: readonly string[]): string {
+  const base = name.trim() || "Untitled journey";
+  const taken = new Set(existing.map(norm));
+  if (!taken.has(norm(base))) return base;
+  for (let n = 2; ; n++) if (!taken.has(norm(`${base} ${n}`))) return `${base} ${n}`;
+}
+
+/** A rename to a name another journey has is refused in place. */
+export function journeyNameTaken(name: string, flows: readonly Flow[], selfId: string): boolean {
+  return flows.some((f) => f.id !== selfId && norm(f.name) === norm(name));
+}
+
+const steps = (n: number) => `${n} step${n === 1 ? "" : "s"}`;
+
+/**
+ * The line under each journey in the list: its step count, and, for a journey that shares its name and its count with
+ * another, where it starts. Duplicates are told apart, never renamed.
+ */
+export function journeyMeta(flows: readonly Flow[], screenName: (id: string) => string | null): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const f of flows) {
+    const twin = flows.some((g) => g !== f && norm(g.name) === norm(f.name) && g.steps.length === f.steps.length);
+    const first = f.steps[0];
+    const start = first ? (first.surfaceId ? screenName(first.surfaceId) : null) ?? first.title : null;
+    out.set(f.id, twin && start ? `${steps(f.steps.length)} · starts at ${start}` : steps(f.steps.length));
+  }
+  return out;
+}
+
+/* ----------------------------------------- screens and their uses ----------------------------------------- */
+
+export interface Use {
+  flowId: string;
+  flowName: string;
+  stepId: string;
+  /** The step's number, from 1. */
+  number: number;
+}
+
+/** Every journey step that shows this screen. */
+export function usedIn(flows: readonly Flow[], screenId: string): Use[] {
+  const out: Use[] = [];
+  for (const f of flows) f.steps.forEach((s, i) => s.surfaceId === screenId && out.push({ flowId: f.id, flowName: f.name, stepId: s.id, number: i + 1 }));
+  return out;
+}
+
+/** The question removing a screen asks, once, in place. */
+export function removalSentence(screenName: string, uses: readonly Use[]): string {
+  if (uses.length === 0) return `Remove “${screenName}”? No journey uses it.`;
+  const where = uses.map((u) => `step ${u.number} of “${u.flowName}”`);
+  const list = where.length === 1 ? where[0] : `${where.slice(0, -1).join(", ")} and ${where.at(-1)}`;
+  return uses.length === 1
+    ? `Remove “${screenName}”? It is ${list}. That step keeps its title and sentence and will need another screen.`
+    : `Remove “${screenName}”? It is ${list}. Those steps keep their titles and sentences and will need another screen.`;
+}
+
+/* ------------------------------------------- walk through ------------------------------------------- */
+
+export type WalkMove = { kind: "step"; at: number } | { kind: "end" } | { kind: "preview" };
+
+/**
+ * What a press does on step `at`. `pressed` is the action name sent, or null for Next. A ticked name moves on; any
+ * other control says what it would do and stays. The last step, or one an existing `terminal` marks, ends the walk.
+ */
+export function walkNext(flow: Flow, at: number, pressed: string | null): WalkMove {
+  const step = flow.steps[at];
+  if (!step) return { kind: "end" };
+  if (pressed !== null) {
+    if (!(step.advanceOn ?? []).includes(pressed)) return { kind: "preview" };
+    if (step.terminal) return { kind: "end" };
+  }
+  return at + 1 < flow.steps.length ? { kind: "step", at: at + 1 } : { kind: "end" };
+}
+
+/** What a step change announces. */
+export function walkPosition(at: number, total: number, title: string): string {
+  return `Step ${at + 1} of ${total}, ${title}`;
+}
+
+export function walkEndSentence(total: number): string {
+  return `End of the journey. ${total === 1 ? "You walked its one step." : `You walked all ${total} steps.`} Nothing was sent, and nothing was kept between steps.`;
+}
+
+/* ----------------------------------------------- unkept ----------------------------------------------- */
+
+/** What leaving the project with results not kept asks. */
+export function leaveSentence(n: number): string {
+  return n === 1 ? "1 result isn’t kept. Keep it, or leave without it." : `${n} results aren’t kept. Keep them, or leave without them.`;
+}

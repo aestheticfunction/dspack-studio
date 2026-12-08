@@ -1,0 +1,428 @@
+"use client";
+
+/**
+ * V5: Build's Inspector (V5.0 sections 2, 3, 5 and 6). It says which thing it is editing: "Screen" for a kept screen,
+ * "Example" for one of the design system's, "Step 7 · in Bring a new customer on board" for a step. Identifiers and
+ * rule names stay under Technical details.
+ *
+ * A screen's Inspector names every step that uses it and keeps V4.1's bridge to Compositions; there is no conversion
+ * (V5-6 is not built). Removing a screen asks once, in place, naming its uses; the steps keep their words.
+ */
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { Flow, FlowStep } from "@dspack-studio/composer-core";
+import { useComposer } from "../../../app/state";
+import { LazyThumb, refusalWords } from "./canvas";
+import { journeyNameTaken, patchStep, removalSentence, stepState, titleShown, usedIn, type Use } from "./model";
+import { ScreenPicker } from "./picker";
+import type { Screen, Screens } from "./screens";
+import type { Selection } from "./selection";
+import { MovesOnField } from "./moves-on";
+
+export interface InspectorProps {
+  titleId: string;
+  selection: Selection;
+  screens: Screens;
+  registryId: string | undefined;
+  onChoose: (s: Selection) => void;
+  onNavigate: (view: string) => void;
+  onClose?: () => void;
+  onBuildForStep: (flowId: string, stepId: string, sentence: string) => void;
+  onRemoved: () => void;
+}
+
+export function Inspector(props: InspectorProps) {
+  const { selection, screens, flows } = { ...props, flows: useComposer().flows };
+  const close = props.onClose ? (
+    <button type="button" className="bw-tool" onClick={props.onClose} data-testid="bw-inspector-close">
+      Close
+    </button>
+  ) : null;
+  if (selection.kind === "screen" || selection.kind === "example") {
+    const screen = screens.byId.get(selection.id);
+    if (screen) return <ScreenInspector {...props} screen={screen} close={close} />;
+  }
+  if (selection.kind === "journey") {
+    const journey = flows.find((f) => f.id === selection.id);
+    if (journey) return <JourneyInspector {...props} journey={journey} at={selection.at} close={close} />;
+  }
+  return (
+    <>
+      <div className="bw-panel__head">
+        <h2 className="bw-h" id={props.titleId}>
+          Inspector
+        </h2>
+        {close}
+      </div>
+      <p className="bw-dim">Choose a journey, a screen or an example in the list to see it here.</p>
+    </>
+  );
+}
+
+const useCount = (uses: readonly Use[]) => new Set(uses.map((u) => u.flowId)).size;
+
+function ScreenInspector({ screen, titleId, onChoose, onNavigate, onRemoved, close }: InspectorProps & { screen: Screen; close: ReactNode }) {
+  const { flows, contract, saveContract } = useComposer();
+  const uses = usedIn(flows, screen.id);
+  const [asking, setAsking] = useState(false);
+  const removeButton = useRef<HTMLButtonElement>(null);
+  const keepButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (asking) keepButton.current?.focus();
+  }, [asking]);
+  useEffect(() => setAsking(false), [screen.id]);
+  const remove = async () => {
+    if (!contract) return;
+    const outcome = await saveContract({ ...contract, examples: ((contract.examples ?? []) as Array<{ id: string }>).filter((e) => e.id !== screen.id) }, { label: `Remove “${screen.name}”` });
+    if (outcome.saved) onRemoved();
+  };
+  const what = screen.reference ? "Example" : "Screen";
+  return (
+    <>
+      <div className="bw-panel__head">
+        <h2 className="bw-h" id={titleId}>
+          {what}
+        </h2>
+        {close}
+      </div>
+      <p className="bw-big" data-testid="bw-screen-name">
+        {screen.name}
+      </p>
+      <p className="bw-dim">{screen.reference ? "Example · from the design system" : `Kept · ${uses.length === 0 ? "not in a journey yet" : `used in ${useCount(uses)} journey${useCount(uses) === 1 ? "" : "s"}`}`}</p>
+      {!screen.drawn.ok && (
+        <p className="bw-warn" data-testid="bw-screen-refused">
+          {refusalWords(screen.drawn, "the design system")}
+        </p>
+      )}
+      <section className="bw-field-group" aria-labelledby={`${titleId}-used`}>
+        <h3 className="bw-label" id={`${titleId}-used`}>
+          Used in
+        </h3>
+        {uses.length === 0 ? (
+          <p className="bw-dim">No journey uses it yet.</p>
+        ) : (
+          <ul className="bw-uses" data-testid="bw-used-in">
+            {uses.map((u) => (
+              <li key={`${u.flowId}/${u.stepId}`}>
+                <button type="button" className="bw-link" onClick={() => onChoose({ kind: "journey", id: u.flowId, at: u.number - 1 })}>
+                  Step {u.number} of “{u.flowName}”
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+      {!screen.reference && (
+        <p className="bw-bridge" data-testid="bw-bridge">
+          Build is for exploring. When a screen is worth reusing, start a composition for it: an agent fills it with different data, and each version is approved before agents use it.{" "}
+          <button type="button" className="bw-link" onClick={() => onNavigate("compositions")} data-testid="bw-open-compositions">
+            Open Compositions
+          </button>
+        </p>
+      )}
+      {!screen.reference &&
+        (asking ? (
+          <div className="bw-confirm" role="group" aria-labelledby={`${titleId}-remove`}>
+            <p id={`${titleId}-remove`} data-testid="bw-remove-question">
+              {removalSentence(screen.name, uses)}
+            </p>
+            <div className="bw-actions">
+              <button type="button" className="sh-btn sh-btn--danger" onClick={() => void remove()} data-testid="bw-remove-confirm">
+                Remove
+              </button>
+              <button
+                ref={keepButton}
+                type="button"
+                className="sh-btn"
+                onClick={() => {
+                  setAsking(false);
+                  requestAnimationFrame(() => removeButton.current?.focus());
+                }}
+                data-testid="bw-remove-keep"
+              >
+                Keep
+              </button>
+            </div>
+          </div>
+        ) : (
+          <button ref={removeButton} type="button" className="sh-btn sh-btn--quiet" onClick={() => setAsking(true)} data-testid="bw-remove-screen">
+            Remove this screen…
+          </button>
+        ))}
+      <Technical>
+        <dl className="bw-dl">
+          <dt>Id</dt>
+          <dd>
+            <code>{screen.id}</code>
+          </dd>
+          {screen.intent && (
+            <>
+              <dt>Purpose</dt>
+              <dd>
+                {screen.purpose} (<code>{screen.intent}</code>)
+              </dd>
+            </>
+          )}
+          {!screen.drawn.ok && screen.drawn.reason && (
+            <>
+              <dt>Rule</dt>
+              <dd>{screen.drawn.reason}</dd>
+            </>
+          )}
+        </dl>
+      </Technical>
+    </>
+  );
+}
+
+export function Technical({ children, testId = "bw-technical" }: { children: ReactNode; testId?: string }) {
+  return (
+    <details className="bw-technical" data-testid={testId}>
+      <summary>Technical details</summary>
+      {children}
+    </details>
+  );
+}
+
+/* ------------------------------------------------ journeys ------------------------------------------------ */
+
+function JourneyInspector({ journey, at, titleId, screens, registryId, onChoose, onBuildForStep, close }: InspectorProps & { journey: Flow; at: number; close: ReactNode }) {
+  const { flows, saveFlows } = useComposer();
+  const step = journey.steps[Math.min(at, journey.steps.length - 1)];
+  const saveStep = async (patch: Partial<FlowStep>) => {
+    if (!step) return;
+    await saveFlows(patchStep(flows, journey.id, step.id, patch));
+  };
+  return (
+    <>
+      {step ? (
+        <StepFields key={`${journey.id}/${step.id}`} journey={journey} step={step} number={journey.steps.indexOf(step) + 1} titleId={titleId} screens={screens} registryId={registryId} onSave={saveStep} onChoose={onChoose} onBuildForStep={onBuildForStep} close={close} />
+      ) : (
+        <div className="bw-panel__head">
+          <h2 className="bw-h" id={titleId}>
+            Journey
+          </h2>
+          {close}
+        </div>
+      )}
+      <JourneyName key={journey.id} journey={journey} />
+    </>
+  );
+}
+
+function StepFields({
+  journey,
+  step,
+  number,
+  titleId,
+  screens,
+  registryId,
+  onSave,
+  onChoose,
+  onBuildForStep,
+  close,
+}: {
+  journey: Flow;
+  step: FlowStep;
+  number: number;
+  titleId: string;
+  screens: Screens;
+  registryId: string | undefined;
+  onSave: (patch: Partial<FlowStep>) => Promise<void>;
+  onChoose: (s: Selection) => void;
+  onBuildForStep: (flowId: string, stepId: string, sentence: string) => void;
+  close: ReactNode;
+}) {
+  const { flows } = useComposer();
+  const screen = step.surfaceId ? screens.byId.get(step.surfaceId) ?? null : null;
+  const state = stepState(step, new Set(screens.byId.keys()), (id) => !(screens.byId.get(id)?.drawn.ok ?? false));
+  const [title, setTitle] = useState(titleShown(step, screen?.name ?? null));
+  const [sentence, setSentence] = useState(step.description ?? "");
+  const [picking, setPicking] = useState(false);
+  const chooseButton = useRef<HTMLButtonElement>(null);
+  const commitTitle = () => {
+    const next = title.trim() || screen?.name || step.title;
+    if (next !== step.title) void onSave({ title: next });
+  };
+  const commitSentence = () => {
+    const next = sentence.trim().slice(0, 240);
+    if (next === (step.description ?? "")) return;
+    void onSave({ description: next || undefined });
+  };
+  const uses = screen ? usedIn(flows, screen.id) : [];
+  const stepSentence = step.description?.trim() || step.title;
+  return (
+    <>
+      <div className="bw-panel__head">
+        <h2 className="bw-h" id={titleId}>
+          Step {number}
+        </h2>
+        {close}
+      </div>
+      <p className="bw-dim" data-testid="bw-step-where">
+        {screen ? `${screen.name} · ` : ""}in “{journey.name}”
+      </p>
+      <label className="bw-field">
+        <span className="bw-label">Title</span>
+        <input
+          className="bw-input"
+          value={title}
+          placeholder={screen ? "Same as its screen" : "What this step is called"}
+          onChange={(e) => setTitle(e.target.value)}
+          onBlur={commitTitle}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") commitTitle();
+          }}
+          data-testid="bw-step-title"
+        />
+      </label>
+      <label className="bw-field">
+        <span className="bw-label">What happens here</span>
+        <textarea className="bw-input bw-input--area" rows={3} maxLength={240} value={sentence} placeholder="One sentence: what this step is for" onChange={(e) => setSentence(e.target.value)} onBlur={commitSentence} data-testid="bw-step-sentence" />
+      </label>
+
+      <section className="bw-field-group" aria-labelledby={`${titleId}-screen`}>
+        <h3 className="bw-label" id={`${titleId}-screen`}>
+          Screen
+        </h3>
+        <div className="bw-step-screen" data-testid="bw-step-screen" data-state={state}>
+          {state === "waiting" && <p className="bw-state">Waiting for its screen</p>}
+          {state === "removed" && <p className="bw-state bw-state--warn">Its screen was removed</p>}
+          {screen && (
+            <button type="button" className="bw-screen-card" onClick={() => onChoose({ kind: screen.reference ? "example" : "screen", id: screen.id })} aria-label={`Open the screen “${screen.name}”`}>
+              <span className="bw-screen-card__thumb">
+                <LazyThumb drawn={screen.drawn} registryId={registryId} />
+              </span>
+              <span className="bw-screen-card__text">
+                <span className="bw-item__name">{screen.name}</span>
+                <span className="bw-item__meta">
+                  {screen.reference ? "Example" : "Kept"} · used in {useCount(uses)} journey{useCount(uses) === 1 ? "" : "s"}
+                </span>
+              </span>
+            </button>
+          )}
+          {state === "refused" && screen && <p className="bw-warn">{refusalWords(screen.drawn, "the design system")}</p>}
+        </div>
+        <div className="bw-actions">
+          {state === "waiting" && (
+            <button type="button" className="sh-btn sh-btn--primary" onClick={() => onBuildForStep(journey.id, step.id, stepSentence)} data-testid="bw-build-this">
+              Build this screen
+            </button>
+          )}
+          <button ref={chooseButton} type="button" className="sh-btn" onClick={() => setPicking(true)} data-testid="bw-choose-screen">
+            {state === "waiting" ? "Choose a screen…" : "Choose another screen…"}
+          </button>
+          {state === "removed" && (
+            <button type="button" className="sh-btn sh-btn--quiet" onClick={() => void onSave({ surfaceId: "" })} data-testid="bw-wait-new">
+              Wait for a new one
+            </button>
+          )}
+        </div>
+      </section>
+
+      <MovesOnField journey={journey} step={step} number={number} screen={screen} onSave={onSave} />
+
+      <Technical>
+        <dl className="bw-dl">
+          <dt>Step id</dt>
+          <dd>
+            <code>{step.id}</code>
+          </dd>
+          <dt>Journey id</dt>
+          <dd>
+            <code>{journey.id}</code>
+          </dd>
+          {step.surfaceId && (
+            <>
+              <dt>Screen id</dt>
+              <dd>
+                <code>{step.surfaceId}</code>
+              </dd>
+            </>
+          )}
+          {step.terminal && (
+            <>
+              <dt>End</dt>
+              <dd data-testid="bw-terminal">Ends the walkthrough when it moves on (set elsewhere)</dd>
+            </>
+          )}
+          {state === "refused" && screen && !screen.drawn.ok && (
+            <>
+              <dt>Rule</dt>
+              <dd>{screen.drawn.reason}</dd>
+            </>
+          )}
+        </dl>
+      </Technical>
+
+      {picking && (
+        <ScreenPicker
+          title={`Choose a screen for step ${number}`}
+          screens={screens}
+          registryId={registryId}
+          currentId={step.surfaceId}
+          onPick={(id) => {
+            setPicking(false);
+            void onSave({ surfaceId: id });
+            requestAnimationFrame(() => chooseButton.current?.focus());
+          }}
+          onCancel={() => {
+            setPicking(false);
+            requestAnimationFrame(() => chooseButton.current?.focus());
+          }}
+        />
+      )}
+    </>
+  );
+}
+
+function JourneyName({ journey }: { journey: Flow }) {
+  const { flows, saveFlows } = useComposer();
+  const [name, setName] = useState(journey.name);
+  const [taken, setTaken] = useState(false);
+  const commit = async () => {
+    const next = name.trim();
+    if (!next || next === journey.name) {
+      setName(journey.name);
+      setTaken(false);
+      return;
+    }
+    if (journeyNameTaken(next, flows, journey.id)) {
+      setTaken(true);
+      return;
+    }
+    setTaken(false);
+    await saveFlows(flows.map((f) => (f.id === journey.id ? { ...f, name: next } : f)));
+  };
+  return (
+    <section className="bw-field-group bw-field-group--journey" aria-label="Journey">
+      <label className="bw-field">
+        <span className="bw-label">Journey name</span>
+        <input
+          className="bw-input"
+          value={name}
+          aria-invalid={taken || undefined}
+          aria-describedby={taken ? "bw-journey-name-error" : undefined}
+          onChange={(e) => {
+            setName(e.target.value);
+            if (taken) setTaken(false);
+          }}
+          onBlur={() => void commit()}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") void commit();
+            if (e.key === "Escape" && name !== journey.name) {
+              e.preventDefault();
+              setName(journey.name);
+              setTaken(false);
+            }
+          }}
+          data-testid="bw-journey-name"
+        />
+      </label>
+      {taken && (
+        <p className="bw-error" id="bw-journey-name-error" role="alert" data-testid="bw-journey-name-error">
+          Another journey has this name.
+        </p>
+      )}
+    </section>
+  );
+}

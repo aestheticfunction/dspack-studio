@@ -32,6 +32,7 @@ import { createPortal } from "react-dom";
 import "@dspack-studio/shadcn-form-renderers/styles.css";
 import { type A2uiClientAction, type OutboundActionMessage } from "@dspack-studio/a2ui-ingest";
 import { ProtocolCanvas } from "./protocol-canvas";
+import { useHeaderHeight, useLayout, useMinWidth, useModalSheet, useSheetEscape, useTallEnough, type Layout } from "./frame";
 import { CorpusView } from "./corpus";
 import {
   createHost,
@@ -122,7 +123,6 @@ import {
 
 type Json = Record<string, any>;
 type WhatIf = "none" | "four-options";
-type Layout = "wide" | "medium" | "narrow";
 type Panel = "library" | "inspector";
 /** V3.8: each side panel's width bounds, and the canvas's own minimum, which both panels together leave it. */
 const PANEL_BOUNDS: Record<Panel, readonly [number, number]> = { library: [220, 440], inspector: [280, 520] };
@@ -210,60 +210,7 @@ function controlLabel(instance: Instance | null, componentId: string): string | 
   return null;
 }
 
-// ---- Layout ------------------------------------------------------------------------------------------------
-
-/** Whether the window is at least this wide, kept current. */
-function useMinWidth(px: number): boolean {
-  const q = `(min-width: ${px}px)`;
-  const [on, setOn] = useState(() => typeof window !== "undefined" && window.matchMedia(q).matches);
-  useEffect(() => {
-    const m = window.matchMedia(q);
-    const update = () => setOn(m.matches);
-    update();
-    m.addEventListener("change", update);
-    return () => m.removeEventListener("change", update);
-  }, [q]);
-  return on;
-}
-
-function useLayout(): Layout {
-  const read = (): Layout => (typeof window === "undefined" ? "medium" : window.matchMedia("(min-width: 1440px)").matches ? "wide" : window.matchMedia("(min-width: 900px)").matches ? "medium" : "narrow");
-  const [layout, setLayout] = useState<Layout>(read);
-  useEffect(() => {
-    const queries = ["(min-width: 1440px)", "(min-width: 900px)"].map((q) => window.matchMedia(q));
-    const update = () => setLayout(read());
-    queries.forEach((q) => q.addEventListener("change", update));
-    return () => queries.forEach((q) => q.removeEventListener("change", update));
-  }, []);
-  return layout;
-}
-
-/** The app header's height, so the workspace can fill exactly the rest of the window (a fixed frame). */
-function useHeaderHeight(): number {
-  const [height, setHeight] = useState(60);
-  useEffect(() => {
-    const header = document.querySelector<HTMLElement>(".af-top");
-    if (!header || typeof ResizeObserver === "undefined") return;
-    const update = () => setHeight(header.offsetHeight);
-    update();
-    const observer = new ResizeObserver(update);
-    observer.observe(header);
-    return () => observer.disconnect();
-  }, []);
-  return height;
-}
-
-function useTallEnough(): boolean {
-  const read = () => typeof window === "undefined" || window.matchMedia("(min-height: 600px)").matches;
-  const [tall, setTall] = useState(read);
-  useEffect(() => {
-    const q = window.matchMedia("(min-height: 600px)");
-    const update = () => setTall(q.matches);
-    q.addEventListener("change", update);
-    return () => q.removeEventListener("change", update);
-  }, []);
-  return tall;
-}
+// ---- Layout: shared with Build's journeys (frame.ts) ----------------------------------------------------
 
 interface Ready {
   loaded: LoadedLibrary;
@@ -1646,58 +1593,12 @@ export function LibraryWorkspace({
 
   // On a phone an open panel is a modal sheet (R3): everything behind it is inert, and Tab stays inside it.
   // Wider screens keep side panels non-modal.
-  useEffect(() => {
-    if (layout !== "narrow") return;
-    const which: Panel | null = open.library ? "library" : open.inspector ? "inspector" : null;
-    const drawer = which ? panels.current[which] : null;
-    if (!drawer) return;
-    const changed: Array<[HTMLElement, boolean]> = [];
-    let node: HTMLElement = drawer;
-    while (node.parentElement && node !== document.body) {
-      for (const sibling of Array.from(node.parentElement.children) as HTMLElement[]) {
-        if (sibling === node || sibling.classList.contains("cl-scrim") || sibling.hasAttribute("aria-live") || ["SCRIPT", "STYLE"].includes(sibling.tagName)) continue;
-        changed.push([sibling, sibling.inert]);
-        sibling.inert = true;
-      }
-      node = node.parentElement;
-    }
-    const focusable = () =>
-      Array.from(drawer.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])')).filter((el) => el.getClientRects().length > 0);
-    const onTab = (e: KeyboardEvent) => {
-      if (e.key !== "Tab") return;
-      const items = focusable();
-      if (items.length === 0) return;
-      const first = items[0]!;
-      const last = items[items.length - 1]!;
-      const active = document.activeElement;
-      if (e.shiftKey && (active === first || active === drawer || !drawer.contains(active))) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && (active === last || !drawer.contains(active))) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-    document.addEventListener("keydown", onTab);
-    return () => {
-      document.removeEventListener("keydown", onTab);
-      for (const [el, was] of changed) el.inert = was;
-    };
-  }, [layout, open.library, open.inspector]);
+  useModalSheet(layout === "narrow", open.library ? "library" : open.inspector ? "inspector" : null, (p) => panels.current[p as Panel] ?? null, "cl-scrim");
 
   // Escape closes a sheet on a phone; not when it closes a dialog opened from the sheet (V4: New composition), whose
   // opener must still be there to take focus back.
-  useEffect(() => {
-    if (layout !== "narrow") return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || e.defaultPrevented) return;
-      if (e.target instanceof Element && e.target.closest("dialog[open]")) return;
-      const which = (Object.keys(open) as Panel[]).find((p) => open[p]);
-      if (which) closeDrawer(which);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  });
+  const openSheet = (Object.keys(open) as Panel[]).find((p) => open[p]);
+  useSheetEscape(layout === "narrow", openSheet ? () => closeDrawer(openSheet) : null);
 
   const entries = useMemo(() => {
     const all = ready?.loaded.library.entries ?? [];

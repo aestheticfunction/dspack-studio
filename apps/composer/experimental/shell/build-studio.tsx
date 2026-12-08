@@ -39,7 +39,35 @@ export function modelLabel(ref: string): string {
 
 type Tour = { from: number; next: boolean };
 
-export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void }) {
+/**
+ * V5: what Build's workspace asks the studio to start (shell/journeys/workspace.tsx). A new `nonce` starts it again:
+ * a screen (the request, with `prompt` in it and the next Keep pointed at `intoStep` when a journey's step is waiting
+ * for its screen) or a journey's outline.
+ */
+export interface StudioSeed {
+  nonce: number;
+  kind: "surface" | "flow";
+  prompt?: string;
+  intoStep?: StepBinding;
+}
+
+export function BuildStudio({
+  onNavigate,
+  seed = null,
+  hiddenTurn,
+  uniqueName,
+  onIntoStep,
+}: {
+  onNavigate: (view: string) => void;
+  /** V5: what the workspace's New… or a waiting step asked for. */
+  seed?: StudioSeed | null;
+  /** V5: results discarded from the workspace's Not kept list, no longer shown here. */
+  hiddenTurn?: (turn: BuildTurn) => boolean;
+  /** V5.0 D5: a new journey's name, made unique among the project's journeys. */
+  uniqueName?: (name: string) => string;
+  /** V5: the journey step the next Keep points at, so the workspace's own Keep does the same. */
+  onIntoStep?: (binding: StepBinding | undefined) => void;
+}) {
   const composer = useComposer();
   const {
     mode,
@@ -135,6 +163,25 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
     const at = intoStepKey.indexOf("/");
     return at <= 0 ? undefined : { flowId: intoStepKey.slice(0, at), stepId: intoStepKey.slice(at + 1) };
   }, [intoStepKey]);
+  useEffect(() => onIntoStep?.(intoFlowStep), [intoFlowStep, onIntoStep]);
+
+  // V5: the workspace's New… and a waiting step's "Build this screen" start the studio here, with focus where typing
+  // starts. A screen opens the starting points beside the request; a waiting step's sentence is put in the request and
+  // the next Keep is pointed at that step.
+  useEffect(() => {
+    if (!seed) return;
+    setFlowComposition((c) => ({ ...c, mode: seed.kind }));
+    if (seed.kind === "surface") {
+      if (seed.prompt !== undefined) setPrompt(seed.prompt);
+      if (seed.intoStep) {
+        setIntoStepKey(`${seed.intoStep.flowId}/${seed.intoStep.stepId}`);
+        setOptionsOpen(true);
+      } else setMoreOpen(true);
+    }
+    requestAnimationFrame(() => (seed.kind === "flow" ? goalRef : promptRef).current?.focus());
+    // A new nonce is a new request; the rest of the seed comes with it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seed?.nonce]);
 
   if (!readiness.ready) return <BuildView onNavigate={onNavigate} />;
 
@@ -222,7 +269,8 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
       const description = s.goal.trim().slice(0, 240);
       return { id: stepId, title: s.title, surfaceId: "", ...(description ? { description } : {}) };
     });
-    const created = await saveFlows([...flows, { id: flowId, name: plan.name.trim() || "Untitled flow", description: flowGoal.trim().slice(0, 240), steps: flowSteps }]);
+    const name = uniqueName ? uniqueName(plan.name.trim() || "Untitled journey") : plan.name.trim() || "Untitled flow";
+    const created = await saveFlows([...flows, { id: flowId, name, description: flowGoal.trim().slice(0, 240), steps: flowSteps }]);
     if (!created.saved) return;
     const stepIds = flowSteps.map((s) => s.id);
     setFlowBuild({ flowId, stepIds, running: true, at: 0 });
@@ -781,7 +829,7 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
           )}
           {planEditor}
           <div className="bs-turns">
-            {[...buildTurns].reverse().map((turn) => (
+            {[...buildTurns].reverse().filter((turn) => !hiddenTurn?.(turn)).map((turn) => (
               <TurnBlock key={turn.id} turn={turn} intoFlowStep={intoFlowStep} />
             ))}
           </div>

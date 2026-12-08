@@ -39,9 +39,15 @@ export function PlacePage({ view, agent, onNavigate, children }: PlacePageProps)
           </div>
         </div>
       )}
-      <div className="af-page" style={{ paddingTop: views ? "clamp(16px,2.4vw,28px)" : "clamp(20px,3vw,32px)" }}>
-        {children}
-      </div>
+      {current === "build" ? (
+        // V5: Build's workspace is a frame of its own, as wide as the window, like Compositions; the page's width and
+        // spacing are its panels'.
+        children
+      ) : (
+        <div className="af-page" style={{ paddingTop: views ? "clamp(16px,2.4vw,28px)" : "clamp(20px,3vw,32px)" }}>
+          {children}
+        </div>
+      )}
     </>
   );
 }

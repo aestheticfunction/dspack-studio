@@ -1,0 +1,231 @@
+import { describe, expect, it } from "vitest";
+import type { Flow, FlowStep } from "@dspack-studio/composer-core";
+import {
+  journeyMeta,
+  journeyNameTaken,
+  leaveSentence,
+  movesOnRows,
+  moveStep,
+  patchStep,
+  removalSentence,
+  removeStaleName,
+  stepState,
+  titleShown,
+  toggleMovesOn,
+  uniqueJourneyName,
+  usedIn,
+  walkEndSentence,
+  walkNext,
+  walkPosition,
+} from "./model";
+
+/** An A2UI 0.9 message stream holding these components, as the browser emits them. */
+const screen = (...components: Array<Record<string, unknown>>) => [{ version: "v0.9", createSurface: { surfaceId: "s" } }, { version: "v0.9", updateComponents: { surfaceId: "s", components } }];
+const step = (over: Partial<FlowStep> = {}): FlowStep => ({ id: "a", title: "Invite a teammate", surfaceId: "ex.invite", ...over });
+const flow = (id: string, name: string, steps: FlowStep[]): Flow => ({ id, name, steps });
+
+describe("changing one step", () => {
+  it("changes only that step of that journey, and keeps every other field", () => {
+    const flows = [flow("f1", "One", [step({ id: "a", on: [{ event: "done", to: "b" }], terminal: true }), step({ id: "b" })]), flow("f2", "Two", [step({ id: "a" })])];
+    const next = patchStep(flows, "f1", "a", { description: "Say who joins." });
+    expect(next[0]!.steps[0]).toEqual({ ...flows[0]!.steps[0], description: "Say who joins." });
+    expect(next[0]!.steps[1]).toBe(flows[0]!.steps[1]);
+    expect(next[1]).toBe(flows[1]);
+  });
+});
+
+describe("a step's state (V5.0 D5)", () => {
+  const screens = new Set(["ex.invite", "ex.notify", "ex.trail"]);
+  const refused = (id: string) => id === "ex.trail";
+  it("waits while it has no screen, whatever else is true", () => {
+    expect(stepState(step({ surfaceId: "" }), screens, refused)).toBe("waiting");
+  });
+  it("is removed when its screen is no longer in the project", () => {
+    expect(stepState(step({ surfaceId: "ex.gone" }), screens, refused)).toBe("removed");
+  });
+  it("is refused when its screen exists but the design system refuses it now", () => {
+    expect(stepState(step({ surfaceId: "ex.trail" }), screens, refused)).toBe("refused");
+  });
+  it("is ready otherwise", () => {
+    expect(stepState(step(), screens, refused)).toBe("ready");
+  });
+});
+
+describe("what moves a step on (V5.0 D2)", () => {
+  it("is one row per action name, in the quoted words of every control that sends it", () => {
+    const m = movesOnRows(
+      screen(
+        { id: "top", component: "Button", child: "top_label", action: { event: { name: "save" } } },
+        { id: "top_label", component: "Text", text: "Save" },
+        { id: "bottom", component: "Button", label: "Save and close", action: { event: { name: "save" } } },
+        { id: "other", component: "Button", label: "Restore defaults", action: { event: { name: "restore_defaults" } } },
+      ),
+      ["save"],
+    );
+    expect(m.rows).toEqual([
+      { name: "save", words: ["Save", "Save and close"], checked: true },
+      { name: "restore_defaults", words: ["Restore defaults"], checked: false },
+    ]);
+    expect(m.unable).toEqual([]);
+    expect(m.stale).toEqual([]);
+  });
+
+  it("names an AlertDialog by its confirmation, and lists its trigger and cancel as unable to move on", () => {
+    const m = movesOnRows(
+      screen(
+        { id: "keep", component: "Button", child: "keep_label", action: { event: { name: "cancel" } } },
+        { id: "keep_label", component: "Text", text: { literalString: "Back" } },
+        { id: "alertdialog", component: "AlertDialog", triggerLabel: "Delete project", cancelLabel: "Keep project", confirmLabel: "Delete project and all data", action: { event: { name: "delete_project_and_all_data" } } },
+      ),
+      [],
+    );
+    expect(m.rows.map((r) => [r.name, r.words])).toEqual([
+      ["cancel", ["Back"]],
+      ["delete_project_and_all_data", ["Delete project and all data"]],
+    ]);
+    expect(m.unable).toEqual(["Delete project", "Keep project"]);
+  });
+
+  it("reads Astryx's confirmation label and a Dialog's trigger and close", () => {
+    const m = movesOnRows(
+      screen(
+        { id: "alertdialog", component: "AlertDialog", actionLabel: "Delete project", cancelLabel: "Cancel", action: { event: { name: "alert_dialog" } } },
+        { id: "root", component: "Dialog", triggerLabel: "Invite people", closeLabel: "Cancel", child: "x" },
+      ),
+      [],
+    );
+    expect(m.rows).toEqual([{ name: "alert_dialog", words: ["Delete project"], checked: false }]);
+    expect(m.unable).toEqual(["Cancel", "Invite people"]);
+  });
+
+  it("says when nothing on the screen sends anything", () => {
+    const m = movesOnRows(screen({ id: "t", component: "Text", text: "Hello" }), undefined);
+    expect(m.rows).toEqual([]);
+    expect(m.none).toBe(true);
+  });
+
+  it("keeps a stale name, shows it, and drops it only when someone removes it", () => {
+    const m = movesOnRows(screen({ id: "b", component: "Button", label: "Next", action: { event: { name: "next" } } }), ["continue", "next"]);
+    expect(m.stale).toEqual(["continue"]);
+    expect(m.rows).toEqual([{ name: "next", words: ["Next"], checked: true }]);
+    expect(removeStaleName(["continue", "next"], "continue")).toEqual(["next"]);
+  });
+
+  it("falls back to the action's name in words when a control has none", () => {
+    const m = movesOnRows(screen({ id: "b", component: "Button", action: { event: { name: "book_a_call" } } }), []);
+    expect(m.rows[0]!.words).toEqual(["Book a call"]);
+  });
+
+  it("adds a ticked name once and removes it whole", () => {
+    expect(toggleMovesOn(undefined, "save", true)).toEqual(["save"]);
+    expect(toggleMovesOn(["save"], "save", true)).toEqual(["save"]);
+    expect(toggleMovesOn(["save", "next"], "save", false)).toEqual(["next"]);
+  });
+});
+
+describe("journey names (V5.0 D5)", () => {
+  it("makes a new journey's name unique, with the next free number", () => {
+    expect(uniqueJourneyName("Bring a teammate on board", [])).toBe("Bring a teammate on board");
+    expect(uniqueJourneyName("Bring a teammate on board", ["Bring a teammate on board"])).toBe("Bring a teammate on board 2");
+    expect(uniqueJourneyName("Bring a teammate on board", ["bring a teammate on board ", "Bring a teammate on board 2"])).toBe("Bring a teammate on board 3");
+    expect(uniqueJourneyName("  ", [])).toBe("Untitled journey");
+  });
+
+  it("refuses a rename to another journey's name, not to its own", () => {
+    const flows = [flow("f1", "Sign up", []), flow("f2", "Check out", [])];
+    expect(journeyNameTaken("sign up", flows, "f2")).toBe(true);
+    expect(journeyNameTaken("Sign up", flows, "f1")).toBe(false);
+    expect(journeyNameTaken("Pay", flows, "f1")).toBe(false);
+  });
+
+  it("tells existing duplicates apart by step count, then by their first screen, and never renames them", () => {
+    const name = (id: string) => ({ "ex.signup": "Sign up", "ex.invite": "Invite a teammate" })[id] ?? null;
+    const flows = [
+      flow("f1", "Bring a teammate on board", [step({ id: "a" }), step({ id: "b" }), step({ id: "c" })]),
+      flow("f2", "Bring a teammate on board", [step({ id: "a", surfaceId: "ex.signup" }), step({ id: "b" })]),
+      flow("f3", "Bring a teammate on board", [step({ id: "a", surfaceId: "ex.invite" }), step({ id: "b" })]),
+      flow("f4", "Sign up", [step()]),
+    ];
+    expect(journeyMeta(flows, name)).toEqual(
+      new Map([
+        ["f1", "3 steps"],
+        ["f2", "2 steps · starts at Sign up"],
+        ["f3", "2 steps · starts at Invite a teammate"],
+        ["f4", "1 step"],
+      ]),
+    );
+    expect(flows.map((f) => f.name)).toEqual(["Bring a teammate on board", "Bring a teammate on board", "Bring a teammate on board", "Sign up"]);
+  });
+
+  it("names a waiting first step by its title", () => {
+    const flows = [flow("f1", "Same", [step({ surfaceId: "", title: "Plan" })]), flow("f2", "Same", [step({ surfaceId: "", title: "Pay" })])];
+    expect(journeyMeta(flows, () => null).get("f1")).toBe("1 step · starts at Plan");
+  });
+});
+
+describe("a screen's uses and its removal (V5.0 D5)", () => {
+  const flows = [
+    flow("f1", "Bring a new customer on board", [step({ id: "a", surfaceId: "ex.signup" }), step({ id: "b", surfaceId: "ex.notify" })]),
+    flow("f2", "Bring a teammate on board", [step({ id: "a" }), step({ id: "b", surfaceId: "ex.notify" })]),
+  ];
+  it("lists each journey and step that uses a screen", () => {
+    expect(usedIn(flows, "ex.notify")).toEqual([
+      { flowId: "f1", flowName: "Bring a new customer on board", stepId: "b", number: 2 },
+      { flowId: "f2", flowName: "Bring a teammate on board", stepId: "b", number: 2 },
+    ]);
+    expect(usedIn(flows, "ex.none")).toEqual([]);
+  });
+  it("asks once, naming what uses it", () => {
+    expect(removalSentence("Notification settings", usedIn(flows, "ex.notify"))).toBe(
+      "Remove “Notification settings”? It is step 2 of “Bring a new customer on board” and step 2 of “Bring a teammate on board”. Those steps keep their titles and sentences and will need another screen.",
+    );
+    expect(removalSentence("Sign up", usedIn(flows, "ex.signup"))).toBe(
+      "Remove “Sign up”? It is step 1 of “Bring a new customer on board”. That step keeps its title and sentence and will need another screen.",
+    );
+    expect(removalSentence("Order detail", [])).toBe("Remove “Order detail”? No journey uses it.");
+  });
+});
+
+describe("the step's title (V5.0 section 7)", () => {
+  it("is shown only where it differs from its screen's name", () => {
+    expect(titleShown(step({ title: "Notification settings" }), "Notification settings")).toBe("");
+    expect(titleShown(step({ title: " notification settings " }), "Notification settings")).toBe("");
+    expect(titleShown(step({ title: "Choose how to hear from us" }), "Notification settings")).toBe("Choose how to hear from us");
+    expect(titleShown(step({ title: "Plan" }), null)).toBe("Plan");
+  });
+});
+
+describe("reordering", () => {
+  it("moves a step earlier or later, and not past the ends", () => {
+    const f = flow("f", "J", [step({ id: "a" }), step({ id: "b" }), step({ id: "c" })]);
+    expect(moveStep(f, 1, -1).steps.map((s) => s.id)).toEqual(["b", "a", "c"]);
+    expect(moveStep(f, 1, 1).steps.map((s) => s.id)).toEqual(["a", "c", "b"]);
+    expect(moveStep(f, 0, -1)).toBe(f);
+    expect(moveStep(f, 2, 1)).toBe(f);
+  });
+});
+
+describe("walking through (V5.0 section 10)", () => {
+  const f = flow("f", "J", [step({ id: "a", advanceOn: ["send"] }), step({ id: "b", advanceOn: ["save"], terminal: true }), step({ id: "c" })]);
+  it("moves on for a ticked name, and says nothing was run for any other", () => {
+    expect(walkNext(f, 0, "send")).toEqual({ kind: "step", at: 1 });
+    expect(walkNext(f, 0, "other")).toEqual({ kind: "preview" });
+  });
+  it("ends after the last step, and where an existing terminal says so", () => {
+    expect(walkNext(f, 1, "save")).toEqual({ kind: "end" });
+    expect(walkNext(f, 2, null)).toEqual({ kind: "end" });
+    expect(walkNext(f, 0, null)).toEqual({ kind: "step", at: 1 });
+  });
+  it("announces the step and says what the end means", () => {
+    expect(walkPosition(3, 12, "Sign up")).toBe("Step 4 of 12, Sign up");
+    expect(walkEndSentence(3)).toBe("End of the journey. You walked all 3 steps. Nothing was sent, and nothing was kept between steps.");
+    expect(walkEndSentence(1)).toBe("End of the journey. You walked its one step. Nothing was sent, and nothing was kept between steps.");
+  });
+});
+
+describe("results not kept (V5.0 section 6)", () => {
+  it("says what leaving does", () => {
+    expect(leaveSentence(2)).toBe("2 results aren’t kept. Keep them, or leave without them.");
+    expect(leaveSentence(1)).toBe("1 result isn’t kept. Keep it, or leave without it.");
+  });
+});
