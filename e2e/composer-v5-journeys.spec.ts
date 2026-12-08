@@ -9,6 +9,13 @@
  * - D5 Removing a screen asks once, naming what uses it; its steps keep their words and wait for another screen.
  * - 16 Journey names are unique on create, a rename to a used name is refused, and duplicates are told apart, never
  *      renamed. Results not kept are listed as Not kept with Keep and Discard, and leaving with one asks once.
+ *
+ * V5-2, the strip and the step's states:
+ * - 1 A journey's steps are cards in order with their screens' pictures; a waiting step is drawn as its sentence, a
+ *     removed and a refused one say so, each card different; the strip, the stage and the Inspector agree.
+ * - 2 The strip is one tab stop, a listbox: the arrow keys, Home and End move the selection, and the line above the
+ *     artboard, the artboard and the Inspector follow; Enter takes focus to the step on the stage.
+ * - Steps are added at the end of the strip, moved earlier or later, and removed after one question, in place.
  */
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
@@ -222,5 +229,122 @@ test.describe("V5-1: journey names and results not kept", () => {
     expect(await asks()).toBe(true);
     await page.getByTestId("bw-discard-1").click();
     expect(await asks()).toBe(false);
+  });
+});
+
+/* ----------------------------------------------- V5-2: the strip ----------------------------------------------- */
+
+const strip = (page: Page) => page.getByTestId("bw-strip");
+const line = (page: Page) => page.getByTestId("bw-step-line");
+
+test.describe("V5-2: the strip", () => {
+  test("1: each step is a card in order; a waiting, a removed and a refused step are drawn differently, with their words", async ({ page }) => {
+    await fixtureProject(page, "Cards");
+    await page.getByTestId("bw-journey-flow.onboard").click();
+    await expect(strip(page)).toHaveAttribute("role", "listbox");
+    const cards = strip(page).getByRole("option");
+    await expect(cards).toHaveCount(3);
+    // A step with a screen: its number, its name and the screen's live picture.
+    await expect(cards.nth(0)).toContainText("1");
+    await expect(cards.nth(0)).toContainText("Invite a teammate");
+    await expect(cards.nth(0).locator('.bw-thumb[data-mounted="true"]')).toBeAttached({ timeout: 20_000 });
+    // A titled step shows its own title; the waiting one is drawn as its sentence.
+    await expect(cards.nth(1)).toContainText("Choose how to hear from us");
+    await expect(cards.nth(2)).toHaveAttribute("data-state", "waiting");
+    await expect(cards.nth(2)).toContainText("Show them the project they were invited to.");
+
+    await page.getByTestId("bw-journey-flow.states").click();
+    const states = strip(page).getByRole("option");
+    await expect(states).toHaveCount(3);
+    await expect(states.nth(0)).toHaveAttribute("data-state", "waiting");
+    await expect(states.nth(0)).toContainText("Pick a plan.");
+    await expect(states.nth(1)).toHaveAttribute("data-state", "removed");
+    await expect(states.nth(1)).toContainText("Screen removed");
+    await expect(states.nth(2)).toHaveAttribute("data-state", "refused");
+    await expect(states.nth(2)).toContainText("Doesn’t pass the rules");
+    // Pictures are only drawn for screens that pass.
+    await expect(states.locator('.bw-thumb[data-mounted="true"]')).toHaveCount(0);
+  });
+
+  test("2: the strip is one tab stop; arrows, Home and End move the selection and the line, artboard and Inspector follow; Enter goes to the step", async ({ page }) => {
+    await fixtureProject(page, "Keys");
+    await page.getByTestId("bw-journey-flow.onboard").click();
+    await expect(line(page)).toContainText("Step 1 of 3");
+    await strip(page).focus();
+    await expect(strip(page)).toBeFocused();
+    await expect(strip(page)).toHaveAttribute("aria-activedescendant", /.+/);
+
+    await page.keyboard.press("ArrowRight");
+    await expect(line(page)).toContainText("Step 2 of 3");
+    await expect(line(page)).toContainText("Choose how to hear from us");
+    await expect(strip(page).getByRole("option", { selected: true })).toContainText("Choose how to hear from us");
+    await expect(page.getByTestId("bw-artboard").getByRole("switch").first()).toBeVisible();
+    await expect(inspector(page)).toContainText("Step 2");
+    await expect(strip(page)).toBeFocused();
+
+    await page.keyboard.press("End");
+    await expect(line(page)).toContainText("Step 3 of 3");
+    await expect(page.getByTestId("bw-stage-waiting")).toBeVisible();
+    await expect(inspector(page)).toContainText("Step 3");
+    await page.keyboard.press("Home");
+    await expect(line(page)).toContainText("Step 1 of 3");
+    await page.keyboard.press("ArrowLeft");
+    await expect(line(page)).toContainText("Step 1 of 3");
+
+    // One stop: the next Tab is Add a step, and Shift+Tab comes back to the strip.
+    await page.keyboard.press("Tab");
+    await expect(page.getByTestId("bw-add-step")).toBeFocused();
+    await page.keyboard.press("Shift+Tab");
+    await expect(strip(page)).toBeFocused();
+
+    // Enter takes focus to the step on the stage.
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("Enter");
+    await expect(line(page)).toBeFocused();
+    await expect(line(page)).toContainText("Step 2 of 3");
+  });
+
+  test("a step is added at the end, moved earlier and later, and removed after one question; the store follows", async ({ page }) => {
+    const id = await fixtureProject(page, "Order");
+    await page.getByTestId("bw-journey-flow.onboard").click();
+    await page.getByTestId("bw-add-step").click();
+    await expect(strip(page).getByRole("option")).toHaveCount(4);
+    await expect(line(page)).toContainText("Step 4 of 4");
+    await expect(page.getByTestId("bw-stage-waiting")).toBeVisible();
+    await expect(page.getByTestId("bw-step-sentence")).toBeFocused();
+    let onboard = (await storedFlows(page, id)).find((f) => f.id === "flow.onboard")!;
+    expect(onboard.steps).toHaveLength(4);
+    expect(onboard.steps[3]!.surfaceId).toBe("");
+
+    // Move step 2 later, then earlier: the selection goes with it.
+    await strip(page).focus();
+    await page.keyboard.press("Home");
+    await page.keyboard.press("ArrowRight");
+    await page.getByTestId("bw-step-later").click();
+    await expect(line(page)).toContainText("Step 3 of 4");
+    await expect(line(page)).toContainText("Choose how to hear from us");
+    onboard = (await storedFlows(page, id)).find((f) => f.id === "flow.onboard")!;
+    expect(onboard.steps.map((s) => s.id).slice(0, 3)).toEqual(["invite", "project", "notify"]);
+    await page.getByTestId("bw-step-earlier").click();
+    await expect(line(page)).toContainText("Step 2 of 4");
+    onboard = (await storedFlows(page, id)).find((f) => f.id === "flow.onboard")!;
+    expect(onboard.steps.map((s) => s.id).slice(0, 3)).toEqual(["invite", "notify", "project"]);
+    await expect(page.getByTestId("bw-step-earlier")).toBeEnabled();
+    await strip(page).focus();
+    await page.keyboard.press("Home");
+    await expect(page.getByTestId("bw-step-earlier")).toBeDisabled();
+
+    // Remove asks once, in place; Keep it changes nothing; Remove takes the step and selects its neighbour.
+    await page.getByTestId("bw-step-remove").click();
+    await expect(page.getByTestId("bw-step-remove-confirm")).toBeVisible();
+    await page.getByTestId("bw-step-remove-cancel").click();
+    expect((await storedFlows(page, id)).find((f) => f.id === "flow.onboard")!.steps).toHaveLength(4);
+    await page.getByTestId("bw-step-remove").click();
+    await page.getByTestId("bw-step-remove-confirm").click();
+    await expect(strip(page).getByRole("option")).toHaveCount(3);
+    await expect(line(page)).toContainText("Step 1 of 3");
+    await expect(strip(page)).toBeFocused();
+    onboard = (await storedFlows(page, id)).find((f) => f.id === "flow.onboard")!;
+    expect(onboard.steps.map((s) => s.id).slice(0, 2)).toEqual(["notify", "project"]);
   });
 });

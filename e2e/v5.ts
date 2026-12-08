@@ -160,3 +160,38 @@ export const quietInside = (page: Page, selector: string) =>
   }, selector);
 
 export const noSidewaysScroll = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+
+/**
+ * V5-2: a long journey. `count` steps over copies of the design system's examples, every step with a screen, plus the
+ * screens. Astryx draws all six of its examples; shadcn/ui's are the ones it draws.
+ */
+export function longJourney(count: number, source: "shadcn" | "astryx", id = `flow.long-${count}`): { screens: Json[]; flow: SeedFlow } {
+  const from =
+    source === "astryx"
+      ? ["ex.delete-project-confirmation", "ex.book-consultation", "ex.recipe-creator", "ex.support-ticket-triage", "ex.signup-basic", "ex.plan-comparison"]
+      : ["ex.invite-teammates-dialog", "ex.notification-preferences", "ex.expense-report-form", "ex.support-ticket-queue", "ex.order-detail-summary", "ex.import-run-status"];
+  const screens = Array.from({ length: count }, (_, i) => screen(from[i % from.length]!, `ex.${id.replace(/^flow\./, "")}-s${String(i + 1).padStart(2, "0")}`, `Screen ${i + 1} of ${count}`, source));
+  const flow: SeedFlow = {
+    id,
+    name: `A ${count}-step journey`,
+    steps: screens.map((s, i) => ({ id: `s${i + 1}`, title: `Step ${i + 1} title`, surfaceId: String(s.id), description: `What step ${i + 1} is for.` })),
+  };
+  return { screens, flow };
+}
+
+/** The strip's selected card and the strip, measured against the window and each other. */
+export const stripPlacement = (page: Page) =>
+  page.evaluate(() => {
+    const strip = document.querySelector<HTMLElement>('[data-testid="bw-strip"]');
+    const card = strip?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (!strip || !card) return null;
+    const s = strip.getBoundingClientRect();
+    const c = card.getBoundingClientRect();
+    return {
+      cardWhole: c.left >= s.left - 0.5 && c.right <= s.right + 0.5 && c.left >= -0.5 && c.right <= innerWidth + 0.5,
+      cardOnScreen: c.top >= -0.5 && c.bottom <= innerHeight + 0.5,
+      stripBottom: Math.round(s.bottom),
+      height: innerHeight,
+      sideways: document.documentElement.scrollWidth - innerWidth,
+    };
+  });
