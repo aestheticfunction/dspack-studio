@@ -165,6 +165,35 @@ test.describe("V5-2: a long journey is usable at every width", () => {
   }
 });
 
+/** Every card's picture against its card: how far it reaches past each edge, in px (0 when it is inside). */
+const picturesOutside = (page: Page, cards: string) =>
+  page.evaluate((sel) => {
+    return [...document.querySelectorAll<HTMLElement>(sel)].map((card) => {
+      const c = card.getBoundingClientRect();
+      const t = card.querySelector(".bw-thumb")?.getBoundingClientRect();
+      if (!t) return 0;
+      return Math.max(0, c.left - t.left, t.right - c.right, c.top - t.top, t.bottom - c.bottom);
+    });
+  }, cards);
+
+test.describe("V5-2: a picture stays in its card", () => {
+  test("12: on the strip and in Overview, a shadcn/ui journey of wide screens draws every picture inside its card", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    const id = await newProject(page, "Wide screens");
+    const wide = longJourney(6, "shadcn");
+    await seed(page, id, { screens: wide.screens, flows: [wide.flow] });
+    await showJourney(page, "flow.long-6");
+    const cards = '[data-testid="bw-strip"] .bw-card';
+    await expect(page.locator(`${cards} .bw-thumb[data-mounted="true"]`)).toHaveCount(6, { timeout: 20_000 });
+    expect(await picturesOutside(page, cards)).toEqual([0, 0, 0, 0, 0, 0]);
+    await page.keyboard.press("1");
+    const overview = '[data-testid="bw-overview"] .bw-card';
+    await expect(page.locator(`${overview} .bw-thumb[data-mounted="true"]`)).toHaveCount(6, { timeout: 20_000 });
+    expect(await picturesOutside(page, overview)).toEqual([0, 0, 0, 0, 0, 0]);
+  });
+});
+
 test.describe("V5-2: three focus stops", () => {
   test("15: 1, 2 and 3 change the stop and keep the selection; not while typing; Escape leaves Screen; Enter in Overview opens the Storyboard", async ({ page }) => {
     await longProject(page, { width: 1440, height: 900 });

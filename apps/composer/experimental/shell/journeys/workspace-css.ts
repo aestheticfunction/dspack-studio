@@ -96,7 +96,7 @@ export const WORKSPACE_CSS = `
 .bw-examples[open] > summary { margin-bottom: 6px; }
 
 /* Thumbnails: the screen, drawn live, scaled, inert. */
-.bw-lazy { width: 100%; }
+.bw-lazy { width: 100%; min-width: 0; }
 .bw-thumb { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line); border-radius: 3px; background: var(--bg-2); }
 .bw-thumb__scale { width: 500%; min-height: 500%; padding: 24px; transform: scale(0.2); transform-origin: top left; pointer-events: none; box-sizing: border-box; }
 .bw-thumb__blank { position: absolute; inset: 0; background: var(--bg-2); }
@@ -139,7 +139,7 @@ export const WORKSPACE_CSS = `
 .bw[data-frame="flow"] .bw-dock { position: sticky; bottom: 0; z-index: 4; }
 .bw-strip { position: relative; flex: 1 1 auto; min-width: 0; display: flex; gap: 8px; padding: 3px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: thin; border-radius: 6px; }
 .bw-add { flex: none; }
-.bw-card { flex: none; width: 150px; box-sizing: border-box; display: grid; align-content: start; gap: 4px; padding: 5px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg-body); font-size: 12px; line-height: 1.35; cursor: pointer; min-width: 0; }
+.bw-card { flex: none; width: 150px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 4px; padding: 5px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg-body); font-size: 12px; line-height: 1.35; cursor: pointer; min-width: 0; }
 .bw-card:hover { border-color: var(--fg-faint); }
 .bw-card[aria-selected="true"] { border-color: var(--green-bright); box-shadow: inset 0 0 0 1px var(--green-bright); }
 .bw-card[data-state="waiting"] .bw-thumb { border-style: dashed; }
