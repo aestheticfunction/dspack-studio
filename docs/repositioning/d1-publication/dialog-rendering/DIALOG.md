@@ -124,6 +124,11 @@ The renderers are shared, so every build that draws through the shadcn/ui regist
 this way, the experimental build included. That is intended: V5's artboard draws through the same registry. The experimental suites that cover it pass
 (section 10).
 
+**The exhibit draws through the same registry.** `apps/web`, the exhibit, imports the same `shadcnRegistry`
+(`apps/web/app/design-system.tsx`), so its built artifact changes too. Nothing a visitor sees changes: the 14 buttons
+it draws in its shadcn/ui mode keep their treatments, and it draws no Dialog. It deploys only by manual dispatch
+(`deploy-exhibit.yml`), so merging this does not publish it. Section 9 gives the figures.
+
 ## 3. Tests, failing first
 
 The tests were committed first (`5a95ce4`) and run against the unchanged renderer. They failed there and pass now.
@@ -197,16 +202,20 @@ source gives them and what the emitter sends:
   - one, the dialog's Cancel, has no treatment in its source and is drawn outlined, as the confirmation's cancel is;
   - three are A and B below.
 
-**What needs the owner.** Each of these needs an emitter release, a catalog-contract change or both, so I have not
-done them:
+**What needs the owner.** None of these is done here. As first written, this section said each needs an emitter
+release, a catalog-contract change or both. The independent review corrected that for A, and its correction is kept:
+A needs no emitter release, B and C need one, and C also needs the contract to declare the confirm's variant
+([../177-178-review/F2-PREREQUISITE.md](../177-178-review/F2-PREREQUISITE.md), sections 3.1 to 3.3).
 
 - **A. Telling outline, secondary and destructive apart.**
   - The emitter sends all three as `default`, so the renderer cannot know which one a button was.
   - Today this affects two secondary buttons: Start a return and Open full profile. They are drawn as outline, which
     is closer to secondary than the primary treatment was. No plain destructive `Button` is among the reference
     surfaces; the destructive ones are confirmation triggers, which is B.
-  - Drawing them exactly would need the shadcn/ui v3 catalog's `Button.variant` to carry more than A2UI's basic three
-    (a contract change), and the emitter to send it (a release).
+  - Corrected: drawing them exactly needs no emitter release and no contract change. The contract already
+    declares all six of shadcn/ui's variants. It is the profile that maps six onto three, and the vocabulary is
+    profile data: `dspack-emit` 0.9.0 writes the profile's `targetEnum` into the catalog as it is. The profile
+    and the catalog change, and with them the profile digest that approvals pin.
 - **B. A trigger's emphasis.**
   - Neither the catalog's Dialog nor its AlertDialog has a property for its trigger's emphasis.
   - In the source, Delete project and Delete account are destructive, and Invite people is shadcn's default, which
@@ -215,8 +224,9 @@ done them:
     choice where the catalog is silent: drawn inline above an open dialog whose action is primary, a primary trigger
     would put two primary buttons on the canvas.
   - The owner may prefer primary. That is a one-line renderer change.
-  - Drawing each trigger as its source does would need a trigger-emphasis property (a contract change) and the
-    emitter to fill it (a release).
+  - Drawing each trigger as its source does needs a trigger-emphasis property in the profile, filled from the
+    variant of the Button the trigger holds. The profile's selector grammar cannot read that today, so it needs an
+    emitter release. The contract already states each trigger's Button and does not change.
 - **C. The confirmation's confirm.**
   - "Delete project and all data" is drawn primary. That is faithful to the source: the source's AlertDialogAction
     has no variant, and shadcn's AlertDialogAction is drawn primary.
@@ -225,10 +235,43 @@ done them:
     shadcn/ui v3 catalog does not.
   - Drawing it destructive would follow the catalog's prose rather than the source. That is the owner's decision, and
     it belongs with B because it touches the confirmation, which this correction leaves unchanged.
+  - It needs both: the contract to declare `variant` on `alert-dialog-action`, and an emitter release whose
+    selector can read a sub-component's property.
 
-**Recommendation.** Accept the correction as it stands, and decide A, B and C together. They are one contract change
-(emphasis for `Button`, for a trigger, and for the confirm) and one emitter release, which the roadmap would need to
-place before Pilot A.
+**Recommendation, as first made.** Accept the correction as it stands, and decide A, B and C together, as one change
+set the roadmap places before Pilot A. Corrected above: the change set is one profile and catalog change for all
+three, one emitter release for B and C, and one contract addition for C.
+
+### 4.1 The owner's decisions on F2
+
+The owner accepted the direction of [F2-PREREQUISITE.md](../177-178-review/F2-PREREQUISITE.md): Composer should
+faithfully preserve the design system's visual and semantic properties. The decisions, in the order of that
+record's section 6:
+
+1. **C: declared, never inferred.** The confirm actions of the two delete confirmations
+   (`ex.delete-project-confirmation`, `ex.delete-account-confirmation`) are declared destructive in the contract.
+   This is an intentional declaration. No treatment is ever inferred from a label.
+2. **The vocabulary.** `Button.variant` carries six values: `primary`, `secondary`, `outline`, `destructive`, `ghost`
+   and `link`. `default` and `borderless` are retired from the new vocabulary.
+3. **`link`** gets its own visual treatment, not ghost's.
+4. **Triggers keep their source's emphasis**, the invitation dialog's primary trigger included. Two primary actions
+   in different regions of one canvas are accepted.
+5. **One change set.** The emitter and catalog change are planned as one coherent change set, and its technical
+   design is approved explicitly before implementation starts.
+6. **Approvals are re-checked, not migrated.** When the pinned toolchain or contract identities change, each affected
+   composition is re-checked and explicitly reapproved. Approval standing never moves silently.
+
+And with them:
+
+- **Backward compatibility.** Surfaces emitted under the existing catalog keep drawing: `default` outlined and
+  `borderless` as ghost, as this correction draws them.
+- **Focus.** Every button treatment has a visible focus indicator. The weak one on filled buttons (section 13, M1) is
+  fixed in the same change set.
+- **C5c.** F2's emitter and toolchain requirements are coordinated with C5c's planning. All of C5c is not a
+  prerequisite for F2 or for Pilot A.
+- **Placement.** F2 remains a separate prerequisite for Pilot A.
+- **What is authorized.** The product direction and the planning only. No emitter release, contract change or
+  authority transition is authorized by these decisions.
 
 ## 5. Both A2UI versions
 
@@ -334,6 +377,16 @@ The default build is compared at `main` (`264c435`) and at the corrected head (`
 
 No new dependency, file or route enters the default artifact.
 
+**The exhibit's artifact.** The independent review built `apps/web` at `main` and at a trial merge of this correction
+with F1:
+
+| | |
+|---|---|
+| Files | 35 and 35; 28 byte-identical ([../177-178-review/evidence/web-main.sha](../177-178-review/evidence/web-main.sha), [../177-178-review/evidence/web-combo.sha](../177-178-review/evidence/web-combo.sha)) |
+| The renderer chunk | Grows by the same 1,711 bytes as Composer's |
+| What a visitor sees | Unchanged. The 14 buttons it draws in its shadcn/ui mode have identical treatments before and after, and it draws no Dialog ([../177-178-review/evidence/exhibit-buttons.txt](../177-178-review/evidence/exhibit-buttons.txt)) |
+| Deployment | Only by manual dispatch of `deploy-exhibit.yml`. Merging does not publish the exhibit, and it is not deployed separately for this correction |
+
 ## 10. Regressions
 
 | Suite | Result |
@@ -351,6 +404,9 @@ The full suites run in CI on the exact head (see the pull request).
   and axe. No screen reader was run.
 - **Not modal.** The dialog does not trap focus and does not cover the page. That is deliberate on the canvas, as for
   AlertDialog (section 2.1). A modal presentation would be a separate product decision.
+- **Escape on the trigger.** Escape dismisses the dialog only while focus is inside the panel. With focus on the
+  trigger of an open dialog, Escape does nothing. V5's Walk through reads that state, and V5's integration verifies
+  its outcome.
 - **The email field.** The invitation dialog's email field is a Textarea. The default build draws it as a wireframe,
   which offers no control. This is unchanged, and so are its four contrast findings.
 - **Not examined here:**
@@ -375,3 +431,22 @@ them are kept beside them so they can be rerun:
 
 The scripts' temporary directories now point at the system temporary directory, where before they pointed at a local
 scratch path. Nothing else in them is changed.
+
+## 13. Acceptance, and what is left for maintenance
+
+The independent review accepted this correction at `056a275`, with no blocker and one condition on the record: the
+exhibit ([../177-178-review/REVIEW.md](../177-178-review/REVIEW.md), section 3.1). Sections 2.4 and 9 now meet it,
+and section 4 carries the review's correction about A. The product owner accepted the review and authorized the
+integration.
+
+The review's five refinements are not conditions. They are kept here as maintenance, and no CI cycle is started for
+them alone:
+
+| | Refinement | Where it goes |
+|---|---|---|
+| M1 | A keyboard-focused filled button shows a 2 px outline in its own near-white ink and a 1 px grey ring, which is weak on a white canvas. The same on `main`; this correction improves the seven outlined buttons | F2's change set, which gives every treatment a visible focus indicator (section 4.1) |
+| M2 | After a journey step advances by keyboard, focus falls to the document body. The same on `main` for any button that advances a step | V5's integration, which verifies that focus moves meaningfully after keyboard progression |
+| M3 | The thumbnail crops the dialog's actions | The shared thumbnail mechanism, planned for V6.0 |
+| M4 | Escape on the trigger of an open dialog does nothing | Stated in section 11. V5's integration verifies the outcome in Walk through |
+| M5 | At 320 px the dialog is 19 px wider than its frame | Contained by F1 (#177), merged first. Verified at this integration |
+
