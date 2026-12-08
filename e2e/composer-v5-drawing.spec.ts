@@ -7,12 +7,12 @@
  * - 11 Every thumbnail is live, inert and hidden from assistive technology: nothing inside takes focus and nothing
  *      inside speaks. Only thumbnails near the visible part of the list are mounted; the rest keep their frame.
  *
- * The budget for long journeys (a twelve-step Astryx journey and a twenty-step stress case) is measured on the strip and
- * the overview, which V5-2 adds; its spec lives with them.
+ * - 11 The budget for long journeys, on the strip and Overview that V5-2 adds: a twelve-step Astryx journey and a
+ *      twenty-step stress case. See BUDGET below for what is measured and held.
  */
 import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { fixtureProject, newProject, quietInside, screen, seed, start } from "./v5";
+import { fixtureProject, longJourney, newProject, quietInside, screen, seed, start, timeOverview, timeStripSelection } from "./v5";
 
 /** The control is drawn by shadcn/ui's own renderer (C5), not as a wireframe. */
 async function nativeSwitch(where: Locator) {
@@ -103,5 +103,75 @@ test.describe("V5-5: thumbnails are pictures", () => {
     await expect(last.locator(".bw-thumb")).toHaveAttribute("data-mounted", "false");
     await last.scrollIntoViewIfNeeded();
     await expect(last.locator(".bw-thumb")).toHaveAttribute("data-mounted", "true");
+  });
+});
+
+/* ------------------------------------------- the budget (criterion 11) ------------------------------------------- */
+
+const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+
+/**
+ * Time is measured on a journey and on a three-step one in the same run, and held as their ratio: a drawing takes two
+ * to four frames here, so milliseconds depend on the machine and the frame, while the ratio says what length costs.
+ * - Strip: the mean time of a selection, walking the whole strip with its arrow keys and back, each step drawn
+ *   (artboard and every thumbnail in sight) before the next key.
+ * - Overview: the mean time from pressing 1 to every card in sight being drawn, ten times.
+ * Counts are held as they are: thumbnails mounted, and elements on the stage.
+ */
+async function measureJourney(page: Page, n: number) {
+  await page.getByTestId(`bw-journey-flow.long-${n}`).click();
+  await expect(page.getByTestId("bw-strip")).toBeVisible();
+  await timeStripSelection(page, "Home");
+  const walk: number[] = [];
+  const rounds = n === 3 ? 5 : 1;
+  for (let r = 0; r < rounds; r++) {
+    for (const key of ["ArrowRight", "ArrowLeft"] as const) for (let i = 1; i < n; i++) walk.push((await timeStripSelection(page, key)).ms);
+  }
+  const end = await timeStripSelection(page, "End");
+  const overview: number[] = [];
+  let shown = await timeOverview(page);
+  for (let i = 0; i < 10; i++) {
+    await page.keyboard.press("2");
+    await expect(page.getByTestId("bw-strip")).toBeVisible();
+    shown = await timeOverview(page);
+    overview.push(shown.ms);
+  }
+  await page.keyboard.press("2");
+  return { strip: { ms: mean(walk), mounted: end.mounted, stageElements: end.stageElements }, overview: { ms: mean(overview), mounted: shown.mounted, stageElements: shown.stageElements } };
+}
+
+/**
+ * The budget: the highest of three calibration runs at the V5-2 head (1440 x 900, Chromium, the list and the Inspector
+ * open), recorded in docs/repositioning/d1-publication/v5/evidence/v5-budget.json. A later change fails the test when
+ * it goes more than 25% over any of these.
+ */
+const BUDGET = {
+  12: { strip: { ratio: 1.16, mounted: 6, stageElements: 1056 }, overview: { ratio: 1.58, mounted: 12, stageElements: 1358 } },
+  20: { strip: { ratio: 1.11, mounted: 6, stageElements: 1123 }, overview: { ratio: 1.96, mounted: 20, stageElements: 1895 } },
+} as const;
+const OVER = 1.25;
+
+test.describe("V5-5: the budget for long journeys", () => {
+  test("11: on the strip and Overview, a twelve-step Astryx journey and a twenty-step one stay within the budget", async ({ page }, info) => {
+    test.setTimeout(240_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    const id = await newProject(page, "Budget", "astryx");
+    const journeys = [3, 12, 20].map((n) => longJourney(n, "astryx"));
+    await seed(page, id, { screens: journeys.flatMap((j) => j.screens), flows: journeys.map((j) => j.flow) });
+
+    const base = await measureJourney(page, 3);
+    const record: Record<string, unknown> = { viewport: "1440 x 900, list and Inspector open", baseline3: base };
+    const held: Array<[string, number, number]> = [];
+    for (const n of [12, 20] as const) {
+      const m = await measureJourney(page, n);
+      const got = { strip: { ...m.strip, ratio: m.strip.ms / base.strip.ms }, overview: { ...m.overview, ratio: m.overview.ms / base.overview.ms } };
+      record[n] = got;
+      for (const where of ["strip", "overview"] as const)
+        for (const what of ["ratio", "mounted", "stageElements"] as const) held.push([`${n} steps, ${where}, ${what}`, got[where][what], BUDGET[n][where][what] * OVER]);
+    }
+    console.log(`V5 budget: ${JSON.stringify(record)}`);
+    await info.attach("v5-budget.json", { body: JSON.stringify(record, null, 2), contentType: "application/json" });
+    for (const [what, value, limit] of held) expect(value, `${what}: ${value.toFixed(2)} against at most ${limit.toFixed(2)}`).toBeLessThanOrEqual(limit);
   });
 });

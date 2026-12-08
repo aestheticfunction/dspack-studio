@@ -1,21 +1,31 @@
 "use client";
 
 /**
- * V5: a journey on Build's stage (V5.0 sections 6 to 8). The line above the artboard says which step is selected and
- * what it is; the artboard draws its screen, readable and not operable in Edit. A step in one of the three states
- * (waiting, removed, refused) says so in plain words, with its ways out, and nothing is drawn.
+ * V5: a journey on Build's stage (V5.0 sections 6 to 9). Three focus stops on one stage, separate from the mode, with
+ * the selection kept across them:
  *
- * V5-1 draws the selected step. The strip, the focus stops and Outline are V5-2's; Walk through is V5-4's.
+ * - **Overview** (1): every step as a legible card in a grid, or as Outline, an ordered list of rows. Enter or a double
+ *   press on a card opens it on the Storyboard. A journey whose steps all wait opens here, on Outline.
+ * - **Storyboard** (2): the selected step's line and artboard (up to 560 px), and the strip docked at the stage's
+ *   bottom. The strip is one tab stop, a listbox: arrows, Home and End move the selection, Enter goes to the step on
+ *   the stage; "+ Add a step" is the stop after it. The selected card is centred when it can be.
+ * - **Screen** (3): the artboard at up to 760 px; the strip folds to one line with Previous, Next and the position.
+ *
+ * The board scrolls inside the stage, so a tall screen never pushes the strip out of reach. A step in one of the three
+ * states (waiting, removed, refused) says so in plain words, with its ways out, and nothing is drawn. Walk through is
+ * V5-4's.
  */
-import { useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import type { Flow } from "@dspack-studio/composer-core";
 import { useComposer } from "../../../app/state";
 import type { Layout } from "../../workspace/frame";
 import { Artboard } from "./artboard";
-import { patchStep, stepState, titleShown } from "./model";
+import { LazyThumb } from "./canvas";
+import { useJourneyEdits } from "./edits";
+import { STATE_WORDS, patchStep, stepLabel, stepViews, type StepView } from "./model";
 import { ScreenPicker } from "./picker";
 import type { Screens } from "./screens";
-import type { Mode, Stop } from "./selection";
+import { overviewChoice, rememberOverview, type Mode, type Stop } from "./selection";
 
 export interface JourneyStageProps {
   journey: Flow;
@@ -32,88 +42,203 @@ export interface JourneyStageProps {
   onOpenScreen: (id: string) => void;
 }
 
-export function JourneyStage({ journey, at, screens, registryId, onBuildForStep, onOpenScreen }: JourneyStageProps) {
+type OverviewAs = "cards" | "outline";
+
+/** Where Overview was scrolled, per journey, for the session (V5.0 section 8: the viewport is kept per stop). */
+const overviewScroll = new Map<string, number>();
+
+/** Focus an element once the next frame has drawn it. */
+const focusSoon = (find: () => HTMLElement | null | undefined) => requestAnimationFrame(() => requestAnimationFrame(() => find()?.focus()));
+
+export function JourneyStage({ journey, at, onSelectStep, screens, registryId, stop, setStop, onBuildForStep, onOpenScreen }: JourneyStageProps) {
   const { flows, saveFlows } = useComposer();
+  const ids = useId();
+  const optionId = (where: "strip" | "overview", i: number) => `${ids}-${where}-${i}`;
+  const views = useMemo(() => stepViews(journey, screens), [journey, screens]);
+  const total = views.length;
+  const index = Math.min(Math.max(at, 0), Math.max(total - 1, 0));
+  const view: StepView | undefined = views[index];
+  const edits = useJourneyEdits(journey, onSelectStep);
   const [picking, setPicking] = useState(false);
   const chooseButton = useRef<HTMLButtonElement>(null);
-  const total = journey.steps.length;
-  const index = Math.min(Math.max(at, 0), Math.max(total - 1, 0));
-  const step = journey.steps[index];
 
-  if (!step) {
+  const root = useRef<HTMLDivElement>(null);
+  const main = useRef<HTMLDivElement>(null);
+  const line = useRef<HTMLHeadingElement>(null);
+  const strip = useRef<HTMLDivElement>(null);
+
+  // A journey whose steps all wait has nothing to draw yet: it opens on Overview, as Outline (V5.0 section 8).
+  const allWaiting = total > 0 && views.every((v) => v.state === "waiting");
+  const [overviewAs, setOverviewAs] = useState<OverviewAs>(() => (allWaiting ? "outline" : overviewChoice()));
+  useLayoutEffect(() => {
+    if (allWaiting) setStop("overview");
+    // Only when the journey is opened: the stage is keyed by the journey.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // A change of stop takes focus with it when focus was on the stage, or was lost with what the stage stopped showing.
+  const opened = useRef(false);
+  useLayoutEffect(() => {
+    if (!opened.current) {
+      opened.current = true;
+      return;
+    }
+    const active = document.activeElement;
+    if (active && active !== document.body && !root.current?.contains(active)) return;
+    const r = root.current;
+    const find = (...selectors: string[]) => selectors.map((q) => r?.querySelector<HTMLElement>(q)).find(Boolean);
+    const target =
+      stop === "overview"
+        ? find('[data-testid="bw-overview"]', ".bw-outline__row[aria-current]", ".bw-outline__row")
+        : stop === "storyboard"
+          ? (strip.current ?? r?.querySelector<HTMLElement>('[data-testid="bw-add-step"]'))
+          : line.current;
+    target?.focus({ preventScroll: true });
+  }, [stop]);
+
+  const add = async () => {
+    if (!(await edits.add())) return;
+    // Say what the new step is for, where the Inspector is open; otherwise the strip, on the new step.
+    focusSoon(() => {
+      const sentence = document.querySelector<HTMLElement>('[data-testid="bw-step-sentence"]');
+      return sentence && sentence.getClientRects().length > 0 ? sentence : (strip.current ?? root.current?.querySelector<HTMLElement>('[data-testid="bw-add-step"]'));
+    });
+  };
+  const addButton = (
+    <button type="button" className="bw-tool bw-add" onClick={() => void add()} aria-label="Add a step" data-testid="bw-add-step">
+      <span aria-hidden="true">+</span>
+      <span className="bw-add__words" aria-hidden="true">
+        Add a step
+      </span>
+    </button>
+  );
+
+  if (!view) {
     return (
-      <div className="bw-journey" data-testid="bw-journey">
-        <div className="bw-board bw-board--empty">
-          <p className="bw-line" data-testid="bw-step-line">
-            <span className="bw-line__what">No steps yet</span>
-          </p>
-          <p className="bw-dim">A journey puts screens in order, to walk through them. Add its first step to start.</p>
+      <div ref={root} className="bw-journey" data-testid="bw-journey" data-stop={stop}>
+        <div ref={main} className="bw-journey__main">
+          <div className="bw-board--empty">
+            <div className="bw-line">
+              <h2 ref={line} className="bw-line__head" tabIndex={-1} data-testid="bw-step-line">
+                <span className="bw-line__what">No steps yet</span>
+              </h2>
+            </div>
+            <p className="bw-dim">A journey puts screens in order, to walk through them. Add its first step to start.</p>
+          </div>
         </div>
+        <div className="bw-dock">{addButton}</div>
       </div>
     );
   }
 
-  const screen = step.surfaceId ? screens.byId.get(step.surfaceId) ?? null : null;
-  const state = stepState(step, new Set(screens.byId.keys()), (id) => !(screens.byId.get(id)?.drawn.ok ?? false));
-  const own = titleShown(step, screen?.name ?? null);
-  const name = own || screen?.name || step.title;
-  const sentence = step.description?.trim() || "";
+  const { step, screen, state, own, name, sentence } = view;
   const save = (surfaceId: string) => void saveFlows(patchStep(flows, journey.id, step.id, { surfaceId }));
   const refocus = () => requestAnimationFrame(() => chooseButton.current?.focus());
+  const label = `Steps of “${journey.name}”`;
+  const width = stop === "screen" ? 760 : 560;
+  const openOnStoryboard = (i: number) => {
+    onSelectStep(i);
+    setStop("storyboard");
+  };
 
-  const chooser = (label: string) => (
+  const chooser = (words: string) => (
     <button ref={chooseButton} type="button" className="sh-btn" onClick={() => setPicking(true)} data-testid="bw-stage-choose">
-      {label}
+      {words}
     </button>
   );
 
-  return (
-    <div className="bw-journey" data-testid="bw-journey" data-state={state}>
-      <div className="bw-board">
-        <p className="bw-line" data-testid="bw-step-line">
-          <span className="bw-line__what">
+  const board = (
+    <>
+      <div className="bw-line">
+        <h2 ref={line} className="bw-line__head" tabIndex={-1} data-testid="bw-step-line">
+          {/* On Screen the position is in the fold below; the heading keeps it for assistive technology. */}
+          <span className={stop === "screen" ? "bw-line__what bw-sr" : "bw-line__what"}>
             Step {index + 1} of {total}
-          </span>
+          </span>{" "}
           <span className="bw-line__name">{name}</span>
-          {own && screen && <span className="bw-line__screen">{screen.name}</span>}
-          {sentence && <span className="bw-line__sentence">{sentence}</span>}
-        </p>
-        {state === "ready" && screen && <Artboard drawn={screen.drawn} registryId={registryId} name={screen.name} width={560} />}
-        {state === "refused" && screen && (
-          <Artboard drawn={screen.drawn} registryId={registryId} name={screen.name} width={560}>
-            <div className="bw-actions">
-              <button type="button" className="sh-btn" onClick={() => onOpenScreen(screen.id)} data-testid="bw-stage-open">
-                Open this screen
-              </button>
-              {chooser("Choose another screen…")}
-            </div>
-          </Artboard>
-        )}
-        {state === "waiting" && (
-          <div className="bw-artboard bw-artboard--state" data-testid="bw-stage-waiting">
-            <p className="bw-artboard__lead">Waiting for its screen</p>
-            {sentence && <p>{sentence}</p>}
-            <div className="bw-actions">
-              <button type="button" className="sh-btn sh-btn--primary" onClick={() => onBuildForStep(journey.id, step.id, sentence || step.title)} data-testid="bw-stage-build">
-                Build this screen
-              </button>
-              {chooser("Choose a screen…")}
-            </div>
+          {own && screen && (
+            <>
+              {" "}
+              <span className="bw-line__screen">{screen.name}</span>
+            </>
+          )}
+        </h2>
+        {sentence && <p className="bw-line__sentence">{sentence}</p>}
+      </div>
+      {state === "ready" && screen && <Artboard drawn={screen.drawn} registryId={registryId} name={screen.name} width={width} />}
+      {state === "refused" && screen && (
+        <Artboard drawn={screen.drawn} registryId={registryId} name={screen.name} width={width}>
+          <div className="bw-actions">
+            <button type="button" className="sh-btn" onClick={() => onOpenScreen(screen.id)} data-testid="bw-stage-open">
+              Open this screen
+            </button>
+            {chooser("Choose another screen…")}
           </div>
-        )}
-        {state === "removed" && (
-          <div className="bw-artboard bw-artboard--state" data-testid="bw-stage-removed">
-            <p className="bw-artboard__lead">Its screen was removed</p>
-            <p>The step keeps its title and sentence. Choose another screen, or let it wait for a new one.</p>
-            <div className="bw-actions">
-              {chooser("Choose another screen…")}
-              <button type="button" className="sh-btn sh-btn--quiet" onClick={() => save("")} data-testid="bw-stage-wait">
-                Wait for a new one
-              </button>
-            </div>
+        </Artboard>
+      )}
+      {state === "waiting" && (
+        <div className="bw-artboard bw-artboard--state" data-testid="bw-stage-waiting" style={{ ["--bw-board" as string]: `${width}px` }}>
+          <p className="bw-artboard__lead">{STATE_WORDS.waiting}</p>
+          {sentence && <p>{sentence}</p>}
+          <div className="bw-actions">
+            <button type="button" className="sh-btn sh-btn--primary" onClick={() => onBuildForStep(journey.id, step.id, sentence || step.title)} data-testid="bw-stage-build">
+              Build this screen
+            </button>
+            {chooser("Choose a screen…")}
           </div>
+        </div>
+      )}
+      {state === "removed" && (
+        <div className="bw-artboard bw-artboard--state" data-testid="bw-stage-removed" style={{ ["--bw-board" as string]: `${width}px` }}>
+          <p className="bw-artboard__lead">Its screen was removed</p>
+          <p>The step keeps its title and sentence. Choose another screen, or let it wait for a new one.</p>
+          <div className="bw-actions">
+            {chooser("Choose another screen…")}
+            <button type="button" className="sh-btn sh-btn--quiet" onClick={() => save("")} data-testid="bw-stage-wait">
+              Wait for a new one
+            </button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+
+  return (
+    <div ref={root} className="bw-journey" data-testid="bw-journey" data-stop={stop} data-state={state}>
+      <div ref={main} className="bw-journey__main">
+        {stop === "overview" ? (
+          <Overview
+            journeyId={journey.id}
+            views={views}
+            index={index}
+            as={overviewAs}
+            setAs={(as) => {
+              setOverviewAs(as);
+              rememberOverview(as);
+            }}
+            onSelect={onSelectStep}
+            onOpen={openOnStoryboard}
+            registryId={registryId}
+            optionId={(i) => optionId("overview", i)}
+            label={label}
+            main={main}
+            addButton={addButton}
+          />
+        ) : (
+          board
         )}
       </div>
+      {stop === "storyboard" && (
+        <div className="bw-dock">
+          <Strip views={views} index={index} onSelect={onSelectStep} onEnter={() => line.current?.focus()} registryId={registryId} optionId={(i) => optionId("strip", i)} label={label} stripRef={strip} />
+          {addButton}
+        </div>
+      )}
+      {stop === "screen" && (
+        <div className="bw-dock">
+          <Fold index={index} total={total} name={name} onSelect={onSelectStep} />
+        </div>
+      )}
       {picking && (
         <ScreenPicker
           title={`Choose a screen for step ${index + 1}`}
@@ -130,6 +255,211 @@ export function JourneyStage({ journey, at, screens, registryId, onBuildForStep,
             refocus();
           }}
         />
+      )}
+    </div>
+  );
+}
+
+/* ------------------------------------------------ cards ------------------------------------------------ */
+
+/**
+ * One step as a card: its live picture (or its sentence while it waits), its number and name, and its state in words.
+ * Not focusable: the listbox it is in holds focus and points at it (`aria-activedescendant`).
+ */
+function StepCard({ id, view, total, selected, onSelect, onOpen, registryId, margin, wide }: { id: string; view: StepView; total: number; selected: boolean; onSelect: () => void; onOpen?: () => void; registryId: string | undefined; margin: number; wide?: boolean }) {
+  const drawn = view.state === "ready" || view.state === "refused" ? (view.screen?.drawn ?? null) : null;
+  const words = STATE_WORDS[view.state];
+  return (
+    <div id={id} role="option" aria-selected={selected} aria-label={stepLabel(view, total)} className="bw-card" data-state={view.state} data-testid={`bw-card-${view.step.id}`} onClick={onSelect} onDoubleClick={onOpen}>
+      <LazyThumb drawn={drawn} registryId={registryId} sentence={view.state === "waiting" ? view.sentence || undefined : undefined} margin={margin} />
+      <span className="bw-card__title">
+        <span className="bw-card__n">{view.index + 1}</span> <span className="bw-card__name">{view.name}</span>
+      </span>
+      {wide && view.sentence && view.state !== "waiting" && <span className="bw-card__sentence">{view.sentence}</span>}
+      <span className={`bw-card__state bw-card__state--${view.state}`}>{words}</span>
+    </div>
+  );
+}
+
+/** The strip: one tab stop, a horizontal listbox; the selected card is kept whole and centred when it can be. */
+function Strip({ views, index, onSelect, onEnter, registryId, optionId, label, stripRef }: { views: StepView[]; index: number; onSelect: (i: number) => void; onEnter: () => void; registryId: string | undefined; optionId: (i: number) => string; label: string; stripRef: RefObject<HTMLDivElement | null> }) {
+  const at = useRef(index);
+  at.current = index;
+  const centre = () => {
+    const s = stripRef.current;
+    const card = s?.children[at.current] as HTMLElement | undefined;
+    if (!s || !card) return;
+    const left = card.offsetLeft - (s.clientWidth - card.offsetWidth) / 2;
+    s.scrollLeft = Math.max(0, Math.min(left, s.scrollWidth - s.clientWidth));
+  };
+  useLayoutEffect(centre, [index, views.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const s = stripRef.current;
+    if (!s || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => centre());
+    ro.observe(s);
+    return () => ro.disconnect();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const last = views.length - 1;
+    const next = e.key === "ArrowRight" ? Math.min(index + 1, last) : e.key === "ArrowLeft" ? Math.max(index - 1, 0) : e.key === "Home" ? 0 : e.key === "End" ? last : null;
+    if (e.key === "Enter") {
+      e.preventDefault();
+      onEnter();
+      return;
+    }
+    if (next === null) return;
+    e.preventDefault();
+    if (next !== index) onSelect(next);
+  };
+  return (
+    <div ref={stripRef} className="bw-strip" role="listbox" aria-orientation="horizontal" aria-label={label} tabIndex={0} aria-activedescendant={optionId(index)} onKeyDown={onKeyDown} data-testid="bw-strip">
+      {views.map((v) => (
+        <StepCard key={v.step.id} id={optionId(v.index)} view={v} total={views.length} selected={v.index === index} onSelect={() => onSelect(v.index)} registryId={registryId} margin={150} />
+      ))}
+    </div>
+  );
+}
+
+/** Screen's fold: the strip as one line, with Previous, Next and the position. */
+function Fold({ index, total, name, onSelect }: { index: number; total: number; name: string; onSelect: (i: number) => void }) {
+  const first = index === 0;
+  const last = index === total - 1;
+  return (
+    <div className="bw-fold" role="group" aria-label="Steps" data-testid="bw-fold">
+      <button type="button" className="bw-tool" aria-disabled={first || undefined} onClick={() => !first && onSelect(index - 1)} data-testid="bw-fold-previous">
+        <span aria-hidden="true">←</span> Previous
+      </button>
+      <p className="bw-fold__where" aria-live="polite">
+        Step {index + 1} of {total} · {name}
+      </p>
+      <button type="button" className="bw-tool" aria-disabled={last || undefined} onClick={() => !last && onSelect(index + 1)} data-testid="bw-fold-next">
+        Next <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  );
+}
+
+/* ------------------------------------------------ Overview ------------------------------------------------ */
+
+function Overview({
+  journeyId,
+  views,
+  index,
+  as,
+  setAs,
+  onSelect,
+  onOpen,
+  registryId,
+  optionId,
+  label,
+  main,
+  addButton,
+}: {
+  journeyId: string;
+  views: StepView[];
+  index: number;
+  as: OverviewAs;
+  setAs: (as: OverviewAs) => void;
+  onSelect: (i: number) => void;
+  onOpen: (i: number) => void;
+  registryId: string | undefined;
+  optionId: (i: number) => string;
+  label: string;
+  main: RefObject<HTMLDivElement | null>;
+  addButton: ReactNode;
+}) {
+  const grid = useRef<HTMLDivElement>(null);
+  const outline = useRef<HTMLOListElement>(null);
+
+  /** Bring the selected card or row into view without moving anything that already shows it. */
+  const reveal = () => {
+    const m = main.current;
+    const el = as === "cards" ? (grid.current?.children[index] as HTMLElement | undefined) : (outline.current?.children[index] as HTMLElement | undefined);
+    if (!m || !el) return;
+    if (m.scrollHeight > m.clientHeight + 1) {
+      const box = m.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      if (r.top < box.top) m.scrollTop += r.top - box.top - 8;
+      else if (r.bottom > box.bottom) m.scrollTop += Math.min(r.bottom - box.bottom + 8, r.top - box.top - 8);
+    } else el.scrollIntoView({ block: "nearest" });
+  };
+
+  // Back where it was scrolled, unless the selection is outside it; and kept as it scrolls.
+  useLayoutEffect(() => {
+    const m = main.current;
+    if (m) m.scrollTop = overviewScroll.get(journeyId) ?? 0;
+    reveal();
+    if (!m) return;
+    const keep = () => overviewScroll.set(journeyId, m.scrollTop);
+    m.addEventListener("scroll", keep, { passive: true });
+    return () => m.removeEventListener("scroll", keep);
+  }, [as]); // eslint-disable-line react-hooks/exhaustive-deps
+  const first = useRef(true);
+  useLayoutEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    reveal();
+  }, [index]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const last = views.length - 1;
+    const cards = Array.from(grid.current?.children ?? []) as HTMLElement[];
+    const top = cards[0]?.offsetTop ?? 0;
+    const across = Math.max(1, cards.findIndex((c) => c.offsetTop !== top) === -1 ? cards.length : cards.findIndex((c) => c.offsetTop !== top));
+    const next =
+      e.key === "ArrowRight" ? index + 1 : e.key === "ArrowLeft" ? index - 1 : e.key === "ArrowDown" ? index + across : e.key === "ArrowUp" ? index - across : e.key === "Home" ? 0 : e.key === "End" ? last : null;
+    if (e.key === "Enter") {
+      e.preventDefault();
+      onOpen(index);
+      return;
+    }
+    if (next === null) return;
+    e.preventDefault();
+    const to = Math.min(Math.max(next, 0), last);
+    if (to !== index) onSelect(to);
+  };
+
+  return (
+    <div className="bw-overview-wrap">
+      <div className="bw-overview-bar">
+        <div className="bw-stops" role="group" aria-label="Show the steps as">
+          <button type="button" className="bw-tool" aria-pressed={as === "cards"} onClick={() => setAs("cards")} data-testid="bw-overview-cards">
+            Cards
+          </button>
+          <button type="button" className="bw-tool" aria-pressed={as === "outline"} onClick={() => setAs("outline")} data-testid="bw-overview-outline">
+            Outline
+          </button>
+        </div>
+        <span className="bw-overview-bar__count">
+          {views.length} step{views.length === 1 ? "" : "s"}
+        </span>
+        <span className="bw-spacer" />
+        {addButton}
+      </div>
+      {as === "cards" ? (
+        <div ref={grid} className="bw-overview" role="listbox" aria-label={label} tabIndex={0} aria-activedescendant={optionId(index)} onKeyDown={onKeyDown} data-testid="bw-overview">
+          {views.map((v) => (
+            <StepCard key={v.step.id} id={optionId(v.index)} view={v} total={views.length} selected={v.index === index} onSelect={() => onSelect(v.index)} onOpen={() => onOpen(v.index)} registryId={registryId} margin={200} wide />
+          ))}
+        </div>
+      ) : (
+        <ol ref={outline} className="bw-outline" aria-label={label} data-testid="bw-outline">
+          {views.map((v) => (
+            <li key={v.step.id}>
+              <button type="button" className="bw-outline__row" aria-current={v.index === index ? "step" : undefined} onClick={() => onOpen(v.index)} data-testid={`bw-outline-${v.step.id}`}>
+                <span className="bw-outline__n">{v.index + 1}</span>
+                <span className="bw-outline__text">
+                  <span className="bw-outline__name">{v.name}</span>
+                  {v.sentence && <span className="bw-outline__sentence">{v.sentence}</span>}
+                </span>
+                <span className={`bw-outline__state bw-outline__state--${v.state}`}>{v.state === "ready" ? (v.own && v.screen ? `Screen: ${v.screen.name}` : "Has its screen") : STATE_WORDS[v.state]}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
       )}
     </div>
   );

@@ -10,6 +10,8 @@
  * - D5: waiting, removed and refused steps; unique new names; existing duplicates told apart, never renamed.
  */
 import type { Flow, FlowStep } from "@dspack-studio/composer-core";
+import { mintStepId } from "../../../app/flows";
+import type { Screen, Screens } from "./screens";
 
 /* ------------------------------------------------ steps ------------------------------------------------ */
 
@@ -43,6 +45,56 @@ export function moveStep(flow: Flow, at: number, delta: -1 | 1): Flow {
   const steps = flow.steps.slice();
   [steps[at], steps[to]] = [steps[to]!, steps[at]!];
   return { ...flow, steps };
+}
+
+/** A new step, at the end, waiting for its screen; the selection goes to it (V5-2). */
+export function addStep(flow: Flow): { flow: Flow; at: number } {
+  const id = mintStepId("", new Set(flow.steps.map((s) => s.id)));
+  return { flow: { ...flow, steps: [...flow.steps, { id, title: "Untitled step", surfaceId: "" }] }, at: flow.steps.length };
+}
+
+/** The journey without one step; the selection goes to the step that takes its place, or the new last one. */
+export function removeStep(flow: Flow, at: number): { flow: Flow; at: number } {
+  if (at < 0 || at >= flow.steps.length) return { flow, at };
+  const steps = flow.steps.filter((_, i) => i !== at);
+  return { flow: { ...flow, steps }, at: Math.min(at, Math.max(steps.length - 1, 0)) };
+}
+
+/** The words a card, a row and the stage use for a step that cannot be drawn (V5.0 section 6). */
+export const STATE_WORDS: Record<StepState, string> = {
+  ready: "",
+  waiting: "Waiting for its screen",
+  removed: "Screen removed",
+  refused: "Doesn’t pass the rules now",
+};
+
+/** One step as the strip, Overview, Outline and the stage show it. */
+export interface StepView {
+  step: FlowStep;
+  index: number;
+  screen: Screen | null;
+  state: StepState;
+  /** The step's own title where it differs from its screen's name, else "". */
+  own: string;
+  /** What the step is called: its own title, or its screen's name. */
+  name: string;
+  sentence: string;
+}
+
+export function stepViews(flow: Flow, screens: Screens): StepView[] {
+  const known = new Set(screens.byId.keys());
+  const refused = (id: string) => !(screens.byId.get(id)?.drawn.ok ?? false);
+  return flow.steps.map((step, index) => {
+    const screen = step.surfaceId ? screens.byId.get(step.surfaceId) ?? null : null;
+    const own = titleShown(step, screen?.name ?? null);
+    return { step, index, screen, state: stepState(step, known, refused), own, name: own || screen?.name || step.title, sentence: step.description?.trim() || "" };
+  });
+}
+
+/** How a card or an Outline row names a step for assistive technology: its number, its name and its state. */
+export function stepLabel(view: StepView, total: number): string {
+  const words = STATE_WORDS[view.state];
+  return `Step ${view.index + 1} of ${total}: ${view.name}${words ? `. ${words}` : ""}`;
 }
 
 /* -------------------------------------------- moves on (D2) -------------------------------------------- */

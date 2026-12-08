@@ -195,3 +195,79 @@ export const stripPlacement = (page: Page) =>
       sideways: document.documentElement.scrollWidth - innerWidth,
     };
   });
+
+/**
+ * V5-5's budget (V5.0 section 12): select a step with the strip's keys and wait, frame by frame, until its line, its
+ * artboard and every thumbnail in sight in the strip are drawn. Returns the time taken, the thumbnails mounted in the
+ * strip and the number of elements on the stage and on the page once drawn.
+ */
+export const timeStripSelection = (page: Page, key: "Home" | "End" | "ArrowRight" | "ArrowLeft") =>
+  page.evaluate(async (key) => {
+    const strip = document.querySelector<HTMLElement>('[data-testid="bw-strip"]')!;
+    const total = strip.querySelectorAll('[role="option"]').length;
+    const at = [...strip.querySelectorAll('[role="option"]')].findIndex((o) => o.getAttribute("aria-selected") === "true");
+    const to = key === "End" ? total - 1 : key === "Home" ? 0 : key === "ArrowRight" ? Math.min(at + 1, total - 1) : Math.max(at - 1, 0);
+    const want = `Step ${to + 1} of ${total}`;
+    const canvas = () => document.querySelector<HTMLElement>('[data-testid="bw-artboard"] [data-project-canvas]');
+    // Already there: nothing new to draw, so only the thumbnails in sight are waited for.
+    const moves = !document.querySelector('[data-testid="bw-step-line"]')?.textContent?.includes(want);
+    const before = canvas()?.textContent ?? "";
+    strip.focus();
+    const t0 = performance.now();
+    strip.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+    const drawn = () => {
+      if (!document.querySelector('[data-testid="bw-step-line"]')?.textContent?.includes(want)) return false;
+      const text = canvas()?.textContent?.trim() ?? "";
+      if (!text || (moves && text === before.trim())) return false;
+      const s = strip.getBoundingClientRect();
+      return [...strip.querySelectorAll<HTMLElement>('[role="option"][data-state="ready"]')].every((card) => {
+        const r = card.getBoundingClientRect();
+        if (r.right <= s.left || r.left >= s.right) return true;
+        return !!card.querySelector('.bw-thumb[data-mounted="true"] .bw-thumb__scale')?.textContent?.trim();
+      });
+    };
+    await new Promise<void>((done) => {
+      const tick = () => (drawn() ? done() : requestAnimationFrame(tick));
+      tick();
+    });
+    const ms = performance.now() - t0;
+    return {
+      ms,
+      mounted: strip.querySelectorAll('.bw-thumb[data-mounted="true"]').length,
+      stageElements: document.querySelector('[data-testid="bw-stage"]')!.querySelectorAll("*").length,
+      pageElements: document.querySelectorAll("*").length,
+    };
+  }, key);
+
+/**
+ * The same for Overview: press 1 on the Storyboard and wait until every card in sight is drawn. The cards' grid scrolls
+ * inside the stage, so "in sight" is what the stage's board shows.
+ */
+export const timeOverview = (page: Page) =>
+  page.evaluate(async () => {
+    const t0 = performance.now();
+    document.body.dispatchEvent(new KeyboardEvent("keydown", { key: "1", bubbles: true, cancelable: true }));
+    const drawn = () => {
+      const grid = document.querySelector<HTMLElement>('[data-testid="bw-overview"]');
+      const board = grid?.closest<HTMLElement>(".bw-journey__main");
+      if (!grid || !board) return false;
+      const b = board.getBoundingClientRect();
+      return [...grid.querySelectorAll<HTMLElement>('[role="option"][data-state="ready"]')].every((card) => {
+        const r = card.getBoundingClientRect();
+        if (r.bottom <= b.top || r.top >= b.bottom) return true;
+        return !!card.querySelector('.bw-thumb[data-mounted="true"] .bw-thumb__scale')?.textContent?.trim();
+      });
+    };
+    await new Promise<void>((done) => {
+      const tick = () => (drawn() ? done() : requestAnimationFrame(tick));
+      tick();
+    });
+    const ms = performance.now() - t0;
+    const grid = document.querySelector<HTMLElement>('[data-testid="bw-overview"]')!;
+    return {
+      ms,
+      mounted: grid.querySelectorAll('.bw-thumb[data-mounted="true"]').length,
+      stageElements: document.querySelector('[data-testid="bw-stage"]')!.querySelectorAll("*").length,
+      pageElements: document.querySelectorAll("*").length,
+    };
+  });

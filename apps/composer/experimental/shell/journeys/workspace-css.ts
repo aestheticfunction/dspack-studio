@@ -20,12 +20,18 @@ export const WORKSPACE_CSS = `
 .bw-toolbar__title { margin: 0; font-family: var(--sans); font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--fg); text-transform: none; letter-spacing: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bw-spacer { flex: 1 1 auto; }
 .bw-toolbar__panels { display: inline-flex; gap: 4px; margin-left: auto; }
+/* V5-2: the focus stops, a group of their own before the panel toggles. On a phone the name takes the first row and
+   the stops and toggles share the second, so what is seen is the order Tab follows. */
+.bw-stops { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.bw-stops .bw-tool { padding: 0 8px; }
+.bw[data-layout="narrow"] .bw-toolbar[data-stops] .bw-toolbar__name { flex: 1 0 100%; }
+.bw[data-layout="narrow"] .bw-toolbar[data-stops] .bw-spacer { display: none; }
 
 /* Tools and links, as Compositions draws them. */
 .bw-tool { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: var(--bw-target); min-width: var(--bw-target); padding: 0 10px; font: inherit; font-size: 13px; font-weight: 500; color: var(--fg-body); background: transparent; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; white-space: nowrap; }
 .bw-tool:hover { border-color: var(--fg-faint); color: var(--fg); }
 .bw-tool[aria-pressed="true"], .bw-tool[aria-expanded="true"] { background: var(--bg-2); border-color: var(--fg-dim); color: var(--fg); }
-.bw-tool:disabled { opacity: 0.6; cursor: not-allowed; }
+.bw-tool:disabled, .bw-tool[aria-disabled="true"], .bw .sh-btn[aria-disabled="true"] { opacity: 0.6; cursor: not-allowed; }
 .bw-tool--icon { padding: 0; }
 .bw-link { background: none; border: 0; padding: 0; color: var(--green-bright); font: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 /* The workspace's own controls only: a drawn screen keeps its design system's focus indicator (blocks a11y, SC 1.4.11). */
@@ -109,14 +115,58 @@ export const WORKSPACE_CSS = `
 .bw .bs-turns > article { scroll-margin-top: 8px; }
 .bw-board { flex: 1 0 auto; padding: 14px max(16px, env(safe-area-inset-right, 0px)) 32px max(16px, env(safe-area-inset-left, 0px)); min-width: 0; }
 .bw-board--empty { max-width: 560px; margin: 0 auto; }
-.bw-journey { display: flex; flex-direction: column; flex: 1 0 auto; min-height: 0; min-width: 0; }
+/* V5-2: a journey fills the stage; its board scrolls, and the dock (the strip, or Screen's fold) stays at the bottom. In
+   the flowing frame (a short window) the page scrolls instead, and the dock sticks to the window's bottom. */
+.bw-stage[data-showing="journey"] { overflow: hidden; }
+.bw[data-frame="flow"] .bw-stage[data-showing="journey"] { overflow: visible; }
+.bw-journey { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; min-width: 0; }
+.bw-journey__main { flex: 1 1 auto; min-height: 0; min-width: 0; overflow: auto; padding: 14px max(16px, env(safe-area-inset-right, 0px)) 24px max(16px, env(safe-area-inset-left, 0px)); }
+.bw[data-frame="flow"] .bw-journey__main { overflow: visible; }
 .bw-line { max-width: var(--bw-board, 760px); margin: 0 auto 10px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: 13px; line-height: 1.4; color: var(--fg-body); }
+.bw-line__head { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font: inherit; color: inherit; text-transform: none; letter-spacing: 0; }
+.bw-line > .bw-line__sentence { margin: 0; }
 .bw-line__what { color: var(--fg-dim); }
 .bw-line__name { color: var(--fg); font-weight: 600; }
 .bw-line__screen { color: var(--fg-dim); }
 .bw-line__screen::before { content: "Screen: "; }
 .bw-line__sentence { flex-basis: 100%; color: var(--fg-body); }
 .bw-journey .bw-line { --bw-board: 560px; }
+.bw-journey[data-stop="screen"] .bw-line { --bw-board: 760px; }
+.bw-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* The dock: the strip and "+ Add a step", or Screen's fold. */
+.bw-dock { flex: none; display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); border-top: 1px solid var(--line); background: var(--bg-1); }
+.bw[data-frame="flow"] .bw-dock { position: sticky; bottom: 0; z-index: 4; }
+.bw-strip { position: relative; flex: 1 1 auto; min-width: 0; display: flex; gap: 8px; padding: 3px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: thin; border-radius: 6px; }
+.bw-add { flex: none; }
+.bw-card { flex: none; width: 150px; box-sizing: border-box; display: grid; align-content: start; gap: 4px; padding: 5px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg-body); font-size: 12px; line-height: 1.35; cursor: pointer; min-width: 0; }
+.bw-card:hover { border-color: var(--fg-faint); }
+.bw-card[aria-selected="true"] { border-color: var(--green-bright); box-shadow: inset 0 0 0 1px var(--green-bright); }
+.bw-card[data-state="waiting"] .bw-thumb { border-style: dashed; }
+.bw-card__title { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.bw-card__n { flex: none; color: var(--fg-dim); font-weight: 600; font-variant-numeric: tabular-nums; }
+.bw-card__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fg); font-weight: 600; }
+.bw-card__sentence { color: var(--fg-body); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bw-card__state { min-height: 1.35em; color: var(--fg-dim); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bw-card__state--removed, .bw-card__state--refused { color: var(--warn); }
+.bw-fold { flex: 1 1 auto; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.bw-fold__where { flex: 1 1 auto; min-width: 0; margin: 0; text-align: center; font-size: 13px; color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Overview: every step as a card, or as Outline. */
+.bw-overview-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; }
+.bw-overview-bar__count { color: var(--fg-dim); font-size: 13px; }
+.bw-overview { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(176px, calc(50% - 4px)), 1fr)); gap: 8px; padding: 3px; border-radius: 6px; }
+.bw-overview .bw-card { width: auto; }
+.bw-outline { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 4px; max-width: 760px; }
+.bw-outline__row { width: 100%; display: grid; grid-template-columns: 2.2em minmax(0, 1fr) auto; align-items: baseline; gap: 4px 12px; min-height: var(--bw-target); padding: 8px 10px; text-align: left; font: inherit; color: var(--fg-body); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.bw-outline__row:hover { border-color: var(--fg-faint); }
+.bw-outline__row[aria-current] { border-color: var(--green-bright); box-shadow: inset 0 0 0 1px var(--green-bright); }
+.bw-outline__n { color: var(--fg-dim); font-weight: 600; font-variant-numeric: tabular-nums; }
+.bw-outline__text { display: grid; gap: 2px; min-width: 0; }
+.bw-outline__name { color: var(--fg); font-weight: 600; }
+.bw-outline__sentence { font-size: 13px; color: var(--fg-body); }
+.bw-outline__state { font-size: 12px; color: var(--fg-dim); text-align: right; }
+.bw-outline__state--removed, .bw-outline__state--refused { color: var(--warn); }
 .bw-artboard { max-width: var(--bw-board, 760px); margin: 0 auto; min-width: 0; }
 .bw-canvas { border: 1px solid var(--line); border-radius: 4px; padding: clamp(10px, 2.2vw, 22px); color: #111; box-shadow: var(--shadow-menu); overflow: auto; max-width: 100%; box-sizing: border-box; }
 .bw-artboard__refused, .bw-artboard--state { border: 1px solid var(--line); border-left: 4px solid var(--fg-faint); border-radius: 4px; padding: 14px 16px; background: var(--bg-1); display: grid; gap: 8px; }
@@ -124,6 +174,8 @@ export const WORKSPACE_CSS = `
 .bw-artboard__refused p, .bw-artboard--state p { margin: 0; line-height: 1.5; }
 .bw-artboard__lead { color: var(--fg); font-weight: 600; }
 .bw-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.bw-actions--first { margin-top: 0; }
+.bw-remove-step { margin-top: 10px; }
 
 /* The Inspector. */
 .bw-field-group { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line-soft); }
@@ -161,6 +213,9 @@ export const WORKSPACE_CSS = `
 
 @media (max-width: 480px) {
   .bw-toolbar { padding-block: 4px; }
+  .bw-add__words { display: none; }
+  .bw-outline__row { grid-template-columns: 2em minmax(0, 1fr); }
+  .bw-outline__state { grid-column: 2; text-align: left; }
   .bw-pick { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {

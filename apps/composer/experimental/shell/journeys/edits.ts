@@ -1,0 +1,38 @@
+"use client";
+
+/**
+ * V5-2: adding, moving and removing a journey's steps. Each change goes through the project's one flow funnel
+ * (`saveFlows`), and the selection follows the step: in the browser the store changes at once, so the new selection
+ * is set in the same update and the Inspector never shows the wrong step in between; through the local agent the
+ * selection waits for the save to be confirmed.
+ */
+import type { Flow } from "@dspack-studio/composer-core";
+import { useComposer } from "../../../app/state";
+import { addStep, moveStep, removeStep } from "./model";
+
+export function useJourneyEdits(journey: Flow, onSelectStep: (at: number) => void) {
+  const { flows, saveFlows, mode } = useComposer();
+  const commit = async (next: Flow, at: number): Promise<boolean> => {
+    const all = flows.map((f) => (f.id === journey.id ? next : f));
+    if (mode === "agent") {
+      const outcome = await saveFlows(all);
+      if (outcome.saved) onSelectStep(at);
+      return outcome.saved;
+    }
+    const pending = saveFlows(all);
+    onSelectStep(at);
+    return (await pending).saved;
+  };
+  return {
+    add: () => {
+      const { flow, at } = addStep(journey);
+      return commit(flow, at);
+    },
+    move: (at: number, delta: -1 | 1) => (at + delta < 0 || at + delta >= journey.steps.length ? Promise.resolve(false) : commit(moveStep(journey, at, delta), at + delta)),
+    /** Resolves to the step now selected, or null when nothing was saved. */
+    remove: async (at: number): Promise<number | null> => {
+      const { flow, at: next } = removeStep(journey, at);
+      return (await commit(flow, next)) ? next : null;
+    },
+  };
+}

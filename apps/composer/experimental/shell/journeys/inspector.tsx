@@ -17,6 +17,7 @@ import { ScreenPicker } from "./picker";
 import type { Screen, Screens } from "./screens";
 import type { Selection } from "./selection";
 import { MovesOnField } from "./moves-on";
+import { useJourneyEdits } from "./edits";
 
 export interface InspectorProps {
   titleId: string;
@@ -28,6 +29,10 @@ export interface InspectorProps {
   onClose?: () => void;
   onBuildForStep: (flowId: string, stepId: string, sentence: string) => void;
   onRemoved: () => void;
+  /** Select a step of the journey shown (V5-2: a moved step keeps the selection). */
+  onSelectStep: (at: number) => void;
+  /** A step was removed; the selection is already on the step that took its place. */
+  onStepRemoved: () => void;
 }
 
 export function Inspector(props: InspectorProps) {
@@ -185,9 +190,11 @@ export function Technical({ children, testId = "bw-technical" }: { children: Rea
 
 /* ------------------------------------------------ journeys ------------------------------------------------ */
 
-function JourneyInspector({ journey, at, titleId, screens, registryId, onChoose, onBuildForStep, close }: InspectorProps & { journey: Flow; at: number; close: ReactNode }) {
+function JourneyInspector({ journey, at, titleId, screens, registryId, onChoose, onBuildForStep, onSelectStep, onStepRemoved, close }: InspectorProps & { journey: Flow; at: number; close: ReactNode }) {
   const { flows, saveFlows } = useComposer();
-  const step = journey.steps[Math.min(at, journey.steps.length - 1)];
+  const index = Math.min(at, journey.steps.length - 1);
+  const step = journey.steps[index];
+  const edits = useJourneyEdits(journey, onSelectStep);
   const saveStep = async (patch: Partial<FlowStep>) => {
     if (!step) return;
     await saveFlows(patchStep(flows, journey.id, step.id, patch));
@@ -195,10 +202,26 @@ function JourneyInspector({ journey, at, titleId, screens, registryId, onChoose,
   return (
     <>
       {step ? (
-        <StepFields key={`${journey.id}/${step.id}`} journey={journey} step={step} number={journey.steps.indexOf(step) + 1} titleId={titleId} screens={screens} registryId={registryId} onSave={saveStep} onChoose={onChoose} onBuildForStep={onBuildForStep} close={close} />
+        <StepFields
+          key={`${journey.id}/${step.id}`}
+          journey={journey}
+          step={step}
+          number={index + 1}
+          titleId={titleId}
+          screens={screens}
+          registryId={registryId}
+          onSave={saveStep}
+          onChoose={onChoose}
+          onBuildForStep={onBuildForStep}
+          onMove={(delta) => void edits.move(index, delta)}
+          onRemove={async () => {
+            if ((await edits.remove(index)) !== null) onStepRemoved();
+          }}
+          close={close}
+        />
       ) : (
         <div className="bw-panel__head">
-          <h2 className="bw-h" id={titleId}>
+          <h2 className="bw-h" id={titleId} tabIndex={-1}>
             Journey
           </h2>
           {close}
@@ -219,6 +242,8 @@ function StepFields({
   onSave,
   onChoose,
   onBuildForStep,
+  onMove,
+  onRemove,
   close,
 }: {
   journey: Flow;
@@ -230,6 +255,8 @@ function StepFields({
   onSave: (patch: Partial<FlowStep>) => Promise<void>;
   onChoose: (s: Selection) => void;
   onBuildForStep: (flowId: string, stepId: string, sentence: string) => void;
+  onMove: (delta: -1 | 1) => void;
+  onRemove: () => Promise<void>;
   close: ReactNode;
 }) {
   const { flows } = useComposer();
@@ -253,7 +280,7 @@ function StepFields({
   return (
     <>
       <div className="bw-panel__head">
-        <h2 className="bw-h" id={titleId}>
+        <h2 className="bw-h" id={titleId} tabIndex={-1}>
           Step {number}
         </h2>
         {close}
@@ -321,6 +348,8 @@ function StepFields({
 
       <MovesOnField journey={journey} step={step} number={number} screen={screen} onSave={onSave} />
 
+      <StepOrder number={number} total={journey.steps.length} name={title.trim() || screen?.name || step.title} hasScreen={screen !== null} titleId={titleId} onMove={onMove} onRemove={onRemove} />
+
       <Technical>
         <dl className="bw-dl">
           <dt>Step id</dt>
@@ -372,6 +401,64 @@ function StepFields({
         />
       )}
     </>
+  );
+}
+
+/**
+ * V5-2: where the step is in its journey. Moving keeps focus on the button and the selection on the step; at either end
+ * the button says it cannot move further and keeps focus (aria-disabled, not disabled). Removing asks once, in place.
+ */
+function StepOrder({ number, total, name, hasScreen, titleId, onMove, onRemove }: { number: number; total: number; name: string; hasScreen: boolean; titleId: string; onMove: (delta: -1 | 1) => void; onRemove: () => Promise<void> }) {
+  const [asking, setAsking] = useState(false);
+  const removeButton = useRef<HTMLButtonElement>(null);
+  const keepButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (asking) keepButton.current?.focus();
+  }, [asking]);
+  const first = number === 1;
+  const last = number === total;
+  return (
+    <section className="bw-field-group" aria-labelledby={`${titleId}-order`}>
+      <h3 className="bw-label" id={`${titleId}-order`}>
+        Order
+      </h3>
+      <div className="bw-actions bw-actions--first">
+        <button type="button" className="sh-btn" aria-disabled={first || undefined} onClick={() => !first && onMove(-1)} data-testid="bw-step-earlier">
+          Move earlier
+        </button>
+        <button type="button" className="sh-btn" aria-disabled={last || undefined} onClick={() => !last && onMove(1)} data-testid="bw-step-later">
+          Move later
+        </button>
+      </div>
+      {asking ? (
+        <div className="bw-confirm" role="group" aria-labelledby={`${titleId}-remove-step`}>
+          <p id={`${titleId}-remove-step`} data-testid="bw-step-remove-question">
+            Remove step {number}, “{name}”? {hasScreen ? "Its screen stays in the list." : "Its title and sentence go with it."}
+          </p>
+          <div className="bw-actions">
+            <button type="button" className="sh-btn sh-btn--danger" onClick={() => void onRemove()} data-testid="bw-step-remove-confirm">
+              Remove step
+            </button>
+            <button
+              ref={keepButton}
+              type="button"
+              className="sh-btn"
+              onClick={() => {
+                setAsking(false);
+                requestAnimationFrame(() => removeButton.current?.focus());
+              }}
+              data-testid="bw-step-remove-cancel"
+            >
+              Keep it
+            </button>
+          </div>
+        </div>
+      ) : (
+        <button ref={removeButton} type="button" className="sh-btn sh-btn--quiet bw-remove-step" onClick={() => setAsking(true)} data-testid="bw-step-remove">
+          Remove step…
+        </button>
+      )}
+    </section>
   );
 }
 

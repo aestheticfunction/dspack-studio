@@ -351,6 +351,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
       )}
       {journey && (
         <JourneyStage
+          key={journey.id}
           journey={journey}
           at={current.kind === "journey" ? current.at : 0}
           onSelectStep={(at) => setSel({ kind: "journey", id: journey.id, at })}
@@ -390,6 +391,16 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
         onNavigate={onNavigate}
         onClose={narrow ? () => closePanel("inspector") : undefined}
         onBuildForStep={buildForStep}
+        onSelectStep={(at) => journey && setSel({ kind: "journey", id: journey.id, at })}
+        onStepRemoved={() =>
+          // Back to the strip, on the step that took its place; on a phone the Inspector is the sheet in front.
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => {
+              const sheetTitle = narrow ? document.getElementById(`${ids}-inspector-title`) : null;
+              (sheetTitle ?? document.querySelector<HTMLElement>('[data-testid="bw-strip"]') ?? document.querySelector<HTMLElement>('[data-testid="bw-add-step"]'))?.focus();
+            }),
+          )
+        }
         onRemoved={() => {
           choose({ kind: "build" });
           requestAnimationFrame(() => document.getElementById(`${ids}-list-title`)?.focus());
@@ -397,6 +408,28 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
       />
     </aside>
   );
+
+  /* --------------------------------------------- focus stops --------------------------------------------- */
+
+  // 1, 2 and 3 change the stop, and Escape leaves Screen, when a journey is on the stage in Edit and focus is not in a
+  // text field, a dialog or a sheet (V5.0 section 8).
+  const showingJourney = journey !== null && mode === "edit";
+  useEffect(() => {
+    if (!showingJourney) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+      const target = e.target instanceof Element ? e.target : null;
+      if (target?.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"], [role="textbox"], [role="combobox"], [role="spinbutton"]')) return;
+      if (document.querySelector("dialog[open]")) return;
+      if (Array.from(document.querySelectorAll('[aria-modal="true"]')).some((el) => el.getClientRects().length > 0)) return;
+      const next: Stop | null = e.key === "1" ? "overview" : e.key === "2" ? "storyboard" : e.key === "3" ? "screen" : e.key === "Escape" && stop === "screen" ? "storyboard" : null;
+      if (!next) return;
+      e.preventDefault();
+      setStop(next);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [showingJourney, stop]);
 
   const frameMode = tall ? "fixed" : "flow";
   const toolbarTitle = onStage === "build" ? (
@@ -410,9 +443,18 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
   return (
     <div ref={frameRef} className="bw" data-testid="build-frame" data-layout={layout} data-frame={frameMode} data-mode={mode} style={{ ["--bw-top" as string]: `${top}px` }}>
       <style>{WORKSPACE_CSS}</style>
-      <div className="bw-toolbar" data-testid="build-toolbar">
+      <div className="bw-toolbar" data-testid="build-toolbar" data-stops={showingJourney || undefined}>
         <div className="bw-toolbar__name">{toolbarTitle}</div>
         <span className="bw-spacer" />
+        {showingJourney && (
+          <div className="bw-stops" role="group" aria-label="Focus level" data-testid="bw-stops">
+            {STOPS.map(([which, words, key]) => (
+              <button key={which} type="button" className="bw-tool" aria-pressed={stop === which} aria-keyshortcuts={key} title={`${words} (${key})`} onClick={() => setStop(which)} data-testid={`bw-stop-${which}`}>
+                {words}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="bw-toolbar__panels">
           <PanelToggle which="list" open={open.list} controls={`${ids}-list`} onToggle={() => togglePanel("list")} refFor={(el) => (toggles.current.list = el)} />
           <PanelToggle which="inspector" open={open.inspector && mode !== "walk"} controls={`${ids}-inspector`} onToggle={() => togglePanel("inspector")} refFor={(el) => (toggles.current.inspector = el)} />
@@ -427,6 +469,12 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
     </div>
   );
 }
+
+const STOPS: ReadonlyArray<readonly [Stop, string, string]> = [
+  ["overview", "Overview", "1"],
+  ["storyboard", "Storyboard", "2"],
+  ["screen", "Screen", "3"],
+];
 
 function PanelToggle({ which, open, controls, onToggle, refFor }: { which: Panel; open: boolean; controls: string; onToggle: () => void; refFor: (el: HTMLButtonElement | null) => void }) {
   const label = which === "list" ? "List" : "Inspector";

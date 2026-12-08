@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Flow, FlowStep } from "@dspack-studio/composer-core";
 import {
+  addStep,
   journeyMeta,
   journeyNameTaken,
   leaveSentence,
@@ -9,7 +10,10 @@ import {
   patchStep,
   removalSentence,
   removeStaleName,
+  removeStep,
+  stepLabel,
   stepState,
+  stepViews,
   titleShown,
   toggleMovesOn,
   uniqueJourneyName,
@@ -227,5 +231,40 @@ describe("results not kept (V5.0 section 6)", () => {
   it("says what leaving does", () => {
     expect(leaveSentence(2)).toBe("2 results aren’t kept. Keep them, or leave without them.");
     expect(leaveSentence(1)).toBe("1 result isn’t kept. Keep it, or leave without it.");
+  });
+});
+
+describe("V5-2: adding, removing and showing steps", () => {
+  const three = flow("flow.a", "A", [step({ id: "a" }), step({ id: "b", title: "Notify", surfaceId: "ex.gone" }), step({ id: "c", title: "Plan", surfaceId: "", description: " Pick a plan. " })]);
+
+  it("adds a waiting step at the end, with an id no other step has, and selects it", () => {
+    const { flow: next, at } = addStep(three);
+    expect(at).toBe(3);
+    expect(next.steps).toHaveLength(4);
+    expect(next.steps[3]).toEqual({ id: "step.step-1", title: "Untitled step", surfaceId: "" });
+    expect(addStep(next).flow.steps[4]!.id).toBe("step.step-2");
+    expect(three.steps).toHaveLength(3);
+  });
+
+  it("removes one step and selects the one that takes its place, or the new last one", () => {
+    expect(removeStep(three, 0)).toEqual({ flow: { ...three, steps: three.steps.slice(1) }, at: 0 });
+    expect(removeStep(three, 2).at).toBe(1);
+    expect(removeStep(flow("f", "F", [step()]), 0)).toEqual({ flow: { id: "f", name: "F", steps: [] }, at: 0 });
+    expect(removeStep(three, 5).flow).toBe(three);
+  });
+
+  it("names each step and its state as the strip and Outline show it", () => {
+    const drawn = { ok: true as const, emitted: { messages: [], catalog: {} } };
+    const invite = { id: "ex.invite", name: "Invite a teammate", intent: "", purpose: "", surface: {}, reference: false, drawn };
+    const screens = { kept: [invite], examples: [], byId: new Map([["ex.invite", invite]]) };
+    const views = stepViews(three, screens);
+    expect(views.map((v) => [v.state, v.name, v.own])).toEqual([
+      ["ready", "Invite a teammate", ""],
+      ["removed", "Notify", "Notify"],
+      ["waiting", "Plan", "Plan"],
+    ]);
+    expect(views[2]!.sentence).toBe("Pick a plan.");
+    expect(stepLabel(views[0]!, 3)).toBe("Step 1 of 3: Invite a teammate");
+    expect(stepLabel(views[1]!, 3)).toBe("Step 2 of 3: Notify. Screen removed");
   });
 });

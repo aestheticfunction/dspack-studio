@@ -1,0 +1,173 @@
+{
+  "what": "V5.0 section 12 and criterion 11: the drawing budget for long journeys, measured on the strip and Overview (V5-2), held by e2e/composer-v5-drawing.spec.ts (V5-5: the budget for long journeys).",
+  "where": "Chromium (Playwright), 1440 x 900, the list and the Inspector open, the experimental artifact at the V5-2 head; Astryx journeys of 3, 12 and 20 steps (e2e/v5.ts, longJourney).",
+  "measured": {
+    "strip": "The mean time of one selection, walking the whole strip with its arrow keys and back, each step drawn (its line, its artboard and every thumbnail in sight) before the next key; the thumbnails mounted in the strip and the elements on the stage at the last step.",
+    "overview": "The mean time, over ten, from pressing 1 on the Storyboard to every card in sight in Overview being drawn; the thumbnails mounted in Overview and the elements on the stage."
+  },
+  "decision": "Time is held as a ratio to a three-step journey measured in the same run, not in milliseconds. A drawing here takes one to four frames (13 to 60 ms), so milliseconds move with the machine and the frame boundary: single End and Home jumps gave ratios from 1.0 to 2.9 across three runs. The ratio of means over a walk was steady (strip 1.01 to 1.16), and it says what the length of a journey costs, which is what the budget is for. Counts (mounted thumbnails, stage elements) are exact and held as they are. The budget is the highest value of three calibration runs; the test fails when a later change goes more than 25% over any of them.",
+  "budget": {
+    "12": {
+      "strip": {
+        "ratio": 1.16,
+        "mounted": 6,
+        "stageElements": 1056
+      },
+      "overview": {
+        "ratio": 1.58,
+        "mounted": 12,
+        "stageElements": 1358
+      }
+    },
+    "20": {
+      "strip": {
+        "ratio": 1.11,
+        "mounted": 6,
+        "stageElements": 1123
+      },
+      "overview": {
+        "ratio": 1.96,
+        "mounted": 20,
+        "stageElements": 1895
+      }
+    }
+  },
+  "over": 1.25,
+  "calibration_runs": [
+    {
+      "12": {
+        "strip": {
+          "ms": 14.82727272727061,
+          "mounted": 6,
+          "stageElements": 1056,
+          "ratio": 1.0052388289667056
+        },
+        "overview": {
+          "ms": 34.86000000005588,
+          "mounted": 12,
+          "stageElements": 1358,
+          "ratio": 1.1643286573186686
+        }
+      },
+      "20": {
+        "strip": {
+          "ms": 16.428947368403897,
+          "mounted": 6,
+          "stageElements": 1123,
+          "ratio": 1.1138269402298935
+        },
+        "overview": {
+          "ms": 56.09999999997672,
+          "mounted": 20,
+          "stageElements": 1895,
+          "ratio": 1.8737474949926993
+        }
+      },
+      "viewport": "1440 x 900, list and Inspector open",
+      "baseline3": {
+        "strip": {
+          "ms": 14.750000000011642,
+          "mounted": 3,
+          "stageElements": 843
+        },
+        "overview": {
+          "ms": 29.93999999994412,
+          "mounted": 3,
+          "stageElements": 762
+        }
+      }
+    },
+    {
+      "12": {
+        "strip": {
+          "ms": 15.213636363634247,
+          "mounted": 6,
+          "stageElements": 1056,
+          "ratio": 1.156051395411096
+        },
+        "overview": {
+          "ms": 35.869999999948774,
+          "mounted": 12,
+          "stageElements": 1358,
+          "ratio": 1.1968635301934807
+        }
+      },
+      "20": {
+        "strip": {
+          "ms": 13.800000000028184,
+          "mounted": 6,
+          "stageElements": 1123,
+          "ratio": 1.0486322188454569
+        },
+        "overview": {
+          "ms": 56.61000000005588,
+          "mounted": 20,
+          "stageElements": 1895,
+          "ratio": 1.888888888888112
+        }
+      },
+      "viewport": "1440 x 900, list and Inspector open",
+      "baseline3": {
+        "strip": {
+          "ms": 13.160000000020954,
+          "mounted": 3,
+          "stageElements": 843
+        },
+        "overview": {
+          "ms": 29.97000000004191,
+          "mounted": 3,
+          "stageElements": 762
+        }
+      }
+    },
+    {
+      "12": {
+        "strip": {
+          "ms": 13.536363636334004,
+          "mounted": 6,
+          "stageElements": 1056,
+          "ratio": 1.0270382121645842
+        },
+        "overview": {
+          "ms": 47.96999999997206,
+          "mounted": 12,
+          "stageElements": 1358,
+          "ratio": 1.5836909871228109
+        }
+      },
+      "20": {
+        "strip": {
+          "ms": 14.571052631571595,
+          "mounted": 6,
+          "stageElements": 1123,
+          "ratio": 1.1055426882827348
+        },
+        "overview": {
+          "ms": 59.4,
+          "mounted": 20,
+          "stageElements": 1895,
+          "ratio": 1.9610432485959923
+        }
+      },
+      "viewport": "1440 x 900, list and Inspector open",
+      "baseline3": {
+        "strip": {
+          "ms": 13.180000000004657,
+          "mounted": 3,
+          "stageElements": 843
+        },
+        "overview": {
+          "ms": 30.29000000001397,
+          "mounted": 3,
+          "stageElements": 762
+        }
+      }
+    }
+  ],
+  "reading": [
+    "The strip mounts 6 thumbnails at 12 and at 20 steps: the cards in sight and one either side, whatever the length.",
+    "Overview mounts every card at 12 and 20 steps at this size: four columns, and the rows in sight plus one row either side cover the journey. At 20 steps on a phone it mounts fewer (two columns).",
+    "A selection on the strip costs about the same at 3, 12 and 20 steps (ratio 1.0 to 1.2): length does not slow moving through a journey.",
+    "Overview at 20 steps costs about twice Overview at 3 (ratio 1.9 to 2.0): it draws 20 pictures instead of 3."
+  ]
+}
