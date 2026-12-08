@@ -1,0 +1,32 @@
+# The default artifact's script diff, main 90bb018 against D4 (30bde55's code)
+#
+# Both builds: pnpm --filter composer build. Only chunk 451 changed in content (681449 -> 681682 bytes, +233).
+# Each side was split after ';', '{' and '}' so the minified chunk diffs statement by statement; the hunks below
+# are the whole difference.
+#
+# 451.7a5c354c895bb58e.js (main) -> 451.7a183b919f63287f.js (D4)
+
+12c12
+< id:s.Yj(),title:s.Yj(),surfaceId:s.Yj(),advanceOn:s.YO(s.Yj()).optional(),on:s.YO(s.Ik({
+---
+> id:s.Yj(),title:s.Yj(),surfaceId:s.Yj(),description:s.Yj().optional(),advanceOn:s.YO(s.Yj()).optional(),on:s.YO(s.Ik({
+1099a1100,1102
+> if(void 0!==e.description){
+> if(!ts(e.description))return null;
+> t.description=e.description}
+12370c12373,12377
+< id:e.id,title:e.title,surfaceId:e.surfaceId,advanceOn:(null!=(t=e.advanceOn)?t:[]).join(", "),...void 0!==e.on?{
+---
+> id:e.id,title:e.title,surfaceId:e.surfaceId,...void 0!==e.description?{
+> description:e.description}
+> :{
+> }
+> ,advanceOn:(null!=(t=e.advanceOn)?t:[]).join(", "),...void 0!==e.on?{
+12511c12518,12522
+< id:t,title:e.title.trim()||e.surfaceId,surfaceId:e.surfaceId,...o.length>0?{
+---
+> id:t,title:e.title.trim()||e.surfaceId,surfaceId:e.surfaceId,...void 0!==e.description?{
+> description:e.description}
+> :{
+> }
+> ,...o.length>0?{
