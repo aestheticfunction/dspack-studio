@@ -85,3 +85,23 @@ test("the design system's examples: shadcn/ui's canvas changes, the prefixed pac
   expect(changes.filter((c) => c.sf)).toEqual([]);
   expect(changes.filter((c) => c.scope !== "shadcn" && !followsCanvas(c))).toEqual([]);
 });
+
+// V5 (V5.md, section 3): the comparison counts only what the order changes. Exact-head CI on V5 once saw a closed
+// list in Build's sidebar read 0 px in the shipped snapshot and 614 px in the other, with its height unchanged: a read
+// that was not yet settled, not the cascade. A value that moves under the shipped order on its own is not counted. The
+// tests above, which require shadcn/ui's canvases to change, show that what the order does change is still counted.
+test("the comparison does not count a value that changes on its own, under the same order", async ({ page }) => {
+  await page.setContent(`<div data-testid="moving" style="height: 0"></div><div data-testid="still" style="height: 10px"></div>`);
+  await page.evaluate(() => {
+    const e = document.querySelector<HTMLElement>('[data-testid="moving"]')!;
+    let n = 0;
+    const tick = () => {
+      e.style.height = `${++n}px`;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  const { elements, changes } = await compareWithOrder(page, PREVIOUS_ORDER);
+  expect(elements).toBe(2);
+  expect(changes).toEqual([]);
+});
