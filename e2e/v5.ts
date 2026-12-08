@@ -1,0 +1,162 @@
+/**
+ * V5 (docs/repositioning/d1-publication/v5/V5.0.md): shared set-up for the journeys, layout and drawing specs.
+ * Experimental build only. Agent-free and local: every request to /api is refused except the model list, which offers
+ * the scripted Build (and, with `blocks`, the blocks beta, so a build can make a screen the project does not have).
+ *
+ * Projects are started through the New project dialog, then given screens and journeys by writing the project's own
+ * stores (the examples delta and the flows record, as the app writes them) and reloading. The screens are copies of the
+ * packaged reference's examples under new ids, so they are drawn by the same pipeline and registry as any kept result.
+ */
+import type { Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { expect } from "./a2ui-version";
+
+const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
+const BLOCKS_ON = { enabled: true, references: ["shadcn", "astryx"], blocks: ["records-table", "auth-form", "guide-steps"] };
+
+export async function start(page: Page, options: { models?: string[]; blocks?: boolean } = {}) {
+  const models = options.models ?? ["scripted"];
+  await page.route("**/api/**", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "unavailable" }) }));
+  await page.route("**/api/models", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ models, ...(options.blocks ? { blocks: BLOCKS_ON } : {}) }) }),
+  );
+  await page.addInitScript((v) => {
+    if (!localStorage.getItem("composer.experimental.workspace.onboarding")) localStorage.setItem("composer.experimental.workspace.onboarding", v);
+  }, DISMISSED);
+  if (options.blocks) await page.addInitScript(() => localStorage.setItem("composer.experimental.v1", JSON.stringify({ blocks: true })));
+  await page.goto("/");
+  await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+}
+
+/** Start a project on a packaged design system, through the New project dialog. It opens on Build. Returns its id. */
+export async function newProject(page: Page, name: string, source: "shadcn" | "astryx" = "shadcn"): Promise<string> {
+  await page.getByTestId("nav-projects").click();
+  await page.getByTestId("new-project-open").click();
+  await page.getByTestId("new-project-name").fill(name);
+  await page.getByTestId(`new-source-${source}`).click();
+  await page.getByTestId("new-project-create").click();
+  await expect(page.getByTestId("build-prompt")).toBeAttached();
+  const id = await page.evaluate((n) => (JSON.parse(localStorage.getItem("composer.projects.v1") ?? "[]") as Array<{ id: string; name: string }>).filter((p) => p.name === n).at(-1)?.id ?? null, name);
+  if (!id) throw new Error(`no project named ${name}`);
+  return id;
+}
+
+type Json = Record<string, unknown>;
+const contract = (file: string) => JSON.parse(readFileSync(new URL(`../packages/contracts/${file}`, import.meta.url), "utf8")) as { examples: Json[] };
+const SHADCN = contract("shadcn-v3.dspack.json");
+const ASTRYX = contract("astryx.dspack.json");
+
+/** A kept screen: a reference example's surface under a new id and name. */
+export function screen(from: string, id: string, name: string, source: "shadcn" | "astryx" = "shadcn"): Json {
+  const base = (source === "shadcn" ? SHADCN : ASTRYX).examples.find((e) => e.id === from);
+  if (!base) throw new Error(`no example ${from}`);
+  return { ...base, id, name, prompt: String(base.prompt ?? name) };
+}
+
+export interface SeedStep {
+  id: string;
+  title: string;
+  surfaceId: string;
+  description?: string;
+  advanceOn?: string[];
+  terminal?: boolean;
+  on?: unknown;
+}
+export interface SeedFlow {
+  id: string;
+  name: string;
+  description?: string;
+  steps: SeedStep[];
+}
+
+/** Give a project screens and journeys, as the app stores them, and reload into it. */
+export async function seed(page: Page, projectId: string, data: { screens?: Json[]; flows?: SeedFlow[] }) {
+  await page.evaluate(
+    ({ id, screens, flows }) => {
+      if (screens) localStorage.setItem(`composer.project.examples.${id}`, JSON.stringify(screens));
+      if (flows) localStorage.setItem(`composer.project.flows.${id}`, JSON.stringify(flows));
+    },
+    { id: projectId, screens: data.screens, flows: data.flows },
+  );
+  await page.reload();
+  await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+  await expect(page.getByTestId("build-frame")).toBeVisible();
+}
+
+export const storedFlows = (page: Page, projectId: string) =>
+  page.evaluate((id) => JSON.parse(localStorage.getItem(`composer.project.flows.${id}`) ?? "[]") as SeedFlow[], projectId);
+export const storedScreens = (page: Page, projectId: string) =>
+  page.evaluate((id) => JSON.parse(localStorage.getItem(`composer.project.examples.${id}`) ?? "[]") as Json[], projectId);
+
+/**
+ * The fixture most specs use, on shadcn/ui: four kept screens (one the design system refuses now: it uses a
+ * breadcrumb), a three-step journey with a waiting step, a journey with a waiting, a removed and a refused step, and
+ * two journeys with the same name and the same number of steps.
+ */
+export const SCREENS = () => [
+  screen("ex.invite-teammates-dialog", "ex.kept-invite", "Invite a teammate"),
+  screen("ex.notification-preferences", "ex.kept-notify", "Notification settings"),
+  screen("ex.expense-report-form", "ex.kept-expense", "Expense report"),
+  screen("ex.docs-article-trail", "ex.kept-trail", "Help article"),
+];
+export const FLOWS = (): SeedFlow[] => [
+  {
+    id: "flow.onboard",
+    name: "Bring a new customer on board",
+    steps: [
+      { id: "invite", title: "Invite a teammate", surfaceId: "ex.kept-invite" },
+      { id: "notify", title: "Choose how to hear from us", surfaceId: "ex.kept-notify", description: "A settings panel for notification preferences." },
+      { id: "project", title: "The project", surfaceId: "", description: "Show them the project they were invited to." },
+    ],
+  },
+  {
+    id: "flow.states",
+    name: "Every state",
+    steps: [
+      { id: "plan", title: "Plan", surfaceId: "", description: "Pick a plan." },
+      { id: "gone", title: "Old receipt", surfaceId: "ex.gone", description: "The receipt we used to show." },
+      { id: "help", title: "Help", surfaceId: "ex.kept-trail", description: "Where to find help." },
+    ],
+  },
+  {
+    id: "flow.teammate-1",
+    name: "Bring a teammate on board",
+    steps: [
+      { id: "a", title: "Invite", surfaceId: "ex.kept-invite" },
+      { id: "b", title: "Notify", surfaceId: "ex.kept-notify" },
+    ],
+  },
+  {
+    id: "flow.teammate-2",
+    name: "Bring a teammate on board",
+    steps: [
+      { id: "a", title: "Expenses", surfaceId: "ex.kept-expense" },
+      { id: "b", title: "Notify", surfaceId: "ex.kept-notify" },
+    ],
+  },
+];
+
+/** A project with the fixture above, on Build, at the given size. Returns its id. */
+export async function fixtureProject(page: Page, name: string, size: { width: number; height: number } = { width: 1440, height: 900 }) {
+  await page.setViewportSize(size);
+  await start(page);
+  const id = await newProject(page, name);
+  await seed(page, id, { screens: SCREENS(), flows: FLOWS() });
+  return id;
+}
+
+/** No element inside `selector` can take focus, and nothing inside announces itself. */
+export const quietInside = (page: Page, selector: string) =>
+  page.evaluate((sel) => {
+    const roots = [...document.querySelectorAll(sel)];
+    const focusable = 'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"]), [contenteditable="true"]';
+    return {
+      roots: roots.length,
+      focusable: roots.reduce((n, r) => n + [...r.querySelectorAll<HTMLElement>(focusable)].filter((el) => !el.closest("[inert]")).length, 0),
+      live: roots.reduce((n, r) => n + r.querySelectorAll('[aria-live]:not([aria-live="off"]), [role="alert"], [role="status"], [role="log"]').length, 0),
+      notInert: roots.filter((r) => !r.closest("[inert]")).length,
+      notHidden: roots.filter((r) => r.closest('[aria-hidden="true"]') === null).length,
+    };
+  }, selector);
+
+export const noSidewaysScroll = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
