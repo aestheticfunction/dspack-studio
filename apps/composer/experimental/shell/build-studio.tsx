@@ -380,9 +380,10 @@ export function BuildStudio({
               Below, the picture is drawn with {system}&rsquo;s components
               {tourTurn!.progress.outcome === "passed" ? <>, and it passed every one of {system}&rsquo;s checks: Technical details lists them.</> : "."}{" "}
               {tourAlready
-                ? "This replay is a screen the project already has, so there is nothing new to keep. A new result has an Accept button that adds it to the project."
+                ? "This replay is a screen the project already has, so there is nothing new to keep. A new result has a Keep button that adds it to the project."
                 : canAcceptTurn(tourTurn!.progress)
-                  ? "When it is right, press Accept to keep it. Nothing is kept until you do."
+                  ? // The V5 review, V1: the result's button by its own words (build-view.tsx, TurnBlock).
+                    `When it is right, press “${tourTurn!.modelRef === "scripted" ? "Keep this sample" : "Keep this screen"}” to keep it. Nothing is kept until you do.`
                   : "This one did not pass, so it cannot be kept; the result says why."}
             </p>
             {(tourAlready || !canAcceptTurn(tourTurn!.progress)) && (
@@ -442,7 +443,7 @@ export function BuildStudio({
       {flows.some((f) => f.steps.length > 0) && (
         <label className="sh-field">
           <span className="sh-field__label">Also use it for a journey step</span>
-          <select className="bs-select" value={intoStepKey} onChange={(e) => setIntoStepKey(e.target.value)} data-testid="build-flow-step" aria-label="Flow step to re-bind on accept (optional)">
+          <select className="bs-select" value={intoStepKey} onChange={(e) => setIntoStepKey(e.target.value)} data-testid="build-flow-step" aria-label="Also use it for a journey step">
             <option value="">No, keep it on its own</option>
             {flows.flatMap((f) =>
               f.steps.map((s) => (
@@ -452,7 +453,7 @@ export function BuildStudio({
               )),
             )}
           </select>
-          <span className="sh-field__hint">Accepting the next result also shows it in that step. Cleared after each accept.</span>
+          <span className="sh-field__hint">Keeping the next result also puts it into that step. Cleared after each one kept.</span>
         </label>
       )}
       <div className="bs-options__notes">
@@ -665,7 +666,7 @@ export function BuildStudio({
               ? `${flowPlan.steps.length} step${flowPlan.steps.length === 1 ? "" : "s"}, built one at a time${stepSpacingMs(activeModel) > 0 ? " with a pause between them" : ""}.`
               : flowBuild.running
                 ? `Building step ${(flowBuild.at ?? 0) + 1} of ${flowBuild.stepIds.length}…`
-                : "The steps ran. Accept each result below; each is already pointed at its step."}
+                : "The steps ran. Keep each result below; each already goes into its step."}
           </span>
           {flowBuild === null && (
             <button type="button" className="sh-btn sh-btn--primary" disabled={flowPlan.steps.length === 0 || planBusy || buildBusy} onClick={() => void acceptPlan()} data-testid="flow-plan-accept">
@@ -832,7 +833,7 @@ export function BuildStudio({
           <h1 className="bs-h1" id={`${ids}-h1`}>
             Create
           </h1>
-          <p className="bs-sub">Results are newest first. Nothing is kept until you accept it.</p>
+          <p className="bs-sub">Results are newest first. Nothing is added to the project until you keep it.</p>
           <button type="button" className="sh-btn sh-btn--quiet bs-head__more" aria-expanded={moreOpen} onClick={() => setMoreOpen((o) => !o)} data-testid="build-show-starters">
             Starting points
           </button>
@@ -856,7 +857,7 @@ export function BuildStudio({
           {replayOnly ? (
             <p className="bs-lead">
               Start from one of {system}&rsquo;s worked examples. Composer builds it from the system&rsquo;s own components and checks it against its rules as you
-              watch. Nothing is kept until you accept it.
+              watch. Nothing is added to the project until you keep it.
             </p>
           ) : (
             <p className="bs-lead">

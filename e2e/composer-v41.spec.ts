@@ -228,6 +228,12 @@ test.describe("K4: Build and Compositions are connected", () => {
     await page.getByTestId("build-tour-start").click();
     await page.getByTestId("build-run").click();
     await expect(page.getByTestId("build-tour")).toHaveAttribute("data-step", "2", { timeout: 30_000 });
+    // The V5 review, V1: the card names the result's button by its own words, never the older "Accept".
+    const tour = page.getByTestId("build-tour");
+    await expect(tour).toContainText("Look at the result", { timeout: 30_000 });
+    await expect(tour).not.toContainText(/accept/i);
+    const keep = page.getByTestId("build-accept-1");
+    if (await keep.isVisible()) await expect(tour).toContainText(`press “${(await keep.textContent())!.trim()}”`);
     const next = page.getByTestId("build-tour-next");
     if (await next.isVisible()) await next.click();
     else await page.getByTestId("build-accept-1").click();
