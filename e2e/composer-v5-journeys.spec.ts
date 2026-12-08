@@ -125,6 +125,21 @@ test.describe("V5-1: what is in the list, and what each thing is", () => {
   });
 });
 
+test.describe("V5-1: the stage draws what is chosen", () => {
+  // Found while building V5-2's strip: the canvas drew the messages it was mounted with, so a second screen chosen in
+  // the same place kept showing the first.
+  test("choosing one screen after another draws each in turn", async ({ page }) => {
+    await fixtureProject(page, "Each in turn");
+    const board = page.getByTestId("bw-artboard");
+    await page.getByTestId("bw-screen-ex.kept-invite").click();
+    await expect(board.getByRole("textbox", { name: "Email addresses" })).toBeAttached({ timeout: 20_000 });
+    await page.getByTestId("bw-screen-ex.kept-notify").click();
+    await expect(page.getByTestId("bw-screen-line")).toContainText("Notification settings");
+    await expect(board.getByRole("switch").first()).toBeAttached();
+    await expect(board.getByRole("textbox", { name: "Email addresses" })).toHaveCount(0);
+  });
+});
+
 test.describe("V5-1: journey names and results not kept", () => {
   test("16: duplicates are told apart by where they start and never renamed; a rename to a used name is refused in place", async ({ page }) => {
     const id = await fixtureProject(page, "Names");

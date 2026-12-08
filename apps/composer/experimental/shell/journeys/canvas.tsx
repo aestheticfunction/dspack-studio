@@ -59,6 +59,19 @@ export function refusalWords(drawn: Drawn, system: string): string {
   return `It doesn’t pass ${system}’s rules now, so nothing is drawn.`;
 }
 
+/**
+ * A canvas draws the messages it was mounted with: given another screen's messages in place, it keeps the first. So
+ * each drawing is keyed by the screen it draws (its emitted messages, which are cached per screen), and a different
+ * screen in the same place, such as the next step on the artboard, is drawn afresh.
+ */
+const drawingKeys = new WeakMap<object, number>();
+let lastDrawingKey = 0;
+function drawingKey(emitted: Emitted): number {
+  let key = drawingKeys.get(emitted);
+  if (key === undefined) drawingKeys.set(emitted, (key = ++lastDrawingKey));
+  return key;
+}
+
 /** The project's preview registry: the same choice Compositions' canvas makes. */
 export function useRegistryId(): string | undefined {
   return useComposer().manifest?.previewRegistry as string | undefined;
@@ -92,7 +105,7 @@ export function ScreenCanvas({
       aria-label={label}
       role={label ? "group" : undefined}
     >
-      <A2uiCanvas catalog={emitted.catalog as never} registry={registryFor(registryId, emitted.catalog)} messages={emitted.messages as never} onAction={(a: unknown) => onAction?.(a)} />
+      <A2uiCanvas key={drawingKey(emitted)} catalog={emitted.catalog as never} registry={registryFor(registryId, emitted.catalog)} messages={emitted.messages as never} onAction={(a: unknown) => onAction?.(a)} />
     </div>
   );
 }
@@ -107,7 +120,7 @@ export function Thumb({ drawn, registryId, near = true, sentence, style, testId 
     <div className="bw-thumb" aria-hidden="true" inert data-testid={testId} data-mounted={drawn?.ok && near ? "true" : "false"} style={drawn?.ok ? { background: scope.background, ...style } : style}>
       {drawn?.ok && near ? (
         <div className="bw-thumb__scale" data-project-canvas="thumb" {...scope.attrs} style={{ background: scope.background }}>
-          <A2uiCanvas catalog={drawn.emitted.catalog as never} registry={registryFor(registryId, drawn.emitted.catalog)} messages={drawn.emitted.messages as never} onAction={() => undefined} />
+          <A2uiCanvas key={drawingKey(drawn.emitted)} catalog={drawn.emitted.catalog as never} registry={registryFor(registryId, drawn.emitted.catalog)} messages={drawn.emitted.messages as never} onAction={() => undefined} />
         </div>
       ) : sentence ? (
         <p className="bw-thumb__sentence">{sentence}</p>
