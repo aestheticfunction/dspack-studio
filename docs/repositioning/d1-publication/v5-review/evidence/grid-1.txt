@@ -1,0 +1,173 @@
+== three 1440x900
+frame {"data-testid":"build-frame","data-layout":"wide","data-frame":"fixed","data-mode":"edit"}
+overview {"over":0,"pageH":900,"vh":900,"stage":{"x":280,"y":168,"w":820,"h":732},"artboard":null,"board":null,"strip":null,"cards":3,"stripWhole":null,"selInStrip":null,"selLabel":"Merchant / Use the name printed on the receipt, not the pare","ovWhole":3,"list":{"x":0,"y":168,"w":280,"h":732},"insp":{"x":1100,"y":168,"w":340,"h":732},"mountedThumbs":3,"nodes":1757}
+storyboard {"over":0,"pageH":900,"vh":900,"stage":{"x":280,"y":168,"w":820,"h":732},"artboard":{"x":410,"y":230,"w":560,"h":461},"board":null,"strip":{"x":296,"y":731,"w":681,"h":161},"cards":3,"stripWhole":3,"selInStrip":true,"selLabel":"Notifications / Changes are saved as you make them. / Email ","ovWhole":null,"list":{"x":0,"y":168,"w":280,"h":732},"insp":{"x":1100,"y":168,"w":340,"h":732},"mountedThumbs":3,"nodes":1809}
+screen {"over":0,"pageH":900,"vh":900,"stage":{"x":280,"y":168,"w":820,"h":732},"artboard":{"x":310,"y":230,"w":760,"h":461},"board":null,"strip":null,"cards":0,"stripWhole":null,"selInStrip":null,"selLabel":null,"ovWhole":null,"list":{"x":0,"y":168,"w":280,"h":732},"insp":{"x":1100,"y":168,"w":340,"h":732},"mountedThumbs":0,"nodes":1616}
+frame end {"data-testid":"build-frame","data-layout":"wide","data-frame":"fixed","data-mode":"edit"}
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== three 1024x768
+frame {"data-testid":"build-frame","data-layout":"medium","data-frame":"fixed","data-mode":"edit"}
+overview {"over":0,"pageH":768,"vh":768,"stage":{"x":0,"y":168,"w":684,"h":600},"artboard":null,"board":null,"strip":null,"cards":3,"stripWhole":null,"selInStrip":null,"selLabel":"Merchant / Use the name printed on the receipt, not the pare","ovWhole":3,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":684,"y":168,"w":340,"h":600},"mountedThumbs":3,"nodes":1478}
+storyboard {"over":0,"pageH":768,"vh":768,"stage":{"x":0,"y":168,"w":684,"h":600},"artboard":{"x":62,"y":230,"w":560,"h":461},"board":null,"strip":{"x":16,"y":599,"w":545,"h":161},"cards":3,"stripWhole":3,"selInStrip":true,"selLabel":"Notifications / Changes are saved as you make them. / Email ","ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":684,"y":168,"w":340,"h":600},"mountedThumbs":3,"nodes":1530}
+screen {"over":0,"pageH":768,"vh":768,"stage":{"x":0,"y":168,"w":684,"h":600},"artboard":{"x":16,"y":230,"w":652,"h":461},"board":null,"strip":null,"cards":0,"stripWhole":null,"selInStrip":null,"selLabel":null,"ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":684,"y":168,"w":340,"h":600},"mountedThumbs":0,"nodes":1337}
+frame end {"data-testid":"build-frame","data-layout":"medium","data-frame":"fixed","data-mode":"edit"}
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== three 820x1180
+frame {"data-testid":"build-frame","data-layout":"narrow","data-frame":"fixed","data-mode":"edit"}
+overview {"over":0,"pageH":1180,"vh":1180,"stage":{"x":0,"y":276,"w":820,"h":904},"artboard":null,"board":null,"strip":null,"cards":3,"stripWhole":null,"selInStrip":null,"selLabel":"Merchant / Use the name printed on the receipt, not the pare","ovWhole":3,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":3,"nodes":1399}
+storyboard {"over":0,"pageH":1180,"vh":1180,"stage":{"x":0,"y":276,"w":820,"h":904},"artboard":{"x":130,"y":338,"w":560,"h":453},"board":null,"strip":{"x":16,"y":1011,"w":681,"h":161},"cards":3,"stripWhole":3,"selInStrip":true,"selLabel":"Notifications / Changes are saved as you make them. / Email ","ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":3,"nodes":1462}
+screen {"over":0,"pageH":1180,"vh":1180,"stage":{"x":0,"y":276,"w":820,"h":904},"artboard":{"x":30,"y":338,"w":760,"h":453},"board":null,"strip":null,"cards":0,"stripWhole":null,"selInStrip":null,"selLabel":null,"ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":0,"nodes":1269}
+frame end {"data-testid":"build-frame","data-layout":"narrow","data-frame":"fixed","data-mode":"edit"}
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== three 390x844
+frame {"data-testid":"build-frame","data-layout":"narrow","data-frame":"fixed","data-mode":"edit"}
+overview {"over":0,"pageH":844,"vh":844,"stage":{"x":0,"y":278,"w":390,"h":566},"artboard":null,"board":null,"strip":null,"cards":3,"stripWhole":null,"selInStrip":null,"selLabel":"Merchant / Use the name printed on the receipt, not the pare","ovWhole":3,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":3,"nodes":1399}
+storyboard {"over":0,"pageH":844,"vh":844,"stage":{"x":0,"y":278,"w":390,"h":566},"artboard":{"x":16,"y":340,"w":358,"h":437},"board":null,"strip":{"x":16,"y":675,"w":306,"h":161},"cards":3,"stripWhole":1,"selInStrip":true,"selLabel":"Notifications / Changes are saved as you make them. / Email ","ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":3,"nodes":1462}
+screen {"over":0,"pageH":844,"vh":844,"stage":{"x":0,"y":278,"w":390,"h":566},"artboard":{"x":16,"y":340,"w":358,"h":437},"board":null,"strip":null,"cards":0,"stripWhole":null,"selInStrip":null,"selLabel":null,"ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":0,"nodes":1269}
+frame end {"data-testid":"build-frame","data-layout":"narrow","data-frame":"fixed","data-mode":"edit"}
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== nine 1440x900
+frame {"data-testid":"build-frame","data-layout":"wide","data-frame":"fixed","data-mode":"edit"}
+overview {"over":0,"pageH":900,"vh":900,"stage":{"x":280,"y":168,"w":820,"h":732},"artboard":null,"board":null,"strip":null,"cards":9,"stripWhole":null,"selInStrip":null,"selLabel":"Invite people to Northwind / Email addresses / Separate addr","ovWhole":9,"list":{"x":0,"y":168,"w":280,"h":732},"insp":{"x":1100,"y":168,"w":340,"h":732},"mountedThumbs":9,"nodes":2066}
+storyboard {"over":0,"pageH":900,"vh":900,"stage":{"x":280,"y":168,"w":820,"h":732},"artboard":{"x":410,"y":230,"w":560,"h":600},"board":null,"strip":{"x":296,"y":747,"w":681,"h":145},"cards":9,"stripWhole":3,"selInStrip":true,"selLabel":"SHEET / Amara Okafor / Scale plan · customer since March 202","ovWhole":null,"list":{"x":0,"y":168,"w":280,"h":732},"insp":{"x":1100,"y":168,"w":340,"h":732},"mountedThumbs":9,"nodes":2055}
+screen {"over":0,"pageH":900,"vh":900,"stage":{"x":280,"y":168,"w":820,"h":732},"artboard":{"x":310,"y":230,"w":760,"h":580},"board":null,"strip":null,"cards":0,"stripWhole":null,"selInStrip":null,"selLabel":null,"ovWhole":null,"list":{"x":0,"y":168,"w":280,"h":732},"insp":{"x":1100,"y":168,"w":340,"h":732},"mountedThumbs":0,"nodes":1610}
+frame end {"data-testid":"build-frame","data-layout":"wide","data-frame":"fixed","data-mode":"edit"}
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== nine 1024x768
+frame {"data-testid":"build-frame","data-layout":"medium","data-frame":"fixed","data-mode":"edit"}
+overview {"over":0,"pageH":768,"vh":768,"stage":{"x":0,"y":168,"w":684,"h":600},"artboard":null,"board":null,"strip":null,"cards":9,"stripWhole":null,"selInStrip":null,"selLabel":"Invite people to Northwind / Email addresses / Separate addr","ovWhole":6,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":684,"y":168,"w":340,"h":600},"mountedThumbs":9,"nodes":1787}
+storyboard {"over":0,"pageH":768,"vh":768,"stage":{"x":0,"y":168,"w":684,"h":600},"artboard":{"x":62,"y":230,"w":560,"h":600},"board":null,"strip":{"x":16,"y":615,"w":545,"h":145},"cards":9,"stripWhole":3,"selInStrip":true,"selLabel":"SHEET / Amara Okafor / Scale plan · customer since March 202","ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":684,"y":168,"w":340,"h":600},"mountedThumbs":9,"nodes":1776}
+screen {"over":0,"pageH":768,"vh":768,"stage":{"x":0,"y":168,"w":684,"h":600},"artboard":{"x":16,"y":230,"w":652,"h":600},"board":null,"strip":null,"cards":0,"stripWhole":null,"selInStrip":null,"selLabel":null,"ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":684,"y":168,"w":340,"h":600},"mountedThumbs":0,"nodes":1331}
+frame end {"data-testid":"build-frame","data-layout":"medium","data-frame":"fixed","data-mode":"edit"}
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== nine 820x1180
+frame {"data-testid":"build-frame","data-layout":"narrow","data-frame":"fixed","data-mode":"edit"}
+overview {"over":0,"pageH":1180,"vh":1180,"stage":{"x":0,"y":276,"w":820,"h":904},"artboard":null,"board":null,"strip":null,"cards":9,"stripWhole":null,"selInStrip":null,"selLabel":"Invite people to Northwind / Email addresses / Separate addr","ovWhole":9,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":9,"nodes":1755}
+storyboard {"over":0,"pageH":1180,"vh":1180,"stage":{"x":0,"y":276,"w":820,"h":904},"artboard":{"x":130,"y":338,"w":560,"h":592},"board":null,"strip":{"x":16,"y":1027,"w":681,"h":145},"cards":9,"stripWhole":3,"selInStrip":true,"selLabel":"SHEET / Amara Okafor / Scale plan · customer since March 202","ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":9,"nodes":1711}
+screen {"over":0,"pageH":1180,"vh":1180,"stage":{"x":0,"y":276,"w":820,"h":904},"artboard":{"x":30,"y":338,"w":760,"h":572},"board":null,"strip":null,"cards":0,"stripWhole":null,"selInStrip":null,"selLabel":null,"ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":0,"nodes":1266}
+frame end {"data-testid":"build-frame","data-layout":"narrow","data-frame":"fixed","data-mode":"edit"}
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== nine 390x844
+frame {"data-testid":"build-frame","data-layout":"narrow","data-frame":"fixed","data-mode":"edit"}
+overview {"over":0,"pageH":844,"vh":844,"stage":{"x":0,"y":278,"w":390,"h":566},"artboard":null,"board":null,"strip":null,"cards":9,"stripWhole":null,"selInStrip":null,"selLabel":"Invite people to Northwind / Email addresses / Separate addr","ovWhole":4,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":9,"nodes":1727}
+storyboard {"over":0,"pageH":844,"vh":844,"stage":{"x":0,"y":278,"w":390,"h":566},"artboard":{"x":16,"y":361,"w":358,"h":737},"board":null,"strip":{"x":16,"y":691,"w":306,"h":145},"cards":9,"stripWhole":1,"selInStrip":true,"selLabel":"SHEET / Amara Okafor / Scale plan · customer since March 202","ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":9,"nodes":1602}
+screen {"over":0,"pageH":844,"vh":844,"stage":{"x":0,"y":278,"w":390,"h":566},"artboard":{"x":16,"y":340,"w":358,"h":737},"board":null,"strip":null,"cards":0,"stripWhole":null,"selInStrip":null,"selLabel":null,"ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":0,"nodes":1266}
+frame end {"data-testid":"build-frame","data-layout":"narrow","data-frame":"fixed","data-mode":"edit"}
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== twelve 1440x900
+frame {"data-testid":"build-frame","data-layout":"wide","data-frame":"fixed","data-mode":"edit"}
+overview {"over":0,"pageH":900,"vh":900,"stage":{"x":280,"y":168,"w":820,"h":732},"artboard":null,"board":null,"strip":null,"cards":12,"stripWhole":null,"selInStrip":null,"selLabel":"Invite people to Northwind / Email addresses / Separate addr","ovWhole":12,"list":{"x":0,"y":168,"w":280,"h":732},"insp":{"x":1100,"y":168,"w":340,"h":732},"mountedThumbs":12,"nodes":2276}
+storyboard {"over":0,"pageH":900,"vh":900,"stage":{"x":280,"y":168,"w":820,"h":732},"artboard":{"x":410,"y":230,"w":560,"h":702},"board":null,"strip":{"x":296,"y":747,"w":681,"h":145},"cards":12,"stripWhole":3,"selInStrip":true,"selLabel":"Danger zone / Deleting a project removes its environments, d","ovWhole":null,"list":{"x":0,"y":168,"w":280,"h":732},"insp":{"x":1100,"y":168,"w":340,"h":732},"mountedThumbs":12,"nodes":1999}
+screen {"over":0,"pageH":900,"vh":900,"stage":{"x":280,"y":168,"w":820,"h":732},"artboard":{"x":310,"y":230,"w":760,"h":662},"board":null,"strip":null,"cards":0,"stripWhole":null,"selInStrip":null,"selLabel":null,"ovWhole":null,"list":{"x":0,"y":168,"w":280,"h":732},"insp":{"x":1100,"y":168,"w":340,"h":732},"mountedThumbs":0,"nodes":1581}
+frame end {"data-testid":"build-frame","data-layout":"wide","data-frame":"fixed","data-mode":"edit"}
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== twelve 1024x768
+frame {"data-testid":"build-frame","data-layout":"medium","data-frame":"fixed","data-mode":"edit"}
+overview {"over":0,"pageH":768,"vh":768,"stage":{"x":0,"y":168,"w":684,"h":600},"artboard":null,"board":null,"strip":null,"cards":12,"stripWhole":null,"selInStrip":null,"selLabel":"Invite people to Northwind / Email addresses / Separate addr","ovWhole":6,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":684,"y":168,"w":340,"h":600},"mountedThumbs":12,"nodes":1997}
+storyboard {"over":0,"pageH":768,"vh":768,"stage":{"x":0,"y":168,"w":684,"h":600},"artboard":{"x":62,"y":230,"w":560,"h":702},"board":null,"strip":{"x":16,"y":615,"w":545,"h":145},"cards":12,"stripWhole":3,"selInStrip":true,"selLabel":"Danger zone / Deleting a project removes its environments, d","ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":684,"y":168,"w":340,"h":600},"mountedThumbs":12,"nodes":1720}
+screen {"over":0,"pageH":768,"vh":768,"stage":{"x":0,"y":168,"w":684,"h":600},"artboard":{"x":16,"y":230,"w":652,"h":682},"board":null,"strip":null,"cards":0,"stripWhole":null,"selInStrip":null,"selLabel":null,"ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":684,"y":168,"w":340,"h":600},"mountedThumbs":0,"nodes":1302}
+frame end {"data-testid":"build-frame","data-layout":"medium","data-frame":"fixed","data-mode":"edit"}
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== twelve 820x1180
+frame {"data-testid":"build-frame","data-layout":"narrow","data-frame":"fixed","data-mode":"edit"}
+overview {"over":0,"pageH":1180,"vh":1180,"stage":{"x":0,"y":276,"w":820,"h":904},"artboard":null,"board":null,"strip":null,"cards":12,"stripWhole":null,"selInStrip":null,"selLabel":"Invite people to Northwind / Email addresses / Separate addr","ovWhole":12,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":12,"nodes":1965}
+storyboard {"over":0,"pageH":1180,"vh":1180,"stage":{"x":0,"y":276,"w":820,"h":904},"artboard":{"x":130,"y":338,"w":560,"h":694},"board":null,"strip":{"x":16,"y":1027,"w":681,"h":145},"cards":12,"stripWhole":3,"selInStrip":true,"selLabel":"Danger zone / Deleting a project removes its environments, d","ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":12,"nodes":1673}
+screen {"over":0,"pageH":1180,"vh":1180,"stage":{"x":0,"y":276,"w":820,"h":904},"artboard":{"x":30,"y":338,"w":760,"h":654},"board":null,"strip":null,"cards":0,"stripWhole":null,"selInStrip":null,"selLabel":null,"ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":0,"nodes":1255}
+frame end {"data-testid":"build-frame","data-layout":"narrow","data-frame":"fixed","data-mode":"edit"}
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== twelve 390x844
+frame {"data-testid":"build-frame","data-layout":"narrow","data-frame":"fixed","data-mode":"edit"}
+overview {"over":0,"pageH":844,"vh":844,"stage":{"x":0,"y":278,"w":390,"h":566},"artboard":null,"board":null,"strip":null,"cards":12,"stripWhole":null,"selInStrip":null,"selLabel":"Invite people to Northwind / Email addresses / Separate addr","ovWhole":4,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":12,"nodes":1752}
+storyboard {"over":0,"pageH":844,"vh":844,"stage":{"x":0,"y":278,"w":390,"h":566},"artboard":{"x":16,"y":361,"w":358,"h":740},"board":null,"strip":{"x":16,"y":691,"w":306,"h":145},"cards":12,"stripWhole":1,"selInStrip":true,"selLabel":"Danger zone / Deleting a project removes its environments, d","ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":12,"nodes":1583}
+screen {"over":0,"pageH":844,"vh":844,"stage":{"x":0,"y":278,"w":390,"h":566},"artboard":{"x":16,"y":340,"w":358,"h":740},"board":null,"strip":null,"cards":0,"stripWhole":null,"selInStrip":null,"selLabel":null,"ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":0,"nodes":1255}
+frame end {"data-testid":"build-frame","data-layout":"narrow","data-frame":"fixed","data-mode":"edit"}
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== twenty 1440x900
+frame {"data-testid":"build-frame","data-layout":"wide","data-frame":"fixed","data-mode":"edit"}
+overview {"over":0,"pageH":900,"vh":900,"stage":{"x":280,"y":168,"w":820,"h":732},"artboard":null,"board":null,"strip":null,"cards":20,"stripWhole":null,"selInStrip":null,"selLabel":"Invite people to Northwind / Email addresses / Separate addr","ovWhole":12,"list":{"x":0,"y":168,"w":280,"h":732},"insp":{"x":1100,"y":168,"w":340,"h":732},"mountedThumbs":20,"nodes":2738}
+storyboard {"over":0,"pageH":900,"vh":900,"stage":{"x":280,"y":168,"w":820,"h":732},"artboard":{"x":410,"y":210,"w":560,"h":742},"board":null,"strip":{"x":296,"y":747,"w":681,"h":145},"cards":20,"stripWhole":3,"selInStrip":true,"selLabel":"Merchant / Use the name printed on the receipt, not the pare","ovWhole":null,"list":{"x":0,"y":168,"w":280,"h":732},"insp":{"x":1100,"y":168,"w":340,"h":732},"mountedThumbs":20,"nodes":2175}
+screen {"over":0,"pageH":900,"vh":900,"stage":{"x":280,"y":168,"w":820,"h":732},"artboard":{"x":310,"y":210,"w":760,"h":742},"board":null,"strip":null,"cards":0,"stripWhole":null,"selInStrip":null,"selLabel":null,"ovWhole":null,"list":{"x":0,"y":168,"w":280,"h":732},"insp":{"x":1100,"y":168,"w":340,"h":732},"mountedThumbs":0,"nodes":1643}
+frame end {"data-testid":"build-frame","data-layout":"wide","data-frame":"fixed","data-mode":"edit"}
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== twenty 1024x768
+frame {"data-testid":"build-frame","data-layout":"medium","data-frame":"fixed","data-mode":"edit"}
+overview {"over":0,"pageH":768,"vh":768,"stage":{"x":0,"y":168,"w":684,"h":600},"artboard":null,"board":null,"strip":null,"cards":20,"stripWhole":null,"selInStrip":null,"selLabel":"Invite people to Northwind / Email addresses / Separate addr","ovWhole":6,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":684,"y":168,"w":340,"h":600},"mountedThumbs":20,"nodes":2061}
+storyboard {"over":0,"pageH":768,"vh":768,"stage":{"x":0,"y":168,"w":684,"h":600},"artboard":{"x":62,"y":210,"w":560,"h":742},"board":null,"strip":{"x":16,"y":615,"w":545,"h":145},"cards":20,"stripWhole":3,"selInStrip":true,"selLabel":"Merchant / Use the name printed on the receipt, not the pare","ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":684,"y":168,"w":340,"h":600},"mountedThumbs":20,"nodes":1896}
+screen {"over":0,"pageH":768,"vh":768,"stage":{"x":0,"y":168,"w":684,"h":600},"artboard":{"x":16,"y":210,"w":652,"h":742},"board":null,"strip":null,"cards":0,"stripWhole":null,"selInStrip":null,"selLabel":null,"ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":684,"y":168,"w":340,"h":600},"mountedThumbs":0,"nodes":1364}
+frame end {"data-testid":"build-frame","data-layout":"medium","data-frame":"fixed","data-mode":"edit"}
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== twenty 820x1180
+frame {"data-testid":"build-frame","data-layout":"narrow","data-frame":"fixed","data-mode":"edit"}
+overview {"over":0,"pageH":1180,"vh":1180,"stage":{"x":0,"y":276,"w":820,"h":904},"artboard":null,"board":null,"strip":null,"cards":20,"stripWhole":null,"selInStrip":null,"selLabel":"Invite people to Northwind / Email addresses / Separate addr","ovWhole":16,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":20,"nodes":2427}
+storyboard {"over":0,"pageH":1180,"vh":1180,"stage":{"x":0,"y":276,"w":820,"h":904},"artboard":{"x":130,"y":318,"w":560,"h":734},"board":null,"strip":{"x":16,"y":1027,"w":681,"h":145},"cards":20,"stripWhole":3,"selInStrip":true,"selLabel":"Merchant / Use the name printed on the receipt, not the pare","ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":20,"nodes":1817}
+screen {"over":0,"pageH":1180,"vh":1180,"stage":{"x":0,"y":276,"w":820,"h":904},"artboard":{"x":30,"y":318,"w":760,"h":734},"board":null,"strip":null,"cards":0,"stripWhole":null,"selInStrip":null,"selLabel":null,"ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":0,"nodes":1285}
+frame end {"data-testid":"build-frame","data-layout":"narrow","data-frame":"fixed","data-mode":"edit"}
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== twenty 390x844
+frame {"data-testid":"build-frame","data-layout":"narrow","data-frame":"fixed","data-mode":"edit"}
+overview {"over":0,"pageH":844,"vh":844,"stage":{"x":0,"y":278,"w":390,"h":566},"artboard":null,"board":null,"strip":null,"cards":20,"stripWhole":null,"selInStrip":null,"selLabel":"Invite people to Northwind / Email addresses / Separate addr","ovWhole":4,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":20,"nodes":1816}
+storyboard {"over":0,"pageH":844,"vh":844,"stage":{"x":0,"y":278,"w":390,"h":566},"artboard":{"x":16,"y":320,"w":358,"h":798},"board":null,"strip":{"x":16,"y":691,"w":306,"h":145},"cards":20,"stripWhole":1,"selInStrip":true,"selLabel":"Merchant / Use the name printed on the receipt, not the pare","ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":20,"nodes":1722}
+screen {"over":0,"pageH":844,"vh":844,"stage":{"x":0,"y":278,"w":390,"h":566},"artboard":{"x":16,"y":320,"w":358,"h":798},"board":null,"strip":null,"cards":0,"stripWhole":null,"selInStrip":null,"selLabel":null,"ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":0,"nodes":1285}
+frame end {"data-testid":"build-frame","data-layout":"narrow","data-frame":"fixed","data-mode":"edit"}
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== states 1440x900
+ERR TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('project-open-dc71e005-e5ee-4ab7-9f27-9be2bd8ec251')[22m
+
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== states 1024x768
+ERR TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('project-open-dc71e005-e5ee-4ab7-9f27-9be2bd8ec251')[22m
+
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== states 820x1180
+ERR TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('project-open-dc71e005-e5ee-4ab7-9f27-9be2bd8ec251')[22m
+
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== states 390x844
+ERR TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('project-open-dc71e005-e5ee-4ab7-9f27-9be2bd8ec251')[22m
+
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== outline 1440x900
+ERR TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('project-open-dc71e005-e5ee-4ab7-9f27-9be2bd8ec251')[22m
+
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== outline 1024x768
+ERR TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('project-open-dc71e005-e5ee-4ab7-9f27-9be2bd8ec251')[22m
+
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== outline 820x1180
+ERR TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('project-open-dc71e005-e5ee-4ab7-9f27-9be2bd8ec251')[22m
+
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== outline 390x844
+ERR TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('project-open-dc71e005-e5ee-4ab7-9f27-9be2bd8ec251')[22m
+
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== ax12 1440x900
+ERR TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('project-open-add837d0-0eda-447e-9f24-ac482d382ba5')[22m
+
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== ax12 390x844
+ERR TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('project-open-add837d0-0eda-447e-9f24-ac482d382ba5')[22m
+
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+GRIDDONE

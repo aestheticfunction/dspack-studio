@@ -1,0 +1,42 @@
+== states 1440x900
+frame {"data-testid":"build-frame","data-layout":"wide","data-frame":"fixed","data-mode":"edit"}
+overview {"over":0,"pageH":900,"vh":900,"stage":{"x":280,"y":218,"w":820,"h":682},"artboard":null,"board":null,"strip":null,"cards":5,"stripWhole":null,"selInStrip":null,"selLabel":"Compare the plans and pick one. / 1 / Pick a plan / Waiting ","ovWhole":5,"list":{"x":0,"y":218,"w":280,"h":682},"insp":{"x":1100,"y":218,"w":340,"h":682},"mountedThumbs":5,"nodes":1582}
+storyboard {"over":0,"pageH":900,"vh":900,"stage":{"x":280,"y":218,"w":820,"h":682},"artboard":null,"board":null,"strip":{"x":296,"y":731,"w":681,"h":161},"cards":5,"stripWhole":4,"selInStrip":true,"selLabel":"2 / Old receipt / Screen removed","ovWhole":null,"list":{"x":0,"y":218,"w":280,"h":682},"insp":{"x":1100,"y":218,"w":340,"h":682},"mountedThumbs":5,"nodes":1589}
+screen {"over":0,"pageH":900,"vh":900,"stage":{"x":280,"y":218,"w":820,"h":682},"artboard":null,"board":null,"strip":null,"cards":0,"stripWhole":null,"selInStrip":null,"selLabel":null,"ovWhole":null,"list":{"x":0,"y":218,"w":280,"h":682},"insp":{"x":1100,"y":218,"w":340,"h":682},"mountedThumbs":0,"nodes":1443}
+frame end {"data-testid":"build-frame","data-layout":"wide","data-frame":"fixed","data-mode":"edit"}
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== states 390x844
+frame {"data-testid":"build-frame","data-layout":"narrow","data-frame":"fixed","data-mode":"edit"}
+overview {"over":0,"pageH":844,"vh":844,"stage":{"x":0,"y":278,"w":390,"h":566},"artboard":null,"board":null,"strip":null,"cards":5,"stripWhole":null,"selInStrip":null,"selLabel":"Compare the plans and pick one. / 1 / Pick a plan / Waiting ","ovWhole":4,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":5,"nodes":1323}
+storyboard {"over":0,"pageH":844,"vh":844,"stage":{"x":0,"y":278,"w":390,"h":566},"artboard":null,"board":null,"strip":{"x":16,"y":675,"w":306,"h":161},"cards":5,"stripWhole":1,"selInStrip":true,"selLabel":"2 / Old receipt / Screen removed","ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":5,"nodes":1256}
+screen {"over":0,"pageH":844,"vh":844,"stage":{"x":0,"y":278,"w":390,"h":566},"artboard":null,"board":null,"strip":null,"cards":0,"stripWhole":null,"selInStrip":null,"selLabel":null,"ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":0,"nodes":1184}
+frame end {"data-testid":"build-frame","data-layout":"narrow","data-frame":"fixed","data-mode":"edit"}
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== outline 1440x900
+frame {"data-testid":"build-frame","data-layout":"wide","data-frame":"fixed","data-mode":"edit"}
+overview {"over":0,"pageH":900,"vh":900,"stage":{"x":280,"y":168,"w":820,"h":732},"artboard":null,"board":null,"strip":null,"cards":0,"stripWhole":null,"selInStrip":null,"selLabel":null,"ovWhole":null,"list":{"x":0,"y":168,"w":280,"h":732},"insp":{"x":1100,"y":168,"w":340,"h":732},"mountedThumbs":0,"nodes":1478}
+storyboard {"over":0,"pageH":900,"vh":900,"stage":{"x":280,"y":168,"w":820,"h":732},"artboard":null,"board":null,"strip":{"x":296,"y":747,"w":681,"h":145},"cards":4,"stripWhole":4,"selInStrip":true,"selLabel":"Compare the plans side by side and pick one. / 2 / Return eq","ovWhole":null,"list":{"x":0,"y":168,"w":280,"h":732},"insp":{"x":1100,"y":168,"w":340,"h":732},"mountedThumbs":4,"nodes":1488}
+screen {"over":0,"pageH":900,"vh":900,"stage":{"x":280,"y":168,"w":820,"h":732},"artboard":null,"board":null,"strip":null,"cards":0,"stripWhole":null,"selInStrip":null,"selLabel":null,"ovWhole":null,"list":{"x":0,"y":168,"w":280,"h":732},"insp":{"x":1100,"y":168,"w":340,"h":732},"mountedThumbs":0,"nodes":1458}
+frame end {"data-testid":"build-frame","data-layout":"wide","data-frame":"fixed","data-mode":"edit"}
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== outline 390x844
+frame {"data-testid":"build-frame","data-layout":"narrow","data-frame":"fixed","data-mode":"edit"}
+overview {"over":0,"pageH":844,"vh":844,"stage":{"x":0,"y":278,"w":390,"h":566},"artboard":null,"board":null,"strip":null,"cards":0,"stripWhole":null,"selInStrip":null,"selLabel":null,"ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":0,"nodes":1201}
+storyboard {"over":0,"pageH":844,"vh":844,"stage":{"x":0,"y":278,"w":390,"h":566},"artboard":null,"board":null,"strip":{"x":16,"y":691,"w":306,"h":145},"cards":4,"stripWhole":1,"selInStrip":true,"selLabel":"Compare the plans side by side and pick one. / 2 / Return eq","ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":4,"nodes":1211}
+screen {"over":0,"pageH":844,"vh":844,"stage":{"x":0,"y":278,"w":390,"h":566},"artboard":null,"board":null,"strip":null,"cards":0,"stripWhole":null,"selInStrip":null,"selLabel":null,"ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":0,"nodes":1181}
+frame end {"data-testid":"build-frame","data-layout":"narrow","data-frame":"fixed","data-mode":"edit"}
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== ax12 1440x900
+frame {"data-testid":"build-frame","data-layout":"wide","data-frame":"fixed","data-mode":"edit"}
+overview {"over":0,"pageH":900,"vh":900,"stage":{"x":280,"y":218,"w":820,"h":682},"artboard":null,"board":null,"strip":null,"cards":12,"stripWhole":null,"selInStrip":null,"selLabel":"Create your account / Name and email is all it takes. You ca","ovWhole":12,"list":{"x":0,"y":218,"w":280,"h":682},"insp":{"x":1100,"y":218,"w":340,"h":682},"mountedThumbs":22,"nodes":2057}
+storyboard {"over":0,"pageH":900,"vh":900,"stage":{"x":280,"y":218,"w":820,"h":682},"artboard":{"x":410,"y":280,"w":560,"h":531},"board":null,"strip":{"x":296,"y":747,"w":681,"h":145},"cards":12,"stripWhole":3,"selInStrip":true,"selLabel":"Choose a plan / Two plans, compared on what they include. Pi","ovWhole":null,"list":{"x":0,"y":218,"w":280,"h":682},"insp":{"x":1100,"y":218,"w":340,"h":682},"mountedThumbs":17,"nodes":1831}
+screen {"over":0,"pageH":900,"vh":900,"stage":{"x":280,"y":218,"w":820,"h":682},"artboard":{"x":310,"y":280,"w":760,"h":531},"board":null,"strip":null,"cards":0,"stripWhole":null,"selInStrip":null,"selLabel":null,"ovWhole":null,"list":{"x":0,"y":218,"w":280,"h":682},"insp":{"x":1100,"y":218,"w":340,"h":682},"mountedThumbs":0,"nodes":1328}
+frame end {"data-testid":"build-frame","data-layout":"wide","data-frame":"fixed","data-mode":"edit"}
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
+== ax12 390x844
+frame {"data-testid":"build-frame","data-layout":"narrow","data-frame":"fixed","data-mode":"edit"}
+overview {"over":0,"pageH":844,"vh":844,"stage":{"x":0,"y":278,"w":390,"h":566},"artboard":null,"board":null,"strip":null,"cards":12,"stripWhole":null,"selInStrip":null,"selLabel":"Create your account / Name and email is all it takes. You ca","ovWhole":4,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":21,"nodes":1411}
+storyboard {"over":0,"pageH":844,"vh":844,"stage":{"x":0,"y":278,"w":390,"h":566},"artboard":{"x":16,"y":361,"w":358,"h":527},"board":null,"strip":{"x":16,"y":691,"w":306,"h":145},"cards":12,"stripWhole":1,"selInStrip":true,"selLabel":"Choose a plan / Two plans, compared on what they include. Pi","ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":17,"nodes":1305}
+screen {"over":0,"pageH":844,"vh":844,"stage":{"x":0,"y":278,"w":390,"h":566},"artboard":{"x":16,"y":340,"w":358,"h":527},"board":null,"strip":null,"cards":0,"stripWhole":null,"selInStrip":null,"selLabel":null,"ovWhole":null,"list":{"x":0,"y":0,"w":0,"h":0},"insp":{"x":0,"y":0,"w":0,"h":0},"mountedThumbs":0,"nodes":912}
+frame end {"data-testid":"build-frame","data-layout":"narrow","data-frame":"fixed","data-mode":"edit"}
+LOG [ 'console Failed to load resource: net::ERR_CONNECTION_REFUSED' ]
