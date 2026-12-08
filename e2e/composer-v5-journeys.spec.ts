@@ -1009,8 +1009,12 @@ test.describe("The V5 review, condition V3: honest artboards", () => {
     await expect(walkHeading(page)).toContainText("Step 2");
 
     // Back in Edit, Remove drops the name and returns focus to the field's heading.
+    // Leaving Walk through gives focus back to the switch (criterion 4); move it to the strip only once that is done, or
+    // Home can reach the switch instead (exact-head CI on `f629379` once pressed it there).
     await page.getByTestId("bw-mode-edit").click();
+    await expect(page.getByTestId("bw-mode-edit")).toBeFocused();
     await strip(page).focus();
+    await expect(strip(page)).toBeFocused();
     await page.keyboard.press("Home");
     await expect(line(page)).toContainText("Step 1 of 2");
     await field.getByTestId("bw-moves-on-wireframed-ticked").getByRole("button", { name: "Remove “Send invitations”" }).click();
@@ -1058,16 +1062,32 @@ async function wholeIn(frame: Locator, control: Locator) {
   }, handle);
 }
 
-/** The frame is F1's: it scrolls sideways, and is a named region a keyboard can reach, exactly while it overflows. */
-async function frameAgrees(frame: Locator) {
-  const seen = await frame.evaluate((f) => ({
-    overflows: f.scrollWidth > f.clientWidth,
-    scrolls: getComputedStyle(f).overflowX === "auto",
-    region: f.getAttribute("role") === "region" && f.getAttribute("tabindex") === "0",
-  }));
-  expect(seen.scrolls, "the frame scrolls exactly while it overflows").toBe(seen.overflows);
-  expect(seen.region, "the frame is a region exactly while it overflows").toBe(seen.overflows);
-  return seen.overflows;
+/**
+ * The frame is F1's: it scrolls sideways, and is a named region a keyboard can reach, exactly while it overflows; given
+ * `overflows`, it must also be in that state. F1 updates both from its observers once a change is laid out: the scroll
+ * in the observer itself, the region when React next renders. The dialog opens and closes by its style, which only the
+ * resize observer sees, so a read straight after a key press can come before either (exact-head CI on `f629379` once
+ * read it there): the check waits for the frame to agree, and fails if it never does.
+ */
+async function frameAgrees(frame: Locator, overflows?: boolean) {
+  const read = () =>
+    frame.evaluate((f) => ({
+      overflows: f.scrollWidth > f.clientWidth,
+      scrolls: getComputedStyle(f).overflowX === "auto",
+      region: f.getAttribute("role") === "region" && f.getAttribute("tabindex") === "0",
+    }));
+  const message = "the frame scrolls, and is a region, exactly while it overflows";
+  if (overflows !== undefined) {
+    await expect.poll(read, { message: `${message}; and it ${overflows ? "overflows" : "fits"}` }).toEqual({ overflows, scrolls: overflows, region: overflows });
+    return overflows;
+  }
+  await expect
+    .poll(async () => {
+      const s = await read();
+      return s.scrolls === s.overflows && s.region === s.overflows;
+    }, { message })
+    .toBe(true);
+  return (await read()).overflows;
 }
 
 test.describe("The V5 review's integration checks: the invitation dialog (#178) in Walk through", () => {
@@ -1190,7 +1210,7 @@ test.describe("The V5 review's integration checks: the invitation dialog (#178) 
     await page.getByTestId("bw-mode-walk").click();
     const d = invitation(page);
     await expect(d.dialog).toBeVisible();
-    expect(await frameAgrees(d.frame)).toBe(true);
+    await frameAgrees(d.frame, true);
     await expect(d.frame).toHaveAccessibleName("Invite a teammate canvas");
     expect(await noSideways(page)).toBe(true);
 
@@ -1205,12 +1225,12 @@ test.describe("The V5 review's integration checks: the invitation dialog (#178) 
     await page.keyboard.press("Enter");
     await expect(d.dialog).toBeHidden();
     await expect(d.trigger).toBeFocused();
-    expect(await frameAgrees(d.frame)).toBe(false);
+    await frameAgrees(d.frame, false);
     await expect(d.frame).not.toHaveAttribute("role", "region");
 
     await page.keyboard.press("Enter");
     await expect(d.dialog).toBeVisible();
-    expect(await frameAgrees(d.frame)).toBe(true);
+    await frameAgrees(d.frame, true);
     await d.send.focus();
     expect(await wholeIn(d.frame, d.send)).toBe(true);
     await page.keyboard.press("Enter");
