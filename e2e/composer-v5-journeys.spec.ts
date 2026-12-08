@@ -949,6 +949,9 @@ test.describe("The V5 review, condition V3: honest artboards", () => {
     const sketch = board.locator('[data-wireframe="Tabs"]').first();
     for (const title of ["Overview", "Activity", "Access"]) await expect(sketch).toContainText(title);
     for (const raw of ["card_5", "activity_col", "__panels"]) await expect(board).not.toContainText(raw);
+    // A panel the renderer cannot draw at every A2UI version (0.9.1 does not resolve a reference inside a value) is not
+    // drawn at either: no empty box stands for it, and the sketch is the same at 0.9.1 and 1.0.
+    await expect(sketch.locator('[data-wire="block"]')).toHaveCount(0);
     // The section keys and the panel ids are not printed as values: only titles and the panels' own content.
     expect(await sketch.evaluate((el) => [...el.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent?.trim()).filter(Boolean))).not.toContain("card");
     await expect(sketch).not.toContainText(/\boverview\b|\bactivity\b|\baccess\b/);

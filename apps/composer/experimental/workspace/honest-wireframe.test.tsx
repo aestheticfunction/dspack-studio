@@ -1,7 +1,7 @@
 /**
  * The V5 review, condition V3: a wireframe in the workspace shows no component ids (honest-wireframe.tsx). shadcn/ui's
  * Tabs is the one catalog entry whose values reference children; its sketch in the workspace shows each section's
- * title and draws the panels as children, and never prints a panel's id or a section's key. An inert action keeps its
+ * title, and neither prints nor draws a panel (only A2UI 1.0 could draw it), nor prints a section's key. An inert action keeps its
  * disabled chip without the event's name. The application's own wireframe, which the default build draws with, is
  * unchanged.
  */
@@ -11,7 +11,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { wireframeRegistryFor } from "@dspack-studio/wireframe-renderers";
 import { registryFor as applicationRegistryFor } from "../../app/registries";
-import { PANELS, actionsOf, reshapeProps, slotsOf, withHonestWireframes } from "./honest-wireframe";
+import { actionsOf, reshapeProps, slotsOf, withHonestWireframes } from "./honest-wireframe";
 import { registryFor } from "./registries";
 
 const catalog = (v: "v0_9_1" | "v1_0") => JSON.parse(readFileSync(new URL(`../../../../packages/contracts/out/catalog.shadcn-v3.${v}.json`, import.meta.url), "utf8"));
@@ -25,13 +25,20 @@ const tabs = {
   defaultValue: "overview",
 };
 
-const draw = (Component: unknown) =>
-  renderToStaticMarkup(
+/** The sketch's markup, and every child it asked the renderer to draw. */
+const built: string[] = [];
+const draw = (Component: unknown) => {
+  built.length = 0;
+  return renderToStaticMarkup(
     createElement(Component as never, {
       props: tabs,
-      buildChild: (id: string) => createElement("em", { key: id, "data-panel": "" }, "a panel"),
+      buildChild: (id: string) => {
+        built.push(id);
+        return createElement("em", { key: id, "data-panel": "" }, "a panel");
+      },
     }),
   );
+};
 
 describe.each(["v0_9_1", "v1_0"] as const)("an honest wireframe, shadcn/ui catalog %s", (v) => {
   const cat = catalog(v);
@@ -43,19 +50,22 @@ describe.each(["v0_9_1", "v1_0"] as const)("an honest wireframe, shadcn/ui catal
     expect(others).toEqual([]);
   });
 
-  it("keeps each section's title, makes the panels one child list, and drops the key that only names a section", () => {
+  it("keeps each section's title, and drops the panel it references and the key that only names a section", () => {
     const slots = slotsOf(cat.components.Tabs);
-    expect(reshapeProps(tabs, slots)).toEqual({ sections: [{ title: "Overview" }, { title: "Activity" }], [PANELS]: ["card_5", "activity_col"] });
+    expect(reshapeProps(tabs, slots)).toEqual({ sections: [{ title: "Overview" }, { title: "Activity" }] });
     // A value that names no section is content, and stays.
     expect(reshapeProps({ ...tabs, defaultValue: "billing" }, slots).defaultValue).toBe("billing");
   });
 
-  it("draws Tabs in the workspace with its titles and its panels, and no id or key", () => {
+  it("draws Tabs in the workspace with its titles, and no panel, id or key, at either version", () => {
     const html = draw(registryFor("shadcn", cat).custom.Tabs);
     expect(html).toContain("Overview");
     expect(html).toContain("Activity");
-    expect(html.match(/data-panel=""/g)?.length).toBe(2);
-    for (const raw of ["card_5", "activity_col", "overview", "activity\"", PANELS]) expect(html, raw).not.toContain(raw);
+    // No panel is asked for, so none is drawn, and no empty box stands for one.
+    expect(built).toEqual([]);
+    expect(html).not.toContain("data-panel");
+    expect(html).not.toContain('data-wire="block"');
+    for (const raw of ["card_5", "activity_col", "overview", "activity\"", "__panels"]) expect(html, raw).not.toContain(raw);
   });
 
   it("leaves the application's wireframe, and so the default build, as it was", () => {

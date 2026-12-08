@@ -5,8 +5,9 @@
  * but a child referenced from inside a value, as each of shadcn/ui's Tabs sections holds its panel, is a value to it,
  * and its sketch prints the reference ("card", "activity_col", "card_5") with the section's key ("overview"). The
  * workspace draws such a component from a catalog in which that value is reshaped: each record keeps only its label,
- * the panels it referenced become one declared child list, drawn as the fallback draws any child list, and a value
- * that only names one of those records (the tab shown first) is not printed. The ids stay in the screen's messages and
+ * and a value that only names one of those records (the tab shown first) is not printed. The panels are not drawn:
+ * only A2UI 1.0's loader resolves a reference inside a value, so the renderer could draw them at 1.0 and never at
+ * 0.9.1, and the sketch would differ by version, at 0.9.1 by an empty box. The ids stay in the screen's messages and
  * under Technical details, where the Inspector lists them.
  *
  * The fallback also labels each inert action with the event it sends ("send_invitations"). In Build an action's name is
@@ -29,9 +30,6 @@ interface Slots {
   label: string | null;
   keys: string[];
 }
-
-/** The synthetic child list the reshaped catalog declares; never printed (the fallback draws a child list unnamed). */
-export const PANELS = "__panels";
 
 const isRef = (schema: unknown, tail: string) => typeof (schema as { $ref?: unknown })?.$ref === "string" && ((schema as { $ref: string }).$ref.split("/").at(-1) === tail);
 
@@ -98,31 +96,27 @@ function reshaped(catalog: Schema, names: readonly string[]): { catalog: Schema;
     const component = components[name]!;
     const layers = (component.allOf as Schema[] | undefined) ?? null;
     next[name] = layers
-      ? { ...component, allOf: [...layers.map((l) => (l.properties ? { ...l, properties: reshape(l.properties as Record<string, Schema>) } : l)), { properties: { [PANELS]: { $ref: "#/$defs/ChildList" } } }] }
-      : { ...component, properties: { ...reshape((component.properties ?? {}) as Record<string, Schema>), [PANELS]: { $ref: "#/$defs/ChildList" } } };
+      ? { ...component, allOf: layers.map((l) => (l.properties ? { ...l, properties: reshape(l.properties as Record<string, Schema>) } : l)) }
+      : { ...component, properties: reshape((component.properties ?? {}) as Record<string, Schema>) };
   }
   return { catalog: { ...catalog, components: next }, plans };
 }
 
-/** One component's props as the reshaped catalog expects them; an action keeps its place without its name. */
+/** One component's props as the reshaped catalog expects them: no panel reference, and an action without its name. */
 export function reshapeProps(props: Record<string, unknown> | undefined, slots: readonly Slots[], actions: readonly string[] = []): Record<string, unknown> {
   const out: Record<string, unknown> = { ...(props ?? {}) };
-  const panels: string[] = [];
   const keys = new Set<string>();
   for (const s of slots) {
     const records = out[s.prop];
     if (!Array.isArray(records)) continue;
     out[s.prop] = records.map((r) => {
       const record = (r && typeof r === "object" ? r : {}) as Record<string, unknown>;
-      const child = record[s.child];
-      if (typeof child === "string") panels.push(child);
       for (const k of s.keys) if (typeof record[k] === "string") keys.add(record[k] as string);
       return s.label && record[s.label] !== undefined ? { [s.label]: record[s.label] } : {};
     });
   }
   // A value that only names one of the records (which tab shows first) is a key, not content.
   for (const [prop, value] of Object.entries(out)) if (typeof value === "string" && keys.has(value) && !slots.some((s) => s.prop === prop)) delete out[prop];
-  if (slots.length > 0) out[PANELS] = panels;
   for (const a of actions) if (out[a] !== undefined && out[a] !== null) out[a] = {};
   return out;
 }
