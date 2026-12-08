@@ -12,8 +12,14 @@
  */
 import type { Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { CORRECTED_ORDER, PREVIOUS_ORDER, compareWithOrder, followsCanvas, layerOrder } from "./support/layer-order";
+import { CORRECTED_ORDER, PREVIOUS_ORDER, compareWithOrder, followsCanvas, layerOrder, type Comparison } from "./support/layer-order";
 import { openCorpus, openNewProject, openSample } from "./workspace";
+
+/** The previous order took effect and was undone (the canary), and nothing moved on its own between the shipped reads. */
+function held(c: Comparison) {
+  expect(c.canary).toEqual({ pair: ["utilities", "reset"], shipped: "utilities", emulated: "reset", restored: "utilities" });
+  expect(c.unsettled).toEqual([]);
+}
 
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
 
@@ -36,8 +42,16 @@ test("the experimental build declares the same five layers, in the corrected ord
 test("the layer order changes nothing on Projects, on the Sample's Astryx composition or in its gallery", async ({ page }) => {
   await start(page);
   await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+  // Projects' picture of the Sample mounts after the bar settles and draws three Astryx screens: compare it drawn.
+  const show = page.getByTestId("projects-showcase");
+  await expect(show).toHaveAttribute("data-state", "shown", { timeout: 30_000 });
+  await expect(show.locator("[data-project-canvas]")).toHaveCount(3, { timeout: 30_000 });
+  await expect
+    .poll(() => show.locator("[data-project-canvas]").evaluateAll((els) => els.every((e) => (e.textContent ?? "").trim() !== "")), { timeout: 20_000 })
+    .toBe(true);
   const projects = await compareWithOrder(page, PREVIOUS_ORDER);
   expect(projects.elements).toBeGreaterThan(50);
+  held(projects);
   expect(projects.changes).toEqual([]);
 
   // The Sample opens on an Astryx composition.
@@ -46,6 +60,7 @@ test("the layer order changes nothing on Projects, on the Sample's Astryx compos
   await expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
   const canvas = await compareWithOrder(page, PREVIOUS_ORDER);
   expect(canvas.elements).toBeGreaterThan(100);
+  held(canvas);
   expect(canvas.changes).toEqual([]);
 
   // Its gallery, with every thumbnail drawn.
@@ -54,6 +69,7 @@ test("the layer order changes nothing on Projects, on the Sample's Astryx compos
   await expect(page.locator('[data-testid^="gallery-thumb-"][data-state="loading"]')).toHaveCount(0, { timeout: 30_000 });
   const gallery = await compareWithOrder(page, PREVIOUS_ORDER);
   expect(gallery.elements).toBeGreaterThan(100);
+  held(gallery);
   expect(gallery.changes).toEqual([]);
 });
 
@@ -66,7 +82,9 @@ test("on Build's first visit to a shadcn/ui project only shadcn/ui's starting-po
   await page.getByTestId("new-project-create").click();
   await expect(page.getByTestId("build-prompt")).toBeVisible();
   await expect(page.locator('[data-testid^="starter-thumb-"]').first()).toBeVisible();
-  const { changes } = await compareWithOrder(page, PREVIOUS_ORDER);
+  const build = await compareWithOrder(page, PREVIOUS_ORDER);
+  held(build);
+  const { changes } = build;
   expect(changes.filter((c) => c.scope === "shadcn").length).toBeGreaterThan(0);
   expect(changes.filter((c) => c.scope !== "shadcn" && !followsCanvas(c))).toEqual([]);
 });
@@ -80,7 +98,9 @@ test("the design system's examples: shadcn/ui's canvas changes, the prefixed pac
   await page.getByTestId("corpus-surface").selectOption("ex.notification-preferences");
   const corpus = page.getByTestId("corpus-canvas");
   await expect(corpus.getByRole("switch")).toHaveCount(3);
-  const { changes } = await compareWithOrder(page, PREVIOUS_ORDER);
+  const examples = await compareWithOrder(page, PREVIOUS_ORDER);
+  held(examples);
+  const { changes } = examples;
   expect(changes.filter((c) => c.scope === "shadcn" && !c.sf).length).toBeGreaterThan(0);
   expect(changes.filter((c) => c.sf)).toEqual([]);
   expect(changes.filter((c) => c.scope !== "shadcn" && !followsCanvas(c))).toEqual([]);

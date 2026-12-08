@@ -18,6 +18,9 @@ import { newProject } from "./support/composer-browser";
 import { CORRECTED_ORDER, PREVIOUS_ORDER, compareWithOrder, computed, emulateFallbackPath, followsCanvas, layerOrder, settle, shadcnStyles } from "./support/layer-order";
 
 const CANVAS = '[data-project-canvas][data-design-system="shadcn"]';
+/** The canary's reads when the previous order is emulated (`reset` wins, then `utilities` again), and when it is not. */
+const SWAPPED = { pair: ["utilities", "reset"], shipped: "utilities", emulated: "reset", restored: "utilities" };
+const HELD = { pair: ["utilities", "reset"], shipped: "utilities", emulated: "utilities", restored: "utilities" };
 
 async function previewReference(page: Page, source: "shadcn" | "astryx", surface: string) {
   await page.goto("/");
@@ -73,12 +76,21 @@ test("shadcn/ui's utilities draw a text field, a button, a card and its heading 
 test("the layer order changes shadcn/ui's canvas and nothing else on a shadcn/ui page", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await previewReference(page, "shadcn", "ex.delete-project-confirmation");
-  const { elements, changes } = await compareWithOrder(page, PREVIOUS_ORDER);
+  const { elements, changes, unsettled, canary } = await compareWithOrder(page, PREVIOUS_ORDER);
   expect(elements).toBeGreaterThan(100);
+  // The order took effect and was undone, and nothing moved on its own between the two shipped reads.
+  expect(canary).toEqual(SWAPPED);
+  expect(unsettled).toEqual([]);
   // The comparison is sensitive: the previous order really does change the canvas.
   expect(changes.filter((c) => c.scope === "shadcn").length).toBeGreaterThan(0);
   // Outside the canvas, only what follows its content: a container's height, and the used position of what sits below.
   expect(changes.filter((c) => c.scope !== "shadcn" && !followsCanvas(c))).toEqual([]);
+
+  // The negative control on the same page: emulating the shipped order itself changes nothing.
+  const same = await compareWithOrder(page, CORRECTED_ORDER);
+  expect(same.canary).toEqual(HELD);
+  expect(same.changes).toEqual([]);
+  expect(same.unsettled).toEqual([]);
 });
 
 test("the layer order changes nothing on Projects or on an Astryx surface in Preview", async ({ page }) => {
@@ -87,11 +99,15 @@ test("the layer order changes nothing on Projects or on an Astryx surface in Pre
   await expect(page.getByTestId("new-project")).toBeVisible();
   const projects = await compareWithOrder(page, PREVIOUS_ORDER);
   expect(projects.elements).toBeGreaterThan(50);
+  expect(projects.canary).toEqual(SWAPPED);
+  expect(projects.unsettled).toEqual([]);
   expect(projects.changes).toEqual([]);
 
   await previewReference(page, "astryx", "ex.signup-basic");
   const preview = await compareWithOrder(page, PREVIOUS_ORDER);
   expect(preview.elements).toBeGreaterThan(100);
+  expect(preview.canary).toEqual(SWAPPED);
+  expect(preview.unsettled).toEqual([]);
   expect(preview.changes).toEqual([]);
 });
 
@@ -118,7 +134,8 @@ test("the @supports fallback path, emulated, leaves shadcn/ui's canvas as drawn:
   // record first proposed did. The fallback values then override what the utilities set.
   await page.evaluate(() => {
     const st = document.createElement("style");
-    st.textContent = "@layer theme, reset, astryx-base, utilities, properties;";
+    // With an empty universal rule (L1), so the new order restyles the canvas whether or not the page has @property.
+    st.textContent = "@layer theme, reset, astryx-base, utilities, properties;\n* {}";
     document.head.insertBefore(st, document.head.firstChild);
   });
   const rejected = await shadcnStyles(page);
@@ -133,7 +150,7 @@ test("the @supports fallback path, emulated, leaves shadcn/ui's canvas as drawn:
  */
 const BOTH = '[data-testid="both"]';
 
-async function controls(page: Page, opts: { moving?: boolean; sabotage?: "emulation" | "restoration"; movingColour?: boolean } = {}) {
+async function controls(page: Page, opts: { moving?: boolean; sabotage?: "emulation" | "restoration"; movingColour?: boolean; adding?: boolean } = {}) {
   await page.setContent(`<style>@layer ${CORRECTED_ORDER.join(", ")};
     @layer reset { ${BOTH} { padding: 3px } }
     @layer utilities { ${BOTH} { padding: 7px } }</style>
@@ -147,9 +164,10 @@ async function controls(page: Page, opts: { moving?: boolean; sabotage?: "emulat
       n++;
       if (opts.moving) both.style.height = `${40 + n}px`;
       if (opts.movingColour) still.style.color = `rgb(${n % 250}, 0, 0)`;
+      if (opts.adding) document.body.appendChild(document.createElement("span")).textContent = `Late ${n}`;
       requestAnimationFrame(tick);
     };
-    if (opts.moving || opts.movingColour) requestAnimationFrame(tick);
+    if (opts.moving || opts.movingColour || opts.adding) requestAnimationFrame(tick);
     // A page that undoes the comparison's own sheet: at once (the emulation never takes effect), or by putting it back
     // when it is removed (the shipped order is never restored).
     if (opts.sabotage)
@@ -172,7 +190,7 @@ test("L1: the comparison restyles a page that nothing else restyles", async ({ p
 test("L2: every comparison proves, with a canary, that the order took effect and was undone", async ({ page }) => {
   await controls(page);
   const { canary } = await compareWithOrder(page, PREVIOUS_ORDER);
-  expect(canary).toEqual({ pair: ["utilities", "reset"], shipped: "utilities", emulated: "reset", restored: "utilities" });
+  expect(canary).toEqual(SWAPPED);
 });
 
 test("L2: the comparison fails, and says why, when its order never takes effect", async ({ page }) => {
@@ -204,7 +222,7 @@ test("L4: emulating the shipped order itself counts nothing", async ({ page }) =
   const { changes, unsettled, canary } = await compareWithOrder(page, CORRECTED_ORDER, { moving: [BOTH] });
   expect(changes).toEqual([]);
   expect(unsettled.map((u) => u.path)).toEqual(["div#both"]);
-  expect(canary).toEqual({ pair: ["utilities", "reset"], shipped: "utilities", emulated: "utilities", restored: "utilities" });
+  expect(canary).toEqual(HELD);
 });
 
 test("L3: a value that moves on its own fails the comparison unless its element is named as moving, and only for its size", async ({ page }) => {
@@ -212,4 +230,9 @@ test("L3: a value that moves on its own fails the comparison unless its element 
   await expect(compareWithOrder(page, PREVIOUS_ORDER)).rejects.toThrow(/moved on its own/);
   await controls(page, { movingColour: true });
   await expect(compareWithOrder(page, PREVIOUS_ORDER, { moving: ['[data-testid="still"]'] })).rejects.toThrow(/moved on its own/);
+});
+
+test("the comparison fails, and says what, when the page adds or removes elements while it is read", async ({ page }) => {
+  await controls(page, { adding: true });
+  await expect(compareWithOrder(page, PREVIOUS_ORDER)).rejects.toThrow(/page changed while it was compared[^]*added span/);
 });
