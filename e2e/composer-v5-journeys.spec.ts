@@ -22,11 +22,17 @@
  *     its trigger and cancel are named as unable to move on; a screen with nothing to press says only Next moves on;
  *     a stale name is shown, kept through a reload, and dropped only by Remove. The cards say what moves each step on.
  *     No control writes `terminal`; a step that has it keeps it, and `on`, through edits, saves and moves.
+ *
+ * V5-4, Walk through (section 10):
+ * - 4 One way in (the switch); the artboard is operable: a ticked control moves on, another says "Preview only, not
+ *     run" once, where it was pressed; Previous, Next, the end state and Start over; Escape's precedence; focus on each
+ *     step's heading, announced, and back on the switch when leaving.
+ * - 5 One persistent label, the full sentence on first entry only, and no honesty note in Edit.
  */
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { fixtureProject, FLOWS, newProject, screen, SCREENS, seed, start, storedFlows, storedScreens, type SeedFlow } from "./v5";
+import { fixtureProject, FLOWS, newProject, noSidewaysScroll as noSideways, screen, SCREENS, seed, start, storedFlows, storedScreens, type SeedFlow } from "./v5";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"];
 const list = (page: Page) => page.getByTestId("bw-list");
@@ -517,5 +523,172 @@ test.describe("V5-3: what moves a step on", () => {
     expect(ends.steps.map((s) => s.id)).toEqual(["notify", "invite"]);
     step = ends.steps[1]!;
     expect(step).toMatchObject({ terminal: true, on: [{ event: "send_invitations", to: "notify" }] });
+  });
+});
+
+/* ------------------------------------------------ V5-4: Walk through ------------------------------------------------ */
+
+const walkLabel = (page: Page) => page.getByTestId("bw-walk-label");
+const walkHeading = (page: Page) => page.getByTestId("bw-walk-heading");
+const walkBoard = (page: Page) => page.getByTestId("bw-walk").getByTestId("bw-artboard");
+
+/** The fixture's screens, and a journey to walk: a step that moves on when Submit for approval is pressed (and not when
+ * Save draft is), one that only Next moves on, and one that waits for its screen. The invitation dialog is not used:
+ * shadcn/ui's Dialog renderer draws its title and body only, not its footer, so its Send invitations is never drawn. */
+async function walkProject(page: Page, name: string, size = { width: 1440, height: 900 }) {
+  await page.setViewportSize(size);
+  await start(page);
+  const id = await newProject(page, name);
+  const walk: SeedFlow = {
+    id: "flow.walk",
+    name: "Bring a teammate in",
+    steps: [
+      { id: "expense", title: "Expense report", surfaceId: "ex.kept-expense", advanceOn: ["submit_for_approval"] },
+      { id: "notify", title: "Notification settings", surfaceId: "ex.kept-notify", description: "A settings panel for notification preferences." },
+      { id: "project", title: "The project", surfaceId: "", description: "Show them the project they were invited to." },
+    ],
+  };
+  await seed(page, id, { screens: SCREENS(), flows: [walk] });
+  if (size.width >= 900 && (await page.getByTestId("bw-toggle-list").getAttribute("aria-expanded")) !== "true") await page.getByTestId("bw-toggle-list").click();
+  if (size.width < 900) await page.getByTestId("bw-toggle-list").click();
+  await page.getByTestId("bw-journey-flow.walk").click();
+  await expect(line(page)).toContainText("Step 1 of 3");
+  return id;
+}
+
+test.describe("V5-4: Walk through", () => {
+  test("4: one way in; a ticked control moves on, another says Preview only once; the end; Start over; focus on each heading and back on the switch", async ({ page }) => {
+    await walkProject(page, "Walk");
+    const mode = page.getByTestId("bw-mode");
+    await expect(mode).toHaveAccessibleName("Mode");
+    await expect(page.getByTestId("bw-mode-edit")).toHaveAttribute("aria-pressed", "true");
+    // One way in: no other button starts or leaves a walkthrough.
+    await expect(page.getByRole("button", { name: /walk from|exit walk|start walk/i })).toHaveCount(0);
+
+    await page.getByTestId("bw-mode-walk").click();
+    await expect(page.getByTestId("bw-mode-walk")).toHaveAttribute("aria-pressed", "true");
+    await expect(walkHeading(page)).toBeFocused();
+    await expect(walkHeading(page)).toContainText("Step 1");
+    await expect(walkHeading(page)).toContainText("Expense report");
+    // Design and experience look different: no Inspector, no strip, no focus stops, the list closed.
+    await expect(inspector(page)).toBeHidden();
+    await expect(page.getByTestId("bw-strip")).toHaveCount(0);
+    await expect(page.getByTestId("bw-stops")).toHaveCount(0);
+    await expect(list(page)).toBeHidden();
+    const bar = page.getByTestId("bw-walkbar");
+    await expect(bar.getByText("Step 1 of 3")).toBeVisible();
+    await expect(bar.getByRole("button", { name: "Previous" })).toHaveAttribute("aria-disabled", "true");
+
+    // The artboard is operable. A control that does not move on says so, once, where it was pressed.
+    await walkBoard(page).getByRole("button", { name: "Save draft" }).click();
+    await walkBoard(page).getByRole("button", { name: "Save draft" }).click();
+    const note = page.getByTestId("bw-walk-note");
+    await expect(note).toHaveCount(1);
+    await expect(note).toContainText("Preview only, not run.");
+    await expect(note).toContainText("“Save draft”");
+    await expect(walkHeading(page)).toContainText("Step 1");
+    // The control that moves this step on shows the next step, announced.
+    await walkBoard(page).getByRole("button", { name: "Submit for approval" }).click();
+    await expect(walkHeading(page)).toBeFocused();
+    await expect(walkHeading(page)).toContainText("Step 2");
+    await expect(page.getByTestId("bw-walk-announce")).toHaveText("Step 2 of 3, Notification settings");
+    await expect(note).toHaveCount(0);
+
+    // Next, to a step waiting for its screen: walked as its sentence.
+    await bar.getByRole("button", { name: "Next" }).click();
+    await expect(walkHeading(page)).toBeFocused();
+    await expect(walkHeading(page)).toContainText("Step 3");
+    await expect(note).toHaveCount(0);
+    await expect(page.getByTestId("bw-walk")).toContainText("Show them the project they were invited to.");
+    await expect(page.getByTestId("bw-walk")).toContainText("Waiting for its screen");
+
+    // The end.
+    await bar.getByRole("button", { name: "Next" }).click();
+    const end = page.getByTestId("bw-walk-end");
+    await expect(end.getByRole("heading", { name: "End of the journey" })).toBeFocused();
+    await expect(end).toContainText("You walked all 3 steps. Nothing was sent, and nothing was kept between steps.");
+    await expect(end.getByRole("listitem")).toHaveText(["Expense report", "Notification settings", "The project"]);
+    await expect(bar).toHaveCount(0);
+
+    // Start over is inside it.
+    await end.getByRole("button", { name: "Start over" }).click();
+    await expect(walkHeading(page)).toBeFocused();
+    await expect(walkHeading(page)).toContainText("Step 1");
+    await expect(page.getByTestId("bw-walk-announce")).toHaveText("Step 1 of 3, Expense report");
+
+    // Back to editing the last step: Edit, on that step, focus on the switch, the list as it was.
+    await bar.getByRole("button", { name: "Next" }).click();
+    await bar.getByRole("button", { name: "Next" }).click();
+    await bar.getByRole("button", { name: "Next" }).click();
+    await end.getByRole("button", { name: "Back to editing step 3" }).click();
+    await expect(page.getByTestId("bw-mode-edit")).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByTestId("bw-mode-edit")).toBeFocused();
+    await expect(line(page)).toContainText("Step 3 of 3");
+    await expect(inspector(page)).toBeVisible();
+    await expect(list(page)).toBeVisible();
+    await expect(page.getByTestId("bw-stops")).toBeVisible();
+  });
+
+  test("4: Escape: a control in the artboard keeps it, an open sheet takes it next, then Edit on the same step; never out of the journey", async ({ page }) => {
+    await walkProject(page, "Escape");
+    await page.getByTestId("bw-mode-walk").click();
+    await page.getByTestId("bw-walkbar").getByRole("button", { name: "Next" }).click();
+    await expect(walkHeading(page)).toContainText("Step 2");
+    // An open menu, select or dialog inside the artboard handles Escape itself, and says so (defaultPrevented).
+    const restore = walkBoard(page).getByRole("button", { name: "Restore defaults" });
+    await restore.evaluate((el) => el.addEventListener("keydown", (e) => e.key === "Escape" && e.preventDefault(), { once: true }));
+    await restore.focus();
+    await page.keyboard.press("Escape");
+    await expect(walkLabel(page)).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("bw-mode-edit")).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByTestId("bw-mode-edit")).toBeFocused();
+    await expect(line(page)).toContainText("Step 2 of 3");
+    // Escape in Edit stays on the journey.
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("bw-journey")).toBeVisible();
+    await expect(line(page)).toContainText("Step 2 of 3");
+
+    // On a phone, an open sheet takes Escape before the walkthrough does.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByTestId("bw-mode-walk").click();
+    await expect(walkHeading(page)).toBeFocused();
+    await page.getByTestId("bw-toggle-list").click();
+    await expect(list(page)).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(list(page)).toBeHidden();
+    await expect(walkLabel(page)).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("bw-mode-edit")).toHaveAttribute("aria-pressed", "true");
+    await expect(line(page)).toContainText("Step 2 of 3");
+  });
+
+  test("5: one label in Walk through, the full sentence on first entry only, and no honesty note in Edit", async ({ page }) => {
+    await walkProject(page, "Honest");
+    const frame = page.getByTestId("build-frame");
+    await expect(frame).not.toContainText(/nothing is sent/i);
+    await expect(walkLabel(page)).toHaveCount(0);
+
+    await page.getByTestId("bw-mode-walk").click();
+    await expect(walkLabel(page)).toHaveText("Walkthrough · nothing is sent");
+    const intro = page.getByTestId("bw-walk-intro");
+    await expect(intro).toBeVisible();
+    await expect(intro).toContainText("Nothing is sent, and nothing is kept between steps.");
+    expect(await new AxeBuilder({ page }).withTags(TAGS).analyze().then((r) => r.violations.map((v) => v.id))).toEqual([]);
+
+    await page.getByTestId("bw-mode-edit").click();
+    await expect(walkLabel(page)).toHaveCount(0);
+    await expect(frame).not.toContainText(/nothing is sent/i);
+    await expect(inspector(page)).not.toContainText(/walkthrough/i);
+
+    // The second time in, the label alone.
+    await page.getByTestId("bw-mode-walk").click();
+    await expect(walkLabel(page)).toBeVisible();
+    await expect(intro).toHaveCount(0);
+
+    // On a phone the label is short.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(walkLabel(page)).toHaveText("Nothing is sent");
+    expect(await noSideways(page)).toBe(true);
   });
 });
