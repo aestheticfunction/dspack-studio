@@ -1,8 +1,9 @@
 /**
  * The V5 review, condition V3: a wireframe in the workspace shows no component ids (honest-wireframe.tsx). shadcn/ui's
  * Tabs is the one catalog entry whose values reference children; its sketch in the workspace shows each section's
- * title and draws the panels as children, and never prints a panel's id or a section's key. The application's own
- * wireframe, which the default build draws with, is unchanged.
+ * title and draws the panels as children, and never prints a panel's id or a section's key. An inert action keeps its
+ * disabled chip without the event's name. The application's own wireframe, which the default build draws with, is
+ * unchanged.
  */
 import { readFileSync } from "node:fs";
 import { createElement } from "react";
@@ -10,7 +11,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { wireframeRegistryFor } from "@dspack-studio/wireframe-renderers";
 import { registryFor as applicationRegistryFor } from "../../app/registries";
-import { PANELS, reshapeProps, slotsOf, withHonestWireframes } from "./honest-wireframe";
+import { PANELS, actionsOf, reshapeProps, slotsOf, withHonestWireframes } from "./honest-wireframe";
 import { registryFor } from "./registries";
 
 const catalog = (v: "v0_9_1" | "v1_0") => JSON.parse(readFileSync(new URL(`../../../../packages/contracts/out/catalog.shadcn-v3.${v}.json`, import.meta.url), "utf8"));
@@ -63,8 +64,24 @@ describe.each(["v0_9_1", "v1_0"] as const)("an honest wireframe, shadcn/ui catal
     expect(registryFor("shadcn", cat).custom.Tabs).not.toBe(applicationRegistryFor("shadcn", cat).custom.Tabs);
   });
 
-  it("returns a registry unchanged when nothing it draws as a wireframe references a child", () => {
+  it("draws a wireframed control's action as a disabled chip without the event's name, beside the control's own words", () => {
+    expect(actionsOf(cat.components.Button)).toEqual(["action"]);
+    // shadcn/ui's Button draws its words as a child Text.
+    const button = { child: "send_label", action: { event: { name: "send_invitations", context: {} } } };
+    const render = (Component: unknown) => renderToStaticMarkup(createElement(Component as never, { props: button, buildChild: (id: string) => createElement("span", { key: id }, "Send invitations") }));
+    // A project with no native registry draws everything as a wireframe.
+    const html = render(registryFor(undefined, cat).custom.Button);
+    expect(html).toContain("Send invitations");
+    expect(html).toMatch(/<button[^>]*disabled[^>]*data-wire="action"/);
+    expect(html).not.toContain("send_invitations");
+    // The application's wireframe, the default build's, still prints it.
+    expect(render(applicationRegistryFor(undefined, cat).custom.Button)).toContain("send_invitations");
+  });
+
+  it("returns a registry unchanged when nothing it draws as a wireframe holds a child reference or an action", () => {
     const base = wireframeRegistryFor(cat);
-    expect(withHonestWireframes(base, cat, () => ["Button", "Card"])).toBe(base);
+    const plain = Object.keys(cat.components).filter((n) => slotsOf(cat.components[n]).length === 0 && actionsOf(cat.components[n]).length === 0);
+    expect(plain.length).toBeGreaterThan(1);
+    expect(withHonestWireframes(base, cat, () => plain)).toBe(base);
   });
 });

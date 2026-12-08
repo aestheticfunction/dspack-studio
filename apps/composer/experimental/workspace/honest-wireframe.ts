@@ -1,5 +1,5 @@
 /**
- * The V5 review, condition V3: a wireframe in the workspace shows no component ids.
+ * The V5 review, condition V3: a wireframe in the workspace shows no component ids, and no action names.
  *
  * The wireframe fallback (packages/wireframe-renderers) draws a component's declared child references as nested slots,
  * but a child referenced from inside a value, as each of shadcn/ui's Tabs sections holds its panel, is a value to it,
@@ -8,6 +8,10 @@
  * the panels it referenced become one declared child list, drawn as the fallback draws any child list, and a value
  * that only names one of those records (the tab shown first) is not printed. The ids stay in the screen's messages and
  * under Technical details, where the Inspector lists them.
+ *
+ * The fallback also labels each inert action with the event it sends ("send_invitations"). In Build an action's name is
+ * shown only under Technical details (V5.0 section 7), so here the chip keeps its place, disabled, without the name: the
+ * control's own words are drawn beside it.
  *
  * Experimental only, and only for the names the workspace draws as a wireframe: the shared package, and so the
  * default build, are unchanged.
@@ -40,6 +44,14 @@ function layersOf(component: Schema): Array<Record<string, Schema>> {
   return out;
 }
 
+/** The props of one component that hold an action, read from the catalog alone. */
+export function actionsOf(component: Schema | undefined): string[] {
+  if (!component) return [];
+  const out: string[] = [];
+  for (const props of layersOf(component)) for (const [prop, schema] of Object.entries(props)) if (isRef(schema, "Action") && !out.includes(prop)) out.push(prop);
+  return out;
+}
+
 /** The value props of one component whose list items reference a child, read from the catalog alone. */
 export function slotsOf(component: Schema | undefined): Slots[] {
   if (!component) return [];
@@ -58,15 +70,23 @@ export function slotsOf(component: Schema | undefined): Slots[] {
   return out;
 }
 
+/** What the workspace changes in one wireframed component: its slotted values, and its actions' names. */
+interface Plan {
+  slots: Slots[];
+  actions: string[];
+}
+
 /** The catalog the workspace draws a slotted component from: each slotted prop's records keep only their label. */
-function reshaped(catalog: Schema, names: readonly string[]): { catalog: Schema; plans: Map<string, Slots[]> } {
+function reshaped(catalog: Schema, names: readonly string[]): { catalog: Schema; plans: Map<string, Plan> } {
   const components = (catalog.components ?? {}) as Record<string, Schema>;
-  const plans = new Map<string, Slots[]>();
+  const plans = new Map<string, Plan>();
   const next: Record<string, Schema> = { ...components };
   for (const name of names) {
     const slots = slotsOf(components[name]);
+    const actions = actionsOf(components[name]);
+    if (slots.length === 0 && actions.length === 0) continue;
+    plans.set(name, { slots, actions });
     if (slots.length === 0) continue;
-    plans.set(name, slots);
     const reshape = (props: Record<string, Schema>) => {
       const out: Record<string, Schema> = { ...props };
       for (const s of slots) {
@@ -84,8 +104,8 @@ function reshaped(catalog: Schema, names: readonly string[]): { catalog: Schema;
   return { catalog: { ...catalog, components: next }, plans };
 }
 
-/** One component's props as the reshaped catalog expects them. */
-export function reshapeProps(props: Record<string, unknown> | undefined, slots: readonly Slots[]): Record<string, unknown> {
+/** One component's props as the reshaped catalog expects them; an action keeps its place without its name. */
+export function reshapeProps(props: Record<string, unknown> | undefined, slots: readonly Slots[], actions: readonly string[] = []): Record<string, unknown> {
   const out: Record<string, unknown> = { ...(props ?? {}) };
   const panels: string[] = [];
   const keys = new Set<string>();
@@ -102,15 +122,17 @@ export function reshapeProps(props: Record<string, unknown> | undefined, slots: 
   }
   // A value that only names one of the records (which tab shows first) is a key, not content.
   for (const [prop, value] of Object.entries(out)) if (typeof value === "string" && keys.has(value) && !slots.some((s) => s.prop === prop)) delete out[prop];
-  out[PANELS] = panels;
+  if (slots.length > 0) out[PANELS] = panels;
+  for (const a of actions) if (out[a] !== undefined && out[a] !== null) out[a] = {};
   return out;
 }
 
 const honest = new WeakMap<Registry, Registry>();
 
 /**
- * `base`, with every name in `wireframed` whose values reference children drawn from the reshaped catalog. One object
- * per base registry, as the workspace's other registries are.
+ * `base`, with every name in `wireframed` whose values reference children drawn from the reshaped catalog, and every
+ * one with an action drawn without the action's name. One object per base registry, as the workspace's other
+ * registries are.
  */
 export function withHonestWireframes(base: Registry, catalog: unknown, wireframed: () => readonly string[]): Registry {
   const known = honest.get(base);
@@ -119,12 +141,13 @@ export function withHonestWireframes(base: Registry, catalog: unknown, wireframe
   if (catalog && typeof catalog === "object") {
     const { catalog: shaped, plans } = reshaped(catalog as Schema, wireframed());
     if (plans.size > 0) {
-      const drawn = wireframeRegistryFor(shaped as never);
+      const drawn = [...plans.values()].some((p) => p.slots.length > 0) ? wireframeRegistryFor(shaped as never) : null;
       const custom = { ...base.custom };
-      for (const [name, slots] of plans) {
-        const Wire = drawn.custom[name];
+      for (const [name, { slots, actions }] of plans) {
+        // A slotted component is drawn from the reshaped catalog; any other is the fallback the base already draws.
+        const Wire = slots.length > 0 ? drawn?.custom[name] : base.custom[name];
         if (!Wire) continue;
-        const Honest: FC<any> = (p) => createElement(Wire, { ...p, props: reshapeProps(p?.props, slots) });
+        const Honest: FC<any> = (p) => createElement(Wire, { ...p, props: reshapeProps(p?.props, slots, actions) });
         Honest.displayName = `Honest(${name})`;
         custom[name] = Honest;
       }
