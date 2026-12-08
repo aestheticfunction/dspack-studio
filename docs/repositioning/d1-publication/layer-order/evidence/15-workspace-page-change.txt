@@ -1,0 +1,107 @@
+# The workspace spec with the hardened helper, before it waited for Projects' showcase: the page-change check fails in 2 of 3 and 1 of 4 repeats. The second run names what mounted.
+----
+
+
+Running 12 tests using 2 workers
+
+[1/12] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:36:1 › the experimental build declares the same five layers, in the corrected order
+[2/12] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:36:1 › the experimental build declares the same five layers, in the corrected order
+[3/12] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:42:1 › the layer order changes nothing on Projects, on the Sample's Astryx composition or in its gallery
+[4/12] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:42:1 › the layer order changes nothing on Projects, on the Sample's Astryx composition or in its gallery
+  1) [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:42:1 › the layer order changes nothing on Projects, on the Sample's Astryx composition or in its gallery 
+
+    Error: compareWithOrder: the page changed while it was compared (19 element(s) added, 1 removed); wait for it to settle first
+
+       at support/layer-order.ts:259
+
+      257 |     throw new Error(`compareWithOrder: the shipped order was not restored: ${said} "${restored}" after the comparison, where the shipped order gives "${expected.shipped}"`);
+      258 |   if (r.added || r.removed)
+    > 259 |     throw new Error(`compareWithOrder: the page changed while it was compared (${r.added} element(s) added, ${r.removed} removed); wait for it to settle first`);
+          |           ^
+      260 |   const unexplained = r.unsettled.filter((u) => !u.named || u.props.some((k) => !SIZE_ONLY.has(k) && !POSITION_ONLY.has(k)));
+      261 |   if (unexplained.length)
+      262 |     throw new Error(
+        at compareWithOrder (e2e/support/layer-order.ts:259:11)
+        at e2e/composer-layer-order-workspace.spec.ts:45:20
+
+    Error Context: test-results/composer-layer-order-works-b15cd-mposition-or-in-its-gallery-composer-experimental-repeat1/error-context.md
+
+
+[5/12] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:69:1 › on Build's first visit to a shadcn/ui project only shadcn/ui's starting-point pictures change
+[6/12] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:85:1 › the design system's examples: shadcn/ui's canvas changes, the prefixed package's controls do not
+[7/12] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:69:1 › on Build's first visit to a shadcn/ui project only shadcn/ui's starting-point pictures change
+[8/12] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:36:1 › the experimental build declares the same five layers, in the corrected order
+[9/12] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:42:1 › the layer order changes nothing on Projects, on the Sample's Astryx composition or in its gallery
+  2) [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:42:1 › the layer order changes nothing on Projects, on the Sample's Astryx composition or in its gallery 
+
+    Error: compareWithOrder: the page changed while it was compared (19 element(s) added, 1 removed); wait for it to settle first
+
+       at support/layer-order.ts:259
+
+      257 |     throw new Error(`compareWithOrder: the shipped order was not restored: ${said} "${restored}" after the comparison, where the shipped order gives "${expected.shipped}"`);
+      258 |   if (r.added || r.removed)
+    > 259 |     throw new Error(`compareWithOrder: the page changed while it was compared (${r.added} element(s) added, ${r.removed} removed); wait for it to settle first`);
+          |           ^
+      260 |   const unexplained = r.unsettled.filter((u) => !u.named || u.props.some((k) => !SIZE_ONLY.has(k) && !POSITION_ONLY.has(k)));
+      261 |   if (unexplained.length)
+      262 |     throw new Error(
+        at compareWithOrder (e2e/support/layer-order.ts:259:11)
+        at e2e/composer-layer-order-workspace.spec.ts:45:20
+
+    Error Context: test-results/composer-layer-order-works-b15cd-mposition-or-in-its-gallery-composer-experimental-repeat2/error-context.md
+
+
+[10/12] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:85:1 › the design system's examples: shadcn/ui's canvas changes, the prefixed package's controls do not
+[11/12] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:69:1 › on Build's first visit to a shadcn/ui project only shadcn/ui's starting-point pictures change
+[12/12] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:85:1 › the design system's examples: shadcn/ui's canvas changes, the prefixed package's controls do not
+  2 failed
+    [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:42:1 › the layer order changes nothing on Projects, on the Sample's Astryx composition or in its gallery 
+    [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:42:1 › the layer order changes nothing on Projects, on the Sample's Astryx composition or in its gallery 
+  10 passed (18.5s)
+
+
+==== second run, the error naming what was added ====
+
+
+Running 16 tests using 2 workers
+
+[1/16] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:36:1 › the experimental build declares the same five layers, in the corrected order
+[2/16] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:36:1 › the experimental build declares the same five layers, in the corrected order
+[3/16] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:42:1 › the layer order changes nothing on Projects, on the Sample's Astryx composition or in its gallery
+[4/16] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:42:1 › the layer order changes nothing on Projects, on the Sample's Astryx composition or in its gallery
+  1) [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:42:1 › the layer order changes nothing on Projects, on the Sample's Astryx composition or in its gallery 
+
+    Error: compareWithOrder: the page changed while it was compared (19 element(s) added, 1 removed); wait for it to settle first:
+      added div#projects-home>section#projects-intro>div>figure#projects-showcase
+      removed div
+
+       at support/layer-order.ts:270
+
+      268 |     throw new Error(`compareWithOrder: the shipped order was not restored: ${said} "${restored}" after the comparison, where the shipped order gives "${expected.shipped}"`);
+      269 |   if (r.pageChange.added || r.pageChange.removed)
+    > 270 |     throw new Error(
+          |           ^
+      271 |       `compareWithOrder: the page changed while it was compared (${r.pageChange.added} element(s) added, ${r.pageChange.removed} removed); ` +
+      272 |         `wait for it to settle first:\n  ${r.pageChange.seen.join("\n  ")}`,
+      273 |     );
+        at compareWithOrder (e2e/support/layer-order.ts:270:11)
+        at e2e/composer-layer-order-workspace.spec.ts:45:20
+
+    Error Context: test-results/composer-layer-order-works-b15cd-mposition-or-in-its-gallery-composer-experimental-repeat1/error-context.md
+
+
+[5/16] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:69:1 › on Build's first visit to a shadcn/ui project only shadcn/ui's starting-point pictures change
+[6/16] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:85:1 › the design system's examples: shadcn/ui's canvas changes, the prefixed package's controls do not
+[7/16] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:69:1 › on Build's first visit to a shadcn/ui project only shadcn/ui's starting-point pictures change
+[8/16] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:36:1 › the experimental build declares the same five layers, in the corrected order
+[9/16] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:42:1 › the layer order changes nothing on Projects, on the Sample's Astryx composition or in its gallery
+[10/16] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:85:1 › the design system's examples: shadcn/ui's canvas changes, the prefixed package's controls do not
+[11/16] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:36:1 › the experimental build declares the same five layers, in the corrected order
+[12/16] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:42:1 › the layer order changes nothing on Projects, on the Sample's Astryx composition or in its gallery
+[13/16] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:69:1 › on Build's first visit to a shadcn/ui project only shadcn/ui's starting-point pictures change
+[14/16] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:85:1 › the design system's examples: shadcn/ui's canvas changes, the prefixed package's controls do not
+[15/16] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:69:1 › on Build's first visit to a shadcn/ui project only shadcn/ui's starting-point pictures change
+[16/16] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:85:1 › the design system's examples: shadcn/ui's canvas changes, the prefixed package's controls do not
+  1 failed
+    [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:42:1 › the layer order changes nothing on Projects, on the Sample's Astryx composition or in its gallery 
+  15 passed (27.3s)

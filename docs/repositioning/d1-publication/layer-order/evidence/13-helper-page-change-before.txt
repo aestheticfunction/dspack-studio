@@ -1,0 +1,27 @@
+# The page-change control against the previous helper (5b74274): fails, as written. Same config, -g 'adds or removes'
+----
+
+
+Running 1 test using 1 worker
+
+[1/1] [composer-product] › e2e/composer-layer-order.spec.ts:235:1 › the comparison fails, and says what, when the page adds or removes elements while it is read
+  1) [composer-product] › e2e/composer-layer-order.spec.ts:235:1 › the comparison fails, and says what, when the page adds or removes elements while it is read 
+
+    Error: expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: {"changes": [], "elements": 3}
+
+      235 | test("the comparison fails, and says what, when the page adds or removes elements while it is read", async ({ page }) => {
+      236 |   await controls(page, { adding: true });
+    > 237 |   await expect(compareWithOrder(page, PREVIOUS_ORDER)).rejects.toThrow(/page changed while it was compared[^]*added span/);
+          |                                                                ^
+      238 | });
+      239 |
+        at e2e/composer-layer-order.spec.ts:237:64
+
+    Error Context: test-results/composer-layer-order-the-c-4b086-s-elements-while-it-is-read-composer-product/error-context.md
+
+
+  1 failed
+    [composer-product] › e2e/composer-layer-order.spec.ts:235:1 › the comparison fails, and says what, when the page adds or removes elements while it is read 

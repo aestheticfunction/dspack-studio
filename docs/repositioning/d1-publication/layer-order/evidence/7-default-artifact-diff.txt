@@ -1,0 +1,29 @@
+# Default artifact: before (main + C5, at 9042e0f) and after (the layer-order correction), each from 'pnpm --filter composer build'
+
+## Files that differ, or exist in only one
+
+Files default-before/404.html and default-after/404.html differ
+Only in default-after/_next: 5qNyeKMlbzUtXFfMcPi_u
+Only in default-before/_next: UvC8SmnrxsYXVr8UV3iFi
+Only in default-after/_next/static: 5qNyeKMlbzUtXFfMcPi_u
+Only in default-before/_next/static: UvC8SmnrxsYXVr8UV3iFi
+Only in default-before/_next/static/chunks/app: layout-79cbd5e1411c2c3d.js
+Only in default-after/_next/static/chunks/app: layout-887910257846514a.js
+Only in default-after/_next/static/chunks: webpack-507a9dad184edcff.js
+Only in default-before/_next/static/chunks: webpack-723e8d4767bcaa0e.js
+Only in default-before/_next/static/css: 2d3dddfaf8232363.css
+Only in default-after/_next/static/css: 343127325d7dd169.css
+Files default-before/index.html and default-after/index.html differ
+Files default-before/index.txt and default-after/index.txt differ
+
+## The stylesheets
+
+default-before: 187a16d83569bf31.css 122914 bytes sha256 1907010b95d98aa8
+default-before: 2d3dddfaf8232363.css 25705 bytes sha256 133b0ca9281bc09d
+default-before: bd69822ffaa2e6c5.css 15874 bytes sha256 333690f5e6c88951
+default-after: 187a16d83569bf31.css 122914 bytes sha256 1907010b95d98aa8
+default-after: 343127325d7dd169.css 25763 bytes sha256 d52ca25d9185164f
+default-after: bd69822ffaa2e6c5.css 15874 bytes sha256 333690f5e6c88951
+
+343127325d7dd169.css == the statement, a blank line, then 2d3dddfaf8232363.css byte for byte: True
+Bytes added: 58

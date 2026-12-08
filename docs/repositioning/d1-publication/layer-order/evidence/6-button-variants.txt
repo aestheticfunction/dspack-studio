@@ -1,0 +1,30 @@
+Reference button variant (shadcn/ui v3 contract) -> emitted A2UI component and variant, by visible label
+
+ex.delete-account-confirmation
+  'Delete account'                         ref destructive  in alert-dialog-trigger  -> ['AlertDialog.triggerLabel', 'AlertDialog.confirmLabel']
+ex.delete-project-confirmation
+  'Cancel'                                 ref outline                               -> ['Button/default']
+  'Delete project'                         ref destructive  in alert-dialog-trigger  -> ['AlertDialog.triggerLabel']
+ex.workspace-members-directory
+  'Member actions'                         ref outline                               -> (not found by label)
+ex.expense-report-form
+  'Save draft'                             ref outline                               -> ['Button/default']
+  'Submit for approval'                    ref default                               -> ['Button/(none)']
+ex.notification-preferences
+  'Restore defaults'                       ref outline                               -> ['Button/default']
+ex.order-detail-summary
+  'Download invoice'                       ref outline                               -> ['Button/default']
+  'Start a return'                         ref secondary                             -> ['Button/default']
+ex.invite-teammates-dialog
+  'Invite people'                          ref default      in dialog-trigger        -> ['Dialog.triggerLabel']
+  'Send invitations'                       ref default      in dialog-footer         -> ['Button/(none)']
+ex.usage-help-affordances
+  'Overage rate'                           ref ghost                                 -> (not found by label)
+  'How usage is measured'                  ref outline                               -> (not found by label)
+ex.customer-context-sheet
+  'Customer context'                       ref outline                               -> (not found by label)
+  'Open full profile'                      ref secondary                             -> ['Button/default']
+ex.import-run-status
+  'Download error report'                  ref outline                               -> (not found by label)
+  'Pause import'                           ref outline                               -> ['Button/default']
+  'Retry rejected rows'                    ref default                               -> ['Button/(none)']
