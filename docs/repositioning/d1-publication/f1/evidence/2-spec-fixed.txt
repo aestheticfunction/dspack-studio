@@ -1,0 +1,15 @@
+
+Running 10 tests using 1 worker
+
+  ✓   1 [composer-product] › e2e/composer-canvas-containment.spec.ts:49:1 › at a phone's width a wide shadcn/ui surface scrolls inside its canvas, and the page never scrolls sideways (1.4s)
+  ✓   2 [composer-product] › e2e/composer-canvas-containment.spec.ts:61:1 › all of a wide surface stays reachable: scrolled to its end, the canvas shows the content's right edge (1.2s)
+  ✓   3 [composer-product] › e2e/composer-canvas-containment.spec.ts:76:1 › tabbing to a control that reaches past the canvas's edge shows all of it, by scrolling the canvas alone (1.2s)
+  ✓   4 [composer-product] › e2e/composer-canvas-containment.spec.ts:96:1 › a canvas that scrolls can be reached and scrolled with the keyboard, and says what it is; one that does not adds no tab stop (1.4s)
+  ✓   5 [composer-product] › e2e/composer-canvas-containment.spec.ts:114:1 › Build's result canvas contains a wide result the same way (1.2s)
+  ✓   6 [composer-product] › e2e/composer-canvas-containment.spec.ts:134:3 › where nothing overflows, nothing changes: shadcn at 1440 px (1.9s)
+  ✓   7 [composer-product] › e2e/composer-canvas-containment.spec.ts:134:3 › where nothing overflows, nothing changes: astryx at 1440 px (1.5s)
+  ✓   8 [composer-product] › e2e/composer-canvas-containment.spec.ts:134:3 › where nothing overflows, nothing changes: shadcn at 390 px (1.7s)
+  ✓   9 [composer-product] › e2e/composer-canvas-containment.spec.ts:134:3 › where nothing overflows, nothing changes: astryx at 390 px (1.5s)
+  ✓  10 [composer-product] › e2e/composer-canvas-containment.spec.ts:153:1 › the frame follows the window: contained at a phone's width, as it was at a desktop's, and back (1.2s)
+
+  10 passed (15.2s)

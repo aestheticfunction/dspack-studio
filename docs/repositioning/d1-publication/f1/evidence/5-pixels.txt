@@ -1,0 +1,111 @@
+# The frame of every reference surface, screenshotted (device scale 1) in both builds and compared pixel by pixel.
+# Final design: the frame is a scroll box only while it overflows.
+
+1440	shadcn	ex.delete-account-confirmation	frame 1052,319	overflow before 0 after 0	identical
+1440	shadcn	ex.delete-project-confirmation	frame 1052,636	overflow before 0 after 0	3 px differ, at most 1/255
+1440	shadcn	ex.support-ticket-queue	frame 1052,196	overflow before 0 after 0	identical
+1440	shadcn	ex.expense-report-form	frame 1052,889	overflow before 0 after 0	identical
+1440	shadcn	ex.notification-preferences	frame 1052,817	overflow before 0 after 0	5 px differ, at most 1/255
+1440	shadcn	ex.order-detail-summary	frame 1052,645	overflow before 0 after 0	3 px differ, at most 1/255
+1440	shadcn	ex.invite-teammates-dialog	frame 1052,376	overflow before 0 after 0	identical
+1440	shadcn	ex.project-workspace-panels	frame 1052,179	overflow before 0 after 0	identical
+1440	shadcn	ex.customer-context-sheet	frame 1052,577	overflow before 0 after 0	identical
+1440	shadcn	ex.import-run-status	frame 1052,551	overflow before 0 after 0	identical
+1440	shadcn	ex.orders-table-loading	frame 1052,347	overflow before 0 after 0	identical
+1440	astryx	ex.delete-project-confirmation	frame 1052,357	overflow before 0 after 0	identical
+1440	astryx	ex.book-consultation	frame 1052,465	overflow before 0 after 0	identical
+1440	astryx	ex.recipe-creator	frame 1052,614	overflow before 0 after 0	identical
+1440	astryx	ex.support-ticket-triage	frame 1052,372	overflow before 0 after 0	identical
+1440	astryx	ex.signup-basic	frame 1052,349	overflow before 0 after 0	identical
+1440	astryx	ex.plan-comparison	frame 1052,531	overflow before 0 after 0	identical
+390	shadcn	ex.delete-account-confirmation	frame 350,339	overflow before 0 after 0	8 px differ, at most 1/255
+390	shadcn	ex.delete-project-confirmation	frame 350,761	overflow before 67 after 67	2165 px differ, at most 219/255
+390	shadcn	ex.support-ticket-queue	frame 350,335	overflow before 0 after 0	8 px differ, at most 1/255
+390	shadcn	ex.expense-report-form	frame 350,908	overflow before 82 after 82	4270 px differ, at most 195/255
+390	shadcn	ex.notification-preferences	frame 350,834	overflow before 0 after 0	identical
+390	shadcn	ex.order-detail-summary	frame 350,787	overflow before 25 after 25	2580 px differ, at most 219/255
+390	shadcn	ex.invite-teammates-dialog	frame 350,433	overflow before 0 after 0	8 px differ, at most 1/255
+390	shadcn	ex.project-workspace-panels	frame 350,179	overflow before 0 after 0	11 px differ, at most 1/255
+390	shadcn	ex.customer-context-sheet	frame 350,758	overflow before 0 after 0	identical
+390	shadcn	ex.import-run-status	frame 350,659	overflow before 0 after 0	identical
+390	shadcn	ex.orders-table-loading	frame 350,347	overflow before 0 after 0	identical
+390	astryx	ex.delete-project-confirmation	frame 350,401	overflow before 0 after 0	identical
+390	astryx	ex.book-consultation	frame 350,485	overflow before 0 after 0	5 px differ, at most 1/255
+390	astryx	ex.recipe-creator	frame 350,614	overflow before 0 after 0	8 px differ, at most 1/255
+390	astryx	ex.support-ticket-triage	frame 350,554	overflow before 0 after 0	8 px differ, at most 1/255
+390	astryx	ex.signup-basic	frame 350,369	overflow before 0 after 0	14 px differ, at most 1/255
+390	astryx	ex.plan-comparison	frame 350,551	overflow before 0 after 0	8 px differ, at most 1/255
+
+# Control: the unfixed build compared with itself, two separate loads. Run-to-run rendering noise.
+
+1440	shadcn	ex.delete-account-confirmation	frame 1052,319	overflow before 0 after 0	identical
+1440	shadcn	ex.delete-project-confirmation	frame 1052,636	overflow before 0 after 0	identical
+1440	shadcn	ex.support-ticket-queue	frame 1052,196	overflow before 0 after 0	identical
+1440	shadcn	ex.expense-report-form	frame 1052,889	overflow before 0 after 0	identical
+1440	shadcn	ex.notification-preferences	frame 1052,817	overflow before 0 after 0	identical
+1440	shadcn	ex.order-detail-summary	frame 1052,645	overflow before 0 after 0	identical
+1440	shadcn	ex.invite-teammates-dialog	frame 1052,376	overflow before 0 after 0	identical
+1440	shadcn	ex.project-workspace-panels	frame 1052,179	overflow before 0 after 0	identical
+1440	shadcn	ex.customer-context-sheet	frame 1052,577	overflow before 0 after 0	identical
+1440	shadcn	ex.import-run-status	frame 1052,551	overflow before 0 after 0	identical
+1440	shadcn	ex.orders-table-loading	frame 1052,347	overflow before 0 after 0	identical
+1440	astryx	ex.delete-project-confirmation	frame 1052,357	overflow before 0 after 0	identical
+1440	astryx	ex.book-consultation	frame 1052,465	overflow before 0 after 0	identical
+1440	astryx	ex.recipe-creator	frame 1052,614	overflow before 0 after 0	identical
+1440	astryx	ex.support-ticket-triage	frame 1052,372	overflow before 0 after 0	identical
+1440	astryx	ex.signup-basic	frame 1052,349	overflow before 0 after 0	identical
+1440	astryx	ex.plan-comparison	frame 1052,531	overflow before 0 after 0	145926 px differ, at most 3/255
+390	shadcn	ex.delete-account-confirmation	frame 350,339	overflow before 0 after 0	8 px differ, at most 1/255
+390	shadcn	ex.delete-project-confirmation	frame 350,761	overflow before 67 after 67	identical
+390	shadcn	ex.support-ticket-queue	frame 350,335	overflow before 0 after 0	identical
+390	shadcn	ex.expense-report-form	frame 350,908	overflow before 82 after 82	identical
+390	shadcn	ex.notification-preferences	frame 350,834	overflow before 0 after 0	identical
+390	shadcn	ex.order-detail-summary	frame 350,787	overflow before 25 after 25	identical
+390	shadcn	ex.invite-teammates-dialog	frame 350,433	overflow before 0 after 0	identical
+390	shadcn	ex.project-workspace-panels	frame 350,179	overflow before 0 after 0	identical
+390	shadcn	ex.customer-context-sheet	frame 350,758	overflow before 0 after 0	identical
+390	shadcn	ex.import-run-status	frame 350,659	overflow before 0 after 0	identical
+390	shadcn	ex.orders-table-loading	frame 350,347	overflow before 0 after 0	identical
+390	astryx	ex.delete-project-confirmation	frame 350,401	overflow before 0 after 0	identical
+390	astryx	ex.book-consultation	frame 350,485	overflow before 0 after 0	identical
+390	astryx	ex.recipe-creator	frame 350,614	overflow before 0 after 0	identical
+390	astryx	ex.support-ticket-triage	frame 350,554	overflow before 0 after 0	identical
+390	astryx	ex.signup-basic	frame 350,369	overflow before 0 after 0	identical
+390	astryx	ex.plan-comparison	frame 350,551	overflow before 0 after 0	identical
+
+# The first design, for the record: every frame a scroll box (overflow-x: auto always). Superseded; see F1.md, section 3.
+
+1440	shadcn	ex.delete-account-confirmation	frame 1052,319	overflow before 0 after 0	1200 px differ, at most 39/255
+1440	shadcn	ex.delete-project-confirmation	frame 1052,636	overflow before 0 after 0	1146 px differ, at most 39/255
+1440	shadcn	ex.support-ticket-queue	frame 1052,196	overflow before 0 after 0	1081 px differ, at most 39/255
+1440	shadcn	ex.expense-report-form	frame 1052,889	overflow before 0 after 0	24 px differ, at most 2/255
+1440	shadcn	ex.notification-preferences	frame 1052,817	overflow before 0 after 0	1130 px differ, at most 239/255
+1440	shadcn	ex.order-detail-summary	frame 1052,645	overflow before 0 after 0	1135 px differ, at most 39/255
+1440	shadcn	ex.invite-teammates-dialog	frame 1052,376	overflow before 0 after 0	1083 px differ, at most 39/255
+1440	shadcn	ex.project-workspace-panels	frame 1052,179	overflow before 0 after 0	50 px differ, at most 2/255
+1440	shadcn	ex.customer-context-sheet	frame 1052,577	overflow before 0 after 0	1195 px differ, at most 39/255
+1440	shadcn	ex.import-run-status	frame 1052,551	overflow before 0 after 0	86 px differ, at most 1/255
+1440	shadcn	ex.orders-table-loading	frame 1052,347	overflow before 0 after 0	43 px differ, at most 1/255
+1440	astryx	ex.delete-project-confirmation	frame 1052,357	overflow before 0 after 0	1150 px differ, at most 39/255
+1440	astryx	ex.book-consultation	frame 1052,465	overflow before 0 after 0	1139 px differ, at most 39/255
+1440	astryx	ex.recipe-creator	frame 1052,614	overflow before 0 after 0	1150 px differ, at most 39/255
+1440	astryx	ex.support-ticket-triage	frame 1052,372	overflow before 0 after 0	1150 px differ, at most 39/255
+1440	astryx	ex.signup-basic	frame 1052,349	overflow before 0 after 0	1150 px differ, at most 39/255
+1440	astryx	ex.plan-comparison	frame 1052,531	overflow before 0 after 0	1150 px differ, at most 39/255
+390	shadcn	ex.delete-account-confirmation	frame 350,339	overflow before 0 after 0	102 px differ, at most 2/255
+390	shadcn	ex.delete-project-confirmation	frame 350,761	overflow before 67 after 67	2165 px differ, at most 219/255
+390	shadcn	ex.support-ticket-queue	frame 350,335	overflow before 0 after 0	33 px differ, at most 2/255
+390	shadcn	ex.expense-report-form	frame 350,908	overflow before 82 after 82	4270 px differ, at most 195/255
+390	shadcn	ex.notification-preferences	frame 350,834	overflow before 0 after 0	391 px differ, at most 39/255
+390	shadcn	ex.order-detail-summary	frame 350,787	overflow before 25 after 25	2581 px differ, at most 219/255
+390	shadcn	ex.invite-teammates-dialog	frame 350,433	overflow before 0 after 0	425 px differ, at most 39/255
+390	shadcn	ex.project-workspace-panels	frame 350,179	overflow before 0 after 0	61 px differ, at most 2/255
+390	shadcn	ex.customer-context-sheet	frame 350,758	overflow before 0 after 0	418 px differ, at most 39/255
+390	shadcn	ex.import-run-status	frame 350,659	overflow before 0 after 0	430 px differ, at most 39/255
+390	shadcn	ex.orders-table-loading	frame 350,347	overflow before 0 after 0	82 px differ, at most 1/255
+390	astryx	ex.delete-project-confirmation	frame 350,401	overflow before 0 after 0	100 px differ, at most 2/255
+390	astryx	ex.book-consultation	frame 350,485	overflow before 0 after 0	103 px differ, at most 2/255
+390	astryx	ex.recipe-creator	frame 350,614	overflow before 0 after 0	456 px differ, at most 39/255
+390	astryx	ex.support-ticket-triage	frame 350,554	overflow before 0 after 0	108 px differ, at most 2/255
+390	astryx	ex.signup-basic	frame 350,369	overflow before 0 after 0	114 px differ, at most 2/255
+390	astryx	ex.plan-comparison	frame 350,551	overflow before 0 after 0	456 px differ, at most 39/255

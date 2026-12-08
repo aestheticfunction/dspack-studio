@@ -1,0 +1,630 @@
+=== _next/static/chunks/451.7a183b919f63287f.js (680432 bytes) -> _next/static/chunks/201.d3cb88b3b16f7e5d.js (681600 bytes)
+--- replace
+- [[451]
++ [[201]
+--- replace
+- 48566:
++ 47256:
+--- replace
+- =>aT
++ =>aA
+--- insert
+- 
++ label:t,style:n,children:o,...a}=e,s=(0,r.useRef)(null),[l,d]=(0,r.useState)(!1);return(0,r.useLayoutEffect)(()=>{var e;let t=s.current;if(!t)return;let n=()=>{let e=t.scrollWidth>t.clientWidth;t.style.overflowX=e?"auto":"",d(e)};n();let o=new ResizeObserver(n);o.observe(t);let a=()=>{for(let e of t.children)o.observe(e)};a();let i=new MutationObserver(()=>{a(),n()});i.observe(t,{childList:!0,subtree:!0,characterData:!0}),null==(e=document.fonts)||e.addEventListener("loadingdone",n);let r=e=>{let n=e.target;if(n===t||!(n instanceof Element)||t.scrollWidth<=t.clientWidth)return;let o=t.getBoundingClientRect(),a=n.getBoundingClientRect(),i=o.left+t.clientLeft+4,r=o.left+t.clientLeft+t.clientWidth-4,s=a.left<i?a.left-i:a.right>r?Math.min(a.right-r,a.left-i):0;s&&(t.scrollLeft+=s)};return t.addEventListener("focusin",r),()=>{var e;o.disconnect(),i.disconnect(),null==(e=document.fonts)||e.removeEventListener("loadingdone",n),t.removeEventListener("focusin",r)}},[]),(0,i.jsx)("div",{ref:s,...a,style:n,...l?{tabIndex:0,role:"region","aria-label":t}:{},children:o})}function oU(e){let{
+--- replace
+- let oU=
++ let oL=
+--- replace
+- oL=e=>new Promise
++ oz=e=>new Promise
+--- replace
+- oz=e=>8e3*
++ oO=e=>8e3*
+--- replace
+- oO=
++ oM=
+--- replace
+- oM=
++ oE=
+--- replace
+- function oE
++ function oB
+--- replace
+- oM[e]]
++ oE[e]]
+--- replace
+- function oB
++ function oW
+--- replace
+- function oW
++ function oG
+--- replace
+- style:oG
++ style:o_
+--- replace
+- style:oG
++ style:o_
+--- replace
+- style:oG
++ style:o_
+--- replace
+- let oG=e=>
++ let o_=e=>
+--- replace
+- function o_
++ function oH
+--- replace
+- function oH
++ function o$
+--- replace
+- "div"
++ oP
+--- insert
+- 
++ ,label:"Turn ".concat(t.id," result canvas")
+--- replace
+- function o$
++ function oV
+--- replace
+- function oV
++ function oJ
+--- replace
+- oB
++ oW
+--- replace
+- oW
++ oG
+--- replace
+- o_
++ oH
+--- replace
+- oE
++ oB
+--- replace
+- t=oU[e.status]
++ t=oL[e.status]
+--- replace
+- color:oU.FAIL
++ color:oL.FAIL
+--- replace
+- o$
++ oV
+--- replace
+- oH
++ o$
+--- replace
+- function oJ
++ function oY
+--- replace
+- t>0&&oz
++ t>0&&oO
+--- replace
+- >0&&await oL
++ >0&&await oz
+--- replace
+- oz
++ oO
+--- replace
+- oP
++ oU
+--- replace
+- ...oO
++ ...oM
+--- replace
+- ...oO
++ ...oM
+--- replace
+- ...oO
++ ...oM
+--- replace
+- style:oO
++ style:oM
+--- replace
+- oz
++ oO
+--- replace
+- oV
++ oJ
+--- replace
+- function oY
++ function oK
+--- replace
+- oP
++ oU
+--- replace
+- function oK
++ function oX
+--- replace
+- let oX=
++ let oQ=
+--- replace
+- function oQ
++ function oZ
+--- replace
+- function oZ
++ function o0
+--- replace
+- color:oX[e.state]
++ color:oQ[e.state]
+--- replace
+- color:oX[e.state]
++ color:oQ[e.state]
+--- replace
+- oQ
++ oZ
+--- replace
+- let o0=[
++ let o1=[
+--- replace
+- o1="composer.appearance.v1"
++ o2="composer.appearance.v1"
+--- replace
+- function o2
++ function o4
+--- replace
+- o1
++ o2
+--- replace
+- e&&o0.some
++ e&&o1.some
+--- replace
+- function o4
++ function o8
+--- replace
+- o1
++ o2
+--- replace
+- let o8=
++ let o3=
+--- replace
+- function o3
++ function o6
+--- replace
+- o2
++ o4
+--- replace
+- o4
++ o8
+--- replace
+- o8
++ o3
+--- replace
+- o8
++ o3
+--- replace
+- o6
++ o5
+--- replace
+- o6
++ o5
+--- replace
+- children:o0.map
++ children:o1.map
+--- replace
+- function o6
++ function o5
+--- replace
+- function o5
++ function o9
+--- replace
+- function o9
++ function o7
+--- replace
+- function o7
++ function ae
+--- replace
+- let ae=
++ let at=
+--- replace
+- at=
++ an=
+--- replace
+- function an
++ function ao
+--- replace
+- style:at
++ style:an
+--- replace
+- ...ae
++ ...at
+--- replace
+- ...at
++ ...an
+--- replace
+- a=o7
++ a=ae
+--- replace
+- style:ae
++ style:at
+--- replace
+- style:ae
++ style:at
+--- replace
+- style:ae
++ style:at
+--- replace
+- let ao=
++ let aa=
+--- replace
+- function aa
++ function ai
+--- replace
+- o9
++ o7
+--- replace
+- style:ao
++ style:aa
+--- replace
+- let s=o9
++ let s=o7
+--- replace
+- style:ao
++ style:aa
+--- replace
+- ai
++ ar
+--- replace
+- function ai
++ function ar
+--- replace
+- ...ao
++ ...aa
+--- replace
+- let ar=
++ let as=
+--- replace
+- as=
++ al=
+--- replace
+- al=["component-choice"
++ ad=["component-choice"
+--- replace
+- ad=
++ ac=
+--- replace
+- function ac
++ function ap
+--- replace
+- function ap
++ function au
+--- replace
+- ad
++ ac
+--- replace
+- style:ar
++ style:as
+--- replace
+- style:ar
++ style:as
+--- replace
+- ...ar
++ ...as
+--- replace
+- ...ad
++ ...ac
+--- replace
+- style:as
++ style:al
+--- replace
+- style:ar
++ style:as
+--- replace
+- style:ar
++ style:as
+--- replace
+- ...ad
++ ...ac
+--- replace
+- children:al.map
++ children:ad.map
+--- replace
+- style:ar
++ style:as
+--- replace
+- style:as
++ style:al
+--- replace
+- ac
++ ap
+--- replace
+- ...as
++ ...al
+--- replace
+- ac
++ ap
+--- replace
+- ...as
++ ...al
+--- replace
+- ac
++ ap
+--- replace
+- style:as
++ style:al
+--- replace
+- style:ar
++ style:as
+--- replace
+- ...as
++ ...al
+--- replace
+- ac
++ ap
+--- replace
+- ...ar
++ ...as
+--- replace
+- style:as
++ style:al
+--- replace
+- style:ar
++ style:as
+--- replace
+- ...ar
++ ...as
+--- replace
+- style:as
++ style:al
+--- replace
+- ...ar
++ ...as
+--- replace
+- style:as
++ style:al
+--- replace
+- ac
++ ap
+--- replace
+- ad
++ ac
+--- replace
+- let au=
++ let ah=
+--- replace
+- ah=
++ am=
+--- replace
+- function am
++ function ag
+--- replace
+- style:au
++ style:ah
+--- replace
+- ...au
++ ...ah
+--- replace
+- ...au
++ ...ah
+--- replace
+- let e=o7
++ let e=ae
+--- replace
+- style:au
++ style:ah
+--- replace
+- ...au
++ ...ah
+--- replace
+- am
++ ag
+--- replace
+- function ag
++ function af
+--- replace
+- style:au
++ style:ah
+--- replace
+- style:au
++ style:ah
+--- replace
+- style:au
++ style:ah
+--- replace
+- style:au
++ style:ah
+--- replace
+- style:ah
++ style:am
+--- replace
+- am
++ ag
+--- replace
+- let af=
++ let ab=
+--- replace
+- ab=e=>
++ av=e=>
+--- replace
+- function av
++ function ay
+--- replace
+- ab
++ av
+--- replace
+- "div"
++ oP
+--- insert
+- 
++ ,label:"".concat(K(e.name)," canvas")
+--- replace
+- ...af
++ ...ab
+--- replace
+- ...af
++ ...ab
+--- replace
+- ...af
++ ...ab
+--- replace
+- style:af
++ style:ab
+--- replace
+- let ay=
++ let aw=
+--- replace
+- aw=
++ ax=
+--- replace
+- function ax
++ function ak
+--- replace
+- color:ay[t.severity]
++ color:aw[t.severity]
+--- replace
+- function ak
++ function aj
+--- replace
+- ax
++ ak
+--- replace
+- function aj
++ function aS
+--- replace
+- =>aw[e.severity]-aw[t.severity]
++ =>ax[e.severity]-ax[t.severity]
+--- replace
+- ak
++ aj
+--- replace
+- ak
++ aj
+--- replace
+- let aS=[
++ let aC=[
+--- replace
+- function aC
++ function aT
+--- insert
+- 
++ o8(
+--- delete
+- (o2
++ 
+--- replace
+- h&&aS.map
++ h&&aC.map
+--- replace
+- oY
++ oK
+--- replace
+- oK
++ oX
+--- replace
+- o3
++ o6
+--- replace
+- oY
++ oK
+--- replace
+- oJ
++ oY
+--- replace
+- av
++ ay
+--- replace
+- av
++ ay
+--- replace
+- o5
++ o9
+--- replace
+- an
++ ao
+--- replace
+- aa
++ ai
+--- replace
+- ap
++ au
+--- replace
+- ag
++ af
+--- replace
+- aj
++ aS
+--- replace
+- oZ
++ o0
+--- replace
+- function aT
++ function aA
+--- replace
+- aC
++ aT
+=== _next/static/chunks/app/page-c24d2bd612c15d2e.js (3559 bytes) -> _next/static/chunks/app/page-0f58c414e850cdbe.js (3559 bytes)
+--- replace
+- 451
++ 201
+--- replace
+- 48566
++ 47256
+--- replace
+- =>[48566]
++ =>[47256]
+=== _next/static/chunks/webpack-18495a7671f52716.js (3587 bytes) -> _next/static/chunks/webpack-49c7f056759ddfb0.js (3587 bytes)
+--- replace
+- c=!0
++ l=!0
+--- replace
+- l=0
++ c=0
+--- replace
+- l<o.length
++ c<o.length
+--- replace
+- l++
++ c++
+--- replace
+- o[l]
++ o[c]
+--- replace
+- l--
++ c--
+--- replace
+- c=!1
++ l=!1
+--- replace
+- c
++ l
+--- replace
+- 451:"7a183b919f63287f"
++ 201:"d3cb88b3b16f7e5d"
+--- replace
+- c
++ l
+--- replace
+- l=document.getElementsByTagName
++ c=document.getElementsByTagName
+--- replace
+- d<l.length
++ d<c.length
+--- replace
+- var f=l[d]
++ var f=c[d]
+--- replace
+- c=!0
++ l=!0
+--- replace
+- c&&document.head.appendChild
++ l&&document.head.appendChild
+--- replace
+- c]=o
++ l]=o
+--- replace
+- l=0
++ c=0
+--- replace
+- c
++ l
+--- replace
+- var d=c
++ var d=l
+--- replace
+- l<i.length
++ c<i.length
+--- replace
+- l++
++ c++
+--- replace
+- a=i[l]
++ a=i[c]
