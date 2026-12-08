@@ -92,6 +92,9 @@ export const followsCanvas = (c: StyleChange) =>
  * Every element's computed style (custom properties aside) under the shipped order and under `order`, declared first.
  * Returns the elements that differ, each with where it is: inside a shadcn/ui canvas, an Astryx canvas, or the
  * application's chrome; and whether it belongs to the experimental package's `sf:`-prefixed renders.
+ *
+ * The shipped order is read twice, before and after `order`. A value that differs between those two reads moved on its
+ * own (a read not yet settled, or the page still changing), not because of the order, so it is not counted.
  */
 export async function compareWithOrder(page: Page, order: readonly string[]): Promise<{ elements: number; changes: StyleChange[] }> {
   await settle(page);
@@ -117,12 +120,14 @@ export async function compareWithOrder(page: Page, order: readonly string[]): Pr
     const other = snap();
     st.remove();
     await frame();
+    const shippedAgain = snap();
     const changes = [];
     for (let i = 0; i < els.length; i++) {
       const a = shipped[i]!;
       const b = other[i];
-      if (!b) continue;
-      const changed = Object.keys(a).filter((k) => a[k] !== b[k]);
+      const again = shippedAgain[i];
+      if (!b || !again) continue;
+      const changed = Object.keys(a).filter((k) => a[k] !== b[k] && a[k] === again[k]);
       if (!changed.length) continue;
       const e = els[i]!;
       const ds = e.closest("[data-design-system]");
