@@ -439,5 +439,5 @@ export const WALK_INTRO = "Walk through it as someone would. Pressing what moves
 
 /** What leaving the project with results not kept asks. */
 export function leaveSentence(n: number): string {
-  return n === 1 ? "1 result isn’t kept. Keep it, or leave without it." : `${n} results aren’t kept. Keep them, or leave without them.`;
+  return n === 1 ? "1 draft isn’t kept. Keep it, or leave without it." : `${n} drafts aren’t kept. Keep them, or leave without them.`;
 }

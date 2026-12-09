@@ -257,7 +257,7 @@ export const WORKSPACE_CSS = `
 .bw-why { border-top: 0; padding-top: 0; margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line); border-left: 4px solid var(--warn); border-radius: 6px; background: var(--bg); }
 .bw-why .bw-label { color: var(--warn); }
 .bw-danger:not([aria-disabled="true"]):hover { color: var(--err); border-color: var(--err); }
-.bw-input--quiet { min-height: 32px; width: auto; max-width: 100%; border-color: var(--line-soft); background: transparent; }
+.bw-input--quiet { min-height: var(--bw-target); width: auto; max-width: 100%; border-color: var(--line-soft); background: transparent; }
 .bw-field-group--journey { margin-top: 0; padding-top: 0; border-top: 0; }
 .bw-overview-wrap { min-width: 0; }
 
@@ -290,6 +290,8 @@ export const WORKSPACE_CSS = `
 .bw-trail li + li::before { content: "→"; margin: 0 6px; color: var(--fg-faint); }
 
 /* New…: a dialog over Build, a sheet from the bottom on a phone. */
+/* V6b: New… is drawn outside .bw, so it sets its own target size: 44 px on a phone, as Build's controls were (V4.1). */
+.bw-modal { --bw-target: 32px; }
 .bw-modal { position: fixed; inset: 0; z-index: 60; display: grid; place-items: start center; padding: max(6vh, 16px) max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px)); box-sizing: border-box; overflow: auto; }
 .bw-modal__scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); }
 .bw-modal__dialog { position: relative; width: min(720px, 100%); box-sizing: border-box; padding: 18px 20px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-1); color: var(--fg-body); box-shadow: var(--shadow-menu, 0 12px 32px rgba(0,0,0,.35)); font-family: var(--sans); font-size: 14px; outline: none; display: grid; gap: 14px; }
@@ -297,7 +299,7 @@ export const WORKSPACE_CSS = `
 .bw-modal__title { margin: 0; font-family: var(--sans); font-size: 18px; font-weight: 600; color: var(--fg); text-transform: none; letter-spacing: 0; }
 .bw-modal :is(button, summary, input, textarea, select, [tabindex]):focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
 .bw-kind { display: inline-flex; justify-self: start; padding: 3px; gap: 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
-.bw-kind > button { min-height: 32px; padding: 0 14px; border: 0; border-radius: 6px; background: transparent; font: inherit; font-size: 13px; font-weight: 500; color: var(--fg-body); cursor: pointer; }
+.bw-kind > button { min-height: var(--bw-target); padding: 0 14px; border: 0; border-radius: 6px; background: transparent; font: inherit; font-size: 13px; font-weight: 500; color: var(--fg-body); cursor: pointer; }
 .bw-kind > button[aria-checked="true"] { background: var(--bg-2); color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg-faint); }
 .bw-compose { border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
 .bw-compose:focus-within { border-color: var(--fg-faint); }
@@ -309,15 +311,17 @@ export const WORKSPACE_CSS = `
 .bw-new__note { margin: 0; font-size: 13px; line-height: 1.5; color: var(--fg-body); }
 .bw-new__note--none { padding: 8px 12px; border: 1px solid var(--line); border-left: 4px solid var(--warn); border-radius: 6px; background: var(--bg); }
 .bw-new__nomodel { margin: 0; }
+
 .bw-new__section { display: grid; gap: 8px; min-width: 0; }
 .bw-new__h { margin: 0; font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--fg-dim); text-transform: none; letter-spacing: 0; }
 .bw-options { font-size: 13px; }
-.bw-options__summary { cursor: pointer; color: var(--fg-dim); min-height: 32px; display: inline-flex; align-items: center; }
+.bw-options__summary { cursor: pointer; color: var(--fg-dim); min-height: var(--bw-target); display: inline-flex; align-items: center; }
 .bw-options__summary:hover { color: var(--fg); }
 .bw-options__body { padding: 4px 0 0; }
 .bw-modal .bw-gcard .bw-thumb__sentence { display: none; }
 @media (max-width: 640px) {
-  .bw-modal { place-items: end stretch; padding: 0; }
+  .bw-modal { place-items: end stretch; padding: 0; --bw-target: 44px; }
+  .bw-modal .bw-new__nomodel .bw-link { min-height: var(--bw-target); display: inline-flex; align-items: center; }
   .bw-modal__dialog { width: 100%; max-height: 92dvh; overflow: auto; border-radius: 14px 14px 0 0; padding-bottom: max(20px, env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 }
 
@@ -336,12 +340,22 @@ export const WORKSPACE_CSS = `
 .bw-draft__head { width: 100%; max-width: var(--bw-board, 760px); margin: 0 auto 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13px; line-height: 1.4; }
 .bw-draft__caption { margin: 0; min-width: 0; color: var(--fg-body); overflow-wrap: anywhere; }
 .bw-draft__outcome { margin: 0; color: var(--fg-dim); }
+/* V6b: on the stage (darker than --bg in a light appearance) the warning colour is not 4.5:1, so a warning line is body
+   text with a rule in the warning colour beside it; the appearance tests guarantee --fg-body and --fg there. */
+.bw-draft__replay { margin: 0; flex-basis: 100%; color: var(--fg-body); font-size: 13px; padding-left: 8px; border-left: 3px solid var(--warn); }
+.bw-change { display: grid; gap: 8px; justify-items: start; }
+.bw-why__rules { margin: 6px 0 0; display: grid; gap: 4px; color: var(--fg-body); }
+.bw-audit { white-space: pre-wrap; font-size: 11px; max-height: 220px; overflow: auto; color: var(--fg-dim); }
+.bw-change > textarea { width: 100%; resize: vertical; }
 .bw-draft__outcome--passed { color: var(--green-bright); }
-.bw-draft__outcome--refused { color: var(--warn); }
+.bw-draft__outcome--refused { color: var(--fg); padding-left: 8px; border-left: 3px solid var(--warn); }
 .bw-draft__asked { color: var(--fg-dim); overflow-wrap: anywhere; }
 .bw-draft > .bw-artboard { width: 100%; }
+/* Not kept: a dashed outline around the drawn draft, warning-coloured when it did not pass. */
+.bw-draft .bw-canvas { outline: 2px dashed var(--fg-faint); outline-offset: 4px; }
+.bw-draft[data-state="refused"] .bw-canvas { outline-color: var(--warn); }
 .bw-draft [data-testid^="build-canvas-"] { scroll-margin-bottom: calc(var(--v6-keep-bar, 64px) + 12px); }
-.bw-pill { display: inline-flex; align-items: center; min-height: 22px; padding: 0 9px; border: 1px dashed var(--fg-faint); border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--fg); white-space: nowrap; }
+.bw-pill { display: inline-flex; align-items: center; min-height: 22px; padding: 0 9px; border: 1px dashed var(--fg-faint); border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--fg); background: var(--bg-1); white-space: nowrap; }
 .bw-pill--refused, .bw-pill--unavailable { border-color: var(--warn); color: var(--warn); }
 .bw-pill--drafting { border-style: dotted; color: var(--fg-dim); }
 /* The Keep bar sticks to the stage's bottom (the window's, in the flowing frame) and never covers what it follows. */

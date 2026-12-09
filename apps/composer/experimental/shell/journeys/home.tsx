@@ -47,7 +47,7 @@ export function Home(props: HomeProps) {
           )}
         </div>
         <p className="bw-home__sub">
-          Each one is drawn with {system}’s own components and passes its checks. Open one to use it in a journey as it is, or make your own copy to change.
+          Each one passes {system}’s checks and is drawn with its components, or as a wireframe where Composer can’t draw them yet; the picture says so. Open one to use it in a journey as it is, or make your own copy to change.
         </p>
         <ul className="bw-gallery" data-testid="build-starters">
           {props.examples.map((s) => (

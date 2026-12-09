@@ -63,6 +63,12 @@ const DESTRUCTIVE = "destructive-action";
 const plainWords = new Map<string, string>([...PLAIN, [DESTRUCTIVE, "Confirm before something is lost"]]);
 const rank = (intent: string) => (intent === DESTRUCTIVE ? PLAIN.length + 2 : (PLAIN.findIndex(([id]) => id === intent) + 1 || PLAIN.length + 1));
 
+/**
+ * V6b: the order Home offers examples in, by purpose, as V4.1 (K3) ordered starters: something to make first, anything
+ * destructive last. Purposes of equal rank keep the order they came in (Array.prototype.sort is stable).
+ */
+export const byOfferOrder = (a: { intent: string }, b: { intent: string }) => rank(a.intent) - rank(b.intent);
+
 /** One starter per purpose that has a worked example: something to make first, anything destructive last (V4.1, K3). */
 export function screenStarters(contract: ContractLike | null | undefined): ScreenStarter[] {
   const examples = (Array.isArray(contract?.examples) ? contract!.examples : []) as ExampleLike[];
@@ -74,7 +80,7 @@ export function screenStarters(contract: ContractLike | null | undefined): Scree
     out.push({ intent: intent.id, intentName: intent.name, subtitle: plainWords.get(intent.id) ?? intent.name, exampleId: source.id, name, prompt: source.prompt ?? name, surface: source.example.surface });
   }
   // A stable sort: purposes of equal rank keep the contract's order.
-  return out.sort((a, b) => rank(a.intent) - rank(b.intent));
+  return out.sort(byOfferOrder);
 }
 
 export interface JourneyStarter {

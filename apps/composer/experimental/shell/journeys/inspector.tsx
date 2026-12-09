@@ -150,7 +150,7 @@ function ScreenInspector({ screen, screens, titleId, onChoose, onNavigate, onRem
               }}
               data-testid="bw-start-composition"
             >
-              Start a composition from it…
+              Start a composition from this screen…
             </button>
           </div>
         </section>

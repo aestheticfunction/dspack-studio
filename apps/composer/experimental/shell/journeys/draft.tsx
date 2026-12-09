@@ -17,12 +17,12 @@
  *
  * Nothing here decides governance: Keep goes through `acceptBuildTurn`, which keeps only a passing draft.
  */
-import { buildFailure, describeCalls, intentLabel, type BuildFailure } from "@dspack-studio/composer-core";
-import { useEffect, useRef, type ReactNode } from "react";
+import { buildFailure, intentLabel, type BuildFailure } from "@dspack-studio/composer-core";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useComposer, type BuildTurn } from "../../../app/state";
 import { Artboard } from "./artboard";
 import { drawScreen } from "./canvas";
-import { Technical } from "./inspector";
+import { TechnicalDetails } from "../../../app/views/build-view";
 import { modelLabel } from "./new-dialog";
 import { settled } from "./unkept";
 
@@ -137,7 +137,7 @@ export function DraftStage(props: DraftStageProps) {
     state === "drafting"
       ? null
       : keepable
-        ? "Keep it to add it to the project’s screens."
+        ? "Keep it? It joins the project’s screens. Discard removes it; nothing else changes."
         : state === "passed"
           ? "This screen is already one of the project’s."
           : state === "refused"
@@ -151,8 +151,14 @@ export function DraftStage(props: DraftStageProps) {
           {draftMeta(turn)}
         </span>
         <p className="bw-draft__caption" data-testid="bw-draft-caption">
-          You asked for “{turn.prompt}”
+          {turn.refinement ? "You asked to change it: " : "You asked for "}“{turn.prompt}”
         </p>
+        {/* A scripted draft is a replay of something the design system already has, never made for the request. */}
+        {turn.modelRef === "scripted" && (
+          <p className="bw-draft__replay" data-testid="bw-draft-replay">
+            {turn.refinement ? "Example replay: your change was not applied." : "Example replay: not generated from your request."}
+          </p>
+        )}
         {outcome && (
           <p className={`bw-draft__outcome bw-draft__outcome--${state}`} data-testid="bw-draft-outcome">
             {outcome}
@@ -170,7 +176,8 @@ export function DraftStage(props: DraftStageProps) {
           <div className="bw-keep-bar" role="group" aria-label="This draft" data-testid="bw-keep-bar">
             {barText && <p className="bw-keep-bar__text">{barText}</p>}
             <span className="bw-spacer" />
-            <button type="button" className="sh-btn sh-btn--quiet" aria-disabled={retrying || undefined} onClick={() => !retrying && props.onTryAgain()} data-testid="bw-try-again">
+            {/* With nothing to keep, Try again is the way forward (V6.0 section 3.3). */}
+            <button type="button" className={keepable ? "sh-btn sh-btn--quiet" : "sh-btn sh-btn--primary"} aria-disabled={retrying || undefined} onClick={() => !retrying && props.onTryAgain()} data-testid="bw-try-again">
               {retrying ? "Trying again…" : "Try again"}
             </button>
             <button type="button" className="sh-btn sh-btn--quiet" onClick={props.onDiscard} data-testid="bw-draft-discard">
@@ -201,17 +208,23 @@ export interface DraftInspectorProps {
   /** Where Keep puts it: "", "flowId/stepId", or "flowId/+" (a new last step). */
   into: string;
   onInto: (key: string) => void;
-  /** An id for a repository project's Keep (agent mode), as Build's default result offers. */
+  /** The id Keep saves it under (empty: one is minted), under Technical details, as every keepable result offered it. */
   exampleId: string;
   onExampleId: (id: string) => void;
+  /** This is the newest draft that passed, so a change can be asked of it (V6a's Refine). */
+  canChange: boolean;
+  /** A draft is being made: a change waits. */
+  changing: boolean;
+  onChange: (instruction: string) => void;
 }
 
 export function DraftInspector(props: DraftInspectorProps) {
   const { turn, titleId, close, system, keepable } = props;
-  const { contract, flows, mode } = useComposer();
+  const { contract, flows } = useComposer();
   const state = draftState(turn);
   const failure = state === "drafting" ? null : buildFailure(turn.progress, { calls: turn.calls ?? [] });
   const why = state === "refused" || state === "unavailable" ? whyNotKept(turn, failure, system) : "";
+  const rationales = [...new Set((failure?.reasons ?? []).map((r) => r.rationale).filter((r): r is string => !!r))];
   const purpose = turn.intent ? intentLabel((contract ?? {}) as Record<string, unknown>, turn.intent) : "";
   const gates = ((turn.progress.attempts ?? []) as Array<{ gates?: Array<{ gate: string; status: string }> }>).at(-1)?.gates ?? [];
   return (
@@ -229,6 +242,16 @@ export function DraftInspector(props: DraftInspectorProps) {
             {state === "unavailable" ? "Why nothing was drafted" : "Why it can’t be kept"}
           </h3>
           <p>{why}</p>
+          {/* The rule's rationale, in its owner's words (never synthesized): why the rule exists. */}
+          {rationales.length > 0 && (
+            <ul className="bw-plain bw-why__rules">
+              {rationales.map((r, i) => (
+                <li key={i} data-testid={`build-rationale-${turn.id}`}>
+                  Why this rule exists: {r}
+                </li>
+              ))}
+            </ul>
+          )}
           {state === "refused" && failure && failure.reasons.length > 0 && (
             <p className="bw-dim">
               {failure.reasons.length} of {system}’s rules {failure.reasons.length === 1 ? "is" : "are"} not met. Technical details lists {failure.reasons.length === 1 ? "it" : "them"}.
@@ -293,58 +316,103 @@ export function DraftInspector(props: DraftInspectorProps) {
           </label>
         </section>
       )}
-      <Technical>
-        <dl className="bw-dl">
-          <dt>Model</dt>
-          <dd>
-            <code>{turn.modelRef}</code>
-          </dd>
-          {turn.intent && (
-            <>
-              <dt>Purpose</dt>
-              <dd>
-                <code>{turn.intent}</code>
-              </dd>
-            </>
-          )}
-          {(gates.length > 0 || failure) && (
-            <>
-              <dt>Checks</dt>
-              <dd data-testid="bw-draft-gates">
-                <ul className="bw-plain">
-                  {gates.map((g) => (
-                    <li key={g.gate}>
-                      <code>{g.gate}</code> {g.status}
-                    </li>
-                  ))}
+      {props.canChange && <AskForChange titleId={titleId} changing={props.changing} onChange={props.onChange} />}
+      {/* Everything a result's Technical details had (V5.0 criterion 6): the replay notice, the checks, the interface
+          block, the pipeline, the receipt and its timing; the model, the purpose and why it stopped first. */}
+      <TechnicalDetails
+        turn={turn}
+        className="bw-technical"
+        idField={keepable ? { value: props.exampleId, onChange: props.onExampleId } : null}
+        lead={
+          <dl className="bw-dl">
+            <dt>Model</dt>
+            <dd>
+              <code>{turn.modelRef}</code>
+            </dd>
+            {turn.intent && (
+              <>
+                <dt>Purpose</dt>
+                <dd>
+                  <code>{turn.intent}</code>
+                </dd>
+              </>
+            )}
+            {(gates.length > 0 || failure) && (
+              <>
+                <dt>Checks</dt>
+                <dd data-testid="bw-draft-gates">
+                  <ul className="bw-plain">
+                    {gates.map((g) => (
+                      <li key={g.gate}>
+                        <code>{g.gate}</code> {g.status}
+                      </li>
+                    ))}
+                  </ul>
+                  {/* What stopped it, as the older pages' failure box said it: every reason, its target, and the audit report. */}
                   {failure && (
-                    <li>
-                      Stopped at {failure.stoppedAt}: {failure.headline}
-                    </li>
+                    <div data-testid={`build-failure-${turn.id}`}>
+                      <p>
+                        Stopped at {failure.stoppedAt}: {failure.headline}
+                      </p>
+                      <ul className="bw-plain">
+                        {failure.reasons.map((r, i) => (
+                          <li key={i}>
+                            {r.gate || r.code ? (
+                              <code>
+                                {[r.gate, r.code].filter(Boolean).join(" ")}
+                                {r.target ? ` · ${r.target}` : ""}
+                              </code>
+                            ) : null}{" "}
+                            {r.message}
+                          </li>
+                        ))}
+                        {failure.reasons.length === 0 && <li>No structured reason was reported; the full audit report is below.</li>}
+                      </ul>
+                      <details>
+                        <summary>Full audit report</summary>
+                        <pre className="bw-mono bw-audit">{JSON.stringify(turn.progress.report ?? {}, null, 1)}</pre>
+                      </details>
+                    </div>
                   )}
-                  {failure?.reasons.map((r, i) => (
-                    <li key={i}>
-                      {(r as { gate?: string }).gate || r.code ? <code>{(r as { gate?: string }).gate ?? r.code}</code> : null} {r.message}
-                    </li>
-                  ))}
-                </ul>
-              </dd>
-            </>
-          )}
-          {turn.calls && turn.calls.length > 0 && (
-            <>
-              <dt>Model calls</dt>
-              <dd>{describeCalls(turn.calls)}</dd>
-            </>
-          )}
-        </dl>
-        {keepable && mode === "agent" && (
-          <label className="bw-field">
-            <span className="bw-label">Screen id</span>
-            <input className="bw-input" value={props.exampleId} placeholder="(an id is minted for you)" onChange={(e) => props.onExampleId(e.target.value)} data-testid={`build-example-id-${turn.id}`} />
-          </label>
-        )}
-      </Technical>
+                </dd>
+              </>
+            )}
+          </dl>
+        }
+      />
     </>
+  );
+}
+
+/**
+ * Ask for a change: words applied to this draft, checked again, as a new draft (V6a's Refine). The draft it came from
+ * stays as it is; the new one keeps its name and where Keep would put it.
+ */
+function AskForChange({ titleId, changing, onChange }: { titleId: string; changing: boolean; onChange: (instruction: string) => void }) {
+  const [text, setText] = useState("");
+  const submit = () => {
+    if (changing || !text.trim()) return;
+    onChange(text.trim());
+    setText("");
+  };
+  return (
+    <section className="bw-field-group" aria-labelledby={`${titleId}-change`} data-testid="bw-ask-change">
+      <h3 className="bw-label" id={`${titleId}-change`}>
+        Ask for a change
+      </h3>
+      <form
+        className="bw-change"
+        onSubmit={(e) => {
+          e.preventDefault();
+          submit();
+        }}
+      >
+        <textarea className="bw-input" rows={2} value={text} onChange={(e) => setText(e.target.value)} placeholder="Make the title say Welcome" aria-label="What to change in this draft" data-testid="bw-change-prompt" />
+        <button type="submit" className="sh-btn" aria-disabled={changing || !text.trim() || undefined} data-testid="build-refine">
+          {changing ? "Drafting…" : "Change it"}
+        </button>
+      </form>
+      <p className="bw-hint">Makes a new draft from this one and checks it again. This draft stays as it is.</p>
+    </section>
   );
 }

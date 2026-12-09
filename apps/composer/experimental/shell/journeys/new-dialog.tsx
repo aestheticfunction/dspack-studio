@@ -228,7 +228,7 @@ export function NewDialog(props: NewDialogProps) {
                 <button
                   type="button"
                   className="sh-btn sh-btn--primary"
-                  aria-disabled={busy || undefined}
+                  aria-disabled={busy || !request.trim() || undefined}
                   aria-describedby={`${ids}-empty`}
                   onClick={props.onRun}
                   data-testid="build-run"

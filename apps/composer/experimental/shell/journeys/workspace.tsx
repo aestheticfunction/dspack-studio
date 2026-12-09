@@ -25,8 +25,8 @@
  */
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import type { Flow } from "@dspack-studio/composer-core";
-import { journeyPlan, journeyStarters, type JourneyStarter } from "../build-starters";
+import { canRefineTurn, type Flow } from "@dspack-studio/composer-core";
+import { byOfferOrder, journeyPlan, journeyStarters, type JourneyStarter } from "../build-starters";
 import { mintStepId, nextFlowId, type StepBinding } from "../../../app/flows";
 import { planFlow } from "../../../app/planning";
 import { useComposer, type BuildTurn } from "../../../app/state";
@@ -120,11 +120,14 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
     [screens.examples],
   );
   const subtitle = useCallback((s: Screen) => PLAIN[s.intent] ?? s.purpose, []);
+  // Home's examples: something to make first, anything destructive last (V4.1, K3).
+  const homeExamples = useMemo(() => [...screens.examples].sort(byOfferOrder), [screens.examples]);
   // Examples the design system has and Composer can't draw now: named on Home, never offered.
+  // (`screens.examples` holds only the ones it can draw, so these are read from every screen, in the contract's order.)
   const unavailable = useMemo(() => {
-    const refused = screens.examples.filter((s) => !s.drawn.ok);
+    const refused = [...screens.byId.values()].filter((s) => s.reference && !s.drawn.ok);
     return { names: refused.map((s) => s.name), casualties: [...new Set(refused.flatMap((s) => (s.drawn.ok ? [] : s.drawn.casualties)))] };
-  }, [screens.examples]);
+  }, [screens.byId]);
 
   const [sel, setSelState] = useState<Selection>(() => lastSelection(projectId));
   const setSel = useCallback(
@@ -260,7 +263,10 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
       setRetries((m) => new Map(m).set(newest.id, old));
       return;
     }
-    const key = pendingInto.current || (newest.flowStepHint ? `${newest.flowStepHint.flowId}/${newest.flowStepHint.stepId}` : "");
+    // A change asked of a draft keeps its name and where it goes: it is the same screen, changed.
+    const parent = newest.refinement && newest.parentId !== undefined ? buildTurns.find((t) => t.id === newest.parentId) : undefined;
+    if (parent) setDraftName(projectId, newest.id, nameOf(parent));
+    const key = pendingInto.current || (parent ? (into[parent.id] ?? "") : "") || (newest.flowStepHint ? `${newest.flowStepHint.flowId}/${newest.flowStepHint.stepId}` : "");
     pendingInto.current = "";
     if (key) setInto((m) => ({ ...m, [newest.id]: key }));
     if (newest.flowStepHint) return;
@@ -340,6 +346,15 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
     void runBuild({ goal: turn.prompt, modelRef, ...(turn.intent ? { intentOverride: turn.intent } : {}) }).then((outcome) => {
       if (outcome === "not-run" && pendingRetry.current === turn.id) pendingRetry.current = null;
     });
+  };
+
+  // Ask for a change (V6a's Refine, kept): Composer applies the words to the newest draft that passed, so it is offered on
+  // that draft only. The change is a new draft; the one it came from stays as it is until kept or discarded.
+  const refinable = [...buildTurns].reverse().find((t) => canRefineTurn(t.progress));
+  const askChange = (turn: BuildTurn, instruction: string) => {
+    if (buildBusy || refinable?.id !== turn.id) return;
+    const modelRef = selectableModels.includes(turn.modelRef) ? turn.modelRef : activeModel;
+    void runBuild({ goal: instruction, modelRef, refine: true });
   };
 
   const keep = async (turn: BuildTurn) => {
@@ -817,7 +832,8 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
       : draft
         ? draftMeta(draft)
         : journey
-          ? (meta.get(journey.id) ?? "")
+          ? // What kind of thing it is, as for a screen: its step count is said once, in the list (V5.0 criterion 6).
+            "Journey"
           : current.kind === "outline"
             ? "Outline · not created yet"
             : shownScreen
@@ -832,7 +848,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
       {onStage === "home" && (
         <Home
           system={system}
-          examples={screens.examples}
+          examples={homeExamples}
           unavailable={unavailable}
           subtitle={subtitle}
           registryId={registryId}
@@ -960,6 +976,9 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
           onInto={(key) => setInto((m) => ({ ...m, [draft.id]: key }))}
           exampleId={exampleIds[draft.id] ?? ""}
           onExampleId={(id) => setExampleIds((m) => ({ ...m, [draft.id]: id }))}
+          canChange={refinable?.id === draft.id && !isDiscarded(draft) && !draft.accepted}
+          changing={buildBusy}
+          onChange={(instruction) => askChange(draft, instruction)}
         />
       ) : current.kind === "outline" ? (
         <>
@@ -1146,7 +1165,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
           onIntent={setIntent}
           intoStep={intoStep}
           onIntoStep={setIntoStep}
-          examples={screens.examples}
+          examples={homeExamples}
           subtitle={subtitle}
           registryId={registryId}
           journeys={journeys}

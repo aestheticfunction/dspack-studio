@@ -388,13 +388,16 @@ function BetaReceipt({ turn }: { turn: BuildTurn }) {
  * result is said in its place, above), the pipeline, the interface block's note, the receipt and its timing, and the id
  * a kept screen is given. When every check passes, the disclosure is what carries the checks' test id. A default build
  * never renders it: the literal flag check folds it away, and its turns keep their notices, checks and receipt.
+ * V6b: the experimental draft's Inspector shows the same disclosure (`lead` first), so a draft keeps every detail a
+ * result had: the replay notice, the pipeline, the interface block, the receipt and its timing.
  */
-function TechnicalDetails({ turn, idField }: { turn: BuildTurn; idField: { value: string; onChange: (value: string) => void } | null }) {
+export function TechnicalDetails({ turn, idField, lead, className = "bs-technical" }: { turn: BuildTurn; idField: { value: string; onChange: (value: string) => void } | null; lead?: ReactNode; className?: string }) {
   const passed = turn.kind !== "vocab-gap" && turn.progress.outcome === "passed";
   return (
-    <details className="bs-technical" data-testid={passed ? `build-gate-summary-${turn.id}` : undefined} style={{ margin: "6px 0 2px" }}>
+    <details className={className} data-testid={passed ? `build-gate-summary-${turn.id}` : undefined} style={{ margin: "6px 0 2px" }}>
       <summary style={{ cursor: "pointer", fontSize: 12, color: "var(--fg-dim)" }}>Technical details</summary>
       <div style={{ display: "grid", gap: 8, padding: "8px 0 4px", fontSize: 12 }}>
+        {lead}
         <ReplayNotice turn={turn} />
         {passed && <CheckRows turn={turn} />}
         <BlockNote turn={turn} />

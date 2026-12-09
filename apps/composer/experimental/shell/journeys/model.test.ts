@@ -289,8 +289,9 @@ describe("walking through (V5.0 section 10)", () => {
 
 describe("results not kept (V5.0 section 6)", () => {
   it("says what leaving does", () => {
-    expect(leaveSentence(2)).toBe("2 results aren’t kept. Keep them, or leave without them.");
-    expect(leaveSentence(1)).toBe("1 result isn’t kept. Keep it, or leave without it.");
+    // V6b: in the list's own word, "draft" (criterion 1).
+    expect(leaveSentence(2)).toBe("2 drafts aren’t kept. Keep them, or leave without them.");
+    expect(leaveSentence(1)).toBe("1 draft isn’t kept. Keep it, or leave without it.");
   });
 });
 
