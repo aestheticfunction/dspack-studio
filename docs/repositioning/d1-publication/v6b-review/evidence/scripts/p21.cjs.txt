@@ -1,0 +1,29 @@
+// Provenance of "Make it my screen": what is stored, what the model is sent, replay vs copy.
+const H = require('./lib.cjs'); const say = (...a) => console.log(...a);
+H.run({ w: 1440, h: 900, models: ['scripted', 'hosted-ai'], model: true }, async (s) => {
+  const p = s.page; const E = (id) => p.locator(`[data-testid="bw-example-${id}"]`);
+  const pid = await H.newProject(s, 'Prov'); await p.waitForTimeout(700);
+  const openEx = async (id) => { if (!(await E(id).isVisible().catch(() => false))) await s.T('bw-examples').click(); await E(id).click(); await p.waitForTimeout(400); };
+  await openEx('ex.expense-report-form'); await s.T('bw-make-mine').click(); await s.T('bw-make-mine-name').fill('Team expenses'); await s.T('bw-make-mine-confirm').click(); await p.waitForTimeout(900);
+  const dump = async (label) => { const d = await p.evaluate((pid) => { const out = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.includes(pid) || /project/.test(k)) out[k] = localStorage.getItem(k).length; } return out; }, pid); say(`\n${label} keys:`, JSON.stringify(d)); };
+  await dump('after copy');
+  const rec = await p.evaluate((pid) => { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); const v = localStorage.getItem(k); if (v.includes('ex.chat-1')) { try { const j = JSON.parse(v); const find = (o) => { if (!o || typeof o !== 'object') return null; if (o.id === 'ex.chat-1') return o; for (const x of Object.values(o)) { const r = find(x); if (r) return r; } return null; }; const r = find(j); if (r) { const { surface, ...rest } = r; return { key: k, record: rest, surfaceBytes: JSON.stringify(surface ?? null).length, topKeys: Object.keys(j).slice(0, 14) }; } } catch {} } } return null; }, pid);
+  say('stored record:', JSON.stringify(rec, null, 1));
+  say('inspector source line:', await H.text(s.T('bw-screen-source')));
+  // A second copy of the same example, and a copy of the copy?
+  await openEx('ex.expense-report-form'); await s.T('bw-make-mine').click(); say('second copy proposed name:', await s.T('bw-make-mine-name').inputValue()); await s.T('bw-make-mine-confirm').click(); await p.waitForTimeout(700);
+  say('list screens:', await p.locator('[data-testid^="bw-screen-ex."]').evaluateAll(els => els.map(e => e.getAttribute('data-testid') + '=' + (e.getAttribute('aria-label') || e.textContent.trim().slice(-40))).join(' | ')));
+  say('is Make it my screen offered on my own copy?', await s.T('bw-make-mine').count());
+  // What a model request now carries: is the example's material there twice (the design system's and my copies)?
+  s.model.calls.length = 0; s.model.intent = 'structured-input';
+  await s.T('bw-new').click(); await s.T('build-kind-screen').click(); await s.T('build-model').selectOption({ label: 'Claude Haiku (hosted)' }).catch(() => {}); await s.T('build-prompt').fill('a form to request time off'); await s.T('build-run').click(); await s.T('bw-keep-bar').waitFor(); await p.waitForTimeout(500);
+  for (const c of s.model.calls) say(`call generation=${c.generation} promptChars=${c.prompt.length} "Merchant" ×${(c.prompt.match(/Merchant/g) || []).length} "Use the name printed on the receipt" ×${(c.prompt.match(/Use the name printed on the receipt/g) || []).length} demo-replay ×${(c.prompt.match(/demo replay/g) || []).length} "Team expenses" ×${(c.prompt.match(/Team expenses/g) || []).length}`);
+  say('first 600 of generation prompt:', (s.model.calls.find(c => c.generation)?.prompt || '').slice(0, 600));
+  await s.T('bw-draft-discard').click(); await p.waitForTimeout(400);
+  // Example replay with my copies present
+  await s.T('bw-new').click(); await s.T('build-kind-screen').click(); await s.T('build-model').selectOption({ label: 'Example replay' }); await s.T('build-prompt').fill('an expense form'); await p.waitForTimeout(200); say('\nreplay dialog note:', (await H.text(s.T('build-new-dialog'))).slice(0, 500)); await s.T('build-run').click(); await p.waitForTimeout(2500);
+  say('replay →', await H.text(s.T('bw-title')), '/', await H.text(s.T('bw-title-meta'))); say('stage:', (await H.text(s.T('bw-stage'))).slice(0, 420)); say('bar:', await H.text(s.T('bw-keep')).catch(() => '(none)')); say('inspector:', (await H.text(s.T('bw-inspector'))).slice(0, 500)); await s.shot('p21-replay-with-copies.jpg');
+  // Reload: does the source line survive? Then export.
+  await p.reload(); await s.T('build-frame').waitFor(); await p.waitForTimeout(600); await p.locator('[data-testid="bw-screen-ex.chat-1"]').click(); say('\nafter reload source line:', await H.text(s.T('bw-screen-source')));
+  await dump('end'); say('project id', pid);
+});

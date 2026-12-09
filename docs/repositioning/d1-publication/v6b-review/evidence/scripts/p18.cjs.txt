@@ -1,0 +1,15 @@
+// No-model matching through New… / A screen: clear, ambiguous and unrelated requests.
+const H = require('./lib.cjs'); const say = (...a) => console.log(...a);
+const REQ = ['Delete my account', 'delete', 'Delete a photo', 'a confirmation', 'confirm deleting something', 'an order', 'review an order', 'the orders table', 'orders', 'a table of support tickets', 'ticket queue', 'project', 'project settings', 'invite people', 'a sign up form', 'expense', 'submit an expense report', 'notification settings', 'email preferences', 'a dashboard with revenue charts', 'a page that compares three pricing plans', 'customer', 'import customers from a file', 'loading', 'help', 'x', '   ', 'Liste der Bestellungen', 'delete the project and the account'];
+H.run({ w: 1440, h: 900, models: [] }, async (s) => {
+  const p = s.page; await H.newProject(s, 'Match'); await p.waitForTimeout(800);
+  for (const r of REQ) {
+    if (!(await s.T('build-new-dialog').isVisible().catch(() => false))) await s.T('bw-new').click();
+    await s.T('build-kind-screen').click(); await s.T('build-prompt').fill(r);
+    const run = s.T('build-run'); const dis = await run.isDisabled();
+    if (dis) { say(`${JSON.stringify(r).padEnd(46)} → (button disabled)`); continue; }
+    await run.click(); await p.waitForTimeout(450);
+    if (await s.T('build-new-dialog').isVisible().catch(() => false)) say(`${JSON.stringify(r).padEnd(46)} → none: ${(await H.text(s.T('build-empty-note')).catch(() => '?')).slice(0, 120)}`);
+    else say(`${JSON.stringify(r).padEnd(46)} → ${await H.text(s.T('bw-title'))}`);
+  }
+});

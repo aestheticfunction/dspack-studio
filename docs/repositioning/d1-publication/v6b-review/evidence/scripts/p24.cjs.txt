@@ -1,0 +1,15 @@
+// Is the stage's unfocusable scroll region with a kept tall screen new in V6b, or V5's? Same seeded screen, both builds.
+const { chromium } = require('playwright'); const fs = require('fs'); const H = require('./lib.cjs');
+const AXE = fs.readFileSync('/home/user/dspack-studio/node_modules/.pnpm/axe-core@4.12.1/node_modules/axe-core/axe.min.js', 'utf8');
+(async () => { for (const [label, port] of [['V5 adca753', 3715], ['V6b 4631863', 3711]]) for (const [w, h] of [[1024, 768], [390, 844]]) { const b = await chromium.launch(); const c = await b.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' }); const p = await c.newPage();
+  await p.route('**/api/**', r => r.fulfill({ status: 503, contentType: 'application/json', body: '{}' })); await p.route('**/api/models', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"models":[]}' }));
+  await p.goto(`http://localhost:${port}/`, { waitUntil: 'networkidle' }); const T = id => p.getByTestId(id);
+  await T('nav-projects').click(); await T('new-project-open').click(); await T('new-project-name').fill('Kept'); await T('new-source-shadcn').click(); await T('new-project-create').click(); await T('build-frame').waitFor();
+  const id = await p.evaluate(() => JSON.parse(localStorage.getItem('composer.projects.v1')).at(-1).id);
+  await p.evaluate(({ id, s }) => localStorage.setItem('composer.project.examples.' + id, JSON.stringify([s])), { id, s: H.screen('ex.expense-report-form', 'ex.chat-1', 'Team expenses') });
+  await p.reload({ waitUntil: 'networkidle' }); await T('build-frame').waitFor(); await p.waitForTimeout(800);
+  if (!(await p.locator('[data-testid="bw-screen-ex.chat-1"]').isVisible().catch(() => false))) await T('bw-toggle-list').click();
+  await p.locator('[data-testid="bw-screen-ex.chat-1"]').click(); await p.waitForTimeout(900);
+  await p.addScriptTag({ content: AXE }); const v = await p.evaluate(async () => (await window.axe.run(document, { runOnly: ['scrollable-region-focusable'] })).violations.map(v => v.nodes.map(n => n.target.join(' ')).join(';')));
+  const st = await p.evaluate(() => { const s = document.querySelector('[data-testid="bw-stage"]'); return { scrolls: s.scrollHeight > s.clientHeight, focusableInside: s.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex="0"]').length, title: document.querySelector('[data-testid="bw-title"]')?.textContent }; });
+  console.log(`${label} ${w}×${h}: title "${st.title}" stage scrolls=${st.scrolls} focusable inside=${st.focusableInside} axe scrollable-region-focusable: ${v.length ? v.join(' | ') : 'none'}`); await b.close(); } })();

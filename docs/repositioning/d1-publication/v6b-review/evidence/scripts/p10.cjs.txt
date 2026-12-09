@@ -1,0 +1,76 @@
+// Draft semantics with the synthetic model: Try again's "better", change failures, duplicate names, busy presses.
+const H = require('./lib.cjs');
+const only = process.argv[2];
+const GOOD = () => H.ok(H.surfaceOf('ex.expense-report-form'));
+const OTHER = () => H.ok(H.surfaceOf('ex.notification-preferences'));
+const BROKEN = () => { const b = H.surfaceOf('ex.expense-report-form'); delete b.root.children[b.root.children.length - 1].text; return H.ok(b); };
+const say = (...a) => console.log(...a);
+const S = {};
+const base = async (s, name) => { await H.newProject(s, name); await s.page.waitForTimeout(600); };
+const ask = async (s, text) => { if (!(await s.T('bw-new').isVisible())) await s.T('bw-toggle-list').click(); await s.T('bw-new').click(); await s.T('build-kind-screen').click(); await s.T('build-prompt').fill(text); await s.T('build-run').click(); await s.T('build-new-dialog').waitFor({ state: 'detached' }); await s.page.waitForTimeout(1800); };
+const rows = (s) => s.page.locator('[data-testid^="bw-unkept-"]').evaluateAll(els => els.map(e => e.getAttribute('data-testid').replace('bw-unkept-', '#') + ' ' + e.textContent.replace(/\s+/g, ' ').trim()).join(' || '));
+const stage = async (s) => `${await H.text(s.T('bw-title'))} / ${await H.text(s.T('bw-title-meta'))} | caption: ${await H.text(s.T('bw-draft-caption'))} | outcome: ${await H.text(s.T('bw-draft-outcome'))} | first field label: ${(await H.text(s.page.locator('[data-testid^="build-canvas-"] label').first())).slice(0, 30)}`;
+const lastGen = (s) => { const g = s.model.calls.filter(c => c.generation).at(-1); return g ? g.prompt.slice(0, 600) : '(none)'; };
+
+S.a = async () => H.run({ models: ['scripted', 'hosted-ai'], model: true }, async (s) => {
+  say('\n== a. Try again on a draft made by Ask for a change: what is asked of the model?');
+  await base(s, 'Retry change'); s.model.next = GOOD; await ask(s, 'a form to submit an expense report for approval');
+  s.model.next = GOOD; await s.T('bw-change-prompt').fill('add a field for the cost centre'); await s.T('build-refine').click(); await s.page.waitForTimeout(2000);
+  say('  after change:', await stage(s)); say('  rows:', await rows(s));
+  const before = s.model.calls.length; s.model.next = OTHER; s.model.intent = 'preference-settings';
+  await s.T('bw-try-again').click(); await s.page.waitForTimeout(2500);
+  const calls = s.model.calls.slice(before);
+  say('  calls made by Try again:', calls.length, '| plan call prompt:', (calls.find(c => !c.generation)?.prompt ?? '(no plan call)').slice(0, 500));
+  say('  generation prompt tail:', (calls.find(c => c.generation)?.prompt ?? '(none)').slice(-700));
+  say('  after Try again:', await stage(s)); say('  rows:', await rows(s)); say('  failed note:', await H.text(s.T('bw-try-failed')));
+  await s.shot('p10-a-retry-of-change.jpg');
+});
+S.b = async () => H.run({ models: ['scripted', 'hosted-ai'], model: true }, async (s) => {
+  say('\n== b. Try again, passed -> passed: is the first draft still anywhere?');
+  await base(s, 'Retry passed'); s.model.next = GOOD; await ask(s, 'a form to submit an expense report for approval');
+  await s.T('bw-draft-name').fill('My expense form'); say('  before:', await stage(s), '| rows:', await rows(s));
+  s.model.next = OTHER; await s.T('bw-try-again').click(); await s.page.waitForTimeout(2500);
+  say('  after:', await stage(s), '| rows:', await rows(s), '| name field:', await s.T('bw-draft-name').inputValue(), '| note:', await H.text(s.T('bw-try-failed')), '| focus:', await H.focus(s.page));
+  say('  any undo/restore control:', await s.page.getByRole('button', { name: /undo|restore|previous|bring back/i }).count());
+  say('\n== c. Try again, passed -> refused: the wording');
+  s.model.next = BROKEN; await s.T('bw-try-again').click(); await s.page.waitForTimeout(2500);
+  say('  after:', await stage(s), '| rows:', await rows(s)); say('  note:', await H.text(s.T('bw-try-failed')), '| role:', await s.T('bw-try-failed').getAttribute('role').catch(() => null));
+  await s.shot('p10-c-passed-then-refused.jpg');
+  say('\n== d. Ask for a change, provider down: what stays?');
+  s.model.next = () => H.down(); await s.T('bw-change-prompt').fill('make the title say Welcome'); await s.T('build-refine').click(); await s.page.waitForTimeout(2500);
+  say('  after:', await stage(s), '| rows:', await rows(s)); say('  stage words:', (await H.text(s.T('bw-stage'))).slice(0, 400)); say('  change box now:', JSON.stringify(await s.T('bw-change-prompt').inputValue().catch(() => '(absent)')));
+  await s.shot('p10-d-change-failed.jpg');
+  say('  Try again on the failed change:'); const b4 = s.model.calls.length; s.model.next = GOOD; await s.T('bw-try-again').click(); await s.page.waitForTimeout(2500);
+  say('   ', await stage(s), '| rows:', await rows(s), '| gen prompt tail:', (s.model.calls.slice(b4).find(c => c.generation)?.prompt ?? '(none)').slice(-300));
+});
+S.e = async () => H.run({ models: ['scripted', 'hosted-ai'], model: true }, async (s) => {
+  say('\n== e. Two drafts kept under one name; an empty name; a name an existing screen has');
+  const id = await base(s, 'Names'); s.model.next = GOOD; await ask(s, 'a form to submit an expense report for approval');
+  await s.T('bw-draft-name').fill('Expenses'); await s.T('build-accept-1').click(); await s.page.waitForTimeout(1200); say('  toast:', await H.text(s.T('toast')));
+  s.model.next = OTHER; s.model.intent = 'preference-settings'; await ask(s, 'settings for which notifications I get');
+  await s.T('bw-draft-name').fill('Expenses'); say('  name error shown before Keep:', await s.page.locator('[data-testid="bw-draft-name-error"], [aria-invalid="true"]').count());
+  await s.T('build-accept-2').click(); await s.page.waitForTimeout(1200); say('  toast:', await H.text(s.T('toast')), '| notice:', await H.text(s.T('notice')));
+  const stored = await s.page.evaluate(id => JSON.parse(localStorage.getItem('composer.project.examples.' + id) ?? '[]').map(e => e.id + ' "' + e.name + '" ' + e.intent), id); say('  stored:', stored.join(' | '));
+  say('  list:', (await s.page.locator('[data-testid^="bw-screen-"]').evaluateAll(els => els.filter(e => /^bw-screen-ex\./.test(e.getAttribute('data-testid'))).map(e => e.textContent.replace(/\s+/g, ' ').trim()))).join(' || '));
+  s.model.next = GOOD; s.model.intent = 'structured-input'; await ask(s, 'an expense claim');
+  await s.T('bw-draft-name').fill('   '); await s.T('build-accept-3').click(); await s.page.waitForTimeout(1200);
+  say('  empty name kept as:', await H.text(s.T('bw-title')), '| toast:', await H.text(s.T('toast')));
+  await s.shot('p10-e-duplicate-names.jpg');
+});
+S.j = async () => H.run({ models: ['scripted', 'hosted-ai'], model: true }, async (s) => {
+  say('\n== j. A second request while one is drafting; Try again / Change / Keep while busy');
+  await base(s, 'Busy'); s.model.next = GOOD; await ask(s, 'a form to submit an expense report for approval');
+  s.model.delay = 3500; s.model.next = OTHER; s.model.intent = 'preference-settings';
+  await s.T('bw-new').click(); await s.T('build-prompt').fill('settings for which notifications I get'); await s.T('build-run').click(); await s.page.waitForTimeout(700);
+  say('  drafting:', await H.text(s.T('bw-title')), '/', await H.text(s.T('bw-title-meta')), '| rows:', await rows(s), '| stop control:', await s.page.getByRole('button', { name: /stop|cancel/i }).count());
+  await s.T('bw-unkept-1').click(); await s.page.waitForTimeout(300);
+  say('  back on draft 1 while 2 drafts: try-again aria-disabled=', await s.T('bw-try-again').getAttribute('aria-disabled'), '| disabled=', await s.T('bw-try-again').isDisabled(), '| change button disabled=', await s.T('build-refine').isDisabled().catch(() => 'absent'), await s.T('build-refine').getAttribute('aria-disabled').catch(() => ''));
+  await s.T('bw-try-again').click(); await s.page.waitForTimeout(300); say('  after pressing Try again while busy: button says', await H.text(s.T('bw-try-again')), '| any message:', await H.text(s.T('bw-try-failed')), '| live text:', (await s.page.locator('[role=status],[role=alert]').allInnerTexts()).map(t => t.trim()).filter(Boolean).join(' / ').slice(0, 200));
+  await s.T('bw-new').click(); await s.page.waitForTimeout(300); say('  New… while drafting: run button', await H.text(s.T('build-run')), 'aria-disabled=', await s.T('build-run').getAttribute('aria-disabled'), 'disabled=', await s.T('build-run').isDisabled(), '| note:', await H.text(s.T('build-empty-note')));
+  await s.T('build-prompt').fill('a third thing'); await s.T('build-run').click(); await s.page.waitForTimeout(400); say('  pressed Build while busy: dialog open', await s.T('build-new-dialog').count(), '| note:', (await H.text(s.T('build-new-dialog'))).match(/[^.]*(busy|wait|still|drafting)[^.]*\./i)?.[0] ?? '(no words about waiting)');
+  await s.shot('p10-j-busy-dialog.jpg');
+  // the draft arrives while the dialog is open and the person is typing
+  await s.T('build-prompt').focus(); await s.page.keyboard.type(' typed while waiting'); await s.page.waitForTimeout(3800);
+  say('  draft 2 arrived while New… is open: dialog open', await s.T('build-new-dialog').count(), '| focus:', await H.focus(s.page), '| title behind:', await H.text(s.T('bw-title')), '| box:', JSON.stringify(await s.T('build-prompt').inputValue().catch(() => '(gone)')));
+});
+(async () => { for (const k of Object.keys(S)) if (!only || only.includes(k)) await S[k](); })();

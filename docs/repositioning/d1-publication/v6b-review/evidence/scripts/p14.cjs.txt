@@ -1,0 +1,23 @@
+// How a created journey's steps get drafted over time: notice text, draft rows, model calls. Then: failure in the middle, R4/R7 attribution.
+const H = require('./lib.cjs'); const say = (...a) => console.log(...a);
+const BY = { 'overlay-task': 'ex.invite-teammates-dialog', 'preference-settings': 'ex.notification-preferences', 'record-collection': 'ex.support-ticket-queue', 'structured-input': 'ex.expense-report-form' };
+const mode = process.argv[2] || 'ok';
+H.run({ w: 1440, h: 900, models: ['scripted', 'hosted-ai'], model: true }, async (s) => {
+  const p = s.page;
+  await H.newProject(s, 'Teammates'); await p.waitForTimeout(800);
+  let lastIntent = 'structured-input', gen = 0;
+  s.model.plan = (body) => { const t = JSON.stringify(body.messages); lastIntent = /invite/i.test(t) ? 'overlay-task' : /notification/i.test(t) ? 'preference-settings' : /plan/i.test(t) ? 'record-collection' : 'structured-input'; return H.ok({ intent: lastIntent, feasible: true, restated: `A ${lastIntent} surface.`, reason: 'it fits', block: null, blockReason: 'nothing fits' }); };
+  s.model.next = () => { gen++; if (mode === 'fail2' && gen === 2) return H.down(); return H.ok(H.surfaceOf(BY[lastIntent])); };
+  s.model.delay = 700;
+  await s.T('bw-new').click(); await s.T('build-kind-flow').click();
+  await s.T('build-flow-goal').fill('Bring a new teammate in: invite them, let them choose notifications, then pick a plan'); await s.T('flow-plan-run').click();
+  await s.T('flow-plan-accept').waitFor(); await s.T('flow-plan-accept').click();
+  const t0 = Date.now(); let last = '';
+  for (let i = 0; i < 44; i++) {
+    await p.waitForTimeout(500);
+    const snap = await p.evaluate(() => { const q = (t) => [...document.querySelectorAll(`[data-testid="${t}"]`)].map(e => e.textContent.replace(/\s+/g, ' ').trim()).join(' ¦ '); return JSON.stringify({ notice: q('notice'), toast: q('toast'), drafts: [...document.querySelectorAll('[data-testid^="bw-unkept-"]')].map(e => e.textContent.trim()), steps: [...document.querySelectorAll('[data-testid^="bw-outline-step"]')].map(e => e.textContent.replace(/\s+/g, ' ').trim().slice(-28)), title: q('bw-title'), focus: document.activeElement?.getAttribute('data-testid') || document.activeElement?.tagName, live: [...document.querySelectorAll('[role=status],[role=alert],[aria-live]')].map(e => `${e.getAttribute('role') || e.getAttribute('aria-live')}:${e.textContent.replace(/\s+/g, ' ').trim().slice(0, 90)}`).filter(x => !/:$/.test(x)) }); });
+    if (snap !== last) { say(`t+${((Date.now() - t0) / 1000).toFixed(1)}s calls=${s.model.calls.length}`, snap); last = snap; }
+  }
+  await s.shot(`p14-${mode}-end.jpg`);
+  say('calls:', s.model.calls.map(c => c.kind || (c.jsonSchema?.$defs ? 'gen' : 'plan')).join(','));
+});
