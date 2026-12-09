@@ -69,9 +69,11 @@ export interface DraftStageProps {
   system: string;
   registryId: string | undefined;
   keepable: boolean;
-  /** A Try again of this draft is running: the old draft stays until the new one is better. */
+  /** Which try at its first draft this is (2 and on), or null for the first. */
+  attempt: number | null;
+  /** A Try again of this draft is running: this draft stays shown until the new one is settled. */
   retrying: boolean;
-  /** A Try again that did not make a better draft: said beside the bar. */
+  /** A Try again that made nothing to add, or could not run: said beside the bar. */
   tryFailed: string | null;
   keeping: boolean;
   onTryAgain: () => void;
@@ -148,7 +150,7 @@ export function DraftStage(props: DraftStageProps) {
             : "Nothing was drafted.";
 
   return (
-    <article className="bw-draft" data-testid={`build-turn-${turn.id}`} tabIndex={-1} aria-label={`Draft: ${name}`} data-state={state}>
+    <article className="bw-draft" data-testid={`build-turn-${turn.id}`} tabIndex={-1} aria-label={`Draft: ${name}${props.attempt ? `, try ${props.attempt}` : ""}`} data-state={state}>
       <div className="bw-draft__head">
         <span className={`bw-pill bw-pill--${state}`} data-testid="bw-draft-pill">
           {draftMeta(turn)}
@@ -214,8 +216,10 @@ export interface DraftInspectorProps {
   /** The id Keep saves it under (empty: one is minted), under Technical details, as every keepable result offered it. */
   exampleId: string;
   onExampleId: (id: string) => void;
-  /** This is the newest draft that passed, so a change can be asked of it (V6a's Refine). */
+  /** The draft passed, so a change can be asked of it (V6a's Refine). */
   canChange: boolean;
+  /** A change's draft: the name of the draft it was made from. */
+  changedFrom: string | null;
   /** A draft is being made: a change waits. */
   changing: boolean;
   onChange: (instruction: string) => void;
@@ -285,9 +289,14 @@ export function DraftInspector(props: DraftInspectorProps) {
       )}
       <section className="bw-field-group" aria-labelledby={`${titleId}-asked`}>
         <h3 className="bw-label" id={`${titleId}-asked`}>
-          You asked for
+          {turn.refinement ? "You asked to change it" : "You asked for"}
         </h3>
         <p className="bw-quote">{turn.prompt}</p>
+        {props.changedFrom && (
+          <p className="bw-dim" data-testid="bw-draft-source">
+            A change to “{props.changedFrom}”.
+          </p>
+        )}
       </section>
       <section className="bw-field-group" aria-labelledby={`${titleId}-made`}>
         <h3 className="bw-label" id={`${titleId}-made`}>

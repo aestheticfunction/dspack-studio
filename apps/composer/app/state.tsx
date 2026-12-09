@@ -352,7 +352,7 @@ export interface ComposerState {
   runBuild: (input: {
     goal: string;
     modelRef: string;
-    refine?: boolean;
+    refine?: boolean | number;
     intentOverride?: string;
     flowStepHint?: { flowId: string; stepId: string; title: string };
   }) => Promise<"passed" | "failed" | "vocab-gap" | "not-run">;
@@ -1521,7 +1521,9 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
     async (input: {
       goal: string;
       modelRef: string;
-      refine?: boolean;
+      /** A change to a draft: `true` changes the newest draft that passed; in the experimental build, a draft's id
+       * changes that draft (V6b's Try again repeats a change against the draft it was made from). */
+      refine?: boolean | number;
       intentOverride?: string;
       flowStepHint?: { flowId: string; stepId: string; title: string };
     }): Promise<"passed" | "failed" | "vocab-gap" | "not-run"> => {
@@ -1537,7 +1539,11 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
         return "not-run";
       }
       // Only a completed, passing turn can seed a refinement (#43).
-      const prior = input.refine ? [...buildTurns].reverse().find((t) => canRefineTurn(t.progress)) : undefined;
+      const prior = !input.refine
+        ? undefined
+        : process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && typeof input.refine === "number"
+          ? buildTurns.find((t) => t.id === input.refine && canRefineTurn(t.progress))
+          : [...buildTurns].reverse().find((t) => canRefineTurn(t.progress));
       if (input.refine && !prior) {
         setNotice("Nothing to refine yet — refinement starts from a completed build that passed its gates.");
         return "not-run";

@@ -235,12 +235,16 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
 
   /* ------------------------------------------------ drafts ------------------------------------------------ */
 
-  // Try again (V6.0 criterion 29): a new draft is made beside the old one and replaces it only when it is better; when
-  // it is not, it is discarded and the old one stays, with a sentence beside its bar. `retries` maps a new draft to the
-  // one it would replace.
+  // Try again (V6.0 criterion 29, as the owner corrected it after the V6b review): a new draft is made by repeating
+  // what made the old one, beside it. A draft that passed is never removed: when the new one passes too, both stay. A
+  // draft that did not pass, or was not drafted, gives way to a new one that could be drawn. `retries` maps a new draft
+  // to the one it repeats; `attempts` numbers the drafts made by Try again from the same first draft (that one is 1).
   const [retries, setRetries] = useState<ReadonlyMap<number, number>>(() => new Map());
-  const pendingRetry = useRef<number | null>(null);
+  const pendingRetry = useRef<{ old: number; root: number; n: number } | null>(null);
+  const [attempts, setAttempts] = useState<Readonly<Record<number, { root: number; n: number }>>>({});
   const [tryFailed, setTryFailed] = useState<ReadonlyMap<number, string>>(() => new Map());
+  // What a draft that arrives without taking focus says, once (a polite live region).
+  const [draftNews, setDraftNews] = useState("");
   // Where Keep puts each draft, and a repository project's example id for it.
   const [into, setInto] = useState<Record<number, string>>({});
   const [exampleIds, setExampleIds] = useState<Record<number, string>>({});
@@ -259,9 +263,14 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
     seen.current = buildTurns.length;
     if (!newest) return;
     if (pendingRetry.current !== null) {
-      const old = pendingRetry.current;
+      // Another try at a draft: its name and where it goes are the draft's, and the draft stays shown until it is settled.
+      const { old, root, n } = pendingRetry.current;
       pendingRetry.current = null;
       setRetries((m) => new Map(m).set(newest.id, old));
+      setAttempts((m) => ({ ...m, [newest.id]: { root, n } }));
+      const repeated = buildTurns.find((t) => t.id === old);
+      if (repeated) setDraftName(projectId, newest.id, nameOf(repeated));
+      setInto((m) => (m[old] ? { ...m, [newest.id]: m[old]! } : m));
       return;
     }
     // A change asked of a draft keeps its name and where it goes: it is the same screen, changed.
@@ -277,7 +286,8 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [buildTurns.length]);
 
-  // A Try again settles: the better draft stays.
+  // A Try again settles. Whether it is shown is the designer's: it is selected, with focus, only while they are still
+  // waiting on Try again (focus on it, or nowhere); otherwise it is announced and their place and focus stay (V6b M1).
   useEffect(() => {
     if (retries.size === 0) return;
     let next: Map<number, number> | null = null;
@@ -287,32 +297,68 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
       next ??= new Map(retries);
       next.delete(newId);
       const old = buildTurns.find((t) => t.id === oldId);
-      const better = fresh.progress.outcome === "passed" || (!!old && old.progress.outcome !== "passed" && !!fresh.progress.surface);
-      if (better || !old || isDiscarded(old)) {
-        // The new draft takes the old one's place: its name and where it goes come with it.
-        if (old) {
-          setDraftName(projectId, fresh.id, draftName(projectId, old.id, nameFromRequest(old.prompt)));
-          setInto((m) => (m[old.id] ? { ...m, [fresh.id]: m[old.id]! } : m));
-          discard(old);
-        }
+      const name = old ? nameOf(old) : nameOf(fresh);
+      const n = attempts[fresh.id]?.n ?? 2;
+      const shown = current.kind === "turn" && current.id === oldId;
+      const active = document.activeElement;
+      const waiting = !active || active === document.body || (active as HTMLElement).dataset?.testid === "bw-try-again";
+      const freshState = draftState(fresh);
+      const oldState = old && !isDiscarded(old) && !old.accepted ? draftState(old) : null;
+      const clearNote = () =>
         setTryFailed((m) => {
-          const n = new Map(m);
-          n.delete(oldId);
-          return n;
+          if (!m.has(oldId)) return m;
+          const k = new Map(m);
+          k.delete(oldId);
+          return k;
         });
-        if (current.kind === "turn" && current.id === oldId) {
-          setSel({ kind: "turn", id: fresh.id });
-          focusDraft(fresh.id);
+      const show = () => {
+        setSel({ kind: "turn", id: fresh.id });
+        focusDraft(fresh.id);
+      };
+
+      if (oldState === null) {
+        // The draft it repeats is gone (discarded or kept meanwhile): the new one is simply a draft.
+        if (shown && waiting) show();
+        else setDraftNews(`Another draft of “${name}” is ready: try ${n}.`);
+      } else if (oldState === "passed") {
+        if (freshState === "passed") {
+          // Both passed: both stay, and the designer chooses.
+          clearNote();
+          if (shown && waiting) show();
+          else setDraftNews(`Another draft of “${name}” is ready: try ${n}. It is listed under Drafts, not kept.`);
+        } else {
+          discard(fresh);
+          const what =
+            fresh.kind === "vocab-gap"
+              ? "Trying again made nothing: what you asked for needs a component the design system does not have."
+              : freshState === "refused"
+                ? "Trying again made a draft that did not pass the checks, so it was not added."
+                : "Trying again made nothing: the model could not make a screen this time.";
+          setTryFailed((m) => new Map(m).set(oldId, `${what} This draft is unchanged.`));
+          if (!shown) setDraftNews(`${what} “${name}” is unchanged.`);
+        }
+      } else if (freshState === "passed" || freshState === "refused") {
+        // The old one did not pass or was not drafted, and the new one could be drawn: it takes the old one's place, unless
+        // the designer is busy with the old one, when both stay.
+        if (shown && !waiting) {
+          setDraftNews(`Another draft of “${name}” is ready: try ${n}. It is listed under Drafts, not kept.`);
+        } else {
+          setDraftName(projectId, fresh.id, name);
+          setInto((m) => (m[oldId] ? { ...m, [fresh.id]: m[oldId]! } : m));
+          discard(old!);
+          clearNote();
+          if (shown) show();
+          else setDraftNews(`A new draft of “${name}” is ready: try ${n}. It replaces the one that ${oldState === "refused" ? "did not pass" : "was not drafted"}.`);
         }
       } else {
         discard(fresh);
-        const reason =
+        const what =
           fresh.kind === "vocab-gap"
-            ? "it needs a component the design system does not have"
-            : !fresh.progress.surface
-              ? "the model could not make a screen this time"
-              : "the new draft did not pass the checks either";
-        setTryFailed((m) => new Map(m).set(oldId, `Trying again did not make a better draft: ${reason}. This draft is unchanged.`));
+            ? "Trying again made nothing: what you asked for needs a component the design system does not have."
+            : "Trying again made nothing: the model could not make a screen this time.";
+        const kept = oldState === "unavailable" ? "Your request is kept." : "This draft is unchanged.";
+        setTryFailed((m) => new Map(m).set(oldId, `${what} ${kept}`));
+        if (!shown) setDraftNews(`${what} “${name}” is unchanged.`);
       }
     }
     if (next) setRetries(next);
@@ -335,27 +381,38 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
   const nameOf = (t: BuildTurn) => draftName(projectId, t.id, nameFromRequest(t.prompt) || "Untitled screen");
   const retryingOf = new Set(retries.values());
 
+  // Try again repeats what made the draft: a change, against the draft it was made from (with that draft's request and
+  // screen, as the change was first asked); a request, as it was asked.
   const tryAgain = (turn: BuildTurn) => {
     if (buildBusy || retryingOf.has(turn.id)) return;
+    const source = turn.refinement && turn.parentId !== undefined ? buildTurns.find((t) => t.id === turn.parentId) : undefined;
+    if (turn.refinement && !(source && canRefineTurn(source.progress))) {
+      setTryFailed((m) => new Map(m).set(turn.id, "The draft this change was made from is no longer here, so the change can’t be tried again."));
+      return;
+    }
     setTryFailed((m) => {
       const n = new Map(m);
       n.delete(turn.id);
       return n;
     });
-    pendingRetry.current = turn.id;
+    const root = attempts[turn.id]?.root ?? turn.id;
+    const n = 1 + Math.max(1, ...Object.values(attempts).filter((a) => a.root === root).map((a) => a.n));
+    pendingRetry.current = { old: turn.id, root, n };
     const modelRef = selectableModels.includes(turn.modelRef) ? turn.modelRef : activeModel;
-    void runBuild({ goal: turn.prompt, modelRef, ...(turn.intent ? { intentOverride: turn.intent } : {}) }).then((outcome) => {
-      if (outcome === "not-run" && pendingRetry.current === turn.id) pendingRetry.current = null;
+    const run = source
+      ? runBuild({ goal: turn.prompt, modelRef, refine: source.id })
+      : runBuild({ goal: turn.prompt, modelRef, ...(turn.intent ? { intentOverride: turn.intent } : {}) });
+    void run.then((outcome) => {
+      if (outcome === "not-run" && pendingRetry.current?.old === turn.id) pendingRetry.current = null;
     });
   };
 
-  // Ask for a change (V6a's Refine, kept): Composer applies the words to the newest draft that passed, so it is offered on
-  // that draft only. The change is a new draft; the one it came from stays as it is until kept or discarded.
-  const refinable = [...buildTurns].reverse().find((t) => canRefineTurn(t.progress));
+  // Ask for a change (V6a's Refine, kept): offered on every draft that passed, and applied to that draft. The change is a
+  // new draft; the one it came from stays as it is until kept or discarded.
   const askChange = (turn: BuildTurn, instruction: string) => {
-    if (buildBusy || refinable?.id !== turn.id) return;
+    if (buildBusy || !canRefineTurn(turn.progress)) return;
     const modelRef = selectableModels.includes(turn.modelRef) ? turn.modelRef : activeModel;
-    void runBuild({ goal: instruction, modelRef, refine: true });
+    void runBuild({ goal: instruction, modelRef, refine: turn.id });
   };
 
   const keep = async (turn: BuildTurn) => {
@@ -611,13 +668,28 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
   const uniqueName = useCallback((name: string) => uniqueJourneyName(name, flows.map((f) => f.name)), [flows]);
   const isCurrent = (s: Selection) => JSON.stringify(s.kind === "journey" ? { k: s.kind, id: s.id } : s) === JSON.stringify(current.kind === "journey" ? { k: current.kind, id: current.id } : current);
 
-  // A draft's row says only what is unusual about it: still drafting, not drafted, or did not pass.
+  // A draft's row says only what is unusual about it: still drafting, not drafted, or did not pass; then which try it is,
+  // and the change it was asked for, so drafts of the same screen are told apart (V6b M1).
   const draftStatus = (t: BuildTurn) => {
     const state = draftState(t);
-    if (state === "drafting") return "Drafting…";
-    if (state === "unavailable") return "Not drafted";
-    if (state === "refused") return "Did not pass";
-    return alreadyKept(t, contract) ? "Already one of this project’s screens" : "";
+    const status =
+      state === "drafting"
+        ? "Drafting…"
+        : state === "unavailable"
+          ? "Not drafted"
+          : state === "refused"
+            ? "Did not pass"
+            : alreadyKept(t, contract)
+              ? "Already one of this project’s screens"
+              : "";
+    const attempt = attempts[t.id] ? `Try ${attempts[t.id]!.n}` : "";
+    const change = t.refinement ? `Changed: ${t.prompt}` : "";
+    return [status, attempt, change].filter(Boolean).join(" · ");
+  };
+  /** The name of the draft a change was made from. */
+  const changedFrom = (t: BuildTurn) => {
+    const source = t.refinement && t.parentId !== undefined ? buildTurns.find((s) => s.id === t.parentId) : undefined;
+    return source ? nameOf(source) : null;
   };
 
   const sentences = (
@@ -699,7 +771,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
                   }}
                   data-testid={`bw-unkept-${t.id}`}
                 >
-                  <span className="bw-item__name">{draftState(t) === "unavailable" ? t.prompt : nameOf(t)}</span>
+                  <span className="bw-item__name">{draftState(t) === "unavailable" && !t.refinement ? t.prompt : nameOf(t)}</span>
                   {draftStatus(t) && <span className="bw-item__meta">{draftStatus(t)}</span>}
                 </button>
               </li>
@@ -871,6 +943,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
           system={system}
           registryId={registryId}
           keepable={keepable(draft, contract)}
+          attempt={attempts[draft.id]?.n ?? null}
           retrying={retryingOf.has(draft.id)}
           tryFailed={tryFailed.get(draft.id) ?? null}
           keeping={keeping === draft.id}
@@ -977,7 +1050,8 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
           onInto={(key) => setInto((m) => ({ ...m, [draft.id]: key }))}
           exampleId={exampleIds[draft.id] ?? ""}
           onExampleId={(id) => setExampleIds((m) => ({ ...m, [draft.id]: id }))}
-          canChange={refinable?.id === draft.id && !isDiscarded(draft) && !draft.accepted}
+          canChange={canRefineTurn(draft.progress) && !isDiscarded(draft) && !draft.accepted}
+          changedFrom={changedFrom(draft)}
           changing={buildBusy}
           onChange={(instruction) => askChange(draft, instruction)}
         />
@@ -1199,6 +1273,14 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
         createPortal(
           <p className="bw-sr" role="status" aria-live="polite" data-testid="build-tour-live">
             {tour ? `Guided first build, step ${tour.step} of 3: ${tourWords[tour.step].title}` : ""}
+          </p>,
+          document.body,
+        )}
+      {/* A draft that arrives without being shown says so here, and takes no focus (V6b M1). */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <p className="bw-sr" role="status" aria-live="polite" data-testid="bw-draft-live">
+            {draftNews}
           </p>,
           document.body,
         )}
