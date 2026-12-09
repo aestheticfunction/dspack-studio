@@ -16,6 +16,9 @@
  *   replaces a failure that was not dismissed, the failure is held here and stays on screen above the new one, until the
  *   person dismisses it or leaves it behind by choosing a destination from the bar (V3). A refusal is the answer to one
  *   attempt, and the next attempt's answer replaces it, as before.
+ * - **V6b: a failure is resolved by its own operation only.** A notice may name the operation it belongs to (its
+ *   subject, "keep:3"). A later success of that same operation clears the failure it raised; a success of anything else
+ *   leaves it on screen.
  *
  * The toast never stands in the way: presses pass through it to what is under it, except on its one button. Escape in
  * it puts focus back where it was before the toast.
@@ -71,20 +74,27 @@ function headline(text: string, kind: NoticeKind | null) {
 interface Held {
   text: string;
   kind: NoticeKind | null;
+  subject: string | null;
 }
 
+const succeeded = (kind: NoticeKind | null) => kind === "confirmation" || kind === "fact";
+
 export function Notices({ left, departures, view }: NoticesProps) {
-  const { notice, noticeKind, dismissNotice, activeProject } = useComposer();
+  const { notice, noticeKind, noticeSubject, dismissNotice, activeProject } = useComposer();
   // Failures another notice replaced before they were dismissed, oldest first.
   const [held, setHeld] = useState<Held[]>([]);
   const previous = useRef<Held | null>(null);
   useEffect(() => {
     const was = previous.current;
-    previous.current = notice ? { text: notice, kind: noticeKind } : null;
+    previous.current = notice ? { text: notice, kind: noticeKind, subject: noticeSubject } : null;
+    // V6b: a success clears the failures its own operation raised, and only those.
+    const resolves = notice !== null && succeeded(noticeKind) && noticeSubject !== null ? noticeSubject : null;
+    if (resolves !== null) setHeld((h) => h.filter((x) => x.subject !== resolves));
     // Cleared (dismissed, or resolved by the application) or not a failure: nothing to hold.
     if (!was || was.kind !== "failure" || notice === null || notice === was.text) return;
+    if (resolves !== null && was.subject === resolves) return;
     setHeld((h) => [...h.filter((x) => x.text !== was.text), was]);
-  }, [notice, noticeKind]);
+  }, [notice, noticeKind, noticeSubject]);
   // Choosing a destination from the bar leaves what was on screen behind (V3): the notice, and the failures held with it.
   const departed = useRef(departures);
   useEffect(() => {

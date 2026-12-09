@@ -100,7 +100,8 @@ test.describe("V6b criteria 1, 2 and 6: a draft artboard with one Keep", () => {
     // The list's row names the draft; it has no Keep or Discard of its own.
     await expect(page.getByTestId("bw-unkept")).toContainText("Drafts · not kept");
     await expect(page.getByTestId("bw-unkept-1")).toContainText("Expense report for approval");
-    await expect(page.locator('[data-testid^="bw-keep-"], [data-testid^="bw-discard-"]')).toHaveCount(0);
+    // The list's rows decide nothing: no Keep or Discard in them (the stage's Keep bar is the one place).
+    await expect(page.getByTestId("bw-list").locator('[data-testid^="bw-keep-"], [data-testid^="bw-discard-"]')).toHaveCount(0);
 
     // The Inspector: Keep it as, under a name proposed from the request.
     const inspector = page.getByTestId("bw-inspector");
@@ -183,11 +184,14 @@ test("3: a refused draft offers no Keep, leads with why, keeps the gate under Te
   const firstSection = inspector.locator("section").first();
   await expect(firstSection).toHaveAttribute("data-testid", "bw-draft-why");
   await expect(firstSection).toContainText("Why it can’t be kept");
-  // The gate's code is only under Technical details.
-  expect(await inspector.innerText()).not.toMatch(/\bA3\b/);
-  expect(await page.getByTestId("bw-stage").innerText()).not.toMatch(/\bA3\b/);
-  await inspector.getByText("Technical details").click();
-  await expect(inspector.getByTestId("bw-draft-gates")).toContainText("A3");
+  // This draft passes governance and is refused by the emitter (a breadcrumb the profile cannot represent): the refusal's
+  // own words and path are only under Technical details.
+  const technical = /casualty|cannot-represent|\$\.root|Stopped at emit/;
+  expect(await inspector.innerText()).not.toMatch(technical);
+  expect(await page.getByTestId("bw-stage").innerText()).not.toMatch(technical);
+  await inspector.locator("summary", { hasText: "Technical details" }).click();
+  await expect(inspector.getByTestId("bw-draft-gates")).toContainText("Stopped at emit");
+  await expect(inspector.getByTestId("bw-draft-gates")).toContainText("breadcrumb");
 });
 
 /* --------------------------------------- criterion 29, and Try again --------------------------------------- */
@@ -294,7 +298,8 @@ test.describe("V6b criterion 5: no model, no dead ends", () => {
     await start(page);
     const id = await newProject(page, "My copy");
     const makeMine = async () => {
-      await page.getByTestId("bw-examples").locator("summary").click();
+      // The examples' disclosure stays as it was left: open it only if it is closed.
+      if (!(await page.getByTestId("bw-examples").evaluate((d) => (d as HTMLDetailsElement).open))) await page.getByTestId("bw-examples").locator("summary").click();
       await page.getByTestId("bw-example-ex.notification-preferences").click();
       await page.getByTestId("bw-make-mine").click();
       await expect(page.getByTestId("bw-make-mine-name")).toBeFocused();
@@ -495,7 +500,13 @@ test("25: on a phone the Keep bar is in view and covers neither the artboard's e
   await page.getByTestId("bw-try-again").focus();
   const tryBox = await page.getByTestId("bw-try-again").boundingBox();
   expect(tryBox!.y + tryBox!.height).toBeLessThanOrEqual(844);
-  await expect(page.getByTestId("toast")).toHaveCount(0);
+  // A toast (here, the project's "Opened" confirmation) sits above the bar, never over it.
+  const toast = page.getByTestId("toast");
+  if (await toast.count()) {
+    const toastBox = await toast.boundingBox();
+    const barBox = await bar.boundingBox();
+    expect(toastBox!.y + toastBox!.height).toBeLessThanOrEqual(barBox!.y + 1);
+  }
 });
 
 /* ------------------------------------------------ R4 and R7 ------------------------------------------------ */

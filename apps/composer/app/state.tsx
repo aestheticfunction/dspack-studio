@@ -243,8 +243,15 @@ export interface ComposerState {
    * dismissed. No kind is the safe default, a notice that stays. The default build ignores it.
    */
   noticeKind: NoticeKind | null;
+  /**
+   * V6b (V6.0 section 9): the operation a notice belongs to ("keep:3"), so the experimental build clears a held failure
+   * only when that same operation later succeeds. The default build ignores it.
+   */
+  noticeSubject: string | null;
   /** Clear the notice: the experimental build's Dismiss, and the toast leaving. */
   dismissNotice: () => void;
+  /** V6b: give the notice from the experimental workspace, with its kind and the operation it belongs to. */
+  notify: (text: string, kind?: NoticeKind, subject?: string) => void;
   selected: string | null; // contract component id
   setSelected: (id: string | null) => void;
   connect: (path: string) => Promise<void>;
@@ -352,7 +359,8 @@ export interface ComposerState {
   /** Accept a turn as a worked example; the agent mints the id (#42). An
    *  optional flow-step binding re-points that step at the minted id (P4) —
    *  a STALE binding never fails the accept, it is reported in the notice. */
-  acceptBuildTurn: (turnId: number, exampleId?: string, intoFlowStep?: StepBinding) => Promise<void>;
+  /** V6b: `name`, when given, is the name the screen is kept under (the draft's Inspector); otherwise it is named as before. */
+  acceptBuildTurn: (turnId: number, exampleId?: string, intoFlowStep?: StepBinding, name?: string) => Promise<void>;
   clearBuildThread: () => void;
   /** "Build a flow" composition, held above the view so navigating away and
    *  back does not destroy an in-progress plan (see FlowComposition). */
@@ -407,11 +415,15 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
   const [busy, setBusy] = useState<string | null>(null);
   const [notice, setNoticeText] = useState<string | null>(null);
   const [noticeKind, setNoticeKind] = useState<NoticeKind | null>(null);
-  const setNotice = useCallback((text: string | null, kind?: NoticeKind) => {
+  const [noticeSubject, setNoticeSubject] = useState<string | null>(null);
+  const setNotice = useCallback((text: string | null, kind?: NoticeKind, subject?: string) => {
     setNoticeText(text);
     setNoticeKind(text === null ? null : (kind ?? null));
+    setNoticeSubject(text === null ? null : (subject ?? null));
   }, []);
   const dismissNotice = useCallback(() => setNotice(null), [setNotice]);
+  const notify = useCallback((text: string, kind?: NoticeKind, subject?: string) => setNotice(text, kind, subject), [setNotice]);
+  const setProjectNotice = setNotice;
   const [selected, setSelected] = useState<string | null>(null);
   const [extraSurfaces, setExtraSurfaces] = useState<Array<{ name: string; surface: unknown }>>([]);
   // The open project's flows (P4). Loaded per project id beside the examples
@@ -1773,8 +1785,12 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
    * format — and immediately joins that intent's few-shot corpus.
    */
   const acceptBuildTurn = useCallback(
-    async (turnId: number, exampleId?: string, intoFlowStep?: StepBinding) => {
+    async (turnId: number, exampleId?: string, intoFlowStep?: StepBinding, keptName?: string) => {
       if (!contract || decisionLock.current) return;
+      // V6b: every notice this acceptance gives belongs to it, so a failure it raised is cleared only by its own success.
+      const keeping = `keep:${turnId}`;
+      const setNotice = (text: string | null, kind?: NoticeKind) => setProjectNotice(text, kind, keeping);
+      const named = keptName?.trim() ? keptName.trim().slice(0, 80) : undefined;
       const turn = buildTurns.find((t) => t.id === turnId);
       if (!turn?.progress.surface || turn.progress.outcome !== "passed") {
         setNotice("Only a fully completed, gate-green run can be accepted.");
@@ -1878,7 +1894,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
           // The surface's TITLE is the goal that produced it — what a person
           // reads in Preview, Surfaces, and flow pickers. Provenance is not
           // lost: the minted `ex.chat-N` id carries it (B7).
-          const entry: ExampleEntry = recorded(id);
+          const entry: ExampleEntry = named ? { ...recorded(id), name: named } : recorded(id);
           const doc = structuredClone(contract);
           doc.examples = [...(((doc.examples as ExampleEntry[] | undefined) ?? []) as ExampleEntry[]), entry];
           await saveContract(doc);
@@ -1912,6 +1928,11 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
               t.id === turnId ? { ...t, accepted: id, acceptFindings: undefined, ...(bound.stepTitle ? { acceptedIntoStep: bound.stepTitle } : {}) } : t,
             ),
           );
+          // V6b: a kept draft is confirmed by its name (a toast); into a step, it says which. A binding that failed stays.
+          if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && activeProjectId && (!bound.note || bound.stepTitle)) {
+            setNotice(`Kept “${entry.name}”${bound.stepTitle ? `, now step “${bound.stepTitle}”` : ""}. It is one of your screens now, and context the next build learns from.`, "confirmation");
+            return;
+          }
           setNotice(
             (activeProjectId
               ? process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1"
@@ -1931,7 +1952,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
         const chosen = exampleId?.trim() ?? "";
         const identity = chosen || turn.acceptIdentity || nextChatExampleId(examplesOf(contractRef.current).map((e) => String(e.id)));
         setBuildTurns((prev) => prev.map((t) => (t.id === turnId ? { ...t, acceptIdentity: identity } : t)));
-        const { id: _unused, ...fields } = recorded(identity);
+        const { id: _unused, ...fields } = named ? { ...recorded(identity), name: named } : recorded(identity);
         const sent = { id: identity, ...fields, surface: turn.progress.surface as Record<string, unknown> }; // the goal IS the surface's title (B7)
         // The example exactly as the agent writes it (apps/agent/src/project.ts exampleEntry).
         const intended: Record<string, unknown> = {
@@ -1943,6 +1964,8 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
           surface: sent.surface,
         };
         const label = `accepting '${identity}'`;
+        // V6b (L2): the experimental build's progress names the screen, not its id.
+        const saying = process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? `Saving “${String(sent.name ?? identity)}”…` : `Saving: ${label}…`;
         const finish = async (savedName: string | undefined) => {
           const bound = await bindStep(identity);
           setBuildTurns((prev) =>
@@ -1950,6 +1973,10 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
               t.id === turnId ? { ...t, accepted: identity, acceptFindings: undefined, ...(bound.stepTitle ? { acceptedIntoStep: bound.stepTitle } : {}) } : t,
             ),
           );
+          if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && (!bound.note || bound.stepTitle)) {
+            setNotice(`Kept “${savedName ?? identity}”${bound.stepTitle ? `, now step “${bound.stepTitle}”` : ""}. It is one of your screens now, in your repository.`, "confirmation");
+            return;
+          }
           setNotice(
             (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1"
               ? `Saved “${savedName ?? identity}” to your repository — it is one of your screens now, and context the next build learns from.`
@@ -1958,7 +1985,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
             bound.note ? undefined : "confirmation",
           );
         };
-        setNotice(`Saving: ${label}…`, "progress");
+        setNotice(saying, "progress");
         const accepted = await persistThroughAgent({
           label,
           send: (opId) => agentSaveExample(projectPath, sent as never, opId),
@@ -2070,7 +2097,9 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
       busy,
       notice,
       noticeKind,
+      noticeSubject,
       dismissNotice,
+      notify,
       selected,
       setSelected,
       connect,
@@ -2127,7 +2156,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
       experimental,
       setExperimental,
     }),
-    [mode, agentUp, projectPath, manifest, contract, profile, ledger, rediscovery, emit, validate, busy, notice, noticeKind, dismissNotice, selected, connect, referenceId, loadReference, referenceExampleIds, projects, activeProject, newProject, openProject, closeProject, renameProject, duplicateProject, deleteProject, importProject, exportProject, blockProvenanceFor, openExample, exampleProject, duplicateExample, discover, rediscover, saveContract, unconfirmed, checkSavedState, saveProfile, resolveDeletion, resolveConflict, clearTombstone, acceptFreshFact, runEmit, runValidate, flows, saveFlows, buildTurns, buildBusy, buildModels, selectableModels, generationAvailability, activeModel, setActiveModel, providerConfig, storedProviders, openaiKey, configureLocalProvider, readiness, runBuild, acceptBuildTurn, clearBuildThread, flowComposition, experimental, setExperimental],
+    [mode, agentUp, projectPath, manifest, contract, profile, ledger, rediscovery, emit, validate, busy, notice, noticeKind, noticeSubject, dismissNotice, notify, selected, connect, referenceId, loadReference, referenceExampleIds, projects, activeProject, newProject, openProject, closeProject, renameProject, duplicateProject, deleteProject, importProject, exportProject, blockProvenanceFor, openExample, exampleProject, duplicateExample, discover, rediscover, saveContract, unconfirmed, checkSavedState, saveProfile, resolveDeletion, resolveConflict, clearTombstone, acceptFreshFact, runEmit, runValidate, flows, saveFlows, buildTurns, buildBusy, buildModels, selectableModels, generationAvailability, activeModel, setActiveModel, providerConfig, storedProviders, openaiKey, configureLocalProvider, readiness, runBuild, acceptBuildTurn, clearBuildThread, flowComposition, experimental, setExperimental],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

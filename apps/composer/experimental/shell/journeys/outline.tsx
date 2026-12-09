@@ -1,0 +1,289 @@
+"use client";
+
+/**
+ * V6b: a journey's outline on the stage (docs/repositioning/d1-publication/v6/V6.0.md, sections 3.5 and 4; criterion
+ * 5). An outline is several steps in order, each a title, a sentence and a purpose, written by the planner or in
+ * advance for the design system. The designer edits it here before anything is created.
+ *
+ * - **With no model,** each step is shown the design system's example closest to its words, when one is close enough
+ *   (suggest.ts): "Suggested example · shadcn/ui", with **Change…** beside it. A step that no example is close to waits,
+ *   and says so: an unrelated example is never put in a step to make the journey look complete. A step's screen can
+ *   also be chosen by hand, or a suggestion declined.
+ * - **With a model,** steps without a chosen screen are drafted one at a time once the journey is created; each draft
+ *   joins Not kept and goes into its step when kept.
+ * - **Create the journey** saves it through the project's one flow funnel (`saveFlows`). Suggested examples are put in
+ *   their steps as the examples themselves, never copied; their cards say "Suggested example" for the session.
+ *
+ * Nothing here makes a draft without a model: a no-model outline creates a journey of examples and waiting steps.
+ */
+import { useId, useMemo, useRef, useState } from "react";
+import { describeCalls, flowPlanSourceNote, intentLabel, type FlowPlan } from "@dspack-studio/composer-core";
+import { mintStepId, nextFlowId } from "../../../app/flows";
+import { useComposer } from "../../../app/state";
+import { stepSpacingMs } from "../../../app/views/build-view";
+import { LazyThumb } from "./canvas";
+import { ScreenPicker } from "./picker";
+import type { Screens } from "./screens";
+import { markSuggested } from "./session";
+import { closeExample, type Candidate } from "./suggest";
+
+/** An outline step, with the screen the designer chose for it: an id, `null` to leave it waiting, or none chosen. */
+type OutlineStep = FlowPlan["steps"][number] & { chosen?: string | null };
+
+const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+export interface OutlineStageProps {
+  system: string;
+  screens: Screens;
+  registryId: string | undefined;
+  makesDrafts: boolean;
+  /** A journey's name made unique among the project's (V5.0 D5). */
+  uniqueName: (name: string) => string;
+  onCreated: (flowId: string) => void;
+  onDiscard: () => void;
+  headingRef: React.RefObject<HTMLHeadingElement | null>;
+}
+
+export function OutlineStage({ system, screens, registryId, makesDrafts, uniqueName, onCreated, onDiscard, headingRef }: OutlineStageProps) {
+  const { contract, flows, saveFlows, runBuild, activeModel, buildBusy, flowComposition, setFlowComposition, activeProject, notify } = useComposer();
+  const ids = useId();
+  const [creating, setCreating] = useState(false);
+  const [picking, setPicking] = useState<number | null>(null);
+  const pickButtons = useRef<Array<HTMLButtonElement | null>>([]);
+  const plan = flowComposition.plan;
+  const steps = (plan?.steps ?? []) as OutlineStep[];
+  const intents = useMemo(() => ((contract?.intents ?? []) as Array<{ id: string }>).map((i) => i.id), [contract]);
+  const purpose = (id: string) => intentLabel((contract ?? {}) as Record<string, unknown>, id);
+  const candidates = useMemo<Candidate[]>(
+    () => screens.examples.map((s) => ({ id: s.id, name: s.name, intent: s.intent, ...(s.prompt ? { prompt: s.prompt } : {}), drawable: s.drawn.ok })),
+    [screens.examples],
+  );
+
+  const setPlan = (next: (p: FlowPlan) => FlowPlan) => setFlowComposition((c) => ({ ...c, plan: c.plan ? next(c.plan) : c.plan }));
+  const patch = (at: number, change: Partial<OutlineStep>) => setPlan((p) => ({ ...p, steps: p.steps.map((s, i) => (i === at ? { ...s, ...change } : s)) }));
+  const move = (at: number, delta: -1 | 1) =>
+    setPlan((p) => {
+      const to = at + delta;
+      if (to < 0 || to >= p.steps.length) return p;
+      const next = p.steps.slice();
+      [next[at], next[to]] = [next[to]!, next[at]!];
+      return { ...p, steps: next };
+    });
+  const remove = (at: number) => setPlan((p) => ({ ...p, steps: p.steps.filter((_, i) => i !== at) }));
+  const add = () => setPlan((p) => ({ ...p, steps: [...p.steps, { title: `Step ${p.steps.length + 1}`, goal: "", intent: intents[0] ?? "" }] }));
+
+  /** What a step gets: the screen chosen for it, else (with no model) the closest example, else nothing. */
+  const pickFor = (s: OutlineStep): { id: string; suggested: boolean } | null => {
+    if (s.chosen !== undefined) return s.chosen ? { id: s.chosen, suggested: false } : null;
+    if (makesDrafts) return null;
+    const close = closeExample(`${s.title} ${s.goal}`, candidates);
+    return close ? { id: close.id, suggested: true } : null;
+  };
+
+  if (!plan) return null;
+  const busy = creating || buildBusy;
+
+  const create = async () => {
+    if (busy || steps.length === 0) return;
+    setCreating(true);
+    try {
+      const flowId = nextFlowId(flows.map((f) => f.id));
+      const taken = new Set<string>();
+      const picks = steps.map(pickFor);
+      const flowSteps = steps.map((s, i) => {
+        const id = mintStepId(s.title, taken);
+        taken.add(id);
+        // V5.0 D4: the outline's sentence for a step is kept while it waits for its screen and after.
+        const description = s.goal.trim().slice(0, 240);
+        return { id, title: s.title, surfaceId: picks[i]?.id ?? "", ...(description ? { description } : {}) };
+      });
+      const name = uniqueName(plan.name.trim() || "Untitled journey");
+      const created = await saveFlows([...flows, { id: flowId, name, description: flowComposition.goal.trim().slice(0, 240), steps: flowSteps }]);
+      if (!created.saved) return;
+      markSuggested(
+        activeProject?.id,
+        flowId,
+        flowSteps.filter((_, i) => picks[i]?.suggested).map((s) => s.id),
+      );
+      const toDraft = makesDrafts ? steps.map((s, i) => ({ s, i })).filter(({ i }) => !picks[i]) : [];
+      const stepIds = flowSteps.map((s) => s.id);
+      setFlowComposition((c) => ({ ...c, plan: null, build: toDraft.length ? { flowId, stepIds, running: true, at: 0 } : null }));
+      onCreated(flowId);
+      const subject = `outline:${flowId}`;
+      for (let n = 0; n < toDraft.length; n++) {
+        const { s, i } = toDraft[n]!;
+        if (n > 0 && stepSpacingMs(activeModel) > 0) await sleep(stepSpacingMs(activeModel));
+        notify(`Drafting step ${i + 1} of “${name}”…`, "progress", subject);
+        setFlowComposition((c) => (c.build ? { ...c, build: { ...c.build, at: i } } : c));
+        const outcome = await runBuild({ goal: s.goal.trim() || s.title, modelRef: activeModel, intentOverride: s.intent, flowStepHint: { flowId, stepId: stepIds[i]!, title: s.title } });
+        if (outcome !== "passed") {
+          notify(`Step ${i + 1} of “${name}” was not drafted, so the rest wait. Each waiting step can be drafted from the journey.`, "failure", subject);
+          break;
+        }
+        if (n === toDraft.length - 1) notify(`The steps of “${name}” are drafted. Keep each draft from the list; it goes into its step.`, "fact", subject);
+      }
+      setFlowComposition((c) => (c.build ? { ...c, build: { ...c.build, running: false, at: null } } : c));
+    } finally {
+      setCreating(false);
+    }
+  };
+
+  return (
+    <section className="bw-plan" data-testid="flow-plan-editor" aria-labelledby={`${ids}-h`}>
+      <div className="bw-plan__head">
+        <h2 className="bw-plan__h" id={`${ids}-h`} tabIndex={-1} ref={headingRef}>
+          The journey’s outline
+        </h2>
+        <p className="bw-hint" data-testid="flow-plan-source">
+          {flowPlanSourceNote(plan, flowComposition.planCalls)}
+        </p>
+        {flowComposition.planCalls && flowComposition.planCalls.length > 0 && (
+          <p className="bw-hint bw-mono" data-testid="flow-plan-receipt">
+            {describeCalls(flowComposition.planCalls)}
+          </p>
+        )}
+      </div>
+      <label className="bw-field bw-plan__name">
+        <span className="bw-label">Journey name</span>
+        <input className="bw-input" value={plan.name} onChange={(e) => setPlan((p) => ({ ...p, name: e.target.value }))} disabled={busy} data-testid="flow-plan-name" />
+      </label>
+      <ol className="bw-plan__steps">
+        {steps.map((step, i) => {
+          const pick = pickFor(step);
+          const screen = pick ? screens.byId.get(pick.id) ?? null : null;
+          return (
+            <li key={i} className="bw-ostep">
+              <span className="bw-ostep__n" aria-hidden="true">
+                {i + 1}
+              </span>
+              <div className="bw-ostep__fields">
+                <input className="bw-input bw-ostep__title" value={step.title} onChange={(e) => patch(i, { title: e.target.value })} disabled={busy} aria-label={`Step ${i + 1} title`} data-testid={`flow-plan-title-${i}`} />
+                <input className="bw-input" value={step.goal} onChange={(e) => patch(i, { goal: e.target.value })} disabled={busy} placeholder="What this step is for, in your words" aria-label={`Step ${i + 1} sentence`} data-testid={`flow-plan-goal-${i}`} />
+                <select className="bw-input" value={step.intent} onChange={(e) => patch(i, { intent: e.target.value })} disabled={busy} aria-label={`Step ${i + 1} purpose`} data-testid={`flow-plan-intent-${i}`}>
+                  {intents.map((id) => (
+                    <option key={id} value={id}>
+                      {purpose(id)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="bw-ostep__actions">
+                <button type="button" className="bw-tool bw-tool--icon" aria-disabled={i === 0 || busy || undefined} onClick={() => i > 0 && !busy && move(i, -1)} aria-label={`Move step ${i + 1} earlier`} title="Move earlier" data-testid={`flow-plan-up-${i}`}>
+                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+                    <path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                  </svg>
+                </button>
+                <button type="button" className="bw-tool bw-tool--icon" aria-disabled={i === steps.length - 1 || busy || undefined} onClick={() => i < steps.length - 1 && !busy && move(i, 1)} aria-label={`Move step ${i + 1} later`} title="Move later" data-testid={`flow-plan-down-${i}`}>
+                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+                    <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                  </svg>
+                </button>
+                <button type="button" className="bw-tool bw-tool--icon bw-danger" aria-disabled={busy || undefined} onClick={() => !busy && remove(i)} aria-label={`Remove step ${i + 1}`} title="Remove" data-testid={`flow-plan-remove-${i}`}>
+                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+                    <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                  </svg>
+                </button>
+              </div>
+              <div className="bw-ostep__screen">
+                {screen ? (
+                  <>
+                    <div className="bw-ostep__pick" data-testid={pick!.suggested ? `flow-plan-suggested-${i}` : `flow-plan-chosen-${i}`}>
+                      <span className="bw-ostep__thumb">
+                        <LazyThumb drawn={screen.drawn} registryId={registryId} />
+                      </span>
+                      <span className="bw-item__text">
+                        <span className="bw-item__name">{screen.name}</span>
+                        <span className="bw-item__meta">{pick!.suggested ? `Suggested example · ${system}` : screen.reference ? `Example · ${system}` : "Screen"}</span>
+                      </span>
+                    </div>
+                    <button
+                      ref={(el) => {
+                        pickButtons.current[i] = el;
+                      }}
+                      type="button"
+                      className="sh-btn sh-btn--quiet"
+                      aria-label={`Change the screen for step ${i + 1}`}
+                      onClick={() => setPicking(i)}
+                      disabled={busy}
+                      data-testid={`flow-plan-change-${i}`}
+                    >
+                      Change…
+                    </button>
+                    <button type="button" className="sh-btn sh-btn--quiet" aria-label={`Leave step ${i + 1} waiting`} onClick={() => patch(i, { chosen: null })} disabled={busy} data-testid={`flow-plan-wait-${i}`}>
+                      Leave it waiting
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <div className="bw-ostep__wait">
+                      {makesDrafts && step.chosen === undefined ? (
+                        <p className="bw-ostep__words" data-testid={`flow-plan-drafted-${i}`}>
+                          Drafted when the journey is created
+                        </p>
+                      ) : step.chosen === null ? (
+                        <p className="bw-ostep__words" data-testid={`flow-plan-waiting-${i}`}>
+                          Waits for its screen
+                        </p>
+                      ) : (
+                        <>
+                          <p className="bw-ostep__words" data-testid={`flow-plan-waiting-${i}`}>
+                            No example is close to “{step.title}”
+                          </p>
+                          <p className="bw-hint">It waits for its screen. Choose one now, or later from the journey.</p>
+                        </>
+                      )}
+                    </div>
+                    <button
+                      ref={(el) => {
+                        pickButtons.current[i] = el;
+                      }}
+                      type="button"
+                      className="sh-btn sh-btn--quiet"
+                      aria-label={`Choose a screen for step ${i + 1}`}
+                      onClick={() => setPicking(i)}
+                      disabled={busy}
+                      data-testid={`flow-plan-choose-${i}`}
+                    >
+                      Choose a screen…
+                    </button>
+                  </>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+      <div className="bw-plan__foot">
+        <button type="button" className="sh-btn sh-btn--quiet" onClick={add} disabled={busy} data-testid="flow-plan-add">
+          Add a step
+        </button>
+        <span className="bw-spacer" />
+        <button type="button" className="sh-btn sh-btn--quiet" onClick={onDiscard} disabled={busy} data-testid="flow-plan-discard">
+          Discard the outline
+        </button>
+        <button type="button" className="sh-btn sh-btn--primary" aria-disabled={steps.length === 0 || busy || undefined} onClick={() => void create()} data-testid="flow-plan-accept">
+          {busy ? "Creating…" : makesDrafts && steps.some((s) => !pickFor(s)) ? "Create the journey and draft its steps" : "Create the journey"}
+        </button>
+      </div>
+      {picking !== null && (
+        <ScreenPicker
+          title={`Choose a screen for step ${picking + 1}`}
+          screens={screens}
+          registryId={registryId}
+          currentId={pickFor(steps[picking]!)?.id}
+          onPick={(id) => {
+            const at = picking;
+            setPicking(null);
+            patch(at, { chosen: id });
+            requestAnimationFrame(() => pickButtons.current[at]?.focus());
+          }}
+          onCancel={() => {
+            const at = picking;
+            setPicking(null);
+            requestAnimationFrame(() => pickButtons.current[at]?.focus());
+          }}
+        />
+      )}
+    </section>
+  );
+}

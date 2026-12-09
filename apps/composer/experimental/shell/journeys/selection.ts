@@ -7,7 +7,9 @@ export type Selection =
   | { kind: "turn"; id: number }
   | { kind: "screen"; id: string }
   | { kind: "example"; id: string }
-  | { kind: "journey"; id: string; at: number };
+  | { kind: "journey"; id: string; at: number }
+  /** V6b: the journey's outline, edited on the stage before the journey is created. */
+  | { kind: "outline" };
 
 export type Stop = "overview" | "storyboard" | "screen";
 export type Mode = "edit" | "walk";

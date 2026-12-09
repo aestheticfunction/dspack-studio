@@ -5,14 +5,20 @@
  * "Example" for one of the design system's, "Step 7 · in Bring a new customer on board" for a step. Identifiers and
  * rule names stay under Technical details.
  *
- * A screen's Inspector names every step that uses it and keeps V4.1's bridge to Compositions; there is no conversion
- * (V5-6 is not built). Removing a screen asks once, in place, naming its uses; the steps keep their words.
+ * A screen's Inspector names every step that uses it, as links that open the journey on that step and tell
+ * same-named journeys apart (V6b, criterion 7). A kept screen's Reuse section starts a composition from it in
+ * Compositions; there is no conversion and nothing says there will be (V6.0 section 5). A copy of an example names
+ * the example it came from. Removing a screen asks once, in place, naming its uses; the steps keep their words.
  */
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { replayRootOf } from "@dspack-studio/composer-core";
 import type { Flow, FlowStep } from "@dspack-studio/composer-core";
 import { useComposer } from "../../../app/state";
 import { LazyThumb, drawnAs, refusalWords } from "./canvas";
-import { journeyNameTaken, movesOnRows, patchStep, quoted, removalSentence, stepState, titleShown, usedIn, type Use } from "./model";
+import { journeyNameTaken, movesOnRows, patchStep, quoted, removalSentence, stepState, titleShown, useLabel, usedIn, type Use } from "./model";
+import { startCompositionFrom } from "../places";
+import { unmarkSuggested } from "./session";
+import { StepSource } from "./source";
 import { ScreenPicker } from "./picker";
 import type { Screen, Screens } from "./screens";
 import type { Selection } from "./selection";
@@ -27,8 +33,11 @@ export interface InspectorProps {
   onChoose: (s: Selection) => void;
   onNavigate: (view: string) => void;
   onClose?: () => void;
-  onBuildForStep: (flowId: string, stepId: string, sentence: string) => void;
+  /** V6b: drafting a waiting step's screen; absent with no model, where a step's screen is chosen instead. */
+  onBuildForStep?: (flowId: string, stepId: string, sentence: string) => void;
   onRemoved: () => void;
+  /** The design system's name, as the project knows it. */
+  system: string;
   /** Select a step of the journey shown (V5-2: a moved step keeps the selection). */
   onSelectStep: (at: number) => void;
   /** A step was removed; the selection is already on the step that took its place. */
@@ -65,9 +74,13 @@ export function Inspector(props: InspectorProps) {
 
 const useCount = (uses: readonly Use[]) => new Set(uses.map((u) => u.flowId)).size;
 
-function ScreenInspector({ screen, titleId, onChoose, onNavigate, onRemoved, close }: InspectorProps & { screen: Screen; close: ReactNode }) {
+function ScreenInspector({ screen, screens, titleId, onChoose, onNavigate, onRemoved, close, system }: InspectorProps & { screen: Screen; close: ReactNode }) {
   const { flows, contract, saveContract } = useComposer();
   const uses = usedIn(flows, screen.id);
+  const screenName = (id: string) => screens.byId.get(id)?.name ?? null;
+  // V6b (O2): a copy of an example names it; the stored description holds the example's id, read back after a reload.
+  const rootId = screen.reference ? null : replayRootOf(screen.description);
+  const root = rootId ? screens.byId.get(rootId) ?? null : null;
   const [asking, setAsking] = useState(false);
   const removeButton = useRef<HTMLButtonElement>(null);
   const keepButton = useRef<HTMLButtonElement>(null);
@@ -92,10 +105,15 @@ function ScreenInspector({ screen, titleId, onChoose, onNavigate, onRemoved, clo
       <p className="bw-big" data-testid="bw-screen-name">
         {screen.name}
       </p>
-      <p className="bw-dim">{screen.reference ? "Example · from the design system" : `Kept · ${uses.length === 0 ? "not in a journey yet" : `used in ${useCount(uses)} journey${useCount(uses) === 1 ? "" : "s"}`}`}</p>
+      <p className="bw-dim">{screen.reference ? `Example · from ${system}` : `Kept · ${uses.length === 0 ? "not in a journey yet" : `used in ${useCount(uses)} journey${useCount(uses) === 1 ? "" : "s"}`}`}</p>
+      {rootId && (
+        <p className="bw-dim" data-testid="bw-screen-source">
+          {root ? `From the ${system} example “${root.name}”` : `From one of ${system}’s examples`}
+        </p>
+      )}
       {!screen.drawn.ok && (
         <p className="bw-warn" data-testid="bw-screen-refused">
-          {refusalWords(screen.drawn, "the design system")}
+          {refusalWords(screen.drawn, system)}
         </p>
       )}
       <section className="bw-field-group" aria-labelledby={`${titleId}-used`}>
@@ -109,20 +127,33 @@ function ScreenInspector({ screen, titleId, onChoose, onNavigate, onRemoved, clo
             {uses.map((u) => (
               <li key={`${u.flowId}/${u.stepId}`}>
                 <button type="button" className="bw-link" onClick={() => onChoose({ kind: "journey", id: u.flowId, at: u.number - 1 })}>
-                  Step {u.number} of “{u.flowName}”
+                  {useLabel(u, flows, screenName)}
                 </button>
               </li>
             ))}
           </ul>
         )}
       </section>
-      {!screen.reference && (
-        <p className="bw-bridge" data-testid="bw-bridge">
-          Build is for exploring. When a screen is worth reusing, start a composition for it: an agent fills it with different data, and each version is approved before agents use it.{" "}
-          <button type="button" className="bw-link" onClick={() => onNavigate("compositions")} data-testid="bw-open-compositions">
-            Open Compositions
-          </button>
-        </p>
+      {!screen.reference && screen.drawn.ok && (
+        <section className="bw-field-group" data-testid="bw-reuse" aria-labelledby={`${titleId}-reuse`}>
+          <h3 className="bw-label" id={`${titleId}-reuse`}>
+            Reuse
+          </h3>
+          <p className="bw-dim">A composition is this screen made reusable: an agent fills it with different data, and each version is approved before agents use it.</p>
+          <div className="bw-actions">
+            <button
+              type="button"
+              className="sh-btn"
+              onClick={() => {
+                startCompositionFrom(screen.id);
+                onNavigate("compositions");
+              }}
+              data-testid="bw-start-composition"
+            >
+              Start a composition from it…
+            </button>
+          </div>
+        </section>
       )}
       {!screen.reference &&
         (asking ? (
@@ -191,12 +222,14 @@ export function Technical({ children, testId = "bw-technical" }: { children: Rea
 /* ------------------------------------------------ journeys ------------------------------------------------ */
 
 function JourneyInspector({ journey, at, titleId, screens, registryId, onChoose, onBuildForStep, onSelectStep, onStepRemoved, close }: InspectorProps & { journey: Flow; at: number; close: ReactNode }) {
-  const { flows, saveFlows } = useComposer();
+  const { flows, saveFlows, activeProject } = useComposer();
   const index = Math.min(at, journey.steps.length - 1);
   const step = journey.steps[index];
   const edits = useJourneyEdits(journey, onSelectStep);
   const saveStep = async (patch: Partial<FlowStep>) => {
     if (!step) return;
+    // V6b: a step whose screen is chosen again no longer shows a suggestion.
+    if (patch.surfaceId !== undefined) unmarkSuggested(activeProject?.id, journey.id, step.id);
     await saveFlows(patchStep(flows, journey.id, step.id, patch));
   };
   return (
@@ -254,7 +287,7 @@ function StepFields({
   registryId: string | undefined;
   onSave: (patch: Partial<FlowStep>) => Promise<void>;
   onChoose: (s: Selection) => void;
-  onBuildForStep: (flowId: string, stepId: string, sentence: string) => void;
+  onBuildForStep?: (flowId: string, stepId: string, sentence: string) => void;
   onMove: (delta: -1 | 1) => void;
   onRemove: () => Promise<void>;
   close: ReactNode;
@@ -280,6 +313,7 @@ function StepFields({
   const uses = screen ? usedIn(flows, screen.id) : [];
   const stepSentence = step.description?.trim() || step.title;
   const moves = screen?.drawn.ok ? movesOnRows(screen.drawn.emitted.messages, step.advanceOn, screen.wireframed) : null;
+  const source = useContext(StepSource)(step.id, screen);
   return (
     <>
       <div className="bw-panel__head">
@@ -325,7 +359,7 @@ function StepFields({
               <span className="bw-screen-card__text">
                 <span className="bw-item__name">{screen.name}</span>
                 <span className="bw-item__meta">
-                  {screen.reference ? "Example" : "Kept"} · used in {useCount(uses)} journey{useCount(uses) === 1 ? "" : "s"}
+                  {source ?? (screen.reference ? "Example" : "Kept")} · used in {useCount(uses)} journey{useCount(uses) === 1 ? "" : "s"}
                 </span>
                 {wire && <span className="bw-item__meta">{wire}</span>}
               </span>
@@ -334,9 +368,9 @@ function StepFields({
           {state === "refused" && screen && <p className="bw-warn">{refusalWords(screen.drawn, "the design system")}</p>}
         </div>
         <div className="bw-actions">
-          {state === "waiting" && (
+          {state === "waiting" && onBuildForStep && (
             <button type="button" className="sh-btn sh-btn--primary" onClick={() => onBuildForStep(journey.id, step.id, stepSentence)} data-testid="bw-build-this">
-              Build this screen
+              Draft this screen…
             </button>
           )}
           <button ref={chooseButton} type="button" className="sh-btn" onClick={() => setPicking(true)} data-testid="bw-choose-screen">

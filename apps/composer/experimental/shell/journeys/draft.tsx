@@ -1,0 +1,350 @@
+"use client";
+
+/**
+ * V6b: a draft on an artboard (docs/repositioning/d1-publication/v6/V6.0.md, sections 3.2 and 3.3; criteria 1 to 3, 25
+ * and 29). A draft is a screen a model made for the designer's request and nobody kept yet. It lives in memory, as
+ * results always have (unkept.ts), and is lost when the designer leaves the project.
+ *
+ * - The stage shows it on the same artboard as a kept screen, with a pill that says it is a draft, a caption with the
+ *   words it was made from, and one line about its checks. Under it is the one bar that decides it: **Try again**,
+ *   **Discard** and **Keep screen**, in that order. The bar sticks to the bottom of the stage on a short screen and
+ *   never covers the artboard's end or a control that has focus (criterion 25).
+ * - A draft that did not pass offers no Keep. It is drawn only when the existing safe path draws it (`drawScreen`, the
+ *   emit every surface goes through): where the gates refused it, nothing is drawn and the stage says so (criterion 3).
+ * - A request the provider could not draft is **Not drafted**: the request is kept, with Try again (criterion 29).
+ * - The Inspector leads with why a draft cannot be kept, in plain words; the gates and their codes are under Technical
+ *   details only. A keepable draft is kept under the name and into the step chosen there.
+ *
+ * Nothing here decides governance: Keep goes through `acceptBuildTurn`, which keeps only a passing draft.
+ */
+import { buildFailure, describeCalls, intentLabel, type BuildFailure } from "@dspack-studio/composer-core";
+import { useEffect, useRef, type ReactNode } from "react";
+import { useComposer, type BuildTurn } from "../../../app/state";
+import { Artboard } from "./artboard";
+import { drawScreen } from "./canvas";
+import { Technical } from "./inspector";
+import { modelLabel } from "./new-dialog";
+import { settled } from "./unkept";
+
+export type DraftState = "drafting" | "passed" | "refused" | "unavailable";
+
+/** Where a draft is: still being made, passed, made and refused, or not made at all. */
+export function draftState(turn: BuildTurn): DraftState {
+  if (!settled(turn)) return "drafting";
+  if (turn.kind === "vocab-gap" || !turn.progress.surface) return "unavailable";
+  return turn.progress.outcome === "passed" ? "passed" : "refused";
+}
+
+/** What the pill and the toolbar say about a draft. */
+export function draftMeta(turn: BuildTurn): string {
+  const state = draftState(turn);
+  return state === "drafting" ? "Drafting…" : state === "passed" ? "Draft · not kept" : state === "refused" ? "Draft · did not pass" : "Request kept";
+}
+
+/** Why a draft can't be kept, in a designer's words: never a gate's code. */
+export function whyNotKept(turn: BuildTurn, failure: BuildFailure | null, system: string): string {
+  if (turn.kind === "vocab-gap") return `What you asked for needs a component ${system} does not have, so nothing was drafted.`;
+  if (!failure) return turn.progress.surface ? "" : "Nothing was drafted.";
+  switch (failure.kind) {
+    case "adapter":
+      return `The model could not make a screen this time, so nothing was drafted. Your request is kept: try again.`;
+    case "emit-refusal":
+    case "emit-gate":
+      return `It uses ${system}’s components in a way its rules don’t allow, so it can’t be drawn or kept.`;
+    case "repair-exhausted":
+      return `It still breaks ${system}’s rules for this kind of screen after several tries, so it can’t be kept.`;
+    case "lint":
+      return `It breaks ${system}’s rules for this kind of screen, so it can’t be kept.`;
+    case "invariant":
+      return `The block it started from was not valid, so nothing usable was made.`;
+    default:
+      return `It stopped at one of ${system}’s checks, so it can’t be kept.`;
+  }
+}
+
+export interface DraftStageProps {
+  turn: BuildTurn;
+  /** The draft's name: the one Keep will keep it under. */
+  name: string;
+  system: string;
+  registryId: string | undefined;
+  keepable: boolean;
+  /** A Try again of this draft is running: the old draft stays until the new one is better. */
+  retrying: boolean;
+  /** A Try again that did not make a better draft: said beside the bar. */
+  tryFailed: string | null;
+  keeping: boolean;
+  onTryAgain: () => void;
+  onDiscard: () => void;
+  onKeep: () => void;
+}
+
+export function DraftStage(props: DraftStageProps) {
+  const { turn, name, system, registryId, keepable, retrying, tryFailed, keeping } = props;
+  const { contract, profile } = useComposer();
+  const state = draftState(turn);
+  // The safe path every surface is drawn by: a surface the gates refuse to emit is not drawn.
+  const drawn = state === "passed" || state === "refused" ? drawScreen(contract, profile, `build-${turn.id}`, turn.progress.surface) : null;
+  const outcome = state === "passed" ? "Passed every check" : state === "refused" ? `Did not pass ${system}’s checks` : null;
+  // The bar's height, for the toast to sit above it (notices.tsx) and for the artboard's end and a focused control to
+  // stay clear of it (criterion 25). Cleared when the draft leaves the stage.
+  const keepRef = useRef<HTMLDivElement>(null);
+  const hasBar = state !== "drafting";
+  useEffect(() => {
+    const el = keepRef.current;
+    const root = document.documentElement;
+    if (!el) return;
+    const set = () => root.style.setProperty("--v6-keep-bar", `${Math.ceil(el.getBoundingClientRect().height)}px`);
+    set();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(set);
+    observer?.observe(el);
+    return () => {
+      observer?.disconnect();
+      root.style.removeProperty("--v6-keep-bar");
+    };
+  }, [hasBar]);
+
+  let board: ReactNode;
+  if (state === "drafting") {
+    board = (
+      <div className="bw-artboard bw-artboard--state" data-testid="bw-draft-drafting" role="status">
+        <p className="bw-artboard__lead">Drafting…</p>
+        <p>Composer is working out what the screen is for, making it from {system}’s components and checking it.</p>
+      </div>
+    );
+  } else if (state === "unavailable") {
+    board = (
+      <div className="bw-artboard bw-artboard--state" data-testid="bw-draft-unavailable">
+        <p className="bw-artboard__lead">Not drafted</p>
+        <p>{whyNotKept(turn, buildFailure(turn.progress, { calls: turn.calls ?? [] }), system)}</p>
+        <p className="bw-draft__asked">
+          You asked for <q>{turn.prompt}</q>
+        </p>
+      </div>
+    );
+  } else if (drawn?.ok) {
+    board = <Artboard drawn={drawn} registryId={registryId} name={name} system={system} testId={`build-canvas-${turn.id}`} />;
+  } else {
+    board = (
+      <div className="bw-artboard bw-artboard--state" data-testid="bw-draft-refused">
+        <p className="bw-artboard__lead">Not drawn</p>
+        <p>{system}’s checks stopped this draft before it could be drawn, so nothing is drawn. The Inspector says why.</p>
+      </div>
+    );
+  }
+
+  const barText =
+    state === "drafting"
+      ? null
+      : keepable
+        ? "Keep it to add it to the project’s screens."
+        : state === "passed"
+          ? "This screen is already one of the project’s."
+          : state === "refused"
+            ? "It did not pass, so it can’t be kept."
+            : "Nothing was drafted.";
+
+  return (
+    <article className="bw-draft" data-testid={`build-turn-${turn.id}`} tabIndex={-1} aria-label={`Draft: ${name}`} data-state={state}>
+      <div className="bw-draft__head">
+        <span className={`bw-pill bw-pill--${state}`} data-testid="bw-draft-pill">
+          {draftMeta(turn)}
+        </span>
+        <p className="bw-draft__caption" data-testid="bw-draft-caption">
+          You asked for “{turn.prompt}”
+        </p>
+        {outcome && (
+          <p className={`bw-draft__outcome bw-draft__outcome--${state}`} data-testid="bw-draft-outcome">
+            {outcome}
+          </p>
+        )}
+      </div>
+      {board}
+      {state !== "drafting" && (
+        <div ref={keepRef} className="bw-keep" data-testid="bw-keep">
+          {tryFailed && (
+            <p className="bw-keep__failed" role="alert" data-testid="bw-try-failed">
+              {tryFailed}
+            </p>
+          )}
+          <div className="bw-keep-bar" role="group" aria-label="This draft" data-testid="bw-keep-bar">
+            {barText && <p className="bw-keep-bar__text">{barText}</p>}
+            <span className="bw-spacer" />
+            <button type="button" className="sh-btn sh-btn--quiet" aria-disabled={retrying || undefined} onClick={() => !retrying && props.onTryAgain()} data-testid="bw-try-again">
+              {retrying ? "Trying again…" : "Try again"}
+            </button>
+            <button type="button" className="sh-btn sh-btn--quiet" onClick={props.onDiscard} data-testid="bw-draft-discard">
+              Discard
+            </button>
+            {keepable && (
+              <button type="button" className="sh-btn sh-btn--primary" aria-disabled={keeping || retrying || undefined} onClick={() => !keeping && !retrying && props.onKeep()} data-testid={`build-accept-${turn.id}`}>
+                {keeping ? "Keeping…" : "Keep screen"}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+    </article>
+  );
+}
+
+/* ------------------------------------------------ Inspector ------------------------------------------------ */
+
+export interface DraftInspectorProps {
+  turn: BuildTurn;
+  titleId: string;
+  close: ReactNode;
+  system: string;
+  keepable: boolean;
+  name: string;
+  onName: (name: string) => void;
+  /** Where Keep puts it: "", "flowId/stepId", or "flowId/+" (a new last step). */
+  into: string;
+  onInto: (key: string) => void;
+  /** An id for a repository project's Keep (agent mode), as Build's default result offers. */
+  exampleId: string;
+  onExampleId: (id: string) => void;
+}
+
+export function DraftInspector(props: DraftInspectorProps) {
+  const { turn, titleId, close, system, keepable } = props;
+  const { contract, flows, mode } = useComposer();
+  const state = draftState(turn);
+  const failure = state === "drafting" ? null : buildFailure(turn.progress, { calls: turn.calls ?? [] });
+  const why = state === "refused" || state === "unavailable" ? whyNotKept(turn, failure, system) : "";
+  const purpose = turn.intent ? intentLabel((contract ?? {}) as Record<string, unknown>, turn.intent) : "";
+  const gates = ((turn.progress.attempts ?? []) as Array<{ gates?: Array<{ gate: string; status: string }> }>).at(-1)?.gates ?? [];
+  return (
+    <>
+      <div className="bw-panel__head">
+        <h2 className="bw-h" id={titleId}>
+          {state === "unavailable" ? "Request" : "Draft"}
+        </h2>
+        {close}
+      </div>
+      <p className="bw-dim">Not kept · lost if you leave this project</p>
+      {why && (
+        <section className="bw-field-group bw-why" data-testid="bw-draft-why" aria-labelledby={`${titleId}-why`}>
+          <h3 className="bw-label" id={`${titleId}-why`}>
+            {state === "unavailable" ? "Why nothing was drafted" : "Why it can’t be kept"}
+          </h3>
+          <p>{why}</p>
+          {state === "refused" && failure && failure.reasons.length > 0 && (
+            <p className="bw-dim">
+              {failure.reasons.length} of {system}’s rules {failure.reasons.length === 1 ? "is" : "are"} not met. Technical details lists {failure.reasons.length === 1 ? "it" : "them"}.
+            </p>
+          )}
+        </section>
+      )}
+      <section className="bw-field-group" aria-labelledby={`${titleId}-asked`}>
+        <h3 className="bw-label" id={`${titleId}-asked`}>
+          You asked for
+        </h3>
+        <p className="bw-quote">{turn.prompt}</p>
+      </section>
+      <section className="bw-field-group" aria-labelledby={`${titleId}-made`}>
+        <h3 className="bw-label" id={`${titleId}-made`}>
+          Made by
+        </h3>
+        <p>{modelLabel(turn.modelRef)}</p>
+      </section>
+      {purpose && (
+        <section className="bw-field-group" aria-labelledby={`${titleId}-purpose`}>
+          <h3 className="bw-label" id={`${titleId}-purpose`}>
+            Purpose
+          </h3>
+          <p>{purpose}</p>
+        </section>
+      )}
+      {state !== "drafting" && state !== "unavailable" && (
+        <section className="bw-field-group" aria-labelledby={`${titleId}-checks`}>
+          <h3 className="bw-label" id={`${titleId}-checks`}>
+            Checks
+          </h3>
+          <p>{state === "passed" ? `Passed every one of ${system}’s checks.` : `Did not pass ${system}’s checks.`}</p>
+        </section>
+      )}
+      {keepable && (
+        <section className="bw-field-group" aria-labelledby={`${titleId}-keep`}>
+          <h3 className="bw-label" id={`${titleId}-keep`}>
+            When you keep it
+          </h3>
+          <label className="bw-field">
+            <span className="bw-label">Keep it as</span>
+            <input className="bw-input" value={props.name} maxLength={80} onChange={(e) => props.onName(e.target.value)} data-testid="bw-draft-name" />
+          </label>
+          <label className="bw-field">
+            <span className="bw-label">Put it into</span>
+            <select className="bw-input" value={props.into} onChange={(e) => props.onInto(e.target.value)} data-testid="bw-draft-into">
+              <option value="">No journey</option>
+              {flows.map((f) => (
+                <optgroup key={f.id} label={f.name}>
+                  {f.steps
+                    .filter((s) => !s.surfaceId)
+                    .map((s) => (
+                      <option key={s.id} value={`${f.id}/${s.id}`}>
+                        {s.title} (waiting)
+                      </option>
+                    ))}
+                  <option value={`${f.id}/+`}>A new last step</option>
+                </optgroup>
+              ))}
+            </select>
+          </label>
+        </section>
+      )}
+      <Technical>
+        <dl className="bw-dl">
+          <dt>Model</dt>
+          <dd>
+            <code>{turn.modelRef}</code>
+          </dd>
+          {turn.intent && (
+            <>
+              <dt>Purpose</dt>
+              <dd>
+                <code>{turn.intent}</code>
+              </dd>
+            </>
+          )}
+          {(gates.length > 0 || failure) && (
+            <>
+              <dt>Checks</dt>
+              <dd data-testid="bw-draft-gates">
+                <ul className="bw-plain">
+                  {gates.map((g) => (
+                    <li key={g.gate}>
+                      <code>{g.gate}</code> {g.status}
+                    </li>
+                  ))}
+                  {failure && (
+                    <li>
+                      Stopped at {failure.stoppedAt}: {failure.headline}
+                    </li>
+                  )}
+                  {failure?.reasons.map((r, i) => (
+                    <li key={i}>
+                      {(r as { gate?: string }).gate || r.code ? <code>{(r as { gate?: string }).gate ?? r.code}</code> : null} {r.message}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </>
+          )}
+          {turn.calls && turn.calls.length > 0 && (
+            <>
+              <dt>Model calls</dt>
+              <dd>{describeCalls(turn.calls)}</dd>
+            </>
+          )}
+        </dl>
+        {keepable && mode === "agent" && (
+          <label className="bw-field">
+            <span className="bw-label">Screen id</span>
+            <input className="bw-input" value={props.exampleId} placeholder="(an id is minted for you)" onChange={(e) => props.onExampleId(e.target.value)} data-testid={`build-example-id-${turn.id}`} />
+          </label>
+        )}
+      </Technical>
+    </>
+  );
+}

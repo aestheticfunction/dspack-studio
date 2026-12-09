@@ -220,30 +220,70 @@ function sentBy(messages: unknown[], wireframed: ReadonlySet<string>): Sent {
   const byId = new Map(comps.filter((c) => typeof c.id === "string").map((c) => [c.id as string, c]));
   const rows = new Map<string, string[]>();
   const sketched = new Map<string, string[]>();
-  const unable: string[] = [];
+  // Refinement R4: what opens or closes a drawn dialog, and what confirms one, so that a control whose words another
+  // control shares is told apart by its role and its container instead of dropped.
+  const opens: string[] = [];
+  const closes: string[] = [];
+  const confirms = new Set<string>();
+  const inDialog = new Set<string>();
   const say = (list: string[], words: string) => {
     if (words && !list.includes(words)) list.push(words);
   };
+  const within = (id: string, depth = 0) => {
+    const c = byId.get(id);
+    if (!c || depth > 12 || inDialog.has(id)) return;
+    inDialog.add(id);
+    for (const k of childIds(c)) within(k, depth + 1);
+    if (typeof c.content === "string") within(c.content, depth + 1);
+  };
+  for (const c of comps) {
+    const kind = typeof c.component === "string" ? c.component : "";
+    if ((kind === "Dialog" || kind === "AlertDialog") && !wireframed.has(kind)) {
+      for (const k of childIds(c)) within(k);
+      if (typeof c.content === "string") within(c.content);
+    }
+  }
   for (const c of comps) {
     const kind = typeof c.component === "string" ? c.component : "";
     const drawn = !wireframed.has(kind);
     // A dialog drawn as a wireframe has no opener or close to press: its sketch says nothing about them.
     if (drawn && (kind === "AlertDialog" || kind === "Dialog")) {
-      say(unable, literal(c.triggerLabel));
-      say(unable, literal(c.cancelLabel));
-      say(unable, literal(c.closeLabel));
+      say(opens, literal(c.triggerLabel));
+      say(closes, literal(c.cancelLabel));
+      say(closes, literal(c.closeLabel));
     }
     const name = actionName(c);
     if (!name) continue;
     const words = kind === "AlertDialog" ? literal(c.confirmLabel) || literal(c.actionLabel) : wordsOf(c, byId);
+    if (drawn && kind === "AlertDialog" && words) confirms.add(words);
     const into = drawn ? rows : sketched;
     const list = into.get(name) ?? [];
-    say(list, words || nameInWords(name));
+    say(list, (words || nameInWords(name)) + (drawn && words && typeof c.id === "string" && inDialog.has(c.id) ? "\u0000dialog" : ""));
     into.set(name, list);
   }
   // A name some drawn control sends is a row: its wireframed senders add nothing a press could reach.
   for (const name of rows.keys()) sketched.delete(name);
-  const read = { rows, sketched, unable: unable.filter((w) => ![...rows.values()].some((list) => list.includes(w))).sort((a, b) => a.localeCompare(b)) };
+  const plain = (w: string) => w.replace("\u0000dialog", "");
+  const rowWords = new Set([...rows.values()].flat().map(plain));
+  const shared = (w: string) => rowWords.has(w);
+  // A row's words, qualified only where an opener or a close has the same words.
+  const opener = new Set([...opens, ...closes]);
+  for (const [name, list] of rows) {
+    rows.set(
+      name,
+      list.map((w) => {
+        const bare = plain(w);
+        if (!opener.has(bare)) return bare;
+        if (confirms.has(bare)) return `${bare} · in the dialog · confirms`;
+        return w !== bare ? `${bare} · in the dialog` : bare;
+      }),
+    );
+  }
+  for (const [name, list] of sketched) sketched.set(name, list.map(plain));
+  const unable: string[] = [];
+  for (const w of opens) say(unable, shared(w) ? `${w} · opens the dialog` : w);
+  for (const w of closes) say(unable, shared(w) ? `${w} · closes the dialog` : w);
+  const read = { rows, sketched, unable: unable.sort((a, b) => a.localeCompare(b)) };
   bySet.set(wireframed, read);
   return read;
 }
@@ -335,6 +375,19 @@ export function usedIn(flows: readonly Flow[], screenId: string): Use[] {
   const out: Use[] = [];
   for (const f of flows) f.steps.forEach((s, i) => s.surfaceId === screenId && out.push({ flowId: f.id, flowName: f.name, stepId: s.id, number: i + 1 }));
   return out;
+}
+
+/**
+ * V6b (V6.0 section 5): how a Used in link names its step. Two journeys with the same name are told apart as the list
+ * tells them apart, by the screen they start at: "Step 2 of “Bring a teammate on board” (starts at Invite a teammate)".
+ */
+export function useLabel(use: Use, flows: readonly Flow[], screenName: (id: string) => string | null): string {
+  const base = `Step ${use.number} of “${use.flowName}”`;
+  const twin = flows.some((f) => f.id !== use.flowId && norm(f.name) === norm(use.flowName));
+  if (!twin) return base;
+  const first = flows.find((f) => f.id === use.flowId)?.steps[0];
+  const start = first ? (first.surfaceId ? screenName(first.surfaceId) : null) ?? first.title : null;
+  return start ? `${base} (starts at ${start})` : base;
 }
 
 /** The question removing a screen asks, once, in place. */
