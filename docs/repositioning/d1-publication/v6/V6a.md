@@ -46,6 +46,8 @@ pictures to count.
 | `c691dcd` | Found in the screens: the strip's tag was hidden, because tags were hidden with the words under 140 px, and the test had read hidden text. The test now requires the tag to be seen in the strip, and "Partly a wireframe" in words in the Inspector and the picker. Failed first against `6a1147c`'s build ([evidence/v6a-failing-first-3.txt](evidence/v6a-failing-first-3.txt)) |
 | `4e33e3d` | Found in the screens: the Inspector's card cut "Partly a wireframe" off on its count's line, and its button's name did not say it. It is now its own line and part of the name. Failed first against `c691dcd`'s build (same file) |
 | `ac05007` | Found in the screens: on a phone the toast was squeezed to half the window, six lines for a short sentence. It is now as wide as its words, inside a 16 px gutter. Two new tests, at 390 and 820 px; the 390 px one failed first against `4e33e3d`'s build (same file). The spec now has nineteen tests |
+| `c6cfa8b` | This record, its evidence and its screens (documentation only) |
+| `e19b074` | After exact-head CI on `c6cfa8b`: five of V5's Walk-through tests wait for Composer's own focus move before moving focus (sections 7 and 9) |
 
 Each commit message records its reasons and runs.
 
@@ -172,6 +174,7 @@ fails without V6a, on an assertion that is unchanged.
 | `composer-v5-journeys.spec.ts`, section 11 test 5 | "Saved …" from the toast | Criterion 17 |
 | `composer-v5-layout.spec.ts`, sheets | The list sheet is named "Screens and journeys" | Criterion 19 |
 | `composer-blocks-a11y.spec.ts`, surfaces beyond the blocks | Exports through the project chip's details (`6a1147c`) | Criterion 18. The second full run's one failure |
+| `composer-v5-journeys.spec.ts`, V3's honest-artboards test and the four Walk-through dialog tests | Each waits for Composer's own focus move before moving focus itself: the frame after leaving Walk through, and the heading's focus on entering it, as the other Walk-through tests already do (`e19b074`) | Exact-head CI on `c6cfa8b` failed two of them (section 9). No assertion changed |
 
 The first full run also had one timeout in V5's Walk through Escape test, while a second Playwright run of mine shared
 the machine. Alone it passed three times of three, and it is unchanged.
@@ -222,6 +225,23 @@ request.
 | Governance | Unchanged: no rule, gate, approval, publication or confirmation-registry change. Criterion 14's honest-states test draws a refused screen as refused and a withdrawn approval as "Not shown" with its reason; the authority and approval suites pass in the full run |
 | Hosted AI and the authority | Not touched; the default and local artifacts are checked as above |
 
+**Exact-head CI on `c6cfa8b`.** Everything passed except two of V5's tests in `composer-v5-journeys.spec.ts`: 604
+passed, 2 failed, 3 skipped. Both are races between a test and Composer's own focus move after a mode switch (V5's
+criterion 4), which Composer makes a frame or two later:
+
+- **V3's honest-artboards test.** Leaving Walk through, the test waited for the Edit switch to have focus, then moved
+  focus to the strip. The press focuses the switch itself, so that wait can be over before Composer's move, which then
+  takes focus back from the strip. V5's own CI hit the same race once, at `f629379`; its fix waited for the press's focus.
+- **Escape on the opener of the open dialog.** Entering Walk through, the test focused the dialog's first control
+  before Composer put focus on the step's heading, so Shift+Tab started from the heading.
+
+Neither reproduced here: 12 of 12 with two workers, and 20 of 20 with four workers while every core was kept busy.
+`e19b074` makes each test wait for Composer's move first, as the other Walk-through tests already do, and gives the
+three other Walk-through dialog tests that move focus at once the same wait. No assertion changed. The changed tests
+then passed 30 of 30 with four workers on busy cores. The whole V5 journeys spec was run four times: three runs passed
+36 of 36; the first had one click that timed out after 60 s, in a test the abbreviated output did not name, and it did
+not recur.
+
 **Found by looking at the screens.** Three defects were found by reading the retaken screens rather than by the
 tests, and each was fixed test-first (section 2):
 
@@ -260,6 +280,9 @@ appearances where the appearance matters. They are in [screens-v6a/](screens-v6a
   neither covers the other (criterion 25).
 - **Design system's count check** is V6c's (section 1).
 - **Tabs** keeps its honest wireframe and its tag until native Tabs exists (R5, V6e).
+- **Composer's focus move after a mode switch is deferred a frame or two** (V5). It takes focus from anything focused
+  in between. A person can't move focus that quickly, but the tests could (section 9). Making the move yield to a later
+  one belongs to the V6 close, with V6e's keyboard work.
 - **Checked in Chromium only**, with axe and the keyboard; no screen reader was used (L5).
 
 ## 12. Provenance of the documentation commits
