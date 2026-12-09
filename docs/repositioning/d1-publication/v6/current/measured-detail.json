@@ -1,0 +1,32 @@
+[
+ {
+  "name": "result-1440",
+  "resultTopInStage": 436,
+  "stageScrollHeight": 1365,
+  "headings": [
+   "H1:Create",
+   "H2:Describe what to make"
+  ],
+  "keepButtons": []
+ },
+ {
+  "name": "result-390",
+  "resultTopInStage": 636,
+  "stageScrollHeight": 1662,
+  "headings": [
+   "H1:Create",
+   "H2:Describe what to make"
+  ],
+  "keepButtons": []
+ },
+ {
+  "name": "component-page-1440",
+  "pageHeight": 900
+ },
+ {
+  "name": "storyboard-390-with-notice",
+  "stripTop": 691,
+  "artboardTop": 298,
+  "height": 844
+ }
+]
