@@ -709,7 +709,9 @@ test("Astryx: surfaces beyond the blocks in Preview, at every size: axe, and not
   test.setTimeout(240_000);
   await page.setViewportSize({ width: 1280, height: 900 });
   await openProject(page, "astryx", "export source");
-  const [download] = await Promise.all([page.waitForEvent("download"), page.getByTestId("project-export").click()]);
+  // V6a (criterion 18): Export is in the project chip's details.
+  await page.getByTestId("project-context").click();
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByTestId("project-details").getByTestId("project-export").click()]);
   const exported = JSON.parse(readFileSync((await download.path())!, "utf8")) as Json;
   exported.name = "astryx beyond the blocks";
   exported.contract.examples = [...(exported.contract.examples as Json[]), ...BEYOND];
