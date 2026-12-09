@@ -99,7 +99,7 @@ function Shell() {
   const [view, setView] = useState<View>("projects");
   // Experimental only (V3): the notice on screen when the person last chose a destination from the bar. Behind the
   // literal flag, a build-time constant, so a build calls this hook on every render or on none; the default folds it away.
-  const leftNotice = process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? useRef<string | null>(null) : null;
+  const leftNotice = process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? useRef<{ notice: string | null; departures: number }>({ notice: null, departures: 0 }) : null;
   // Experimental only: which destination the Library workspace opens on (its Projects entry opens the Playground).
   const [libraryStart, setLibraryStart] = useState<"library" | "playground">("library");
   const hasProject = !!state.activeProject;
@@ -237,7 +237,7 @@ function Shell() {
           onProjects={
             leftNotice
               ? () => {
-                  leftNotice.current = state.notice;
+                  leftNotice.current = { notice: state.notice, departures: leftNotice.current.departures + 1 };
                   setView("projects");
                 }
               : () => setView("projects")
@@ -245,7 +245,7 @@ function Shell() {
           onNavigate={
             leftNotice
               ? (id) => {
-                  leftNotice.current = state.notice;
+                  leftNotice.current = { notice: state.notice, departures: leftNotice.current.departures + 1 };
                   setView(id as View);
                 }
               : (id) => setView(id as View)
@@ -253,7 +253,7 @@ function Shell() {
           onSettings={
             leftNotice
               ? () => {
-                  leftNotice.current = state.notice;
+                  leftNotice.current = { notice: state.notice, departures: leftNotice.current.departures + 1 };
                   setView("settings");
                 }
               : () => setView("settings")
@@ -398,7 +398,7 @@ function Shell() {
         {/* V4.1, experimental only: the project's "Opened …" notice belongs to opening it, in Build. It is not repeated
             above the Compositions gallery, where a reload restores the project and the notice came back each time. */}
         {/* V6a, experimental only: the notice by its kind (experimental/shell/notices.tsx), which keeps both rules above. */}
-        {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && Notices && !inLibrary && <Notices left={leftNotice?.current ?? null} view={view} />}
+        {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && Notices && !inLibrary && <Notices left={leftNotice?.current.notice ?? null} departures={leftNotice?.current.departures ?? 0} view={view} />}
         {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL !== "1" && state.notice && !inLibrary && (
           <div style={{ maxWidth: "var(--maxw,1180px)", margin: "0 auto", padding: "12px var(--gut,24px) 0" }}>
             <p

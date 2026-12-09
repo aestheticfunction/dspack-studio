@@ -12,10 +12,15 @@
  * - A **refusal** and a **failure** stay where they were raised until dismissed: a failure as an alert. A notice with no
  *   kind is shown this way, the safe default. A failure is never a toast, and a toast never covers one: the toast sits
  *   at the foot of the window, the notice under the bar.
+ * - **A later notice never hides an unresolved failure.** The application has one notice at a time, so when another
+ *   replaces a failure that was not dismissed, the failure is held here and stays on screen above the new one, until the
+ *   person dismisses it or leaves it behind by choosing a destination from the bar (V3). A refusal is the answer to one
+ *   attempt, and the next attempt's answer replaces it, as before.
  *
- * The toast never stands in the way: presses pass through it to what is under it, except on its one button.
+ * The toast never stands in the way: presses pass through it to what is under it, except on its one button. Escape in
+ * it puts focus back where it was before the toast.
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useComposer, type NoticeKind } from "../../app/state";
 
 /** The event the toast's Project details sends; the application bar opens the chip's popover on it. */
@@ -27,6 +32,8 @@ export const TOAST_MS = 6000;
 export interface NoticesProps {
   /** The notice that was on screen when the person last chose a destination from the bar (V3): not shown again. */
   left: string | null;
+  /** How many times the person has chosen a destination from the bar: held failures are left behind with the notice. */
+  departures: number;
   /** The shell's current view. */
   view: string;
 }
@@ -61,8 +68,33 @@ function headline(text: string, kind: NoticeKind | null) {
   return text.slice(0, text[end] === "." ? end : end + 1);
 }
 
-export function Notices({ left, view }: NoticesProps) {
+interface Held {
+  text: string;
+  kind: NoticeKind | null;
+}
+
+export function Notices({ left, departures, view }: NoticesProps) {
   const { notice, noticeKind, dismissNotice, activeProject } = useComposer();
+  // Failures another notice replaced before they were dismissed, oldest first.
+  const [held, setHeld] = useState<Held[]>([]);
+  const previous = useRef<Held | null>(null);
+  useEffect(() => {
+    const was = previous.current;
+    previous.current = notice ? { text: notice, kind: noticeKind } : null;
+    // Cleared (dismissed, or resolved by the application) or not a failure: nothing to hold.
+    if (!was || was.kind !== "failure" || notice === null || notice === was.text) return;
+    setHeld((h) => [...h.filter((x) => x.text !== was.text), was]);
+  }, [notice, noticeKind]);
+  // Choosing a destination from the bar leaves what was on screen behind (V3): the notice, and the failures held with it.
+  const departed = useRef(departures);
+  useEffect(() => {
+    if (departed.current === departures) return;
+    departed.current = departures;
+    setHeld([]);
+    previous.current = null;
+  }, [departures]);
+  const shownHeld = held.filter((h) => h.text !== notice);
+  const release = (text: string) => setHeld((h) => h.filter((x) => x.text !== text));
   const projectId = activeProject?.id ?? null;
   // A fact already said in this session for this project is not said again, and leaves the state at once.
   // Keyed by the fact itself ("Opened “Expense app”…"), which names the project: the project may be set a moment after it.
@@ -77,26 +109,40 @@ export function Notices({ left, view }: NoticesProps) {
     else markSaid(factKey);
   }, [factKey, repeat, dismissNotice]);
 
-  if (!notice || notice === left) return null;
-  if (toastKind(noticeKind)) return repeat ? null : <Toast key={notice} text={notice} kind={noticeKind} onGone={dismissNotice} details={noticeKind === "fact" && projectId !== null} />;
-  // V4.1: the project's "Opened …" notice is not repeated above the Compositions gallery.
-  if (view === "compositions" && notice.startsWith("Opened “")) return null;
-  return <Stays text={notice} kind={noticeKind} onDismiss={dismissNotice} />;
+  const current = !notice || notice === left ? null : notice;
+  let toast: ReactNode = null;
+  let stays: ReactNode = null;
+  if (current && toastKind(noticeKind)) {
+    if (!repeat) toast = <Toast key={current} text={current} kind={noticeKind} onGone={dismissNotice} details={noticeKind === "fact" && projectId !== null} />;
+  } else if (current && !(view === "compositions" && current.startsWith("Opened “"))) {
+    // V4.1: the project's "Opened …" notice is not repeated above the Compositions gallery.
+    stays = <Stay text={current} kind={noticeKind} onDismiss={dismissNotice} />;
+  }
+  if (shownHeld.length === 0 && !stays) return toast;
+  return (
+    <>
+      <div className="nt-wrap">
+        <style>{NOTICE_CSS}</style>
+        {shownHeld.map((h) => (
+          <Stay key={h.text} text={h.text} kind={h.kind} onDismiss={() => release(h.text)} />
+        ))}
+        {stays}
+      </div>
+      {toast}
+    </>
+  );
 }
 
-function Stays({ text, kind, onDismiss }: { text: string; kind: NoticeKind | null; onDismiss: () => void }) {
+function Stay({ text, kind, onDismiss }: { text: string; kind: NoticeKind | null; onDismiss: () => void }) {
   const progress = kind === "progress";
   return (
-    <div className="nt-wrap">
-      <style>{NOTICE_CSS}</style>
-      <div className={`nt nt--${kind ?? "refusal"}`} data-testid="notice" data-kind={kind ?? "refusal"} role={kind === "failure" ? "alert" : "status"} aria-live={kind === "failure" ? undefined : "polite"} aria-busy={progress || undefined}>
-        <p className="nt__text">{text}</p>
-        {!progress && (
-          <button type="button" className="nt__dismiss" onClick={onDismiss} aria-label={`Dismiss: ${text.length > 80 ? `${text.slice(0, 77)}…` : text}`}>
-            Dismiss
-          </button>
-        )}
-      </div>
+    <div className={`nt nt--${kind ?? "refusal"}`} data-testid="notice" data-kind={kind ?? "refusal"} role={kind === "failure" ? "alert" : "status"} aria-live={kind === "failure" ? undefined : "polite"} aria-busy={progress || undefined}>
+      <p className="nt__text">{text}</p>
+      {!progress && (
+        <button type="button" className="nt__dismiss" onClick={onDismiss} aria-label={`Dismiss: ${text.length > 80 ? `${text.slice(0, 77)}…` : text}`}>
+          Dismiss
+        </button>
+      )}
     </div>
   );
 }
@@ -106,6 +152,8 @@ function Toast({ text, kind, details, onGone }: { text: string; kind: NoticeKind
   const left = useRef(TOAST_MS);
   const gone = useRef(onGone);
   gone.current = onGone;
+  // Where focus was before it came into the toast, to give it back when Escape dismisses the toast.
+  const from = useRef<HTMLElement | null>(null);
   // The time runs only while the toast is neither hovered nor focused; it resumes with what was left.
   useEffect(() => {
     if (held.hover || held.focus) return;
@@ -125,7 +173,10 @@ function Toast({ text, kind, details, onGone }: { text: string; kind: NoticeKind
       aria-live="polite"
       onMouseEnter={() => setHeld((h) => ({ ...h, hover: true }))}
       onMouseLeave={() => setHeld((h) => ({ ...h, hover: false }))}
-      onFocus={() => setHeld((h) => ({ ...h, focus: true }))}
+      onFocus={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) from.current = e.relatedTarget as HTMLElement | null;
+        setHeld((h) => ({ ...h, focus: true }));
+      }}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHeld((h) => ({ ...h, focus: false }));
       }}
@@ -133,7 +184,10 @@ function Toast({ text, kind, details, onGone }: { text: string; kind: NoticeKind
         if (e.key === "Escape") {
           e.preventDefault();
           e.stopPropagation();
+          const back = from.current;
           gone.current();
+          if (back?.isConnected) back.focus();
+          else document.getElementById("main-content")?.focus();
         }
       }}
     >
@@ -157,7 +211,7 @@ function Toast({ text, kind, details, onGone }: { text: string; kind: NoticeKind
 
 /** Composer's own tokens (globals.css). The toast sits at the foot of the window, clear of the notice under the bar. */
 const NOTICE_CSS = `
-.nt-wrap { max-width: var(--maxw, 1180px); margin: 0 auto; padding: 12px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
+.nt-wrap { display: grid; gap: 8px; max-width: var(--maxw, 1180px); margin: 0 auto; padding: 12px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
 .nt { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; line-height: 1.45; color: var(--fg-body); border: 1px solid var(--line); border-radius: 6px; padding: 8px 8px 8px 12px; background: var(--bg-1); }
 .nt--failure { border-color: color-mix(in srgb, var(--warn) 55%, var(--line)); }
 .nt--progress { color: var(--fg-dim); padding-right: 12px; }
