@@ -76,16 +76,31 @@ test.describe("K2: Projects says what Composer is, and shows something made", ()
       (window as any).__a2uiDefined = defined;
     });
     const defined = () => page.evaluate(() => [...((window as any).__a2uiDefined as string[])]);
+    // V6a (criterion 14): "shown" says the journey is ready; each picture then draws as it comes near view. Read the
+    // registry once every frame has drawn.
+    const drawn = () =>
+      expect
+        .poll(
+          () =>
+            page.evaluate(() => {
+              const frames = [...document.querySelectorAll('[data-testid="projects-showcase"] [data-showcase-frame]')];
+              return frames.length > 0 && frames.every((f) => f.getAttribute("data-thumbnail-phase") === "drawn");
+            }),
+          { timeout: 30_000 },
+        )
+        .toBe(true);
     await page.setViewportSize({ width: 1440, height: 900 });
     await start(page);
     const showcase = page.getByTestId("projects-showcase");
     await expect(showcase).toHaveAttribute("data-state", "shown", { timeout: 30_000 });
+    await drawn();
     const first = await defined();
     expect(first.length, "the journey's pictures define the components they draw").toBeGreaterThan(0);
     for (let i = 0; i < 2; i++) {
       await page.getByTestId("nav-settings").click();
       await page.getByTestId("nav-projects").click();
       await expect(showcase).toHaveAttribute("data-state", "shown", { timeout: 30_000 });
+      await drawn();
     }
     expect(await defined()).toEqual(first);
     // With a project, the Sample's card draws one screen with the same registry and catalog: what it adds, once.

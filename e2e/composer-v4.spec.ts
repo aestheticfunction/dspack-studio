@@ -269,11 +269,17 @@ test.describe("C: Build's first run", () => {
     // very example a replay plays.
     const starters = page.getByTestId("build-starters").locator("[data-starter]");
     expect(await starters.count()).toBeGreaterThanOrEqual(6);
+    // V6a (criterion 14): a picture is drawn when it comes near view, so each starter is brought into view in turn.
+    await page.getByTestId("starter-thumb-ex.invite-teammates-dialog").scrollIntoViewIfNeeded();
     await expect(page.getByTestId("starter-thumb-ex.invite-teammates-dialog").locator("[data-project-canvas]")).toBeVisible({ timeout: 20_000 });
     await expect(page.getByTestId("starter-thumb-ex.invite-teammates-dialog")).toHaveAttribute("aria-hidden", "true");
     expect(await focusableInside(page, '[data-testid^="starter-thumb-"]')).toBe(0);
     // Every starter offered is drawn; the two whose components cannot be drawn yet are named, with the reason, not offered.
-    await expect(page.getByTestId("build-starters").locator("[data-project-canvas]")).toHaveCount(await starters.count());
+    for (const thumb of await page.getByTestId("build-starters").locator('[data-testid^="starter-thumb-"]').all()) {
+      await thumb.scrollIntoViewIfNeeded();
+      await expect(thumb.locator("[data-project-canvas]")).toHaveCount(1, { timeout: 20_000 });
+    }
+    expect(await page.getByTestId("build-starters").locator('[data-testid^="starter-thumb-"]').count()).toBe(await starters.count());
     await expect(page.getByTestId("build-starters-unavailable")).toContainText("Workspace members directory");
     await expect(page.getByTestId("build-starters-unavailable")).toContainText("pagination");
     await expect(page.getByTestId("starter-ex.workspace-members-directory")).toHaveCount(0);
