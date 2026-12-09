@@ -350,6 +350,22 @@ test.describe("V6a, criterion 16: the Compositions gallery mounts what is near v
 /* ------------------------------------------ 17: the toast and the notice ------------------------------------------ */
 
 test.describe("V6a, criterion 17: a fact is a toast, a failure stays", () => {
+  for (const width of [390, 820])
+    test(`17: at ${width} px the toast is as wide as its words need, inside the window, and breaks no word`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await start(page);
+      await newProject(page, "Northwind field app");
+      const toast = page.getByTestId("toast");
+      await expect(toast).toBeVisible();
+      const box = (await toast.boundingBox())!;
+      expect(box.x, "inside the left gutter").toBeGreaterThanOrEqual(16 - 0.5);
+      expect(box.x + box.width, "inside the right gutter").toBeLessThanOrEqual(width - 16 + 0.5);
+      // "Opened “Northwind field app”" fits on at most two lines, so no word is broken to fit a narrow column.
+      const text = toast.locator(".nt-toast__text");
+      const lines = await text.evaluate((p) => Math.round(p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight)));
+      expect(lines, "lines of the toast's words").toBeLessThanOrEqual(2);
+    });
+
   test("17: opening a project says so once, as a status toast that takes no focus, leaves, and is not repeated in the session", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await start(page);

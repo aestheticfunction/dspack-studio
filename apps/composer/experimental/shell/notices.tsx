@@ -219,8 +219,8 @@ const NOTICE_CSS = `
 .nt__dismiss { flex: none; min-height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--fg-body); font: inherit; cursor: pointer; }
 .nt__dismiss:hover { color: var(--fg); border-color: var(--fg-faint); }
 .nt__dismiss:focus-visible, .nt-toast__btn:focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
-.nt-toast { position: fixed; z-index: 55; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px) + var(--v6-keep-bar, 0px)); transform: translateX(-50%); pointer-events: none; display: flex; align-items: center; gap: 12px; box-sizing: border-box; max-width: min(520px, calc(100vw - 32px)); padding: 8px 8px 8px 14px; background: var(--bg-1); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow-menu, 0 12px 32px rgba(0,0,0,.35)); font-family: var(--sans); font-size: 14px; line-height: 1.4; animation: nt-in .18s ease-out; }
-.nt-toast__text { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.nt-toast { position: fixed; z-index: 55; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px) + var(--v6-keep-bar, 0px)); transform: translateX(-50%); pointer-events: none; display: flex; align-items: center; gap: 12px; box-sizing: border-box; width: max-content; max-width: min(520px, calc(100vw - 32px)); padding: 8px 8px 8px 14px; background: var(--bg-1); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow-menu, 0 12px 32px rgba(0,0,0,.35)); font-family: var(--sans); font-size: 14px; line-height: 1.4; animation: nt-in .18s ease-out; }
+.nt-toast__text { margin: 0; min-width: 0; overflow-wrap: break-word; }
 .nt-toast__btn { pointer-events: auto; flex: none; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--fg-body); font: inherit; cursor: pointer; }
 .nt-toast__btn:hover { color: var(--fg); border-color: var(--fg-faint); }
 @media (min-width: 900px) { .nt-toast { left: auto; right: max(24px, env(safe-area-inset-right, 0px)); transform: none; animation-name: nt-in-side; } }
