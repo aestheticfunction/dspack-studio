@@ -1805,7 +1805,12 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
         if (turn.modelRef === "scripted") {
           const already = existingExampleFor(contract.examples as ExampleEntry[] | undefined, turn.intent, turn.progress.surface);
           if (already) {
-            const label = already.name ? `“${already.name}” (${already.id})` : already.id;
+            // V5 (experimental): a screen's id is under Technical details, not in the notice (V5.0 criterion 6).
+            const label = already.name
+              ? process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1"
+                ? `“${already.name}”`
+                : `“${already.name}” (${already.id})`
+              : already.id;
             if (!intoFlowStep) {
               setNotice(`Nothing added: this demo replay is already in your project as ${label}.`);
               return;
@@ -1892,8 +1897,12 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
           );
           setNotice(
             (activeProjectId
-              ? `Saved “${entry.name}” (${id}) to this project — it is one of your surfaces now, and context the next '${turn.intent}' build learns from.`
-              : `Saved “${entry.name}” (${id}) for this session — duplicate this example into your projects to keep it.`) + bound.note,
+              ? process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1"
+                ? `Saved “${entry.name}” to this project — it is one of your screens now, and context the next build learns from.`
+                : `Saved “${entry.name}” (${id}) to this project — it is one of your surfaces now, and context the next '${turn.intent}' build learns from.`
+              : process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1"
+                ? `Saved “${entry.name}” for this session — duplicate this example into your projects to keep it.`
+                : `Saved “${entry.name}” (${id}) for this session — duplicate this example into your projects to keep it.`) + bound.note,
           );
           return;
         }
@@ -1924,7 +1933,9 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
             ),
           );
           setNotice(
-            `Saved “${savedName ?? identity}” (${identity}) to your repository — it is one of your surfaces now, and context the next '${turn.intent}' build learns from.` +
+            (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1"
+              ? `Saved “${savedName ?? identity}” to your repository — it is one of your screens now, and context the next build learns from.`
+              : `Saved “${savedName ?? identity}” (${identity}) to your repository — it is one of your surfaces now, and context the next '${turn.intent}' build learns from.`) +
               bound.note,
           );
         };

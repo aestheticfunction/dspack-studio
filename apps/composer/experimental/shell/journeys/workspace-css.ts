@@ -1,0 +1,262 @@
+/**
+ * V5: Build's workspace stylesheet. It follows Compositions' frame (library.tsx, `.cl`): the same panel widths, the
+ * same three layouts, the same sheets at narrow widths, the same stage surface, so the two places read as one tool.
+ * Every class is `bw-`; nothing here reaches the default build, which never mounts the workspace.
+ */
+import { STAGE } from "../../workspace/appearance";
+
+export const WORKSPACE_CSS = `
+.bw { --bw-panel-l: 280px; --bw-panel-r: 340px; --bw-target: 32px; display: flex; flex-direction: column; color: var(--fg-body); font-family: var(--sans); font-size: 14px; min-width: 0; }
+.bw[data-layout="narrow"] { --bw-target: 44px; }
+.bw[data-frame="fixed"] { height: calc(100dvh - var(--bw-top, 60px)); min-height: 0; overflow: hidden; }
+
+/* The toolbar: the name first, the panel toggles last. */
+.bw-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 48px; padding: 6px max(16px, env(safe-area-inset-right, 0px)) 6px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--line-soft); background: var(--bg); position: relative; z-index: 6; }
+.bw[data-frame="flow"] .bw-toolbar { position: sticky; top: var(--ab-offset, 0px); }
+/* As Compositions' toolbar (library.tsx): on a narrow, short screen it scrolls with the page, so it never covers the
+   control that has focus (SC 2.4.11; the blocks a11y spec at 640 x 512 and 320 x 256). */
+.bw[data-layout="narrow"][data-frame="flow"] .bw-toolbar { position: static; }
+.bw-toolbar__name { min-width: 0; flex: 0 1 auto; }
+.bw-toolbar__title { margin: 0; font-family: var(--sans); font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--fg); text-transform: none; letter-spacing: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bw-spacer { flex: 1 1 auto; }
+.bw-toolbar__panels { display: inline-flex; gap: 4px; margin-left: auto; }
+/* V5-2 and V5-4: after the name, the switch between Edit and Walk through; in Walk through its label; the focus stops,
+   a group of their own, before the panel toggles. At narrow widths the name and the switch take the first row and the
+   rest the second, so what is seen is the order Tab follows. */
+.bw-mode { display: inline-flex; flex: none; }
+.bw-mode .bw-tool { border-radius: 0; }
+.bw-mode .bw-tool:first-child { border-radius: 4px 0 0 4px; }
+.bw-mode .bw-tool:last-child { border-radius: 0 4px 4px 0; margin-left: -1px; }
+.bw-walk-label { flex: none; margin: 0; display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border: 1px solid var(--green); border-radius: 999px; color: var(--green-bright); font-size: 12px; line-height: 1.2; white-space: nowrap; }
+.bw-toolbar__break { display: none; }
+.bw-stops { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.bw-stops .bw-tool { padding: 0 8px; }
+.bw[data-layout="narrow"] .bw-toolbar[data-journey] .bw-toolbar__name { flex: 1 1 0; }
+.bw[data-layout="narrow"] .bw-toolbar[data-journey] .bw-toolbar__title { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.bw[data-layout="narrow"] .bw-toolbar[data-journey] .bw-toolbar__break { display: block; flex: 0 0 100%; height: 0; }
+.bw[data-layout="narrow"] .bw-toolbar[data-journey] .bw-spacer { display: none; }
+
+/* Tools and links, as Compositions draws them. */
+.bw-tool { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: var(--bw-target); min-width: var(--bw-target); padding: 0 10px; font: inherit; font-size: 13px; font-weight: 500; color: var(--fg-body); background: transparent; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; white-space: nowrap; }
+.bw-tool:hover { border-color: var(--fg-faint); color: var(--fg); }
+.bw-tool[aria-pressed="true"], .bw-tool[aria-expanded="true"] { background: var(--bg-2); border-color: var(--fg-dim); color: var(--fg); }
+.bw-tool:disabled, .bw-tool[aria-disabled="true"], .bw .sh-btn[aria-disabled="true"] { opacity: 0.6; cursor: not-allowed; }
+.bw-tool--icon { padding: 0; }
+.bw-link { background: none; border: 0; padding: 0; color: var(--green-bright); font: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* The workspace's own controls only: a drawn screen keeps its design system's focus indicator (blocks a11y, SC 1.4.11). */
+.bw :is(button, summary, input, textarea, [tabindex]):not([data-project-canvas] *):focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
+
+/* The body: list, stage, Inspector. */
+.bw-body { position: relative; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; }
+.bw[data-layout="wide"] .bw-body, .bw[data-layout="medium"] .bw-body { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr); }
+.bw-panel { background: var(--bg-1); border-color: var(--line); border-style: solid; border-width: 0; padding: 14px 16px; overflow: auto; min-width: 0; min-height: 0; outline: none; }
+.bw-panel[hidden] { display: none; }
+.bw-panel--list { width: var(--bw-panel-l); border-right-width: 1px; grid-column: 1; grid-row: 1; }
+.bw-panel--inspector { width: var(--bw-panel-r); border-left-width: 1px; grid-column: 3; grid-row: 1; }
+.bw-stage { grid-column: 2; grid-row: 1; min-width: 0; min-height: 0; overflow: auto; position: relative; display: flex; flex-direction: column; }
+.bw[data-layout="narrow"] .bw-stage { grid-column: 1; }
+.bw[data-layout="narrow"][data-frame="flow"] .bw-stage { overflow: visible; }
+.bw[data-layout="narrow"] .bw-panel { position: fixed; z-index: 30; box-shadow: var(--shadow-menu); }
+.bw[data-layout="narrow"] .bw-panel--list { inset: 0 auto 0 0; width: min(88vw, 380px); padding-left: max(16px, env(safe-area-inset-left, 0px)); }
+.bw[data-layout="narrow"] .bw-panel--inspector { inset: auto 0 0 0; width: 100%; height: min(82dvh, 680px); border-left-width: 0; border-top-width: 1px; border-radius: 12px 12px 0 0; padding-bottom: max(16px, env(safe-area-inset-bottom, 0px)); box-sizing: border-box; }
+.bw-scrim { position: fixed; inset: 0; z-index: 25; background: rgba(0, 0, 0, 0.5); }
+.bw-panel__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.bw-h { font-family: var(--sans); font-weight: 600; font-size: 16px; color: var(--fg); margin: 0; text-transform: none; letter-spacing: 0; outline: none; }
+.bw-label { display: block; font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--fg-dim); margin: 0 0 6px; padding: 0; text-transform: none; letter-spacing: 0; }
+.bw-dim { color: var(--fg-dim); font-size: 14px; line-height: 1.5; margin: 6px 0; }
+.bw-big { font-size: 16px; font-weight: 600; color: var(--fg); margin: 4px 0 2px; overflow-wrap: anywhere; }
+.bw-warn { color: var(--warn); font-size: 14px; line-height: 1.5; margin: 8px 0; }
+.bw-error { color: var(--err); font-size: 13px; margin: 4px 0 0; }
+.bw-body p { overflow-wrap: anywhere; }
+
+/* The list. */
+.bw-new { position: relative; margin: 4px 0 14px; }
+.bw-new__open { width: 100%; }
+.bw-new__menu { margin-top: 6px; display: grid; gap: 4px; padding: 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+.bw-new__menu[hidden] { display: none; }
+.bw-new__item { display: grid; gap: 2px; width: 100%; min-height: var(--bw-target); padding: 8px 10px; text-align: left; font: inherit; color: var(--fg-body); background: transparent; border: 0; border-radius: 4px; cursor: pointer; }
+.bw-new__item:hover { background: var(--bg-2); color: var(--fg); }
+.bw-new__title { font-weight: 600; color: var(--fg); }
+.bw-new__text { font-size: 13px; color: var(--fg-dim); }
+.bw-group { margin: 0 0 14px; }
+.bw-group__title { margin: 0 0 6px; font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--fg-dim); text-transform: none; letter-spacing: 0; }
+.bw-group--unkept .bw-group__title { color: var(--warn); }
+.bw-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.bw-item { display: flex; align-items: stretch; gap: 4px; min-width: 0; }
+.bw-item__go { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: var(--bw-target); padding: 6px 8px; text-align: left; font: inherit; color: var(--fg-body); background: transparent; border: 1px solid transparent; border-radius: 4px; cursor: pointer; }
+.bw-item__go:hover { background: var(--bg-2); color: var(--fg); }
+.bw-item__go[aria-current] { background: var(--bg-2); border-color: var(--fg-faint); color: var(--fg); }
+.bw-item__text { display: grid; gap: 1px; min-width: 0; }
+.bw-item__go > .bw-item__name, .bw-item__go > .bw-item__meta { display: block; }
+.bw-item--turn .bw-item__go, .bw-item:not(.bw-item--screen) .bw-item__go { flex-direction: column; align-items: flex-start; gap: 1px; justify-content: center; }
+.bw-item__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; color: inherit; }
+.bw-item__meta { font-size: 12px; color: var(--fg-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.bw-item__meta--warn { color: var(--warn); }
+.bw-item__actions { display: inline-flex; align-items: center; gap: 4px; flex: none; }
+.bw-item__thumb { flex: none; width: 56px; }
+.bw-empty { margin: 6px 0 16px; padding: 12px; border: 1px dashed var(--line); border-radius: 6px; }
+.bw-empty p { margin: 0 0 8px; line-height: 1.5; }
+.bw-empty p:last-child { margin-bottom: 0; }
+.bw-empty strong { color: var(--fg); font-weight: 600; }
+.bw-empty__lead { color: var(--fg); font-weight: 600; }
+.bw-examples { margin: 6px 0 0; }
+.bw-examples > summary { cursor: pointer; min-height: var(--bw-target); display: flex; align-items: center; font-size: 13px; color: var(--fg-dim); }
+.bw-examples > summary:hover { color: var(--fg); }
+.bw-examples[open] > summary { margin-bottom: 6px; }
+
+/* Thumbnails: the screen, drawn live, scaled, inert. */
+.bw-lazy { width: 100%; min-width: 0; }
+.bw-thumb { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line); border-radius: 3px; background: var(--bg-2); }
+.bw-thumb__scale { width: 500%; min-height: 500%; padding: 24px; transform: scale(0.2); transform-origin: top left; pointer-events: none; box-sizing: border-box; }
+.bw-thumb__blank { position: absolute; inset: 0; background: var(--bg-2); }
+.bw-thumb__blank--refused { background: repeating-linear-gradient(135deg, transparent 0 8px, color-mix(in srgb, var(--fg-faint) 16%, transparent) 8px 9px); }
+.bw-thumb__sentence { margin: 0; padding: 6px 8px; font-size: 11px; line-height: 1.35; color: var(--fg-dim); }
+.bw-screen-card .bw-thumb__scale, .bw-pick .bw-thumb__scale { width: 400%; min-height: 400%; transform: scale(0.25); }
+
+/* A wireframe part inside a native canvas draws with the canvas's own ink (library.tsx, .cl-frame). */
+.bw [data-project-canvas][data-design-system] > *, .bw [data-project-canvas][data-astryx-canvas] > * { --fg: currentColor; --line: color-mix(in srgb, currentColor 32%, transparent); --bg-1: color-mix(in srgb, currentColor 5%, transparent); }
+
+/* The stage. Build's request keeps the studio's own layout; a screen or a journey sits on the stage surface. */
+.bw-stage__studio { padding: 16px max(16px, env(safe-area-inset-right, 0px)) 32px max(16px, env(safe-area-inset-left, 0px)); }
+.bw-stage__studio[hidden] { display: none; }
+.bw-stage:not([data-showing="build"]) { background: ${STAGE}; }
+/* K5 in the frame: the stage scrolls, not the page, so a result is brought to the stage's top, not below a sticky bar. */
+.bw .bs-turns > article { scroll-margin-top: 8px; }
+.bw-board { flex: 1 0 auto; padding: 14px max(16px, env(safe-area-inset-right, 0px)) 32px max(16px, env(safe-area-inset-left, 0px)); min-width: 0; }
+.bw-board--empty { max-width: 560px; margin: 0 auto; }
+/* V5-2: a journey fills the stage; its board scrolls, and the dock (the strip, or Screen's fold) stays at the bottom. In
+   the flowing frame (a short window) the page scrolls instead, and the dock sticks to the window's bottom. */
+.bw-stage[data-showing="journey"] { overflow: hidden; }
+.bw[data-frame="flow"] .bw-stage[data-showing="journey"] { overflow: visible; }
+.bw-journey { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; min-width: 0; }
+.bw-journey__main { flex: 1 1 auto; min-height: 0; min-width: 0; overflow: auto; padding: 14px max(16px, env(safe-area-inset-right, 0px)) 24px max(16px, env(safe-area-inset-left, 0px)); }
+.bw[data-frame="flow"] .bw-journey__main { overflow: visible; }
+.bw-line { max-width: var(--bw-board, 760px); margin: 0 auto 10px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: 13px; line-height: 1.4; color: var(--fg-body); }
+.bw-line__head { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font: inherit; color: inherit; text-transform: none; letter-spacing: 0; }
+.bw-line > .bw-line__sentence { margin: 0; }
+.bw-line__what { color: var(--fg-dim); }
+.bw-line__name { color: var(--fg); font-weight: 600; }
+.bw-line__screen { color: var(--fg-dim); }
+.bw-line__screen::before { content: "Screen: "; }
+.bw-line__sentence { flex-basis: 100%; color: var(--fg-body); }
+.bw-journey .bw-line { --bw-board: 560px; }
+.bw-journey[data-stop="screen"] .bw-line { --bw-board: 760px; }
+.bw-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* The dock: the strip and "+ Add a step", or Screen's fold. */
+.bw-dock { flex: none; display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); border-top: 1px solid var(--line); background: var(--bg-1); }
+.bw[data-frame="flow"] .bw-dock { position: sticky; bottom: 0; z-index: 4; }
+.bw-strip { position: relative; flex: 1 1 auto; min-width: 0; display: flex; gap: 8px; padding: 3px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: thin; border-radius: 6px; }
+.bw-add { flex: none; }
+.bw-card { flex: none; width: 150px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 4px; padding: 5px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg-body); font-size: 12px; line-height: 1.35; cursor: pointer; min-width: 0; }
+.bw-card:hover { border-color: var(--fg-faint); }
+.bw-card[aria-selected="true"] { border-color: var(--green-bright); box-shadow: inset 0 0 0 1px var(--green-bright); }
+.bw-card[data-state="waiting"] .bw-thumb { border-style: dashed; }
+.bw-card__title { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.bw-card__n { flex: none; color: var(--fg-dim); font-weight: 600; font-variant-numeric: tabular-nums; }
+.bw-card__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fg); font-weight: 600; }
+.bw-card__sentence { color: var(--fg-body); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bw-card__state { min-height: 1.35em; color: var(--fg-dim); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bw-card__state--removed, .bw-card__state--refused { color: var(--warn); }
+.bw-fold { flex: 1 1 auto; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.bw-fold__where { flex: 1 1 auto; min-width: 0; margin: 0; text-align: center; font-size: 13px; color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* V5-4: Walk through. The experience, one screen at a time: no strip, no Inspector, a quiet bar under the artboard. */
+.bw-walk__intro { max-width: 560px; margin: 0 auto 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg-1); font-size: 13px; line-height: 1.5; color: var(--fg-body); }
+.bw-walk__note { position: sticky; bottom: 8px; z-index: 2; max-width: 560px; margin: 12px auto 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg-2); box-shadow: var(--shadow-menu); font-size: 13px; line-height: 1.5; color: var(--fg-body); }
+.bw-walk__note p { margin: 0; min-width: 0; }
+.bw-walk__note strong { color: var(--fg); }
+.bw-walkbar__where { margin: 0; font-size: 13px; color: var(--fg-dim); white-space: nowrap; }
+.bw-walk__end { max-width: 440px; margin: 8vh auto 0; padding: 20px 22px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-1); color: var(--fg-body); }
+.bw-walk__end-head { margin: 0 0 8px; font-family: var(--sans); font-size: 18px; font-weight: 600; line-height: 1.3; color: var(--fg); text-transform: none; letter-spacing: 0; outline: none; }
+.bw-walk__end p { margin: 0 0 12px; font-size: 14px; line-height: 1.5; }
+.bw-walk__steps { margin: 0 0 16px; padding-left: 1.6em; list-style: decimal; font-size: 13px; line-height: 1.6; }
+.bw-walk__steps li { display: list-item; }
+
+/* Overview: every step as a card, or as Outline. */
+.bw-overview-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; }
+.bw-overview { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(176px, calc(50% - 4px)), 1fr)); gap: 8px; padding: 3px; border-radius: 6px; }
+.bw-overview .bw-card { width: auto; }
+.bw-outline { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 4px; max-width: 760px; }
+.bw-outline__row { width: 100%; display: grid; grid-template-columns: 2.2em minmax(0, 1fr) auto; align-items: baseline; gap: 4px 12px; min-height: var(--bw-target); padding: 8px 10px; text-align: left; font: inherit; color: var(--fg-body); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.bw-outline__row:hover { border-color: var(--fg-faint); }
+.bw-outline__row[aria-current] { border-color: var(--green-bright); box-shadow: inset 0 0 0 1px var(--green-bright); }
+.bw-outline__n { color: var(--fg-dim); font-weight: 600; font-variant-numeric: tabular-nums; }
+.bw-outline__text { display: grid; gap: 2px; min-width: 0; }
+.bw-outline__name { color: var(--fg); font-weight: 600; }
+.bw-outline__sentence { font-size: 13px; color: var(--fg-body); }
+.bw-outline__state { font-size: 12px; color: var(--fg-dim); text-align: right; }
+.bw-outline__state--removed, .bw-outline__state--refused { color: var(--warn); }
+.bw-artboard { max-width: var(--bw-board, 760px); margin: 0 auto; min-width: 0; }
+.bw-artboard__wire { margin: 0 0 8px; padding: 6px 10px; border: 1px dashed var(--line); border-radius: 4px; font-size: 12px; line-height: 1.45; color: var(--fg-dim); }
+.bw-canvas { border: 1px solid var(--line); border-radius: 4px; padding: clamp(10px, 2.2vw, 22px); color: #111; box-shadow: var(--shadow-menu); max-width: 100%; box-sizing: border-box; }
+.bw-screen { min-width: 0; }
+.bw-artboard__refused, .bw-artboard--state { border: 1px solid var(--line); border-left: 4px solid var(--fg-faint); border-radius: 4px; padding: 14px 16px; background: var(--bg-1); display: grid; gap: 8px; }
+.bw-artboard--state { max-width: var(--bw-board, 560px); }
+.bw-artboard__refused p, .bw-artboard--state p { margin: 0; line-height: 1.5; }
+.bw-artboard__lead { color: var(--fg); font-weight: 600; }
+.bw-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.bw-actions--first { margin-top: 0; }
+.bw-remove-step { margin-top: 10px; }
+
+/* The Inspector. */
+.bw-field-group { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line-soft); }
+.bw-field { display: grid; gap: 4px; margin: 12px 0 0; }
+.bw-input { width: 100%; box-sizing: border-box; min-height: var(--bw-target); padding: 6px 8px; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; }
+.bw-input::placeholder { color: var(--fg-faint); }
+.bw-input[aria-invalid="true"] { border-color: var(--err); }
+.bw-input--area { resize: vertical; line-height: 1.45; }
+.bw-uses { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.bw-bridge { margin: 14px 0 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; line-height: 1.5; color: var(--fg-body); }
+.bw-confirm { margin: 14px 0 0; padding: 10px 12px; border: 1px solid var(--err-line); border-radius: 6px; background: var(--err-soft); }
+.bw-confirm p { margin: 0; line-height: 1.5; }
+.bw-panel--inspector > .sh-btn { margin-top: 14px; }
+.bw-technical { margin: 16px 0 0; font-size: 13px; }
+.bw-technical > summary { cursor: pointer; color: var(--fg-dim); min-height: var(--bw-target); display: flex; align-items: center; }
+.bw-technical > summary:hover { color: var(--fg); }
+.bw-dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin: 6px 0 0; }
+.bw-dl dt { color: var(--fg-dim); }
+.bw-dl dd { margin: 0; overflow-wrap: anywhere; }
+.bw-step-screen { display: grid; gap: 6px; }
+/* V5-3: what moves a step on. */
+.bw-moves__rows { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; }
+.bw-check { display: flex; align-items: flex-start; gap: 10px; min-height: var(--bw-target); padding: 6px 0; box-sizing: border-box; line-height: 1.45; color: var(--fg); cursor: pointer; }
+.bw-check input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--green-bright); cursor: pointer; }
+.bw-moves__where { color: var(--fg-dim); font-size: 13px; }
+.bw-stale { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0 0; padding: 8px 10px; border: 1px dashed var(--line); border-radius: 6px; }
+.bw-stale p { margin: 0; min-width: 0; line-height: 1.45; color: var(--fg-body); }
+.bw-stale .sh-btn { flex: none; }
+.bw-plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.bw-older__lead { margin: 0 0 6px; color: var(--fg-dim); }
+.bw-older { gap: 8px; }
+.bw-older .bw-link { min-height: var(--bw-target); display: inline-flex; align-items: center; }
+.bw-older__holds { display: block; color: var(--fg-dim); }
+.bw-state { margin: 0; font-weight: 600; color: var(--fg); }
+.bw-state--warn { color: var(--warn); }
+.bw-screen-card { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px; text-align: left; font: inherit; color: var(--fg-body); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.bw-screen-card:hover { border-color: var(--fg-faint); }
+.bw-screen-card__thumb { flex: none; width: 72px; }
+.bw-screen-card__text { display: grid; gap: 1px; min-width: 0; }
+
+/* The screen picker. */
+.bw-pick { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; max-height: min(50dvh, 420px); overflow: auto; }
+.bw-pick__item { display: grid; gap: 6px; width: 100%; padding: 8px; text-align: left; font: inherit; color: var(--fg-body); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.bw-pick__item:hover { border-color: var(--fg-faint); color: var(--fg); }
+.bw-pick__item[aria-current] { border-color: var(--green); }
+.bw-pick .bw-item__thumb { width: 100%; }
+.bw-examples--pick { margin-top: 12px; }
+
+@media (max-width: 480px) {
+  .bw-toolbar { padding-block: 4px; }
+  /* The stops show their pictures; their words stay their names. */
+  .bw-stop__words { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .bw-walkbar .bw-tool { padding: 0 8px; }
+  .bw-add__words { display: none; }
+  .bw-outline__row { grid-template-columns: 2em minmax(0, 1fr); }
+  .bw-outline__state { grid-column: 2; text-align: left; }
+  .bw-pick { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bw * { scroll-behavior: auto !important; transition: none !important; }
+}
+`;

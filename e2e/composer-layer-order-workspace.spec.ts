@@ -15,10 +15,13 @@ import { expect, test } from "./a2ui-version";
 import { CORRECTED_ORDER, PREVIOUS_ORDER, compareWithOrder, followsCanvas, layerOrder, type Comparison } from "./support/layer-order";
 import { openCorpus, openNewProject, openSample } from "./workspace";
 
-/** The previous order took effect and was undone (the canary), and nothing moved on its own between the shipped reads. */
+/**
+ * The previous order took effect and was undone (the canary), and nothing moved on its own between the shipped reads,
+ * but an element the comparison names as moving (whose size or position alone the helper lets move, uncounted).
+ */
 function held(c: Comparison) {
   expect(c.canary).toEqual({ pair: ["utilities", "reset"], shipped: "utilities", emulated: "reset", restored: "utilities" });
-  expect(c.unsettled).toEqual([]);
+  expect(c.unsettled.filter((u) => !u.named)).toEqual([]);
 }
 
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
@@ -67,6 +70,11 @@ test("the layer order changes nothing on Projects, on the Sample's Astryx compos
   await page.getByTestId("gallery-open").click();
   await expect(page.getByTestId("composition-gallery")).toBeVisible();
   await expect(page.locator('[data-testid^="gallery-thumb-"][data-state="loading"]')).toHaveCount(0, { timeout: 30_000 });
+  // A thumbnail marked shown mounts its canvas, which draws its messages afterwards: compare every shown one drawn.
+  const shown = page.locator('[data-testid^="gallery-thumb-"][data-state="shown"] [data-project-canvas="gallery"]');
+  await expect
+    .poll(() => shown.evaluateAll((els) => els.length > 0 && els.every((e) => (e.textContent ?? "").trim() !== "")), { timeout: 30_000 })
+    .toBe(true);
   const gallery = await compareWithOrder(page, PREVIOUS_ORDER);
   expect(gallery.elements).toBeGreaterThan(100);
   held(gallery);
@@ -81,8 +89,17 @@ test("on Build's first visit to a shadcn/ui project only shadcn/ui's starting-po
   await page.getByTestId("new-source-shadcn").click();
   await page.getByTestId("new-project-create").click();
   await expect(page.getByTestId("build-prompt")).toBeVisible();
-  await expect(page.locator('[data-testid^="starter-thumb-"]').first()).toBeVisible();
-  const build = await compareWithOrder(page, PREVIOUS_ORDER);
+  // Compare the starting points drawn: every picture, not only the first, holds its rendered example.
+  const pictures = page.locator('[data-testid^="starter-thumb-"] [data-project-canvas="starter"]');
+  await expect(pictures.first()).toBeVisible({ timeout: 30_000 });
+  await expect
+    .poll(() => pictures.evaluateAll((els) => els.length > 0 && els.every((e) => (e.textContent ?? "").trim() !== "")), { timeout: 30_000 })
+    .toBe(true);
+  // The sidebar's closed list of the design system's examples is not drawn. Exact-head CI twice read its size as 0 px
+  // in the first shipped read and 614 px in the next two (`184bef8`, `dedc92d`), with no row added, removed or
+  // resized: Chromium had not sized the closed list yet. Locally it reads its full height every time. It is named as
+  // moving, which the helper allows for its size or position only, and never counts (L3); nothing else may move.
+  const build = await compareWithOrder(page, PREVIOUS_ORDER, { moving: ['[data-testid="bw-examples"]:not([open]) > ul'] });
   held(build);
   const { changes } = build;
   expect(changes.filter((c) => c.scope === "shadcn").length).toBeGreaterThan(0);

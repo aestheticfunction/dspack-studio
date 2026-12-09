@@ -52,9 +52,9 @@ export async function projectAction(page: Page, id: string, action: "rename" | "
 }
 
 /**
- * V4 (V4.md, §6): a project's bar holds three places, Build, Compositions and Design system. Build's own toolbar
- * (`place-bar`) reaches Create, Surfaces, Preview and Flows; Design system's reaches Catalog, Governance, Checks and,
- * for an agent project, Repository. Each keeps its test id (`nav-preview`, `nav-inventory`, …). This opens one of those
+ * V4 (V4.md, §6): a project's bar holds three places, Build, Compositions and Design system. In a default build, Build's
+ * own toolbar (`place-bar`) reaches Create, Surfaces, Preview and Flows; Design system's reaches Catalog, Governance,
+ * Checks and, for an agent project, Repository. Each keeps its test id (`nav-preview`, `nav-inventory`, …). This opens one of those
  * views from anywhere in a project: through its place first when the place's toolbar is not on screen.
  */
 const PLACE_OF: Record<string, "build" | "design-system"> = {
@@ -67,10 +67,37 @@ const PLACE_OF: Record<string, "build" | "design-system"> = {
   "nav-validate": "design-system",
   "nav-repository": "design-system",
 };
+/**
+ * The V5 review, condition V1: an experimental build's Build has no toolbar. Build itself is the place; Preview and the
+ * surface editor open from the Technical details under its list (`bw-older-pages`); Flows has no link. A default build
+ * keeps its toolbar, so a view that is shown is simply clicked.
+ */
+const OLDER_PAGE: Partial<Record<keyof typeof PLACE_OF, string>> = { "nav-preview": "bw-open-preview", "nav-surfaces": "bw-open-surfaces" };
 export async function goToView(page: Page, testId: keyof typeof PLACE_OF) {
   const view = page.getByTestId(testId);
-  if (!(await view.isVisible())) await page.getByTestId(`nav-${PLACE_OF[testId]}`).click();
-  await view.click();
+  if (await view.isVisible()) return view.click();
+  await page.getByTestId(`nav-${PLACE_OF[testId]}`).click();
+  if (PLACE_OF[testId] === "design-system") return view.click();
+  if (testId === "nav-create") return;
+  const older = OLDER_PAGE[testId];
+  if (!older) throw new Error(`${testId} has no way in from an experimental build's Build (the V5 review, V1)`);
+  await openOlderPage(page, older);
+}
+
+/** Show the links to Build's older pages, under the Technical details below its list; the list is shown first if hidden. */
+export async function showOlderPages(page: Page) {
+  const details = page.getByTestId("bw-older-pages");
+  // Build's workspace is drawn: its list toggle, its list, or both (on a wide screen) are in sight.
+  await expect(page.getByTestId("bw-toggle-list").or(details).first()).toBeVisible({ timeout: 30_000 });
+  if (!(await details.isVisible())) await page.getByTestId("bw-toggle-list").click();
+  // The disclosure is closed whenever Build is drawn afresh, as after an older page's Back.
+  if (!(await details.getByTestId("bw-open-preview").isVisible())) await details.locator("summary").click();
+  return details;
+}
+
+/** Open one of Build's older pages from the Technical details under its list. */
+export async function openOlderPage(page: Page, testId: string) {
+  await (await showOlderPages(page)).getByTestId(testId).click();
 }
 
 /**

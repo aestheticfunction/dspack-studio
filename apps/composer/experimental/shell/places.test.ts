@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BUILD_VIEWS, designSystemViews, placeOf, placeView } from "./places";
+import { OLDER_PAGES, designSystemViews, placeOf, placeView } from "./places";
 
 describe("a project's three places (V4)", () => {
   it("puts Surfaces, Preview and Flows in Build, and Catalog, Governance, Checks and Repository in Design system", () => {
@@ -9,14 +9,14 @@ describe("a project's three places (V4)", () => {
     for (const view of ["projects", "settings", "connect", "library"]) expect(placeOf(view)).toBeNull();
   });
 
-  it("names Build's views as its toolbar does, every one an existing route", () => {
-    expect(BUILD_VIEWS.map((v) => [v.id, v.label])).toEqual([
-      ["build", "Create"],
-      ["surfaces", "Surfaces"],
+  it("opens two of Build's older pages from its Technical details, each an existing route of Build, and not Flows (V5 review, V1)", () => {
+    expect(OLDER_PAGES.map((v) => [v.id, v.label])).toEqual([
       ["preview", "Preview"],
-      ["flows", "Flows"],
+      ["surfaces", "The surface editor"],
     ]);
-    expect(BUILD_VIEWS.map((v) => v.testId)).toEqual(["nav-create", "nav-surfaces", "nav-preview", "nav-flows"]);
+    for (const page of OLDER_PAGES) expect(placeOf(page.id)).toBe("build");
+    expect(OLDER_PAGES.map((v) => v.testId)).toEqual(["bw-open-preview", "bw-open-surfaces"]);
+    expect(OLDER_PAGES.some((v) => v.id === "flows")).toBe(false);
   });
 
   it("gives Design system Repository only for an agent project", () => {

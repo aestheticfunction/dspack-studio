@@ -24,8 +24,11 @@
  * bar is sticky only while it takes at most a fifth of the window's height (V1.11).
  */
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useComposer } from "../../app/state";
 import { AfMark } from "../../app/ui";
 import { barModel, type BarDestination, type BarInput } from "./bar-model";
+import { leaveSentence } from "./journeys/model";
+import { atRisk, useDiscardVersion } from "./journeys/unkept";
 
 export interface AppBarProps {
   /** What the shell knows; the bar's model is derived from it (bar-model.ts). */
@@ -70,8 +73,9 @@ const slotChanged = () => {
   });
 };
 
-export function AppBar({ input, onProjects, onNavigate, onSettings, onExport }: AppBarProps) {
+export function AppBar({ input, onProjects: leave, onNavigate, onSettings, onExport }: AppBarProps) {
   const model = barModel(input);
+  const onProjects = useLeaveGuard(model.context === "project", leave);
   const view = input.view;
   const [settled, setSettled] = useState(settledNow);
   useEffect(() => {
@@ -100,11 +104,11 @@ export function AppBar({ input, onProjects, onNavigate, onSettings, onExport }: 
     <header className="af-top ab" ref={ref} data-testid="app-bar" data-context={model.context} data-settled={settled ? "true" : "false"} data-rows="1">
       <style>{BAR_CSS}</style>
       <div className="ab__id">
-        <button className="ab__mark" onClick={onProjects} data-testid="brand-home" aria-label="Aesthetic Function Composer — projects home" title="Projects">
+        <button className="ab__mark" onClick={onProjects.go} data-testid="brand-home" aria-label="Aesthetic Function Composer — projects home" title="Projects">
           <AfMark decorative />
           <span className="ab__word ab__brandword">Composer</span>
         </button>
-        <button className="ab__crumb" aria-current={current("projects")} onClick={onProjects} data-testid="nav-projects">
+        <button className="ab__crumb" aria-current={current("projects")} onClick={onProjects.go} data-testid="nav-projects" ref={onProjects.crumb}>
           Projects
         </button>
         {model.context !== "projects" && (
@@ -153,8 +157,78 @@ export function AppBar({ input, onProjects, onNavigate, onSettings, onExport }: 
           <span className="ab__word">Settings</span>
         </button>
       </div>
+      {onProjects.question}
     </header>
   );
+}
+
+/**
+ * V5.0 D5: Build's results are kept in memory until someone keeps them. Leaving the project with some not kept asks
+ * once, in place, with staying as the safe choice; reloading or closing the tab asks for the browser's own warning, and
+ * only while something is not kept.
+ */
+function useLeaveGuard(inProject: boolean, leave: () => void) {
+  const { buildTurns, contract } = useComposer();
+  useDiscardVersion();
+  const risky = inProject ? atRisk(buildTurns, contract).length : 0;
+  const [asking, setAsking] = useState<number | null>(null);
+  const crumb = useRef<HTMLButtonElement | null>(null);
+  const stay = useRef<HTMLButtonElement | null>(null);
+  useEffect(() => {
+    if (risky === 0) return;
+    const warn = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [risky]);
+  useEffect(() => {
+    if (risky === 0) setAsking(null);
+  }, [risky]);
+  useEffect(() => {
+    if (asking !== null) stay.current?.focus();
+  }, [asking]);
+  const close = () => {
+    setAsking(null);
+    requestAnimationFrame(() => crumb.current?.focus());
+  };
+  // The question sits just below the bar, where it was asked; the bar may scroll away, so its place is measured.
+  const go = () => (risky > 0 ? setAsking(Math.max(0, crumb.current?.closest("header")?.getBoundingClientRect().bottom ?? 58) + 6) : leave());
+  const question = asking !== null ? (
+    <div
+      className="ab-leave"
+      style={{ ["--ab-leave-top" as string]: `${asking}px` }}
+      role="alertdialog"
+      aria-labelledby="ab-leave-text"
+      data-testid="leave-unkept"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          close();
+        }
+      }}
+    >
+      <p id="ab-leave-text">{leaveSentence(risky)}</p>
+      <div className="ab-leave__actions">
+        <button ref={stay} type="button" className="ab-leave__btn ab-leave__btn--primary" onClick={close} data-testid="leave-stay">
+          Stay
+        </button>
+        <button
+          type="button"
+          className="ab-leave__btn"
+          onClick={() => {
+            setAsking(null);
+            leave();
+          }}
+          data-testid="leave-anyway"
+        >
+          {risky === 1 ? "Leave without it" : "Leave without them"}
+        </button>
+      </div>
+    </div>
+  ) : null;
+  return { go, crumb, question };
 }
 
 /** A 16 × 16 glyph in the workspace's stroke, decorative: the button carries the name. */
@@ -342,6 +416,12 @@ function chipChrome(chip: HTMLElement) {
  * `.af-top` keeps the shell's layer and its opaque background (af-ui.css); everything else is the bar's.
  */
 const BAR_CSS = `
+.ab-leave { position: fixed; z-index: 60; top: var(--ab-leave-top, 64px); left: max(16px, env(safe-area-inset-left, 0px)); width: min(380px, calc(100vw - 32px)); box-sizing: border-box; padding: 14px 16px; background: var(--bg-1); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow-menu, 0 16px 48px rgba(0,0,0,.45)); color: var(--fg-body); }
+.ab-leave p { margin: 0; line-height: 1.5; color: var(--fg); }
+.ab-leave__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ab-leave__btn { min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--fg-body); cursor: pointer; }
+.ab-leave__btn:hover { border-color: var(--fg-faint); color: var(--fg); }
+.ab-leave__btn--primary { background: var(--green); border-color: var(--green); color: var(--on-accent, #10120c); font-weight: 600; }
 .af-top.ab { position: static; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "id dest util"; align-items: center; column-gap: 16px; padding: 6px max(16px, env(safe-area-inset-right, 0px)) 6px max(16px, env(safe-area-inset-left, 0px)); font-family: var(--sans); font-size: 14px; line-height: 1.3; color: var(--fg-body); }
 .af-top.ab[data-sticky="on"] { position: sticky; top: 0; }
 .ab[data-rows="2"] { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "id util" "dest dest"; padding-block: 4px 3px; }
