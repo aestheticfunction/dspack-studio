@@ -97,7 +97,8 @@ test.describe("V5-1: the same three layouts as Compositions", () => {
         const sheet = panel(page, which);
         await expect(sheet).toHaveAttribute("role", "dialog");
         await expect(sheet).toHaveAttribute("aria-modal", "true");
-        await expect(sheet).toHaveAccessibleName(which === "list" ? "Build" : /./);
+        // V6a (criterion 19): the list is named for what it holds; the place's name is in the bar only.
+        await expect(sheet).toHaveAccessibleName(which === "list" ? "Screens and journeys" : /./);
         await expect(page.locator(".bw-scrim")).toBeVisible();
         for (let i = 0; i < 12; i++) {
           await page.keyboard.press("Tab");

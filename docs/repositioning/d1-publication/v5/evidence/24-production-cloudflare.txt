@@ -1,0 +1,18 @@
+Read-only Cloudflare checks after the merge of #175 (f0d1754). Nothing was changed. Account and zone identifiers are omitted.
+
+Composer Worker deployments (newest first):
+  fa115c8f-6a9b-444f-a1b5-2c684513617b  2026-12-09T01:47:46Z  version 61905997-623d-4bc4-b2c6-19d9c2c69d06 at 100%   (the merge of #175)
+  6fd95b80-3f01-42c3-9a63-6db94e35e39a  2026-12-08T19:23:19Z  version 3e7a68b3-8691-48f6-bab5-43eb2030fa45 at 100%   (the merge of #178)
+  00f62f22-a4bc-4a0a-b1f5-e32d66afc927  2026-12-08T18:21:46Z  version 406de197-d3cf-4a92-90eb-825542f70ecb at 100%   (the merge of #177)
+Versions uploaded between the last two deployments and never deployed (no deployment names them):
+  7d0106ef (2026-12-08T20:55Z), 24e1c68c (21:56Z), 51d7ee28 (2026-12-09T00:47Z)
+
+Active version 61905997, bindings: AI (ai), ASSETS (assets), BETA_OPERATOR_LOG (plain_text, "off"), HOSTED_AI (plain_text, "off"), PROPOSE_RATE_LIMIT (ratelimit)
+https://composer.aesthetic-function.com/api/models -> {"models":["scripted"]}
+
+Authority absence:
+  Worker scripts: af-site, dspack-studio, dspack-studio-composer, regular-superhero. None is an authority.
+  D1 databases: none.
+  Durable Object namespaces: one, af-site's (P5Accounting).
+  Workers routes: none on any zone.
+  Custom domain for Composer: composer.aesthetic-function.com -> dspack-studio-composer, as before.

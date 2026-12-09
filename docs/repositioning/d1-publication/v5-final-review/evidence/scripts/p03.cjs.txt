@@ -1,0 +1,68 @@
+// V3: for every shadcn/ui example, in a natively drawn project and in a wireframe-only one, at A2UI 0.9.1 and 1.0:
+// what the list and artboard say about how it is drawn, whether any component id is printed, and whether every control
+// the Inspector offers as moving a step on is rendered, enabled and actually moves the walk on when pressed.
+const H = require('./lib.cjs'); const fs = require('fs');
+const mode = process.argv[2] || 'native'; const a2ui = process.argv[3] || '0.9.1';
+const examples = H.EX('shadcn');
+const idsOf = ex => { const out = new Set(); const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') { if (typeof o.id === 'string' && (o.component || o.type)) out.add(o.id); Object.values(o).forEach(walk); } }; walk(ex); return [...out]; };
+(async () => { await H.run({ a2ui }, async s => {
+  const p = s.page, tag = `[${mode} ${a2ui}]`; let id;
+  if (mode === 'native') id = await H.newProject(s, 'Honest');
+  else {
+    const json = f => JSON.parse(fs.readFileSync('/home/user/dspack-studio/packages/contracts/' + f, 'utf8'));
+    await s.T('nav-projects').click();
+    await s.T('import-project-input').setInputFiles({ name: 'w.composerproject.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ composerProjectExport: '0.1', exportedAt: '2026-12-08T00:00:00.000Z', name: 'Sketches', description: '', previewRegistry: 'wireframe', contract: json('shadcn-v3.dspack.json'), profile: json('shadcn-v3.profile.json') })) });
+    await s.T('build-prompt').waitFor({ state: 'attached' });
+    id = await p.evaluate(() => JSON.parse(localStorage.getItem('composer.projects.v1') ?? '[]').filter(x => x.name === 'Sketches').at(-1)?.id);
+  }
+  const screens = examples.map((e, i) => ({ ...e, id: 'ex.k' + i, name: e.name || e.id, prompt: String(e.prompt ?? e.id) }));
+  const flows = screens.map((sc, i) => ({ id: 'flow.j' + i, name: 'J' + i + ' ' + examples[i].id.replace('ex.', ''), steps: [{ id: 'a', title: 'First', surfaceId: sc.id }, { id: 'b', title: 'Second', surfaceId: screens[(i + 1) % screens.length].id }] }));
+  await H.seed(s, id, { screens, flows });
+  if (await s.T('bw-toggle-list').getAttribute('aria-expanded') !== 'true') await s.T('bw-toggle-list').click();
+  const tally = { screens: 0, native: 0, partly: 0, wireframe: 0, idsPrinted: 0, offered: 0, offeredPressable: 0, offeredMoves: 0, eventNames: 0 };
+  for (let i = 0; i < screens.length; i++) {
+    const ex = examples[i]; const raw = idsOf(ex).filter(x => x.length > 2);
+    await s.T('bw-journey-flow.j' + i).click(); await s.T('bw-strip').waitFor(); await p.waitForTimeout(700);
+    const board = s.T('bw-stage').getByTestId('bw-artboard');
+    const drawn = await board.getAttribute('data-drawn'); const wireLine = await board.getByTestId('bw-artboard-wire').count() ? (await board.getByTestId('bw-artboard-wire').innerText()).slice(0, 34) : '';
+    const listWire = await s.T('bw-screen-ex.k' + i + '-wire').count() ? await s.T('bw-screen-ex.k' + i + '-wire').innerText() : '';
+    const sketches = await board.locator('[data-wireframe]').count();
+    // text nodes that are exactly a component id (and not a label the example itself uses as text)
+    const texts = await board.evaluate(el => { const out = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const t = n.textContent.trim(); if (t) out.push(t); } return out; });
+    const labels = new Set(); const wl = o => { if (Array.isArray(o)) o.forEach(wl); else if (o && typeof o === 'object') { for (const [k, v] of Object.entries(o)) { if (typeof v === 'string' && k !== 'id' && k !== 'component' && k !== 'child') labels.add(v); else wl(v); } } }; wl(ex);
+    const printed = texts.filter(t => raw.includes(t) && !labels.has(t));
+    const events = new Set(); const we = o => { if (Array.isArray(o)) o.forEach(we); else if (o && typeof o === 'object') { if (o.event && typeof o.event.name === 'string') events.add(o.event.name); if (typeof o.name === 'string' && o.context !== undefined) events.add(o.name); Object.values(o).forEach(we); } }; we(ex);
+    const field = s.T('bw-moves-on');
+    if (!(await field.count())) { tally.screens++; tally.refused = (tally.refused || 0) + 1; console.log(tag, ex.id.padEnd(34), 'drawn=' + drawn, '| NOT DRAWN AT ALL; the Inspector says:', ((await s.T('bw-inspector').innerText()).match(/It uses[^|\n]*/) || ['?'])[0], '| ids printed:', JSON.stringify(printed)); continue; }
+    const fieldText = (await field.innerText()).replace(/\n+/g, ' | ');
+    const boardText = texts.join(' ¦ ');
+    const evPrinted = [...new Set([...fieldText.matchAll(/\b[a-z]+(?:_[a-z]+)+\b/g)].map(m => m[0]).concat([...boardText.matchAll(/\b[a-z]+(?:_[a-z0-9]+)+\b/g)].map(m => m[0])))];
+    const boxes = await field.getByRole('checkbox').evaluateAll(els => els.map(e => ({ name: (e.getAttribute('aria-label') || e.closest('label')?.textContent || '').trim(), checked: e.checked })));
+    tally.screens++; tally[drawn === 'native' ? 'native' : drawn === 'wireframe' ? 'wireframe' : 'partly']++; tally.idsPrinted += printed.length; tally.eventNames += evPrinted.length; tally.offered += boxes.length;
+    const results = [];
+    for (let b = 0; b < boxes.length; b++) {
+      const words = [...boxes[b].name.matchAll(/“([^”]+)”/g)].map(m => m[1]);
+      await field.getByRole('checkbox').nth(b).check(); await p.waitForTimeout(250);
+      await s.T('bw-mode-walk').click(); await s.T('bw-walk-heading').waitFor();
+      const wb = s.T('bw-walk').getByTestId('bw-artboard'); let pressable = 0, moved = 0;
+      for (const w of words) {
+        let c = wb.getByRole('button', { name: w, exact: true }).or(wb.getByRole('menuitem', { name: w, exact: true })).or(wb.getByRole('link', { name: w, exact: true }));
+        await wb.locator('[data-project-canvas]').first().waitFor(); await p.waitForFunction(() => (document.querySelector('[data-testid=bw-walk] [data-project-canvas]')?.querySelectorAll('*').length ?? 0) > 5, null, { timeout: 10000 }).catch(() => {});
+        const n = await c.count(); let ok = false, did = false, tried = 0;
+        for (let k = 0; k < n && !did; k++) {
+          const one = c.nth(k); const good = await one.isVisible() && await one.isEnabled() && !(await one.evaluate(e => !!e.closest('[data-wireframe],[inert],[aria-disabled=true]')));
+          if (!good) continue; ok = true; tried++; await one.click(); await p.waitForTimeout(350);
+          if (/Step 2/.test(await s.T('bw-walk-heading').innerText())) { did = true; await s.T('bw-walkbar').getByRole('button', { name: 'Previous' }).click(); await p.waitForTimeout(350); }
+        }
+        if (ok) pressable++; if (did) moved++;
+        results.push(`${w}:${n ? (ok ? 'pressable' : 'drawn, not pressable') : 'NOT DRAWN'}${ok ? (did ? (n > 1 ? ` (moves on; ${n} controls carry these words, ${tried} pressed)` : ' (moves on)') : ' (pressed, did not move)') : ''}`);
+      }
+      if (pressable === words.length && words.length) tally.offeredPressable++; if (moved === words.length && words.length) tally.offeredMoves++;
+      await s.T('bw-mode-edit').click(); await p.waitForTimeout(250); await s.T('bw-moves-on').getByRole('checkbox').nth(b).uncheck(); await p.waitForTimeout(200);
+    }
+    console.log(tag, ex.id.padEnd(34), 'drawn=' + String(drawn).padEnd(16), 'sketches=' + String(sketches).padEnd(3), 'list:"' + listWire + '"', 'board:"' + wireLine + '"', '| ids printed:', JSON.stringify(printed), '| snake_case words shown:', JSON.stringify(evPrinted), '| offered:', boxes.length, JSON.stringify(results));
+    if (!boxes.length) console.log(tag, '   moves-on says:', fieldText.slice(0, 260));
+    if ((ex.id === 'ex.project-workspace-panels' || (mode !== 'native' && ex.id === 'ex.invite-teammates-dialog')) ) { await s.shot(`v3-${mode}-${a2ui}-${ex.id.replace('ex.', '')}.jpg`); fs.writeFileSync(H.W + `/out/v3-sketch-${mode}-${a2ui}-${ex.id.replace('ex.', '')}.html`, await board.locator('[data-project-canvas]').first().evaluate(e => e.innerHTML.replace(/\s(id|for|aria-labelledby|aria-describedby|aria-controls|data-a2ui-id)="[^"]*"/g, '').replace(/«r[0-9a-z]+»/g, '«r»'))); }
+  }
+  console.log(tag, 'TALLY', JSON.stringify(tally));
+}); })();

@@ -1,0 +1,44 @@
+V6a failing-first run 3: the stricter criterion 14 test (composer-v6a.spec.ts, "honest states in words"), against the experimental
+build of 6a1147c, before the tag shows in the strip and the Inspector and picker say it in words. Paths are relative to the repository root.
+
+Running 1 test using 1 worker
+[1/1] [composer-experimental] › e2e/composer-v6a.spec.ts:233:3 › V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed whole › 14: honest states in words: a partly wireframe picture is tagged, a refused one says so, an unavailable one says why
+  1) [composer-experimental] › e2e/composer-v6a.spec.ts:233:3 › V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed whole › 14: honest states in words: a partly wireframe picture is tagged, a refused one says so, an unavailable one says why 
+    Error: expect(locator).toBeVisible() failed
+    Locator:  getByTestId('bw-card-tabs').locator('[data-thumbnail-tag]')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('bw-card-tabs').locator('[data-thumbnail-tag]')
+        14 × locator resolved to <span class="th__tag" data-thumbnail-tag="">Partly a wireframe</span>
+           - unexpected value "hidden"
+      258 |     // Seen, not only present: the strip's card is about 138 px wide, and the tag must show in it.
+      259 |     await expect(panels.locator("[data-thumbnail-tag]")).toHaveText("Partly a wireframe");
+    > 260 |     await expect(panels.locator("[data-thumbnail-tag]")).toBeVisible();
+          |                                                          ^
+      261 |     // Where a picture is too small for the tag, the card says it in words: the Inspector's screen and the picker.
+      262 |     await expect(page.getByTestId("bw-step-screen").locator(".bw-item__meta")).toContainText("Partly a wireframe");
+      263 |     await page.getByTestId("bw-choose-screen").click();
+        at e2e/composer-v6a.spec.ts:260:58
+  1 failed
+    [composer-experimental] › e2e/composer-v6a.spec.ts:233:3 › V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed whole › 14: honest states in words: a partly wireframe picture is tagged, a refused one says so, an unavailable one says why 
+
+Then, against the experimental build of c691dcd (the tag shown; the Inspector's words on the same line as its count, cut
+off, and not in the button's name), the Inspector's check made stricter:
+
+    Error: expect(locator).toHaveAccessibleName(expected) failed
+    Expected: "Open the screen “Workspace panels”, partly a wireframe"
+    Received: "Open the screen “Workspace panels”"
+  1 failed
+
+And a new criterion 17 test, found from the 390 px screens, against the experimental build of 4e33e3d: the toast is placed
+at left 50% and moved back by half its width, so its width shrank to the right half of a phone's window.
+
+  1) e2e/composer-v6a.spec.ts › 17: at 390 px the toast is as wide as its words need, inside the window, and breaks no word
+    Error: lines of the toast's words
+    Expected: <= 2
+    Received:    6
+  1 failed
+  1 passed (at 820 px)

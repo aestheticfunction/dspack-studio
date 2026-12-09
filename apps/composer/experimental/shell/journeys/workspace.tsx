@@ -20,7 +20,7 @@ import { useComposer, type BuildTurn } from "../../../app/state";
 import { useLayout, useModalSheet, usePageTop, useSheetEscape, useTallEnough } from "../../workspace/frame";
 import { BuildStudio, type StudioSeed } from "../build-studio";
 import { Artboard, ScreenLine } from "./artboard";
-import { OLDER_PAGES } from "../places";
+import { OLDER_PAGES, takeOlderReturn } from "../places";
 import { Inspector, Technical } from "./inspector";
 import { JourneyStage } from "./journey-stage";
 import { journeyMeta, uniqueJourneyName } from "./model";
@@ -89,6 +89,22 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [layout]);
   const panels = useRef<Record<Panel, HTMLElement | null>>({ list: null, inspector: null });
+  // V6a, refinement R1: back from an older page, the Technical details that opened it are open again and focus is on
+  // its link, so a keyboard user is where they left Build.
+  useEffect(() => {
+    const page = takeOlderReturn();
+    if (!page) return;
+    setOpen((o) => (layout === "wide" ? { ...o, list: true } : { list: true, inspector: false }));
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        const details = document.querySelector<HTMLDetailsElement>('[data-testid="bw-older-pages"]');
+        if (details) details.open = true;
+        document.querySelector<HTMLElement>(`[data-testid="${page.testId}"]`)?.focus();
+      }),
+    );
+    // Once, when Build opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const toggles = useRef<Record<Panel, HTMLButtonElement | null>>({ list: null, inspector: null });
 
   const openPanel = (which: Panel) => {
@@ -211,7 +227,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
     if (current.kind === "turn" && current.id === turn.id) setSel({ kind: "build" });
     requestAnimationFrame(() => {
       const rest = [...document.querySelectorAll<HTMLElement>('[data-testid^="bw-unkept-"]')];
-      (rest[Math.min(at, rest.length - 1)] ?? document.getElementById(`${ids}-list-title`))?.focus();
+      (rest[Math.min(at, rest.length - 1)] ?? document.getElementById(`${ids}-list`))?.focus();
     });
   };
   // A result's checks are mentioned only when one stopped it (criterion 6): one that passed says nothing of them.
@@ -236,19 +252,18 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
       data-testid="bw-list"
       hidden={!open.list}
       tabIndex={-1}
-      aria-labelledby={`${ids}-list-title`}
+      // V6a (criterion 19): the place's name is in the bar only, so the list has no heading that repeats it. It is named
+      // for what it holds, and its groups are the page's second level.
+      aria-label="Screens and journeys"
       {...(narrow ? { role: "dialog", "aria-modal": true } : {})}
     >
-      <div className="bw-panel__head">
-        <h2 className="bw-h" id={`${ids}-list-title`} tabIndex={-1}>
-          Build
-        </h2>
-        {narrow && (
+      {narrow && (
+        <div className="bw-panel__head bw-panel__head--end">
           <button type="button" className="bw-tool" onClick={() => closePanel("list")} data-testid="bw-list-close">
             Close
           </button>
-        )}
-      </div>
+        </div>
+      )}
       <div className="bw-new">
         <button ref={newButton} type="button" className="sh-btn sh-btn--primary bw-new__open" aria-expanded={newOpen} aria-controls={`${ids}-new`} onClick={() => setNewOpen((o) => !o)} data-testid="bw-new">
           New…
@@ -271,9 +286,9 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
 
       {unkept.length > 0 && (
         <section className="bw-group bw-group--unkept" data-testid="bw-unkept" aria-labelledby={`${ids}-unkept`}>
-          <h3 className="bw-group__title" id={`${ids}-unkept`}>
+          <h2 className="bw-group__title" id={`${ids}-unkept`}>
             Not kept · lost if you reload or leave this project
-          </h3>
+          </h2>
           <ul className="bw-items">
             {unkept.map((t, i) => (
               <li key={t.id} className="bw-item bw-item--turn">
@@ -301,9 +316,9 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
 
       {flows.length > 0 && (
         <section className="bw-group" aria-labelledby={`${ids}-journeys`}>
-          <h3 className="bw-group__title" id={`${ids}-journeys`}>
+          <h2 className="bw-group__title" id={`${ids}-journeys`}>
             Journeys
-          </h3>
+          </h2>
           <ul className="bw-items">
             {flows.map((f) => (
               <li key={f.id} className="bw-item">
@@ -319,9 +334,9 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
 
       {screens.kept.length > 0 && (
         <section className="bw-group" aria-labelledby={`${ids}-screens`}>
-          <h3 className="bw-group__title" id={`${ids}-screens`}>
+          <h2 className="bw-group__title" id={`${ids}-screens`}>
             Screens
-          </h3>
+          </h2>
           <ul className="bw-items">
             {screens.kept.map((s) => (
               <ScreenItem key={s.id} screen={s} registryId={registryId} current={isCurrent({ kind: "screen", id: s.id })} onChoose={() => choose({ kind: "screen", id: s.id })} testId={`bw-screen-${s.id}`} />
@@ -445,7 +460,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
         }
         onRemoved={() => {
           choose({ kind: "build" });
-          requestAnimationFrame(() => document.getElementById(`${ids}-list-title`)?.focus());
+          requestAnimationFrame(() => document.getElementById(`${ids}-list`)?.focus());
         }}
       />
     </aside>

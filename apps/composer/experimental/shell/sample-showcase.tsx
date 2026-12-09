@@ -17,7 +17,7 @@
 import { useEffect, useState } from "react";
 import { instantiate, surfaceIdFor, type CompositionDefinition, type Instance } from "@dspack-studio/composer-core/compositions";
 import { cardPlan, cardVersion } from "../workspace/gallery";
-import { ProtocolCanvas } from "../workspace/protocol-canvas";
+import { Thumbnail, drawingKeyOf, type ThumbnailContent } from "../workspace/thumbnail";
 import { canvasScopeFor, registryFor } from "../workspace/registries";
 import { governorFor, loadLibrary } from "../workspace/runtime";
 
@@ -64,14 +64,16 @@ function useDrawing(ids: readonly string[]): Drawing | null | "failed" {
   return drawing;
 }
 
-/** One inert picture: the canvas, scaled down inside a frame. */
-function Picture({ drawing, item }: { drawing: Drawing; item: Drawn }) {
-  const scope = canvasScopeFor("astryx");
-  return (
-    <div className="sc-pic__scale" data-project-canvas="showcase" {...scope.attrs} style={{ background: scope.background }}>
-      <ProtocolCanvas a2uiVersion={VERSION} catalog={drawing.catalog as never} registry={drawing.registry as never} messages={item.instance.messages as unknown[]} />
-    </div>
-  );
+/**
+ * V6a: each picture is the shared Thumbnail (../workspace/thumbnail.tsx): the composition drawn by the canvas's own
+ * renderer, scaled down, inert, hidden and silent, mounted near view. Before it is drawn, a skeleton; if it cannot be
+ * drawn, nothing in its place.
+ */
+function pictureOf(drawing: Drawing | null | "failed", id: string): ThumbnailContent {
+  if (drawing === null) return { kind: "preparing" };
+  const item = drawing === "failed" ? undefined : drawing.drawn.find((d) => d.id === id);
+  if (!item || drawing === "failed") return { kind: "unavailable" };
+  return { kind: "picture", picture: { catalog: drawing.catalog, registry: drawing.registry as never, messages: item.instance.messages as unknown[], a2uiVersion: VERSION, drawingKey: drawingKeyOf(item.instance) } };
 }
 
 /** A first visit's picture: the Sample's estimate-to-project journey as a storyboard of three screens. */
@@ -83,14 +85,9 @@ export function ShowcaseJourney({ onPlayground }: { onPlayground: () => void }) 
     <figure className="sc" data-testid="projects-showcase" data-state={drawing === null ? "loading" : drawing === "failed" ? "failed" : "shown"}>
       <style>{SHOWCASE_CSS}</style>
       <div className="sc-board">
-        {JOURNEY.map((id, i) => {
-          const item = ready?.drawn.find((d) => d.id === id);
-          return (
-            <div key={id} className={`sc-frame sc-frame--${i + 1}`} data-showcase-frame={id} aria-hidden="true" inert style={item ? { background: scope.background } : undefined}>
-              {item && ready ? <Picture drawing={ready} item={item} /> : <span className="sc-frame__wait" />}
-            </div>
-          );
-        })}
+        {JOURNEY.map((id, i) => (
+          <Thumbnail key={id} content={pictureOf(drawing, id)} className={`sc-frame sc-frame--${i + 1}`} scaleClassName="sc-pic__scale" canvas="showcase" scope={scope} data={{ "data-showcase-frame": id }} />
+        ))}
       </div>
       <figcaption className="sc-cap" data-testid="projects-showcase-caption">
         <ol className="sc-steps" aria-label="The journey's screens">
@@ -117,14 +114,11 @@ export function ShowcaseJourney({ onPlayground }: { onPlayground: () => void }) 
 /** The Sample card's picture, once there are projects: one screen, inert. */
 export function ShowcaseScreen({ id = "hotel-results" }: { id?: string }) {
   const drawing = useDrawing([id]);
-  const ready = drawing && drawing !== "failed" ? drawing : null;
-  const item = ready?.drawn[0];
-  const scope = canvasScopeFor("astryx");
   return (
-    <div className="sc-thumb" data-testid="projects-sample-thumb" aria-hidden="true" inert style={item ? { background: scope.background } : undefined}>
+    <>
       <style>{SHOWCASE_CSS}</style>
-      {item && ready ? <Picture drawing={ready} item={item} /> : <span className="sc-frame__wait" />}
-    </div>
+      <Thumbnail content={pictureOf(drawing, id)} className="sc-thumb" scaleClassName="sc-pic__scale" canvas="showcase" scope={canvasScopeFor("astryx")} testId="projects-sample-thumb" />
+    </>
   );
 }
 
@@ -140,8 +134,6 @@ export const SHOWCASE_CSS = `
 .sc-frame--3 { margin-top: 40px; margin-left: -14%; transform: rotate(2.5deg); z-index: 3; }
 .sc-pic__scale { width: calc(100% / var(--sc, 0.34)); min-height: calc(100% / var(--sc, 0.34)); padding: 26px; box-sizing: border-box; transform: scale(var(--sc, 0.34)); transform-origin: top left; pointer-events: none; }
 .sc [data-project-canvas][data-astryx-canvas] > *, .sc-thumb [data-project-canvas][data-astryx-canvas] > * { --fg: currentColor; --line: color-mix(in srgb, currentColor 32%, transparent); --bg-1: color-mix(in srgb, currentColor 5%, transparent); }
-.sc-frame__wait { position: absolute; inset: 18px; border-radius: 8px; background: color-mix(in srgb, var(--fg-faint) 16%, transparent); animation: sc-pulse 1.4s ease-in-out infinite; }
-@keyframes sc-pulse { 50% { opacity: .45; } }
 .sc-cap { margin-top: 14px; display: grid; gap: 8px; }
 .sc-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .sc-steps li { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; font-size: 13px; color: var(--fg-body); background: var(--bg-1); border: 1px solid var(--line); border-radius: 999px; }
@@ -162,6 +154,5 @@ export const SHOWCASE_CSS = `
   .sc-steps li { font-size: 12px; }
   .sc-link { display: flex; align-items: center; width: fit-content; min-height: 44px; }
 }
-@media (prefers-reduced-motion: reduce) { .sc-frame__wait { animation: none; } }
 @media (forced-colors: active) { .sc-frame { border: 1px solid CanvasText; } }
 `;

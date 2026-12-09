@@ -4,6 +4,7 @@
  * Every class is `bw-`; nothing here reaches the default build, which never mounts the workspace.
  */
 import { STAGE } from "../../workspace/appearance";
+import { THUMBNAIL_CSS } from "../../workspace/thumbnail-css";
 
 export const WORKSPACE_CSS = `
 .bw { --bw-panel-l: 280px; --bw-panel-r: 340px; --bw-target: 32px; display: flex; flex-direction: column; color: var(--fg-body); font-family: var(--sans); font-size: 14px; min-width: 0; }
@@ -61,6 +62,7 @@ export const WORKSPACE_CSS = `
 .bw[data-layout="narrow"] .bw-panel--inspector { inset: auto 0 0 0; width: 100%; height: min(82dvh, 680px); border-left-width: 0; border-top-width: 1px; border-radius: 12px 12px 0 0; padding-bottom: max(16px, env(safe-area-inset-bottom, 0px)); box-sizing: border-box; }
 .bw-scrim { position: fixed; inset: 0; z-index: 25; background: rgba(0, 0, 0, 0.5); }
 .bw-panel__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.bw-panel__head--end { justify-content: flex-end; }
 .bw-h { font-family: var(--sans); font-weight: 600; font-size: 16px; color: var(--fg); margin: 0; text-transform: none; letter-spacing: 0; outline: none; }
 .bw-label { display: block; font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--fg-dim); margin: 0 0 6px; padding: 0; text-transform: none; letter-spacing: 0; }
 .bw-dim { color: var(--fg-dim); font-size: 14px; line-height: 1.5; margin: 6px 0; }
@@ -259,4 +261,4 @@ export const WORKSPACE_CSS = `
 @media (prefers-reduced-motion: reduce) {
   .bw * { scroll-behavior: auto !important; transition: none !important; }
 }
-`;
+` + THUMBNAIL_CSS;

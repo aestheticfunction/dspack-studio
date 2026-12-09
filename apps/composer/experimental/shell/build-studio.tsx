@@ -14,7 +14,6 @@
  * what happens instead before anything is typed.
  */
 import { Fragment, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
-import { A2uiCanvas } from "@dspack-studio/a2ui-ingest";
 import { canAcceptTurn, canRefineTurn, describeCalls, existingExampleFor, flowPlanSourceNote, intentLabel, planDeterministic, type FlowPlan } from "@dspack-studio/composer-core";
 import { mintStepId, nextFlowId, type StepBinding } from "../../app/flows";
 import { planFlow } from "../../app/planning";
@@ -26,6 +25,8 @@ import { BuildView, TurnBlock, providerCopy, stepSpacingMs } from "../../app/vie
 import { readRecord, writeRecord } from "../workspace/storage";
 import { journeyPlan, journeyStarters, screenStarters, type JourneyStarter, type ScreenStarter } from "./build-starters";
 import { SHELL_CSS } from "./shell-ui";
+import { Thumbnail, drawingKeyOf } from "../workspace/thumbnail";
+import { drawnAs } from "./journeys/canvas";
 
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
@@ -955,13 +956,20 @@ function pictureOf(contract: Record<string, unknown> | null | undefined, profile
 function StarterThumb({ starter, emitted }: { starter: ScreenStarter; emitted: Emitted }) {
   const { manifest } = useComposer();
   const registryId = manifest?.previewRegistry;
-  const scope = canvasScopeFor(registryId);
+  // V6a: the shared Thumbnail. A starting point says on its picture when part of it is a wireframe: its card does not.
   return (
-    <div className="bs-thumb" data-testid={`starter-thumb-${starter.exampleId}`} aria-hidden="true" inert style={{ background: scope.background }}>
-      <div className="bs-thumb__scale" data-project-canvas="starter" {...scope.attrs} style={{ background: scope.background }}>
-        <A2uiCanvas catalog={emitted.catalog as never} registry={registryFor(registryId, emitted.catalog)} messages={emitted.messages as never} onAction={() => undefined} />
-      </div>
-    </div>
+    <Thumbnail
+      content={{
+        kind: "picture",
+        picture: { catalog: emitted.catalog, registry: registryFor(registryId, emitted.catalog), messages: emitted.messages, drawingKey: drawingKeyOf(emitted) },
+        tag: drawnAs({ ok: true, emitted }, registryId),
+      }}
+      className="bs-thumb"
+      scaleClassName="bs-thumb__scale"
+      canvas="starter"
+      scope={canvasScopeFor(registryId)}
+      testId={`starter-thumb-${starter.exampleId}`}
+    />
   );
 }
 

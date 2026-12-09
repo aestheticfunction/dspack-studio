@@ -10,7 +10,7 @@
  * - the project's three places (V4, places.ts): Build, Compositions and Design system. Build's views (Create, Surfaces,
  *   Preview, Flows) and Design system's (Catalog, Governance, Checks, Repository) are reached from the place's own
  *   toolbar in the page (place-bar.tsx), not from a second row here;
- * - the project's action: Export;
+ * - V6a: the project's Export is in the chip's popover (project-chip.tsx), with the project's details;
  * - the application's settings, set apart.
  *
  * The Sample's chip and its three destinations are the sample workspace's own (library.tsx). The bar holds their
@@ -29,6 +29,7 @@ import { AfMark } from "../../app/ui";
 import { barModel, type BarDestination, type BarInput } from "./bar-model";
 import { leaveSentence } from "./journeys/model";
 import { atRisk, useDiscardVersion } from "./journeys/unkept";
+import { CHIP_CSS, ProjectChip } from "./project-chip";
 
 export interface AppBarProps {
   /** What the shell knows; the bar's model is derived from it (bar-model.ts). */
@@ -102,7 +103,7 @@ export function AppBar({ input, onProjects: leave, onNavigate, onSettings, onExp
   );
   return (
     <header className="af-top ab" ref={ref} data-testid="app-bar" data-context={model.context} data-settled={settled ? "true" : "false"} data-rows="1">
-      <style>{BAR_CSS}</style>
+      <style>{BAR_CSS + CHIP_CSS}</style>
       <div className="ab__id">
         <button className="ab__mark" onClick={onProjects.go} data-testid="brand-home" aria-label="Aesthetic Function Composer — projects home" title="Projects">
           <AfMark decorative />
@@ -117,17 +118,17 @@ export function AppBar({ input, onProjects: leave, onNavigate, onSettings, onExp
           </span>
         )}
         {model.context === "project" && (
-          <span className="ab-chip" title={model.title} data-testid="project-context" data-bar-item="">
-            <span className="ab-chip__in">
-              <span className="ab-chip__name">{model.name}</span>
-              <span className="ab-chip__meta">
-                <span className="ab-chip__kept" data-testid="scope-label" data-scope={model.kept.scope}>
-                  {model.kept.text}
-                </span>
-                <span className="ab-chip__system"> · {model.system}</span>
-              </span>
-            </span>
-          </span>
+          <ProjectChip
+            name={model.name}
+            title={model.title}
+            kept={model.kept}
+            system={model.system}
+            agent={input.agent}
+            exportable={model.exportable}
+            onExport={onExport}
+            onConnect={() => onNavigate("connect")}
+            onProjects={onProjects.go}
+          />
         )}
         {/* The Sample's chip is its workspace's: the scope label, and in the local demonstration who is signed in. */}
         {model.context === "sample" && <span className="ab-chip" id="cl-header-id" data-bar-item="" ref={slotChanged} />}
@@ -140,15 +141,6 @@ export function AppBar({ input, onProjects: leave, onNavigate, onSettings, onExp
         </nav>
       )}
       <div className="ab__util">
-        {model.context === "project" && model.exportable && (
-          <button className="ab__btn" onClick={onExport} aria-label="Export" title="Download this project as a portable file. Its compositions and their approvals stay on this device" data-testid="project-export">
-            <Glyph>
-              <path d="M8 2.5v7.5M4.8 7l3.2 3.2L11.2 7M3 13.5h10" />
-            </Glyph>
-            <span className="ab__word">Export</span>
-          </button>
-        )}
-        {model.context === "project" && model.exportable && <span className="ab__vr" aria-hidden="true" />}
         <button className="ab__btn ab__btn--settings" aria-current={current("settings")} onClick={onSettings} aria-label="Settings" data-testid="nav-settings">
           <Glyph>
             <circle cx="8" cy="8" r="2.2" />
@@ -405,10 +397,12 @@ function useBarFit(ref: RefObject<HTMLElement | null>, view: string) {
   }, [view]);
 }
 
-/** The chip's own padding and border, around its text. */
+/** The chip's own padding and border around its text, and (V6a) its caret and the gap before it. */
 function chipChrome(chip: HTMLElement) {
   const s = getComputedStyle(chip);
-  return parseFloat(s.paddingLeft) + parseFloat(s.paddingRight) + parseFloat(s.borderLeftWidth) + parseFloat(s.borderRightWidth);
+  const caret = chip.querySelector(".ab-chip__caret");
+  const beside = caret ? caret.getBoundingClientRect().width + (parseFloat(s.columnGap) || 0) : 0;
+  return parseFloat(s.paddingLeft) + parseFloat(s.paddingRight) + parseFloat(s.borderLeftWidth) + parseFloat(s.borderRightWidth) + beside;
 }
 
 /**

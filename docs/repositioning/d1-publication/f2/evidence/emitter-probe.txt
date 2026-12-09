@@ -1,0 +1,32 @@
+Run at main f0d1754 (tree 6bfb7b1) with the installed dependencies; read-only.
+dspack-emit 0.9.0; profile version 2
+
+1. today's profile
+   A2UI 0.9.1: schema-compile + no-external-ref: pass, catalog-shape: pass, instance: pass (22 instances, 3 casualty examples)
+   catalog Switch.checked: {"type":"boolean"}
+   mapping report: maps-cleanly -> components.Switch.properties.checked
+   catalog warnings for switch.checked: none
+   A2UI 1.0: schema-compile + no-external-ref: pass, catalog-shape: pass, instance: pass (22 instances, 3 casualty examples)
+   catalog Switch.checked: {"type":"boolean"}
+   an emitted 0.9.1 Switch (checked: true in the source): {"id":"notify_assigned","component":"Switch","name":"assigned","checked":true,"label":"A ticket is assigned to me"}
+   an emitted 1.0 Switch (checked: true in the source): {"id":"notify_assigned","component":"Switch","name":"assigned","checked":true,"label":"A ticket is assigned to me"}
+
+1. Switch.checked declared dynamic
+   A2UI 0.9.1: schema-compile + no-external-ref: pass, catalog-shape: pass, instance: pass (22 instances, 3 casualty examples)
+   catalog Switch.checked: {"$ref":"#/$defs/DynamicBoolean"}
+   mapping report: cannot-represent -> (dropped)
+   catalog warnings for switch.checked: dropped-prop:switch.checked
+   A2UI 1.0: schema-compile + no-external-ref: pass, catalog-shape: pass, instance: pass (22 instances, 3 casualty examples)
+   catalog Switch.checked: {"$ref":"common_types.json#/$defs/DynamicBoolean"}
+   an emitted 0.9.1 Switch (checked: true in the source): {"id":"notify_assigned","component":"Switch","name":"assigned","checked":true,"label":"A ticket is assigned to me"}
+   an emitted 1.0 Switch (checked: true in the source): {"id":"notify_assigned","component":"Switch","name":"assigned","checked":true,"label":"A ticket is assigned to me"}
+
+2. Button.variant with six values
+   A2UI 0.9.1: schema-compile + no-external-ref: pass, catalog-shape: pass, instance: pass (22 instances, 3 casualty examples)
+   catalog Button.variant: {"type":"string","enum":["primary","secondary","outline","destructive","ghost","link"],"default":"primary"}
+   mapping report: synthesis-defaults
+   A2UI 1.0: schema-compile + no-external-ref: pass, catalog-shape: pass, instance: pass (22 instances, 3 casualty examples)
+   catalog Button.variant: {"type":"string","enum":["primary","secondary","outline","destructive","ghost","link"],"default":"primary"}
+
+3. A route reading sub(alert-dialog-action).props.variant
+   refused at load: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/6/from/0: must match pattern "^(self\.text|self\.props\.[A-Za-z][A-Za-z0-9]*|sub\([a-z][a-z0-9-]*(\|[a-z][a-z0-9-]*)*\)\.(text|label|firstText|subtreeText|children)|children|synthesized\.action)$"

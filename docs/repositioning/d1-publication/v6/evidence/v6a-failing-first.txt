@@ -1,0 +1,435 @@
+V6a failing-first run: e2e/composer-v6a.spec.ts at 9ae6983, against the experimental build of 9ae6983's tree (main's code with V6.0's records).
+Paths are relative to the repository root.
+
+
+Running 16 tests using 1 worker
+
+[1/16] [composer-experimental] › e2e/composer-v6a.spec.ts:124:3 › V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed whole › 14: Build's starting points draw through the shared Thumbnail, with nothing focusable, live or dialog-like inside, and no side effect
+  1) [composer-experimental] › e2e/composer-v6a.spec.ts:124:3 › V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed whole › 14: Build's starting points draw through the shared Thumbnail, with nothing focusable, live or dialog-like inside, and no side effect 
+
+    Error: astryx: every starting point is the shared Thumbnail
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 6
+    Received: 0
+
+      132 |       const a = await audit(page, SITES.starters);
+      133 |       expect(a.frames, `${source}: starting points`).toBeGreaterThan(3);
+    > 134 |       expect(a.shared, `${source}: every starting point is the shared Thumbnail`).toBe(a.frames);
+          |                                                                                   ^
+      135 |       expect(a, source).toMatchObject(QUIET);
+      136 |     }
+      137 |     const effects = await sideEffects(page);
+        at e2e/composer-v6a.spec.ts:134:83
+
+    Error Context: test-results/composer-v6a-V6a-criteria--1145f-e-inside-and-no-side-effect-composer-experimental/error-context.md
+
+
+[2/16] [composer-experimental] › e2e/composer-v6a.spec.ts:144:3 › V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed whole › 14: Build's list, strip, Overview, picker and Inspector draw through it, quiet everywhere
+  2) [composer-experimental] › e2e/composer-v6a.spec.ts:144:3 › V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed whole › 14: Build's list, strip, Overview, picker and Inspector draw through it, quiet everywhere 
+
+    Error: every Build thumbnail is the shared Thumbnail
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 19
+    Received: 0
+
+      150 |     let a = await audit(page, SITES.build);
+      151 |     expect(a.frames).toBeGreaterThan(6);
+    > 152 |     expect(a.shared, "every Build thumbnail is the shared Thumbnail").toBe(a.frames);
+          |                                                                       ^
+      153 |     expect(a).toMatchObject(QUIET);
+      154 |     await page.keyboard.press("1");
+      155 |     await expect(page.getByTestId("bw-overview")).toBeVisible();
+        at e2e/composer-v6a.spec.ts:152:71
+
+    Error Context: test-results/composer-v6a-V6a-criteria--d9d20-through-it-quiet-everywhere-composer-experimental/error-context.md
+
+
+[3/16] [composer-experimental] › e2e/composer-v6a.spec.ts:163:3 › V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed whole › 14: the Compositions gallery and the Projects page's pictures draw through it, quiet, with no dialog roles left
+  3) [composer-experimental] › e2e/composer-v6a.spec.ts:163:3 › V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed whole › 14: the Compositions gallery and the Projects page's pictures draw through it, quiet, with no dialog roles left 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: 0
+
+      168 |     let a = await audit(page, SITES.showcase);
+      169 |     expect(a.frames).toBe(3);
+    > 170 |     expect(a.shared).toBe(3);
+          |                      ^
+      171 |     expect(a).toMatchObject(QUIET);
+      172 |     // With a project, the Sample's card.
+      173 |     await newProject(page, "Has a project");
+        at e2e/composer-v6a.spec.ts:170:22
+
+    Error Context: test-results/composer-v6a-V6a-criteria--17e45-t-with-no-dialog-roles-left-composer-experimental/error-context.md
+
+
+[4/16] [composer-experimental] › e2e/composer-v6a.spec.ts:195:3 › V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed whole › 15: a dialog's actions lie inside its thumbnail, on the starting points, the list and the strip, at desktop and phone sizes
+  4) [composer-experimental] › e2e/composer-v6a.spec.ts:195:3 › V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed whole › 15: a dialog's actions lie inside its thumbnail, on the starting points, the list and the strip, at desktop and phone sizes 
+
+    Error: [data-testid="starter-thumb-ex.invite-teammates-dialog"]: [{"frame":"starter-thumb-ex.invite-teammates-dialog","dialog":true,"actions":[{"text":"Cancel","inside":false},{"text":"Send invitations","inside":false}]}]
+
+    [data-testid="starter-thumb-ex.invite-teammates-dialog"]: [{"frame":"starter-thumb-ex.invite-teammates-dialog","dialog":true,"actions":[{"text":"Cancel","inside":false},{"text":"Send invitations","inside":false}]}]
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+      203 |     await drawnIn(page, remove);
+      204 |     for (const frame of [invite, remove]) {
+    > 205 |       await expect.poll(async () => (await dialogActions(page, frame))[0]?.actions.every((x) => x.inside), { timeout: 10_000, message: `${frame}: ${JSON.stringify(await dialogActions(page, frame))}` }).toBe(true);
+          |                                                                                                                                                                                                           ^
+      206 |       const [d] = await dialogActions(page, frame);
+      207 |       expect(d!.dialog).toBe(true);
+      208 |       expect(d!.actions.length).toBeGreaterThan(1);
+        at e2e/composer-v6a.spec.ts:205:203
+
+    Error Context: test-results/composer-v6a-V6a-criteria--fcc00--at-desktop-and-phone-sizes-composer-experimental/error-context.md
+
+
+[5/16] [composer-experimental] › e2e/composer-v6a.spec.ts:233:3 › V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed whole › 14: honest states in words: a partly wireframe picture is tagged, a refused one says so, an unavailable one says why
+  5) [composer-experimental] › e2e/composer-v6a.spec.ts:233:3 › V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed whole › 14: honest states in words: a partly wireframe picture is tagged, a refused one says so, an unavailable one says why 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('starter-thumb-ex.project-workspace-panels').locator('[data-thumbnail-tag]')
+    Expected: "Partly a wireframe"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('starter-thumb-ex.project-workspace-panels').locator('[data-thumbnail-tag]')
+
+
+      238 |     const tabs = page.getByTestId("starter-thumb-ex.project-workspace-panels");
+      239 |     await drawnIn(page, '[data-testid="starter-thumb-ex.project-workspace-panels"]');
+    > 240 |     await expect(tabs.locator("[data-thumbnail-tag]")).toHaveText("Partly a wireframe");
+          |                                                        ^
+      241 |     // A journey with a step on that screen and a step on a refused screen (a breadcrumb).
+      242 |     await seed(page, id, {
+      243 |       screens: [screen("ex.project-workspace-panels", "ex.kept-tabs", "Workspace panels"), screen("ex.docs-article-trail", "ex.kept-trail", "Help article")],
+        at e2e/composer-v6a.spec.ts:240:56
+
+    Error Context: test-results/composer-v6a-V6a-criteria--4555f-an-unavailable-one-says-why-composer-experimental/error-context.md
+
+
+[6/16] [composer-experimental] › e2e/composer-v6a.spec.ts:283:3 › V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed whole › 14: pictures are mounted near view and at most four draw at once, in view order
+  6) [composer-experimental] › e2e/composer-v6a.spec.ts:283:3 › V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed whole › 14: pictures are mounted near view and at most four draw at once, in view order 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 8
+    Received:   0
+
+    Call Log:
+    - Timeout 30000ms exceeded while waiting on the predicate
+
+      300 |     await page.keyboard.press("1");
+      301 |     await expect(page.getByTestId("bw-overview")).toBeVisible();
+    > 302 |     await expect.poll(() => page.evaluate(() => (window as unknown as { __drawing: { drawn: number } }).__drawing.drawn), { timeout: 30_000 }).toBeGreaterThan(8);
+          |                                                                                                                                                ^
+      303 |     const seen = await page.evaluate(() => (window as unknown as { __drawing: { max: number; drawn: number } }).__drawing);
+      304 |     expect(seen.max, "never more than four drawing at once").toBeLessThanOrEqual(4);
+      305 |     expect(seen.max, "drawing does happen").toBeGreaterThan(0);
+        at e2e/composer-v6a.spec.ts:302:144
+
+    Error Context: test-results/composer-v6a-V6a-criteria--ff312--draw-at-once-in-view-order-composer-experimental/error-context.md
+
+
+[7/16] [composer-experimental] › e2e/composer-v6a.spec.ts:312:3 › V6a, criterion 16: the Compositions gallery mounts what is near view › 16: at 1440 x 900 the Sample's gallery mounts the pictures in and near view, not every card, and the rest as they come near
+  7) [composer-experimental] › e2e/composer-v6a.spec.ts:312:3 › V6a, criterion 16: the Compositions gallery mounts what is near view › 16: at 1440 x 900 the Sample's gallery mounts the pictures in and near view, not every card, and the rest as they come near 
+
+    Error: expect(locator).toBeAttached() failed
+
+    Locator: locator('[data-testid^="gallery-thumb-"][data-thumbnail-phase="drawn"]').first()
+    Expected: attached
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeAttached" with timeout 30000ms
+      - waiting for locator('[data-testid^="gallery-thumb-"][data-thumbnail-phase="drawn"]').first()
+
+
+      316 |     if (!(await page.getByTestId("composition-gallery").isVisible())) await page.getByTestId("gallery-open").click();
+      317 |     await expect(page.getByTestId("composition-gallery")).toBeVisible();
+    > 318 |     await expect(page.locator(`${SITES.gallery}[data-thumbnail-phase="drawn"]`).first()).toBeAttached({ timeout: 30_000 });
+          |                                                                                          ^
+      319 |     await page.waitForTimeout(500);
+      320 |     const counts = await page.evaluate((sel) => {
+      321 |       const all = [...document.querySelectorAll<HTMLElement>(sel)];
+        at e2e/composer-v6a.spec.ts:318:90
+
+    Error Context: test-results/composer-v6a-V6a-criterion-a2c22--the-rest-as-they-come-near-composer-experimental/error-context.md
+
+
+[8/16] [composer-experimental] › e2e/composer-v6a.spec.ts:341:3 › V6a, criterion 17: a fact is a toast, a failure stays › 17: opening a project says so once, as a status toast that takes no focus, leaves, and is not repeated in the session
+  8) [composer-experimental] › e2e/composer-v6a.spec.ts:341:3 › V6a, criterion 17: a fact is a toast, a failure stays › 17: opening a project says so once, as a status toast that takes no focus, leaves, and is not repeated in the session 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('toast')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('toast')
+
+
+      344 |     await newProject(page, "Toasted");
+      345 |     const toast = page.getByTestId("toast");
+    > 346 |     await expect(toast).toBeVisible();
+          |                         ^
+      347 |     await expect(toast).toHaveAttribute("role", "status");
+      348 |     await expect(toast).toContainText("Opened “Toasted”");
+      349 |     await expect(page.getByTestId("notice")).toHaveCount(0);
+        at e2e/composer-v6a.spec.ts:346:25
+
+    Error Context: test-results/composer-v6a-V6a-criterion-edeaf-not-repeated-in-the-session-composer-experimental/error-context.md
+
+
+[9/16] [composer-experimental] › e2e/composer-v6a.spec.ts:365:3 › V6a, criterion 17: a fact is a toast, a failure stays › 17: Escape dismisses the toast without moving focus
+  9) [composer-experimental] › e2e/composer-v6a.spec.ts:365:3 › V6a, criterion 17: a fact is a toast, a failure stays › 17: Escape dismisses the toast without moving focus 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('toast')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('toast')
+
+
+      368 |     await newProject(page, "Dismissed");
+      369 |     const toast = page.getByTestId("toast");
+    > 370 |     await expect(toast).toBeVisible();
+          |                         ^
+      371 |     await toast.getByRole("button", { name: "Project details" }).focus();
+      372 |     await page.keyboard.press("Escape");
+      373 |     await expect(toast).toHaveCount(0);
+        at e2e/composer-v6a.spec.ts:370:25
+
+    Error Context: test-results/composer-v6a-V6a-criterion-065df--toast-without-moving-focus-composer-experimental/error-context.md
+
+
+[10/16] [composer-experimental] › e2e/composer-v6a.spec.ts:376:3 › V6a, criterion 17: a fact is a toast, a failure stays › 17: a failure is not a toast: it stays where it was raised, as an alert, until dismissed
+  10) [composer-experimental] › e2e/composer-v6a.spec.ts:376:3 › V6a, criterion 17: a fact is a toast, a failure stays › 17: a failure is not a toast: it stays where it was raised, as an alert, until dismissed 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByTestId('notice')
+    Expected: "alert"
+    Received: "status"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" with timeout 5000ms
+      - waiting for getByTestId('notice')
+        14 × locator resolved to <p role="status" aria-live="polite" data-testid="notice">This imported project’s data could not be read — …</p>
+           - unexpected value "status"
+
+
+      384 |     await expect(notice).toBeVisible();
+      385 |     await expect(notice).toContainText("could not be read");
+    > 386 |     await expect(notice).toHaveAttribute("role", "alert");
+          |                          ^
+      387 |     await expect(page.getByTestId("toast")).toHaveCount(0);
+      388 |     await page.waitForTimeout(7_500);
+      389 |     await expect(notice).toBeVisible();
+        at e2e/composer-v6a.spec.ts:386:26
+
+    Error Context: test-results/composer-v6a-V6a-criterion-733ca-as-an-alert-until-dismissed-composer-experimental/error-context.md
+
+
+[11/16] [composer-experimental] › e2e/composer-v6a.spec.ts:398:3 › V6a, criterion 18: the project chip holds the project's details and Export › 18: the chip opens its details, with Export, by pointer and keyboard; Escape returns to the chip; Export is not at the bar's end
+  11) [composer-experimental] › e2e/composer-v6a.spec.ts:398:3 › V6a, criterion 18: the project chip holds the project's details and Export › 18: the chip opens its details, with Export, by pointer and keyboard; Escape returns to the chip; Export is not at the bar's end 
+
+    Error: expect(locator).toHaveJSProperty(expected) failed
+
+    Locator:  getByTestId('project-context')
+    Expected: "BUTTON"
+    Received: "SPAN"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveJSProperty" with timeout 5000ms
+      - waiting for getByTestId('project-context')
+        14 × locator resolved to <span title="Chip" class="ab-chip" data-bar-item="" data-testid="project-context">…</span>
+           - unexpected value "SPAN"
+
+
+      401 |     await newProject(page, "Chip");
+      402 |     const chip = page.getByTestId("project-context");
+    > 403 |     await expect(chip).toHaveJSProperty("tagName", "BUTTON");
+          |                        ^
+      404 |     await expect(chip).toHaveAttribute("aria-haspopup", "dialog");
+      405 |     await expect(chip).toHaveAttribute("aria-expanded", "false");
+      406 |     await expect(chip).toHaveAccessibleName(/Chip.*Export/);
+        at e2e/composer-v6a.spec.ts:403:24
+
+    Error Context: test-results/composer-v6a-V6a-criterion-1ed13-ort-is-not-at-the-bar-s-end-composer-experimental/error-context.md
+
+
+[12/16] [composer-experimental] › e2e/composer-v6a.spec.ts:452:3 › V6a, criterion 18: the project chip holds the project's details and Export › 18: on a phone the chip and Export are at least 44 px tall and reached by touch
+  12) [composer-experimental] › e2e/composer-v6a.spec.ts:452:3 › V6a, criterion 18: the project chip holds the project's details and Export › 18: on a phone the chip and Export are at least 44 px tall and reached by touch 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('project-details').getByTestId('project-export')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('project-details').getByTestId('project-export')
+
+
+      460 |     await chip.tap();
+      461 |     const exportItem = page.getByTestId("project-details").getByTestId("project-export");
+    > 462 |     await expect(exportItem).toBeVisible();
+          |                              ^
+      463 |     expect((await exportItem.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      464 |     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      465 |     await context.close();
+        at e2e/composer-v6a.spec.ts:462:30
+
+    Error Context: test-results/composer-v6a-V6a-criterion-a9ac6-x-tall-and-reached-by-touch-composer-experimental/error-context.md
+
+
+[13/16] [composer-experimental] › e2e/composer-v6a.spec.ts:484:3 › V6a, criterion 19: one h1 per page, and the place's name in the bar only › 19: Build, empty and with a journey, the gallery and Design system each have one h1 outside rendered content, and no heading repeats the place
+  13) [composer-experimental] › e2e/composer-v6a.spec.ts:484:3 › V6a, criterion 19: one h1 per page, and the place's name in the bar only › 19: Build, empty and with a journey, the gallery and Design system each have one h1 outside rendered content, and no heading repeats the place 
+
+    Error: Build, new project
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Build",
+    + ]
+
+      488 |     let h = await headings(page);
+      489 |     expect(h.h1, "Build, new project").toHaveLength(1);
+    > 490 |     expect(h.places, "Build, new project").toEqual([]);
+          |                                            ^
+      491 |     await page.getByTestId("nav-compositions").click();
+      492 |     await expect(page.getByTestId("composition-gallery")).toBeVisible();
+      493 |     h = await headings(page);
+        at e2e/composer-v6a.spec.ts:490:44
+
+    Error Context: test-results/composer-v6a-V6a-criterion-b3ec9-o-heading-repeats-the-place-composer-experimental/error-context.md
+
+
+[14/16] [composer-experimental] › e2e/composer-v6a.spec.ts:513:3 › V6a, refinements R1 to R3 › R1: Back to Build from an older page returns focus to the link that opened it
+  14) [composer-experimental] › e2e/composer-v6a.spec.ts:513:3 › V6a, refinements R1 to R3 › R1: Back to Build from an older page returns focus to the link that opened it 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('bw-open-preview')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('bw-open-preview')
+        14 × locator resolved to <button type="button" class="bw-link" data-testid="bw-open-preview">Open Preview</button>
+           - unexpected value "inactive"
+
+
+      517 |     await page.getByTestId("bw-open-preview").click();
+      518 |     await page.getByTestId("place-older-back").click();
+    > 519 |     await expect(page.getByTestId("bw-open-preview")).toBeFocused();
+          |                                                       ^
+      520 |     await expect(older).toHaveAttribute("open", "");
+      521 |     await older.locator("summary").click().catch(() => undefined);
+      522 |     if ((await older.getAttribute("open")) === null) await older.locator("summary").click();
+        at e2e/composer-v6a.spec.ts:519:55
+
+    Error Context: test-results/composer-v6a-V6a-refinemen-df4a8--to-the-link-that-opened-it-composer-experimental/error-context.md
+
+
+[15/16] [composer-experimental] › e2e/composer-v6a.spec.ts:528:3 › V6a, refinements R1 to R3 › R2: a wireframe prints no raw property values, only its visible text
+  15) [composer-experimental] › e2e/composer-v6a.spec.ts:528:3 › V6a, refinements R1 to R3 › R2: a wireframe prints no raw property values, only its visible text 
+
+    Error: "invitees" is a property's value, not visible text
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected value: not "invitees"
+    Received array:     ["DIALOG", "Invite", "people", "to", "Northwind", "Each", "person", "receives", "an", "email", "invitation", "that", "expires", "in", "seven", "days.", "Invite", "people", "Cancel", "COLUMN", "TEXTAREA", "Email", "addresses", "maya@example.com,", "sam@example.com", "3", "invitees", "TEXT", "Separate", "addresses", "with", "a", "comma.", "Up", "to", "20", "people", "per", "invitation.", "caption", "SELECT", "Member", "—", "can", "read", "and", "comment", "Editor", "—", "can", "change", "project", "set…", "Admin", "—", "can", "manage", "members", "and", "…", "Role", "member", "TEXT", "Everyone", "in", "this", "invitation", "gets", "the", "same", "role.", "You", "can", "change", "it", "later.", "caption", "BUTTON", "action", "TEXT", "Send", "invitations"]
+
+      536 |     await expect(board).toContainText("Send invitations");
+      537 |     const words = (await board.locator("[data-project-canvas]").innerText()).split(/\s+/);
+    > 538 |     for (const raw of ["invitees", "caption"]) expect(words, `"${raw}" is a property's value, not visible text`).not.toContain(raw);
+          |                                                                                                                      ^
+      539 |     expect(words.filter((w) => /^\d+$/.test(w)), "no bare numbers").toEqual([]);
+      540 |   });
+      541 |
+        at e2e/composer-v6a.spec.ts:538:118
+
+    Error Context: test-results/composer-v6a-V6a-refinemen-4e02b-alues-only-its-visible-text-composer-experimental/error-context.md
+
+
+[16/16] [composer-experimental] › e2e/composer-v6a.spec.ts:542:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen
+  16) [composer-experimental] › e2e/composer-v6a.spec.ts:542:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('bw-stage').getByRole('region', { name: /Invite a teammate/ })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('bw-stage').getByRole('region', { name: /Invite a teammate/ })
+
+
+      545 |     await page.setViewportSize({ width: 320, height: 800 });
+      546 |     const region = page.getByTestId("bw-stage").getByRole("region", { name: /Invite a teammate/ });
+    > 547 |     await expect(region).toBeVisible();
+          |                          ^
+      548 |     await expect(page.getByTestId("bw-stage").getByRole("region", { name: "Screen canvas" })).toHaveCount(0);
+      549 |   });
+      550 | });
+        at e2e/composer-v6a.spec.ts:547:26
+
+    Error Context: test-results/composer-v6a-V6a-refinemen-7e65a-ion-is-named-for-its-screen-composer-experimental/error-context.md
+
+
+  16 failed
+    [composer-experimental] › e2e/composer-v6a.spec.ts:124:3 › V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed whole › 14: Build's starting points draw through the shared Thumbnail, with nothing focusable, live or dialog-like inside, and no side effect 
+    [composer-experimental] › e2e/composer-v6a.spec.ts:144:3 › V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed whole › 14: Build's list, strip, Overview, picker and Inspector draw through it, quiet everywhere 
+    [composer-experimental] › e2e/composer-v6a.spec.ts:163:3 › V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed whole › 14: the Compositions gallery and the Projects page's pictures draw through it, quiet, with no dialog roles left 
+    [composer-experimental] › e2e/composer-v6a.spec.ts:195:3 › V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed whole › 15: a dialog's actions lie inside its thumbnail, on the starting points, the list and the strip, at desktop and phone sizes 
+    [composer-experimental] › e2e/composer-v6a.spec.ts:233:3 › V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed whole › 14: honest states in words: a partly wireframe picture is tagged, a refused one says so, an unavailable one says why 
+    [composer-experimental] › e2e/composer-v6a.spec.ts:283:3 › V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed whole › 14: pictures are mounted near view and at most four draw at once, in view order 
+    [composer-experimental] › e2e/composer-v6a.spec.ts:312:3 › V6a, criterion 16: the Compositions gallery mounts what is near view › 16: at 1440 x 900 the Sample's gallery mounts the pictures in and near view, not every card, and the rest as they come near 
+    [composer-experimental] › e2e/composer-v6a.spec.ts:341:3 › V6a, criterion 17: a fact is a toast, a failure stays › 17: opening a project says so once, as a status toast that takes no focus, leaves, and is not repeated in the session 
+    [composer-experimental] › e2e/composer-v6a.spec.ts:365:3 › V6a, criterion 17: a fact is a toast, a failure stays › 17: Escape dismisses the toast without moving focus 
+    [composer-experimental] › e2e/composer-v6a.spec.ts:376:3 › V6a, criterion 17: a fact is a toast, a failure stays › 17: a failure is not a toast: it stays where it was raised, as an alert, until dismissed 
+    [composer-experimental] › e2e/composer-v6a.spec.ts:398:3 › V6a, criterion 18: the project chip holds the project's details and Export › 18: the chip opens its details, with Export, by pointer and keyboard; Escape returns to the chip; Export is not at the bar's end 
+    [composer-experimental] › e2e/composer-v6a.spec.ts:452:3 › V6a, criterion 18: the project chip holds the project's details and Export › 18: on a phone the chip and Export are at least 44 px tall and reached by touch 
+    [composer-experimental] › e2e/composer-v6a.spec.ts:484:3 › V6a, criterion 19: one h1 per page, and the place's name in the bar only › 19: Build, empty and with a journey, the gallery and Design system each have one h1 outside rendered content, and no heading repeats the place 
+    [composer-experimental] › e2e/composer-v6a.spec.ts:513:3 › V6a, refinements R1 to R3 › R1: Back to Build from an older page returns focus to the link that opened it 
+    [composer-experimental] › e2e/composer-v6a.spec.ts:528:3 › V6a, refinements R1 to R3 › R2: a wireframe prints no raw property values, only its visible text 
+    [composer-experimental] › e2e/composer-v6a.spec.ts:542:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen 

@@ -1,0 +1,14 @@
+What production serves for the default page (fetched read-only after the deployment of f0d1754), compared with a default build of the same tree built here.
+
+served 20 files: 17 byte-identical to the local default build, 1 differ, 2 not in it
+  differs: index.html
+  only served: _next/static/chunks/app/page-7a4e8ecb006f40db.js
+  only served: _next/static/chunks/main-app-392e6a9158150230.js
+
+check-default-artifact over the served files: 20 files clean of 98 markers
+check-default-artifact on the local default build: 30 files clean of 98 markers
+
+The page chunk: the same module (46145) loaded under the entry id 39060 served, 68805 local; 3,559 bytes each.
+main-app: one module id, 48682 served, 37986 local; 530 bytes each.
+index.html: differs only by the build id, one build-dependent segment key, and the two chunk names above.
+This is the build-dependent module-id difference recorded since D1.1b.

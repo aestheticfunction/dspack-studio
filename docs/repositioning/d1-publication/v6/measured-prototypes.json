@@ -1,0 +1,367 @@
+[
+ {
+  "file": "01-build-first-1440.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "01-build-first-1440-light.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "01-build-first-820.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "01-build-first-820-light.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "01-build-first-390.jpg",
+  "sideways": 0,
+  "firstContentTop": 179
+ },
+ {
+  "file": "01-build-first-390-light.jpg",
+  "sideways": 0,
+  "firstContentTop": 179
+ },
+ {
+  "file": "02-build-draft-1440.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "02-build-draft-1440-light.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "02-build-draft-1024.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "02-build-draft-1024-light.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "02-build-draft-820.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "02-build-draft-820-light.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "02-build-draft-390.jpg",
+  "sideways": 0,
+  "firstContentTop": 179
+ },
+ {
+  "file": "02-build-draft-390-light.jpg",
+  "sideways": 0,
+  "firstContentTop": 179
+ },
+ {
+  "file": "02b-build-draft-inspector-390.jpg",
+  "sideways": 0,
+  "firstContentTop": 179
+ },
+ {
+  "file": "03-build-draft-refused-1440.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "03-build-draft-refused-390.jpg",
+  "sideways": 0,
+  "firstContentTop": 179
+ },
+ {
+  "file": "04-build-example-1440.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "04-build-example-1440-light.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "04-build-example-390.jpg",
+  "sideways": 0,
+  "firstContentTop": 216
+ },
+ {
+  "file": "04-build-example-390-light.jpg",
+  "sideways": 0,
+  "firstContentTop": 216
+ },
+ {
+  "file": "05-build-new-1440.jpg",
+  "sideways": 0,
+  "firstContentTop": -1
+ },
+ {
+  "file": "05-build-new-390.jpg",
+  "sideways": 0,
+  "firstContentTop": -1
+ },
+ {
+  "file": "06-build-outline-no-model-1440.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "06-build-outline-no-model-390.jpg",
+  "sideways": 0,
+  "firstContentTop": 218
+ },
+ {
+  "file": "07-build-screen-reuse-1440.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "07-build-screen-reuse-1440-light.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "07b-build-screen-inspector-390.jpg",
+  "sideways": 0,
+  "firstContentTop": 179
+ },
+ {
+  "file": "08-build-move-to-position-1440.jpg",
+  "sideways": 0,
+  "firstContentTop": 282
+ },
+ {
+  "file": "08-build-move-to-position-390.jpg",
+  "sideways": 0,
+  "firstContentTop": 226
+ },
+ {
+  "file": "08b-build-move-inspector-390.jpg",
+  "sideways": 0,
+  "firstContentTop": 226
+ },
+ {
+  "file": "09-build-overview-move-1440.jpg",
+  "sideways": 0,
+  "firstContentTop": -1
+ },
+ {
+  "file": "10-walk-last-step-1440.jpg",
+  "sideways": 0,
+  "firstContentTop": 223
+ },
+ {
+  "file": "10-walk-last-step-390.jpg",
+  "sideways": 0,
+  "firstContentTop": 216
+ },
+ {
+  "file": "11-project-chip-1440.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "11-project-chip-1440-light.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "11-project-chip-390.jpg",
+  "sideways": 0,
+  "firstContentTop": 218
+ },
+ {
+  "file": "11-project-chip-390-light.jpg",
+  "sideways": 0,
+  "firstContentTop": 218
+ },
+ {
+  "file": "12-phone-today-390.jpg",
+  "sideways": 0,
+  "firstContentTop": 328
+ },
+ {
+  "file": "12b-phone-v6-390.jpg",
+  "sideways": 0,
+  "firstContentTop": 179
+ },
+ {
+  "file": "20-ds-components-1440.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "20-ds-components-1440-light.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "20-ds-components-1024.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "20-ds-components-1024-light.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "20-ds-components-820.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "20-ds-components-820-light.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "20-ds-components-390.jpg",
+  "sideways": 0,
+  "firstContentTop": 179
+ },
+ {
+  "file": "20-ds-components-390-light.jpg",
+  "sideways": 0,
+  "firstContentTop": 179
+ },
+ {
+  "file": "20b-ds-rail-390.jpg",
+  "sideways": 0,
+  "firstContentTop": 179
+ },
+ {
+  "file": "21-ds-component-1440.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "21-ds-component-1440-light.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "21-ds-component-390.jpg",
+  "sideways": 0,
+  "firstContentTop": 179
+ },
+ {
+  "file": "21-ds-component-390-light.jpg",
+  "sideways": 0,
+  "firstContentTop": 179
+ },
+ {
+  "file": "21b-ds-component-inspector-390.jpg",
+  "sideways": 0,
+  "firstContentTop": 179
+ },
+ {
+  "file": "22-ds-rules-1440.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "22-ds-rules-390.jpg",
+  "sideways": 0,
+  "firstContentTop": 179
+ },
+ {
+  "file": "23-ds-checks-1440.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "23-ds-checks-1440-light.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "23-ds-checks-390.jpg",
+  "sideways": 0,
+  "firstContentTop": 179
+ },
+ {
+  "file": "23-ds-checks-390-light.jpg",
+  "sideways": 0,
+  "firstContentTop": 179
+ },
+ {
+  "file": "30-thumbnails-1440.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "30-thumbnails-1440-light.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "30-thumbnails-390.jpg",
+  "sideways": 0,
+  "firstContentTop": 179
+ },
+ {
+  "file": "30-thumbnails-390-light.jpg",
+  "sideways": 0,
+  "firstContentTop": 179
+ },
+ {
+  "file": "40-sample-agents-1440.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "40-sample-agents-1440-light.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "40-sample-agents-390.jpg",
+  "sideways": 0,
+  "firstContentTop": 179
+ },
+ {
+  "file": "40-sample-agents-390-light.jpg",
+  "sideways": 0,
+  "firstContentTop": 179
+ },
+ {
+  "file": "41-sample-playground-1440.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "42-connected-publish-1440.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ },
+ {
+  "file": "90-alt-a2-tray-1440.jpg",
+  "sideways": 0,
+  "firstContentTop": 209
+ },
+ {
+  "file": "91-alt-a3-prompt-bar-1440.jpg",
+  "sideways": 0,
+  "firstContentTop": 179
+ },
+ {
+  "file": "92-alt-b2-tabs-1440.jpg",
+  "sideways": 0,
+  "firstContentTop": 128
+ }
+]

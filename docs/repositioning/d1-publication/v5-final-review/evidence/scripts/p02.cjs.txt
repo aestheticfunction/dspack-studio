@@ -1,0 +1,26 @@
+// V2: New… → A journey, outlined (and A screen) bring the request box into view and focus it. No model, and with one; several widths; several starting states.
+const H = require('./lib.cjs');
+(async () => {
+  for (const models of [['scripted'], ['scripted', 'hosted-ai']]) for (const [w, h] of [[1440, 900], [1024, 768], [820, 1180], [390, 844], [1440, 600]]) await H.run({ w, h, models }, async s => {
+    const p = s.page, tag = `[${models.length > 1 ? 'model' : 'no model'} ${w}x${h}]`;
+    const id = await H.newProject(s, 'New ' + w);
+    await H.seed(s, id, { screens: [H.screen('ex.invite-teammates-dialog', 'ex.k-invite', 'Invite a teammate'), H.screen('ex.notification-preferences', 'ex.k-notify', 'Notification settings')], flows: [{ id: 'flow.a', name: 'Bring a teammate on board', steps: [{ id: 'a', title: 'Invite', surfaceId: 'ex.k-invite', advanceOn: ['send_invitations'] }, { id: 'b', title: 'Notify', surfaceId: 'ex.k-notify' }] }] });
+    const openNew = async () => { if (!(await s.T('bw-new').isVisible())) await s.T('bw-toggle-list').click(); await s.T('bw-new').click(); };
+    const states = {
+      'starting points': async () => {},
+      'a journey on the stage': async () => { if (!(await s.T('bw-journey-flow.a').isVisible())) await s.T('bw-toggle-list').click(); await s.T('bw-journey-flow.a').click(); await p.waitForTimeout(500); },
+      'a kept screen on the stage, stage scrolled': async () => { if (!(await s.T('bw-screen-ex.k-notify').isVisible())) await s.T('bw-toggle-list').click(); await s.T('bw-screen-ex.k-notify').click(); await p.waitForTimeout(500); await p.mouse.wheel(0, 2000); },
+      'Walk through': async () => { if (!(await s.T('bw-journey-flow.a').isVisible())) await s.T('bw-toggle-list').click(); await s.T('bw-journey-flow.a').click(); await p.waitForTimeout(400); await s.T('bw-mode-walk').click(); await p.waitForTimeout(400); },
+    };
+    for (const [name, go] of Object.entries(states)) {
+      await go(); await openNew(); await s.T('bw-new-journey').click();
+      await p.waitForFunction(() => document.activeElement?.getAttribute('data-testid') === 'build-flow-goal', null, { timeout: 5000 }).catch(() => {});
+      const f = await H.focus(p); await p.keyboard.type('x'); const typed = await s.T('build-flow-goal').inputValue().catch(() => 'n/a'); await s.T('build-flow-goal').fill('').catch(() => {});
+      console.log(tag, 'from', name, '-> journey, outlined:', f, '| typing lands:', typed === 'x', '| sideways', await H.sideways(p));
+      if (name === 'a journey on the stage' && models.length === 1 && (w === 1440 || w === 390) && h !== 600) await s.shot(`v2-new-journey-${w}.jpg`);
+      await openNew(); await s.T('bw-new-screen').click();
+      await p.waitForFunction(() => document.activeElement?.getAttribute('data-testid') === 'build-prompt', null, { timeout: 5000 }).catch(() => {});
+      console.log(tag, 'from', name, '-> a screen:', await H.focus(p));
+    }
+  });
+})();

@@ -125,6 +125,9 @@ import {
 
 export type Mode = "demo" | "agent";
 
+/** V6a: a notice's kind (V6.0.md, section 9). */
+export type NoticeKind = "fact" | "confirmation" | "progress" | "refusal" | "failure";
+
 /**
  * "Build a flow" composition state, held HERE rather than in the Build view.
  *
@@ -234,6 +237,14 @@ export interface ComposerState {
   validate: ValidatePayload | null;
   busy: string | null;
   notice: string | null;
+  /**
+   * V6a (docs/repositioning/d1-publication/v6/V6.0.md, section 9): what the notice is, so the experimental build presents
+   * it by kind: a fact or a confirmation is a toast that leaves; progress sits quietly; a refusal or a failure stays until
+   * dismissed. No kind is the safe default, a notice that stays. The default build ignores it.
+   */
+  noticeKind: NoticeKind | null;
+  /** Clear the notice: the experimental build's Dismiss, and the toast leaving. */
+  dismissNotice: () => void;
   selected: string | null; // contract component id
   setSelected: (id: string | null) => void;
   connect: (path: string) => Promise<void>;
@@ -394,7 +405,13 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
   const [emit, setEmit] = useState<EmitPayload | null>(null);
   const [validate, setValidate] = useState<ValidatePayload | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
+  const [notice, setNoticeText] = useState<string | null>(null);
+  const [noticeKind, setNoticeKind] = useState<NoticeKind | null>(null);
+  const setNotice = useCallback((text: string | null, kind?: NoticeKind) => {
+    setNoticeText(text);
+    setNoticeKind(text === null ? null : (kind ?? null));
+  }, []);
+  const dismissNotice = useCallback(() => setNotice(null), [setNotice]);
   const [selected, setSelected] = useState<string | null>(null);
   const [extraSurfaces, setExtraSurfaces] = useState<Array<{ name: string; surface: unknown }>>([]);
   // The open project's flows (P4). Loaded per project id beside the examples
@@ -448,7 +465,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
     try {
       setEmit(browserEmit(doc, prof, [...contractSurfaces(doc), ...extras]) as EmitPayload);
     } catch (e) {
-      setNotice(`Emit failed in the browser: ${e instanceof Error ? e.message : String(e)}`);
+      setNotice(`Emit failed in the browser: ${e instanceof Error ? e.message : String(e)}`, "failure");
     }
   }, [extraSurfaces]);
 
@@ -498,7 +515,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
     (id: string, name: string) => {
       const vocab = loadVocab(id);
       if (!vocab) {
-        setNotice("This imported project’s data could not be read — it may have been cleared. Re-import the file to restore it.");
+        setNotice("This imported project’s data could not be read — it may have been cleared. Re-import the file to restore it.", "failure");
         setActiveProjectId(null);
         setLastOpened(null);
         return;
@@ -531,7 +548,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
       setValidate(null);
       setSelected(null);
       clearBuildThread();
-      setNotice(`Opened “${name}”. This project was imported; it works in this browser. Export again to move it on.`);
+      setNotice(`Opened “${name}”. This project was imported; it works in this browser. Export again to move it on.`, "fact");
       void refreshLedger(doc);
     },
     [refreshLedger, recomputeEmit],
@@ -543,7 +560,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
       const result = await agentConnect(path);
       setBusy(null);
       if (!result.ok) {
-        setNotice(`Connect failed: ${result.error}`);
+        setNotice(`Connect failed: ${result.error}`, "failure");
         return;
       }
       const v = result.value;
@@ -565,7 +582,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
       setValidate(null);
       setSelected(null);
       clearBuildThread();
-      setNotice(v.profileIssue ? `Connected. Profile issue: ${v.profileIssue}` : `Connected to ${path}.`);
+      setNotice(v.profileIssue ? `Connected. Profile issue: ${v.profileIssue}` : `Connected to ${path}.`, v.profileIssue ? undefined : "confirmation");
     },
     [recomputeEmit],
   );
@@ -593,7 +610,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
         loadImported(p.id, p.name);
       } else {
         loadReference(p.source.referenceId, p.id);
-        setNotice(`Opened “${p.name}”. This project works in your browser; connect the local agent to work on real files.`);
+        setNotice(`Opened “${p.name}”. This project works in your browser; connect the local agent to work on real files.`, "fact");
       }
     },
     [connect, loadReference, loadImported],
@@ -632,7 +649,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
         lastOpenedAt: 0,
       });
       loadReference(ref.id); // no projectId: pristine, no delta
-      setNotice(`${ref.label} example opened — a read-only reference. Explore freely; duplicate it into your projects to keep anything.`);
+      setNotice(`${ref.label} example opened — a read-only reference. Explore freely; duplicate it into your projects to keep anything.`, "fact");
     },
     [loadReference],
   );
@@ -792,7 +809,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
     setProjects(listProjects());
     // Experimental only (D1.3a): a copy starts with no compositions and no approvals; an approval is a decision about
     // one project, and is not transferred.
-    if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && dup) setNotice(`Duplicated as “${dup.name}”. Compositions and their approvals stay with the original; the copy starts with none.`);
+    if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && dup) setNotice(`Duplicated as “${dup.name}”. Compositions and their approvals stay with the original; the copy starts with none.`, "confirmation");
     return dup;
   }, []);
 
@@ -886,7 +903,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
           return parsed.ok ? parsed.flows : value;
         };
         const previous = flowsRef.current;
-        setNotice("Saving: the flows…");
+        setNotice("Saving: the flows…", "progress");
         const saved = await persistThroughAgent({
           label: "saving the flows",
           send: (opId) => agentSaveFlows(projectPath, next, opId),
@@ -904,14 +921,14 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
             setManifest(disk.manifest);
           },
         });
-        setNotice(saved.saved ? "Flows saved." : notSavedNotice("saving the flows", saved));
+        setNotice(saved.saved ? "Flows saved." : notSavedNotice("saving the flows", saved), saved.saved ? "confirmation" : "failure");
         return saved;
       }
       setFlows(next);
       const p = activeProjectId ? getProject(activeProjectId) : null;
       if (p && p.source.kind !== "agent") {
         if (!saveFlowsStore(p.id, next)) {
-          setNotice("Saved for this session, but this browser's storage is full — your flows won't survive a reload. Export the project to keep them.");
+          setNotice("Saved for this session, but this browser's storage is full — your flows won't survive a reload. Export the project to keep them.", "failure");
         }
       }
       return { saved: true, inMemory: true };
@@ -951,7 +968,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
     setLedger(result.value.ledger);
     setRediscovery(null);
     recomputeEmit(result.value.contract as Record<string, any>, profile);
-    setNotice(`Discovery complete: ${result.value.log}`);
+    setNotice(`Discovery complete: ${result.value.log}`, "confirmation");
   }, [mode, projectPath, profile, recomputeEmit]);
 
   /**
@@ -1027,7 +1044,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
               : (((loadVocab(p.id)?.contract.examples as ExampleEntry[] | undefined) ?? []) as ExampleEntry[]);
           const live = ((doc.examples as ExampleEntry[] | undefined) ?? []) as ExampleEntry[];
           if (!saveExamplesDelta(p.id, examplesDelta(base, live))) {
-            setNotice("Saved for this session, but this browser's storage is full — your work won't survive a reload. Export the project to keep it.");
+            setNotice("Saved for this session, but this browser's storage is full — your work won't survive a reload. Export the project to keep it.", "failure");
           }
           // Interface blocks (experimental): provenance for an example that
           // vanished, or whose surface was edited, is dropped with the save.
@@ -1053,7 +1070,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
         send: (opId) => agentSave(projectPath, "contract", doc, opId),
         onSaved: (value) => {
           showConfirmed(doc, value.ledger);
-          setNotice("Contract saved.");
+          setNotice("Contract saved.", "confirmation");
         },
         judge: (disk) => reconcileSave(disk.contract, doc, previous),
         adopt: (disk) => {
@@ -1075,7 +1092,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
         return { saved: true, inMemory: true };
       }
       const previous = profileRef.current;
-      setNotice("Saving: the profile…");
+      setNotice("Saving: the profile…", "progress");
       const saved = await persistThroughAgent({
         label: "saving the profile",
         send: (opId) => agentSave(projectPath, "profile", doc, opId),
@@ -1091,7 +1108,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
           recomputeEmit(contractRef.current, disk.profile as Record<string, any> | null);
         },
       });
-      setNotice(saved.saved ? "Profile saved." : notSavedNotice("saving the profile", saved));
+      setNotice(saved.saved ? "Profile saved." : notSavedNotice("saving the profile", saved), saved.saved ? "confirmation" : "failure");
       return saved;
     },
     [mode, projectPath, contract, recomputeEmit, persistThroughAgent],
@@ -1127,10 +1144,10 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
               }
             : r,
         );
-      setNotice(`Saving: ${label}…`);
+      setNotice(`Saving: ${label}…`, "progress");
       const saved = await saveContract(result.document, { label, onConfirmed: retire });
       if (!saved.saved) {
-        setNotice(notSavedNotice(label, saved));
+        setNotice(notSavedNotice(label, saved), "failure");
         return;
       }
       retire();
@@ -1184,10 +1201,10 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
                 }
               : r,
           );
-        setNotice(`Saving: ${label}…`);
+        setNotice(`Saving: ${label}…`, "progress");
         const saved = await saveContract(result.document, { label, onConfirmed: retire });
         if (!saved.saved) {
-          setNotice(notSavedNotice(label, saved));
+          setNotice(notSavedNotice(label, saved), "failure");
           return;
         }
         retire();
@@ -1201,7 +1218,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
       const label = `restoring '${id}' top-level`;
       const retire = () =>
         setRediscovery((r) => (r ? { ...r, components: { ...r.components, restoredConflict: r.components.restoredConflict.filter((c) => c.id !== id) } } : r));
-      setNotice(`Saving: ${label}…`);
+      setNotice(`Saving: ${label}…`, "progress");
       const restored = await persistThroughAgent({
         label,
         send: (opId) => agentRediscover(projectPath, [id], opId),
@@ -1247,13 +1264,13 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
         return;
       }
       const label = `removing the tombstone on '${id}'`;
-      setNotice(`Saving: ${label}…`);
+      setNotice(`Saving: ${label}…`, "progress");
       const saved = await saveContract(result.document, { label });
       if (!saved.saved) {
-        setNotice(notSavedNotice(label, saved));
+        setNotice(notSavedNotice(label, saved), "failure");
         return;
       }
-      setNotice(`Tombstone removed: the next rediscovery may re-add '${id}'.`);
+      setNotice(`Tombstone removed: the next rediscovery may re-add '${id}'.`, "confirmation");
       } finally {
         decisionLock.current = false;
         setBusy(null);
@@ -1278,7 +1295,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
       setUnconfirmed(null);
       if (found === "saved") {
         await pending.onConfirmed?.();
-        setNotice(`Checked: ${pending.label} was saved.`);
+        setNotice(`Checked: ${pending.label} was saved.`, "confirmation");
       } else if (found === "not-saved") {
         setNotice(`Checked: ${pending.label} was not saved, and it can no longer be applied. Nothing changed in the project; you can try again.`);
       } else {
@@ -1316,14 +1333,14 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
               }
             : r,
         );
-      setNotice(`Saving: ${label}…`);
+      setNotice(`Saving: ${label}…`, "progress");
       const saved = await saveContract(result.document, { label, onConfirmed: retire });
       if (!saved.saved) {
-        setNotice(notSavedNotice(label, saved));
+        setNotice(notSavedNotice(label, saved), "failure");
         return;
       }
       retire();
-      setNotice(`Accepted ${fact.path} into '${componentId}' (the entry stays human-owned).`);
+      setNotice(`Accepted ${fact.path} into '${componentId}' (the entry stays human-owned).`, "confirmation");
       } finally {
         decisionLock.current = false;
         setBusy(null);
@@ -1903,6 +1920,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
               : process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1"
                 ? `Saved “${entry.name}” for this session — duplicate this example into your projects to keep it.`
                 : `Saved “${entry.name}” (${id}) for this session — duplicate this example into your projects to keep it.`) + bound.note,
+            bound.note ? undefined : "confirmation",
           );
           return;
         }
@@ -1937,9 +1955,10 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
               ? `Saved “${savedName ?? identity}” to your repository — it is one of your screens now, and context the next build learns from.`
               : `Saved “${savedName ?? identity}” (${identity}) to your repository — it is one of your surfaces now, and context the next '${turn.intent}' build learns from.`) +
               bound.note,
+            bound.note ? undefined : "confirmation",
           );
         };
-        setNotice(`Saving: ${label}…`);
+        setNotice(`Saving: ${label}…`, "progress");
         const accepted = await persistThroughAgent({
           label,
           send: (opId) => agentSaveExample(projectPath, sent as never, opId),
@@ -1978,7 +1997,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
             setBuildTurns((prev) => prev.map((t) => (t.id === turnId ? { ...t, acceptFindings: findings } : t)));
             return;
           }
-          setNotice(accepted.reason === "refused" ? `Accept refused: ${accepted.messages.join("; ")}` : notSavedNotice(label, accepted));
+          setNotice(accepted.reason === "refused" ? `Accept refused: ${accepted.messages.join("; ")}` : notSavedNotice(label, accepted), accepted.reason === "refused" ? "refusal" : "failure");
           return;
         }
         await finish(intended.name as string | undefined);
@@ -1999,11 +2018,11 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
     const result = await agentEmit(projectPath);
     setBusy(null);
     if (!result.ok) {
-      setNotice(`Emit failed: ${result.error}`);
+      setNotice(`Emit failed: ${result.error}`, "failure");
       return;
     }
     setEmit(result.value);
-    setNotice(result.value.ok ? "Emitted: catalog gates green." : "Emitted with failures — see Checks.");
+    setNotice(result.value.ok ? "Emitted: catalog gates green." : "Emitted with failures — see Checks.", result.value.ok ? "confirmation" : undefined);
   }, [mode, projectPath]);
 
   /**
@@ -2050,6 +2069,8 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
       validate,
       busy,
       notice,
+      noticeKind,
+      dismissNotice,
       selected,
       setSelected,
       connect,
@@ -2106,7 +2127,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
       experimental,
       setExperimental,
     }),
-    [mode, agentUp, projectPath, manifest, contract, profile, ledger, rediscovery, emit, validate, busy, notice, selected, connect, referenceId, loadReference, referenceExampleIds, projects, activeProject, newProject, openProject, closeProject, renameProject, duplicateProject, deleteProject, importProject, exportProject, blockProvenanceFor, openExample, exampleProject, duplicateExample, discover, rediscover, saveContract, unconfirmed, checkSavedState, saveProfile, resolveDeletion, resolveConflict, clearTombstone, acceptFreshFact, runEmit, runValidate, flows, saveFlows, buildTurns, buildBusy, buildModels, selectableModels, generationAvailability, activeModel, setActiveModel, providerConfig, storedProviders, openaiKey, configureLocalProvider, readiness, runBuild, acceptBuildTurn, clearBuildThread, flowComposition, experimental, setExperimental],
+    [mode, agentUp, projectPath, manifest, contract, profile, ledger, rediscovery, emit, validate, busy, notice, noticeKind, dismissNotice, selected, connect, referenceId, loadReference, referenceExampleIds, projects, activeProject, newProject, openProject, closeProject, renameProject, duplicateProject, deleteProject, importProject, exportProject, blockProvenanceFor, openExample, exampleProject, duplicateExample, discover, rediscover, saveContract, unconfirmed, checkSavedState, saveProfile, resolveDeletion, resolveConflict, clearTombstone, acceptFreshFact, runEmit, runValidate, flows, saveFlows, buildTurns, buildBusy, buildModels, selectableModels, generationAvailability, activeModel, setActiveModel, providerConfig, storedProviders, openaiKey, configureLocalProvider, readiness, runBuild, acceptBuildTurn, clearBuildThread, flowComposition, experimental, setExperimental],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

@@ -1,0 +1,404 @@
+[
+ {
+  "name": "01-projects-first-visit-1440",
+  "sideways": 0,
+  "bar": 57,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Design the screens your agents show people."
+  ]
+ },
+ {
+  "name": "01-projects-first-visit-390",
+  "sideways": 0,
+  "bar": 57,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Design the screens your agents show people."
+  ]
+ },
+ {
+  "name": "02-build-first-run-1440",
+  "sideways": 0,
+  "bar": 57,
+  "notice": 38,
+  "noticeText": "Opened “Benefits enrollment”. This project works in your browser; connect the local agent ",
+  "h1": [
+   "What would you like to make?"
+  ]
+ },
+ {
+  "name": "03-build-result-not-kept-1440",
+  "sideways": 0,
+  "bar": 57,
+  "notice": 38,
+  "noticeText": "Opened “Benefits enrollment”. This project works in your browser; connect the local agent ",
+  "h1": [
+   "Create"
+  ]
+ },
+ {
+  "name": "03b-build-result-not-kept-full-1440",
+  "pageHeight": 900
+ },
+ {
+  "name": "02-build-first-run-1024",
+  "sideways": 0,
+  "bar": 57,
+  "notice": 38,
+  "noticeText": "Opened “Benefits enrollment”. This project works in your browser; connect the local agent ",
+  "h1": [
+   "What would you like to make?"
+  ]
+ },
+ {
+  "name": "02-build-first-run-820",
+  "sideways": 0,
+  "bar": 96,
+  "notice": 38,
+  "noticeText": "Opened “Benefits enrollment”. This project works in your browser; connect the local agent ",
+  "h1": [
+   "What would you like to make?"
+  ]
+ },
+ {
+  "name": "02-build-first-run-390",
+  "sideways": 0,
+  "bar": 96,
+  "notice": 77,
+  "noticeText": "Opened “Benefits enrollment”. This project works in your browser; connect the local agent ",
+  "h1": [
+   "What would you like to make?"
+  ]
+ },
+ {
+  "name": "03-build-result-not-kept-390",
+  "sideways": 0,
+  "bar": 96,
+  "notice": 77,
+  "noticeText": "Opened “Benefits enrollment”. This project works in your browser; connect the local agent ",
+  "h1": [
+   "Create"
+  ]
+ },
+ {
+  "name": "03b-build-result-not-kept-full-390",
+  "pageHeight": 844
+ },
+ {
+  "name": "02-build-first-run-1440-light",
+  "sideways": 0,
+  "bar": 57,
+  "notice": 38,
+  "noticeText": "Opened “Benefits enrollment”. This project works in your browser; connect the local agent ",
+  "h1": [
+   "What would you like to make?"
+  ]
+ },
+ {
+  "name": "03-build-result-not-kept-1440-light",
+  "sideways": 0,
+  "bar": 57,
+  "notice": 38,
+  "noticeText": "Opened “Benefits enrollment”. This project works in your browser; connect the local agent ",
+  "h1": [
+   "Create"
+  ]
+ },
+ {
+  "name": "02-build-first-run-390-light",
+  "sideways": 0,
+  "bar": 96,
+  "notice": 77,
+  "noticeText": "Opened “Benefits enrollment”. This project works in your browser; connect the local agent ",
+  "h1": [
+   "What would you like to make?"
+  ]
+ },
+ {
+  "name": "03-build-result-not-kept-390-light",
+  "sideways": 0,
+  "bar": 96,
+  "notice": 77,
+  "noticeText": "Opened “Benefits enrollment”. This project works in your browser; connect the local agent ",
+  "h1": [
+   "Create"
+  ]
+ },
+ {
+  "name": "04-compositions-1440",
+  "sideways": 0,
+  "bar": 57,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Compositions"
+  ]
+ },
+ {
+  "name": "05-design-system-catalog-1440",
+  "sideways": 0,
+  "bar": 57,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Catalog"
+  ]
+ },
+ {
+  "name": "07-design-system-governance-1440",
+  "sideways": 0,
+  "bar": 57,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Governance"
+  ]
+ },
+ {
+  "name": "08-design-system-checks-1440",
+  "sideways": 0,
+  "bar": 57,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Checks"
+  ]
+ },
+ {
+  "name": "04-compositions-820",
+  "sideways": 0,
+  "bar": 96,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Compositions"
+  ]
+ },
+ {
+  "name": "05-design-system-catalog-820",
+  "sideways": 0,
+  "bar": 96,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Catalog"
+  ]
+ },
+ {
+  "name": "07-design-system-governance-820",
+  "sideways": 0,
+  "bar": 96,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Governance"
+  ]
+ },
+ {
+  "name": "08-design-system-checks-820",
+  "sideways": 0,
+  "bar": 96,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Checks"
+  ]
+ },
+ {
+  "name": "04-compositions-390",
+  "sideways": 0,
+  "bar": 96,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Compositions"
+  ]
+ },
+ {
+  "name": "05-design-system-catalog-390",
+  "sideways": 216,
+  "bar": 96,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Catalog"
+  ]
+ },
+ {
+  "name": "07-design-system-governance-390",
+  "sideways": 334,
+  "bar": 96,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Governance"
+  ]
+ },
+ {
+  "name": "08-design-system-checks-390",
+  "sideways": 0,
+  "bar": 96,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Checks"
+  ]
+ },
+ {
+  "name": "04-compositions-1440-light",
+  "sideways": 0,
+  "bar": 57,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Compositions"
+  ]
+ },
+ {
+  "name": "05-design-system-catalog-1440-light",
+  "sideways": 0,
+  "bar": 57,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Catalog"
+  ]
+ },
+ {
+  "name": "07-design-system-governance-1440-light",
+  "sideways": 0,
+  "bar": 57,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Governance"
+  ]
+ },
+ {
+  "name": "08-design-system-checks-1440-light",
+  "sideways": 0,
+  "bar": 57,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Checks"
+  ]
+ },
+ {
+  "name": "09-sample-compositions-1440",
+  "sideways": 0,
+  "bar": 57,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Composition Library",
+   "Hotels in Lisbon"
+  ]
+ },
+ {
+  "name": "10-sample-playground-1440",
+  "sideways": 0,
+  "bar": 57,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Interactive Playground"
+  ]
+ },
+ {
+  "name": "10-sample-agents-1440",
+  "sideways": 0,
+  "bar": 57,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Agents on this device"
+  ]
+ },
+ {
+  "name": "09-sample-compositions-390",
+  "sideways": 0,
+  "bar": 96,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Composition Library",
+   "Hotels in Lisbon"
+  ]
+ },
+ {
+  "name": "10-sample-playground-390",
+  "sideways": 0,
+  "bar": 96,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Interactive Playground"
+  ]
+ },
+ {
+  "name": "10-sample-agents-390",
+  "sideways": 0,
+  "bar": 96,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Agents on this device"
+  ]
+ },
+ {
+  "name": "09-sample-compositions-1440-light",
+  "sideways": 0,
+  "bar": 57,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Composition Library",
+   "Hotels in Lisbon"
+  ]
+ },
+ {
+  "name": "10-sample-playground-1440-light",
+  "sideways": 0,
+  "bar": 57,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Interactive Playground"
+  ]
+ },
+ {
+  "name": "10-sample-agents-1440-light",
+  "sideways": 0,
+  "bar": 57,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Agents on this device"
+  ]
+ },
+ {
+  "name": "11-projects-with-one-1440",
+  "sideways": 0,
+  "bar": 57,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Projects",
+   "Hotels in Lisbon"
+  ]
+ },
+ {
+  "name": "12-settings-1440",
+  "sideways": 0,
+  "bar": 57,
+  "notice": 0,
+  "noticeText": "",
+  "h1": [
+   "Settings"
+  ]
+ }
+]

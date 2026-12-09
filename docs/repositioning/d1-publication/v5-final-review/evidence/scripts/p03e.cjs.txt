@@ -1,0 +1,14 @@
+const H = require('./lib.cjs');
+(async () => { for (const a2ui of ['0.9.1', '1.0']) await H.run({ a2ui }, async s => {
+  const p = s.page; const id = await H.newProject(s, 'Sheet');
+  await H.seed(s, id, { screens: [H.screen('ex.customer-context-sheet', 'ex.k-sheet', 'Customer context'), H.screen('ex.notification-preferences', 'ex.k-notify', 'Notify')], flows: [{ id: 'flow.s', name: 'Sheet', steps: [{ id: 'a', title: 'Context', surfaceId: 'ex.k-sheet', advanceOn: ['open_full_profile'] }, { id: 'b', title: 'Notify', surfaceId: 'ex.k-notify' }] }] });
+  if (await s.T('bw-toggle-list').getAttribute('aria-expanded') !== 'true') await s.T('bw-toggle-list').click();
+  await s.T('bw-journey-flow.s').click(); await p.waitForTimeout(900);
+  console.log(`[${a2ui}] moves-on:`, (await s.T('bw-moves-on').innerText()).replace(/\n+/g, ' | '));
+  await s.T('bw-mode-walk').click(); await p.waitForTimeout(800);
+  const wb = s.T('bw-walk').getByTestId('bw-artboard'); const b = wb.getByRole('button', { name: 'Open full profile', exact: true });
+  console.log(`[${a2ui}] button:`, await b.count(), await b.first().evaluate(e => ({ disabled: e.disabled, tag: e.tagName, insideSketch: e.closest('[data-wireframe]')?.getAttribute('data-wireframe') ?? null, isSketchItself: e.hasAttribute('data-wire') || e.hasAttribute('data-wireframe'), cls: e.className.slice(0, 60), provenance: e.closest('[data-a2ui-id]')?.getAttribute('data-a2ui-id') })));
+  await b.first().click(); await p.waitForTimeout(400);
+  console.log(`[${a2ui}] after click heading:`, (await s.T('bw-walk-heading').innerText()).replace(/\n+/g, ' '), '| note:', await s.T('bw-walk-note').count() ? await s.T('bw-walk-note').innerText() : '(none)');
+  await s.shot(`v3-sheet-walk-${a2ui}.jpg`);
+}); })();

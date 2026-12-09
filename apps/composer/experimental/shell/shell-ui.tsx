@@ -13,6 +13,7 @@
  *   press outside closes it. Its popup is held inside the window.
  */
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode, type RefObject } from "react";
+import { THUMBNAIL_CSS } from "../workspace/thumbnail-css";
 
 export function Modal({
   title,
@@ -229,4 +230,4 @@ textarea.sh-input { min-height: 64px; resize: vertical; }
 .sh-input:focus-visible { outline: 2px solid var(--green-bright); outline-offset: 0; border-color: transparent; }
 @media (max-width: 480px) { .sh-btn, .sh-input { min-height: 44px; } .sh-icon-btn { width: 44px; height: 44px; } .sh-dialog { padding: 18px 16px; } .sh-dialog__actions { justify-content: stretch; } .sh-dialog__actions .sh-btn { flex: 1 1 auto; } }
 @media (forced-colors: active) { .sh-btn--primary { border: 2px solid ButtonText; } .sh-menu__item:focus { outline: 2px solid Highlight; } }
-`;
+` + THUMBNAIL_CSS;

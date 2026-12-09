@@ -14,6 +14,11 @@
  * shown only under Technical details (V5.0 section 7), so here the chip keeps its place, disabled, without the name: the
  * control's own words are drawn beside it.
  *
+ * V6a (refinement R2, the final V5 review's item 2): a wireframe prints only what a person would see. A field's name
+ * ("invitees"), a key that names an option ("member"), a style token ("caption") and a count (a text area's three rows)
+ * are values to the component, not its text, so they are not printed (hiddenValuesOf). Visible text stays: a label, a
+ * placeholder, a title, bindable text, and the text a person types into a field.
+ *
  * Experimental only, and only for the names the workspace draws as a wireframe: the shared package, and so the
  * default build, are unchanged.
  */
@@ -68,10 +73,38 @@ export function slotsOf(component: Schema | undefined): Slots[] {
   return out;
 }
 
+/** Props whose value is never the text a person sees, whatever the design system: names, ids and styling hooks. */
+const NEVER_SHOWN = new Set(["name", "htmlFor", "className", "aria-label", "containerAriaLabel"]);
+/** Props that hold a key, unless the component is a field a person types into, where the value is what they see. */
+const KEY_VALUES = new Set(["value", "defaultValue"]);
+
+/**
+ * The value props of one component a wireframe does not print, read from the catalog alone: style tokens (an enum),
+ * counts (a number), names and keys. Bindable text (A2UI's DynamicString), labels, titles and placeholders are kept,
+ * as are flags, which the sketch draws as a state ("☑ required").
+ */
+export function hiddenValuesOf(component: Schema | undefined): string[] {
+  if (!component) return [];
+  const props: Record<string, Schema> = {};
+  for (const layer of layersOf(component)) for (const [k, v] of Object.entries(layer)) if (!(k in props)) props[k] = v;
+  const typedInto = "placeholder" in props;
+  const out: string[] = [];
+  for (const [prop, schema] of Object.entries(props)) {
+    if (["ComponentId", "ChildList", "Action", "DynamicString"].some((t) => isRef(schema, t))) continue;
+    const s = (schema ?? {}) as { enum?: unknown; oneOf?: unknown; type?: unknown };
+    const type = Array.isArray(s.type) ? (s.type as unknown[]).find((t) => t !== "null") : s.type;
+    const token = (Array.isArray(s.enum) && s.enum.length > 0) || (Array.isArray(s.oneOf) && s.oneOf.length > 0 && s.oneOf.every((o) => !!o && typeof o === "object" && "const" in (o as object)));
+    const count = type === "number" || type === "integer" || isRef(schema, "DynamicNumber");
+    if (token || count || NEVER_SHOWN.has(prop) || (KEY_VALUES.has(prop) && !typedInto)) out.push(prop);
+  }
+  return out;
+}
+
 /** What the workspace changes in one wireframed component: its slotted values, and its actions' names. */
 interface Plan {
   slots: Slots[];
   actions: string[];
+  hidden: string[];
 }
 
 /** The catalog the workspace draws a slotted component from: each slotted prop's records keep only their label. */
@@ -82,8 +115,9 @@ function reshaped(catalog: Schema, names: readonly string[]): { catalog: Schema;
   for (const name of names) {
     const slots = slotsOf(components[name]);
     const actions = actionsOf(components[name]);
-    if (slots.length === 0 && actions.length === 0) continue;
-    plans.set(name, { slots, actions });
+    const hidden = hiddenValuesOf(components[name]);
+    if (slots.length === 0 && actions.length === 0 && hidden.length === 0) continue;
+    plans.set(name, { slots, actions, hidden });
     if (slots.length === 0) continue;
     const reshape = (props: Record<string, Schema>) => {
       const out: Record<string, Schema> = { ...props };
@@ -103,8 +137,9 @@ function reshaped(catalog: Schema, names: readonly string[]): { catalog: Schema;
 }
 
 /** One component's props as the reshaped catalog expects them: no panel reference, and an action without its name. */
-export function reshapeProps(props: Record<string, unknown> | undefined, slots: readonly Slots[], actions: readonly string[] = []): Record<string, unknown> {
+export function reshapeProps(props: Record<string, unknown> | undefined, slots: readonly Slots[], actions: readonly string[] = [], hidden: readonly string[] = []): Record<string, unknown> {
   const out: Record<string, unknown> = { ...(props ?? {}) };
+  for (const h of hidden) delete out[h];
   const keys = new Set<string>();
   for (const s of slots) {
     const records = out[s.prop];
@@ -137,11 +172,11 @@ export function withHonestWireframes(base: Registry, catalog: unknown, wireframe
     if (plans.size > 0) {
       const drawn = [...plans.values()].some((p) => p.slots.length > 0) ? wireframeRegistryFor(shaped as never) : null;
       const custom = { ...base.custom };
-      for (const [name, { slots, actions }] of plans) {
+      for (const [name, { slots, actions, hidden }] of plans) {
         // A slotted component is drawn from the reshaped catalog; any other is the fallback the base already draws.
         const Wire = slots.length > 0 ? drawn?.custom[name] : base.custom[name];
         if (!Wire) continue;
-        const Honest: FC<any> = (p) => createElement(Wire, { ...p, props: reshapeProps(p?.props, slots, actions) });
+        const Honest: FC<any> = (p) => createElement(Wire, { ...p, props: reshapeProps(p?.props, slots, actions, hidden) });
         Honest.displayName = `Honest(${name})`;
         custom[name] = Honest;
       }

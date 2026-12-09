@@ -39,7 +39,7 @@ export function Artboard({
         </p>
       )}
       {drawn?.ok ? (
-        <ScreenCanvas emitted={drawn.emitted} registryId={registryId} operable={operable} onAction={onAction} label={operable ? name : undefined} />
+        <ScreenCanvas emitted={drawn.emitted} registryId={registryId} operable={operable} onAction={onAction} label={operable ? name : undefined} name={name} />
       ) : (
         <div className="bw-artboard__refused" data-testid="bw-artboard-refused">
           <p className="bw-artboard__lead">Doesn’t pass the design system’s rules now</p>

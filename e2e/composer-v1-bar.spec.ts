@@ -180,11 +180,11 @@ test.describe("V1: one application bar", () => {
         }
       }
       // The switch follows the content, not the width. V4: with three places, 1024 px and wider hold both names on one
-      // row; the same 900 px holds the short name on one row and needs a second for the long one.
+      // row. V6a (criterion 18): with Export in the chip's details, 900 px holds the long name on one row too.
       expect(rows[1440]).toBe(1);
       expect(rows[1920]).toBe(1);
       expect(rows[1024]).toBe(1);
-      expect(rows[900]).toBe(name === LONG ? 2 : 1);
+      expect(rows[900]).toBe(1);
       expect(rows[390]).toBe(2);
     });
   }
@@ -248,7 +248,9 @@ test.describe("V1: one application bar", () => {
       order.push(id);
       outlines.push(outline);
     }
-    expect(order).toEqual(["brand-home", "nav-projects", ...DESTINATIONS.map((d) => `nav-${d}`), "project-export", "nav-settings"]);
+    // V6a (criterion 18): the chip is a button that holds the project's details and Export, so it is in the order and
+    // Export is not.
+    expect(order).toEqual(["brand-home", "nav-projects", "project-context", ...DESTINATIONS.map((d) => `nav-${d}`), "nav-settings"]);
     for (const [i, o] of outlines.entries()) expect(o, order[i]).not.toMatch(/^none|0px$/);
     // The order is the visual order: each control starts at or after the one before it, row by row.
     const boxes = await page.evaluate((ids) => ids.map((id) => document.querySelector(`[data-testid="${id}"]`)!.getBoundingClientRect().left), order);
@@ -291,6 +293,12 @@ test.describe("V1: one application bar", () => {
           await fitted(page);
           heights[`build/${link}`] = (await measure(page)).height;
           await page.getByTestId("place-older-back").click();
+          // V6a, R1: back in Build, focus is on the link that opened the page, so a narrow layout's list sheet is open
+          // again, over the bar. Close it, as a person would, before the bar's next destination.
+          if (w < 900) {
+            await expect(page.getByTestId(link)).toBeFocused();
+            await page.getByTestId("bw-list-close").click();
+          }
         }
       }
       expect(new Set(Object.values(heights)).size, JSON.stringify(heights)).toBe(1);
@@ -326,7 +334,9 @@ test.describe("V1: one application bar", () => {
       expect(await keptCut(page), "the project's marker is cut").toBeLessThanOrEqual(0);
       for (const d of DESTINATIONS) await expect(bar(page).getByTestId(`nav-${d}`)).toHaveCount(1);
       for (const v of Object.values(VIEWS).flat()) await expect(bar(page).getByTestId(`nav-${v}`), `nav-${v} is not the bar's`).toHaveCount(0);
-      await expect(bar(page).getByTestId("project-export")).toHaveCount(1);
+      // V6a (criterion 18): Export is in the chip's details, and the chip's name says so.
+      await expect(bar(page).getByTestId("project-export")).toHaveCount(0);
+      await expect(page.getByTestId("project-context")).toHaveAccessibleName(/Export/);
       const style = (id: string) =>
         page.getByTestId(id).evaluate((e) => {
           const s = getComputedStyle(e);
@@ -393,9 +403,10 @@ test.describe("V1: one application bar", () => {
   for (const [w, h, sticky] of [
     [1440, 900, true],
     [390, 844, true],
-    // V4: three places hold one row at 1280 px, a fifth of 400 px or less; the long name's two rows at 900 px do not.
+    // V4: three places hold one row at 1280 px, a fifth of 400 px or less. V6a (criterion 18): with Export in the chip's
+    // details, the long name holds one row at 900 px too; at 390 px its two rows are more than a fifth.
     [1280, 400, true],
-    [900, 400, false],
+    [900, 400, true],
     [390, 400, false],
     [320, 256, false],
   ] as const)

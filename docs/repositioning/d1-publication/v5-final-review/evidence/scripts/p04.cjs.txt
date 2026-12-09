@@ -1,0 +1,68 @@
+// Integration: the corrected invitation dialog inside V5's Walk through. Escape, Send, Cancel, keyboard focus, and narrow artboards.
+const H = require('./lib.cjs');
+const a2ui = process.argv[2] || '0.9.1';
+const FLOW = { id: 'flow.i', name: 'Invite and notify', steps: [{ id: 'a', title: 'Invite a teammate', surfaceId: 'ex.k-invite', advanceOn: ['send_invitations'] }, { id: 'b', title: 'Notification settings', surfaceId: 'ex.k-notify', advanceOn: ['restore_defaults'] }, { id: 'c', title: 'Order', surfaceId: 'ex.k-order' }] };
+const setup = async (s, w) => {
+  const id = await H.newProject(s, 'Dialog ' + w);
+  await H.seed(s, id, { screens: [H.screen('ex.invite-teammates-dialog', 'ex.k-invite', 'Invite a teammate'), H.screen('ex.notification-preferences', 'ex.k-notify', 'Notification settings'), H.screen('ex.order-detail-summary', 'ex.k-order', 'Order detail')], flows: [FLOW] });
+  if (!(await s.T('bw-journey-flow.i').isVisible())) await s.T('bw-toggle-list').click();
+  await s.T('bw-journey-flow.i').click(); await s.T('bw-strip').waitFor(); await s.page.waitForTimeout(500);
+};
+const state = (s) => s.page.evaluate(() => {
+  const walk = document.querySelector('[data-testid=bw-walk]'); const b = walk?.querySelector('[data-testid=bw-artboard]'); const d = b?.querySelector('[role=dialog]'); const t = b?.querySelector('[aria-haspopup=dialog]'); const a = document.activeElement;
+  const f = b?.querySelector('[data-project-canvas]');
+  return { mode: document.querySelector('[data-testid=bw-mode-walk]')?.getAttribute('aria-pressed') === 'true' ? 'walk' : 'edit', heading: (document.querySelector('[data-testid=bw-walk-heading]')?.textContent || document.querySelector('[data-testid=bw-step-line]')?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 44), dialog: d ? (getComputedStyle(d).display !== 'none' ? 'open' : 'closed') : 'none', expanded: t?.getAttribute('aria-expanded') ?? null, focus: (a?.getAttribute('data-testid') || a?.tagName) + ':' + (a?.getAttribute('aria-label') || a?.textContent || '').trim().slice(0, 22), focusInBoard: !!b?.contains(a), announce: document.querySelector('[data-testid=bw-walk-announce]')?.textContent ?? null, note: document.querySelector('[data-testid=bw-walk-note]')?.textContent?.slice(0, 70) ?? null, sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth, frame: f ? { over: f.scrollWidth - f.clientWidth, ox: getComputedStyle(f).overflowX, role: f.getAttribute('role'), label: f.getAttribute('aria-label'), tab: f.getAttribute('tabindex') } : null };
+});
+const say = async (s, what) => { await s.page.waitForTimeout(350); console.log(`[${a2ui}] ${what.padEnd(58)} ${JSON.stringify(await state(s))}`); };
+(async () => {
+  await H.run({ a2ui }, async s => {
+    const p = s.page; await setup(s, 1440);
+    console.log(`[${a2ui}] Inspector: ` + (await s.T('bw-moves-on').innerText()).replace(/\n+/g, ' | '));
+    await s.T('bw-mode-walk').click(); await s.T('bw-walk-heading').waitFor(); await say(s, 'Walk through entered');
+    const wb = s.T('bw-walk').getByTestId('bw-artboard'); const dlg = wb.getByRole('dialog'); const trig = wb.getByRole('button', { name: 'Invite people', exact: true });
+    await s.shot(`int-walk-dialog-${a2ui}.jpg`);
+    // Escape from each control inside the dialog
+    for (const [name, loc] of [['the Role select', dlg.getByRole('combobox')], ['Cancel', dlg.getByRole('button', { name: 'Cancel', exact: true })], ['Send invitations', dlg.getByRole('button', { name: 'Send invitations', exact: true })], ['the Email addresses box', dlg.locator('textarea').first()]]) {
+      if ((await state(s)).dialog !== 'open') { await trig.click(); await p.waitForTimeout(250); }
+      if (!(await loc.count())) { console.log(`[${a2ui}] (${name} not present)`); continue; }
+      await loc.first().focus(); await p.keyboard.press('Escape'); await say(s, `Escape with focus on ${name}`);
+    }
+    await p.keyboard.press('Escape'); await say(s, 'second Escape (opener, dialog closed)');
+    // back into the walk: Escape on the opener of the OPEN dialog
+    await s.T('bw-mode-walk').click(); await s.T('bw-walk-heading').waitFor(); await p.waitForTimeout(300); await say(s, 'Walk through again (dialog as left?)');
+    if ((await state(s)).dialog !== 'open') { await trig.click(); await p.waitForTimeout(250); }
+    await trig.focus(); await say(s, 'focus on the opener, dialog open');
+    await p.keyboard.press('Escape'); await say(s, 'Escape on the opener of the open dialog');
+    await s.T('bw-mode-walk').click(); await s.T('bw-walk-heading').waitFor(); await p.waitForTimeout(300); await say(s, 'Walk through a third time');
+    // Cancel by click and by keyboard; Send by keyboard
+    if ((await state(s)).dialog !== 'open') { await trig.click(); await p.waitForTimeout(250); }
+    await dlg.getByRole('button', { name: 'Cancel', exact: true }).click(); await say(s, 'Cancel clicked');
+    await p.keyboard.press('Enter'); await say(s, 'Enter on the opener');
+    await p.keyboard.press('Tab'); await p.keyboard.press('Tab'); await say(s, 'Tab, Tab');
+    for (let i = 0; i < 8 && !(await dlg.getByRole('button', { name: 'Send invitations', exact: true }).evaluate(e => e === document.activeElement)); i++) await p.keyboard.press('Tab');
+    await say(s, 'tabbed to Send invitations'); await s.shot(`int-walk-send-focused-${a2ui}.jpg`);
+    await p.keyboard.press('Enter'); await say(s, 'Enter on Send invitations'); await s.shot(`int-walk-step2-${a2ui}.jpg`);
+    // step 2: Restore defaults by keyboard (Space)
+    const rd = wb.getByRole('button', { name: 'Restore defaults', exact: true }); await rd.focus(); await p.keyboard.press('Space'); await say(s, 'Space on Restore defaults (step 2)');
+    await p.keyboard.press('Shift+Tab'); await say(s, 'Shift+Tab from the heading');
+    await s.T('bw-walkbar').getByRole('button', { name: 'Previous' }).focus(); await p.keyboard.press('Enter'); await say(s, 'Previous by keyboard'); await p.keyboard.press('Enter'); await say(s, 'Previous again');
+    await p.keyboard.press('Escape'); await say(s, 'Escape from the walk bar');
+  });
+  for (const [w, h] of [[390, 844], [320, 700], [300, 700]]) await H.run({ a2ui, w, h }, async s => {
+    const p = s.page; await setup(s, w); const tag = w + ' px:';
+    await say(s, `${tag} Edit, storyboard`);
+    const eb = s.T('bw-stage').getByTestId('bw-artboard').locator('[data-project-canvas]');
+    console.log(`[${a2ui}] ${tag} Edit artboard frame ` + JSON.stringify(await eb.first().evaluate(f => ({ over: f.scrollWidth - f.clientWidth, ox: getComputedStyle(f).overflowX, role: f.getAttribute('role'), label: f.getAttribute('aria-label') }))));
+    await s.T('bw-mode-walk').click(); await s.T('bw-walk-heading').waitFor(); await say(s, `${tag} Walk through`);
+    const wb = s.T('bw-walk').getByTestId('bw-artboard'); const dlg = wb.getByRole('dialog'); const frame = wb.locator('[data-project-canvas]').first();
+    await s.shot(`int-walk-${w}-${a2ui}.jpg`);
+    const whole = async loc => { const h = await loc.elementHandle(); return frame.evaluate((f, c) => { const b = f.getBoundingClientRect(), r = c.getBoundingClientRect(); const l = b.left + f.clientLeft; return { leftRoom: Math.round(r.left - l), rightRoom: Math.round(l + f.clientWidth - r.right), sl: f.scrollLeft }; }, h); };
+    await wb.getByRole('button', { name: 'Invite people', exact: true }).focus();
+    for (let i = 0; i < 10; i++) { await p.keyboard.press('Tab'); const inb = await wb.evaluate(b => b.contains(document.activeElement)); if (!inb) break; const a = p.locator(':focus'); console.log(`[${a2ui}] ${tag}   Tab -> ${(await a.evaluate(e => (e.getAttribute('aria-label') || e.textContent || e.tagName).trim().slice(0, 20)))} ${JSON.stringify(await whole(a))} sideways ${await H.sideways(p)}`); }
+    await dlg.getByRole('button', { name: 'Cancel', exact: true }).click(); await say(s, `${tag} Cancel`);
+    await wb.getByRole('button', { name: 'Invite people', exact: true }).click(); await say(s, `${tag} reopened`);
+    await dlg.getByRole('button', { name: 'Send invitations', exact: true }).click(); await say(s, `${tag} Send invitations`);
+    await s.T('bw-walkbar').getByRole('button', { name: 'Next' }).click(); await say(s, `${tag} Next (order detail)`);
+    await s.shot(`int-walk-${w}-order-${a2ui}.jpg`);
+  });
+})();

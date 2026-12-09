@@ -1,0 +1,32 @@
+// Regression sweep of the journey workspace on the integrated head: three stops, strip, Walk through, at five widths and both A2UI versions.
+const H = require('./lib.cjs');
+const a2ui = process.argv[2] || '0.9.1';
+const S = [['ex.invite-teammates-dialog','Invite a teammate',['send_invitations']],['ex.notification-preferences','Notification settings',['restore_defaults']],['ex.order-detail-summary','Order detail'],['ex.project-workspace-panels','Workspace panels'],['ex.customer-context-sheet','Customer context'],['ex.delete-account-confirmation','Delete account']];
+const FLOW = { id: 'flow.r', name: 'Six steps', steps: S.map((x, i) => ({ id: 's' + i, title: x[1], surfaceId: 'ex.r' + i, ...(x[2] ? { advanceOn: x[2] } : {}) })) };
+(async () => {
+  for (const [w, h] of [[1440, 900], [1024, 768], [820, 1180], [390, 844], [320, 640]]) {
+    await H.run({ w, h, a2ui, dsf: (w === 1440 || w === 390) ? 2 : 1 }, async (s) => {
+      const p = s.page; const id = await H.newProject(s, 'Sweep ' + w);
+      await H.seed(s, id, { screens: S.map((x, i) => H.screen(x[0], 'ex.r' + i, x[1])), flows: [FLOW] });
+      if (!(await s.T('bw-journey-flow.r').isVisible())) await s.T('bw-toggle-list').click();
+      await s.T('bw-journey-flow.r').click(); await s.T('bw-strip').waitFor(); await p.waitForTimeout(700);
+      const row = [];
+      const at = async (what) => { await p.waitForTimeout(500); const v = await p.evaluate(() => { const st = document.querySelector('[data-testid=bw-stage]'); const boards = [...document.querySelectorAll('[data-testid=bw-artboard]')]; return { sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth, stageOver: st ? st.scrollWidth - st.clientWidth : null, boards: boards.length, drawn: [...new Set(boards.map(b => b.getAttribute('data-drawn')))].join('/'), thumbs: document.querySelectorAll('[data-testid=bw-thumb] [data-project-canvas], .bw-thumb [data-project-canvas]').length, line: (document.querySelector('[data-testid=bw-step-line]')?.textContent || document.querySelector('[data-testid=bw-walk-heading]')?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 50), empty: boards.filter(b => (b.textContent || '').trim() === '').length }; }); row.push(what + ' ' + JSON.stringify(v)); };
+      for (const name of ['Overview', 'Storyboard', 'Screen']) {
+        const b = p.getByRole('button', { name: new RegExp('^' + name) }).first();
+        if (await b.count()) await b.click(); else await p.keyboard.press(String(['Overview', 'Storyboard', 'Screen'].indexOf(name) + 1));
+        await at(name); if (w === 1440 || w === 390) await s.shot(`sweep-${name.toLowerCase()}-${w}-${a2ui}.jpg`);
+      }
+      const sb = p.getByRole('button', { name: /^Storyboard/ }).first(); if (await sb.count()) await sb.click();
+      await s.T('bw-strip').focus(); await p.keyboard.press('End'); await at('strip End'); await p.keyboard.press('Home'); await at('strip Home');
+      await s.T('bw-mode-walk').click(); await at('walk 1');
+      const wb = s.T('bw-walk').getByTestId('bw-artboard');
+      await wb.getByRole('button', { name: 'Send invitations', exact: true }).click(); await at('walk after Send');
+      for (let i = 0; i < 4; i++) await s.T('bw-walkbar').getByRole('button', { name: 'Next' }).click();
+      await at('walk last'); if (w === 1440 || w === 390) await s.shot(`sweep-walk-last-${w}-${a2ui}.jpg`);
+      await p.keyboard.press('Escape'); await at('after Escape');
+      row.push('mode edit pressed=' + await s.T('bw-mode-edit').getAttribute('aria-pressed') + ' focus=' + await H.focus(p));
+      console.log(`== ${w}x${h} a2ui ${a2ui}\n  ` + row.join('\n  ') + `\n  errors: ${s.log.length}`);
+    });
+  }
+})();
