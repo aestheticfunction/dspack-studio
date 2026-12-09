@@ -7,7 +7,9 @@ clarifications. The owner accepted V6a and authorized V6b on 2026-12-09. This fi
 - the decisions made while building it, and where it departs from V6.0;
 - every test it changed, and why;
 - its verification and screens;
-- what it leaves to V6c to V6e and the close.
+- what it leaves to V6c to V6e and the close;
+- the correction the owner required after the independent review: what Try again repeats and keeps, and the focus
+  when its draft arrives (M1, section 13).
 
 Everything here is in the experimental build. Three files the default build compiles are edited: `app/state.tsx`,
 `app/views/build-view.tsx` and composer-core's index. Section 8 says how, and compares the default artifact with
@@ -33,9 +35,9 @@ Everything here is in the experimental build. Three files the default build comp
 | 7 | Used in and Reuse | Used in rows are links that open each journey on its step; same-named journeys are told apart by the screen they start at. Reuse holds "Start a composition from this screen…", V4.1's bridge with its behaviour. No conversion control exists, enabled or disabled, and no copy about it | "7: Used in links open each journey on its step…" |
 | 20 | Onboarding copy leaves | The empty list's sentences are absent once a screen is kept, and are under ? | "20: the empty list's sentences leave once a screen is kept…" |
 | 24 | R4 and R7 | R4: where two controls share their words, the Inspector's Moves on tells them apart by role and container ("Delete account · opens the dialog" and "Delete account · in the dialog · confirms"). R7: on the last step, Walk through's Next reads **Finish the journey** and opens the end (`10-walk-last-step-1440`) | "R4: Moves on names identically labelled controls…", "R7: on the last step…" |
-| 25 | Phone | **Partly met.** At 390 × 844 the Keep bar is in view without scrolling, and covers neither the artboard's last content nor a focused control; the toast sits above the bar and never overlaps it (measured). On a window at most 600 px tall the bar stays under the artboard instead (section 3). **Not met:** a journey's artboard starts 251 px from the top, against ≤ 160 px. Meeting it changes V5's toolbar on a phone, so it is brought to the owner (section 11) | "25: on a phone the Keep bar is in view…", "25: on a short window the Keep bar stays under the artboard…"; the chrome measured in `11-phone-journey-chrome-390` |
+| 25 | Phone | **Partly met.** At 390 × 844 the Keep bar is in view without scrolling, and covers neither the artboard's last content nor a focused control; the toast sits above the bar and never overlaps it (measured). On a window at most 600 px tall the bar stays under the artboard instead (section 3). **Not met:** a journey's artboard starts 251 px from the top, against ≤ 160 px. Meeting it changes V5's toolbar on a phone; after the independent review the owner chose its revised option B, built as B1 after integration (section 11) | "25: on a phone the Keep bar is in view…", "25: on a short window the Keep bar stays under the artboard…"; the chrome measured in `11-phone-journey-chrome-390` |
 | 26 | Light and dark | Home, New…, a draft that passed, a refused draft, an example and an outline pass axe, colour contrast included, in both appearances | "26: Home, New…, a draft that passed, a refused draft, an example and an outline pass axe in the dark appearance" and "… light appearance" |
-| 29 | Requests survive | A request typed in New… stays for the session while its draft is made, when making it fails or is stopped, and when the dialog is cancelled. Try again replaces a draft only with a better one; otherwise the draft stays and a sentence beside its bar says why | "29: a failed Try again…", "29: a request whose provider fails…", "29 and 4…" |
+| 29 | Requests survive, and Try again repeats without taking | A request typed in New… stays for the session while its draft is made, when making it fails or is stopped, and when the dialog is cancelled. Since M1 (section 13): Try again repeats what made the draft, a change against the draft it was made from; it never removes a draft that passed, and when both pass both stay; rows tell tries and changes apart; an arriving draft takes focus only from a designer still waiting on Try again, and is otherwise announced | "29: a failed Try again…", "29: a request whose provider fails…", "29 and 4…", and the eight "M1…" tests |
 
 The first visit (V6.0 section 3.1) has its own two tests, with and without a model: the project's name as the title,
 "Nothing kept yet", the design system's examples and its outlines, and Describe a screen only when a model is
@@ -59,7 +61,11 @@ connected.
 | `4370b20` | Found on the screens: Build had drawn its buttons and the shell's dialogs bare since the older page went, because that page was what brought the shell's stylesheet; and a name cut at its limit could end on a joining word ("…showing where the"). Found checking criterion 3: a draft a rule refused did not name the rule. Each failing first ([evidence/v6b-shell-styles-first.txt](evidence/v6b-shell-styles-first.txt), [evidence/v6b-rule-name-first.txt](evidence/v6b-rule-name-first.txt)); sections 3 and 10 |
 | `65aa276` | This record, its evidence and its screens (documentation only) |
 | `ec1544b` | Found by exact-head CI on `65aa276`: on a window at most 600 px tall the Keep bar stuck over the artboard's lower fields. It now stays under the artboard there; failing first ([evidence/v6b-short-window-first.txt](evidence/v6b-short-window-first.txt)); sections 3 and 9 |
-| The commit after it | This record's account of that run and fix, and two screens at 640 × 512 (documentation only) |
+| `4631863` | This record's account of that run and fix, and two screens at 640 × 512 (documentation only) |
+| `690ab49` | The independent review preserved under [v6b-review/](../v6b-review/), and the owner's acceptance of its conditions in ACCEPTANCE.md section 7 (documentation only) |
+| `89f5353` | M1: eight new tests and test 29's amended end, run against `4631863`'s build: eight failed, each for its stated reason, and the guard that a refused draft is still replaced passed ([evidence/v6b-m1-first.txt](evidence/v6b-m1-first.txt)); section 13 |
+| `de009a3` | M1: what Try again repeats and keeps, the rows, Ask for a change on every draft that passed, and the focus when a retry's draft arrives; section 13 |
+| This commit | This record, V6.0.md's section 3.2 and criterion 29, and ACCEPTANCE.md section 3 for M1 (documentation only) |
 
 Each commit message records its reasons and runs.
 
@@ -83,12 +89,10 @@ always have, and is lost when the designer leaves the project; leaving with one 
 - **Keep** goes through `acceptBuildTurn`, which keeps only a draft that passed. It keeps under the name in the
   Inspector, into the journey step chosen there (a waiting step, or a new last one), and says so in a toast. While it
   saves, the button reads "Keeping…". The kept screen is then shown, with focus on its name.
-- **Try again** makes a new draft beside the old one. The new one replaces the old only when it is better: it passed,
-  or the old one did not pass and the new one has a surface. Otherwise the new one is discarded, the old one stays as
-  it was, and a sentence beside the bar says why ("Trying again did not make a better draft: the model could not make
-  a screen this time. This draft is unchanged."). Useful work is never removed by a Try again that fails.
-- **Ask for a change** (the older Refine) is offered on the newest draft that passed. A change keeps the draft's name
-  and its step.
+- **Try again** repeats what made the draft, beside it, and never removes a draft that passed. As corrected after the
+  independent review; section 13 has the rules.
+- **Ask for a change** (the older Refine) is offered on every draft that passed, and changes that draft (section 13). A
+  change keeps the draft's name and its step.
 - **The Inspector** keeps every detail a result had: the replay notice, the pipeline, the interface block's note, the
   receipt and its timing, under Technical details. Keep's id field is offered for a repository project.
 
@@ -233,6 +237,12 @@ cleared only when the corresponding operation succeeds. V6a held every failure u
 | Section 12: at 820 and 390 the Keep bar sticks, "always visible"; at 1440 and 1024 it is under the artboard | It sticks to the stage's foot whenever the artboard is taller than the stage, at any width, and never on a window at most 600 px tall | A long draft keeps Keep in reach on a laptop too. A short window has no room for a sticky bar: at 640 × 512 it covered the artboard's lower fields (section 9) |
 | Test 3: "the Inspector's first text is the rule's name", on the breadcrumb | The breadcrumb's test checks that the emitter's words are only under Technical details; a second test, a form whose submit button has no words, checks that the rule's name and rationale lead | The breadcrumb is refused by the emitter, not by a rule, so it has no rule's name to lead with. The rule's name is its id in words: contracts give rules no other name |
 
+**Test 29, amended for M1.** "29: a failed Try again leaves the draft as it was and says so beside the bar; a successful
+one replaces it" ended by asserting that the first draft was gone after a Try again that passed. The owner's correction
+reverses that: both drafts passed, so both stay. Its end now asserts that the first draft's row is still listed, two
+rows in all, and its title ends "…a successful one joins it". It failed first against `4631863`'s build on the first
+draft's row. Every other assertion in it is unchanged.
+
 **V6b's own tests, corrected while building.** Each still fails without V6b.
 
 - The check that the list has no Keep or Discard was scoped to the list; the draft's bar has both, by design.
@@ -325,6 +335,17 @@ path:
 - `check-default-artifact`: 30 files clean of 98 markers.
 - Smoke: 81 of 81.
 
+**M1 (`de009a3`) edits `state.tsx` again.** `runBuild`'s `refine` takes a draft's id as well as `true`. Only the
+experimental build passes an id, and the lookup by id is behind the literal flag, so the default build still changes
+the newest draft that passed. Compared with the default build at `4370b20`'s tree, the build above (`ec1544b` and the
+documentation commits after it change nothing the default build compiles):
+
+- The application chunk and every other chunk are byte-identical.
+- The runtime differs only in the minifier's names for three local variables, and so in its file name.
+- `index.html`, `index.txt` and `404.html` differ only by that file name and Next's per-build ids.
+- `check-default-artifact`: 30 files clean of 98 markers.
+- Smoke was not run again: the application chunk it exercises is byte-identical.
+
 ## 9. Verification
 
 Run in Chromium, at this branch's own builds. Exact-head CI is the comprehensive run; it is reported in the pull
@@ -344,6 +365,11 @@ request.
 | The connected-model and no-model paths | The model path runs on the deployed origin's hosted model, stubbed in the browser test as `composer-blocks.spec.ts` stubs it, and on the scripted example replay; no model is called and nothing is paid for. The no-model path runs with no model connected. Both appear in criterion 1 to 6's, 25's, 26's and 29's tests and in the screens |
 | Governance | Unchanged: Keep goes through `acceptBuildTurn`, which keeps only a draft that passed; a copy goes through the same check; refused drafts and examples are not drawn beyond the existing path. The authority and approval suites pass in the full run |
 | Hosted AI and the authority | Not touched; the default and local artifacts are checked as above |
+| M1, failing first (`89f5353`) | Against `4631863`'s build: eight of nine failed, each for its stated reason, and the guard passed (section 13) |
+| M1, after the fix (`de009a3`), focused runs | `composer-v6b` 34 of 34. Fifteen experimental specs, four workers: V6b, V6a, blocks, blocks provenance, receipts and accessibility, beta, refinement, V4.1, D1.1a and its remediation, library, promotion, V5's drawing and journeys, 267 of 267 |
+| M1: V5's performance budget, run alone | Passes: strip 1.03, Overview 1.52, inside the watch ranges; counts 6, 12, 6 and 20 mounted. M1 changes nothing the strip or Overview draws |
+| M1: units, types, the local build and the default build | Composer 1,222 of 1,222; `pnpm -r typecheck` clean; `composer-local` 56 of 56 and `check-experimental-deploy --local-artifact` as above; the default build in section 8 |
+| M1: the model paths | As above: the model is the deployed origin's, stubbed in the browser test; each test records the requests sent to it, which is how a change's repetition is checked. No model is called and nothing is paid for |
 
 **Exact-head CI on `65aa276` failed two tests of 634**, both in `composer-blocks-a11y.spec.ts`: the Astryx auth-form's
 max and long-token calls, at 640 × 512. axe's target size found the form's third field, 20 px tall, with "a safe
@@ -373,12 +399,14 @@ Its cause is not known.
 
 ## 10. Screens
 
-57 screenshots are in [`screens-v6b`](screens-v6b/), taken by [`evidence/shots-v6b.mts`](evidence/shots-v6b.mts) from
+58 screenshots are in [`screens-v6b`](screens-v6b/), taken by [`evidence/shots-v6b.mts`](evidence/shots-v6b.mts) from
 this branch's experimental build at twice device scale and kept at one CSS pixel per pixel as JPEG, quality 82. A name ending `-light` is the light appearance;
 the others are dark. Both model paths are synthetic, as in the tests. The last change in `4370b20`, a gap under a refused
 draft's rule list, came after the other 54 were taken; none of them shows that list, and `03-build-draft-rule-1440-light`
 was retaken after it. The two at 640 × 512 were taken from `ec1544b`'s build; the fix there changes no window over
-600 px tall, and every other screen's window is at least 768 px tall.
+600 px tall, and every other screen's window is at least 768 px tall. After M1, `06-build-try-again-failed-1440` was retaken for the
+new sentence, and `06-build-try-again-both-1440` was added, both from `de009a3`'s build; M1 changes nothing else the
+screens show.
 
 | Screens | What they show |
 |---|---|
@@ -389,6 +417,7 @@ was retaken after it. The two at 640 × 512 were taken from `ec1544b`'s build; t
 | `03-build-draft-rule-1440-light` | A draft one of shadcn/ui's rules refused: the Inspector leads with the rule's name, "Button carries text", and why the rule exists |
 | `02-build-draft-short-640`, `02-build-draft-short-640-end` | A draft on a window 512 px tall (200% zoom): the form with nothing over it, and at the page's end the Keep bar after the artboard's last button |
 | `06-build-not-drafted-1440`, `06-build-try-again-failed-1440` | A request the provider could not draft, with the request kept and Try again; a failed Try again, with the draft as it was and the sentence beside its bar |
+| `06-build-try-again-both-1440` | M1: a change tried again. Its row reads "Try 2 · Changed: …" beside the first change and the draft it was made from, all three listed under Drafts; the Inspector reads "You asked to change it" and names the source |
 | `04-build-example-*` (1440 and 390, both appearances), `04-build-closest-example-1440`, `04-build-none-close-1440` | An example, read-only, with its band and two actions. With no model, a request opens the closest example and says it is not made from the words; a request no example is close to says so, and nothing is made |
 | `05-outline-suggested-*` (1440 both appearances, 390), `05-journey-suggested-*` (1440, both appearances) | An outline with suggested examples and a step that waits and says why; the journey created from it |
 | `06-make-mine-name-*`, `06-make-mine-copy-*` (1440, both appearances) | Make it my screen: naming the copy, then the copy with its source in the Inspector |
@@ -410,7 +439,14 @@ criterion 3 against them found a third: a draft a rule refused said why in gener
 
 ## 11. Known limitations, and what later increments inherit
 
-**Criterion 25's first clause is not met, and is the owner's decision.** At 390 × 844 a journey's artboard starts
+**Decided after the independent review** (ACCEPTANCE.md section 7). Criterion 25's first clause goes to B1, the
+review's revised option B: the name and step line open the list, a View menu holds the three stops, and the mode switch
+reads "Edit" and "Walk", on one row wherever the toolbar's width allows. It is built after #180's integration and before
+V6c, with its own measured acceptance. The source of a copy goes to B2, a structured `x-source` extension, approved in
+direction as a separate increment after V6. B3 to B6, the first visit's hierarchy and the review's other findings are
+closed in the remaining V6 work. The account below is as it was brought to the owner.
+
+**Criterion 25's first clause is not met.** At 390 × 844 a journey's artboard starts
 251 px from the top of the window (`11-phone-journey-chrome-390`), against V6.0's ≤ 160 px. V6b's phone test measured
 only the Keep bar's clause. This clause had no test until the screens were reviewed, and then it failed. Where the
 251 px goes, measured:
@@ -441,8 +477,11 @@ choices:
 
 The measurement is ready as a test for whichever is chosen. It is not committed failing or skipped.
 
-- **Make it my screen's source** is recorded in the description field (section 5). The bounded storage decision is the
-  owner's.
+- **Make it my screen's source** is recorded in the description field (section 5) until B2.
+- **A retry's try count and a change's source** are held with the drafts, in memory; leaving the project discards them
+  with the drafts.
+- **A retry that arrives while the designer is busy** is announced politely and listed under Drafts; the row is its
+  only visible sign, by design, so nothing moves under the designer.
 - **Progress is at the control for Keep and Try again only** (sections 6 and 7).
 - **A failure with no subject** (one raised outside V6b's operations) stays until dismissed, as in V6a.
 - **Drafts are in memory**, as results always were: leaving the project discards them, after asking once.
@@ -455,9 +494,91 @@ The measurement is ready as a test for whichever is chosen. It is not committed 
 
 ## 12. Documentation commits
 
-Three documentation commits are on this branch, none with a CI cycle of its own:
+Five documentation commits are on this branch, none with a CI cycle of its own:
 
 - `0811bc8`, the V6a merge's performance row and the investigation, before V6b's later code.
 - `65aa276`: this record, its failing-first evidence, the screens and the script that takes them.
-- The commit after `ec1544b`: this record's account of exact-head CI on `65aa276` and its fix, and the two screens at
-  640 × 512. It changes no code; exact-head CI on it is the pull request's comprehensive run.
+- `4631863`: this record's account of exact-head CI on `65aa276` and its fix, and the two screens at 640 × 512. Exact-head
+  CI on it passed and is the run the independent review reviewed.
+- `690ab49`: the independent review, preserved under [v6b-review/](../v6b-review/) with its provenance, and the owner's
+  acceptance of its conditions (ACCEPTANCE.md section 7).
+- The last, after `de009a3`: this record's section 13 and the other M1 entries, V6.0.md's section 3.2 and criterion 29, and
+  ACCEPTANCE.md section 3. Exact-head CI on it is the pull request's comprehensive run for M1.
+
+## 13. M1 and the retry's focus, after the independent review
+
+The independent review (`a688afc`, preserved in [v6b-review/](../v6b-review/), sections 4 and 7) found two faults in
+Try again. Pressed on a changed draft, it sent the change's words to the model as a new request. And a draft that passed
+was replaced whenever the new one passed too. The owner accepted the review's correction and added to it
+(ACCEPTANCE.md section 7). This is what changed. Nothing else in V6b's design did.
+
+**What Try again repeats.**
+
+- **On a first draft:** the request as it was asked, with its purpose, as before.
+- **On a changed draft, or a change that was not drafted:** the change, against the draft it was made from. As when
+  the change was first asked, that draft's request and screen go before the change's words, and no new plan is
+  asked for.
+- **Finding that draft:** `runBuild` takes its id (section 8), so it is found among the session's drafts even when it
+  is not selected, when a newer draft has passed since, or when it was discarded.
+- **If it cannot be found,** Try again says so beside the bar and makes nothing. Within a session that cannot happen,
+  because drafts stay in memory until the project is left.
+
+**What it keeps.** Passing the checks says a draft is allowed, not that the designer prefers it.
+
+| The draft shown | The new draft | What happens |
+|---|---|---|
+| Passed | Passed | Both stay. The new one is selected, under the focus rule below |
+| Passed | Drawn, did not pass | Not added. Beside the bar: "Trying again made a draft that did not pass the checks, so it was not added. This draft is unchanged." |
+| Passed | Not drafted, or needs a component the system lacks | Not added. "Trying again made nothing: the model could not make a screen this time. This draft is unchanged." (or the component sentence) |
+| Did not pass, or not drafted | Passed, or drawn and refused | The new one takes its place, with its name and step. If the designer is busy with the old one, both stay |
+| Did not pass, or not drafted | Not drafted | Not added; the note says so, and "Your request is kept." for a request that was not drafted |
+
+No note says "better" or "either".
+
+**Telling drafts apart.**
+
+- **In the list,** a row gives the try ("Try 2") and the change it was asked for ("Changed: add a field for the cost
+  centre"), after any status. A change that was not drafted is named after the draft it was made from, not after the
+  change's words.
+- **The try count** starts at the first draft and includes failed tries, so a row can read "Try 3" when the second try
+  made nothing.
+- **On the stage,** the accessible name gives the try: "Draft: Expense report, try 2".
+- **In the Inspector,** a change's draft reads "You asked to change it" and names the draft it was made from.
+
+There is no version history beyond this.
+
+**Ask for a change, on every draft that passed.** It was offered on the newest draft that passed only, because
+`runBuild` could change only that one, so of two kept drafts the older would have lost it. It now changes the draft it
+is asked of.
+
+**Focus.**
+
+- **Shown with focus only while the designer is waiting.** A new draft is shown, with focus, only if focus is still on
+  the Try again button, or nowhere.
+- **Otherwise announced.** The selection and focus stay where the designer put them, and a polite live region outside
+  the stage (`bw-draft-live`) says, for example, "Another draft of “Expense report” is ready: try 2. It is listed under
+  Drafts, not kept."
+- **What this covers:** the three cases the review reproduced (typing the name in the Inspector, focus in a field of
+  the draft, moving to New…) and choosing another row.
+- **What it does not cover:** Composer's other deferred focus moves, after a mode switch and after a Used in link,
+  which stay with the V6 close.
+
+**Tests.** Failing first against `4631863`'s build: eight new tests and test 29's amended end (section 7)
+([evidence/v6b-m1-first.txt](evidence/v6b-m1-first.txt)). Eight failed, each for its stated reason, and one guard passed:
+
+| Test | Failed first because |
+|---|---|
+| 29's amended end | The first draft's row was gone |
+| Try again on a changed draft | A new plan was asked for with the change's words alone |
+| Try again on a change that was not drafted | The same |
+| A change repeated after a newer draft passed and its source was discarded | The same |
+| Passed, then passed | The first draft was gone |
+| Passed, then refused | The note read "did not make a better draft: … did not pass the checks either" |
+| Typing the name while a retry settles | Focus was taken; the name was cut at "Expense cla" |
+| Focus moved to New…, then into a field of the draft | Focus was taken |
+| Refused, then passed (a guard) | Passed: that replacement is kept |
+
+The tests also check that the source's request and screen are sent with the change; that rows are told apart; that
+the first of two passing drafts can still be kept and changed; and that the arrival is announced. The synthetic
+model in these tests records every request and holds a generation until the test lets it answer, so the moment of
+arrival is the test's to choose.

@@ -69,6 +69,8 @@ All in [V6.0.md](V6.0.md); the baseline text is at `c74875d`.
 | 14 | Tests 3, 5, 7, 8 to 11, 14 and 15, 17 and 18, 21 to 23, and 25 and 26 amended; test 29 added |
 | 15 | The owner's approval of O1 to O7 recorded |
 | 17 | The sequence and the review policy as approved |
+| 3.2 (M1, after the V6b review) | Try again repeats the operation that made the draft, never removes a draft that passed, and keeps both when both pass; an arrival takes no focus from the designer and is announced instead; rows say which try and which change; the Inspector names a change's source; Ask for a change on every draft that passed |
+| 13 and 14 (M1) | Criterion 29 and its test restated as above |
 
 ## 4. V6a, as authorized
 

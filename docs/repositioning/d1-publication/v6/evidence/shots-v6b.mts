@@ -196,6 +196,21 @@ test.describe("a draft (criteria 1, 2, 6 and 25)", () => {
     await shot(page, "06-build-try-again-failed-1440");
   });
 
+  test("M1: a changed draft tried again, beside the drafts before it and told apart, 1440, dark", async ({ page }) => {
+    await begin(page, WIDE, "dark", { intent: () => "structured-input", reply: () => ok(surfaceOf("ex.expense-report-form")) });
+    await newProject(page, "Northwind field app");
+    await quiet(page);
+    await ask(page, EXPENSE);
+    await expect(page.getByTestId("build-accept-1")).toBeVisible();
+    await page.getByTestId("bw-change-prompt").fill("add a field for the cost centre");
+    await page.getByTestId("build-refine").click();
+    await expect(page.getByTestId("build-accept-2")).toBeVisible();
+    await page.getByTestId("bw-try-again").click();
+    await expect(page.getByTestId("build-accept-3")).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByTestId("bw-unkept-3")).toContainText("Try 2");
+    await shot(page, "06-build-try-again-both-1440");
+  });
+
   test("on a phone, Keep's toast above the bar, 390, dark", async ({ page }) => {
     await begin(page, PHONE, "dark", { intent: () => "structured-input", reply: () => ok(surfaceOf("ex.expense-report-form")) });
     await newProject(page, "Northwind field app");
