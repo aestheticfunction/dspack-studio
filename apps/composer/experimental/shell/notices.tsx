@@ -25,6 +25,7 @@
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useComposer, type NoticeKind } from "../../app/state";
+import { nextHeld, type Held } from "./notice-hold";
 
 /** The event the toast's Project details sends; the application bar opens the chip's popover on it. */
 export const PROJECT_DETAILS_EVENT = "composer:project-details";
@@ -71,29 +72,17 @@ function headline(text: string, kind: NoticeKind | null) {
   return text.slice(0, text[end] === "." ? end : end + 1);
 }
 
-interface Held {
-  text: string;
-  kind: NoticeKind | null;
-  subject: string | null;
-}
-
-const succeeded = (kind: NoticeKind | null) => kind === "confirmation" || kind === "fact";
-
 export function Notices({ left, departures, view }: NoticesProps) {
   const { notice, noticeKind, noticeSubject, dismissNotice, activeProject } = useComposer();
   // Failures another notice replaced before they were dismissed, oldest first.
-  const [held, setHeld] = useState<Held[]>([]);
+  const [held, setHeld] = useState<readonly Held[]>([]);
   const previous = useRef<Held | null>(null);
   useEffect(() => {
     const was = previous.current;
-    previous.current = notice ? { text: notice, kind: noticeKind, subject: noticeSubject } : null;
-    // V6b: a success clears the failures its own operation raised, and only those.
-    const resolves = notice !== null && succeeded(noticeKind) && noticeSubject !== null ? noticeSubject : null;
-    if (resolves !== null) setHeld((h) => h.filter((x) => x.subject !== resolves));
-    // Cleared (dismissed, or resolved by the application) or not a failure: nothing to hold.
-    if (!was || was.kind !== "failure" || notice === null || notice === was.text) return;
-    if (resolves !== null && was.subject === resolves) return;
-    setHeld((h) => [...h.filter((x) => x.text !== was.text), was]);
+    const now = notice ? { text: notice, kind: noticeKind, subject: noticeSubject } : null;
+    previous.current = now;
+    // V6a: a later notice never hides an unresolved failure. V6b: a success clears its own operation's failures only.
+    setHeld((h) => nextHeld(h, was, now));
   }, [notice, noticeKind, noticeSubject]);
   // Choosing a destination from the bar leaves what was on screen behind (V3): the notice, and the failures held with it.
   const departed = useRef(departures);
