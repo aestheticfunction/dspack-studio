@@ -7,7 +7,7 @@
  */
 import { useRef, type Ref } from "react";
 import { Modal } from "../shell-ui";
-import { LazyThumb } from "./canvas";
+import { LazyThumb, drawnAs } from "./canvas";
 import type { Screen, Screens } from "./screens";
 
 export function ScreenPicker({
@@ -59,17 +59,20 @@ export function ScreenPicker({
 }
 
 function PickItem({ screen, registryId, current, onPick, example, buttonRef }: { screen: Screen; registryId: string | undefined; current: boolean; onPick: (id: string) => void; example?: boolean; buttonRef?: Ref<HTMLButtonElement> }) {
+  // The picture is too small for its corner tag, so the card says it in words, as Build's list does.
+  const wire = drawnAs(screen.drawn, registryId);
   return (
     <li>
       <button ref={buttonRef} type="button" className="bw-pick__item" aria-current={current || undefined} onClick={() => onPick(screen.id)} data-testid={`bw-pick-${screen.id}`}>
         <span className="bw-item__thumb">
-          <LazyThumb drawn={screen.drawn} registryId={registryId} tag say />
+          <LazyThumb drawn={screen.drawn} registryId={registryId} say />
         </span>
         <span className="bw-item__text">
           <span className="bw-item__name">{screen.name}</span>
           <span className="bw-item__meta">
             {example ? "Example" : "Screen"}
             {screen.purpose ? ` · ${screen.purpose}` : ""}
+            {wire ? ` · ${wire}` : ""}
             {current ? " · chosen now" : ""}
           </span>
         </span>

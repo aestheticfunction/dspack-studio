@@ -255,7 +255,14 @@ test.describe("V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed 
     await page.getByTestId("bw-journey-flow.honest").click();
     const panels = page.getByTestId("bw-card-tabs");
     await drawnIn(page, '[data-testid="bw-card-tabs"] .bw-thumb');
+    // Seen, not only present: the strip's card is about 138 px wide, and the tag must show in it.
     await expect(panels.locator("[data-thumbnail-tag]")).toHaveText("Partly a wireframe");
+    await expect(panels.locator("[data-thumbnail-tag]")).toBeVisible();
+    // Where a picture is too small for the tag, the card says it in words: the Inspector's screen and the picker.
+    await expect(page.getByTestId("bw-step-screen").locator(".bw-item__meta")).toContainText("Partly a wireframe");
+    await page.getByTestId("bw-choose-screen").click();
+    await expect(page.getByTestId("bw-pick-ex.kept-tabs").locator(".bw-item__meta")).toContainText("Partly a wireframe");
+    await page.getByTestId("bw-picker-cancel").click();
     const help = page.getByTestId("bw-card-help");
     await expect(help.locator("[data-thumbnail]")).toHaveAttribute("data-thumbnail", "refused");
     await expect(help).toContainText("Doesn’t pass the rules now");

@@ -11,7 +11,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Flow, FlowStep } from "@dspack-studio/composer-core";
 import { useComposer } from "../../../app/state";
-import { LazyThumb, refusalWords } from "./canvas";
+import { LazyThumb, drawnAs, refusalWords } from "./canvas";
 import { journeyNameTaken, movesOnRows, patchStep, quoted, removalSentence, stepState, titleShown, usedIn, type Use } from "./model";
 import { ScreenPicker } from "./picker";
 import type { Screen, Screens } from "./screens";
@@ -262,6 +262,8 @@ function StepFields({
   const { flows } = useComposer();
   const screen = step.surfaceId ? screens.byId.get(step.surfaceId) ?? null : null;
   const state = stepState(step, new Set(screens.byId.keys()), (id) => !(screens.byId.get(id)?.drawn.ok ?? false));
+  // The screen's picture is too small for its corner tag, so its card says it in words, as Build's list does.
+  const wire = screen ? drawnAs(screen.drawn, registryId) : null;
   const [title, setTitle] = useState(titleShown(step, screen?.name ?? null));
   const [sentence, setSentence] = useState(step.description ?? "");
   const [picking, setPicking] = useState(false);
@@ -318,12 +320,13 @@ function StepFields({
           {screen && (
             <button type="button" className="bw-screen-card" onClick={() => onChoose({ kind: screen.reference ? "example" : "screen", id: screen.id })} aria-label={`Open the screen “${screen.name}”`}>
               <span className="bw-screen-card__thumb">
-                <LazyThumb drawn={screen.drawn} registryId={registryId} tag />
+                <LazyThumb drawn={screen.drawn} registryId={registryId} />
               </span>
               <span className="bw-screen-card__text">
                 <span className="bw-item__name">{screen.name}</span>
                 <span className="bw-item__meta">
                   {screen.reference ? "Example" : "Kept"} · used in {useCount(uses)} journey{useCount(uses) === 1 ? "" : "s"}
+                  {wire ? ` · ${wire}` : ""}
                 </span>
               </span>
             </button>

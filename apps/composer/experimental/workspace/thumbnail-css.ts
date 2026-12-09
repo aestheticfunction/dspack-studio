@@ -17,7 +17,10 @@ export const THUMBNAIL_CSS = `
 .th__skeleton { position: absolute; inset: 14% 12%; border-radius: 8px; background: color-mix(in srgb, var(--fg-faint) 16%, transparent); animation: th-pulse 1.4s ease-in-out infinite; }
 @keyframes th-pulse { 50% { opacity: .45; } }
 @container (max-width: 139px) {
-  .th__tag, .th__words, .th__detail { display: none; }
+  .th__words, .th__detail { display: none; }
+}
+@container (max-width: 119px) {
+  .th__tag { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .th__skeleton { animation: none; } }
 @media (forced-colors: active) { .th__tag { border: 1px solid CanvasText; } }
