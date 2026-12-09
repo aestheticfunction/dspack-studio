@@ -23,6 +23,8 @@
  * - 20 The empty list's sentences leave once a screen is kept, and are under ?.
  * - 25 On a phone the Keep bar is in view and covers neither the artboard's end nor a focused control.
  * - 29 Requests survive: cancelling New… keeps one; a failed Try again keeps the draft.
+ * - M1 Try again repeats what made the draft (a change, against the draft it was made from) and never removes a draft
+ *      that passed; the rows tell tries and changes apart; an arrival takes focus only from a designer still waiting.
  * - R4 Identically labelled controls are told apart by role and container.
  * - R7 Walk through's last step finishes the journey.
  */
@@ -230,7 +232,7 @@ test("3: a draft that breaks one of the design system's rules leads with the rul
 /* --------------------------------------- criterion 29, and Try again --------------------------------------- */
 
 test.describe("V6b criterion 29: requests survive, and Try again never removes a draft it does not replace", () => {
-  test("29: a failed Try again leaves the draft as it was and says so beside the bar; a successful one replaces it", async ({ page }) => {
+  test("29: a failed Try again leaves the draft as it was and says so beside the bar; a successful one joins it", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     let reply: () => Reply = () => ok(surfaceOf("ex.expense-report-form"));
     await withModel(page, () => "structured-input", () => reply());
@@ -247,12 +249,13 @@ test.describe("V6b criterion 29: requests survive, and Try again never removes a
     await expect(page.getByTestId("build-accept-1")).toBeVisible();
     await expect(page.getByTestId("build-turn-2")).toHaveCount(0);
 
+    // M1: a draft that passed is never removed by Try again; the new one joins it and is shown.
     reply = () => ok(surfaceOf("ex.expense-report-form"));
     await page.getByTestId("bw-try-again").click();
     await expect(page.getByTestId("build-accept-3")).toBeVisible();
-    await expect(page.getByTestId("build-turn-1")).toHaveCount(0);
+    await expect(page.getByTestId("bw-unkept-1")).toBeVisible();
     await expect(page.getByTestId("bw-try-failed")).toHaveCount(0);
-    await expect(page.locator('[data-testid^="bw-unkept-"]')).toHaveCount(1);
+    await expect(page.locator('[data-testid^="bw-unkept-"]')).toHaveCount(2);
   });
 
   test("29: a request whose provider fails shows Not drafted with the request kept and Try again", async ({ page }) => {
@@ -308,6 +311,283 @@ test.describe("V6b criterion 29: requests survive, and Try again never removes a
     await page.getByTestId("build-run").click({ force: true });
     await expect(page.getByTestId("build-empty-note")).toHaveText("Say what the screen is for first, or start from an example below.");
     await expect(page.getByTestId("build-new-dialog")).toBeVisible();
+  });
+});
+
+/* ------------------------------ M1: what Try again repeats, keeps and focuses ------------------------------ */
+
+/**
+ * The independent review's M1 (docs/repositioning/d1-publication/v6b-review/REVIEW.md, section 4) and its retry focus
+ * finding (section 7), as the owner accepted them: Try again repeats the operation that made the draft, never removes a
+ * draft that passed, and a draft that arrives never takes focus from what the designer is doing.
+ *
+ * The synthetic model here records every request and can hold a generation until the test lets it answer.
+ */
+type Call = { generation: boolean; messages: Array<{ role: string; content: unknown }> };
+type Model = { intent: string; next: () => Reply; hold: Promise<void> | null; calls: Call[] };
+async function recordingModel(page: Page): Promise<Model> {
+  const model: Model = { intent: "structured-input", next: () => ok(surfaceOf("ex.expense-report-form")), hold: null, calls: [] };
+  await start(page, { models: ["scripted", "hosted-ai"] });
+  await page.route("**/api/propose", async (route) => {
+    const body = JSON.parse(route.request().postData() ?? "{}") as Json;
+    const generation = "$defs" in ((body.jsonSchema ?? {}) as Json);
+    model.calls.push({ generation, messages: (body.messages ?? []) as Call["messages"] });
+    const hold = generation ? model.hold : null;
+    if (hold) await hold;
+    const reply = generation ? model.next() : planFor(model.intent);
+    return route.fulfill({ status: reply.status, contentType: "application/json", body: JSON.stringify(reply.body) });
+  });
+  return model;
+}
+/** Hold the next generations until `open()`. */
+function holdGenerations(model: Model) {
+  let open!: () => void;
+  model.hold = new Promise<void>((resolve) => (open = resolve));
+  return () => {
+    model.hold = null;
+    open();
+  };
+}
+const GOOD = () => ok(surfaceOf("ex.expense-report-form"));
+const OTHER = () => ok(surfaceOf("ex.notification-preferences"));
+/** The expense form without its last child's text: drawn, and refused by the design system's checks. */
+const REFUSED = () => {
+  const surface = structuredClone(surfaceOf("ex.expense-report-form")) as { root: { children: Array<Record<string, unknown>> } };
+  delete surface.root.children.at(-1)!.text;
+  return ok(surface);
+};
+const CHANGE = "add a field for the cost centre";
+const rowTexts = (page: Page) => page.locator('[data-testid^="bw-unkept-"]').evaluateAll((els) => els.map((e) => `${e.getAttribute("data-testid")}: ${(e.textContent ?? "").replace(/\s+/g, " ").trim()}`));
+const said = (calls: Call[]) => JSON.stringify(calls.map((c) => c.messages));
+
+async function askChange(page: Page, instruction: string) {
+  await page.getByTestId("bw-change-prompt").fill(instruction);
+  await page.getByTestId("build-refine").click();
+}
+
+test.describe("V6b M1: Try again repeats what made the draft, and never removes a draft that passed", () => {
+  test("M1: Try again on a changed draft repeats the change against the draft it was made from; the changed draft stays until the new one is there, and after", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const model = await recordingModel(page);
+    await newProject(page, "Retry a change");
+    await ask(page, EXPENSE);
+    await expect(page.getByTestId("build-accept-1")).toBeVisible();
+    await askChange(page, CHANGE);
+    await expect(page.getByTestId("build-accept-2")).toBeVisible();
+    await expect(page.getByTestId("bw-draft-caption")).toHaveText(`You asked to change it: “${CHANGE}”`);
+
+    // Were the change's words taken as a new request, a plan would be asked for a different kind of screen.
+    model.intent = "preference-settings";
+    const before = model.calls.length;
+    const open = holdGenerations(model);
+    await page.getByTestId("bw-try-again").click();
+    await expect.poll(() => model.calls.slice(before).filter((c) => c.generation).length).toBe(1);
+    await expect(page.getByTestId("bw-unkept-2")).toBeVisible();
+    await expect(page.getByTestId("build-turn-2")).toBeVisible();
+    open();
+
+    await expect(page.getByTestId("build-accept-3")).toBeVisible();
+    const made = model.calls.slice(before);
+    expect(made.filter((c) => !c.generation), "Try again on a change asks for no new plan").toHaveLength(0);
+    // The change, against the draft it was made from: that draft's request and screen, then the change's words.
+    expect(made[0]!.messages.map((m) => m.role)).toContain("assistant");
+    expect(said(made)).toContain(EXPENSE);
+    expect(said(made)).toContain(CHANGE);
+    await expect(page.getByTestId("bw-draft-caption")).toHaveText(`You asked to change it: “${CHANGE}”`);
+    await expect(page.getByTestId("bw-draft-source")).toContainText("Expense report for approval");
+
+    // The changed draft is still there, and the three rows are told apart.
+    await expect(page.locator('[data-testid^="bw-unkept-"]')).toHaveCount(3);
+    const rows = await rowTexts(page);
+    expect(new Set(rows.map((r) => r.slice(r.indexOf(":") + 1))).size, rows.join(" | ")).toBe(3);
+    await expect(page.getByTestId("bw-unkept-3")).toContainText("Try 2");
+    await expect(page.getByTestId("bw-unkept-3")).toContainText(`Changed: ${CHANGE}`);
+    await expect(page.getByTestId("bw-unkept-2")).toContainText(`Changed: ${CHANGE}`);
+    await expect(page.getByTestId("bw-unkept-2")).not.toContainText("Try");
+  });
+
+  test("M1: Try again on a change that was not drafted repeats the change against its source, and takes its place", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const model = await recordingModel(page);
+    await newProject(page, "Retry a failed change");
+    await ask(page, EXPENSE);
+    await expect(page.getByTestId("build-accept-1")).toBeVisible();
+    model.next = providerDown;
+    await askChange(page, CHANGE);
+    await expect(page.getByTestId("bw-draft-unavailable")).toBeVisible();
+
+    model.next = GOOD;
+    model.intent = "preference-settings";
+    const before = model.calls.length;
+    await page.getByTestId("bw-try-again").click();
+    await expect(page.getByTestId("build-accept-3")).toBeVisible();
+    const made = model.calls.slice(before);
+    expect(made.filter((c) => !c.generation), "a change is repeated, not planned afresh").toHaveLength(0);
+    expect(said(made)).toContain(EXPENSE);
+    expect(said(made)).toContain(CHANGE);
+    await expect(page.getByTestId("bw-draft-caption")).toHaveText(`You asked to change it: “${CHANGE}”`);
+    // The change that was not drafted is replaced; the draft it was made from is untouched.
+    await expect(page.getByTestId("bw-unkept-2")).toHaveCount(0);
+    await expect(page.getByTestId("bw-unkept-1")).toBeVisible();
+    await expect(page.locator('[data-testid^="bw-unkept-"]')).toHaveCount(2);
+  });
+
+  test("M1: a change is repeated against the draft it was made from even after a newer draft passed and that draft was discarded", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const model = await recordingModel(page);
+    await newProject(page, "Retry from source");
+    await ask(page, EXPENSE);
+    await expect(page.getByTestId("build-accept-1")).toBeVisible();
+    await askChange(page, CHANGE);
+    await expect(page.getByTestId("build-accept-2")).toBeVisible();
+    model.intent = "preference-settings";
+    model.next = OTHER;
+    await ask(page, "settings for which notifications I get");
+    await expect(page.getByTestId("build-accept-3")).toBeVisible();
+
+    // The draft the change was made from is discarded; the changed one is chosen again.
+    await page.getByTestId("bw-unkept-1").click();
+    await page.getByTestId("bw-draft-discard").click();
+    await expect(page.getByTestId("bw-unkept-1")).toHaveCount(0);
+    await page.getByTestId("bw-unkept-2").click();
+    await expect(page.getByTestId("build-turn-2")).toBeVisible();
+
+    model.next = GOOD;
+    const before = model.calls.length;
+    await page.getByTestId("bw-try-again").click();
+    await expect(page.getByTestId("build-accept-4")).toBeVisible();
+    const made = model.calls.slice(before);
+    expect(made.filter((c) => !c.generation)).toHaveLength(0);
+    expect(said(made)).toContain(EXPENSE);
+    expect(said(made)).not.toContain("notifications I get");
+    await expect(page.getByTestId("bw-draft-caption")).toHaveText(`You asked to change it: “${CHANGE}”`);
+  });
+
+  test("M1: passed, then passed: both stay, the new one is shown with focus, the rows say which is which, and either can be changed", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const model = await recordingModel(page);
+    await newProject(page, "Passed twice");
+    await ask(page, EXPENSE);
+    await page.getByTestId("bw-draft-name").fill("My expense form");
+
+    model.next = OTHER;
+    const open = holdGenerations(model);
+    await page.getByTestId("bw-try-again").click();
+    await expect(page.getByTestId("bw-try-again")).toHaveAttribute("aria-disabled", "true");
+    await expect.poll(() => model.calls.filter((c) => c.generation).length).toBe(2);
+    open();
+
+    await expect(page.getByTestId("build-accept-2")).toBeVisible();
+    await expect.poll(() => focusedTestId(page)).toBe("build-turn-2");
+    await expect(page.getByTestId("bw-unkept-2")).toHaveAttribute("aria-current", "true");
+    await expect(page.getByTestId("bw-try-failed")).toHaveCount(0);
+    await expect(page.getByTestId("bw-unkept-1")).toContainText("My expense form");
+    await expect(page.getByTestId("bw-unkept-1")).not.toContainText("Try");
+    await expect(page.getByTestId("bw-unkept-2")).toContainText("My expense form");
+    await expect(page.getByTestId("bw-unkept-2")).toContainText("Try 2");
+    await expect(page.getByTestId("bw-draft-name")).toHaveValue("My expense form");
+    await expect(page.getByTestId("bw-change-prompt")).toBeVisible();
+
+    // The first is as it was, and can be kept or changed.
+    await page.getByTestId("bw-unkept-1").click();
+    await expect(page.getByTestId("build-accept-1")).toBeVisible();
+    await expect(page.getByTestId("bw-draft-outcome")).toHaveText("Passed every check");
+    await expect(page.getByTestId("bw-change-prompt")).toBeVisible();
+  });
+
+  test("M1: passed, then refused: the passing draft stays as it was, the refused one is not added, and the note says what happened without better or either", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const model = await recordingModel(page);
+    await newProject(page, "Passed then refused");
+    await ask(page, EXPENSE);
+    await expect(page.getByTestId("build-accept-1")).toBeVisible();
+
+    model.next = REFUSED;
+    await page.getByTestId("bw-try-again").click();
+    const note = page.getByTestId("bw-try-failed");
+    await expect(note).toBeVisible();
+    await expect(note).toHaveAttribute("role", "alert");
+    await expect(note).toContainText("did not pass");
+    await expect(note).toContainText("This draft is unchanged");
+    expect(await note.innerText()).not.toMatch(/\bbetter\b|\beither\b/i);
+    await expect(page.getByTestId("build-accept-1")).toBeVisible();
+    await expect(page.locator('[data-testid^="bw-unkept-"]')).toHaveCount(1);
+  });
+
+  test("M1: refused, then passed: the passing draft takes the refused one's place", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const model = await recordingModel(page);
+    await newProject(page, "Refused then passed");
+    model.next = REFUSED;
+    await ask(page, EXPENSE);
+    await expect(page.getByTestId("bw-draft-outcome")).toBeVisible();
+    await expect(page.getByTestId("build-accept-1")).toHaveCount(0);
+
+    model.next = GOOD;
+    await page.getByTestId("bw-try-again").click();
+    await expect(page.getByTestId("build-accept-2")).toBeVisible();
+    await expect.poll(() => focusedTestId(page)).toBe("build-turn-2");
+    await expect(page.getByTestId("bw-unkept-1")).toHaveCount(0);
+    await expect(page.locator('[data-testid^="bw-unkept-"]')).toHaveCount(1);
+  });
+
+  test("M1 focus: a Try again that settles while the designer types the draft's name takes nothing from them, and says the new draft is ready", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const model = await recordingModel(page);
+    await newProject(page, "Typing");
+    await ask(page, EXPENSE);
+    await expect(page.getByTestId("build-accept-1")).toBeVisible();
+
+    model.next = OTHER;
+    const open = holdGenerations(model);
+    await page.getByTestId("bw-try-again").click();
+    await expect.poll(() => model.calls.filter((c) => c.generation).length).toBe(2);
+    await page.getByTestId("bw-draft-name").click();
+    await page.keyboard.press("ControlOrMeta+a");
+    await page.keyboard.type("Expense cla");
+    open();
+
+    await expect(page.getByTestId("bw-unkept-2")).toBeVisible();
+    await page.keyboard.type("im");
+    await expect(page.getByTestId("bw-draft-name")).toBeFocused();
+    await expect(page.getByTestId("bw-draft-name")).toHaveValue("Expense claim");
+    // The draft being named is still the one shown, and the new one is announced.
+    await expect(page.getByTestId("build-turn-1")).toBeVisible();
+    await expect(page.getByTestId("bw-unkept-1")).toHaveAttribute("aria-current", "true");
+    await expect(page.getByTestId("bw-draft-live")).toContainText("Another draft");
+  });
+
+  test("M1 focus: a Try again that settles after the designer moved elsewhere leaves their place and focus, and says the new draft is ready", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const model = await recordingModel(page);
+    await newProject(page, "Moved on");
+    await ask(page, EXPENSE);
+    await expect(page.getByTestId("build-accept-1")).toBeVisible();
+
+    model.next = OTHER;
+    const open = holdGenerations(model);
+    await page.getByTestId("bw-try-again").click();
+    await expect.poll(() => model.calls.filter((c) => c.generation).length).toBe(2);
+    await page.getByTestId("bw-new").focus();
+    open();
+
+    await expect(page.getByTestId("bw-unkept-2")).toBeVisible();
+    await expect(page.getByTestId("bw-new")).toBeFocused();
+    await expect(page.getByTestId("build-turn-1")).toBeVisible();
+    await expect(page.getByTestId("bw-draft-live")).toContainText("Another draft");
+
+    // In a field of the draft: the same.
+    model.next = OTHER;
+    const again = holdGenerations(model);
+    await page.getByTestId("bw-unkept-1").click();
+    await page.getByTestId("bw-try-again").click();
+    await expect.poll(() => model.calls.filter((c) => c.generation).length).toBe(3);
+    const field = page.getByTestId("build-canvas-1").locator("input, textarea").first();
+    await field.focus();
+    again();
+    await expect(page.getByTestId("bw-unkept-3")).toBeVisible();
+    await expect(field).toBeFocused();
+    await expect(page.getByTestId("build-turn-1")).toBeVisible();
   });
 });
 
