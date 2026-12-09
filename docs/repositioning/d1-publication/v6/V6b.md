@@ -33,7 +33,7 @@ Everything here is in the experimental build. Three files the default build comp
 | 7 | Used in and Reuse | Used in rows are links that open each journey on its step; same-named journeys are told apart by the screen they start at. Reuse holds "Start a composition from this screen…", V4.1's bridge with its behaviour. No conversion control exists, enabled or disabled, and no copy about it | "7: Used in links open each journey on its step…" |
 | 20 | Onboarding copy leaves | The empty list's sentences are absent once a screen is kept, and are under ? | "20: the empty list's sentences leave once a screen is kept…" |
 | 24 | R4 and R7 | R4: where two controls share their words, the Inspector's Moves on tells them apart by role and container ("Delete account · opens the dialog" and "Delete account · in the dialog · confirms"). R7: on the last step, Walk through's Next reads **Finish the journey** and opens the end (`10-walk-last-step-1440`) | "R4: Moves on names identically labelled controls…", "R7: on the last step…" |
-| 25 | Phone | **Partly met.** At 390 × 844 the Keep bar is in view without scrolling, and covers neither the artboard's last content nor a focused control; the toast sits above the bar and never overlaps it (measured). **Not met:** a journey's artboard starts 251 px from the top, against ≤ 160 px. Meeting it changes V5's toolbar on a phone, so it is brought to the owner (section 11) | "25: on a phone the Keep bar is in view…"; the chrome measured in `11-phone-journey-chrome-390` |
+| 25 | Phone | **Partly met.** At 390 × 844 the Keep bar is in view without scrolling, and covers neither the artboard's last content nor a focused control; the toast sits above the bar and never overlaps it (measured). On a window at most 600 px tall the bar stays under the artboard instead (section 3). **Not met:** a journey's artboard starts 251 px from the top, against ≤ 160 px. Meeting it changes V5's toolbar on a phone, so it is brought to the owner (section 11) | "25: on a phone the Keep bar is in view…", "25: on a short window the Keep bar stays under the artboard…"; the chrome measured in `11-phone-journey-chrome-390` |
 | 26 | Light and dark | Home, New…, a draft that passed, a refused draft, an example and an outline pass axe, colour contrast included, in both appearances | "26: Home, New…, a draft that passed, a refused draft, an example and an outline pass axe in the dark appearance" and "… light appearance" |
 | 29 | Requests survive | A request typed in New… stays for the session while its draft is made, when making it fails or is stopped, and when the dialog is cancelled. Try again replaces a draft only with a better one; otherwise the draft stays and a sentence beside its bar says why | "29: a failed Try again…", "29: a request whose provider fails…", "29 and 4…" |
 
@@ -57,7 +57,9 @@ connected.
 | `51c2676` | Each notice names its operation, so a success clears only its own operation's failure; failing first ([evidence/v6b-notice-hold-first.txt](evidence/v6b-notice-hold-first.txt)) |
 | `6a3dc55` | Found by the full suite: the draft artboard was inert, and one support helper waited for the old request box (section 7) |
 | `4370b20` | Found on the screens: Build had drawn its buttons and the shell's dialogs bare since the older page went, because that page was what brought the shell's stylesheet; and a name cut at its limit could end on a joining word ("…showing where the"). Found checking criterion 3: a draft a rule refused did not name the rule. Each failing first ([evidence/v6b-shell-styles-first.txt](evidence/v6b-shell-styles-first.txt), [evidence/v6b-rule-name-first.txt](evidence/v6b-rule-name-first.txt)); sections 3 and 10 |
-| The commit after it | This record, its evidence and its screens (documentation only) |
+| `65aa276` | This record, its evidence and its screens (documentation only) |
+| `ec1544b` | Found by exact-head CI on `65aa276`: on a window at most 600 px tall the Keep bar stuck over the artboard's lower fields. It now stays under the artboard there; failing first ([evidence/v6b-short-window-first.txt](evidence/v6b-short-window-first.txt)); sections 3 and 9 |
+| The commit after it | This record's account of that run and fix, and two screens at 640 × 512 (documentation only) |
 
 Each commit message records its reasons and runs.
 
@@ -72,9 +74,12 @@ always have, and is lost when the designer leaves the project; leaving with one 
 - **The artboard** has the draft outline, the pill ("Drafting…", "Draft · not kept", "Draft · did not pass" or
   "Request kept", for a request that was not drafted), the request as its caption, and one line about its checks. An example replay a model gives says
   so on the artboard: "Example replay: not generated from your request".
-- **The bar** under it is Try again, Discard, Keep screen, in that order. On a short window it sticks to the bottom of
-  the stage. The stage's scroll padding is the bar's measured height, so the artboard's end and a focused control are
-  scrolled clear of it; the toast sits above the bar (criterion 25).
+- **The bar** under it is Try again, Discard, Keep screen, in that order. When the artboard is taller than the stage,
+  it sticks to the bottom of the stage. The stage's scroll padding is the bar's measured height, so the artboard's end
+  and a focused control are scrolled clear of it; the toast sits above the bar (criterion 25).
+- **On a window at most 600 px tall** (a desktop at 200% zoom, a phone on its side), the bar does not stick: it stays
+  after the artboard's last content, as the header scrolls away on a short window (`af-ui.css`). Stuck there, with
+  the application bar, it took a third of 640 × 512 and covered the artboard's lower fields (section 9).
 - **Keep** goes through `acceptBuildTurn`, which keeps only a draft that passed. It keeps under the name in the
   Inspector, into the journey step chosen there (a waiting step, or a new last one), and says so in a toast. While it
   saves, the button reads "Keeping…". The kept screen is then shown, with focus on its name.
@@ -225,6 +230,7 @@ cleared only when the corresponding operation succeeds. V6a held every failure u
 | "Its Inspector says “From the shadcn/ui example ‹name›”" from the replay ancestry | As stated, from the description field | Section 5: brought to the owner as a bounded storage decision |
 | L4: the "Preview only, not run" note leads with its second sentence | Not changed | A Walk through refinement, not in V6b's list; carried to the close |
 | R4 in Layers and the Inspector | In the Inspector's Moves on | Build's workspace has no Layers; Compositions' Layers is unchanged |
+| Section 12: at 820 and 390 the Keep bar sticks, "always visible"; at 1440 and 1024 it is under the artboard | It sticks to the stage's foot whenever the artboard is taller than the stage, at any width, and never on a window at most 600 px tall | A long draft keeps Keep in reach on a laptop too. A short window has no room for a sticky bar: at 640 × 512 it covered the artboard's lower fields (section 9) |
 | Test 3: "the Inspector's first text is the rule's name", on the breadcrumb | The breadcrumb's test checks that the emitter's words are only under Technical details; a second test, a form whose submit button has no words, checks that the rule's name and rationale lead | The breadcrumb is refused by the emitter, not by a rule, so it has no rule's name to lead with. The rule's name is its id in words: contracts give rules no other name |
 
 **V6b's own tests, corrected while building.** Each still fails without V6b.
@@ -332,11 +338,26 @@ request.
 | V5's performance budget, unchanged thresholds (ratio limits 1.35 and 2.1) | Passes at `4370b20`'s tree. Run alone, twice: strip 1.06 and 1.14, Overview 1.58 and 1.47, inside the watch ranges. Inside the four-worker focused run, where other tests share the machine: strip 1.04, Overview 1.84, under the limit but above the watch range, as a shared machine makes it. The counts are unchanged: 6, 12, 6 and 20 mounted |
 | Unit tests | Composer 1,222 of 1,222 (`names.test.ts` 16, with the cut-name test); composer-core 949 of 949 |
 | Types | `pnpm -r typecheck`: every package clean |
-| The default build | Section 8 |
+| After the CI fix, at `ec1544b`'s tree, focused runs | `composer-v6b` with the new short-window test and `composer-blocks-a11y` 47 of 47; the other five experimental specs that use a window at most 600 px tall (discovery, P2b, promotion, transitions, V1's bar) 48 of 48. Probed with axe at 640 × 512, 320 × 720 and 320 × 256, the auth form's fields have no neighbour within 24 px |
+| The default build | Section 8. `ec1544b` changes only an experimental stylesheet and a test |
 | The local build (`build:local`) | `composer-local` 56 of 56; `check-experimental-deploy --local-artifact`: the local artifact carries all four runner markers and the experimental artifact none |
 | The connected-model and no-model paths | The model path runs on the deployed origin's hosted model, stubbed in the browser test as `composer-blocks.spec.ts` stubs it, and on the scripted example replay; no model is called and nothing is paid for. The no-model path runs with no model connected. Both appear in criterion 1 to 6's, 25's, 26's and 29's tests and in the screens |
 | Governance | Unchanged: Keep goes through `acceptBuildTurn`, which keeps only a draft that passed; a copy goes through the same check; refused drafts and examples are not drawn beyond the existing path. The authority and approval suites pass in the full run |
 | Hosted AI and the authority | Not touched; the default and local artifacts are checked as above |
+
+**Exact-head CI on `65aa276` failed two tests of 634**, both in `composer-blocks-a11y.spec.ts`: the Astryx auth-form's
+max and long-token calls, at 640 × 512. axe's target size found the form's third field, 20 px tall, with "a safe
+clickable space … of 23.4px instead of at least 24px". Every other step before the experimental suites passed, and
+the experimental suites had 629 passed, 2 failed and 3 skipped. Both tests passed locally, where the same measure
+came to exactly 24 px.
+
+- **The cause was V6b's.** At 640 × 512, 200% zoom of 1280 × 1024, the sticky application bar (96 px) and the
+  sticky Keep bar (61 px) took 157 px of 512. The field sat under the Keep bar, so axe measured it against Keep's
+  buttons, and a sub-pixel difference in CI's fonts put it under the limit. The test was right: a pointer could not
+  reach the field there.
+- **The fix**, `ec1544b`, keeps the bar under the artboard on a window at most 600 px tall (section 3). A new
+  criterion 25 test failed first against `65aa276`'s build ([evidence](evidence/v6b-short-window-first.txt)).
+- **No test was changed or loosened.**
 
 **The performance watch** (V6.0 section 16) gained V6a's merge as row 2 in `0811bc8`. That commit also holds the owner's
 requested investigation: V6a's four-at-once drawing queue costs about 160 ms of Overview's time at twelve steps and
@@ -352,11 +373,12 @@ Its cause is not known.
 
 ## 10. Screens
 
-55 screenshots are in [`screens-v6b`](screens-v6b/), taken by [`evidence/shots-v6b.mts`](evidence/shots-v6b.mts) from
+57 screenshots are in [`screens-v6b`](screens-v6b/), taken by [`evidence/shots-v6b.mts`](evidence/shots-v6b.mts) from
 this branch's experimental build at twice device scale and kept at one CSS pixel per pixel as JPEG, quality 82. A name ending `-light` is the light appearance;
 the others are dark. Both model paths are synthetic, as in the tests. The last change in `4370b20`, a gap under a refused
 draft's rule list, came after the other 54 were taken; none of them shows that list, and `03-build-draft-rule-1440-light`
-was retaken after it.
+was retaken after it. The two at 640 × 512 were taken from `ec1544b`'s build; the fix there changes no window over
+600 px tall, and every other screen's window is at least 768 px tall.
 
 | Screens | What they show |
 |---|---|
@@ -365,6 +387,7 @@ was retaken after it.
 | `02-build-draft-*` (four widths, both appearances), `02-build-kept-toast-390` | A draft that passed: its pill, caption and outcome, the Keep bar, and the Inspector's "Keep it as" and "Put it into". On a phone, Keep's confirmation sits above the bar |
 | `03-build-draft-refused-*` (1440 and 390, both appearances) | A refused draft: no Keep, the Inspector leading with why, and nothing drawn where the gates did not draw it |
 | `03-build-draft-rule-1440-light` | A draft one of shadcn/ui's rules refused: the Inspector leads with the rule's name, "Button carries text", and why the rule exists |
+| `02-build-draft-short-640`, `02-build-draft-short-640-end` | A draft on a window 512 px tall (200% zoom): the form with nothing over it, and at the page's end the Keep bar after the artboard's last button |
 | `06-build-not-drafted-1440`, `06-build-try-again-failed-1440` | A request the provider could not draft, with the request kept and Try again; a failed Try again, with the draft as it was and the sentence beside its bar |
 | `04-build-example-*` (1440 and 390, both appearances), `04-build-closest-example-1440`, `04-build-none-close-1440` | An example, read-only, with its band and two actions. With no model, a request opens the closest example and says it is not made from the words; a request no example is close to says so, and nothing is made |
 | `05-outline-suggested-*` (1440 both appearances, 390), `05-journey-suggested-*` (1440, both appearances) | An outline with suggested examples and a step that waits and says why; the journey created from it |
@@ -432,8 +455,9 @@ The measurement is ready as a test for whichever is chosen. It is not committed 
 
 ## 12. Documentation commits
 
-Two documentation commits are on this branch, neither with a CI cycle of its own:
+Three documentation commits are on this branch, none with a CI cycle of its own:
 
 - `0811bc8`, the V6a merge's performance row and the investigation, before V6b's later code.
-- The commit after `4370b20`: this record, its failing-first evidence, the screens and the script that takes them. It
-  changes no code; exact-head CI on it is the pull request's comprehensive run.
+- `65aa276`: this record, its failing-first evidence, the screens and the script that takes them.
+- The commit after `ec1544b`: this record's account of exact-head CI on `65aa276` and its fix, and the two screens at
+  640 × 512. It changes no code; exact-head CI on it is the pull request's comprehensive run.

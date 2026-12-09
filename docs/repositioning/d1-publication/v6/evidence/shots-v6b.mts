@@ -158,6 +158,19 @@ test.describe("a draft (criteria 1, 2, 6 and 25)", () => {
     await shot(page, "03-build-draft-rule-1440-light");
   });
 
+  // Criterion 25: a window at most 600 px tall (here 200% zoom of 1280 x 1024) keeps the Keep bar under the artboard.
+  test("a draft on a short window, 640 x 512, dark", async ({ page }) => {
+    await begin(page, { width: 640, height: 512 }, "dark", { intent: () => "structured-input", reply: () => ok(surfaceOf("ex.expense-report-form")) });
+    await newProject(page, "Northwind field app");
+    await quiet(page);
+    await ask(page, EXPENSE);
+    await expect(page.getByTestId("build-accept-1")).toBeVisible();
+    await page.getByTestId("build-canvas-1").evaluate((el) => el.scrollIntoView({ block: "start" }));
+    await shot(page, "02-build-draft-short-640", 1200);
+    await page.getByTestId("bw-keep-bar").evaluate((el) => el.scrollIntoView({ block: "end" }));
+    await shot(page, "02-build-draft-short-640-end", 300);
+  });
+
   test("a request the provider could not draft, with the request kept, 1440, dark", async ({ page }) => {
     await begin(page, WIDE, "dark", { intent: () => "structured-input", reply: down });
     await newProject(page, "Northwind field app");
