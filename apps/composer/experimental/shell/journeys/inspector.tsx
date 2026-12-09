@@ -318,7 +318,7 @@ function StepFields({
           {state === "waiting" && <p className="bw-state">Waiting for its screen</p>}
           {state === "removed" && <p className="bw-state bw-state--warn">Its screen was removed</p>}
           {screen && (
-            <button type="button" className="bw-screen-card" onClick={() => onChoose({ kind: screen.reference ? "example" : "screen", id: screen.id })} aria-label={`Open the screen “${screen.name}”`}>
+            <button type="button" className="bw-screen-card" onClick={() => onChoose({ kind: screen.reference ? "example" : "screen", id: screen.id })} aria-label={`Open the screen “${screen.name}”${wire ? `, ${wire.toLowerCase()}` : ""}`}>
               <span className="bw-screen-card__thumb">
                 <LazyThumb drawn={screen.drawn} registryId={registryId} />
               </span>
@@ -326,8 +326,8 @@ function StepFields({
                 <span className="bw-item__name">{screen.name}</span>
                 <span className="bw-item__meta">
                   {screen.reference ? "Example" : "Kept"} · used in {useCount(uses)} journey{useCount(uses) === 1 ? "" : "s"}
-                  {wire ? ` · ${wire}` : ""}
                 </span>
+                {wire && <span className="bw-item__meta">{wire}</span>}
               </span>
             </button>
           )}

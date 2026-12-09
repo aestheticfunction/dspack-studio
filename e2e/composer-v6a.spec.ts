@@ -259,7 +259,8 @@ test.describe("V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed 
     await expect(panels.locator("[data-thumbnail-tag]")).toHaveText("Partly a wireframe");
     await expect(panels.locator("[data-thumbnail-tag]")).toBeVisible();
     // Where a picture is too small for the tag, the card says it in words: the Inspector's screen and the picker.
-    await expect(page.getByTestId("bw-step-screen").locator(".bw-item__meta")).toContainText("Partly a wireframe");
+    await expect(page.getByTestId("bw-step-screen").locator(".bw-item__meta").filter({ hasText: "Partly a wireframe" })).toBeVisible();
+    await expect(page.getByTestId("bw-step-screen").getByRole("button")).toHaveAccessibleName("Open the screen “Workspace panels”, partly a wireframe");
     await page.getByTestId("bw-choose-screen").click();
     await expect(page.getByTestId("bw-pick-ex.kept-tabs").locator(".bw-item__meta")).toContainText("Partly a wireframe");
     await page.getByTestId("bw-picker-cancel").click();
