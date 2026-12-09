@@ -12,7 +12,7 @@
  * approved is named as a VOCABULARY GAP (the future Component Workshop
  * hook), never silently invented.
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import { A2uiCanvas } from "@dspack-studio/a2ui-ingest";
 import { registryFor, canvasScopeFor } from "../registries";
 import {
@@ -33,6 +33,7 @@ import type { BuildTurn, FlowBuildState } from "../state";
 import { useComposer } from "../state";
 import { blockingFindings, surfaceEntriesById, surfaceTitle } from "../surface-identity";
 import { Eyebrow } from "../ui";
+import { CanvasFrame } from "../canvas-frame";
 import { GenerationAvailability } from "./availability";
 import { browserEmit } from "../validation";
 
@@ -130,16 +131,9 @@ function ContextChip({ turn, onChange }: { turn: BuildTurn; onChange?: () => voi
       <span style={{ color: "var(--info)" }}>{label}</span>
       {also.length > 0 && <span> (also touches {also.join(", ")})</span>}
       {turn.plan.reason && <span> — {turn.plan.reason}</span>}
-      {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && (turn.plan.block || turn.blockNote) && (
-        <span data-testid={`build-block-note-${turn.id}`} style={{ display: "block", color: "var(--fg-dim)", marginTop: 2 }}>
-          {turn.plan.block?.id
-            ? `Interface block: ${turn.plan.block.id} (${turn.plan.block.reason}).`
-            : turn.plan.block
-              ? `No interface block: ${turn.plan.block.reason}${turn.plan.block.rejected ? ` (${turn.plan.block.rejected} was withdrawn)` : ""}.`
-              : ""}
-          {turn.blockNote ? ` ${turn.blockNote}` : ""}
-        </span>
-      )}
+      {/* V5 (experimental): the interface block's note is under Technical details (BlockNote). The default build never
+          drew one here; this flagged child compiles to the same `false` child the default build always had. */}
+      {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && null}
       {onChange && (
         <>
           {" "}
@@ -266,15 +260,43 @@ function TurnCanvas({ turn }: { turn: BuildTurn }) {
   const registry = registryFor(registryId, emitted.catalog);
   const scope = canvasScopeFor(registryId);
   return (
-    <div
+    <CanvasFrame
       data-testid={`build-canvas-${turn.id}`}
       data-project-canvas="build"
       {...scope.attrs}
+      label={`Turn ${turn.id} result canvas`}
       style={{ border: "1px solid var(--line)", borderRadius: 4, padding: 16, marginTop: 8, background: scope.background }}
     >
       <A2uiCanvas catalog={emitted.catalog as never} registry={registry} messages={emitted.messages as never} onAction={() => undefined} />
-    </div>
+    </CanvasFrame>
   );
+}
+
+/**
+ * V5-5 (experimental; docs/repositioning/d1-publication/v5/V5.0.md, criterion 10): a result drawn by the registry the
+ * workspace draws with everywhere else (experimental/shell/journeys/canvas.tsx), read through the guarded import, as
+ * the beta's receipt is. A default build never renders it: the literal flag check folds it away, and TurnCanvas above
+ * draws its results as before.
+ */
+let workspaceTurnCanvas: ((props: { turn: BuildTurn }) => ReactNode) | null = null;
+function WorkspaceTurnCanvas({ turn }: { turn: BuildTurn }) {
+  const [Canvas, setCanvas] = useState(() => workspaceTurnCanvas);
+  useEffect(() => {
+    let cancelled = false;
+    if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1") {
+      if (!Canvas)
+        void import("../../experimental/shell/journeys/canvas")
+          .then((m) => {
+            workspaceTurnCanvas = m.TurnCanvas;
+            if (!cancelled) setCanvas(() => m.TurnCanvas);
+          })
+          .catch(() => undefined);
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [Canvas]);
+  return Canvas ? <Canvas turn={turn} /> : null;
 }
 
 /**
@@ -360,6 +382,139 @@ function BetaReceipt({ turn }: { turn: BuildTurn }) {
   );
 }
 
+/**
+ * V5 (experimental; docs/repositioning/d1-publication/v5/V5.0.md, section 11, criterion 6): what a result used to put
+ * on top, in one closed disclosure: the replay notice, the checks when every one passes (a check that stopped the
+ * result is said in its place, above), the pipeline, the interface block's note, the receipt and its timing, and the id
+ * a kept screen is given. When every check passes, the disclosure is what carries the checks' test id. A default build
+ * never renders it: the literal flag check folds it away, and its turns keep their notices, checks and receipt.
+ */
+function TechnicalDetails({ turn, idField }: { turn: BuildTurn; idField: { value: string; onChange: (value: string) => void } | null }) {
+  const passed = turn.kind !== "vocab-gap" && turn.progress.outcome === "passed";
+  return (
+    <details className="bs-technical" data-testid={passed ? `build-gate-summary-${turn.id}` : undefined} style={{ margin: "6px 0 2px" }}>
+      <summary style={{ cursor: "pointer", fontSize: 12, color: "var(--fg-dim)" }}>Technical details</summary>
+      <div style={{ display: "grid", gap: 8, padding: "8px 0 4px", fontSize: 12 }}>
+        <ReplayNotice turn={turn} />
+        {passed && <CheckRows turn={turn} />}
+        <BlockNote turn={turn} />
+        {turn.kind !== "vocab-gap" && (
+          <ol data-testid={`build-pipeline-${turn.id}`} style={{ listStyle: "none", padding: 0, margin: 0, fontSize: 12, fontFamily: "var(--mono)" }}>
+            {turn.progress.block && <BlockRow turn={turn} />}
+            {turn.progress.attempts.map((attempt) => (
+              <li key={attempt.index} style={{ padding: "3px 0" }}>
+                attempt {attempt.index + 1}:{" "}
+                {attempt.gates.map((g) => (
+                  <span key={g.gate} style={{ color: GATE_COLOR[g.status] ?? "var(--fg-body)", marginRight: 8 }} title={(g.errors ?? []).join("; ")}>
+                    {g.gate} {g.status}
+                  </span>
+                ))}
+                {attempt.representability?.pass === false && (
+                  <span data-testid={`build-representability-${turn.id}-${attempt.index}`} style={{ color: GATE_COLOR.FAIL, marginRight: 8 }} title={attempt.representability.refusal ?? ""}>
+                    representability FAIL
+                  </span>
+                )}
+                {attempt.repair && (
+                  <details style={{ marginTop: 2 }}>
+                    <summary style={{ cursor: "pointer", color: "var(--warn)" }}>repair sent{attempt.representability?.pass === false ? " — representability" : ""}</summary>
+                    <pre style={{ whiteSpace: "pre-wrap", fontSize: 11, color: "var(--fg-dim)", maxHeight: 160, overflow: "auto" }}>{attempt.repair}</pre>
+                  </details>
+                )}
+              </li>
+            ))}
+            {turn.progress.emit && <li style={{ color: "var(--info)" }}>emit: A-gates reported</li>}
+            {turn.progress.outcome && (
+              <li data-testid={`build-outcome-${turn.id}`} style={{ color: turn.progress.outcome === "passed" ? "var(--ok)" : "var(--err)" }}>
+                outcome: {turn.progress.outcome}
+              </li>
+            )}
+            {turn.progress.error && <li style={{ color: "var(--err)" }}>{turn.progress.error}</li>}
+          </ol>
+        )}
+        <TurnReceipt turn={turn} />
+        {idField && (
+          <label style={{ display: "grid", gap: 4, justifyItems: "start", color: "var(--fg-dim)" }}>
+            The id the screen is kept under. Leave it empty and one is made for you.
+            <input
+              value={idField.value}
+              onChange={(e) => idField.onChange(e.target.value)}
+              placeholder="(an id is minted for you)"
+              style={{ fontFamily: "var(--mono)", fontSize: 12, background: "var(--bg-1)", border: "1px solid var(--line)", color: "var(--fg)", padding: "5px 8px", borderRadius: 2 }}
+              data-testid={`build-example-id-${turn.id}`}
+            />
+          </label>
+        )}
+      </div>
+    </details>
+  );
+}
+
+/** The checks a result passed, as GateSummary words them, for Technical details (experimental). */
+function CheckRows({ turn }: { turn: BuildTurn }) {
+  const last = turn.progress.attempts.at(-1);
+  if (!last) return null;
+  const byGate = new Map(last.gates.map((g) => [g.gate, g.status] as const));
+  return (
+    <p style={{ margin: 0, display: "flex", flexWrap: "wrap", gap: "2px 14px" }}>
+      {["S1", "S2", "S3"].map((gate) => {
+        const status = byGate.get(gate) ?? "SKIPPED";
+        return (
+          <span key={gate} style={{ color: status === "PASS" ? "var(--ok)" : status === "FAIL" ? "var(--err)" : "var(--fg-dim)" }}>
+            {status === "PASS" ? "✓" : status === "FAIL" ? "✗" : "–"} {GATE_MEANING[gate]}
+          </span>
+        );
+      })}
+      {turn.progress.emit && <span style={{ color: "var(--ok)" }}>✓ Renders in your design system</span>}
+    </p>
+  );
+}
+
+/** The interface block the plan chose or why none was (experimental), under Technical details: it names blocks by id. */
+function BlockNote({ turn }: { turn: BuildTurn }) {
+  if (turn.planPending || !turn.plan || !turn.intent || !(turn.plan.block || turn.blockNote)) return null;
+  return (
+    <p data-testid={`build-block-note-${turn.id}`} style={{ margin: 0, color: "var(--fg-dim)" }}>
+      {turn.plan.block?.id
+        ? `Interface block: ${turn.plan.block.id} (${turn.plan.block.reason}).`
+        : turn.plan.block
+          ? `No interface block: ${turn.plan.block.reason}${turn.plan.block.rejected ? ` (${turn.plan.block.rejected} was withdrawn)` : ""}.`
+          : ""}
+      {turn.blockNote ? ` ${turn.blockNote}` : ""}
+    </p>
+  );
+}
+
+/**
+ * A kept result's confirmation (experimental): the screen by its name, with its id under Technical details. The
+ * sentence takes focus when Keep unmounts, as the default's does.
+ */
+function Kept({ turn, title, focusRef }: { turn: BuildTurn; title: string; focusRef: Ref<HTMLParagraphElement> }) {
+  return (
+    <div data-testid={`build-accepted-${turn.id}`} style={{ fontSize: 12, margin: "12px 0 0" }}>
+      <p ref={focusRef} tabIndex={-1} style={{ margin: 0, color: "var(--ok)" }}>
+        {turn.acceptedExisting ? (
+          <>
+            Already in your project as &ldquo;{title}&rdquo;; nothing new was saved
+            {turn.acceptedIntoStep && <> — journey step &ldquo;{turn.acceptedIntoStep}&rdquo; now shows it</>}.
+          </>
+        ) : (
+          <>
+            Saved as &ldquo;{title}&rdquo;
+            {turn.acceptedIntoStep && <> — journey step &ldquo;{turn.acceptedIntoStep}&rdquo; now shows this screen</>} — it is one of your
+            project&rsquo;s screens, and context the next build learns from.
+          </>
+        )}
+      </p>
+      <details className="bs-technical" style={{ marginTop: 4 }}>
+        <summary style={{ cursor: "pointer", color: "var(--fg-dim)" }}>Technical details</summary>
+        <p style={{ margin: "4px 0 0", color: "var(--fg-dim)" }}>
+          Its id: <code>{turn.accepted}</code>
+        </p>
+      </details>
+    </div>
+  );
+}
+
 export function TurnBlock({ turn, intoFlowStep }: { turn: BuildTurn; intoFlowStep?: StepBinding }) {
   const { acceptBuildTurn, buildBusy, busy, mode, isExample, contract } = useComposer();
   // What the saved surface is CALLED — read back from the project's own
@@ -409,13 +564,13 @@ export function TurnBlock({ turn, intoFlowStep }: { turn: BuildTurn; intoFlowSte
       )}
 
       <ContextChip turn={turn} />
-      <ReplayNotice turn={turn} />
+      {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? null : <ReplayNotice turn={turn} />}
 
       {turn.kind === "vocab-gap" ? (
         <VocabGap turn={turn} />
       ) : (
         <>
-          <GateSummary turn={turn} />
+          {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? turn.progress.outcome === "passed" ? null : <GateSummary turn={turn} /> : <GateSummary turn={turn} />}
           {/* One notice per turn: a scripted turn's replay notice already says
               it does not answer the request, so the fulfilment line is for a
               model's result only. */}
@@ -425,7 +580,7 @@ export function TurnBlock({ turn, intoFlowStep }: { turn: BuildTurn; intoFlowSte
               request before you save it.
             </p>
           )}
-          <details style={{ marginBottom: 4 }}>
+          {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? null : <details style={{ marginBottom: 4 }}>
             <summary style={{ cursor: "pointer", fontSize: 11, color: "var(--fg-dim)" }}>
               {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? "Check details" : "validation detail (gates, repairs, emit)"}
             </summary>
@@ -466,11 +621,15 @@ export function TurnBlock({ turn, intoFlowStep }: { turn: BuildTurn; intoFlowSte
               )}
               {turn.progress.error && <li style={{ color: "var(--err)" }}>{turn.progress.error}</li>}
             </ol>
-          </details>
+          </details>}
         </>
       )}
 
-      <TurnReceipt turn={turn} />
+      {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? (
+        <TechnicalDetails turn={turn} idField={canAcceptTurn(turn.progress) && !turn.accepted && !already ? { value: exampleId, onChange: setExampleId } : null} />
+      ) : (
+        <TurnReceipt turn={turn} />
+      )}
 
       {(() => {
         const failure = buildFailure(turn.progress, { calls: turn.calls });
@@ -541,14 +700,14 @@ export function TurnBlock({ turn, intoFlowStep }: { turn: BuildTurn; intoFlowSte
         </p>
       )}
 
-      <TurnCanvas turn={turn} />
+      {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? <WorkspaceTurnCanvas turn={turn} /> : <TurnCanvas turn={turn} />}
 
       {canAcceptTurn(turn.progress) && !turn.accepted && already && (
         <div style={{ marginTop: 10 }}>
           <p data-testid={`build-already-${turn.id}`} style={{ fontSize: 12, color: "var(--fg-dim)", margin: 0 }}>
-            Already in your project as {already.name ? <>&ldquo;{already.name}&rdquo; </> : null}
-            <code>{already.id}</code>. A demo replay of it adds nothing new, so nothing is saved.
-            {binding ? " The flow step can show the existing surface." : ""}
+            Already in your project as {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? (already.name ? <>&ldquo;{already.name}&rdquo;</> : "one of its screens") : already.name ? <>&ldquo;{already.name}&rdquo; </> : null}
+            {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? null : <code>{already.id}</code>}. A demo replay of it adds nothing new, so nothing is saved.
+            {binding ? (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? " The journey step can show the existing screen." : " The flow step can show the existing surface.") : ""}
           </p>
           {binding && (
             <button
@@ -558,7 +717,7 @@ export function TurnBlock({ turn, intoFlowStep }: { turn: BuildTurn; intoFlowSte
               onClick={() => void acceptBuildTurn(turn.id, undefined, binding)}
               data-testid={`build-accept-${turn.id}`}
             >
-              Use it for this flow step
+              {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? "Use it for this journey step" : "Use it for this flow step"}
             </button>
           )}
         </div>
@@ -566,22 +725,23 @@ export function TurnBlock({ turn, intoFlowStep }: { turn: BuildTurn; intoFlowSte
       {canAcceptTurn(turn.progress) && !turn.accepted && !already && (
         <div style={{ marginTop: 10 }}>
           <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-            <input
+            {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? null : <input
               value={exampleId}
               onChange={(e) => setExampleId(e.target.value)}
               placeholder="(an id is minted for you)"
               aria-label={`Surface id for turn ${turn.id} — leave blank to mint a collision-free id`}
               style={{ fontFamily: "var(--mono)", fontSize: 12, background: "var(--bg-1)", border: "1px solid var(--line)", color: "var(--fg)", padding: "5px 8px", borderRadius: 2 }}
               data-testid={`build-example-id-${turn.id}`}
-            />
+            />}
             <button
               className="st-btn"
               disabled={locked}
-              aria-label={`Accept turn ${turn.id} into the project${exampleId ? ` with id ${exampleId}` : ""}`}
+              // The V5 review, condition V1: in the workspace the button's words are its name, and they say keep, as the list does.
+              aria-label={process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? undefined : `Accept turn ${turn.id} into the project${exampleId ? ` with id ${exampleId}` : ""}`}
               onClick={() => void acceptBuildTurn(turn.id, exampleId.trim() || undefined, binding)}
               data-testid={`build-accept-${turn.id}`}
             >
-              {turn.modelRef === "scripted" ? "Add this sample to project" : "Add to project"}
+              {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? (turn.modelRef === "scripted" ? "Keep this sample" : "Keep this screen") : turn.modelRef === "scripted" ? "Add this sample to project" : "Add to project"}
             </button>
           </div>
           <p data-testid={`build-accept-note-${turn.id}`} style={{ fontSize: 12, color: "var(--fg-dim)", marginTop: 6 }}>
@@ -602,14 +762,16 @@ export function TurnBlock({ turn, intoFlowStep }: { turn: BuildTurn; intoFlowSte
               ? "Saves this surface into your repository's contract on disk."
               : isExample
                 ? "Kept for this session only — duplicate this example into your projects to keep what you build."
-                : "Saves this surface to your project in your browser — it appears in Preview, Surfaces, and any flow you compose, and it becomes context the next build learns from."}
+                : process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1"
+                  ? "Saves this screen to your project in your browser: it appears in Build\u2019s list, ready to put into a journey, and it becomes context the next build learns from."
+                  : "Saves this surface to your project in your browser — it appears in Preview, Surfaces, and any flow you compose, and it becomes context the next build learns from."}
             {!intoFlowStep && turn.flowStepHint && (
-              <> Accepting also points flow step &ldquo;{turn.flowStepHint.title}&rdquo; at this surface.</>
+              process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? <> Keeping it also puts it into journey step &ldquo;{turn.flowStepHint.title}&rdquo;.</> : <> Accepting also points flow step &ldquo;{turn.flowStepHint.title}&rdquo; at this surface.</>
             )}
           </p>
         </div>
       )}
-      {turn.accepted && (
+      {turn.accepted && (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? <Kept turn={turn} title={savedTitle} focusRef={accepted} /> : (
         <p ref={accepted} tabIndex={-1} data-testid={`build-accepted-${turn.id}`} style={{ fontSize: 12, color: "var(--ok)" }}>
           {turn.acceptedExisting ? (
             <>
@@ -624,7 +786,7 @@ export function TurnBlock({ turn, intoFlowStep }: { turn: BuildTurn; intoFlowSte
             </>
           )}
         </p>
-      )}
+      ))}
     </article>
   );
 }
@@ -809,10 +971,10 @@ export function BuildView({ onNavigate }: { onNavigate?: (view: "surfaces" | "va
                     className="st-link"
                     style={{ marginLeft: 8, fontSize: 12 }}
                     onClick={() => onNavigate("surfaces")}
-                    title={`Open Surfaces, where “${group[0].title}” is listed`}
+                    title={process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? `Open the surface editor, where “${group[0].title}” is listed` : `Open Surfaces, where “${group[0].title}” is listed`}
                     data-testid={`build-blocker-open-${id}`}
                   >
-                    open in Surfaces
+                    {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? "open in the surface editor" : "open in Surfaces"}
                   </button>
                 )}
                 {group.map((b, i) => (

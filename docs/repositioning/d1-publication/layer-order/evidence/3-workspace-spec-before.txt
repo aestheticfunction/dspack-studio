@@ -1,0 +1,78 @@
+
+Running 4 tests using 1 worker
+
+[1/4] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:30:1 › the experimental build declares the same five layers, in the corrected order
+  1) [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:30:1 › the experimental build declares the same five layers, in the corrected order 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+        "properties",
+        "theme",
+    +   "utilities",
+        "reset",
+        "astryx-base",
+    -   "utilities",
+      ]
+
+      31 |   await start(page);
+      32 |   await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+    > 33 |   expect(await layerOrder(page)).toEqual([...CORRECTED_ORDER]);
+         |                                  ^
+      34 | });
+      35 |
+      36 | test("the layer order changes nothing on Projects, on the Sample's Astryx composition or in its gallery", async ({ page }) => {
+        at /home/user/d11a/e2e/composer-layer-order-workspace.spec.ts:33:34
+
+    Error Context: test-results/composer-layer-order-works-69237-yers-in-the-corrected-order-composer-experimental/error-context.md
+
+
+[2/4] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:36:1 › the layer order changes nothing on Projects, on the Sample's Astryx composition or in its gallery
+[3/4] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:60:1 › on Build's first visit to a shadcn/ui project only shadcn/ui's starting-point pictures change
+  2) [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:60:1 › on Build's first visit to a shadcn/ui project only shadcn/ui's starting-point pictures change 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      68 |   await expect(page.locator('[data-testid^="starter-thumb-"]').first()).toBeVisible();
+      69 |   const { changes } = await compareWithOrder(page, PREVIOUS_ORDER);
+    > 70 |   expect(changes.filter((c) => c.scope === "shadcn").length).toBeGreaterThan(0);
+         |                                                              ^
+      71 |   expect(changes.filter((c) => c.scope !== "shadcn" && !followsCanvas(c))).toEqual([]);
+      72 | });
+      73 |
+        at /home/user/d11a/e2e/composer-layer-order-workspace.spec.ts:70:62
+
+    Error Context: test-results/composer-layer-order-works-f9891-rting-point-pictures-change-composer-experimental/error-context.md
+
+
+[4/4] [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:74:1 › the design system's examples: shadcn/ui's canvas changes, the prefixed package's controls do not
+  3) [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:74:1 › the design system's examples: shadcn/ui's canvas changes, the prefixed package's controls do not 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      82 |   await expect(corpus.getByRole("switch")).toHaveCount(3);
+      83 |   const { changes } = await compareWithOrder(page, PREVIOUS_ORDER);
+    > 84 |   expect(changes.filter((c) => c.scope === "shadcn" && !c.sf).length).toBeGreaterThan(0);
+         |                                                                       ^
+      85 |   expect(changes.filter((c) => c.sf)).toEqual([]);
+      86 |   expect(changes.filter((c) => c.scope !== "shadcn" && !followsCanvas(c))).toEqual([]);
+      87 | });
+        at /home/user/d11a/e2e/composer-layer-order-workspace.spec.ts:84:71
+
+    Error Context: test-results/composer-layer-order-works-25b47-d-package-s-controls-do-not-composer-experimental/error-context.md
+
+
+  3 failed
+    [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:30:1 › the experimental build declares the same five layers, in the corrected order 
+    [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:60:1 › on Build's first visit to a shadcn/ui project only shadcn/ui's starting-point pictures change 
+    [composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:74:1 › the design system's examples: shadcn/ui's canvas changes, the prefixed package's controls do not 
+  1 passed (9.7s)

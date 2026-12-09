@@ -1,0 +1,37 @@
+#!/bin/bash
+W=/tmp/claude-0/s/849537705084/scratchpad/r14; cd /home/user/dspack-studio
+: > $W/build.status
+build() { # name targets...
+  local name=$1; shift
+  mkdir -p $W/$name/art
+  pnpm install --offline --frozen-lockfile > $W/logs/$name-install.log 2>&1; echo "$name install:$?" >> $W/build.status
+  pnpm build > $W/logs/$name-pkg.log 2>&1; echo "$name pkg:$?" >> $W/build.status
+  pnpm build:contracts >> $W/logs/$name-pkg.log 2>&1; echo "$name contracts:$?" >> $W/build.status
+  for t in "$@"; do
+    case $t in
+      exp) pnpm --filter composer build:experimental > $W/logs/$name-exp.log 2>&1; echo "$name exp:$?" >> $W/build.status; rm -rf $W/$name/art/exp; cp -r apps/composer/out-experimental $W/$name/art/exp;;
+      default) pnpm --filter composer build > $W/logs/$name-default.log 2>&1; echo "$name default:$?" >> $W/build.status; rm -rf $W/$name/art/default; cp -r apps/composer/out $W/$name/art/default;;
+    esac
+  done
+  echo "$name done $(git rev-parse --short HEAD)" >> $W/build.status
+}
+A=eb643d3bbe19134938f5561ebe7eee72af8b73b6; B=056a275c2ea2441733fdc2fd0f43a58ab7bdc629; M=264c43535e14fb838e22c3a89c036bf79e73ed85
+git checkout -q --detach $B && build dlg default exp
+git checkout -q --detach $A && build f1 default exp
+git checkout -q --detach $M && build main default exp
+# trial merge, local and detached, never pushed
+git checkout -q --detach $A
+git -c user.name=review -c user.email=review@example.invalid merge --no-commit --no-ff $B > $W/logs/merge.log 2>&1; echo "merge exit:$?" >> $W/build.status
+git status --short | grep -v "^A \|^M " >> $W/logs/merge.log
+git diff --name-only --diff-filter=U > $W/logs/merge-conflicts.txt
+if [ "$(cat $W/logs/merge-conflicts.txt)" = "playwright.composer-smoke.config.ts" ]; then
+  git diff > $W/logs/merge-conflict.diff
+  git checkout --theirs playwright.composer-smoke.config.ts
+  sed -i 's/"composer-layer-order.spec.ts", "composer-dialog-rendering.spec.ts"\]/"composer-layer-order.spec.ts", "composer-canvas-containment.spec.ts", "composer-dialog-rendering.spec.ts"]/' playwright.composer-smoke.config.ts
+  git add playwright.composer-smoke.config.ts
+  git -c user.name=review -c user.email=review@example.invalid commit -q -m "trial merge of #177 and #178 (local, review only)" && echo "combo commit $(git rev-parse HEAD)" >> $W/build.status
+  build combo default exp
+else
+  echo "merge: unexpected conflicts" >> $W/build.status; git merge --abort
+fi
+echo ALLDONE >> $W/build.status

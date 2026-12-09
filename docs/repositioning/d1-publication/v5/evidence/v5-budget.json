@@ -1,0 +1,463 @@
+{
+  "what": "V5.0 section 12 and criterion 11: the drawing budget for long journeys on the strip and Overview, held by e2e/composer-v5-drawing.spec.ts (V5-5: the budget for long journeys). Revised for the V5 review's condition V4, by the method its section 4.8 recommends.",
+  "where": "Chromium (Playwright), 1440 x 900, the list and the Inspector open, the experimental artifact; Astryx journeys of 12 and 20 steps (e2e/v5.ts, longJourney). Calibrated in the session's Linux container on the V5 integration head with #177 and #178.",
+  "method": {
+    "counts": "The hard gate. Read once the page is still (two reads a quarter of a second apart agree), at full speed: thumbnails mounted, which must equal the recorded number, and elements on the stage, which may grow by a quarter (ELEMENTS_OVER) so that a change to what a screen draws does not fail a budget about length.",
+    "time": "Twenty steps against twelve, never against three. The processor is slowed four times (DevTools Emulation.setCPUThrottlingRate), and each measure is the median of thirty samples taken in alternation (12, 20, 12, 20, ...) after two rounds discarded. A strip sample is one selection, the first step to the second (the same work at any length); an Overview sample is pressing 1 until every card in sight is drawn.",
+    "floor": "Slowed, a twelve-step Overview must take more than 50 ms (three frames), or the comparison is back on the frame floor that made the old method move with the machine.",
+    "limits": {
+      "strip": 1.35,
+      "overview": 2.1
+    },
+    "why_these_limits": "The strip draws the same six thumbnails at any length, so a selection should cost the same: a ratio of 1. Overview draws every card, so linear growth would be 20 / 12 = 1.67; the fixed cost of the view keeps it lower (about 1.35 to 1.39). Each limit sits above the highest ratio either calibration found (strip 1.228, Overview 1.531) and below what the injected regressions produced.",
+    "not_done": "The old limit was not raised. Milliseconds are not held: they move with the machine. The whole repository suite was not run to calibrate: only the budget test, by its title."
+  },
+  "counts": {
+    "12": {
+      "strip": {
+        "mounted": 6,
+        "stageElements": 1056
+      },
+      "overview": {
+        "mounted": 12,
+        "stageElements": 1357
+      }
+    },
+    "20": {
+      "strip": {
+        "mounted": 6,
+        "stageElements": 1123
+      },
+      "overview": {
+        "mounted": 20,
+        "stageElements": 1894
+      }
+    }
+  },
+  "calibration": {
+    "A": {
+      "how": "--repeat-each=10 --workers=1: the budget test alone, ten times in a row",
+      "workers": 1,
+      "repeats": 10,
+      "passed": 10,
+      "ratio": {
+        "strip": {
+          "min": 0.905,
+          "median": 1.033,
+          "max": 1.093
+        },
+        "overview": {
+          "min": 1.244,
+          "median": 1.388,
+          "max": 1.492
+        }
+      },
+      "median_ms": {
+        "12": {
+          "strip": {
+            "min": 47.05,
+            "median": 50.85,
+            "max": 59.1
+          },
+          "overview": {
+            "min": 201.4,
+            "median": 220.075,
+            "max": 248.35
+          }
+        },
+        "20": {
+          "strip": {
+            "min": 47.6,
+            "median": 51.95,
+            "max": 61.35
+          },
+          "overview": {
+            "min": 270.05,
+            "median": 305.35,
+            "max": 366.3
+          }
+        }
+      },
+      "each_ratio": [
+        {
+          "strip": 0.979,
+          "overview": 1.391
+        },
+        {
+          "strip": 1.005,
+          "overview": 1.432
+        },
+        {
+          "strip": 1.028,
+          "overview": 1.331
+        },
+        {
+          "strip": 1.063,
+          "overview": 1.451
+        },
+        {
+          "strip": 0.905,
+          "overview": 1.319
+        },
+        {
+          "strip": 1.093,
+          "overview": 1.385
+        },
+        {
+          "strip": 1.039,
+          "overview": 1.244
+        },
+        {
+          "strip": 1.066,
+          "overview": 1.475
+        },
+        {
+          "strip": 1.038,
+          "overview": 1.371
+        },
+        {
+          "strip": 0.914,
+          "overview": 1.492
+        }
+      ],
+      "counts_identical_in_every_repeat": true,
+      "test_seconds": {
+        "min": 53,
+        "median": 57.0,
+        "max": 63
+      }
+    },
+    "B": {
+      "how": "--repeat-each=10 --workers=2: two copies at once, the machine shared, as on a busy runner",
+      "workers": 2,
+      "repeats": 10,
+      "passed": 10,
+      "ratio": {
+        "strip": {
+          "min": 0.874,
+          "median": 1.012,
+          "max": 1.228
+        },
+        "overview": {
+          "min": 1.241,
+          "median": 1.347,
+          "max": 1.531
+        }
+      },
+      "median_ms": {
+        "12": {
+          "strip": {
+            "min": 43,
+            "median": 51.825,
+            "max": 57.2
+          },
+          "overview": {
+            "min": 197.1,
+            "median": 219.8,
+            "max": 232.25
+          }
+        },
+        "20": {
+          "strip": {
+            "min": 48.85,
+            "median": 52.2,
+            "max": 59.4
+          },
+          "overview": {
+            "min": 266.6,
+            "median": 299.5,
+            "max": 325.9
+          }
+        }
+      },
+      "each_ratio": [
+        {
+          "strip": 0.943,
+          "overview": 1.354
+        },
+        {
+          "strip": 0.983,
+          "overview": 1.248
+        },
+        {
+          "strip": 1.026,
+          "overview": 1.432
+        },
+        {
+          "strip": 0.994,
+          "overview": 1.321
+        },
+        {
+          "strip": 1.228,
+          "overview": 1.531
+        },
+        {
+          "strip": 0.874,
+          "overview": 1.241
+        },
+        {
+          "strip": 1.037,
+          "overview": 1.335
+        },
+        {
+          "strip": 1.148,
+          "overview": 1.343
+        },
+        {
+          "strip": 0.998,
+          "overview": 1.513
+        },
+        {
+          "strip": 1.033,
+          "overview": 1.351
+        }
+      ],
+      "counts_identical_in_every_repeat": true,
+      "test_seconds": {
+        "min": 54,
+        "median": 56.0,
+        "max": 58
+      }
+    },
+    "command": "pnpm exec playwright test --config playwright.composer-experimental.config.ts --project=composer-experimental --trace off -g 'stay within the budget' --repeat-each=10 --workers=<1|2>"
+  },
+  "regressions_injected": {
+    "how": "A temporary harness, never committed, read a localStorage key set by an init script and made one regression at a time in the experimental build; each was run once with --workers=1. The harness was reverted and the build redone before anything else ran.",
+    "near": {
+      "change": "Every thumbnail mounts at once (canvas.tsx, useNear returns near for all).",
+      "caught_by": "counts",
+      "result": "strip thumbnails mounted 12 and 20, recorded 6; ratios stayed in range (strip 0.9, Overview 1.175), so time alone would have missed it",
+      "counts": {
+        "12": {
+          "strip": {
+            "mounted": 12,
+            "stageElements": 1410
+          },
+          "overview": {
+            "mounted": 12,
+            "stageElements": 1357
+          }
+        },
+        "20": {
+          "strip": {
+            "mounted": 20,
+            "stageElements": 1942
+          },
+          "overview": {
+            "mounted": 20,
+            "stageElements": 1894
+          }
+        }
+      }
+    },
+    "overview": {
+      "change": "Each Overview card costs 2 ms per step in the journey (journey-stage.tsx, StepCard), so Overview grows with the square of its length.",
+      "caught_by": "time",
+      "result": "Overview ratio 2.208 against at most 2.1 (medians 511 and 1127 ms); counts unchanged",
+      "medians_ms": {
+        "12": {
+          "strip": 51.1999999997206,
+          "overview": 510.55000000004657
+        },
+        "20": {
+          "strip": 54.949999999953434,
+          "overview": 1127.4999999997672
+        }
+      }
+    },
+    "strip": {
+      "change": "Each strip render costs 8 ms per step in the journey (journey-stage.tsx, Strip), so a selection grows with length.",
+      "caught_by": "time",
+      "result": "strip ratio 1.457 against at most 1.35 (medians 154 and 224 ms); counts unchanged",
+      "medians_ms": {
+        "12": {
+          "strip": 153.80000000004657,
+          "overview": 232.5999999998603
+        },
+        "20": {
+          "strip": 224.14999999990687,
+          "overview": 318.80000000004657
+        }
+      }
+    }
+  },
+  "limits_of_the_method": [
+    "A ratio catches what makes length cost more than it should. A change that makes every journey slower by the same factor, at any length, leaves the ratio as it was: the counts and review catch the structural causes of that, not the time.",
+    "A regression smaller than the margin between the calibration's highest ratio and the limit (strip about 0.12, Overview about 0.57) passes. The injected ones are about the size of the problems the budget exists for: a strip that grows with the journey, an Overview that grows faster than its cards.",
+    "Calibrated on one machine class (the cloud container). CI's runner may sit elsewhere in the distribution; the floor check fails loudly if slowing no longer lifts Overview off the frame floor."
+  ],
+  "before_the_review": {
+    "what": "V5.0 section 12 and criterion 11: the drawing budget for long journeys, measured on the strip and Overview (V5-2), held by e2e/composer-v5-drawing.spec.ts (V5-5: the budget for long journeys).",
+    "where": "Chromium (Playwright), 1440 x 900, the list and the Inspector open, the experimental artifact at the V5-2 head; Astryx journeys of 3, 12 and 20 steps (e2e/v5.ts, longJourney).",
+    "measured": {
+      "strip": "The mean time of one selection, walking the whole strip with its arrow keys and back, each step drawn (its line, its artboard and every thumbnail in sight) before the next key; the thumbnails mounted in the strip and the elements on the stage at the last step.",
+      "overview": "The mean time, over ten, from pressing 1 on the Storyboard to every card in sight in Overview being drawn; the thumbnails mounted in Overview and the elements on the stage."
+    },
+    "decision": "Time is held as a ratio to a three-step journey measured in the same run, not in milliseconds. A drawing here takes one to four frames (13 to 60 ms), so milliseconds move with the machine and the frame boundary: single End and Home jumps gave ratios from 1.0 to 2.9 across three runs. The ratio of means over a walk was steady (strip 1.01 to 1.16), and it says what the length of a journey costs, which is what the budget is for. Counts (mounted thumbnails, stage elements) are exact and held as they are. The budget is the highest value of three calibration runs; the test fails when a later change goes more than 25% over any of them.",
+    "budget": {
+      "12": {
+        "strip": {
+          "ratio": 1.16,
+          "mounted": 6,
+          "stageElements": 1056
+        },
+        "overview": {
+          "ratio": 1.58,
+          "mounted": 12,
+          "stageElements": 1358
+        }
+      },
+      "20": {
+        "strip": {
+          "ratio": 1.11,
+          "mounted": 6,
+          "stageElements": 1123
+        },
+        "overview": {
+          "ratio": 1.96,
+          "mounted": 20,
+          "stageElements": 1895
+        }
+      }
+    },
+    "over": 1.25,
+    "calibration_runs": [
+      {
+        "12": {
+          "strip": {
+            "ms": 14.82727272727061,
+            "mounted": 6,
+            "stageElements": 1056,
+            "ratio": 1.0052388289667056
+          },
+          "overview": {
+            "ms": 34.86000000005588,
+            "mounted": 12,
+            "stageElements": 1358,
+            "ratio": 1.1643286573186686
+          }
+        },
+        "20": {
+          "strip": {
+            "ms": 16.428947368403897,
+            "mounted": 6,
+            "stageElements": 1123,
+            "ratio": 1.1138269402298935
+          },
+          "overview": {
+            "ms": 56.09999999997672,
+            "mounted": 20,
+            "stageElements": 1895,
+            "ratio": 1.8737474949926993
+          }
+        },
+        "viewport": "1440 x 900, list and Inspector open",
+        "baseline3": {
+          "strip": {
+            "ms": 14.750000000011642,
+            "mounted": 3,
+            "stageElements": 843
+          },
+          "overview": {
+            "ms": 29.93999999994412,
+            "mounted": 3,
+            "stageElements": 762
+          }
+        }
+      },
+      {
+        "12": {
+          "strip": {
+            "ms": 15.213636363634247,
+            "mounted": 6,
+            "stageElements": 1056,
+            "ratio": 1.156051395411096
+          },
+          "overview": {
+            "ms": 35.869999999948774,
+            "mounted": 12,
+            "stageElements": 1358,
+            "ratio": 1.1968635301934807
+          }
+        },
+        "20": {
+          "strip": {
+            "ms": 13.800000000028184,
+            "mounted": 6,
+            "stageElements": 1123,
+            "ratio": 1.0486322188454569
+          },
+          "overview": {
+            "ms": 56.61000000005588,
+            "mounted": 20,
+            "stageElements": 1895,
+            "ratio": 1.888888888888112
+          }
+        },
+        "viewport": "1440 x 900, list and Inspector open",
+        "baseline3": {
+          "strip": {
+            "ms": 13.160000000020954,
+            "mounted": 3,
+            "stageElements": 843
+          },
+          "overview": {
+            "ms": 29.97000000004191,
+            "mounted": 3,
+            "stageElements": 762
+          }
+        }
+      },
+      {
+        "12": {
+          "strip": {
+            "ms": 13.536363636334004,
+            "mounted": 6,
+            "stageElements": 1056,
+            "ratio": 1.0270382121645842
+          },
+          "overview": {
+            "ms": 47.96999999997206,
+            "mounted": 12,
+            "stageElements": 1358,
+            "ratio": 1.5836909871228109
+          }
+        },
+        "20": {
+          "strip": {
+            "ms": 14.571052631571595,
+            "mounted": 6,
+            "stageElements": 1123,
+            "ratio": 1.1055426882827348
+          },
+          "overview": {
+            "ms": 59.4,
+            "mounted": 20,
+            "stageElements": 1895,
+            "ratio": 1.9610432485959923
+          }
+        },
+        "viewport": "1440 x 900, list and Inspector open",
+        "baseline3": {
+          "strip": {
+            "ms": 13.180000000004657,
+            "mounted": 3,
+            "stageElements": 843
+          },
+          "overview": {
+            "ms": 30.29000000001397,
+            "mounted": 3,
+            "stageElements": 762
+          }
+        }
+      }
+    ],
+    "reading": [
+      "The strip mounts 6 thumbnails at 12 and at 20 steps: the cards in sight and one either side, whatever the length.",
+      "Overview mounts every card at 12 and 20 steps at this size: four columns, and the rows in sight plus one row either side cover the journey. At 20 steps on a phone it mounts fewer (two columns).",
+      "A selection on the strip costs about the same at 3, 12 and 20 steps (ratio 1.0 to 1.2): length does not slow moving through a journey.",
+      "Overview at 20 steps costs about twice Overview at 3 (ratio 1.9 to 2.0): it draws 20 pictures instead of 3."
+    ],
+    "superseded": "The V5-2 method, which compared each length with three steps and held the highest of three calibration runs plus a quarter. The review found it measured frames rather than length (section 4.8); condition V4 replaces it with the method above."
+  }
+}

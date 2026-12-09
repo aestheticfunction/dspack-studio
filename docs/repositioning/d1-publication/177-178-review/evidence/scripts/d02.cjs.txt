@@ -1,0 +1,20 @@
+// Focus indicators of canvas buttons, main vs corrected: computed outline when focused by keyboard, plus a crop.
+const H = require('./lib.cjs');
+const build = process.argv[2];
+(async () => {
+  await H.run(build, { w: 1440, h: 900, dsf: 2 }, async s => {
+    await H.preview(s, 'shadcn');
+    for (const [surface, names] of [['ex.expense-report-form', ['Save draft', 'Submit for approval']], ['ex.delete-project-confirmation', ['Cancel', 'Delete project', 'Keep project', 'Delete project and all data']], ['ex.invite-teammates-dialog', ['Invite people', 'Cancel', 'Send invitations']]]) {
+      const canvas = await H.show(s, surface);
+      for (const n of names) {
+        const b = canvas.getByRole('button', { name: n, exact: true });
+        if (!(await b.count())) { console.log(build, surface, n, '(not drawn)'); continue; }
+        await b.focus(); await s.page.keyboard.press('Shift+Tab'); await s.page.keyboard.press('Tab');
+        const r = await b.evaluate(e => { const c = getComputedStyle(e); const p = getComputedStyle(e.parentElement); return { fv: e.matches(':focus-visible'), outline: c.outlineStyle + ' ' + c.outlineWidth + ' ' + c.outlineColor, shadow: c.boxShadow, bg: c.backgroundColor, ink: c.color, border: c.borderTopWidth + ' ' + c.borderTopColor, cls: e.className.split(' ').filter(x => /focus|outline|ring/.test(x)).join(' ') }; });
+        console.log(build, surface, JSON.stringify(n), JSON.stringify(r));
+        const bb = await b.boundingBox();
+        await s.page.screenshot({ path: `${H.W}/shots/focus-${build}-${n.replace(/\s+/g, '-').toLowerCase()}.png`, clip: { x: bb.x - 14, y: bb.y - 14, width: bb.width + 28, height: bb.height + 28 } });
+      }
+    }
+  });
+})();

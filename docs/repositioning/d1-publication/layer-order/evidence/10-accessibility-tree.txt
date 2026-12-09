@@ -1,0 +1,12 @@
+ex.delete-account-confirmation: accessibility tree identical, markup identical
+ex.delete-project-confirmation: accessibility tree identical, markup identical
+ex.support-ticket-queue: accessibility tree identical, markup identical
+ex.expense-report-form: accessibility tree identical, markup identical
+ex.notification-preferences: accessibility tree identical, markup identical
+ex.order-detail-summary: accessibility tree identical, markup identical
+ex.invite-teammates-dialog: accessibility tree identical, markup identical
+ex.project-workspace-panels: accessibility tree identical, markup identical
+ex.customer-context-sheet: accessibility tree identical, markup identical
+ex.import-run-status: accessibility tree identical, markup identical
+ex.orders-table-loading: accessibility tree identical, markup identical
+11 of 11 shadcn/ui reference surfaces: same accessibility tree and markup before and after

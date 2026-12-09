@@ -21,7 +21,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { openNewProject, openSample } from "./workspace";
+import { openNewProject, openOlderPage, openSample } from "./workspace";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
@@ -30,16 +30,17 @@ const SHORT = "Leave";
 // V4: 900 px is where the long name needs a second row and the short one does not (see V1.1 to V1.5 below).
 const WIDTHS = [1920, 1440, 1400, 1366, 1360, 1280, 1024, 900, 820, 390, 320] as const;
 /**
- * V4 (docs/repositioning/d1-publication/v4/V4.md, §6): the project's places, in the bar's order. Each place's views are
- * reached from its own toolbar in the page (`place-bar`), not from the bar: Build's Create, Surfaces, Preview and Flows,
- * and Design system's Catalog, Governance and Checks.
+ * V4 (docs/repositioning/d1-publication/v4/V4.md, §6): the project's places, in the bar's order. Design system's views
+ * are reached from its own toolbar in the page (`place-bar`), not from the bar: Catalog, Governance and Checks. The V5
+ * review, condition V1: Build has no toolbar; its two older pages open from the Technical details under its list.
  */
 const DESTINATIONS = ["build", "compositions", "design-system"] as const;
 const VIEWS: Record<(typeof DESTINATIONS)[number], string[]> = {
-  build: ["create", "surfaces", "preview", "flows"],
+  build: [],
   compositions: [],
   "design-system": ["inventory", "governance", "validate"],
 };
+const OLDER_PAGES = ["bw-open-surfaces", "bw-open-preview"] as const;
 
 const bar = (page: Page) => page.getByTestId("app-bar");
 
@@ -258,7 +259,8 @@ test.describe("V1: one application bar", () => {
     await expect(bar(page).locator("nav").getByRole("button")).toHaveText(["Build", "Compositions", "Design system"]);
     await expect(bar(page).getByRole("group")).toHaveCount(0);
     await expect(bar(page).getByText("Design system", { exact: true })).toBeVisible();
-    await expect(page.getByTestId("place-bar").getByRole("button")).toHaveText(["Create", "Surfaces", "Preview", "Flows"]);
+    // The V5 review, V1: Build has one navigation model, its workspace; no toolbar of Create, Surfaces, Preview, Flows.
+    await expect(page.getByTestId("place-bar")).toHaveCount(0);
   });
 
   for (const w of [1440, 1366, 820, 390] as const)
@@ -280,6 +282,15 @@ test.describe("V1: one application bar", () => {
           await expect(page.getByTestId(`nav-${d}`)).toHaveAttribute("aria-current", "page");
           await fitted(page);
           heights[`${d}/${v}`] = (await measure(page)).height;
+        }
+        if (d !== "build") continue;
+        for (const link of OLDER_PAGES) {
+          await openOlderPage(page, link);
+          await expect(page.getByTestId("place-older")).toBeVisible();
+          await expect(page.getByTestId("nav-build")).toHaveAttribute("aria-current", "page");
+          await fitted(page);
+          heights[`build/${link}`] = (await measure(page)).height;
+          await page.getByTestId("place-older-back").click();
         }
       }
       expect(new Set(Object.values(heights)).size, JSON.stringify(heights)).toBe(1);

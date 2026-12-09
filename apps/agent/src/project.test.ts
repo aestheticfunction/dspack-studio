@@ -637,6 +637,22 @@ describe("flows in the manifest + /project/save-flow (P4 Phase B)", () => {
     expect(payload.ok).toBe(true);
     expect("flows" in readManifest()).toBe(false);
   });
+
+  it("a step's sentence (V5.0 D4) is kept by the save route and carried back by connect; a sentence that is not a string refuses", async () => {
+    const withSentence = { ...flowFixture, steps: [{ ...flowFixture.steps[0]!, description: "Check the status before it is shared." }] };
+    const saved = await call("save-flow", { path: root, flows: [withSentence] });
+    expect(saved.status).toBe(200);
+    expect(readManifest().flows).toEqual([withSentence]);
+    const connected = await call("connect", { path: root });
+    expect(connected.payload.manifest.flows).toEqual([withSentence]);
+
+    const before = readFileSync(manifestPath(), "utf8");
+    const wrongType = await call("save-flow", { path: root, flows: [{ ...flowFixture, steps: [{ ...flowFixture.steps[0]!, description: 42 }] }] });
+    expect(wrongType.status).toBe(422);
+    expect(readFileSync(manifestPath(), "utf8")).toBe(before);
+
+    expect((await call("save-flow", { path: root, flows: [] })).status).toBe(200);
+  });
 });
 
 /**

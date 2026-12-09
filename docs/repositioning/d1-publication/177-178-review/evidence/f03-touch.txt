@@ -1,0 +1,44 @@
+### node f03.cjs main
+touch ex.delete-project-confirmation box {"x":20,"y":0,"w":350,"h":760} 
+   rest {"sl":0,"max":67,"st":0,"sx":0,"sy":1368,"vv":0} 
+   swipe left {"sl":0,"max":67,"st":0,"sx":0,"sy":1368,"vv":46} 
+   swipe left again at end {"sl":0,"max":67,"st":0,"sx":0,"sy":1368,"vv":46} 
+   swipe right {"sl":0,"max":67,"st":0,"sx":0,"sy":1368,"vv":0} 
+   swipe up on frame {"sl":0,"max":67,"st":0,"sx":0,"sy":1409,"vv":0} 
+   diagonal {"sl":0,"max":67,"st":0,"sx":0,"sy":1346,"vv":46}
+touch ex.expense-report-form box {"x":20,"y":0,"w":350,"h":908} 
+   rest {"sl":0,"max":82,"st":0,"sx":0,"sy":1335,"vv":0} 
+   swipe left {"sl":0,"max":82,"st":0,"sx":0,"sy":1335,"vv":61} 
+   swipe left again at end {"sl":0,"max":82,"st":0,"sx":0,"sy":1335,"vv":61} 
+   swipe right {"sl":0,"max":82,"st":0,"sx":0,"sy":1335,"vv":0} 
+   swipe up on frame {"sl":0,"max":82,"st":0,"sx":0,"sy":1523,"vv":0} 
+   diagonal {"sl":0,"max":82,"st":0,"sx":0,"sy":1457,"vv":61}
+touch ex.order-detail-summary box {"x":20,"y":0,"w":350,"h":786} 
+   rest {"sl":0,"max":25,"st":0,"sx":0,"sy":1459,"vv":0} 
+   swipe left {"sl":0,"max":25,"st":0,"sx":0,"sy":1459,"vv":4} 
+   swipe left again at end {"sl":0,"max":25,"st":0,"sx":0,"sy":1459,"vv":4} 
+   swipe right {"sl":0,"max":25,"st":0,"sx":0,"sy":1459,"vv":0} 
+   swipe up on frame {"sl":0,"max":25,"st":0,"sx":0,"sy":1525,"vv":0} 
+   diagonal {"sl":0,"max":25,"st":0,"sx":0,"sy":1462,"vv":4}
+### node f03.cjs f1
+touch ex.delete-project-confirmation box {"x":20,"y":0,"w":350,"h":760} 
+   rest {"sl":0,"max":67,"st":0,"sx":0,"sy":1468,"vv":0} 
+   swipe left {"sl":67,"max":67,"st":0,"sx":0,"sy":1468,"vv":0} 
+   swipe left again at end {"sl":67,"max":67,"st":0,"sx":0,"sy":1468,"vv":0} 
+   swipe right {"sl":0,"max":67,"st":0,"sx":0,"sy":1468,"vv":0} 
+   swipe up on frame {"sl":0,"max":67,"st":0,"sx":0,"sy":1509,"vv":0} 
+   diagonal {"sl":67,"max":67,"st":0,"sx":0,"sy":1271,"vv":0}
+touch ex.expense-report-form box {"x":20,"y":0,"w":350,"h":908} 
+   rest {"sl":0,"max":82,"st":0,"sx":0,"sy":1468,"vv":0} 
+   swipe left {"sl":82,"max":82,"st":0,"sx":0,"sy":1468,"vv":0} 
+   swipe left again at end {"sl":82,"max":82,"st":0,"sx":0,"sy":1468,"vv":0} 
+   swipe right {"sl":0,"max":82,"st":0,"sx":0,"sy":1468,"vv":0} 
+   swipe up on frame {"sl":0,"max":82,"st":0,"sx":0,"sy":1656,"vv":0} 
+   diagonal {"sl":82,"max":82,"st":0,"sx":0,"sy":1424,"vv":0}
+touch ex.order-detail-summary box {"x":20,"y":0,"w":350,"h":786} 
+   rest {"sl":0,"max":25,"st":0,"sx":0,"sy":1468,"vv":0} 
+   swipe left {"sl":25,"max":25,"st":0,"sx":0,"sy":1468,"vv":0} 
+   swipe left again at end {"sl":25,"max":25,"st":0,"sx":0,"sy":1468,"vv":0} 
+   swipe right {"sl":0,"max":25,"st":0,"sx":0,"sy":1468,"vv":0} 
+   swipe up on frame {"sl":0,"max":25,"st":0,"sx":0,"sy":1534,"vv":0} 
+   diagonal {"sl":25,"max":25,"st":0,"sx":0,"sy":1301,"vv":0}

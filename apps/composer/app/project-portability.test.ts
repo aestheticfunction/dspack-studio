@@ -26,7 +26,8 @@ const flow = {
   name: "Order walkthrough",
   description: "Review the order, then confirm the deletion.",
   steps: [
-    { id: "step.review-the-order", title: "Review the order", surfaceId: "ex.order-detail-summary", advanceOn: ["download_invoice"] },
+    // The step's sentence (V5.0 D4) travels with it.
+    { id: "step.review-the-order", title: "Review the order", surfaceId: "ex.order-detail-summary", description: "Check the order before it ships.", advanceOn: ["download_invoice"] },
     { id: "step.delete-the-account", title: "Delete the account", surfaceId: "ex.delete-account-confirmation", terminal: true },
   ],
 };

@@ -1,0 +1,91 @@
+
+ RUN  v3.2.7 <repository>/packages/shadcn-renderers
+
+stderr | src/shadcn-v3-surface.test.tsx
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ❯ src/shadcn-v3-surface.test.tsx (10 tests | 5 failed) 73ms
+   ✓ shipped shadcn/ui v3 examples render their real content > ex.support-ticket-queue: one body row per emitted row, with every cell 28ms
+   ✓ shipped shadcn/ui v3 examples render their real content > ex.orders-table-loading: the loading placeholder keeps its row structure 5ms
+   ✓ shipped shadcn/ui v3 examples render their real content > ex.delete-project-confirmation: the buttons say what they do 5ms
+   ✓ shipped shadcn/ui v3 examples render their real content > draws the components under test natively, and names the one it does not 6ms
+   × the dialog and the buttons' emphasis, A2UI 0.9.1 > ex.invite-teammates-dialog: the trigger, the description, the close control and the footer's action are drawn 11ms
+     → expected [] to deeply equal [ 'Invite people', 'Cancel', …(1) ]
+   × the dialog and the buttons' emphasis, A2UI 0.9.1 > ex.expense-report-form: a `default` button is not drawn as the primary one 6ms
+     → expected ' type="button" class="inline-flex ite…' not to contain 'bg-primary'
+   × the dialog and the buttons' emphasis, A2UI 1.0 > ex.invite-teammates-dialog: the trigger, the description, the close control and the footer's action are drawn 4ms
+     → expected [] to deeply equal [ 'Invite people', 'Cancel', …(1) ]
+   × the dialog and the buttons' emphasis, A2UI 1.0 > ex.expense-report-form: a `default` button is not drawn as the primary one 4ms
+     → expected ' type="button" class="inline-flex ite…' not to contain 'bg-primary'
+   × the catalog's Button vocabulary keeps each emphasis distinct > shadcn/ui v3 (A2UI basic): default, primary and borderless are three different buttons; omitted is primary 2ms
+     → expected 1 to be 3 // Object.is equality
+   ✓ the catalog's Button vocabulary keeps each emphasis distinct > the neutral catalog's names keep the emphasis they had: primary, secondary, ghost and destructive 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/shadcn-v3-surface.test.tsx > the dialog and the buttons' emphasis, A2UI 0.9.1 > ex.invite-teammates-dialog: the trigger, the description, the close control and the footer's action are drawn
+ FAIL  src/shadcn-v3-surface.test.tsx > the dialog and the buttons' emphasis, A2UI 1.0 > ex.invite-teammates-dialog: the trigger, the description, the close control and the footer's action are drawn
+AssertionError: expected [] to deeply equal [ 'Invite people', 'Cancel', …(1) ]
+
+- Expected
++ Received
+
+- [
+-   "Invite people",
+-   "Cancel",
+-   "Send invitations",
+- ]
++ []
+
+ ❯ src/shadcn-v3-surface.test.tsx:173:46
+    171|     // Every control the dialog declares, in the order a person meets …
+    172|     // the footer's action, in the footer.
+    173|     expect(buttons(html).map((b) => b.text)).toEqual(["Invite people",…
+       |                                              ^
+    174|     const [trigger, close, send] = buttons(html);
+    175|     // The trigger says what it opens, and that it is open.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/shadcn-v3-surface.test.tsx > the dialog and the buttons' emphasis, A2UI 0.9.1 > ex.expense-report-form: a `default` button is not drawn as the primary one
+ FAIL  src/shadcn-v3-surface.test.tsx > the dialog and the buttons' emphasis, A2UI 1.0 > ex.expense-report-form: a `default` button is not drawn as the primary one
+AssertionError: expected ' type="button" class="inline-flex ite…' not to contain 'bg-primary'
+
+Expected: "bg-primary"
+Received: " type="button" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2""
+
+ ❯ src/shadcn-v3-surface.test.tsx:202:42
+    200|     // the catalog's default, `primary`.
+    201|     expect(byText.get("Save draft")).toBeDefined();
+    202|     expect(byText.get("Save draft")).not.toContain("bg-primary");
+       |                                          ^
+    203|     expect(byText.get("Save draft")).toContain("border-input");
+    204|     expect(byText.get("Submit for approval")).toContain("bg-primary");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/shadcn-v3-surface.test.tsx > the catalog's Button vocabulary keeps each emphasis distinct > shadcn/ui v3 (A2UI basic): default, primary and borderless are three different buttons; omitted is primary
+AssertionError: expected 1 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 1
+
+ ❯ src/shadcn-v3-surface.test.tsx:216:54
+    214|   it("shadcn/ui v3 (A2UI basic): default, primary and borderless are t…
+    215|     const [def, primary, borderless] = ["default", "primary", "borderl…
+    216|     expect(new Set([def, primary, borderless]).size).toBe(3);
+       |                                                      ^
+    217|     expect(primary).toContain("bg-primary");
+    218|     expect(def).not.toContain("bg-primary");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 5 passed (10)
+   Start at  15:16:53
+   Duration  952ms (transform 201ms, setup 0ms, collect 620ms, tests 73ms, environment 0ms, prepare 55ms)
+

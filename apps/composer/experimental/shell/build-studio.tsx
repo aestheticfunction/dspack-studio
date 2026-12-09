@@ -13,12 +13,13 @@
  * build's `TurnBlock`, with its replay notice, checks and Accept unchanged. When live generation is off, the page says
  * what happens instead before anything is typed.
  */
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { Fragment, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { A2uiCanvas } from "@dspack-studio/a2ui-ingest";
 import { canAcceptTurn, canRefineTurn, describeCalls, existingExampleFor, flowPlanSourceNote, intentLabel, planDeterministic, type FlowPlan } from "@dspack-studio/composer-core";
 import { mintStepId, nextFlowId, type StepBinding } from "../../app/flows";
 import { planFlow } from "../../app/planning";
-import { canvasScopeFor, registryFor } from "../../app/registries";
+// V5-5: starting points draw with the registry Compositions and the rest of Build draw with (V5.0 criterion 10).
+import { canvasScopeFor, registryFor } from "../workspace/registries";
 import { useComposer, type BuildTurn, type FlowBuildState } from "../../app/state";
 import { browserEmit } from "../../app/validation";
 import { BuildView, TurnBlock, providerCopy, stepSpacingMs } from "../../app/views/build-view";
@@ -39,7 +40,35 @@ export function modelLabel(ref: string): string {
 
 type Tour = { from: number; next: boolean };
 
-export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void }) {
+/**
+ * V5: what Build's workspace asks the studio to start (shell/journeys/workspace.tsx). A new `nonce` starts it again:
+ * a screen (the request, with `prompt` in it and the next Keep pointed at `intoStep` when a journey's step is waiting
+ * for its screen) or a journey's outline.
+ */
+export interface StudioSeed {
+  nonce: number;
+  kind: "surface" | "flow";
+  prompt?: string;
+  intoStep?: StepBinding;
+}
+
+export function BuildStudio({
+  onNavigate,
+  seed = null,
+  hiddenTurn,
+  uniqueName,
+  onIntoStep,
+}: {
+  onNavigate: (view: string) => void;
+  /** V5: what the workspace's New… or a waiting step asked for. */
+  seed?: StudioSeed | null;
+  /** V5: results discarded from the workspace's Not kept list, no longer shown here. */
+  hiddenTurn?: (turn: BuildTurn) => boolean;
+  /** V5.0 D5: a new journey's name, made unique among the project's journeys. */
+  uniqueName?: (name: string) => string;
+  /** V5: the journey step the next Keep points at, so the workspace's own Keep does the same. */
+  onIntoStep?: (binding: StepBinding | undefined) => void;
+}) {
   const composer = useComposer();
   const {
     mode,
@@ -70,6 +99,9 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
   const [moreOpen, setMoreOpen] = useState(false);
   const [introHidden, setIntroHidden] = useState<boolean | null>(null);
   const [tour, setTour] = useState<Tour | null>(null);
+  // V5 (A3): an empty Build press says why, beside the button, until something is typed.
+  const [emptyPress, setEmptyPress] = useState(false);
+  const tourTitle = useRef<HTMLParagraphElement>(null);
   const promptRef = useRef<HTMLTextAreaElement>(null);
   const goalRef = useRef<HTMLTextAreaElement>(null);
   const planHeading = useRef<HTMLHeadingElement>(null);
@@ -127,7 +159,10 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
     const el = document.querySelector<HTMLElement>(`[data-testid="build-turn-${newestTurn}"]`);
     if (!el) return;
     if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
-    el.scrollIntoView({ block: "start" });
+    // V5 (A2): the guided first build's card sits right above the result it describes; the two come into view
+    // together, card first, and the result still takes focus.
+    const card = el.previousElementSibling?.matches('[data-testid="build-tour"]') ? el.previousElementSibling : null;
+    (card ?? el).scrollIntoView({ block: "start" });
     el.focus({ preventScroll: true });
   }, [buildTurns.length, newestTurn]);
 
@@ -135,10 +170,51 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
     const at = intoStepKey.indexOf("/");
     return at <= 0 ? undefined : { flowId: intoStepKey.slice(0, at), stepId: intoStepKey.slice(at + 1) };
   }, [intoStepKey]);
+  useEffect(() => onIntoStep?.(intoFlowStep), [intoFlowStep, onIntoStep]);
+
+  const focusBox = useRef<"surface" | "flow" | null>(null);
+  // V5: the workspace's New… and a waiting step's "Build this screen" start the studio here, with focus where typing
+  // starts. A screen opens the starting points beside the request; a waiting step's sentence is put in the request and
+  // the next Keep is pointed at that step.
+  useEffect(() => {
+    if (!seed) return;
+    setFlowComposition((c) => ({ ...c, mode: seed.kind }));
+    if (seed.kind === "surface") {
+      if (seed.prompt !== undefined) setPrompt(seed.prompt);
+      if (seed.intoStep) {
+        setIntoStepKey(`${seed.intoStep.flowId}/${seed.intoStep.stepId}`);
+        setOptionsOpen(true);
+      } else setMoreOpen(true);
+    }
+    focusBox.current = seed.kind;
+    // A new nonce is a new request; the rest of the seed comes with it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seed?.nonce]);
+
+  // The V5 review, condition V2: the request box takes focus, in view, once it is drawn. A journey's box is drawn only
+  // after the kind changes, a render later than the seed, so the focus waits for that render rather than a frame;
+  // without a model the box can sit below the starting points, so it is brought into view as it takes focus.
+  useEffect(() => {
+    const want = focusBox.current;
+    if (!want) return;
+    if (!readiness.ready) {
+      focusBox.current = null;
+      return;
+    }
+    const box = (want === "flow" ? goalRef : promptRef).current;
+    if (!box) return;
+    focusBox.current = null;
+    // A frame later, as before, so what the seed opened beside the box (the starting points, Options) is laid out.
+    requestAnimationFrame(() => {
+      box.focus();
+      box.scrollIntoView({ block: "nearest" });
+    });
+  });
 
   if (!readiness.ready) return <BuildView onNavigate={onNavigate} />;
 
   const submit = (refine: boolean) => {
+    if (!prompt.trim() && !buildBusy && !refine) setEmptyPress(true);
     if (!prompt.trim() || buildBusy) return;
     void runBuild({ goal: prompt.trim(), modelRef: activeModel, refine, ...(intentOverride ? { intentOverride } : {}) });
     setPrompt("");
@@ -218,9 +294,12 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
     const flowSteps = plan.steps.map((s) => {
       const stepId = mintStepId(s.title, taken);
       taken.add(stepId);
-      return { id: stepId, title: s.title, surfaceId: "" };
+      // V5.0 D4: the outline's goal for a step is its sentence, kept while the step waits for its screen and after.
+      const description = s.goal.trim().slice(0, 240);
+      return { id: stepId, title: s.title, surfaceId: "", ...(description ? { description } : {}) };
     });
-    const created = await saveFlows([...flows, { id: flowId, name: plan.name.trim() || "Untitled flow", description: flowGoal.trim().slice(0, 240), steps: flowSteps }]);
+    const name = uniqueName ? uniqueName(plan.name.trim() || "Untitled journey") : plan.name.trim() || "Untitled flow";
+    const created = await saveFlows([...flows, { id: flowId, name, description: flowGoal.trim().slice(0, 240), steps: flowSteps }]);
     if (!created.saved) return;
     const stepIds = flowSteps.map((s) => s.id);
     setFlowBuild({ flowId, stepIds, running: true, at: 0 });
@@ -270,6 +349,12 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
   const tourAlready =
     !!tourTurn && tourTurn.modelRef === "scripted" && !!tourTurn.progress.surface && !!existingExampleFor((contract?.examples ?? []) as never[], tourTurn.intent, tourTurn.progress.surface);
   const tourStep = !tour ? 0 : !tourTurn ? 1 : tourTurn.accepted || tour.next ? 3 : 2;
+  // V5 (A2): once its result exists, the card sits right above it in the results, so the two are seen together.
+  const tourBesideResult = !!tourTurn && !hiddenTurn?.(tourTurn);
+  const endTour = () => {
+    setTour(null);
+    requestAnimationFrame(() => (kind === "flow" ? goalRef : promptRef).current?.focus());
+  };
   const tourPart = tour ? (
     <div className="bs-tour" role="region" aria-label="Guided first build" data-testid="build-tour" data-step={tourStep}>
       <p className="bs-tour__count" aria-hidden="true">
@@ -292,15 +377,26 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
           <>
             <p className="bs-tour__title">Look at the result</p>
             <p className="bs-tour__text">
-              Below, the result&rsquo;s checks say whether it follows {system}&rsquo;s rules, and the picture is drawn with its components.{" "}
+              Below, the picture is drawn with {system}&rsquo;s components
+              {tourTurn!.progress.outcome === "passed" ? <>, and it passed every one of {system}&rsquo;s checks: Technical details lists them.</> : "."}{" "}
               {tourAlready
-                ? "This replay is a screen the project already has, so there is nothing new to keep. A new result has an Accept button that adds it to the project."
+                ? "This replay is a screen the project already has, so there is nothing new to keep. A new result has a Keep button that adds it to the project."
                 : canAcceptTurn(tourTurn!.progress)
-                  ? "When it is right, press Accept to keep it. Nothing is kept until you do."
+                  ? // The V5 review, V1: the result's button by its own words (build-view.tsx, TurnBlock).
+                    `When it is right, press “${tourTurn!.modelRef === "scripted" ? "Keep this sample" : "Keep this screen"}” to keep it. Nothing is kept until you do.`
                   : "This one did not pass, so it cannot be kept; the result says why."}
             </p>
             {(tourAlready || !canAcceptTurn(tourTurn!.progress)) && (
-              <button type="button" className="sh-btn" onClick={() => setTour((t) => (t ? { ...t, next: true } : t))} data-testid="build-tour-next">
+              <button
+                type="button"
+                className="sh-btn"
+                onClick={() => {
+                  setTour((t) => (t ? { ...t, next: true } : t));
+                  // A2: focus goes to the step it moves to, never to the page.
+                  requestAnimationFrame(() => tourTitle.current?.focus());
+                }}
+                data-testid="build-tour-next"
+              >
                 Next
               </button>
             )}
@@ -308,23 +404,23 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
         )}
         {tourStep === 3 && (
           <>
-            <p className="bs-tour__title">Where your work goes next</p>
+            <p className="bs-tour__title" ref={tourTitle} tabIndex={-1}>
+              Where your work goes next
+            </p>
             <p className="bs-tour__text">
-              Screens you keep are in Surfaces, to preview or to put into a journey. When a screen is worth reusing, start a composition for it in Compositions: an
-              agent fills it with different data, and each version is approved before agents use it.
+              Screens you keep are in Build&rsquo;s list, beside your journeys: choose one to see it on the stage, or put it into a journey. When a screen is
+              worth reusing, start a composition for it in Compositions: an agent fills it with different data, and each version is approved before agents use
+              it.
             </p>
             <div className="bs-tour__actions">
               <button type="button" className="sh-btn" onClick={() => onNavigate("compositions")} data-testid="build-tour-compositions">
                 Open Compositions
               </button>
-              <button type="button" className="sh-btn sh-btn--quiet" onClick={() => onNavigate("surfaces")} data-testid="build-tour-surfaces">
-                Open Surfaces
-              </button>
             </div>
           </>
         )}
       </div>
-      <button type="button" className={tourStep === 3 ? "sh-btn sh-btn--primary" : "sh-btn sh-btn--quiet"} onClick={() => setTour(null)} data-testid="build-tour-done">
+      <button type="button" className={tourStep === 3 ? "sh-btn sh-btn--primary" : "sh-btn sh-btn--quiet"} onClick={endTour} data-testid="build-tour-done">
         {tourStep === 3 ? "Done" : "End walkthrough"}
       </button>
     </div>
@@ -347,7 +443,7 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
       {flows.some((f) => f.steps.length > 0) && (
         <label className="sh-field">
           <span className="sh-field__label">Also use it for a journey step</span>
-          <select className="bs-select" value={intoStepKey} onChange={(e) => setIntoStepKey(e.target.value)} data-testid="build-flow-step" aria-label="Flow step to re-bind on accept (optional)">
+          <select className="bs-select" value={intoStepKey} onChange={(e) => setIntoStepKey(e.target.value)} data-testid="build-flow-step" aria-label="Also use it for a journey step">
             <option value="">No, keep it on its own</option>
             {flows.flatMap((f) =>
               f.steps.map((s) => (
@@ -357,7 +453,7 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
               )),
             )}
           </select>
-          <span className="sh-field__hint">Accepting the next result also shows it in that step. Cleared after each accept.</span>
+          <span className="sh-field__hint">Keeping the next result also puts it into that step. Cleared after each one kept.</span>
         </label>
       )}
       <div className="bs-options__notes">
@@ -397,7 +493,10 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
           className="bs-prompt"
           rows={2}
           value={prompt}
-          onChange={(e) => setPrompt(e.target.value)}
+          onChange={(e) => {
+            setPrompt(e.target.value);
+            if (e.target.value.trim()) setEmptyPress(false);
+          }}
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
               e.preventDefault();
@@ -454,7 +553,15 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
               </button>
             )}
             {/* V4.1 (K5): aria-disabled, not disabled, so pressing Build never drops focus to the page; submit() refuses. */}
-            <button type="button" className="sh-btn sh-btn--primary" aria-disabled={buildBusy || !prompt.trim()} onClick={() => submit(false)} aria-label="Build a governed surface for this goal" data-testid="build-run">
+            <button
+              type="button"
+              className="sh-btn sh-btn--primary"
+              aria-disabled={buildBusy || !prompt.trim()}
+              aria-describedby={emptyPress && kind === "surface" ? `${ids}-empty` : undefined}
+              onClick={() => submit(false)}
+              aria-label="Build a governed surface for this goal"
+              data-testid="build-run"
+            >
               {buildBusy ? "Building…" : "Build"}
             </button>
           </>
@@ -464,6 +571,12 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
           </button>
         )}
       </div>
+      {/* V5 (A3): the sentence an empty Build press gives, under the button; always present, so it is announced. */}
+      <p className="bs-empty" id={`${ids}-empty`} role="status" data-testid="build-empty-note">
+        {emptyPress && kind === "surface"
+          ? `Say what the screen is for first, or start from an example ${started ? "in Starting points" : replayOnly ? "above" : "below"}.`
+          : ""}
+      </p>
       {options}
     </div>
   );
@@ -553,7 +666,7 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
               ? `${flowPlan.steps.length} step${flowPlan.steps.length === 1 ? "" : "s"}, built one at a time${stepSpacingMs(activeModel) > 0 ? " with a pause between them" : ""}.`
               : flowBuild.running
                 ? `Building step ${(flowBuild.at ?? 0) + 1} of ${flowBuild.stepIds.length}…`
-                : "The steps ran. Accept each result below; each is already pointed at its step."}
+                : "The steps ran. Keep each result below; each already goes into its step."}
           </span>
           {flowBuild === null && (
             <button type="button" className="sh-btn sh-btn--primary" disabled={flowPlan.steps.length === 0 || planBusy || buildBusy} onClick={() => void acceptPlan()} data-testid="flow-plan-accept">
@@ -685,7 +798,7 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
                 3
               </span>
               <p className="bs-intro__title">Keep what&rsquo;s right</p>
-              <p className="bs-intro__text">Accept a result to add it to the project&rsquo;s surfaces. Nothing is kept until you do.</p>
+              <p className="bs-intro__text">Keep a result to add it to the project&rsquo;s screens. Nothing is kept until you do.</p>
             </li>
           </ol>
           {tourStarter && !tour && (
@@ -706,7 +819,7 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
   );
   const composing = (
     <>
-      {tourPart}
+      {!tourBesideResult && tourPart}
       {composerBox}
       {availability}
     </>
@@ -720,7 +833,7 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
           <h1 className="bs-h1" id={`${ids}-h1`}>
             Create
           </h1>
-          <p className="bs-sub">Results are newest first. Nothing is kept until you accept it.</p>
+          <p className="bs-sub">Results are newest first. Nothing is added to the project until you keep it.</p>
           <button type="button" className="sh-btn sh-btn--quiet bs-head__more" aria-expanded={moreOpen} onClick={() => setMoreOpen((o) => !o)} data-testid="build-show-starters">
             Starting points
           </button>
@@ -744,7 +857,7 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
           {replayOnly ? (
             <p className="bs-lead">
               Start from one of {system}&rsquo;s worked examples. Composer builds it from the system&rsquo;s own components and checks it against its rules as you
-              watch. Nothing is kept until you accept it.
+              watch. Nothing is added to the project until you keep it.
             </p>
           ) : (
             <p className="bs-lead">
@@ -760,52 +873,60 @@ export function BuildStudio({ onNavigate }: { onNavigate: (view: string) => void
         {statusText}
       </p>
 
-      {started ? (
-        <>
-          {composing}
-          {moreOpen && (
-            <div className="bs-more" data-testid="build-more">
-              <h2 className="bs-h2">Start from an example</h2>
-              {starterNote}
-              {starterGrid}
-              {unavailableNote}
-              {journeyGrid && (
-                <>
-                  <h2 className="bs-h2">Or outline a journey</h2>
-                  {journeyGrid}
-                </>
-              )}
+      {/* V5 (criterion 16): the request box keeps one place in the tree whatever the model list says, so a late answer
+          does not take focus or the selection from someone typing; the sections before and after it reorder. Without a
+          model the starting points come first (V4.1, K3); with one, or once there are results, the request does. */}
+      <div className="bs-around">
+        {!started && replayOnly && (
+          <>
+            {examples}
+            {journeysSection}
+          </>
+        )}
+      </div>
+      <section className={!started && replayOnly ? "bs-section" : "bs-own"} aria-labelledby={`${ids}-own`}>
+        <h2 className={!started && replayOnly ? "bs-h2" : "bs-sr"} id={`${ids}-own`}>
+          {!started && replayOnly ? "Or describe your own" : "Describe what to make"}
+        </h2>
+        {composing}
+      </section>
+      <div className="bs-around">
+        {started ? (
+          <>
+            {moreOpen && (
+              <div className="bs-more" data-testid="build-more">
+                <h2 className="bs-h2">Start from an example</h2>
+                {starterNote}
+                {starterGrid}
+                {unavailableNote}
+                {journeyGrid && (
+                  <>
+                    <h2 className="bs-h2">Or outline a journey</h2>
+                    {journeyGrid}
+                  </>
+                )}
+              </div>
+            )}
+            {planEditor}
+            <div className="bs-turns">
+              {[...buildTurns].reverse().filter((turn) => !hiddenTurn?.(turn)).map((turn) => (
+                <Fragment key={turn.id}>
+                  {tourBesideResult && turn.id === tourTurn!.id && tourPart}
+                  <TurnBlock turn={turn} intoFlowStep={intoFlowStep} />
+                </Fragment>
+              ))}
             </div>
-          )}
-          {planEditor}
-          <div className="bs-turns">
-            {[...buildTurns].reverse().map((turn) => (
-              <TurnBlock key={turn.id} turn={turn} intoFlowStep={intoFlowStep} />
-            ))}
-          </div>
-        </>
-      ) : replayOnly ? (
-        // V4.1 (K3): with no model connected, what works comes first: the starting points, then a journey outline, then
-        // the prompt with what it does here, then how Build works.
-        <>
-          {examples}
-          {journeysSection}
-          <section className="bs-section" aria-labelledby={`${ids}-own`}>
-            <h2 className="bs-h2" id={`${ids}-own`}>
-              Or describe your own
-            </h2>
-            {composing}
-          </section>
-          {intro}
-        </>
-      ) : (
-        <>
-          {composing}
-          {intro}
-          {examples}
-          {journeysSection}
-        </>
-      )}
+          </>
+        ) : replayOnly ? (
+          intro
+        ) : (
+          <>
+            {intro}
+            {examples}
+            {journeysSection}
+          </>
+        )}
+      </div>
     </section>
   );
 }
@@ -906,6 +1027,12 @@ const STUDIO_CSS = `
 .bs-tour__count { flex: none; margin: 2px 0 0; font-size: 12px; font-weight: 600; color: var(--green-bright); white-space: nowrap; }
 .bs-tour__body { flex: 1 1 320px; display: grid; gap: 6px; justify-items: start; }
 .bs-tour__title { margin: 0; font-size: 14px; font-weight: 600; color: var(--fg); }
+.bs-tour__title:focus { outline: none; }
+.bs-tour__title:focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; border-radius: 2px; }
+.bs-turns > .bs-tour { margin: 14px 0 0; scroll-margin-top: 16px; }
+.bs-own { margin: 0; }
+.bs-empty { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: var(--fg); text-align: end; }
+.bs-empty:empty { margin: 0; }
 .bs-tour__text { margin: 0; font-size: 14px; line-height: 1.5; color: var(--fg-body); max-width: 70ch; }
 .bs-tour__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 

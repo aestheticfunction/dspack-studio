@@ -1,0 +1,36 @@
+/**
+ * D4's older-version paths 1 and 3, below the interface: the browser's flow parser and the project import, before D4.
+ * Run, as a temporary file, in a checkout of main without D4. Expected: only the step sentences are lost; every
+ * other field is kept, and a project file carrying sentences imports.
+ */
+import { describe, expect, it } from "vitest";
+import { parseFlow } from "./flows";
+import { buildProjectExport, parseProjectImport } from "./project-portability";
+import type { ProjectVocab } from "./projects";
+import shadcnContract from "../shadcn-v3-project/shadcn-ui.dspack.json";
+import shadcnProfile from "../shadcn-v3-project/shadcn-v3.profile.json";
+import { FLOW_SHAPE_ACCEPTED, FLOW_SHAPE_REFUSED } from "./zz-flow-fixtures";
+
+const withoutSentences = (f: any) => ({ ...f, steps: f.steps.map(({ description, ...s }: any) => s) });
+const vocab: ProjectVocab = { contract: shadcnContract as any, profile: shadcnProfile as any, previewRegistry: "shadcn" };
+
+describe("an older build's flow parser, given D4's shapes", () => {
+  for (const c of FLOW_SHAPE_ACCEPTED)
+    it(`keeps every field but the step's sentence: ${c.name}`, () => {
+      expect(parseFlow(c.value)).toEqual(withoutSentences(c.parsed));
+    });
+  it("reports what it does with the shapes D4 refuses", () => {
+    console.log(FLOW_SHAPE_REFUSED.map((c) => `${c.name}: ${parseFlow(c.value) ? "accepted, the sentence dropped" : "refused"}`).join("\n"));
+  });
+});
+
+describe("an older build importing a project file that carries step sentences", () => {
+  it("imports it, with every flow, keeping every field but the step's sentence", () => {
+    const flows = FLOW_SHAPE_ACCEPTED.map((c, i) => ({ ...(c.parsed as any), id: `flow.f${i}` }));
+    const file = JSON.stringify(buildProjectExport({ name: "Portable", description: "d", vocab, exportedAt: "2026-12-08T00:00:00.000Z", flows } as never));
+    expect(file).toContain("Invite a teammate by email.");
+    const r = parseProjectImport(file);
+    expect(r.ok).toBe(true);
+    expect(r.ok && (r as any).flows).toEqual(flows.map(withoutSentences));
+  });
+});

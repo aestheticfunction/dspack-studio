@@ -1,0 +1,97 @@
+
+Running 4 tests using 1 worker
+
+[1/4] [composer-product] › e2e/composer-layer-order.spec.ts:31:1 › the document declares the five layers in the corrected order
+  1) [composer-product] › e2e/composer-layer-order.spec.ts:31:1 › the document declares the five layers in the corrected order 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+        "properties",
+        "theme",
+    +   "utilities",
+        "reset",
+        "astryx-base",
+    -   "utilities",
+      ]
+
+      32 |   await page.goto("/");
+      33 |   await expect(page.getByTestId("new-project")).toBeVisible();
+    > 34 |   expect(await layerOrder(page)).toEqual([...CORRECTED_ORDER]);
+         |                                  ^
+      35 | });
+      36 |
+      37 | test("shadcn/ui's utilities draw a text field, a button, a card and its heading as shadcn/ui specifies", async ({ page }) => {
+        at /home/user/d11a/e2e/composer-layer-order.spec.ts:34:34
+
+    Error Context: test-results/composer-layer-order-the-d-5cea6-yers-in-the-corrected-order-composer-product/error-context.md
+
+
+[2/4] [composer-product] › e2e/composer-layer-order.spec.ts:37:1 › shadcn/ui's utilities draw a text field, a button, a card and its heading as shadcn/ui specifies
+  2) [composer-product] › e2e/composer-layer-order.spec.ts:37:1 › shadcn/ui's utilities draw a text field, a button, a card and its heading as shadcn/ui specifies 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 7
+    + Received  + 7
+
+      Object {
+        "border-top-style": "solid",
+    -   "border-top-width": "1px",
+    -   "font-size": "14px",
+    +   "border-top-width": "0px",
+    +   "font-size": "16px",
+        "height": "36px",
+    -   "line-height": "20px",
+    -   "padding-bottom": "4px",
+    -   "padding-left": "12px",
+    -   "padding-right": "12px",
+    -   "padding-top": "4px",
+    +   "line-height": "24px",
+    +   "padding-bottom": "0px",
+    +   "padding-left": "0px",
+    +   "padding-right": "0px",
+    +   "padding-top": "0px",
+      }
+
+      43 |   // TextField, catalog size md: "h-9 px-3 py-1 text-sm border border-input".
+      44 |   const field = await computed(page, `${CANVAS} input`, ["padding-top", "padding-right", "padding-bottom", "padding-left", "font-size", "line-height", "border-top-width", "border-top-style", "height"]);
+    > 45 |   expect(field).toEqual({ "padding-top": "4px", "padding-right": "12px", "padding-bottom": "4px", "padding-left": "12px", "font-size": "14px", "line-height": "20px", "border-top-width": "1px", "border-top-style": "solid", height: "36px" });
+         |                 ^
+      46 |
+      47 |   // Button, default variant and size: "h-9 px-4 py-2 text-sm font-medium bg-primary text-primary-foreground".
+      48 |   const primary = `${CANVAS} button.bg-primary`;
+        at /home/user/d11a/e2e/composer-layer-order.spec.ts:45:17
+
+    Error Context: test-results/composer-layer-order-shadc-d98de-ding-as-shadcn-ui-specifies-composer-product/error-context.md
+
+
+[3/4] [composer-product] › e2e/composer-layer-order.spec.ts:73:1 › the layer order changes shadcn/ui's canvas and nothing else on a shadcn/ui page
+  3) [composer-product] › e2e/composer-layer-order.spec.ts:73:1 › the layer order changes shadcn/ui's canvas and nothing else on a shadcn/ui page 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      77 |   expect(elements).toBeGreaterThan(100);
+      78 |   // The comparison is sensitive: the previous order really does change the canvas.
+    > 79 |   expect(changes.filter((c) => c.scope === "shadcn").length).toBeGreaterThan(0);
+         |                                                              ^
+      80 |   // Outside the canvas, only what follows its content: a container's height, and the used position of what sits below.
+      81 |   expect(changes.filter((c) => c.scope !== "shadcn" && !followsCanvas(c))).toEqual([]);
+      82 | });
+        at /home/user/d11a/e2e/composer-layer-order.spec.ts:79:62
+
+    Error Context: test-results/composer-layer-order-the-l-6add8-ng-else-on-a-shadcn-ui-page-composer-product/error-context.md
+
+
+[4/4] [composer-product] › e2e/composer-layer-order.spec.ts:84:1 › the layer order changes nothing on Projects or on an Astryx surface in Preview
+  3 failed
+    [composer-product] › e2e/composer-layer-order.spec.ts:31:1 › the document declares the five layers in the corrected order 
+    [composer-product] › e2e/composer-layer-order.spec.ts:37:1 › shadcn/ui's utilities draw a text field, a button, a card and its heading as shadcn/ui specifies 
+    [composer-product] › e2e/composer-layer-order.spec.ts:73:1 › the layer order changes shadcn/ui's canvas and nothing else on a shadcn/ui page 
+  1 passed (6.6s)

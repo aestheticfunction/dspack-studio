@@ -94,6 +94,10 @@ function parseStep(value: unknown): FlowStep | null {
   const r = value as Record<string, unknown>;
   if (!isString(r.id) || !isString(r.title) || !isString(r.surfaceId)) return null;
   const step: FlowStep = { id: r.id, title: r.title, surfaceId: r.surfaceId };
+  if (r.description !== undefined) {
+    if (!isString(r.description)) return null;
+    step.description = r.description;
+  }
   if (r.advanceOn !== undefined) {
     if (!Array.isArray(r.advanceOn) || !r.advanceOn.every(isString)) return null;
     step.advanceOn = r.advanceOn;

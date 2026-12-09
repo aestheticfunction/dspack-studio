@@ -22,6 +22,7 @@ import { catalogBundle, downloadCatalog } from "../catalog-export";
 import { useComposer } from "../state";
 import { saveIssue } from "../save-outcome";
 import { ViewHeader } from "../ui";
+import { CanvasFrame } from "../canvas-frame";
 import { isPendingStep, mintStepId, missingSurfaceMessage, nextFlowId, pendingStepMessage, type Flow, type FlowStep } from "../flows";
 import { partitionSurfaces, surfaceEntriesById, surfaceTitle } from "../surface-identity";
 import {
@@ -46,11 +47,13 @@ const field = {
 } as const;
 
 /** One step in the flow editor: advanceOn edits as comma-separated text; the
- *  reserved `on` annotation and `terminal` ride through untouched (F4). */
+ *  reserved `on` annotation, `terminal` and the step's sentence (`description`,
+ *  V5.0 D4, which this editor does not show) ride through untouched (F4). */
 interface DraftStep {
   id?: string;
   title: string;
   surfaceId: string;
+  description?: string;
   advanceOn: string;
   on?: FlowStep["on"];
   terminal?: boolean;
@@ -71,6 +74,7 @@ const draftFrom = (flow: Flow): FlowDraft => ({
     id: s.id,
     title: s.title,
     surfaceId: s.surfaceId,
+    ...(s.description !== undefined ? { description: s.description } : {}),
     advanceOn: (s.advanceOn ?? []).join(", "),
     ...(s.on !== undefined ? { on: s.on } : {}),
     ...(s.terminal !== undefined ? { terminal: s.terminal } : {}),
@@ -296,6 +300,7 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
         id: stepId,
         title: s.title.trim() || s.surfaceId,
         surfaceId: s.surfaceId,
+        ...(s.description !== undefined ? { description: s.description } : {}),
         ...(advanceOn.length > 0 ? { advanceOn } : {}),
         ...(s.on !== undefined ? { on: s.on } : {}),
         ...(s.terminal !== undefined ? { terminal: s.terminal } : {}),
@@ -338,9 +343,10 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
             Reference surface from {manifest?.name ?? "the design system"} — teaching material, not part of your project&rsquo;s work.
           </p>
         )}
-        <div
+        <CanvasFrame
           {...canvasScopeFor(activeRegistryId, canvasMode).attrs}
           data-project-canvas="composer"
+          label={`${titleOf(surf.name)} canvas`}
           style={{
             border: "1px solid var(--line)",
             borderRadius: 4,
@@ -355,7 +361,7 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
             messages={surf.messages!}
             onAction={handleAction}
           />
-        </div>
+        </CanvasFrame>
       </>
     );
     // Interface blocks (experimental): what the surface's block provenance
@@ -379,7 +385,9 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
         lead={
           focus === "flows"
             ? "Your surfaces, composed into a walkable workflow. Pick a flow to walk it step by step, or compose a new one from the surfaces you have built."
-            : "Your surfaces, drawn in your own design system — or in the wireframe, the universal fallback. Export the catalog to take it anywhere."
+            : process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1"
+              ? "Your surfaces, drawn in your own design system — or in the wireframe, the universal fallback."
+              : "Your surfaces, drawn in your own design system — or in the wireframe, the universal fallback. Export the catalog to take it anywhere."
         }
       />
       {/* The honest 1.0 boundary, stated once where it applies (C10b). */}
@@ -413,7 +421,8 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
             </>
           )}
         </span>
-        <button
+        {/* V5 (experimental, criterion 6): Export catalog is in Design system's toolbar (experimental/shell/place-bar.tsx). */}
+        {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? null : <button
           className="st-btn st-btn--dashed"
           style={{ marginLeft: "auto" }}
           onClick={() => emit && exportCatalog(emit, manifest?.name ?? "a2ui")}
@@ -421,7 +430,7 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
           title="Download the emitted A2UI catalog + surface messages as JSON"
         >
           ↓ export catalog
-        </button>
+        </button>}
       </div>
 
       <div style={{ display: "grid", gap: 8, marginBottom: 14 }}>

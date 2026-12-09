@@ -142,7 +142,7 @@ test("the beta's Catalog export carries the action manifest: the accepted auth-f
     .poll(() => page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("composer.project.blocks.")).length))
     .toBe(1);
 
-  await goToView(page, "nav-preview"); // V4: a view of its place
+  await goToView(page, "nav-inventory"); // V5 (criterion 6): Export catalog is in Design system
   const [download] = await Promise.all([page.waitForEvent("download"), page.getByTestId("export-catalog").click()]);
   const fs = await import("node:fs/promises");
   const bundle = JSON.parse(await fs.readFile((await download.path())!, "utf8")) as Json;

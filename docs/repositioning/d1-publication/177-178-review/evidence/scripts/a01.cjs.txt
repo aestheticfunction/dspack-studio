@@ -1,0 +1,37 @@
+// axe (WCAG 2.0-2.2 A and AA) over the canvas and over the whole page. F1's overflowing frames at 390; the dialog's states.
+const H = require('./lib.cjs'); const fs = require('fs');
+const AXE = fs.readFileSync(__dirname + '/axe.min.js', 'utf8');
+const build = process.argv[2]; const mode = process.argv[3];
+const axe = async (s, scope) => { await s.page.evaluate(AXE); return s.page.evaluate(async scope => { const r = await axe.run(scope ? { include: [scope] } : document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } }); return { violations: r.violations.map(v => v.id + ' x' + v.nodes.length + ' [' + v.nodes.slice(0, 3).map(n => n.target.join(' ').slice(-70)).join(' ; ') + ']'), passes: r.passes.map(p => p.id), incomplete: r.incomplete.map(v => v.id + ' x' + v.nodes.length) }; }, scope); };
+const brief = (r, keys) => `violations: ${r.violations.length ? r.violations.join(' | ') : 'none'} || of interest passing: ${keys.filter(k => r.passes.includes(k)).join(',') || '-'} || incomplete: ${r.incomplete.join(',') || '-'}`;
+(async () => {
+  if (mode === 'f1') await H.run(build, { w: 390, h: 844 }, async s => {
+    await H.preview(s, 'shadcn');
+    for (const id of ['ex.delete-project-confirmation', 'ex.expense-report-form', 'ex.order-detail-summary', 'ex.notification-preferences']) {
+      await H.show(s, id);
+      const KEYS = ['scrollable-region-focusable', 'aria-allowed-attr', 'aria-allowed-role', 'region', 'landmark-unique', 'aria-roles', 'tabindex', 'nested-interactive'];
+      console.log(`[${build}] ${id} canvas: ` + brief(await axe(s, H.CANVAS), KEYS));
+      const page = await axe(s, null);
+      console.log(`[${build}] ${id} page:   ` + brief(page, KEYS));
+    }
+    // the accessibility tree's view of the frame
+    await H.show(s, 'ex.order-detail-summary');
+    console.log(`[${build}] frame in the accessibility tree: ` + (await s.page.locator(H.CANVAS).ariaSnapshot()).split('\n')[0]);
+    const lm = await s.page.evaluate(() => [...document.querySelectorAll('main,nav,header,footer,aside,[role=region],[role=main],[role=navigation],section[aria-label],section[aria-labelledby]')].map(e => (e.getAttribute('role') || e.tagName.toLowerCase()) + ':' + (e.getAttribute('aria-label') || '')));
+    console.log(`[${build}] landmarks: ` + lm.join(' | '));
+  });
+  if (mode === 'dlg') await H.run(build, { w: 1440, h: 900 }, async s => {
+    await H.preview(s, 'shadcn');
+    const KEYS = ['aria-dialog-name', 'aria-valid-attr-value', 'button-name', 'aria-allowed-attr', 'duplicate-id-aria', 'label', 'select-name', 'color-contrast'];
+    for (const id of ['ex.invite-teammates-dialog', 'ex.expense-report-form', 'ex.delete-project-confirmation', 'ex.notification-preferences', 'ex.order-detail-summary', 'ex.customer-context-sheet', 'ex.import-run-status']) {
+      const canvas = await H.show(s, id);
+      console.log(`[${build}] ${id}: ` + brief(await axe(s, H.CANVAS), KEYS));
+      if (id === 'ex.invite-teammates-dialog' && await canvas.getByRole('button', { name: 'Cancel', exact: true }).count()) {
+        await canvas.getByRole('button', { name: 'Cancel', exact: true }).click();
+        console.log(`[${build}] ${id} dismissed: ` + brief(await axe(s, H.CANVAS), KEYS));
+        await canvas.getByRole('button', { name: 'Invite people', exact: true }).click();
+        console.log(`[${build}] ${id} reopened: ` + brief(await axe(s, H.CANVAS), KEYS));
+      }
+    }
+  });
+})();

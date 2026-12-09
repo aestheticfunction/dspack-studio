@@ -14,7 +14,7 @@
  * comparison to docs/repositioning/p2b/evidence/.
  */
 import AxeBuilder from "@axe-core/playwright";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { inflateSync } from "node:zlib";
 import { expect, test, type Browser, type Locator, type Page } from "@playwright/test";
 import { approvePackagedFor } from "./a2ui-version";
@@ -215,17 +215,17 @@ async function chooseExample(page: Page, scenario: string) {
 }
 
 /**
- * The one difference between the versions the corpus shows, explained, never hidden. A component reference nested in
- * a property (shadcn/ui Tabs' `sections[].child`) reaches a render as the authored id at 0.9.1 and, at 1.0, as the
- * resolved child's node id (`a2ui-nN`): @a2ui/web_core 0.16.1's 1.0 loader knows from the catalog schema that it is
- * a reference and resolves it. buildChild renders either, so drawing is unaffected; only a render that prints the
- * value shows it. In this corpus that is the wireframe fallback (shadcn/ui Tabs is not native): it prints each
- * section's reference as text. Normalized here to CHILD in both versions, so the rest of the DOM must still match.
+ * A component reference nested in a property (shadcn/ui Tabs' `sections[].child`) reaches a render as the authored id at
+ * 0.9.1 and, at 1.0, as the resolved child's node id (`a2ui-nN`): @a2ui/web_core 0.16.1's 1.0 loader knows from the
+ * catalog schema that it is a reference and resolves it. Only at 1.0 can buildChild draw it: 0.9.1's loader makes no
+ * node for it. The application's wireframe fallback prints each section's reference as text, so its two versions
+ * differ there. The corpus draws with the workspace's registry, whose wireframe (the V5 review, condition V3:
+ * experimental/workspace/honest-wireframe.ts) prints no reference and, since only one version could, draws none: the
+ * shadcn/ui settings screen is held to the same DOM and pixels at both versions, as every other surface is.
  */
-const NESTED_CHILD_REFERENCES = new Set(["shadcn:ex.project-workspace-panels"]);
 
 /**
- * The second explained difference: a component the surface marks hidden. Both versions put aria-hidden on the
+ * The one explained difference: a component the surface marks hidden. Both versions put aria-hidden on the
  * component's own element (the Spinner's status element, the Skeleton's placeholder: this renderer's mapping). At 1.0,
  * @a2ui/web_core's host accessibility binding also marks the component's host element (a display: contents wrapper)
  * aria-hidden and inert, from `@accessibility.hidden`. The accessibility tree is the same (hidden), and nothing on
@@ -233,15 +233,6 @@ const NESTED_CHILD_REFERENCES = new Set(["shadcn:ex.project-workspace-panels"]);
  */
 const HOST_HIDDEN = new Set(["shadcn:probe.spinner-hidden", "shadcn:probe.skeleton-hidden"]);
 const withoutHostHidden = (dom: string) => dom.replace(/(<a2ui-react-[a-z-]+) aria-hidden="true" inert=""/g, "$1");
-function childIdsOf(reference: string, surface: string): string[] {
-  const emitted = JSON.parse(readFileSync(`apps/composer/app/demo/generated/emit.${reference}.json`, "utf8")) as { surfaces: Array<{ name: string; messages?: Array<{ updateComponents?: { components: Array<{ id: string }> } }> }> };
-  return (emitted.surfaces.find((x) => x.name === surface)?.messages ?? []).flatMap((m) => m.updateComponents?.components ?? []).map((c) => c.id);
-}
-function normalizeChildReferences(dom: string, ids: string[]): string {
-  const alternatives = [...ids.map((i) => i.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), "a2ui-n\\d+"].join("|");
-  return dom.replace(new RegExp(`(title="|>)(${alternatives})(["<])`, "g"), "$1CHILD$3");
-}
-
 const comparisons: Array<Record<string, unknown>> = [];
 test.afterAll(() => {
   if (!SHOTS) return;
@@ -396,14 +387,6 @@ test.describe("the reference corpus, 0.9.1 and 1.0", () => {
         if (a === "casualty" || b === "casualty") {
           expect(b, name).toBe(a);
           comparisons.push({ kind: "corpus", reference, surface: name, casualty: true });
-          continue;
-        }
-        if (NESTED_CHILD_REFERENCES.has(`${reference}:${name}`)) {
-          // The explained difference (see NESTED_CHILD_REFERENCES): it exists, and it is the only one.
-          expect(b.dom, name).not.toBe(a.dom);
-          const ids = childIdsOf(reference, name);
-          expect(normalizeChildReferences(b.dom, ids), name).toBe(normalizeChildReferences(a.dom, ids));
-          comparisons.push({ kind: "corpus", reference, surface: name, width: 1280, sameDom: false, explained: "nested child references: the authored id at 0.9.1, the resolved node id at 1.0; printed as text by the wireframe fallback only" });
           continue;
         }
         const hostHidden = HOST_HIDDEN.has(`${reference}:${name}`);

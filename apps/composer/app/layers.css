@@ -1,0 +1,13 @@
+/*
+ * The stylesheet's cascade-layer order, declared once, before any sheet that uses a layer.
+ *
+ * shadcn/ui's compiled sheet declares `properties`, `theme` and `utilities`; Astryx's `reset.css` declares `reset` and
+ * `astryx.css` declares `astryx-base`. A layer's place is fixed by its first declaration, so importing shadcn/ui's
+ * sheet first used to give `properties < theme < utilities < reset < astryx-base`: Astryx's reset outranked every
+ * shadcn/ui utility on a shadcn/ui canvas (borders, fills, padding, type size and weight). This names the five layers
+ * that exist and moves only `utilities` last. `properties`, Tailwind's fallback values for browsers without
+ * `@property`, stays first, below the utilities that set them. Unlayered sheets (the application's chrome, and the
+ * experimental package's prefixed utilities) are unaffected: they outrank every layer either way.
+ * docs/repositioning/d1-publication/layer-order/LAYER-ORDER.md
+ */
+@layer properties, theme, reset, astryx-base, utilities;

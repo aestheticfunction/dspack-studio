@@ -1,0 +1,78 @@
+M2: never dismissed: the close control and Escape do nothing. Replaced in DialogRender.tsx: if (!hasTrigger) return;
+    moveFocus.current = "trigger";
+  ✓  1 [composer-product] › e2e/composer-dialog-rendering.spec.ts:44:1 › the invitation dialog draws its trigger, description, close control and action, each named (1.3s)
+  ✓  2 [composer-product] › e2e/composer-dialog-rendering.spec.ts:60:1 › the dialog's action is its own: Send invitations dispatches send_invitations; the close control dispatches nothing (1.4s)
+  ✘  3 [composer-product] › e2e/composer-dialog-rendering.spec.ts:70:1 › keyboard and dismissal: Cancel and Escape close the dialog and return focus to the trigger, which opens it again (6.3s)
+  ✓  4 [composer-product] › e2e/composer-dialog-rendering.spec.ts:115:1 › a journey moves on through the dialog's own action (1.5s)
+  ✓  5 [composer-product] › e2e/composer-dialog-rendering.spec.ts:150:1 › emphasis: a button the catalog calls default is not drawn as the primary one (1.4s)
+  ✓  6 [composer-product] › e2e/composer-dialog-rendering.spec.ts:167:1 › the confirmation is unchanged: its trigger, cancel and confirm, and the confirm's action (1.3s)
+  1) [composer-product] › e2e/composer-dialog-rendering.spec.ts:70:1 › keyboard and dismissal: Cancel and Escape close the dialog and return focus to the trigger, which opens it again 
+    Error: expect(locator).toBeHidden() failed
+  1 failed
+  5 passed (14.6s)
+
+M3: the trigger of an open dialog leaves focus where it is. Replaced in DialogRender.tsx: if (open) return focusPanel();
+  ✓  1 [composer-product] › e2e/composer-dialog-rendering.spec.ts:44:1 › the invitation dialog draws its trigger, description, close control and action, each named (1.4s)
+  ✓  2 [composer-product] › e2e/composer-dialog-rendering.spec.ts:60:1 › the dialog's action is its own: Send invitations dispatches send_invitations; the close control dispatches nothing (1.6s)
+  ✘  3 [composer-product] › e2e/composer-dialog-rendering.spec.ts:70:1 › keyboard and dismissal: Cancel and Escape close the dialog and return focus to the trigger, which opens it again (6.5s)
+  ✓  4 [composer-product] › e2e/composer-dialog-rendering.spec.ts:115:1 › a journey moves on through the dialog's own action (1.6s)
+  ✓  5 [composer-product] › e2e/composer-dialog-rendering.spec.ts:150:1 › emphasis: a button the catalog calls default is not drawn as the primary one (1.5s)
+  ✓  6 [composer-product] › e2e/composer-dialog-rendering.spec.ts:167:1 › the confirmation is unchanged: its trigger, cancel and confirm, and the confirm's action (1.4s)
+  1) [composer-product] › e2e/composer-dialog-rendering.spec.ts:70:1 › keyboard and dismissal: Cancel and Escape close the dialog and return focus to the trigger, which opens it again 
+    Error: expect(locator).toBeFocused() failed
+  1 failed
+  5 passed (15.5s)
+
+M6: dismissing leaves focus nowhere: it is not returned to the trigger. Replaced in DialogRender.tsx: if (to === "trigger") trigger.current?.focus();
+  ✓  1 [composer-product] › e2e/composer-dialog-rendering.spec.ts:44:1 › the invitation dialog draws its trigger, description, close control and action, each named (1.4s)
+  ✓  2 [composer-product] › e2e/composer-dialog-rendering.spec.ts:60:1 › the dialog's action is its own: Send invitations dispatches send_invitations; the close control dispatches nothing (1.5s)
+  ✘  3 [composer-product] › e2e/composer-dialog-rendering.spec.ts:70:1 › keyboard and dismissal: Cancel and Escape close the dialog and return focus to the trigger, which opens it again (6.3s)
+  ✓  4 [composer-product] › e2e/composer-dialog-rendering.spec.ts:115:1 › a journey moves on through the dialog's own action (1.6s)
+  ✓  5 [composer-product] › e2e/composer-dialog-rendering.spec.ts:150:1 › emphasis: a button the catalog calls default is not drawn as the primary one (1.5s)
+  ✓  6 [composer-product] › e2e/composer-dialog-rendering.spec.ts:167:1 › the confirmation is unchanged: its trigger, cancel and confirm, and the confirm's action (1.3s)
+  1) [composer-product] › e2e/composer-dialog-rendering.spec.ts:70:1 › keyboard and dismissal: Cancel and Escape close the dialog and return focus to the trigger, which opens it again 
+    Error: expect(locator).toBeFocused() failed
+  1 failed
+  5 passed (15.2s)
+
+M1: no footer: the dialog's actions are not built. Replaced in DialogRender.tsx: {props.footer ? buildChild(props.footer) : null}
+  ✘  1 [composer-product] › e2e/composer-dialog-rendering.spec.ts:44:1 › the invitation dialog draws its trigger, description, close control and action, each named (6.2s)
+  ✘  2 [composer-product] › e2e/composer-dialog-rendering.spec.ts:60:1 › the dialog's action is its own: Send invitations dispatches send_invitations; the close control dispatches nothing (30.0s)
+  ✘  3 [composer-product] › e2e/composer-dialog-rendering.spec.ts:70:1 › keyboard and dismissal: Cancel and Escape close the dialog and return focus to the trigger, which opens it again (6.3s)
+  ✘  4 [composer-product] › e2e/composer-dialog-rendering.spec.ts:115:1 › a journey moves on through the dialog's own action (30.1s)
+  ✘  5 [composer-product] › e2e/composer-dialog-rendering.spec.ts:150:1 › emphasis: a button the catalog calls default is not drawn as the primary one (30.0s)
+  ✓  6 [composer-product] › e2e/composer-dialog-rendering.spec.ts:167:1 › the confirmation is unchanged: its trigger, cancel and confirm, and the confirm's action (1.3s)
+  1) [composer-product] › e2e/composer-dialog-rendering.spec.ts:44:1 › the invitation dialog draws its trigger, description, close control and action, each named 
+    Error: expect(locator).toHaveText(expected) failed
+  2) [composer-product] › e2e/composer-dialog-rendering.spec.ts:60:1 › the dialog's action is its own: Send invitations dispatches send_invitations; the close control dispatches nothing 
+  3) [composer-product] › e2e/composer-dialog-rendering.spec.ts:70:1 › keyboard and dismissal: Cancel and Escape close the dialog and return focus to the trigger, which opens it again 
+    Error: expect(locator).toBeFocused() failed
+  4) [composer-product] › e2e/composer-dialog-rendering.spec.ts:115:1 › a journey moves on through the dialog's own action 
+  5) [composer-product] › e2e/composer-dialog-rendering.spec.ts:150:1 › emphasis: a button the catalog calls default is not drawn as the primary one 
+  5 failed
+  1 passed (1.8m)
+
+M4: a `default` button drawn as the primary one again. Replaced in ButtonRender.tsx: default: "outline",
+  ✓  1 [composer-product] › e2e/composer-dialog-rendering.spec.ts:44:1 › the invitation dialog draws its trigger, description, close control and action, each named (1.4s)
+  ✓  2 [composer-product] › e2e/composer-dialog-rendering.spec.ts:60:1 › the dialog's action is its own: Send invitations dispatches send_invitations; the close control dispatches nothing (1.4s)
+  ✓  3 [composer-product] › e2e/composer-dialog-rendering.spec.ts:70:1 › keyboard and dismissal: Cancel and Escape close the dialog and return focus to the trigger, which opens it again (1.4s)
+  ✓  4 [composer-product] › e2e/composer-dialog-rendering.spec.ts:115:1 › a journey moves on through the dialog's own action (1.5s)
+  ✘  5 [composer-product] › e2e/composer-dialog-rendering.spec.ts:150:1 › emphasis: a button the catalog calls default is not drawn as the primary one (1.3s)
+  ✓  6 [composer-product] › e2e/composer-dialog-rendering.spec.ts:167:1 › the confirmation is unchanged: its trigger, cancel and confirm, and the confirm's action (1.5s)
+  1) [composer-product] › e2e/composer-dialog-rendering.spec.ts:150:1 › emphasis: a button the catalog calls default is not drawn as the primary one 
+  1 failed
+  5 passed (10.3s)
+
+M5: the description is not the dialog's accessible description. Replaced in DialogRender.tsx: aria-describedby={hasDescription ? descriptionId : undefined}
+  ✘  1 [composer-product] › e2e/composer-dialog-rendering.spec.ts:44:1 › the invitation dialog draws its trigger, description, close control and action, each named (6.4s)
+  ✓  2 [composer-product] › e2e/composer-dialog-rendering.spec.ts:60:1 › the dialog's action is its own: Send invitations dispatches send_invitations; the close control dispatches nothing (1.3s)
+  ✓  3 [composer-product] › e2e/composer-dialog-rendering.spec.ts:70:1 › keyboard and dismissal: Cancel and Escape close the dialog and return focus to the trigger, which opens it again (1.3s)
+  ✓  4 [composer-product] › e2e/composer-dialog-rendering.spec.ts:115:1 › a journey moves on through the dialog's own action (1.4s)
+  ✓  5 [composer-product] › e2e/composer-dialog-rendering.spec.ts:150:1 › emphasis: a button the catalog calls default is not drawn as the primary one (1.2s)
+  ✓  6 [composer-product] › e2e/composer-dialog-rendering.spec.ts:167:1 › the confirmation is unchanged: its trigger, cancel and confirm, and the confirm's action (1.2s)
+  1) [composer-product] › e2e/composer-dialog-rendering.spec.ts:44:1 › the invitation dialog draws its trigger, description, close control and action, each named 
+    Error: expect(locator).toHaveAccessibleDescription(expected) failed
+  1 failed
+  5 passed (14.4s)
+
+DONE

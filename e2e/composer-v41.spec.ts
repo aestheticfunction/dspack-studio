@@ -228,6 +228,12 @@ test.describe("K4: Build and Compositions are connected", () => {
     await page.getByTestId("build-tour-start").click();
     await page.getByTestId("build-run").click();
     await expect(page.getByTestId("build-tour")).toHaveAttribute("data-step", "2", { timeout: 30_000 });
+    // The V5 review, V1: the card names the result's button by its own words, never the older "Accept".
+    const tour = page.getByTestId("build-tour");
+    await expect(tour).toContainText("Look at the result", { timeout: 30_000 });
+    await expect(tour).not.toContainText(/accept/i);
+    const keep = page.getByTestId("build-accept-1");
+    if (await keep.isVisible()) await expect(tour).toContainText(`press “${(await keep.textContent())!.trim()}”`);
     const next = page.getByTestId("build-tour-next");
     if (await next.isVisible()) await next.click();
     else await page.getByTestId("build-accept-1").click();
@@ -247,7 +253,8 @@ test.describe("K4: Build and Compositions are connected", () => {
     await page.getByTestId("nav-compositions").click();
     await page.getByTestId("new-composition-open").click();
     await page.getByRole("tab", { name: "From a block" }).click();
-    await expect(page.getByTestId("from-block-empty")).toContainText("model");
+    await expect(page.getByTestId("from-block-empty")).not.toContainText(/model/i); // V5 (criterion 16): it says when blocks are offered instead
+    await expect(page.getByTestId("from-block-empty")).toContainText("interface blocks beta");
   });
 });
 
@@ -313,12 +320,12 @@ test.describe("K5: a new result comes into view and takes focus", () => {
 });
 
 test.describe("Refinements", () => {
-  test("Build's views are a named landmark, and its controls are 44 px on a phone", async ({ page }) => {
+  test("Build's controls are 44 px on a phone, and it has no toolbar of older views (the V5 review, V1)", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await start(page);
     await newProject(page, "Targets");
-    await expect(page.getByRole("navigation", { name: "Build views" })).toBeVisible();
-    for (const id of ["nav-create", "build-kind-screen", "build-kind-flow", "build-model", "build-settings", "availability-settings"]) {
+    await expect(page.getByRole("navigation", { name: "Build views" })).toHaveCount(0);
+    for (const id of ["build-kind-screen", "build-kind-flow", "build-model", "build-settings", "availability-settings"]) {
       const box = await page.getByTestId(id).boundingBox();
       expect(box!.height, `${id} is at least 44 px tall`).toBeGreaterThanOrEqual(44);
     }

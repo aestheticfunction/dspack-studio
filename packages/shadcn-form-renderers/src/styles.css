@@ -14,12 +14,14 @@
  * - Every class is prefixed `sf:`. A Tailwind utility applies to any element with its class name, so an unprefixed
  *   `.bg-primary` here would also restyle the existing Button and Select renders on the same canvas. Prefixed, this
  *   sheet styles only this package's elements.
- * - Its utilities are not in a cascade layer. Composer's application loads shadcn-renderers' stylesheet (whose
- *   utilities are in `@layer utilities`) before Astryx's reset (in `@layer reset`), so the reset's layer comes later
- *   and wins: `:where(*){border:0 solid}` and `:where(button){background-color:transparent}` override every layered
- *   utility on the canvas. Unlayered, these utilities win over every layer, and their single-class selectors win over
- *   the application's own unlayered element rules. The default stylesheet's ordering, which also affects the existing
- *   Button, Select and Card renders, is a separate, production decision (docs/repositioning/d1-publication/c5/C5-RECORD.md).
+ * - Its utilities are not in a cascade layer. When this sheet was written, Composer's application declared
+ *   shadcn-renderers' `utilities` layer before Astryx's `reset`, so the reset won over every layered utility on the
+ *   canvas (`:where(*){border:0 solid}`, `:where(button){background-color:transparent}`); unlayered, these utilities won
+ *   over every layer, and their single-class selectors over the application's own unlayered element rules. The
+ *   application now declares `utilities` last (apps/composer/app/layers.css;
+ *   docs/repositioning/d1-publication/layer-order/LAYER-ORDER.md), so layered utilities win there too. These stay
+ *   unlayered, as they were: whether the two packages share one layered sheet is the renderer consolidation's decision,
+ *   not the layer-order correction's.
  */
 @import "tailwindcss/theme.css" layer(theme) prefix(sf);
 @import "tailwindcss/utilities.css";

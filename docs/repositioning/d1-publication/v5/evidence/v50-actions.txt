@@ -1,0 +1,36 @@
+V5.0 action survey of the reference examples, at d6addab (main 90bb018 + #173).
+Each example of packages/contracts/{shadcn-v3,astryx}.dspack.json is emitted with composer-core's projectEmit and its
+profile; every Button and AlertDialog is read for its action name and its words. Scripts: v50-buttons.mts, v50-actions.mts, v50-dialog.mts.
+
+== buttons
+shadcn-v3 ex.workspace-members-directory REFUSED component 'pagination' is a declared casualty (cannot-represent) of the 'shadcn/
+shadcn-v3 ex.docs-article-trail REFUSED component 'breadcrumb' is a declared casualty (cannot-represent) of the 'shadcn/
+shadcn-v3 ex.usage-help-affordances REFUSED component 'tooltip' is a declared casualty (cannot-represent) of the 'shadcn/ui 
+shadcn-v3 surfaces emitted 11 buttons 10 without action 0 actions sent by >1 button 0
+astryx surfaces emitted 6 buttons 12 without action 0 actions sent by >1 button 0
+
+== actions
+shadcn-v3 ex.delete-account-confirmation AlertDialog:delete_account=“”
+shadcn-v3 ex.delete-project-confirmation Button:cancel=“Cancel” | AlertDialog:delete_project_and_all_data=“”
+shadcn-v3 ex.support-ticket-queue (no actions)
+shadcn-v3 ex.expense-report-form Button:save_draft=“Save draft” | Button:submit_for_approval=“Submit for approval”
+shadcn-v3 ex.notification-preferences Button:restore_defaults=“Restore defaults”
+shadcn-v3 ex.order-detail-summary Button:download_invoice=“Download invoice” | Button:start_a_return=“Start a return”
+shadcn-v3 ex.invite-teammates-dialog Button:send_invitations=“Send invitations”
+shadcn-v3 ex.project-workspace-panels (no actions)
+shadcn-v3 ex.customer-context-sheet Button:open_full_profile=“Open full profile”
+shadcn-v3 ex.import-run-status Button:pause_import=“Pause import” | Button:retry_rejected_rows=“Retry rejected rows”
+shadcn-v3 ex.orders-table-loading (no actions)
+astryx ex.delete-project-confirmation Button:button=“Delete project” | AlertDialog:alert_dialog=“”
+astryx ex.book-consultation Button:slot_0900=“9:00” | Button:slot_1030=“10:30” | Button:slot_1400=“14:00” | Button:confirm=“Confirm booking” | Button:cancel=“Start over”
+astryx ex.recipe-creator Button:servings_down=“Fewer servings” | Button:servings_up=“More servings” | Button:apply_constraint=“Apply constraint” | Button:regenerate=“Regenerate recipe”
+astryx ex.support-ticket-triage (no actions)
+astryx ex.signup-basic Button:submit=“Create account”
+astryx ex.plan-comparison Button:choose=“Choose plan”
+
+== dialog
+{"id":"button","component":"Button","variant":"default","child":"button_label","action":{"event":{"name":"cancel","context":{}}}}
+{"id":"alertdialog","component":"AlertDialog","triggerLabel":"Delete project","title":"Delete Northwind Checkout?","description":"The project, its three environments, and every deploy log are deleted immediately. Anyone with a link to a preview deploy will get a 404.","cancelLabel":"Keep project","confirmLabel":"Delete project and all data","action":{"event":{"name":"delete_project_and_all_data","context":{}}}}
+
+Note: the 'actions' listing prints an AlertDialog's words as empty because it reads text children only; its words are
+its confirmLabel, shown by the 'dialog' listing ("Delete project and all data").

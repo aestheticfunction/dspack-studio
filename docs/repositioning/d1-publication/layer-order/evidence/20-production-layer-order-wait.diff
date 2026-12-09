@@ -1,0 +1,3 @@
+99a100,101
+>   // Against production only: the availability line arrives once /api/models answers over the network.
+>   await expect(page.getByTestId("availability-hub")).toBeVisible({ timeout: 30_000 });

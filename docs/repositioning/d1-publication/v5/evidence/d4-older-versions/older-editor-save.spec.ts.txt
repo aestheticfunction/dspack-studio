@@ -1,0 +1,55 @@
+/**
+ * D4's older-version path 1, in the interface: an older default build (main before D4) loads a journey whose steps
+ * carry sentences, then saves it from its legacy flow editor. Run, as a temporary file, against that build. Expected:
+ * loading rewrites nothing; the save drops the step sentences and keeps every other field.
+ */
+import { expect, test } from "@playwright/test";
+import { buildAndAccept, newProject } from "./support/composer-browser";
+
+test("an older build's legacy editor save drops only the step sentences", async ({ page }) => {
+  await page.goto("/");
+  await newProject(page, "shadcn", "Older build");
+  await buildAndAccept(page, "record-detail", "show one order in full detail");
+  await page.getByTestId("nav-preview").click();
+  await page.getByTestId("new-flow").click();
+  await page.getByTestId("flow-name").fill("Order walkthrough");
+  await page.getByTestId("flow-step-surface").selectOption("ex.chat-1");
+  await page.getByTestId("flow-add-step").click();
+  await page.getByTestId("flow-save").click();
+  await expect(page.getByTestId("flow-editor")).toHaveCount(0);
+
+  const key = (await page.evaluate(() => Object.keys(localStorage).find((k) => k.startsWith("composer.project.flows."))))!;
+  // The journey as a D4 build would store it: two steps, each with a sentence, and every older optional field.
+  const stored = {
+    id: "flow.flow-1",
+    name: "Order walkthrough",
+    description: "Review the order, then finish.",
+    steps: [
+      { id: "step.review", title: "Review the order", surfaceId: "ex.chat-1", description: "Check the order before it ships.", advanceOn: ["confirm"], on: [{ event: "confirm", to: "step.done" }] },
+      { id: "step.done", title: "Done", surfaceId: "ex.chat-1", description: "", terminal: true },
+    ],
+  };
+  await page.evaluate(([k, f]) => localStorage.setItem(k as string, JSON.stringify([f])), [key, stored] as const);
+  await page.reload();
+  await expect(page.getByTestId("build-prompt")).toBeVisible();
+  await page.getByTestId("nav-preview").click();
+  await page.getByTestId("flow-flow.flow-1").click();
+  // Loading alone rewrites nothing.
+  expect(JSON.parse((await page.evaluate((k) => localStorage.getItem(k), key))!)).toEqual([stored]);
+
+  await page.getByTestId("flow-edit-flow.flow-1").click();
+  await page.getByTestId("flow-step-title-0").fill("Review the order in full");
+  await page.getByTestId("flow-save").click();
+  await expect(page.getByTestId("flow-editor")).toHaveCount(0);
+  const saved = JSON.parse((await page.evaluate((k) => localStorage.getItem(k), key))!);
+  console.log("saved:", JSON.stringify(saved));
+  expect(saved).toEqual([
+    {
+      ...stored,
+      steps: [
+        { id: "step.review", title: "Review the order in full", surfaceId: "ex.chat-1", advanceOn: ["confirm"], on: [{ event: "confirm", to: "step.done" }] },
+        { id: "step.done", title: "Done", surfaceId: "ex.chat-1", terminal: true },
+      ],
+    },
+  ]);
+});

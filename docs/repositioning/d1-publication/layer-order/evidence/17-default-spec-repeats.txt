@@ -1,0 +1,46 @@
+# The default spec at 7d2f846 (13 tests, the 8 controls included): 39 passed (3 repeats). pnpm exec playwright test --config playwright.composer-smoke.config.ts --project=composer-product e2e/composer-layer-order.spec.ts --repeat-each 3
+----
+
+
+Running 39 tests using 2 workers
+
+[1/39] [composer-product] › e2e/composer-layer-order.spec.ts:34:1 › the document declares the five layers in the corrected order
+[2/39] [composer-product] › e2e/composer-layer-order.spec.ts:34:1 › the document declares the five layers in the corrected order
+[3/39] [composer-product] › e2e/composer-layer-order.spec.ts:40:1 › shadcn/ui's utilities draw a text field, a button, a card and its heading as shadcn/ui specifies
+[4/39] [composer-product] › e2e/composer-layer-order.spec.ts:40:1 › shadcn/ui's utilities draw a text field, a button, a card and its heading as shadcn/ui specifies
+[5/39] [composer-product] › e2e/composer-layer-order.spec.ts:76:1 › the layer order changes shadcn/ui's canvas and nothing else on a shadcn/ui page
+[6/39] [composer-product] › e2e/composer-layer-order.spec.ts:76:1 › the layer order changes shadcn/ui's canvas and nothing else on a shadcn/ui page
+[7/39] [composer-product] › e2e/composer-layer-order.spec.ts:96:1 › the layer order changes nothing on Projects or on an Astryx surface in Preview
+[8/39] [composer-product] › e2e/composer-layer-order.spec.ts:96:1 › the layer order changes nothing on Projects or on an Astryx surface in Preview
+[9/39] [composer-product] › e2e/composer-layer-order.spec.ts:122:1 › the @supports fallback path, emulated, leaves shadcn/ui's canvas as drawn: properties stays below utilities
+[10/39] [composer-product] › e2e/composer-layer-order.spec.ts:122:1 › the @supports fallback path, emulated, leaves shadcn/ui's canvas as drawn: properties stays below utilities
+[11/39] [composer-product] › e2e/composer-layer-order.spec.ts:183:1 › L1: the comparison restyles a page that nothing else restyles
+[12/39] [composer-product] › e2e/composer-layer-order.spec.ts:183:1 › L1: the comparison restyles a page that nothing else restyles
+[13/39] [composer-product] › e2e/composer-layer-order.spec.ts:190:1 › L2: every comparison proves, with a canary, that the order took effect and was undone
+[14/39] [composer-product] › e2e/composer-layer-order.spec.ts:190:1 › L2: every comparison proves, with a canary, that the order took effect and was undone
+[15/39] [composer-product] › e2e/composer-layer-order.spec.ts:196:1 › L2: the comparison fails, and says why, when its order never takes effect
+[16/39] [composer-product] › e2e/composer-layer-order.spec.ts:196:1 › L2: the comparison fails, and says why, when its order never takes effect
+[17/39] [composer-product] › e2e/composer-layer-order.spec.ts:201:1 › L2: the comparison fails, and says why, when the shipped order is not restored
+[18/39] [composer-product] › e2e/composer-layer-order.spec.ts:201:1 › L2: the comparison fails, and says why, when the shipped order is not restored
+[19/39] [composer-product] › e2e/composer-layer-order.spec.ts:206:1 › L3 and L4: a value that moves on its own is reported, not counted, and the cascade's change on the same element still is
+[20/39] [composer-product] › e2e/composer-layer-order.spec.ts:206:1 › L3 and L4: a value that moves on its own is reported, not counted, and the cascade's change on the same element still is
+[21/39] [composer-product] › e2e/composer-layer-order.spec.ts:220:1 › L4: emulating the shipped order itself counts nothing
+[22/39] [composer-product] › e2e/composer-layer-order.spec.ts:220:1 › L4: emulating the shipped order itself counts nothing
+[23/39] [composer-product] › e2e/composer-layer-order.spec.ts:228:1 › L3: a value that moves on its own fails the comparison unless its element is named as moving, and only for its size
+[24/39] [composer-product] › e2e/composer-layer-order.spec.ts:228:1 › L3: a value that moves on its own fails the comparison unless its element is named as moving, and only for its size
+[25/39] [composer-product] › e2e/composer-layer-order.spec.ts:235:1 › the comparison fails, and says what, when the page adds or removes elements while it is read
+[26/39] [composer-product] › e2e/composer-layer-order.spec.ts:235:1 › the comparison fails, and says what, when the page adds or removes elements while it is read
+[27/39] [composer-product] › e2e/composer-layer-order.spec.ts:34:1 › the document declares the five layers in the corrected order
+[28/39] [composer-product] › e2e/composer-layer-order.spec.ts:40:1 › shadcn/ui's utilities draw a text field, a button, a card and its heading as shadcn/ui specifies
+[29/39] [composer-product] › e2e/composer-layer-order.spec.ts:76:1 › the layer order changes shadcn/ui's canvas and nothing else on a shadcn/ui page
+[30/39] [composer-product] › e2e/composer-layer-order.spec.ts:96:1 › the layer order changes nothing on Projects or on an Astryx surface in Preview
+[31/39] [composer-product] › e2e/composer-layer-order.spec.ts:122:1 › the @supports fallback path, emulated, leaves shadcn/ui's canvas as drawn: properties stays below utilities
+[32/39] [composer-product] › e2e/composer-layer-order.spec.ts:183:1 › L1: the comparison restyles a page that nothing else restyles
+[33/39] [composer-product] › e2e/composer-layer-order.spec.ts:190:1 › L2: every comparison proves, with a canary, that the order took effect and was undone
+[34/39] [composer-product] › e2e/composer-layer-order.spec.ts:196:1 › L2: the comparison fails, and says why, when its order never takes effect
+[35/39] [composer-product] › e2e/composer-layer-order.spec.ts:201:1 › L2: the comparison fails, and says why, when the shipped order is not restored
+[36/39] [composer-product] › e2e/composer-layer-order.spec.ts:206:1 › L3 and L4: a value that moves on its own is reported, not counted, and the cascade's change on the same element still is
+[37/39] [composer-product] › e2e/composer-layer-order.spec.ts:220:1 › L4: emulating the shipped order itself counts nothing
+[38/39] [composer-product] › e2e/composer-layer-order.spec.ts:228:1 › L3: a value that moves on its own fails the comparison unless its element is named as moving, and only for its size
+[39/39] [composer-product] › e2e/composer-layer-order.spec.ts:235:1 › the comparison fails, and says what, when the page adds or removes elements while it is read
+  39 passed (20.5s)

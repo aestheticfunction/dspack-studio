@@ -1,0 +1,7 @@
+# Focused regressions on F1's final code (local, Chromium).
+## Default build: the Composer smoke and product suites (playwright.composer-smoke.config.ts), F1's spec among them
+  ✓   5 [composer-smoke] › e2e/composer-prod-smoke.spec.ts:86:1 › every turn states what it cost: scripted makes no model call; a failed hosted turn still shows its tokens (1.7s)
+  74 passed (1.2m)
+
+## Experimental build: composer-c5, composer-blocks-a11y, composer-v4, composer-v41, composer-renderer-fidelity, composer-p2b, composer-layer-order-workspace, composer-v2-stage, composer-v3-toolbar
+  109 passed (4.9m)

@@ -1,0 +1,6 @@
+[mainx] opened: {"corpusShown":true,"dialogShown":true,"focus":"BODY:(self.__next_f=sel"}
+[mainx] no close control drawn (main)
+[mainx] Escape with focus in the dialog body: {"corpusShown":true,"dialogShown":true,"focus":"SELECT:Member — can read "}
+[combox] opened: {"corpusShown":true,"dialogShown":true,"focus":"BODY:(self.__next_f=sel"}
+[combox] Escape with focus on Send invitations: {"corpusShown":true,"dialogShown":false,"focus":"BUTTON:Invite people"}
+[combox] second Escape, focus on the trigger, dialog dismissed: {"corpusShown":true,"dialogShown":false,"focus":"BUTTON:Invite people"}

@@ -18,7 +18,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { openSample, openVersionMenu } from "./workspace";
+import { openOlderPage, openSample, openVersionMenu, showOlderPages } from "./workspace";
 
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"];
@@ -60,7 +60,7 @@ const focusableInside = (page: Page, selector: string) =>
   }, selector);
 
 test.describe("A: three places in a project", () => {
-  test("the bar has Build, Compositions and Design system; Build's and Design system's views are reached from their own toolbars, and every route resolves", async ({ page }) => {
+  test("the bar has Build, Compositions and Design system; Design system's views are reached from its toolbar, Build's older pages from its Technical details, and every route resolves", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await start(page);
     await newProject(page, "Places");
@@ -71,25 +71,25 @@ test.describe("A: three places in a project", () => {
     await expect(bar(page)).toHaveAttribute("data-rows", "1");
     await expect(page.getByTestId("nav-build")).toHaveAttribute("aria-current", "page");
 
-    // Build's toolbar sits in the page, not in the bar: it is not a second global row.
-    await expect(placeBar(page)).toHaveAttribute("data-place", "build");
-    expect(await placeBar(page).evaluate((el) => !!el.closest("main") && getComputedStyle(el).position !== "fixed")).toBe(true);
-    const buildViews = placeBar(page).getByRole("navigation", { name: "Build views" }).getByRole("button");
-    await expect(buildViews).toHaveText(["Create", "Surfaces", "Preview", "Flows"]);
-    await expect(page.getByTestId("nav-create")).toHaveAttribute("aria-current", "page");
-    for (const [id, title] of [
-      ["nav-surfaces", "Surfaces"],
-      ["nav-preview", "Preview"],
-      ["nav-flows", "Flows"],
-    ] as const) {
-      await page.getByTestId(id).click();
-      await expect(page.getByTestId(id)).toHaveAttribute("aria-current", "page");
-      await expect(heading(page)).toHaveText(title, { ignoreCase: true });
-      // Build stays the place: its view changed, not where the person is.
-      await expect(page.getByTestId("nav-build")).toHaveAttribute("aria-current", "page");
-    }
-    await page.getByTestId("nav-create").click();
+    // The V5 review, condition V1: Build is one workspace, with no toolbar of older views (Create, Surfaces, Preview,
+    // Flows). Its two older pages that still hold something Build does not show open from the Technical details under
+    // its list, each saying what it is and with its way back; Flows has no link.
+    await expect(placeBar(page)).toHaveCount(0);
+    for (const gone of ["nav-create", "nav-surfaces", "nav-preview", "nav-flows"]) await expect(page.getByTestId(gone)).toHaveCount(0);
     await expect(page.getByTestId("build-prompt")).toBeVisible();
+    for (const [link, title, holds] of [
+      ["bw-open-preview", "Preview", "the renderer and wireframe options"],
+      ["bw-open-surfaces", "Surfaces", "a screen\u2019s text and its scenarios"],
+    ] as const) {
+      await openOlderPage(page, link);
+      await expect(heading(page)).toHaveText(title, { ignoreCase: true });
+      // Build stays the place: the page changed, not where the person is.
+      await expect(page.getByTestId("nav-build")).toHaveAttribute("aria-current", "page");
+      await expect(page.getByTestId("place-older")).toContainText(`is an older page of Build, kept for what Build does not show yet: ${holds}`);
+      await page.getByTestId("place-older-back").click();
+      await expect(page.getByTestId("build-prompt")).toBeVisible();
+    }
+    await expect((await showOlderPages(page)).getByRole("button")).toHaveText(["Open Preview", "Open the surface editor"]);
 
     // Design system opens on Catalog; Governance and Checks are its views.
     await page.getByTestId("nav-design-system").click();
@@ -110,7 +110,7 @@ test.describe("A: three places in a project", () => {
     expect(await new AxeBuilder({ page }).withTags(TAGS).analyze().then((r) => r.violations.map((v) => v.id))).toEqual([]);
   });
 
-  test("on a phone the three places fit without a scrolling row, and Build's views stay reachable", async ({ page }) => {
+  test("on a phone the three places fit without a scrolling row, and Build's older pages stay reachable", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await start(page);
     await newProject(page, "Places on a phone");
@@ -118,7 +118,7 @@ test.describe("A: three places in a project", () => {
     const fits = await nav.evaluate((el) => el.scrollWidth <= el.clientWidth + 1);
     expect(fits, "all three places are visible without scrolling the row").toBe(true);
     for (const id of ["nav-build", "nav-compositions", "nav-design-system"]) await expect(page.getByTestId(id)).toBeInViewport();
-    await page.getByTestId("nav-preview").click();
+    await openOlderPage(page, "bw-open-preview");
     await expect(heading(page)).toHaveText("Preview", { ignoreCase: true });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
@@ -331,6 +331,45 @@ test.describe("C: Build's first run", () => {
     await page.getByTestId("flow-plan-accept").click();
     await expect(page.getByTestId("flow-drive-status")).toContainText("The steps ran", { timeout: 60_000 });
     for (const n of [1, 2, 3]) await expect(page.getByTestId(`build-canvas-${n}`)).toBeVisible();
+  });
+
+  test("accepting a journey's outline keeps each step's goal as its sentence, while the step waits for its screen (D4)", async ({ page }) => {
+    // V5.0 D4: a step's description is seeded from the outline's goal, the words its screen is built from, so the
+    // journey says what a step is for before its screen exists and after. The designer's own words are kept,
+    // trimmed; a goal left empty gives the step no sentence at all. The default build's Build is unchanged.
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    const projectId = await newProject(page, "Step sentences");
+    await page.getByTestId("journey-teammate-onboarding").click();
+    await expect(page.getByTestId("flow-plan-editor")).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByTestId("flow-plan-goal-0")).toHaveValue("a dialog for inviting teammates to the workspace");
+    await page.getByTestId("flow-plan-goal-1").fill("  a settings panel for notification preferences, by channel  ");
+    await page.getByTestId("flow-plan-goal-2").fill("");
+    await page.getByTestId("flow-plan-accept").click();
+    await expect(page.getByTestId("flow-drive-status")).toContainText("The steps ran", { timeout: 60_000 });
+
+    type StoredStep = { title: string; surfaceId: string; description?: string };
+    const stored = () =>
+      page.evaluate((key) => (JSON.parse(localStorage.getItem(key) ?? "[]") as Array<{ steps: StoredStep[] }>)[0]?.steps ?? [], `composer.project.flows.${projectId}`);
+    const steps = await stored();
+    expect(steps.map((s) => s.title)).toEqual(["Invite a teammate", "Notification settings", "The project"]);
+    // A scripted step replays a screen the project already has, so nothing is kept and each step still waits for its
+    // screen: the sentence is what says what it is for. (Binding a kept screen keeps the sentence: app/flows.test.ts.)
+    for (const s of steps) expect(s.surfaceId).toBe("");
+    expect(steps.map((s) => (Object.hasOwn(s, "description") ? s.description : null))).toEqual([
+      "a dialog for inviting teammates to the workspace",
+      "a settings panel for notification preferences, by channel",
+      null,
+    ]);
+    // A reload reads the journey back through the browser's own parser: the sentences survive it.
+    await page.reload();
+    await expect(bar(page)).toHaveAttribute("data-settled", "true");
+    expect((await stored()).map((s) => s.description ?? null)).toEqual([
+      "a dialog for inviting teammates to the workspace",
+      "a settings panel for notification preferences, by channel",
+      null,
+    ]);
   });
 
   test("the introduction can be put away and brought back, on this device", async ({ page }) => {

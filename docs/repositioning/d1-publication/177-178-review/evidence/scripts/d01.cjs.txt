@@ -1,0 +1,53 @@
+// Dialog behaviour: parts, names, opening, dismissal, reopening, focus, dispatch. Default build.
+const H = require('./lib.cjs');
+const build = process.argv[2]; const width = +(process.argv[3] || 1440);
+const log = async s => (await s.T('action-log').count()) ? (await s.T('action-log').innerText()).replace(/\s+/g, ' ') : '(no action log)';
+const active = s => s.page.evaluate(sel => { const a = document.activeElement, c = document.querySelector(sel); const name = a.getAttribute('aria-label') || (a.labels && a.labels[0] && a.labels[0].innerText) || a.innerText || a.tagName; return (c && c.contains(a) ? 'canvas:' : 'page:') + a.tagName.toLowerCase() + ' "' + String(name).replace(/\s+/g, ' ').slice(0, 30) + '"'; }, H.CANVAS);
+(async () => {
+  await H.run(build, { w: width, h: 900 }, async s => {
+    await H.preview(s, 'shadcn');
+    const before = await active(s);
+    const canvas = await H.show(s, 'ex.invite-teammates-dialog');
+    console.log('focus before / after drawing:', before, '/', await active(s));
+    console.log('ARIA\n' + (await canvas.ariaSnapshot()).split('\n').map(l => '   ' + l).join('\n'));
+    const trigger = canvas.getByRole('button', { name: 'Invite people', exact: true }), dialog = canvas.getByRole('dialog'), cancel = canvas.getByRole('button', { name: 'Cancel', exact: true }), send = canvas.getByRole('button', { name: 'Send invitations' });
+    const attrs = await s.page.evaluate(sel => { const c = document.querySelector(sel); const d = c.querySelector('[role=dialog]'), t = c.querySelector('[aria-haspopup]'); const ids = [...document.querySelectorAll('[id]')].map(e => e.id); return { dialog: { id: d.id, modal: d.getAttribute('aria-modal'), labelledby: d.getAttribute('aria-labelledby'), describedby: d.getAttribute('aria-describedby'), tabindex: d.getAttribute('tabindex'), purpose: d.getAttribute('data-purpose') }, trigger: { haspopup: t.getAttribute('aria-haspopup'), expanded: t.getAttribute('aria-expanded'), controls: t.getAttribute('aria-controls'), type: t.type }, labelTargets: [d.getAttribute('aria-labelledby'), d.getAttribute('aria-describedby')].map(i => document.getElementById(i)?.textContent), dupIds: ids.filter((x, i) => ids.indexOf(x) !== i), order: [...c.querySelectorAll('button, select, input, textarea, [tabindex]')].map(e => e.tagName.toLowerCase() + ':' + (e.innerText || e.getAttribute('aria-label') || e.id).replace(/\s+/g, ' ').slice(0, 24)) }; }, H.CANVAS);
+    console.log('attrs', JSON.stringify(attrs));
+    await s.shot(`dlg-${width}-invite-open.jpg`, { clip: await canvas.boundingBox() });
+    const step = async (what, fn) => { await fn(); await s.page.waitForTimeout(120); console.log('  ' + what.padEnd(58), '| dialog', (await dialog.isVisible()) ? 'shown ' : 'hidden', '| expanded', await trigger.getAttribute('aria-expanded'), '| focus', await active(s), '| log:', await log(s)); };
+    await step('Escape with focus on the page (outside)', async () => { await s.T('surface-ex.invite-teammates-dialog').focus(); await s.page.keyboard.press('Escape'); });
+    await step('Tab to the trigger; Escape on the trigger', async () => { await trigger.focus(); await s.page.keyboard.press('Escape'); });
+    await step('Enter on the trigger while open', async () => { await s.page.keyboard.press('Enter'); });
+    await step('Tab', async () => { await s.page.keyboard.press('Tab'); });
+    await step('Tab', async () => { await s.page.keyboard.press('Tab'); });
+    await step('Tab (leaves the dialog: not modal)', async () => { await s.page.keyboard.press('Tab'); });
+    await step('Shift+Tab x2 to Cancel, Space', async () => { await s.page.keyboard.press('Shift+Tab'); await s.page.keyboard.press('Shift+Tab'); await s.page.keyboard.press('Space'); });
+    await s.shot(`dlg-${width}-invite-dismissed.jpg`, { clip: await canvas.boundingBox() });
+    console.log('  dismissed ARIA: ' + (await canvas.ariaSnapshot()).replace(/\n\s*/g, ' / '));
+    await step('Tab while dismissed (next stop)', async () => { await s.page.keyboard.press('Tab'); });
+    await step('Shift+Tab back to trigger, Escape while dismissed', async () => { await s.page.keyboard.press('Shift+Tab'); await s.page.keyboard.press('Escape'); });
+    await step('Space on the trigger (reopen)', async () => { await s.page.keyboard.press('Space'); });
+    await step('choose Editor in Role', async () => { await dialog.getByRole('combobox').selectOption({ index: 1 }); });
+    await step('Escape from the Role select', async () => { await dialog.getByRole('combobox').focus(); await s.page.keyboard.press('Escape'); });
+    await step('click the trigger (pointer) to reopen', async () => { await trigger.click(); });
+    console.log('  role kept:', await dialog.getByRole('combobox').evaluate(e => e.options[e.selectedIndex].text));
+    await step('click Cancel (pointer)', async () => { await cancel.click(); });
+    await step('click the trigger (pointer)', async () => { await trigger.click(); });
+    await step('click the trigger again while open (pointer)', async () => { await trigger.click(); });
+    await step('Escape with focus on Send invitations', async () => { await send.focus(); await s.page.keyboard.press('Escape'); });
+    await step('reopen, Enter on Send invitations', async () => { await trigger.click(); await send.focus(); await s.page.keyboard.press('Enter'); });
+    await step('Space on Send invitations', async () => { await s.page.keyboard.press('Space'); });
+    await step('click Send invitations', async () => { await send.click(); });
+    await step('click Cancel after sending', async () => { await cancel.click(); });
+    // focus indicators
+    await trigger.click();
+    const rings = [];
+    for (const [n, l] of [['trigger', trigger], ['Role', dialog.getByRole('combobox')], ['Cancel', cancel], ['Send', send]]) {
+      await s.T('surface-ex.invite-teammates-dialog').focus();
+      await l.focus(); await s.page.keyboard.press('Shift+Tab'); await s.page.keyboard.press('Tab');
+      rings.push(n + ': ' + await l.evaluate(e => { const c = getComputedStyle(e); return (e.matches(':focus-visible') ? 'focus-visible ' : 'NOT focus-visible ') + 'outline ' + c.outlineStyle + ' ' + c.outlineWidth + ' ' + c.outlineColor + ' offset ' + c.outlineOffset + ' shadow ' + c.boxShadow.slice(0, 90); }));
+      await s.shot(`dlg-${width}-focus-${n}.jpg`, { clip: await canvas.boundingBox() });
+    }
+    console.log('focus indicators\n   ' + rings.join('\n   '));
+  });
+})();

@@ -1,0 +1,94 @@
+# axe (WCAG 2.0 to 2.2 A and AA tags) over the canvas frame at 390 px, unfixed then fixed build.
+== out-f1-before
+ex.delete-project-confirmation	violations none	scrollable-region-focusable: inapplicable
+ex.expense-report-form	violations color-contrast(10)	scrollable-region-focusable: inapplicable
+ex.order-detail-summary	violations color-contrast(6)	scrollable-region-focusable: inapplicable
+build-canvas-1	violations none	scrollable-region-focusable: inapplicable
+  1 passed (4.8s)
+== out-f1-after
+ex.delete-project-confirmation	violations none	scrollable-region-focusable: pass
+ex.expense-report-form	violations color-contrast(11)	scrollable-region-focusable: pass
+ex.order-detail-summary	violations color-contrast(6)	scrollable-region-focusable: inapplicable
+build-canvas-1	violations none	scrollable-region-focusable: pass
+  1 passed (4.7s)
+
+# The color-contrast nodes, both builds, 390 and 1440 px (color-contrast rule only).
+== out-f1-before
+390	ex.expense-report-form	RadioGroup @x 54..438	fg #efeae2 bg #ffffff ratio 1.19
+390	ex.expense-report-form	Reimbursement method @x 54..438	fg #e7dfd2 bg #ffffff ratio 1.32
+390	ex.expense-report-form	reimbursement @x 54..438	fg #e7dfd2 bg #ffffff ratio 1.32
+390	ex.expense-report-form	payroll @x 54..438	fg #e7dfd2 bg #ffffff ratio 1.32
+390	ex.expense-report-form	Textarea @x 54..438	fg #efeae2 bg #ffffff ratio 1.19
+390	ex.expense-report-form	Business purpose @x 54..438	fg #e7dfd2 bg #ffffff ratio 1.32
+390	ex.expense-report-form	purpose @x 54..438	fg #e7dfd2 bg #ffffff ratio 1.32
+390	ex.expense-report-form	Checkbox @x 54..438	fg #efeae2 bg #ffffff ratio 1.19
+390	ex.expense-report-form	Billable to a client @x 54..438	fg #e7dfd2 bg #ffffff ratio 1.32
+390	ex.expense-report-form	billable @x 54..438	fg #e7dfd2 bg #ffffff ratio 1.32
+390	ex.expense-report-form	incomplete 9
+390	ex.order-detail-summary	Avatar @x 79..356	fg #efeae2 bg #ffffff ratio 1.19
+390	ex.order-detail-summary	AO @x 79..356	fg #e7dfd2 bg #ffffff ratio 1.32
+390	ex.order-detail-summary	lg @x 79..104	fg #ebe4d9 bg #ffffff ratio 1.26
+390	ex.order-detail-summary	Separator @x 79..356	fg #efeae2 bg #ffffff ratio 1.19
+390	ex.order-detail-summary	horizontal @x 79..157	fg #ebe4d9 bg #ffffff ratio 1.26
+390	ex.order-detail-summary	☑ decorative @x 161..252	fg #ebe4d9 bg #ffffff ratio 1.26
+390	ex.order-detail-summary	incomplete 0
+1440	ex.expense-report-form	RadioGroup @x 228..1212	fg #efeae2 bg #ffffff ratio 1.19
+1440	ex.expense-report-form	Reimbursement method @x 228..1212	fg #e7dfd2 bg #ffffff ratio 1.32
+1440	ex.expense-report-form	reimbursement @x 228..1212	fg #e7dfd2 bg #ffffff ratio 1.32
+1440	ex.expense-report-form	payroll @x 228..1212	fg #e7dfd2 bg #ffffff ratio 1.32
+1440	ex.expense-report-form	Textarea @x 228..1212	fg #efeae2 bg #ffffff ratio 1.19
+1440	ex.expense-report-form	Business purpose @x 228..1212	fg #e7dfd2 bg #ffffff ratio 1.32
+1440	ex.expense-report-form	Who the expense was for and wh @x 228..1212	fg #e7dfd2 bg #ffffff ratio 1.32
+1440	ex.expense-report-form	purpose @x 228..1212	fg #e7dfd2 bg #ffffff ratio 1.32
+1440	ex.expense-report-form	Checkbox @x 228..1212	fg #efeae2 bg #ffffff ratio 1.19
+1440	ex.expense-report-form	Billable to a client @x 228..1212	fg #e7dfd2 bg #ffffff ratio 1.32
+1440	ex.expense-report-form	billable @x 228..1212	fg #e7dfd2 bg #ffffff ratio 1.32
+1440	ex.expense-report-form	incomplete 1
+1440	ex.order-detail-summary	Avatar @x 253..1187	fg #efeae2 bg #ffffff ratio 1.19
+1440	ex.order-detail-summary	AO @x 253..1187	fg #e7dfd2 bg #ffffff ratio 1.32
+1440	ex.order-detail-summary	lg @x 253..278	fg #ebe4d9 bg #ffffff ratio 1.26
+1440	ex.order-detail-summary	Separator @x 253..1187	fg #efeae2 bg #ffffff ratio 1.19
+1440	ex.order-detail-summary	horizontal @x 253..331	fg #ebe4d9 bg #ffffff ratio 1.26
+1440	ex.order-detail-summary	☑ decorative @x 335..426	fg #ebe4d9 bg #ffffff ratio 1.26
+1440	ex.order-detail-summary	incomplete 0
+  2 passed (5.8s)
+== out-f1-after
+390	ex.expense-report-form	RadioGroup @x 54..438	fg #efeae2 bg #ffffff ratio 1.19
+390	ex.expense-report-form	Reimbursement method @x 54..438	fg #e7dfd2 bg #ffffff ratio 1.32
+390	ex.expense-report-form	reimbursement @x 54..438	fg #e7dfd2 bg #ffffff ratio 1.32
+390	ex.expense-report-form	payroll @x 54..438	fg #e7dfd2 bg #ffffff ratio 1.32
+390	ex.expense-report-form	Textarea @x 54..438	fg #efeae2 bg #ffffff ratio 1.19
+390	ex.expense-report-form	Business purpose @x 54..438	fg #e7dfd2 bg #ffffff ratio 1.32
+390	ex.expense-report-form	Who the expense was for and wh @x 54..438	fg #e7dfd2 bg #ffffff ratio 1.32
+390	ex.expense-report-form	purpose @x 54..438	fg #e7dfd2 bg #ffffff ratio 1.32
+390	ex.expense-report-form	Checkbox @x 54..438	fg #efeae2 bg #ffffff ratio 1.19
+390	ex.expense-report-form	Billable to a client @x 54..438	fg #e7dfd2 bg #ffffff ratio 1.32
+390	ex.expense-report-form	billable @x 54..438	fg #e7dfd2 bg #ffffff ratio 1.32
+390	ex.expense-report-form	incomplete 1
+390	ex.order-detail-summary	Avatar @x 79..356	fg #efeae2 bg #ffffff ratio 1.19
+390	ex.order-detail-summary	AO @x 79..356	fg #e7dfd2 bg #ffffff ratio 1.32
+390	ex.order-detail-summary	lg @x 79..104	fg #ebe4d9 bg #ffffff ratio 1.26
+390	ex.order-detail-summary	Separator @x 79..356	fg #efeae2 bg #ffffff ratio 1.19
+390	ex.order-detail-summary	horizontal @x 79..157	fg #ebe4d9 bg #ffffff ratio 1.26
+390	ex.order-detail-summary	☑ decorative @x 161..252	fg #ebe4d9 bg #ffffff ratio 1.26
+390	ex.order-detail-summary	incomplete 0
+1440	ex.expense-report-form	RadioGroup @x 228..1212	fg #efeae2 bg #ffffff ratio 1.19
+1440	ex.expense-report-form	Reimbursement method @x 228..1212	fg #e7dfd2 bg #ffffff ratio 1.32
+1440	ex.expense-report-form	reimbursement @x 228..1212	fg #e7dfd2 bg #ffffff ratio 1.32
+1440	ex.expense-report-form	payroll @x 228..1212	fg #e7dfd2 bg #ffffff ratio 1.32
+1440	ex.expense-report-form	Textarea @x 228..1212	fg #efeae2 bg #ffffff ratio 1.19
+1440	ex.expense-report-form	Business purpose @x 228..1212	fg #e7dfd2 bg #ffffff ratio 1.32
+1440	ex.expense-report-form	Who the expense was for and wh @x 228..1212	fg #e7dfd2 bg #ffffff ratio 1.32
+1440	ex.expense-report-form	purpose @x 228..1212	fg #e7dfd2 bg #ffffff ratio 1.32
+1440	ex.expense-report-form	Checkbox @x 228..1212	fg #efeae2 bg #ffffff ratio 1.19
+1440	ex.expense-report-form	Billable to a client @x 228..1212	fg #e7dfd2 bg #ffffff ratio 1.32
+1440	ex.expense-report-form	billable @x 228..1212	fg #e7dfd2 bg #ffffff ratio 1.32
+1440	ex.expense-report-form	incomplete 1
+1440	ex.order-detail-summary	Avatar @x 253..1187	fg #efeae2 bg #ffffff ratio 1.19
+1440	ex.order-detail-summary	AO @x 253..1187	fg #e7dfd2 bg #ffffff ratio 1.32
+1440	ex.order-detail-summary	lg @x 253..278	fg #ebe4d9 bg #ffffff ratio 1.26
+1440	ex.order-detail-summary	Separator @x 253..1187	fg #efeae2 bg #ffffff ratio 1.19
+1440	ex.order-detail-summary	horizontal @x 253..331	fg #ebe4d9 bg #ffffff ratio 1.26
+1440	ex.order-detail-summary	☑ decorative @x 335..426	fg #ebe4d9 bg #ffffff ratio 1.26
+1440	ex.order-detail-summary	incomplete 0
+  2 passed (5.4s)
