@@ -1,0 +1,22 @@
+// V3: a control ticked earlier that this project can only sketch: what the Inspector says, and Remove.
+const H = require('./lib.cjs'); const fs = require('fs');
+(async () => { for (const a2ui of ['0.9.1', '1.0']) await H.run({ a2ui, dsf: 2 }, async (s) => {
+  const p = s.page; const json = f => JSON.parse(fs.readFileSync('/home/user/dspack-studio/packages/contracts/' + f, 'utf8'));
+  await s.T('nav-projects').click();
+  await s.T('import-project-input').setInputFiles({ name: 'w.composerproject.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ composerProjectExport: '0.1', exportedAt: '2026-12-08T00:00:00.000Z', name: 'Sketches', description: '', previewRegistry: 'wireframe', contract: json('shadcn-v3.dspack.json'), profile: json('shadcn-v3.profile.json') })) });
+  await s.T('build-prompt').waitFor({ state: 'attached' });
+  const id = await p.evaluate(() => JSON.parse(localStorage.getItem('composer.projects.v1') ?? '[]').filter(x => x.name === 'Sketches').at(-1)?.id);
+  await H.seed(s, id, { screens: [H.screen('ex.invite-teammates-dialog', 'ex.k', 'Invite a teammate')], flows: [{ id: 'flow.s', name: 'Invite, sketched', steps: [{ id: 'a', title: 'Invite a teammate', surfaceId: 'ex.k', advanceOn: ['send_invitations'] }, { id: 'b', title: 'After', surfaceId: '', description: 'Next.' }] }] });
+  if (!(await s.T('bw-journey-flow.s').isVisible())) await s.T('bw-toggle-list').click();
+  await s.T('bw-journey-flow.s').click(); await s.T('bw-strip').waitFor(); await p.waitForTimeout(800);
+  const f = s.T('bw-moves-on');
+  const read = async () => ({ boxes: await f.getByRole('checkbox').count(), text: (await f.innerText()).replace(/\s+/g, ' '), drawn: await s.T('bw-stage').getByTestId('bw-artboard').getAttribute('data-drawn'), wire: (await s.T('bw-stage').getByTestId('bw-artboard-wire').innerText().catch(() => '')).replace(/\s+/g, ' ') });
+  console.log(a2ui, 'before', JSON.stringify(await read())); await s.shot(`v3-ticked-earlier-${a2ui}.jpg`);
+  await s.T('bw-mode-walk').click(); await p.waitForTimeout(500);
+  const wb = s.T('bw-walk').getByTestId('bw-artboard');
+  console.log(a2ui, 'walk', JSON.stringify({ realButtons: await wb.getByRole('button', { name: 'Send invitations', exact: true }).count(), sketchDisabled: await wb.locator('[data-wire="action"]').first().isDisabled(), hasEventName: /send_invitations/.test(await wb.innerText()) }));
+  await s.shot(`v3-ticked-earlier-walk-${a2ui}.jpg`);
+  await s.T('bw-mode-edit').click(); await p.waitForTimeout(300);
+  await f.getByTestId('bw-moves-on-wireframed-ticked').getByRole('button').click(); await p.waitForTimeout(300);
+  console.log(a2ui, 'after Remove', JSON.stringify(await read()), 'focus', await H.focus(p), 'stored', await p.evaluate(id => JSON.stringify(JSON.parse(localStorage.getItem('composer.project.flows.' + id))[0].steps[0].advanceOn ?? []), id));
+}); })();
