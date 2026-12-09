@@ -765,9 +765,9 @@ test.describe("V5: progressive disclosure (section 11)", () => {
     await page.getByTestId("build-accept-1").click();
     await expect(page.getByTestId("build-accepted-1")).toBeVisible();
     expect(await shownText(page.getByTestId("build-accepted-1"))).not.toMatch(/\bex\.[\w.-]+/);
-    // And so does the notice that reports it.
-    await expect(page.getByTestId("notice")).toContainText("Saved “");
-    expect(await shownText(page.getByTestId("notice"))).not.toMatch(/\bex\.[\w.-]+|structured-input/);
+    // And so does the notice that reports it: a confirmation, so a toast (V6a, criterion 17).
+    await expect(page.getByTestId("toast")).toContainText("Saved “");
+    expect(await shownText(page.getByTestId("toast"))).not.toMatch(/\bex\.[\w.-]+|structured-input/);
   });
 
   test("6: a replay of a screen the project has says so without its id", async ({ page }) => {

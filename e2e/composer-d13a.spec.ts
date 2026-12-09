@@ -168,7 +168,10 @@ test.describe("D1.3a: a project's own compositions", () => {
     await expect(page.getByTestId("nav-library")).toHaveText("Open the Sample");
     await compositions(page);
     await expect(page.getByTestId("project-context")).toContainText("Settings");
-    await expect(page.getByTestId("project-export")).toBeVisible();
+    // V6a (criterion 18): Export is in the chip's details.
+    await page.getByTestId("project-context").click();
+    await expect(page.getByTestId("project-details").getByTestId("project-export")).toBeVisible();
+    await page.keyboard.press("Escape");
     await expect(page.getByTestId("scope-label")).toHaveText("This device only");
     // AC56: no Playground, Agents, Send or Publish in a project.
     for (const id of ["seg-playground", "seg-agents", "seg-compositions"]) await expect(page.getByTestId(id)).toHaveCount(0);
@@ -396,7 +399,8 @@ test.describe("D1.3a: a project's own compositions", () => {
     // Duplicate says compositions are not copied, and the copy has none.
     await page.getByTestId("nav-projects").click();
     await projectAction(page, id, "duplicate"); // V4: through the card's menu
-    await expect(page.getByTestId("notice")).toContainText("the copy starts with none");
+    // V6a (criterion 17): a confirmation is a toast.
+    await expect(page.getByTestId("toast")).toContainText("the copy starts with none");
 
     // Delete states how many compositions go, and removes every record after the project.
     await page.getByTestId("nav-projects").click();

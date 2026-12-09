@@ -248,7 +248,9 @@ test.describe("V1: one application bar", () => {
       order.push(id);
       outlines.push(outline);
     }
-    expect(order).toEqual(["brand-home", "nav-projects", ...DESTINATIONS.map((d) => `nav-${d}`), "project-export", "nav-settings"]);
+    // V6a (criterion 18): the chip is a button that holds the project's details and Export, so it is in the order and
+    // Export is not.
+    expect(order).toEqual(["brand-home", "nav-projects", "project-context", ...DESTINATIONS.map((d) => `nav-${d}`), "nav-settings"]);
     for (const [i, o] of outlines.entries()) expect(o, order[i]).not.toMatch(/^none|0px$/);
     // The order is the visual order: each control starts at or after the one before it, row by row.
     const boxes = await page.evaluate((ids) => ids.map((id) => document.querySelector(`[data-testid="${id}"]`)!.getBoundingClientRect().left), order);
@@ -326,7 +328,9 @@ test.describe("V1: one application bar", () => {
       expect(await keptCut(page), "the project's marker is cut").toBeLessThanOrEqual(0);
       for (const d of DESTINATIONS) await expect(bar(page).getByTestId(`nav-${d}`)).toHaveCount(1);
       for (const v of Object.values(VIEWS).flat()) await expect(bar(page).getByTestId(`nav-${v}`), `nav-${v} is not the bar's`).toHaveCount(0);
-      await expect(bar(page).getByTestId("project-export")).toHaveCount(1);
+      // V6a (criterion 18): Export is in the chip's details, and the chip's name says so.
+      await expect(bar(page).getByTestId("project-export")).toHaveCount(0);
+      await expect(page.getByTestId("project-context")).toHaveAccessibleName(/Export/);
       const style = (id: string) =>
         page.getByTestId(id).evaluate((e) => {
           const s = getComputedStyle(e);
