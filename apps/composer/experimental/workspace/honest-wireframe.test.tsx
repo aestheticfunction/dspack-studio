@@ -4,6 +4,9 @@
  * title, and neither prints nor draws a panel (only A2UI 1.0 could draw it), nor prints a section's key. An inert action keeps its
  * disabled chip without the event's name. The application's own wireframe, which the default build draws with, is
  * unchanged.
+ *
+ * V6a, refinement R2: a wireframe prints only what a person would see. A field's name, a key, a style token and a count
+ * are not printed; labels, placeholders, titles and bindable text are.
  */
 import { readFileSync } from "node:fs";
 import { createElement } from "react";
@@ -11,7 +14,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { wireframeRegistryFor } from "@dspack-studio/wireframe-renderers";
 import { registryFor as applicationRegistryFor } from "../../app/registries";
-import { actionsOf, reshapeProps, slotsOf, withHonestWireframes } from "./honest-wireframe";
+import { actionsOf, hiddenValuesOf, reshapeProps, slotsOf, withHonestWireframes } from "./honest-wireframe";
 import { registryFor } from "./registries";
 
 const catalog = (v: "v0_9_1" | "v1_0") => JSON.parse(readFileSync(new URL(`../../../../packages/contracts/out/catalog.shadcn-v3.${v}.json`, import.meta.url), "utf8"));
@@ -88,9 +91,33 @@ describe.each(["v0_9_1", "v1_0"] as const)("an honest wireframe, shadcn/ui catal
     expect(render(applicationRegistryFor(undefined, cat).custom.Button)).toContain("send_invitations");
   });
 
-  it("returns a registry unchanged when nothing it draws as a wireframe holds a child reference or an action", () => {
+  it("R2: reads from the catalog which values are never what a person sees: names, keys, style tokens and counts", () => {
+    expect([...hiddenValuesOf(cat.components.Textarea)].sort()).toEqual(["maxLength", "name", "rows"]);
+    expect(hiddenValuesOf(cat.components.Select)).toEqual(["defaultValue"]);
+    expect(hiddenValuesOf(cat.components.Text)).toEqual(["variant"]);
+    expect([...hiddenValuesOf(cat.components.Checkbox)].sort()).toEqual(["name", "value"]);
+    // Visible text is never hidden: labels, placeholders, titles, bindable text, and what a person types into a field.
+    for (const name of Object.keys(cat.components))
+      for (const kept of ["label", "placeholder", "title", "description", "text", "triggerLabel"]) expect(hiddenValuesOf(cat.components[name]), `${name}.${kept}`).not.toContain(kept);
+    expect(hiddenValuesOf(cat.components.Textarea)).not.toContain("value");
+    expect(hiddenValuesOf(cat.components.Textarea)).not.toContain("defaultValue");
+  });
+
+  it("R2: draws a wireframed field with its label and placeholder, and without its name or its row count", () => {
+    const field = { label: "Email addresses", name: "invitees", rows: 3, placeholder: "maya@example.com, sam@example.com" };
+    const render = (Component: unknown) => renderToStaticMarkup(createElement(Component as never, { props: field, buildChild: () => null }));
+    const html = render(registryFor(undefined, cat).custom.Textarea);
+    expect(html).toContain("Email addresses");
+    expect(html).toContain("maya@example.com, sam@example.com");
+    expect(html).not.toContain("invitees");
+    expect(html).not.toMatch(/>\s*3\s*</);
+    // The application's wireframe, the default build's, is unchanged.
+    expect(render(applicationRegistryFor(undefined, cat).custom.Textarea)).toContain("invitees");
+  });
+
+  it("returns a registry unchanged when nothing it draws as a wireframe holds a child reference, an action or a value it does not print", () => {
     const base = wireframeRegistryFor(cat);
-    const plain = Object.keys(cat.components).filter((n) => slotsOf(cat.components[n]).length === 0 && actionsOf(cat.components[n]).length === 0);
+    const plain = Object.keys(cat.components).filter((n) => slotsOf(cat.components[n]).length === 0 && actionsOf(cat.components[n]).length === 0 && hiddenValuesOf(cat.components[n]).length === 0);
     expect(plain.length).toBeGreaterThan(1);
     expect(withHonestWireframes(base, cat, () => plain)).toBe(base);
   });

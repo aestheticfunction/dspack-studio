@@ -38,6 +38,20 @@ export const OLDER_PAGES: readonly OlderPage[] = [
   { id: "surfaces", label: "The surface editor", action: "Open the surface editor", holds: "a screen\u2019s text and its scenarios", testId: "bw-open-surfaces" },
 ];
 
+/**
+ * V6a, refinement R1: the older page that Back to Build returns from. Build reads it once when it opens again, opens its
+ * Technical details and puts focus back on the link that opened that page. A move to Build any other way leaves it unset.
+ */
+let returningFrom: string | null = null;
+export function returnFromOlder(id: string): void {
+  returningFrom = id;
+}
+export function takeOlderReturn(): OlderPage | null {
+  const id = returningFrom;
+  returningFrom = null;
+  return OLDER_PAGES.find((p) => p.id === id) ?? null;
+}
+
 /** Design system's views; Repository belongs to an agent project only. */
 export function designSystemViews(agent: boolean): PlaceView[] {
   return [

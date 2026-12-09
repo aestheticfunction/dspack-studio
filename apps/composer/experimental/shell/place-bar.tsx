@@ -17,7 +17,7 @@
  */
 import type { ReactNode } from "react";
 import { ExportCatalog } from "./export-catalog";
-import { OLDER_PAGES, designSystemViews, placeOf, placeView } from "./places";
+import { OLDER_PAGES, designSystemViews, placeOf, placeView, returnFromOlder } from "./places";
 
 export interface PlacePageProps {
   view: string;
@@ -56,7 +56,14 @@ export function PlacePage({ view, agent, onNavigate, children }: PlacePageProps)
             <p className="pl__older">
               {older.label} is an older page of Build{older.holds ? <>, kept for what Build does not show yet: {older.holds}.</> : "."}
             </p>
-            <button className="pl__back" onClick={() => onNavigate("build")} data-testid="place-older-back">
+            <button
+              className="pl__back"
+              onClick={() => {
+                returnFromOlder(current);
+                onNavigate("build");
+              }}
+              data-testid="place-older-back"
+            >
               Back to Build
             </button>
           </div>

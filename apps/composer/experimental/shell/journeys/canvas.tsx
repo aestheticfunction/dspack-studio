@@ -112,6 +112,7 @@ export function ScreenCanvas({
   onAction,
   testId,
   label,
+  name,
 }: {
   emitted: Emitted;
   registryId: string | undefined;
@@ -119,6 +120,8 @@ export function ScreenCanvas({
   onAction?: (action: unknown) => void;
   testId?: string;
   label?: string;
+  /** V6a, R3: the screen's name, for the scrolling frame's region name when the screen is not operable (Edit). */
+  name?: string;
 }) {
   const scope = canvasScopeFor(registryId);
   const frame = (
@@ -127,7 +130,7 @@ export function ScreenCanvas({
       data-testid={testId}
       data-project-canvas="build"
       {...scope.attrs}
-      label={`${label ?? "Screen"} canvas`}
+      label={`${label ?? name ?? "Screen"} canvas`}
       style={{ background: scope.background }}
       inert={!operable || undefined}
     >

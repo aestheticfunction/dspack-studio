@@ -538,9 +538,15 @@ test.describe("V6a, refinements R1 to R3", () => {
     const board = page.getByTestId("bw-stage").getByTestId("bw-artboard");
     await expect(board).toHaveAttribute("data-drawn", "wireframe");
     await expect(board).toContainText("Send invitations");
-    const words = (await board.locator("[data-project-canvas]").innerText()).split(/\s+/);
-    for (const raw of ["invitees", "caption"]) expect(words, `"${raw}" is a property's value, not visible text`).not.toContain(raw);
-    expect(words.filter((w) => /^\d+$/.test(w)), "no bare numbers").toEqual([]);
+    // What the sketch prints as a value: a property's value, each on its own.
+    const values = (await board.locator('[data-project-canvas] [data-wire="text"], [data-project-canvas] [data-wire="state"]').allTextContents()).map((v) => v.trim());
+    // A field's name, its text style, the key of the role chosen, and a row count are not what a person sees.
+    for (const raw of ["invitees", "caption", "member", "role"]) expect(values, `"${raw}" is a property's value, not visible text`).not.toContain(raw);
+    expect(values.filter((v) => /^\d+$/.test(v)), "no bare numbers").toEqual([]);
+    // The visible text stays: the field's placeholder, the help text, the labels.
+    await expect(board).toContainText("maya@example.com, sam@example.com");
+    await expect(board).toContainText("Separate addresses with a comma. Up to 20 people per invitation.");
+    await expect(board).toContainText("Email addresses");
   });
 
   test("R3: Edit's scroll region is named for its screen", async ({ page }) => {

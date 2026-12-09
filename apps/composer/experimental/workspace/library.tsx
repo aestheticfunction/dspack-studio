@@ -3540,7 +3540,7 @@ export function LibraryWorkspace({
           }
           open={openFromGallery}
           newButton={newButton("gallery")}
-          heading="Compositions"
+          heading="All compositions"
           intro={
             isSample
               ? `The Sample’s screens, drawn with ${binding.label}. Open one to see it with its example data, its checks and its versions.`
