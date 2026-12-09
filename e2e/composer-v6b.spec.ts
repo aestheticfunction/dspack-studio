@@ -545,6 +545,31 @@ test("25: on a phone the Keep bar is in view and covers neither the artboard's e
 });
 
 /**
+ * A short window (here 640 x 512, 200% zoom of 1280 x 1024) has no room for a bar that sticks: with the application
+ * bar it took a third of the window, and the artboard's lower fields sat under it, where a pointer could not reach
+ * them (axe's target size, in composer-blocks-a11y.spec.ts). As the header scrolls away on a short window
+ * (af-ui.css), the Keep bar then stays under the artboard, after its last content, wherever the page is scrolled.
+ */
+test("25: on a short window the Keep bar stays under the artboard and covers none of it", async ({ page }) => {
+  await page.setViewportSize({ width: 640, height: 512 });
+  await withModel(page, () => "structured-input", () => ok(surfaceOf("ex.expense-report-form")));
+  await newProject(page, "Short draft");
+  await ask(page, EXPENSE);
+  const bar = page.getByTestId("bw-keep-bar");
+  const canvas = page.getByTestId("build-canvas-1");
+  await expect(bar).toBeVisible();
+  // The artboard's top just below the bar above it, as the accessibility scan places it.
+  await canvas.evaluate((el) => el.scrollIntoView({ block: "start" }));
+  const canvasBottom = await canvas.evaluate((el) => el.getBoundingClientRect().bottom);
+  const barTop = await bar.evaluate((el) => el.getBoundingClientRect().top);
+  expect(barTop).toBeGreaterThanOrEqual(canvasBottom - 1);
+  // A phone's height keeps the bar in view (the test above); so does a window over 600 px tall.
+  await page.setViewportSize({ width: 640, height: 720 });
+  await canvas.evaluate((el) => el.scrollIntoView({ block: "start" }));
+  await expect(bar).toBeInViewport({ ratio: 1 });
+});
+
+/**
  * Build no longer sits inside the older studio page, which was what brought the shell's stylesheet (buttons, dialogs,
  * menus) onto it. The workspace brings it itself: New…, Keep and the dialog's Draft it are drawn as buttons, and the
  * shell's own dialog (the step picker) has its sheet.

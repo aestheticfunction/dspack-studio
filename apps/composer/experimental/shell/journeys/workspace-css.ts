@@ -371,6 +371,12 @@ html:has(.bw[data-frame="flow"] .bw-keep) { scroll-padding-bottom: calc(var(--v6
   .bw-keep-bar__text { flex-basis: 100%; }
   .bw-keep-bar .sh-btn { flex: 1 1 auto; }
 }
+/* A short window (a zoomed desktop, a phone on its side) has no room for it: the bar stays under the artboard, after
+   its last content, as the header scrolls away on a short window (af-ui.css). Stuck there, with the application bar
+   it took a third of 640 x 512 and covered the artboard's lower fields. */
+@media (max-height: 600px) {
+  .bw-keep { position: static; }
+}
 
 /* An example: its band, then its two actions' forms, then the artboard. */
 .bw-board--example { display: grid; gap: 12px; align-content: start; }
