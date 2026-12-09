@@ -28,7 +28,9 @@ export async function newProject(page: Page, source: "shadcn" | "astryx", name: 
   await page.getByTestId("new-project-name").fill(name);
   await page.getByTestId(`new-source-${source}`).click();
   await page.getByTestId("new-project-create").click();
-  await expect(page.getByTestId("build-prompt")).toBeVisible();
+  // The default build lands on Build's request box; the experimental build (V6b) on Build's workspace, whose request box
+  // is in New….
+  await expect(page.getByTestId("build-prompt").or(page.getByTestId("build-frame"))).toBeVisible();
   await expect(page.getByTestId("project-context")).toContainText(name);
 }
 

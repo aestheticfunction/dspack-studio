@@ -123,7 +123,10 @@ export function DraftStage(props: DraftStageProps) {
       </div>
     );
   } else if (drawn?.ok) {
-    board = <Artboard drawn={drawn} registryId={registryId} name={name} system={system} testId={`build-canvas-${turn.id}`} />;
+    // Operable, as Build's results always were: a draft's fields and buttons take focus and can be tried (their actions do
+    // nothing), and it stays in the accessibility tree while the person decides whether to keep it. A kept screen in Edit
+    // is the one that is read, not operated (V5).
+    board = <Artboard drawn={drawn} registryId={registryId} name={name} system={system} operable onAction={() => undefined} testId={`build-canvas-${turn.id}`} />;
   } else {
     board = (
       <div className="bw-artboard bw-artboard--state" data-testid="bw-draft-refused">

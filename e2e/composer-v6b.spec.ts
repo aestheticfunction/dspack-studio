@@ -84,6 +84,11 @@ test.describe("V6b criteria 1, 2 and 6: a draft artboard with one Keep", () => {
     await expect(page.getByTestId("bw-draft-caption")).toContainText(`“${EXPENSE}”`);
     await expect(page.getByTestId("bw-draft-outcome")).toHaveText("Passed every check");
     await expect(page.getByTestId("build-canvas-1")).toBeVisible();
+    // The draft can be tried, as Build's results always could: not inert, so its fields take focus and it stays in the
+    // accessibility tree while the person decides (composer-blocks-a11y.spec.ts tabs through a drawn block's stops).
+    expect(await page.getByTestId("build-canvas-1").evaluate((el) => el.closest("[inert]") === null)).toBe(true);
+    await page.getByTestId("build-canvas-1").locator("input, textarea").first().focus();
+    await expect(page.getByTestId("build-canvas-1").locator("input, textarea").first()).toBeFocused();
 
     // One bar, named, in its order; Keep is its primary button.
     await expect(page.getByTestId("bw-keep-bar")).toHaveCount(1);

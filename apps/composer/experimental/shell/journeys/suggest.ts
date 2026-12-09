@@ -22,9 +22,9 @@
  *   is ("Sign up" and "Signup, name and email"). A single word that names only what an example acts on is not enough:
  *   "The project" is not "Delete project confirmation".
  * - The **closest** is the one with the most matching words, then the most in its name. When two or more examples are
- *   equally close, the words do not say which one is meant, so **none** is suggested: "The project" matches both
- *   "Project workspace panels" and "Delete project confirmation", and waits rather than being given either. The answer
- *   never depends on the order examples are listed in.
+ *   equally close, the words do not say which one is meant, so **none** is suggested: "Project", against two examples
+ *   named "Project overview" and "Project settings", waits rather than being given either. The answer never depends on
+ *   the order examples are listed in.
  * - An example that cannot be drawn now is **never** suggested.
  *
  * So "Delete my account" opens the account deletion example, while "Delete a photo" (one word of two, and only the
