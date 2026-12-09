@@ -63,7 +63,7 @@ function PickItem({ screen, registryId, current, onPick, example, buttonRef }: {
     <li>
       <button ref={buttonRef} type="button" className="bw-pick__item" aria-current={current || undefined} onClick={() => onPick(screen.id)} data-testid={`bw-pick-${screen.id}`}>
         <span className="bw-item__thumb">
-          <LazyThumb drawn={screen.drawn} registryId={registryId} />
+          <LazyThumb drawn={screen.drawn} registryId={registryId} tag say />
         </span>
         <span className="bw-item__text">
           <span className="bw-item__name">{screen.name}</span>

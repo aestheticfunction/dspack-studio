@@ -8,18 +8,21 @@
  * says so, and a Select is operable only in the bound case C5 allows. No new renderer.
  *
  * Thumbnails follow the gallery's rule (gallery-view.tsx): inert and hidden from assistive technology, nothing
- * focusable inside, no announcement from inside (a live region drawn inside is silenced: see useHushed). They are
+ * focusable inside, no announcement from inside. They are the shared Thumbnail (../../workspace/thumbnail.tsx), and are
  * mounted only near the visible area.
  */
 // The stylesheet of shadcn/ui's form controls, as Compositions loads it (library.tsx): the registry below draws them.
 import "@dspack-studio/shadcn-form-renderers/styles.css";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { A2uiCanvas } from "@dspack-studio/a2ui-ingest";
 import { useComposer, type BuildTurn } from "../../../app/state";
 import { CanvasFrame } from "../../../app/canvas-frame";
 import { browserEmit } from "../../../app/validation";
 import { componentsIn, wireframeLabel } from "../../workspace/gallery";
 import { canvasScopeFor, registryFor, wireframedNames } from "../../workspace/registries";
+import { Thumbnail, drawingKeyOf, useNear, type ThumbnailContent } from "../../workspace/thumbnail";
+
+export { useNear };
 
 export type Emitted = { messages: unknown[]; catalog: unknown };
 /** A screen as drawn: its messages, or why the design system refuses it now. */
@@ -85,18 +88,8 @@ export function wireframeWords(label: NonNullable<ReturnType<typeof wireframeLab
     : `Partly a wireframe: the dashed boxes stand for components ${system} has no drawing for here.`;
 }
 
-/**
- * A canvas draws the messages it was mounted with: given another screen's messages in place, it keeps the first. So
- * each drawing is keyed by the screen it draws (its emitted messages, which are cached per screen), and a different
- * screen in the same place, such as the next step on the artboard, is drawn afresh.
- */
-const drawingKeys = new WeakMap<object, number>();
-let lastDrawingKey = 0;
-function drawingKey(emitted: Emitted): number {
-  let key = drawingKeys.get(emitted);
-  if (key === undefined) drawingKeys.set(emitted, (key = ++lastDrawingKey));
-  return key;
-}
+/** Each drawing is keyed by the screen it draws (its emitted messages, cached per screen): see drawingKeyOf. */
+const drawingKey = (emitted: Emitted): number => drawingKeyOf(emitted);
 
 /** The project's preview registry: the same choice Compositions' canvas makes. */
 export function useRegistryId(): string | undefined {
@@ -151,82 +144,47 @@ export function ScreenCanvas({
 }
 
 /**
- * A thumbnail: the screen drawn live by the same registry, scaled, inert and hidden from assistive technology. `near`
- * says whether it is close enough to the visible area to be mounted; otherwise only its frame is drawn.
+ * V6a: a screen's thumbnail is the shared Thumbnail (../../workspace/thumbnail.tsx): the screen drawn live by the same
+ * registry, scaled, inert, hidden from assistive technology and silent, mounted only near the visible area and drawn at
+ * most four at a time. A screen the design system refuses now is not drawn; a step waiting for its screen shows its
+ * sentence.
+ *
+ * - `tag`: say on the picture when part of it is a wireframe. Off where the card beside it already says so (the list).
+ * - `say`: say "Refused now" on the picture. Off where the card beside it already says so (the strip, the list).
  */
-const LIVE = '[aria-live]:not([aria-live="off"]), [role="alert"], [role="status"], [role="log"]';
-const LIVE_ROLES = new Set(["alert", "status", "log"]);
-
-/**
- * A picture says nothing. A design system's Alert or status message is a live region where it is used; drawn in a
- * thumbnail it is silenced as it appears (its role removed, its live setting off), on top of the thumbnail being
- * hidden and inert, so no browser or assistive technology can announce it.
- */
-function useHushed() {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const root = ref.current;
-    if (!root) return;
-    const hush = () => {
-      for (const el of root.querySelectorAll(LIVE)) {
-        el.setAttribute("aria-live", "off");
-        if (LIVE_ROLES.has(el.getAttribute("role") ?? "")) el.setAttribute("role", "none");
-      }
-    };
-    hush();
-    const watch = new MutationObserver(hush);
-    watch.observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ["role", "aria-live"] });
-    return () => watch.disconnect();
-  }, []);
-  return ref;
-}
-
-export function Thumb({ drawn, registryId, near = true, sentence, style, testId }: { drawn: Drawn | null; registryId: string | undefined; near?: boolean; sentence?: string; style?: CSSProperties; testId?: string }) {
+export function Thumb({ drawn, registryId, sentence, tag, say, margin, testId }: { drawn: Drawn | null; registryId: string | undefined; sentence?: string; tag?: boolean; say?: boolean; margin?: number; testId?: string }) {
   const scope = canvasScopeFor(registryId);
-  const hushed = useHushed();
+  const content: ThumbnailContent = drawn?.ok
+    ? {
+        kind: "picture",
+        picture: { catalog: drawn.emitted.catalog, registry: registryFor(registryId, drawn.emitted.catalog), messages: drawn.emitted.messages, drawingKey: drawingKey(drawn.emitted) },
+        tag: tag ? drawnAs(drawn, registryId) : null,
+      }
+    : sentence
+      ? { kind: "waiting", sentence }
+      : drawn
+        ? { kind: "refused", words: say ? "Refused now" : undefined }
+        : { kind: "blank" };
   return (
-    <div ref={hushed} className="bw-thumb" aria-hidden="true" inert data-testid={testId} data-mounted={drawn?.ok && near ? "true" : "false"} style={drawn?.ok ? { background: scope.background, ...style } : style}>
-      {drawn?.ok && near ? (
-        <div className="bw-thumb__scale" data-project-canvas="thumb" {...scope.attrs} style={{ background: scope.background }}>
-          <A2uiCanvas key={drawingKey(drawn.emitted)} catalog={drawn.emitted.catalog as never} registry={registryFor(registryId, drawn.emitted.catalog)} messages={drawn.emitted.messages as never} onAction={() => undefined} />
-        </div>
-      ) : sentence ? (
-        <p className="bw-thumb__sentence">{sentence}</p>
-      ) : (
-        <div className={`bw-thumb__blank${drawn && !drawn.ok ? " bw-thumb__blank--refused" : ""}`} />
-      )}
-    </div>
+    <Thumbnail
+      content={content}
+      className="bw-thumb"
+      scaleClassName="bw-thumb__scale"
+      blankClassName="bw-thumb__blank"
+      sentenceClassName="bw-thumb__sentence"
+      canvas="thumb"
+      scope={scope}
+      margin={margin}
+      testId={testId}
+    />
   );
 }
 
-/**
- * Whether an element is within `margin` px of its scroller's visible area, kept current: what decides whether a
- * thumbnail is mounted. Without IntersectionObserver everything is near.
- */
-export function useNear<T extends HTMLElement>(margin: number): [(el: T | null) => void, boolean] {
-  const [el, setEl] = useState<T | null>(null);
-  const [near, setNear] = useState(false);
-  useEffect(() => {
-    if (!el) return;
-    if (typeof IntersectionObserver === "undefined") {
-      setNear(true);
-      return;
-    }
-    let root: HTMLElement | null = el.parentElement;
-    while (root && !/(auto|scroll)/.test(getComputedStyle(root).overflowX + getComputedStyle(root).overflowY)) root = root.parentElement;
-    const io = new IntersectionObserver((entries) => setNear(entries.some((e) => e.isIntersecting)), { root, rootMargin: `${margin}px` });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [el, margin]);
-  return [setEl, near];
-}
-
-/** A lazily mounted thumbnail: its frame is always drawn; the picture only near the visible area. */
-export function LazyThumb(props: { drawn: Drawn | null; registryId: string | undefined; sentence?: string; margin?: number; testId?: string; children?: ReactNode }) {
-  const [ref, near] = useNear<HTMLDivElement>(props.margin ?? 160);
+/** A lazily mounted thumbnail in Build's layouts: the frame is always drawn; the picture only near the visible area. */
+export function LazyThumb(props: { drawn: Drawn | null; registryId: string | undefined; sentence?: string; margin?: number; testId?: string; tag?: boolean; say?: boolean; children?: ReactNode }) {
   return (
-    <div ref={ref} className="bw-lazy">
-      <Thumb drawn={props.drawn} registryId={props.registryId} near={near} sentence={props.sentence} testId={props.testId} />
+    <div className="bw-lazy">
+      <Thumb drawn={props.drawn} registryId={props.registryId} sentence={props.sentence} margin={props.margin ?? 160} testId={props.testId} tag={props.tag} say={props.say} />
     </div>
   );
 }

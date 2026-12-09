@@ -270,8 +270,10 @@ test.describe("V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed 
       await page.getByTestId("view-compositions").click();
       await page.getByTestId("library-item-hotel-search").click();
     }
-    await page.getByTestId("version-menu").click().catch(() => undefined);
-    await page.getByTestId("version-withdraw").click();
+    // Withdrawal is in the Inspector's Publish tab (composer-authority.spec.ts).
+    if ((await page.getByTestId("composition-library").getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
+    await page.getByTestId("tab-publish").click();
+    await page.getByTestId("withdraw").click();
     await page.getByTestId("withdraw-confirm-button").click();
     await page.getByTestId("gallery-open").click();
     const withdrawn = page.getByTestId("gallery-thumb-hotel-search");
@@ -309,8 +311,10 @@ test.describe("V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed 
 /* -------------------------------------- 16: the gallery's count check -------------------------------------- */
 
 test.describe("V6a, criterion 16: the Compositions gallery mounts what is near view", () => {
-  test("16: at 1440 x 900 the Sample's gallery mounts the pictures in and near view, not every card, and the rest as they come near", async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
+  // The Sample has five compositions, all near view at 1440 x 900, so the count is taken in one column, at 390 x 844,
+  // where most of them are not.
+  test("16: on a phone the Sample's gallery mounts the pictures in and near view, not every card, and the rest as they come near", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
     await start(page);
     await openSample(page);
     if (!(await page.getByTestId("composition-gallery").isVisible())) await page.getByTestId("gallery-open").click();

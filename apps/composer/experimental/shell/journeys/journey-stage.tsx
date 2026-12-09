@@ -469,7 +469,7 @@ function StepCard({ id, view, total, selected, onSelect, onOpen, registryId, mar
   const words = STATE_WORDS[view.state];
   return (
     <div id={id} role="option" aria-selected={selected} aria-label={stepLabel(view, total)} className="bw-card" data-state={view.state} data-testid={`bw-card-${view.step.id}`} onClick={onSelect} onDoubleClick={onOpen}>
-      <LazyThumb drawn={drawn} registryId={registryId} sentence={view.state === "waiting" ? view.sentence || undefined : undefined} margin={margin} />
+      <LazyThumb drawn={drawn} registryId={registryId} sentence={view.state === "waiting" ? view.sentence || undefined : undefined} margin={margin} tag />
       <span className="bw-card__title">
         <span className="bw-card__n">{view.index + 1}</span> <span className="bw-card__name">{view.name}</span>
       </span>

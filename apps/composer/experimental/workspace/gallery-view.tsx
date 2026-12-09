@@ -10,7 +10,7 @@ import { useEffect, useRef, useState, type ReactNode, type RefObject } from "rea
 import { instantiate, surfaceIdFor, versionKey, type CompositionDefinition, type Governor, type Instance } from "@dspack-studio/composer-core/compositions";
 import { cardPlan, cardVersion, componentsIn, thumbNote, wireframeLabel, type ThumbState } from "./gallery";
 import { SHELL_CSS } from "../shell/shell-ui";
-import { ProtocolCanvas } from "./protocol-canvas";
+import { Thumbnail, drawingKeyOf } from "./thumbnail";
 import { canvasScopeFor, registryFor, wireframeFallbackNames } from "./registries";
 
 type Entry = { id: string; approved?: CompositionDefinition | null; versions: readonly CompositionDefinition[] };
@@ -106,15 +106,26 @@ export function CompositionGallery({
             const note = thumbNote(d.state);
             return (
               <li key={entry.id} className="cg-card" data-testid={`gallery-card-${entry.id}`}>
-                <div className="cg-thumb" data-testid={`gallery-thumb-${entry.id}`} data-state={d.state} aria-hidden="true" inert style={d.instance ? { background: scope.background } : undefined}>
-                  {d.instance ? (
-                    <div className="cg-thumb__scale" data-project-canvas="gallery" {...scope.attrs} style={{ background: scope.background }}>
-                      <ProtocolCanvas a2uiVersion={a2uiVersion} catalog={catalog} registry={registry} messages={d.instance.messages as unknown[]} />
-                    </div>
-                  ) : (
-                    <div className={`cg-thumb__blank cg-thumb__blank--${d.state}`}>{d.state === "loading" ? <span className="cg-thumb__pulse" /> : null}</div>
-                  )}
-                </div>
+                {/* V6a: the shared Thumbnail, mounted near view. The card's text says what a picture without
+                    words cannot: its wireframe tag and its note, so the picture repeats neither. */}
+                <Thumbnail
+                  content={
+                    d.instance
+                      ? { kind: "picture", picture: { catalog, registry, messages: d.instance.messages as unknown[], a2uiVersion, drawingKey: drawingKeyOf(d.instance) } }
+                      : d.state === "loading"
+                        ? { kind: "preparing" }
+                        : d.state === "refused"
+                          ? { kind: "refused" }
+                          : { kind: "unavailable" }
+                  }
+                  className="cg-thumb"
+                  scaleClassName="cg-thumb__scale"
+                  blankClassName="cg-thumb__blank"
+                  canvas="gallery"
+                  scope={scope}
+                  testId={`gallery-thumb-${entry.id}`}
+                  data={{ "data-state": d.state }}
+                />
                 <div className="cg-card__body">
                   <h2 className="cg-card__name">
                     <button className="cg-card__open" onClick={() => open(entry.id)} data-testid={`gallery-open-${entry.id}`}>
@@ -167,8 +178,7 @@ export const GALLERY_CSS = `
 .cg-thumb__scale { width: 250%; min-height: 250%; padding: 28px; transform: scale(0.4); transform-origin: top left; pointer-events: none; }
 .cg-thumb [data-project-canvas][data-design-system] > *, .cg-thumb [data-project-canvas][data-astryx-canvas] > * { --fg: currentColor; --line: color-mix(in srgb, currentColor 32%, transparent); --bg-1: color-mix(in srgb, currentColor 5%, transparent); }
 .cg-thumb__blank { position: absolute; inset: 0; display: grid; place-items: center; background: repeating-linear-gradient(135deg, transparent 0 10px, color-mix(in srgb, var(--fg-faint) 14%, transparent) 10px 11px); }
-.cg-thumb__blank--loading { background: var(--bg-2); }
-.cg-thumb__pulse { width: 42%; height: 46%; border-radius: 8px; background: color-mix(in srgb, var(--fg-faint) 18%, transparent); animation: cg-pulse 1.4s ease-in-out infinite; }
+.cg-thumb__blank--loading, .cg-thumb__blank--preparing { background: var(--bg-2); }
 @keyframes cg-pulse { 50% { opacity: .45; } }
 .cg-card__body { display: grid; gap: 6px; padding: 12px 14px 14px; }
 .cg-card__name { margin: 0; font-family: var(--sans); font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--fg); text-transform: none; letter-spacing: 0; }
@@ -187,6 +197,6 @@ export const GALLERY_CSS = `
 .cg-empty .cg-empty__go:hover { color: var(--fg); }
 .cg-empty .cg-empty__go:focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; border-radius: 2px; }
 @media (max-width: 600px) { .cg { padding-top: 12px; } .cg-title { font-size: 22px; } .cg-grid { grid-template-columns: 1fr; gap: 14px; } .cg-thumb { height: 156px; } .cg-head__actions { width: 100%; } .cg-head__actions > * { flex: 1 1 auto; } .cg-empty { padding: 20px; } }
-@media (prefers-reduced-motion: reduce) { .cg-card, .cg-thumb__pulse { transition: none; animation: none; } }
+@media (prefers-reduced-motion: reduce) { .cg-card { transition: none; animation: none; } }
 @media (forced-colors: active) { .cg-card { border: 1px solid CanvasText; } .cg-card:focus-within { outline: 2px solid Highlight; } }
 `;

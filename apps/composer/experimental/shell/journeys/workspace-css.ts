@@ -4,6 +4,7 @@
  * Every class is `bw-`; nothing here reaches the default build, which never mounts the workspace.
  */
 import { STAGE } from "../../workspace/appearance";
+import { THUMBNAIL_CSS } from "../../workspace/thumbnail-css";
 
 export const WORKSPACE_CSS = `
 .bw { --bw-panel-l: 280px; --bw-panel-r: 340px; --bw-target: 32px; display: flex; flex-direction: column; color: var(--fg-body); font-family: var(--sans); font-size: 14px; min-width: 0; }
@@ -259,4 +260,4 @@ export const WORKSPACE_CSS = `
 @media (prefers-reduced-motion: reduce) {
   .bw * { scroll-behavior: auto !important; transition: none !important; }
 }
-`;
+` + THUMBNAIL_CSS;

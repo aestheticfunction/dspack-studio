@@ -318,7 +318,7 @@ function StepFields({
           {screen && (
             <button type="button" className="bw-screen-card" onClick={() => onChoose({ kind: screen.reference ? "example" : "screen", id: screen.id })} aria-label={`Open the screen “${screen.name}”`}>
               <span className="bw-screen-card__thumb">
-                <LazyThumb drawn={screen.drawn} registryId={registryId} />
+                <LazyThumb drawn={screen.drawn} registryId={registryId} tag />
               </span>
               <span className="bw-screen-card__text">
                 <span className="bw-item__name">{screen.name}</span>
