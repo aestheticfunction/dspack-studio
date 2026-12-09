@@ -1,0 +1,29 @@
+Main CI on the merge commit f0d1754 (run 48207487541, job test 147974958840), excerpt: unit-test file counts, Playwright totals in suite order, and the V5 budget line.
+Suites in order: replay; composer smoke (default); agent mode; experimental; local demonstration.
+
+packages/a2ui-versions test:  Test Files  1 passed (1)
+packages/contracts test:  Test Files  1 passed (1)
+packages/agui-bridge test:  Test Files  3 passed (3)
+packages/a2ui-ingest test:  Test Files  4 passed (4)
+packages/composer-core test:  Test Files  48 passed (48)
+packages/replay test:  Test Files  6 passed (6)
+packages/shadcn-renderers test:  Test Files  5 passed (5)
+packages/wireframe-renderers test:  Test Files  1 passed (1)
+packages/worker-runtime test:  Test Files  1 passed (1)
+packages/block-bench test:  Test Files  19 passed (19)
+apps/authority test:  Test Files  40 passed (40)
+packages/scenarios test:  Test Files  1 passed (1)
+packages/shadcn-form-renderers test:  Test Files  5 passed (5)
+apps/composer-runner test:  Test Files  4 passed (4)
+apps/web test:  Test Files  1 passed (1)
+apps/agent test:  Test Files  4 passed (4)
+apps/composer test:  Test Files  73 passed (73)
+S3 interop:  Test Files  1 passed (1)
+  4 skipped
+  109 passed (1.3m)
+  81 passed (55.5s)
+  82 passed (2.3m)
+V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":1056},"overview":{"mounted":12,"stageElements":1357}},"20":{"strip":{"mounted":6,"stageElements":1123},"overview":{"mounted":20,"stageElements":1894}}},"medians":{"12":{"strip":45.84999999997672,"overview":180.65000000002328},"20":{"strip":46.20000000001164,"overview":248.35000000003492}},"ratio":{"strip":1.007633587787025,"overview":1.3747578189870076}}
+  3 skipped
+  587 passed (15.0m)
+  56 passed (3.0m)

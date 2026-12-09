@@ -1,0 +1,22 @@
+
+Running 17 tests using 2 workers
+
+  ✓   2 [production] › e2e/composer-dialog-rendering.spec.ts:45:1 › the invitation dialog draws its trigger, description, close control and action, each named (3.6s)
+  ✓   1 [production] › e2e/composer-canvas-containment.spec.ts:49:1 › at a phone's width a wide shadcn/ui surface scrolls inside its canvas, and the page never scrolls sideways (3.7s)
+  ✓   4 [production] › e2e/composer-canvas-containment.spec.ts:61:1 › all of a wide surface stays reachable: scrolled to its end, the canvas shows the content's right edge (1.8s)
+  ✓   3 [production] › e2e/composer-dialog-rendering.spec.ts:61:1 › the dialog's action is its own: Send invitations dispatches send_invitations; the close control dispatches nothing (2.4s)
+  ✓   5 [production] › e2e/composer-canvas-containment.spec.ts:76:1 › tabbing to a control that reaches past the canvas's edge shows all of it, by scrolling the canvas alone (1.4s)
+  ✓   6 [production] › e2e/composer-dialog-rendering.spec.ts:71:1 › keyboard and dismissal: Cancel and Escape close the dialog and return focus to the trigger, which opens it again (1.5s)
+  ✓   7 [production] › e2e/composer-canvas-containment.spec.ts:96:1 › a canvas that scrolls can be reached and scrolled with the keyboard, and says what it is; one that does not adds no tab stop (1.5s)
+  ✓   8 [production] › e2e/composer-dialog-rendering.spec.ts:116:1 › a journey moves on through the dialog's own action (1.6s)
+  ✓   9 [production] › e2e/composer-canvas-containment.spec.ts:114:1 › Build's result canvas contains a wide result the same way (1.5s)
+  ✓  10 [production] › e2e/composer-dialog-rendering.spec.ts:151:1 › emphasis: a button the catalog calls default is not drawn as the primary one (2.5s)
+  ✓  11 [production] › e2e/composer-canvas-containment.spec.ts:134:3 › where nothing overflows, nothing changes: shadcn at 1440 px (2.4s)
+  ✓  13 [production] › e2e/composer-canvas-containment.spec.ts:134:3 › where nothing overflows, nothing changes: astryx at 1440 px (2.5s)
+  ✓  12 [production] › e2e/composer-dialog-rendering.spec.ts:183:1 › every button drawn differently keeps its text legible where it is drawn (axe color-contrast) (3.6s)
+  ✓  14 [production] › e2e/composer-canvas-containment.spec.ts:134:3 › where nothing overflows, nothing changes: shadcn at 390 px (1.9s)
+  ✓  15 [production] › e2e/composer-dialog-rendering.spec.ts:195:1 › the confirmation is unchanged: its trigger, cancel and confirm, and the confirm's action (1.6s)
+  ✓  16 [production] › e2e/composer-canvas-containment.spec.ts:134:3 › where nothing overflows, nothing changes: astryx at 390 px (1.9s)
+  ✓  17 [production] › e2e/composer-canvas-containment.spec.ts:153:1 › the frame follows the window: contained at a phone's width, as it was at a desktop's, and back (1.6s)
+
+  17 passed (25.2s)

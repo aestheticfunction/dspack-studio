@@ -1,0 +1,36 @@
+// Shared helper for the final V5 review's probes. A fresh browser context per run; my own fixtures, not the suite's.
+const { chromium } = require('playwright'); const fs = require('fs');
+const W = '/tmp/claude-0/s/849537705084/scratchpad/r15';
+const PORT = { exp: 3701, def: 3702, maindef: 3703 };
+const DISMISSED = JSON.stringify({ schema: 'composer.experimental.workspace/onboarding', version: 1, data: { dismissed: true } });
+const EX = n => JSON.parse(fs.readFileSync(W + '/contracts/' + n + '.json', 'utf8')).examples;
+const screen = (from, id, name, src = 'shadcn') => { const b = EX(src).find(e => e.id === from); if (!b) throw new Error('no ' + from); return { ...b, id, name, prompt: String(b.prompt ?? name) }; };
+async function open(o = {}) {
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: o.w || 1440, height: o.h || 900 }, deviceScaleFactor: o.dsf || 1, reducedMotion: 'reduce' });
+  const page = await ctx.newPage(); const log = [];
+  page.on('console', m => { if (m.type() === 'error' && !/ERR_CONNECTION_REFUSED|503/.test(m.text())) log.push('console ' + m.text().slice(0, 300)); });
+  page.on('pageerror', e => log.push('pageerror ' + e.message.slice(0, 300)));
+  await page.route('**/api/**', r => r.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"unavailable"}' }));
+  await page.route('**/api/models', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ models: o.models || ['scripted'] }) }));
+  await page.addInitScript(v => { if (!localStorage.getItem('composer.experimental.workspace.onboarding')) localStorage.setItem('composer.experimental.workspace.onboarding', v); }, DISMISSED);
+  if (o.a2ui === '1.0') await page.addInitScript(() => sessionStorage.setItem('composer.experimental.workspace.a2uiVersion', '1.0'));
+  await page.goto('http://localhost:' + PORT[o.build || 'exp'] + '/', { waitUntil: 'networkidle' });
+  await page.waitForFunction(() => document.querySelector('[data-testid=app-bar]')?.getAttribute('data-settled') === 'true', null, { timeout: 30000 }).catch(() => {});
+  const T = id => page.getByTestId(id);
+  const shot = (name, a = {}) => page.screenshot({ path: W + '/shots/' + name, ...(name.endsWith('.jpg') ? { type: 'jpeg', quality: 82 } : {}), ...a });
+  return { browser, page, T, shot, log, close: () => browser.close() };
+}
+async function run(o, fn) { const s = await open(o); try { await fn(s); } catch (e) { console.log('ERR', String(e.stack || e).slice(0, 900)); try { await s.shot('error-' + Date.now() + '.png'); } catch {} } finally { if (s.log.length) console.log('LOG', [...new Set(s.log)].slice(0, 8).join(' || ')); await s.close(); } }
+async function newProject(s, name, source = 'shadcn') {
+  await s.T('nav-projects').click(); await s.T('new-project-open').click(); await s.T('new-project-name').fill(name); await s.T('new-source-' + source).click(); await s.T('new-project-create').click();
+  await s.T('build-prompt').waitFor({ state: 'attached' });
+  return s.page.evaluate(n => JSON.parse(localStorage.getItem('composer.projects.v1') ?? '[]').filter(p => p.name === n).at(-1)?.id, name);
+}
+async function seed(s, id, { screens, flows }) {
+  await s.page.evaluate(({ id, screens, flows }) => { if (screens) localStorage.setItem('composer.project.examples.' + id, JSON.stringify(screens)); if (flows) localStorage.setItem('composer.project.flows.' + id, JSON.stringify(flows)); }, { id, screens, flows });
+  await s.page.reload({ waitUntil: 'networkidle' }); await s.T('build-frame').waitFor(); await s.page.waitForTimeout(600);
+}
+const focus = page => page.evaluate(() => { const a = document.activeElement; if (!a) return 'none'; const r = a.getBoundingClientRect(); return (a.getAttribute('data-testid') || a.tagName) + ' "' + (a.getAttribute('aria-label') || a.textContent || '').trim().slice(0, 40) + '" top=' + Math.round(r.top) + ' bottom=' + Math.round(r.bottom) + ' vh=' + innerHeight + ' inView=' + (r.top >= 0 && r.bottom <= innerHeight && r.width > 0); });
+const sideways = page => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+module.exports = { open, run, newProject, seed, screen, EX, focus, sideways, W, PORT };

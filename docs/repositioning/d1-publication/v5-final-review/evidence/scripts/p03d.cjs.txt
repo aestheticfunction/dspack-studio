@@ -1,0 +1,22 @@
+const H = require('./lib.cjs');
+(async () => { await H.run({}, async s => {
+  const p = s.page; const examples = H.EX('shadcn'); console.log(examples.map(e => e.id).join(' '));
+  const id = await H.newProject(s, 'Dbg');
+  const screens = examples.map((e, i) => ({ ...e, id: 'ex.k' + i, name: e.name || e.id, prompt: String(e.prompt ?? e.id) }));
+  const flows = [1, 3].map(i => ({ id: 'flow.j' + i, name: 'J' + i, steps: [{ id: 'a', title: 'First', surfaceId: 'ex.k' + i }, { id: 'b', title: 'Second', surfaceId: 'ex.k0' }] }));
+  await H.seed(s, id, { screens, flows });
+  if (await s.T('bw-toggle-list').getAttribute('aria-expanded') !== 'true') await s.T('bw-toggle-list').click();
+  await s.T('bw-journey-flow.j1').click(); await p.waitForTimeout(900);
+  console.log('INSPECTOR j1:', (await s.T('bw-inspector').innerText()).replace(/\n+/g, ' | ').slice(0, 700));
+  console.log('edit board buttons:', JSON.stringify(await s.T('bw-stage').getByTestId('bw-artboard').getByRole('button').evaluateAll(b => b.map(x => x.innerText.trim() + (x.disabled ? '(disabled)' : '')))));
+  await s.T('bw-mode-walk').click(); await p.waitForTimeout(600);
+  const wb = s.T('bw-walk').getByTestId('bw-artboard');
+  console.log('walk board buttons:', JSON.stringify(await wb.getByRole('button').evaluateAll(b => b.map(x => x.innerText.trim() + (x.disabled ? '(disabled)' : '')))), '| canvas attrs', await wb.locator('[data-project-canvas]').first().evaluate(e => e.getAttributeNames().join(',') + ' inert=' + e.inert));
+  await wb.getByRole('button', { name: 'Delete project', exact: true }).click(); await p.waitForTimeout(400);
+  console.log('after trigger:', JSON.stringify(await wb.getByRole('button').evaluateAll(b => b.map(x => x.innerText.trim()))), '| alertdialog', await wb.getByRole('alertdialog').count(), '| heading', await s.T('bw-walk-heading').innerText());
+  await s.shot('dbg-j1-walk.jpg');
+  await s.T('bw-mode-edit').click(); await p.waitForTimeout(300);
+  await s.T('bw-journey-flow.j3').click(); await p.waitForTimeout(1200);
+  console.log('INSPECTOR j3:', (await s.T('bw-inspector').innerText().catch(e => 'no inspector')).replace(/\n+/g, ' | ').slice(0, 500), '| stage', await s.T('bw-stage').getAttribute('data-showing'), '| toggles', await s.T('bw-toggle-inspector').getAttribute('aria-expanded').catch(() => 'n/a'));
+  await s.shot('dbg-j3.jpg');
+}); })();

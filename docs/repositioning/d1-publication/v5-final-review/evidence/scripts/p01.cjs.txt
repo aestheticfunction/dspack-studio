@@ -1,0 +1,34 @@
+// V1: experimental Build has no legacy toolbar; older pages reached by progressive disclosure; default build's navigation as on main.
+const H = require('./lib.cjs');
+(async () => {
+  for (const [w, h] of [[1440, 900], [390, 844]]) await H.run({ w, h }, async s => {
+    const p = s.page, L = (...a) => console.log(`[exp ${w}]`, ...a);
+    await H.newProject(s, 'Nav ' + w);
+    L('place-bar count', await s.T('place-bar').count(), '| legacy ids', JSON.stringify(Object.fromEntries(await Promise.all(['nav-create', 'nav-surfaces', 'nav-preview', 'nav-flows'].map(async i => [i, await s.T(i).count()])))));
+    L('navigation landmarks', JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('nav,[role=navigation]')].filter(e => e.getClientRects().length).map(e => (e.getAttribute('aria-label') || '(unnamed)') + ': ' + [...e.querySelectorAll('button,a')].filter(b => b.getClientRects().length).map(b => b.textContent.trim()).join(', ')))));
+    L('visible text Create/Surfaces/Preview/Flows as controls', JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('button,a,[role=tab]')].filter(e => e.getClientRects().length && /^(Create|Surfaces|Preview|Flows)$/i.test(e.textContent.trim())).map(e => e.textContent.trim()))));
+    if (!(await s.T('bw-older-pages').isVisible().catch(() => false))) { if (await s.T('bw-toggle-list').count()) await s.T('bw-toggle-list').click(); }
+    const older = s.T('bw-older-pages'); L('older-pages disclosure: tag', await older.evaluate(e => e.tagName + ' open=' + e.hasAttribute('open')), '| summary', (await older.locator('summary').innerText()).trim());
+    L('links visible before opening', await s.T('bw-open-preview').isVisible());
+    await older.locator('summary').click();
+    L('opened:', (await older.innerText()).replace(/\n+/g, ' | '));
+    for (const [link, back] of [['bw-open-preview', 'Preview'], ['bw-open-surfaces', 'surface editor']]) {
+      if (!(await s.T(link).isVisible())) { if (await s.T('bw-toggle-list').count()) await s.T('bw-toggle-list').click(); if (!(await s.T(link).isVisible())) await s.T('bw-older-pages').locator('summary').click(); }
+      await s.T(link).click(); await p.waitForTimeout(500);
+      L(link, '->', (await s.T('place-older').innerText()).replace(/\n+/g, ' | '), '| Build current:', await s.T('nav-build').getAttribute('aria-current'), '| h1/h2:', JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('main h1, main h2')].slice(0, 2).map(e => e.textContent.trim()))), '| sideways', await H.sideways(p), '| legacy toolbar', await s.T('place-bar').count());
+      if (w === 1440 || link === 'bw-open-preview') await s.shot(`v1-${link}-${w}.jpg`);
+      await s.T('place-older-back').click(); await s.T('build-frame').waitFor(); L('  back -> build-frame visible, focus', await H.focus(p));
+    }
+    await s.shot(`v1-build-${w}.jpg`);
+    // Design system keeps its toolbar
+    await s.T('nav-design-system').click(); await p.waitForTimeout(400);
+    L('Design system toolbar', JSON.stringify(await s.T('place-bar').getByRole('button').allInnerTexts()));
+  });
+  for (const b of ['def', 'maindef']) await H.run({ build: b }, async s => {
+    const p = s.page;
+    await s.T('nav-projects').click(); const o = s.T('new-project-open'); if (await o.count() && await o.isVisible()) await o.click();
+    await s.T('new-project-name').fill('Nav'); await s.T('new-source-shadcn').click(); await s.T('new-project-create').click(); await s.T('build-prompt').waitFor();
+    const nav = await p.evaluate(() => [...document.querySelectorAll('header nav, nav')].map(e => (e.getAttribute('aria-label') || '(unnamed)') + ': ' + [...e.querySelectorAll('button,a')].map(b => b.textContent.trim() + (b.getAttribute('aria-current') ? '*' : '')).join(', ')));
+    console.log(`[${b}] navigation`, JSON.stringify(nav), '| bw-frame', await s.T('build-frame').count(), '| older', await s.T('bw-older-pages').count());
+  });
+})();

@@ -1,0 +1,80 @@
+// Review probe (untracked, removed after the run): what naming Build's closed examples list as moving can and cannot hide.
+import type { Page } from "@playwright/test";
+import { expect, test } from "../a2ui-version";
+import { PREVIOUS_ORDER, compareWithOrder, followsCanvas } from "../support/layer-order";
+import { openNewProject } from "../workspace";
+const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
+const LIST = '[data-testid="bw-examples"]:not([open]) > ul';
+async function build(page: Page) {
+  await page.route("**/api/**", (r) => r.fulfill({ status: 503, contentType: "application/json", body: "{}" }));
+  await page.route("**/api/models", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ models: ["scripted"] }) }));
+  await page.addInitScript((v) => localStorage.setItem("composer.experimental.workspace.onboarding", v), DISMISSED);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.getByTestId("nav-projects").click();
+  await openNewProject(page);
+  await page.getByTestId("new-project-name").fill("Layers");
+  await page.getByTestId("new-source-shadcn").click();
+  await page.getByTestId("new-project-create").click();
+  const pictures = page.locator('[data-testid^="starter-thumb-"] [data-project-canvas="starter"]');
+  await expect.poll(() => pictures.evaluateAll((els) => els.length > 0 && els.every((e) => (e.textContent ?? "").trim() !== "")), { timeout: 30_000 }).toBe(true);
+}
+const say = (label: string, v: unknown) => console.log(`ALLOWANCE ${label}: ${JSON.stringify(v)}`);
+const onList = (c: { path: string }) => /bw-examples/.test(c.path);
+
+test("P1: as shipped, with and without the name: the same comparison", async ({ page }) => {
+  await build(page);
+  expect(await page.locator(LIST).count()).toBe(1);
+  const named = await compareWithOrder(page, PREVIOUS_ORDER, { moving: [LIST] });
+  const plain = await compareWithOrder(page, PREVIOUS_ORDER);
+  say("P1 named", { elements: named.elements, changes: named.changes.length, unsettled: named.unsettled });
+  say("P1 plain", { elements: plain.elements, changes: plain.changes.length, unsettled: plain.unsettled });
+  expect(named.changes.length).toBe(plain.changes.length);
+  expect(named.changes.filter((c) => c.scope !== "shadcn" && !followsCanvas(c))).toEqual([]);
+});
+
+test("P2: a cascade change on the named list itself is still counted when the list is still", async ({ page }) => {
+  await build(page);
+  await page.addStyleTag({ content: `@layer reset { [data-testid="bw-examples"] > ul { color: rgb(255, 0, 0); padding-top: 3px; height: 40px; } } @layer utilities { [data-testid="bw-examples"] > ul { color: rgb(0, 0, 255); padding-top: 7px; height: 90px; } }` });
+  const c = await compareWithOrder(page, PREVIOUS_ORDER, { moving: [LIST] });
+  const mine = c.changes.filter(onList);
+  say("P2 changes on the list", mine.map((m) => ({ path: m.path.slice(-60), props: m.props })));
+  say("P2 unsettled", c.unsettled);
+  expect(mine.some((m) => m.props.includes("color") && m.props.includes("height"))).toBe(true);
+  // and the real spec's last assertion would fail on it
+  expect(c.changes.filter((x) => x.scope !== "shadcn" && !followsCanvas(x)).length).toBeGreaterThan(0);
+});
+
+test("P3: the list's height moving on its own, as on CI: only that is left out; a cascade change beside it is counted", async ({ page }) => {
+  await build(page);
+  await page.addStyleTag({ content: `@layer reset { [data-testid="bw-examples"] > ul { color: rgb(255, 0, 0); } [data-testid="bw-new"] { letter-spacing: 1px; } } @layer utilities { [data-testid="bw-examples"] > ul { color: rgb(0, 0, 255); } [data-testid="bw-new"] { letter-spacing: 3px; } }` });
+  await page.evaluate((sel) => { const ul = document.querySelector(sel) as HTMLElement; let h = 10; const grow = () => { ul.style.height = `${(h += 7)}px`; requestAnimationFrame(grow); }; grow(); }, LIST);
+  const c = await compareWithOrder(page, PREVIOUS_ORDER, { moving: [LIST] });
+  say("P3 unsettled", c.unsettled.map((u) => ({ path: u.path.slice(-50), named: u.named, props: u.props, excluded: u.excluded })));
+  say("P3 changes on the list", c.changes.filter(onList).map((m) => ({ props: m.props })));
+  say("P3 changes on New…", c.changes.filter((m) => /bw-new/.test(m.path)).map((m) => ({ props: m.props })));
+  expect(c.unsettled.filter((u) => !u.named)).toEqual([]);
+  expect(c.changes.filter(onList).some((m) => m.props.includes("color"))).toBe(true);
+  expect(c.changes.some((m) => /bw-new/.test(m.path) && m.props.includes("letter-spacing"))).toBe(true);
+});
+
+test("P4: without the name, the same moving height is refused", async ({ page }) => {
+  await build(page);
+  await page.evaluate((sel) => { const ul = document.querySelector(sel) as HTMLElement; let h = 10; const grow = () => { ul.style.height = `${(h += 7)}px`; requestAnimationFrame(grow); }; grow(); }, LIST);
+  const err = await compareWithOrder(page, PREVIOUS_ORDER).then(() => null, (e) => String(e.message));
+  say("P4 error", err?.slice(0, 260)); expect(err).toMatch(/Only an element named in opts.moving may/);
+});
+
+test("P5: named, but something other than its size or position moves: refused", async ({ page }) => {
+  await build(page);
+  await page.evaluate((sel) => { const ul = document.querySelector(sel) as HTMLElement; let h = 0; const go = () => { ul.style.opacity = String(((h += 1) % 50) / 100 + 0.2); requestAnimationFrame(go); }; go(); }, LIST);
+  const err = await compareWithOrder(page, PREVIOUS_ORDER, { moving: [LIST] }).then(() => null, (e) => String(e.message));
+  say("P5 error", err?.slice(0, 260)); expect(err).toMatch(/Only an element named in opts.moving may/);
+});
+
+test("P6: named, and another element moves: refused", async ({ page }) => {
+  await build(page);
+  await page.evaluate(() => { const el = document.querySelector('[data-testid="bw-new"]') as HTMLElement; let h = 30; const go = () => { el.style.height = `${(h += 3)}px`; requestAnimationFrame(go); }; go(); });
+  const err = await compareWithOrder(page, PREVIOUS_ORDER, { moving: [LIST] }).then(() => null, (e) => String(e.message));
+  say("P6 error", err?.slice(0, 260)); expect(err).toMatch(/Only an element named in opts.moving may/);
+});
