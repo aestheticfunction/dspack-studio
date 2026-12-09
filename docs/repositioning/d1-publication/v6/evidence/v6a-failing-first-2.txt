@@ -1,0 +1,12 @@
+Running 2 tests using 1 worker (against the experimental build of 070f9a1, before the held-failure correction)
+
+  1) e2e/composer-v6a.spec.ts:369:3 › V6a, criterion 17 › 17: Escape dismisses the toast and puts focus back where it was before the toast
+    Error: expect(locator).toBeFocused() failed
+    Expected: focused
+    Received: inactive
+  2) e2e/composer-v6a.spec.ts:400:3 › V6a, criterion 17 › 17: a later confirmation never hides an unresolved failure: the toast shows beside it, and the failure stays until dismissed
+    Error: expect(locator).toBeVisible() failed
+    Expected: visible
+    Error: element(s) not found
+
+  2 failed
