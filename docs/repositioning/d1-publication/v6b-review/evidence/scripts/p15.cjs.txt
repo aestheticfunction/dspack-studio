@@ -1,0 +1,40 @@
+// No-model journey path: outline from a starter and from words; suggested examples; Change…; waiting; create; Use in a journey; Used in; Reuse → Compositions.
+const H = require('./lib.cjs'); const say = (...a) => console.log(...a);
+const [w, h] = (process.argv[2] || '1440x900').split('x').map(Number);
+H.run({ w, h, models: [] }, async (s) => {
+  const p = s.page; let n = 0; const tag = `nomodel-${w}`;
+  const ids = () => p.evaluate(() => [...new Set([...document.querySelectorAll('[data-testid]')].filter(e => e.getClientRects().length).map(e => e.getAttribute('data-testid')))].filter(t => !/^(starter|bw-example-|bw-new-example|nav-|skip|app-bar|brand|scope|project-context|build-frame|build-toolbar|bw-toggle|bw-older|bw-open|build-tour)/.test(t)).join(' '));
+  const step = async (what, o = {}) => { await p.waitForTimeout(o.wait ?? 800); n++; await s.shot(`p15-${tag}-${String(n).padStart(2, '0')}-${what}.jpg`); say(`\n## ${n} ${what} | ${await H.text(s.T('bw-title'))} / ${await H.text(s.T('bw-title-meta'))} | focus: ${await H.focus(p)} | sideways ${await H.sideways(p)}`); if (o.stage !== false) say('  stage:', (await H.text(s.T('bw-stage'))).slice(0, o.len ?? 600)); if (o.insp) say('  inspector:', (await H.text(s.T('bw-inspector'))).slice(0, o.ilen ?? 900)); if (o.list) say('  list:', (await H.text(s.T('bw-list'))).slice(0, 420)); if (o.ids) say('  ids:', await ids()); for (const t of ['toast', 'notice']) if (await s.T(t).count()) say(`  ${t}:`, (await s.T(t).evaluateAll(els => els.map(e => { const c = e.cloneNode(true); c.querySelectorAll('style').forEach(x => x.remove()); return c.textContent.replace(/\s+/g, ' ').trim(); }).join(' ¦ ')))); };
+  const showList = async () => { if (!(await s.T('bw-new').isVisible())) await s.T('bw-toggle-list').click(); };
+  await H.newProject(s, 'Orders'); await p.waitForTimeout(800);
+  await showList(); await s.T('bw-new').click(); await s.T('build-kind-flow').click();
+  await s.T('build-flow-goal').fill('1. Review the order\n2. Tell the customer the import finished\n3. Compare shipping carriers\n4. Delete the account'); await s.T('flow-plan-run').click(); await step('outline-from-list', { wait: 1500, ids: true, len: 1100 });
+  for (let i = 0; i < 4; i++) say(`  step ${i}:`, await H.text(p.locator(`[data-testid="flow-plan-title-${i}"]`).locator('xpath=ancestor::li[1] | ancestor::*[@role="listitem"][1]').first()).catch(() => '?'));
+  // Change… on the first suggested step
+  const ch = p.locator('[data-testid^="flow-plan-change-"]').first();
+  if (await ch.count()) { await ch.click(); await step('change-picker', { ids: true, stage: false }); say('  picker:', (await H.text(p.getByRole('dialog').last())).slice(0, 700)); say('  picker focus contained:', await p.evaluate(() => !!document.activeElement?.closest('[role=dialog]')));
+    say('  picker is dialog:', await p.evaluate(() => { const d = document.querySelector('[data-testid="bw-picker"]'); return `${d.tagName} open=${d.open} modal=${d.matches(':modal')} focusInside=${d.contains(document.activeElement)}`; }));
+    await p.keyboard.press('Escape'); await p.waitForTimeout(300); say('  after Escape focus:', await H.focus(p));
+    await ch.click(); await p.locator('[data-testid="bw-pick-ex.orders-table-loading"]').click(); await step('changed', { len: 900 }); }
+  await p.locator('[data-testid^="flow-plan-wait-"]').last().click(); await step('left-waiting', { len: 1200 });
+  // Choose a screen… on a waiting step
+  const choose = p.locator('[data-testid^="flow-plan-choose-"]').last(); await choose.click(); await step('choose-picker', { stage: false }); say('  picker:', (await H.text(p.getByRole('dialog').last())).slice(0, 500));
+  await p.locator('[data-testid^="bw-pick-"]').first().click(); await step('chosen', { len: 900 });
+  await s.T('flow-plan-accept').click(); await step('created', { wait: 1500, list: true, insp: true, ids: true, len: 700 });
+  // cards view
+  await s.T('bw-stop-overview').click(); await step('overview', { len: 700, wait: 1500 });
+  // reload: do the suggested ones read "Example" now?
+  await p.reload(); await s.T('build-frame').waitFor(); await showList(); await p.locator('[data-testid^="bw-journey-"]').first().click(); await step('after-reload', { len: 700, wait: 1500, insp: true });
+  // Use in a journey from an example
+  await showList(); if (!(await p.locator('[data-testid="bw-example-ex.expense-report-form"]').isVisible().catch(() => false))) await s.T('bw-examples').click();
+  await p.locator('[data-testid="bw-example-ex.expense-report-form"]').click(); await s.T('bw-use-in-journey').click(); await step('use-form', { ids: true, stage: false }); say('  form:', await H.text(s.T('bw-use-form')));
+  say('  journeys:', (await s.T('bw-use-journey').locator('option').allInnerTexts()).join(' | ')); say('  positions:', (await s.T('bw-use-position').locator('option').allInnerTexts()).join(' | '));
+  await s.T('bw-use-confirm').click(); await step('used', { insp: true, list: true, len: 400 });
+  // Used in link
+  const used = s.T('bw-used-in').locator('a,button').first(); say('  used-in control:', await used.evaluate(e => `${e.tagName} "${e.textContent.trim()}"`)); await used.click(); await step('via-used-in', { insp: true, len: 300, ilen: 300 });
+  // Make my copy then Reuse → Compositions
+  await showList(); await p.locator('[data-testid="bw-example-ex.expense-report-form"]').click().catch(async () => { await s.T('bw-examples').click(); await p.locator('[data-testid="bw-example-ex.expense-report-form"]').click(); });
+  await s.T('bw-make-mine').click(); await s.T('bw-make-mine-confirm').click(); await step('my-copy', { insp: true, stage: false });
+  await s.T('bw-start-composition').click(); await step('start-composition', { stage: false, wait: 1500 }); say('  url:', p.url()); say('  page:', (await H.text(p.locator('main'))).slice(0, 900)); say('  focus:', await H.focus(p));
+  await p.goBack().catch(() => {}); await p.waitForTimeout(800); say('  back url:', p.url(), '| title:', await H.text(s.T('bw-title')).catch(() => '-'));
+});

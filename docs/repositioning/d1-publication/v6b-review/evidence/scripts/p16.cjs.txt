@@ -1,0 +1,25 @@
+// Used in links (incl. two journeys of the same name), Reuse → Compositions, and back.
+const H = require('./lib.cjs'); const say = (...a) => console.log(...a);
+H.run({ w: 1440, h: 900, models: [] }, async (s) => {
+  const p = s.page; const E = '[data-testid="bw-example-ex.expense-report-form"]';
+  const clean = (loc) => loc.evaluateAll(els => els.map(e => { const c = e.cloneNode(true); c.querySelectorAll('style').forEach(x => x.remove()); return c.textContent.replace(/\s+/g, ' ').trim(); }).join(' ¦ '));
+  await H.newProject(s, 'Orders'); await p.waitForTimeout(800);
+  const openExample = async () => { if (!(await p.locator(E).isVisible().catch(() => false))) await s.T('bw-examples').click(); await p.locator(E).click(); await p.waitForTimeout(500); };
+  for (let i = 0; i < 2; i++) { await openExample(); await s.T('bw-use-in-journey').click(); await s.T('bw-use-journey').selectOption({ label: 'A new journey' }); await p.waitForTimeout(200); say(`use form ${i}:`, await H.text(s.T('bw-use-form'))); await s.T('bw-use-confirm').click(); await p.waitForTimeout(900); say('  →', await H.text(s.T('bw-title')), '|', await H.text(s.T('bw-title-meta')), '| toast:', await clean(s.T('toast')), '| focus:', await H.focus(p)); }
+  await openExample(); say('\nexample inspector:', await H.text(s.T('bw-inspector')));
+  say('used-in html:', (await s.T('bw-used-in').innerHTML()).replace(/\s+/g, ' ').slice(0, 900));
+  await s.shot('p16-used-in-example.jpg');
+  const links = s.T('bw-used-in').locator('a,button'); say('links:', await links.evaluateAll(els => els.map(e => `${e.tagName}[${e.getAttribute('aria-label') || ''}] "${e.textContent.trim()}"`).join(' ¦ ')));
+  await links.last().click(); await p.waitForTimeout(800); say('after link → title:', await H.text(s.T('bw-title')), '| focus:', await H.focus(p), '| journey selected in list:', await p.locator('[data-testid^="bw-journey-"][aria-current], [data-testid^="bw-journey-"][aria-pressed="true"]').evaluateAll(els => els.map(e => e.getAttribute('data-testid')).join(',')));
+  // my copy → Reuse
+  await openExample(); await s.T('bw-make-mine').click(); await s.T('bw-make-mine-confirm').click(); await p.waitForTimeout(900);
+  say('\ncopy inspector:', await H.text(s.T('bw-inspector')));
+  say('reuse html:', (await s.T('bw-reuse').innerHTML()).replace(/\s+/g, ' ').slice(0, 700));
+  await s.shot('p16-copy-reuse.jpg');
+  await s.T('bw-start-composition').click(); await p.waitForTimeout(1800); say('\nafter Start a composition: url', p.url().replace(/^https?:\/\/[^/]+/, ''), '| focus:', await H.focus(p));
+  say('page:', (await H.text(p.locator('main'))).slice(0, 1200)); await s.shot('p16-compositions-new.jpg');
+  say('dialogs:', await p.locator('dialog[open], [role=dialog]').evaluateAll(els => els.map(e => e.textContent.replace(/\s+/g, ' ').trim().slice(0, 500)).join(' ¦ ')));
+  say('any convert control:', await p.getByText(/convert/i).count());
+  await p.keyboard.press('Escape'); await p.waitForTimeout(400);
+  await p.getByRole('link', { name: 'Build', exact: true }).click(); await p.waitForTimeout(900); say('back in Build: title', await H.text(s.T('bw-title')), '/', await H.text(s.T('bw-title-meta')), '| focus:', await H.focus(p));
+});

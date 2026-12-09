@@ -1,0 +1,19 @@
+// No model: a journey outlined from my own words. What does each step get?
+const H = require('./lib.cjs');
+const GOALS = process.argv.slice(2).length ? process.argv.slice(2) : ['Invite a teammate, let them choose notification settings, then pick a pricing plan and pay', 'Sign up, verify email, choose a plan', 'review an order then delete the account'];
+H.run({ w: 1440, h: 900 }, async (s) => {
+  const p = s.page; await H.newProject(s, 'Outline words'); let n = 0;
+  for (const goal of GOALS) { n++;
+    await s.T('bw-new').click(); await s.T('build-kind-flow').click();
+    console.log('\n== goal:', goal, '| run button:', await H.text(s.T('flow-plan-run')), '| starters named:', (await p.getByRole('dialog').getByRole('button').evaluateAll(bs => bs.map(b => (b.getAttribute('aria-label') || b.textContent).trim().replace(/\s+/g, ' ').slice(0, 40)))).join(' | '));
+    await s.T('build-flow-goal').fill(goal); await s.T('flow-plan-run').click(); await p.waitForTimeout(3000);
+    console.log('  dialog still open:', await s.T('build-new-dialog').count(), '| title:', await H.text(s.T('bw-title')), '/', await H.text(s.T('bw-title-meta')));
+    console.log('  source line:', await H.text(s.T('flow-plan-source')));
+    const steps = await p.locator('[data-testid^="flow-plan-title-"]').count();
+    for (let i = 0; i < steps; i++) console.log(`  step ${i + 1}: "${await s.T('flow-plan-title-' + i).inputValue()}" / "${await s.T('flow-plan-goal-' + i).inputValue()}" / intent ${await s.T('flow-plan-intent-' + i).evaluate(e => e.selectedOptions[0]?.textContent)} -> ${await s.T('flow-plan-suggested-' + i).count() ? await H.text(s.T('flow-plan-suggested-' + i)) : 'WAITS: ' + (await H.text(p.locator(`[data-testid="flow-plan-waiting-${i}"], [data-testid="flow-plan-none-${i}"]`).first()))}`);
+    console.log('  stage tail:', (await H.text(s.T('bw-stage'))).slice(-420));
+    await s.shot(`f03-nomodel-outline-${n}.jpg`, { fullPage: false });
+    if (await s.T('build-new-dialog').count()) { console.log('  dialog says:', (await H.text(s.T('build-new-dialog'))).slice(0, 500)); await s.T('build-new-cancel').click(); }
+    else if (await s.T('flow-plan-discard').count()) { await s.T('flow-plan-discard').click(); await p.waitForTimeout(400); }
+  }
+});

@@ -1,0 +1,17 @@
+// First impression: a person who has never seen Composer. Nothing dismissed, nothing seeded. By visible words only.
+const H = require('./lib.cjs');
+(async () => { for (const [label, models, model] of [['nomodel', ['scripted'], false], ['model', ['scripted', 'hosted-ai'], true]]) for (const [w, h] of [[1440, 900], [390, 844]]) await H.run({ w, h, dsf: 1, dismiss: false, models, model }, async (s) => {
+  const p = s.page; const tag = `${label}-${w}`;
+  await s.shot(`f01-${tag}-1-landing.jpg`);
+  console.log(tag, 'landing h1:', await H.text(p.locator('h1').first()), '| buttons:', (await p.getByRole('button').allInnerTexts()).map(t => t.replace(/\s+/g, ' ').trim()).filter(Boolean).slice(0, 14).join(' | '));
+  await p.getByRole('button', { name: /new project/i }).first().click(); await p.waitForTimeout(400);
+  await s.shot(`f01-${tag}-2-new-project.jpg`);
+  await s.T('new-project-name').fill('Team onboarding'); await s.T('new-source-shadcn').click(); await s.T('new-project-create').click();
+  await s.T('build-frame').waitFor(); await p.waitForTimeout(2500);
+  await s.shot(`f01-${tag}-3-build-first.jpg`);
+  console.log(tag, 'build h1:', await H.text(p.locator('h1').first()), '| focus:', await H.focus(p), '| sideways', await H.sideways(p));
+  console.log(tag, 'stage words:', (await H.text(s.T('bw-stage'))).slice(0, 900));
+  console.log(tag, 'testids:', (await p.evaluate(() => [...new Set([...document.querySelectorAll('[data-testid]')].map(e => e.getAttribute('data-testid')))].join(' '))).slice(0, 2500));
+  await p.waitForTimeout(6500); await s.shot(`f01-${tag}-4-build-after-toast.jpg`);
+  await p.mouse.wheel(0, 900); await p.waitForTimeout(400); await s.shot(`f01-${tag}-5-build-scrolled.jpg`);
+}); })();

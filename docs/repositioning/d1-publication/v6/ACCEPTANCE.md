@@ -106,3 +106,79 @@ The three tracks are accepted in principle: Track A (Pilot A's prerequisites and
 catalog expansion nor repository import is a prerequisite for Pilot A. Astryx and shadcn/ui expansion, DSPack import
 and export, and importing existing design-system repositories stay explicitly sequenced. After V6, no major visual
 milestone begins without evidence from real users. The roadmap's text is on #176.
+
+## 7. V6b: the independent review's conditions, as accepted
+
+The owner accepted the independent review of V6b ([../v6b-review/REVIEW.md](../v6b-review/REVIEW.md), at `4631863`)
+with its stated conditions, and did not reopen V6b's design. The review is preserved with its provenance in
+[../v6b-review/](../v6b-review/).
+
+**Before integration: M1, with the retry's focus.** Passing the checks does not show that a new draft is better or
+that the designer prefers it. Try again:
+
+- repeats the operation that made the selected draft. A change is repeated against the draft it was made from, with
+  that draft's context, not sent as a request of its own. The operation's context is kept so a change can be repeated
+  faithfully even when its source draft is no longer selected;
+- never removes a draft that passed. When both pass, both stay and the new one is selected;
+- keeps useful work when a retry fails or is refused, and replaces an earlier draft only where that suits: the earlier
+  draft was refused or not drafted;
+- drops the words "better" and "either" where they mislead;
+- lets the list tell an alternate draft from a changed one, without a version history for drafts.
+
+A finished asynchronous operation never takes focus from an editable control, or from a more recent navigation or
+focus change; the new draft's arrival is announced instead. The broader deferred-focus correction stays with the V6
+close. Criterion 29 and the affected wording of V6.0 are updated to match. Tests fail first; exact-head CI is green;
+then a targeted independent acceptance of M1 and the focus correction, before #180 is integrated.
+
+**B1, the phone toolbar: the review's revised option B** (section 5.3). The journey's name and step line open the list
+and look pressable; a named View menu holds Overview, Storyboard and Screen; the mode switch shows "Edit" and "Walk"
+with full accessible names; the Inspector toggle is unchanged; one row wherever the toolbar's own width allows, not at
+a phone-only breakpoint. Walk through's introduction shows on first use, then behind the persistent "Nothing is sent"
+control. Headings, focus, full names, expanded states, keyboard use and 44 × 44 px targets are kept. Measured
+acceptance: Edit's artboard at or under 160 px at 390 × 844 and 360 × 740 where the layout stays usable; wrapping, not
+shrinking, at 320 px; no needless second row at 640 × 512 and 844 × 390; Walk through's artboard at or under 220 px at
+390 × 844 after the introduction. If the name block proves materially less discoverable, or the headings are cut too
+far, the readable fallback is authorized at a limit of 176 px, with the reason and the measurements recorded.
+Accessibility is never traded for the number. B1 follows the merge, is separately identifiable, and is finished before
+V6c adds chrome; it needs no comprehensive review cycle of its own.
+
+**B2, structured provenance: approved in direction.** An `x-source` extension property on the example entry, through
+the existing extension mechanism, with no plain `source` property and no specification release: distinct
+`example-copy` and `example-replay` kinds; the example's id and name; the design system's name and version; a fixed,
+validated shape; kept through browser storage, export, import and agent writes; the description sentence as a read
+fallback for older records; a copy told apart from a kept replay; unchanged copies not sent again as model context,
+changed ones still sent. Provenance is not approval standing. Older writers' behaviour is verified, not assumed, and
+composer-core, the agent and the default artifact are accounted for. It is a separate implementation with its own
+acceptance after V6, before the conversion and Pilot A's save and restore. It does not block V6b's integration; until
+then the description field carries the source, as V6b.md section 5 describes.
+
+**B3 to B6: approved, batched into the remaining V6 work** and closed before V6's final acceptance, without a pull
+request or full review each.
+
+- **B3, refusals.** Lead with what is wrong, then what the designer can do, then the rationale behind a disclosure. A
+  rule count that matches the rules shown. A missing renderer or unsupported component is not worded as a rule breach.
+  Criterion 3 is updated. Every gate and privacy safeguard stays.
+- **B4, the toast.** Lifted only while the Keep bar is actually stuck; verified with tall drafts, short drafts and
+  short windows; never over the Keep bar, the artboard's content or a focused control.
+- **B5, names.** A kept screen's name is unique or told apart from its twin; a blank name keeps the proposed name, not
+  the raw request; copies of examples follow the same rule.
+- **B6, Reuse.** Where a screen cannot be carried into a composition, the action reads "Start a new composition…", with
+  the name and a supported purpose filled in, and nothing implying that structure, actions or approval were carried.
+  The conversion stays deferred.
+
+**The first visit adapts to what is connected.** With a model, describing a screen or a journey is prominent; without
+one, examples and journey starting points lead. Examples stay available in both. On a phone the primary way to create
+is found without first opening the list. A bounded change to the hierarchy, not a new onboarding.
+
+**Carried forward** to the V6 close and the increments that touch them: busy states that say why; "Example replay"
+worded accurately; the no-model outliner's splitting and naming; a step's draft named from the step's title; focus
+restored after contextual navigation; keyboard access to a tall stage; no duplicate live thumbnails behind New…; "Made
+by" from the model that answered, where that is known; and a compact Keep bar on short windows if it can be had
+without bringing back the accessibility fault. The budget test's element counts are re-recorded at the V6 close; the
+timing thresholds and the method are unchanged.
+
+**The sequence:** M1 and the retry's focus; green exact-head CI on #180; a targeted independent acceptance; then #180's
+integration with the usual main CI and production checks; B1 before V6c builds on the toolbar; V6c, V6d and V6e
+through their gates; B3 to B6 and the refinements closed before V6's final acceptance. V6c's feature work does not
+begin until #180 is accepted and integrated. No C5c or F2 implementation, authority change, paid inference, public
+activation or recruitment.

@@ -1,0 +1,36 @@
+// First impression, with the synthetic model: describe a screen, watch it drafted, review, change, try again, keep, discard, fail, refused.
+const H = require('./lib.cjs');
+const [w, h] = (process.argv[2] || '1440x900').split('x').map(Number); const a2ui = process.argv[3] || '0.9.1';
+H.run({ w, h, dismiss: false, models: ['scripted', 'hosted-ai'], model: true, a2ui }, async (s) => {
+  const p = s.page; const tag = `model-${w}-${a2ui}`; let n = 0;
+  const ids = () => p.evaluate(() => [...new Set([...document.querySelectorAll('[data-testid]')].filter(e => e.getClientRects().length).map(e => e.getAttribute('data-testid')))].filter(t => !/^(starter|bw-example-|bw-new-example|nav-|skip|app-bar|brand|scope|project-context)/.test(t)).join(' '));
+  const step = async (what, o = {}) => { await p.waitForTimeout(o.wait ?? 700); n++; const f = `f04-${tag}-${String(n).padStart(2, '0')}-${what}.jpg`; await s.shot(f); console.log(`\n## ${n} ${what} | h1: ${await H.text(p.locator('h1').first())} / ${await H.text(s.T('bw-title-meta'))} | focus: ${await H.focus(p)} | sideways ${await H.sideways(p)}`); if (o.stage !== false) console.log('  stage:', (await H.text(s.T('bw-stage'))).slice(0, o.len ?? 420)); if (o.insp) console.log('  inspector:', (await H.text(s.T('bw-inspector'))).slice(0, o.ilen ?? 1100)); if (o.dialog) console.log('  dialog:', (await H.text(s.T('build-new-dialog'))).slice(0, 700)); if (o.list) console.log('  list:', (await H.text(s.T('bw-list'))).slice(0, 500)); if (o.ids) console.log('  ids:', await ids()); if (await s.T('toast').count()) console.log('  toast:', await H.text(s.T('toast'))); };
+  const openNew = async () => { if (!(await s.T('bw-new').isVisible())) await s.T('bw-toggle-list').click(); await s.T('bw-new').click(); await s.T('build-new-dialog').waitFor(); };
+  await H.newProject(s, 'Team onboarding'); await p.waitForTimeout(1200);
+  // from the first visit: Describe a screen…
+  await s.T('bw-home-describe-open').scrollIntoViewIfNeeded(); await s.T('bw-home-describe-open').click(); await step('describe-dialog', { stage: false, dialog: true, ids: true });
+  s.model.delay = 1800;
+  await s.T('build-prompt').fill('a form to submit an expense report for approval'); await s.T('build-run').click(); await step('drafting', { wait: 900, ids: true, list: true });
+  s.model.delay = 0;
+  await s.T('build-turn-1').waitFor({ timeout: 30000 }); await step('draft', { insp: true, ids: true, list: true, wait: 1200 });
+  // a change, from the Inspector
+  s.model.next = () => { const x = H.surfaceOf('ex.expense-report-form'); return H.ok(x); };
+  if (!(await s.T('bw-change-prompt').isVisible())) await s.T('bw-toggle-inspector').click();
+  await s.T('bw-change-prompt').fill('add a field for the cost centre'); await step('change-typed', { stage: false, wait: 200 });
+  await s.T('build-refine').click(); await step('change-done', { insp: true, list: true, wait: 2500, ids: true });
+  // a failed Try again
+  s.model.next = () => H.down();
+  if (await s.T('bw-inspector-close').isVisible().catch(() => false)) await s.T('bw-inspector-close').click();
+  await s.T('bw-try-again').click(); await step('try-again-failed', { wait: 2500, list: true, ids: true });
+  // a refused draft, new request
+  s.model.intent = 'wayfinding'; s.model.next = () => H.ok(H.surfaceOf('ex.docs-article-trail'));
+  await openNew(); await s.T('build-prompt').fill('a documentation page header showing where the article sits'); await s.T('build-run').click(); await step('refused-emit', { wait: 2500, insp: true, list: true, ids: true });
+  // a rule broken
+  s.model.intent = 'structured-input'; s.model.next = () => { const b = H.surfaceOf('ex.expense-report-form'); delete b.root.children[b.root.children.length - 1].text; return H.ok(b); };
+  await openNew(); await s.T('build-prompt').fill('a short expense form with one unlabeled button'); await s.T('build-run').click(); await step('refused-rule', { wait: 2500, insp: true, list: true, ids: true });
+  // provider down on a new request
+  s.model.next = () => H.down();
+  await openNew(); await s.T('build-prompt').fill('a settings page for notifications'); await s.T('build-run').click(); await step('not-drafted', { wait: 2500, insp: true, list: true, ids: true });
+  // keep the first good one
+  const rows = await p.locator('[data-testid^="bw-unkept-"]').evaluateAll(els => els.map(e => e.getAttribute('data-testid') + ': ' + e.textContent.replace(/\s+/g, ' ').trim())); console.log('  draft rows:', rows.join(' || '));
+});

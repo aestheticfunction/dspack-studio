@@ -1,0 +1,66 @@
+// What happens to the person's place and focus when a draft arrives late; leaving with drafts; requests surviving.
+const H = require('./lib.cjs');
+const only = process.argv[2]; const say = (...a) => console.log(...a);
+const GOOD = () => H.ok(H.surfaceOf('ex.expense-report-form')); const OTHER = () => H.ok(H.surfaceOf('ex.notification-preferences'));
+const base = async (s, name) => { const id = await H.newProject(s, name); await s.page.waitForTimeout(600); return id; };
+const openNew = async (s) => { if (!(await s.T('bw-new').isVisible())) await s.T('bw-toggle-list').click(); await s.T('bw-new').click(); await s.T('build-new-dialog').waitFor(); };
+const ask = async (s, text, wait = 1800) => { await openNew(s); await s.T('build-kind-screen').click(); await s.T('build-prompt').fill(text); await s.T('build-run').click(); await s.T('build-new-dialog').waitFor({ state: 'detached' }); await s.page.waitForTimeout(wait); };
+const rows = (s) => s.page.locator('[data-testid^="bw-unkept-"]').evaluateAll(els => els.map(e => e.getAttribute('data-testid').replace('bw-unkept-', '#') + ' ' + e.textContent.replace(/\s+/g, ' ').trim()).join(' || '));
+const where = async (s) => `title "${await H.text(s.T('bw-title'))}" / ${await H.text(s.T('bw-title-meta'))} | focus: ${await H.focus(s.page)}`;
+const S = {};
+S.a = () => H.run({ models: ['scripted', 'hosted-ai'], model: true }, async (s) => {
+  say('\n== a. A draft arrives while New… is open again and the person is typing');
+  await base(s, 'Late 1'); s.model.delay = 1500; s.model.next = GOOD; await ask(s, 'a form to submit an expense report for approval', 300);
+  await openNew(s); say('  New… reopened while drafting: box holds', JSON.stringify(await s.T('build-prompt').inputValue()), '| Draft it disabled:', await s.T('build-run').isDisabled(), '| why, in words:', JSON.stringify((await H.text(s.T('build-empty-note')))));
+  await s.T('build-prompt').focus(); await s.page.keyboard.type('a second idea'); await s.page.waitForTimeout(4200);
+  say('  after the draft arrived: dialog open', await s.T('build-new-dialog').count(), '|', await where(s), '| box:', JSON.stringify(await s.T('build-prompt').inputValue().catch(() => '(gone)')));
+  await s.page.keyboard.type(' more'); say('  typing goes on into:', JSON.stringify(await s.T('build-prompt').inputValue().catch(() => '(gone)')));
+});
+S.b = () => H.run({ models: ['scripted', 'hosted-ai'], model: true }, async (s) => {
+  say('\n== b. A draft arrives while the person has opened an example and is naming a copy');
+  await base(s, 'Late 2'); s.model.delay = 1500; s.model.next = GOOD; await ask(s, 'a form to submit an expense report for approval', 300);
+  await s.T('bw-examples').locator('summary').click().catch(() => {}); await s.T('bw-example-ex.notification-preferences').click(); await s.page.waitForTimeout(400);
+  await s.T('bw-make-mine').click(); await s.T('bw-make-mine-name').fill('My notification settings'); say('  before arrival:', await where(s));
+  await s.page.waitForTimeout(4200);
+  say('  after arrival:', await where(s), '| name form still open:', await s.T('bw-make-mine-form').count(), '| its text:', JSON.stringify(await s.T('bw-make-mine-name').inputValue().catch(() => '(gone)')));
+  await s.shot('p11-b-arrival-took-the-stage.jpg');
+});
+S.c = () => H.run({ models: ['scripted', 'hosted-ai'], model: true }, async (s) => {
+  say('\n== c. A draft arrives while the person is typing in another draft\'s Inspector (its name)');
+  await base(s, 'Late 3'); s.model.next = GOOD; await ask(s, 'a form to submit an expense report for approval');
+  s.model.delay = 1500; s.model.next = OTHER; s.model.intent = 'preference-settings'; await ask(s, 'settings for which notifications I get', 300);
+  await s.T('bw-unkept-1').click(); await s.T('bw-draft-name').click(); await s.page.keyboard.press('Control+a'); await s.page.keyboard.type('Expense cla'); say('  before arrival:', await where(s));
+  await s.page.waitForTimeout(4200); await s.page.keyboard.type('im'); 
+  say('  after arrival:', await where(s), '| draft 1 name now:', JSON.stringify(await s.page.evaluate(() => document.querySelector('[data-testid=bw-draft-name]')?.value)), '| rows:', await rows(s));
+});
+S.d = () => H.run({ models: ['scripted', 'hosted-ai'], model: true }, async (s) => {
+  say('\n== d. Leaving with drafts: another place, Projects, a reload');
+  const id = await base(s, 'Leaving'); s.model.next = GOOD; await ask(s, 'a form to submit an expense report for approval');
+  await s.T('nav-compositions').click(); await s.page.waitForTimeout(800); say('  to Compositions: asked?', await s.page.getByRole('dialog').count(), await s.page.getByRole('alertdialog').count()); await s.T('nav-build').click(); await s.page.waitForTimeout(800);
+  say('  back in Build:', await where(s), '| rows:', await rows(s));
+  await s.T('nav-design-system').click(); await s.page.waitForTimeout(600); await s.T('nav-build').click(); await s.page.waitForTimeout(600); say('  after Design system and back: rows:', await rows(s));
+  // older page
+  await s.T('bw-older-pages').locator('summary').click(); await s.T('bw-open-preview').click(); await s.page.waitForTimeout(700); say('  to the older Preview page: asked?', await s.page.getByRole('dialog').count() + await s.page.getByRole('alertdialog').count()); await s.page.getByRole('button', { name: /back to build/i }).or(s.page.getByRole('link', { name: /back to build/i })).first().click(); await s.page.waitForTimeout(700); say('  back: rows:', await rows(s));
+  await s.T('nav-projects').click(); await s.page.waitForTimeout(700);
+  const dlg = s.page.getByRole('alertdialog').or(s.page.getByRole('dialog')); say('  to Projects: asked?', await dlg.count(), '|', (await H.text(dlg.first())).slice(0, 400), '| focus:', await H.focus(s.page));
+  await s.shot('p11-d-leaving.jpg');
+  const stay = dlg.getByRole('button').first(); say('  buttons:', (await dlg.getByRole('button').allInnerTexts()).join(' | '));
+  await stay.click(); await s.page.waitForTimeout(500); say('  after the first button:', await where(s), '| rows:', await rows(s));
+  let asked = null; s.page.once('dialog', async d => { asked = d.type() + ': ' + d.message(); await d.dismiss(); });
+  await s.page.reload({ waitUntil: 'domcontentloaded' }).catch(e => { asked = asked ?? 'reload blocked: ' + String(e).slice(0, 80); }); await s.page.waitForTimeout(1500);
+  say('  reload: browser asked?', asked, '| rows after:', await rows(s).catch(() => '(none)'));
+});
+S.e = () => H.run({ models: ['scripted', 'hosted-ai'], model: true }, async (s) => {
+  say('\n== e. Requests survive: cancel, Escape, the other kind, another project, after a draft, after a failure');
+  await base(s, 'Survive'); await openNew(s); await s.T('build-kind-screen').click(); await s.T('build-prompt').fill('a screen to pick a delivery slot');
+  await s.page.keyboard.press('Escape'); await s.page.waitForTimeout(300); say('  Escape: dialog', await s.T('build-new-dialog').count(), '| focus:', await H.focus(s.page));
+  await openNew(s); say('  reopened: screen box', JSON.stringify(await s.T('build-prompt').inputValue())); await s.T('build-kind-flow').click(); await s.T('build-flow-goal').fill('choose a slot, confirm the address, pay');
+  await s.T('build-new-cancel').click(); await s.page.waitForTimeout(300); say('  Cancel: focus:', await H.focus(s.page));
+  await openNew(s); say('  reopened on kind:', await s.page.locator('[data-testid^=build-kind-]:checked, [data-testid^=build-kind-][aria-checked=true], [data-testid^=build-kind-][aria-pressed=true]').first().getAttribute('data-testid'), '| journey box', JSON.stringify(await s.T('build-flow-goal').inputValue().catch(() => '(not shown)'))); await s.T('build-kind-screen').click(); say('  screen box', JSON.stringify(await s.T('build-prompt').inputValue()));
+  s.model.next = () => H.down(); await s.T('build-run').click(); await s.page.waitForTimeout(2200); say('  provider down:', await where(s), '| stage:', (await H.text(s.T('bw-stage'))).slice(0, 220));
+  await openNew(s); say('  New… after the failure: box', JSON.stringify(await s.T('build-prompt').inputValue())); await s.T('build-new-cancel').click();
+  s.model.next = GOOD; await s.T('bw-try-again').click(); await s.page.waitForTimeout(2200); say('  Try again on Not drafted:', await where(s), '| rows:', await rows(s));
+  await openNew(s); say('  New… after its draft was made: box', JSON.stringify(await s.T('build-prompt').inputValue())); await s.T('build-new-cancel').click();
+  await s.T('nav-projects').click(); await s.page.waitForTimeout(500); const dlg = s.page.getByRole('alertdialog').or(s.page.getByRole('dialog')); if (await dlg.count()) { say('  leave asks:', (await H.text(dlg.first())).slice(0, 200)); await dlg.getByRole('button').last().click(); }
+});
+(async () => { for (const k of Object.keys(S)) if (!only || only.includes(k)) await S[k](); })();

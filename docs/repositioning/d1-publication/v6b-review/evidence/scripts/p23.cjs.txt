@@ -1,0 +1,22 @@
+// Visual pass in Neutral light (and dark at the tablet widths): first visit, New…, draft, rule refusal, example, kept screen. Plus contrast via axe.
+const H = require('./lib.cjs'); const fs = require('fs'); const say = (...a) => console.log(...a);
+const AXE = fs.readFileSync('/home/user/dspack-studio/node_modules/.pnpm/axe-core@4.12.1/node_modules/axe-core/axe.min.js', 'utf8');
+const RUNS = (process.argv[2] || '1440x900:light,1024x768:light,820x1180:light,390x844:light,1024x768:dark,820x1180:dark').split(',').map(x => { const [size, look] = x.split(':'); const [w, h] = size.split('x').map(Number); return { w, h, look }; });
+const refused = () => { const s = H.surfaceOf('ex.expense-report-form'); const strip = (n) => { if (n && typeof n === 'object') { if (n.component === 'button') { delete n.text; n.props = { ...(n.props || {}), 'aria-label': 'Send' }; } for (const v of Object.values(n)) if (v && typeof v === 'object') (Array.isArray(v) ? v : [v]).forEach(strip); } }; strip(s.root); return s; };
+(async () => { for (const r of RUNS) await H.run({ w: r.w, h: r.h, models: ['scripted', 'hosted-ai'], model: true, light: r.look === 'light', dismiss: false, touch: r.w < 900 }, async (s) => {
+  const p = s.page; const tag = `${r.w}-${r.look}`; let n = 0;
+  const axe = async (what) => { await p.addScriptTag({ content: AXE }).catch(() => {}); const v = await p.evaluate(async () => { const r = await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] } }); return r.violations.map(v => `${v.id}×${v.nodes.length}: ${v.nodes.slice(0, 2).map(n => n.target.join(' ')).join(' ; ').slice(0, 160)}`); }); say(`[${tag}] ${what}: axe ${v.length ? v.join(' || ') : 'clean'} | sideways ${await H.sideways(p)} | theme ${await p.evaluate(() => document.documentElement.getAttribute('data-theme'))}`); };
+  const shot = async (what) => { await p.waitForTimeout(600); n++; await s.shot(`p23-${tag}-${String(n).padStart(2, '0')}-${what}.jpg`); await axe(what); };
+  const list = async () => { if (!(await s.T('bw-new').isVisible().catch(() => false))) { await s.T('bw-toggle-list').click(); await p.waitForTimeout(250); } };
+  if (r.look === 'light') { await s.T('nav-settings').click().catch(async () => { await p.goto(p.url().replace(/#.*$/, '') + '#/settings'); }); await s.T('theme-neutral-light').click(); await p.waitForTimeout(300); }
+  await H.newProject(s, 'Look'); await p.waitForTimeout(6500); await shot('first-visit');
+  await list(); await s.T('bw-new').click(); await shot('new-dialog');
+  say(`   dialog focus: ${await H.focus(p)}`);
+  await s.T('build-prompt').fill('a form to claim an expense'); await s.T('build-run').click(); await s.T('bw-keep-bar').waitFor(); await p.waitForTimeout(6500); await shot('draft');
+  if (r.w < 900) { await s.T('bw-toggle-inspector').click(); await shot('draft-inspector'); await s.T('bw-inspector-close').click().catch(() => p.keyboard.press('Escape')); }
+  s.model.next = () => H.ok(refused()); await list(); await s.T('bw-new').click(); await s.T('build-prompt').fill('a form with an icon button'); await s.T('build-run').click(); await p.locator('[data-testid="bw-draft-refused"], [data-testid="bw-keep-bar"]').first().waitFor({ timeout: 30000 }); await p.waitForTimeout(1500); await shot('second-draft');
+  say(`   second draft: ${await H.text(s.T('bw-title-meta'))} | why: ${(await H.text(s.T('bw-draft-why')).catch(() => '-')).slice(0, 400)}`);
+  await p.locator('[data-testid^="build-accept-"]').first().click().catch(() => {}); 
+  await list(); await p.locator('[data-testid^="bw-unkept-"]').last().click(); await p.locator('[data-testid^="build-accept-"]').click().catch(() => {}); await p.waitForTimeout(6500); await shot('kept-screen');
+  await list(); if (!(await p.locator('[data-testid="bw-example-ex.order-detail-summary"]').isVisible().catch(() => false))) await s.T('bw-examples').click(); await p.locator('[data-testid="bw-example-ex.order-detail-summary"]').click(); await shot('example');
+}); })();

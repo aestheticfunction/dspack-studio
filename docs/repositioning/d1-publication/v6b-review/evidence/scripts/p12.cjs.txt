@@ -1,0 +1,19 @@
+// Deferred focus: Try again settles while the person is typing in the Inspector, or has moved to the list.
+const H = require('./lib.cjs'); const say = (...a) => console.log(...a);
+const GOOD = () => H.ok(H.surfaceOf('ex.expense-report-form')); const OTHER = () => H.ok(H.surfaceOf('ex.notification-preferences'));
+const ask = async (s, text) => { await s.T('bw-new').click(); await s.T('build-kind-screen').click(); await s.T('build-prompt').fill(text); await s.T('build-run').click(); await s.T('build-new-dialog').waitFor({ state: 'detached' }); await s.page.waitForTimeout(1800); };
+(async () => {
+  for (const [label, during] of [['typing the name in the Inspector', async s => { await s.T('bw-draft-name').click(); await s.page.keyboard.press('Control+a'); await s.page.keyboard.type('Expense cla'); }], ['focus on New… in the list', async s => { await s.T('bw-new').focus(); }], ['reading the draft, focus in its first field', async s => { await s.page.locator('[data-testid^="build-canvas-"] input').first().focus(); }]])
+    await H.run({ models: ['scripted', 'hosted-ai'], model: true }, async (s) => {
+      await H.newProject(s, 'Focus'); s.model.next = GOOD; await ask(s, 'a form to submit an expense report for approval');
+      s.model.delay = 1200; s.model.next = OTHER; await s.T('bw-try-again').click(); await s.page.waitForTimeout(300); await during(s);
+      const before = await H.focus(s.page); await s.page.waitForTimeout(3200); await s.page.keyboard.type('im');
+      say(`\n== Try again settles while: ${label}\n  before: ${before}\n  after:  ${await H.focus(s.page)}\n  name field: ${JSON.stringify(await s.T('bw-draft-name').inputValue())} | title: ${await H.text(s.T('bw-title'))}`);
+    });
+  // Keep, then an immediate move elsewhere
+  await H.run({ models: ['scripted', 'hosted-ai'], model: true }, async (s) => {
+    await H.newProject(s, 'Focus keep'); s.model.next = GOOD; await ask(s, 'a form to submit an expense report for approval'); s.model.next = OTHER; s.model.intent = 'preference-settings'; await ask(s, 'settings for which notifications I get');
+    await s.T('build-accept-2').click(); await s.T('bw-unkept-1').click(); await s.T('bw-unkept-1').focus(); await s.page.waitForTimeout(1200);
+    say(`\n== Keep draft 2, then at once choose draft 1 in the list\n  stage: ${await H.text(s.T('bw-title'))} / ${await H.text(s.T('bw-title-meta'))} | focus: ${await H.focus(s.page)}`);
+  });
+})();
