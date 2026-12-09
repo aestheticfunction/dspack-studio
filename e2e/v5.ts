@@ -35,10 +35,23 @@ export async function newProject(page: Page, name: string, source: "shadcn" | "a
   await page.getByTestId("new-project-name").fill(name);
   await page.getByTestId(`new-source-${source}`).click();
   await page.getByTestId("new-project-create").click();
-  await expect(page.getByTestId("build-prompt")).toBeAttached();
+  // V6b: Build opens on its workspace; the request box is in New…, not on the page.
+  await expect(page.getByTestId("build-frame")).toBeVisible();
   const id = await page.evaluate((n) => (JSON.parse(localStorage.getItem("composer.projects.v1") ?? "[]") as Array<{ id: string; name: string }>).filter((p) => p.name === n).at(-1)?.id ?? null, name);
   if (!id) throw new Error(`no project named ${name}`);
   return id;
+}
+
+/**
+ * V6b: open New… from Build's list (opening the list first where it is a panel or sheet) and choose what to make. The
+ * dialog's request box takes focus.
+ */
+export async function openNew(page: Page, kind: "screen" | "journey" = "screen") {
+  if (!(await page.getByTestId("bw-new").isVisible())) await page.getByTestId("bw-toggle-list").click();
+  await page.getByTestId("bw-new").click();
+  await expect(page.getByTestId("build-new-dialog")).toBeVisible();
+  await page.getByTestId(kind === "screen" ? "build-kind-screen" : "build-kind-flow").click();
+  await expect(page.getByTestId(kind === "screen" ? "build-prompt" : "build-flow-goal")).toBeVisible();
 }
 
 type Json = Record<string, unknown>;

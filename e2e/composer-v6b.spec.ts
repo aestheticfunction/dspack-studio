@@ -1,0 +1,526 @@
+/**
+ * V6b, the creative path (docs/repositioning/d1-publication/v6/V6.0.md, sections 3 to 5; criteria 1 to 7, 20, 25 and 29,
+ * and refinements R4 and R7). Experimental build only, agent-free (e2e/v5.ts). Two providers, both synthetic:
+ *
+ * - **A model**: the deployed origin's hosted model, stubbed here as composer-blocks.spec.ts stubs it. No model is
+ *   called; /api/propose answers with the design system's own worked examples, a provider failure, or a surface the
+ *   design system refuses.
+ * - **No model**: the scripted replay alone. Requests open the closest example and outlines suggest examples; nothing
+ *   unkeepable is made.
+ *
+ * - 1  A result is a draft artboard, with its pill, caption and outcome; no "Create", no starting points, no count line,
+ *      no bridge paragraph. An example is never a draft.
+ * - 2  One Keep, on the bar under the artboard; the list's draft rows have none. Keep keeps under the Inspector's name,
+ *      into the step chosen there. Discard asks nothing; focus moves to the next draft, then to New….
+ * - 3  A refused draft offers no Keep; its Inspector leads with why; the gate's code only under Technical details; where
+ *      the gates do not let it be drawn, nothing is drawn.
+ * - 4  New… is a modal dialog; Escape returns focus to New…; the guided first build and the empty press still hold.
+ * - 5  No model, no dead ends: examples open directly; Make it my screen keeps a distinct copy with its source; a request
+ *      opens the closest example or says none is close; an outline suggests only close examples, and a step with none
+ *      waits and says why.
+ * - 6  Drafts are named from the request; no count line.
+ * - 7  Used in is links that tell same-named journeys apart; Reuse starts a composition; nothing about conversion.
+ * - 20 The empty list's sentences leave once a screen is kept, and are under ?.
+ * - 25 On a phone the Keep bar is in view and covers neither the artboard's end nor a focused control.
+ * - 29 Requests survive: cancelling New… keeps one; a failed Try again keeps the draft.
+ * - R4 Identically labelled controls are told apart by role and container.
+ * - R7 Walk through's last step finishes the journey.
+ */
+import type { Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { expect, test } from "./a2ui-version";
+import { FLOWS, SCREENS, fixtureProject, newProject, openNew, screen, seed, start, storedFlows, storedScreens } from "./v5";
+
+type Json = Record<string, unknown>;
+const SHADCN = JSON.parse(readFileSync(new URL("../packages/contracts/shadcn-v3.dspack.json", import.meta.url), "utf8")) as { examples: Json[] };
+const surfaceOf = (id: string) => SHADCN.examples.find((e) => e.id === id)!.surface;
+
+/* ------------------------------------------- the synthetic model ------------------------------------------- */
+
+type Reply = { status: number; body: unknown };
+const ok = (json: unknown): Reply => ({ status: 200, body: { json, raw: JSON.stringify(json), model: "claude-haiku-4.5", usage: { inputTokens: 1000, outputTokens: 50 }, calls: [{ inputTokens: 1000, outputTokens: 50, outcome: "ok", durationMs: 400 }] } });
+const planFor = (intent: string): Reply => ok({ intent, feasible: true, restated: `A ${intent} surface.`, reason: "it fits", block: null, blockReason: "nothing fits" });
+const providerDown = (): Reply => ({ status: 502, body: { error: "provider-unavailable", cause: "provider", message: "The shared generation gateway is busy right now.", usage: null, calls: [{ inputTokens: null, outputTokens: null, outcome: "provider-error", durationMs: 45000 }] } });
+
+/**
+ * The deployed origin offers its hosted model, and /api/propose answers: a plan for `intent`, then, for each generation,
+ * what `next()` says at the time it is asked (the test changes it between requests).
+ */
+async function withModel(page: Page, intent: () => string, next: () => Reply) {
+  await start(page, { models: ["scripted", "hosted-ai"] });
+  await page.route("**/api/propose", (route) => {
+    const body = JSON.parse(route.request().postData() ?? "{}") as Json;
+    const generation = "$defs" in ((body.jsonSchema ?? {}) as Json);
+    const reply = generation ? next() : planFor(intent());
+    return route.fulfill({ status: reply.status, contentType: "application/json", body: JSON.stringify(reply.body) });
+  });
+}
+
+/** Ask for a screen through New…; returns once the dialog has closed. */
+async function ask(page: Page, request: string) {
+  await openNew(page, "screen");
+  await page.getByTestId("build-prompt").fill(request);
+  await page.getByTestId("build-run").click();
+  await expect(page.getByTestId("build-new-dialog")).toHaveCount(0);
+}
+
+const focusedTestId = (page: Page) => page.evaluate(() => document.activeElement?.closest("[data-testid]")?.getAttribute("data-testid") ?? null);
+const EXPENSE = "a form to submit an expense report for approval";
+
+/* ------------------------------------------- criteria 1, 2 and 6 ------------------------------------------- */
+
+test.describe("V6b criteria 1, 2 and 6: a draft artboard with one Keep", () => {
+  test("1, 2, 6: a request makes a draft on an artboard; the bar under it is the one Keep; Keep names it, selects it and says so", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await withModel(page, () => "structured-input", () => ok(surfaceOf("ex.expense-report-form")));
+    const id = await newProject(page, "Drafts");
+    await ask(page, EXPENSE);
+
+    const draft = page.getByTestId("build-turn-1");
+    await expect(draft).toBeVisible();
+    await expect.poll(() => focusedTestId(page)).toBe("build-turn-1");
+    await expect(page.getByTestId("bw-draft-pill")).toHaveText("Draft · not kept");
+    await expect(page.getByTestId("bw-draft-caption")).toContainText(`“${EXPENSE}”`);
+    await expect(page.getByTestId("bw-draft-outcome")).toHaveText("Passed every check");
+    await expect(page.getByTestId("build-canvas-1")).toBeVisible();
+
+    // One bar, named, in its order; Keep is its primary button.
+    await expect(page.getByTestId("bw-keep-bar")).toHaveCount(1);
+    await expect(page.getByRole("group", { name: "This draft" })).toBeVisible();
+    expect(await page.getByTestId("bw-keep-bar").locator("button").evaluateAll((bs) => bs.map((b) => b.getAttribute("data-testid")))).toEqual(["bw-try-again", "bw-draft-discard", "build-accept-1"]);
+    await expect(page.getByTestId("build-accept-1")).toHaveText("Keep screen");
+
+    // None of the working view's old furniture.
+    await expect(page.getByRole("heading", { name: "Create", exact: true })).toHaveCount(0);
+    expect(await page.getByTestId("bw-stage").innerText()).not.toMatch(/Starting points|Results are newest first|\d+ results?\.|Build is for exploring|Describe what to make/);
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.getByTestId("bw-title")).toHaveText("Expense report for approval");
+    await expect(page.getByTestId("bw-title-meta")).toHaveText("Draft · not kept");
+
+    // The list's row names the draft; it has no Keep or Discard of its own.
+    await expect(page.getByTestId("bw-unkept")).toContainText("Drafts · not kept");
+    await expect(page.getByTestId("bw-unkept-1")).toContainText("Expense report for approval");
+    await expect(page.locator('[data-testid^="bw-keep-"], [data-testid^="bw-discard-"]')).toHaveCount(0);
+
+    // The Inspector: Keep it as, under a name proposed from the request.
+    const inspector = page.getByTestId("bw-inspector");
+    await expect(inspector).toContainText("Not kept · lost if you leave this project");
+    await expect(inspector).toContainText(EXPENSE);
+    await expect(inspector).toContainText("Claude Haiku (hosted)");
+    await expect(page.getByTestId("bw-draft-name")).toHaveValue("Expense report for approval");
+    await page.getByTestId("bw-draft-name").fill("Expense report");
+    await page.getByTestId("build-accept-1").click();
+
+    // Kept: the screen on the stage, focus on its heading, a toast that says so by name.
+    await expect(page.getByTestId("bw-title")).toHaveText("Expense report");
+    await expect(page.getByTestId("bw-title")).toBeFocused();
+    await expect(page.getByTestId("toast")).toHaveText(/Kept “Expense report”/);
+    await expect(page.getByTestId("bw-unkept")).toHaveCount(0);
+    const kept = (await storedScreens(page, id)).filter((s) => s.name === "Expense report");
+    expect(kept).toHaveLength(1);
+    expect(String(kept[0]!.name)).not.toMatch(/demo replay|^ex\./);
+  });
+
+  test("2: Keep puts the draft into the step chosen in the Inspector, a waiting one or a new last one", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await withModel(page, () => "structured-input", () => ok(surfaceOf("ex.expense-report-form")));
+    const id = await newProject(page, "Into a step");
+    await seed(page, id, { screens: SCREENS(), flows: FLOWS() });
+
+    await ask(page, EXPENSE);
+    await page.getByTestId("bw-draft-into").selectOption("flow.onboard/project");
+    await page.getByTestId("build-accept-1").click();
+    await expect(page.getByTestId("toast")).toBeVisible();
+    const keptId = String((await storedScreens(page, id)).at(-1)!.id);
+    expect((await storedFlows(page, id)).find((f) => f.id === "flow.onboard")!.steps[2]!.surfaceId).toBe(keptId);
+
+    await ask(page, "a second expense form");
+    await page.getByTestId("bw-draft-into").selectOption("flow.teammate-1/+");
+    await page.getByTestId("build-accept-2").click();
+    await expect(page.getByTestId("toast")).toHaveText(/Kept/);
+    const second = String((await storedScreens(page, id)).at(-1)!.id);
+    await expect.poll(async () => (await storedFlows(page, id)).find((f) => f.id === "flow.teammate-1")!.steps.map((s) => s.surfaceId)).toEqual(["ex.kept-invite", "ex.kept-notify", second]);
+  });
+
+  test("2: Discard asks nothing; focus moves to the next draft, then to New…", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await withModel(page, () => "structured-input", () => ok(surfaceOf("ex.expense-report-form")));
+    await newProject(page, "Discard");
+    await ask(page, EXPENSE);
+    await expect(page.getByTestId("build-accept-1")).toBeVisible();
+    await ask(page, "another expense form");
+    await expect(page.getByTestId("build-accept-2")).toBeVisible();
+
+    await page.getByTestId("bw-draft-discard").click();
+    await expect(page.getByTestId("build-turn-2")).toHaveCount(0);
+    await expect(page.getByTestId("build-turn-1")).toBeVisible();
+    await expect.poll(() => focusedTestId(page)).toBe("build-turn-1");
+
+    await page.getByTestId("bw-draft-discard").click();
+    await expect(page.getByTestId("build-turn-1")).toHaveCount(0);
+    await expect(page.getByTestId("bw-new")).toBeFocused();
+    await expect(page.getByTestId("bw-unkept")).toHaveCount(0);
+  });
+});
+
+/* -------------------------------------------- criterion 3 -------------------------------------------- */
+
+test("3: a refused draft offers no Keep, leads with why, keeps the gate under Technical details, and is not drawn when the gates do not draw it", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await withModel(page, () => "wayfinding", () => ok(surfaceOf("ex.docs-article-trail")));
+  await newProject(page, "Refused");
+  await ask(page, "a documentation page header showing where the article sits");
+
+  await expect(page.getByTestId("bw-draft-pill")).toHaveText("Draft · did not pass");
+  await expect(page.getByTestId("build-accept-1")).toHaveCount(0);
+  expect(await page.getByTestId("bw-keep-bar").locator("button").evaluateAll((bs) => bs.map((b) => b.getAttribute("data-testid")))).toEqual(["bw-try-again", "bw-draft-discard"]);
+  // Nothing the gates refused to emit is drawn.
+  await expect(page.getByTestId("build-canvas-1")).toHaveCount(0);
+  await expect(page.getByTestId("bw-draft-refused")).toBeVisible();
+  await expect(page.getByTestId("bw-title-meta")).toHaveText("Draft · did not pass");
+
+  const inspector = page.getByTestId("bw-inspector");
+  const firstSection = inspector.locator("section").first();
+  await expect(firstSection).toHaveAttribute("data-testid", "bw-draft-why");
+  await expect(firstSection).toContainText("Why it can’t be kept");
+  // The gate's code is only under Technical details.
+  expect(await inspector.innerText()).not.toMatch(/\bA3\b/);
+  expect(await page.getByTestId("bw-stage").innerText()).not.toMatch(/\bA3\b/);
+  await inspector.getByText("Technical details").click();
+  await expect(inspector.getByTestId("bw-draft-gates")).toContainText("A3");
+});
+
+/* --------------------------------------- criterion 29, and Try again --------------------------------------- */
+
+test.describe("V6b criterion 29: requests survive, and Try again never removes a draft it does not replace", () => {
+  test("29: a failed Try again leaves the draft as it was and says so beside the bar; a successful one replaces it", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    let reply: () => Reply = () => ok(surfaceOf("ex.expense-report-form"));
+    await withModel(page, () => "structured-input", () => reply());
+    await newProject(page, "Try again");
+    await ask(page, EXPENSE);
+    await expect(page.getByTestId("build-accept-1")).toBeVisible();
+
+    reply = providerDown;
+    await page.getByTestId("bw-try-again").click();
+    await expect(page.getByTestId("bw-try-failed")).toBeVisible();
+    await expect(page.getByTestId("bw-try-failed")).toHaveAttribute("role", "alert");
+    await expect(page.getByTestId("bw-try-failed")).toContainText("This draft is unchanged");
+    await expect(page.getByTestId("build-turn-1")).toBeVisible();
+    await expect(page.getByTestId("build-accept-1")).toBeVisible();
+    await expect(page.getByTestId("build-turn-2")).toHaveCount(0);
+
+    reply = () => ok(surfaceOf("ex.expense-report-form"));
+    await page.getByTestId("bw-try-again").click();
+    await expect(page.getByTestId("build-accept-3")).toBeVisible();
+    await expect(page.getByTestId("build-turn-1")).toHaveCount(0);
+    await expect(page.getByTestId("bw-try-failed")).toHaveCount(0);
+    await expect(page.locator('[data-testid^="bw-unkept-"]')).toHaveCount(1);
+  });
+
+  test("29: a request whose provider fails shows Not drafted with the request kept and Try again", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await withModel(page, () => "structured-input", providerDown);
+    await newProject(page, "Not drafted");
+    await ask(page, EXPENSE);
+    const frame = page.getByTestId("bw-draft-unavailable");
+    await expect(frame).toBeVisible();
+    await expect(frame).toContainText(EXPENSE);
+    await expect(page.getByTestId("bw-title")).toHaveText("Not drafted");
+    await expect(page.getByTestId("bw-try-again")).toBeVisible();
+    await expect(page.getByTestId("build-accept-1")).toHaveCount(0);
+  });
+
+  test("29 and 4: cancelling New… keeps the request; the dialog is modal, contains focus, and Escape returns to New…", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    await newProject(page, "New dialog");
+    await openNew(page, "screen");
+    const dialog = page.getByTestId("build-new-dialog");
+    await expect(dialog).toHaveAttribute("role", "dialog");
+    await expect(dialog).toHaveAttribute("aria-modal", "true");
+    await expect(page.getByRole("dialog", { name: "New screen" })).toBeVisible();
+    await expect(page.getByTestId("build-prompt")).toBeFocused();
+    await page.getByTestId("build-prompt").fill("a settings panel for my team");
+
+    // Focus stays inside.
+    for (let i = 0; i < 40; i++) {
+      await page.keyboard.press("Tab");
+      expect(await page.evaluate(() => !!document.activeElement?.closest('[data-testid="build-new-dialog"]'))).toBe(true);
+    }
+    await page.getByTestId("build-new-cancel").click();
+    await expect(dialog).toHaveCount(0);
+    await expect(page.getByTestId("bw-new")).toBeFocused();
+
+    await page.getByTestId("bw-new").click();
+    await expect(page.getByTestId("build-prompt")).toHaveValue("a settings panel for my team");
+    await page.getByTestId("build-kind-flow").click();
+    await expect(page.getByRole("dialog", { name: "New journey" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("build-new-dialog")).toHaveCount(0);
+    await expect(page.getByTestId("bw-new")).toBeFocused();
+  });
+
+  test("4 (A3): an empty press says why beside Build, and the dialog stays", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    await newProject(page, "Empty press");
+    await openNew(page, "screen");
+    await page.getByTestId("build-run").click();
+    await expect(page.getByTestId("build-empty-note")).toHaveText("Say what the screen is for first, or start from an example below.");
+    await expect(page.getByTestId("build-new-dialog")).toBeVisible();
+  });
+});
+
+/* -------------------------------------------- criterion 5 -------------------------------------------- */
+
+test.describe("V6b criterion 5: no model, no dead ends", () => {
+  test("5: an example opens read-only with its band and two actions, never as a draft", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    await newProject(page, "Examples");
+    await page.getByTestId("bw-examples").locator("summary").click();
+    await expect(page.getByTestId("bw-examples").locator("summary")).toHaveText(/^Examples from shadcn\/ui \(\d+\)$/);
+    await page.getByTestId("bw-example-ex.notification-preferences").click();
+    await expect(page.getByTestId("bw-example-band")).toHaveText(/An example from shadcn\/ui\. Use it in a journey as it is, or make your own copy to change\./);
+    await expect(page.getByTestId("bw-use-in-journey")).toBeVisible();
+    await expect(page.getByTestId("bw-make-mine")).toBeVisible();
+    await expect(page.getByTestId("bw-title-meta")).toHaveText("Example");
+    await expect(page.locator('[data-testid="bw-draft-pill"], [data-testid="bw-keep-bar"]')).toHaveCount(0);
+  });
+
+  test("5: Make it my screen keeps a distinct copy under a unique name, with its source named after a reload; the example is unchanged", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    const id = await newProject(page, "My copy");
+    const makeMine = async () => {
+      await page.getByTestId("bw-examples").locator("summary").click();
+      await page.getByTestId("bw-example-ex.notification-preferences").click();
+      await page.getByTestId("bw-make-mine").click();
+      await expect(page.getByTestId("bw-make-mine-name")).toBeFocused();
+    };
+    await makeMine();
+    await expect(page.getByTestId("bw-make-mine-name")).toHaveValue("Notification preferences");
+    await page.getByTestId("bw-make-mine-confirm").click();
+    await expect(page.getByTestId("toast")).toHaveText(/Kept “Notification preferences”/);
+    await expect(page.getByTestId("bw-title")).toHaveText("Notification preferences");
+    await expect(page.getByTestId("bw-title-meta")).not.toHaveText("Example");
+
+    await makeMine();
+    await expect(page.getByTestId("bw-make-mine-name")).toHaveValue("Notification preferences 2");
+    await page.getByTestId("bw-make-mine-confirm").click();
+    await expect(page.getByTestId("bw-title")).toHaveText("Notification preferences 2");
+
+    const copies = await storedScreens(page, id);
+    expect(copies.map((s) => s.name)).toEqual(["Notification preferences", "Notification preferences 2"]);
+    expect(new Set(copies.map((s) => s.id)).size).toBe(2);
+    expect(copies.map((s) => s.id)).not.toContain("ex.notification-preferences");
+    expect(copies.every((s) => s.description === "Saved from a demo replay of ex.notification-preferences. It was not generated from a request.")).toBe(true);
+
+    await page.reload();
+    await expect(page.getByTestId("build-frame")).toBeVisible();
+    await page.getByTestId(`bw-screen-${copies[0]!.id}`).click();
+    await expect(page.getByTestId("bw-screen-source")).toHaveText("From the shadcn/ui example “Notification preferences”");
+    // The example itself is still there, as it was.
+    await page.getByTestId("bw-examples").locator("summary").click();
+    await page.getByTestId("bw-example-ex.notification-preferences").click();
+    await expect(page.getByTestId("bw-title")).toHaveText("Notification preferences");
+    await expect(page.getByTestId("bw-title-meta")).toHaveText("Example");
+  });
+
+  test("5: a no-model request opens the closest example and says it is not made from the words, or says none is close; no draft is made", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    await newProject(page, "Closest");
+    await ask(page, "Delete my account");
+    await expect(page.getByTestId("bw-title")).toHaveText("Delete account confirmation");
+    await expect(page.getByTestId("bw-title-meta")).toHaveText("Example");
+    await expect(page.getByTestId("bw-example-asked")).toContainText("No model is connected, so this is shadcn/ui’s closest example, not a screen made from your words");
+    await expect(page.getByTestId("bw-example-asked")).toContainText("Delete my account");
+    await expect(page.locator('[data-testid^="build-turn-"]')).toHaveCount(0);
+
+    await openNew(page, "screen");
+    await page.getByTestId("build-prompt").fill("a map of nearby stores");
+    await page.getByTestId("build-run").click();
+    await expect(page.getByTestId("build-none-close")).toHaveText("No shadcn/ui example is close to “a map of nearby stores”. Browse the examples, or connect a model.");
+    await expect(page.getByTestId("build-new-dialog")).toBeVisible();
+    await expect(page.locator('[data-testid^="build-turn-"]')).toHaveCount(0);
+  });
+
+  test("5: a no-model outline suggests only close examples; a step with none waits and says why; Create makes no draft", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    const id = await newProject(page, "Outline");
+    await openNew(page, "journey");
+    await page.getByTestId("journey-teammate-onboarding").click();
+    await expect(page.getByTestId("build-new-dialog")).toHaveCount(0);
+    await expect(page.getByTestId("flow-plan-editor")).toBeVisible();
+
+    await expect(page.getByTestId("flow-plan-suggested-0")).toContainText("Invite teammates dialog");
+    await expect(page.getByTestId("flow-plan-suggested-0")).toContainText("Suggested example · shadcn/ui");
+    await expect(page.getByTestId("flow-plan-change-0")).toBeVisible();
+    await expect(page.getByTestId("flow-plan-suggested-1")).toContainText("Notification preferences");
+
+    await page.getByTestId("flow-plan-goal-2").fill("play a video");
+    await expect(page.getByTestId("flow-plan-waiting-2")).toHaveText("No example is close to “The project”");
+    await expect(page.getByTestId("flow-plan-choose-2")).toBeVisible();
+    await expect(page.getByTestId("flow-plan-suggested-2")).toHaveCount(0);
+
+    await page.getByTestId("flow-plan-accept").click();
+    await expect.poll(async () => (await storedFlows(page, id)).at(-1)?.steps.map((s) => s.surfaceId)).toEqual(["ex.invite-teammates-dialog", "ex.notification-preferences", ""]);
+    await expect(page.locator('[data-testid^="build-turn-"]')).toHaveCount(0);
+    await expect(page.getByTestId("bw-stage")).toHaveAttribute("data-showing", "journey");
+    const flowId = (await storedFlows(page, id)).at(-1)!;
+    await expect(page.getByTestId(`bw-card-${flowId.steps[0]!.id}`)).toContainText("Suggested example · shadcn/ui");
+  });
+
+  test("5: Use in a journey… puts the example itself into a journey at a chosen place, and opens it there", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const id = await fixtureProject(page, "Use in a journey");
+    await page.getByTestId("bw-examples").locator("summary").click();
+    await page.getByTestId("bw-example-ex.delete-account-confirmation").click();
+    await page.getByTestId("bw-use-in-journey").click();
+    await page.getByTestId("bw-use-journey").selectOption("flow.teammate-1");
+    await page.getByTestId("bw-use-position").selectOption("2");
+    await page.getByTestId("bw-use-confirm").click();
+    await expect.poll(async () => (await storedFlows(page, id)).find((f) => f.id === "flow.teammate-1")!.steps.map((s) => s.surfaceId)).toEqual(["ex.kept-invite", "ex.delete-account-confirmation", "ex.kept-notify"]);
+    await expect(page.getByTestId("bw-stage")).toHaveAttribute("data-showing", "journey");
+    await expect(page.getByTestId("toast")).toBeVisible();
+  });
+});
+
+/* ------------------------------------------- criteria 7 and 20 ------------------------------------------- */
+
+test("7: Used in links open each journey on its step and tell same-named journeys apart; Reuse starts a composition; nothing about conversion", async ({ page }) => {
+  await fixtureProject(page, "Used in");
+  await page.getByTestId("bw-screen-ex.kept-notify").click();
+  const links = page.getByTestId("bw-used-in").getByRole("button");
+  await expect(links).toHaveText([
+    "Step 2 of “Bring a new customer on board”",
+    "Step 2 of “Bring a teammate on board” (starts at Invite a teammate)",
+    "Step 2 of “Bring a teammate on board” (starts at Expense report)",
+  ]);
+  await links.nth(2).click();
+  await expect(page.getByTestId("bw-stage")).toHaveAttribute("data-showing", "journey");
+  await expect(page.getByTestId("bw-step-where")).toContainText("Notification settings");
+  await expect(page.locator('[data-testid="bw-card-b"][aria-selected="true"]')).toBeVisible();
+
+  await page.getByTestId("bw-screen-ex.kept-notify").click();
+  const reuse = page.getByTestId("bw-reuse");
+  await expect(reuse).toBeVisible();
+  expect(await page.getByTestId("bw-inspector").innerText()).not.toMatch(/conver/i);
+  await expect(page.locator('[data-testid*="conver"]')).toHaveCount(0);
+  await reuse.getByTestId("bw-start-composition").click();
+  await expect(page.getByTestId("new-composition-form")).toBeVisible();
+});
+
+test("20: the empty list's sentences leave once a screen is kept, and come back under ?", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await start(page);
+  await newProject(page, "Onboarding");
+  await expect(page.getByTestId("bw-empty")).toContainText("A journey");
+  await page.getByTestId("bw-examples").locator("summary").click();
+  await page.getByTestId("bw-example-ex.notification-preferences").click();
+  await page.getByTestId("bw-make-mine").click();
+  await page.getByTestId("bw-make-mine-confirm").click();
+  await expect(page.getByTestId("toast")).toBeVisible();
+  await expect(page.getByTestId("bw-empty")).toHaveCount(0);
+  await expect(page.getByTestId("bw-help-panel")).toBeHidden();
+  await page.getByTestId("bw-help").click();
+  await expect(page.getByTestId("bw-help-panel")).toContainText("A journey");
+});
+
+/* ------------------------------------------- the first visit ------------------------------------------- */
+
+test.describe("V6b: the first visit", () => {
+  for (const c of [
+    { what: "no model", models: ["scripted"], describe: false },
+    { what: "a model", models: ["scripted", "hosted-ai"], describe: true },
+  ]) {
+    test(`with ${c.what}: the project's name, "Nothing kept yet", the examples and an outline; Describe a screen only with a model`, async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await start(page, { models: c.models });
+      await newProject(page, "First visit");
+      await expect(page.getByTestId("bw-home")).toBeVisible();
+      await expect(page.getByTestId("bw-title")).toHaveText("First visit");
+      await expect(page.getByTestId("bw-title-meta")).toHaveText("Nothing kept yet");
+      await expect(page.locator("h1")).toHaveCount(1);
+      await expect(page.getByTestId("bw-home").getByRole("heading", { level: 2 }).first()).toHaveText("Start with shadcn/ui’s examples");
+      await expect(page.getByTestId("bw-home").getByTestId("build-starters")).toBeVisible();
+      await expect(page.getByTestId("bw-home-outline")).toBeVisible();
+      await expect(page.getByTestId("bw-home-describe")).toHaveCount(c.describe ? 1 : 0);
+      // A gallery card opens its example; it builds nothing.
+      await page.getByTestId("starter-ex.notification-preferences").click();
+      await expect(page.getByTestId("bw-title-meta")).toHaveText("Example");
+      await expect(page.locator('[data-testid^="build-turn-"]')).toHaveCount(0);
+    });
+  }
+
+  test("4 (A2): the guided first build runs inside New… and its steps are announced from one place", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    await newProject(page, "Tour");
+    const live = await page.getByTestId("build-tour-live").elementHandle();
+    await page.getByTestId("build-tour-start").click();
+    await expect(page.getByTestId("build-new-dialog")).toBeVisible();
+    await expect(page.getByTestId("build-tour")).toHaveAttribute("data-step", "1");
+    await expect(page.getByTestId("build-prompt")).not.toHaveValue("");
+    await page.getByTestId("build-run").click();
+    await expect(page.getByTestId("build-tour")).toHaveAttribute("data-step", "2");
+    await expect(page.getByTestId("build-tour")).toContainText("Look at the example");
+    await page.getByTestId("build-tour-next").click();
+    await expect(page.getByTestId("build-tour")).toHaveAttribute("data-step", "3");
+    expect(await page.getByTestId("build-tour-live").evaluate((el, was) => el === was, live)).toBe(true);
+    await page.getByTestId("build-tour-done").click();
+    await expect(page.getByTestId("bw-new")).toBeFocused();
+  });
+});
+
+/* ---------------------------------------------- criterion 25 ---------------------------------------------- */
+
+test("25: on a phone the Keep bar is in view and covers neither the artboard's end nor a focused control", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await withModel(page, () => "structured-input", () => ok(surfaceOf("ex.expense-report-form")));
+  await newProject(page, "Phone draft");
+  await ask(page, EXPENSE);
+  const bar = page.getByTestId("bw-keep-bar");
+  await expect(bar).toBeInViewport({ ratio: 1 });
+  // Scrolled to its end, the artboard's last content sits above the bar.
+  await page.getByTestId("build-canvas-1").evaluate((el) => el.scrollIntoView({ block: "end" }));
+  const lastBottom = await page.getByTestId("build-canvas-1").evaluate((el) => el.getBoundingClientRect().bottom);
+  const barTop = await bar.evaluate((el) => el.getBoundingClientRect().top);
+  expect(lastBottom).toBeLessThanOrEqual(barTop + 1);
+  // A control focused on the stage is scrolled clear of the bar.
+  await page.getByTestId("bw-draft-caption").evaluate((el) => el.scrollIntoView({ block: "end" }));
+  await page.getByTestId("bw-try-again").focus();
+  const tryBox = await page.getByTestId("bw-try-again").boundingBox();
+  expect(tryBox!.y + tryBox!.height).toBeLessThanOrEqual(844);
+  await expect(page.getByTestId("toast")).toHaveCount(0);
+});
+
+/* ------------------------------------------------ R4 and R7 ------------------------------------------------ */
+
+test("R7: on the last step, Walk through's Next is Finish the journey and opens the end", async ({ page }) => {
+  await fixtureProject(page, "Finish");
+  await page.getByTestId("bw-journey-flow.teammate-1").click();
+  await page.getByTestId("bw-mode-walk").click();
+  await expect(page.getByTestId("bw-walk-next")).toHaveText(/^Next/);
+  await page.getByTestId("bw-walk-next").click();
+  await expect(page.getByTestId("bw-walk-next")).toHaveText("Finish the journey");
+  await page.getByTestId("bw-walk-next").click();
+  await expect(page.getByTestId("bw-walk-end")).toBeVisible();
+});
+
+test("R4: Moves on names identically labelled controls by role and container", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await start(page);
+  const id = await newProject(page, "Same words");
+  await seed(page, id, {
+    screens: [screen("ex.delete-account-confirmation", "ex.kept-delete", "Delete my account")],
+    flows: [{ id: "flow.delete", name: "Leave", steps: [{ id: "delete", title: "Delete", surfaceId: "ex.kept-delete" }] }],
+  });
+  await page.getByTestId("bw-journey-flow.delete").click();
+  const field = page.getByTestId("bw-moves-on");
+  await expect(field).toContainText("Delete account · in the dialog · confirms");
+  await expect(field).toContainText("Delete account · opens the dialog");
+});
