@@ -5,7 +5,8 @@
  *
  * The rule is plain and predictable: drop a leading instruction ("make", "create me"), an article, and a generic kind
  * word with the connective that follows it ("a form to submit", "a screen for", "a page that shows"); keep the rest,
- * capitalised, cut on a word at about 48 characters. Nothing is invented: every word in the name is the designer's.
+ * capitalised, cut on a word at about 48 characters, and never left ending on a joining word ("…showing where the").
+ * Nothing is invented: every word in the name is the designer's.
  */
 import { uniqueJourneyName } from "./model";
 
@@ -17,6 +18,16 @@ const KIND = new Set(["form", "screen", "page", "view", "panel", "dialog", "moda
 const CONNECTIVE: Record<string, boolean> = { to: true, that: true, which: true, where: true, for: false };
 
 export const NAME_LIMIT = 48;
+
+/**
+ * Words that join a name to what follows. A name cut at the limit never ends on one; a name that was not cut keeps the
+ * designer's own last word.
+ */
+const JOINING = new Set([
+  ...ARTICLE,
+  ...Object.keys(CONNECTIVE),
+  ...["of", "with", "and", "or", "in", "on", "at", "by", "from", "into", "about", "who", "when", "whose", "while", "if", "as"],
+]);
 
 export function nameFromRequest(request: string): string {
   const words = request
@@ -42,12 +53,18 @@ export function nameFromRequest(request: string): string {
   }
   const kept = words.slice(i);
   if (kept.length === 0) return "";
-  let name = "";
+  const taken: string[] = [];
+  let length = 0;
   for (const w of kept) {
-    const next = name ? `${name} ${w}` : w;
-    if (next.length > NAME_LIMIT && name) break;
-    name = next;
+    const next = taken.length ? length + 1 + w.length : w.length;
+    if (next > NAME_LIMIT && taken.length) break;
+    taken.push(w);
+    length = next;
   }
+  if (taken.length < kept.length) {
+    while (taken.length > 1 && JOINING.has(taken[taken.length - 1].toLowerCase().replace(/[,;:]+$/, ""))) taken.pop();
+  }
+  let name = taken.join(" ");
   if (name.length > NAME_LIMIT) name = name.slice(0, NAME_LIMIT).trimEnd();
   name = name.replace(/[,;:]+$/, "");
   return name.charAt(0).toUpperCase() + name.slice(1);

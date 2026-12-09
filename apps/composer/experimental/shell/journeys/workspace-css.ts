@@ -344,7 +344,8 @@ export const WORKSPACE_CSS = `
    text with a rule in the warning colour beside it; the appearance tests guarantee --fg-body and --fg there. */
 .bw-draft__replay { margin: 0; flex-basis: 100%; color: var(--fg-body); font-size: 13px; padding-left: 8px; border-left: 3px solid var(--warn); }
 .bw-change { display: grid; gap: 8px; justify-items: start; }
-.bw-why__rules { margin: 6px 0 0; display: grid; gap: 4px; color: var(--fg-body); }
+.bw-why__rules { margin: 6px 0 8px; display: grid; gap: 4px; color: var(--fg-body); }
+.bw-why__rule-name { display: block; font-weight: 600; color: var(--fg); }
 .bw-audit { white-space: pre-wrap; font-size: 11px; max-height: 220px; overflow: auto; color: var(--fg-dim); }
 .bw-change > textarea { width: 100%; resize: vertical; }
 .bw-draft__outcome--passed { color: var(--green-bright); }

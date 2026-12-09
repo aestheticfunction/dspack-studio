@@ -221,13 +221,24 @@ export interface DraftInspectorProps {
   onChange: (instruction: string) => void;
 }
 
+/** A rule's name from its id, as the Library names rules: "rule.button-carries-text" reads "Button carries text". */
+function ruleName(id: string): string {
+  const words = id.replace(/^rule\./, "").replace(/[_.-]+/g, " ").trim();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
 export function DraftInspector(props: DraftInspectorProps) {
   const { turn, titleId, close, system, keepable } = props;
   const { contract, flows } = useComposer();
   const state = draftState(turn);
   const failure = state === "drafting" ? null : buildFailure(turn.progress, { calls: turn.calls ?? [] });
   const why = state === "refused" || state === "unavailable" ? whyNotKept(turn, failure, system) : "";
-  const rationales = [...new Set((failure?.reasons ?? []).map((r) => r.rationale).filter((r): r is string => !!r))];
+  // The rules it broke, by name, each with its owner's rationale (V6.0 criterion 3): governance's findings carry the rule's
+  // id, which reads as a name once its "rule." prefix and hyphens are gone, as the Library names rules. The id itself, the
+  // gate and the finding's own words stay under Technical details.
+  const rules = [...new Map((failure?.reasons ?? []).filter((r) => r.gate === "S3" && r.code).map((r) => [r.code!, r.rationale])).entries()];
+  const rationales = [...new Set((failure?.reasons ?? []).filter((r) => !(r.gate === "S3" && r.code)).map((r) => r.rationale).filter((r): r is string => !!r))];
+  const unmet = new Set((failure?.reasons ?? []).map((r) => `${r.gate ?? ""} ${r.code || r.message}`)).size;
   const purpose = turn.intent ? intentLabel((contract ?? {}) as Record<string, unknown>, turn.intent) : "";
   const gates = ((turn.progress.attempts ?? []) as Array<{ gates?: Array<{ gate: string; status: string }> }>).at(-1)?.gates ?? [];
   return (
@@ -244,8 +255,18 @@ export function DraftInspector(props: DraftInspectorProps) {
           <h3 className="bw-label" id={`${titleId}-why`}>
             {state === "unavailable" ? "Why nothing was drafted" : "Why it can’t be kept"}
           </h3>
+          {rules.length > 0 && (
+            <ul className="bw-plain bw-why__rules" data-testid="bw-draft-rules">
+              {rules.map(([code, rationale]) => (
+                <li key={code} data-testid={`bw-draft-rule-${turn.id}`}>
+                  <strong className="bw-why__rule-name">{ruleName(code)}</strong>
+                  {rationale && <span data-testid={`build-rationale-${turn.id}`}> Why this rule exists: {rationale}</span>}
+                </li>
+              ))}
+            </ul>
+          )}
           <p>{why}</p>
-          {/* The rule's rationale, in its owner's words (never synthesized): why the rule exists. */}
+          {/* A rationale that came without a rule's id, in its owner's words (never synthesized): why the rule exists. */}
           {rationales.length > 0 && (
             <ul className="bw-plain bw-why__rules">
               {rationales.map((r, i) => (
@@ -257,7 +278,7 @@ export function DraftInspector(props: DraftInspectorProps) {
           )}
           {state === "refused" && failure && failure.reasons.length > 0 && (
             <p className="bw-dim">
-              {failure.reasons.length} of {system}’s rules {failure.reasons.length === 1 ? "is" : "are"} not met. Technical details lists {failure.reasons.length === 1 ? "it" : "them"}.
+              {unmet} of {system}’s rules {unmet === 1 ? "is" : "are"} not met. Technical details lists {unmet === 1 ? "it" : "them"}.
             </p>
           )}
         </section>

@@ -27,6 +27,13 @@ describe("nameFromRequest (V6b criterion 1)", () => {
     expect(name).toBe("Reviewing every single quarterly expense report");
   });
 
+  it("never ends a cut name on a word that joins it to what was cut", () => {
+    expect(nameFromRequest("a documentation page header showing where the article sits")).toBe("Documentation page header showing");
+    expect(nameFromRequest("a screen for choosing which of the three delivery windows works for you")).toBe("Choosing which of the three delivery windows");
+    // Only a cut name: the designer's own last word stays when nothing was cut.
+    expect(nameFromRequest("a page that shows what people sign up for")).toBe("What people sign up for");
+  });
+
   it("cuts a single overlong word", () => {
     expect(nameFromRequest("x".repeat(80)).length).toBe(NAME_LIMIT);
   });

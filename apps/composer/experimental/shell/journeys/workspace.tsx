@@ -42,6 +42,7 @@ import { keepSelection, lastSelection, type Mode, type Selection, type Stop } fr
 import { alreadyKept, discard, isDiscarded, keepable, notKept, settled, useDiscardVersion } from "./unkept";
 import { LazyThumb, drawnAs, useRegistryId } from "./canvas";
 import { WORKSPACE_CSS } from "./workspace-css";
+import { SHELL_CSS } from "../shell-ui";
 import { Home } from "./home";
 import { NewDialog, type NewKind } from "./new-dialog";
 import { DraftInspector, DraftStage, draftMeta, draftState } from "./draft";
@@ -1087,7 +1088,9 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
 
   return (
     <div ref={frameRef} className="bw" data-testid="build-frame" data-layout={layout} data-frame={frameMode} data-mode={mode} style={{ ["--bw-top" as string]: `${top}px` }}>
-      <style>{WORKSPACE_CSS}</style>
+      {/* The shell's buttons, dialogs and menus, then the workspace's own rules over them. Build used to sit inside the
+          older studio page, which brought the shell's stylesheet; now the workspace brings it. */}
+      <style>{SHELL_CSS + WORKSPACE_CSS}</style>
       <div className="bw-toolbar" data-testid="build-toolbar" data-stops={showingJourney || undefined} data-journey={journey ? true : undefined}>
         <div className="bw-toolbar__name">
           {/* V6b: one heading names what the stage shows, always; the line beside it says what kind of thing it is. */}

@@ -200,6 +200,33 @@ test("3: a refused draft offers no Keep, leads with why, keeps the gate under Te
   await expect(inspector.getByTestId("bw-draft-gates")).toContainText("breadcrumb");
 });
 
+test("3: a draft that breaks one of the design system's rules leads with the rule's name and its rationale; its id is only under Technical details", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  // The expense form with its submit button's words taken away: shadcn/ui's rule that a Button carries text refuses it.
+  const broken = structuredClone(surfaceOf("ex.expense-report-form")) as { root: { children: Json[] } };
+  delete broken.root.children[broken.root.children.length - 1].text;
+  await withModel(page, () => "structured-input", () => ok(broken));
+  await newProject(page, "Rule");
+  await ask(page, EXPENSE);
+
+  await expect(page.getByTestId("bw-draft-pill")).toHaveText("Draft · did not pass");
+  await expect(page.getByTestId("build-accept-1")).toHaveCount(0);
+  const why = page.getByTestId("bw-draft-why");
+  // After the section's heading, the first thing it says is the rule's name, in words, then why the rule exists.
+  const rule = why.getByTestId("bw-draft-rule-1").first();
+  await expect(rule).toBeVisible();
+  expect(await why.evaluate((el) => (el.querySelector("h3")?.nextElementSibling as HTMLElement | null)?.getAttribute("data-testid"))).toBe("bw-draft-rules");
+  await expect(rule.locator(".bw-why__rule-name")).toHaveText("Button carries text");
+  await expect(rule).toContainText("is its only accessible-name channel in this contract");
+  // The rule's id, its gate and its code are not on the working surface; Technical details has them.
+  const inspector = page.getByTestId("bw-inspector");
+  const technical = /rule\.button-carries-text|\bS3\b/;
+  expect(await why.innerText()).not.toMatch(technical);
+  expect(await page.getByTestId("bw-stage").innerText()).not.toMatch(technical);
+  await inspector.locator("summary", { hasText: "Technical details" }).click();
+  await expect(inspector.getByTestId("bw-draft-gates")).toContainText("rule.button-carries-text");
+});
+
 /* --------------------------------------- criterion 29, and Try again --------------------------------------- */
 
 test.describe("V6b criterion 29: requests survive, and Try again never removes a draft it does not replace", () => {
@@ -515,6 +542,38 @@ test("25: on a phone the Keep bar is in view and covers neither the artboard's e
     const barBox = await bar.boundingBox();
     expect(toastBox!.y + toastBox!.height).toBeLessThanOrEqual(barBox!.y + 1);
   }
+});
+
+/**
+ * Build no longer sits inside the older studio page, which was what brought the shell's stylesheet (buttons, dialogs,
+ * menus) onto it. The workspace brings it itself: New…, Keep and the dialog's Draft it are drawn as buttons, and the
+ * shell's own dialog (the step picker) has its sheet.
+ */
+test("Build draws the shell's buttons and dialogs with their styles", async ({ page }) => {
+  await withModel(page, () => "structured-input", () => ok(surfaceOf("ex.expense-report-form")));
+  await newProject(page, "Styled");
+  const transparent = "rgba(0, 0, 0, 0)";
+  const look = (testId: string) =>
+    page.getByTestId(testId).first().evaluate((el) => {
+      const s = getComputedStyle(el);
+      return { background: s.backgroundColor, border: s.borderTopStyle, radius: s.borderTopLeftRadius, minHeight: s.minHeight };
+    });
+  // New… is the list's one primary action: a filled button.
+  expect((await look("bw-new")).background).not.toBe(transparent);
+  await openNew(page, "screen");
+  await page.getByTestId("build-prompt").fill(EXPENSE);
+  const run = await look("build-run");
+  expect(run.radius).toBe("6px");
+  expect(run.minHeight).toBe("40px");
+  await page.getByTestId("build-run").click();
+  await expect(page.getByTestId("build-new-dialog")).toHaveCount(0);
+  // The bar's Keep is the primary; Try again is a shell button too (quiet beside a Keep).
+  const keep = page.locator('[data-testid^="build-accept-"]');
+  await expect(keep).toBeVisible();
+  expect(await keep.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe(transparent);
+  const again = await look("bw-try-again");
+  expect(again.border).toBe("solid");
+  expect(again.radius).toBe("6px");
 });
 
 /* ------------------------------------------------ R4 and R7 ------------------------------------------------ */
