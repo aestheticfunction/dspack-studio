@@ -18,7 +18,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { openCorpus, openNewProject, openSample } from "./workspace";
+import { buildIsOpen, openCorpus, openNewProject, openSample } from "./workspace";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const DISMISSED = JSON.stringify({
@@ -55,7 +55,7 @@ async function newProject(page: Page, name: string) {
   await page.getByTestId("new-project-name").fill(name);
   await page.getByTestId("new-source-shadcn").click();
   await page.getByTestId("new-project-create").click();
-  await expect(page.getByTestId("build-prompt")).toBeVisible();
+  await buildIsOpen(page); // V6b: Build opens on its workspace; the request box is in New…
   await page.getByTestId("nav-compositions").click();
   await expect(lib(page)).toBeVisible();
 }

@@ -123,12 +123,81 @@ export async function openFromBlock(page: Page) {
 
 /**
  * V4 (V4.md, §3.4): Build's settings (what the build is for, the A2UI version, the planner) are progressive
- * disclosure, behind the Options button (`build-settings`). This opens them if they are not open already.
+ * disclosure, behind Options (`build-settings`): a button on the older pages, a disclosure in V6b's New…. This opens
+ * them if they are not open already.
  */
 export async function showBuildOptions(page: Page) {
   const button = page.getByTestId("build-settings");
+  // V6b: in New…, Options is a disclosure (`details`), open when its `open` attribute is set; the older pages' is a button.
+  if ((await button.evaluate((el) => el.tagName)) === "SUMMARY") {
+    const details = page.getByTestId("build-options-wrap");
+    if ((await details.getAttribute("open")) === null) await button.click();
+    await expect(details).toHaveAttribute("open", "");
+    return;
+  }
   if ((await button.getAttribute("aria-expanded")) !== "true") await button.click();
   await expect(button).toHaveAttribute("aria-expanded", "true");
+}
+
+/**
+ * V6b (docs/repositioning/d1-publication/v6/V6.0.md, section 3): Build opens on its workspace, and its request box is in
+ * the New… dialog, not on the page. `build-frame` is the workspace, present once Build has opened.
+ */
+export async function buildIsOpen(page: Page) {
+  await expect(page.getByTestId("build-frame")).toBeVisible();
+}
+
+/** V6b: open New… for a screen (opening the list first where it is a panel or a sheet). The request box takes focus. */
+export async function openNewScreen(page: Page) {
+  if (!(await page.getByTestId("bw-new").isVisible())) await page.getByTestId("bw-toggle-list").click();
+  await page.getByTestId("bw-new").click();
+  await expect(page.getByTestId("build-new-dialog")).toBeVisible();
+  await page.getByTestId("build-kind-screen").click();
+  await expect(page.getByTestId("build-prompt")).toBeVisible();
+}
+
+/**
+ * V6b: ask for a screen through New…, as the older pages' request box did: the model and what the build is for, when
+ * given, are chosen in the dialog (what it is for behind Options). Returns once the dialog has closed and the draft is
+ * on the stage.
+ */
+export async function askForScreen(page: Page, request: string, options: { model?: string; intent?: string; turn?: number } = {}) {
+  await openNewScreen(page);
+  // New… offers a model menu only when there is more than one model to choose; with one, that one is used.
+  if (options.model && (await page.getByTestId("build-model").count())) await page.getByTestId("build-model").selectOption(options.model);
+  if (options.intent) {
+    await showBuildOptions(page);
+    await page.getByTestId("build-intent").selectOption(options.intent);
+  }
+  await page.getByTestId("build-prompt").fill(request);
+  await page.getByTestId("build-run").click();
+  await expect(page.getByTestId("build-new-dialog")).toHaveCount(0);
+  await expect(page.getByTestId(`build-turn-${options.turn ?? 1}`)).toBeVisible({ timeout: 30_000 });
+}
+
+/**
+ * V6b: ask a change of draft `turn` (V6a's Refine) from its Inspector, opening the draft from the list when it is not on
+ * the stage. Returns once the change's own draft is on the stage.
+ */
+export async function askForChange(page: Page, turn: number, instruction: string) {
+  if (!(await page.getByTestId(`build-turn-${turn}`).isVisible())) {
+    if (!(await page.getByTestId(`bw-unkept-${turn}`).isVisible())) await page.getByTestId("bw-toggle-list").click();
+    await page.getByTestId(`bw-unkept-${turn}`).click();
+  }
+  await expect(page.getByTestId(`build-turn-${turn}`)).toBeVisible();
+  if (!(await page.getByTestId("bw-change-prompt").isVisible())) await page.getByTestId("bw-toggle-inspector").click();
+  await page.getByTestId("bw-change-prompt").fill(instruction);
+  await page.getByTestId("build-refine").click();
+  await expect(page.getByTestId(`build-turn-${turn + 1}`)).toBeVisible({ timeout: 30_000 });
+}
+
+/** V6b: a kept screen's id, under its Inspector's Technical details. */
+export const keptScreenId = (page: Page) => page.getByTestId("bw-inspector").getByTestId("bw-technical");
+
+/** V6b: keep draft `turn` from the one Keep bar under it; returns once it is a kept screen and no longer a draft. */
+export async function keepDraft(page: Page, turn = 1) {
+  await page.getByTestId(`build-accept-${turn}`).click();
+  await expect(page.getByTestId(`build-turn-${turn}`)).toHaveCount(0);
 }
 
 /** Open the version menu (V3.5), if it is not open already. */

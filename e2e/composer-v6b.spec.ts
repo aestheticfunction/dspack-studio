@@ -27,6 +27,7 @@
  * - R7 Walk through's last step finishes the journey.
  */
 import type { Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
 import { expect, test } from "./a2ui-version";
 import { FLOWS, SCREENS, fixtureProject, newProject, openNew, screen, seed, start, storedFlows, storedScreens } from "./v5";
@@ -270,7 +271,9 @@ test.describe("V6b criterion 29: requests survive, and Try again never removes a
     await start(page);
     await newProject(page, "Empty press");
     await openNew(page, "screen");
-    await page.getByTestId("build-run").click();
+    // The empty request's Build is marked aria-disabled, as V5's was, but stays pressable so it can say why.
+    await expect(page.getByTestId("build-run")).toHaveAttribute("aria-disabled", "true");
+    await page.getByTestId("build-run").click({ force: true });
     await expect(page.getByTestId("build-empty-note")).toHaveText("Say what the screen is for first, or start from an example below.");
     await expect(page.getByTestId("build-new-dialog")).toBeVisible();
   });
@@ -535,3 +538,46 @@ test("R4: Moves on names identically labelled controls by role and container", a
   await expect(field).toContainText("Delete account · in the dialog · confirms");
   await expect(field).toContainText("Delete account · opens the dialog");
 });
+
+/* ------------------------------------------------ criterion 26 ------------------------------------------------ */
+
+const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"];
+const axe = (page: Page) => new AxeBuilder({ page }).withTags(TAGS).analyze().then((r) => r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`));
+
+for (const look of ["dark", "light"] as const) {
+  test(`26: Home, New…, a draft that passed, a refused draft, an example and an outline pass axe in the ${look} appearance`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    let refuse = false;
+    await withModel(page, () => (refuse ? "wayfinding" : "structured-input"), () => ok(surfaceOf(refuse ? "ex.docs-article-trail" : "ex.expense-report-form")));
+    if (look === "light") {
+      await page.getByTestId("nav-settings").click();
+      await page.getByTestId("theme-neutral-light").click();
+      await expect(page.getByTestId("theme-neutral-light")).toHaveAttribute("aria-pressed", "true");
+    }
+    await newProject(page, `Axe ${look}`);
+    const check = async (where: string) => expect(await axe(page), where).toEqual([]);
+    await expect(page.getByTestId("bw-home")).toBeVisible();
+    await check("Home");
+    await openNew(page, "screen");
+    await check("New…, a screen");
+    await page.getByTestId("build-kind-flow").click();
+    await check("New…, a journey");
+    await page.getByTestId("build-kind-screen").click();
+    await page.getByTestId("build-prompt").fill(EXPENSE);
+    await page.getByTestId("build-run").click();
+    await expect(page.getByTestId("build-accept-1")).toBeVisible();
+    await check("A draft that passed");
+    refuse = true;
+    await ask(page, "a documentation page header showing where the article sits");
+    await expect(page.getByTestId("bw-draft-refused")).toBeVisible();
+    await check("A refused draft");
+    if (!(await page.getByTestId("bw-examples").evaluate((d) => (d as HTMLDetailsElement).open))) await page.getByTestId("bw-examples").locator("summary").click();
+    await page.getByTestId("bw-example-ex.notification-preferences").click();
+    await expect(page.getByTestId("bw-example-band")).toBeVisible();
+    await check("An example");
+    await openNew(page, "journey");
+    await page.getByTestId("journey-teammate-onboarding").click();
+    await expect(page.getByTestId("flow-plan-editor")).toBeVisible();
+    await check("An outline");
+  });
+}

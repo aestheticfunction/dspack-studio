@@ -18,7 +18,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { openOlderPage, openSample, openVersionMenu, showOlderPages } from "./workspace";
+import { buildIsOpen, openNewScreen, openOlderPage, openSample, openVersionMenu, showOlderPages } from "./workspace";
 
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"];
@@ -45,7 +45,7 @@ async function newProject(page: Page, name: string, source: "shadcn" | "astryx" 
   await page.getByTestId("new-project-name").fill(name);
   await page.getByTestId(`new-source-${source}`).click();
   await page.getByTestId("new-project-create").click();
-  await expect(page.getByTestId("build-prompt")).toBeVisible();
+  await buildIsOpen(page); // V6b: Build opens on its workspace; the request box is in New….
   const id = await page.evaluate((n) => (JSON.parse(localStorage.getItem("composer.projects.v1") ?? "[]") as Array<{ id: string; name: string }>).filter((p) => p.name === n).at(-1)?.id ?? null, name);
   if (!id) throw new Error(`no project named ${name}`);
   return id;
@@ -76,7 +76,7 @@ test.describe("A: three places in a project", () => {
     // its list, each saying what it is and with its way back; Flows has no link.
     await expect(placeBar(page)).toHaveCount(0);
     for (const gone of ["nav-create", "nav-surfaces", "nav-preview", "nav-flows"]) await expect(page.getByTestId(gone)).toHaveCount(0);
-    await expect(page.getByTestId("build-prompt")).toBeVisible();
+    await buildIsOpen(page); // V6b: Build opens on its workspace; the request box is in New….
     for (const [link, title, holds] of [
       ["bw-open-preview", "Preview", "the renderer and wireframe options"],
       ["bw-open-surfaces", "Surfaces", "a screen\u2019s text and its scenarios"],
@@ -87,7 +87,7 @@ test.describe("A: three places in a project", () => {
       await expect(page.getByTestId("nav-build")).toHaveAttribute("aria-current", "page");
       await expect(page.getByTestId("place-older")).toContainText(`is an older page of Build, kept for what Build does not show yet: ${holds}`);
       await page.getByTestId("place-older-back").click();
-      await expect(page.getByTestId("build-prompt")).toBeVisible();
+      await buildIsOpen(page); // V6b: Build opens on its workspace; the request box is in New….
     }
     await expect((await showOlderPages(page)).getByRole("button")).toHaveText(["Open Preview", "Open the surface editor"]);
 
@@ -159,7 +159,7 @@ test.describe("B: Projects, the front door", () => {
     await page.getByTestId("new-source-astryx").click();
     await page.getByTestId("new-project-name").fill("Front door");
     await page.getByTestId("new-project-create").click();
-    await expect(page.getByTestId("build-prompt")).toBeVisible();
+    await buildIsOpen(page); // V6b: Build opens on its workspace; the request box is in New….
     await expect(page.getByTestId("project-context")).toContainText("Front door");
   });
 
@@ -220,7 +220,7 @@ test.describe("B: Projects, the front door", () => {
     await expect(card).toHaveCount(0);
 
     await page.getByTestId(`project-open-${await page.getByTestId("projects-grid").locator('[data-testid^="project-open-"]').first().getAttribute("data-testid").then((t) => t!.replace("project-open-", ""))}`).click();
-    await expect(page.getByTestId("build-prompt")).toBeVisible();
+    await buildIsOpen(page); // V6b: Build opens on its workspace; the request box is in New….
   });
 
   test("the Sample and the read-only examples are one step away, under Explore", async ({ page }) => {
@@ -240,33 +240,21 @@ test.describe("B: Projects, the front door", () => {
 });
 
 test.describe("C: Build's first run", () => {
-  test("says what Composer makes, puts the prompt first, offers truthful starting points and keeps the technical settings one step away", async ({ page }) => {
+  // V6b (docs/repositioning/d1-publication/v6/V6b.md, "Tests changed"): Build opens on its workspace with Home on the
+  // stage, and the request box and its technical settings are in New…. Home's own sentences say what each start makes;
+  // the old heading "What would you like to make?" and the three-line introduction are gone by V6.0's design (§4), and
+  // the first visit's words are tested in composer-v6b.spec.ts ("the first visit").
+  test("offers truthful starting points on Home, and keeps the technical settings one step away in New…", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await start(page);
     await newProject(page, "First run");
-    const home = page.getByTestId("build-home");
+    const home = page.getByTestId("bw-home");
     await expect(home).toBeVisible();
-    await expect(home.getByRole("heading", { level: 1 })).toHaveText("What would you like to make?");
-    await expect(page.getByTestId("build-intro")).toBeVisible();
-    await expect(page.getByTestId("build-intro").getByRole("listitem")).toHaveCount(3);
-    // Live generation is off here, and the page says what happens instead before anything is typed.
-    await expect(page.getByTestId("availability-build")).toContainText("No model is connected");
-    // A screen or a whole journey.
-    await expect(page.getByTestId("build-kind-screen")).toHaveAttribute("aria-checked", "true");
-    await expect(page.getByTestId("build-kind-flow")).toHaveAttribute("aria-checked", "false");
     // The developer's vocabulary is not on the first page.
     const text = await home.innerText();
     for (const word of ["PROVIDER", "pnpm", "zero model calls", "scripted:"]) expect(text, `"${word}" is not on Build's first page`).not.toContain(word);
-    await expect(page.getByTestId("build-intent")).toBeHidden();
-    await expect(page.getByTestId("build-hosted-note")).toBeHidden();
-    await page.getByTestId("build-settings").click();
-    await expect(page.getByTestId("build-settings")).toHaveAttribute("aria-expanded", "true");
-    await expect(page.getByTestId("build-intent")).toBeVisible();
-    await expect(page.getByTestId("build-privacy")).toBeVisible();
-    await expect(page.getByTestId("build-hosted-note")).toBeVisible();
 
-    // Screen starters: one per purpose the design system has a worked example for, each with an inert picture of the
-    // very example a replay plays.
+    // Screen starters: one per example the design system can draw, each with an inert picture of that very example.
     const starters = page.getByTestId("build-starters").locator("[data-starter]");
     expect(await starters.count()).toBeGreaterThanOrEqual(6);
     // V6a (criterion 14): a picture is drawn when it comes near view, so each starter is brought into view in turn.
@@ -284,85 +272,86 @@ test.describe("C: Build's first run", () => {
     await expect(page.getByTestId("build-starters-unavailable")).toContainText("pagination");
     await expect(page.getByTestId("starter-ex.workspace-members-directory")).toHaveCount(0);
     // Journey starters: an outline across several screens.
-    expect(await page.getByTestId("journey-starters").locator("[data-journey]").count()).toBeGreaterThanOrEqual(2);
+    expect(await home.locator('[data-testid^="bw-home-journey-"]').count()).toBeGreaterThanOrEqual(2);
     expect(await new AxeBuilder({ page }).withTags(TAGS).analyze().then((r) => r.violations.map((v) => v.id))).toEqual([]);
+
+    // New…: live generation is off here, and the dialog says what happens instead before anything is typed. A screen
+    // or a whole journey; the technical settings are one step away.
+    await openNewScreen(page);
+    await expect(page.getByTestId("availability-build")).toContainText("No model is connected");
+    await expect(page.getByTestId("build-kind-screen")).toHaveAttribute("aria-checked", "true");
+    await expect(page.getByTestId("build-kind-flow")).toHaveAttribute("aria-checked", "false");
+    await expect(page.getByTestId("build-intent")).toBeHidden();
+    await expect(page.getByTestId("build-hosted-note")).toBeHidden();
+    await page.getByTestId("build-settings").click();
+    await expect(page.getByTestId("build-options-wrap")).toHaveAttribute("open", "");
+    await expect(page.getByTestId("build-intent")).toBeVisible();
+    await expect(page.getByTestId("build-privacy")).toBeVisible();
+    await expect(page.getByTestId("build-hosted-note")).toBeVisible();
   });
 
-  test("a screen starter runs through the real pipeline, and the page becomes the workspace with the newest result first", async ({ page }) => {
+  test("a screen starter opens its example, never a draft, and its picture is the very screen the artboard draws", async ({ page }) => {
+    // V6b (V6.0 §4, owner clarification): a worked example is an example, not a newly generated draft. The V4 test ran
+    // the starter through the pipeline as a scripted replay; the property it kept, that the picture is never better than
+    // the canvas (C5.md, rule 5), now holds between Home's picture and the example's own artboard.
     await page.setViewportSize({ width: 1440, height: 900 });
     await start(page);
     await newProject(page, "Starter");
-    await page.getByTestId("starter-ex.invite-teammates-dialog").click();
-    await expect(page.getByTestId("build-turn-1")).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByTestId("build-replay-1")).toContainText("Invite teammates dialog");
-    // The starter chose the purpose: the result says so, rather than naming the context the planner would have worked
-    // out from the words (which differs here).
-    await expect(page.getByTestId("build-context-1")).toContainText("Overlay task — Chosen for this build.");
-    await expect(page.getByTestId("build-context-1")).not.toContainText("Closest governed context");
-    await expect(page.getByTestId("build-canvas-1")).toBeVisible();
-    await expect(page.getByTestId("build-home")).toHaveCount(0);
-    await expect(page.getByTestId("build-workspace")).toBeVisible();
-    await expect(page.getByTestId("build-prompt")).toBeVisible();
-    // The replay is a surface the project already has: the result says so, and there is nothing new to keep.
-    await expect(page.getByTestId("build-already-1")).toContainText("Already in your project");
-    await expect(page.getByTestId("build-accept-1")).toHaveCount(0);
-    // The starter's picture is the very surface the build produced (C5.md, rule 5: never better than the canvas).
-    await page.getByTestId("build-show-starters").click();
     const thumb = page.getByTestId("starter-thumb-ex.invite-teammates-dialog").locator("[data-project-canvas]");
+    await page.getByTestId("starter-thumb-ex.invite-teammates-dialog").scrollIntoViewIfNeeded();
     await expect(thumb).toBeVisible({ timeout: 20_000 });
-    // The canvas draws its messages in an effect after it mounts, so the frame is on screen a moment before its text:
-    // the comparison waits for the drawing (CI once read the frame in that moment and got nothing).
-    const canvasText = await page.getByTestId("build-canvas-1").innerText();
-    expect(canvasText).toContain("Invite people to Northwind");
-    await expect.poll(() => thumb.innerText(), { timeout: 20_000 }).toBe(canvasText);
+    // The canvas draws its messages in an effect after it mounts: the reading waits for the drawing.
+    await expect.poll(() => thumb.innerText(), { timeout: 20_000 }).toContain("Invite people to Northwind");
+    const pictured = await thumb.innerText();
 
-    await page.getByTestId("build-prompt").fill("a queue of open support tickets");
-    await page.getByTestId("build-run").click();
-    await expect(page.getByTestId("build-turn-2")).toBeVisible({ timeout: 30_000 });
-    const [second, first] = await Promise.all([page.getByTestId("build-turn-2").boundingBox(), page.getByTestId("build-turn-1").boundingBox()]);
-    expect(second!.y, "the newest result is first").toBeLessThan(first!.y);
+    await page.getByTestId("starter-ex.invite-teammates-dialog").click();
+    await expect(page.getByTestId("bw-example-band")).toBeVisible();
+    await expect(page.getByTestId("bw-title")).toHaveText("Invite teammates dialog");
+    await expect(page.getByTestId("bw-title-meta")).toHaveText("Example");
+    await expect(page.locator('[data-testid^="build-turn-"], [data-testid="bw-keep-bar"]')).toHaveCount(0);
+    const board = page.getByTestId("bw-stage").getByTestId("bw-artboard").locator("[data-project-canvas]");
+    await expect.poll(() => board.innerText(), { timeout: 20_000 }).toBe(pictured);
   });
 
-  test("a journey starter proposes an outline to edit before anything is built", async ({ page }) => {
+  test("a journey starter proposes an outline to edit before anything is made", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await start(page);
     await newProject(page, "Journey");
-    await page.getByTestId("journey-starters").locator("[data-journey]").first().click();
-    await expect(page.getByTestId("build-kind-flow")).toHaveAttribute("aria-checked", "true");
-    await expect(page.getByTestId("build-flow-goal")).not.toHaveValue("");
+    await page.getByTestId("bw-home").locator('[data-testid^="bw-home-journey-"]').first().click();
     await expect(page.getByTestId("flow-plan-editor")).toBeVisible({ timeout: 20_000 });
     expect(await page.getByTestId("flow-plan-editor").locator('[data-testid^="flow-plan-title-"]').count()).toBeGreaterThanOrEqual(3);
     await expect(page.getByTestId("flow-plan-source")).toContainText("no model call");
-    // Accepting the outline creates the journey and builds its steps one at a time, each drawn, to the end.
+    // V6b: with no model, accepting the outline makes the journey at once, each step given its closest example or left
+    // waiting; nothing is drafted (composer-v6b.spec.ts, criterion 5).
     await page.getByTestId("flow-plan-accept").click();
-    await expect(page.getByTestId("flow-drive-status")).toContainText("The steps ran", { timeout: 60_000 });
-    for (const n of [1, 2, 3]) await expect(page.getByTestId(`build-canvas-${n}`)).toBeVisible();
+    await expect(page.getByTestId("bw-stage")).toHaveAttribute("data-showing", "journey");
+    await expect(page.locator('[data-testid^="build-turn-"]')).toHaveCount(0);
   });
 
-  test("accepting a journey's outline keeps each step's goal as its sentence, while the step waits for its screen (D4)", async ({ page }) => {
-    // V5.0 D4: a step's description is seeded from the outline's goal, the words its screen is built from, so the
+  test("accepting a journey's outline keeps each step's goal as its sentence (D4)", async ({ page }) => {
+    // V5.0 D4: a step's description is seeded from the outline's goal, the words its screen is made from, so the
     // journey says what a step is for before its screen exists and after. The designer's own words are kept,
     // trimmed; a goal left empty gives the step no sentence at all. The default build's Build is unchanged.
-    test.setTimeout(120_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     await start(page);
     const projectId = await newProject(page, "Step sentences");
-    await page.getByTestId("journey-teammate-onboarding").click();
+    await page.getByTestId("bw-home-journey-teammate-onboarding").click();
     await expect(page.getByTestId("flow-plan-editor")).toBeVisible({ timeout: 20_000 });
     await expect(page.getByTestId("flow-plan-goal-0")).toHaveValue("a dialog for inviting teammates to the workspace");
     await page.getByTestId("flow-plan-goal-1").fill("  a settings panel for notification preferences, by channel  ");
     await page.getByTestId("flow-plan-goal-2").fill("");
     await page.getByTestId("flow-plan-accept").click();
-    await expect(page.getByTestId("flow-drive-status")).toContainText("The steps ran", { timeout: 60_000 });
+    await expect(page.getByTestId("bw-stage")).toHaveAttribute("data-showing", "journey");
 
     type StoredStep = { title: string; surfaceId: string; description?: string };
     const stored = () =>
       page.evaluate((key) => (JSON.parse(localStorage.getItem(key) ?? "[]") as Array<{ steps: StoredStep[] }>)[0]?.steps ?? [], `composer.project.flows.${projectId}`);
     const steps = await stored();
     expect(steps.map((s) => s.title)).toEqual(["Invite a teammate", "Notification settings", "The project"]);
-    // A scripted step replays a screen the project already has, so nothing is kept and each step still waits for its
-    // screen: the sentence is what says what it is for. (Binding a kept screen keeps the sentence: app/flows.test.ts.)
-    for (const s of steps) expect(s.surfaceId).toBe("");
+    // V6b: with no model, each step whose words have a close example is given it (suggest.ts); the third step, its
+    // sentence cleared, is matched by its title alone, "The project", to the example whose name starts with it. The
+    // sentence is what says what each step is for. (Binding a kept screen keeps the sentence: app/flows.test.ts.)
+    expect(steps.map((s) => s.surfaceId)).toEqual(["ex.invite-teammates-dialog", "ex.notification-preferences", "ex.project-workspace-panels"]);
     expect(steps.map((s) => (Object.hasOwn(s, "description") ? s.description : null))).toEqual([
       "a dialog for inviting teammates to the workspace",
       "a settings panel for notification preferences, by channel",
@@ -378,17 +367,9 @@ test.describe("C: Build's first run", () => {
     ]);
   });
 
-  test("the introduction can be put away and brought back, on this device", async ({ page }) => {
-    await start(page);
-    await newProject(page, "Intro");
-    await page.getByTestId("build-intro-dismiss").click();
-    await expect(page.getByTestId("build-intro")).toHaveCount(0);
-    await page.reload();
-    await expect(page.getByTestId("build-home")).toBeVisible();
-    await expect(page.getByTestId("build-intro")).toHaveCount(0);
-    await page.getByTestId("build-intro-show").click();
-    await expect(page.getByTestId("build-intro")).toBeVisible();
-  });
+  // V6b: "the introduction can be put away and brought back, on this device" is retired with the introduction itself
+  // (V6.0 §4). Its successor, the empty list's sentences that leave once a screen is kept and come back under ?, is
+  // composer-v6b.spec.ts, criterion 20.
 
   test("an optional guided first build walks through asking, looking and where kept screens go", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -400,8 +381,6 @@ test.describe("C: Build's first run", () => {
     await expect(page.getByTestId("build-prompt")).not.toHaveValue("");
     await page.getByTestId("build-run").click();
     await expect(tour).toHaveAttribute("data-step", "2", { timeout: 30_000 });
-    // A replay is a surface the project already has, so the walkthrough says there is nothing new to keep and moves on.
-    await expect(tour).toContainText("nothing new to keep", { timeout: 30_000 });
     await page.getByTestId("build-tour-next").click();
     await expect(tour).toHaveAttribute("data-step", "3");
     expect(await new AxeBuilder({ page }).withTags(TAGS).analyze().then((r) => r.violations.map((v) => v.id))).toEqual([]);
@@ -409,12 +388,13 @@ test.describe("C: Build's first run", () => {
     await expect(tour).toHaveCount(0);
   });
 
-  test("on a phone, with a model to build from, the prompt and its Build button are in the first view, with no sideways scroll", async ({ page }) => {
-    // V4.1 (K3): with no model to build from, the first view leads with the starting points instead, which build now
-    // (composer-v41.spec.ts). With a model that follows the designer's own words, the prompt still comes first.
+  test("on a phone, with a model to build from, New…'s request and its Build button are in view, with no sideways scroll", async ({ page }) => {
+    // V4.1 (K3): with no model to build from, the first view leads with the starting points instead. With a model that
+    // follows the designer's own words, the request box and its button are in view as soon as New… opens.
     await page.setViewportSize({ width: 390, height: 844 });
     await start(page, ["scripted", "hosted-ai"]);
     await newProject(page, "Phone");
+    await openNewScreen(page);
     await expect(page.getByTestId("build-prompt")).toBeInViewport();
     await expect(page.getByTestId("build-run")).toBeInViewport();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

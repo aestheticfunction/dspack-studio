@@ -18,7 +18,7 @@
  */
 import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { fixtureProject, longJourney, newProject, quietInside, screen, seed, start, timeOverview, timeStripSelection } from "./v5";
+import { fixtureProject, longJourney, newProject, openNew, quietInside, screen, seed, start, stubModel, timeOverview, timeStripSelection } from "./v5";
 
 /** The control is drawn by shadcn/ui's own renderer (C5), not as a wireframe. */
 async function nativeSwitch(where: Locator) {
@@ -40,12 +40,17 @@ test.describe("V5-5: one registry for Build", () => {
   });
 
   test("10: a result is drawn by the same registry: native switch, no wireframe", async ({ page }) => {
+    // V6b: a starting point opens its example (drawn by the same registry: the artboard test below); a result is a
+    // draft made in New… with a model, stubbed here so nothing is called.
     test.setTimeout(120_000);
     await page.setViewportSize({ width: 1440, height: 900 });
-    await start(page);
+    await start(page, { models: ["scripted", "hosted-ai"] });
+    await stubModel(page, "ex.notification-preferences", "preference-settings");
     await newProject(page, "Results");
-    await page.getByTestId("starter-ex.notification-preferences").click();
-    await expect(page.getByTestId("build-gate-summary-1")).toBeVisible({ timeout: 30_000 });
+    await openNew(page, "screen");
+    await page.getByTestId("build-prompt").fill("notification preferences, by channel");
+    await page.getByTestId("build-run").click();
+    await expect(page.getByTestId("bw-draft-outcome")).toHaveText("Passed every check", { timeout: 30_000 });
     const canvas = page.getByTestId("build-canvas-1");
     await expect(canvas).toBeVisible({ timeout: 20_000 });
     await nativeSwitch(canvas);
@@ -248,21 +253,28 @@ test.describe("V5-5: the budget for long journeys", () => {
 });
 
 
-/** Where the guided build's card and its result are against the window. */
+/** Where the guided build's card and the artboard it describes are against the window. */
 const tourPlacement = (page: Page) =>
   page.evaluate(() => {
     const card = document.querySelector('[data-testid="build-tour"]')!.getBoundingClientRect();
-    const turn = document.querySelector('[data-testid="build-turn-1"]')!.getBoundingClientRect();
-    return { top: Math.round(card.top), bottom: Math.round(card.bottom), turnTop: Math.round(turn.top), height: innerHeight };
+    const board = document.querySelector('[data-testid="bw-stage"] [data-testid="bw-artboard"]')!.getBoundingClientRect();
+    return { top: Math.round(card.top), bottom: Math.round(card.bottom), boardTop: Math.round(board.top), height: innerHeight };
   });
 
+const focusedTestId = (page: Page) => page.evaluate(() => document.activeElement?.closest("[data-testid]")?.getAttribute("data-testid") ?? null);
+
 test.describe("V5: the first visit is not regressed (criterion 13)", () => {
-  test("13: a new project opens on its starting points; a new result is selected in the list, in view and focused", async ({ page }) => {
+  test("13: a new project opens on its examples; a new draft is selected in the list, in view and focused", async ({ page }) => {
+    // V6b: Home's examples are the first visit's starting points, and a result is a draft made in New… with a model
+    // (stubbed: nothing is called). With no model a request opens an example instead (composer-v6b.spec.ts, criterion 5).
     await page.setViewportSize({ width: 1440, height: 900 });
-    await start(page);
+    await start(page, { models: ["scripted", "hosted-ai"] });
+    await stubModel(page, "ex.expense-report-form", "structured-input");
     await newProject(page, "First visit");
     await expect(page.getByTestId("build-starters")).toBeVisible();
-    await page.getByTestId("build-starters").locator("[data-starter] .bs-card__go").first().click();
+    await openNew(page, "screen");
+    await page.getByTestId("build-prompt").fill("a form to submit an expense report for approval");
+    await page.getByTestId("build-run").click();
     await expect(page.getByTestId("build-turn-1")).toBeFocused({ timeout: 30_000 });
     await expect(page.getByTestId("build-turn-1")).toBeInViewport();
     await expect(page.getByTestId("bw-unkept-1")).toHaveAttribute("aria-current", "true");
@@ -272,7 +284,9 @@ test.describe("V5: the first visit is not regressed (criterion 13)", () => {
     { width: 1440, height: 900 },
     { width: 390, height: 844 },
   ]) {
-    test(`13 (A2): at ${size.width} px the guided build's card stays in view above its result, and Next moves focus to its next step`, async ({ page }) => {
+    test(`13 (A2): at ${size.width} px the guided build's card stays in view above the example it opened, and Next moves focus to its next step`, async ({ page }) => {
+      // V6b: with no model the guided build opens the closest example, which takes focus at its title (K5); the card
+      // describes it from the top of the stage.
       test.setTimeout(90_000);
       await page.setViewportSize(size);
       await start(page);
@@ -281,14 +295,15 @@ test.describe("V5: the first visit is not regressed (criterion 13)", () => {
       await page.getByTestId("build-run").click();
       const tour = page.getByTestId("build-tour");
       await expect(tour).toHaveAttribute("data-step", "2", { timeout: 30_000 });
-      await expect(tour).toContainText("Look at the result", { timeout: 30_000 });
-      // The result still takes focus (K5); the card that describes it is whole and on screen, right above it.
-      await expect(page.getByTestId("build-turn-1")).toBeFocused();
+      await expect(tour).toContainText("Look at the example", { timeout: 30_000 });
+      await expect(page.getByTestId("bw-title")).toBeFocused();
+      // The card that describes the example is whole and on screen, right above its artboard.
+      await expect(page.getByTestId("bw-stage").getByTestId("bw-artboard")).toBeVisible();
       const at2 = await tourPlacement(page);
       expect(at2.top, JSON.stringify(at2)).toBeGreaterThanOrEqual(0);
       expect(at2.bottom, JSON.stringify(at2)).toBeLessThanOrEqual(at2.height);
-      expect(at2.turnTop, JSON.stringify(at2)).toBeGreaterThanOrEqual(at2.bottom);
-      expect(at2.turnTop, JSON.stringify(at2)).toBeLessThan(at2.height);
+      expect(at2.boardTop, JSON.stringify(at2)).toBeGreaterThanOrEqual(at2.bottom);
+      expect(at2.boardTop, JSON.stringify(at2)).toBeLessThan(at2.height);
 
       // Next: the card moves on, stays in view, and focus goes to its next step, not to the page.
       await tour.getByTestId("build-tour-next").click();
@@ -296,29 +311,34 @@ test.describe("V5: the first visit is not regressed (criterion 13)", () => {
       await expect(page.locator(":focus")).toHaveText("Where your work goes next");
       await expect(tour).toBeInViewport({ ratio: 1 });
 
-      // Done: the card goes, and focus goes to the request, not to the page.
+      // Done: the card goes, and focus goes to New… (where a request is typed), or on a phone to the list's toggle
+      // that shows it; not to the page.
       await page.getByTestId("build-tour-done").click();
       await expect(tour).toHaveCount(0);
-      await expect(page.getByTestId("build-prompt")).toBeFocused();
+      await expect.poll(() => focusedTestId(page)).toBe(size.width === 1440 ? "bw-new" : "bw-toggle-list");
     });
   }
 
-  test("13 (A3): an empty Build press says why, next to the button and to assistive technology; the button keeps focus", async ({ page }) => {
+  test("13 (A3): an empty press in New… says why, next to the button and to assistive technology; the button keeps focus", async ({ page }) => {
+    // V6b: the request box is in New…, with the examples below it; the sentence points there. (The V5 version's last
+    // part, the sentence changing once the examples moved behind Starting points, has no counterpart: New… always lists
+    // them below.)
     test.setTimeout(90_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     await start(page);
     await newProject(page, "Empty press");
+    await openNew(page, "screen");
     const run = page.getByTestId("build-run");
     const note = page.getByTestId("build-empty-note");
+    const why = "Say what the screen is for first, or start from an example below.";
     await expect(run).toHaveAttribute("aria-disabled", "true");
     await expect(note).toHaveText("");
 
     await run.focus();
     await page.keyboard.press("Enter");
-    // No model here, so the examples come first: the sentence points the way they are.
-    await expect(note).toHaveText("Say what the screen is for first, or start from an example above.");
+    await expect(note).toHaveText(why);
     await expect(note).toHaveAttribute("role", "status");
-    await expect(run).toHaveAccessibleDescription("Say what the screen is for first, or start from an example above.");
+    await expect(run).toHaveAccessibleDescription(why);
     await expect(run).toBeFocused();
     await expect(run).toHaveAttribute("aria-disabled", "true");
     await expect(page.getByTestId("build-turn-1")).toHaveCount(0);
@@ -331,14 +351,6 @@ test.describe("V5: the first visit is not regressed (criterion 13)", () => {
     await expect(note).toHaveText("");
     await page.getByTestId("build-prompt").fill("");
     await run.click({ force: true });
-    await expect(note).toHaveText("Say what the screen is for first, or start from an example above.");
-
-    // Once there are results, the examples are behind Starting points, and the sentence says so.
-    await page.getByTestId("build-starters").locator("[data-starter] .bs-card__go").first().click();
-    await expect(page.getByTestId("build-turn-1")).toBeFocused({ timeout: 30_000 });
-    await run.focus();
-    await page.keyboard.press("Enter");
-    await expect(note).toHaveText("Say what the screen is for first, or start from an example in Starting points.");
-    await expect(run).toBeFocused();
+    await expect(note).toHaveText(why);
   });
 });

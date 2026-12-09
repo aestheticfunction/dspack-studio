@@ -16,15 +16,17 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
 import { expect, test } from "./a2ui-version";
-import { openSample } from "./workspace";
+import { askForScreen, buildIsOpen, openNewScreen, openSample } from "./workspace";
 
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"];
 
-async function start(page: Page) {
+/** `models`: what `/api/models` lists. The default is no model to build from; "hosted-ai" makes generation available (no call is made). */
+async function start(page: Page, models: string[] = ["scripted"]) {
   await page.route("**/api/**", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "unavailable" }) }));
-  await page.route("**/api/models", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ models: ["scripted"] }) }));
+  await page.route("**/api/models", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ models }) }));
   await page.addInitScript((v) => {
     if (!localStorage.getItem("composer.experimental.workspace.onboarding")) localStorage.setItem("composer.experimental.workspace.onboarding", v);
   }, DISMISSED);
@@ -38,7 +40,23 @@ async function newProject(page: Page, name: string, source: "shadcn" | "astryx" 
   await page.getByTestId("new-project-name").fill(name);
   await page.getByTestId(`new-source-${source}`).click();
   await page.getByTestId("new-project-create").click();
-  await expect(page.getByTestId("build-prompt")).toBeVisible();
+  await buildIsOpen(page); // V6b: Build opens on its workspace; the request box is in New….
+}
+
+/**
+ * V6b: the deployed origin's hosted model, stubbed as composer-v6b.spec.ts stubs it, so a request makes a draft: no model
+ * is called; /api/propose answers with a plan for `intent`, then the design system's own worked example `example`.
+ */
+async function withModel(page: Page, file: string, example: string, intent: string) {
+  await start(page, ["scripted", "hosted-ai"]);
+  const examples = (JSON.parse(readFileSync(new URL(`../packages/contracts/${file}`, import.meta.url), "utf8")) as { examples: Array<{ id: string; surface: unknown }> }).examples;
+  const surface = examples.find((e) => e.id === example)!.surface;
+  const ok = (json: unknown) => ({ json, raw: JSON.stringify(json), model: "claude-haiku-4.5", usage: { inputTokens: 1000, outputTokens: 50 }, calls: [{ inputTokens: 1000, outputTokens: 50, outcome: "ok", durationMs: 400 }] });
+  await page.route("**/api/propose", (route) => {
+    const body = JSON.parse(route.request().postData() ?? "{}") as { jsonSchema?: Record<string, unknown> };
+    const json = "$defs" in (body.jsonSchema ?? {}) ? surface : { intent, feasible: true, restated: `A ${intent} surface.`, reason: "it fits", block: null, blockReason: "nothing fits" };
+    return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(ok(json)) });
+  });
 }
 
 /** No element inside `selector` can take focus, and every match is inside an inert subtree. */
@@ -189,6 +207,8 @@ test.describe("K2: Projects says what Composer is, and shows something made", ()
 });
 
 test.describe("K3: with no model connected, Build leads with what works", () => {
+  // V6b: the starting points are Home's examples, and the notice that says what works is in New…, where a request is
+  // typed (composer-v6b.spec.ts, criterion 5).
   for (const [width, height] of [
     [1440, 900],
     [820, 1180],
@@ -200,65 +220,70 @@ test.describe("K3: with no model connected, Build leads with what works", () => 
       await newProject(page, `First screen ${width}`);
       const first = page.getByTestId("build-starters").locator("[data-starter]").first();
       await expect(first.locator("[data-project-canvas]")).toBeVisible({ timeout: 20_000 });
-      const box = await first.locator(".bs-card__go").boundingBox();
+      const box = await first.locator(".bw-gcard__go").boundingBox();
       expect(box!.y + box!.height, "the first starter's name is on the first screen").toBeLessThan(height);
       await expect(first).not.toContainText(/delete|remove/i);
       // Plain subtitles, not the contract's purpose names.
-      const subtitles = await page.getByTestId("build-starters").locator(".bs-card__meta").allInnerTexts();
+      const subtitles = await page.getByTestId("build-starters").locator(".bw-gcard__meta").allInnerTexts();
       for (const s of subtitles) expect(["Destructive action", "Overlay task", "Supplementary detail", "Record collection", "Structured input"]).not.toContain(s.trim());
-      // The notice says what works here, not only what is off.
-      await expect(page.getByTestId("availability-build")).toContainText("starting point");
       if (width === 390) {
         expect(await noSideways(page)).toBe(true);
         expect(await axe(page)).toEqual([]);
       }
+      // The notice says what works here, not only what is off.
+      await openNewScreen(page);
+      await expect(page.getByTestId("availability-build")).toContainText("closest example");
     });
   }
 });
 
 test.describe("K4: Build and Compositions are connected", () => {
-  test("a Build result says where reusable work goes, and the link takes the designer there", async ({ page }) => {
+  test("a kept screen's Reuse section says where reusable work goes, and its button takes the designer there", async ({ page }) => {
+    // V6b (V6.0 §3.6, criterion 7): the bridge paragraph under Build's results is gone; a kept screen's Inspector has a
+    // Reuse section that starts a composition from it. The empty gallery still leads back to Build.
     await page.setViewportSize({ width: 1440, height: 900 });
     await start(page);
     await newProject(page, "Bridge");
-    await page.getByTestId("build-starters").locator("[data-starter] .bs-card__go").first().click();
-    await expect(page.getByTestId("build-turn-1")).toBeVisible({ timeout: 30_000 });
-    const bridge = page.getByTestId("build-bridge");
-    await expect(bridge).toContainText("Compositions");
+    await page.getByTestId("build-starters").locator("[data-starter] .bw-gcard__go").first().click();
+    await page.getByTestId("bw-make-mine").click();
+    await page.getByTestId("bw-make-mine-confirm").click();
+    await expect(page.getByTestId("bw-title-meta")).not.toHaveText("Example");
+    const reuse = page.getByTestId("bw-reuse");
+    await expect(reuse).toContainText("composition");
+    await expect(page.getByTestId("build-bridge")).toHaveCount(0);
     expect(await axe(page)).toEqual([]);
-    await bridge.getByRole("button", { name: "Open Compositions" }).click();
+    await reuse.getByTestId("bw-start-composition").click();
+    await expect(page.getByTestId("new-composition-form")).toBeVisible();
+    await page.keyboard.press("Escape");
     await expect(page.getByTestId("composition-gallery")).toBeVisible();
     // The empty gallery says how exploring relates to it, and leads back to Build.
     const empty = page.getByTestId("project-empty");
     await expect(empty).toContainText("Build");
     expect(await axe(page)).toEqual([]);
     await empty.getByTestId("project-empty-build").click();
-    await expect(page.getByTestId("build-prompt")).toBeVisible();
+    await buildIsOpen(page);
   });
 
-  test("the walkthrough ends in Compositions, not in a list nothing can be kept in", async ({ page }) => {
+  test("the walkthrough ends by saying where kept screens go and how one becomes reusable", async ({ page }) => {
+    // V6b: the walkthrough's last step names the Reuse section that starts a composition (V6.0 §3.6), instead of a
+    // button to Compositions; Done gives focus back to New….
     await page.setViewportSize({ width: 1440, height: 900 });
     await start(page);
     await newProject(page, "Walkthrough");
     await page.getByTestId("build-tour-start").click();
     await page.getByTestId("build-run").click();
     await expect(page.getByTestId("build-tour")).toHaveAttribute("data-step", "2", { timeout: 30_000 });
-    // The V5 review, V1: the card names the result's button by its own words, never the older "Accept".
+    // The V5 review, V1: the card never uses the older "Accept". With no model, the step is about the example.
     const tour = page.getByTestId("build-tour");
-    await expect(tour).toContainText("Look at the result", { timeout: 30_000 });
+    await expect(tour).toContainText("Look at the example", { timeout: 30_000 });
     await expect(tour).not.toContainText(/accept/i);
-    const keep = page.getByTestId("build-accept-1");
-    if (await keep.isVisible()) await expect(tour).toContainText(`press “${(await keep.textContent())!.trim()}”`);
-    const next = page.getByTestId("build-tour-next");
-    if (await next.isVisible()) await next.click();
-    else await page.getByTestId("build-accept-1").click();
-    await expect(page.getByTestId("build-tour")).toHaveAttribute("data-step", "3");
-    await expect(page.getByTestId("build-tour")).toContainText("Compositions");
-    // The walkthrough's last step says what the bridge says, so the two are not shown together.
+    await page.getByTestId("build-tour-next").click();
+    await expect(tour).toHaveAttribute("data-step", "3");
+    await expect(tour).toContainText("starts a composition");
     await expect(page.getByTestId("build-bridge")).toHaveCount(0);
     expect(await axe(page)).toEqual([]);
-    await page.getByTestId("build-tour-compositions").click();
-    await expect(page.getByTestId("composition-gallery")).toBeVisible();
+    await page.getByTestId("build-tour-done").click();
+    await expect(page.getByTestId("bw-new")).toBeFocused();
   });
 
   test("From a block, in a project with none, says how a block comes to be offered", async ({ page }) => {
@@ -287,45 +312,36 @@ async function resultPlacement(page: Page, testId: string) {
 }
 
 test.describe("K5: a new result comes into view and takes focus", () => {
-  test("from a starter, the Build button and Starting points, the result is on screen and focused; focus never falls to the page", async ({ page }) => {
+  // V6b: a result is a draft artboard, made from New… with a model (stubbed: nothing is called), or an example opened
+  // from the list. Starting points no longer appear in the working view (criterion 1).
+  test("from New…, a draft is on screen and focused, and so is the next; an example opened from the list takes focus at its title", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await start(page);
+    await withModel(page, "shadcn-v3.dspack.json", "ex.expense-report-form", "structured-input");
     await newProject(page, "Focus");
-    // A starter, from the first visit.
-    await page.getByTestId("build-starters").locator("[data-starter] .bs-card__go").first().click();
-    await expect(page.getByTestId("build-turn-1")).toBeVisible({ timeout: 30_000 });
+    await askForScreen(page, "a form to submit an expense report for approval");
     await expect.poll(() => focused(page)).toBe("build-turn-1");
     expect(await inView(page, "build-turn-1")).toBe(true);
-    await expect(page.getByTestId("build-status")).toContainText("1 result");
-    // The first result is the only one, and drawn after it arrives: it still starts near the top, picture on screen.
+    // The first result is drawn after it arrives: it still starts near the top, picture on screen.
     const first = await resultPlacement(page, "build-turn-1");
     expect(first.turnTop, JSON.stringify(first)).toBeLessThan(first.height * 0.35);
     expect(first.pictureTop, JSON.stringify(first)).toBeLessThan(first.height);
 
-    // The Build button.
-    await page.getByTestId("build-prompt").fill("a queue of open support tickets");
-    await page.getByTestId("build-run").click();
+    await askForScreen(page, "a form to claim travel expenses", { turn: 2 });
     await expect.poll(() => focused(page)).not.toBe("BODY");
-    await expect(page.getByTestId("build-turn-2")).toBeVisible({ timeout: 30_000 });
     await expect.poll(() => focused(page)).toBe("build-turn-2");
     expect(await inView(page, "build-turn-2")).toBe(true);
 
-    // Starting points: choosing one closes them and brings its result into view.
-    await page.getByTestId("build-show-starters").click();
-    await expect(page.getByTestId("build-more")).toBeVisible();
-    await page.getByTestId("build-more").locator("[data-starter] .bs-card__go").nth(1).click();
-    await expect(page.getByTestId("build-more")).toHaveCount(0);
-    await expect(page.getByTestId("build-turn-3")).toBeVisible({ timeout: 30_000 });
-    await expect.poll(() => focused(page)).toBe("build-turn-3");
-    expect(await inView(page, "build-turn-3")).toBe(true);
+    await page.getByTestId("bw-examples").locator("summary").click();
+    await page.getByTestId("bw-example-ex.notification-preferences").click();
+    await expect(page.getByTestId("bw-title")).toBeFocused();
+    expect(await inView(page, "bw-title")).toBe(true);
   });
 
   test("on a phone, the first result is brought into view", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await start(page);
+    await withModel(page, "astryx.dspack.json", "ex.signup-basic", "data-collection");
     await newProject(page, "Phone focus", "astryx");
-    await page.getByTestId("build-starters").locator("[data-starter] .bs-card__go").first().click();
-    await expect(page.getByTestId("build-turn-1")).toBeVisible({ timeout: 30_000 });
+    await askForScreen(page, "a signup form asking for name and email");
     await expect.poll(() => focused(page)).toBe("build-turn-1");
     expect(await inView(page, "build-turn-1")).toBe(true);
     const placed = await resultPlacement(page, "build-turn-1");
@@ -335,16 +351,24 @@ test.describe("K5: a new result comes into view and takes focus", () => {
 });
 
 test.describe("Refinements", () => {
-  test("Build's controls are 44 px on a phone, and it has no toolbar of older views (the V5 review, V1)", async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await start(page);
-    await newProject(page, "Targets");
-    await expect(page.getByRole("navigation", { name: "Build views" })).toHaveCount(0);
-    for (const id of ["build-kind-screen", "build-kind-flow", "build-model", "build-settings", "availability-settings"]) {
-      const box = await page.getByTestId(id).boundingBox();
-      expect(box!.height, `${id} is at least 44 px tall`).toBeGreaterThanOrEqual(44);
-    }
-  });
+  for (const c of [
+    { what: "no model", models: ["scripted"], ids: ["build-kind-screen", "build-kind-flow", "build-settings", "availability-settings"] },
+    { what: "a model", models: ["scripted", "hosted-ai"], ids: ["build-kind-screen", "build-kind-flow", "build-settings", "build-model"] },
+  ]) {
+    test(`with ${c.what}, New…'s controls are 44 px on a phone, and Build has no toolbar of older views (the V5 review, V1)`, async ({ page }) => {
+      // V6b: these controls are in New…; "build-model" is offered only when there is a model to choose, and
+      // "availability-settings" only when there is none.
+      await page.setViewportSize({ width: 390, height: 844 });
+      await start(page, c.models);
+      await newProject(page, "Targets");
+      await expect(page.getByRole("navigation", { name: "Build views" })).toHaveCount(0);
+      await openNewScreen(page);
+      for (const id of c.ids) {
+        const box = await page.getByTestId(id).boundingBox();
+        expect(box!.height, `${id} is at least 44 px tall`).toBeGreaterThanOrEqual(44);
+      }
+    });
+  }
 
   test("a version that asks for a private value is marked as a caution, not in the approved green", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });

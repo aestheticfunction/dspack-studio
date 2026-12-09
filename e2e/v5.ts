@@ -59,6 +59,21 @@ const contract = (file: string) => JSON.parse(readFileSync(new URL(`../packages/
 const SHADCN = contract("shadcn-v3.dspack.json");
 const ASTRYX = contract("astryx.dspack.json");
 
+/**
+ * V6b: the deployed origin's hosted model, stubbed as composer-v6b.spec.ts stubs it, so a request makes a draft. No model
+ * is called: /api/propose answers with a plan for `intent`, then the design system's own worked example `example`. Call
+ * after `start` with "hosted-ai" among the models.
+ */
+export async function stubModel(page: Page, example: string, intent: string, source: "shadcn" | "astryx" = "shadcn") {
+  const surface = (source === "shadcn" ? SHADCN : ASTRYX).examples.find((e) => e.id === example)!.surface;
+  const ok = (json: unknown) => ({ json, raw: JSON.stringify(json), model: "claude-haiku-4.5", usage: { inputTokens: 1000, outputTokens: 50 }, calls: [{ inputTokens: 1000, outputTokens: 50, outcome: "ok", durationMs: 400 }] });
+  await page.route("**/api/propose", (route) => {
+    const body = JSON.parse(route.request().postData() ?? "{}") as Json;
+    const json = "$defs" in ((body.jsonSchema ?? {}) as Json) ? surface : { intent, feasible: true, restated: `A ${intent} surface.`, reason: "it fits", block: null, blockReason: "nothing fits" };
+    return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(ok(json)) });
+  });
+}
+
 /** A kept screen: a reference example's surface under a new id and name. */
 export function screen(from: string, id: string, name: string, source: "shadcn" | "astryx" = "shadcn"): Json {
   const base = (source === "shadcn" ? SHADCN : ASTRYX).examples.find((e) => e.id === from);

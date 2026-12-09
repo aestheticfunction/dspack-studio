@@ -7,7 +7,7 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { goToView, openNewProject, projectAction, showBuildOptions } from "./workspace";
+import { askForScreen, buildIsOpen, goToView, keepDraft, keptScreenId, openNewProject, projectAction } from "./workspace";
 
 type Json = Record<string, any>;
 
@@ -29,21 +29,18 @@ async function newProject(page: Page, name: string) {
   await page.getByTestId("new-project-name").fill(name);
   await page.getByTestId("new-source-shadcn").click();
   await page.getByTestId("new-project-create").click();
-  await expect(page.getByTestId("build-prompt")).toBeVisible();
+  await buildIsOpen(page); // V6b: Build opens on its workspace; the request box is in New…
 }
 
 /** A scripted sign-in build on shadcn/ui expands auth-form; accept it (turn `turn` of the thread) and return its example id. */
 async function acceptAuthForm(page: Page, turn = 1): Promise<string> {
-  await page.getByTestId("build-model").selectOption("scripted");
-  await showBuildOptions(page); // V4: Build's settings are behind Options
-  await page.getByTestId("build-intent").selectOption("structured-input");
-  await page.getByTestId("build-prompt").fill("a sign-in form with email and password");
-  await page.getByTestId("build-run").click();
+  // V6b: the request is made in New…, and the draft kept from its one Keep bar; the kept screen's id is in its Inspector.
+  await askForScreen(page, "a sign-in form with email and password", { model: "scripted", intent: "structured-input", turn });
   await expect(page.getByTestId(`build-gate-summary-${turn}`)).toContainText("Follows your design-system rules", { timeout: 30_000 });
   await expect(page.getByTestId(`build-block-${turn}`)).toContainText("block auth-form v1");
-  await page.getByTestId(`build-accept-${turn}`).click();
-  await expect(page.getByTestId(`build-accepted-${turn}`)).toContainText(/ex\.chat-\d+/);
-  return (await page.getByTestId(`build-accepted-${turn}`).textContent())!.match(/ex\.chat-\d+/)![0];
+  await keepDraft(page, turn);
+  await expect(keptScreenId(page)).toContainText(/ex\.chat-\d+/);
+  return (await keptScreenId(page).textContent())!.match(/ex\.chat-\d+/)![0];
 }
 
 /** Every provenance map in this browser, by storage key. */
@@ -95,7 +92,7 @@ async function exportProjectFile(page: Page): Promise<Json> {
 async function importProjectFile(page: Page, file: Json, name: string) {
   await page.getByTestId("nav-projects").click();
   await page.getByTestId("import-project-input").setInputFiles({ name: `${name}.composerproject.json`, mimeType: "application/json", buffer: Buffer.from(JSON.stringify(file)) });
-  await expect(page.getByTestId("build-prompt")).toBeVisible();
+  await buildIsOpen(page); // V6b: an imported project opens on Build
 }
 
 test("the Catalog lists every bundled block, read-only: reference, version, status, intents, declared actions and streaming policy", async ({ page }) => {

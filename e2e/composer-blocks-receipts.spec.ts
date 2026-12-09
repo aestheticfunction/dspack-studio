@@ -14,7 +14,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { openNewProject, showBuildOptions } from "./workspace";
+import { askForChange, askForScreen, buildIsOpen, openNewProject } from "./workspace";
 
 type Json = Record<string, any>;
 const sidecar = JSON.parse(readFileSync(fileURLToPath(new URL("../apps/composer/experimental/blocks/shadcn-v3.blocks.json", import.meta.url)), "utf8")) as Json;
@@ -31,14 +31,15 @@ async function newProject(page: Page, name: string) {
   await page.getByTestId("new-project-name").fill(name);
   await page.getByTestId("new-source-shadcn").click();
   await page.getByTestId("new-project-create").click();
-  await expect(page.getByTestId("build-prompt")).toBeVisible();
+  await buildIsOpen(page); // V6b: Build opens on its workspace; the request box is in New…
 }
 
 const preferenceOn = (page: Page) => page.addInitScript(() => localStorage.setItem("composer.experimental.v1", JSON.stringify({ blocks: true })));
 
 async function scriptedBuild(page: Page, turn: number, prompt: string, refine = false) {
-  await page.getByTestId("build-prompt").fill(prompt);
-  await page.getByTestId(refine ? "build-refine" : "build-run").click();
+  // V6b: a request is made in New…; a refinement is the previous draft's Ask for a change.
+  if (refine) await askForChange(page, turn - 1, prompt);
+  else await askForScreen(page, prompt, { model: "scripted", intent: "structured-input" });
   await expect(page.getByTestId(`build-gate-summary-${turn}`)).toContainText("Follows your design-system rules", { timeout: 30_000 });
 }
 
@@ -47,13 +48,12 @@ test("scripted: the beta receipt states each turn's split, exact budget and refi
   await page.route("**/api/models", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ models: ["scripted"], blocks: SWITCH_ON }) }));
   await page.goto("/");
   await newProject(page, "Receipts scripted");
-  await page.getByTestId("build-model").selectOption("scripted");
-  await showBuildOptions(page); // V4: Build's settings are behind Options
-  await page.getByTestId("build-intent").selectOption("structured-input");
 
   await scriptedBuild(page, 1, "a sign-in form with email and password");
   const first = page.getByTestId("build-beta-receipt-1");
   await expect(first).toHaveText("block 1 request reached no model · surface no calls · budget 1 of 3 calls, 1 reached no model");
+  // The default receipt is unchanged, beside it. (V6b: read while the first draft's Inspector is shown.)
+  await expect(page.getByTestId("build-receipt-1")).toContainText("no model calls (scripted)");
 
   await scriptedBuild(page, 2, "make the title say Welcome", true);
   await expect(page.getByTestId("build-beta-receipt-2")).toContainText("compact refinement: the block's call was revised");
@@ -63,8 +63,6 @@ test("scripted: the beta receipt states each turn's split, exact budget and refi
   await expect(page.getByTestId("build-beta-receipt-3")).toContainText("switched to a full-surface refinement: the reply said the block cannot express the change");
   await expect(page.getByTestId("build-beta-receipt-3")).toContainText("budget 2 of 3 calls, 2 reached no model");
 
-  // The default receipt is unchanged, beside it.
-  await expect(page.getByTestId("build-receipt-1")).toContainText("no model calls (scripted)");
   expect((await scanOf(page, '[data-testid^="build-beta-receipt-"]')).violations).toEqual([]);
 });
 
@@ -85,9 +83,7 @@ test("hosted: the receipt splits provider-reported tokens and names each call's 
   });
   await page.goto("/");
   await newProject(page, "Receipts hosted");
-  await page.getByTestId("build-model").selectOption("hosted-ai");
-  await page.getByTestId("build-prompt").fill("a queue of open support tickets with status and priority");
-  await page.getByTestId("build-run").click();
+  await askForScreen(page, "a queue of open support tickets with status and priority", { model: "hosted-ai" }); // V6b: in New…
   await expect(page.getByTestId("build-gate-summary-1")).toContainText("Follows your design-system rules", { timeout: 30_000 });
 
   expect(sent.map((s) => s.operation)).toEqual(["plan", "block"]);
@@ -117,9 +113,7 @@ test("the diagnostics export is user-initiated, holds shapes only, and sends not
   });
   await page.goto("/");
   await newProject(page, "Diagnostics");
-  await page.getByTestId("build-model").selectOption("hosted-ai");
-  await page.getByTestId("build-prompt").fill(PROMPT);
-  await page.getByTestId("build-run").click();
+  await askForScreen(page, PROMPT, { model: "hosted-ai" }); // V6b: in New…
   await expect(page.getByTestId("build-gate-summary-1")).toContainText("Follows your design-system rules", { timeout: 30_000 });
   // The model's text really is on the page: the surface shows the title it wrote.
   await expect(page.getByTestId("build-canvas-1")).toContainText("SENTINEL-OUTPUT-TITLE");

@@ -13,7 +13,7 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { expect, test, type Page } from "@playwright/test";
-import { openNewProject } from "./workspace";
+import { buildIsOpen, keepDraft, openNewProject, openNewScreen } from "./workspace";
 
 type Json = Record<string, any>;
 const read = (rel: string) => JSON.parse(readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8")) as Json;
@@ -74,13 +74,20 @@ async function newProject(page: Page, name: string, source: "astryx" | "shadcn")
   await page.getByTestId("new-project-name").fill(name);
   await page.getByTestId(`new-source-${source}`).click();
   await page.getByTestId("new-project-create").click();
-  await expect(page.getByTestId("build-prompt")).toBeVisible();
+  await buildIsOpen(page); // V6b: Build opens on its workspace; the request box is in New…
 }
 
-async function build(page: Page, goal: string) {
+/** V6b: a request is made in New…, with the model chosen there; returns once the dialog has closed. */
+async function build(page: Page, goal: string, model?: string) {
+  await openNewScreen(page);
+  if (model) await page.getByTestId("build-model").selectOption(model);
   await page.getByTestId("build-prompt").fill(goal);
   await page.getByTestId("build-run").click();
+  await expect(page.getByTestId("build-new-dialog")).toHaveCount(0);
 }
+
+/** V6b: a request the model could not answer is a draft with nothing drafted (the older pages' failure box). */
+const notDrafted = (page: Page, turn: number) => page.getByTestId(`build-turn-${turn}`).getByTestId("bw-draft-unavailable");
 
 test("the owner's switch: an Astryx project is offered every approved block, and records-table expands from one named block call", async ({ page }) => {
   await preferenceOn(page);
@@ -89,8 +96,7 @@ test("the owner's switch: an Astryx project is offered every approved block, and
   );
   await page.goto("/");
   await newProject(page, "Beta Astryx", "astryx");
-  await page.getByTestId("build-model").selectOption("hosted-ai");
-  await build(page, TICKETS);
+  await build(page, TICKETS, "hosted-ai");
   await expect(page.getByTestId("build-gate-summary-1")).toContainText("Follows your design-system rules", { timeout: 30_000 });
 
   expect(posts.map((p) => p.kind)).toEqual(["plan", "block"]);
@@ -108,9 +114,8 @@ test("the owner's switch: a shadcn/ui v3 project gets no blocks, the note says w
   const { posts } = await stubBeta(page, json({ models: MODELS, blocks: OWNER }), (kind) => (kind === "plan" ? planFor("record-collection", null, TICKETS) : providerDown()));
   await page.goto("/");
   await newProject(page, "Beta shadcn", "shadcn");
-  await page.getByTestId("build-model").selectOption("hosted-ai");
-  await build(page, TICKETS);
-  await expect(page.getByTestId("build-failure-1")).toBeVisible({ timeout: 30_000 });
+  await build(page, TICKETS, "hosted-ai");
+  await expect(notDrafted(page, 1)).toBeVisible({ timeout: 30_000 });
 
   expect(posts.map((p) => p.kind)).toEqual(["plan", "generation"]);
   expect(sha256(posts[0]!.raw)).toBe(planGolden("shadcn-v3", TICKETS));
@@ -137,11 +142,10 @@ for (const [reason, how, initial, atBuild] of OFF) {
     const { models, posts } = await stubBeta(page, initial, (kind) => (kind === "plan" ? planFor("record-collection", null) : providerDown()));
     await page.goto("/");
     await newProject(page, `Beta off ${reason}`, "astryx");
-    await page.getByTestId("build-model").selectOption("hosted-ai");
     // The model list is read once, at load; the switch, at every build.
     if (atBuild) models.current = atBuild;
-    await build(page, TICKETS);
-    await expect(page.getByTestId("build-failure-1")).toBeVisible({ timeout: 30_000 });
+    await build(page, TICKETS, "hosted-ai");
+    await expect(notDrafted(page, 1)).toBeVisible({ timeout: 30_000 });
 
     expect(posts.map((p) => p.kind)).toEqual(["plan", "generation"]);
     expect(sha256(posts[0]!.raw)).toBe(planGolden("astryx", TICKETS));
@@ -156,9 +160,8 @@ test("with blocks off, an Astryx generation request is today's, byte for byte", 
   const { posts } = await stubBeta(page, json({ models: MODELS, blocks: { enabled: false, reason: "disabled" } }), (kind) => (kind === "plan" ? planFor("record-collection", null, TRIAGE) : providerDown()));
   await page.goto("/");
   await newProject(page, "Beta off generation", "astryx");
-  await page.getByTestId("build-model").selectOption("hosted-ai");
-  await build(page, TRIAGE);
-  await expect(page.getByTestId("build-failure-1")).toBeVisible({ timeout: 30_000 });
+  await build(page, TRIAGE, "hosted-ai");
+  await expect(notDrafted(page, 1)).toBeVisible({ timeout: 30_000 });
   expect(posts.map((p) => p.kind)).toEqual(["plan", "generation"]);
   expect(posts[0]!.body.jsonSchema.properties).not.toHaveProperty("block");
   expect(sha256(posts[1]!.raw)).toBe(generationGolden("astryx", "record-collection", TRIAGE));
@@ -173,10 +176,9 @@ test("an imported Astryx project under the owner's switch gets no blocks, the no
   await page.goto("/");
   await page.getByTestId("nav-projects").click();
   await page.getByTestId("import-project-input").setInputFiles({ name: "imported.composerproject.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(file)) });
-  await expect(page.getByTestId("build-prompt")).toBeVisible();
-  await page.getByTestId("build-model").selectOption("hosted-ai");
-  await build(page, TRIAGE);
-  await expect(page.getByTestId("build-failure-1")).toBeVisible({ timeout: 30_000 });
+  await buildIsOpen(page); // V6b: an imported project opens on Build
+  await build(page, TRIAGE, "hosted-ai");
+  await expect(notDrafted(page, 1)).toBeVisible({ timeout: 30_000 });
 
   expect(posts.map((p) => p.kind)).toEqual(["plan", "generation"]);
   expect(posts[0]!.body.jsonSchema.properties).not.toHaveProperty("block");
@@ -190,9 +192,8 @@ test("opted in and eligible, a null selection still posts today's generation byt
   const { posts } = await stubBeta(page, json({ models: MODELS, blocks: OWNER }), (kind) => (kind === "plan" ? planFor("record-collection", null, TRIAGE) : providerDown()));
   await page.goto("/");
   await newProject(page, "Beta null selection", "astryx");
-  await page.getByTestId("build-model").selectOption("hosted-ai");
-  await build(page, TRIAGE);
-  await expect(page.getByTestId("build-failure-1")).toBeVisible({ timeout: 30_000 });
+  await build(page, TRIAGE, "hosted-ai");
+  await expect(notDrafted(page, 1)).toBeVisible({ timeout: 30_000 });
 
   expect(posts.map((p) => p.kind)).toEqual(["plan", "generation"]);
   // The planning request asks the block question, by design; the generation request does not change.
@@ -208,14 +209,13 @@ test("a switch turned off applies to the next build, with no reload", async ({ p
   );
   await page.goto("/");
   await newProject(page, "Beta switch off", "astryx");
-  await page.getByTestId("build-model").selectOption("hosted-ai");
-  await build(page, TICKETS);
+  await build(page, TICKETS, "hosted-ai");
   await expect(page.getByTestId("build-gate-summary-1")).toContainText("Follows your design-system rules", { timeout: 30_000 });
   await expect(page.getByTestId("build-block-1")).toContainText("block records-table v1");
 
   models.current = json({ models: MODELS, blocks: { enabled: false, reason: "disabled" } });
   await build(page, TICKETS);
-  await expect(page.getByTestId("build-failure-2")).toBeVisible({ timeout: 30_000 });
+  await expect(notDrafted(page, 2)).toBeVisible({ timeout: 30_000 });
   expect(posts.map((p) => p.kind)).toEqual(["plan", "block", "plan", "generation"]);
   expect(sha256(posts[2]!.raw)).toBe(planGolden("astryx", TICKETS));
   await expect(page.getByTestId("build-block-note-2")).toContainText("beta-switch-disabled");
@@ -229,14 +229,14 @@ test("a block surface accepted after the switch goes off still records its prove
   );
   await page.goto("/");
   await newProject(page, "Beta accept after off", "astryx");
-  await page.getByTestId("build-model").selectOption("hosted-ai");
-  await build(page, TICKETS);
+  await build(page, TICKETS, "hosted-ai");
   await expect(page.getByTestId("build-gate-summary-1")).toContainText("Follows your design-system rules", { timeout: 30_000 });
   await expect(page.getByTestId("build-block-1")).toContainText("block records-table v1");
 
   models.current = json({ models: MODELS, blocks: { enabled: false, reason: "disabled" } });
-  await page.getByTestId("build-accept-1").click();
-  await expect(page.getByTestId("build-accepted-1")).toContainText(/ex\.chat-\d+/);
+  await keepDraft(page);
+  // V6b: the kept screen's id is under its Inspector's Technical details.
+  await expect(page.getByTestId("bw-inspector").getByTestId("bw-technical")).toContainText(/ex\.chat-\d+/);
   const provenance = () =>
     page.evaluate(() => {
       const entries: unknown[] = [];
@@ -257,9 +257,8 @@ test("a switch that lists two blocks offers only those, in sidecar order", async
   );
   await page.goto("/");
   await newProject(page, "Beta two blocks", "astryx");
-  await page.getByTestId("build-model").selectOption("hosted-ai");
-  await build(page, TICKETS);
-  await expect(page.getByTestId("build-failure-1")).toBeVisible({ timeout: 30_000 });
+  await build(page, TICKETS, "hosted-ai");
+  await expect(notDrafted(page, 1)).toBeVisible({ timeout: 30_000 });
   expect(posts[0]!.body.jsonSchema.properties.block.enum).toEqual(["records-table", "guide-steps", null]);
 });
 
@@ -269,9 +268,8 @@ test("the preference is off on a fresh origin: the owner's switch alone offers n
   await page.getByTestId("nav-settings").click();
   await expect(page.getByTestId("experimental-blocks")).not.toBeChecked();
   await newProject(page, "Beta preference off", "astryx");
-  await page.getByTestId("build-model").selectOption("hosted-ai");
-  await build(page, TICKETS);
-  await expect(page.getByTestId("build-failure-1")).toBeVisible({ timeout: 30_000 });
+  await build(page, TICKETS, "hosted-ai");
+  await expect(notDrafted(page, 1)).toBeVisible({ timeout: 30_000 });
   expect(posts.map((p) => p.kind)).toEqual(["plan", "generation"]);
   expect(sha256(posts[0]!.raw)).toBe(planGolden("astryx", TICKETS));
   await expect(page.getByTestId("build-block-note-1")).toHaveCount(0);
