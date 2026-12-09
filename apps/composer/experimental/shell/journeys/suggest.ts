@@ -18,10 +18,13 @@
  * - Two words **match** when they share a stem of four letters or more (`wordsMatch`: delete and deleting, plan and
  *   plans), as the planner matches them.
  * - An example is **close enough** when at least two of the step's words match its words and at least one of them is
- *   in its name; or when the step has a single word and it is in the example's name ("Sign up" and "Signup, name and
- *   email").
- * - The **closest** is the one with the most matching words, then the most in its name; a tie goes to the id that
- *   sorts first, so the answer never depends on the order examples are listed in.
+ *   in its name; or when the step has a single word and it is the first word of the example's name, what the example
+ *   is ("Sign up" and "Signup, name and email"). A single word that names only what an example acts on is not enough:
+ *   "The project" is not "Delete project confirmation".
+ * - The **closest** is the one with the most matching words, then the most in its name. When two or more examples are
+ *   equally close, the words do not say which one is meant, so **none** is suggested: "The project" matches both
+ *   "Project workspace panels" and "Delete project confirmation", and waits rather than being given either. The answer
+ *   never depends on the order examples are listed in.
  * - An example that cannot be drawn now is **never** suggested.
  *
  * So "Delete my account" opens the account deletion example, while "Delete a photo" (one word of two, and only the
@@ -63,19 +66,23 @@ export function closeExample(text: string, candidates: readonly Candidate[]): Cl
   const words = stepWords(text);
   if (words.length === 0) return null;
   let best: { id: string; matched: string[]; named: number } | null = null;
+  let tied = false;
   for (const c of candidates) {
     if (!c.drawable) continue;
     const name = tokenize(c.name);
     const brief = [...name, ...tokenize(c.prompt ?? "")];
     const matched = words.filter((w) => anyMatch(w, brief));
     const named = words.filter((w) => anyMatch(w, name)).length;
-    const close = (matched.length >= 2 && named >= 1) || (words.length === 1 && named === 1);
+    const close = (matched.length >= 2 && named >= 1) || (words.length === 1 && name.length > 0 && wordsMatch(words[0]!, name[0]!));
     if (!close) continue;
-    const better =
-      !best ||
-      matched.length > best.matched.length ||
-      (matched.length === best.matched.length && (named > best.named || (named === best.named && c.id < best.id)));
-    if (better) best = { id: c.id, matched, named };
+    if (best && matched.length === best.matched.length && named === best.named) {
+      tied = true;
+      continue;
+    }
+    if (!best || matched.length > best.matched.length || (matched.length === best.matched.length && named > best.named)) {
+      best = { id: c.id, matched, named };
+      tied = false;
+    }
   }
-  return best ? { id: best.id, matched: best.matched } : null;
+  return best && !tied ? { id: best.id, matched: best.matched } : null;
 }

@@ -92,6 +92,26 @@ describe("closeExample: never a refused example", () => {
   });
 });
 
+describe("closeExample: one word, and words that do not single out one example", () => {
+  // Found while migrating composer-v4.spec.ts (D4): a step titled "The project", with its sentence cleared, was given
+  // "Delete project confirmation": "project" was in two examples' names and the tie went to the id that sorts first.
+  it("a single word matches only what an example is, the first word of its name, not what it acts on", () => {
+    expect(closeExample("The project", SHADCN)?.id).toBe("ex.project-workspace-panels");
+    expect(closeExample("The project", ASTRYX)).toBeNull();
+    expect(closeExample("Project", ASTRYX)).toBeNull();
+  });
+
+  it("when two examples are equally close, neither is suggested", () => {
+    const two: Candidate[] = [
+      { id: "ex.b", name: "Project overview", intent: "", drawable: true },
+      { id: "ex.a", name: "Project settings", intent: "", drawable: true },
+    ];
+    expect(closeExample("Project", two)).toBeNull();
+    expect(closeExample("Project", [...two].reverse())).toBeNull();
+    expect(closeExample("Project settings", two)?.id).toBe("ex.a");
+  });
+});
+
 describe("closeExample: deterministic", () => {
   it("gives the same answer for the same words, whatever the candidates' order", () => {
     const words = "Delete the project, with a confirmation step";
