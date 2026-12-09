@@ -21,7 +21,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
 import { expect, test } from "./a2ui-version";
 import { fixtureProject, longJourney, newProject, screen, seed, start } from "./v5";
-import { openSample } from "./workspace";
+import { openSample, projectAction } from "./workspace";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"];
 const axe = (page: Page) => new AxeBuilder({ page }).withTags(TAGS).analyze().then((r) => r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`));
@@ -366,15 +366,17 @@ test.describe("V6a, criterion 17: a fact is a toast, a failure stays", () => {
     await expect(page.getByTestId("notice")).toHaveCount(0);
   });
 
-  test("17: Escape dismisses the toast without moving focus", async ({ page }) => {
+  test("17: Escape dismisses the toast and puts focus back where it was before the toast", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await start(page);
     await newProject(page, "Dismissed");
     const toast = page.getByTestId("toast");
     await expect(toast).toBeVisible();
+    await page.getByTestId("build-prompt").focus();
     await toast.getByRole("button", { name: "Project details" }).focus();
     await page.keyboard.press("Escape");
     await expect(toast).toHaveCount(0);
+    await expect(page.getByTestId("build-prompt")).toBeFocused();
   });
 
   test("17: a failure is not a toast: it stays where it was raised, as an alert, until dismissed", async ({ page }) => {
@@ -392,6 +394,32 @@ test.describe("V6a, criterion 17: a fact is a toast, a failure stays", () => {
     await page.waitForTimeout(7_500);
     await expect(notice).toBeVisible();
     await notice.getByRole("button", { name: /Dismiss/ }).click();
+    await expect(page.getByTestId("notice")).toHaveCount(0);
+  });
+
+  test("17: a later confirmation never hides an unresolved failure: the toast shows beside it, and the failure stays until dismissed", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    const kept = await newProject(page, "Kept");
+    const id = await importWireframeProject(page, "Lost data");
+    await page.getByTestId("nav-projects").click();
+    await page.evaluate((pid) => localStorage.removeItem(`composer.project.vocab.${pid}`), id);
+    await page.getByTestId(`project-open-${id}`).click();
+    const failure = page.getByTestId("notice").filter({ hasText: "could not be read" });
+    await expect(failure).toBeVisible();
+    // A confirmation about something else arrives: another project is duplicated.
+    await projectAction(page, kept, "duplicate");
+    const toast = page.getByTestId("toast");
+    await expect(toast).toContainText("Duplicated as");
+    await expect(failure).toBeVisible();
+    await expect(failure).toHaveAttribute("role", "alert");
+    // The toast never covers it: their boxes do not meet.
+    const [f, t] = await Promise.all([failure.boundingBox(), toast.boundingBox()]);
+    expect(f!.y + f!.height <= t!.y || t!.y + t!.height <= f!.y, "the toast and the failure do not overlap").toBe(true);
+    // The toast leaves; the failure does not.
+    await expect(toast).toHaveCount(0, { timeout: 12_000 });
+    await expect(failure).toBeVisible();
+    await failure.getByRole("button", { name: /Dismiss/ }).click();
     await expect(page.getByTestId("notice")).toHaveCount(0);
   });
 });
