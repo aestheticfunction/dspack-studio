@@ -1,0 +1,204 @@
+B1's failing-first run: e2e/composer-v6b-b1.spec.ts against the experimental build of main at 28cf4cb (#180's merge), before B1.
+Command: npx playwright test -c playwright.composer-experimental.config.ts --project=composer-experimental --reporter=line --trace off --workers 4 e2e/composer-v6b-b1.spec.ts
+Expected: every test fails for its stated reason except the last, which guards V5's toolbar from 900 px up and passes.
+
+
+Running 9 tests using 1 worker
+
+[1/9] [composer-experimental] › e2e/composer-v6b-b1.spec.ts:94:3 › B1: at 390 x 844, Storyboard and Screen start the artboard at or under 160 px, on one row of 44 px controls, with the step line readable
+  1) [composer-experimental] › e2e/composer-v6b-b1.spec.ts:94:3 › B1: at 390 x 844, Storyboard and Screen start the artboard at or under 160 px, on one row of 44 px controls, with the step line readable 
+
+    Error: Storyboard: the artboard's top
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 160
+    Received:    251
+
+      104 |       test.info().annotations.push({ type: `${size.width} x ${size.height}, ${stop}`, description: `artboard top ${m.artTop} px; ${m.rows} toolbar row(s)` });
+      105 |       expect(m.artTop, `${stop}: ${JSON.stringify(m)}`).not.toBeNull();
+    > 106 |       expect(m.artTop!, `${stop}: the artboard's top`).toBeLessThanOrEqual(160);
+          |                                                        ^
+      107 |       expect(m.spread, `${stop}: one row`).toBeLessThanOrEqual(4);
+      108 |       expect(m.sideways).toBeLessThanOrEqual(0);
+      109 |       for (const c of m.controls) expect(Math.min(c.width, c.height), `${c.id} is at least 44 x 44`).toBeGreaterThanOrEqual(44);
+        at e2e/composer-v6b-b1.spec.ts:106:56
+
+    Error Context: test-results/composer-v6b-b1-B1-at-390--bee9d-with-the-step-line-readable-composer-experimental/error-context.md
+
+
+[2/9] [composer-experimental] › e2e/composer-v6b-b1.spec.ts:94:3 › B1: at 360 x 740, Storyboard and Screen start the artboard at or under 160 px, on one row of 44 px controls, with the step line readable
+  2) [composer-experimental] › e2e/composer-v6b-b1.spec.ts:94:3 › B1: at 360 x 740, Storyboard and Screen start the artboard at or under 160 px, on one row of 44 px controls, with the step line readable 
+
+    Error: Storyboard: the artboard's top
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 160
+    Received:    251
+
+      104 |       test.info().annotations.push({ type: `${size.width} x ${size.height}, ${stop}`, description: `artboard top ${m.artTop} px; ${m.rows} toolbar row(s)` });
+      105 |       expect(m.artTop, `${stop}: ${JSON.stringify(m)}`).not.toBeNull();
+    > 106 |       expect(m.artTop!, `${stop}: the artboard's top`).toBeLessThanOrEqual(160);
+          |                                                        ^
+      107 |       expect(m.spread, `${stop}: one row`).toBeLessThanOrEqual(4);
+      108 |       expect(m.sideways).toBeLessThanOrEqual(0);
+      109 |       for (const c of m.controls) expect(Math.min(c.width, c.height), `${c.id} is at least 44 x 44`).toBeGreaterThanOrEqual(44);
+        at e2e/composer-v6b-b1.spec.ts:106:56
+
+    Error Context: test-results/composer-v6b-b1-B1-at-360--e71ab-with-the-step-line-readable-composer-experimental/error-context.md
+
+
+[3/9] [composer-experimental] › e2e/composer-v6b-b1.spec.ts:115:1 › B1: the name block is the journey's h1 over its step line, an h2 that takes focus, and pressing it opens the list
+  3) [composer-experimental] › e2e/composer-v6b-b1.spec.ts:115:1 › B1: the name block is the journey's h1 over its step line, an h2 that takes focus, and pressing it opens the list 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('build-toolbar').getByTestId('bw-step-line')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 5000ms
+      - waiting for getByTestId('build-toolbar').getByTestId('bw-step-line')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      119 |   // The step line is in the toolbar's name block, and still the heading keyboard progression moves focus to.
+      120 |   const line = page.getByTestId("bw-step-line");
+    > 121 |   await expect(toolbar.getByTestId("bw-step-line")).toHaveCount(1);
+          |                                                     ^
+      122 |   await expect(line).toHaveJSProperty("tagName", "H2");
+      123 |   await expect(line).toHaveAccessibleName(/^Step 3 of 3,? Customer order detail/);
+      124 |   await page.getByTestId("bw-strip").focus();
+        at e2e/composer-v6b-b1.spec.ts:121:53
+
+    Error Context: test-results/composer-v6b-b1-B1-the-nam-787a3--pressing-it-opens-the-list-composer-experimental/error-context.md
+
+
+[4/9] [composer-experimental] › e2e/composer-v6b-b1.spec.ts:156:1 › B1: View is a named menu of Overview, Storyboard and Screen; the mode switch reads Edit and Walk with full names
+  4) [composer-experimental] › e2e/composer-v6b-b1.spec.ts:156:1 › B1: View is a named menu of Overview, Storyboard and Screen; the mode switch reads Edit and Walk with full names 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Walk"
+    Received: "Walk through"
+
+      159 |   await expect(page.getByTestId("bw-mode-edit")).toHaveText("Edit");
+      160 |   await expect(page.getByTestId("bw-mode-walk")).toHaveAccessibleName("Walk through");
+    > 161 |   expect((await page.getByTestId("bw-mode-walk").innerText()).trim()).toBe("Walk");
+          |                                                                       ^
+      162 |   await expect(page.getByTestId("bw-mode-edit")).toHaveAttribute("aria-pressed", "true");
+      163 |
+      164 |   const view = page.getByRole("button", { name: "View: Storyboard" });
+        at e2e/composer-v6b-b1.spec.ts:161:71
+
+    Error Context: test-results/composer-v6b-b1-B1-View-is-4eb53-it-and-Walk-with-full-names-composer-experimental/error-context.md
+
+
+[5/9] [composer-experimental] › e2e/composer-v6b-b1.spec.ts:200:1 › B1: at 320 x 568 the row wraps rather than shrinking a control, and nothing scrolls sideways
+  5) [composer-experimental] › e2e/composer-v6b-b1.spec.ts:200:1 › B1: at 320 x 568 the row wraps rather than shrinking a control, and nothing scrolls sideways 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 230
+    Received:    251
+
+      204 |   expect(m.sideways).toBeLessThanOrEqual(0);
+      205 |   for (const c of m.controls) expect(Math.min(c.width, c.height), `${c.id} is at least 44 x 44`).toBeGreaterThanOrEqual(44);
+    > 206 |   expect(m.artTop!).toBeLessThanOrEqual(230);
+          |                     ^
+      207 |   expect(await stepLineReadable(page)).toEqual({ count: true, title: true });
+      208 | });
+      209 |
+        at e2e/composer-v6b-b1.spec.ts:206:21
+
+    Error Context: test-results/composer-v6b-b1-B1-at-320--3c3de-nd-nothing-scrolls-sideways-composer-experimental/error-context.md
+
+
+[6/9] [composer-experimental] › e2e/composer-v6b-b1.spec.ts:214:3 › B1: at 640 x 512 the toolbar is one row
+  6) [composer-experimental] › e2e/composer-v6b-b1.spec.ts:214:3 › B1: at 640 x 512 the toolbar is one row 
+
+    Error: [{"id":"bw-mode-edit","width":45,"height":44,"top":102},{"id":"bw-mode-walk","width":101,"height":44,"top":102},{"id":"bw-stop-overview","width":94,"height":44,"top":162},{"id":"bw-stop-storyboard","width":104,"height":44,"top":162},{"id":"bw-stop-screen","width":79,"height":44,"top":162},{"id":"bw-toggle-list","width":44,"height":44,"top":162},{"id":"bw-toggle-inspector","width":44,"height":44,"top":162}]
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 4
+    Received:    60
+
+      216 |     const m = await chrome(page);
+      217 |     test.info().annotations.push({ type: `${size.width} x ${size.height}, Storyboard`, description: `artboard top ${m.artTop} px; ${m.rows} toolbar row(s)` });
+    > 218 |     expect(m.spread, JSON.stringify(m.controls)).toBeLessThanOrEqual(4);
+          |                                                  ^
+      219 |     expect(m.artTop!).toBeLessThanOrEqual(size.top);
+      220 |     expect(m.sideways).toBeLessThanOrEqual(0);
+      221 |     for (const c of m.controls) expect(Math.min(c.width, c.height), `${c.id} is at least 44 x 44`).toBeGreaterThanOrEqual(44);
+        at e2e/composer-v6b-b1.spec.ts:218:50
+
+    Error Context: test-results/composer-v6b-b1-B1-at-640-x-512-the-toolbar-is-one-row-composer-experimental/error-context.md
+
+
+[7/9] [composer-experimental] › e2e/composer-v6b-b1.spec.ts:214:3 › B1: at 844 x 390 the toolbar is one row
+  7) [composer-experimental] › e2e/composer-v6b-b1.spec.ts:214:3 › B1: at 844 x 390 the toolbar is one row 
+
+    Error: [{"id":"bw-mode-edit","width":45,"height":44,"top":63},{"id":"bw-mode-walk","width":101,"height":44,"top":63},{"id":"bw-stop-overview","width":94,"height":44,"top":123},{"id":"bw-stop-storyboard","width":104,"height":44,"top":123},{"id":"bw-stop-screen","width":79,"height":44,"top":123},{"id":"bw-toggle-list","width":44,"height":44,"top":123},{"id":"bw-toggle-inspector","width":44,"height":44,"top":123}]
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 4
+    Received:    60
+
+      216 |     const m = await chrome(page);
+      217 |     test.info().annotations.push({ type: `${size.width} x ${size.height}, Storyboard`, description: `artboard top ${m.artTop} px; ${m.rows} toolbar row(s)` });
+    > 218 |     expect(m.spread, JSON.stringify(m.controls)).toBeLessThanOrEqual(4);
+          |                                                  ^
+      219 |     expect(m.artTop!).toBeLessThanOrEqual(size.top);
+      220 |     expect(m.sideways).toBeLessThanOrEqual(0);
+      221 |     for (const c of m.controls) expect(Math.min(c.width, c.height), `${c.id} is at least 44 x 44`).toBeGreaterThanOrEqual(44);
+        at e2e/composer-v6b-b1.spec.ts:218:50
+
+    Error Context: test-results/composer-v6b-b1-B1-at-844-x-390-the-toolbar-is-one-row-composer-experimental/error-context.md
+
+
+[8/9] [composer-experimental] › e2e/composer-v6b-b1.spec.ts:225:1 › B1: Walk through's introduction shows on first use, then behind Nothing is sent; the artboard starts at or under 220 px
+  8) [composer-experimental] › e2e/composer-v6b-b1.spec.ts:225:1 › B1: Walk through's introduction shows on first use, then behind Nothing is sent; the artboard starts at or under 220 px 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByTestId('bw-walk-label')
+    Expected: "true"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" with timeout 5000ms
+      - waiting for getByTestId('bw-walk-label')
+        14 × locator resolved to <p class="bw-walk-label" data-testid="bw-walk-label">Nothing is sent</p>
+           - unexpected value "null"
+
+
+      233 |   // The label is a control that shows and hides the introduction; it says nothing is sent, always.
+      234 |   await expect(label).toHaveText("Nothing is sent");
+    > 235 |   await expect(label).toHaveAttribute("aria-expanded", "true");
+          |                       ^
+      236 |   await page.getByTestId("bw-mode-edit").click();
+      237 |
+      238 |   // After first use the introduction waits behind the label, and the artboard comes up.
+        at e2e/composer-v6b-b1.spec.ts:235:23
+
+    Error Context: test-results/composer-v6b-b1-B1-Walk-th-b445b-d-starts-at-or-under-220-px-composer-experimental/error-context.md
+
+
+[9/9] [composer-experimental] › e2e/composer-v6b-b1.spec.ts:261:1 › B1: from 900 px up the toolbar is V5's, with the stops' words and the step line on the stage
+  8 failed
+    [composer-experimental] › e2e/composer-v6b-b1.spec.ts:94:3 › B1: at 390 x 844, Storyboard and Screen start the artboard at or under 160 px, on one row of 44 px controls, with the step line readable 
+    [composer-experimental] › e2e/composer-v6b-b1.spec.ts:94:3 › B1: at 360 x 740, Storyboard and Screen start the artboard at or under 160 px, on one row of 44 px controls, with the step line readable 
+    [composer-experimental] › e2e/composer-v6b-b1.spec.ts:115:1 › B1: the name block is the journey's h1 over its step line, an h2 that takes focus, and pressing it opens the list 
+    [composer-experimental] › e2e/composer-v6b-b1.spec.ts:156:1 › B1: View is a named menu of Overview, Storyboard and Screen; the mode switch reads Edit and Walk with full names 
+    [composer-experimental] › e2e/composer-v6b-b1.spec.ts:200:1 › B1: at 320 x 568 the row wraps rather than shrinking a control, and nothing scrolls sideways 
+    [composer-experimental] › e2e/composer-v6b-b1.spec.ts:214:3 › B1: at 640 x 512 the toolbar is one row 
+    [composer-experimental] › e2e/composer-v6b-b1.spec.ts:214:3 › B1: at 844 x 390 the toolbar is one row 
+    [composer-experimental] › e2e/composer-v6b-b1.spec.ts:225:1 › B1: Walk through's introduction shows on first use, then behind Nothing is sent; the artboard starts at or under 220 px 
+  1 passed (34.3s)
