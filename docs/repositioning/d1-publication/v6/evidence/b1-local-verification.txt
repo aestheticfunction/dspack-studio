@@ -57,3 +57,13 @@ B1's local verification at 99d4573 (the implementation), before the documentatio
    directory names the workspace namespace"), which named four chunks of apps/composer/out-b1-before: the temporary
    experimental build of main used for the before screens and the budget runs. The isolation test walks every
    directory under apps/composer. The directory was then deleted, as planned, and the rerun passed in full.
+
+4. After exact-head CI on e2deb75 failed one test (B1.md, section 6), rerun at 8cb6e92 on a fresh experimental build:
+   B1's spec (now 11 tests), composer-v5-journeys and composer-v5-layout: 62 passed
+   composer-v5-drawing, composer-v6a, composer-v6b, the workspace's layer order, composer-v4 and composer-v41: 98 passed
+   Composer unit tests: 76 files, 1222 passed
+   tsc -p apps/composer/tsconfig.json: clean
+   pnpm --filter composer build, then check-default-artifact: 30 files clean of 98 markers
+   bw-line__count and bw-toolbar__line in the default build: 0 files; in the experimental build: present
+   pnpm --filter composer build:local, then check-experimental-deploy --local-artifact: out-local carries all 4 runner markers; out-experimental carries none
+   The full experimental suite was not rerun locally; exact-head CI runs it.
