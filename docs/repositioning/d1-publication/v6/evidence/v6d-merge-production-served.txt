@@ -1,0 +1,11 @@
+What production serves after #183's merge, fetched read-only and compared with a default build of V6d's tree
+(the merge commit e256f46 equals the accepted head 1d19e8f; V6d changed only the experimental build).
+
+served 20 files (the page, its scripts, three stylesheets and six preloaded fonts):
+  17 byte-identical to the local default build, 1 differs, 2 not in it
+  differs: index.html
+  only served: _next/static/chunks/app/page-7a4e8ecb006f40db.js
+  only served: _next/static/chunks/main-app-392e6a9158150230.js
+index.html differs from the local build only by its build id, two further per-build ids, and the names of those
+two chunks: the build-dependent difference recorded since D1.1b. The two chunks are named as after #182's merge.
+check-default-artifact: 20 files clean of 98 markers

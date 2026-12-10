@@ -453,3 +453,63 @@ screens at desktop, tablet and phone in both appearances, failing-first tests, g
 isolation, and its limitations; then a stop for acceptance before merging it or starting V6e. If the deferred focus
 move causes another CI failure, bringing its bounded application correction forward is assessed rather than another
 test synchronization. The V6 close's refinements and the later roadmap keep their schedule.
+
+## 12. V6d integrated; V6e authorized
+
+The owner accepted V6d at `1d19e8fbdaeee3980e6470f178503820a9697204`, exact-head CI run 48638558097, with no further
+independent review: the Ask again accessibility correction, the shared Approved for layout and the documented
+departures from V6.0 are accepted. The connected Agents view's existing layout stays until the later live-agent work.
+
+**The merge.** #183 merged by merge commit `e256f469a2a81b7514490f4a1d4f4a74d14ff92b`, whose tree equals the accepted
+head's.
+
+**Main CI on the merge commit** (run [48654138190](https://github.com/aestheticfunction/dspack-studio/actions/runs/48654138190); excerpt in [evidence/v6d-merge-main-ci.txt](evidence/v6d-merge-main-ci.txt)):
+
+| Job | Result |
+|---|---|
+| `test` | Succeeded, none flaky. Composer's unit tests 1,266; the authority 418 passed, 3 skipped; composer-core 949. The replay suite 109 passed, 4 skipped; the smoke configuration (the default build) 81 of 81; agent mode 82; the experimental suite 727 passed, 3 skipped; the local demonstration 59. `check-default-artifact`: "30 files clean of 98 markers"; the isolation step: the local-only artifact carries all four runner markers, the deployable experimental artifact none |
+| `protocol-p0` | Succeeded |
+| `production-hosted-ai-off` | Succeeded |
+| Workers Builds (`dspack-studio-composer`) | Succeeded |
+| The V5 budget | Counts exactly 6 / 12 and 6 / 20. Strip **1.19** and Overview **1.58**, both inside their watch ranges: row 6 of the performance watch ([V6.0.md](V6.0.md), section 16). Nothing recalibrated |
+
+**Production.** The normal automatic deployment of the default Composer. Every check was read-only; nothing was changed
+in Cloudflare.
+
+| Check | Result |
+|---|---|
+| Deployment | One new deployment, `f51ba328-1c3e-4858-a235-6e84d3bb1817` (2026-12-10 21:43 UTC), serving version `e9548e91-4b31-4b09-b0d8-22c506808c2e` at 100%, triggered by its upload. The previous, `a7be58f9`, was V6c's ([evidence/v6d-merge-production-cloudflare.txt](evidence/v6d-merge-production-cloudflare.txt)) |
+| `HOSTED_AI` | `"off"` (plain text) on the active version, as is `BETA_OPERATOR_LOG` |
+| Hosted generation | Unavailable: `/api/models` answers `{"models":["scripted"]}` |
+| What production serves | The page and every file it loads (20, counting its six preloaded fonts), compared with a default build of V6d's tree ([evidence/v6d-merge-production-served.txt](evidence/v6d-merge-production-served.txt)). 17 byte-identical; the page differs by its per-build ids and the names of two chunks, which are named as after #182's merge: the build-dependent difference recorded since D1.1b. V6d changed only the experimental and local-only builds |
+| Default artifact | "30 files clean of 98 markers" on the default build; "20 files clean of 98 markers" over the files production serves |
+| Local-only artifact | CI's isolation step on the merge commit, as above. The local demonstration passed 59 of 59. The local-only artifact is never deployed |
+| Existing production corrections | F1's containment and #178's dialog and button rendering specs, read-only against the deployed site: 17 of 17 ([evidence/v6d-merge-production-corrections.txt](evidence/v6d-merge-production-corrections.txt)) |
+| Production smoke | 31 passed, 1 failed: the clean-load test, with the Cloudflare Web Analytics beacon's `net::ERR_TUNNEL_CONNECTION_FAILED`, which this session's egress proxy refuses ([evidence/v6d-merge-production-smoke.txt](evidence/v6d-merge-production-smoke.txt)). The accepted environmental exception ([../d11b/ACCEPTANCE.md](../d11b/ACCEPTANCE.md), section 3); nothing was widened to hide it |
+| No authority | No authority Worker (the scripts are `af-site`, `dspack-studio`, `dspack-studio-composer` and `regular-superhero`), no D1 database, no authority Durable Object namespace (the one namespace is `af-site`'s), no Workers route. The active version's bindings are `AI`, `ASSETS`, `BETA_OPERATOR_LOG`, `HOSTED_AI` and `PROPOSE_RATE_LIMIT` |
+
+The experimental workspace was not activated publicly, and no authority was deployed.
+
+**V6e, authorized:** long-journey organization, per [V6.0.md](V6.0.md) section 10 and criteria 21 to 23, with the
+owner's directions:
+
+- **Direct repositioning:** a Position section in the step's Inspector with the step's place and the total, Move to
+  step N, Earlier and Later, and clear refusal of an invalid or out-of-range position. Step 18 to step 2 of twenty is
+  one move. The selected step, its screen, its description, its action associations and all other journey data are
+  kept; focus stays on the control used; the moved step is shown in Overview and the strip, and its new position
+  announced. No Alt+Left, Alt+Right or other browser-reserved shortcut.
+- **Overview reordering:** a clear Move action; the arrow keys choose the drop position while moving; Enter commits;
+  Escape cancels without change; the current and proposed positions announced; a pointer drag with an unambiguous
+  drop position; Move to… as the touch alternative. V5's keys outside a move. A drag never selects another document,
+  activates a thumbnail or dispatches a screen action.
+- **Storyboard continuation:** accurate counts of the steps beyond each end of the strip, the selected card kept whole,
+  and no announcement repeating what the listbox already says.
+- **The remembered step (O5):** across reloads, on this device only, by the step's identity, with removed steps,
+  removed journeys and stale records handled safely; no shared persistence, synchronization, publication or approval
+  change.
+
+The model stays Overview, Storyboard, Screen and Walk through: no infinite canvas, zoom, pan, branching editor or new
+navigation mode. The shared shell and Thumbnail are used; Tabs keeps its honest fallback. Its own draft PR with green
+exact-head CI, the criteria closed, screens, the artifacts verified and its limitations; then a stop for acceptance.
+After V6e, the items carried to the V6 close are consolidated into one bounded plan ([V6-CLOSE.md](V6-CLOSE.md)); the
+close itself, F2, C5c, structured provenance, the conversion, save and restore, and portability are not started.
