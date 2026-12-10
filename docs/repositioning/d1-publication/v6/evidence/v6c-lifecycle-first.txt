@@ -1,0 +1,63 @@
+V6c, the lifecycle line (V6.0 section 6: Technical details state described / needs props / bare): two assertions added to e2e/composer-v6c.spec.ts, run against V6c's experimental build before the line existed.
+Expected: both fail on ds-lifecycle not found.
+
+
+Running 2 tests using 1 worker
+
+[1/2] [composer-experimental] › e2e/composer-v6c.spec.ts:268:3 › V6c: a component's page (criterion 10) › a component with no use-it-for text leaves the section out, and invents nothing
+  1) [composer-experimental] › e2e/composer-v6c.spec.ts:268:3 › V6c: a component's page (criterion 10) › a component with no use-it-for text leaves the section out, and invents nothing 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('ds-inspector').getByTestId('ds-lifecycle')
+    Expected: "Lifecycle: bare (no “Use it for” yet)"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('ds-inspector').getByTestId('ds-lifecycle')
+
+
+      274 |     // Its lifecycle, derived as the catalog table derives it (V6.0 section 6, Technical details): bare, with properties.
+      275 |     await inspector.getByTestId("ds-technical").locator("summary").click();
+    > 276 |     await expect(inspector.getByTestId("ds-lifecycle")).toHaveText("Lifecycle: bare (no “Use it for” yet)");
+          |                                                         ^
+      277 |   });
+      278 |
+      279 |   test("Technical details hold the properties, the mapping and the description editor, which saves as before", async ({ page }) => {
+        at e2e/composer-v6c.spec.ts:276:57
+
+    Error Context: test-results/composer-v6c-V6c-a-compone-e0744-ion-out-and-invents-nothing-composer-experimental/error-context.md
+
+
+[2/2] [composer-experimental] › e2e/composer-v6c.spec.ts:279:3 › V6c: a component's page (criterion 10) › Technical details hold the properties, the mapping and the description editor, which saves as before
+  2) [composer-experimental] › e2e/composer-v6c.spec.ts:279:3 › V6c: a component's page (criterion 10) › Technical details hold the properties, the mapping and the description editor, which saves as before 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('ds-inspector').getByTestId('ds-lifecycle')
+    Expected: "Lifecycle: described"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('ds-inspector').getByTestId('ds-lifecycle')
+
+
+      284 |     await expect(inspector.getByTestId("prop-variant")).toContainText("enum");
+      285 |     await expect(inspector.getByTestId("ds-mapping")).toContainText("Button");
+    > 286 |     await expect(inspector.getByTestId("ds-lifecycle")).toHaveText("Lifecycle: described");
+          |                                                         ^
+      287 |     const field = inspector.getByTestId("field-whenToUse");
+      288 |     await field.fill("Use for the one action a screen asks for.");
+      289 |     await field.blur();
+        at e2e/composer-v6c.spec.ts:286:57
+
+    Error Context: test-results/composer-v6c-V6c-a-compone-327ee-ditor-which-saves-as-before-composer-experimental/error-context.md
+
+
+  2 failed
+    [composer-experimental] › e2e/composer-v6c.spec.ts:268:3 › V6c: a component's page (criterion 10) › a component with no use-it-for text leaves the section out, and invents nothing 
+    [composer-experimental] › e2e/composer-v6c.spec.ts:279:3 › V6c: a component's page (criterion 10) › Technical details hold the properties, the mapping and the description editor, which saves as before 

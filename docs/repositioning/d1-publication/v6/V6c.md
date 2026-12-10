@@ -1,0 +1,264 @@
+# V6c: the Design system destination
+
+The owner authorized V6c after B1's integration ([ACCEPTANCE.md](ACCEPTANCE.md), section 9): Design system as one
+destination of the workspace, per [V6.0.md](V6.0.md) section 6, with the owner's directions on specimens, variants,
+coverage and boundaries. This file covers:
+
+- what V6c built;
+- how it meets the acceptance criteria the owner named (8 to 12, 14 to 16, 19, 26 to 28);
+- what was found while building it and corrected;
+- where it departs from V6.0's text, and why;
+- every test it added or changed;
+- its verification, its screens and its known limitations;
+- what stays scheduled.
+
+The coverage baseline the owner asked for is its own file, [V6c-COVERAGE.md](V6c-COVERAGE.md).
+
+| | |
+|---|---|
+| Based on | `main` at `4b3d955`, #181's merge, plus `e93367e` (B1's integration record) |
+| Authorized by | The owner's acceptance of B1 and authorization of V6c (2026-12-10) |
+| Commits | `4880d81`, the code and its tests; the next commit, this record, the coverage baseline, the screens and the evidence |
+| New | `apps/composer/experimental/design-system/`: `destination.tsx`, `component-page.tsx`, `rules-checks.tsx`, `model.ts`, `specimen.ts`, `ds-css.ts` and `model.test.ts`. `e2e/composer-v6c.spec.ts` |
+| Edited | Under `apps/composer/experimental/`: `shell/place-bar.tsx`, `shell/places.ts`, `workspace/thumbnail.tsx`, `workspace/library.tsx`. Five existing tests, listed in section 5 |
+| Not built | V6d, V6e and the close. B3 to B6, M1's refinements and the first visit's hierarchy keep their places (section 8). F2, C5c, `x-source` provenance, the conversion and portability are not started |
+| Unchanged | The default build's Catalog, Governance and Checks. No catalog contract, emitter profile, protocol schema, renderer package, toolchain pin, authority, runner, storage record, governance rule, gate, approval or enforcement |
+
+## 1. What V6c built
+
+Everything here is in the experimental build. The default build compiles none of it.
+
+**One destination.** Design system is the workspace's rail, stage and Inspector, like Build. There is no row of views
+under the bar. The rail holds, in order:
+
+- **Find a component**, which narrows the gallery as you type;
+- **Components**, with its count, then the contract's own categories, each with its count. A component the contract
+  gives no category is under "Other". Nothing is guessed;
+- **Rules**, with the count of intents;
+- **Checks**, with "Not run yet", "All pass" or "N to look at";
+- **Export catalog**, V5's export, unchanged;
+- a closed **Technical details** at its foot, opening the older pages: the catalog table (with the interface blocks),
+  the rule editor, the mapper, and Repository for an agent project.
+
+At 820 and 390 px the rail is a modal sheet, opened from the toolbar like the list elsewhere; Escape closes it and
+returns focus.
+
+**The gallery.** The toolbar reads, for a new shadcn/ui project, "shadcn/ui 3.2.0 · 34 components · 22 drawn · 8
+wireframe · 4 gaps". Every figure is computed from the project's contract, its emit report and the registry the
+workspace draws with; none is typed in. Filters: All, Drawn, Wireframe and Gaps, each with its count. One card per
+component, each a specimen with the component's name, its state and its categories:
+
+- **Drawn**: a one-component surface emitted in the browser by the path Build's screens use and drawn by the
+  project's renderer through V6a's shared Thumbnail. **Drawn through its contents** is the same for a component with
+  no A2UI component of its own (a form's field set, for instance), whose contents are drawn.
+- **Wireframe**: the renderer has no drawing for it, so the honest wireframe is drawn and the card says so.
+- **Gap**: the catalog cannot represent it. Nothing is drawn; the card gives the emitter's reason.
+
+A note under the gallery says what each state means and that a gap is never drawn as if it could be.
+
+**What a specimen is.** A specimen comes from the first worked example that uses the component, cut down to it, or
+from the bare component where no example uses it. It is drawn only if its surface passes every emission gate (the
+browser's emit, as Build calls it) and every rule the design system sets for every screen. Rules an intent sets for a
+whole screen ("a destructive screen contains an alert dialog") are about a screen's purpose, which a specimen has
+none of; they are listed under Rules that apply and do not refuse the picture. Nothing is relaxed to make a picture.
+Where no candidate passes, the card says it is not drawn and why: Sonner, for instance, which the rules forbid in any
+surface.
+
+**A component's page.** The stage shows one specimen per treatment the profile and renderer actually produce, each
+labelled with the source variants it stands for:
+
+- **shadcn/ui Button**: three treatments for six source variants: Default; Destructive, Outline and Secondary; Ghost
+  and Link. A sentence says the catalog carries the six as three, so some look alike, and that keeping each distinct
+  is planned (F2).
+- **shadcn/ui Badge**: the catalog keeps its four variants apart, but this project's renderer draws them alike, so the
+  page shows one treatment and says so. This is measured from the drawing in the browser, not assumed.
+- **Astryx Button**: four variants, four treatments.
+- A component with no variants shows one specimen.
+
+The Inspector then has, each only where the source has something to say:
+
+- **Use it for** and **Not for**, the contract's own `whenToUse` and `whenNotToUse`;
+- **What it does here**: whether it collects a value, sends an action, is shown but not operable, or presents content
+  (section 4 of the coverage baseline). A control drawn natively is not necessarily one that collects a value;
+- **Rules that apply**, as links to Rules: those that name the component or one of its parts, or select one of its
+  categories;
+- **In use**, the project's screens and compositions that use it, as links that open them;
+- a closed **Technical details**: the properties, the A2UI mapping for 0.9.1 and 1.0, the lifecycle ("described",
+  "needs props" or "bare", derived as the catalog table derives it), and the existing editor of the description, Use it
+  for, Not for and properties. It saves through the same `saveContract` with the same messages.
+
+**Rules.** Each intent is a card with its name, one-line summary and rule count. A card opens to its full prose and
+its rules, each led by what it means; the identifiers, severities and rule types are under Technical details. The
+opened intent says "Saving re-checks every surface in the project." Rules no intent limits are shown as applying to
+every screen.
+
+**Checks.** It leads with the outcome: "All 14 examples pass every check", with the acknowledged findings counted, or
+"N to look at", with one card per finding. **Run checks** calls the same `runValidate` as the existing validation
+action. Every finding, as the gates report it, is under a disclosure.
+
+**The older pages at phone width.** The catalog table and the rule editor scrolled sideways at 390 px (216 and 334 px,
+documented in V6.0 section 6). Now nothing scrolls the page sideways at 390 or 320 px. The rule editor stacks to one
+column. The catalog table's wide tables scroll inside their own region, which is named ("The catalog table, scrolls
+sideways") and focusable only while it scrolls.
+
+**The shared Thumbnail.** Every specimen goes through V6a's Thumbnail, unchanged in its guarantees: inert,
+`aria-hidden`, no focusable descendant, no live region, dialog semantics neutralised, no action dispatched, mounted
+only near view, at most four drawing at once. V6c adds one option to it, `fit="content"`, so a small control is drawn
+at its own size, centred, rather than as a speck in a screen-sized frame; it never draws above its own size.
+
+## 2. The acceptance criteria
+
+| # | Criterion | How V6c meets it | Tests |
+|---|---|---|---|
+| 8 | Design system is one place; no tabs or second row; the default build's views unchanged | The rail holds Find, Components and categories, Rules, Checks, Export catalog. No view row. The default build's files are byte-identical apart from build ids (section 6) | "the rail holds Find, Components…"; "each category's count…"; `composer-v4.spec.ts` (changed, section 5) |
+| 9 | Specimens; every count and state computed; a gap draws nothing; no card draws what its renderer cannot | States from the emit report and the registry; gaps give the emitter's reason; specimens pass every emission gate and every-screen rule | "shadcn/ui: one card per component…"; "a gap draws nothing…"; "filters and search…"; "Astryx: 12 components…"; `model.test.ts` (16 tests) |
+| 10 | One specimen per real treatment, collapsed variants labelled; Use it for, Not for, Rules that apply, In use; Technical details work as today | Treatments from the emitted catalog, merged when the renderer draws them alike; the editor saves as before | "shadcn/ui Button: three treatments…"; "shadcn/ui Badge…"; "Astryx Button…"; "a gap's page…"; "the Inspector…"; "a component with no use-it-for text…"; "Technical details hold…" |
+| 11 | Rules and Checks lead with meaning; Run checks runs what Validate ran | Intent cards; Checks' outcome first, gate table under a disclosure; the same `runValidate` | "Rules: each intent is a card…"; "Checks: opens on the outcome…" |
+| 12 | Nothing scrolls sideways at 1440, 1024, 820, 390 (measured), Design system included | Measured on every view of the destination, and the older pages at 390 and 320 | "nothing scrolls sideways at N px…" (four widths); "at 390 and 320 px the older pages…" |
+| 14 | One Thumbnail; quiet, inert, no dialog roles, near view, four at once, no side effects | Every specimen through the shared Thumbnail; sampled while the gallery draws | "thumbnails are inert and quiet…" |
+| 15 | Dialogs framed whole | The Alert Dialog's and Dialog's actions lie inside their pictures, in the gallery and on the page | "a dialog's specimen is framed whole…" |
+| 16 | The V5 budget holds; a count check for Design system | The budget unchanged (section 6). The gallery's 34 pictures: all quiet, fewer than 34 mounted at first, never more than four drawing | "thumbnails are inert and quiet…" |
+| 19 | One `h1` per page | The toolbar's title on every view | "nothing scrolls sideways…" asserts it at each width |
+| 26 | axe colour contrast, light and dark, every Design system view | axe on the gallery, a component, Rules and Checks, in both appearances | "axe passes on every view in dark"; "… in light" |
+| 27 | V5 not regressed | The experimental suites pass; five existing tests changed where they named V5's view row (section 5) | The full experimental run (section 6) |
+| 28 | Boundaries | `check-default-artifact` clean; the local-only isolation step passes; no contract, catalog, emitter, pin, authority or runner change | Section 6 |
+
+The A2UI 1.0 test ("at A2UI 1.0 the destination shows the same catalog") checks that counts and specimens do not change
+with the protocol.
+
+## 3. Found while building, and corrected
+
+Found in the screens and in reading the data, and corrected before the record:
+
+- **Rule severity.** Every rule read as a note: the code expected `error` and `warn`, and the contracts say `must` and
+  `should`. Now read as the contracts write them.
+- **Light appearance.** Screens taken with the browser's light preference stayed dark; Composer's light theme is its
+  own setting. Taken through the setting, axe found green text below contrast in light. States now show as a dot and
+  a border, with text in the body colour.
+- **Repetition.** The wireframe sentence was on every card; it is now once, in the note. An intent whose description
+  is one sentence showed it twice; now once.
+- **Small specimens.** A button drawn in a screen-sized frame was a speck. Hence `fit="content"` (section 1).
+- **The Card's specimen.** Its first example holds an open dialog, which covered the card. Candidates holding another
+  overlay now come after every other.
+- **Disclosures** had no marker and did not read as openable; they have one.
+- **Phones.** The gallery showed one card per screenful; it is two across.
+
+Corrected with a test that failed first:
+
+- **The selectable card's behaviour.** Astryx's SelectableCard read as "presents content". Its `isSelected` is under
+  `allOf` in the contract, which the behaviour reading missed. It now reads as "shows a state, collects nothing" (the
+  card's selection is delivered, with no binding or action). `model.test.ts`, "a selectable card whose selection is only
+  delivered…", failed first.
+- **The lifecycle line** V6.0 section 6 lists under Technical details was missing. Two assertions failed first on
+  `ds-lifecycle` not found ([evidence/v6c-lifecycle-first.txt](evidence/v6c-lifecycle-first.txt)).
+- **The older pages' sideways scroll.** The new test failed first at 390 px, the catalog table's page 216 px too wide
+  ([evidence/v6c-older-first.txt](evidence/v6c-older-first.txt)). The first correction left the rule editor scrolling
+  inside by 119 px at 390, from its form fields; the second stacks those.
+- **The Required checkbox** in the property form was stretched to the form's width by the fields' rule, a white bar in
+  dark. Three assertions failed first ([evidence/v6c-checkbox-first.txt](evidence/v6c-checkbox-first.txt)); it is now a
+  checkbox with a 44 px label.
+
+One wording correction: the Button's note said the catalog "draws" the six variants as three. A catalog carries
+treatments; the renderer draws them. It now says "carries".
+
+## 4. Departures from V6.0's text
+
+| V6.0 section 6 says | V6c does | Why |
+|---|---|---|
+| Filters All, Drawn and Gaps | All, Drawn, Wireframe and Gaps; a filter with no components is hidden | The owner's direction ("All, Drawn, Wireframe and Gaps … where useful"). Astryx has no wireframes, so it shows no Wireframe filter |
+| Three states: Drawn, Wireframe, Gap | A fourth, "Drawn through its contents", counted with Drawn | Five shadcn/ui components have no A2UI component and dissolve into their contents. Calling them Drawn alone would claim a mapping they do not have; calling them gaps would deny they can be used |
+| Use it for and Not for "from the description and the rules that cite it" | From the contract's `whenToUse` and `whenNotToUse` only | The rules are under Rules that apply. Quoting them again as advice would be inventing usage text |
+| Not in V6.0 | "What it does here", the behaviour line | The owner asked that drawn and operable be told apart |
+| The older pages (catalog table, rule editor) are not described | Under Technical details at the rail's foot, each with "Back to Design system", returning focus to its opener | The catalog table carries the interface blocks and the rule editor the edits; neither is in the new views, and both must stay reachable |
+| Not in V6.0 | `fit="content"` in the shared Thumbnail | Small controls (section 3). One option on the one Thumbnail, not a second mechanism |
+| Specimens drawn by "the project's renderer" | Drawn from A2UI 0.9.1 messages, as Composer draws all its screens | The 1.0 test shows the same catalog, counts and specimens at 1.0 |
+| "Export catalog…" | "Export catalog", with no ellipsis | It downloads at once, as V5's did; it opens nothing |
+| "Show every finding" | "Every finding, as the gates report it" | Says what is under it |
+
+## 5. Tests
+
+**New.**
+
+- `e2e/composer-v6c.spec.ts`: 29 tests, in the experimental project. Its first 26 were run against `main`'s
+  experimental build before V6c; all 26 failed, each on an element V6c adds
+  ([evidence/v6c-failing-first.txt](evidence/v6c-failing-first.txt); only the filtered output was kept, recovered
+  verbatim). The later tests, and the assertions added to existing ones, are in section 3 where they failed first. Two
+  were written with what they guard and did not fail first: the content-fit test, which asserts the attribute the fix
+  sets, and the dialog-framing test (criterion 15), which guards V6a's framing on the new specimens.
+- `apps/composer/experimental/design-system/model.test.ts`: 16 unit tests of states, categories, specimens, variants,
+  rules and behaviour. The specimen test emits every component's candidates and has a 60-second timeout, because it ran
+  past the default under a loaded machine.
+- `apps/composer/experimental/shell/places.test.ts`: one new test, the older pages' routing and their return.
+
+**Changed**, where a test named the view row V6c removes or the old labels:
+
+| Test | Change |
+|---|---|
+| `places.test.ts`, "gives Design system Repository only for an agent project" | The labels Catalog and Governance become Components and Rules; the test ids are unchanged |
+| `e2e/composer-v4.spec.ts`, the three places | Design system's views are asserted in its rail, not in a row under the bar, which no longer exists |
+| `e2e/composer-v1-bar.spec.ts:282`, the bar's height across views | Reaches each Design system view through the rail, opening the sheet where it is one |
+| `e2e/composer-blocks-provenance.spec.ts:101`, the Catalog's bundled blocks | Opens the catalog table from the rail's Technical details, where the interface blocks now are |
+| `e2e/workspace.ts`, `goToView` | In an experimental build, opens the rail (and its Technical details for Repository) before a Design system view; a default build is unchanged |
+
+`playwright.composer-experimental.config.ts` adds the spec to the experimental project. No assertion was removed or
+weakened, and no test was skipped.
+
+## 6. Verification
+
+On the final tree, locally:
+
+| Check | Result |
+|---|---|
+| The experimental suite, both projects | Recorded in the pull request, with exact-head CI |
+| The V6c spec alone | 28 passed; the dialog-framing test, added after, passed alone. All 29 run in the full suite |
+| The V5 budget, alone, three runs | Counts exact (12: 6 / 527 and 12 / 828; 20: 6 / 594 and 20 / 1365). Strip 0.98, 1.17, 1.12; Overview 1.53, 1.67, 1.64: inside the watch ranges, thresholds unchanged ([evidence/v6c-budget.txt](evidence/v6c-budget.txt)) |
+| Unit tests (Composer) | 1,239 of 1,239 in four runs. A fifth, the first, had one failure whose name was lost with the cut output; it did not recur. Recorded as unexplained, not as fixed |
+| Types | `tsc --noEmit` clean |
+| Default build | `check-default-artifact`: "30 files clean of 98 markers". Against `main`'s default build: 27 of 30 files byte-identical; `index.html`, `404.html` and `index.txt` differ only by the build id, at the same sizes |
+| Local-only build | `check-experimental-deploy --local-artifact`: "out-local carries all 4 runner markers; out-experimental carries none" |
+
+The protocol checks, the hosted-AI check and the Cloudflare preview run in CI. Nothing was deployed, nothing in
+Cloudflare was changed, and the experimental workspace was not activated publicly.
+
+**Screens** ([screens-v6c/](screens-v6c/)), dark unless named light, one CSS pixel per pixel:
+
+| Screen | Shows |
+|---|---|
+| `01-gallery-*` | The shadcn/ui gallery at 1440 (and light), 1024, 820, 390 (and light) |
+| `02-button-*` | Button's three treatments, at 1440 (and light), 820 and 390 |
+| `03-badge-1440`, `03b-badge-technical-1440` | Badge as one treatment, and Technical details with the lifecycle line and the editor |
+| `04-gap-tooltip-1440` | A gap's page: nothing drawn, the emitter's reason |
+| `05-astryx-gallery-1440`, `06-astryx-selectable-card-1440` | Astryx's gallery, and SelectableCard's treatments (13 variants, 13 treatments) |
+| `07-rules-*` | Rules at 1440 (and light), 1024, 390 |
+| `08-checks-*` | Checks after Run checks, at 1440 (and light), 820, and 390 light |
+| `09-*`, `10-*`, `11-*` | The catalog table, the rule editor and the mapper at 390, nothing scrolling the page sideways |
+
+The scripts that took them are in [evidence/](evidence/) (`shots-v6c*.cjs`, `shots-v6c-jpeg.py`).
+
+## 7. Known limitations
+
+- **The catalog table scrolls inside its region at phone width.** Its tables are 236 px wider than the page at 390 and
+  306 px at 320. The page does not scroll; the region does, and is named and reachable by keyboard while it does.
+- **Rules selected by category** show the rule's own first sentence, which may not say how it concerns this component:
+  Tooltip lists "An alert dialog is a single focused interruption.", because that rule forbids any overlay inside an
+  alert dialog. It is accurate, but terse.
+- **The shown-not-operable set** for shadcn/ui is typed against the renderer package's `ValueEntry` type, so a new entry
+  there fails to compile until it is placed; its membership is still written in Composer. C5c replaces it.
+- **Treatment comparison is in the browser.** Only shadcn/ui's Button and Badge and Astryx's Button are asserted by a
+  test; the other figures in the coverage baseline come from the same functions, unasserted.
+- **Repository's older page** (agent projects) was not measured at phone width; agent mode runs against the default
+  build.
+- **The intermittent unit failure** (section 6).
+- Checked in Chromium only, with no screen reader.
+
+## 8. What stays scheduled
+
+Not touched by V6c, and in their places ([ACCEPTANCE.md](ACCEPTANCE.md), sections 7 to 9):
+
+- **B3 to B6**: refusal explanations, toast placement, screen names, Reuse's honest label. Before final V6 acceptance.
+- **M1's refinements**: R1 and R4 with B5; R2, R3, R6 and the deferred-focus correction at the close; R5.
+- **The first visit's hierarchy**, adapting to whether a model is connected.
+- **At the close**: `scrollable-region-focusable` (B1's Storyboard axe exclusion removed with its fix), the element-count
+  baselines re-recorded, WebKit for R2 where available.
+- **The Agents cards** reuse the shared Thumbnail in V6d.
+- **F2** keeps the six Button variants distinct; V6c shows the three treatments the catalog carries today.

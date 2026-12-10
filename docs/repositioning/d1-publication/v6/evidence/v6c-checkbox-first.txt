@@ -1,0 +1,28 @@
+V6c, the Required checkbox in Technical details' property form: three assertions added to the Technical details test in e2e/composer-v6c.spec.ts, run against V6c's experimental build before the fix.
+Expected: fails because the checkbox was stretched to the form's width (the field rule reached it).
+
+
+Running 1 test using 1 worker
+
+[1/1] [composer-experimental] › e2e/composer-v6c.spec.ts:279:3 › V6c: a component's page (criterion 10) › Technical details hold the properties, the mapping and the description editor, which saves as before
+  1) [composer-experimental] › e2e/composer-v6c.spec.ts:279:3 › V6c: a component's page (criterion 10) › Technical details hold the properties, the mapping and the description editor, which saves as before 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 24
+    Received:    252.234375
+
+      288 |     const required = inspector.getByRole("checkbox", { name: "Required" });
+      289 |     const box = (await required.boundingBox())!;
+    > 290 |     expect(box.width).toBeLessThanOrEqual(24);
+          |                       ^
+      291 |     expect(box.height).toBeLessThanOrEqual(24);
+      292 |     expect((await inspector.locator(".ds-add label").boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      293 |     const field = inspector.getByTestId("field-whenToUse");
+        at e2e/composer-v6c.spec.ts:290:23
+
+    Error Context: test-results/composer-v6c-V6c-a-compone-327ee-ditor-which-saves-as-before-composer-experimental/error-context.md
+
+
+  1 failed
+    [composer-experimental] › e2e/composer-v6c.spec.ts:279:3 › V6c: a component's page (criterion 10) › Technical details hold the properties, the mapping and the description editor, which saves as before 
