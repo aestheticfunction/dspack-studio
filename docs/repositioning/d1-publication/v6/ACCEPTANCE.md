@@ -257,3 +257,76 @@ required; no independent review unless a material concern arises. B1 is recorded
 **The sequence:** #180 integrated and verified (above); B1 as a bounded, separately identifiable correction, with
 exact-head CI and the owner's acceptance; then V6c, which does not begin before B1 is accepted and integrated; then V6d,
 V6e and the close through their gates. No F2, C5c, conversion, portability or authority implementation.
+
+## 9. B1 integrated; V6c authorized
+
+The owner accepted B1 as implemented. The compact toolbar is the preferred direction. The journey name's truncation at
+360 px is accepted, and the 176 px fallback is not required. No further independent review of B1. The accepted targets
+were #181 at `4b1c4a940acb41490dac0bcbc910d002a8c3bf89`, base `28cf4cb365fdb1f068fa9ffccde0872115c8db87`, CI run
+48458109709.
+
+**The merge.** #181 merged by merge commit `4b3d9550635b7ca244579e4c6f22437f5fe26131`, whose tree equals the accepted
+head's.
+
+**Main CI on the merge commit** (run [48528267375](https://github.com/aestheticfunction/dspack-studio/actions/runs/48528267375); excerpt in [evidence/v6b1-merge-main-ci.txt](evidence/v6b1-merge-main-ci.txt)):
+
+| Job | Result |
+|---|---|
+| `test` | Succeeded, none flaky. Unit tests in every package (composer-core 949; the authority 418 passed, 3 skipped; Composer 1,222). The replay suite 109 passed, 4 skipped; the smoke configuration (the default build) 81 of 81; agent mode 82; the experimental suite 651 passed, 3 skipped; the local demonstration 56. `check-default-artifact`: "30 files clean of 98 markers". The same counts as the accepted head's run |
+| `protocol-p0` | Succeeded |
+| `production-hosted-ai-off` | Succeeded |
+| Workers Builds (`dspack-studio-composer`) | Succeeded |
+| The V5 budget | Counts exactly 6 / 12 and 6 / 20. Strip **1.04** and Overview **1.64**, both inside their watch ranges: row 4 of the performance watch ([V6.0.md](V6.0.md), section 16). Nothing recalibrated |
+
+**Production.** The normal automatic deployment of the default Composer. Every check was read-only; nothing was changed
+in Cloudflare.
+
+| Check | Result |
+|---|---|
+| Deployment | One new deployment, `24dea8ab-1691-4ba8-9803-fe5e5447870e` (2026-12-10 10:47 UTC), serving version `6ef68169-8719-4e2e-97b7-abc29e0c0c95` at 100%, triggered by its upload. The previous, `aee55783`, was V6b's ([evidence/v6b1-merge-production-cloudflare.txt](evidence/v6b1-merge-production-cloudflare.txt)) |
+| `HOSTED_AI` | `"off"` (plain text) on the active version, as is `BETA_OPERATOR_LOG` |
+| Hosted generation | Unavailable: `/api/models` answers `{"models":["scripted"]}` |
+| What production serves | The page and every file it loads, compared with a default build of the merge commit's tree ([evidence/v6b1-merge-production-served.txt](evidence/v6b1-merge-production-served.txt)). 13 of 16 files are byte-identical; the page differs by its build id, and the same two chunks as after #180 are named differently (the build-dependent difference recorded since D1.1b). 15 of the 16 are byte-identical to what production served after #180's merge: B1 changed only the experimental build |
+| Default artifact | "30 files clean of 98 markers" on the default build; "16 files clean of 98 markers" over the files production serves |
+| Local-only artifact | CI's isolation step on the merge commit: the local-only artifact carries all four runner markers and the deployable experimental artifact none. The local demonstration passed 56 of 56. The local-only artifact is never deployed |
+| Existing production corrections | F1's containment and #178's dialog and button rendering specs, read-only against the deployed site: 17 of 17 ([evidence/v6b1-merge-production-corrections.txt](evidence/v6b1-merge-production-corrections.txt)) |
+| Production smoke | 31 passed, 1 failed: the clean-load test, with one console error, `net::ERR_TUNNEL_CONNECTION_FAILED`, from the Cloudflare Web Analytics beacon, which this session's egress proxy refuses ([evidence/v6b1-merge-production-smoke.txt](evidence/v6b1-merge-production-smoke.txt)). The accepted environmental exception ([../d11b/ACCEPTANCE.md](../d11b/ACCEPTANCE.md), section 3); nothing was widened to hide it |
+| No authority | No authority Worker (the scripts are `af-site`, `dspack-studio`, `dspack-studio-composer` and `regular-superhero`), no D1 database, no authority Durable Object namespace (the one namespace is `af-site`'s), no Workers route. The active version's bindings are `AI`, `ASSETS`, `BETA_OPERATOR_LOG`, `HOSTED_AI` and `PROPOSE_RATE_LIMIT` |
+
+The experimental workspace was not activated publicly, and no authority was deployed.
+
+**The toolbar against the drawn screen.** B1's figures measure where the artboard begins under the toolbar (157 px at
+390 and 360). Where a step is partly a wireframe, the artboard first shows its 49 px notice and the drawn screen begins
+at 214 px; that is what the 390 px screenshot of step 3 shows. The distinction is recorded in [B1.md](B1.md),
+section 1. The notice stays; nothing is hidden to reach a measurement.
+
+**Carried to the V6 close.** The stage's scroll region that the keyboard cannot reach on a tall screen with nothing
+focusable (`scrollable-region-focusable`). B1's Storyboard axe run leaves that one rule out; the exclusion is removed
+when the defect is corrected, and the close's record says so.
+
+**V6c, authorized:** the Design system destination, per [V6.0.md](V6.0.md) section 6 and its criteria, with the owner's
+directions:
+
+- One destination in the workspace shell: component search, components by the catalog's declared categories, Rules,
+  Checks, and Export catalog as an action. The rail, stage and Inspector, with their responsive panels; no new global
+  navigation row.
+- A gallery of specimens drawn from the project's own catalog and renderer through the shared Thumbnail. Every count,
+  category and state comes from the project; nothing is invented. Drawn, Wireframe and Gap are told apart, with
+  filters where useful. Representable, drawn natively and operable are told apart: a control drawn natively is not
+  necessarily one that collects a value.
+- A component page with one specimen per treatment the profile and renderer actually produce, collapsed source variants
+  labelled as such, and the current Button mappings verified rather than taken from the prototype. F2 keeps the six
+  Button variants; V6c does not implement F2.
+- Use it for, Not for, Rules that apply, In use, and Technical details (properties, mappings, the existing description
+  editor with its behaviour and storage), each only where the source information exists.
+- Rules that lead with intent and meaning; Checks that lead with the outcome. Run checks runs the same checks as the
+  existing validation action. No rule, gate, approval standing or enforcement changes.
+- A coverage baseline for Astryx and shadcn/ui, with clear denominators. No catalog contract, emitter profile,
+  protocol schema, renderer package or toolchain pin changes.
+- The experimental Catalog and Governance pages' sideways overflow at phone width is resolved. The default build's
+  Catalog, Governance and Checks are unchanged.
+
+V6c is delivered as its own draft PR with exact-head CI and stops for the owner's acceptance; no independent review
+unless a material concern arises. B3 to B6, M1's refinements (R1 and R4 with B5; R2, R3, R6 and the deferred-focus
+correction at the close; R5), the first visit's hierarchy and the close's items keep their schedule. V6d, V6e, F2,
+C5c, `x-source` provenance, the conversion and portability are not begun.
