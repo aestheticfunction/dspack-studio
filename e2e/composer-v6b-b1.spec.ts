@@ -35,7 +35,7 @@ const FLOW: SeedFlow = {
   ],
 };
 
-/** The journey on the stage at `size`, in Edit, on its last step ("3 of 3 · Customer order detail"), the page at its top. */
+/** The journey on the stage at `size`, in Edit, on its last step ("3/3  Customer order detail"), the page at its top. */
 async function phoneJourney(page: Page, size: { width: number; height: number }) {
   await page.setViewportSize(size);
   await start(page);
@@ -71,6 +71,12 @@ const chrome = (page: Page) =>
     };
   });
 
+/** Whether IBM Plex Sans, the workspace's face, has loaded. */
+const plexLoaded = async () => {
+  await document.fonts.ready;
+  return [...document.fonts].some((f) => f.family === "plexSans" && f.status === "loaded");
+};
+
 /** How much of the step line can be read: its count and the first 12 characters of the step's title, inside its box. */
 const stepLineReadable = (page: Page) =>
   page.evaluate(() => {
@@ -93,6 +99,9 @@ for (const size of [
 ]) {
   test(`B1: at ${size.width} x ${size.height}, Storyboard and Screen start the artboard at or under 160 px, on one row of 44 px controls, with the step line readable`, async ({ page }) => {
     await phoneJourney(page, size);
+    // Measured in the page's own type: the faces are self-hosted with font-display: swap, so the first paint uses the
+    // fallback. A face that never loads fails here rather than being measured (as composer-local.spec.ts does).
+    await expect.poll(() => page.evaluate(plexLoaded), { message: "IBM Plex Sans is loaded before the step line is measured" }).toBe(true);
     for (const stop of ["Storyboard", "Screen"] as const) {
       if (stop === "Screen") {
         await page.getByRole("button", { name: "View: Storyboard" }).click();
@@ -109,6 +118,22 @@ for (const size of [
       for (const c of m.controls) expect(Math.min(c.width, c.height), `${c.id} is at least 44 x 44`).toBeGreaterThanOrEqual(44);
       expect(await stepLineReadable(page), `${stop}: the count and 12 characters of the title`).toEqual({ count: true, title: true });
     }
+  });
+}
+
+// The step line's room must not depend on the type's metrics. CI's runner took the last 0.4 px that IBM Plex Sans left
+// at 360 px (B1.md, section 6), as it once took 2.5 px from the local scope label (composer-local.spec.ts). The fallback
+// faces are wider than any such difference, so the step line is also measured with them.
+for (const size of [
+  { width: 390, height: 844 },
+  { width: 360, height: 740 },
+]) {
+  test(`B1: at ${size.width} x ${size.height} with the fallback faces, the step line still shows its count and 12 characters of the title`, async ({ page }) => {
+    await page.route(/\.woff2$/, (r) => r.abort());
+    await phoneJourney(page, size);
+    expect(await page.evaluate(plexLoaded), "measured with the fallback faces").toBe(false);
+    expect(await stepLineReadable(page)).toEqual({ count: true, title: true });
+    expect((await chrome(page)).spread, "one row").toBeLessThanOrEqual(4);
   });
 }
 

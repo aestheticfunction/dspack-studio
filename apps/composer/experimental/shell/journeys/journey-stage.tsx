@@ -372,16 +372,19 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
     </button>
   );
 
-  // The step line. B1: in a compact toolbar it is drawn there, "3 of 3 · Customer order detail" with its count always
-  // shown; its name stays "Step 3 of 3 Customer order detail", as on the stage.
+  // The step line. B1: in a compact toolbar it is drawn there as "3/3  Customer order detail", the count always shown
+  // and as short as it can be, so the step's title keeps the room (on a 360 px phone, "3 of 3 · " left the title's first
+  // twelve characters no margin, and none at all in the fallback faces). Its text stays "Step 3 of 3 Customer order
+  // detail", as on the stage.
   const stepLine = lineSlot ? (
     <h2 ref={line} className="bw-line__head" tabIndex={-1} data-testid="bw-step-line">
-      <span className="bw-line__what">
-        <span className="bw-sr">Step </span>
-        {index + 1} of {total}
-      </span>{" "}
-      <span className="bw-line__what" aria-hidden="true">
-        ·
+      <span className="bw-line__what bw-line__count">
+        <span aria-hidden="true">
+          {index + 1}/{total}
+        </span>
+        <span className="bw-sr">
+          Step {index + 1} of {total}
+        </span>
       </span>{" "}
       <span className="bw-line__name">{name}</span>
       {own && screen && (

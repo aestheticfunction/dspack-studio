@@ -1,0 +1,49 @@
+B1 correction after exact-head CI on e2deb75 (run 48452514992): failing-first run of the fallback-face tests
+=========================================================================================================
+
+What CI found: "B1: at 360 x 740 ... step line readable" failed (title: false). Measured locally on e2deb75's
+build, the twelfth character of the step's title ended 0.4 px inside the line's readable edge with IBM Plex Sans
+(136.8 against 137.2) and 7.1 px past it with the fallback faces, which a page draws until Plex has loaded.
+
+The new tests abort the .woff2 requests so the fallback faces are measured (the precedent is
+e2e/composer-local.spec.ts). Run below: the B1 spec's two new tests plus the 360 Plex test, against the
+experimental build of e2deb75 (before the correction), Chromium (2 workers asked for; Playwright ran 1). The 360 fallback test fails as
+intended; the 390 fallback test and the 360 Plex test (which now waits for Plex) pass.
+
+Command: npx playwright test -c playwright.composer-experimental.config.ts --project=composer-experimental
+         --reporter=line --trace off --workers 2 e2e/composer-v6b-b1.spec.ts -g "fallback faces|at 360 x 740, Storyboard"
+
+
+Running 3 tests using 1 worker
+
+[1/3] [composer-experimental] › e2e/composer-v6b-b1.spec.ts:100:3 › B1: at 360 x 740, Storyboard and Screen start the artboard at or under 160 px, on one row of 44 px controls, with the step line readable
+[2/3] [composer-experimental] › e2e/composer-v6b-b1.spec.ts:131:3 › B1: at 390 x 844 with the fallback faces, the step line still shows its count and 12 characters of the title
+[3/3] [composer-experimental] › e2e/composer-v6b-b1.spec.ts:131:3 › B1: at 360 x 740 with the fallback faces, the step line still shows its count and 12 characters of the title
+  1) [composer-experimental] › e2e/composer-v6b-b1.spec.ts:131:3 › B1: at 360 x 740 with the fallback faces, the step line still shows its count and 12 characters of the title 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "count": true,
+    -   "title": true,
+    +   "title": false,
+      }
+
+      133 |     await phoneJourney(page, size);
+      134 |     expect(await page.evaluate(plexLoaded), "measured with the fallback faces").toBe(false);
+    > 135 |     expect(await stepLineReadable(page)).toEqual({ count: true, title: true });
+          |                                          ^
+      136 |     expect((await chrome(page)).spread, "one row").toBeLessThanOrEqual(4);
+      137 |   });
+      138 | }
+        at e2e/composer-v6b-b1.spec.ts:135:42
+
+    Error Context: test-results/composer-v6b-b1-B1-at-360--1cc41--12-characters-of-the-title-composer-experimental/error-context.md
+
+
+  1 failed
+    [composer-experimental] › e2e/composer-v6b-b1.spec.ts:131:3 › B1: at 360 x 740 with the fallback faces, the step line still shows its count and 12 characters of the title 
+  2 passed (6.6s)

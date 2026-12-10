@@ -55,6 +55,7 @@ export const WORKSPACE_CSS = `
 .bw-toolbar__line:not(:empty) + .bw-toolbar__meta { display: none; }
 .bw-toolbar__line .bw-line__head { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; line-height: 16px; color: var(--fg-body); }
 .bw-toolbar__line .bw-line__name { font-weight: 500; }
+.bw-toolbar__line .bw-line__count { margin-right: 3px; font-variant-numeric: tabular-nums; }
 .bw-toolbar__line .bw-line__head:focus { outline: none; }
 .bw-toolbar__line .bw-line__head:focus-visible { outline: 2px solid var(--green-bright); outline-offset: 1px; border-radius: 2px; }
 .bw-toolbar__controls { flex: none; display: flex; align-items: center; gap: 4px; min-width: 0; }
