@@ -1,0 +1,127 @@
+V6d: the labelled-lines assertion added to e2e/composer-local-v6d.spec.ts after the screens showed the connected
+"Approved for" list's lines side by side, against V6d's local build before the fix in workspace/connected/panel.tsx
+(each line now spans the list's two columns). All three tests that call it fail as intended: in each A2UI version's
+line the words sat under the label rather than beside it, the 1.0 line sat beside the 0.9.1 line, and the 1.0 words
+were squeezed to 32 px. Run on the same machine as section 6, with the local build of that head:
+npx playwright test -c playwright.composer-local.config.ts e2e/composer-local-v6d.spec.ts --workers 1 --reporter=line --trace off
+(Paths below are relative to the repository root.)
+
+[WebServer] 
+[WebServer] > composer-runner@0.1.0 start apps/composer-runner
+[WebServer] > node ../authority/scripts/prepare-gates.mjs && tsx src/main.ts -- --product-port 4517 --harness-port 4518
+[WebServer] 
+
+[WebServer] prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+
+
+Running 3 tests using 1 worker
+
+[1/3] [composer-local] › e2e/composer-local-v6d.spec.ts:89:1 › V6d: Approved for is its facts, as labelled lines, then its actions; every word and step stays
+[WebServer] composer-runner: seeded demonstration 197e1b66 at 2026-12-10T19:01:50.487Z
+[WebServer] composer-runner: product on http://127.0.0.1:4517, harness on http://127.0.0.1:4518
+
+[WebServer] composer-runner: open http://127.0.0.1:4518/ (the product alone is at http://127.0.0.1:4517/)
+
+  1) [composer-local] › e2e/composer-local-v6d.spec.ts:89:1 › V6d: Approved for is its facts, as labelled lines, then its actions; every word and step stays 
+
+    Error: labelled lines
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   "0.9.1: words not beside the label",
+    +   "0.9.1: words not after the label",
+    +   "1.0: words not beside the label",
+    +   "1.0: words not after the label",
+    +   "1.0: beside 0.9.1, not below it",
+    +   "1.0: words 32 px wide, 0.9.1's 263 px",
+    + ]
+
+      104 |   // Facts only: nothing among the labelled lines is a control.
+      105 |   await expect(facts.locator("button, a[href], input, select, textarea, summary")).toHaveCount(0);
+    > 106 |   expect(await unlined(facts), "labelled lines").toEqual([]);
+          |                                                  ^
+      107 |
+      108 |   // Then the actions, with the same words and steps.
+      109 |   const approve = section.getByTestId("authority-approve-1.0");
+        at e2e/composer-local-v6d.spec.ts:106:50
+
+    Error Context: test-results/composer-local-v6d-V6d-App-0ca9f-s-every-word-and-step-stays-composer-local/error-context.md
+
+
+[2/3] [composer-local] › e2e/composer-local-v6d.spec.ts:140:3 › V6d: the Publish tab at 1440 px passes axe, scrolls no sideways, and its actions are 44 px on a phone
+[WebServer] composer-runner: seeded demonstration 4e862f42 at 2026-12-10T19:01:54.521Z
+
+  2) [composer-local] › e2e/composer-local-v6d.spec.ts:140:3 › V6d: the Publish tab at 1440 px passes axe, scrolls no sideways, and its actions are 44 px on a phone 
+
+    Error: labelled lines
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   "0.9.1: words not beside the label",
+    +   "0.9.1: words not after the label",
+    +   "1.0: words not beside the label",
+    +   "1.0: words not after the label",
+    +   "1.0: beside 0.9.1, not below it",
+    +   "1.0: words 32 px wide, 0.9.1's 263 px",
+    + ]
+
+      147 |     const over = await panel.evaluate((el) => el.scrollWidth - el.clientWidth);
+      148 |     expect(over).toBeLessThanOrEqual(0);
+    > 149 |     expect(await unlined(page.getByTestId("authority-approval-by-version")), "labelled lines").toEqual([]);
+          |                                                                                                ^
+      150 |     if (width === 390) {
+      151 |       const small = await page.getByTestId("connected-approved-for").locator("button:visible").evaluateAll((els) =>
+      152 |         els.map((b) => ({ t: (b.textContent ?? "").trim(), r: b.getBoundingClientRect() })).filter((x) => x.r.height < 44 || x.r.width < 44).map((x) => `${x.t} ${Math.round(x.r.width)}×${Math.round(x.r.height)}`),
+        at e2e/composer-local-v6d.spec.ts:149:96
+
+    Error Context: test-results/composer-local-v6d-V6d-the-f5de2-ctions-are-44-px-on-a-phone-composer-local/error-context.md
+
+
+[3/3] [composer-local] › e2e/composer-local-v6d.spec.ts:140:3 › V6d: the Publish tab at 390 px passes axe, scrolls no sideways, and its actions are 44 px on a phone
+[WebServer] composer-runner: seeded demonstration 87ddfc34 at 2026-12-10T19:01:58.551Z
+
+  3) [composer-local] › e2e/composer-local-v6d.spec.ts:140:3 › V6d: the Publish tab at 390 px passes axe, scrolls no sideways, and its actions are 44 px on a phone 
+
+    Error: labelled lines
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   "0.9.1: words not beside the label",
+    +   "0.9.1: words not after the label",
+    +   "1.0: words not beside the label",
+    +   "1.0: words not after the label",
+    +   "1.0: beside 0.9.1, not below it",
+    +   "1.0: words 32 px wide, 0.9.1's 314 px",
+    + ]
+
+      147 |     const over = await panel.evaluate((el) => el.scrollWidth - el.clientWidth);
+      148 |     expect(over).toBeLessThanOrEqual(0);
+    > 149 |     expect(await unlined(page.getByTestId("authority-approval-by-version")), "labelled lines").toEqual([]);
+          |                                                                                                ^
+      150 |     if (width === 390) {
+      151 |       const small = await page.getByTestId("connected-approved-for").locator("button:visible").evaluateAll((els) =>
+      152 |         els.map((b) => ({ t: (b.textContent ?? "").trim(), r: b.getBoundingClientRect() })).filter((x) => x.r.height < 44 || x.r.width < 44).map((x) => `${x.t} ${Math.round(x.r.width)}×${Math.round(x.r.height)}`),
+        at e2e/composer-local-v6d.spec.ts:149:96
+
+    Error Context: test-results/composer-local-v6d-V6d-the-87a78-ctions-are-44-px-on-a-phone-composer-local/error-context.md
+
+
+  3 failed
+    [composer-local] › e2e/composer-local-v6d.spec.ts:89:1 › V6d: Approved for is its facts, as labelled lines, then its actions; every word and step stays 
+    [composer-local] › e2e/composer-local-v6d.spec.ts:140:3 › V6d: the Publish tab at 1440 px passes axe, scrolls no sideways, and its actions are 44 px on a phone 
+    [composer-local] › e2e/composer-local-v6d.spec.ts:140:3 › V6d: the Publish tab at 390 px passes axe, scrolls no sideways, and its actions are 44 px on a phone 

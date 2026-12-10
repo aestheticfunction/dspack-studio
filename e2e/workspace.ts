@@ -14,7 +14,7 @@
  *   sample; the packaged Hotel results v2 draft is not loaded. A spec that needs a draft makes one from the version
  *   on screen, as a designer does.
  */
-import { expect, type FrameLocator, type Page } from "@playwright/test";
+import { expect, type FrameLocator, type Locator, type Page } from "@playwright/test";
 
 /**
  * V1 (docs/repositioning/d1-publication/v1-v3/PLAN.md, V1.10): the Sample left the application bar for its own section
@@ -252,6 +252,32 @@ export async function openPublish(page: Page) {
   await page.getByTestId("version-status").click();
   await expect(page.getByTestId("tabpanel-publish").or(page.getByTestId("approval-section"))).toBeVisible();
 }
+
+/**
+ * V6d: an Approved for list (the Sample's `approval-by-version` or the connected `authority-approval-by-version`) as
+ * labelled lines: each A2UI version's label and words share one row, the rows are stacked, and the words of every row
+ * have the same width (found in V6d's own screens: the two lines sat side by side, in the connected tab the second
+ * squeezed to a few characters a line). Returns what differs from that, empty when it holds.
+ */
+export const unlinedApprovals = (facts: Locator) =>
+  facts.evaluate((dl) => {
+    const rows = [...dl.querySelectorAll(":scope > div")].map((d) => {
+      const t = d.querySelector("dt")!.getBoundingClientRect();
+      const v = d.querySelector("dd")!.getBoundingClientRect();
+      return { line: d.getAttribute("data-a2ui"), t, v };
+    });
+    const wrong: string[] = [];
+    if (rows.length !== 2) wrong.push(`${rows.length} lines`);
+    for (const r of rows) {
+      if (Math.abs(r.t.top - r.v.top) > 2) wrong.push(`${r.line}: words not beside the label`);
+      if (r.v.left < r.t.right) wrong.push(`${r.line}: words not after the label`);
+    }
+    for (let i = 1; i < rows.length; i++) {
+      if (rows[i].t.top < Math.max(rows[i - 1].t.bottom, rows[i - 1].v.bottom) - 0.5) wrong.push(`${rows[i].line}: beside ${rows[i - 1].line}, not below it`);
+      if (Math.abs(rows[i].v.width - rows[0].v.width) > 1) wrong.push(`${rows[i].line}: words ${Math.round(rows[i].v.width)} px wide, ${rows[0].line}'s ${Math.round(rows[0].v.width)} px`);
+    }
+    return wrong;
+  });
 
 /** Confirm the open approval dialog and wait for it to close. */
 export async function confirmApproval(page: Page) {

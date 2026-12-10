@@ -1,0 +1,19 @@
+V6d, the V5 budget run alone on V6d's final experimental build: npx playwright test -c playwright.composer-experimental.config.ts --project=composer-experimental --reporter=line --trace off --repeat-each 3 -g "stay within the budget" e2e/composer-v5-drawing.spec.ts
+Thresholds and counts unchanged (V6.0 section 16).
+
+
+Running 3 tests using 2 workers
+
+[1/3] [composer-experimental] › e2e/composer-v5-drawing.spec.ts:206:3 › V5-5: the budget for long journeys › 11: on the strip and Overview, a twelve-step Astryx journey and a twenty-step one stay within the budget
+[2/3] [composer-experimental] › e2e/composer-v5-drawing.spec.ts:206:3 › V5-5: the budget for long journeys › 11: on the strip and Overview, a twelve-step Astryx journey and a twenty-step one stay within the budget
+[composer-experimental] › e2e/composer-v5-drawing.spec.ts:206:3 › V5-5: the budget for long journeys › 11: on the strip and Overview, a twelve-step Astryx journey and a twenty-step one stay within the budget
+V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":527},"overview":{"mounted":12,"stageElements":828}},"20":{"strip":{"mounted":6,"stageElements":594},"overview":{"mounted":20,"stageElements":1365}}},"medians":{"12":{"strip":59.04999999888241,"overview":352.5},"20":{"strip":65.79999999981374,"overview":569.5999999996275}},"ratio":{"strip":1.1143099068765296,"overview":1.6158865248216383}}
+
+[3/3] [composer-experimental] › e2e/composer-v5-drawing.spec.ts:206:3 › V5-5: the budget for long journeys › 11: on the strip and Overview, a twelve-step Astryx journey and a twenty-step one stay within the budget
+[composer-experimental] › e2e/composer-v5-drawing.spec.ts:206:3 › V5-5: the budget for long journeys › 11: on the strip and Overview, a twelve-step Astryx journey and a twenty-step one stay within the budget
+V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":527},"overview":{"mounted":12,"stageElements":828}},"20":{"strip":{"mounted":6,"stageElements":594},"overview":{"mounted":20,"stageElements":1365}}},"medians":{"12":{"strip":69.5,"overview":391.29999999981374},"20":{"strip":68.29999999981374,"overview":604}},"ratio":{"strip":0.9827338129469603,"overview":1.543572706364139}}
+
+[composer-experimental] › e2e/composer-v5-drawing.spec.ts:206:3 › V5-5: the budget for long journeys › 11: on the strip and Overview, a twelve-step Astryx journey and a twenty-step one stay within the budget
+V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":527},"overview":{"mounted":12,"stageElements":828}},"20":{"strip":{"mounted":6,"stageElements":594},"overview":{"mounted":20,"stageElements":1365}}},"medians":{"12":{"strip":72.75000000093132,"overview":434.8500000005588},"20":{"strip":70.6000000005588,"overview":649.5000000009313}},"ratio":{"strip":0.9704467353904467,"overview":1.4936184891344066}}
+
+  3 passed (2.6m)

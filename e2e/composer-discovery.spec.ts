@@ -96,6 +96,8 @@ test.describe("local agent-facing discovery", () => {
     // The historical Hotel results v1 keeps its exact definition (D1.1a: the sample world adds versions, never edits one).
     const v1 = first.eligible.find((e: any) => e.reference.composition === "hotel-results" && e.reference.version === 1);
     expect(v1.reference).toEqual({ composition: "hotel-results", version: 1, definitionSha256: "232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913" });
+    // V6d: Resolve as a local agent is in the card's More menu.
+    await page.getByTestId("agents-more-hotel-results-1").click();
     await page.getByTestId("discovery-resolve-hotel-results-1").click();
     await expect(page.getByTestId("discovery-resolution")).toHaveAttribute("data-ok", "true");
     await expect(page.getByTestId("discovery-resolution")).toContainText("through the governed pipeline");
@@ -234,12 +236,21 @@ test.describe("local agent-facing discovery", () => {
       await page.setViewportSize({ width, height: 900 });
       await openLibrary(page);
       await agents(page);
-      await page.getByTestId("discovery-resolve-hotel-results-1").focus();
+      // V6d: by keyboard, through the card's More menu: Enter opens it, End reaches Resolve as a local agent.
+      await page.getByTestId("agents-more-hotel-results-1").focus();
+      await page.keyboard.press("Enter");
+      await page.keyboard.press("End");
+      await expect(page.getByTestId("discovery-resolve-hotel-results-1")).toBeFocused();
       await page.keyboard.press("Enter");
       await expect(page.getByTestId("discovery-resolution")).toHaveAttribute("data-ok", "true");
       await page.getByTestId("discovery-machine").locator("summary").focus();
       await page.keyboard.press("Enter");
       await expect(page.getByTestId("discovery-json")).toBeVisible();
+      // V6d: on a phone the window scrolls and its sticky application bar stays on top (V1.11). Focusing the details at
+      // the page's foot can leave a card's control part-way beneath the bar, which axe's target-size rule reports for
+      // whatever happens to be there; with V6d's taller cards, the A2UI 1.0 run left one there. The view is scanned from
+      // its top. That every Agents control reached by keyboard is clear of the bar is asserted in composer-v6d.spec.ts.
+      await page.evaluate(() => window.scrollTo(0, 0));
       const r = await new AxeBuilder({ page }).withTags(TAGS).include('[data-testid="composition-library"]').analyze();
       expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
       await expect(page.locator("body")).toHaveJSProperty("scrollWidth", width);

@@ -1,0 +1,56 @@
+V6d: the two toolbar tests added after the full run, against V6d's earlier experimental build (before the fix in
+workspace/discovery-panel.tsx: the Agents toolbar is static where the whole window scrolls). Both fail as intended:
+the toolbar sat 48 px beneath the application bar after the window scrolled. Run on the same machine as section 6,
+with: npx playwright test -c playwright.composer-experimental.config.ts --project=composer-experimental
+e2e/composer-v6d.spec.ts -g 560 --reporter=line --trace off --workers 2
+
+
+Running 2 tests using 1 worker
+
+  1) [composer-experimental] › e2e/composer-v6d.spec.ts:249:5 › V6d, criteria 12 and 26: widths and appearances › 12 at 1280 × 560: where the whole window scrolls, the Agents toolbar never sits beneath the application bar 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 48
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      259 |           return Math.max(0, Math.min(bar.bottom, tools.bottom) - Math.max(bar.top, tools.top));
+      260 |         });
+    > 261 |       await expect.poll(overlap).toBe(0);
+          |                                  ^
+      262 |       // Reached by keyboard, Ask again is in view and clear of the bar.
+      263 |       await page.getByTestId("discovery-refresh").focus();
+      264 |       const clear = await page.evaluate(() => {
+        at e2e/composer-v6d.spec.ts:261:34
+
+    Error Context: test-results/composer-v6d-V6d-criteria--07a4d-beneath-the-application-bar-composer-experimental/error-context.md
+
+
+  2) [composer-experimental] › e2e/composer-v6d.spec.ts:249:5 › V6d, criteria 12 and 26: widths and appearances › 12 at 1024 × 560: where the whole window scrolls, the Agents toolbar never sits beneath the application bar 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 48
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      259 |           return Math.max(0, Math.min(bar.bottom, tools.bottom) - Math.max(bar.top, tools.top));
+      260 |         });
+    > 261 |       await expect.poll(overlap).toBe(0);
+          |                                  ^
+      262 |       // Reached by keyboard, Ask again is in view and clear of the bar.
+      263 |       await page.getByTestId("discovery-refresh").focus();
+      264 |       const clear = await page.evaluate(() => {
+        at e2e/composer-v6d.spec.ts:261:34
+
+    Error Context: test-results/composer-v6d-V6d-criteria--c8dfa-beneath-the-application-bar-composer-experimental/error-context.md
+
+
+  2 failed
+    [composer-experimental] › e2e/composer-v6d.spec.ts:249:5 › V6d, criteria 12 and 26: widths and appearances › 12 at 1280 × 560: where the whole window scrolls, the Agents toolbar never sits beneath the application bar 
+    [composer-experimental] › e2e/composer-v6d.spec.ts:249:5 › V6d, criteria 12 and 26: widths and appearances › 12 at 1024 × 560: where the whole window scrolls, the Agents toolbar never sits beneath the application bar 

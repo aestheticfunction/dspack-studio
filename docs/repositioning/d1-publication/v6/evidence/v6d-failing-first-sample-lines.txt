@@ -1,0 +1,143 @@
+V6d: the test added to e2e/composer-v6d.spec.ts for the Sample's own Approved for list (approval-by-version, in its
+Publish tab), against V6d's experimental build before the fix in workspace/library.tsx (the list takes the same
+labelled-lines rule as the connected one). It fails as intended at 1440 and 390 px, under A2UI 0.9.1 and 1.0: each A2UI
+version's words sat under its label, and the two lines sat side by side. Run on the same machine as section 6, with:
+npx playwright test -c playwright.composer-experimental.config.ts e2e/composer-v6d.spec.ts -g "Sample's Approved for" --reporter=line --trace off --workers 2
+(Paths below are relative to the repository root.)
+
+
+Running 4 tests using 2 workers
+
+[1/4] [composer-experimental-a2ui-1.0] › e2e/composer-v6d.spec.ts:185:5 › V6d, criterion 13: the Sample's Approved for reads as the connected one does › 13 at 1440 px: the Sample's Approved for is one labelled line per A2UI version
+[2/4] [composer-experimental] › e2e/composer-v6d.spec.ts:185:5 › V6d, criterion 13: the Sample's Approved for reads as the connected one does › 13 at 1440 px: the Sample's Approved for is one labelled line per A2UI version
+  1) [composer-experimental] › e2e/composer-v6d.spec.ts:185:5 › V6d, criterion 13: the Sample's Approved for reads as the connected one does › 13 at 1440 px: the Sample's Approved for is one labelled line per A2UI version 
+
+    Error: labelled lines
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   "0.9.1: words not beside the label",
+    +   "0.9.1: words not after the label",
+    +   "1.0: words not beside the label",
+    +   "1.0: words not after the label",
+    +   "1.0: beside 0.9.1, not below it",
+    +   "1.0: words 146 px wide, 0.9.1's 149 px",
+    + ]
+
+      189 |       await expect(list).toBeVisible();
+      190 |       await expect(list.locator(":scope > div")).toHaveCount(2);
+    > 191 |       expect(await unlinedApprovals(list), "labelled lines").toEqual([]);
+          |                                                              ^
+      192 |     });
+      193 |   }
+      194 | });
+        at e2e/composer-v6d.spec.ts:191:62
+
+    Error Context: test-results/composer-v6d-V6d-criterion-44fa4-elled-line-per-A2UI-version-composer-experimental/error-context.md
+
+
+[3/4] [composer-experimental] › e2e/composer-v6d.spec.ts:185:5 › V6d, criterion 13: the Sample's Approved for reads as the connected one does › 13 at 390 px: the Sample's Approved for is one labelled line per A2UI version
+  2) [composer-experimental] › e2e/composer-v6d.spec.ts:185:5 › V6d, criterion 13: the Sample's Approved for reads as the connected one does › 13 at 390 px: the Sample's Approved for is one labelled line per A2UI version 
+
+    Error: labelled lines
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   "0.9.1: words not beside the label",
+    +   "0.9.1: words not after the label",
+    +   "1.0: words not beside the label",
+    +   "1.0: words not after the label",
+    +   "1.0: beside 0.9.1, not below it",
+    +   "1.0: words 197 px wide, 0.9.1's 149 px",
+    + ]
+
+      189 |       await expect(list).toBeVisible();
+      190 |       await expect(list.locator(":scope > div")).toHaveCount(2);
+    > 191 |       expect(await unlinedApprovals(list), "labelled lines").toEqual([]);
+          |                                                              ^
+      192 |     });
+      193 |   }
+      194 | });
+        at e2e/composer-v6d.spec.ts:191:62
+
+    Error Context: test-results/composer-v6d-V6d-criterion-a8904-elled-line-per-A2UI-version-composer-experimental/error-context.md
+
+
+  3) [composer-experimental-a2ui-1.0] › e2e/composer-v6d.spec.ts:185:5 › V6d, criterion 13: the Sample's Approved for reads as the connected one does › 13 at 1440 px: the Sample's Approved for is one labelled line per A2UI version 
+
+    Error: labelled lines
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   "0.9.1: words not beside the label",
+    +   "0.9.1: words not after the label",
+    +   "1.0: words not beside the label",
+    +   "1.0: words not after the label",
+    +   "1.0: beside 0.9.1, not below it",
+    +   "1.0: words 146 px wide, 0.9.1's 149 px",
+    + ]
+
+      189 |       await expect(list).toBeVisible();
+      190 |       await expect(list.locator(":scope > div")).toHaveCount(2);
+    > 191 |       expect(await unlinedApprovals(list), "labelled lines").toEqual([]);
+          |                                                              ^
+      192 |     });
+      193 |   }
+      194 | });
+        at e2e/composer-v6d.spec.ts:191:62
+
+    Error Context: test-results/composer-v6d-V6d-criterion-44fa4-elled-line-per-A2UI-version-composer-experimental-a2ui-1-0/error-context.md
+
+
+[4/4] [composer-experimental-a2ui-1.0] › e2e/composer-v6d.spec.ts:185:5 › V6d, criterion 13: the Sample's Approved for reads as the connected one does › 13 at 390 px: the Sample's Approved for is one labelled line per A2UI version
+  4) [composer-experimental-a2ui-1.0] › e2e/composer-v6d.spec.ts:185:5 › V6d, criterion 13: the Sample's Approved for reads as the connected one does › 13 at 390 px: the Sample's Approved for is one labelled line per A2UI version 
+
+    Error: labelled lines
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   "0.9.1: words not beside the label",
+    +   "0.9.1: words not after the label",
+    +   "1.0: words not beside the label",
+    +   "1.0: words not after the label",
+    +   "1.0: beside 0.9.1, not below it",
+    +   "1.0: words 197 px wide, 0.9.1's 149 px",
+    + ]
+
+      189 |       await expect(list).toBeVisible();
+      190 |       await expect(list.locator(":scope > div")).toHaveCount(2);
+    > 191 |       expect(await unlinedApprovals(list), "labelled lines").toEqual([]);
+          |                                                              ^
+      192 |     });
+      193 |   }
+      194 | });
+        at e2e/composer-v6d.spec.ts:191:62
+
+    Error Context: test-results/composer-v6d-V6d-criterion-a8904-elled-line-per-A2UI-version-composer-experimental-a2ui-1-0/error-context.md
+
+
+  4 failed
+    [composer-experimental] › e2e/composer-v6d.spec.ts:185:5 › V6d, criterion 13: the Sample's Approved for reads as the connected one does › 13 at 1440 px: the Sample's Approved for is one labelled line per A2UI version 
+    [composer-experimental] › e2e/composer-v6d.spec.ts:185:5 › V6d, criterion 13: the Sample's Approved for reads as the connected one does › 13 at 390 px: the Sample's Approved for is one labelled line per A2UI version 
+    [composer-experimental-a2ui-1.0] › e2e/composer-v6d.spec.ts:185:5 › V6d, criterion 13: the Sample's Approved for reads as the connected one does › 13 at 1440 px: the Sample's Approved for is one labelled line per A2UI version 
+    [composer-experimental-a2ui-1.0] › e2e/composer-v6d.spec.ts:185:5 › V6d, criterion 13: the Sample's Approved for reads as the connected one does › 13 at 390 px: the Sample's Approved for is one labelled line per A2UI version 

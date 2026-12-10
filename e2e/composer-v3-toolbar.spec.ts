@@ -142,7 +142,8 @@ const toolbarRow = (page: Page) =>
   page.evaluate(() => {
     const bar = document.querySelector<HTMLElement>('[data-testid="version-bar"]');
     if (!bar) return null;
-    const drawn = [...bar.querySelectorAll<HTMLElement>("h2, button, select")].filter((e) => e.getClientRects().length && !e.closest("[hidden], [role='menu']"));
+    // V6d (criterion 19): the bar's title is the page's h1.
+    const drawn = [...bar.querySelectorAll<HTMLElement>("h1, button, select")].filter((e) => e.getClientRects().length && !e.closest("[hidden], [role='menu']"));
     const centre = (e: HTMLElement) => {
       const r = e.getBoundingClientRect();
       return Math.round(r.top + r.height / 2);
@@ -247,7 +248,7 @@ test.describe("V3.3: the toolbar is one row from 1024 px; secondary tools are in
           const where = `${w} v${version} ${config}`;
           expect(row, where).not.toBeNull();
           const ids = row!.named.map((n) => n.id);
-          for (const id of ["cl-canvas-title", "version-select", "version-status", "more-tools", "toggle-library", "toggle-inspector"]) expect(ids.includes(id) || (id === "cl-canvas-title" && ids.includes("h2")), `${where}: ${id}`).toBe(true);
+          for (const id of ["cl-canvas-title", "version-select", "version-status", "more-tools", "toggle-library", "toggle-inspector"]) expect(ids.includes(id) || (id === "cl-canvas-title" && ids.includes("h1")), `${where}: ${id}`).toBe(true);
           expect(row!.selectOnExamplesLine, `${where}: Select on the examples' line`).toBe(true);
           expect(row!.statusLines === 1 || row!.titleAtMinimum, `${where}: the status wraps (${row!.statusLines} lines) before the name is at its minimum`).toBe(true);
           expect(row!.spread, `${where}: ${JSON.stringify(row!.named)}`).toBeLessThanOrEqual(8);

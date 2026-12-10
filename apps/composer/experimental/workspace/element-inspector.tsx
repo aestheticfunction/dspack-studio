@@ -512,7 +512,7 @@ function ActionForm({
         testid="action-consequential"
       />
       <ul className="cl-plain cl-dim">
-        <li>Pressing it in the Library only shows what it would send. Nothing runs.</li>
+        <li>Pressing it in Compositions only shows what it would send. Nothing runs.</li>
         {action.carries?.some((c) => definition.inputs.find((i) => i.name === c)?.sensitive) && <li>A private field's value is sent once and replaced in anything recorded.</li>}
       </ul>
 

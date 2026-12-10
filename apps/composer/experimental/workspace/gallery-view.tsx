@@ -10,7 +10,7 @@ import { useEffect, useRef, useState, type ReactNode, type RefObject } from "rea
 import { instantiate, surfaceIdFor, versionKey, type CompositionDefinition, type Governor, type Instance } from "@dspack-studio/composer-core/compositions";
 import { cardPlan, cardVersion, componentsIn, thumbNote, wireframeLabel, type ThumbState } from "./gallery";
 import { SHELL_CSS } from "../shell/shell-ui";
-import { Thumbnail, drawingKeyOf } from "./thumbnail";
+import { Thumbnail, drawingKeyOf, type ThumbnailContent } from "./thumbnail";
 import { canvasScopeFor, registryFor, wireframeFallbackNames } from "./registries";
 
 type Entry = { id: string; approved?: CompositionDefinition | null; versions: readonly CompositionDefinition[] };
@@ -18,6 +18,74 @@ type Drawn = { state: ThumbState; instance?: Instance; wire?: string | null };
 
 /** One session name for every thumbnail: its surfaces are the gallery's own, never a host's. */
 const SESSION = "gallerythumbnails";
+
+/** What a version's card shows: its picture's content for the shared Thumbnail, why nothing is drawn, and its wireframe tag. */
+export interface CardPicture {
+  content: ThumbnailContent;
+  state: ThumbState;
+  wire: string | null;
+}
+
+/**
+ * The pictures of composition versions' cards, shared by the Compositions gallery and Agents (V6d): each version that
+ * may be drawn (gallery.ts) is drawn, one after another, through the canvas's own pipeline (`instantiate`) under the
+ * packaged rules, with the canvas's registry. What a picture is, and when it mounts, is the shared Thumbnail's.
+ */
+export function useCardPictures({
+  versions,
+  facts,
+  governor,
+  a2uiVersion,
+  reference,
+}: {
+  versions: readonly CompositionDefinition[];
+  facts: (v: CompositionDefinition) => { withdrawn: boolean; checksPass: boolean | undefined };
+  governor: Governor;
+  a2uiVersion: "0.9.1" | "1.0";
+  reference: "astryx" | "shadcn";
+}): { pictureOf: (v: CompositionDefinition) => CardPicture; scope: ReturnType<typeof canvasScopeFor> } {
+  const catalog = governor.catalog(a2uiVersion);
+  const [drawn, setDrawn] = useState<Map<string, Drawn>>(new Map());
+  const counter = useRef(0);
+  const plans = new Map(versions.map((v) => [versionKey(v.id, v.version), cardPlan(v, facts(v))]));
+  const planKey = [...plans.entries()].map(([k, plan]) => `${k}:${plan.state}:${plan.scenario?.id ?? ""}`).join("|");
+
+  useEffect(() => {
+    let live = true;
+    const fallback = new Set(wireframeFallbackNames(reference, catalog));
+    void (async () => {
+      for (const [k, plan] of plans) {
+        if (!plan.draw || !plan.scenario) continue;
+        const r = await instantiate(governor, plan.version, { surfaceId: surfaceIdFor(plan.version.id, SESSION, ++counter.current), data: plan.scenario.data as never });
+        if (!live) return;
+        const next: Drawn = r.ok ? { state: "shown", instance: r.instance, wire: wireframeLabel(componentsIn(r.instance.messages), fallback) } : { state: "refused" };
+        setDrawn((was) => new Map(was).set(k, next));
+      }
+    })();
+    return () => {
+      live = false;
+    };
+    // The plans are recomputed each render; their key says when what is drawn would change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [planKey, governor, a2uiVersion, reference]);
+
+  const scope = canvasScopeFor(reference);
+  const registry = registryFor(reference, catalog);
+  const pictureOf = (v: CompositionDefinition): CardPicture => {
+    const k = versionKey(v.id, v.version);
+    const plan = plans.get(k) ?? cardPlan(v, facts(v));
+    const d: Drawn = plan.draw ? (drawn.get(k) ?? { state: "loading" }) : { state: plan.state };
+    const content: ThumbnailContent = d.instance
+      ? { kind: "picture", picture: { catalog, registry, messages: d.instance.messages as unknown[], a2uiVersion, drawingKey: drawingKeyOf(d.instance) } }
+      : d.state === "loading"
+        ? { kind: "preparing" }
+        : d.state === "refused"
+          ? { kind: "refused" }
+          : { kind: "unavailable" };
+    return { content, state: d.state, wire: d.wire ?? null };
+  };
+  return { pictureOf, scope };
+}
 
 export function CompositionGallery({
   entries,
@@ -51,38 +119,9 @@ export function CompositionGallery({
   empty?: ReactNode;
   headingRef?: RefObject<HTMLHeadingElement | null>;
 }) {
-  const catalog = governor.catalog(a2uiVersion);
-  const [drawn, setDrawn] = useState<Map<string, Drawn>>(new Map());
-  const counter = useRef(0);
-  const plans = entries.map((e) => {
-    const v = cardVersion(e);
-    return { entry: e, plan: cardPlan(v, facts(v)) };
-  });
-  const planKey = plans.map(({ plan }) => `${versionKey(plan.version.id, plan.version.version)}:${plan.state}:${plan.scenario?.id ?? ""}`).join("|");
-
   // Draw each card that may be drawn, one after another, through the canvas's own pipeline under the packaged rules.
-  useEffect(() => {
-    let live = true;
-    const fallback = new Set(wireframeFallbackNames(reference, catalog));
-    void (async () => {
-      for (const { plan } of plans) {
-        if (!plan.draw || !plan.scenario) continue;
-        const k = versionKey(plan.version.id, plan.version.version);
-        const r = await instantiate(governor, plan.version, { surfaceId: surfaceIdFor(plan.version.id, SESSION, ++counter.current), data: plan.scenario.data as never });
-        if (!live) return;
-        const next: Drawn = r.ok ? { state: "shown", instance: r.instance, wire: wireframeLabel(componentsIn(r.instance.messages), fallback) } : { state: "refused" };
-        setDrawn((was) => new Map(was).set(k, next));
-      }
-    })();
-    return () => {
-      live = false;
-    };
-    // The plans are recomputed each render; their key says when what is drawn would change.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [planKey, governor, a2uiVersion, reference]);
-
-  const scope = canvasScopeFor(reference);
-  const registry = registryFor(reference, catalog);
+  const cards = entries.map((entry) => ({ entry, version: cardVersion(entry) }));
+  const { pictureOf, scope } = useCardPictures({ versions: cards.map((c) => c.version), facts, governor, a2uiVersion, reference });
   return (
     <section className="cg" data-testid="composition-gallery" aria-labelledby="cg-title">
       <header className="cg-head">
@@ -99,25 +138,15 @@ export function CompositionGallery({
         empty
       ) : (
         <ul className="cg-grid" aria-label={heading}>
-          {plans.map(({ entry, plan }) => {
-            const v = plan.version;
-            const k = versionKey(v.id, v.version);
-            const d = plan.draw ? (drawn.get(k) ?? { state: "loading" as const }) : { state: plan.state };
+          {cards.map(({ entry, version: v }) => {
+            const d = pictureOf(v);
             const note = thumbNote(d.state);
             return (
               <li key={entry.id} className="cg-card" data-testid={`gallery-card-${entry.id}`}>
                 {/* V6a: the shared Thumbnail, mounted near view. The card's text says what a picture without
                     words cannot: its wireframe tag and its note, so the picture repeats neither. */}
                 <Thumbnail
-                  content={
-                    d.instance
-                      ? { kind: "picture", picture: { catalog, registry, messages: d.instance.messages as unknown[], a2uiVersion, drawingKey: drawingKeyOf(d.instance) } }
-                      : d.state === "loading"
-                        ? { kind: "preparing" }
-                        : d.state === "refused"
-                          ? { kind: "refused" }
-                          : { kind: "unavailable" }
-                  }
+                  content={d.content}
                   className="cg-thumb"
                   scaleClassName="cg-thumb__scale"
                   blankClassName="cg-thumb__blank"
