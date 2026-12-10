@@ -91,11 +91,14 @@ test.describe("A: three places in a project", () => {
     }
     await expect((await showOlderPages(page)).getByRole("button")).toHaveText(["Open Preview", "Open the surface editor"]);
 
-    // Design system opens on Catalog; Governance and Checks are its views.
+    // Design system opens on its components; Rules and Checks are its views. V6c (criterion 8): they are in its own
+    // rail, with no toolbar of views above it.
     await page.getByTestId("nav-design-system").click();
     await expect(page.getByTestId("nav-design-system")).toHaveAttribute("aria-current", "page");
-    await expect(placeBar(page)).toHaveAttribute("data-place", "design-system");
-    await expect(placeBar(page).getByRole("navigation", { name: "Design system views" }).getByRole("button")).toHaveText(["Catalog", "Governance", "Checks"]);
+    await expect(placeBar(page)).toHaveCount(0);
+    const dsRail = page.getByTestId("ds-rail");
+    if (!(await dsRail.isVisible())) await page.getByTestId("ds-toggle-rail").click();
+    for (const [id, words] of [["nav-inventory", "Components"], ["nav-governance", "Rules"], ["nav-validate", "Checks"]] as const) await expect(dsRail.getByTestId(id)).toContainText(words);
     await expect(page.getByTestId("catalog-summary")).toBeVisible();
     await page.getByTestId("nav-governance").click();
     await expect(page.getByTestId("governance-summary")).toBeVisible();

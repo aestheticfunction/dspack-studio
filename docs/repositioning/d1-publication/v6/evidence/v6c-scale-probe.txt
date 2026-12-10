@@ -1,0 +1,42 @@
+V6c: why CI run 48548529660 measured the Button specimen at 1.0017 (limit 1.001).
+A temporary probe (not committed as a test), run locally on the V6c head's experimental build, Chromium, 1440 x 900.
+It measures the shadcn/ui Button specimen as drawn, then with the button forced to CI's width (112.1875 px), then with the
+picture drawn 0.5% above its size. 'oldMeasure' is the test's former rect.width / offsetWidth (offsetWidth is rounded to a
+whole pixel); 'unroundedMeasure' is rect.width against the button's own layout width from getComputedStyle; 'transform'
+is the scale the shared Thumbnail actually applied.
+
+== Output ==
+as drawn here: {"rectWidth":134.84375,"offsetWidth":135,"layoutWidth":134.844,"boxSizing":"border-box","transform":"matrix(1, 0, 0, 1, -147, -109.625)","oldMeasure":0.9988425925925926,"unroundedMeasure":0.9999981460057549}
+at CI's width: {"rectWidth":112.1875,"offsetWidth":112,"layoutWidth":112.188,"boxSizing":"border-box","transform":"matrix(1, 0, 0, 1, -147, -109.625)","oldMeasure":1.0016741071428572,"unroundedMeasure":0.9999955431953507}
+drawn 0.5% above its size: {"rectWidth":112.74847412109375,"offsetWidth":112,"layoutWidth":112.188,"boxSizing":"border-box","transform":"matrix(1.005, 0, 0, 1.005, 0, 0)","oldMeasure":1.0066828046526228,"unroundedMeasure":1.0049958473374492}
+  1 passed (2.6s)
+
+== Probe source ==
+// Temporary probe (not committed): why CI measured the Button specimen at 1.0017.
+import { expect, test } from "./a2ui-version";
+import { newProject, start } from "./v5";
+
+test("probe: the Button specimen's drawn scale, measured three ways", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await start(page);
+  await newProject(page, "Probe", "shadcn");
+  await page.getByTestId("nav-design-system").click();
+  const frame = page.getByTestId("ds-specimen-button");
+  await expect(frame).toHaveAttribute("data-thumbnail-phase", "drawn", { timeout: 20_000 });
+  const measure = () =>
+    frame.evaluate((f) => {
+      const b = f.querySelector("button")!;
+      const r = b.getBoundingClientRect();
+      const cs = getComputedStyle(b);
+      const extra = cs.boxSizing === "border-box" ? 0 : ["paddingLeft", "paddingRight", "borderLeftWidth", "borderRightWidth"].reduce((n, k) => n + parseFloat((cs as any)[k]), 0);
+      const layout = parseFloat(cs.width) + extra;
+      const m = getComputedStyle(f.querySelector(".th__scale")!).transform;
+      return { rectWidth: r.width, offsetWidth: b.offsetWidth, layoutWidth: layout, boxSizing: cs.boxSizing, transform: m, oldMeasure: r.width / b.offsetWidth, unroundedMeasure: r.width / layout };
+    });
+  console.log("as drawn here:", JSON.stringify(await measure()));
+  await frame.evaluate((f) => { (f.querySelector("button") as HTMLElement).style.width = "112.1875px"; });
+  await page.waitForTimeout(500);
+  console.log("at CI's width:", JSON.stringify(await measure()));
+  await frame.evaluate((f) => { (f.querySelector(".th__scale") as HTMLElement).style.transform = "scale(1.005)"; });
+  console.log("drawn 0.5% above its size:", JSON.stringify(await measure()));
+});

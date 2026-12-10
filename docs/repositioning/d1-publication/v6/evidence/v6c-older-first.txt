@@ -1,0 +1,30 @@
+V6c, the older pages at phone width (the documented sideways overflow of the experimental Catalog and Governance pages): the new test in e2e/composer-v6c.spec.ts, run against V6c's experimental build before the containment.
+Expected: fails at 390 px on the catalog table's page, which scrolled 216 px sideways.
+
+
+Running 1 test using 1 worker
+
+[1/1] [composer-experimental] › e2e/composer-v6c.spec.ts:346:3 › V6c: older pages and the frame › at 390 and 320 px the older pages scroll no sideways either: the catalog table's tables scroll in their own named region, the rule editor stacks
+  1) [composer-experimental] › e2e/composer-v6c.spec.ts:346:3 › V6c: older pages and the frame › at 390 and 320 px the older pages scroll no sideways either: the catalog table's tables scroll in their own named region, the rule editor stacks 
+
+    Error: ds-open-catalog-table at 390
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 216
+
+      363 |         await expect(page.getByTestId("place-older")).toBeVisible();
+      364 |         if (ready) await expect(page.getByTestId(ready)).toBeVisible();
+    > 365 |         expect(await sideways(page), `${open} at ${size.width}`).toBe(0);
+          |                                                                  ^
+      366 |         const body = page.getByTestId("place-older-body");
+      367 |         const scrolls = await body.evaluate((b) => b.scrollWidth > b.clientWidth + 1);
+      368 |         if (scrolls) {
+        at e2e/composer-v6c.spec.ts:365:66
+
+    Error Context: test-results/composer-v6c-V6c-older-pag-14003-gion-the-rule-editor-stacks-composer-experimental/error-context.md
+
+
+  1 failed
+    [composer-experimental] › e2e/composer-v6c.spec.ts:346:3 › V6c: older pages and the frame › at 390 and 320 px the older pages scroll no sideways either: the catalog table's tables scroll in their own named region, the rule editor stacks 

@@ -1,23 +1,19 @@
 "use client";
 
 /**
- * V4 (docs/repositioning/d1-publication/v4/ROADMAP.md, section 2): a place's own toolbar, in the page. Design system's
- * views (Catalog, Governance, Checks and, for an agent project, Repository) are reached from here, not from the
- * application bar: a single segmented control where the Compositions toolbar sits in Compositions. It scrolls with the
- * page and is not a second global row.
+ * A place's page, in the shell. V4 gave Design system a segmented bar here (Catalog, Governance, Checks); V6c replaces
+ * it: Design system is one destination with its own rail, stage and Inspector (../design-system/destination.tsx), and
+ * its older pages (the catalog table, the rule editor, the mapper and, for an agent project, Repository) open from the
+ * Technical details at the foot of its rail. On one of them a line says so and leads back to Design system, as on
+ * Build's older pages (Preview and the surface editor, places.ts) a line leads back to Build.
  *
- * Build has no such toolbar (the V5 review, condition V1): its list, stage and Inspector replace Create, Surfaces,
- * Preview and Flows. Those stay routes; Preview and the surface editor open from the Technical details at the foot of
- * Build's list (places.ts, OLDER_PAGES), and on one of them a line says so and leads back to Build.
- *
- * Design system's toolbar also holds Export catalog (V5, criterion 6; export-catalog.tsx).
- *
- * It holds the page below it as well, so the view keeps the page's own width and spacing. Experimental only: the shell
- * swaps it in behind the literal flag, and a default build keeps its page as it was.
+ * Experimental only: the shell swaps it in behind the literal flag, and a default build keeps its pages as they were.
  */
-import type { ReactNode } from "react";
-import { ExportCatalog } from "./export-catalog";
-import { OLDER_PAGES, designSystemViews, placeOf, placeView, returnFromOlder } from "./places";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { GovernanceView } from "../../app/views/governance-view";
+import { InventoryView } from "../../app/views/inventory-view";
+import { DesignSystem } from "../design-system/destination";
+import { DESIGN_SYSTEM_OLDER, DESIGN_SYSTEM_VIEWS, OLDER_PAGES, REPOSITORY_PAGE, placeOf, placeView, returnFromOlder, returnToDesignSystem } from "./places";
 
 export interface PlacePageProps {
   view: string;
@@ -28,43 +24,51 @@ export interface PlacePageProps {
 
 export function PlacePage({ view, agent, onNavigate, children }: PlacePageProps) {
   const place = placeOf(view);
-  const views = place === "design-system" ? designSystemViews(agent) : null;
   const current = placeView(view);
+  // V6c: Design system is one destination with its own rail (../design-system/destination.tsx); V4's segmented bar is
+  // gone. Its older pages keep their routes and lead back to it.
+  if (place === "design-system" && DESIGN_SYSTEM_VIEWS.has(view)) {
+    return (
+      <>
+        <style>{PLACE_CSS}</style>
+        <DesignSystem view={view} agent={agent} onNavigate={onNavigate} />
+      </>
+    );
+  }
+  const dsOlder = place === "design-system" ? ([...DESIGN_SYSTEM_OLDER, REPOSITORY_PAGE].find((p) => p.id === view) ?? null) : null;
   // One of Build's older pages, reached from its Technical details (or a route that links nowhere now, as Flows).
-  const older = place === "build" && current !== "build" ? (OLDER_PAGES.find((p) => p.id === current) ?? { label: "Flows", holds: "" }) : null;
+  const older = place === "build" && current !== "build" ? (OLDER_PAGES.find((p) => p.id === current) ?? { label: "Flows", holds: "" }) : dsOlder;
+  const home = place === "design-system" ? "Design system" : "Build";
   return (
     <>
       <style>{PLACE_CSS}</style>
-      {views && (
-        <div className="pl" data-testid="place-bar" data-place={place}>
-          <div className="pl__in">
-            <nav className="pl__seg" aria-label="Design system views">
-              {views.map((v) => (
-                <button key={v.id} className="pl__opt" aria-current={current === v.id ? "page" : undefined} onClick={() => onNavigate(v.id)} data-testid={v.testId}>
-                  {v.label}
-                </button>
-              ))}
-            </nav>
-            {/* V5 (criterion 6): the catalog is the design system's, so its export is here, on every one of its views. */}
-            {place === "design-system" && <ExportCatalog />}
-          </div>
-        </div>
-      )}
       {older && (
         <div className="pl" data-testid="place-older" data-place={place}>
           <div className="pl__in">
             <p className="pl__older">
-              {older.label} is an older page of Build{older.holds ? <>, kept for what Build does not show yet: {older.holds}.</> : "."}
+              {older.label} is an older page of {home}
+              {older.holds ? (
+                <>
+                  , kept for what {home} does not show yet: {older.holds}.
+                </>
+              ) : (
+                "."
+              )}
             </p>
             <button
               className="pl__back"
               onClick={() => {
-                returnFromOlder(current);
-                onNavigate("build");
+                if (place === "design-system") {
+                  returnToDesignSystem(view);
+                  onNavigate("inventory");
+                } else {
+                  returnFromOlder(current);
+                  onNavigate("build");
+                }
               }}
               data-testid="place-older-back"
             >
-              Back to Build
+              Back to {home}
             </button>
           </div>
         </div>
@@ -74,11 +78,53 @@ export function PlacePage({ view, agent, onNavigate, children }: PlacePageProps)
         // spacing are its panels'.
         children
       ) : (
-        <div className="af-page" style={{ paddingTop: views || older ? "clamp(16px,2.4vw,28px)" : "clamp(20px,3vw,32px)" }}>
-          {children}
+        <div className="af-page" style={{ paddingTop: older ? "clamp(16px,2.4vw,28px)" : "clamp(20px,3vw,32px)" }}>
+          {/* The catalog table and the rule editor are older pages of Design system: no route of the default build. */}
+          {dsOlder ? (
+            <OlderBody label={dsOlder.label}>{view === "catalog-table" ? <InventoryView onOpen={() => onNavigate("component")} /> : view === "rule-editor" ? <GovernanceView /> : children}</OlderBody>
+          ) : (
+            children
+          )}
         </div>
       )}
     </>
+  );
+}
+
+/**
+ * An older page of Design system, held so the page never scrolls sideways (V6.0 criterion 12; at 390 px the catalog
+ * table's tables were 216 px too wide and the rule editor 334 px). What is still wider than the window, a table, scrolls
+ * inside this body instead; only then is the body a named region in the tab order, so the keyboard can scroll it. The
+ * views themselves are the default build's, unchanged.
+ */
+function OlderBody({ label, children }: { label: string; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [scrolls, setScrolls] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => setScrolls(el.scrollWidth > el.clientWidth + 1);
+    measure();
+    const sizes = new ResizeObserver(measure);
+    sizes.observe(el);
+    const changes = new MutationObserver(measure);
+    changes.observe(el, { childList: true, subtree: true });
+    return () => {
+      sizes.disconnect();
+      changes.disconnect();
+    };
+  }, []);
+  return (
+    <div
+      ref={ref}
+      className="pl-body"
+      data-testid="place-older-body"
+      role={scrolls ? "region" : undefined}
+      aria-label={scrolls ? `${label}, scrolls sideways` : undefined}
+      tabIndex={scrolls ? 0 : undefined}
+    >
+      {children}
+    </div>
   );
 }
 
@@ -99,4 +145,13 @@ const PLACE_CSS = `
 .pl__opt:focus-visible { outline: 2px solid var(--green-bright); outline-offset: -2px; }
 @media (max-width: 480px) { .pl__seg { width: 100%; } .pl__opt { flex: 1 1 auto; justify-content: center; min-height: 44px; padding: 0 10px; } .pl__export, .pl__back { min-height: 44px; } }
 @media (forced-colors: active) { .pl__opt[aria-current="page"] { outline: 2px solid CanvasText; outline-offset: -2px; } }
+.pl-body { min-width: 0; overflow-x: auto; padding-inline: 4px; margin-inline: -4px; }
+.pl-body:focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
+/* The rule editor's two columns (intents, then Governance impact) need 704 px; narrower, they stack. Its layout is the
+   default build's inline style, so it is matched by its own first column, the only grid there that sets one. */
+@media (max-width: 800px) { .pl-body section[style*="minmax(420px"] { grid-template-columns: minmax(0, 1fr) !important; } }
+/* Its form rows (two or three fields side by side) shrink with the window, and on a phone the fields stack. */
+.pl-body input, .pl-body select, .pl-body textarea { max-width: 100%; min-width: 0; box-sizing: border-box; }
+.pl-body [style*="grid-template-columns"] > * { min-width: 0; }
+@media (max-width: 520px) { .pl-body div[style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: minmax(0, 1fr) !important; } }
 `;

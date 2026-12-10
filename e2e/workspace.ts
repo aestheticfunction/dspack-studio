@@ -77,7 +77,15 @@ export async function goToView(page: Page, testId: keyof typeof PLACE_OF) {
   const view = page.getByTestId(testId);
   if (await view.isVisible()) return view.click();
   await page.getByTestId(`nav-${PLACE_OF[testId]}`).click();
-  if (PLACE_OF[testId] === "design-system") return view.click();
+  if (PLACE_OF[testId] === "design-system") {
+    // V6c: an experimental build's Design system holds its views in its own rail (`ds-rail`), a sheet on a narrow
+    // screen; the Repository is under the Technical details at the rail's foot. A default build's toolbar shows them.
+    await expect(view.or(page.getByTestId("ds-frame")).first()).toBeVisible();
+    if (!(await view.isVisible()) && (await page.getByTestId("ds-toggle-rail").isVisible()) && !(await page.getByTestId("ds-rail").isVisible())) await page.getByTestId("ds-toggle-rail").click();
+    const older = page.getByTestId("ds-older-pages");
+    if (!(await view.isVisible()) && (await older.isVisible())) await older.locator("summary").click();
+    return view.click();
+  }
   if (testId === "nav-create") return;
   const older = OLDER_PAGE[testId];
   if (!older) throw new Error(`${testId} has no way in from an experimental build's Build (the V5 review, V1)`);

@@ -23,7 +23,9 @@
  *
  * Fitting: a picture is drawn at its site's scale, fit to the frame's width and top-aligned. When what is drawn holds
  * a dialog, the picture is scaled and moved so that the dialog's drawn bounds, its actions included, fit inside the
- * frame, centred over a dimmed page. The bounds are measured from the drawing, never assumed.
+ * frame, centred over a dimmed page. The bounds are measured from the drawing, never assumed. A site that shows one
+ * component at a time (a design system's specimens) may ask for `fit="content"`: what is drawn is then scaled to fill
+ * the frame, never beyond its own size, and centred, so a small control is not a speck in a large frame.
  */
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { Registry } from "@dspack-studio/a2ui-ingest";
@@ -67,6 +69,12 @@ export interface ThumbnailProps {
   style?: CSSProperties;
   /** Further data attributes the site has always set on its frame (`data-state`, `data-showcase-frame`). */
   data?: Record<`data-${string}`, string | undefined>;
+  /**
+   * "width" (the default): drawn at the site's scale, fit to the frame's width and top-aligned. "content": what is
+   * drawn is measured and scaled to fit the frame whole, at most at its own size, and centred. A dialog is framed
+   * whole either way.
+   */
+  fit?: "width" | "content";
 }
 
 /**
@@ -182,7 +190,50 @@ function quieten(root: HTMLElement) {
 
 /* ------------------------------------------------ fitting ------------------------------------------------ */
 
-type Fit = { x: number; y: number; s: number } | null;
+type Fit = { x: number; y: number; s: number; mode: "dialog" | "content" } | null;
+
+/** A box drawn inside `scale`, in its own layout units, whatever transform it is drawn with. */
+type Box = { x: number; y: number; w: number; h: number };
+
+/** The transform that frames `box` (in `scale`'s layout units) whole inside `frame`, centred, never above `cap`. */
+function frameBox(frame: HTMLElement, box: Box, cap: number, mode: "dialog" | "content"): Fit {
+  const fw = frame.clientWidth;
+  const fh = frame.clientHeight;
+  if (!fw || !fh || box.w < 1 || box.h < 1) return null;
+  const pad = Math.max(4, Math.min(fw, fh) * 0.06);
+  const s = Math.min((fw - 2 * pad) / box.w, (fh - 2 * pad) / box.h, cap);
+  return { s, x: (fw - s * box.w) / 2 - s * box.x, y: (fh - s * box.h) / 2 - s * box.y, mode };
+}
+
+/** How far `scale` is drawn from its layout size just now, or 0 when it is not laid out. */
+function drawnScale(scale: HTMLElement): number {
+  const sRect = scale.getBoundingClientRect();
+  return scale.offsetWidth && sRect.width ? sRect.width / scale.offsetWidth : 0;
+}
+
+/**
+ * The transform that fills `frame` with what is drawn in `scale`, at most at its own size: the union of the drawn
+ * elements' bounds, measured from the drawing.
+ */
+function contentFit(frame: HTMLElement, scale: HTMLElement): Fit {
+  const now = drawnScale(scale);
+  if (!now) return null;
+  const sRect = scale.getBoundingClientRect();
+  let l = Infinity;
+  let t = Infinity;
+  let r = -Infinity;
+  let b = -Infinity;
+  for (const el of scale.children) {
+    const rect = el.getBoundingClientRect();
+    if (rect.width < 1 || rect.height < 1) continue;
+    l = Math.min(l, rect.left);
+    t = Math.min(t, rect.top);
+    r = Math.max(r, rect.right);
+    b = Math.max(b, rect.bottom);
+  }
+  if (!Number.isFinite(l)) return null;
+  return frameBox(frame, { x: (l - sRect.left) / now, y: (t - sRect.top) / now, w: (r - l) / now, h: (b - t) / now }, 1, "content");
+}
 
 /**
  * The transform that frames the largest dialog drawn in `scale` whole inside `frame`, or null when nothing drawn is a
@@ -191,26 +242,20 @@ type Fit = { x: number; y: number; s: number } | null;
  */
 function dialogFit(frame: HTMLElement, scale: HTMLElement): Fit {
   const dialogs = [...scale.querySelectorAll<HTMLElement>("[data-thumb-dialog]")];
+  const now = drawnScale(scale);
+  if (!now) return null;
   const sRect = scale.getBoundingClientRect();
-  if (!scale.offsetWidth || !sRect.width) return null;
-  const now = sRect.width / scale.offsetWidth;
-  let best: { x: number; y: number; w: number; h: number } | null = null;
+  let best: Box | null = null;
   for (const d of dialogs) {
     const r = d.getBoundingClientRect();
     if (r.width < 1 || r.height < 1) continue;
     const box = { x: (r.left - sRect.left) / now, y: (r.top - sRect.top) / now, w: r.width / now, h: r.height / now };
     if (!best || box.w * box.h > best.w * best.h) best = box;
   }
-  if (!best) return null;
-  const fw = frame.clientWidth;
-  const fh = frame.clientHeight;
-  if (!fw || !fh) return null;
-  const pad = Math.max(4, Math.min(fw, fh) * 0.06);
-  const s = Math.min((fw - 2 * pad) / best.w, (fh - 2 * pad) / best.h, 1);
-  return { s, x: (fw - s * best.w) / 2 - s * best.x, y: (fh - s * best.h) / 2 - s * best.y };
+  return best ? frameBox(frame, best, 1, "dialog") : null;
 }
 
-const sameFit = (a: Fit, b: Fit) => (a === null || b === null ? a === b : Math.abs(a.x - b.x) < 0.5 && Math.abs(a.y - b.y) < 0.5 && Math.abs(a.s - b.s) < 0.001);
+const sameFit = (a: Fit, b: Fit) => (a === null || b === null ? a === b : a.mode === b.mode && Math.abs(a.x - b.x) < 0.5 && Math.abs(a.y - b.y) < 0.5 && Math.abs(a.s - b.s) < 0.001);
 
 /* ------------------------------------------------ the Thumbnail ------------------------------------------------ */
 
@@ -219,7 +264,7 @@ type Phase = "far" | "queued" | "drawing" | "drawn";
 /** Whether anything has been drawn yet: text, or more than the canvas's own wrappers. */
 const hasDrawn = (scale: HTMLElement) => (scale.textContent ?? "").trim().length > 0 || scale.querySelector("input, textarea, select, svg, img, [data-wire]") !== null;
 
-export function Thumbnail({ content, className, scaleClassName, blankClassName, sentenceClassName, canvas, scope, testId, margin = 160, style, data }: ThumbnailProps) {
+export function Thumbnail({ content, className, scaleClassName, blankClassName, sentenceClassName, canvas, scope, testId, margin = 160, style, data, fit: fitMode = "width" }: ThumbnailProps) {
   const [nearRef, near] = useNear<HTMLDivElement>(margin);
   const frameRef = useRef<HTMLDivElement | null>(null);
   const scaleRef = useRef<HTMLDivElement | null>(null);
@@ -294,7 +339,7 @@ export function Thumbnail({ content, className, scaleClassName, blankClassName, 
       cancelAnimationFrame(frameReq);
       frameReq = requestAnimationFrame(() => {
         const scale = scaleRef.current;
-        const next = scale ? dialogFit(frame, scale) : null;
+        const next = scale ? (dialogFit(frame, scale) ?? (fitMode === "content" ? contentFit(frame, scale) : null)) : null;
         setFit((was) => (sameFit(was, next) ? was : next));
       });
     };
@@ -307,11 +352,17 @@ export function Thumbnail({ content, className, scaleClassName, blankClassName, 
     watch.observe(frame, { subtree: true, childList: true, attributes: true, attributeFilter: ["role", "aria-live", "aria-modal", "tabindex"] });
     const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(refit);
     resize?.observe(frame);
+    // A drawing measured before the design system's font arrives is measured again when it has.
+    let live = true;
+    if (fitMode === "content") void document.fonts?.ready.then(() => live && refit());
     return () => {
+      live = false;
       watch.disconnect();
       resize?.disconnect();
       cancelAnimationFrame(frameReq);
     };
+    // The fit mode is the site's, fixed for the thumbnail's life.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const mounted = phase === "drawing" || phase === "drawn";
@@ -368,7 +419,7 @@ export function Thumbnail({ content, className, scaleClassName, blankClassName, 
       data-thumbnail={kind}
       data-thumbnail-phase={kind === "picture" ? phase : undefined}
       data-mounted={mounted ? "true" : "false"}
-      data-thumb-fit={fit ? "dialog" : undefined}
+      data-thumb-fit={fit ? fit.mode : undefined}
       {...data}
       style={kind === "picture" ? { background: scope.background, ...style } : style}
     >
