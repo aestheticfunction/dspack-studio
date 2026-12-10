@@ -1,0 +1,24 @@
+## 8 overview | Untitled flow / Journey | focus: bw-stop-overview <button> "Overview" top=65 bottom=97 vh=900 | sideways 0
+  stage: Cards Outline + Add a step Review the order 1 Review the order Waiting for its screen Orders The 50 most recent orders Order Customer Status Total 2 Tell the customer the import finished Tell the customer the import finished Example · shadcn/ui Next moves on Compare shipping carriers 3 Compare shipping carriers Waiting for its screen Delete account Delete your account? This will permanently delete your account and all associated data. This action cannot be undone. Cancel Delete account 4 Delete the account Delete the account Example · shadcn/ui Next moves on
+
+## 9 after-reload | Untitled flow / Journey | focus: bw-journey-flow.flow-1 <button> "Untitled flow4 steps" top=201 bottom=255 vh=900 | sideways 0
+  stage: Step 1 of 4 Review the order Review the order Waiting for its screen Review the order Choose a screen… Review the order 1 Review the order Waiting for its screen Orders The 50 most recent orders Order Customer Status Total 2 Tell the customer the import finished Example · shadcn/ui Next moves on Compare shipping carriers 3 Compare shipping carriers Waiting for its screen Delete account Delete your account? This will permanently delete your account and all associated data. This action cannot be undone. Cancel Delete account 4 Delete the account Example · shadcn/ui Next moves on + Add a step
+  inspector: Step 1 in “Untitled flow” Title What happens here Screen Waiting for its screen Choose a screen… Order Move earlier Move later Remove step… Technical details Journey name
+
+## 10 use-form | Expense report submission / Example | focus: bw-use-journey <select> "Untitled flowA new journey" top=293 bottom=327 vh=900 | sideways 0
+  ids: bw-title bw-title-meta bw-list bw-new bw-help bw-journey-flow.flow-1 bw-examples bw-stage bw-use-in-journey bw-make-mine bw-use-form bw-use-journey bw-use-position bw-use-confirm bw-use-cancel bw-artboard bw-inspector bw-screen-name bw-technical
+  form: Use it in a journey The step shows shadcn/ui’s example as it is. To change it, make it your screen first. Journey Untitled flow A new journey As step 1 · before “Review the order” 2 · before “Tell the customer the import finished” 3 · before “Compare shipping carriers” 4 · before “Delete the account” 5 · at the end Add to the journey Cancel
+  journeys: Untitled flow | A new journey
+  positions: 1 · before “Review the order” | 2 · before “Tell the customer the import finished” | 3 · before “Compare shipping carriers” | 4 · before “Delete the account” | 5 · at the end
+
+## 11 used | Untitled flow / Journey | focus: bw-title <h1> "Untitled flow" top=70 bottom=91 vh=900 | sideways 0
+  stage: Step 5 of 5 Expense report submission Merchant Use the name printed on the receipt, not the parent company. Amount in USD Date of purchase Expenses older than 90 days need a manager's note. Reimbursement method Add to the next payroll run Bank transfer within five working days Contractors must choose bank transfer; payroll is unavailable to them. Business purpose Required for anything over $75. Bi
+  inspector: Step 5 Expense report submission · in “Untitled flow” Title What happens here Screen Merchant Use the name printed on the receipt, not the parent company. Amount in USD Date of purchase Expenses older than 90 days need a manager's note. Reimbursement method Add to the next payroll run Bank transfer within five working days Contractors must choose bank transfer; payroll is unavailable to them. Business purpose Required for anything over $75. Billable to a client Billable expenses appear on the client's next invoice. Save draft Submit for approval Expense report submission Example · shadcn/ui · used in 1 journey Choose another screen… Moves on when someone presses “Save draft” “Submit for approval” Order Move earlier Move later Remove step… Technical details Journey name
+  list: New… ? Journeys Untitled flow 5 steps Examples from shadcn/ui (11) Delete account Delete your account? This will permanently delete your account and all associated data. This action cannot be undone. Cancel Delete account Delete account confirmation Example · Destructive action Danger zone Deleting a project removes its environments, deploys, and logs for everyone in the workspace. Deleting Northwind Checkout is perm
+  toast: Added shadcn/ui’s example “Expense report submission” to “Untitled flow” as step 5.
+ERR locator.evaluate: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('bw-used-in').locator('a,button').first()[22m
+
+    at /tmp/claude-0/s/849537705084/scratchpad/r16/scripts/p15.cjs:34:100
+    at async Object.run (/tmp/claude-0/s/849537705084/scratchpad/r16/scripts/lib.cjs:38:60)

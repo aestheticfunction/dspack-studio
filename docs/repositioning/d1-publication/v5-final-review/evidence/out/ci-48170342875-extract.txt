@@ -1,0 +1,11 @@
+2026-12-08T22:01:06.3753728Z   4 skipped
+2026-12-08T22:01:06.3753953Z   109 passed (1.4m)
+2026-12-08T22:01:06.6612034Z > pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+2026-12-08T22:01:47.0311996Z check-default-artifact: 30 files clean of 98 markers
+2026-12-08T22:02:49.1724134Z   81 passed (1.0m)
+2026-12-08T22:05:17.2946730Z   82 passed (2.5m)
+2026-12-08T22:13:05.7192436Z ················V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":1056},"overview":{"mounted":12,"stageElements":1357}},"20":{"strip":{"mounted":6,"stageElements":1123},"overview":{"mounted":20,"stageElements":1894}}},"medians":{"12":{"strip":44.500000000116415,"overview":197.84999999997672},"20":{"strip":46.09999999997672,"overview":258.
+2026-12-08T22:22:15.1569886Z   3 skipped
+2026-12-08T22:22:15.1570145Z   587 passed (16.3m)
+2026-12-08T22:22:53.7213389Z check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+2026-12-08T22:26:17.9259057Z   56 passed (3.4m)

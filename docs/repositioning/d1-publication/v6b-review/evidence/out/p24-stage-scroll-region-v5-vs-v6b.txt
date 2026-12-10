@@ -1,0 +1,4 @@
+V5 adca753 1024×768: title "Team expenses" stage scrolls=true focusable inside=62 axe scrollable-region-focusable: .bw-stage
+V5 adca753 390×844: title "Team expenses" stage scrolls=true focusable inside=62 axe scrollable-region-focusable: .bw-stage
+V6b 4631863 1024×768: title "Team expenses" stage scrolls=true focusable inside=9 axe scrollable-region-focusable: .bw-stage
+V6b 4631863 390×844: title "Team expenses" stage scrolls=true focusable inside=9 axe scrollable-region-focusable: .bw-stage

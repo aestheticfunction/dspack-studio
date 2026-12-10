@@ -1,0 +1,34 @@
+
+after copy keys: {"composer.projects.v1":212,"composer.project.examples.fab5ce59-a6d0-4498-b5cb-f5ab983d3bac":3088}
+stored record: {
+ "key": "composer.project.examples.fab5ce59-a6d0-4498-b5cb-f5ab983d3bac",
+ "record": {
+  "id": "ex.chat-1",
+  "intent": "structured-input",
+  "name": "Team expenses",
+  "prompt": "a form to submit an expense report for approval",
+  "description": "Saved from a demo replay of ex.expense-report-form. It was not generated from a request."
+ },
+ "surfaceBytes": 2842,
+ "topKeys": [
+  "0"
+ ]
+}
+inspector source line: From the shadcn/ui example “Expense report submission”
+second copy proposed name: Expense report submission
+list screens: bw-screen-ex.chat-1=ve draftSubmit for approvalTeam expenses | bw-screen-ex.chat-2=it for approvalExpense report submission
+is Make it my screen offered on my own copy? 0
+call generation=false promptChars=56 "Merchant" ×0 "Use the name printed on the receipt" ×0 demo-replay ×0 "Team expenses" ×0
+call generation=true promptChars=4000 "Merchant" ×2 "Use the name printed on the receipt" ×1 demo-replay ×0 "Team expenses" ×0
+first 600 of generation prompt: [{"role":"user","content":"a form to submit an expense report for approval"},{"role":"assistant","content":"{\"dspackSurface\":\"0.1\",\"system\":\"shadcn/ui\",\"intent\":\"structured-input\",\"root\":{\"component\":\"form\",\"props\":{\"control\":\"form.control\",\"handleSubmit\":\"form.handleSubmit(onSubmit)\"},\"children\":[{\"component\":\"form-field\",\"children\":[{\"component\":\"form-item\",\"children\":[{\"component\":\"form-label\",\"text\":\"Merchant\"},{\"component\":\"form-control\",\"children\":[{\"component\":\"input\",\"props\":{\"type\":\"text\",\"placeholder\":\"Where the exp
+
+replay dialog note: New screen Cancel A screen A journey Model Example replay Claude Haiku (hosted) Open the closest example No model is connected, so Build opens shadcn/ui’s closest example instead of making a screen from your words. Connect a local model in Settings Options Examples Invite people Invite people to Northwind Each person receives an email invitation that expires in seven days. Email addresses Separate addresses with a comma. Up to 20 people per invitation. Role Member — can read and comment Editor —
+replay → Expense report submission / Example
+stage: An example from shadcn/ui. Use it in a journey as it is, or make your own copy to change. Use in a journey… Make it my screen… No model is connected, so this is shadcn/ui’s closest example, not a screen made from your words: “an expense form”. Merchant Use the name printed on the receipt, not the parent company. Amount in USD Date of purchase Expenses older than 90 days need a manager's note. Reimbursement method Add
+bar: (absent)
+inspector: Example Expense report submission Example · from shadcn/ui Used in No journey uses it yet. Technical details
+
+after reload source line: From the shadcn/ui example “Expense report submission”
+
+end keys: {"composer.projects.v1":212,"composer.project.examples.fab5ce59-a6d0-4498-b5cb-f5ab983d3bac":6187}
+project id fab5ce59-a6d0-4498-b5cb-f5ab983d3bac

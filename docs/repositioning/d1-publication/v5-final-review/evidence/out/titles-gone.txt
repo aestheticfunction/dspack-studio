@@ -1,0 +1,2 @@
+e2e/composer-layer-order-workspace.spec.ts :: the comparison does not count a value that changes on its own, under the same order
+e2e/composer-v4.spec.ts :: the bar has Build, Compositions and Design system; Build

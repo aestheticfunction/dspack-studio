@@ -1,0 +1,7 @@
+at 58842760483d40f7e8c28ba465af221c99a1c8b0
+check-default-artifact: 30 files clean of 98 markers
+exit 0
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+exit 0
+check-experimental-deploy: configs and artifact pass
+exit 0

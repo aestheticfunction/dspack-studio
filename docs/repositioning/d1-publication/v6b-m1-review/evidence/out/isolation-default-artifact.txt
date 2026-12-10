@@ -1,0 +1,73 @@
+== before M1 (4631863) (30 files) against after M1 (5884276) (30 files)
+  identical name and bytes: 24
+  differs, same length 10065: 404.html: 70 bytes in 6 runs
+      'xt/static/chunks/webpack-e9bf5a6d3f3a3cd4.js"/><script ' -> 'xt/static/chunks/webpack-12542a63a9ad2ee7.js"/><script '
+      'ic/chunks/webpack-e9bf5a6d3f3a3cd4.js"/><script src="/_next' -> 'ic/chunks/webpack-12542a63a9ad2ee7.js"/><script src="/_next'
+      'xt/static/chunks/webpack-e9bf5a6d3f3a3cd4.js" async="">' -> 'xt/static/chunks/webpack-12542a63a9ad2ee7.js" async="">'
+      'ic/chunks/webpack-e9bf5a6d3f3a3cd4.js" async=""></script><s' -> 'ic/chunks/webpack-12542a63a9ad2ee7.js" async=""></script><s'
+      '1,"0:{\\"P\\":null,\\"b\\":\\"TkUe3y1bJoYX1bvnSHjOO\\",\\"p\\":\\"\\",\\"c\\":[\\"\\"' -> '1,"0:{\\"P\\":null,\\"b\\":\\"NHiB4jfg7Z_Ihj-yd02MY\\",\\"p\\":\\"\\",\\"c\\":[\\"\\"'
+      'ndex\\"}],[\\"$\\",\\"$1\\",\\"PhArnupQkB2Bqj_fronhf\\",{\\"children\\":[[\\"$\\",' -> 'ndex\\"}],[\\"$\\",\\"$1\\",\\"qsFQxtQejbv27Ij8xPRxr\\",{\\"children\\":[[\\"$\\",'
+  same bytes, renamed: _next/static/TkUe3y1bJoYX1bvnSHjOO/_buildManifest.js -> _next/static/NHiB4jfg7Z_Ihj-yd02MY/_buildManifest.js (505)
+  same bytes, renamed: _next/static/TkUe3y1bJoYX1bvnSHjOO/_ssgManifest.js -> _next/static/NHiB4jfg7Z_Ihj-yd02MY/_ssgManifest.js (80)
+  differs, same length 3587: _next/static/chunks/webpack-<hash>.js: 17 bytes in 17 runs
+      'f(l){e.splice(i--,1);var d=n();void 0!==d&&(t=d)}}r' -> 'f(l){e.splice(i--,1);var f=n();void 0!==f&&(t=f)}}r'
+      '--,1);var d=n();void 0!==d&&(t=d)}}return t}})(),r.' -> '--,1);var f=n();void 0!==f&&(t=f)}}return t}})(),r.'
+      'var d=n();void 0!==d&&(t=d)}}return t}})(),r.n=e=>{' -> 'var f=n();void 0!==f&&(t=f)}}return t}})(),r.n=e=>{'
+      'mentsByTagName("script"),d=0;d<c.length;d++){var f=' -> 'mentsByTagName("script"),f=0;f<c.length;f++){var s='
+      'sByTagName("script"),d=0;d<c.length;d++){var f=c[d]' -> 'sByTagName("script"),f=0;f<c.length;f++){var s=c[f]'
+      '"script"),d=0;d<c.length;d++){var f=c[d];if(f.getAt' -> '"script"),f=0;f<c.length;f++){var s=c[f];if(s.getAt'
+      ',d=0;d<c.length;d++){var f=c[d];if(f.getAttribute("' -> ',f=0;f<c.length;f++){var s=c[f];if(s.getAttribute("'
+      ';d<c.length;d++){var f=c[d];if(f.getAttribute("src"' -> ';f<c.length;f++){var s=c[f];if(s.getAttribute("src"'
+      'ength;d++){var f=c[d];if(f.getAttribute("src")==o||' -> 'ength;f++){var s=c[f];if(s.getAttribute("src")==o||'
+      '.getAttribute("src")==o||f.getAttribute("data-webpa' -> '.getAttribute("src")==o||s.getAttribute("data-webpa'
+      '("data-webpack")==t+a){u=f;break}}u||(l=!0,(u=docum' -> '("data-webpack")==t+a){u=s;break}}u||(l=!0,(u=docum'
+      'rc=r.tu(o)),e[o]=[n];var s=(t,r)=>{u.onerror=u.onlo' -> 'rc=r.tu(o)),e[o]=[n];var d=(t,r)=>{u.onerror=u.onlo'
+  differs, same length 7891: index.html: 70 bytes in 6 runs
+      'xt/static/chunks/webpack-e9bf5a6d3f3a3cd4.js"/><script ' -> 'xt/static/chunks/webpack-12542a63a9ad2ee7.js"/><script '
+      'ic/chunks/webpack-e9bf5a6d3f3a3cd4.js"/><script src="/_next' -> 'ic/chunks/webpack-12542a63a9ad2ee7.js"/><script src="/_next'
+      'xt/static/chunks/webpack-e9bf5a6d3f3a3cd4.js" async="">' -> 'xt/static/chunks/webpack-12542a63a9ad2ee7.js" async="">'
+      'ic/chunks/webpack-e9bf5a6d3f3a3cd4.js" async=""></script><s' -> 'ic/chunks/webpack-12542a63a9ad2ee7.js" async=""></script><s'
+      '1,"0:{\\"P\\":null,\\"b\\":\\"TkUe3y1bJoYX1bvnSHjOO\\",\\"p\\":\\"\\",\\"c\\":[\\"\\"' -> '1,"0:{\\"P\\":null,\\"b\\":\\"NHiB4jfg7Z_Ihj-yd02MY\\",\\"p\\":\\"\\",\\"c\\":[\\"\\"'
+      '\\":[null,[\\"$\\",\\"$1\\",\\"8d6lpdBNtTQlcV9ylKz3u\\",{\\"children\\":[[\\"$\\",' -> '\\":[null,[\\"$\\",\\"$1\\",\\"yI0aN9S6OrgW_k_aZ3Vaq\\",{\\"children\\":[[\\"$\\",'
+  differs, same length 4507: index.txt: 42 bytes in 2 runs
+      'style"]\n0:{"P":null,"b":"TkUe3y1bJoYX1bvnSHjOO","p":"","c":["",""],"i":' -> 'style"]\n0:{"P":null,"b":"NHiB4jfg7Z_Ihj-yd02MY","p":"","c":["",""],"i":'
+      'ildren":[null,["$","$1","8d6lpdBNtTQlcV9ylKz3u",{"children":[["$","$Lf"' -> 'ildren":[null,["$","$1","yI0aN9S6OrgW_k_aZ3Vaq",{"children":[["$","$Lf"'
+== main (82a0f39) (30 files) against after M1 (5884276) (30 files)
+  identical name and bytes: 23
+  differs, same length 10065: 404.html: 74 bytes in 4 runs
+      'xt/static/chunks/webpack-ba86b5704e6f8416.js"/><script src="/_next' -> 'xt/static/chunks/webpack-12542a63a9ad2ee7.js"/><script src="/_next'
+      'xt/static/chunks/webpack-ba86b5704e6f8416.js" async=""></script><s' -> 'xt/static/chunks/webpack-12542a63a9ad2ee7.js" async=""></script><s'
+      '1,"0:{\\"P\\":null,\\"b\\":\\"zr8lE9u1oAhc9uqi9q4BX\\",\\"p\\":\\"\\",\\"c\\":[\\"\\"' -> '1,"0:{\\"P\\":null,\\"b\\":\\"NHiB4jfg7Z_Ihj-yd02MY\\",\\"p\\":\\"\\",\\"c\\":[\\"\\"'
+      'ndex\\"}],[\\"$\\",\\"$1\\",\\"dmwx5Sll8Kz5Mivxg5h7g\\",{\\"children\\":[[\\"$\\",' -> 'ndex\\"}],[\\"$\\",\\"$1\\",\\"qsFQxtQejbv27Ij8xPRxr\\",{\\"children\\":[[\\"$\\",'
+  same bytes, renamed: _next/static/zr8lE9u1oAhc9uqi9q4BX/_buildManifest.js -> _next/static/NHiB4jfg7Z_Ihj-yd02MY/_buildManifest.js (505)
+  same bytes, renamed: _next/static/zr8lE9u1oAhc9uqi9q4BX/_ssgManifest.js -> _next/static/NHiB4jfg7Z_Ihj-yd02MY/_ssgManifest.js (80)
+  differs in length: _next/static/chunks/201.<hash>.js: 685262 -> 685531 (+269)
+  differs, same length 3587: _next/static/chunks/webpack-<hash>.js: 33 bytes in 18 runs
+      'f(l){e.splice(i--,1);var d=n();void 0!==d&&(t=d)}}r' -> 'f(l){e.splice(i--,1);var f=n();void 0!==f&&(t=f)}}r'
+      '--,1);var d=n();void 0!==d&&(t=d)}}return t}})(),r.' -> '--,1);var f=n();void 0!==f&&(t=f)}}return t}})(),r.'
+      'var d=n();void 0!==d&&(t=d)}}return t}})(),r.n=e=>{' -> 'var f=n();void 0!==f&&(t=f)}}return t}})(),r.n=e=>{'
+      ':"bc46fd541d8533cf",201:"be964669cd2e5cf8",624:"7674837e33d141af",' -> ':"bc46fd541d8533cf",201:"f6c3c9db82304aba",624:"7674837e33d141af",'
+      'mentsByTagName("script"),d=0;d<c.length;d++){var f=' -> 'mentsByTagName("script"),f=0;f<c.length;f++){var s='
+      'sByTagName("script"),d=0;d<c.length;d++){var f=c[d]' -> 'sByTagName("script"),f=0;f<c.length;f++){var s=c[f]'
+      '"script"),d=0;d<c.length;d++){var f=c[d];if(f.getAt' -> '"script"),f=0;f<c.length;f++){var s=c[f];if(s.getAt'
+      ',d=0;d<c.length;d++){var f=c[d];if(f.getAttribute("' -> ',f=0;f<c.length;f++){var s=c[f];if(s.getAttribute("'
+      ';d<c.length;d++){var f=c[d];if(f.getAttribute("src"' -> ';f<c.length;f++){var s=c[f];if(s.getAttribute("src"'
+      'ength;d++){var f=c[d];if(f.getAttribute("src")==o||' -> 'ength;f++){var s=c[f];if(s.getAttribute("src")==o||'
+      '.getAttribute("src")==o||f.getAttribute("data-webpa' -> '.getAttribute("src")==o||s.getAttribute("data-webpa'
+      '("data-webpack")==t+a){u=f;break}}u||(l=!0,(u=docum' -> '("data-webpack")==t+a){u=s;break}}u||(l=!0,(u=docum'
+  differs, same length 7891: index.html: 74 bytes in 4 runs
+      'xt/static/chunks/webpack-ba86b5704e6f8416.js"/><script src="/_next' -> 'xt/static/chunks/webpack-12542a63a9ad2ee7.js"/><script src="/_next'
+      'xt/static/chunks/webpack-ba86b5704e6f8416.js" async=""></script><s' -> 'xt/static/chunks/webpack-12542a63a9ad2ee7.js" async=""></script><s'
+      '1,"0:{\\"P\\":null,\\"b\\":\\"zr8lE9u1oAhc9uqi9q4BX\\",\\"p\\":\\"\\",\\"c\\":[\\"\\"' -> '1,"0:{\\"P\\":null,\\"b\\":\\"NHiB4jfg7Z_Ihj-yd02MY\\",\\"p\\":\\"\\",\\"c\\":[\\"\\"'
+      '\\":[null,[\\"$\\",\\"$1\\",\\"kO_D9g7gNBYdvascbikFS\\",{\\"children\\":[[\\"$\\",' -> '\\":[null,[\\"$\\",\\"$1\\",\\"yI0aN9S6OrgW_k_aZ3Vaq\\",{\\"children\\":[[\\"$\\",'
+  differs, same length 4507: index.txt: 42 bytes in 2 runs
+      'style"]\n0:{"P":null,"b":"zr8lE9u1oAhc9uqi9q4BX","p":"","c":["",""],"i":' -> 'style"]\n0:{"P":null,"b":"NHiB4jfg7Z_Ihj-yd02MY","p":"","c":["",""],"i":'
+      'ildren":[null,["$","$1","kO_D9g7gNBYdvascbikFS",{"children":[["$","$Lf"' -> 'ildren":[null,["$","$1","yI0aN9S6OrgW_k_aZ3Vaq",{"children":[["$","$Lf"'
+  marker 'parentId': default 7 | experimental 13 | default before M1 7 | main default 7
+  marker 'bw-draft-live': default 0 | experimental 1 | default before M1 0 | main default 0
+  marker 'bw-try-failed': default 0 | experimental 1 | default before M1 0 | main default 0
+  marker 'Another draft of': default 0 | experimental 3 | default before M1 0 | main default 0
+  marker 'bw-draft-source': default 0 | experimental 1 | default before M1 0 | main default 0
+  marker 'no longer here, so the change': default 0 | experimental 1 | default before M1 0 | main default 0
+  marker 'noticeSubject': default 1 | experimental 3 | default before M1 1 | main default 0
+  marker 'refinement': default 21 | experimental 60 | default before M1 21 | main default 21

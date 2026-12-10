@@ -1,0 +1,130 @@
+
+== a. Passed, then passed (named "My expense form", bound to a journey)
+   put-it-into options: No journey | A new last step
+   before:
+      title "My expense form" / Draft · not kept | on stage build-turn-1 "Draft: My expense form" | pill Draft · not kept | outcome Passed every check
+      rows: #1* My expense form
+      note beside the bar: (none)
+      live region: ""
+      Keep it as "My expense form" | Put it into "A new last step" | Keep offered true | change offered true | focus bw-draft-name <input>
+   after Try again:
+      title "My expense form" / Draft · not kept | on stage build-turn-2 "Draft: My expense form, try 2" | pill Draft · not kept | outcome Passed every check
+      rows: #2* My expense form [Try 2] || #1 My expense form
+      note beside the bar: (none)
+      live region: ""
+      Keep it as "My expense form" | Put it into "A new last step" | Keep offered true | change offered true | focus build-turn-2 <article>
+   the first draft, selected again:
+      title "My expense form" / Draft · not kept | on stage build-turn-1 "Draft: My expense form" | pill Draft · not kept | outcome Passed every check
+      rows: #2 My expense form [Try 2] || #1* My expense form
+      note beside the bar: (none)
+      live region: ""
+      Keep it as "My expense form" | Put it into "A new last step" | Keep offered true | change offered true | focus build-turn-1 <article>
+   kept try 2 → toast: Kept “My expense form”, now step “My expense form”. It is one of your screens now, and context the next build learns from.
+   kept the first → toast: Kept “My expense form”, now step “My expense form”. It is one of your screens now, and context the next build learns from.
+   list after both kept: New… ? Journeys Journey with Invite teammates dialog 3 steps Screens Notifications Changes are saved as you make them. Email me when A ticket is assigned to me A customer replies to a ticket I own A production deploy fails Weekly digest Monday morning Friday afternoon Do not send a digest Restore de
+
+== b. Passed, then refused
+   put-it-into options: No journey | A new last step
+   after Try again:
+      title "My expense form" / Draft · not kept | on stage build-turn-1 "Draft: My expense form" | pill Draft · not kept | outcome Passed every check
+      rows: #1* My expense form
+      note beside the bar: Trying again made a draft that did not pass the checks, so it was not added. This draft is unchanged. (role=alert)
+      live region: ""
+      Keep it as "My expense form" | Put it into "A new last step" | Keep offered true | change offered true | focus bw-try-again <button>
+
+== c. Passed, then provider failure
+   put-it-into options: No journey | A new last step
+   after Try again:
+      title "My expense form" / Draft · not kept | on stage build-turn-1 "Draft: My expense form" | pill Draft · not kept | outcome Passed every check
+      rows: #1* My expense form
+      note beside the bar: Trying again made nothing: the model could not make a screen this time. This draft is unchanged. (role=alert)
+      live region: ""
+      Keep it as "My expense form" | Put it into "A new last step" | Keep offered true | change offered true | focus bw-try-again <button>
+   after a second Try again that passes (the note should go, the count should say try 3):
+      title "My expense form" / Draft · not kept | on stage build-turn-3 "Draft: My expense form, try 3" | pill Draft · not kept | outcome Passed every check
+      rows: #3* My expense form [Try 3] || #1 My expense form
+      note beside the bar: (none)
+      live region: ""
+      Keep it as "My expense form" | Put it into "A new last step" | Keep offered true | change offered true | focus build-turn-3 <article>
+
+== d. Refused, then passed
+   before:
+      title "Expense report for approval" / Draft · did not pass | on stage build-turn-1 "Draft: Expense report for approval" | pill Draft · did not pass | outcome Did not pass shadcn/ui’s checks
+      rows: #1* Expense report for approval [Did not pass]
+      note beside the bar: (none)
+      live region: ""
+      Keep it as "(no name field)" | Put it into "(no into field)" | Keep offered false | change offered false | focus build-turn-1 <article>
+   after Try again:
+      title "Expense report for approval" / Draft · not kept | on stage build-turn-2 "Draft: Expense report for approval, try 2" | pill Draft · not kept | outcome Passed every check
+      rows: #2* Expense report for approval [Try 2]
+      note beside the bar: (none)
+      live region: ""
+      Keep it as "Expense report for approval" | Put it into "No journey" | Keep offered true | change offered true | focus build-turn-2 <article>
+
+== e. Not drafted, then another failure, then passed
+   before:
+      title "Not drafted" / Request kept | on stage build-turn-1 "Draft: Expense report for approval" | pill Request kept | outcome (absent)
+      rows: #1* a form to submit an expense report for approval [Not drafted]
+      note beside the bar: (none)
+      live region: ""
+      Keep it as "(no name field)" | Put it into "(no into field)" | Keep offered false | change offered false | focus build-turn-1 <article>
+   after Try again fails again:
+      title "Not drafted" / Request kept | on stage build-turn-1 "Draft: Expense report for approval" | pill Request kept | outcome (absent)
+      rows: #1* a form to submit an expense report for approval [Not drafted]
+      note beside the bar: Trying again made nothing: the model could not make a screen this time. Your request is kept. (role=alert)
+      live region: ""
+      Keep it as "(no name field)" | Put it into "(no into field)" | Keep offered false | change offered false | focus bw-try-again <button>
+   after Try again passes:
+      title "Expense report for approval" / Draft · not kept | on stage build-turn-3 "Draft: Expense report for approval, try 3" | pill Draft · not kept | outcome Passed every check
+      rows: #3* Expense report for approval [Try 3]
+      note beside the bar: (none)
+      live region: ""
+      Keep it as "Expense report for approval" | Put it into "No journey" | Keep offered true | change offered true | focus build-turn-3 <article>
+
+== f. Refused, then refused
+   after Try again:
+      title "Expense report for approval" / Draft · did not pass | on stage build-turn-2 "Draft: Expense report for approval, try 2" | pill Draft · did not pass | outcome Did not pass shadcn/ui’s checks
+      rows: #2* Expense report for approval [Did not pass · Try 2]
+      note beside the bar: (none)
+      live region: ""
+      Keep it as "(no name field)" | Put it into "(no into field)" | Keep offered false | change offered false | focus build-turn-2 <article>
+
+== g. Passed; kept while the retry is still being made; the retry passes
+ERR locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="build-accept-1"]')[22m
+[2m    - locator resolved to <button type="button" aria-disabled="true" data-testid="build-accept-1" class="sh-btn sh-btn--primary">Keep screen</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    58 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not enabled[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at /tmp/claude-0/s/849537705084/scratchpad/r17/scripts/q02.cjs:32:319
+    at async /tmp/claude-0/s/849537705084/scratchpad/r17/scripts/q02.cjs:19:189
+    at async Object.run (/tmp/claude-0/s/849537705084/scratchpad/r17/scripts/lib.cjs:39:60)
+    at async C.cases.<computed> (/tmp/claude-0/s/849537705084/scratchpad/r17/scripts/q02.cjs:19:93)
+ 
+
+== h. Passed; discarded while the retry is still being made; the retry passes
+   discarded, retry still pending:
+      title "Outcomes" / Nothing kept yet | on stage undefined "" | pill (absent) | outcome (absent)
+      rows: (none)
+      note beside the bar: (none)
+      live region: ""
+      Keep it as "(no name field)" | Put it into "(no into field)" | Keep offered false | change offered false | focus bw-new <button>
+   after the retry arrives:
+      title "Outcomes" / Nothing kept yet | on stage undefined "" | pill (absent) | outcome (absent)
+      rows: #2 My expense form [Try 2]
+      note beside the bar: (none)
+      live region: "Another draft of “My expense form” is ready: try 2."
+      Keep it as "(no name field)" | Put it into "(no into field)" | Keep offered false | change offered false | focus bw-new <button>
+EXIT 0

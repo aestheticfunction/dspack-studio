@@ -1,0 +1,18 @@
+
+== Try again settles while: typing the name in the Inspector
+  before: bw-draft-name <input> "" top=588 bottom=623 vh=900
+  after:  build-turn-2 <article> "Draft: Expense cla" top=105 bottom=900 vh=900
+  name field: "Expense cla" | title: Expense cla
+
+== Try again settles while: focus on New… in the list
+  before: bw-new <button> "New…" top=123 bottom=163 vh=900
+  after:  build-turn-2 <article> "Draft: Expense report for approval" top=105 bottom=900 vh=900
+  name field: "Expense report for approval" | title: Expense report for approval
+
+== Try again settles while: reading the draft, focus in its first field
+  before: build-canvas-1 <input> "" top=130 bottom=166 vh=900
+  after:  build-turn-2 <article> "Draft: Expense report for approval" top=105 bottom=900 vh=900
+  name field: "Expense report for approval" | title: Expense report for approval
+
+== Keep draft 2, then at once choose draft 1 in the list
+  stage: Expense report for approval / Draft · not kept | focus: bw-unkept-1 <button> "Expense report for approval" top=201 bottom=236 vh=900

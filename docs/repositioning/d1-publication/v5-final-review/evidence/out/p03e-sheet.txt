@@ -1,0 +1,20 @@
+[0.9.1] moves-on: Moves on when someone presses | “Open full profile” · goes to step 2
+[0.9.1] button: 1 {
+  disabled: false,
+  tag: 'BUTTON',
+  insideSketch: 'Sheet',
+  isSketchItself: false,
+  cls: 'inline-flex items-center justify-center gap-2 whitespace-now',
+  provenance: 'button'
+}
+[0.9.1] after click heading: Step 2 of 2, · Notify | note: (none)
+[1.0] moves-on: Moves on when someone presses | “Open full profile” · goes to step 2
+[1.0] button: 1 {
+  disabled: false,
+  tag: 'BUTTON',
+  insideSketch: 'Sheet',
+  isSketchItself: false,
+  cls: 'inline-flex items-center justify-center gap-2 whitespace-now',
+  provenance: 'button'
+}
+[1.0] after click heading: Step 2 of 2, · Notify | note: (none)

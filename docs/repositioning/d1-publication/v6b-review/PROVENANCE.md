@@ -1,8 +1,9 @@
 # Provenance of this review
 
 This folder is the independent acceptance review of V6b and the complete creative path (pull request #180), preserved
-unedited. Every file here except this one is byte-identical to the review commit. Twenty-four of the review's output
-files never reached the repository; they are listed below with their recorded hashes.
+unedited. Every file here except this one is byte-identical to the review branch: the review commit's files, and
+twenty-four output files the review session left out of that commit and added afterwards (`bace600`), each matching the
+hash the review recorded.
 
 | | |
 |---|---|
@@ -13,18 +14,21 @@ files never reached the repository; they are listed below with their recorded ha
 | Brought onto #180's branch | `git checkout a688afc -- docs/repositioning/d1-publication/v6b-review` on `4631863`, each of the 74 files then checked against the commit's blob, then this file. It travels in a documentation commit of its own, before M1's correction |
 | Decision | **Accepted with its stated conditions** by the product owner. M1 (what Try again repeats and replaces) and the retry's focus are corrected before integration, and their correction goes to a targeted independent acceptance. B1 (the phone toolbar, the review's revised option B) follows the merge and comes before V6c's feature work. B2 (structured provenance as `x-source`) is approved in direction and scheduled after V6, before conversion and Pilot A's save and restore. B3 to B6 and the review's refinements are closed before V6's final acceptance. The decisions are recorded in [../v6/ACCEPTANCE.md](../v6/ACCEPTANCE.md) |
 
-## What is not here
+## Recovered afterwards: the 24 output files
 
-`evidence/SHA256SUMS` lists 96 files. The 72 committed beside it match their recorded hashes (`sha256sum -c`). The other
-24, everything under `evidence/out/`, were never committed: the repository's `.gitignore` ignores every directory
-named `out/` (its third line, for Next.js's build output), so `git add` in the review session passed over them without
-a warning. This is the same loss [../v5-final-review/PROVENANCE.md](../v5-final-review/PROVENANCE.md) records. They
-are not in the review commit or anywhere in the repository's history, and no attempt was made to rebuild them from the
-review session.
+`evidence/SHA256SUMS` lists 96 files. Seventy-two were committed with the review; the other 24, everything under
+`evidence/out/`, were not: the repository's `.gitignore` ignores every directory named `out/` (its third line, for
+Next.js's build output), so `git add` in the review session passed over them without a warning. The V5 final review
+lost its output files the same way ([../v5-final-review/PROVENANCE.md](../v5-final-review/PROVENANCE.md)).
+
+The review session added them, unchanged, in `bace600f9ba38988f7e08f4aa58c0665dd28444e` on the review branch (parent
+`6ca47fb`, the targeted acceptance of M1). They were brought here with `git checkout bace600 -- <each file>` in the
+documentation commit that preserved that targeted review, on the branch after #180's merge (`28cf4cb`). Each blob
+equals `bace600`'s, and `sha256sum -c evidence/SHA256SUMS`, run in this folder, verifies all 96 files against the
+manifest committed with the review (its blob is the same as in the review commit).
 
 They are the raw output the review cites by name (`p10-draft-semantics.txt` for M1, `p19-mobile-chrome.txt` for B1,
-and so on). The review's text states their results, and the scripts that produced them are here. The CI extract can be
-taken again from run 48334898225's log. A copy found later can be checked against these hashes:
+and so on). Their recorded hashes:
 
 | File | SHA-256 recorded in `evidence/SHA256SUMS` |
 |---|---|

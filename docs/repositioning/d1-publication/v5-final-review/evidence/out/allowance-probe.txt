@@ -1,0 +1,21 @@
+
+Running 6 tests using 1 worker
+
+ALLOWANCE P1 named: {"elements":879,"changes":203,"unsettled":[]}
+ALLOWANCE P1 plain: {"elements":879,"changes":203,"unsettled":[]}
+  ✓  1 [probe] › e2e/tmp-r15/allowance.spec.ts:25:1 › P1: as shipped, with and without the name: the same comparison (6.6s)
+ALLOWANCE P2 changes on the list: [{"path":"div>aside#bw-list>details#bw-examples>ul","props":["block-size","border-block-end-color","border-block-start-color","border-bottom-color","border-inline-end-color","border-inline-start-color","border-left-color","border-right-color","border-top-color","color","column-rule-color","height","outline-color","perspective-origin","row-rule-color","text-decoration-color","text-emphasis-color","transform-origin","-webkit-text-fill-color","-webkit-text-stroke-c
+ALLOWANCE P2 unsettled: []
+  ✓  2 [probe] › e2e/tmp-r15/allowance.spec.ts:36:1 › P2: a cascade change on the named list itself is still counted when the list is still (4.0s)
+ALLOWANCE P3 unsettled: [{"path":"div>aside#bw-list>details#bw-examples>ul","named":true,"props":["block-size","height","perspective-origin","transform-origin"],"excluded":["block-size","height","perspective-origin","transform-origin"]}]
+ALLOWANCE P3 changes on the list: [{"props":["border-block-end-color","border-block-start-color","border-bottom-color","border-inline-end-color","border-inline-start-color","border-left-color","border-right-color","border-top-color","color","column-rule-color","outline-color","row-rule-color","text-decoration-color","text-emphasis-color","-webkit-text-fill-color","-webkit-text-stroke-color"]},{"props":["border-block-end-color","border-block-start-color","border-bottom-color","border-inline-end-c
+ALLOWANCE P3 changes on New…: [{"props":["letter-spacing"]}]
+  ✓  3 [probe] › e2e/tmp-r15/allowance.spec.ts:48:1 › P3: the list's height moving on its own, as on CI: only that is left out; a cascade change beside it is counted (3.9s)
+ALLOWANCE P4 error: "compareWithOrder: 1 element(s) moved on its own between the two reads of the shipped order. Only an element named in opts.moving may, and only its size or position:\n  div>aside#bw-list>details#bw-examples>ul: block-size: 38px -> 52px -> 66px; height: 38px -> 5"
+  ✓  4 [probe] › e2e/tmp-r15/allowance.spec.ts:61:1 › P4: without the name, the same moving height is refused (4.5s)
+ALLOWANCE P5 error: "compareWithOrder: 1 element(s) moved on its own between the two reads of the shipped order. Only an element named in opts.moving may, and only its size or position:\n  div>aside#bw-list>details#bw-examples>ul (named as moving): opacity: 0.24 -> 0.26 -> 0.28"
+  ✓  5 [probe] › e2e/tmp-r15/allowance.spec.ts:68:1 › P5: named, but something other than its size or position moves: refused (4.1s)
+ALLOWANCE P6 error: "compareWithOrder: 2 element(s) moved on its own between the two reads of the shipped order. Only an element named in opts.moving may, and only its size or position:\n  div#build-frame>div>aside#bw-list>div: block-size: 42px -> 48px -> 54px; height: 42px -> 48px"
+  ✓  6 [probe] › e2e/tmp-r15/allowance.spec.ts:75:1 › P6: named, and another element moves: refused (4.4s)
+
+  6 passed (28.2s)
