@@ -1,0 +1,30 @@
+What production serves after #180's merge, fetched read-only and compared with a default build of the merge commit's tree (28cf4cb).
+
+served 20 files: 17 byte-identical to the local default build, 1 differ, 2 not in it
+  differs: index.html
+  only served: _next/static/chunks/app/page-7a4e8ecb006f40db.js
+  only served: _next/static/chunks/main-app-392e6a9158150230.js
+check-default-artifact: 20 files clean of 98 markers
+page-7a4e8ecb006f40db.js vs local page-d1f9505654a1b46e.js : differing segments [('},39060:(e,t,n)=>{Promise.resolve().then(n.bind(n,46145))', ''), ('', ',68805:(e,t,n)=>{Promise.resolve().then(n.bind(n,46145))}'), ('39', '688'), ('60', '5')]
+main-app-392e6a9158150230.js vs local main-app-6c76ca6252c03e7d.js : differing segments [('4', '379'), ('82', ''), ('4', '379'), ('82', '')]
+
+The page's entry chunks, read from production:
+{
+ "productionBuildId": null,
+ "scripts": 9,
+ "markerHits": [],
+ "entryChunks": [
+  {
+   "file": "main-app-392e6a9158150230.js",
+   "bytesProd": 530,
+   "bytesLocal": 530,
+   "sameAfterNormalizing": false
+  },
+  {
+   "file": "page-7a4e8ecb006f40db.js",
+   "bytesProd": 3559,
+   "bytesLocal": 3559,
+   "sameAfterNormalizing": false
+  }
+ ]
+}
