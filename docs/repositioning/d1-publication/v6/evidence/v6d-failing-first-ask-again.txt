@@ -1,0 +1,56 @@
+
+Running 2 tests using 2 workers
+
+[1/2] [composer-experimental-a2ui-1.0] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so
+[2/2] [composer-experimental] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so
+  1) [composer-experimental] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 1
+
+      Array [
+        "discovery-refresh",
+    +   "BODY",
+      ]
+
+      127 |     const seen = await watch;
+      128 |     // Focus never leaves Ask again: it is not disabled under the designer's hand (WCAG 2.2 SC 2.4.3).
+    > 129 |     expect(seen.focus).toEqual(["discovery-refresh"]);
+          |                        ^
+      130 |     // While it asks it says so, and it cannot be pressed twice.
+      131 |     expect(seen.words).toContain("Checking… (unavailable)");
+      132 |     await expect(ask).toHaveText("Ask again");
+        at e2e/composer-v6d.spec.ts:129:24
+
+    Error Context: test-results/composer-v6d-V6d-criterion-a9ba8-s-while-it-asks-and-says-so-composer-experimental/error-context.md
+
+
+  2) [composer-experimental-a2ui-1.0] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   "discovery-refresh",
+    +   "BODY",
+      ]
+
+      127 |     const seen = await watch;
+      128 |     // Focus never leaves Ask again: it is not disabled under the designer's hand (WCAG 2.2 SC 2.4.3).
+    > 129 |     expect(seen.focus).toEqual(["discovery-refresh"]);
+          |                        ^
+      130 |     // While it asks it says so, and it cannot be pressed twice.
+      131 |     expect(seen.words).toContain("Checking… (unavailable)");
+      132 |     await expect(ask).toHaveText("Ask again");
+        at e2e/composer-v6d.spec.ts:129:24
+
+    Error Context: test-results/composer-v6d-V6d-criterion-a9ba8-s-while-it-asks-and-says-so-composer-experimental-a2ui-1-0/error-context.md
+
+
+  2 failed
+    [composer-experimental] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so 
+    [composer-experimental-a2ui-1.0] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so 

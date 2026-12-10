@@ -17,8 +17,8 @@ protocol behaviour changes. This file covers:
 |---|---|
 | Based on | `main` at `bbffc92`, #182's merge, plus `e796b9b` (V6c's integration record) |
 | Authorized by | The owner's acceptance of V6c and authorization of V6d (2026-12-10) |
-| Commits | `e57b721`, the tests, written to fail first; `8cd3471`, the code with the test changes it needs; `a9673ad` then `205501a`, and `d684f37` then `efbd536`, a test and then its fix for each Approved for list (section 3); then this record, the screens and the evidence |
-| New | `e2e/composer-v6d.spec.ts` (21 tests, experimental, run at A2UI 0.9.1 and 1.0) and `e2e/composer-local-v6d.spec.ts` (3 tests, local-only) |
+| Commits | `e57b721`, the tests, written to fail first; `8cd3471`, the code with the test changes it needs; `a9673ad` then `205501a`, and `d684f37` then `efbd536`, a test and then its fix for each Approved for list (section 3); `939a516`, this record, the screens and the evidence; then, after exact-head CI, `84cfd91` and `cf5eff4`, a test and then its fix for Ask again (section 3), and this record's update |
+| New | `e2e/composer-v6d.spec.ts` (22 tests, experimental, run at A2UI 0.9.1 and 1.0) and `e2e/composer-local-v6d.spec.ts` (3 tests, local-only) |
 | Edited | Under `apps/composer/experimental/`: `workspace/discovery-panel.tsx`, `workspace/gallery-view.tsx`, `workspace/library.tsx`, `workspace/playground.tsx`, `workspace/connected/panel.tsx`, `workspace/element-inspector.tsx`, `workspace/state-editor.tsx`, `shell/shell-ui.tsx`. The experimental Playwright config (the V6d spec in both A2UI projects) and the local one (its new spec), `e2e/workspace.ts` (a check both V6d specs share), and six places in three existing tests (section 5) |
 | Not built | V6e and the close. B3 to B6, M1's refinements and the first visit's hierarchy keep their places (section 8). F2, C5c, `x-source` provenance, the conversion and portability are not started |
 | Unchanged | The default build. No discovery rule, eligibility evaluation, approval, publication, confirmation, authority, runner, storage record, protocol schema, catalog, emitter, renderer or pin. The connected Agents view (D1.2) and its words |
@@ -85,7 +85,7 @@ The Publish tab reads as the Inspector's other sections do: facts first, as labe
 | # | Criterion | How V6d meets it | Tests |
 |---|---|---|---|
 | 12 | Nothing scrolls sideways at 1440, 1024, 820, 390 | Agents and the Playground measured at each width; the connected Publish tab at 1440 and 390 | "12 at N px…" (four widths); "V6d: the Publish tab at N px…" (local) |
-| 13 | Agents: one sentence, Open per card, More's two items. Playground says Compositions. Connected Publish keeps every word and test; the local isolation step passes | As section 1 | "13: one toolbar holds the title…"; "13: a version agents could use is a card…"; "13: More works by keyboard…"; "13: a version agents can't use yet…"; "13: Agents and the Playground say Compositions…"; "13 at N px: the Sample's Approved for…"; "V6d: Approved for is its facts…" (local); the D1.1b and D1.2 local suites, unchanged |
+| 13 | Agents: one sentence, Open per card, More's two items. Playground says Compositions. Connected Publish keeps every word and test; the local isolation step passes | As section 1 | "13: one toolbar holds the title…"; "13: a version agents could use is a card…"; "13: More works by keyboard…"; "13: a version agents can't use yet…"; "13: Agents and the Playground say Compositions…"; "13 and 26: Ask again keeps keyboard focus…"; "13 at N px: the Sample's Approved for…"; "V6d: Approved for is its facts…" (local); the D1.1b and D1.2 local suites, unchanged |
 | 14 | One Thumbnail; quiet, inert, no dialog roles, near view, four at once, no side effects | Every Agents picture through the shared Thumbnail and the gallery's drawing hook | "14: inert, hidden, quiet, no dialog semantics…"; "14: at 390 px, only the pictures near view are mounted" |
 | 19 | One `h1` per page; the place's name in the bar only | Compositions, the Playground (choosing and running) and Agents | "19: Compositions, the Playground and Agents…" |
 | 26 | axe colour contrast, light and dark | Agents (with a resolution and More open) and the Playground, both appearances, at 1440 and 390; the Publish tab at 1440 and 390 | "26 in dark/light at N px…"; "V6d: the Publish tab at N px…" (local) |
@@ -121,6 +121,16 @@ The Publish tab reads as the Inspector's other sections do: facts first, as labe
   V6d, with short words that fitted, so after V6d the two tabs no longer matched. Each line now spans both columns and
   shares them (a subgrid), in both lists, from one rule in the workspace's stylesheet. Tests failed for this before each
   fix (section 5).
+- **Ask again gave up focus whenever it asked** (found by exact-head CI on `939a516`). Ask again was disabled while
+  discovery ran, and a disabled button gives up focus. Pressing it by keyboard dropped focus to the page; so did the
+  page asking again on its own, which it does whenever the library changes, if Ask again had focus at that moment
+  (WCAG 2.2 SC 2.4.3). CI's A2UI 1.0 pass of "14: … drawing moves nothing" hit the second case: the test focuses Ask
+  again just after opening Agents, and on CI's slower machine the page asked again after that. Locally the same test
+  passed every time, so the test that exposes it deterministically presses Enter on Ask again. The defect predates V6d
+  (the button was disabled the same way on `main`); V6d made it visible by putting Ask again in the page's toolbar and
+  asserting that focus stays put. It is not the V5 deferred focus move scheduled for the close, which is a different
+  mechanism. Ask again now says "Checking…", is marked `aria-disabled` and ignores a second press while it asks, and
+  keeps focus throughout. The criterion 14 test is unchanged. A test failed for this before the fix (section 5).
 - **The Compositions panel's hidden heading repeated the place's name** ("Compositions"). It is "All compositions",
   as the gallery's heading is. The phone sheet it names is still found by the existing test, which matches "Compositions"
   within its name.
@@ -136,10 +146,10 @@ The Publish tab reads as the Inspector's other sections do: facts first, as labe
 
 ## 5. Tests
 
-**Added, experimental** (`e2e/composer-v6d.spec.ts`, 21 tests). Sixteen were written first, against `main`'s code:
+**Added, experimental** (`e2e/composer-v6d.spec.ts`, 22 tests). Sixteen were written first, against `main`'s code:
 13 failed for the reasons expected and 3 passed (the sideways guards at 1440, 1024 and 820, which already held)
-([evidence/v6d-failing-first.txt](evidence/v6d-failing-first.txt)). Five were added later (section 3), three after the
-first full run and two after the screens:
+([evidence/v6d-failing-first.txt](evidence/v6d-failing-first.txt)). Six were added later (section 3): three after the
+first full run, two after the screens and one after exact-head CI:
 
 - "12 at 1280 × 560…" and "12 at 1024 × 560: where the whole window scrolls, the Agents toolbar never sits beneath
   the application bar". Both failed against V6d's earlier build, the toolbar 48 px beneath the bar
@@ -149,9 +159,13 @@ first full run and two after the screens:
 - "13 at 1440 px…" and "13 at 390 px: the Sample's Approved for is one labelled line per A2UI version". Both failed
   against V6d's build before the fix, under both A2UI versions: each label sat above its words, the two lines side by
   side ([evidence/v6d-failing-first-sample-lines.txt](evidence/v6d-failing-first-sample-lines.txt)).
+- "13 and 26: Ask again keeps keyboard focus while it asks, and says so". It presses Enter on Ask again and watches
+  every frame until the answer is back: focus must stay on Ask again, which must say "Checking…" and be marked
+  unavailable meanwhile. It failed against `939a516`'s build under both A2UI versions, focus on the page's body
+  ([evidence/v6d-failing-first-ask-again.txt](evidence/v6d-failing-first-ask-again.txt)), and passes with the fix.
 
 The spec is registered in both A2UI projects (0.9.1 and 1.0), since the Agents page is evaluated per A2UI version; all
-21 pass in each.
+22 pass in each.
 
 **Added, local-only** (`e2e/composer-local-v6d.spec.ts`, 3 tests), registered in the local config. Written first,
 against the local-only build of `main`'s code: the facts-then-actions test failed for the reason expected (an Approve
@@ -174,7 +188,7 @@ build before the fix ([evidence/v6d-failing-first-lines.txt](evidence/v6d-failin
 
 ## 6. Verification
 
-On the final code (`efbd536`), locally:
+On `efbd536`'s code, before exact-head CI, locally:
 
 | Check | Result |
 |---|---|
@@ -186,6 +200,21 @@ On the final code (`efbd536`), locally:
 | Types | `tsc --noEmit` clean |
 | Default build | `check-default-artifact`: "30 files clean of 98 markers". Against `main`'s default build, built in the same worktree from `main`'s experimental sources: 25 of 30 files byte-identical at the same path; the build-id directory's two files are identical under the new id; `index.html`, `404.html` and `index.txt` are the same size and differ only by the build id and one per-build token |
 | Local-only build | `check-experimental-deploy --local-artifact`: "out-local carries all 4 runner markers; out-experimental carries none" |
+
+**After exact-head CI.** CI on `939a516` ([run 48630725417](https://github.com/aestheticfunction/dspack-studio/actions/runs/48630725417))
+passed every check but one test: the experimental step had 724 passed, 1 failed and 3 skipped, the failure being the
+Ask again finding in section 3. On the corrected code (`cf5eff4`), locally:
+
+| Check | Result |
+|---|---|
+| The V6d and discovery specs, both projects | 52 of 52 |
+| The other experimental specs that open Agents (D1.1a, its remediation, D1.3a, the Playground), both projects | 113 passed, 3 skipped (the existing guards for the older protocol version) |
+| The local-only Agents specs (D1.2's, D1.3a's and V6d's) | 16 of 16 |
+| Types | `tsc --noEmit` clean |
+| Default build | `check-default-artifact`: "30 files clean of 98 markers"; against `main`'s, the same result as above |
+| Local-only build | `check-experimental-deploy --local-artifact`: "out-local carries all 4 runner markers; out-experimental carries none" |
+
+The full suites were not re-run locally; exact-head CI on the new head runs them, and is recorded in the pull request.
 
 The protocol checks, the hosted-AI check and the Cloudflare preview run in CI. Nothing was deployed, nothing in
 Cloudflare was changed, the experimental workspace was not activated publicly, and the local runner stayed on loopback
