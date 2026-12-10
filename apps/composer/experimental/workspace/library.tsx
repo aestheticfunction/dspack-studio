@@ -1484,7 +1484,7 @@ export function LibraryWorkspace({
   const withdrawExact = async (ref: CompositionReference): Promise<string | null> => {
     const current = readyRef.current ?? ready;
     const authority = authorityRef.current;
-    if (!current || !authority) return "the Library is not ready";
+    if (!current || !authority) return "Compositions is not ready";
     const v = current.loaded.library.get(ref.composition, ref.version);
     const k = versionKey(ref.composition, ref.version);
     const host = current.hosts.get(k);
@@ -1596,7 +1596,7 @@ export function LibraryWorkspace({
       const declared = definition.actions.find((x) => x.name === a.name);
       const label = controlLabel(instanceForLabels, a.sourceComponentId);
       setLastAction({ name: a.name, label, context: recordable.context, consequential: !!declared?.consequential, ...(message ? { envelope: message.version } : {}) });
-      setAnnounce(`${label ?? sentence(humanize(a.name))}: preview only, nothing runs in the Library.`);
+      setAnnounce(`${label ?? sentence(humanize(a.name))}: preview only, nothing runs in Compositions.`);
     },
     [ready, key, definition, instanceForLabels],
   );
@@ -1737,7 +1737,7 @@ export function LibraryWorkspace({
       <Frame layout={layout} mode={frameMode} top={headerHeight} sample={isSample} open={open}>
         {header}
         <div className="cl-canvas" role="alert">
-          <Empty title="The Library could not start">{failed}</Empty>
+          <Empty title="Compositions could not start">{failed}</Empty>
         </div>
       </Frame>
     );
@@ -2014,9 +2014,10 @@ export function LibraryWorkspace({
       ref={(el) => void (panels.current.library = el)}
     >
       <div className="cl-panel__head">
-        {/* The view switch below is the panel's visible heading; this names the panel (and the phone's sheet). */}
+        {/* The view switch below is the panel's visible heading; this names the panel (and the phone's sheet). V6d
+            (criterion 19): the place's name is in the bar only, so the list is "All compositions", as the gallery's is. */}
         <h2 className="cl-sr" id="cl-library-title">
-          {leftView === "structure" ? "Structure" : "Compositions"}
+          {leftView === "structure" ? "Structure" : "All compositions"}
         </h2>
       <div className="cl-switch" role="group" aria-label="Show in this panel">
         <button className={`cl-switch__opt${leftView === "compositions" ? " cl-switch__opt--on" : ""}`} aria-pressed={leftView === "compositions"} onClick={() => setLeftView("compositions")} data-testid="view-compositions">
@@ -2402,9 +2403,10 @@ export function LibraryWorkspace({
         </p>
       )}
       <div className="cl-vbar__head">
-        <h2 id="cl-canvas-title" className="cl-title" tabIndex={-1} ref={canvasHeading} title={definition.name}>
+        {/* V6d (criterion 19): the version bar's title is the page's one h1; the place's name is in the bar only. */}
+        <h1 id="cl-canvas-title" className="cl-title" tabIndex={-1} ref={canvasHeading} title={definition.name}>
           {definition.name}
-        </h2>
+        </h1>
         {/* V3.5: one menu button names the version on screen, lists every version with its standing, and holds what can
             be done to this version. */}
         <VersionMenu name={definition.name} current={definition.version} rows={versionRows} actions={versionActions} choose={(n) => persist({ ...prefs, version: n, state: null })} buttonRef={versionButton} />
@@ -3395,7 +3397,7 @@ export function LibraryWorkspace({
         {header}
         {/* D1.1a, item 7: the Agents segment replaces the Compositions panel's Agents tab. It is a local evaluation,
             labelled as such: what a simulated agent on this device could use now, never an authority's answer. */}
-        <section className="cl-agents" aria-labelledby="cl-agents-title" data-testid="agents-view">
+        <section className={`cl-agents${connectedOn && connection && cstate ? "" : " cl-agents--page"}`} aria-labelledby="cl-agents-title" data-testid="agents-view">
           {/* D1.2: connected to the local test authority, the segment answers for a group's agents first; this device's
               own evaluation stays, closed, below. The device-only build draws only the evaluation, as before. */}
           {connectedOn && connection && cstate ? (
@@ -3420,18 +3422,9 @@ export function LibraryWorkspace({
                 setFromAgents(`Opened ${compositionName(r.composition) ?? r.composition} v${r.version} from Agents: exactly the version ${why}.`);
               }}
             />
-          ) : (
-            <>
-              <h1 className="cl-h cl-agents__title" id="cl-agents-title">
-                Agents on this device
-              </h1>
-              <p className="cl-dim" data-testid="agents-scope">
-                A local evaluation, from this device&rsquo;s approvals: which versions a simulated agent here could use now. It is not an authority&rsquo;s answer. Nothing is published, and no agent outside this page sees any of it.
-              </p>
-              {/* Approvals are per A2UI version, so the evaluation names the one it is for. */}
-              <p className="cl-agents__protocol">{protocolControl("Evaluated for A2UI")}</p>
-            </>
-          )}
+          ) : null}
+          {/* V6d: on the device-only build, the evaluation is the page itself: its toolbar holds the A2UI version it is
+              for (approvals are per A2UI version) and Ask again; the sentence says what it is. */}
           <DeviceEvaluation connected={connectedOn && !!connection && !!cstate} a2uiVersion={a2uiVersion}>
           <DiscoveryPanel
             last={discoveryLast}
@@ -3467,6 +3460,17 @@ export function LibraryWorkspace({
               const v = ready.loaded.library.get(composition, version);
               if (v) void testInPlayground(v);
             }}
+            pictures={{
+              version: (composition, version) => ready.loaded.library.get(composition, version),
+              facts: (v) => {
+                const check = ready.checks.get("none")?.get(versionKey(v.id, v.version));
+                return { withdrawn: isWithdrawn(v), checksPass: check ? !!check.approval : undefined };
+              },
+              governor: ready.governors.get("none")!,
+              a2uiVersion,
+              reference: binding.referenceId,
+            }}
+            page={connectedOn && connection && cstate ? undefined : { protocol: protocolControl("A2UI") }}
           />
           </DeviceEvaluation>
         </section>
@@ -3480,7 +3484,6 @@ export function LibraryWorkspace({
     return (
       <Frame layout={layout} mode={frameMode} top={headerHeight} sample={isSample} open={open}>
         {header}
-        <h1 className="cl-sr">Interactive Playground</h1>
         {layout === "narrow" && (open.library || open.inspector) && <div className="cl-scrim" aria-hidden="true" onClick={() => closeDrawer(open.library ? "library" : "inspector")} />}
         <PlaygroundView
           layout={layout}
@@ -3623,7 +3626,7 @@ export function LibraryWorkspace({
     <CheckRun.Provider value={checkRun}>
     <Frame layout={layout} mode={frameMode} top={headerHeight} sample={isSample} open={open} paired={paired} dest="library" widths={resizable ? { library: panelWidth.library === null ? null : sizeOf("library"), inspector: panelWidth.inspector === null ? null : sizeOf("inspector") } : undefined}>
       {header}
-      <h1 className="cl-sr">Composition Library</h1>
+      {!bar && <h1 className="cl-sr">Choose a composition</h1>}
       {layout === "narrow" && (open.library || open.inspector) && <div className="cl-scrim" aria-hidden="true" onClick={() => closeDrawer(open.library ? "library" : "inspector")} />}
       {/* The version bar comes first in reading and Tab order (D1.1a, AC14): picker, status and primary action are the
           first stops after the header, whichever panels are open. It sits above the canvas, beside the panels. */}
@@ -4642,7 +4645,6 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
 .cl[data-layout="narrow"] .cl-toolbar__row--examples > .cl-tool { flex: none; padding: 0; }
 .cl[data-layout="narrow"] .cl-toolbar__row--examples > .cl-tool .cl-tool__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .cl[data-layout="narrow"] .cl-toolbar__row--tools .cl-preview-protocol { margin-right: 0; }
-.cl-agents__protocol { margin: 8px 0 12px; }
 .cl-corpus-back { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 /* The approval dialog (D1.1a, item 9): modal, in the workspace's own surface and type. */
 .cl-dialog { width: min(460px, calc(100vw - 32px)); padding: 16px 18px; color: var(--fg-body); background: var(--bg-1); border: 1px solid var(--line); border-top: 2px solid var(--fg-dim); border-radius: 6px; box-shadow: var(--shadow-menu); font-family: var(--sans); font-size: 14px; line-height: 1.5; }
@@ -4652,6 +4654,9 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
 /* The Agents segment, the Corpus's way back, and the Publish panel's details. */
 .cl-agents { grid-column: 1 / -1; min-height: 0; overflow: auto; padding: 16px max(16px, env(safe-area-inset-left)) 32px; }
 .cl-agents > * { max-width: 760px; }
+/* V6d: where the page scrolls as a whole (a phone, a short window), the Agents view is not a scroller of its own, so
+   its pictures mount by their distance from the window, not from a box that holds them all. */
+.cl[data-frame="flow"] .cl-agents { overflow: visible; }
 .cl-agents__title { font-size: 20px; margin: 0 0 4px; }
 .cl-corpus-back { grid-column: 1 / -1; margin: 10px 0 0; padding: 0 max(16px, env(safe-area-inset-left)); }
 .cl-reference { margin-top: 16px; border-top: 1px solid var(--line-soft); padding-top: 12px; }

@@ -30,7 +30,7 @@ export default defineConfig({
     {
       name: "composer-experimental-a2ui-1.0",
       metadata: { a2uiVersion: "1.0" },
-      testMatch: ["composer-playground.spec.ts", "composer-tasks.spec.ts", "composer-withdrawal.spec.ts", "composer-appearance.spec.ts", "composer-interaction.spec.ts", "composer-discovery.spec.ts", "composer-authority.spec.ts", "composer-library.spec.ts", "composer-d11a.spec.ts", "composer-d11a-remediation.spec.ts"],
+      testMatch: ["composer-playground.spec.ts", "composer-tasks.spec.ts", "composer-withdrawal.spec.ts", "composer-appearance.spec.ts", "composer-interaction.spec.ts", "composer-discovery.spec.ts", "composer-authority.spec.ts", "composer-library.spec.ts", "composer-d11a.spec.ts", "composer-d11a-remediation.spec.ts", "composer-v6d.spec.ts"],
     },
   ],
   webServer: [

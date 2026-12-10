@@ -488,7 +488,7 @@ export function PlaygroundView(props: PlaygroundProps) {
   };
   const openRef = (ref: { composition: string; version: number }, title: string, id?: string) => (
     <button className="cl-link pg-open" onClick={() => props.openInLibrary(ref)} data-testid={id ?? "pg-open-library"}>
-      Open {title} v{ref.version} in the Library
+      Open {title} v{ref.version} in Compositions
     </button>
   );
   const stepComposition = (step: string) => task?.steps[step]?.composition ?? task?.steps[step]?.suggest ?? "";
@@ -637,7 +637,7 @@ export function PlaygroundView(props: PlaygroundProps) {
           <section className="pg-cgroup pg-real" aria-labelledby="pg-real-title" data-testid="pg-real">
             <h3 className="pg-ch" id="pg-real-title">Real change on this device</h3>
             <p className="pg-cnote pg-cnote--real">
-              <strong>Withdraw approval on this device.</strong> This is real, not simulated. It withdraws {display.title} in the Library too, and every later run is refused until it is restored there, which needs its checks to pass and your decision. This run will not use it again.
+              <strong>Withdraw approval on this device.</strong> This is real, not simulated. It withdraws {display.title} in Compositions too, and every later run is refused until it is restored there, which needs its checks to pass and your decision. This run will not use it again.
             </p>
             {confirmWithdraw ? (
               <div className="pg-cactions" data-testid="pg-withdraw-confirm">
@@ -710,7 +710,7 @@ export function PlaygroundView(props: PlaygroundProps) {
               {p && !(p.canStart && later.length === 0) && entry?.open ? (
                 <>
                   <button className="cl-tool cl-tool--primary" onClick={() => props.openInLibrary(entry.open!)} data-testid="pg-fix-in-library">
-                    Open {entry.title} v{entry.open.version} in the Library
+                    Open {entry.title} v{entry.open.version} in Compositions
                   </button>
                   {/* R21: this starts the same run as Start; its name says where that run will stop. */}
                   <button className="cl-tool" onClick={() => void begin({ task: t.id, request: t.title })} data-testid={`pg-start-${t.id}`}>
@@ -745,7 +745,7 @@ export function PlaygroundView(props: PlaygroundProps) {
           const v = versions[versions.length - 1];
           return v ? (
             <button className="cl-tool cl-tool--primary" onClick={() => props.openInLibrary({ composition: v.id, version: v.version })} data-testid="pg-fix-in-library">
-              Open {blocked.title} v{v.version} in the Library
+              Open {blocked.title} v{v.version} in Compositions
             </button>
           ) : null;
         })()}
@@ -808,7 +808,7 @@ export function PlaygroundView(props: PlaygroundProps) {
       return (
         <div className="pg-state pg-state--bad" role="status" data-testid="pg-withdrawn">
           <p className="pg-state__title">Approval withdrawn on this device</p>
-          <p className="pg-state__line">This is real, not simulated. {title} is withdrawn in the Library. This run will not use it again, and no other version is used in its place.</p>
+          <p className="pg-state__line">This is real, not simulated. {title} is withdrawn in Compositions. This run will not use it again, and no other version is used in its place.</p>
           <div className="pg-state__actions">
             {openRef(display.reference, vTitle(title), "pg-withdrawn-open")}
             <button className="cl-tool" onClick={restart}>{restartLabel}</button>
@@ -906,9 +906,11 @@ export function PlaygroundView(props: PlaygroundProps) {
     <section className="cl-canvas pg-canvas" aria-labelledby="cl-canvas-title" data-testid="pg-canvas" data-mode={mode}>
       <div className="cl-toolbar pg-toolbar">
         <div className="cl-toolbar__head">
-          <h2 id="cl-canvas-title" className="cl-title" tabIndex={-1} ref={headingRef}>
-            {display ? vTitle(display.title) : "Playground"}
-          </h2>
+          {/* V6d (criterion 19): the toolbar's title is the page's one h1. The place's name is in the bar, so before a
+              screen is shown the title says what the page asks for, or names the task running. */}
+          <h1 id="cl-canvas-title" className="cl-title" tabIndex={-1} ref={headingRef}>
+            {display ? vTitle(display.title) : !session || records.length === 0 ? "Choose a task" : (task?.title ?? "Simulated run")}
+          </h1>
           <div className="cl-toolbar__versions">
             {display && (
               <span className="cl-badge cl-badge--ok" data-testid="pg-version">
@@ -1344,6 +1346,8 @@ const PG_CSS = `
 .pg-chip--bad { border-color: var(--err, #d9826b); }
 .pg-sim { font-size: 12px; color: var(--fg-dim); border: 1px dashed var(--line); border-radius: 4px; padding: 2px 8px; white-space: nowrap; }
 .pg-toolbar { margin-bottom: 8px; }
+/* V6d: the same title size as the Compositions bar and the Agents toolbar. */
+.cl:not([data-layout="narrow"]) .pg-toolbar .cl-title { font-size: 17px; }
 .pg-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; position: relative; }
 .pg-mode { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
 .pg-mode__opt { font: inherit; font-size: 13px; min-height: var(--cl-target); padding: 0 12px; background: transparent; border: 0; color: var(--fg-dim); cursor: pointer; }

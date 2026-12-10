@@ -564,6 +564,8 @@ test.describe("Interactive Playground", () => {
       await openLibrary(page);
       // D1.1a, item 7: the Agents segment, at every width.
       await page.getByTestId("seg-agents").click();
+      // V6d: Test in Playground is in the Agents card's More menu.
+      await page.getByTestId("agents-more-hotel-results-1").click();
       await page.getByTestId("discovery-test-hotel-results-1").click();
       await expect(frame(page)).toHaveAttribute("data-composition", "hotel-results");
       // A run on v1 by choice: v4 came with the sample before it started, so nothing says v4 was approved after (D1.1a).
@@ -646,6 +648,8 @@ test.describe("Interactive Playground", () => {
       await openSample(page);
       await ready(page);
       await page.getByTestId("seg-agents").click();
+      // V6d: Test in Playground is in the Agents card's More menu.
+      await page.getByTestId("agents-more-hotel-results-1").click();
       await page.getByTestId("discovery-test-hotel-results-1").click();
       await expect(frame(page)).toHaveAttribute("data-composition", "hotel-results");
       await expect(frame(page).getByRole("button", { name: /^Choose / })).toHaveCount(3);

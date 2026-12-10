@@ -214,6 +214,46 @@ test.describe("V6d, criterion 14: the Agents cards draw with the shared Thumbnai
   });
 });
 
+/* -------------------------------------------- the sticky application bar -------------------------------------------- */
+
+test.describe("V6d: on a phone the Agents page scrolls beneath the sticky application bar", () => {
+  // Content passes beneath the application bar while the window scrolls (V1.11); what matters is that nothing reached by
+  // keyboard is left there (WCAG 2.2 SC 2.4.11). Every control in the Agents view, reached forwards and then backwards.
+  test("12 and 26 at 390 px: every Agents control reached by keyboard, forwards or backwards, is clear of the bar", async ({ page }) => {
+    await openTheSample(page, { width: 390, height: 844 });
+    await agents(page);
+    await expect(page.getByTestId("app-bar")).toHaveAttribute("data-sticky", "on");
+    await page.locator("#cl-agents-title").focus();
+    const where = () =>
+      page.evaluate(() => {
+        const e = document.activeElement as HTMLElement | null;
+        const view = document.querySelector('[data-testid="agents-view"]')!;
+        if (!e || !view.contains(e)) return null;
+        const bar = document.querySelector('[data-testid="app-bar"]')!.getBoundingClientRect();
+        const r = e.getBoundingClientRect();
+        return { what: e.getAttribute("data-testid") ?? e.tagName, clear: r.top >= bar.bottom - 0.5 && r.bottom <= innerHeight + 0.5 };
+      });
+    const visit = async (key: "Tab" | "Shift+Tab") => {
+      const seen: { what: string; clear: boolean }[] = [];
+      for (let i = 0; i < 80; i++) {
+        await page.keyboard.press(key);
+        const w = await where();
+        if (!w) break;
+        seen.push(w);
+      }
+      return seen;
+    };
+    const forwards = await visit("Tab");
+    expect(forwards.length, "controls reached forwards").toBeGreaterThanOrEqual(12);
+    expect(forwards.filter((w) => !w.clear), "forwards").toEqual([]);
+    // Back from the foot, where the window scrolls up and the bar is above what comes into view.
+    await page.getByTestId("discovery-machine").locator("summary").focus();
+    const backwards = await visit("Shift+Tab");
+    expect(backwards.length, "controls reached backwards").toBeGreaterThanOrEqual(12);
+    expect(backwards.filter((w) => !w.clear), "backwards").toEqual([]);
+  });
+});
+
 /* ------------------------------------------------ 19: headings ------------------------------------------------ */
 
 test.describe("V6d, criterion 19: one h1 per sample page, the toolbar's title", () => {
@@ -242,6 +282,34 @@ test.describe("V6d, criterion 19: one h1 per sample page, the toolbar's title", 
 /* ------------------------------------------------ 12 and 26 ------------------------------------------------ */
 
 test.describe("V6d, criteria 12 and 26: widths and appearances", () => {
+  // Found while diagnosing the A2UI 1.0 run's axe finding: in a wide but short window the whole window scrolls, and the
+  // toolbar, sticky at the window's top, sat beneath the sticky application bar, its controls hidden with whatever was
+  // focused in them (WCAG 2.2 SC 2.4.11). Where the whole window scrolls, the Agents toolbar scrolls with the page.
+  for (const width of [1280, 1024]) {
+    test(`12 at ${width} × 560: where the whole window scrolls, the Agents toolbar never sits beneath the application bar`, async ({ page }) => {
+      await openTheSample(page, { width, height: 560 });
+      await agents(page);
+      await expect(page.locator(".cl")).toHaveAttribute("data-frame", "flow");
+      await expect(page.getByTestId("app-bar")).toHaveAttribute("data-sticky", "on");
+      await page.evaluate(() => window.scrollTo(0, 600));
+      const overlap = () =>
+        page.evaluate(() => {
+          const bar = document.querySelector('[data-testid="app-bar"]')!.getBoundingClientRect();
+          const tools = document.querySelector('[data-testid="agents-toolbar"]')!.getBoundingClientRect();
+          return Math.max(0, Math.min(bar.bottom, tools.bottom) - Math.max(bar.top, tools.top));
+        });
+      await expect.poll(overlap).toBe(0);
+      // Reached by keyboard, Ask again is in view and clear of the bar.
+      await page.getByTestId("discovery-refresh").focus();
+      const clear = await page.evaluate(() => {
+        const bar = document.querySelector('[data-testid="app-bar"]')!.getBoundingClientRect();
+        const ask = document.querySelector('[data-testid="discovery-refresh"]')!.getBoundingClientRect();
+        return ask.top >= bar.bottom && ask.bottom <= innerHeight;
+      });
+      expect(clear).toBe(true);
+    });
+  }
+
   for (const [w, h] of [
     [1440, 900],
     [1024, 768],

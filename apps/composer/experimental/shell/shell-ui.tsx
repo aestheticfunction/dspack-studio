@@ -78,7 +78,11 @@ export interface MenuAction {
   danger?: boolean;
 }
 
-export function ActionMenu({ label, actions, testId, buttonRef }: { label: string; actions: MenuAction[]; testId: string; buttonRef?: (el: HTMLButtonElement | null) => void }) {
+/**
+ * `returnFocus`: choosing an item puts focus back on the menu's button before the item runs (the APG menu button's
+ * pattern), so an item that changes nothing about focus leaves it where the person was; one that moves focus still can.
+ */
+export function ActionMenu({ label, actions, testId, buttonRef, returnFocus = false, className }: { label: string; actions: MenuAction[]; testId: string; buttonRef?: (el: HTMLButtonElement | null) => void; returnFocus?: boolean; className?: string }) {
   const [open, setOpen] = useState(false);
   const own = useRef<HTMLButtonElement | null>(null);
   const menu = useRef<HTMLDivElement | null>(null);
@@ -145,7 +149,7 @@ export function ActionMenu({ label, actions, testId, buttonRef }: { label: strin
     e.preventDefault();
   };
   return (
-    <div className="sh-menu" ref={wrap}>
+    <div className={`sh-menu${className ? ` ${className}` : ""}`} ref={wrap}>
       <button
         ref={(el) => {
           own.current = el;
@@ -177,6 +181,7 @@ export function ActionMenu({ label, actions, testId, buttonRef }: { label: strin
               className={`sh-menu__item${a.danger ? " sh-menu__item--danger" : ""}`}
               onClick={() => {
                 setOpen(false);
+                if (returnFocus) own.current?.focus();
                 a.run();
               }}
               data-testid={a.id}

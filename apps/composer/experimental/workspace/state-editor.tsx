@@ -499,7 +499,7 @@ export function ActionFlow({ definition, editable, edit, inspect }: { definition
   return (
     <>
     <p className="cl-dim" data-testid="action-flow-lead">
-      An action never changes the screen by itself: the agent receives it and answers with data, and that data chooses the next state, by the conditions above. An action sent from a screen that is no longer current is refused. In the Library actions are previewed, never run.
+      An action never changes the screen by itself: the agent receives it and answers with data, and that data chooses the next state, by the conditions above. An action sent from a screen that is no longer current is refused. In Compositions, actions are previewed, never run.
     </p>
     <p className="cl-dim" data-testid="action-flow-intent-note">
       <strong>Intended next</strong> records where you mean an action to lead. It is intent, not behaviour: nothing moves there because of it. An example that reaches the state shows the screen can be reached, not that this action leads to it; that is tested in the Playground.

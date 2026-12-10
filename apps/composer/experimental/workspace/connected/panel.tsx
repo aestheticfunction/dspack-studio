@@ -314,11 +314,14 @@ function ApprovedFor(p: PanelProps & { sha: string; roles: string[]; busy: boole
   const withdrawn = openWithdrawals(state.authority, def.id, v).length > 0;
   const anyApproved = PROTOCOLS.some((x) => approvalOf(state.authority, def.id, v, p.sha, x)?.state === "approved");
   const canWrite = !p.busy && !state.stale && state.pending[`${def.id}@${v}`]?.kind !== "uncertain";
+  const lines = PROTOCOLS.map((line) => ({ line, a: approvalOf(state.authority, def.id, v, p.sha, line) ?? { state: "none" as const } }));
+  // V6d (section 7): the Inspector's grammar, facts first as labelled lines, then actions. Each action names the A2UI
+  // version it is for, so it reads the same away from its line.
+  const steps = lines.filter(({ a }) => a.state !== "approved");
   return (
     <>
       <dl className="cl-kv cl-approvals" data-testid="authority-approval-by-version">
-        {PROTOCOLS.map((line) => {
-          const a = approvalOf(state.authority, def.id, v, p.sha, line) ?? { state: "none" as const };
+        {lines.map(({ line, a }) => {
           const check = state.validations[validationKey({ id: def.id, version: v, sha: p.sha }, line)];
           const words = { approved: "Approved on the authority", withdrawn: "Withdrawn", "needs-recheck": "Rules changed: needs checking again", voided: "Voided: approve again", none: "Not approved" }[a.state];
           return (
@@ -330,21 +333,32 @@ function ApprovedFor(p: PanelProps & { sha: string; roles: string[]; busy: boole
                   {" · "}
                   {check ? `the authority’s checks ${check.ok ? "pass" : "fail"} (this session, ${timeOf(check.at)})` : "the authority’s checks: not held in this session"}
                 </span>
-                {a.state === "withdrawn" ? (
-                  <button className="cl-tool cl-tool--inline" disabled={!canWrite} onClick={() => p.open({ kind: "restore", protocol: line })} data-testid={`restore-${line}`}>
-                    Restore for A2UI {line}…
-                  </button>
-                ) : a.state !== "approved" ? (
-                  <button className="cl-tool cl-tool--inline" disabled={!canWrite} onClick={() => p.open({ kind: "approve", protocol: line, again: a.state === "needs-recheck" })} data-testid={`authority-approve-${line}`}>
-                    Approve for A2UI {line}…
-                  </button>
-                ) : null}
               </dd>
             </div>
           );
         })}
       </dl>
       <p className="cl-dim">Each A2UI version is approved separately. An approval on this device is not shown while connected: it is not the authority’s.</p>
+      {(steps.length > 0 || (!withdrawn && anyApproved)) && (
+        <div className="cl-pub-actions" data-testid="approved-for-actions">
+          {steps.map(({ line, a }) =>
+            a.state === "withdrawn" ? (
+              <button key={line} className="cl-tool" disabled={!canWrite} onClick={() => p.open({ kind: "restore", protocol: line })} data-testid={`restore-${line}`}>
+                Restore for A2UI {line}…
+              </button>
+            ) : (
+              <button key={line} className="cl-tool" disabled={!canWrite} onClick={() => p.open({ kind: "approve", protocol: line, again: a.state === "needs-recheck" })} data-testid={`authority-approve-${line}`}>
+                Approve for A2UI {line}…
+              </button>
+            ),
+          )}
+          {!withdrawn && anyApproved && (
+            <button className="cl-tool" disabled={!canWrite} onClick={() => p.open({ kind: "withdraw" })} data-testid="authority-withdraw">
+              Withdraw approval…
+            </button>
+          )}
+        </div>
+      )}
       {!approver && (
         <div className="cl-eligibility" data-testid="approval-handoff">
           <p className="cl-text">
@@ -363,11 +377,6 @@ function ApprovedFor(p: PanelProps & { sha: string; roles: string[]; busy: boole
           </button>
         </div>
       )}
-      {!withdrawn && anyApproved && (
-        <button className="cl-tool" disabled={!canWrite} onClick={() => p.open({ kind: "withdraw" })} data-testid="authority-withdraw">
-          Withdraw approval…
-        </button>
-      )}
     </>
   );
 }
@@ -382,7 +391,7 @@ function PublishedTo(p: PanelProps & { sha: string; roles: string[]; busy: boole
   return (
     <>
       <p className="cl-dim">From the authority’s publication records{state.readAt ? `, read at ${timeOf(state.readAt)}` : ""}. A record says what is published, not what an agent is offered.</p>
-      <ul className="cl-plain" data-testid="publication-records">
+      <ul className="cl-plain cl-pub-records" data-testid="publication-records">
         {groups.flatMap((g) =>
           PROTOCOLS.map((line) => {
             const live = records.find((r) => r.audienceId === g.audienceId && r.protocolVersion === line && r.state === "live");
@@ -410,9 +419,11 @@ function PublishedTo(p: PanelProps & { sha: string; roles: string[]; busy: boole
       {p.asksPrivate ? (
         <p className="cl-dim" data-testid="publish-private">Not offered for publishing: it asks for a private value.</p>
       ) : approved ? (
-        <button className="cl-tool" disabled={!canWrite || groups.length === 0} onClick={() => p.open({ kind: "publish", protocol: p.protocol })} data-testid="authority-publish">
-          Publish to an agent group for A2UI {p.protocol}…
-        </button>
+        <div className="cl-pub-actions">
+          <button className="cl-tool" disabled={!canWrite || groups.length === 0} onClick={() => p.open({ kind: "publish", protocol: p.protocol })} data-testid="authority-publish">
+            Publish to an agent group for A2UI {p.protocol}…
+          </button>
+        </div>
       ) : (
         <p className="cl-dim">Publishing for A2UI {p.protocol} needs v{v} approved for A2UI {p.protocol} on the authority first.</p>
       )}
@@ -828,6 +839,11 @@ export const CONNECTED_CSS = `
 [data-scope="local-runner"] .cl-head__sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .cl-record { display: inline-block; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--fg-dim); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; margin-right: 4px; }
 .cl-tool--inline { margin-left: 8px; min-height: 32px; }
+/* V6d (section 7): the Publish tab's sections read as the Inspector's others do, facts first as labelled lines, then a
+   row of actions. A record keeps its own Stop publishing…, at the end of its line. */
+.cl-pub-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 4px; }
+.cl-pub-records { display: grid; gap: 6px; margin: 8px 0; }
+.cl-pub-records > li { line-height: 1.5; }
 .cl-agents-ask { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin: 8px 0; }
 .cl-agents-ask label, .cl-field { display: grid; gap: 4px; font-size: 13px; color: var(--fg-dim); }
 .cl-field { margin: 8px 0 12px; }
@@ -845,6 +861,7 @@ export const CONNECTED_CSS = `
 .cl-status--checks-fail .cl-status__dot { background: var(--err, #d9826b); }
 @media (max-width: 899px) {
   .cl-tool--inline { min-height: 44px; }
+  .cl-pub-actions .cl-tool { min-height: 44px; }
   .cl-voices > div { grid-template-columns: 1fr; gap: 2px; }
 }
 `;

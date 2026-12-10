@@ -26,7 +26,7 @@ export default defineConfig({
     contextOptions: { reducedMotion: "reduce" },
     trace: "off",
   },
-  projects: [{ name: "composer-local", testMatch: ["composer-local.spec.ts", "composer-local-agents.spec.ts", "composer-local-d13a.spec.ts"] }],
+  projects: [{ name: "composer-local", testMatch: ["composer-local.spec.ts", "composer-local-agents.spec.ts", "composer-local-d13a.spec.ts", "composer-local-v6d.spec.ts"] }],
   webServer: [
     {
       command: `pnpm --filter composer-runner start -- --product-port ${PRODUCT_PORT} --harness-port ${HARNESS_PORT}`,
