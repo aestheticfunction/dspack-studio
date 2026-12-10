@@ -116,8 +116,11 @@ export function DiscoveryPanel({
   const Group = page ? "h2" : "h4";
   const Name = page ? "h3" : "h5";
 
+  // While it asks, Ask again says so and cannot be pressed twice, but it is never disabled: a disabled button gives up
+  // focus, so a keyboard press, or the page asking again on its own after a change, would drop the designer's focus to
+  // the page (WCAG 2.2 SC 2.4.3).
   const refreshButton = (
-    <button className="cl-tool" onClick={() => void refresh()} disabled={busy} data-testid="discovery-refresh">
+    <button className="cl-tool" onClick={() => void (busy || refresh())} aria-disabled={busy || undefined} data-testid="discovery-refresh">
       {busy ? "Checking…" : "Ask again"}
     </button>
   );
@@ -284,6 +287,7 @@ export const DISCOVERY_CSS = `
 .ag-toolbar__title:focus { outline: none; }
 .ag-toolbar__title:focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
 .ag-toolbar__end { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
+.cl-discovery .cl-tool[aria-disabled="true"] { opacity: 0.6; cursor: progress; }
 .ag-toolbar .cl-preview-protocol { margin: 0; }
 .ag-stage { box-sizing: border-box; max-width: 1180px; margin: 0 auto; padding: 16px max(24px, env(safe-area-inset-right, 0px)) 48px max(24px, env(safe-area-inset-left, 0px)); display: grid; gap: 20px; min-width: 0; }
 .cl[data-layout="narrow"] .ag-stage { padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); gap: 16px; }
