@@ -16,7 +16,7 @@
 import type { Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./a2ui-version";
-import { openSample } from "./workspace";
+import { openSample, unlinedApprovals } from "./workspace";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"];
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
@@ -174,6 +174,24 @@ test.describe("V6d, criterion 13: Agents in the shell", () => {
 });
 
 /* ------------------------------------------------ 14: one Thumbnail ------------------------------------------------ */
+
+/*
+ * The Sample's own Publish tab holds the same Approved for facts as the connected one (composer-local-v6d.spec.ts): one
+ * line per A2UI version, its label beside its words, one line under the other. Found in V6d's screens: each line had been
+ * one cell of the list's two columns, so the two lines sat side by side.
+ */
+test.describe("V6d, criterion 13: the Sample's Approved for reads as the connected one does", () => {
+  for (const [width, height] of [[1440, 900], [390, 844]] as const) {
+    test(`13 at ${width} px: the Sample's Approved for is one labelled line per A2UI version`, async ({ page }) => {
+      await openTheSample(page, { width, height });
+      if (!(await page.getByTestId("tabpanel-publish").isVisible())) await page.getByTestId("version-status").click();
+      const list = page.getByTestId("tabpanel-publish").getByTestId("approval-by-version");
+      await expect(list).toBeVisible();
+      await expect(list.locator(":scope > div")).toHaveCount(2);
+      expect(await unlinedApprovals(list), "labelled lines").toEqual([]);
+    });
+  }
+});
 
 test.describe("V6d, criterion 14: the Agents cards draw with the shared Thumbnail", () => {
   test("14: inert, hidden, quiet, no dialog semantics; near view only, at most four at once; drawing moves nothing", async ({ page }) => {

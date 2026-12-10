@@ -9,7 +9,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { APIRequestContext, Locator, Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
-import { chooseVersion, openSample } from "./workspace";
+import { chooseVersion, openSample, unlinedApprovals } from "./workspace";
 
 const HARNESS = "http://127.0.0.1:4518";
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
@@ -51,31 +51,6 @@ async function openV4(page: Page) {
   await expect(page.getByTestId("connected-panel")).toBeVisible();
 }
 
-/**
- * The Approved for facts as labelled lines: each A2UI version's label and words share one row, the rows are stacked, and
- * the words of every row have the same width (found in V6d's own screens: the two lines sat side by side, the second
- * squeezed to a few characters a line). Returns what differs from that, empty when it holds.
- */
-const unlined = (facts: Locator) =>
-  facts.evaluate((dl) => {
-    const rows = [...dl.querySelectorAll(":scope > div")].map((d) => {
-      const t = d.querySelector("dt")!.getBoundingClientRect();
-      const v = d.querySelector("dd")!.getBoundingClientRect();
-      return { line: d.getAttribute("data-a2ui"), t, v };
-    });
-    const wrong: string[] = [];
-    if (rows.length !== 2) wrong.push(`${rows.length} lines`);
-    for (const r of rows) {
-      if (Math.abs(r.t.top - r.v.top) > 2) wrong.push(`${r.line}: words not beside the label`);
-      if (r.v.left < r.t.right) wrong.push(`${r.line}: words not after the label`);
-    }
-    for (let i = 1; i < rows.length; i++) {
-      if (rows[i].t.top < Math.max(rows[i - 1].t.bottom, rows[i - 1].v.bottom) - 0.5) wrong.push(`${rows[i].line}: beside ${rows[i - 1].line}, not below it`);
-      if (Math.abs(rows[i].v.width - rows[0].v.width) > 1) wrong.push(`${rows[i].line}: words ${Math.round(rows[i].v.width)} px wide, ${rows[0].line}'s ${Math.round(rows[0].v.width)} px`);
-    }
-    return wrong;
-  });
-
 /** Whether `later` comes after `earlier` in reading order. */
 const follows = async (earlier: Locator, later: Locator) => {
   const other = await later.elementHandle();
@@ -103,7 +78,7 @@ test("V6d: Approved for is its facts, as labelled lines, then its actions; every
   await expect(facts.getByTestId("authority-checks-1.0")).toContainText("the authority’s checks");
   // Facts only: nothing among the labelled lines is a control.
   await expect(facts.locator("button, a[href], input, select, textarea, summary")).toHaveCount(0);
-  expect(await unlined(facts), "labelled lines").toEqual([]);
+  expect(await unlinedApprovals(facts), "labelled lines").toEqual([]);
 
   // Then the actions, with the same words and steps.
   const approve = section.getByTestId("authority-approve-1.0");
@@ -146,7 +121,7 @@ for (const width of [1440, 390]) {
     const panel = page.getByTestId("connected-panel");
     const over = await panel.evaluate((el) => el.scrollWidth - el.clientWidth);
     expect(over).toBeLessThanOrEqual(0);
-    expect(await unlined(page.getByTestId("authority-approval-by-version")), "labelled lines").toEqual([]);
+    expect(await unlinedApprovals(page.getByTestId("authority-approval-by-version")), "labelled lines").toEqual([]);
     if (width === 390) {
       const small = await page.getByTestId("connected-approved-for").locator("button:visible").evaluateAll((els) =>
         els.map((b) => ({ t: (b.textContent ?? "").trim(), r: b.getBoundingClientRect() })).filter((x) => x.r.height < 44 || x.r.width < 44).map((x) => `${x.t} ${Math.round(x.r.width)}×${Math.round(x.r.height)}`),
