@@ -661,6 +661,10 @@ test.describe("V5-4: Walk through", () => {
     await page.getByTestId("bw-mode-walk").click();
     await page.getByTestId("bw-walkbar").getByRole("button", { name: "Next" }).click();
     await expect(walkHeading(page)).toContainText("Step 2");
+    // Next moves focus to the step's heading two frames later; wait for it before focusing a control, or the move can
+    // land after this test's focus and take it (CI run 48554525577). The V6 close stops a deferred move overriding a
+    // newer focus change in the application itself.
+    await expect(walkHeading(page)).toBeFocused();
     // An open menu, select or dialog inside the artboard handles Escape itself, and says so (defaultPrevented).
     const restore = walkBoard(page).getByRole("button", { name: "Restore defaults" });
     await restore.evaluate((el) => el.addEventListener("keydown", (e) => e.key === "Escape" && e.preventDefault(), { once: true }));
