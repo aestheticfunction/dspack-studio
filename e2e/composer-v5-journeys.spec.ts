@@ -492,9 +492,8 @@ test.describe("V5-3: what moves a step on", () => {
     await page.reload();
     await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
     expect((await stepIn(page, id, "flow.moves", "queue")).advanceOn).toEqual(["continue"]);
-    await page.getByTestId("bw-journey-flow.moves").click();
-    await strip(page).focus();
-    await page.keyboard.press("ArrowRight");
+    // V6e (O5): the reload brings the journey back on the step that was selected, step 2.
+    await expect(line(page)).toContainText("Step 2 of 3");
     await expect(stale).toContainText("“Continue” is no longer on this screen.");
     await stale.getByRole("button", { name: "Remove “Continue”" }).click();
     await expect(stale).toHaveCount(0);

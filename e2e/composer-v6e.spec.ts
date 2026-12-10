@@ -121,7 +121,9 @@ test.describe("V6e: long journeys", () => {
     await expect(status).toHaveText("Moved to step 1 of 20.");
     await expect(page.getByTestId("bw-step-earlier")).toHaveAttribute("aria-disabled", "true");
     expect(await focusedTestId(page)).toBe("bw-step-earlier");
-    await page.getByTestId("bw-step-earlier").click();
+    // Pressed again where it cannot go earlier (by the keyboard: Playwright will not click an aria-disabled button).
+    await page.keyboard.press("Enter");
+    expect(await focusedTestId(page)).toBe("bw-step-earlier");
     expect(await order(page, id, "flow.long-20")).toEqual(["s18", ...ids(20).filter((s) => s !== "s18")]);
     await page.getByTestId("bw-step-later").click();
     await expect(status).toHaveText("Moved to step 2 of 20.");
@@ -278,7 +280,8 @@ test.describe("V6e: long journeys", () => {
       return cards.findIndex((c) => c.offsetTop !== cards[0]!.offsetTop);
     });
     expect(across).toBeGreaterThan(1);
-    await expect(live).toContainText(`now step ${1 + across} of 12`);
+    // One row down from the first place; where that is the card's own place (step 5), it says so instead.
+    await expect(live).toContainText(across === 4 ? "back at step 5, where it was" : `now step ${1 + across} of 12`);
     await page.keyboard.press("Escape");
     // The banner's buttons do it by pointer: Cancel and Put it here.
     await move.click();
