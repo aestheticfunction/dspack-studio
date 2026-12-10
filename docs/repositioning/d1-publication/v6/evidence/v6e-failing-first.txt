@@ -1,0 +1,51 @@
+V6e's failing-first runs, against main's code (e256f46) with V6e's tests (5c74a50) only.
+
+== Unit: model.test.ts
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  experimental/shell/journeys/model.test.ts > reordering > moves step 18 to step 2 of 20 in one move, keeping every step's own fields
+ FAIL  experimental/shell/journeys/model.test.ts > reordering > moves forward and backward across several positions, to the first and the last
+ FAIL  experimental/shell/journeys/model.test.ts > reordering > leaves the journey as it is for the same position, or one outside it
+ FAIL  experimental/shell/journeys/model.test.ts > reordering > reads a typed position, and refuses one outside the journey with its range
+ FAIL  experimental/shell/journeys/model.test.ts > reordering > says where a moving step would go, and where it went
+      Tests  5 failed | 39 passed (44)
+
+== Unit: place.test.ts and storage.test.ts
+ FAIL  experimental/shell/journeys/place.test.ts [ experimental/shell/journeys/place.test.ts ]
+Error: Cannot find module './place' imported from '/home/user/v5/apps/composer/experimental/shell/journeys/place.test.ts'
+Caused by: Error: Failed to load url ./place (resolved id: ./place) in /home/user/v5/apps/composer/experimental/shell/journeys/place.test.ts. Does the file exist?
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  experimental/workspace/storage.test.ts > schema versioning and recovery > a journey's place holds the journey's id, its step's id and position, and nothing else (V6e, O5)
+      Tests  1 failed | 19 passed (20)
+
+== Browser: e2e/composer-v6e.spec.ts, composer-experimental project (excerpt as kept)
+    Error: expect(locator).toBeVisible() failed
+    Error: element(s) not found
+    > 95 |     await expect(position).toBeVisible();
+      96 |     await expect(page.getByTestId("bw-step-position-where")).toHaveText("Step 18 of 20");
+      98 |     await expect(field).toHaveAttribute("inputmode", "numeric");
+    Error: locator.fill: Test timeout of 60000ms exceeded.
+      145 |       await expect(error).toHaveText("Enter a step from 1 to 20.");
+      146 |       await expect(field).toHaveAttribute("aria-invalid", "true");
+    Error: locator.fill: Test timeout of 60000ms exceeded.
+      189 |       await expect(page.getByTestId("bw-step-position-status")).toHaveText(`Moved to step ${n} of ${n}.`);
+    Error: locator.fill: Test timeout of 60000ms exceeded.
+    Error: expect(locator).toHaveAccessibleName(expected) failed
+    Error: element(s) not found
+      231 |     await expect(card(page, "s9")).toHaveAttribute("aria-selected", "true");
+    > 233 |     await expect(move).toHaveAccessibleName("Move step 9…");
+      235 |     await expect(live).toHaveAttribute("aria-live", "polite");
+    Error: expect(locator).toHaveAttribute(expected) failed
+      330 |     await expect(page.getByTestId("bw-overview-moving")).toHaveCount(0);
+    > 332 |     await expect(card(page, "s3")).toHaveAttribute("data-drop", "before");
+      333 |     await expect(page.getByTestId("bw-overview-live")).toHaveText("Step 10, moving: now step 3 of 12, before “Step 3 title”.");
+    Error: expect(locator).toHaveAccessibleName(expected) failed
+    Error: element(s) not found
+    > 369 |       await expect(move).toHaveAccessibleName("Move step 9 to…");
+      372 |       await expect(field).toBeFocused();
+    Error: expect(received).toEqual(expected) // deep equality
+      423 |         expect(c.earlier + c.later + c.whole, `${width} px, step ${at + 1}`).toBe(20);
+      424 |         if (at === 0) expect(c.shownEarlier).toBeNull();
+    Error: locator.fill: Test timeout of 60000ms exceeded.
+    Error: locator.fill: Test timeout of 60000ms exceeded.
+    Error: locator.fill: Test timeout of 60000ms exceeded.
+  11 failed
