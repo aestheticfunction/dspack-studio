@@ -1,0 +1,51 @@
+[1440-light] first-visit: axe clean | sideways 0 | theme null
+[1440-light] new-dialog: axe clean | sideways 0 | theme null
+   dialog focus: build-prompt <textarea> "Describe the screen" top=174 bottom=260 vh=900
+[1440-light] draft: axe clean | sideways 0 | theme null
+[1440-light] second-draft: axe clean | sideways 0 | theme null
+   second draft: Draft · did not pass | why: Why it can’t be kept Button carries text Why this rule exists: A Button's own text is its only accessible-name channel in this contract — aria-label is not among its declared props — so a Button emitted without text reaches the user as a control announced as nothing but "button". On a confirmation that is the difference between Cancel and the destructive action. It still breaks shadcn/ui’s rules f
+[1440-light] kept-screen: axe clean | sideways 0 | theme null
+[1440-light] example: axe clean | sideways 0 | theme null
+[1024-light] first-visit: axe clean | sideways 0 | theme null
+[1024-light] new-dialog: axe clean | sideways 0 | theme null
+   dialog focus: build-prompt <textarea> "Describe the screen" top=166 bottom=252 vh=768
+[1024-light] draft: axe clean | sideways 0 | theme null
+[1024-light] second-draft: axe clean | sideways 0 | theme null
+   second draft: Draft · did not pass | why: Why it can’t be kept Button carries text Why this rule exists: A Button's own text is its only accessible-name channel in this contract — aria-label is not among its declared props — so a Button emitted without text reaches the user as a control announced as nothing but "button". On a confirmation that is the difference between Cancel and the destructive action. It still breaks shadcn/ui’s rules f
+[1024-light] kept-screen: axe scrollable-region-focusable×1: .bw-stage | sideways 0 | theme null
+[1024-light] example: axe clean | sideways 0 | theme null
+[820-light] first-visit: axe clean | sideways 0 | theme null
+[820-light] new-dialog: axe clean | sideways 0 | theme null
+   dialog focus: build-prompt <textarea> "Describe the screen" top=191 bottom=276 vh=1180
+[820-light] draft: axe clean | sideways 0 | theme null
+[820-light] draft-inspector: axe clean | sideways 0 | theme null
+[820-light] second-draft: axe clean | sideways 0 | theme null
+   second draft: Draft · did not pass | why: Why it can’t be keptButton carries text Why this rule exists: A Button's own text is its only accessible-name channel in this contract — aria-label is not among its declared props — so a Button emitted without text reaches the user as a control announced as nothing but "button". On a confirmation that is the difference between Cancel and the destructive action.It still breaks shadcn/ui’s rules for
+[820-light] kept-screen: axe clean | sideways 0 | theme null
+[820-light] example: axe clean | sideways 0 | theme null
+[390-light] first-visit: axe clean | sideways 0 | theme null
+[390-light] new-dialog: axe clean | sideways 0 | theme null
+   dialog focus: build-prompt <textarea> "Describe the screen" top=212 bottom=297 vh=844
+[390-light] draft: axe clean | sideways 0 | theme null
+[390-light] draft-inspector: axe clean | sideways 0 | theme null
+[390-light] second-draft: axe clean | sideways 0 | theme null
+   second draft: Draft · did not pass | why: Why it can’t be keptButton carries text Why this rule exists: A Button's own text is its only accessible-name channel in this contract — aria-label is not among its declared props — so a Button emitted without text reaches the user as a control announced as nothing but "button". On a confirmation that is the difference between Cancel and the destructive action.It still breaks shadcn/ui’s rules for
+[390-light] kept-screen: axe scrollable-region-focusable×1: .bw-stage | sideways 0 | theme null
+[390-light] example: axe clean | sideways 0 | theme null
+[1024-dark] first-visit: axe clean | sideways 0 | theme null
+[1024-dark] new-dialog: axe clean | sideways 0 | theme null
+   dialog focus: build-prompt <textarea> "Describe the screen" top=166 bottom=252 vh=768
+[1024-dark] draft: axe clean | sideways 0 | theme null
+[1024-dark] second-draft: axe clean | sideways 0 | theme null
+   second draft: Draft · did not pass | why: Why it can’t be kept Button carries text Why this rule exists: A Button's own text is its only accessible-name channel in this contract — aria-label is not among its declared props — so a Button emitted without text reaches the user as a control announced as nothing but "button". On a confirmation that is the difference between Cancel and the destructive action. It still breaks shadcn/ui’s rules f
+[1024-dark] kept-screen: axe scrollable-region-focusable×1: .bw-stage | sideways 0 | theme null
+[1024-dark] example: axe clean | sideways 0 | theme null
+[820-dark] first-visit: axe clean | sideways 0 | theme null
+[820-dark] new-dialog: axe clean | sideways 0 | theme null
+   dialog focus: build-prompt <textarea> "Describe the screen" top=191 bottom=276 vh=1180
+[820-dark] draft: axe clean | sideways 0 | theme null
+[820-dark] draft-inspector: axe clean | sideways 0 | theme null
+[820-dark] second-draft: axe clean | sideways 0 | theme null
+   second draft: Draft · did not pass | why: Why it can’t be keptButton carries text Why this rule exists: A Button's own text is its only accessible-name channel in this contract — aria-label is not among its declared props — so a Button emitted without text reaches the user as a control announced as nothing but "button". On a confirmation that is the difference between Cancel and the destructive action.It still breaks shadcn/ui’s rules for
+[820-dark] kept-screen: axe clean | sideways 0 | theme null
+[820-dark] example: axe clean | sideways 0 | theme null

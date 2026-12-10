@@ -1,0 +1,26 @@
+files main 30 v5 30
+byte-identical, same path: 24
+byte-identical under another path: 2
+   ('_next/static/K4mCCghkk01uNkkSBXnIk/_buildManifest.js', '_next/static/o3SH6Z9ghv_1ZeDHHm9JR/_buildManifest.js')
+   ('_next/static/K4mCCghkk01uNkkSBXnIk/_ssgManifest.js', '_next/static/o3SH6Z9ghv_1ZeDHHm9JR/_ssgManifest.js')
+remaining main: [('404.html', 10065), ('_next/static/chunks/webpack-3ed67f01d154927d.js', 3587), ('index.html', 7891), ('index.txt', 4507)]
+remaining v5: [('404.html', 10065), ('_next/static/chunks/webpack-f695cd0a3125d841.js', 3587), ('index.html', 7891), ('index.txt', 4507)]
+build ids set() set()
+404.html -> 404.html equal after normalising build id and runtime name: False 10065 10065
+   first difference at 4350 b'script><script>self.__next_f.push([1,"0:{\\"P\\":null,\\"b\\":\\"K4mCCghkk01uNkkSBXnIk\\",\\"p\\":\\"\\",\\"c\\":[\\"\\",\\"_not-found\\' ||| b'script><script>self.__next_f.push([1,"0:{\\"P\\":null,\\"b\\":\\"o3SH6Z9ghv_1ZeDHHm9JR\\",\\"p\\":\\"\\",\\"c\\":[\\"\\",\\"_not-found\\'
+_next/static/chunks/webpack-3ed67f01d154927d.js -> _next/static/chunks/webpack-f695cd0a3125d841.js equal after normalising build id and runtime name: False 3587 3587
+   first difference at 501 b'o.splice(c--,1):(l=!1,a<u&&(u=a));if(l){e.splice(i--,1);var f=n();void 0!==f&&(t=f)}}return t}})(),r.n=e=>{var t=e&&e.__' ||| b'o.splice(c--,1):(l=!1,a<u&&(u=a));if(l){e.splice(i--,1);var d=n();void 0!==d&&(t=d)}}return t}})(),r.n=e=>{var t=e&&e.__'
+index.html -> index.html equal after normalising build id and runtime name: False 7891 7891
+   first difference at 3726 b'script><script>self.__next_f.push([1,"0:{\\"P\\":null,\\"b\\":\\"K4mCCghkk01uNkkSBXnIk\\",\\"p\\":\\"\\",\\"c\\":[\\"\\",\\"\\"],\\"i\\":f' ||| b'script><script>self.__next_f.push([1,"0:{\\"P\\":null,\\"b\\":\\"o3SH6Z9ghv_1ZeDHHm9JR\\",\\"p\\":\\"\\",\\"c\\":[\\"\\",\\"\\"],\\"i\\":f'
+index.txt -> index.txt equal after normalising build id and runtime name: False 4507 4507
+   first difference at 1078 b'/static/css/bd69822ffaa2e6c5.css","style"]\n0:{"P":null,"b":"K4mCCghkk01uNkkSBXnIk","p":"","c":["",""],"i":false,"f":[[["' ||| b'/static/css/bd69822ffaa2e6c5.css","style"]\n0:{"P":null,"b":"o3SH6Z9ghv_1ZeDHHm9JR","p":"","c":["",""],"i":false,"f":[[["'
+404.html equal once the build id and the runtime file name are normalised: False
+index.html equal once the build id and the runtime file name are normalised: False
+index.txt equal once the build id and the runtime file name are normalised: False
+webpack runtime: same length True ; differing bytes 13 [(501, 'f', 'd'), (516, 'f', 'd'), (522, 'f', 'd'), (1770, 'f', 'd'), (1774, 'f', 'd'), (1785, 'f', 'd'), (1794, 'd', 'f'), (1798, 'f', 'd'), (1804, 'd', 'f'), (1830, 'd', 'f'), (1869, 'd', 'f'), (3379, 'f', 'd')]
+404.html same length True ; equal apart from the build id and the runtime chunk hash: False ; occurrences 3 3
+index.html same length True ; equal apart from the build id and the runtime chunk hash: False ; occurrences 3 3
+index.txt same length True ; equal apart from the build id and the runtime chunk hash: False ; occurrences 1 1
+404.html differing spans: [('3ed67f01d154927d', 'f695cd0a3125d841'), ('3ed67f01d154927d', 'f695cd0a3125d841'), ('K4mCCghkk01uNkkSBXnIk', 'o3SH6Z9ghv_1ZeDHHm9JR'), ('jQyngWSoRjNjFLYnV_uKL', 'BS2nk9dXQpcSe7SOyQ2AD')]
+index.html differing spans: [('3ed67f01d154927d', 'f695cd0a3125d841'), ('3ed67f01d154927d', 'f695cd0a3125d841'), ('K4mCCghkk01uNkkSBXnIk', 'o3SH6Z9ghv_1ZeDHHm9JR'), ('8CUwO2vwL2Hz9NLpZMlNT', 'u896W_DPZHsCb7ZKs5Z7z')]
+index.txt differing spans: [('K4mCCghkk01uNkkSBXnIk', 'o3SH6Z9ghv_1ZeDHHm9JR'), ('8CUwO2vwL2Hz9NLpZMlNT', 'u896W_DPZHsCb7ZKs5Z7z')]

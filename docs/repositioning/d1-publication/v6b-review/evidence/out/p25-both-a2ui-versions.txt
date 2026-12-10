@@ -1,0 +1,31 @@
+
+=== A2UI 0.9.1 | session flag: null
+ex.invite-teammates-dialog: Passed every check | 10 named things | wire note: (absent)
+   pressed "Invite people" → open: dialog:Invite people to Northwind | focus: build-canvas-1 <textarea> "" top=327 bottom=405 vh=900
+   Escape → dialogs open 0 | draft still on stage: true | focus: build-canvas-1 <button> "Invite people" top=174 bottom=210 vh=900
+ex.expense-report-form: Passed every check | 18 named things | wire note: (absent)
+   pressed "Submit for approval" → note: 
+ex.notification-preferences: Passed every check | 17 named things | wire note: (absent)
+ex.delete-account-confirmation: Passed every check | 6 named things | wire note: (absent)
+   pressed "Delete account" → open: alertdialog:Delete your account? | focus: build-canvas-4 <button> "Delete account" top=199 bottom=235 vh=900
+   Escape → dialogs open 1 | draft still on stage: true | focus: build-canvas-4 <button> "Delete account" top=199 bottom=235 vh=900
+ex.project-workspace-panels: Passed every check | 1 named things | wire note: (absent)
+
+=== A2UI 1.0 | session flag: 1.0
+ex.invite-teammates-dialog: Passed every check | 10 named things | wire note: (absent)
+   pressed "Invite people" → open: dialog:Invite people to Northwind | focus: build-canvas-1 <textarea> "" top=327 bottom=405 vh=900
+   Escape → dialogs open 0 | draft still on stage: true | focus: build-canvas-1 <button> "Invite people" top=174 bottom=210 vh=900
+ex.expense-report-form: Passed every check | 18 named things | wire note: (absent)
+   pressed "Submit for approval" → note: 
+ex.notification-preferences: Passed every check | 17 named things | wire note: (absent)
+ex.delete-account-confirmation: Passed every check | 6 named things | wire note: (absent)
+   pressed "Delete account" → open: alertdialog:Delete your account? | focus: build-canvas-4 <button> "Delete account" top=199 bottom=235 vh=900
+   Escape → dialogs open 1 | draft still on stage: true | focus: build-canvas-4 <button> "Delete account" top=199 bottom=235 vh=900
+ex.project-workspace-panels: Passed every check | 1 named things | wire note: (absent)
+
+=== differences between the versions
+ex.invite-teammates-dialog: outcome same; named things 10 vs 10; only 0.9.1: []; only 1.0: []; open ["dialog:Invite people to Northwind"] vs ["dialog:Invite people to Northwind"]; shown same
+ex.expense-report-form: outcome same; named things 18 vs 18; only 0.9.1: []; only 1.0: []; open undefined vs undefined; shown same
+ex.notification-preferences: outcome same; named things 17 vs 17; only 0.9.1: []; only 1.0: []; open undefined vs undefined; shown same
+ex.delete-account-confirmation: outcome same; named things 6 vs 6; only 0.9.1: []; only 1.0: []; open ["alertdialog:Delete your account?"] vs ["alertdialog:Delete your account?"]; shown same
+ex.project-workspace-panels: outcome same; named things 1 vs 1; only 0.9.1: []; only 1.0: []; open undefined vs undefined; shown same

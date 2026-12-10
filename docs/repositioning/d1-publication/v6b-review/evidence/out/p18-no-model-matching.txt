@@ -1,0 +1,29 @@
+"Delete my account"                            → Delete account confirmation
+"delete"                                       → none: 
+"Delete a photo"                               → none: 
+"a confirmation"                               → none: 
+"confirm deleting something"                   → none: 
+"an order"                                     → Orders table loading state
+"review an order"                              → none: 
+"the orders table"                             → Orders table loading state
+"orders"                                       → Orders table loading state
+"a table of support tickets"                   → Support ticket queue
+"ticket queue"                                 → Support ticket queue
+"project"                                      → Project workspace panels
+"project settings"                             → none: 
+"invite people"                                → none: 
+"a sign up form"                               → none: 
+"expense"                                      → Expense report submission
+"submit an expense report"                     → Expense report submission
+"notification settings"                        → Notification preferences
+"email preferences"                            → none: 
+"a dashboard with revenue charts"              → none: 
+"a page that compares three pricing plans"     → none: 
+"customer"                                     → none: 
+"import customers from a file"                 → Import run status
+"loading"                                      → none: 
+"help"                                         → none: 
+"x"                                            → none: 
+"   "                                          → (button disabled)
+"Liste der Bestellungen"                       → none: 
+"delete the project and the account"           → none: 

@@ -1,0 +1,42 @@
+
+[390×844 shadcn dark] bar {"t":734,"b":844,"l":16,"r":374} pos=static/sticky inView=true | art {"t":217,"b":1015,"l":16,"r":374} visible above bar=517px (61%) | toast {"t":655,"b":717,"l":75,"r":315} | docH 844 sideways 0
+   buttons: Try again 107×44 | Discard 98×44 | Keep screen 129×44
+   focus walk: 8 controls, 2 covered/off-screen {"tag":"TEXTAREA:","t":697,"b":795,"barT":734,"barB":844,"under":true,"off":false,"hitOk":false} {"tag":"BUTTON:Submit for approva","t":670,"b":706,"barT":734,"barB":844,"under":false,"off":false,"hitOk":false}
+   at the end: art bottom 717 bar top 734 → last content clear of the bar
+   axe: no violations
+
+[360×740 shadcn dark] bar {"t":630,"b":740,"l":16,"r":344} pos=static/sticky inView=true | art {"t":217,"b":1015,"l":16,"r":344} visible above bar=413px (56%) | toast {"t":551,"b":613,"l":60,"r":300} | docH 740 sideways 0
+   buttons: Try again 97×44 | Discard 88×44 | Keep screen 119×44
+   focus walk: 8 controls, 2 covered/off-screen {"tag":"BUTTON:Save draft","t":585,"b":621,"barT":630,"barB":740,"under":false,"off":false,"hitOk":false} {"tag":"BUTTON:Submit for approva","t":566,"b":602,"barT":630,"barB":740,"under":false,"off":false,"hitOk":false}
+   at the end: art bottom 613 bar top 630 → last content clear of the bar
+   axe: no violations
+
+[320×568 shadcn dark] bar {"t":1066,"b":1228,"l":16,"r":304} pos=static/static inView=false | art {"t":239,"b":1049,"l":16,"r":304} visible above bar=329px (58%) | toast {"t":327,"b":389,"l":40,"r":280} | docH 1228 sideways 0
+   buttons: Try again 141×44 | Discard 131×44 | Keep screen 288×44
+   focus walk: 8 controls, 2 covered/off-screen {"tag":"BUTTON:Save draft","t":322,"b":358,"barT":434,"barB":596,"under":false,"off":false,"hitOk":false} {"tag":"BUTTON:Submit for approva","t":361,"b":397,"barT":425,"barB":587,"under":false,"off":false,"hitOk":false}
+   at the end: art bottom 389 bar top 406 → last content clear of the bar
+   axe: no violations
+
+[640×512 shadcn dark] bar {"t":942,"b":1002,"l":16,"r":624} pos=static/static inView=false | art {"t":199,"b":925,"l":16,"r":624} visible above bar=313px (61%) | toast {"t":373,"b":435,"l":200,"r":440} | docH 1002 sideways 0
+   buttons: Try again 88×40 | Discard 79×40 | Keep screen 110×40
+   focus walk: 8 controls, 3 covered/off-screen {"tag":"INPUT:","t":407,"b":443,"barT":929,"barB":989,"under":false,"off":false,"hitOk":false} {"tag":"TEXTAREA:","t":369,"b":467,"barT":687,"barB":747,"under":false,"off":false,"hitOk":false} {"tag":"BUTTON:Submit for approva","t":384,"b":420,"barT":452,"barB":512,"under":false,"off":false,"hitOk":false}
+   at the end: art bottom 435 bar top 452 → last content clear of the bar
+   axe: no violations
+
+[844×390 shadcn dark] bar {"t":912,"b":972,"l":42,"r":802} pos=static/static inView=false | art {"t":160,"b":895,"l":42,"r":802} visible above bar=230px (59%) | toast {"t":251,"b":313,"l":302,"r":542} | docH 972 sideways 0
+   buttons: Try again 88×40 | Discard 79×40 | Keep screen 110×40
+   focus walk: 8 controls, 2 covered/off-screen {"tag":"INPUT:","t":285,"b":321,"barT":885,"barB":945,"under":false,"off":false,"hitOk":false} {"tag":"BUTTON:Submit for approva","t":258,"b":294,"barT":330,"barB":390,"under":false,"off":false,"hitOk":false}
+   at the end: art bottom 313 bar top 330 → last content clear of the bar
+   axe: no violations
+
+[1024×768 shadcn dark] bar {"t":708,"b":768,"l":16,"r":668} pos=static/sticky inView=true | art {"t":151,"b":893,"l":16,"r":668} visible above bar=557px (73%) | toast {"t":629,"b":691,"l":759,"r":1000} | docH 768 sideways 0
+   buttons: Try again 88×40 | Discard 79×40 | Keep screen 110×40
+   focus walk: 8 controls, 0 covered/off-screen 
+   at the end: art bottom 691 bar top 708 → last content clear of the bar
+   axe: no violations
+
+[1440×900 shadcn dark] bar {"t":840,"b":900,"l":310,"r":1070} pos=static/sticky inView=true | art {"t":151,"b":893,"l":310,"r":1070} visible above bar=689px (77%) | toast {"t":761,"b":823,"l":1175,"r":1416} | docH 900 sideways 0
+   buttons: Try again 88×40 | Discard 79×40 | Keep screen 110×40
+   focus walk: 8 controls, 0 covered/off-screen 
+   at the end: art bottom 823 bar top 840 → last content clear of the bar
+   axe: no violations

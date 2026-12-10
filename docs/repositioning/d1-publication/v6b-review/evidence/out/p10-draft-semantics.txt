@@ -1,0 +1,47 @@
+
+== a. Try again on a draft made by Ask for a change: what is asked of the model?
+  after change: Expense report for approval / Draft · not kept | caption: You asked to change it: “add a field for the cost centre” | outcome: Passed every check | first field label: Merchant
+  rows: #2 Expense report for approval || #1 Expense report for approval
+  calls made by Try again: 2 | plan call prompt: [{"role":"user","content":"add a field for the cost centre"}]
+  generation prompt tail: ,\"text\":\"Required for anything over $75.\"},{\"component\":\"form-message\"}]}]},{\"component\":\"form-field\",\"children\":[{\"component\":\"form-item\",\"children\":[{\"component\":\"form-label\",\"text\":\"Billable to a client\"},{\"component\":\"form-control\",\"children\":[{\"component\":\"checkbox\",\"props\":{\"name\":\"billable\"}}]},{\"component\":\"form-description\",\"text\":\"Billable expenses appear on the client's next invoice.\"},{\"component\":\"form-message\"}]}]},{\"component\":\"button\",\"props\":{\"variant\":\"outline\"},\"text\":\"Save draft\"},{\"component\":\"button\",\"text\":\"Submit for approval\"}]}}"},{"role":"user","content":"A preference-settings surface."}]
+  after Try again: Expense report for approval / Draft · not kept | caption: You asked for “add a field for the cost centre” | outcome: Passed every check | first field label: A ticket is assigned to me
+  rows: #3 Expense report for approval || #1 Expense report for approval
+  failed note: (absent)
+
+== b. Try again, passed -> passed: is the first draft still anywhere?
+  before: My expense form / Draft · not kept | caption: You asked for “a form to submit an expense report for approval” | outcome: Passed every check | first field label: Merchant | rows: #1 My expense form
+  after: My expense form / Draft · not kept | caption: You asked for “a form to submit an expense report for approval” | outcome: Passed every check | first field label: A ticket is assigned to me | rows: #2 My expense form | name field: My expense form | note: (absent) | focus: build-turn-2 <article> "Draft: My expense form" top=105 bottom=900 vh=900
+  any undo/restore control: 1
+
+== c. Try again, passed -> refused: the wording
+  after: My expense form / Draft · not kept | caption: You asked for “a form to submit an expense report for approval” | outcome: Passed every check | first field label: A ticket is assigned to me | rows: #2 My expense form
+  note: Trying again did not make a better draft: the new draft did not pass the checks either. This draft is unchanged. | role: alert
+
+== d. Ask for a change, provider down: what stays?
+  after: Not drafted / Request kept | caption: You asked to change it: “make the title say Welcome” | outcome: (absent) | first field label: (absent) | rows: #4 make the title say WelcomeNot drafted || #2 My expense form
+  stage words: Request kept You asked to change it: “make the title say Welcome” Not drafted The model could not make a screen this time, so nothing was drafted. Your request is kept: try again. You asked for make the title say Welcome Nothing was drafted. Try again Discard
+  change box now: "(absent)"
+  Try again on the failed change:
+    My expense form / Draft · not kept | caption: You asked for “make the title say Welcome” | outcome: Passed every check | first field label: Merchant | rows: #5 My expense form || #2 My expense form | gen prompt tail: lable expenses appear on the client's next invoice.\"},{\"component\":\"form-message\"}]}]},{\"component\":\"button\",\"props\":{\"variant\":\"outline\"},\"text\":\"Save draft\"},{\"component\":\"button\",\"text\":\"Submit for approval\"}]}}"},{"role":"user","content":"A structured-input surface."}]
+
+== e. Two drafts kept under one name; an empty name; a name an existing screen has
+  toast: Kept “Expenses”. It is one of your screens now, and context the next build learns from.
+  name error shown before Keep: 0
+  toast: Kept “Expenses”. It is one of your screens now, and context the next build learns from. | notice: (absent)
+  stored: 
+  list: MerchantUse the name printed on the receipt, not the parent company.Amount in USDDate of purchaseExpenses older than 90 days need a manager's note.Reimbursement methodAdd to the next payroll runBank transfer within five working daysContractors must choose bank transfer; payroll is unavailable to them.Business purposeRequired for anything over $75.Billable to a clientBillable expenses appear on the client's next invoice.Save draftSubmit for approvalExpenses || NotificationsChanges are saved as you make them.Email me whenA ticket is assigned to meA customer replies to a ticket I ownA production deploy failsWeekly digestMonday morningFriday afternoonDo not send a digestRestore defaultsExpenses
+  empty name kept as: an expense claim | toast: Kept “an expense claim”. It is one of your screens now, and context the next build learns from.
+
+== j. A second request while one is drafting; Try again / Change / Keep while busy
+  drafting: Settings for which notifications I get / Drafting… | rows: #2 Settings for which notifications I getDrafting… || #1 Expense report for approval | stop control: 0
+  back on draft 1 while 2 drafts: try-again aria-disabled= null | disabled= false | change button disabled= true true
+  after pressing Try again while busy: button says Try again | any message: (absent) | live text: 
+  New… while drafting: run button Draft it aria-disabled= true disabled= true | note: 
+  pressed Build while busy: dialog open 0 | note: (no words about waiting)
+ERR locator.focus: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('build-prompt')[22m
+
+    at /tmp/claude-0/s/849537705084/scratchpad/r16/scripts/p10.cjs:73:29
+    at async Object.run (/tmp/claude-0/s/849537705084/scratchpad/r16/scripts/lib.cjs:37:60)
+    at async /tmp/claude-0/s/849537705084/scratchpad/r16/scripts/p10.cjs:76:79

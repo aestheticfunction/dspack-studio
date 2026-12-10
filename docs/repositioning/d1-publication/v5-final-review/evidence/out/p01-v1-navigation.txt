@@ -1,0 +1,44 @@
+[exp 1440] place-bar count 0 | legacy ids {"nav-create":0,"nav-surfaces":0,"nav-preview":0,"nav-flows":0}
+[exp 1440] navigation landmarks ["Primary: Build, Compositions, Design system"]
+[exp 1440] visible text Create/Surfaces/Preview/Flows as controls []
+[exp 1440] older-pages disclosure: tag DETAILS open=false | summary Technical details
+[exp 1440] links visible before opening false
+[exp 1440] opened: Technical details | Two older pages hold what Build does not show yet. | Open Preview | the renderer and wireframe options, and where a screen came from | Open the surface editor | a screen’s text and its scenarios
+[exp 1440] bw-open-preview -> Preview is an older page of Build, kept for what Build does not show yet: the renderer and wireframe options, and where a screen came from. | Back to Build | Build current: page | h1/h2: ["Preview"] | sideways 0 | legacy toolbar 0
+[exp 1440]   back -> build-frame visible, focus BODY "Skip to content
+.ab-leave { position: fi" top=0 bottom=900 vh=900 inView=true
+ERR locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('bw-older-pages').locator('summary')[22m
+[2m    - locator resolved to <summary>Technical details</summary>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    58 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not visible[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at /tmp/claude-0/s/849537705084/scratchpad/r15/scripts/p01.cjs:16:206
+    at async Object.run (/tmp/claude-0/s/849537705084
+[exp 390] place-bar count 0 | legacy ids {"nav-create":0,"nav-surfaces":0,"nav-preview":0,"nav-flows":0}
+[exp 390] navigation landmarks ["Primary: Build, Compositions, Design system"]
+[exp 390] visible text Create/Surfaces/Preview/Flows as controls []
+[exp 390] older-pages disclosure: tag DETAILS open=false | summary Technical details
+[exp 390] links visible before opening false
+[exp 390] opened: Technical details | Two older pages hold what Build does not show yet. | Open Preview | the renderer and wireframe options, and where a screen came from | Open the surface editor | a screen’s text and its scenarios
+[exp 390] bw-open-preview -> Preview is an older page of Build, kept for what Build does not show yet: the renderer and wireframe options, and where a screen came from. | Back to Build | Build current: page | h1/h2: ["Preview"] | sideways 0 | legacy toolbar 0
+[exp 390]   back -> build-frame visible, focus BODY "Skip to content
+.ab-leave { position: fi" top=0 bottom=844 vh=844 inView=true
+[exp 390] bw-open-surfaces -> The surface editor is an older page of Build, kept for what Build does not show yet: a screen’s text and its scenarios. | Back to Build | Build current: page | h1/h2: ["Surfaces"] | sideways 0 | legacy toolbar 0
+[exp 390]   back -> build-frame visible, focus BODY "Skip to content
+.ab-leave { position: fi" top=0 bottom=844 vh=844 inView=true
+[exp 390] Design system toolbar ["Catalog","Governance","Checks","Export catalog"]
+[def] navigation ["Primary: Projects, Build*, Preview, Surfaces, Flows, Catalog, Governance, Checks"] | bw-frame 0 | older 0
+[maindef] navigation ["Primary: Projects, Build*, Preview, Surfaces, Flows, Catalog, Governance, Checks"] | bw-frame 0 | older 0

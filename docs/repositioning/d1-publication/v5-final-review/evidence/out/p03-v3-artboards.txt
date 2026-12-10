@@ -1,0 +1,88 @@
+[native 0.9.1] ex.delete-account-confirmation     drawn=native           sketches=0   list:"" board:"" | ids printed: [] | snake_case words shown: [] | offered: 1 ["Delete account:pressable (moves on; 2 controls carry these words, 2 pressed)"]
+[native 0.9.1] ex.delete-project-confirmation     drawn=native           sketches=0   list:"" board:"" | ids printed: [] | snake_case words shown: [] | offered: 2 ["Cancel:pressable (moves on)","Delete project and all data:pressable (moves on)"]
+[native 0.9.1] ex.support-ticket-queue            drawn=native           sketches=0   list:"" board:"" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[native 0.9.1]    moves-on says: Moves on when someone presses | Nothing on this screen sends anything, so only Next moves on.
+[native 0.9.1] ex.workspace-members-directory     drawn=null | NOT DRAWN AT ALL; the Inspector says: It uses pagination, which the design system can’t draw here, so nothing is drawn. | ids printed: []
+[native 0.9.1] ex.expense-report-form             drawn=native           sketches=0   list:"" board:"" | ids printed: [] | snake_case words shown: [] | offered: 2 ["Save draft:pressable (moves on)","Submit for approval:pressable (moves on)"]
+[native 0.9.1] ex.notification-preferences        drawn=native           sketches=0   list:"" board:"" | ids printed: [] | snake_case words shown: [] | offered: 1 ["Restore defaults:pressable (moves on)"]
+[native 0.9.1] ex.order-detail-summary            drawn=partly-wireframe sketches=1   list:"Partly a wireframe" board:"Partly a wireframe: the dashed box" | ids printed: [] | snake_case words shown: [] | offered: 2 ["Download invoice:pressable (moves on)","Start a return:pressable (moves on)"]
+[native 0.9.1] ex.invite-teammates-dialog         drawn=native           sketches=0   list:"" board:"" | ids printed: [] | snake_case words shown: [] | offered: 1 ["Send invitations:pressable (moves on)"]
+[native 0.9.1] ex.project-workspace-panels        drawn=partly-wireframe sketches=1   list:"Partly a wireframe" board:"Partly a wireframe: the dashed box" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[native 0.9.1]    moves-on says: Moves on when someone presses | Nothing on this screen sends anything, so only Next moves on.
+[native 0.9.1] ex.docs-article-trail              drawn=null | NOT DRAWN AT ALL; the Inspector says: It uses breadcrumb, which the design system can’t draw here, so nothing is drawn. | ids printed: []
+[native 0.9.1] ex.usage-help-affordances          drawn=null | NOT DRAWN AT ALL; the Inspector says: It uses tooltip, which the design system can’t draw here, so nothing is drawn. | ids printed: []
+[native 0.9.1] ex.customer-context-sheet          drawn=partly-wireframe sketches=1   list:"Partly a wireframe" board:"Partly a wireframe: the dashed box" | ids printed: [] | snake_case words shown: [] | offered: 1 ["Open full profile:drawn, not pressable"]
+[native 0.9.1] ex.import-run-status               drawn=partly-wireframe sketches=1   list:"Partly a wireframe" board:"Partly a wireframe: the dashed box" | ids printed: [] | snake_case words shown: [] | offered: 2 ["Pause import:pressable (moves on)","Retry rejected rows:pressable (moves on)"]
+[native 0.9.1] ex.orders-table-loading            drawn=native           sketches=0   list:"" board:"" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[native 0.9.1]    moves-on says: Moves on when someone presses | Nothing on this screen sends anything, so only Next moves on.
+[native 0.9.1] TALLY {"screens":14,"native":7,"partly":4,"wireframe":0,"idsPrinted":0,"offered":12,"offeredPressable":11,"offeredMoves":11,"eventNames":0,"refused":3}
+[native 1.0] ex.delete-account-confirmation     drawn=native           sketches=0   list:"" board:"" | ids printed: [] | snake_case words shown: [] | offered: 1 ["Delete account:pressable (moves on; 2 controls carry these words, 2 pressed)"]
+[native 1.0] ex.delete-project-confirmation     drawn=native           sketches=0   list:"" board:"" | ids printed: [] | snake_case words shown: [] | offered: 2 ["Cancel:pressable (moves on)","Delete project and all data:pressable (moves on)"]
+[native 1.0] ex.support-ticket-queue            drawn=native           sketches=0   list:"" board:"" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[native 1.0]    moves-on says: Moves on when someone presses | Nothing on this screen sends anything, so only Next moves on.
+[native 1.0] ex.workspace-members-directory     drawn=null | NOT DRAWN AT ALL; the Inspector says: It uses pagination, which the design system can’t draw here, so nothing is drawn. | ids printed: []
+[native 1.0] ex.expense-report-form             drawn=native           sketches=0   list:"" board:"" | ids printed: [] | snake_case words shown: [] | offered: 2 ["Save draft:pressable (moves on)","Submit for approval:pressable (moves on)"]
+[native 1.0] ex.notification-preferences        drawn=native           sketches=0   list:"" board:"" | ids printed: [] | snake_case words shown: [] | offered: 1 ["Restore defaults:pressable (moves on)"]
+[native 1.0] ex.order-detail-summary            drawn=partly-wireframe sketches=1   list:"Partly a wireframe" board:"Partly a wireframe: the dashed box" | ids printed: [] | snake_case words shown: [] | offered: 2 ["Download invoice:pressable (moves on)","Start a return:pressable (moves on)"]
+[native 1.0] ex.invite-teammates-dialog         drawn=native           sketches=0   list:"" board:"" | ids printed: [] | snake_case words shown: [] | offered: 1 ["Send invitations:pressable (moves on)"]
+[native 1.0] ex.project-workspace-panels        drawn=partly-wireframe sketches=1   list:"Partly a wireframe" board:"Partly a wireframe: the dashed box" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[native 1.0]    moves-on says: Moves on when someone presses | Nothing on this screen sends anything, so only Next moves on.
+[native 1.0] ex.docs-article-trail              drawn=null | NOT DRAWN AT ALL; the Inspector says: It uses breadcrumb, which the design system can’t draw here, so nothing is drawn. | ids printed: []
+[native 1.0] ex.usage-help-affordances          drawn=null | NOT DRAWN AT ALL; the Inspector says: It uses tooltip, which the design system can’t draw here, so nothing is drawn. | ids printed: []
+[native 1.0] ex.customer-context-sheet          drawn=partly-wireframe sketches=1   list:"Partly a wireframe" board:"Partly a wireframe: the dashed box" | ids printed: [] | snake_case words shown: [] | offered: 1 ["Open full profile:drawn, not pressable"]
+[native 1.0] ex.import-run-status               drawn=partly-wireframe sketches=1   list:"Partly a wireframe" board:"Partly a wireframe: the dashed box" | ids printed: [] | snake_case words shown: [] | offered: 2 ["Pause import:pressable (moves on)","Retry rejected rows:pressable (moves on)"]
+[native 1.0] ex.orders-table-loading            drawn=native           sketches=0   list:"" board:"" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[native 1.0]    moves-on says: Moves on when someone presses | Nothing on this screen sends anything, so only Next moves on.
+[native 1.0] TALLY {"screens":14,"native":7,"partly":4,"wireframe":0,"idsPrinted":0,"offered":12,"offeredPressable":11,"offeredMoves":11,"eventNames":0,"refused":3}
+[wireframe 0.9.1] ex.delete-account-confirmation     drawn=wireframe        sketches=2   list:"Drawn as a wireframe" board:"Drawn as a wireframe: the design s" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[wireframe 0.9.1]    moves-on says: Moves on when someone presses | “Delete account” is drawn as a wireframe here, so it can’t be pressed: only Next moves on.
+[wireframe 0.9.1] ex.delete-project-confirmation     drawn=wireframe        sketches=10  list:"Drawn as a wireframe" board:"Drawn as a wireframe: the design s" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[wireframe 0.9.1]    moves-on says: Moves on when someone presses | “Cancel” and “Delete project and all data” are drawn as a wireframe here, so they can’t be pressed: only Next moves on.
+[wireframe 0.9.1] ex.support-ticket-queue            drawn=wireframe        sketches=1   list:"Drawn as a wireframe" board:"Drawn as a wireframe: the design s" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[wireframe 0.9.1]    moves-on says: Moves on when someone presses | Nothing on this screen sends anything, so only Next moves on.
+[wireframe 0.9.1] ex.workspace-members-directory     drawn=null | NOT DRAWN AT ALL; the Inspector says: It uses pagination, which the design system can’t draw here, so nothing is drawn. | ids printed: []
+[wireframe 0.9.1] ex.expense-report-form             drawn=wireframe        sketches=16  list:"Drawn as a wireframe" board:"Drawn as a wireframe: the design s" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[wireframe 0.9.1]    moves-on says: Moves on when someone presses | “Save draft” and “Submit for approval” are drawn as a wireframe here, so they can’t be pressed: only Next moves on.
+[wireframe 0.9.1] ex.notification-preferences        drawn=wireframe        sketches=13  list:"Drawn as a wireframe" board:"Drawn as a wireframe: the design s" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[wireframe 0.9.1]    moves-on says: Moves on when someone presses | “Restore defaults” is drawn as a wireframe here, so it can’t be pressed: only Next moves on.
+[wireframe 0.9.1] ex.order-detail-summary            drawn=wireframe        sketches=13  list:"Drawn as a wireframe" board:"Drawn as a wireframe: the design s" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[wireframe 0.9.1]    moves-on says: Moves on when someone presses | “Download invoice” and “Start a return” are drawn as a wireframe here, so they can’t be pressed: only Next moves on.
+[wireframe 0.9.1] ex.invite-teammates-dialog         drawn=wireframe        sketches=8   list:"Drawn as a wireframe" board:"Drawn as a wireframe: the design s" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[wireframe 0.9.1]    moves-on says: Moves on when someone presses | “Send invitations” is drawn as a wireframe here, so it can’t be pressed: only Next moves on.
+[wireframe 0.9.1] ex.project-workspace-panels        drawn=wireframe        sketches=1   list:"Drawn as a wireframe" board:"Drawn as a wireframe: the design s" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[wireframe 0.9.1]    moves-on says: Moves on when someone presses | Nothing on this screen sends anything, so only Next moves on.
+[wireframe 0.9.1] ex.docs-article-trail              drawn=null | NOT DRAWN AT ALL; the Inspector says: It uses breadcrumb, which the design system can’t draw here, so nothing is drawn. | ids printed: []
+[wireframe 0.9.1] ex.usage-help-affordances          drawn=null | NOT DRAWN AT ALL; the Inspector says: It uses tooltip, which the design system can’t draw here, so nothing is drawn. | ids printed: []
+[wireframe 0.9.1] ex.customer-context-sheet          drawn=wireframe        sketches=16  list:"Drawn as a wireframe" board:"Drawn as a wireframe: the design s" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[wireframe 0.9.1]    moves-on says: Moves on when someone presses | “Open full profile” is drawn as a wireframe here, so it can’t be pressed: only Next moves on.
+[wireframe 0.9.1] ex.import-run-status               drawn=wireframe        sketches=13  list:"Drawn as a wireframe" board:"Drawn as a wireframe: the design s" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[wireframe 0.9.1]    moves-on says: Moves on when someone presses | “Pause import” and “Retry rejected rows” are drawn as a wireframe here, so they can’t be pressed: only Next moves on.
+[wireframe 0.9.1] ex.orders-table-loading            drawn=wireframe        sketches=6   list:"Drawn as a wireframe" board:"Drawn as a wireframe: the design s" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[wireframe 0.9.1]    moves-on says: Moves on when someone presses | Nothing on this screen sends anything, so only Next moves on.
+[wireframe 0.9.1] TALLY {"screens":14,"native":0,"partly":0,"wireframe":11,"idsPrinted":0,"offered":0,"offeredPressable":0,"offeredMoves":0,"eventNames":0,"refused":3}
+[wireframe 1.0] ex.delete-account-confirmation     drawn=wireframe        sketches=2   list:"Drawn as a wireframe" board:"Drawn as a wireframe: the design s" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[wireframe 1.0]    moves-on says: Moves on when someone presses | “Delete account” is drawn as a wireframe here, so it can’t be pressed: only Next moves on.
+[wireframe 1.0] ex.delete-project-confirmation     drawn=wireframe        sketches=10  list:"Drawn as a wireframe" board:"Drawn as a wireframe: the design s" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[wireframe 1.0]    moves-on says: Moves on when someone presses | “Cancel” and “Delete project and all data” are drawn as a wireframe here, so they can’t be pressed: only Next moves on.
+[wireframe 1.0] ex.support-ticket-queue            drawn=wireframe        sketches=1   list:"Drawn as a wireframe" board:"Drawn as a wireframe: the design s" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[wireframe 1.0]    moves-on says: Moves on when someone presses | Nothing on this screen sends anything, so only Next moves on.
+[wireframe 1.0] ex.workspace-members-directory     drawn=null | NOT DRAWN AT ALL; the Inspector says: It uses pagination, which the design system can’t draw here, so nothing is drawn. | ids printed: []
+[wireframe 1.0] ex.expense-report-form             drawn=wireframe        sketches=16  list:"Drawn as a wireframe" board:"Drawn as a wireframe: the design s" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[wireframe 1.0]    moves-on says: Moves on when someone presses | “Save draft” and “Submit for approval” are drawn as a wireframe here, so they can’t be pressed: only Next moves on.
+[wireframe 1.0] ex.notification-preferences        drawn=wireframe        sketches=13  list:"Drawn as a wireframe" board:"Drawn as a wireframe: the design s" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[wireframe 1.0]    moves-on says: Moves on when someone presses | “Restore defaults” is drawn as a wireframe here, so it can’t be pressed: only Next moves on.
+[wireframe 1.0] ex.order-detail-summary            drawn=wireframe        sketches=13  list:"Drawn as a wireframe" board:"Drawn as a wireframe: the design s" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[wireframe 1.0]    moves-on says: Moves on when someone presses | “Download invoice” and “Start a return” are drawn as a wireframe here, so they can’t be pressed: only Next moves on.
+[wireframe 1.0] ex.invite-teammates-dialog         drawn=wireframe        sketches=8   list:"Drawn as a wireframe" board:"Drawn as a wireframe: the design s" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[wireframe 1.0]    moves-on says: Moves on when someone presses | “Send invitations” is drawn as a wireframe here, so it can’t be pressed: only Next moves on.
+[wireframe 1.0] ex.project-workspace-panels        drawn=wireframe        sketches=1   list:"Drawn as a wireframe" board:"Drawn as a wireframe: the design s" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[wireframe 1.0]    moves-on says: Moves on when someone presses | Nothing on this screen sends anything, so only Next moves on.
+[wireframe 1.0] ex.docs-article-trail              drawn=null | NOT DRAWN AT ALL; the Inspector says: It uses breadcrumb, which the design system can’t draw here, so nothing is drawn. | ids printed: []
+[wireframe 1.0] ex.usage-help-affordances          drawn=null | NOT DRAWN AT ALL; the Inspector says: It uses tooltip, which the design system can’t draw here, so nothing is drawn. | ids printed: []
+[wireframe 1.0] ex.customer-context-sheet          drawn=wireframe        sketches=16  list:"Drawn as a wireframe" board:"Drawn as a wireframe: the design s" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[wireframe 1.0]    moves-on says: Moves on when someone presses | “Open full profile” is drawn as a wireframe here, so it can’t be pressed: only Next moves on.
+[wireframe 1.0] ex.import-run-status               drawn=wireframe        sketches=13  list:"Drawn as a wireframe" board:"Drawn as a wireframe: the design s" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[wireframe 1.0]    moves-on says: Moves on when someone presses | “Pause import” and “Retry rejected rows” are drawn as a wireframe here, so they can’t be pressed: only Next moves on.
+[wireframe 1.0] ex.orders-table-loading            drawn=wireframe        sketches=6   list:"Drawn as a wireframe" board:"Drawn as a wireframe: the design s" | ids printed: [] | snake_case words shown: [] | offered: 0 []
+[wireframe 1.0]    moves-on says: Moves on when someone presses | Nothing on this screen sends anything, so only Next moves on.
+[wireframe 1.0] TALLY {"screens":14,"native":0,"partly":0,"wireframe":11,"idsPrinted":0,"offered":0,"offeredPressable":0,"offeredMoves":0,"eventNames":0,"refused":3}

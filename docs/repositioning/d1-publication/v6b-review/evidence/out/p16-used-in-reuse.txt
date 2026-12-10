@@ -1,0 +1,24 @@
+use form 0: Use it in a journey The step shows shadcn/ui’s example as it is. To change it, make it your screen first. Journey A new journey Add to the journey Cancel
+  → Journey with Expense report submission | Journey | toast: Added shadcn/ui’s example “Expense report submission” to “Journey with Expense report submission” as step 1. | focus: bw-title <h1> "Journey with Expense report submission" top=70 bottom=91 vh=900
+use form 1: Use it in a journey The step shows shadcn/ui’s example as it is. To change it, make it your screen first. Journey Journey with Expense report submission A new journey Add to the journey Cancel
+  → Journey with Expense report submission 2 | Journey | toast: Added shadcn/ui’s example “Expense report submission” to “Journey with Expense report submission 2” as step 1. | focus: bw-title <h1> "Journey with Expense report submission 2" top=70 bottom=91 vh=900
+
+example inspector: Example Expense report submission Example · from shadcn/ui Used in Step 1 of “Journey with Expense report submission” Step 1 of “Journey with Expense report submission 2” Technical details
+used-in html: <li><button type="button" class="bw-link">Step 1 of “Journey with Expense report submission”</button></li><li><button type="button" class="bw-link">Step 1 of “Journey with Expense report submission 2”</button></li>
+links: BUTTON[] "Step 1 of “Journey with Expense report submission”" ¦ BUTTON[] "Step 1 of “Journey with Expense report submission 2”"
+after link → title: Journey with Expense report submission 2 | focus: BODY <body> "Skip to content
+.ab-leave { position: fi" top=0 bottom=900 vh=900 | journey selected in list: bw-journey-flow.flow-2
+
+copy inspector: Screen Expense report submission Kept · not in a journey yet From the shadcn/ui example “Expense report submission” Used in No journey uses it yet. Reuse A composition is this screen made reusable: an agent fills it with different data, and each version is approved before agents use it. Start a composition from this screen… Remove this screen… Technical details
+reuse html: <h3 class="bw-label" id="«r12»-inspector-title-reuse">Reuse</h3><p class="bw-dim">A composition is this screen made reusable: an agent fills it with different data, and each version is approved before agents use it.</p><div class="bw-actions"><button type="button" class="sh-btn" data-testid="bw-start-composition">Start a composition from this screen…</button></div>
+
+after Start a composition: url / | focus: new-composition-name <input> "" top=404 bottom=444 vh=900
+page: Kept “Expense report submission”. It is one of your screens now; shadcn/ui’s example is unchanged. All compositions Reusable screens for “Orders”. An agent fills each with data, and every result is checked against shadcn/ui’s rules before anyone sees it. New composition… Kept in this browser, for this project only. The project’s Export does not include compositions or their approvals. They are checked and drawn with shadcn/ui as packaged: vocabulary changes made in Catalog or Governance do not apply to them. No compositions yet A composition is a screen made to be reused: an agent fills it with different data, and each version is checked against shadcn/ui’s rules and approved before agents use it. Start one blank, with a name and what its first screen is for, or from a block you accepted in Build. Its checks run as it opens, and nothing is approved until you approve it. Still exploring? Build makes a checked screen from a starting point in moments. Go to Build New composition A reusable screen, checked and drawn with shadcn/ui. Start blank From a block Name What its first screen is for Choose a purpose Structured input Preference settings Record detail Overlay task Panel navigation
+dialogs: New compositionA reusable screen, checked and drawn with shadcn/ui. .sh-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 14px; font: inherit; font-family: var(--sans); font-size: 14px; font-weight: 500; line-height: 1.2; color: var(--fg-body); background: transparent; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; white-space: nowrap; text-decoration: none; } .sh-btn:hover { border-color: var(--fg-faint); color:
+any convert control: 0
+ERR locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('link', { name: 'Build', exact: true })[22m
+
+    at /tmp/claude-0/s/849537705084/scratchpad/r16/scripts/p16.cjs:24:61
+    at async Object.run (/tmp/claude-0/s/849537705084/scratchpad/r16/scripts/lib.cjs:38:60)

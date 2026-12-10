@@ -1,0 +1,30 @@
+2026-12-09T15:20:29.1580104Z packages/a2ui-versions test:       Tests  2 passed (2)
+2026-12-09T15:20:31.1571780Z packages/agui-bridge test:       Tests  10 passed (10)
+2026-12-09T15:20:31.3188689Z packages/contracts test:       Tests  2 passed (2)
+2026-12-09T15:20:31.8791974Z packages/a2ui-ingest test:       Tests  24 passed (24)
+2026-12-09T15:20:51.5923660Z packages/composer-core test:       Tests  949 passed (949)
+2026-12-09T15:20:55.1971754Z packages/replay test:       Tests  25 passed (25)
+2026-12-09T15:20:56.9152619Z packages/shadcn-renderers test:       Tests  39 passed (39)
+2026-12-09T15:20:58.9166733Z packages/wireframe-renderers test:       Tests  11 passed (11)
+2026-12-09T15:21:33.3407503Z packages/worker-runtime test:       Tests  19 passed (19)
+2026-12-09T15:21:53.6271787Z packages/block-bench test:       Tests  292 passed (292)
+2026-12-09T15:22:32.9488922Z apps/authority test:       Tests  418 passed | 3 skipped (421)
+2026-12-09T15:22:34.2201852Z packages/scenarios test:       Tests  5 passed (5)
+2026-12-09T15:22:35.2443466Z packages/shadcn-form-renderers test:       Tests  37 passed (37)
+2026-12-09T15:22:43.4338372Z apps/composer-runner test:       Tests  35 passed (35)
+2026-12-09T15:22:44.7661725Z apps/web test:       Tests  6 passed (6)
+2026-12-09T15:23:01.9078039Z apps/agent test:       Tests  60 passed (60)
+2026-12-09T15:23:27.1332212Z apps/composer test:       Tests  1222 passed (1222)
+2026-12-09T15:25:11.8565900Z       Tests  4 passed (4)
+2026-12-09T15:26:32.5757967Z   4 skipped
+2026-12-09T15:26:32.5758209Z   109 passed (1.3m)
+2026-12-09T15:27:07.0688523Z check-default-artifact: 30 files clean of 98 markers
+2026-12-09T15:28:03.9847176Z   81 passed (56.3s)
+2026-12-09T15:30:20.7837382Z   82 passed (2.3m)
+2026-12-09T15:37:36.2506115Z ····························V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":527},"overview":{"mounted":12,"stageElements":828}},"20":{"strip":{"mounted":6,"stageElements":594},"overview":{"mounted":20,"stageElements":1365}}},"medians":{"12":{"strip":53.6500000001397,"overview":324.1500000000233},"20":{"strip":55.5,"overview":521.1499999999069}},"ratio":{"strip":1.0344827586179959,"overview":1.6077433287054432}}
+2026-12-09T15:46:21.9519748Z   3 skipped
+2026-12-09T15:46:21.9520004Z   632 passed (15.4m)
+2026-12-09T15:46:55.8771363Z ##[group]Run node apps/composer/scripts/check-experimental-deploy.mjs --local-artifact
+2026-12-09T15:46:55.8772140Z node apps/composer/scripts/check-experimental-deploy.mjs --local-artifact
+2026-12-09T15:46:55.9507746Z check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+2026-12-09T15:49:59.5554158Z   56 passed (3.0m)

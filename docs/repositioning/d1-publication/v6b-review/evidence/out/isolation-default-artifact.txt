@@ -1,0 +1,17 @@
+main default files 30 v6b default files 30
+identical name+bytes: 23
+only in main: [('_next/static/chunks/201.be964669cd2e5cf8.js', 685262), ('_next/static/chunks/webpack-ba86b5704e6f8416.js', 3587), ('_next/static/zr8lE9u1oAhc9uqi9q4BX/_buildManifest.js', 505), ('_next/static/zr8lE9u1oAhc9uqi9q4BX/_ssgManifest.js', 80)]
+only in v6b: [('_next/static/TkUe3y1bJoYX1bvnSHjOO/_buildManifest.js', 505), ('_next/static/TkUe3y1bJoYX1bvnSHjOO/_ssgManifest.js', 80), ('_next/static/chunks/201.f6c3c9db82304aba.js', 685531), ('_next/static/chunks/webpack-e9bf5a6d3f3a3cd4.js', 3587)]
+differs: 404.html 10065 → 10065
+differs: index.html 7891 → 7891
+differs: index.txt 4507 → 4507
+bw-keep in v6b default: 0 | in v6b exp: 1
+bw-make-mine in v6b default: 0 | in v6b exp: 1
+Make it my screen in v6b default: 0 | in v6b exp: 1
+bw-draft in v6b default: 0 | in v6b exp: 1
+build-new-dialog in v6b default: 0 | in v6b exp: 1
+Keep screen in v6b default: 0 | in v6b exp: 1
+closest example in v6b default: 0 | in v6b exp: 1
+bw-home in v6b default: 0 | in v6b exp: 1
+noticeSubject in v6b default: 1 | in v6b exp: 3
+Kept “ in v6b default: 0 | in v6b exp: 2

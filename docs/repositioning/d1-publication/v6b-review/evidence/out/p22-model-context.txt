@@ -1,0 +1,15 @@
+
+no copies: 3 messages, 3405 chars, few-shot pairs 1, identical assistant surfaces repeated: 0
+   user "a form to submit an expense report for approval" → surface c26758c1 (3240 chars)
+   final user: "A structured-input surface."
+
+one copy of the expense example: 5 messages, 6753 chars, few-shot pairs 2, identical assistant surfaces repeated: 1
+   user "a form to submit an expense report for approval" → surface c26758c1 (3240 chars)
+   user "a form to submit an expense report for approval" → surface c26758c1 (3240 chars)
+   final user: "A structured-input surface."
+
+two copies of the expense example: 7 messages, 10101 chars, few-shot pairs 3, identical assistant surfaces repeated: 2
+   user "a form to submit an expense report for approval" → surface c26758c1 (3240 chars)
+   user "a form to submit an expense report for approval" → surface c26758c1 (3240 chars)
+   user "a form to submit an expense report for approval" → surface c26758c1 (3240 chars)
+   final user: "A structured-input surface."
