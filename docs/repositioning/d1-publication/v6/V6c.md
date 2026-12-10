@@ -18,7 +18,7 @@ The coverage baseline the owner asked for is its own file, [V6c-COVERAGE.md](V6c
 |---|---|
 | Based on | `main` at `4b3d955`, #181's merge, plus `e93367e` (B1's integration record) |
 | Authorized by | The owner's acceptance of B1 and authorization of V6c (2026-12-10) |
-| Commits | `4880d81`, the code and its tests; the next commit, this record, the coverage baseline, the screens and the evidence |
+| Commits | `4880d81`, the code and its tests; `a1cdb0c`, this record, the coverage baseline, the screens and the evidence; then one test correction after exact-head CI and its record (section 5) |
 | New | `apps/composer/experimental/design-system/`: `destination.tsx`, `component-page.tsx`, `rules-checks.tsx`, `model.ts`, `specimen.ts`, `ds-css.ts` and `model.test.ts`. `e2e/composer-v6c.spec.ts` |
 | Edited | Under `apps/composer/experimental/`: `shell/place-bar.tsx`, `shell/places.ts`, `workspace/thumbnail.tsx`, `workspace/library.tsx`. Five existing tests, listed in section 5 |
 | Not built | V6d, V6e and the close. B3 to B6, M1's refinements and the first visit's hierarchy keep their places (section 8). F2, C5c, `x-source` provenance, the conversion and portability are not started |
@@ -203,14 +203,31 @@ treatments; the renderer draws them. It now says "carries".
 `playwright.composer-experimental.config.ts` adds the spec to the experimental project. No assertion was removed or
 weakened, and no test was skipped.
 
+**Corrected after exact-head CI.** CI on `a1cdb0c`
+([run 48548529660](https://github.com/aestheticfunction/dspack-studio/actions/runs/48548529660)) failed one V6c test,
+"a small control fills its specimen, centred, and is never drawn above its own size": it measured the Button specimen
+at 1.0016741 against a limit of 1.001. Every other test passed (experimental: 679 passed, 3 skipped).
+
+- **The cause was the measure, not the drawing.** The test divided the button's drawn width by `offsetWidth`, which
+  the browser rounds to a whole pixel. In CI's fonts the button is 112.1875 px wide, and 112.1875 / 112 is exactly the
+  1.0016741 CI reported. Locally the button is 134.84 px, which rounds up, so the same measure read below 1 and the
+  test passed.
+- **A probe confirmed it** ([evidence/v6c-scale-probe.txt](evidence/v6c-scale-probe.txt)). The shared Thumbnail
+  applies a scale of exactly 1 (`matrix(1, 0, 0, 1, …)`). With the button forced to CI's width, the old measure gives
+  CI's 1.0016741 and an unrounded measure gives 0.99999. With the picture drawn 0.5% too large, the unrounded measure
+  gives 1.005, so it still catches a small enlargement.
+- **The correction** divides the drawn width by the button's own layout width, unrounded, from `getComputedStyle`.
+  The limit stays 1.001, and the share and centring assertions are unchanged. Nothing in the product changed. The V6c
+  spec passes 29 of 29 locally with it.
+
 ## 6. Verification
 
 On the final tree, locally:
 
 | Check | Result |
 |---|---|
-| The experimental suite, both projects | Recorded in the pull request, with exact-head CI |
-| The V6c spec alone | 28 passed; the dialog-framing test, added after, passed alone. All 29 run in the full suite |
+| The experimental suite, both projects | On `a1cdb0c`'s tree: 680 passed, 3 skipped, none failed or flaky. Exact-head CI is recorded in the pull request |
+| The V6c spec alone | 28 passed; the dialog-framing test, added after, passed alone. All 29 run in the full suite, and 29 of 29 passed alone after the correction in section 5 |
 | The V5 budget, alone, three runs | Counts exact (12: 6 / 527 and 12 / 828; 20: 6 / 594 and 20 / 1365). Strip 0.98, 1.17, 1.12; Overview 1.53, 1.67, 1.64: inside the watch ranges, thresholds unchanged ([evidence/v6c-budget.txt](evidence/v6c-budget.txt)) |
 | Unit tests (Composer) | 1,239 of 1,239 in four runs. A fifth, the first, had one failure whose name was lost with the cut output; it did not recur. Recorded as unexplained, not as fixed |
 | Types | `tsc --noEmit` clean |
