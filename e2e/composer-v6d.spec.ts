@@ -99,6 +99,41 @@ test.describe("V6d, criterion 13: Agents in the shell", () => {
     await expect(page.getByTestId("discovery-eligible-hotel-results-1")).toBeVisible();
   });
 
+  test("13 and 26: Ask again keeps keyboard focus while it asks, and says so", async ({ page }) => {
+    await openTheSample(page);
+    await agents(page);
+    const ask = page.getByTestId("agents-toolbar").getByTestId("discovery-refresh");
+    await expect(ask).toHaveText("Ask again");
+    await ask.focus();
+    // Every frame from the key press until the answer is back: what holds focus, and what Ask again says.
+    const watch = page.evaluate(
+      () =>
+        new Promise<{ focus: string[]; words: string[] }>((resolve) => {
+          const focus = new Set<string>();
+          const words = new Set<string>();
+          const t0 = performance.now();
+          const tick = () => {
+            const a = document.activeElement as HTMLElement | null;
+            focus.add(a?.dataset.testid ?? a?.tagName ?? "none");
+            const b = document.querySelector<HTMLButtonElement>('[data-testid="agents-toolbar"] [data-testid="discovery-refresh"]');
+            words.add(`${b?.textContent}${b?.getAttribute("aria-disabled") === "true" ? " (unavailable)" : ""}`);
+            if (performance.now() - t0 < 1500) requestAnimationFrame(tick);
+            else resolve({ focus: [...focus], words: [...words] });
+          };
+          tick();
+        }),
+    );
+    await page.keyboard.press("Enter");
+    const seen = await watch;
+    // Focus never leaves Ask again: it is not disabled under the designer's hand (WCAG 2.2 SC 2.4.3).
+    expect(seen.focus).toEqual(["discovery-refresh"]);
+    // While it asks it says so, and it cannot be pressed twice.
+    expect(seen.words).toContain("Checking… (unavailable)");
+    await expect(ask).toHaveText("Ask again");
+    await expect(ask).toBeFocused();
+    await expect(page.getByTestId("discovery-eligible-hotel-results-1")).toBeVisible();
+  });
+
   test("13: a version agents could use is a card with its picture, name, version and standing; Open is its one action, and More holds the other two", async ({ page, a2uiVersion }) => {
     await openTheSample(page);
     await agents(page);
