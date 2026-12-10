@@ -21,6 +21,7 @@ import { useComposer } from "../../app/state";
 import { canvasScopeFor, registryFor } from "../workspace/registries";
 import { Thumbnail, drawingKeyOf, type ThumbnailContent } from "../workspace/thumbnail";
 import { behaviourOf, emittedTreatments, rulesFor, firstSentence, variantsOf, type ComponentEntry, type RuleView } from "./model";
+import { lookOf } from "./look";
 import { specimenKey, specimensOf, type Specimen } from "./specimen";
 
 type Json = Record<string, unknown>;
@@ -36,18 +37,6 @@ export function specimenContent(specimen: Specimen | null | undefined, registryI
   if (!specimen.ok) return { kind: "refused", words: "Not drawn" };
   const { messages, catalog } = specimen.drawn.emitted;
   return { kind: "picture", picture: { catalog, registry: registryFor(registryId, catalog), messages, drawingKey: drawingKeyOf(messages as object) } };
-}
-
-/** A drawing's look, for telling treatments apart: the computed colours, borders and weights of everything drawn. */
-function lookOf(frame: Element): string | null {
-  const scale = frame.querySelector(".th__scale");
-  if (!scale) return null;
-  const parts: string[] = [];
-  for (const el of scale.querySelectorAll("*")) {
-    const s = getComputedStyle(el);
-    parts.push([s.backgroundColor, s.color, s.borderTopColor, s.borderTopStyle, s.borderTopWidth, s.fontWeight, s.textDecorationLine, s.boxShadow, s.opacity].join("|"));
-  }
-  return parts.join(";");
 }
 
 export function Treatments({ entry, system, registryId }: { entry: ComponentEntry; system: string; registryId: string | undefined }) {

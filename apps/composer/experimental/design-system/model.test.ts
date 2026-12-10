@@ -40,7 +40,7 @@ describe("V6c: component states, from the project", () => {
   it("shadcn/ui: 34 components, 17 drawn, 5 through their contents, 8 wireframes, 4 gaps", () => {
     const { contract, entries } = project("shadcn");
     expect(entries).toHaveLength(Object.keys(contract.components as object).length);
-    expect(countsOf(entries)).toEqual({ all: 34, drawn: 17, contents: 5, wireframe: 8, gap: 4 });
+    expect(countsOf(entries)).toEqual({ all: 34, drawn: 17, contents: 5, wireframe: 8, gap: 4, unverified: 0 });
     const by = (s: string) => entries.filter((e) => e.state === s).map((e) => e.id);
     expect(by("gap")).toEqual(["tooltip", "accordion", "breadcrumb", "pagination"]);
     expect(by("contents")).toEqual(["field", "field-set", "field-group", "form", "scroll-area"]);
@@ -54,15 +54,32 @@ describe("V6c: component states, from the project", () => {
 
   it("Astryx: 12 components, 11 drawn and one gap", () => {
     const { entries } = project("astryx");
-    expect(countsOf(entries)).toEqual({ all: 12, drawn: 11, contents: 0, wireframe: 0, gap: 1 });
+    expect(countsOf(entries)).toEqual({ all: 12, drawn: 11, contents: 0, wireframe: 0, gap: 1, unverified: 0 });
     expect(entries.filter((e) => e.state === "gap").map((e) => e.id)).toEqual(["dropdown-menu"]);
   });
 
-  it("without an emit report nothing is read as drawn", () => {
+  it("without an emit report nothing is read as drawn, and nothing as a gap: every component is unverified", () => {
     const { contract } = project("shadcn");
     const entries = componentEntries(contract, null, new Set());
-    expect(countsOf(entries).drawn).toBe(0);
-    expect(entries.every((e) => e.state === "gap" && e.reason === "The catalog has not been emitted yet.")).toBe(true);
+    expect(countsOf(entries)).toEqual({ all: 34, drawn: 0, contents: 0, wireframe: 0, gap: 0, unverified: 34 });
+    expect(entries.every((e) => e.state === "unverified" && e.a2ui === null && /has not been emitted/.test(e.reason ?? ""))).toBe(true);
+  });
+
+  it("a component the emitter does not report is unverified, not a gap; one emitted as an unknown component is too", () => {
+    const { contract, emit } = project("shadcn");
+    const report = JSON.parse(JSON.stringify(emit.report)) as { coverage: { entries: Array<{ id: string; detail?: string }> } };
+    report.coverage.entries = report.coverage.entries.filter((e) => e.id !== "button");
+    const odd = report.coverage.entries.find((e) => e.id === "card")!;
+    odd.detail = "emitted somehow";
+    const entries = componentEntries(contract, report, new Set());
+    const button = entries.find((e) => e.id === "button")!;
+    expect(button.state).toBe("unverified");
+    expect(button.reason).toMatch(/does not report/);
+    const card = entries.find((e) => e.id === "card")!;
+    expect(card.state).toBe("unverified");
+    expect(card.reason).toBe("emitted somehow");
+    // The declared gaps are still gaps: only what the emitter cannot be read on becomes unverified.
+    expect(countsOf(entries)).toMatchObject({ gap: 4, unverified: 2 });
   });
 
   it("categories are the catalog's own, in its order, with Other only for components it gives none", () => {
@@ -118,13 +135,36 @@ describe("V6c: specimens", () => {
     // Every specimen of both systems is emitted and re-checked here, twice over: about five seconds on an idle machine.
   }, 60_000);
 
-  it("Sonner is not drawn: the rules for every screen forbid a toaster in a surface", () => {
-    const { contract, profile } = project("shadcn");
+  it("Sonner has no specimen: the rules for every screen forbid a toaster in a surface, and the refusal names that rule", () => {
+    const { contract, profile, entries } = project("shadcn");
     const s = specimenOf(contract, profile, "sonner");
     expect(s.ok).toBe(false);
     expect(!s.ok && s.why).toMatch(/rules/);
     expect(!s.ok && s.detail).toMatch(/sonner/i);
+    // Representable (a wireframe), refused by a rule: two different facts, both kept.
+    expect(entries.find((e) => e.id === "sonner")!.state).toBe("wireframe");
+    expect(!s.ok && s.kind).toBe("rule");
+    expect(!s.ok && s.rule).toBe("rule.no-toaster-in-surface");
   });
+
+  it("a refused specimen says no specimen is shown, never that a component it can draw is not drawn", () => {
+    for (const system of ["shadcn", "astryx"] as const) {
+      const { contract, profile, entries } = project(system);
+      const all = specimensOf(contract, profile, entries.map((e) => ({ id: e.id })));
+      for (const e of entries) {
+        const s = all.get(specimenKey({ id: e.id }))!;
+        if (s.ok || e.state === "gap") continue;
+        expect(s.why, `${system} ${e.id}`).not.toMatch(/not drawn/i);
+        expect(s.why, `${system} ${e.id}`).toMatch(/no specimen is shown/);
+      }
+    }
+    // Astryx Dialog: drawn natively, but no worked example uses it and the bare component fails the catalog's checks.
+    const astryx = project("astryx");
+    const dialog = specimenOf(astryx.contract, astryx.profile, "dialog");
+    expect(astryx.entries.find((e) => e.id === "dialog")!.state).toBe("drawn");
+    expect(!dialog.ok && dialog.kind).toBe("checks");
+    expect(!dialog.ok && dialog.why).toMatch(/No worked example uses it/);
+  }, 60_000);
 
   it("an input is drawn with the field that names it, as its example has it", () => {
     const { contract, profile } = project("shadcn");

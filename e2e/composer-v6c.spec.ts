@@ -130,6 +130,22 @@ test.describe("V6c: components are specimens (criterion 9)", () => {
     await expect(page.getByTestId("ds-gallery-note")).toContainText("A gap is a component the A2UI catalog cannot represent yet");
   });
 
+  test("a specimen is a reference, not a checked screen; a refused one says no specimen is shown, without denying what the component is", async ({ page }) => {
+    await designSystem(page);
+    const note = page.getByTestId("ds-gallery-note");
+    await expect(note).not.toContainText("as a screen would be");
+    await expect(note).toContainText("not a screen");
+    // Sonner: the catalog represents it and the renderer would draw it as a wireframe; a rule for every screen forbids it.
+    await expect(page.getByTestId("inventory-sonner-state")).toHaveText("Wireframe");
+    const sonner = page.getByTestId("inventory-sonner");
+    await expect(sonner).toContainText("no specimen is shown");
+    await expect(sonner).not.toContainText("not drawn");
+    await expect(page.getByTestId("ds-specimen-sonner")).toHaveAttribute("data-thumbnail", "refused");
+    await expect(page.getByTestId("ds-specimen-sonner")).toHaveText("No specimen");
+    // A gap is still never drawn, and says so.
+    await expect(page.getByTestId("ds-specimen-tooltip")).toHaveText("Not drawn");
+  });
+
   test("filters and search: All, Drawn, Wireframe and Gaps; Find narrows by name", async ({ page }) => {
     await designSystem(page);
     for (const [f, n] of [["gap", 4], ["wireframe", 8], ["drawn", 22], ["all", 34]] as const) {
@@ -278,6 +294,33 @@ test.describe("V6c: a component's page (criterion 10)", () => {
     await expect(page.getByTestId("ds-title")).toHaveText("Tooltip");
     await expect(page.getByTestId("ds-gap-reason")).toContainText("hover");
     await expect(page.getByTestId("ds-treatments").locator('[data-thumbnail="picture"]')).toHaveCount(0);
+  });
+
+  test("Sonner's page: representable as a wireframe, and the rule that forbids it inside a screen is named, leading to Rules", async ({ page }) => {
+    await designSystem(page);
+    await openComponent(page, "sonner");
+    await expect(page.getByTestId("ds-toolbar").locator(".bw-toolbar__meta")).toContainText("Wireframe");
+    const refusal = page.getByTestId("ds-specimen-refusal");
+    await expect(refusal).toContainText("No specimen is shown");
+    await expect(refusal).toContainText("would draw it as a wireframe");
+    await expect(refusal).not.toContainText("intent");
+    const rationale = String(SHADCN.rules.find((r: Json) => r.id === "rule.no-toaster-in-surface").rationale);
+    const link = refusal.getByTestId("ds-rule-link-rule.no-toaster-in-surface");
+    // Named by its meaning, the rationale's first sentence, as Rules that apply names it.
+    await expect(link).toHaveText(rationale.slice(0, rationale.indexOf(".") + 1));
+    await expect(page.getByTestId("ds-treatment-0")).toHaveText("No specimen");
+    await link.click();
+    await expect(page.getByTestId("ds-title")).toHaveText("Rules");
+  });
+
+  test("Astryx Dialog: drawn natively, but no worked example uses it and on its own it fails the catalog's checks", async ({ page }) => {
+    await designSystem(page, "astryx");
+    await expect(page.getByTestId("inventory-dialog-state")).toHaveText("Drawn");
+    const card = page.getByTestId("inventory-dialog");
+    await expect(card).toContainText("No worked example uses it");
+    await expect(card).not.toContainText("not drawn");
+    await openComponent(page, "dialog");
+    await expect(page.getByTestId("ds-specimen-refusal")).toContainText("No worked example uses it");
   });
 
   test("the Inspector: Use it for, Not for, Rules that apply, In use, and what the control does", async ({ page }) => {
