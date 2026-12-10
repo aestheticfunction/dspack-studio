@@ -1,0 +1,98 @@
+V6c owner's check: the treatments every component page shows, with the first comparison (9 colour, border and
+weight properties) and with the strict one (look.ts: markup and computed look). Both systems, every component that
+is not a gap, 1440 x 900, Chromium, the experimental build. Each line: component, the treatments shown, then the
+page's note where there is one. Measured by a temporary probe (not committed) on the experimental build of 9dccf35
+(before) and of the corrected tree (after).
+
+== Before (9dccf35) ==
+MERGE shadcn button: 3 shown [Default | Destructive, Outline, Secondary | Ghost, Link] shadcn/ui declares 6 variants of Button; this project’s catalog carries them as 3 treatments, so some variants look alike here. Keeping each one distinct is planned.
+MERGE shadcn alert-dialog: 1 shown [As drawn] 
+MERGE shadcn dialog: 1 shown [As drawn] 
+MERGE shadcn card: 1 shown [As drawn] 
+MERGE shadcn input: 1 shown [As drawn] 
+MERGE shadcn badge: 1 shown [Default, Secondary, Outline, Destructive] shadcn/ui declares 4 variants of Badge. The catalog keeps each one apart, but this project’s renderer draws them alike, so here they are 1 treatment.
+MERGE shadcn dropdown-menu: 1 shown [As drawn] 
+MERGE shadcn table: 1 shown [As drawn] 
+MERGE shadcn popover: 1 shown [As drawn] 
+MERGE shadcn sheet: 1 shown [As drawn] 
+MERGE shadcn field: 1 shown [As drawn] 
+MERGE shadcn field-set: 1 shown [As drawn] 
+MERGE shadcn field-group: 1 shown [As drawn] 
+MERGE shadcn form: 1 shown [As drawn] 
+MERGE shadcn separator: 1 shown [As drawn] 
+MERGE shadcn avatar: 1 shown [As drawn] 
+MERGE shadcn scroll-area: 1 shown [As drawn] 
+MERGE shadcn aspect-ratio: 1 shown [As drawn] 
+MERGE shadcn tabs: 1 shown [As drawn] 
+MERGE shadcn label: 1 shown [As drawn] 
+MERGE shadcn textarea: 1 shown [As drawn] 
+MERGE shadcn checkbox: 1 shown [As drawn] 
+MERGE shadcn switch: 1 shown [As drawn] 
+MERGE shadcn radio-group: 1 shown [As drawn] 
+MERGE shadcn select: 1 shown [As drawn] 
+MERGE shadcn alert: 2 shown [Default | Destructive] 
+MERGE shadcn progress: 1 shown [As drawn] 
+MERGE shadcn skeleton: 1 shown [As drawn] 
+MERGE shadcn spinner: 1 shown [As drawn] 
+MERGE shadcn sonner: 1 shown [As drawn] 
+MERGE astryx alert-dialog: 1 shown [As drawn] 
+MERGE astryx dialog: 2 shown [Standard | Fullscreen] 
+MERGE astryx button: 4 shown [Primary | Secondary | Ghost | Destructive] 
+MERGE astryx badge: 14 shown [Neutral | Info | Success | Warning | Error | Blue | Cyan | Green | Orange | Pink | Purple | Red | Teal | Yellow] 
+MERGE astryx card: 12 shown [Default | Muted | Blue | Cyan | Gray | Green | Orange | Pink | Purple | Red | Teal | Yellow] 
+MERGE astryx text-input: 1 shown [As drawn] 
+MERGE astryx table: 1 shown [As drawn] 
+MERGE astryx text: 1 shown [As drawn] 
+MERGE astryx list: 1 shown [As drawn] 
+MERGE astryx selectable-card: 13 shown [Default | Transparent | Muted | Blue | Cyan | Gray | Green | Orange | Pink | Purple | Red | Teal | Yellow] 
+MERGE astryx metadata-list: 1 shown [As drawn] 
+
+== After (strict comparison) ==
+MERGE shadcn button: 3 shown [Default | Destructive, Outline, Secondary | Ghost, Link] shadcn/ui declares 6 variants of Button; this project’s catalog carries them as 3 treatments, so some variants look alike here. Keeping each one distinct is planned.
+MERGE shadcn alert-dialog: 1 shown [As drawn] 
+MERGE shadcn dialog: 1 shown [As drawn] 
+MERGE shadcn card: 1 shown [As drawn] 
+MERGE shadcn input: 1 shown [As drawn] 
+MERGE shadcn badge: 1 shown [Default, Secondary, Outline, Destructive] shadcn/ui declares 4 variants of Badge. The catalog keeps each one apart, but this project’s renderer draws them alike, so here they are 1 treatment.
+MERGE shadcn dropdown-menu: 1 shown [As drawn] 
+MERGE shadcn table: 1 shown [As drawn] 
+MERGE shadcn popover: 1 shown [As drawn] 
+MERGE shadcn sheet: 1 shown [As drawn] 
+MERGE shadcn field: 1 shown [As drawn] 
+MERGE shadcn field-set: 1 shown [As drawn] 
+MERGE shadcn field-group: 1 shown [As drawn] 
+MERGE shadcn form: 1 shown [As drawn] 
+MERGE shadcn separator: 1 shown [As drawn] 
+MERGE shadcn avatar: 1 shown [As drawn] 
+MERGE shadcn scroll-area: 1 shown [As drawn] 
+MERGE shadcn aspect-ratio: 1 shown [As drawn] 
+MERGE shadcn tabs: 1 shown [As drawn] 
+MERGE shadcn label: 1 shown [As drawn] 
+MERGE shadcn textarea: 1 shown [As drawn] 
+MERGE shadcn checkbox: 1 shown [As drawn] 
+MERGE shadcn switch: 1 shown [As drawn] 
+MERGE shadcn radio-group: 1 shown [As drawn] 
+MERGE shadcn select: 1 shown [As drawn] 
+MERGE shadcn alert: 2 shown [Default | Destructive] 
+MERGE shadcn progress: 1 shown [As drawn] 
+MERGE shadcn skeleton: 1 shown [As drawn] 
+MERGE shadcn spinner: 1 shown [As drawn] 
+MERGE shadcn sonner: 1 shown [As drawn] 
+MERGE astryx alert-dialog: 1 shown [As drawn] 
+MERGE astryx dialog: 2 shown [Standard | Fullscreen] 
+MERGE astryx button: 4 shown [Primary | Secondary | Ghost | Destructive] 
+MERGE astryx badge: 14 shown [Neutral | Info | Success | Warning | Error | Blue | Cyan | Green | Orange | Pink | Purple | Red | Teal | Yellow] 
+MERGE astryx card: 12 shown [Default | Muted | Blue | Cyan | Gray | Green | Orange | Pink | Purple | Red | Teal | Yellow] 
+MERGE astryx text-input: 1 shown [As drawn] 
+MERGE astryx table: 1 shown [As drawn] 
+MERGE astryx text: 1 shown [As drawn] 
+MERGE astryx list: 1 shown [As drawn] 
+MERGE astryx selectable-card: 13 shown [Default | Transparent | Muted | Blue | Cyan | Gray | Green | Orange | Pink | Purple | Red | Teal | Yellow] 
+MERGE astryx metadata-list: 1 shown [As drawn] 
+
+== Difference ==
+None: the same treatments on all 41 pages.
+
+Badge: the only page that merges. shadcn/ui's catalog emits variant default|secondary|outline|destructive; the
+renderer (packages/shadcn-renderers/src/components/BadgeRender.tsx) keys its classes on neutral|info|success|..., so
+every one falls back to neutral: identical markup, so alike in either appearance.

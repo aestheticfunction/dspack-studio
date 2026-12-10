@@ -1,0 +1,64 @@
+V6c owner's check: the tests written to fail first, run against the code at 9dccf35 (with lookOf moved verbatim
+into look.ts so it can be tested), before the correction.
+
+== vitest: look.test.ts and model.test.ts ==
+   ✓ V6c: treatments are merged only when they are drawn alike > identical drawings are one treatment 2ms
+   × V6c: treatments are merged only when they are drawn alike > drawings with a different size are not merged 11ms
+   × V6c: treatments are merged only when they are drawn alike > drawings with different padding are not merged 2ms
+   × V6c: treatments are merged only when they are drawn alike > drawings with a different margin are not merged 1ms
+   × V6c: treatments are merged only when they are drawn alike > drawings with a different font size are not merged 1ms
+   × V6c: treatments are merged only when they are drawn alike > drawings with a different line height are not merged 1ms
+   × V6c: treatments are merged only when they are drawn alike > drawings with a different typeface are not merged 1ms
+   × V6c: treatments are merged only when they are drawn alike > drawings with different letter spacing are not merged 1ms
+   × V6c: treatments are merged only when they are drawn alike > drawings with a different text transform are not merged 1ms
+   × V6c: treatments are merged only when they are drawn alike > drawings with a different alignment are not merged 1ms
+   × V6c: treatments are merged only when they are drawn alike > drawings with a different layout are not merged 1ms
+   × V6c: treatments are merged only when they are drawn alike > drawings with a different gap are not merged 0ms
+   × V6c: treatments are merged only when they are drawn alike > drawings with a different border radius are not merged 1ms
+   × V6c: treatments are merged only when they are drawn alike > drawings with a different bottom border are not merged 1ms
+   × V6c: treatments are merged only when they are drawn alike > drawings with a different outline are not merged 4ms
+   × V6c: treatments are merged only when they are drawn alike > drawings with a different background image are not merged 2ms
+   × V6c: treatments are merged only when they are drawn alike > drawings with different words are not merged 1ms
+   × V6c: treatments are merged only when they are drawn alike > drawings with a different element are not merged 0ms
+   × V6c: treatments are merged only when they are drawn alike > drawings with different classes are not merged 0ms
+   × V6c: treatments are merged only when they are drawn alike > drawings with a different inline style are not merged 0ms
+   ✓ V6c: treatments are merged only when they are drawn alike > a drawing with an icon is not merged with one without it 1ms
+   × V6c: treatments are merged only when they are drawn alike > icons with different shapes are not merged 1ms
+   × V6c: treatments are merged only when they are drawn alike > an icon's stroke or fill is part of its look 1ms
+   ✓ V6c: treatments are merged only when they are drawn alike > ids a renderer generates per drawing do not keep identical drawings apart 0ms
+   ✓ V6c: treatments are merged only when they are drawn alike > nothing drawn is no look 0ms
+   × V6c: component states, from the project > shadcn/ui: 34 components, 17 drawn, 5 through their contents, 8 wireframes, 4 gaps 175ms
+   × V6c: component states, from the project > Astryx: 12 components, 11 drawn and one gap 99ms
+   × V6c: component states, from the project > without an emit report nothing is read as drawn, and nothing as a gap: every component is unverified 110ms
+   × V6c: component states, from the project > a component the emitter does not report is unverified, not a gap; one emitted as an unknown component is too 96ms
+   ✓ V6c: component states, from the project > categories are the catalog's own, in its order, with Other only for components it gives none 145ms
+   ✓ V6c: specimens > a specimen comes from the first worked example that uses it, or is the bare component where none does 79ms
+   ✓ V6c: specimens > a candidate that holds another overlay, drawn open over the component, comes after every other 70ms
+   ✓ V6c: specimens > every specimen passes the emission gates and the rules for every screen, or says why it is not drawn  3156ms
+   × V6c: specimens > Sonner has no specimen: the rules for every screen forbid a toaster in a surface, and the refusal names that rule 79ms
+   × V6c: specimens > a refused specimen says no specimen is shown, never that a component it can draw is not drawn 563ms
+   ✓ V6c: specimens > an input is drawn with the field that names it, as its example has it 228ms
+   ✓ V6c: specimens > shadcn/ui's Button: six source variants are three treatments to the catalog 185ms
+   ✓ V6c: specimens > Astryx's Button: four variants, each carried to the catalog apart 110ms
+   ✓ V6c: rules and behaviour > rules that apply to a component are those that name it or its parts, or select one of its categories 63ms
+   ✓ V6c: rules and behaviour > intents carry their rules; rules no intent limits apply to every screen 76ms
+   ✓ V6c: rules and behaviour > behaviour: a field collects, a button sends, a native form control is shown not operable, a badge presents 89ms
+   ✓ V6c: rules and behaviour > behaviour: a selectable card whose selection is only delivered (no binding, no action) shows that state, and collects nothing 82ms
+   ✓ V6c: rules and behaviour > finds a component in a composition's states, inside loops and conditions too 1ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 27 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  27 failed | 16 passed (43)
+
+== Playwright: the three new V6c tests, on 9dccf35's experimental build ==
+    Error: expect(locator).not.toContainText(expected) failed
+    Expected substring: not "as a screen would be"
+    Received string: "Each picture is drawn by this project’s renderer from the catalog, as a screen would be. Drawn through its contents: it has no A2UI component of its own, and what it holds is drawn. A wireframe is a component the renderer has no drawing for yet. A gap is a component the A2UI catalog cannot represent yet; it is never drawn as if it could be."
+    Error: expect(locator).toContainText(expected) failed
+    Expected substring: "No specimen is shown"
+    Error: element(s) not found
+    Error: expect(locator).toContainText(expected) failed
+    Expected substring: "No worked example uses it"
+    Received string:    "Not drawnDialogDrawn · Overlay. On its own it doesn’t pass the catalog’s checks, so it is not drawn."
+  3 failed
+
+== After the correction ==
+vitest experimental/design-system: 43 passed. Playwright e2e/composer-v6c.spec.ts: 32 passed.

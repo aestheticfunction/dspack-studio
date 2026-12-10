@@ -330,3 +330,61 @@ V6c is delivered as its own draft PR with exact-head CI and stops for the owner'
 unless a material concern arises. B3 to B6, M1's refinements (R1 and R4 with B5; R2, R3, R6 and the deferred-focus
 correction at the close; R5), the first visit's hierarchy and the close's items keep their schedule. V6d, V6e, F2,
 C5c, `x-source` provenance, the conversion and portability are not begun.
+
+## 10. V6c provisionally accepted; three correctness checks before integration
+
+The owner provisionally accepted V6c's implementation and direction at `9dccf352b9c50d8b392fe92ee034777596dba25c` (#182,
+base `4b3d9550635b7ca244579e4c6f22437f5fe26131`, CI run 48560584167), subject to bounded correctness checks before
+integration.
+
+**Accepted:** Design system as one workspace destination; the visual gallery and the contextual Inspector; the explicit
+Wireframe filter; "Drawn through its contents" as a distinct state; the distinction between representation, rendering
+and interactivity; Rules and Checks as designer-facing experiences; the shared Thumbnail's content-fit option; the
+technical editors staying reachable. The coverage baseline is kept as the starting measurement for catalog expansion,
+and its 34 (shadcn/ui) and 12 (Astryx) are always the components our current contracts declare, never the complete
+upstream design systems.
+
+**The checks:**
+
+1. **Specimen validation and capability honesty.** Evaluating the rules for every screen apart from an intent's rules
+   is accepted for an inert component reference, provided no universal rule is omitted; no screen-generation,
+   composition, approval or publication gate changes; the UI does not imply a specimen is a validated, usable screen; a
+   representable component whose specimen is refused stays distinct from an unsupported one; and a catalog not yet
+   emitted is shown as unverified or unavailable, never as unsupported. Sonner is the example of representation
+   against governance permission. Clarify narrowly; no new validation architecture.
+2. **Variant comparison.** Check whether comparing selected computed styles can merge treatments that differ in
+   dimensions or spacing, type size, layout or alignment, radius, content or icons, or theme-dependent appearance.
+   Keep treatments distinct wherever equivalence cannot be established reliably; add a focused negative control if a
+   material false-equivalence case exists; no screenshot-comparison framework. F2 and the renderer fidelity
+   corrections stay separate.
+3. **Coverage terminology.** The record distinguishes contract-described components, independently mapped components,
+   components represented through their contents, catalog entries, native renderer availability, wireframe fallback,
+   actual specimen availability, and operability and value collection. It is a contract-level capability inventory,
+   not evidence of complete upstream support or of live-agent execution.
+
+**Integration.** With no material defect, #182 is merged at the accepted head. If a bounded correction is needed, it is
+batched with its focused regression tests, given green exact-head CI, reported, and its head accepted by the owner
+before merging. No comprehensive independent review unless a material governance, privacy, accessibility or
+architectural concern emerges. Then a merge commit and the usual verification: main CI, the automatic production
+deployment, the default artifact, hosted AI off, no authority, local-only isolation, the performance watch. The
+experimental workspace stays isolated.
+
+**The outcome** is in [V6c.md](V6c.md), section 8: a bounded correction was needed (an unverified state, refusal
+wording that keeps the component's state and names the rule, the gallery's note, a strict comparison with 22 negative
+controls, and the coverage record's terms). Its head goes back to the owner before merging.
+
+**V6d, authorized after integration:** Sample, Playground, Agents and the connected Publish experience in the workspace
+shell, per [V6.0.md](V6.0.md) section 7 and its criteria: consistency of look and interaction, not a redesign of the
+authority or agent behaviour. Every approval and publication distinction, agent eligibility and discovery condition,
+protocol selection, scope and audience restriction, confirmation and refusal, local-only boundary, and test and
+diagnostic capability is preserved. Agents' cards use the shared Thumbnail. The experience says what an agent can
+discover, what it can use, and why a composition may not be available yet; a local demonstration never implies public
+publication. Compositions, Playground and Agents read as views of the same work. Its own draft PR, with screens,
+exact-head CI, criterion closure and artifact isolation, then a stop for acceptance. V6e, F2, C5c, `x-source`
+provenance, the conversion and portability are not begun.
+
+**Carried forward.** B3 to B6, M1's refinements, the first visit's hierarchy, the stage's keyboard reach and the other
+close items keep their schedule. The deferred focus move has now contributed to several CI failures: if it causes
+another, the bounded application correction is brought forward rather than another test synchronization and another
+full CI cycle. The unexplained unit-test failure stays recorded without an invented cause. Repository's phone layout,
+WebKit and screen-reader checks remain outstanding.

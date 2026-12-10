@@ -1,9 +1,16 @@
-# V6c coverage baseline: what Composer covers of its two design systems today
+# V6c coverage baseline: the components our current contracts declare, and what Composer does with each
 
 The owner asked V6c to record, as a baseline for catalog expansion and design-system import, how much of Astryx and
-shadcn/ui Composer covers today ([ACCEPTANCE.md](ACCEPTANCE.md), section 9). This file is that record. It changes
-nothing: no catalog contract, emitter profile, protocol schema, renderer package or toolchain pin was edited to make
-it.
+shadcn/ui Composer covers today ([ACCEPTANCE.md](ACCEPTANCE.md), section 9). This file is that record, accepted as the
+starting measurement for catalog expansion. It changes nothing: no catalog contract, emitter profile, protocol schema,
+renderer package or toolchain pin was edited to make it.
+
+**What it is, and is not.** It is a contract-level capability inventory: of the components our current DSPack
+contracts declare (34 for shadcn/ui, 12 for Astryx), what the A2UI catalog can represent, what the renderer draws, what
+Design system shows a specimen of, and what a person can do with each control. It is not a count of the upstream
+libraries, which declare more components than these contracts describe, and it is not evidence that the upstream
+libraries are fully supported. Nor is it evidence of live-agent execution: no agent used any of these components to
+make it, and a component that is represented and drawn may still be refused in a screen by its rules.
 
 Every figure here is computed, not typed in. They come from the functions the Design system destination itself uses
 (`apps/composer/experimental/design-system/model.ts`: `componentEntries`, `countsOf`, `categoriesOf`, `behaviourOf`,
@@ -21,49 +28,71 @@ alike (section 5).
 
 ## 1. The denominators
 
-These are separate counts, and each is counted against the one before it:
+These are separate counts, and each is counted against the one before it. None of them is a count of an upstream
+library.
 
-1. **Described.** The components the project's DSPack contract declares. This is the design system *as the contract
-   describes it*, not the upstream library. shadcn/ui publishes more components than its contract describes; D12's
-   roadmap counted 103 top-level modules in the upstream Astryx library, not all of them components. Neither upstream
-   is recounted here.
-2. **Representable.** A described component the A2UI catalog can carry. It is either *mapped* to a catalog component,
-   or it *dissolves* when a screen is emitted and what it holds is emitted instead ("drawn through its contents").
-3. **Gap.** A described component the catalog cannot carry. The emitter records why. Nothing is drawn for it.
-4. **Catalog entries.** The component names the emitted A2UI catalog declares: the mapped components, plus the
-   structural `Text` and `Column` where the contract has no component of its own for them.
-5. **Drawn natively** or **wireframe.** Of the mapped components, those the workspace's registry has a renderer for,
-   and those it draws as the honest wireframe.
-6. **Behaviour.** Of the mapped components, what a person can do with each in a running screen (section 4).
+1. **Declared by the contract.** The components our current DSPack contract for the design system declares: 34 for
+   shadcn/ui, 12 for Astryx. This is the design system *as our contract describes it*, not the upstream library.
+   shadcn/ui publishes more components than its contract describes; D12's roadmap counted 103 top-level modules in the
+   upstream Astryx library, not all of them components. Neither upstream is recounted here.
+2. **Representable.** A declared component the A2UI catalog can carry, in one of two ways:
+   - **mapped independently**: emitted as a catalog component of its own (Button as `Button`, Input as `TextField`);
+   - **represented through its contents**: it has no catalog component of its own; it dissolves when a screen is
+     emitted and what it holds is emitted instead (a Field's label is carried to its control). The gallery calls this
+     "Drawn through its contents".
+3. **Gap.** A declared component the catalog cannot carry. The emitter records why. Nothing is drawn for it.
+4. **Not verified.** A declared component the emitter's report says nothing readable about: no report yet, the
+   component missing from it, or emitted as a component Composer cannot read. Composer claims neither that it is
+   represented nor that it is a gap. Zero in both systems once the catalog is emitted.
+5. **Catalog entries.** The component names the emitted A2UI catalog declares: the independently mapped components,
+   plus the structural `Text` and `Column` where the contract has no component of its own for them.
+6. **Native renderer** or **wireframe fallback.** Of the independently mapped components, those the workspace's
+   registry has a renderer for, and those it draws as the honest wireframe.
+7. **Specimen shown.** Of the representable components, those Design system shows a specimen of: the component on
+   its own, from a worked example where one uses it, passing every emission gate and every rule for every screen. A
+   representable component can have none, because a rule for every screen forbids it inside a screen (Sonner) or
+   because on its own it fails the catalog's checks (Astryx's Dialog, which no worked example uses). That is about the
+   picture, not about what the component is: both stay representable and drawable.
+8. **Behaviour: operability and value collection.** Of the independently mapped components, what a person can do with
+   each in a running screen (section 4).
 
-A natively drawn control is not necessarily an operable one: drawing (5) and behaviour (6) are separate counts.
+A natively drawn control is not necessarily an operable one: drawing (6) and behaviour (8) are separate counts, and a
+specimen (7) is a reference picture, not a checked screen.
 
 ## 2. The figures
 
 | | shadcn/ui | Astryx |
 |---|---|---|
-| **Described** by the contract | **34** | **12** |
+| **Declared** by our current contract | **34** | **12** |
 | Representable | 30 of 34 | 11 of 12 |
-| — mapped to a catalog component | 25 | 11 |
-| — drawn through its contents | 5 | 0 |
+| — mapped independently | 25 | 11 |
+| — represented through its contents | 5 | 0 |
 | **Gaps** | **4** of 34 | **1** of 12 |
+| Not verified | 0 | 0 |
 | Catalog entries, A2UI 0.9.1 | 27 (25 mapped + `Text` + `Column`) | 12 (11 mapped + `Column`) |
 | Catalog entries, A2UI 1.0 | 27, the same names | 12, the same names |
 | Mapped and **drawn natively** | **17** of 25 | **11** of 11 |
 | Mapped and drawn as a **wireframe** | **8** of 25 | 0 of 11 |
 | Shown in the gallery as Drawn | 22 (17 natively + 5 through their contents) | 11 |
+| **Specimen shown** | **29** of 30 (28 from a worked example, AspectRatio on its own) | **10** of 11 (all from a worked example) |
+| No specimen | 1: Sonner, forbidden inside a screen by `rule.no-toaster-in-surface` | 1: Dialog, used by no worked example and failing the catalog's checks on its own |
 | **Collects a value** | **1** of 25 | **1** of 11 |
 | Sends an action | 2 of 25 | 2 of 11 |
 | Shown, not operable (presentation-only) | 5 of 25 | 1 of 11 |
 | Presents content, takes no input | 17 of 25 | 7 of 11 |
 | Categories the contract declares | 7, plus "Other" for 4 components with none | 7 |
 
-The Design system toolbar reads, for a new project: shadcn/ui, "34 components · 22 drawn · 8 wireframe · 4 gaps";
-Astryx, "12 components · 11 drawn · 0 wireframe · 1 gap".
+Design system's gallery reads, for a new project: shadcn/ui, "shadcn/ui 3.2.0 · 34 components in its contract · 22
+drawn · 8 wireframe · 4 gaps"; Astryx, "Astryx 0.1.4 · 12 components in its contract · 11 drawn · 0 wireframe · 1 gap".
+
+The specimen figures are computed by the same `specimensOf` the destination draws with, and asserted for Sonner and
+Astryx's Dialog by `model.test.ts` and `e2e/composer-v6c.spec.ts`.
 
 ## 3. Each component
 
-### shadcn/ui (34)
+### shadcn/ui (34 declared by its contract)
+
+Every representable component below shows a specimen except Sonner (section 2).
 
 | Component | Contract category | State | A2UI name | Behaviour | Variants → treatments |
 |---|---|---|---|---|---|
@@ -106,7 +135,9 @@ Categories, with the number of components in each (a component can be in two): I
 Layout 3, Content 1, Feedback 5, Navigation 3, and Other 4 (Card, Badge, Table and Label, which the contract gives no
 category).
 
-### Astryx (12)
+### Astryx (12 declared by its contract)
+
+Every representable component below shows a specimen except Dialog (section 2).
 
 | Component | Contract category | State | A2UI name | Behaviour | Variants → treatments |
 |---|---|---|---|---|---|
@@ -172,6 +203,22 @@ link). A **treatment** is what the project draws. Two things can collapse varian
    is measured in the browser, not listed. shadcn/ui's Badge: the catalog keeps its four variants apart, and the
    renderer draws all four alike, so the page shows one treatment and says so.
 
+**How "drawn alike" is established.** Two drawings are merged only when every element drawn has the same markup (the
+element, its classes and inline style, the attributes that change a drawing, its words and any SVG geometry) and the
+same computed look (layout box, spacing, every border and radius, typography, colour, shadow, outline and paint)
+(`experimental/design-system/look.ts`). Anything it cannot establish stays a separate treatment. Because classes stand
+for the design system's tokens, drawings with the same markup look alike in either appearance, although specimens
+are drawn in the design system's light appearance only. The first comparison read nine colour, border and weight
+properties; the owner's check found it could merge drawings differing in size, spacing, type size, layout, radius,
+words or icon, and it was broadened, with 22 negative controls of which 21 failed against the first comparison
+(`look.test.ts`; V6c.md, section 8).
+
+**Badge's merge is genuine.** shadcn/ui's catalog emits Badge's variant as `default`, `secondary`, `outline` or
+`destructive`; the renderer (`packages/shadcn-renderers/src/components/BadgeRender.tsx`) keys its treatments on
+`neutral`, `info`, `success` and so on, so all four fall back to `neutral` and draw identical markup. That is a
+renderer fidelity defect for the separate renderer work (with F2's variant fidelity), not something this page
+corrects.
+
 | System | Component | Declared variants | Emitted treatments | Drawn treatments |
 |---|---|---|---|---|
 | shadcn/ui | Button | 6 | 3 | 3 |
@@ -181,10 +228,11 @@ link). A **treatment** is what the project draws. Two things can collapse varian
 | Astryx | Badge | 14 | 14 | 14 |
 | Astryx | Card | 12 | 12 | 12 |
 | Astryx | SelectableCard | 13 | 13 | 13 |
-| Astryx | Dialog | 2 | 2 | 2 |
+| Astryx | Dialog | 2 | 2 | 2, neither with a specimen |
 
 The browser figures for shadcn/ui's Button and Badge and Astryx's Button are asserted by `e2e/composer-v6c.spec.ts`.
-The other drawn counts were read from the pages during V6c's inspection.
+The rest were measured on every component page of both systems, 41 in all, with the first comparison and again with
+the strict one; both gave the same treatments on every page ([evidence/v6c-treatment-merges.txt](evidence/v6c-treatment-merges.txt)).
 
 ## 6. A2UI 0.9.1 and 1.0
 
@@ -203,8 +251,9 @@ For catalog expansion and design-system import, the measures to move, in the ord
 2. **Wireframes**: shadcn/ui's 8 mapped components without a renderer. Tabs is the one V6's refinement 5 waits on.
 3. **Collected values**: 1 control in each system. shadcn/ui's 5 shown controls are C5c's.
 4. **Collapsed treatments**: shadcn/ui's Button (F2) and Badge (its renderer).
-5. **Described**: the contracts' 34 and 12 against the upstream libraries, which this file does not count. Counting
-   them is the first step of the expansion programme.
+5. **Specimens**: Sonner's is refused by a rule, by design; Astryx's Dialog needs a worked example that uses it.
+6. **Declared**: our current contracts' 34 and 12 against the upstream libraries, which this file does not count.
+   Counting them is the first step of the expansion programme.
 
 The Design system destination shows each of these from the project's data. When a contract, emitter or renderer
 changes, its counts change with it, with no edit to the destination.
