@@ -1,0 +1,130 @@
+
+== 1. First request "a form to submit an expense report for approval" (reply M1)
+   PLAN call: user "a form to submit an expense report for approval"
+   GENERATION call: 3 messages
+      [0] user: "a form to submit an expense report for approval"
+      [1] assistant: a screen, 2842 chars, first label "Merchant" (the design system's own example)
+      [2] user: "A structured-input surface."
+   now showing: Expense report for approval | You asked for “a form to submit an expense report for approval” | first label: Merchant ·M1 | source line: (absent)
+   rows: #1* Expense report for approval
+
+== 2. RETRY AN INITIAL REQUEST: Try again on draft 1 (reply M2); the stub's plan would now say "preference-settings"
+   PLAN call: user "a form to submit an expense report for approval"
+   GENERATION call: 3 messages
+      [0] user: "a form to submit an expense report for approval"
+      [1] assistant: a screen, 2842 chars, first label "Merchant" (the design system's own example)
+      [2] user: "A preference-settings surface."
+   now showing: Expense report for approval | You asked for “a form to submit an expense report for approval” | first label: Merchant ·M2 | source line: (absent)
+   rows: #2* Expense report for approvalTry 2 || #1 Expense report for approval
+
+== 3. Ask for a change on draft 1: "add a field for the cost centre" (reply M3)
+   GENERATION call: 5 messages
+      [0] user: "a form to submit an expense report for approval"
+      [1] assistant: a screen, 2842 chars, first label "Merchant" (the design system's own example)
+      [2] user: "a form to submit an expense report for approval"
+      [3] assistant: a screen, 2846 chars, first label "Merchant ·M1"
+      [4] user: "add a field for the cost centre"
+   now showing: Expense report for approval | You asked to change it: “add a field for the cost centre” | first label: Merchant ·M3 | source line: A change to “Expense report for approval”.
+   rows: #3* Expense report for approvalChanged: add a field for the cost centre || #2 Expense report for approvalTry 2 || #1 Expense report for approval
+
+== 4. RETRY A SUCCESSFUL REFINEMENT: Try again on the changed draft (reply M4). Its source is draft 1 (M1), not the changed draft (M3) and not try 2 (M2)
+   GENERATION call: 5 messages
+      [0] user: "a form to submit an expense report for approval"
+      [1] assistant: a screen, 2842 chars, first label "Merchant" (the design system's own example)
+      [2] user: "a form to submit an expense report for approval"
+      [3] assistant: a screen, 2846 chars, first label "Merchant ·M1"
+      [4] user: "add a field for the cost centre"
+   now showing: Expense report for approval | You asked to change it: “add a field for the cost centre” | first label: Merchant ·M4 | source line: A change to “Expense report for approval”.
+   rows: #4* Expense report for approvalTry 2 · Changed: add a field for the cost centre || #3 Expense report for approvalChanged: add a field for the cost centre || #2 Expense report for approvalTry 2 || #1 Expense report for approval
+
+== 5. Ask for a change on draft 2 (try 2, M2): "make the amount field required", provider down
+   GENERATION call: 5 messages
+      [0] user: "a form to submit an expense report for approval"
+      [1] assistant: a screen, 2842 chars, first label "Merchant" (the design system's own example)
+      [2] user: "a form to submit an expense report for approval"
+      [3] assistant: a screen, 2846 chars, first label "Merchant ·M2"
+      [4] user: "make the amount field required"
+   now showing: Not drafted | You asked to change it: “make the amount field required” | first label: (none) | source line: A change to “Expense report for approval”.
+   rows: #5* Expense report for approvalNot drafted · Changed: make the amount field required || #4 Expense report for approvalTry 2 · Changed: add a field for the cost centre || #3 Expense report for approvalChanged: add a field for the cost centre || #2 Expense report for approvalTry 2 || #1 Expense report for approval
+
+== 6. RETRY A FAILED REFINEMENT: Try again on the change that was not drafted (reply M6). Its source is draft 2 (M2)
+   GENERATION call: 5 messages
+      [0] user: "a form to submit an expense report for approval"
+      [1] assistant: a screen, 2842 chars, first label "Merchant" (the design system's own example)
+      [2] user: "a form to submit an expense report for approval"
+      [3] assistant: a screen, 2846 chars, first label "Merchant ·M2"
+      [4] user: "make the amount field required"
+   now showing: Expense report for approval | You asked to change it: “make the amount field required” | first label: Merchant ·M6 | source line: A change to “Expense report for approval”.
+   rows: #6* Expense report for approvalTry 2 · Changed: make the amount field required || #4 Expense report for approvalTry 2 · Changed: add a field for the cost centre || #3 Expense report for approvalChanged: add a field for the cost centre || #2 Expense report for approvalTry 2 || #1 Expense report for approval
+
+   (draft 1 discarded) rows: #6 Expense report for approvalTry 2 · Changed: make the amount field required || #4 Expense report for approvalTry 2 · Changed: add a field for the cost centre || #3 Expense report for approvalChanged: add a field for the cost centre || #2* Expense report for approvalTry 2
+
+== 7. RETRY AFTER THE SOURCE DRAFT WAS DISCARDED: Try again on draft 3 (changed from draft 1) (reply M7)
+   GENERATION call: 5 messages
+      [0] user: "a form to submit an expense report for approval"
+      [1] assistant: a screen, 2842 chars, first label "Merchant" (the design system's own example)
+      [2] user: "a form to submit an expense report for approval"
+      [3] assistant: a screen, 2846 chars, first label "Merchant ·M1"
+      [4] user: "add a field for the cost centre"
+   now showing: Expense report for approval | You asked to change it: “add a field for the cost centre” | first label: Merchant ·M7 | source line: A change to “Expense report for approval”.
+   rows: #7* Expense report for approvalTry 3 · Changed: add a field for the cost centre || #6 Expense report for approvalTry 2 · Changed: make the amount field required || #4 Expense report for approvalTry 2 · Changed: add a field for the cost centre || #3 Expense report for approvalChanged: add a field for the cost centre || #2 Expense report for approvalTry 2
+
+== 8. A newer, unrelated request "settings for which notifications I get" passes
+   PLAN call: user "settings for which notifications I get"
+   GENERATION call: 3 messages
+      [0] user: "a settings panel for notification preferences"
+      [1] assistant: a screen, 1972 chars, first label (a notifications screen)
+      [2] user: "A preference-settings surface."
+   now showing: Settings for which notifications I get | You asked for “settings for which notifications I get” | first label: A ticket is assigned to me | source line: (absent)
+   rows: #8* Settings for which notifications I get || #7 Expense report for approvalTry 3 · Changed: add a field for the cost centre || #6 Expense report for approvalTry 2 · Changed: make the amount field required || #4 Expense report for approvalTry 2 · Changed: add a field for the cost centre || #3 Expense report for approvalChanged: add a field for the cost centre || #2 Expense report for approvalTry 2
+
+== 9. RETRY AN OLDER DRAFT AFTER A NEWER ONE PASSED: Try again on draft 2 (reply M9); the stub's plan would now say "record-collection"
+   PLAN call: user "a form to submit an expense report for approval"
+   GENERATION call: 3 messages
+      [0] user: "a form to submit an expense report for approval"
+      [1] assistant: a screen, 2842 chars, first label "Merchant" (the design system's own example)
+      [2] user: "A record-collection surface."
+   now showing: Expense report for approval | You asked for “a form to submit an expense report for approval” | first label: Merchant ·M9 | source line: (absent)
+   rows: #9* Expense report for approvalTry 3 || #8 Settings for which notifications I get || #7 Expense report for approvalTry 3 · Changed: add a field for the cost centre || #6 Expense report for approvalTry 2 · Changed: make the amount field required || #4 Expense report for approvalTry 2 · Changed: add a field for the cost centre || #3 Expense report for approvalChanged: add a field for the cost centre || #2 Expense report for approvalTry 2
+
+== 10. REFINE AN OLDER PASSING DRAFT: Ask for a change on draft 2 (M2): "put the date first" (reply M10); the newest passing drafts are others
+   GENERATION call: 5 messages
+      [0] user: "a form to submit an expense report for approval"
+      [1] assistant: a screen, 2842 chars, first label "Merchant" (the design system's own example)
+      [2] user: "a form to submit an expense report for approval"
+      [3] assistant: a screen, 2846 chars, first label "Merchant ·M2"
+      [4] user: "put the date first"
+   now showing: Expense report for approval | You asked to change it: “put the date first” | first label: Merchant ·M10 | source line: A change to “Expense report for approval”.
+   rows: #10* Expense report for approvalChanged: put the date first || #9 Expense report for approvalTry 3 || #8 Settings for which notifications I get || #7 Expense report for approvalTry 3 · Changed: add a field for the cost centre || #6 Expense report for approvalTry 2 · Changed: make the amount field required || #4 Expense report for approvalTry 2 · Changed: add a field for the cost centre || #3 Expense report for approvalChanged: add a field for the cost centre || #2 Expense report for approvalTry 2
+
+== 11. A change of a change: on draft 4 (M4, itself a change) ask "rename Merchant to Vendor" (reply M11)
+   GENERATION call: 5 messages
+      [0] user: "a form to submit an expense report for approval"
+      [1] assistant: a screen, 2842 chars, first label "Merchant" (the design system's own example)
+      [2] user: "add a field for the cost centre"
+      [3] assistant: a screen, 2846 chars, first label "Merchant ·M4"
+      [4] user: "rename Merchant to Vendor"
+   now showing: Expense report for approval | You asked to change it: “rename Merchant to Vendor” | first label: Merchant ·M11 | source line: A change to “Expense report for approval”.
+   rows: #11* Expense report for approvalChanged: rename Merchant to Vendor || #10 Expense report for approvalChanged: put the date first || #9 Expense report for approvalTry 3 || #8 Settings for which notifications I get || #7 Expense report for approvalTry 3 · Changed: add a field for the cost centre || #6 Expense report for approvalTry 2 · Changed: make the amount field required || #4 Expense report for approvalTry 2 · Changed: add a field for the cost centre || #3 Expense report for approvalChanged: add a field for the cost centre || #2 Expense report for approvalTry 2
+
+== 12. Try again on that change of a change (reply M12). Its source is draft 4 (M4)
+   GENERATION call: 5 messages
+      [0] user: "a form to submit an expense report for approval"
+      [1] assistant: a screen, 2842 chars, first label "Merchant" (the design system's own example)
+      [2] user: "add a field for the cost centre"
+      [3] assistant: a screen, 2846 chars, first label "Merchant ·M4"
+      [4] user: "rename Merchant to Vendor"
+   now showing: Expense report for approval | You asked to change it: “rename Merchant to Vendor” | first label: Merchant ·M12 | source line: A change to “Expense report for approval”.
+   rows: #12* Expense report for approvalTry 2 · Changed: rename Merchant to Vendor || #11 Expense report for approvalChanged: rename Merchant to Vendor || #10 Expense report for approvalChanged: put the date first || #9 Expense report for approvalTry 3 || #8 Settings for which notifications I get || #7 Expense report for approvalTry 3 · Changed: add a field for the cost centre || #6 Expense report for approvalTry 2 · Changed: make the amount field required || #4 Expense report for approvalTry 2 · Changed: add a field for the cost centre || #3 Expense report for approvalChanged: add a fiel
+
+all rows at the end:
+   #12* Expense report for approvalTry 2 · Changed: rename Merchant to Vendor
+   #11 Expense report for approvalChanged: rename Merchant to Vendor
+   #10 Expense report for approvalChanged: put the date first
+   #9 Expense report for approvalTry 3
+   #8 Settings for which notifications I get
+   #7 Expense report for approvalTry 3 · Changed: add a field for the cost centre
+   #6 Expense report for approvalTry 2 · Changed: make the amount field required
+   #4 Expense report for approvalTry 2 · Changed: add a field for the cost centre
+   #3 Expense report for approvalChanged: add a field for the cost centre
+   #2 Expense report for approvalTry 2

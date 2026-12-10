@@ -1,0 +1,38 @@
+== source strings in the experimental shell (journeys/*.tsx) at 5884276: 'better', 'either', 'best', 'improv', 'prefer', 'winner'
+
+== the same words in the built experimental bundle, near draft words
+ is known and will arrive shortly","rule":"Use Skeleton shaped like the content it replaces","severity":"should"},{"context":"Any Skeleton","rule":"Pass explicit size classes on className; the component has no i
+!1}),A("inspect"===t?"Inspect: the trace and test conditions are shown. The run is unchanged.":"Experience: the conversation and the screen. The run is unchanged.")},eS=()=>{let e=T.run;ec(null!=e?e:{task:aL[0].i
+".concat(eo,": v").concat(aM.version,". Its approval for any other A2UI version is unchanged. Nothing is published."))},iH=e=>{t5.current=document.activeElement instanceof HTMLElement?document.activeElement:null,
+"===n?"in the sample":"on this device"," and unchanged"):"v".concat(e.version," is unchanged")},iW=e=>{let t={};for(let n of["0.9.1","1.0"]){let a=iD(e,n);a&&(t[n]=a)}return{status:"approved"===e.status?"approved
+,{id:"reservation-fails",label:"Fails",detail:"The simulated reservation fails; trying again is safe."},{id:"reservation-unknown",label:"Unknown",detail:"The simulated tool cannot say; the outcome waits to be rec
+.inputs.some(e=>e.private),iU=e=>{var t;0;if(iM(e))return"v".concat(e.version," is unchanged; its approval is withdrawn on this device");let n=null!=(t=iD(e,eo))?t:["0.9.1","1.0"].map(t=>iD(e,t)).find(Boolean);re
+]}),(0,a.jsxs)("ul",{className:"cl-plain",children:[(0,a.jsxs)("li",{children:["A new draft, “",h.name,"” v1",o?", with what you accepted in Build as its first example":"",". Nothing is approved or published
+arning?{tone:"warn",text:s.warning}:{tone:"ok",text:"“".concat(a.name,"” is a new draft, v1, kept on this device for this project. Add to it with Structure; its checks say what it still needs.")}),ty("Create
+at(aM.version,"'s approval is withdrawn on this device. v").concat(aM.version," is unchanged, and nothing may use it, in any A2UI version, until its approval is restored."):"device"===iO(aM)?"v".concat(aM.version
+d not make a screen this time.";tI(t=>new Map(t).set(i,"".concat(e," This draft is unchanged."))),c||tA("".concat(e," “").concat(o,"” is unchanged."))}else if("passed"===u||"refused"===u)c&&!h?tA("Another dra
+d onto the underlying Toaster after the wrapper\'s own toastOptions, so passing it replaces rather than merges with whatever the shipped component set."},"containerAriaLabel":{"type":"string","propRole":"content
+eturn"The model could not make a screen this time, so nothing was drafted. Your request is kept: try again.";case"emit-refusal":case"emit-gate":return"It uses ".concat(a,"’s components in a way its rules don’t a
+h the sample, approved in the sample. It can’t change; a further change needs a new draft.")}),oE,oT,oM,"approved"===aM.status&&su&&(0,a.jsx)(ih,{version:aM.version,withdrawn:iM(aM),origin:iO(aM),open:t3,setOp
+l withdrawn on this device",d=(0,a.jsxs)("p",{children:[h.name," v",h.version," is unchanged, but its approval was withdrawn: nothing new is shown from it and nothing on a screen already shown runs. No other vers
+lete(i),t}),w=()=>{e3({kind:"turn",id:r.id}),ty(r.id)};if(null===m)c&&h?w():tA("Another draft of “".concat(o,"” is ready: try ").concat(d,"."));else if("passed"===m)if("passed"===u)b(),c&&h?w():tA("Another dra
+li",{children:["v",n," becomes final: it can’t change. A further change needs a new draft."]}),void 0!==s&&(0,a.jsxs)("li",{children:["v",s," and every other approved version stay available."]})]}):(0,a.jsxs)(
+listed under Drafts, not kept."));else{(0,ew.vf)(r);let e="vocab-gap"===r.kind?"Trying again made nothing: what you asked for needs a component the design system does not have.":"refused"===u?"Trying again made a
+me:"cl-dim","data-testid":"agent-eligibility-safety",children:["v",aM.version," is unchanged and can still be previewed here."]}),aM.inputs.some(e=>e.sensitive)&&(0,a.jsx)("p",{className:"cl-dim","data-testid":"a
+n.message,"; the agent confirmed the operation was not applied, and the project is unchanged")}:"changed"===a?{saved:!1,reason:"failed",message:"".concat(n.message,"; the project changed meanwhile, and Composer n
+n:["A block is a reusable piece of the ",s," design system. Promoting one makes a new draft composition from it; the block itself does not change."]}),(0,a.jsx)("ul",{className:"cl-list",children:t.map(e=>(0,a.j
+othing: what you asked for needs a component the design system does not have.":"Trying again made nothing: the model could not make a screen this time.",t="unavailable"===m?"Your request is kept.":"This draft is 
+p(a).set(i,"".concat(e," ").concat(t))),c||tA("".concat(e," “").concat(o,"” is unchanged."))}}e&&t_(e)},[$,tj]),(0,s.useEffect)(()=>{if(null===tD)return;let e=$.find(e=>e.id===tD);(null==e?void 0:e.accepted)&
+pt “".concat(t,"”. It is one of your screens now; ").concat(o,"’s example is unchanged."),"confirmation","mine:".concat(l.id)),p(a)},H=null!=(i=x.find(e=>e.id===F))?i:null,J=async()=>{var e,t,a,n;if(y)retur
+rafting…":"Change it"})]}),(0,n.jsx)("p",{className:"bw-hint",children:"Makes a new draft from this one and checks it again. This draft stays as it is."})]})}var ez=a(51672),eA=a(58425);let eR=new Set(["make",
+s estimate."},{id:"fails",label:"Fails",detail:"The simulated conversion fails; trying again is safe."},{id:"unknown",label:"Unknown",detail:"The simulated tool cannot say; the outcome waits to be reconciled."},{
+t.")):(D(ey,r.id,o),tM(e=>e[i]?{...e,[r.id]:e[i]}:e),(0,ew.vf)(l),b(),c?w():tA("A new draft of “".concat(o,"” is ready: try ").concat(d,". It replaces the one that ").concat("refused"===m?"did not pass":"was
+th animate-pulse and no intrinsic size — you give it the shape of the content it replaces using utility classes. It carries no ARIA role and no loading semantics of its own; those belong to the region that con
+the ",i.reference," block “",s.name,"” (",s.id," v",s.version,"). The block is unchanged.",i.source&&(0,a.jsxs)("span",{"data-testid":"promotion-build-source","data-surface":i.source.surface,children:[" ","It
+v".concat(aM.version," withdrawn on this device. v").concat(aM.version," itself is unchanged, and no other version is used in its place.")}),ty("Approval of version ".concat(aM.version," withdrawn."))},i3=async e
+y, for A2UI ",o,". ",r.length?"Its approval for A2UI ".concat(r.join(" and ")," is unchanged."):"A2UI ".concat(g," is approved separately.")]}),u?(0,a.jsxs)("li",{children:["It lets the Playground use v",n,". Not
+|void 0,onClick:()=>!c&&e.onTryAgain(),"data-testid":"bw-try-again",children:c?"Trying again…":"Try again"}),(0,n.jsx)("button",{type:"button",className:"sh-btn sh-btn--quiet",onClick:e.onDiscard,"data-testid":
+}:{tone:"ok",text:"“".concat(e,"” is now a draft composition, v1. The block is unchanged. Resolve what the block’s actions need in the inspector before it can be approved.")}),ty("Promoted ".concat(e," to a
+
+== 'better' beside 'draft' in the bundle
+(end)
