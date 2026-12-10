@@ -99,6 +99,11 @@ test("the Catalog lists every bundled block, read-only: reference, version, stat
   await setUp(page);
   await newProject(page, "Catalog");
   await goToView(page, "nav-inventory"); // V4: a view of its place
+  // V6c: the interface blocks are on the catalog table, an older page of Design system, under the Technical details at
+  // the foot of its rail.
+  if (!(await page.getByTestId("ds-rail").isVisible())) await page.getByTestId("ds-toggle-rail").click();
+  await page.getByTestId("ds-older-pages").locator("summary").click();
+  await page.getByTestId("ds-open-catalog-table").click();
   const catalog = page.getByTestId("blocks-catalog");
   await expect(catalog).toBeVisible();
   await expect(catalog).toContainText("Interface blocks");

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { OLDER_PAGES, designSystemViews, placeOf, placeView } from "./places";
+import { DESIGN_SYSTEM_OLDER, OLDER_PAGES, designSystemViews, placeOf, placeView, returnToDesignSystem, takeDesignSystemReturn } from "./places";
 
 describe("a project's three places (V4)", () => {
   it("puts Surfaces, Preview and Flows in Build, and Catalog, Governance, Checks and Repository in Design system", () => {
@@ -20,8 +20,8 @@ describe("a project's three places (V4)", () => {
   });
 
   it("gives Design system Repository only for an agent project", () => {
-    expect(designSystemViews(false).map((v) => v.label)).toEqual(["Catalog", "Governance", "Checks"]);
-    expect(designSystemViews(true).map((v) => v.label)).toEqual(["Catalog", "Governance", "Checks", "Repository"]);
+    expect(designSystemViews(false).map((v) => v.label)).toEqual(["Components", "Rules", "Checks"]);
+    expect(designSystemViews(true).map((v) => v.label)).toEqual(["Components", "Rules", "Checks", "Repository"]);
     expect(designSystemViews(true).map((v) => v.testId)).toEqual(["nav-inventory", "nav-governance", "nav-validate", "nav-repository"]);
   });
 
@@ -30,5 +30,19 @@ describe("a project's three places (V4)", () => {
     expect(placeView("mapper")).toBe("inventory");
     expect(placeView("governance")).toBe("governance");
     expect(placeView("flows")).toBe("flows");
+  });
+
+  it("V6c: opens Design system's older pages from its rail's Technical details, each in Design system, and returns once", () => {
+    expect(DESIGN_SYSTEM_OLDER.map((p) => [p.id, p.testId])).toEqual([
+      ["catalog-table", "ds-open-catalog-table"],
+      ["rule-editor", "ds-open-rule-editor"],
+      ["mapper", "ds-open-mapping"],
+    ]);
+    for (const page of DESIGN_SYSTEM_OLDER) expect(placeOf(page.id)).toBe("design-system");
+    expect(placeView("catalog-table")).toBe("inventory");
+    expect(placeView("rule-editor")).toBe("governance");
+    returnToDesignSystem("rule-editor");
+    expect(takeDesignSystemReturn()?.testId).toBe("ds-open-rule-editor");
+    expect(takeDesignSystemReturn()).toBeNull();
   });
 });

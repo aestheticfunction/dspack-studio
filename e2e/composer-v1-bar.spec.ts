@@ -279,7 +279,10 @@ test.describe("V1: one application bar", () => {
         await fitted(page);
         heights[d] = (await measure(page)).height;
         for (const v of VIEWS[d]) {
-          await page.getByTestId("place-bar").getByTestId(`nav-${v}`).click();
+          // V6c (criterion 8): Design system's views are in its own rail, a sheet on a narrow screen.
+          const view = page.getByTestId("ds-rail").getByTestId(`nav-${v}`);
+          if (!(await view.isVisible())) await page.getByTestId("ds-toggle-rail").click();
+          await view.click();
           await expect(page.getByTestId(`nav-${v}`)).toHaveAttribute("aria-current", "page");
           await expect(page.getByTestId(`nav-${d}`)).toHaveAttribute("aria-current", "page");
           await fitted(page);

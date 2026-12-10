@@ -64,7 +64,7 @@ import { authorityDatabase, contextKey, SAMPLE_CONTEXT, scopedStore, type Worksp
 import { skipSentence } from "./sample-world";
 import { approveVersion, createDraft, discardDraftVersion, editDraft, plainDataReason, promoteBlockDraft } from "./authoring";
 import { AcceptedList, BlockList, mapEdit, PromotionDetails, removeEdit } from "./promotion-panel";
-import { takeCompositionStart } from "../shell/places";
+import { takeCompositionOpen, takeCompositionStart } from "../shell/places";
 import { CheckRun } from "./content-editor";
 import { acceptedSurfaces, promoteAcceptedSurface, type AcceptedSurface } from "./build-blocks";
 import type { BlockDefinition } from "@dspack-studio/composer-core/blocks";
@@ -407,8 +407,11 @@ export function LibraryWorkspace({
   // opens; New composition opens from the screen's block where it has one, else blank.
   const startFrom = useRef<string | null>(null);
   const [startWay, setStartWay] = useState<"blank" | "block" | undefined>(undefined);
+  // V6c: a component's In use list in Design system opens one of the project's compositions. Read once, when it opens.
+  const openFrom = useRef<{ id: string; version: number } | null>(null);
   useEffect(() => {
     startFrom.current = takeCompositionStart();
+    openFrom.current = takeCompositionOpen();
   }, []);
   const galleryHeading = useRef<HTMLHeadingElement>(null);
   /** The version menu's button: where focus returns after a version action that leaves the menu (V4.0, C1). */
@@ -635,9 +638,12 @@ export function LibraryWorkspace({
         const first = loaded.library.entries.find((e) => e.approved) ?? loaded.library.entries[0];
         const known = stored.value.composition ? loaded.library.get(stored.value.composition, stored.value.version ?? 0) : undefined;
         // V4: Compositions opens where it was left, the gallery or a composition. A project starts on its gallery; the
-        // Sample on its first composition, where its guide begins.
-        const opened = stored.value.opened ?? (isSample ? "editor" : "gallery");
-        const start: LibraryPrefs = known
+        // Sample on its first composition, where its guide begins. V6c: opened from Design system's In use, on that one.
+        const asked = openFrom.current && loaded.library.get(openFrom.current.id, openFrom.current.version) ? openFrom.current : null;
+        const opened = asked ? "editor" : (stored.value.opened ?? (isSample ? "editor" : "gallery"));
+        const start: LibraryPrefs = asked
+          ? { ...DEFAULT_PREFS, panel: stored.value.panel, composition: asked.id, version: asked.version, opened }
+          : known
           ? { ...stored.value, opened }
           : { ...DEFAULT_PREFS, panel: stored.value.panel, composition: first?.id ?? null, version: first ? (first.approved ?? first.versions[0]!).version : null, opened };
         setPrefs(start);
