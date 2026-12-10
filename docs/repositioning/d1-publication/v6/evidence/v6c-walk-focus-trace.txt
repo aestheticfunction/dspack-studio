@@ -1,0 +1,71 @@
+V6c: the V5 Walk-through test that failed in CI run 48554525577 (head e62025f), and why.
+
+Test: e2e/composer-v5-journeys.spec.ts, "V5-4: Walk through > 4: Escape: a control in the artboard keeps it, an open
+sheet takes it next, then Edit on the same step; never out of the journey". It passed in CI on a1cdb0c (run
+48548529660) and in every local run. V6c changes no journey code and not this spec (git diff 4b3d955 HEAD on
+apps/composer/experimental/shell/journeys/, e2e/composer-v5-journeys.spec.ts and e2e/v5.ts is empty).
+
+CI's failure (line 669): after Next, the test focuses "Restore defaults" in the artboard, gives it a one-time Escape
+handler that calls preventDefault, presses Escape and expects Walk through to stay ('bw-walk-label' visible). It was
+not found: Walk through had been left, as it is when Escape reaches anything that does not handle it.
+
+Composer moves focus to the step's heading two animation frames after Next (journey-stage.tsx, walkTo -> focusSoon).
+The test waited only for the heading's text. A local trace (temporary instrumentation, not committed) logs every
+focusin from the moment before Next. Times are from that moment; "--" marks when the test saw "Step 2" and began
+focusing the control:
+
+Two local runs, as written:
+  ["31.1ms focus -> bw-walk-next","-- step 2 text seen; the test now focuses Restore defaults","60.5ms focus -> bw-walk-heading","77.2ms focus -> Restore defaults"]
+  ["30.8ms focus -> bw-walk-next","-- step 2 text seen; the test now focuses Restore defaults","57.0ms focus -> bw-walk-heading","76.5ms focus -> Restore defaults"]
+
+The test starts its next step while the deferred move is still pending, and passes because the move lands about 17 ms
+before the test's own focus. If the test's focus comes first, the move takes it back to the heading, Escape reaches the
+heading, and Walk through is left: CI's failure. No element holding "Restore defaults" was removed in any run (the trace
+also watched for that).
+
+The failure itself was not reproduced locally:
+- CPU throttling at 6x (6 runs) and 20x (4 runs): all passed.
+- Every animation-frame callback delayed by 5, 10, 15, 20, 30 and 40 ms (4 runs each), then 6, 8 to 12 and 14 ms with
+  the trace (3 runs each): all passed. Playwright's own steps wait on the same frames, so the move still landed first.
+So the cause above is the most likely one, consistent with the trace and with V6a's five similar cases (e19b074), not
+a proven one.
+
+Correction: the test now waits for the heading to take focus (expect(walkHeading).toBeFocused()) before focusing the
+control. No assertion was removed. The application-level correction, that a deferred focus move must not override a
+newer intentional focus change, is scheduled for the V6 close (ACCEPTANCE.md).
+
+== Delay sweep, with the trace (first run of each) ==
+delay 6 ms:  3 passed (4.4s) 
+  ["42.5ms focus -> bw-walk-next","-- step 2 text seen; the test now focuses Restore defaults","70.6ms focus -> bw-walk-heading","112.9ms focus -> Restore defaults"]
+delay 8 ms:  3 passed (4.5s) 
+  ["47.2ms focus -> bw-walk-next","85.3ms focus -> bw-walk-heading","-- step 2 text seen; the test now focuses Restore defaults","135.5ms focus -> Restore defaults"]
+delay 9 ms:  3 passed (4.3s) 
+  ["38.3ms focus -> bw-walk-next","-- step 2 text seen; the test now focuses Restore defaults","69.8ms focus -> bw-walk-heading","100.7ms focus -> Restore defaults"]
+delay 10 ms:  3 passed (4.5s) 
+  ["32.6ms focus -> bw-walk-next","-- step 2 text seen; the test now focuses Restore defaults","58.0ms focus -> bw-walk-heading","82.0ms focus -> Restore defaults"]
+delay 11 ms:  3 passed (4.2s) 
+  ["23.2ms focus -> bw-walk-next","51.2ms focus -> bw-walk-heading","-- step 2 text seen; the test now focuses Restore defaults","81.4ms focus -> Restore defaults"]
+delay 12 ms:  3 passed (4.3s) 
+  ["48.6ms focus -> bw-walk-next","84.6ms focus -> bw-walk-heading","-- step 2 text seen; the test now focuses Restore defaults","122.2ms focus -> Restore defaults"]
+delay 14 ms:  3 passed (4.5s) 
+  ["5.4ms focus -> bw-walk-heading","38.6ms focus -> bw-walk-next","-- step 2 text seen; the test now focuses Restore defaults","68.3ms focus -> bw-walk-heading","96.8ms focus -> Restore defaults"]
+
+== Delay sweep without the trace ==
+delay 5 ms per frame:   4 passed (4.9s) 
+delay 10 ms per frame:   4 passed (4.5s) 
+delay 15 ms per frame:   4 passed (5.3s) 
+delay 20 ms per frame:   4 passed (4.8s) 
+delay 30 ms per frame:   4 passed (4.5s) 
+delay 40 ms per frame:   4 passed (5.0s) 
+
+== The temporary instrumentation (inserted around Next in the test; not committed) ==
+  await page.evaluate(() => {
+    const w = window as any; w.__trace = []; const t0 = performance.now();
+    const log = (m: string) => w.__trace.push(`${(performance.now() - t0).toFixed(1)}ms ${m}`);
+    document.addEventListener("focusin", (e) => log(`focus -> ${(e.target as HTMLElement).dataset?.testid ?? (e.target as HTMLElement).textContent?.trim().slice(0, 30)}`), true);
+    new MutationObserver(/* logs any removed subtree that holds a "Restore defaults" button */).observe(document.body, { subtree: true, childList: true });
+  });
+  // after the "Step 2" text: __trace.push("-- step 2 text seen; the test now focuses Restore defaults")
+  // slow frames: page.addInitScript((SLOW) => { const raf = window.requestAnimationFrame.bind(window);
+  //   window.requestAnimationFrame = (cb) => raf(() => setTimeout(() => cb(performance.now()), Number(SLOW))); }, delay)
+  // CPU: (await page.context().newCDPSession(page)).send("Emulation.setCPUThrottlingRate", { rate })

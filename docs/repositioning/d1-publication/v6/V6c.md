@@ -18,7 +18,7 @@ The coverage baseline the owner asked for is its own file, [V6c-COVERAGE.md](V6c
 |---|---|
 | Based on | `main` at `4b3d955`, #181's merge, plus `e93367e` (B1's integration record) |
 | Authorized by | The owner's acceptance of B1 and authorization of V6c (2026-12-10) |
-| Commits | `4880d81`, the code and its tests; `a1cdb0c`, this record, the coverage baseline, the screens and the evidence; then one test correction after exact-head CI and its record (section 5) |
+| Commits | `4880d81`, the code and its tests; `a1cdb0c`, this record, the coverage baseline, the screens and the evidence; then two test corrections after exact-head CI, with their records (section 5) |
 | New | `apps/composer/experimental/design-system/`: `destination.tsx`, `component-page.tsx`, `rules-checks.tsx`, `model.ts`, `specimen.ts`, `ds-css.ts` and `model.test.ts`. `e2e/composer-v6c.spec.ts` |
 | Edited | Under `apps/composer/experimental/`: `shell/place-bar.tsx`, `shell/places.ts`, `workspace/thumbnail.tsx`, `workspace/library.tsx`. Five existing tests, listed in section 5 |
 | Not built | V6d, V6e and the close. B3 to B6, M1's refinements and the first visit's hierarchy keep their places (section 8). F2, C5c, `x-source` provenance, the conversion and portability are not started |
@@ -199,6 +199,7 @@ treatments; the renderer draws them. It now says "carries".
 | `e2e/composer-v1-bar.spec.ts:282`, the bar's height across views | Reaches each Design system view through the rail, opening the sheet where it is one |
 | `e2e/composer-blocks-provenance.spec.ts:101`, the Catalog's bundled blocks | Opens the catalog table from the rail's Technical details, where the interface blocks now are |
 | `e2e/workspace.ts`, `goToView` | In an experimental build, opens the rail (and its Technical details for Repository) before a Design system view; a default build is unchanged |
+| `e2e/composer-v5-journeys.spec.ts:659`, Walk through's Escape test | Waits for the step's heading to take focus after Next before focusing a control in the artboard. Added after CI; see below |
 
 `playwright.composer-experimental.config.ts` adds the spec to the experimental project. No assertion was removed or
 weakened, and no test was skipped.
@@ -219,6 +220,27 @@ at 1.0016741 against a limit of 1.001. Every other test passed (experimental: 67
 - **The correction** divides the drawn width by the button's own layout width, unrounded, from `getComputedStyle`.
   The limit stays 1.001, and the share and centring assertions are unchanged. Nothing in the product changed. The V6c
   spec passes 29 of 29 locally with it.
+
+**A second correction, after CI on `e62025f`**
+([run 48554525577](https://github.com/aestheticfunction/dspack-studio/actions/runs/48554525577)). Every V6c test
+passed, but one of V5's Walk-through tests failed: "4: Escape: a control in the artboard keeps it…" (experimental: 679
+passed, 3 skipped). It had passed in CI on `a1cdb0c` and in every local run. V6c changes neither the journey code nor
+this spec.
+
+- **The test focuses a control in the artboard and presses Escape**, expecting Walk through to stay. In CI, Walk
+  through was left instead, as it is when Escape reaches anything that does not handle it.
+- **The likely cause is V6a's known deferred focus move.** After Next, Composer moves focus to the step's heading two
+  frames later. The test waited only for the heading's text. A local trace
+  ([evidence/v6c-walk-focus-trace.txt](evidence/v6c-walk-focus-trace.txt)) shows the test starting its next step while
+  that move is still pending. It passes because the move lands about 17 ms before the test's own focus. If the test's
+  focus came first, the move would take it back to the heading and Escape would leave Walk through: CI's failure.
+- **The failure was not reproduced locally.** Slowing the CPU (6× and 20×) and delaying every animation frame (5 to
+  40 ms) all passed, because Playwright's own steps wait on the same frames. The cause above is therefore the likely
+  one, not a proven one.
+- **The correction** waits for the heading to take focus before focusing the control, as `e19b074` did for five
+  similar tests in V6a. No assertion was removed. The Walk-through tests pass, and this one passed five times in a
+  row. The application-level correction, that a deferred move must not override a newer focus change, stays
+  scheduled for the V6 close.
 
 ## 6. Verification
 
