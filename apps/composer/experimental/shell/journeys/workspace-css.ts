@@ -187,6 +187,12 @@ export const WORKSPACE_CSS = `
 .bw-card__state { min-height: 1.35em; color: var(--fg-dim); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .bw-card__state--removed, .bw-card__state--refused { color: var(--warn); }
 .bw-card__source { color: var(--fg-dim); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* V6e (criterion 23): under the strip, how many steps lie beyond each end. Visual only; the cards say their position. */
+.bw-strip-wrap { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.bw-strip-wrap > .bw-strip { flex: none; }
+.bw-strip__beyond { display: flex; align-items: center; gap: 8px; min-height: 16px; padding: 0 4px; font-size: 11px; line-height: 16px; color: var(--fg-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bw-strip__earlier::before { content: "← "; }
+.bw-strip__later::after { content: " →"; }
 .bw-fold { flex: 1 1 auto; display: flex; align-items: center; gap: 8px; min-width: 0; }
 .bw-fold__where { flex: 1 1 auto; min-width: 0; margin: 0; text-align: center; font-size: 13px; color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -205,7 +211,20 @@ export const WORKSPACE_CSS = `
 /* Overview: every step as a card, or as Outline. */
 .bw-overview-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; }
 .bw-overview { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(176px, calc(50% - 4px)), 1fr)); gap: 8px; padding: 3px; border-radius: 6px; }
-.bw-overview .bw-card { width: auto; }
+.bw-overview .bw-card { width: auto; position: relative; -webkit-user-select: none; user-select: none; }
+/* V6e (criterion 22): a card being moved, and where it would go: a bar before or after the card at that place. */
+.bw-overview[data-moving="drag"] { cursor: grabbing; }
+.bw-overview[data-moving="drag"] .bw-card { cursor: grabbing; }
+.bw-card[data-lifted] { border-style: dashed; background: var(--bg-1); }
+.bw-card[data-drop]::before { content: ""; position: absolute; top: -2px; bottom: -2px; width: 4px; border-radius: 2px; background: var(--green-bright); pointer-events: none; }
+.bw-card[data-drop="before"]::before { left: -7px; }
+.bw-card[data-drop="after"]::before { right: -7px; }
+.bw-overview-moves { display: grid; gap: 8px; }
+.bw-moving { position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg-2); box-shadow: var(--shadow-menu); font-size: 13px; line-height: 1.5; color: var(--fg-body); }
+.bw-moving__text { margin: 0; min-width: 0; flex: 1 1 260px; }
+.bw-moving__text strong { color: var(--fg); }
+.bw-moving__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.bw-overview-moveto { margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg-1); }
 .bw-outline { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 4px; max-width: 760px; }
 .bw-outline__row { width: 100%; display: grid; grid-template-columns: 2.2em minmax(0, 1fr) auto; align-items: baseline; gap: 4px 12px; min-height: var(--bw-target); padding: 8px 10px; text-align: left; font: inherit; color: var(--fg-body); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
 .bw-outline__row:hover { border-color: var(--fg-faint); }
@@ -227,6 +246,17 @@ export const WORKSPACE_CSS = `
 .bw-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .bw-actions--first { margin-top: 0; }
 .bw-remove-step { margin-top: 10px; }
+
+/* V6e (criterion 21): Position, in the step's Inspector; and Overview's Move to… on touch. */
+.bw-position__where { margin: 0 0 8px; font-size: 14px; color: var(--fg); font-variant-numeric: tabular-nums; }
+.bw-position__said { margin: 8px 0 0; min-height: 1.4em; font-size: 13px; line-height: 1.4; color: var(--fg-dim); }
+.bw-position__said:empty { min-height: 0; margin: 0; }
+.bw-moveto { display: grid; gap: 4px; }
+.bw-moveto__label { font-size: 13px; color: var(--fg-body); }
+.bw-moveto__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bw-moveto__field.bw-input { width: 4.5em; flex: none; text-align: center; font-variant-numeric: tabular-nums; }
+.bw-moveto__of { color: var(--fg-dim); font-size: 13px; white-space: nowrap; }
+.bw[data-layout="narrow"] .bw-moveto .sh-btn, .bw[data-layout="narrow"] .bw-position .sh-btn { min-height: var(--bw-target); }
 
 /* The Inspector. */
 .bw-field-group { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line-soft); }

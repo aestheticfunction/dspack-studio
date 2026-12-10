@@ -23,7 +23,8 @@
  * What may be stored is closed by the shapes below: the Library's selection and panel, whether the first-run
  * guide was put away, whether the Library was the view on screen, versions approved on this device and
  * packaged drafts discarded here, the workspace appearance (a closed-enum proposal, never token values), approval records
- * (pins and scenario outcomes, which are evidence, never authorizations: see versions.ts), and drafts. None
+ * (pins and scenario outcomes, which are evidence, never authorizations: see versions.ts), drafts, and the journey
+ * Build showed last in a project, by its id and its selected step's id (V6e, O5). None
  * of them has room for a typed input value, an action event, a session or surface id, a commitment or
  * renderer state (Part B decisions; checked by storage.test.ts).
  */
@@ -43,11 +44,12 @@ export const KEYS = {
   authorization: `${NAMESPACE}authorization`,
   promotions: `${NAMESPACE}promotions`,
   context: `${NAMESPACE}context`,
+  journeyPlace: `${NAMESPACE}journeyPlace`,
 } as const;
 export type RecordKind = keyof typeof KEYS;
 
 /** The schema version this build reads and writes, per record. */
-export const VERSIONS: Record<RecordKind, number> = { library: 1, approvals: 1, drafts: 1, onboarding: 1, buildIntro: 1, view: 1, versions: 1, appearance: 1, authorization: 1, promotions: 1, context: 1 };
+export const VERSIONS: Record<RecordKind, number> = { library: 1, approvals: 1, drafts: 1, onboarding: 1, buildIntro: 1, view: 1, versions: 1, appearance: 1, authorization: 1, promotions: 1, context: 1, journeyPlace: 1 };
 
 export interface LibraryPrefs {
   composition: string | null;
@@ -133,6 +135,14 @@ export interface ViewRecord {
 /** D1.3a: the context the workspace last showed, so a reload returns to it (context.ts). Global. */
 export type ContextRecord = { kind: "sample" } | { kind: "project"; id: string };
 
+/**
+ * V6e (owner decision O5): the journey Build showed last in a project and its selected step, so a reload reopens it.
+ * Per project, on this device only; ids and a position, never a title, sentence, screen or anything typed.
+ */
+export interface JourneyPlace {
+  place: { journey: string; step: string; at: number } | null;
+}
+
 interface Shapes {
   library: LibraryPrefs;
   approvals: StoredApprovals;
@@ -145,6 +155,7 @@ interface Shapes {
   authorization: StoredAuthorization;
   promotions: StoredPromotions;
   context: ContextRecord;
+  journeyPlace: JourneyPlace;
 }
 
 const DEFAULTS: { [K in RecordKind]: Shapes[K] } = {
@@ -158,6 +169,7 @@ const DEFAULTS: { [K in RecordKind]: Shapes[K] } = {
   authorization: { withdrawn: [] },
   promotions: { promoted: [] },
   context: { kind: "sample" },
+  journeyPlace: { place: null },
   // Never used as such: a missing appearance record starts from the default build's preference (appearance.ts).
   appearance: {
     base: "default",
@@ -305,6 +317,16 @@ const VALIDATE: { [K in RecordKind]: (data: unknown) => { ok: true; value: Shape
     if (isObject(data) && onlyKeys(data, ["kind"]) && data.kind === "sample") return { ok: true, value: { kind: "sample" } };
     if (isObject(data) && onlyKeys(data, ["kind", "id"]) && data.kind === "project" && typeof data.id === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(data.id)) return { ok: true, value: { kind: "project", id: data.id } };
     return { ok: false, reason: "context: the sample, or a project by its id" };
+  },
+  journeyPlace(data) {
+    // Flow and step ids are the project's own strings: bounded, printable, and nothing else beside them.
+    const anId = (v: unknown): v is string => typeof v === "string" && v.length >= 1 && v.length <= 128 && !/[\u0000-\u001f\u007f]/.test(v);
+    if (!isObject(data) || !onlyKeys(data, ["place"]) || !("place" in data)) return { ok: false, reason: "journeyPlace: not the place's shape" };
+    const p = data.place;
+    if (p === null) return { ok: true, value: { place: null } };
+    if (!isObject(p) || !onlyKeys(p, ["journey", "step", "at"]) || !anId(p.journey) || !anId(p.step) || !Number.isSafeInteger(p.at) || (p.at as number) < 0 || (p.at as number) > 999)
+      return { ok: false, reason: "journeyPlace: a journey's id, a step's id and a position, and nothing else" };
+    return { ok: true, value: { place: { journey: p.journey, step: p.step, at: p.at as number } } };
   },
   onboarding(data) {
     if (!isObject(data) || !onlyKeys(data, ["dismissed"]) || typeof data.dismissed !== "boolean") return { ok: false, reason: "onboarding: not the onboarding shape" };

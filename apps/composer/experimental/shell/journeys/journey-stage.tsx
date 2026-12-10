@@ -20,7 +20,7 @@
  * is drawn afresh, so nothing typed or chosen is kept between steps. Focus goes to each step's heading, which is
  * announced; the toolbar's switch is the only way in and out (workspace.tsx).
  */
-import { useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
+import { useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type FocusEvent, type KeyboardEvent, type PointerEvent, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import type { Flow } from "@dspack-studio/composer-core";
 import type { ShownPress } from "@dspack-studio/shadcn-form-renderers";
@@ -30,7 +30,8 @@ import { Artboard } from "./artboard";
 import { LazyThumb } from "./canvas";
 import { useJourneyEdits } from "./edits";
 import { ShownNoteText, useShownPress } from "../../workspace/shown-note";
-import { STATE_WORDS, WALK_INTRO, movesOnRows, nameInWords, patchStep, quoted, stepLabel, stepViews, walkEndDetail, walkNext, walkPosition, type StepView } from "./model";
+import { STATE_WORDS, WALK_INTRO, movedWords, movesOnRows, movingWords, nameInWords, patchStep, quoted, stepLabel, stepViews, walkEndDetail, walkNext, walkPosition, type StepView } from "./model";
+import { MoveTo } from "./position";
 import { ScreenPicker } from "./picker";
 import type { Screens } from "./screens";
 import { overviewChoice, rememberOverview, type Mode, type Stop } from "./selection";
@@ -474,6 +475,7 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
             }}
             onSelect={onSelectStep}
             onOpen={openOnStoryboard}
+            onMoveTo={edits.moveTo}
             registryId={registryId}
             optionId={(i) => optionId("overview", i)}
             label={label}
@@ -522,12 +524,12 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
  * One step as a card: its live picture (or its sentence while it waits), its number and name, and its state in words.
  * Not focusable: the listbox it is in holds focus and points at it (`aria-activedescendant`).
  */
-function StepCard({ id, view, total, selected, onSelect, onOpen, registryId, margin, wide }: { id: string; view: StepView; total: number; selected: boolean; onSelect: () => void; onOpen?: () => void; registryId: string | undefined; margin: number; wide?: boolean }) {
+function StepCard({ id, view, total, selected, onSelect, onOpen, registryId, margin, wide, drop, lifted }: { id: string; view: StepView; total: number; selected: boolean; onSelect: () => void; onOpen?: () => void; registryId: string | undefined; margin: number; wide?: boolean; drop?: "before" | "after"; lifted?: boolean }) {
   const drawn = view.state === "ready" || view.state === "refused" ? (view.screen?.drawn ?? null) : null;
   const words = STATE_WORDS[view.state];
   const source = useContext(StepSource)(view.step.id, view.screen);
   return (
-    <div id={id} role="option" aria-selected={selected} aria-label={`${stepLabel(view, total)}${source ? `. ${source}` : ""}`} className="bw-card" data-state={view.state} data-testid={`bw-card-${view.step.id}`} onClick={onSelect} onDoubleClick={onOpen}>
+    <div id={id} role="option" aria-selected={selected} aria-label={`${stepLabel(view, total)}${source ? `. ${source}` : ""}`} className="bw-card" data-state={view.state} data-drop={drop} data-lifted={lifted || undefined} data-testid={`bw-card-${view.step.id}`} onClick={onSelect} onDoubleClick={onOpen}>
       <LazyThumb drawn={drawn} registryId={registryId} sentence={view.state === "waiting" ? view.sentence || undefined : undefined} margin={margin} tag />
       <span className="bw-card__title">
         <span className="bw-card__n">{view.index + 1}</span> <span className="bw-card__name">{view.name}</span>
@@ -539,26 +541,59 @@ function StepCard({ id, view, total, selected, onSelect, onOpen, registryId, mar
   );
 }
 
-/** The strip: one tab stop, a horizontal listbox; the selected card is kept whole and centred when it can be. */
+/**
+ * The strip: one tab stop, a horizontal listbox; the selected card is kept whole and centred when it can be.
+ *
+ * V6e (criterion 23): under it, how many steps lie beyond each end ("9 earlier", "10 later"), counting every card not
+ * wholly in view, kept as the strip scrolls. It is visual only (`aria-hidden`), outside the listbox: each card already
+ * says its position and the total, so nothing is announced twice.
+ */
 function Strip({ views, index, onSelect, onEnter, registryId, optionId, label, stripRef }: { views: StepView[]; index: number; onSelect: (i: number) => void; onEnter: () => void; registryId: string | undefined; optionId: (i: number) => string; label: string; stripRef: RefObject<HTMLDivElement | null> }) {
   const at = useRef(index);
   at.current = index;
+  const [beyond, setBeyond] = useState({ earlier: 0, later: 0 });
+  const count = () => {
+    const s = stripRef.current;
+    if (!s) return;
+    const box = s.getBoundingClientRect();
+    let earlier = 0;
+    let later = 0;
+    for (const c of Array.from(s.children) as HTMLElement[]) {
+      const r = c.getBoundingClientRect();
+      if (r.left < box.left - 0.5) earlier++;
+      else if (r.right > box.right + 0.5) later++;
+    }
+    setBeyond((b) => (b.earlier === earlier && b.later === later ? b : { earlier, later }));
+  };
   const centre = () => {
     const s = stripRef.current;
     const card = s?.children[at.current] as HTMLElement | undefined;
     if (!s || !card) return;
     const left = card.offsetLeft - (s.clientWidth - card.offsetWidth) / 2;
     s.scrollLeft = Math.max(0, Math.min(left, s.scrollWidth - s.clientWidth));
+    count();
   };
   useLayoutEffect(centre, [index, views.length]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const s = stripRef.current;
-    if (!s || typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(() => centre());
-    ro.observe(s);
-    return () => ro.disconnect();
+    if (!s) return;
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(count);
+    };
+    s.addEventListener("scroll", onScroll, { passive: true });
+    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => centre());
+    ro?.observe(s);
+    return () => {
+      cancelAnimationFrame(frame);
+      s.removeEventListener("scroll", onScroll);
+      ro?.disconnect();
+    };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    // Alt, Control and Command with an arrow belong to the browser (history, the page), never to the strip.
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
     const last = views.length - 1;
     const next = e.key === "ArrowRight" ? Math.min(index + 1, last) : e.key === "ArrowLeft" ? Math.max(index - 1, 0) : e.key === "Home" ? 0 : e.key === "End" ? last : null;
     if (e.key === "Enter") {
@@ -571,10 +606,27 @@ function Strip({ views, index, onSelect, onEnter, registryId, optionId, label, s
     if (next !== index) onSelect(next);
   };
   return (
-    <div ref={stripRef} className="bw-strip" role="listbox" aria-orientation="horizontal" aria-label={label} tabIndex={0} aria-activedescendant={optionId(index)} onKeyDown={onKeyDown} data-testid="bw-strip">
-      {views.map((v) => (
-        <StepCard key={v.step.id} id={optionId(v.index)} view={v} total={views.length} selected={v.index === index} onSelect={() => onSelect(v.index)} registryId={registryId} margin={150} />
-      ))}
+    <div className="bw-strip-wrap">
+      <div ref={stripRef} className="bw-strip" role="listbox" aria-orientation="horizontal" aria-label={label} tabIndex={0} aria-activedescendant={optionId(index)} onKeyDown={onKeyDown} data-testid="bw-strip">
+        {views.map((v) => (
+          <StepCard key={v.step.id} id={optionId(v.index)} view={v} total={views.length} selected={v.index === index} onSelect={() => onSelect(v.index)} registryId={registryId} margin={150} />
+        ))}
+      </div>
+      {(beyond.earlier > 0 || beyond.later > 0) && (
+        <div className="bw-strip__beyond" aria-hidden="true">
+          {beyond.earlier > 0 && (
+            <span className="bw-strip__earlier" aria-hidden="true" data-testid="bw-strip-earlier">
+              {beyond.earlier} earlier
+            </span>
+          )}
+          <span className="bw-spacer" />
+          {beyond.later > 0 && (
+            <span className="bw-strip__later" aria-hidden="true" data-testid="bw-strip-later">
+              {beyond.later} later
+            </span>
+          )}
+        </div>
+      )}
     </div>
   );
 }
@@ -600,6 +652,50 @@ function Fold({ index, total, name, onSelect }: { index: number; total: number; 
 
 /* ------------------------------------------------ Overview ------------------------------------------------ */
 
+/** Whether the main pointer is a finger (V6e: Overview offers Move to… there, never a drag). */
+function useCoarsePointer(): boolean {
+  const query = "(pointer: coarse)";
+  const [coarse, setCoarse] = useState(() => typeof matchMedia === "function" && matchMedia(query).matches);
+  useEffect(() => {
+    if (typeof matchMedia !== "function") return;
+    const m = matchMedia(query);
+    const on = () => setCoarse(m.matches);
+    on();
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+  return coarse;
+}
+
+/** A card being moved in Overview: by the keys (with the banner) or by a drag. `to` is where it would go. */
+type Moving = { from: number; to: number; how: "keys" | "drag" };
+/** A press on a card that may become a drag once it has moved far enough. */
+type Press = { pointer: number; from: number; x: number; y: number; started: boolean };
+const DRAG_AFTER = 6;
+
+/**
+ * Where a drag at (x, y) would put the card that was at `from`: before or after the card under the pointer (or the
+ * nearest one), by which half of it the pointer is on.
+ */
+function dropAt(cards: HTMLElement[], from: number, x: number, y: number): number {
+  let best = -1;
+  let far = Infinity;
+  cards.forEach((c, i) => {
+    const r = c.getBoundingClientRect();
+    const dx = x < r.left ? r.left - x : x > r.right ? x - r.right : 0;
+    const dy = y < r.top ? r.top - y : y > r.bottom ? y - r.bottom : 0;
+    const d = dx * dx + dy * dy;
+    if (d < far) {
+      far = d;
+      best = i;
+    }
+  });
+  if (best < 0) return from;
+  const r = cards[best]!.getBoundingClientRect();
+  const gap = x < r.left + r.width / 2 ? best : best + 1;
+  return Math.min(Math.max(gap <= from ? gap : gap - 1, 0), cards.length - 1);
+}
+
 function Overview({
   journeyId,
   views,
@@ -608,6 +704,7 @@ function Overview({
   setAs,
   onSelect,
   onOpen,
+  onMoveTo,
   registryId,
   optionId,
   label,
@@ -621,6 +718,8 @@ function Overview({
   setAs: (as: OverviewAs) => void;
   onSelect: (i: number) => void;
   onOpen: (i: number) => void;
+  /** V6e: one move, from one position to another; resolves true once saved (the selection goes with the step). */
+  onMoveTo: (from: number, to: number) => Promise<boolean>;
   registryId: string | undefined;
   optionId: (i: number) => string;
   label: string;
@@ -629,11 +728,25 @@ function Overview({
 }) {
   const grid = useRef<HTMLDivElement>(null);
   const outline = useRef<HTMLOListElement>(null);
+  const moveArea = useRef<HTMLDivElement>(null);
+  const total = views.length;
+  const coarse = useCoarsePointer();
+  const [moving, setMovingState] = useState<Moving | null>(null);
+  const movingRef = useRef<Moving | null>(null);
+  const setMoving = (m: Moving | null) => {
+    movingRef.current = m;
+    setMovingState(m);
+  };
+  const [asking, setAsking] = useState(false);
+  const [live, setLive] = useState("");
+  const press = useRef<Press | null>(null);
+  // After a drag, the click its release makes selects nothing and opens nothing.
+  const swallowClick = useRef(false);
 
-  /** Bring the selected card or row into view without moving anything that already shows it. */
-  const reveal = () => {
+  /** Bring a card or row into view without moving anything that already shows it. */
+  const reveal = (at = index) => {
     const m = main.current;
-    const el = as === "cards" ? (grid.current?.children[index] as HTMLElement | undefined) : (outline.current?.children[index] as HTMLElement | undefined);
+    const el = as === "cards" ? (grid.current?.children[at] as HTMLElement | undefined) : (outline.current?.children[at] as HTMLElement | undefined);
     if (!m || !el) return;
     if (m.scrollHeight > m.clientHeight + 1) {
       const box = m.getBoundingClientRect();
@@ -662,13 +775,74 @@ function Overview({
     reveal();
   }, [index]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const nameAt = (i: number) => views[i]?.name ?? "";
+  /** Choose where the moving card would go, and say so. */
+  const aim = (to: number) => {
+    const m = movingRef.current;
+    if (!m) return;
+    const t = Math.min(Math.max(to, 0), total - 1);
+    if (t === m.to) return;
+    setMoving({ ...m, to: t });
+    setLive(movingWords(m.from, t, total, nameAt));
+    if (m.how === "keys") reveal(t);
+  };
+  const startMoving = () => {
+    if (total < 2) return;
+    setMoving({ from: index, to: index, how: "keys" });
+    setLive(`Moving step ${index + 1}, ${quoted([nameAt(index)])}. Use the arrow keys, Home and End to choose its new place; Enter puts it there; Escape leaves it where it was.`);
+    grid.current?.focus();
+  };
+  const leave = () => {
+    const m = movingRef.current;
+    if (!m) return;
+    setMoving(null);
+    setLive(`Step ${m.from + 1} left where it was.`);
+  };
+  const put = async () => {
+    const m = movingRef.current;
+    if (!m) return;
+    setMoving(null);
+    if (m.to === m.from) {
+      setLive(`Step ${m.from + 1} left where it was.`);
+      return;
+    }
+    const saved = await onMoveTo(m.from, m.to);
+    setLive(saved ? movedWords(m.to, total) : "The move wasn’t saved. The step is where it was.");
+  };
+
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    const last = views.length - 1;
+    // Alt, Control and Command with an arrow belong to the browser (history, the page), never to Overview.
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const last = total - 1;
     const cards = Array.from(grid.current?.children ?? []) as HTMLElement[];
     const top = cards[0]?.offsetTop ?? 0;
     const across = Math.max(1, cards.findIndex((c) => c.offsetTop !== top) === -1 ? cards.length : cards.findIndex((c) => c.offsetTop !== top));
+    const m = movingRef.current;
+    const from = m ? m.to : index;
     const next =
-      e.key === "ArrowRight" ? index + 1 : e.key === "ArrowLeft" ? index - 1 : e.key === "ArrowDown" ? index + across : e.key === "ArrowUp" ? index - across : e.key === "Home" ? 0 : e.key === "End" ? last : null;
+      e.key === "ArrowRight" ? from + 1 : e.key === "ArrowLeft" ? from - 1 : e.key === "ArrowDown" ? from + across : e.key === "ArrowUp" ? from - across : e.key === "Home" ? 0 : e.key === "End" ? last : null;
+    if (m) {
+      // V6e (criterion 22): while a card moves, the keys choose its place; Enter puts it there; Escape leaves it.
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        if (m.how === "drag") {
+          press.current = null;
+          swallowClick.current = true;
+        }
+        leave();
+        return;
+      }
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (m.how === "keys") void put();
+        return;
+      }
+      if (next === null || m.how === "drag") return;
+      e.preventDefault();
+      aim(next);
+      return;
+    }
     if (e.key === "Enter") {
       e.preventDefault();
       onOpen(index);
@@ -679,6 +853,59 @@ function Overview({
     const to = Math.min(Math.max(next, 0), last);
     if (to !== index) onSelect(to);
   };
+
+  // A drag: mouse or pen only, from a card, once the pointer has moved a few pixels. A finger scrolls instead.
+  const cardIndex = (target: EventTarget | null) => {
+    const card = (target as HTMLElement | null)?.closest?.('[role="option"]');
+    return card && grid.current?.contains(card) ? Array.prototype.indexOf.call(grid.current.children, card) : -1;
+  };
+  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    swallowClick.current = false;
+    if (movingRef.current || e.button !== 0 || e.pointerType === "touch" || total < 2) return;
+    const from = cardIndex(e.target);
+    if (from < 0) return;
+    press.current = { pointer: e.pointerId, from, x: e.clientX, y: e.clientY, started: false };
+  };
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    const p = press.current;
+    if (!p || p.pointer !== e.pointerId) return;
+    if (!p.started) {
+      if (Math.hypot(e.clientX - p.x, e.clientY - p.y) < DRAG_AFTER) return;
+      p.started = true;
+      grid.current?.setPointerCapture?.(e.pointerId);
+      setMoving({ from: p.from, to: p.from, how: "drag" });
+      setLive(`Moving step ${p.from + 1}, ${quoted([nameAt(p.from)])}.`);
+    }
+    const cards = Array.from(grid.current?.children ?? []) as HTMLElement[];
+    aim(dropAt(cards, p.from, e.clientX, e.clientY));
+    // Near the stage's top or bottom edge, the stage scrolls so a far place can be reached.
+    const m = main.current;
+    if (m) {
+      const box = m.getBoundingClientRect();
+      if (e.clientY < box.top + 40) m.scrollTop -= 16;
+      else if (e.clientY > box.bottom - 40) m.scrollTop += 16;
+    }
+  };
+  const endPress = (e: PointerEvent<HTMLDivElement>, cancelled: boolean) => {
+    const p = press.current;
+    if (!p || p.pointer !== e.pointerId) return;
+    press.current = null;
+    if (!p.started) return;
+    swallowClick.current = true;
+    if (grid.current?.hasPointerCapture?.(e.pointerId)) grid.current.releasePointerCapture(e.pointerId);
+    if (cancelled) leave();
+    else void put();
+  };
+
+  // Leaving the cards (and the move's banner) leaves the card where it was.
+  const onBlur = (e: FocusEvent<HTMLDivElement>) => {
+    if (movingRef.current?.how !== "keys") return;
+    if (e.relatedTarget instanceof Node && moveArea.current?.contains(e.relatedTarget)) return;
+    leave();
+  };
+
+  const dropSide = (i: number): "before" | "after" | undefined => (moving && moving.to !== moving.from && i === moving.to ? (moving.to < moving.from ? "before" : "after") : undefined);
+  const moveName = coarse ? `Move step ${index + 1} to…` : `Move step ${index + 1}…`;
 
   return (
     <div className="bw-overview-wrap">
@@ -693,13 +920,128 @@ function Overview({
         </div>
         {/* The step count is the list's to say (criterion 6), once. */}
         <span className="bw-spacer" />
+        {as === "cards" && total > 1 && (
+          <button
+            type="button"
+            className="bw-tool"
+            aria-expanded={coarse ? asking : undefined}
+            onClick={() => {
+              if (coarse) setAsking((a) => !a);
+              else startMoving();
+            }}
+            data-testid="bw-overview-move"
+          >
+            {moveName}
+          </button>
+        )}
         {addButton}
       </div>
+      {as === "cards" && coarse && asking && total > 1 && (
+        <div className="bw-overview-moveto" data-testid="bw-overview-moveto">
+          <MoveTo
+            at={index}
+            total={total}
+            focusFirst
+            onMoveTo={async (to) => {
+              const saved = await onMoveTo(index, to);
+              if (saved) {
+                setAsking(false);
+                focusSoon(() => grid.current);
+              }
+              return saved;
+            }}
+            say={setLive}
+            testIds={{ field: "bw-overview-position", move: "bw-overview-position-move", error: "bw-overview-position-error" }}
+          >
+            <button type="button" className="sh-btn sh-btn--quiet" onClick={() => setAsking(false)} data-testid="bw-overview-position-cancel">
+              Cancel
+            </button>
+          </MoveTo>
+        </div>
+      )}
+      {/* What a move does, said once each time it changes: outside the list, so nothing is announced twice. */}
+      <p className="bw-sr" aria-live="polite" data-testid="bw-overview-live">
+        {live}
+      </p>
       {as === "cards" ? (
-        <div ref={grid} className="bw-overview" role="listbox" aria-label={label} tabIndex={0} aria-activedescendant={optionId(index)} onKeyDown={onKeyDown} data-testid="bw-overview">
-          {views.map((v) => (
-            <StepCard key={v.step.id} id={optionId(v.index)} view={v} total={views.length} selected={v.index === index} onSelect={() => onSelect(v.index)} onOpen={() => onOpen(v.index)} registryId={registryId} margin={200} wide />
-          ))}
+        <div ref={moveArea} className="bw-overview-moves" onBlur={onBlur}>
+          <div
+            ref={grid}
+            className="bw-overview"
+            role="listbox"
+            aria-label={label}
+            tabIndex={0}
+            aria-activedescendant={optionId(index)}
+            onKeyDown={onKeyDown}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={(e) => endPress(e, false)}
+            onPointerCancel={(e) => endPress(e, true)}
+            onClickCapture={(e) => {
+              if (!swallowClick.current) return;
+              swallowClick.current = false;
+              e.preventDefault();
+              e.stopPropagation();
+            }}
+            onDoubleClickCapture={(e) => {
+              if (movingRef.current) {
+                e.preventDefault();
+                e.stopPropagation();
+              }
+            }}
+            onDragStart={(e) => e.preventDefault()}
+            data-moving={moving ? moving.how : undefined}
+            data-testid="bw-overview"
+          >
+            {views.map((v) => (
+              <StepCard
+                key={v.step.id}
+                id={optionId(v.index)}
+                view={v}
+                total={total}
+                selected={v.index === index}
+                onSelect={() => (movingRef.current?.how === "keys" ? aim(v.index) : onSelect(v.index))}
+                onOpen={() => onOpen(v.index)}
+                registryId={registryId}
+                margin={200}
+                wide
+                drop={dropSide(v.index)}
+                lifted={moving?.from === v.index}
+              />
+            ))}
+          </div>
+          {moving?.how === "keys" && (
+            <div className="bw-moving" role="group" aria-label={`Moving step ${moving.from + 1}`} data-testid="bw-overview-moving">
+              <p className="bw-moving__text">
+                Moving step {moving.from + 1}. <strong>{moving.to === moving.from ? "Where it was" : `Now step ${moving.to + 1} of ${total}`}</strong>
+                <span className="bw-moving__keys"> · Arrow keys, Home and End choose its place; Enter puts it there; Escape leaves it.</span>
+              </p>
+              <span className="bw-moving__actions">
+                <button
+                  type="button"
+                  className="sh-btn"
+                  onClick={() => {
+                    void put();
+                    grid.current?.focus();
+                  }}
+                  data-testid="bw-overview-drop"
+                >
+                  Put it here
+                </button>
+                <button
+                  type="button"
+                  className="sh-btn sh-btn--quiet"
+                  onClick={() => {
+                    leave();
+                    grid.current?.focus();
+                  }}
+                  data-testid="bw-overview-cancel"
+                >
+                  Cancel
+                </button>
+              </span>
+            </div>
+          )}
         </div>
       ) : (
         <ol ref={outline} className="bw-outline" aria-label={label} data-testid="bw-outline">
