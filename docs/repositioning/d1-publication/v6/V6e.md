@@ -211,7 +211,7 @@ Reloading, or reopening the project, brings Build back to the journey it last sh
 | Types | `tsc --noEmit` clean |
 | V6e's browser tests | 22 of 22 (both A2UI projects) |
 | The journeys' existing tests, run on V6e's build | V5's journeys, layout and drawing specs, V6a, V6b and B1: all passed once the V5 test of section 4 expected O5's restored step |
-| The full experimental suite, locally | See the PR's description (run once before pushing) |
+| The full experimental suite, locally, at `b0fac7e`'s code (both A2UI projects, 4 workers) | 749 passed, 3 skipped (the existing guards for the older protocol version), none failed or flaky; 10.5 minutes |
 | The V5 budget, locally | Counts exactly 6 / 12 and 6 / 20. Strip 1.09, Overview 1.63: inside both watch ranges. The stage has 4 more elements on the strip (531 and 598 at 12 and 20 steps, against 527 and 594) and 3 more in Overview (831 and 1,368, against 828 and 1,365): the strip's two counts and their wrapper, and Overview's live region and the move's wrapper. Timing thresholds unchanged |
 | Default artifact | "30 files clean of 98 markers"; byte-identical to `main`'s default build apart from Next's three per-build ids ([evidence/v6e-default-artifact.txt](evidence/v6e-default-artifact.txt)) |
 | Local-only artifact | "out-local carries all 4 runner markers; out-experimental carries none" ([evidence/v6e-local-artifact.txt](evidence/v6e-local-artifact.txt)) |
