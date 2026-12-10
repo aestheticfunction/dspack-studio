@@ -1,7 +1,9 @@
 /**
  * V6c: the comparison that merges treatments a renderer draws alike (component-page.tsx). Two drawings are one
  * treatment only when equivalence is established; a difference in anything that changes what is seen keeps them apart.
- * These are its negative controls: pairs of drawings that differ in one respect each, which must never be merged.
+ * Most are its negative controls: pairs of drawings that differ in one respect each, which must never be merged. The
+ * rest show that drawings which are the same, or differ only in generated ids, are still merged, and that an empty
+ * frame has no look.
  * The stand-ins carry only what the comparison reads (elements, attributes, text, computed style, layout box), so the
  * test needs no browser; the browser suite checks the comparison on real drawings (e2e/composer-v6c.spec.ts).
  */

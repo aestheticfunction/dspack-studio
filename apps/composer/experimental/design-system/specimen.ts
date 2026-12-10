@@ -10,7 +10,9 @@
  * Rules an intent sets for a whole screen ("a destructive screen contains an alert dialog") are about a screen with that
  * purpose; a specimen has none, so they are listed on the component's page under Rules that apply and do not refuse its
  * picture. A specimen comes from a worked example that passes all of them in its own screen. Nothing is relaxed to make
- * a picture: where no candidate passes, the specimen says it is not drawn and why.
+ * a picture: where no candidate passes, no specimen is shown, and the refusal says why: the rule that forbids it (by its
+ * id), the catalog's checks, or the catalog's declared casualty. A refusal is about this picture, never about what the
+ * component is: Sonner is represented and would be drawn as a wireframe, and its rules forbid it inside any screen.
  *
  * Emitting compiles the catalog once per call, so every component's specimen is emitted in one call, a round per
  * candidate depth (`specimensOf`), and cached.
@@ -22,9 +24,23 @@ import { candidateSurface, specimenCandidates, withVariant, type SpecimenCandida
 
 type Json = Record<string, unknown>;
 
+/** Why no specimen is shown: a rule for every screen, the catalog's checks, a declared casualty, nothing to draw, or not loaded. */
+export type RefusalKind = "rule" | "checks" | "casualty" | "nothing" | "loading";
+
 export type Specimen =
   | { ok: true; drawn: Extract<Drawn, { ok: true }>; surface: Json; candidate: SpecimenCandidate; key: string }
-  | { ok: false; why: string; detail: string };
+  | { ok: false; kind: RefusalKind; why: string; detail: string; rule?: string };
+
+type Refusal = Omit<Extract<Specimen, { ok: false }>, "ok">;
+
+const WHY = {
+  rule: "Its rules don’t allow it inside a screen, so no specimen is shown.",
+  casualty: "The catalog cannot represent it as it is used here, so no specimen is shown.",
+  checks: "Outside its screen it doesn’t pass the catalog’s checks, so no specimen is shown.",
+  checksBare: "No worked example uses it, and on its own it doesn’t pass the catalog’s checks, so no specimen is shown.",
+  nothing: "There is nothing to draw, so no specimen is shown.",
+  loading: "The design system is not loaded yet.",
+} as const;
 
 /** The contract with only the rules that apply to every screen, once per contract. */
 const everyScreen = new WeakMap<object, Record<string, unknown>>();
@@ -65,11 +81,11 @@ const keyOf = (r: SpecimenRequest) => `${r.id}\u0000${r.variant ?? ""}`;
 export function specimensOf(contract: Record<string, unknown> | null | undefined, profile: Record<string, unknown> | null | undefined, requests: readonly SpecimenRequest[]): Map<string, Specimen> {
   const out = new Map<string, Specimen>();
   if (!contract || !profile) {
-    for (const r of requests) out.set(keyOf(r), { ok: false, why: "The design system is not loaded yet.", detail: "" });
+    for (const r of requests) out.set(keyOf(r), { ok: false, kind: "loading", why: WHY.loading, detail: "" });
     return out;
   }
   const cache = cacheFor(contract, profile);
-  type Pending = { request: SpecimenRequest; candidates: SpecimenCandidate[]; n: number; first: { why: string; detail: string } | null };
+  type Pending = { request: SpecimenRequest; candidates: SpecimenCandidate[]; n: number; first: Refusal | null };
   let pending: Pending[] = [];
   for (const r of requests) {
     const hit = cache.get(keyOf(r));
@@ -92,7 +108,7 @@ export function specimensOf(contract: Record<string, unknown> | null | undefined
         p.n++;
         const refused = ruleRefusal(contract, key, surface);
         if (refused) {
-          p.first ??= { why: "Its rules don’t allow it on a screen, so it is not drawn.", detail: refused.message };
+          p.first ??= { kind: "rule", why: WHY.rule, detail: refused.message, rule: refused.code };
           continue;
         }
         round.push({ p, surface, key, candidate });
@@ -106,13 +122,14 @@ export function specimensOf(contract: Record<string, unknown> | null | undefined
       else {
         const reason = String(s?.error ?? "");
         const casualty = /is a declared casualty/.test(reason);
-        r.p.first ??= { why: casualty ? "The catalog cannot represent it, so it is not drawn." : "On its own it doesn’t pass the catalog’s checks, so it is not drawn.", detail: reason };
+        const fromExample = r.p.candidates.some((c) => c.example);
+        r.p.first ??= casualty ? { kind: "casualty", why: WHY.casualty, detail: reason } : { kind: "checks", why: fromExample ? WHY.checks : WHY.checksBare, detail: reason };
       }
     }
     const next: Pending[] = [];
     for (const p of pending) {
       if (out.has(keyOf(p.request))) continue;
-      if (p.n >= p.candidates.length) settle(p, { ok: false, ...(p.first ?? { why: "There is nothing to draw.", detail: "" }) });
+      if (p.n >= p.candidates.length) settle(p, { ok: false, ...(p.first ?? { kind: "nothing", why: WHY.nothing, detail: "" }) });
       else next.push(p);
     }
     pending = next;

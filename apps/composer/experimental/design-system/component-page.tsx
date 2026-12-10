@@ -20,7 +20,7 @@ import { saveIssue } from "../../app/save-outcome";
 import { useComposer } from "../../app/state";
 import { canvasScopeFor, registryFor } from "../workspace/registries";
 import { Thumbnail, drawingKeyOf, type ThumbnailContent } from "../workspace/thumbnail";
-import { behaviourOf, emittedTreatments, rulesFor, firstSentence, variantsOf, type ComponentEntry, type RuleView } from "./model";
+import { allRules, behaviourOf, emittedTreatments, rulesFor, firstSentence, variantsOf, type ComponentEntry, type ComponentState, type RuleView } from "./model";
 import { lookOf } from "./look";
 import { specimenKey, specimensOf, type Specimen } from "./specimen";
 
@@ -30,22 +30,72 @@ type Json = Record<string, unknown>;
 const SHOWN: ReadonlySet<string> = new Set<ValueEntry>(["Select", "Checkbox", "Switch", "RadioGroup", "Textarea"]);
 const cap = (s: string) => (s ? s[0]!.toUpperCase() + s.slice(1) : s);
 
-/** What a specimen's frame draws: the picture, or why it is not drawn. */
-export function specimenContent(specimen: Specimen | null | undefined, registryId: string | undefined, gap: boolean): ThumbnailContent {
-  if (gap) return { kind: "unavailable", words: "Not drawn" };
+/**
+ * What a specimen's frame draws: the picture, or why there is none. A gap is never drawn; an unverified component is
+ * not claimed either way; a refused specimen is only this picture's absence, never a claim about what the component is.
+ */
+export function specimenContent(specimen: Specimen | null | undefined, registryId: string | undefined, state: ComponentState): ThumbnailContent {
+  if (state === "gap") return { kind: "unavailable", words: "Not drawn" };
+  if (state === "unverified") return { kind: "unavailable", words: "Not verified" };
   if (!specimen) return { kind: "preparing" };
-  if (!specimen.ok) return { kind: "refused", words: "Not drawn" };
+  if (!specimen.ok) return { kind: "refused", words: "No specimen" };
   const { messages, catalog } = specimen.drawn.emitted;
   return { kind: "picture", picture: { catalog, registry: registryFor(registryId, catalog), messages, drawingKey: drawingKeyOf(messages as object) } };
 }
 
-export function Treatments({ entry, system, registryId }: { entry: ComponentEntry; system: string; registryId: string | undefined }) {
+/** What the project's renderer would draw for a component, for a refusal that is about the picture only. */
+const WOULD_DRAW: Partial<Record<ComponentState, string>> = {
+  drawn: "would draw it natively",
+  wireframe: "would draw it as a wireframe",
+  contents: "would draw what it holds",
+};
+
+/**
+ * Why a component's page shows no specimen, when none of its treatments has one: what the catalog and renderer can do
+ * with it, then what refused the picture. A rule is named by its meaning and leads to Rules; the catalog's own finding
+ * is behind a disclosure. A rule's finding is not shown: it is worded for a screen's purpose, which a specimen has none of.
+ */
+function SpecimenRefusal({ entry, refusal, onRule }: { entry: ComponentEntry; refusal: Extract<Specimen, { ok: false }>; onRule: (id: string) => void }) {
+  const { contract } = useComposer();
+  const rule = refusal.kind === "rule" && refusal.rule ? allRules(contract).find((r) => r.id === refusal.rule) : undefined;
+  const can = WOULD_DRAW[entry.state];
+  const represented = can ? `The catalog represents ${entry.name}, and this project’s renderer ${can}` : null;
+  return (
+    <div className="ds-gap" data-testid="ds-specimen-refusal">
+      {refusal.kind === "rule" ? (
+        <p>
+          <strong>No specimen is shown.</strong> {represented ? `${represented}, but a rule for every screen forbids it inside a screen:` : "A rule for every screen forbids it inside a screen:"}{" "}
+          {rule ? (
+            <button type="button" className="bw-link" onClick={() => onRule(rule.id)} data-testid={`ds-rule-link-${rule.id}`}>
+              {firstSentence(rule.rationale) || rule.id}
+            </button>
+          ) : (
+            <span className="ds-mono">{refusal.rule ?? "a rule"}</span>
+          )}
+        </p>
+      ) : (
+        <p>
+          <strong>No specimen is shown.</strong> {represented ? `${represented}. ` : ""}
+          {refusal.why.replace(/, so no specimen is shown\.$/, ".")}
+        </p>
+      )}
+      {refusal.kind !== "rule" && refusal.detail && (
+        <details>
+          <summary>What the check found</summary>
+          <p className="ds-mono">{refusal.detail}</p>
+        </details>
+      )}
+    </div>
+  );
+}
+
+export function Treatments({ entry, system, registryId, onRule }: { entry: ComponentEntry; system: string; registryId: string | undefined; onRule: (id: string) => void }) {
   const { contract, profile } = useComposer();
   const variants = useMemo(() => variantsOf(contract, entry.id).map((v) => v.value), [contract, entry.id]);
   const [specimens, setSpecimens] = useState<Map<string, Specimen> | null>(null);
   useEffect(() => {
     setSpecimens(null);
-    if (entry.state === "gap") return;
+    if (entry.state === "gap" || entry.state === "unverified") return;
     // After the page is drawn: emitting each variant takes a moment, and the page should not wait for it.
     const t = setTimeout(() => setSpecimens(specimensOf(contract, profile, variants.length ? variants.map((variant) => ({ id: entry.id, variant })) : [{ id: entry.id }])), 0);
     return () => clearTimeout(t);
@@ -96,7 +146,7 @@ export function Treatments({ entry, system, registryId }: { entry: ComponentEntr
     };
   }, [statics]);
 
-  if (entry.state === "gap") return null;
+  if (entry.state === "gap" || entry.state === "unverified") return null;
   const scope = canvasScopeFor(registryId);
   const shown = statics ? (merged ? merged.map((g) => ({ variants: g.flatMap((i) => statics[i]!.variants), specimen: statics[g[0]!]!.specimen })) : statics) : null;
   const n = variants.length;
@@ -104,20 +154,27 @@ export function Treatments({ entry, system, registryId }: { entry: ComponentEntr
     !merged || !statics || n < 2
       ? null
       : merged.length < statics.length
-        ? `${system} declares ${n} variants of ${entry.name}. The catalog keeps ${statics.length === n ? "each one" : `${statics.length} of them`} apart, but this project’s renderer draws them alike, so here they are ${merged.length} treatment${merged.length === 1 ? "" : "s"}.`
+        ? `The ${system} contract declares ${n} variants of ${entry.name}. The catalog keeps ${statics.length === n ? "each one" : `${statics.length} of them`} apart, but this project’s renderer draws them alike, so here they are ${merged.length} treatment${merged.length === 1 ? "" : "s"}.`
         : statics.length < n
-          ? `${system} declares ${n} variants of ${entry.name}; this project’s catalog carries them as ${statics.length} treatments, so some variants look alike here. Keeping each one distinct is planned.`
+          ? `The ${system} contract declares ${n} variants of ${entry.name}; this project’s catalog carries them as ${statics.length} treatments, so some variants look alike here. Keeping each one distinct is planned.`
           : null;
+  // When no treatment has a specimen, the page says why once; when only some lack one, each says so under its frame.
+  const refusals = (shown ?? []).map((t) => t.specimen).filter((x): x is Extract<Specimen, { ok: false }> => !!x && !x.ok);
+  const noneDrawn = !!shown && shown.length > 0 && refusals.length === shown.length;
   return (
     <>
+      {noneDrawn && <SpecimenRefusal entry={entry} refusal={refusals[0]!} onRule={onRule} />}
       <ul ref={list} className="ds-treatments" data-testid="ds-treatments" data-compared={merged ? "true" : undefined} aria-label={`${entry.name} as this project draws it`}>
         {(shown ?? [{ variants: variants.length ? [variants[0]!] : [], specimen: null as Specimen | null }]).map((t, i) => (
           <li key={t.variants.join(",") || i} className="ds-treatment" data-ds-treatment={i}>
-            <Thumbnail content={specimenContent(t.specimen, registryId, false)} className="ds-spec" scaleClassName="ds-spec__scale" canvas="ds-specimen" scope={scope} margin={2400} fit="content" testId={`ds-treatment-${i}`} />
-            <p className="ds-treatment__variants" data-testid={`ds-treatment-${i}-variants`}>
-              {t.variants.length ? t.variants.map(cap).join(", ") : "As drawn"}
-            </p>
-            {t.specimen && !t.specimen.ok && <p className="ds-treatment__words">{t.specimen.why}</p>}
+            <Thumbnail content={specimenContent(t.specimen, registryId, entry.state)} className="ds-spec" scaleClassName="ds-spec__scale" canvas="ds-specimen" scope={scope} margin={2400} fit="content" testId={`ds-treatment-${i}`} />
+            {/* "As drawn" names a picture; a frame with no specimen is not one. */}
+            {(t.variants.length > 0 || !t.specimen || t.specimen.ok) && (
+              <p className="ds-treatment__variants" data-testid={`ds-treatment-${i}-variants`}>
+                {t.variants.length ? t.variants.map(cap).join(", ") : "As drawn"}
+              </p>
+            )}
+            {t.specimen && !t.specimen.ok && !noneDrawn && <p className="ds-treatment__words">{t.specimen.why}</p>}
             {t.specimen?.ok && t.specimen.candidate.example && <p className="ds-treatment__words">From the example “{t.specimen.candidate.example.name}”.</p>}
           </li>
         ))}
@@ -273,7 +330,9 @@ function TechnicalDetails({ entry }: { entry: ComponentEntry }) {
   const mapping =
     entry.state === "gap"
       ? `The catalog cannot represent it: ${entry.coverage || entry.reason}`
-      : entry.state === "contents"
+      : entry.state === "unverified"
+        ? `Not verified: ${entry.reason}${entry.coverage ? ` (the emitter says “${entry.coverage}”)` : ""}`
+        : entry.state === "contents"
         ? `It has no A2UI component of its own: its contents are emitted (${entry.coverage}).`
         : `The catalog maps it to ${entry.a2ui} for both A2UI 0.9.1 and 1.0. Composer draws its screens with 0.9.1 messages.`;
   return (

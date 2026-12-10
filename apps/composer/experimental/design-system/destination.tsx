@@ -34,7 +34,7 @@ import { specimenKey, specimensOf, type Specimen } from "./specimen";
 type Panel = "rail" | "inspector";
 type Filter = "all" | "drawn" | "wireframe" | "gap";
 
-const STATE_WORDS: Record<ComponentState, string> = { drawn: "Drawn", contents: "Drawn through its contents", wireframe: "Wireframe", gap: "Gap" };
+const STATE_WORDS: Record<ComponentState, string> = { drawn: "Drawn", contents: "Drawn through its contents", wireframe: "Wireframe", gap: "Gap", unverified: "Not verified" };
 const inFilter = (f: Filter, s: ComponentState) => f === "all" || (f === "drawn" ? s === "drawn" || s === "contents" : s === f);
 
 /** The destination's view memory for the session: the category, filter and search a designer left. */
@@ -63,7 +63,7 @@ export function DesignSystem({ view, agent, onNavigate }: { view: string; agent:
   const [specimens, setSpecimens] = useState<Map<string, Specimen> | null>(null);
   useEffect(() => {
     if (!contract || !profile) return;
-    const t = setTimeout(() => setSpecimens(specimensOf(contract, profile, entries.filter((e) => e.state !== "gap").map((e) => ({ id: e.id })))), 0);
+    const t = setTimeout(() => setSpecimens(specimensOf(contract, profile, entries.filter((e) => e.state !== "gap" && e.state !== "unverified").map((e) => ({ id: e.id })))), 0);
     return () => clearTimeout(t);
   }, [contract, profile, entries]);
 
@@ -197,10 +197,13 @@ export function DesignSystem({ view, agent, onNavigate }: { view: string; agent:
       <>
         {emit?.report && (
           <p className="ds-lead" data-testid="catalog-summary">
-            {systemLine} · {counts.all} components · {counts.drawn + counts.contents} drawn · {counts.wireframe} wireframe · {counts.gap} {counts.gap === 1 ? "gap" : "gaps"}
+            {/* The components the project's contract declares, not the upstream library's (V6c-COVERAGE.md, section 1). */}
+            {systemLine} · {counts.all} components in its contract · {counts.drawn + counts.contents} drawn · {counts.wireframe} wireframe · {counts.gap} {counts.gap === 1 ? "gap" : "gaps"}
+            {counts.unverified > 0 && ` · ${counts.unverified} not verified`}
           </p>
         )}
-        <div className="ds-filters" role="group" aria-label="Show">
+        {/* Until the catalog is emitted, no component's state is known: no filter, and no count, claims one. */}
+        <div className="ds-filters" role="group" aria-label="Show" hidden={!emit?.report}>
           {filters
             .filter(([f]) => f === "all" || filterCount(f) > 0 || filter === f)
             .map(([f, words]) => (
@@ -231,10 +234,10 @@ export function DesignSystem({ view, agent, onNavigate }: { view: string; agent:
             const s = specimens?.get(specimenKey({ id: e.id }));
             // Only what is particular to this card: a gap's declared reason, or why its specimen was not drawn. What
             // a wireframe is, the state says and the note under the gallery explains once.
-            const why = e.state === "gap" ? e.reason : s && !s.ok ? s.why : null;
+            const why = e.state === "gap" || e.state === "unverified" ? e.reason : s && !s.ok ? s.why : null;
             return (
               <li key={e.id} className="ds-card" data-state={e.state} data-testid={`inventory-${e.id}`}>
-                <Thumbnail content={specimenContent(s, registryId, e.state === "gap")} className="ds-spec" scaleClassName="ds-spec__scale" canvas="ds-specimen" scope={scope} fit="content" testId={`ds-specimen-${e.id}`} />
+                <Thumbnail content={specimenContent(s, registryId, e.state)} className="ds-spec" scaleClassName="ds-spec__scale" canvas="ds-specimen" scope={scope} fit="content" testId={`ds-specimen-${e.id}`} />
                 <button type="button" className="ds-card__open" data-ds-card={e.id} data-state={e.state} onClick={() => openComponent(e.id)} aria-describedby={`${ids}-${e.id}-about`}>
                   {e.name}
                 </button>
@@ -255,8 +258,9 @@ export function DesignSystem({ view, agent, onNavigate }: { view: string; agent:
           })}
         </ul>
         <p className="ds-note" data-testid="ds-gallery-note">
-          Each picture is drawn by this project’s renderer from the catalog, as a screen would be. Drawn through its contents: it has no A2UI component of its own, and what it holds is
-          drawn. A wireframe is a component the renderer has no drawing for yet. A gap is a component the A2UI catalog cannot represent yet; it is never drawn as if it could be.
+          Each picture is a specimen: the component on its own, emitted through this project’s catalog and drawn by its renderer. A specimen is a reference, not a screen: a screen that
+          uses the component is still checked as a whole. Drawn through its contents: it has no A2UI component of its own, and what it holds is drawn. A wireframe is a component the
+          renderer has no drawing for yet. A gap is a component the A2UI catalog cannot represent yet; it is never drawn as if it could be.
         </p>
       </>
     );
@@ -281,9 +285,25 @@ export function DesignSystem({ view, agent, onNavigate }: { view: string; agent:
             <p>{entry.reason}</p>
           </div>
         )}
+        {entry.state === "unverified" && (
+          <div className="ds-gap" data-testid="ds-unverified-reason">
+            <p>
+              <strong>Not verified.</strong> Composer does not say whether the catalog represents {entry.name}, or how it is drawn, until the emitter reports it.
+            </p>
+            <p>{entry.reason}</p>
+          </div>
+        )}
         {entry.state === "contents" && <p className="ds-note" style={{ marginTop: 0, marginBottom: 12 }}>{entry.name} has no A2UI component of its own: it dissolves when the screen is emitted, and what it holds is drawn, as here.</p>}
         {entry.state === "wireframe" && <p className="ds-note" style={{ marginTop: 0, marginBottom: 12 }}>This project’s renderer has no drawing for {entry.name}, so it is drawn as a wireframe: a sketch, not the design system’s own component.</p>}
-        <Treatments entry={entry} system={system} registryId={registryId} />
+        <Treatments
+          entry={entry}
+          system={system}
+          registryId={registryId}
+          onRule={(id) => {
+            showRule(id);
+            go("governance");
+          }}
+        />
       </>
     );
   } else if (page === "rules") {

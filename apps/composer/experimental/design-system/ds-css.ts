@@ -49,6 +49,9 @@ export const DS_CSS = `
 .ds-state { font-weight: 600; color: var(--fg-body); }
 .ds-state[data-state="wireframe"] { color: var(--fg-dim); }
 .ds-state[data-state="gap"] { color: var(--fg-body); }
+.ds-state[data-state="unverified"] { color: var(--fg-dim); font-style: italic; }
+.ds-gap details { margin-top: 6px; font-size: 12px; color: var(--fg-dim); }
+.ds-gap details summary { cursor: pointer; }
 .ds-state[data-state="gap"]::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; vertical-align: 1px; background: var(--warn); }
 .ds-empty { margin: 24px 0; font-size: 14px; color: var(--fg-dim); }
 

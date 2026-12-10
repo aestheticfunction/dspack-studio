@@ -101,7 +101,7 @@ test.describe("V6c: Design system is one place (criterion 8)", () => {
 test.describe("V6c: components are specimens (criterion 9)", () => {
   test("shadcn/ui: one card per component, with counts and states computed from the project", async ({ page }) => {
     await designSystem(page);
-    await expect(page.getByTestId("catalog-summary")).toHaveText("shadcn/ui 3.2.0 · 34 components · 22 drawn · 8 wireframe · 4 gaps");
+    await expect(page.getByTestId("catalog-summary")).toHaveText("shadcn/ui 3.2.0 · 34 components in its contract · 22 drawn · 8 wireframe · 4 gaps");
     const states = await cardStates(page);
     expect(Object.keys(states).sort()).toEqual(Object.keys(SHADCN.components).sort());
     const by = (s: string) => Object.entries(states).filter(([, v]) => v === s).map(([k]) => k).sort();
@@ -162,7 +162,7 @@ test.describe("V6c: components are specimens (criterion 9)", () => {
 
   test("Astryx: 12 components, 11 drawn and one gap, from its own catalog", async ({ page }) => {
     await designSystem(page, "astryx");
-    await expect(page.getByTestId("catalog-summary")).toHaveText("Astryx 0.1.4 · 12 components · 11 drawn · 0 wireframe · 1 gap");
+    await expect(page.getByTestId("catalog-summary")).toHaveText("Astryx 0.1.4 · 12 components in its contract · 11 drawn · 0 wireframe · 1 gap");
     const states = await cardStates(page);
     expect(Object.keys(states).sort()).toEqual(Object.keys(ASTRYX.components).sort());
     expect(Object.entries(states).filter(([, v]) => v === "gap").map(([k]) => k)).toEqual(["dropdown-menu"]);
@@ -309,6 +309,8 @@ test.describe("V6c: a component's page (criterion 10)", () => {
     // Named by its meaning, the rationale's first sentence, as Rules that apply names it.
     await expect(link).toHaveText(rationale.slice(0, rationale.indexOf(".") + 1));
     await expect(page.getByTestId("ds-treatment-0")).toHaveText("No specimen");
+    // An empty frame is not captioned "As drawn".
+    await expect(page.getByTestId("ds-treatment-0-variants")).toHaveCount(0);
     await link.click();
     await expect(page.getByTestId("ds-title")).toHaveText("Rules");
   });
@@ -537,7 +539,7 @@ test.describe("V6c: older pages and the frame", () => {
   test("at A2UI 1.0 the destination shows the same catalog: counts and specimens do not change with the protocol", async ({ page }) => {
     await page.addInitScript(() => sessionStorage.setItem("composer.experimental.workspace.a2uiVersion", "1.0"));
     await designSystem(page);
-    await expect(page.getByTestId("catalog-summary")).toHaveText("shadcn/ui 3.2.0 · 34 components · 22 drawn · 8 wireframe · 4 gaps");
+    await expect(page.getByTestId("catalog-summary")).toHaveText("shadcn/ui 3.2.0 · 34 components in its contract · 22 drawn · 8 wireframe · 4 gaps");
     await openComponent(page, "button");
     await page.getByTestId("ds-technical").locator("summary").click();
     await expect(page.getByTestId("ds-mapping")).toContainText("A2UI 0.9.1 and 1.0");

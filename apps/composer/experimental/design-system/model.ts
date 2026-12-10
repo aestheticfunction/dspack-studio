@@ -10,7 +10,9 @@
  * - **contents**: the catalog represents it, but it has no component of its own in A2UI: it dissolves at emission
  *   and what it holds is drawn (a field's label is carried to its control, a form's fields are drawn without the form);
  * - **wireframe**: the catalog represents it and the renderer lacks it, so the honest wireframe is drawn;
- * - **gap**: the catalog cannot represent it (a declared casualty), with the reason the profile's author wrote.
+ * - **gap**: the catalog cannot represent it (a declared casualty), with the reason the profile's author wrote;
+ * - **unverified**: the emitter's report does not say (no report yet, the component missing from it, or emitted as a
+ *   component this cannot read), so Composer claims neither that it is represented nor that it is a gap.
  *
  * Representing a component is not the same as drawing it, and drawing it is not the same as it working: `behaviourOf`
  * says separately whether a drawn control collects a value, sends an action, is shown but not operable, or presents.
@@ -18,7 +20,7 @@
  * Pure: no React, no storage; the destination and its unit tests call it.
  */
 
-export type ComponentState = "drawn" | "contents" | "wireframe" | "gap";
+export type ComponentState = "drawn" | "contents" | "wireframe" | "gap" | "unverified";
 
 export interface Category {
   id: string;
@@ -38,9 +40,9 @@ export interface ComponentEntry {
   /** The catalog's declared category ids, in its order; `["other"]` when it declares none. */
   categories: string[];
   state: ComponentState;
-  /** The A2UI component it is emitted as; null for a gap and for a component drawn through its contents. */
+  /** The A2UI component it is emitted as; null for a gap, an unverified component and one drawn through its contents. */
   a2ui: string | null;
-  /** A gap's reason, as the profile declares it, without the component's name before it. */
+  /** A gap's reason, as the profile declares it, without the component's name before it; why an unverified one is. */
   reason: string | null;
   /** The emitter's coverage line, verbatim, for Technical details. */
   coverage: string;
@@ -75,7 +77,7 @@ const EMITTED_AS = /^->\s*([A-Za-z][\w]*)\s*$/;
 /**
  * Every component the contract declares, in its order, with its state. `report` is the project's emit report
  * (`emit.report`); `wireframed` the A2UI names the workspace's registry draws as a wireframe. Without a report, a
- * component's state cannot be known, so it is read as a gap with that reason, never as drawn.
+ * component's state cannot be known, so it is unverified with that reason: never drawn, and never a gap.
  */
 export function componentEntries(contract: unknown, report: unknown, wireframed: ReadonlySet<string>): ComponentEntry[] {
   const components = asObject(asObject(contract).components);
@@ -90,8 +92,10 @@ export function componentEntries(contract: unknown, report: unknown, wireframed:
     let a2ui: string | null = null;
     let reason: string | null = null;
     if (!cov) {
-      state = "gap";
-      reason = report ? "The emitter does not report this component." : "The catalog has not been emitted yet.";
+      state = "unverified";
+      reason = report
+        ? "The emitter does not report this component, so whether the catalog represents it is not known."
+        : "The catalog has not been emitted for this project yet, so whether it represents this component is not known.";
     } else if (cov.disposition === "unsupported" || cov.disposition === "casualty" || cov.disposition === "omitted") {
       state = "gap";
       reason = gapReason(detail, asString(c.name));
@@ -99,7 +103,7 @@ export function componentEntries(contract: unknown, report: unknown, wireframed:
       state = "contents";
     } else {
       a2ui = EMITTED_AS.exec(detail)?.[1] ?? null;
-      state = a2ui === null ? "gap" : wireframed.has(a2ui) ? "wireframe" : "drawn";
+      state = a2ui === null ? "unverified" : wireframed.has(a2ui) ? "wireframe" : "drawn";
       if (a2ui === null) reason = detail || "The emitter does not say what it is emitted as.";
     }
     return {
@@ -128,7 +132,7 @@ function gapReason(detail: string, name: string): string {
 export type Counts = Record<ComponentState | "all", number>;
 
 export function countsOf(entries: readonly ComponentEntry[]): Counts {
-  const counts: Counts = { all: entries.length, drawn: 0, contents: 0, wireframe: 0, gap: 0 };
+  const counts: Counts = { all: entries.length, drawn: 0, contents: 0, wireframe: 0, gap: 0, unverified: 0 };
   for (const e of entries) counts[e.state]++;
   return counts;
 }
