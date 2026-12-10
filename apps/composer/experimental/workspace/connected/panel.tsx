@@ -843,9 +843,6 @@ export const CONNECTED_CSS = `
    row of actions. A record keeps its own Stop publishing…, at the end of its line. */
 .cl-pub-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 4px; }
 .cl-pub-records { display: grid; gap: 6px; margin: 8px 0; }
-/* Each A2UI version is one labelled line: its label and its words in the list's two columns, one line under the other.
-   (Each line's wrapper had been one cell of the two-column list, so the lines sat side by side, the second squeezed.) */
-.cl-approvals--lines > div { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
 .cl-pub-records > li { line-height: 1.5; }
 .cl-agents-ask { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin: 8px 0; }
 .cl-agents-ask label, .cl-field { display: grid; gap: 4px; font-size: 13px; color: var(--fg-dim); }

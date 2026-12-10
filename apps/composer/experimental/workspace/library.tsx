@@ -2803,7 +2803,7 @@ export function LibraryWorkspace({
                     // per screen (V2.4); now that this line shares Checks with the rest of the workspace it does not repeat it.
                     <>Approval here is on this device only: a person&rsquo;s decision for this project. It is not an authority&rsquo;s approval.</>}
               </p>
-              <dl className="cl-kv cl-approvals" data-testid="approval-by-version">
+              <dl className="cl-kv cl-approvals cl-approvals--lines" data-testid="approval-by-version">
                 {(["0.9.1", "1.0"] as A2uiProtocol[]).map((line) => {
                   const source = approvalSource(definition, line);
                   return (
@@ -4662,6 +4662,10 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
 .cl-reference { margin-top: 16px; border-top: 1px solid var(--line-soft); padding-top: 12px; }
 .cl-reference .cl-link { display: inline-flex; align-items: center; min-height: var(--cl-target); }
 .cl-approvals { margin: 8px 0; }
+/* V6d: Approved for, here and in the connected Publish tab, is one labelled line per A2UI version: its label and its words
+   in the list's two columns, one line under the other. (Each line's wrapper had been one cell of the two columns, so the
+   lines sat side by side; in the connected tab the second was squeezed to a few characters a line.) */
+.cl-approvals--lines > div { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
 .cl-steps { list-style: decimal; padding-left: 20px; }
 .cl-toolbar__row { display: flex; align-items: center; gap: 8px 10px; min-width: 0; }
 .cl-toolbar__label { font-size: 12px; font-weight: 600; color: var(--fg-dim); white-space: nowrap; align-self: flex-start; line-height: var(--cl-target); }
