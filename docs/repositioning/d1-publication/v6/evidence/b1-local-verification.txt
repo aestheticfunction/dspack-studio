@@ -1,0 +1,59 @@
+B1's local verification at 99d4573 (the implementation), before the documentation commit.
+
+1. The full experimental Playwright suite, both projects, four workers:
+   npx playwright test -c playwright.composer-experimental.config.ts --reporter=line --trace off --workers 4
+    1 failed
+    3 skipped
+    648 passed (10.1m)
+
+   The one failure, as reported:
+     1) [composer-experimental-a2ui-1.0] › e2e/composer-d11a.spec.ts:339:5 › D1.1a acceptance › AC14: no axe finding at 820 px, in the Library, a draft's Publish panel and the approval dialog 
+   
+       Error: expect(locator).toHaveAttribute(expected) failed
+   
+       Locator: getByTestId('create-draft')
+       Expected: "true"
+       Timeout: 5000ms
+       Error: element(s) not found
+   
+       Call log:
+         - Expect "toHaveAttribute" with timeout 5000ms
+         - waiting for getByTestId('create-draft')
+   
+   
+          at workspace.ts:228
+   
+         226 | export async function createDraft(page: Page) {
+         227 |   const create = page.getByTestId("create-draft");
+       > 228 |   await expect(create).toHaveAttribute("data-primary", "true");
+             |                        ^
+         229 |   await create.click();
+         230 |   await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft");
+         231 |   return shownVersion(page);
+
+   Rerun alone, three times (--repeat-each 3, one worker): 3 passed.
+   Its whole spec in the A2UI 1.0 project, four workers: 16 passed, 1 skipped.
+
+2. The V5 budget (composer-v5-drawing, test 11), alone, three runs alternated on main at 28cf4cb and on B1:
+== run 1 main at 28cf4cb
+   ratio {"strip":1.0886597938206193,"overview":1.6282051282046923}}
+== run 1 B1
+   ratio {"strip":1.0443349753694582,"overview":1.6377095968604007}}
+== run 2 main at 28cf4cb
+   ratio {"strip":1.0447080291961925,"overview":1.5490226497057422}}
+== run 2 B1
+   ratio {"strip":1.0083892617449532,"overview":1.6750555144349075}}
+== run 3 main at 28cf4cb
+   ratio {"strip":1.0596379126691482,"overview":1.647789275635521}}
+== run 3 B1
+   ratio {"strip":1.0178748758670348,"overview":1.6564776968198969}}
+
+3. Builds and checks:
+   pnpm --filter composer build, then check-default-artifact: 30 files clean of 98 markers
+   B1's class names and words (bw-view, bw-opener, bw-toolbar__line, "Nothing is sent") in the default build: 0 files; in the experimental build: present
+   pnpm --filter composer build:local, then check-experimental-deploy --local-artifact: out-local carries all 4 runner markers; out-experimental carries none
+   pnpm -r typecheck: clean
+   Composer unit tests: 76 files, 1222 passed. A first run failed one test ("no source outside the experimental
+   directory names the workspace namespace"), which named four chunks of apps/composer/out-b1-before: the temporary
+   experimental build of main used for the before screens and the budget runs. The isolation test walks every
+   directory under apps/composer. The directory was then deleted, as planned, and the rerun passed in full.
