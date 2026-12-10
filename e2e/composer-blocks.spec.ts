@@ -8,7 +8,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { goToView, openNewProject, showBuildOptions } from "./workspace";
+import { askForChange, askForScreen, buildIsOpen, goToView, keepDraft, keptScreenId, openNewProject } from "./workspace";
 
 type Json = Record<string, any>;
 const sidecar = JSON.parse(readFileSync(fileURLToPath(new URL("../apps/composer/experimental/blocks/shadcn-v3.blocks.json", import.meta.url)), "utf8")) as Json;
@@ -27,7 +27,7 @@ async function newProject(page: Page, name: string) {
   await page.getByTestId("new-project-name").fill(name);
   await page.getByTestId("new-source-shadcn").click();
   await page.getByTestId("new-project-create").click();
-  await expect(page.getByTestId("build-prompt")).toBeVisible();
+  await buildIsOpen(page); // V6b: Build opens on its workspace; the request box is in New…
 }
 
 const preferenceOn = (page: Page) =>
@@ -88,11 +88,8 @@ test("scripted: a sign-in goal on shadcn expands auth-form at attempt 0, passes,
   await scriptedSwitchOn(page);
   await page.goto("/");
   await newProject(page, "Blocks scripted");
-  await page.getByTestId("build-model").selectOption("scripted");
-  await showBuildOptions(page); // V4: Build's settings are behind Options
-  await page.getByTestId("build-intent").selectOption("structured-input");
-  await page.getByTestId("build-prompt").fill("a sign-in form with email and password");
-  await page.getByTestId("build-run").click();
+  // V6b: the request is made in New…
+  await askForScreen(page, "a sign-in form with email and password", { model: "scripted", intent: "structured-input" });
   await expect(page.getByTestId("build-gate-summary-1")).toContainText("Follows your design-system rules", { timeout: 30_000 });
 
   const row = page.getByTestId("build-block-1");
@@ -104,8 +101,10 @@ test("scripted: a sign-in goal on shadcn expands auth-form at attempt 0, passes,
   await expect(page.getByTestId("build-canvas-1")).toContainText(/sign in/i);
   expect((await scan(page)).violations).toEqual([]);
 
-  await page.getByTestId("build-accept-1").click();
-  await expect(page.getByTestId("build-accepted-1")).toContainText(/ex\.chat-\d+/);
+  // V6b: the draft, and its block row, leave the stage once kept; the row is read before Keep.
+  const rowText = (await row.textContent()) ?? "";
+  await keepDraft(page);
+  await expect(keptScreenId(page)).toContainText(/ex\.chat-\d+/);
   const provenance = await page.evaluate(() => {
     const out: Record<string, unknown> = {};
     for (let i = 0; i < localStorage.length; i++) {
@@ -120,7 +119,7 @@ test("scripted: a sign-in goal on shadcn expands auth-form at attempt 0, passes,
   expect(entry).toMatchObject({ v: 1, block: "auth-form", version: 1, intent: "structured-input", encoding: "named" });
   expect(entry.expansionDigest).toMatch(/^[0-9a-f]{64}$/);
   expect(Object.keys(entry.call).every((k) => ["block", "version", "mode", "title", "fields", "intro", "providers", "recovery"].includes(k))).toBe(true);
-  await expect(row).toContainText(String(entry.expansionDigest).slice(0, 12));
+  expect(rowText).toContain(String(entry.expansionDigest).slice(0, 12));
 });
 
 test("the beta's Catalog export carries the action manifest: the accepted auth-form surface binds its actions by surface and name, and nothing else binds", async ({ page }) => {
@@ -128,15 +127,12 @@ test("the beta's Catalog export carries the action manifest: the accepted auth-f
   await scriptedSwitchOn(page);
   await page.goto("/");
   await newProject(page, "Blocks export");
-  await page.getByTestId("build-model").selectOption("scripted");
-  await showBuildOptions(page); // V4: Build's settings are behind Options
-  await page.getByTestId("build-intent").selectOption("structured-input");
-  await page.getByTestId("build-prompt").fill("a sign-in form with email and password");
-  await page.getByTestId("build-run").click();
+  // V6b: the request is made in New…
+  await askForScreen(page, "a sign-in form with email and password", { model: "scripted", intent: "structured-input" });
   await expect(page.getByTestId("build-block-1")).toContainText("expanded", { timeout: 30_000 });
-  await page.getByTestId("build-accept-1").click();
-  await expect(page.getByTestId("build-accepted-1")).toContainText(/ex\.chat-\d+/);
-  const accepted = ((await page.getByTestId("build-accepted-1").textContent()) ?? "").match(/ex\.chat-\d+/)![0];
+  await keepDraft(page);
+  await expect(keptScreenId(page)).toContainText(/ex\.chat-\d+/);
+  const accepted = ((await keptScreenId(page).textContent()) ?? "").match(/ex\.chat-\d+/)![0];
   // Provenance is written after the accept, off the click's path.
   await expect
     .poll(() => page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("composer.project.blocks.")).length))
@@ -196,19 +192,15 @@ test("scripted: a refinement whose prior turn has no trace stays a refinement; i
   await scriptedSwitchOn(page);
   await page.goto("/");
   await newProject(page, "Blocks refine");
-  await page.getByTestId("build-model").selectOption("scripted");
-  await showBuildOptions(page); // V4: Build's settings are behind Options
-  await page.getByTestId("build-intent").selectOption("structured-input");
-  await page.getByTestId("build-prompt").fill("a sign-in form with email and password");
-  await page.getByTestId("build-run").click();
+  // V6b: the request is made in New…
+  await askForScreen(page, "a sign-in form with email and password", { model: "scripted", intent: "structured-input" });
   await expect(page.getByTestId("build-gate-summary-1")).toContainText("Follows your design-system rules", { timeout: 30_000 });
   await expect(page.getByTestId("build-block-1")).toContainText("expanded");
 
   await page.getByTestId("nav-settings").click();
   await page.getByTestId("experimental-blocks").uncheck();
   await page.getByTestId("nav-build").click();
-  await page.getByTestId("build-prompt").fill("make the title say Welcome");
-  await page.getByTestId("build-refine").click();
+  await askForChange(page, 1, "make the title say Welcome"); // V6b: V6a's Refine is the draft's Ask for a change
   await expect(page.getByTestId("build-gate-summary-2")).toContainText("Follows your design-system rules", { timeout: 30_000 });
   await expect(page.getByTestId("build-canvas-2")).toContainText("(refined)");
   await expect(page.getByTestId("build-block-2")).toHaveCount(0);
@@ -217,14 +209,15 @@ test("scripted: a refinement whose prior turn has no trace stays a refinement; i
   await page.getByTestId("nav-settings").click();
   await page.getByTestId("experimental-blocks").check();
   await page.getByTestId("nav-build").click();
-  await page.getByTestId("build-prompt").fill("now make the button say Join");
-  await page.getByTestId("build-refine").click();
+  await askForChange(page, 2, "now make the button say Join");
   await expect(page.getByTestId("build-gate-summary-3")).toContainText("Follows your design-system rules", { timeout: 30_000 });
   await expect(page.getByTestId("build-block-3")).toHaveCount(0);
   await expect(page.getByTestId("build-block-note-3")).toHaveCount(0);
   await expect(page.getByTestId("build-canvas-3")).toContainText("(refined 2)");
-  // V4: the turn says what was asked in the studio's words ("Refinement · example replay"), not "refine · scripted".
-  await expect(page.getByTestId("build-turn-3")).toContainText("Refinement ·");
+  // V4: the turn says what was asked in the studio's words, not "refine · scripted". V6b: the draft says a change was
+  // asked of it, and that a replay did not apply it.
+  await expect(page.getByTestId("build-turn-3").getByTestId("bw-draft-caption")).toHaveText("You asked to change it: “now make the button say Join”");
+  await expect(page.getByTestId("build-turn-3").getByTestId("bw-draft-replay")).toHaveText("Example replay: your change was not applied.");
   expect((await scan(page)).violations).toEqual([]);
 });
 
@@ -233,9 +226,7 @@ test("hosted: the planner is asked which block; one block call with maxCalls 1 e
   const bodies = await stubGateway(page, (_body, kind) => (kind === "plan" ? planFor("record-collection", "records-table") : kind === "block" ? ok(exampleCall("records-table")) : providerDown()));
   await page.goto("/");
   await newProject(page, "Blocks hosted");
-  await page.getByTestId("build-model").selectOption("hosted-ai");
-  await page.getByTestId("build-prompt").fill("a queue of open support tickets with status and priority");
-  await page.getByTestId("build-run").click();
+  await askForScreen(page, "a queue of open support tickets with status and priority", { model: "hosted-ai" }); // V6b: in New…
   await expect(page.getByTestId("build-gate-summary-1")).toContainText("Follows your design-system rules", { timeout: 30_000 });
 
   expect(bodies.map((b) => b.kind)).toEqual(["plan", "block"]);
@@ -255,10 +246,8 @@ test("hosted: a provider failure on the block repair ends as failed-adapter, the
   const bodies = await stubGateway(page, (_body, kind, n) => (kind === "plan" ? planFor("record-collection", "records-table") : n === 1 ? ok({ block: "records-table", version: 1, title: "Tickets" }) : providerDown()));
   await page.goto("/");
   await newProject(page, "Blocks failure");
-  await page.getByTestId("build-model").selectOption("hosted-ai");
-  await page.getByTestId("build-prompt").fill("a queue of open support tickets with status and priority");
-  await page.getByTestId("build-run").click();
-  await expect(page.getByTestId("build-failure-1")).toBeVisible({ timeout: 30_000 });
+  await askForScreen(page, "a queue of open support tickets with status and priority", { model: "hosted-ai" }); // V6b: in New…
+  await expect(page.getByTestId("build-turn-1").getByTestId("bw-draft-unavailable")).toBeVisible({ timeout: 30_000 }); // V6b: nothing drafted
 
   expect(bodies.map((b) => b.kind)).toEqual(["plan", "block", "block"]);
   await expect(page.getByTestId("build-failure-1")).toContainText("during the block call");
@@ -273,10 +262,8 @@ test("with the preference off, a hosted build posts today's plan request and sho
   const bodies = await stubGateway(page, (_body, kind) => (kind === "plan" ? planFor("record-collection", null) : providerDown()));
   await page.goto("/");
   await newProject(page, "Blocks off");
-  await page.getByTestId("build-model").selectOption("hosted-ai");
-  await page.getByTestId("build-prompt").fill("a queue of open support tickets with status and priority");
-  await page.getByTestId("build-run").click();
-  await expect(page.getByTestId("build-failure-1")).toBeVisible({ timeout: 30_000 });
+  await askForScreen(page, "a queue of open support tickets with status and priority", { model: "hosted-ai" }); // V6b: in New…
+  await expect(page.getByTestId("build-turn-1").getByTestId("bw-draft-unavailable")).toBeVisible({ timeout: 30_000 }); // V6b: nothing drafted
   expect(bodies.map((b) => b.kind)).toEqual(["plan", "generation"]);
   expect(bodies[0]!.body.jsonSchema.properties).not.toHaveProperty("block");
   expect(bodies[0]!.body).not.toHaveProperty("maxCalls");
@@ -294,11 +281,9 @@ test("an imported project is never offered blocks: no block question in the plan
   await page.goto("/");
   await page.getByTestId("nav-projects").click();
   await page.getByTestId("import-project-input").setInputFiles({ name: "imported.composerproject.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(file)) });
-  await expect(page.getByTestId("build-prompt")).toBeVisible();
-  await page.getByTestId("build-model").selectOption("hosted-ai");
-  await page.getByTestId("build-prompt").fill("a queue of open support tickets with status and priority");
-  await page.getByTestId("build-run").click();
-  await expect(page.getByTestId("build-failure-1")).toBeVisible({ timeout: 30_000 });
+  await buildIsOpen(page); // V6b: an imported project opens on Build
+  await askForScreen(page, "a queue of open support tickets with status and priority", { model: "hosted-ai" }); // V6b: in New…
+  await expect(page.getByTestId("build-turn-1").getByTestId("bw-draft-unavailable")).toBeVisible({ timeout: 30_000 }); // V6b: nothing drafted
   expect(bodies.map((b) => b.kind)).toEqual(["plan", "generation"]);
   expect(bodies[0]!.body.jsonSchema.properties).not.toHaveProperty("block");
   expect(bodies[0]!.body).not.toHaveProperty("maxCalls");

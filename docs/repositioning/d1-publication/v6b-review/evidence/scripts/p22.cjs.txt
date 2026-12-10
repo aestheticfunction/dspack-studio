@@ -1,0 +1,16 @@
+// Model context: how many few-shot pairs a generation carries before and after copies of an example exist, and whether the same surface is sent twice.
+const H = require('./lib.cjs'); const say = (...a) => console.log(...a); const crypto = require('crypto');
+H.run({ w: 1440, h: 900, models: ['scripted', 'hosted-ai'], model: true }, async (s) => {
+  const p = s.page; const E = (id) => p.locator(`[data-testid="bw-example-${id}"]`);
+  await H.newProject(s, 'Ctx'); await p.waitForTimeout(700);
+  const ask = async (label) => { s.model.calls.length = 0; await s.T('bw-new').click(); await s.T('build-kind-screen').click(); await s.T('build-prompt').fill('a form to request time off'); await s.T('build-run').click(); await s.T('bw-keep-bar').waitFor(); await p.waitForTimeout(400);
+    const g = s.model.calls.find(c => c.generation); const msgs = g.messages || []; const hash = (x) => crypto.createHash('sha1').update(typeof x === 'string' ? x : JSON.stringify(x)).digest('hex').slice(0, 8);
+    const pairs = []; for (let i = 0; i + 1 < msgs.length; i += 2) pairs.push({ user: String(typeof msgs[i].content === 'string' ? msgs[i].content : JSON.stringify(msgs[i].content)).slice(0, 70), a: hash(msgs[i + 1].content), bytes: JSON.stringify(msgs[i + 1].content).length });
+    const dup = pairs.length - new Set(pairs.map(x => x.a)).size;
+    say(`\n${label}: ${msgs.length} messages, ${JSON.stringify(msgs).length} chars, few-shot pairs ${pairs.length}, identical assistant surfaces repeated: ${dup}`); for (const x of pairs) say(`   user "${x.user}" → surface ${x.a} (${x.bytes} chars)`); say(`   final user: ${String(JSON.stringify(msgs.at(-1)?.content)).slice(0, 120)}`);
+    await s.T('bw-draft-discard').click(); await p.waitForTimeout(400); };
+  await ask('no copies');
+  const copy = async (id, name) => { if (!(await E(id).isVisible().catch(() => false))) await s.T('bw-examples').click(); await E(id).click(); await s.T('bw-make-mine').click(); if (name) await s.T('bw-make-mine-name').fill(name); await s.T('bw-make-mine-confirm').click(); await p.waitForTimeout(700); };
+  await copy('ex.expense-report-form', 'Team expenses'); await ask('one copy of the expense example');
+  await copy('ex.expense-report-form', 'Travel claim'); await ask('two copies of the expense example');
+});

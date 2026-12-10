@@ -21,7 +21,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { openNewProject, openOlderPage, openSample } from "./workspace";
+import { buildIsOpen, openNewProject, openOlderPage, openSample } from "./workspace";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
@@ -60,7 +60,7 @@ async function newProject(page: Page, name: string) {
   await page.getByTestId("new-project-name").fill(name);
   await page.getByTestId("new-source-shadcn").click();
   await page.getByTestId("new-project-create").click();
-  await expect(page.getByTestId("build-prompt")).toBeVisible();
+  await buildIsOpen(page); // V6b: Build opens on its workspace; the request box is in New…
   await expect(bar(page)).toHaveAttribute("data-context", "project");
 }
 
@@ -488,7 +488,7 @@ test.describe("V1: one application bar", () => {
       await fromFoot("nav-projects", "new-project-open", "Projects, from the foot of Settings"); // V4: the form is in a dialog
       await fromFoot("nav-settings", "theme-neutral-light", "Settings, from the foot of Projects");
       await press("nav-projects");
-      await fromFoot("nav-build", "build-prompt", "Build, from the foot of Projects");
+      await fromFoot("nav-build", "build-frame", "Build, from the foot of Projects"); // V6b: Build opens on its workspace
       // The Sample's section is part of the Projects page, below the designer's own projects.
       await press("nav-projects");
       await page.getByTestId("nav-library").scrollIntoViewIfNeeded();

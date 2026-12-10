@@ -17,7 +17,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { chooseVersion, confirmApproval, createDraft, openNewProject, openSample, openVersionMenu, showInspector } from "./workspace";
+import { buildIsOpen, chooseVersion, confirmApproval, createDraft, openNewProject, openSample, openVersionMenu, showInspector } from "./workspace";
 
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"];
@@ -206,7 +206,7 @@ test.describe("C3: the toolbar owns the status, Run checks and Approve; no autho
     await page.getByTestId("new-project-name").fill("Onboarding");
     await page.getByTestId("new-source-astryx").click();
     await page.getByTestId("new-project-create").click();
-    await expect(page.getByTestId("build-prompt")).toBeVisible();
+    await buildIsOpen(page); // V6b: Build opens on its workspace; the request box is in New…
     await page.getByTestId("nav-compositions").click();
     await expect(lib(page)).toHaveAttribute("data-context", "project");
     // V4: an empty project's Compositions is its gallery, which holds New composition.

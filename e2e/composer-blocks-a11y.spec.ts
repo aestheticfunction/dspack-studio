@@ -29,7 +29,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { goToView, openNewProject } from "./workspace";
+import { askForScreen, buildIsOpen, goToView, keepDraft, keptScreenId, openNewProject } from "./workspace";
 
 type Json = Record<string, any>;
 type Variant = "example" | "min" | "max" | "long-token";
@@ -145,7 +145,7 @@ async function openProject(page: Page, reference: "astryx" | "shadcn", name: str
   await page.getByTestId("new-project-name").fill(name);
   await page.getByTestId(`new-source-${reference}`).click();
   await page.getByTestId("new-project-create").click();
-  await expect(page.getByTestId("build-prompt")).toBeVisible();
+  await buildIsOpen(page); // V6b: Build opens on its workspace; the request box is in New…
 }
 
 /** A new project on `reference`, and one hosted build whose planner picks `block` and whose block call is `call`. */
@@ -165,9 +165,7 @@ async function buildBlock(page: Page, reference: "astryx" | "shadcn", block: Jso
     return route.fulfill({ status: reply.status, contentType: "application/json", body: JSON.stringify(reply.body) });
   });
   await openProject(page, reference, `${reference} ${block.id}`);
-  await page.getByTestId("build-model").selectOption("hosted-ai");
-  await page.getByTestId("build-prompt").fill(`a ${block.id} surface`);
-  await page.getByTestId("build-run").click();
+  await askForScreen(page, `a ${block.id} surface`, { model: "hosted-ai" }); // V6b: in New…
   await expect(page.getByTestId("build-block-1")).toContainText(`block ${block.id} v${block.version}`, { timeout: 30_000 });
   await expect(page.getByTestId("build-block-1")).toContainText("expanded");
   await expect(page.locator(CANVAS)).toBeVisible();
@@ -602,9 +600,9 @@ test("Astryx: an accepted block surface keeps its heading, its names and its foc
   const call = callFor(block, "example");
   await page.setViewportSize({ width: 1280, height: 900 });
   await buildBlock(page, "astryx", block, call);
-  await page.getByTestId("build-accept-1").click();
-  await expect(page.getByTestId("build-accepted-1")).toContainText(/ex\.chat-\d+/);
-  const id = (await page.getByTestId("build-accepted-1").textContent())!.match(/ex\.chat-\d+/)![0];
+  await keepDraft(page); // V6b: the draft's one Keep bar; the kept screen's id is in its Inspector
+  await expect(keptScreenId(page)).toContainText(/ex\.chat-\d+/);
+  const id = (await keptScreenId(page).textContent())!.match(/ex\.chat-\d+/)![0];
   await goToView(page, "nav-preview"); // V4: a view of its place
   await page.getByTestId(`surface-${id}`).click();
   const preview = page.locator(PREVIEW);
@@ -717,7 +715,7 @@ test("Astryx: surfaces beyond the blocks in Preview, at every size: axe, and not
   exported.contract.examples = [...(exported.contract.examples as Json[]), ...BEYOND];
   await page.getByTestId("nav-projects").click();
   await page.getByTestId("import-project-input").setInputFiles({ name: "beyond.composerproject.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(exported)) });
-  await expect(page.getByTestId("build-prompt")).toBeVisible();
+  await buildIsOpen(page); // V6b: an imported project opens on Build
   await goToView(page, "nav-preview"); // V4: a view of its place
   for (const { id } of BEYOND as Array<{ id: string }>) {
     await resize(page, 1280, 900);

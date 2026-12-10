@@ -1,24 +1,37 @@
 "use client";
 
 /**
- * V5: Build as a workspace (docs/repositioning/d1-publication/v5/V5.0.md). Experimental build only: the shell swaps it
- * in for Build's Create view behind the literal flag (shell-part.tsx).
+ * V5, with V6b's creative path: Build as a workspace (docs/repositioning/d1-publication/v5/V5.0.md;
+ * docs/repositioning/d1-publication/v6/V6.0.md, sections 3 to 6). Experimental build only: the shell swaps it in for
+ * Build's Create view behind the literal flag (shell-part.tsx).
  *
  * The frame is Compositions' (../../workspace/frame.ts): a list, a stage and an Inspector, with the same three layouts
- * and the same panel behaviour. The list holds what Build has made and kept (results not kept yet, journeys, screens,
- * and the design system's examples behind their disclosure); the stage shows the request and its results, a screen, or
- * a journey; the Inspector edits what is selected. Build's request, starting points and results are the V4.1 studio,
- * kept mounted so nothing typed is lost when the stage shows something else.
+ * and the same panel behaviour. The list holds what Build has made and kept (drafts not kept yet, journeys, screens,
+ * and the design system's examples behind their disclosure). The stage shows one thing at a time, always on the same
+ * artboard:
+ *
+ * - **Home**, the first thing a project shows: the design system's examples as a gallery, the outlines written for it
+ *   and, with a model, Describe a screen (home.tsx). The toolbar's title is the project's name.
+ * - **A draft** a model made for a request, with its one Keep bar (draft.tsx).
+ * - **An example**, read-only, with Use in a journey and Make it my screen (example.tsx).
+ * - **A screen** the project kept, or **a journey** (journey-stage.tsx), as in V5.
+ * - **A journey's outline**, edited before the journey is created (outline.tsx).
+ *
+ * New… is a dialog (new-dialog.tsx). With a model it makes a draft; with no model it opens the closest example, or
+ * says none is close and opens nothing (V6.0 section 4). What was typed and not used stays for the session.
  *
  * Nothing new is stored: journeys go through the project's one flow funnel (`saveFlows`), screens through its contract
- * (`saveContract`), and results not kept stay in memory, as they always have.
+ * (`saveContract`), and drafts stay in memory, as results always have.
  */
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import type { Flow } from "@dspack-studio/composer-core";
-import { nextFlowId, type StepBinding } from "../../../app/flows";
+import { createPortal } from "react-dom";
+import { canRefineTurn, type Flow } from "@dspack-studio/composer-core";
+import { byOfferOrder, journeyPlan, journeyStarters, type JourneyStarter } from "../build-starters";
+import { mintStepId, nextFlowId, type StepBinding } from "../../../app/flows";
+import { planFlow } from "../../../app/planning";
 import { useComposer, type BuildTurn } from "../../../app/state";
+import { BuildView } from "../../../app/views/build-view";
 import { useLayout, useModalSheet, usePageTop, useSheetEscape, useTallEnough } from "../../workspace/frame";
-import { BuildStudio, type StudioSeed } from "../build-studio";
 import { Artboard, ScreenLine } from "./artboard";
 import { OLDER_PAGES, takeOlderReturn } from "../places";
 import { Inspector, Technical } from "./inspector";
@@ -29,12 +42,62 @@ import { keepSelection, lastSelection, type Mode, type Selection, type Stop } fr
 import { alreadyKept, discard, isDiscarded, keepable, notKept, settled, useDiscardVersion } from "./unkept";
 import { LazyThumb, drawnAs, useRegistryId } from "./canvas";
 import { WORKSPACE_CSS } from "./workspace-css";
+import { SHELL_CSS } from "../shell-ui";
+import { Home } from "./home";
+import { NewDialog, type NewKind } from "./new-dialog";
+import { DraftInspector, DraftStage, draftMeta, draftState } from "./draft";
+import { ExampleStage } from "./example";
+import { OutlineStage } from "./outline";
+import { nameFromRequest } from "./names";
+import { draftName, isSuggested, newKind, rememberKind, rememberRequest, requestFor, setDraftName, useSessionVersion } from "./session";
+import { StepSource } from "./source";
+import { closeExample, type Candidate } from "./suggest";
 
 type Panel = "list" | "inspector";
+type TourStep = 1 | 2 | 3;
+
+/** Plain words for what an example is for, by purpose (V4.1, K3); else the purpose's own name. */
+const PLAIN: Record<string, string> = {
+  "structured-input": "A form to fill in",
+  "data-collection": "Ask for details",
+  "preference-settings": "Settings someone changes",
+  "overlay-task": "A short task over the page",
+  "record-detail": "One record in detail",
+  "record-collection": "A list of records",
+  "panel-navigation": "Sections in tabs",
+  "status-feedback": "How something is going",
+  "supplementary-detail": "Context beside the main view",
+  "transactional-review": "Review before you commit",
+  scheduling: "Choose a time",
+  wayfinding: "Where you are",
+  "destructive-action": "Confirm before something is lost",
+};
+
+/** Focus something once the next frame has drawn it. */
+const focusSoon = (find: () => HTMLElement | null | undefined) => requestAnimationFrame(() => requestAnimationFrame(() => find()?.focus()));
 
 export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => void }) {
   const composer = useComposer();
-  const { flows, saveFlows, buildTurns, contract, activeProject, acceptBuildTurn, buildBusy, busy } = composer;
+  const {
+    flows,
+    saveFlows,
+    buildTurns,
+    contract,
+    activeProject,
+    acceptBuildTurn,
+    buildBusy,
+    runBuild,
+    activeModel,
+    selectableModels,
+    experimental,
+    flowComposition,
+    setFlowComposition,
+    readiness,
+    referenceId,
+    references,
+    manifest,
+    mode: composerMode,
+  } = composer;
   const projectId = activeProject?.id ?? null;
   const layout = useLayout();
   const tall = useTallEnough();
@@ -42,7 +105,30 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
   const screens = useScreens();
   const registryId = useRegistryId();
   useDiscardVersion();
+  const sessionVersion = useSessionVersion();
   const ids = useId();
+  const turnsRef = useRef(buildTurns);
+  turnsRef.current = buildTurns;
+
+  // A packaged design system by its own name; a connected repository by its manifest's.
+  const packaged = composerMode === "agent" ? null : referenceId;
+  const system = (packaged ? references.find((r) => r.id === packaged)?.label : undefined) ?? manifest?.name ?? "your design system";
+  // With a model (or the blocks beta), a request makes a draft; with none, it opens the closest example (section 4).
+  const makesDrafts = (activeModel !== "" && activeModel !== "scripted") || experimental.blocks;
+  const journeys = useMemo(() => journeyStarters(packaged, contract), [packaged, contract]);
+  const candidates = useMemo<Candidate[]>(
+    () => screens.examples.map((s) => ({ id: s.id, name: s.name, intent: s.intent, ...(s.prompt ? { prompt: s.prompt } : {}), drawable: s.drawn.ok })),
+    [screens.examples],
+  );
+  const subtitle = useCallback((s: Screen) => PLAIN[s.intent] ?? s.purpose, []);
+  // Home's examples: something to make first, anything destructive last (V4.1, K3).
+  const homeExamples = useMemo(() => [...screens.examples].sort(byOfferOrder), [screens.examples]);
+  // Examples the design system has and Composer can't draw now: named on Home, never offered.
+  // (`screens.examples` holds only the ones it can draw, so these are read from every screen, in the contract's order.)
+  const unavailable = useMemo(() => {
+    const refused = [...screens.byId.values()].filter((s) => s.reference && !s.drawn.ok);
+    return { names: refused.map((s) => s.name), casualties: [...new Set(refused.flatMap((s) => (s.drawn.ok ? [] : s.drawn.casualties)))] };
+  }, [screens.byId]);
 
   const [sel, setSelState] = useState<Selection>(() => lastSelection(projectId));
   const setSel = useCallback(
@@ -58,26 +144,24 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
   // Whether the list was open when Walk through began, to put it back on the way out; and the switch's Edit button.
   const listBeforeWalk = useRef<boolean | null>(null);
   const editButton = useRef<HTMLButtonElement>(null);
-  const [seed, setSeed] = useState<StudioSeed | null>(null);
-  // The journey step the studio points the next Keep at, so Keep in the list does the same (V4.1's binding).
-  const [intoStep, setIntoStep] = useState<StepBinding | undefined>(undefined);
 
-  // A selection that no longer exists (a screen removed, a journey gone) falls back to the request.
+  // A selection that no longer exists (a screen removed, a journey gone, a draft discarded) falls back to Home.
   const valid =
     sel.kind === "build" ||
     (sel.kind === "turn" && buildTurns.some((t) => t.id === sel.id && !isDiscarded(t))) ||
     (sel.kind === "screen" && screens.kept.some((s) => s.id === sel.id)) ||
     (sel.kind === "example" && screens.examples.some((s) => s.id === sel.id)) ||
-    (sel.kind === "journey" && flows.some((f) => f.id === sel.id));
+    (sel.kind === "journey" && flows.some((f) => f.id === sel.id)) ||
+    (sel.kind === "outline" && flowComposition.plan !== null);
   const current: Selection = valid ? sel : { kind: "build" };
-  const onStage = current.kind === "build" || current.kind === "turn" ? "build" : current.kind;
+  const onStage = current.kind === "build" ? "home" : current.kind === "turn" ? "draft" : current.kind;
 
   /* ------------------------------------------------ panels ------------------------------------------------ */
 
   const narrow = layout === "narrow";
   const initial = (l: typeof layout, s: Selection): Record<Panel, boolean> => ({
     list: l === "wide",
-    inspector: l !== "narrow" && s.kind !== "build" && s.kind !== "turn",
+    inspector: l !== "narrow" && s.kind !== "build",
   });
   const [open, setOpen] = useState<Record<Panel, boolean>>(() => initial(layout, current));
   const lastLayout = useRef(layout);
@@ -126,48 +210,252 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
     setSel(next);
     setMode("edit");
     listBeforeWalk.current = null;
-    const inspects = next.kind !== "build" && next.kind !== "turn";
+    const inspects = next.kind !== "build";
     if (narrow) setOpen({ list: false, inspector: false });
     else if (layout === "medium") setOpen(inspects ? { list: false, inspector: true } : { list: false, inspector: false });
     else setOpen((o) => ({ ...o, inspector: inspects }));
   };
 
-  /* --------------------------------------------- results (K5) --------------------------------------------- */
+  const focusTitle = () => focusSoon(() => document.querySelector<HTMLElement>('[data-testid="bw-title"]'));
+  /** New… when the list shows it; else the list's toggle, which shows it. */
+  const focusNew = () =>
+    focusSoon(() => {
+      const button = document.querySelector<HTMLElement>('[data-testid="bw-new"]');
+      return button && button.getClientRects().length > 0 ? button : toggles.current.list;
+    });
+  const focusDraft = (id: number) =>
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        const el = document.querySelector<HTMLElement>(`[data-testid="build-turn-${id}"]`);
+        if (!el || el.contains(document.activeElement)) return;
+        el.scrollIntoView({ block: "nearest" });
+        el.focus({ preventScroll: true });
+      }),
+    );
 
-  // A new result is selected in the list's Not kept group and shown on the stage, where the studio brings it into view
-  // and gives it focus (V4.1, K5).
+  /* ------------------------------------------------ drafts ------------------------------------------------ */
+
+  // Try again (V6.0 criterion 29, as the owner corrected it after the V6b review): a new draft is made by repeating
+  // what made the old one, beside it. A draft that passed is never removed: when the new one passes too, both stay. A
+  // draft that did not pass, or was not drafted, gives way to a new one that could be drawn. `retries` maps a new draft
+  // to the one it repeats; `attempts` numbers the drafts made by Try again from the same first draft (that one is 1).
+  const [retries, setRetries] = useState<ReadonlyMap<number, number>>(() => new Map());
+  const pendingRetry = useRef<{ old: number; root: number; n: number } | null>(null);
+  const [attempts, setAttempts] = useState<Readonly<Record<number, { root: number; n: number }>>>({});
+  const [tryFailed, setTryFailed] = useState<ReadonlyMap<number, string>>(() => new Map());
+  // What a draft that arrives without taking focus says, once (a polite live region).
+  const [draftNews, setDraftNews] = useState("");
+  // Where Keep puts each draft, and a repository project's example id for it.
+  const [into, setInto] = useState<Record<number, string>>({});
+  const [exampleIds, setExampleIds] = useState<Record<number, string>>({});
+  const pendingInto = useRef("");
+  const [keeping, setKeeping] = useState<number | null>(null);
+
+  // A new draft is shown on the stage with focus, unless it is a Try again (the old draft stays shown until the new one
+  // is settled) or a journey step's (an outline drafts its steps while the journey is on the stage).
   const seen = useRef(buildTurns.length);
-  const newest = buildTurns.at(-1)?.id;
+  const newest = buildTurns.at(-1);
   useEffect(() => {
     if (buildTurns.length <= seen.current) {
       seen.current = buildTurns.length;
       return;
     }
     seen.current = buildTurns.length;
-    if (newest !== undefined) {
-      setSel({ kind: "turn", id: newest });
-      setMode("edit");
-      // The studio brings it into view and focuses it (K5); if the stage was showing something else, it does once the
-      // studio is shown again.
-      requestAnimationFrame(() => {
-        const el = document.querySelector<HTMLElement>(`[data-testid="build-turn-${newest}"]`);
-        if (!el || el.contains(document.activeElement)) return;
-        if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
-        el.scrollIntoView({ block: "start" });
-        el.focus({ preventScroll: true });
-      });
+    if (!newest) return;
+    if (pendingRetry.current !== null) {
+      // Another try at a draft: its name and where it goes are the draft's, and the draft stays shown until it is settled.
+      const { old, root, n } = pendingRetry.current;
+      pendingRetry.current = null;
+      setRetries((m) => new Map(m).set(newest.id, old));
+      setAttempts((m) => ({ ...m, [newest.id]: { root, n } }));
+      const repeated = buildTurns.find((t) => t.id === old);
+      if (repeated) setDraftName(projectId, newest.id, nameOf(repeated));
+      setInto((m) => (m[old] ? { ...m, [newest.id]: m[old]! } : m));
+      return;
     }
-  }, [buildTurns.length, newest, setSel]);
+    // A change asked of a draft keeps its name and where it goes: it is the same screen, changed.
+    const parent = newest.refinement && newest.parentId !== undefined ? buildTurns.find((t) => t.id === newest.parentId) : undefined;
+    if (parent) setDraftName(projectId, newest.id, nameOf(parent));
+    const key = pendingInto.current || (parent ? (into[parent.id] ?? "") : "") || (newest.flowStepHint ? `${newest.flowStepHint.flowId}/${newest.flowStepHint.stepId}` : "");
+    pendingInto.current = "";
+    if (key) setInto((m) => ({ ...m, [newest.id]: key }));
+    if (newest.flowStepHint) return;
+    choose({ kind: "turn", id: newest.id });
+    focusDraft(newest.id);
+    // A new draft, once.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [buildTurns.length]);
 
-  const showTurn = (turn: BuildTurn) => {
-    choose({ kind: "turn", id: turn.id });
-    requestAnimationFrame(() => {
-      const el = document.querySelector<HTMLElement>(`[data-testid="build-turn-${turn.id}"]`);
-      if (!el) return;
-      if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
-      el.scrollIntoView({ block: "start" });
-      el.focus({ preventScroll: true });
+  // A Try again settles. Whether it is shown is the designer's: it is selected, with focus, only while they are still
+  // waiting on Try again (focus on it, or nowhere); otherwise it is announced and their place and focus stay (V6b M1).
+  useEffect(() => {
+    if (retries.size === 0) return;
+    let next: Map<number, number> | null = null;
+    for (const [newId, oldId] of retries) {
+      const fresh = buildTurns.find((t) => t.id === newId);
+      if (!fresh || !settled(fresh)) continue;
+      next ??= new Map(retries);
+      next.delete(newId);
+      const old = buildTurns.find((t) => t.id === oldId);
+      const name = old ? nameOf(old) : nameOf(fresh);
+      const n = attempts[fresh.id]?.n ?? 2;
+      const shown = current.kind === "turn" && current.id === oldId;
+      const active = document.activeElement;
+      const waiting = !active || active === document.body || (active as HTMLElement).dataset?.testid === "bw-try-again";
+      const freshState = draftState(fresh);
+      const oldState = old && !isDiscarded(old) && !old.accepted ? draftState(old) : null;
+      const clearNote = () =>
+        setTryFailed((m) => {
+          if (!m.has(oldId)) return m;
+          const k = new Map(m);
+          k.delete(oldId);
+          return k;
+        });
+      const show = () => {
+        setSel({ kind: "turn", id: fresh.id });
+        focusDraft(fresh.id);
+      };
+
+      if (oldState === null) {
+        // The draft it repeats is gone (discarded or kept meanwhile): the new one is simply a draft.
+        if (shown && waiting) show();
+        else setDraftNews(`Another draft of “${name}” is ready: try ${n}.`);
+      } else if (oldState === "passed") {
+        if (freshState === "passed") {
+          // Both passed: both stay, and the designer chooses.
+          clearNote();
+          if (shown && waiting) show();
+          else setDraftNews(`Another draft of “${name}” is ready: try ${n}. It is listed under Drafts, not kept.`);
+        } else {
+          discard(fresh);
+          const what =
+            fresh.kind === "vocab-gap"
+              ? "Trying again made nothing: what you asked for needs a component the design system does not have."
+              : freshState === "refused"
+                ? "Trying again made a draft that did not pass the checks, so it was not added."
+                : "Trying again made nothing: the model could not make a screen this time.";
+          setTryFailed((m) => new Map(m).set(oldId, `${what} This draft is unchanged.`));
+          if (!shown) setDraftNews(`${what} “${name}” is unchanged.`);
+        }
+      } else if (freshState === "passed" || freshState === "refused") {
+        // The old one did not pass or was not drafted, and the new one could be drawn: it takes the old one's place, unless
+        // the designer is busy with the old one, when both stay.
+        if (shown && !waiting) {
+          setDraftNews(`Another draft of “${name}” is ready: try ${n}. It is listed under Drafts, not kept.`);
+        } else {
+          setDraftName(projectId, fresh.id, name);
+          setInto((m) => (m[oldId] ? { ...m, [fresh.id]: m[oldId]! } : m));
+          discard(old!);
+          clearNote();
+          if (shown) show();
+          else setDraftNews(`A new draft of “${name}” is ready: try ${n}. It replaces the one that ${oldState === "refused" ? "did not pass" : "was not drafted"}.`);
+        }
+      } else {
+        discard(fresh);
+        const what =
+          fresh.kind === "vocab-gap"
+            ? "Trying again made nothing: what you asked for needs a component the design system does not have."
+            : "Trying again made nothing: the model could not make a screen this time.";
+        const kept = oldState === "unavailable" ? "Your request is kept." : "This draft is unchanged.";
+        setTryFailed((m) => new Map(m).set(oldId, `${what} ${kept}`));
+        if (!shown) setDraftNews(`${what} “${name}” is unchanged.`);
+      }
+    }
+    if (next) setRetries(next);
+    // Read once per change of the drafts.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [buildTurns, retries]);
+
+  // Kept: the screen it became is shown, with focus on its name.
+  useEffect(() => {
+    if (keeping === null) return;
+    const turn = buildTurns.find((t) => t.id === keeping);
+    if (!turn?.accepted) return;
+    setKeeping(null);
+    choose({ kind: "screen", id: turn.accepted });
+    focusTitle();
+    // When the kept draft says what it became.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [buildTurns, keeping]);
+
+  const nameOf = (t: BuildTurn) => draftName(projectId, t.id, nameFromRequest(t.prompt) || "Untitled screen");
+  const retryingOf = new Set(retries.values());
+
+  // Try again repeats what made the draft: a change, against the draft it was made from (with that draft's request and
+  // screen, as the change was first asked); a request, as it was asked.
+  const tryAgain = (turn: BuildTurn) => {
+    if (buildBusy || retryingOf.has(turn.id)) return;
+    const source = turn.refinement && turn.parentId !== undefined ? buildTurns.find((t) => t.id === turn.parentId) : undefined;
+    if (turn.refinement && !(source && canRefineTurn(source.progress))) {
+      setTryFailed((m) => new Map(m).set(turn.id, "The draft this change was made from is no longer here, so the change can’t be tried again."));
+      return;
+    }
+    setTryFailed((m) => {
+      const n = new Map(m);
+      n.delete(turn.id);
+      return n;
     });
+    const root = attempts[turn.id]?.root ?? turn.id;
+    const n = 1 + Math.max(1, ...Object.values(attempts).filter((a) => a.root === root).map((a) => a.n));
+    pendingRetry.current = { old: turn.id, root, n };
+    const modelRef = selectableModels.includes(turn.modelRef) ? turn.modelRef : activeModel;
+    const run = source
+      ? runBuild({ goal: turn.prompt, modelRef, refine: source.id })
+      : runBuild({ goal: turn.prompt, modelRef, ...(turn.intent ? { intentOverride: turn.intent } : {}) });
+    void run.then((outcome) => {
+      if (outcome === "not-run" && pendingRetry.current?.old === turn.id) pendingRetry.current = null;
+    });
+  };
+
+  // Ask for a change (V6a's Refine, kept): offered on every draft that passed, and applied to that draft. The change is a
+  // new draft; the one it came from stays as it is until kept or discarded.
+  const askChange = (turn: BuildTurn, instruction: string) => {
+    if (buildBusy || !canRefineTurn(turn.progress)) return;
+    const modelRef = selectableModels.includes(turn.modelRef) ? turn.modelRef : activeModel;
+    void runBuild({ goal: instruction, modelRef, refine: turn.id });
+  };
+
+  const keep = async (turn: BuildTurn) => {
+    if (keeping !== null) return;
+    const name = nameOf(turn);
+    const key = into[turn.id] ?? "";
+    let binding: StepBinding | undefined;
+    setKeeping(turn.id);
+    if (key.endsWith("/+")) {
+      // Into a new last step of that journey: the step is added, waiting, then the kept screen goes into it.
+      const flowId = key.slice(0, -2);
+      const flow = flows.find((f) => f.id === flowId);
+      if (flow) {
+        const stepId = mintStepId(name, new Set(flow.steps.map((s) => s.id)));
+        const saved = await saveFlows(flows.map((f) => (f.id === flowId ? { ...f, steps: [...f.steps, { id: stepId, title: name, surfaceId: "" }] } : f)));
+        if (saved.saved) binding = { flowId, stepId };
+      }
+    } else if (key) {
+      const at = key.indexOf("/");
+      if (at > 0) binding = { flowId: key.slice(0, at), stepId: key.slice(at + 1) };
+    }
+    await acceptBuildTurn(turn.id, exampleIds[turn.id]?.trim() || undefined, binding, name);
+    // Not kept (refused, or the save failed): the notice says why, and the draft stays, ready to Keep again.
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        if (!turnsRef.current.find((t) => t.id === turn.id)?.accepted) setKeeping((k) => (k === turn.id ? null : k));
+      }),
+    );
+  };
+
+  const unkept = notKept(buildTurns).filter((t) => !retries.has(t.id));
+  const discardDraft = (turn: BuildTurn) => {
+    const at = unkept.findIndex((t) => t.id === turn.id);
+    discard(turn);
+    const rest = unkept.filter((t) => t.id !== turn.id);
+    const next = rest[Math.min(Math.max(at, 0), rest.length - 1)];
+    if (next) {
+      choose({ kind: "turn", id: next.id });
+      focusDraft(next.id);
+    } else {
+      choose({ kind: "build" });
+      focusNew();
+    }
   };
 
   /* -------------------------------------------- Walk through -------------------------------------------- */
@@ -192,55 +480,231 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
   /* ------------------------------------------------ New… ------------------------------------------------ */
 
   const [newOpen, setNewOpen] = useState(false);
-  const newButton = useRef<HTMLButtonElement>(null);
-  const startNew = (kind: "surface" | "flow") => {
+  const [kind, setKindState] = useState<NewKind>(() => newKind());
+  const request = requestFor(projectId);
+  const [emptyPress, setEmptyPress] = useState(false);
+  const [noneClose, setNoneClose] = useState<string | null>(null);
+  const [intent, setIntent] = useState("");
+  const [intoStep, setIntoStep] = useState("");
+  const [planBusy, setPlanBusy] = useState(false);
+  const [askedFor, setAskedFor] = useState<{ id: string; request: string } | null>(null);
+  const outlineHeading = useRef<HTMLHeadingElement>(null);
+  const setKind = (next: NewKind) => {
+    setKindState(next);
+    rememberKind(next);
+  };
+  const setRequest = (text: string) => {
+    rememberRequest(projectId, text);
+    if (text.trim()) setEmptyPress(false);
+    setNoneClose(null);
+  };
+
+  const openNew = (next?: NewKind, seed?: { request?: string; intoStep?: string }) => {
+    if (next) setKind(next);
+    if (seed?.request !== undefined) setRequest(seed.request);
+    setIntoStep(seed?.intoStep ?? "");
+    setEmptyPress(false);
+    setNoneClose(null);
+    setNewOpen(true);
+  };
+
+  // The guided build's state is declared here because closing New… ends its first step.
+  const [tour, setTour] = useState<{ step: TourStep } | null>(null);
+
+  const closeNew = () => {
     setNewOpen(false);
-    choose({ kind: "build" });
-    setSeed({ nonce: Date.now(), kind });
+    setEmptyPress(false);
+    setNoneClose(null);
+    if (tour?.step === 1) setTour(null);
+    focusNew();
+  };
+
+  const openExample = (id: string, asked?: string) => {
+    setAskedFor(asked !== undefined ? { id, request: asked } : null);
+    choose({ kind: "example", id });
+    focusTitle();
+  };
+
+  const run = () => {
+    const words = request.trim();
+    if (!words) {
+      if (!buildBusy) setEmptyPress(true);
+      return;
+    }
+    if (makesDrafts) {
+      if (buildBusy) return;
+      pendingInto.current = intoStep;
+      setRequest("");
+      setNewOpen(false);
+      void runBuild({ goal: words, modelRef: activeModel, ...(intent ? { intentOverride: intent } : {}) }).then((outcome) => {
+        // Nothing was made (another build was running): what was typed comes back, so nothing is lost.
+        if (outcome === "not-run") rememberRequest(projectId, words);
+      });
+      if (tour?.step === 1) setTour({ step: 2 });
+      return;
+    }
+    // No model: the closest example, when one is close enough; else say so here and open nothing.
+    const close = closeExample(words, candidates);
+    if (!close) {
+      setNoneClose(words);
+      return;
+    }
+    setRequest("");
+    setNewOpen(false);
+    openExample(close.id, words);
+    if (tour?.step === 1) setTour({ step: 2 });
+  };
+
+  const showOutline = () => {
+    choose({ kind: "outline" });
+    focusSoon(() => outlineHeading.current);
+  };
+  const outline = async () => {
+    const goal = flowComposition.goal.trim();
+    if (!contract || !goal || planBusy) return;
+    setPlanBusy(true);
+    try {
+      const { plan, calls } = await planFlow(goal, activeModel, contract);
+      setFlowComposition((c) => ({ ...c, mode: "flow", plan, planCalls: calls, build: null }));
+      setNewOpen(false);
+      showOutline();
+    } finally {
+      setPlanBusy(false);
+    }
+  };
+  const startJourney = (j: JourneyStarter) => {
+    setFlowComposition((c) => ({ ...c, mode: "flow", goal: j.goal, plan: journeyPlan(j), planCalls: [], build: null }));
+    setNewOpen(false);
+    showOutline();
   };
   const newEmptyJourney = async () => {
     setNewOpen(false);
     const flow: Flow = { id: nextFlowId(flows.map((f) => f.id)), name: uniqueJourneyName("Untitled journey", flows.map((f) => f.name)), steps: [] };
     const saved = await saveFlows([...flows, flow]);
-    if (saved.saved) choose({ kind: "journey", id: flow.id, at: 0 });
+    if (saved.saved) {
+      choose({ kind: "journey", id: flow.id, at: 0 });
+      focusTitle();
+    } else focusNew();
   };
-  const buildForStep = (flowId: string, stepId: string, sentence: string) => {
-    choose({ kind: "build" });
-    setSeed({ nonce: Date.now(), kind: "surface", prompt: sentence, intoStep: { flowId, stepId } });
+  // A waiting step's "Draft this screen…": New… with the step's sentence, the draft pointed at that step. With no model
+  // a step's screen is chosen instead, so it is not offered.
+  const buildForStep = makesDrafts ? (flowId: string, stepId: string, sentence: string) => openNew("screen", { request: sentence, intoStep: `${flowId}/${stepId}` }) : undefined;
+
+  /* ------------------------------------------- the guided build ------------------------------------------- */
+
+  // V4.1's A2, inside New…: step 1 is a card in the dialog with a request written for the designer; step 2 is on the
+  // stage beside what it opened; step 3 says where work goes next. One live region says each step, from one place.
+  const tourExample = useMemo(() => screens.examples.find((s) => s.prompt && closeExample(s.prompt, candidates)?.id === s.id) ?? null, [screens.examples, candidates]);
+  const tourTitle = useRef<HTMLParagraphElement>(null);
+  const startTour = () => {
+    if (!tourExample?.prompt) return;
+    setTour({ step: 1 });
+    openNew("screen", { request: tourExample.prompt });
   };
+  const endTour = () => {
+    setTour(null);
+    focusNew();
+  };
+  const tourDraft = tour && current.kind === "turn" ? (buildTurns.find((t) => t.id === current.id) ?? null) : null;
+  const tourWords: Record<TourStep, { title: string; text: string }> = {
+    1: {
+      title: "Ask for a screen",
+      text: makesDrafts
+        ? "We’ve written a request for you, in plain words. Change it if you like, then press Draft it."
+        : `We’ve written a request for you, in plain words. No model is connected, so Build opens ${system}’s example closest to it.`,
+    },
+    2: makesDrafts
+      ? tourDraft && !settled(tourDraft)
+        ? { title: "Drafting and checking", text: `Composer is working out what the screen is for, making it from ${system}’s components and checking it.` }
+        : {
+            title: "Look at the draft",
+            text: `It is drawn with ${system}’s components and checked against its rules. When it is right, press Keep screen: nothing is kept until you do.`,
+          }
+      : {
+          title: "Look at the example",
+          text: `This is ${system}’s own example, drawn with its components. It was not made from your words. Make it your screen to keep a copy you can change, or use it in a journey as it is.`,
+        },
+    3: {
+      title: "Where your work goes next",
+      text: "Screens you keep are in the list, beside your journeys: put them in order in a journey and walk through it. When a screen is worth reusing, the Reuse section of its Inspector starts a composition from it.",
+    },
+  };
+  const tourCard = (step: TourStep) => (
+    <div className="bw-tour" role="region" aria-label="Guided first build" data-testid="build-tour" data-step={step}>
+      <p className="bw-tour__count">Step {step} of 3</p>
+      <div className="bw-tour__body">
+        <p className="bw-tour__title" ref={step === 3 ? tourTitle : undefined} tabIndex={step === 3 ? -1 : undefined}>
+          {tourWords[step].title}
+        </p>
+        <p className="bw-tour__text">{tourWords[step].text}</p>
+      </div>
+      <div className="bw-tour__actions">
+        {step === 2 && (
+          <button
+            type="button"
+            className="sh-btn"
+            onClick={() => {
+              setTour({ step: 3 });
+              focusSoon(() => tourTitle.current);
+            }}
+            data-testid="build-tour-next"
+          >
+            Next
+          </button>
+        )}
+        <button type="button" className={step === 3 ? "sh-btn sh-btn--primary" : "sh-btn sh-btn--quiet"} onClick={step === 1 ? closeNew : endTour} data-testid="build-tour-done">
+          {step === 3 ? "Done" : "End the walkthrough"}
+        </button>
+      </div>
+    </div>
+  );
 
   /* ------------------------------------------------ list ------------------------------------------------ */
 
-  const unkept = notKept(buildTurns);
   const screenName = (id: string) => screens.byId.get(id)?.name ?? null;
   const meta = useMemo(() => journeyMeta(flows, screenName), [flows, screens]); // eslint-disable-line react-hooks/exhaustive-deps
   const empty = flows.length === 0 && screens.kept.length === 0;
+  const [help, setHelp] = useState(false);
   const uniqueName = useCallback((name: string) => uniqueJourneyName(name, flows.map((f) => f.name)), [flows]);
   const isCurrent = (s: Selection) => JSON.stringify(s.kind === "journey" ? { k: s.kind, id: s.id } : s) === JSON.stringify(current.kind === "journey" ? { k: current.kind, id: current.id } : current);
 
-  const keep = async (turn: BuildTurn) => {
-    const binding = intoStep ?? (turn.flowStepHint ? { flowId: turn.flowStepHint.flowId, stepId: turn.flowStepHint.stepId } : undefined);
-    await acceptBuildTurn(turn.id, undefined, binding);
+  // A draft's row says only what is unusual about it: still drafting, not drafted, or did not pass; then which try it is,
+  // and the change it was asked for, so drafts of the same screen are told apart (V6b M1).
+  const draftStatus = (t: BuildTurn) => {
+    const state = draftState(t);
+    const status =
+      state === "drafting"
+        ? "Drafting…"
+        : state === "unavailable"
+          ? "Not drafted"
+          : state === "refused"
+            ? "Did not pass"
+            : alreadyKept(t, contract)
+              ? "Already one of this project’s screens"
+              : "";
+    const attempt = attempts[t.id] ? `Try ${attempts[t.id]!.n}` : "";
+    const change = t.refinement ? `Changed: ${t.prompt}` : "";
+    return [status, attempt, change].filter(Boolean).join(" · ");
   };
-  const discardTurn = (turn: BuildTurn, at: number) => {
-    discard(turn);
-    if (current.kind === "turn" && current.id === turn.id) setSel({ kind: "build" });
-    requestAnimationFrame(() => {
-      const rest = [...document.querySelectorAll<HTMLElement>('[data-testid^="bw-unkept-"]')];
-      (rest[Math.min(at, rest.length - 1)] ?? document.getElementById(`${ids}-list`))?.focus();
-    });
+  /** The name of the draft a change was made from. */
+  const changedFrom = (t: BuildTurn) => {
+    const source = t.refinement && t.parentId !== undefined ? buildTurns.find((s) => s.id === t.parentId) : undefined;
+    return source ? nameOf(source) : null;
   };
-  // A result's checks are mentioned only when one stopped it (criterion 6): one that passed says nothing of them.
-  const turnStatus = (t: BuildTurn) =>
-    !settled(t)
-      ? "Building…"
-      : t.kind === "vocab-gap"
-        ? "Needs a component the design system does not have"
-        : t.progress.outcome === "passed"
-          ? alreadyKept(t, contract)
-            ? "Already one of this project’s screens"
-            : ""
-          : "Stopped at a check";
+
+  const sentences = (
+    <>
+      <p>
+        <strong>A screen</strong> is one design you keep: a draft you kept, or your own copy of an example.
+      </p>
+      <p>
+        <strong>A journey</strong> puts screens in order, to walk through them.
+      </p>
+      <p>
+        <strong>A composition</strong> is a screen an agent fills with data. It lives in Compositions, and each version is approved before agents use it.
+      </p>
+    </>
+  );
 
   const list = (
     <aside
@@ -265,51 +729,71 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
         </div>
       )}
       <div className="bw-new">
-        <button ref={newButton} type="button" className="sh-btn sh-btn--primary bw-new__open" aria-expanded={newOpen} aria-controls={`${ids}-new`} onClick={() => setNewOpen((o) => !o)} data-testid="bw-new">
+        <button type="button" className="sh-btn sh-btn--primary bw-new__open" aria-haspopup="dialog" onClick={() => openNew()} data-testid="bw-new">
           New…
         </button>
-        <div className="bw-new__menu" id={`${ids}-new`} hidden={!newOpen}>
-          <button type="button" className="bw-new__item" onClick={() => startNew("surface")} data-testid="bw-new-screen">
-            <span className="bw-new__title">A screen</span>
-            <span className="bw-new__text">Say what it is for, or start from an example</span>
+        {!empty && (
+          <button
+            type="button"
+            className="bw-tool bw-tool--icon bw-help"
+            aria-expanded={help}
+            aria-controls={`${ids}-help`}
+            aria-label="What screens, journeys and compositions are"
+            title="What screens, journeys and compositions are"
+            onClick={() => setHelp((h) => !h)}
+            data-testid="bw-help"
+          >
+            ?
           </button>
-          <button type="button" className="bw-new__item" onClick={() => startNew("flow")} data-testid="bw-new-journey">
-            <span className="bw-new__title">A journey, outlined</span>
-            <span className="bw-new__text">Several screens in order: you edit the outline first</span>
-          </button>
-          <button type="button" className="bw-new__item" onClick={() => void newEmptyJourney()} data-testid="bw-new-empty">
-            <span className="bw-new__title">An empty journey</span>
-            <span className="bw-new__text">Add its steps one at a time</span>
-          </button>
-        </div>
+        )}
       </div>
+      {!empty && (
+        <div className="bw-help-panel" id={`${ids}-help`} hidden={!help} data-testid="bw-help-panel">
+          {sentences}
+        </div>
+      )}
 
       {unkept.length > 0 && (
         <section className="bw-group bw-group--unkept" data-testid="bw-unkept" aria-labelledby={`${ids}-unkept`}>
           <h2 className="bw-group__title" id={`${ids}-unkept`}>
-            Not kept · lost if you reload or leave this project
+            Drafts · not kept
           </h2>
           <ul className="bw-items">
-            {unkept.map((t, i) => (
+            {unkept.map((t) => (
               <li key={t.id} className="bw-item bw-item--turn">
-                <button type="button" className="bw-item__go" aria-current={isCurrent({ kind: "turn", id: t.id }) || undefined} onClick={() => showTurn(t)} data-testid={`bw-unkept-${t.id}`}>
-                  <span className="bw-item__name">{t.prompt}</span>
-                  {turnStatus(t) && <span className="bw-item__meta">{turnStatus(t)}</span>}
+                <button
+                  type="button"
+                  className="bw-item__go"
+                  aria-current={isCurrent({ kind: "turn", id: t.id }) || undefined}
+                  onClick={() => {
+                    choose({ kind: "turn", id: t.id });
+                    focusDraft(t.id);
+                  }}
+                  data-testid={`bw-unkept-${t.id}`}
+                >
+                  <span className="bw-item__name">{draftState(t) === "unavailable" && !t.refinement ? t.prompt : nameOf(t)}</span>
+                  {draftStatus(t) && <span className="bw-item__meta">{draftStatus(t)}</span>}
                 </button>
-                <span className="bw-item__actions">
-                  {keepable(t, contract) && (
-                    <button type="button" className="bw-tool" disabled={buildBusy || busy !== null} onClick={() => void keep(t)} aria-label={`Keep “${t.prompt}”`} data-testid={`bw-keep-${t.id}`}>
-                      Keep
-                    </button>
-                  )}
-                  {settled(t) && (
-                    <button type="button" className="bw-tool" onClick={() => discardTurn(t, i)} aria-label={`Discard “${t.prompt}”`} data-testid={`bw-discard-${t.id}`}>
-                      Discard
-                    </button>
-                  )}
-                </span>
               </li>
             ))}
+          </ul>
+        </section>
+      )}
+
+      {flowComposition.plan && (
+        <section className="bw-group" aria-labelledby={`${ids}-outline`}>
+          <h2 className="bw-group__title" id={`${ids}-outline`}>
+            Outline · not created
+          </h2>
+          <ul className="bw-items">
+            <li className="bw-item">
+              <button type="button" className="bw-item__go" aria-current={current.kind === "outline" || undefined} onClick={showOutline} data-testid="bw-outline-item">
+                <span className="bw-item__name">{flowComposition.plan.name || "Untitled journey"}</span>
+                <span className="bw-item__meta">
+                  {flowComposition.plan.steps.length} step{flowComposition.plan.steps.length === 1 ? "" : "s"}
+                </span>
+              </button>
+            </li>
           </ul>
         </section>
       )}
@@ -348,24 +832,18 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
       {empty && (
         <div className="bw-empty" data-testid="bw-empty">
           <p className="bw-empty__lead">Nothing kept yet.</p>
-          <p>
-            <strong>A screen</strong> is one design you keep from Build.
-          </p>
-          <p>
-            <strong>A journey</strong> puts screens in order, to walk through them.
-          </p>
-          <p>
-            <strong>A composition</strong> is a screen an agent fills with data. It lives in Compositions, and each version is approved before agents use it.
-          </p>
+          {sentences}
         </div>
       )}
 
       {screens.examples.length > 0 && (
         <details className="bw-examples" data-testid="bw-examples">
-          <summary>The design system’s examples ({screens.examples.length})</summary>
+          <summary>
+            Examples from {system} ({screens.examples.length})
+          </summary>
           <ul className="bw-items">
             {screens.examples.map((s) => (
-              <ScreenItem key={s.id} screen={s} registryId={registryId} current={isCurrent({ kind: "example", id: s.id })} onChoose={() => choose({ kind: "example", id: s.id })} testId={`bw-example-${s.id}`} example />
+              <ScreenItem key={s.id} screen={s} registryId={registryId} current={isCurrent({ kind: "example", id: s.id })} onChoose={() => openExample(s.id)} testId={`bw-example-${s.id}`} example />
             ))}
           </ul>
         </details>
@@ -391,41 +869,160 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
 
   /* ------------------------------------------------ stage ------------------------------------------------ */
 
-  const journey = current.kind === "journey" ? flows.find((f) => f.id === current.id) ?? null : null;
-  const shownScreen: Screen | null = current.kind === "screen" || current.kind === "example" ? screens.byId.get(current.id) ?? null : null;
-  const title = onStage === "build" ? "Build" : journey ? journey.name : (shownScreen?.name ?? "Build");
+  const journey = current.kind === "journey" ? (flows.find((f) => f.id === current.id) ?? null) : null;
+  const shownScreen: Screen | null = current.kind === "screen" || current.kind === "example" ? (screens.byId.get(current.id) ?? null) : null;
+  const draft = current.kind === "turn" ? (buildTurns.find((t) => t.id === current.id) ?? null) : null;
+  // A journey step's screen says where it came from: an example the outline suggested this session, or one chosen.
+  const stepSource = useCallback(
+    (stepId: string, screen: Screen | null) =>
+      journey && screen?.reference ? (isSuggested(projectId, journey.id, stepId) ? `Suggested example · ${system}` : `Example · ${system}`) : null,
+    // The session's suggestions are read again whenever they change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [journey, projectId, system, sessionVersion],
+  );
+
+  const title =
+    onStage === "home"
+      ? (activeProject?.name ?? "Build")
+      : draft
+        ? draftState(draft) === "unavailable"
+          ? "Not drafted"
+          : nameOf(draft)
+        : journey
+          ? journey.name
+          : current.kind === "outline"
+            ? flowComposition.plan?.name || "Untitled journey"
+            : (shownScreen?.name ?? "Build");
+  const counts = [
+    screens.kept.length > 0 && `${screens.kept.length} screen${screens.kept.length === 1 ? "" : "s"}`,
+    flows.length > 0 && `${flows.length} journey${flows.length === 1 ? "" : "s"}`,
+  ].filter(Boolean);
+  const titleMeta =
+    onStage === "home"
+      ? counts.length
+        ? counts.join(" · ")
+        : "Nothing kept yet"
+      : draft
+        ? draftMeta(draft)
+        : journey
+          ? // What kind of thing it is, as for a screen: its step count is said once, in the list (V5.0 criterion 6).
+            "Journey"
+          : current.kind === "outline"
+            ? "Outline · not created yet"
+            : shownScreen
+              ? shownScreen.reference
+                ? "Example"
+                : "Screen"
+              : "";
 
   const stage = (
     <div className="bw-stage" data-testid="bw-stage" data-showing={onStage}>
-      <div className="bw-stage__studio" hidden={onStage !== "build"}>
-        <BuildStudio onNavigate={onNavigate} seed={seed} hiddenTurn={isDiscarded} uniqueName={uniqueName} onIntoStep={setIntoStep} />
-      </div>
-      {shownScreen && (
+      {tour && tour.step > 1 && tourCard(tour.step)}
+      {onStage === "home" && (
+        <Home
+          system={system}
+          examples={homeExamples}
+          unavailable={unavailable}
+          subtitle={subtitle}
+          registryId={registryId}
+          journeys={journeys}
+          makesDrafts={makesDrafts}
+          canTour={!!tourExample && !tour}
+          onOpenExample={(id) => openExample(id)}
+          onJourney={startJourney}
+          onDescribe={() => openNew("screen")}
+          onOutline={() => openNew("journey")}
+          onTour={startTour}
+        />
+      )}
+      {draft && (
+        <DraftStage
+          key={draft.id}
+          turn={draft}
+          name={nameOf(draft)}
+          system={system}
+          registryId={registryId}
+          keepable={keepable(draft, contract)}
+          attempt={attempts[draft.id]?.n ?? null}
+          retrying={retryingOf.has(draft.id)}
+          tryFailed={tryFailed.get(draft.id) ?? null}
+          keeping={keeping === draft.id}
+          onTryAgain={() => tryAgain(draft)}
+          onDiscard={() => discardDraft(draft)}
+          onKeep={() => void keep(draft)}
+        />
+      )}
+      {shownScreen?.reference && (
+        <ExampleStage
+          key={shownScreen.id}
+          screen={shownScreen}
+          system={system}
+          registryId={registryId}
+          askedFor={askedFor && askedFor.id === shownScreen.id ? askedFor.request : null}
+          onMine={(id) => {
+            choose({ kind: "screen", id });
+            focusTitle();
+          }}
+          onUsed={(flowId, at) => {
+            setStop("storyboard");
+            choose({ kind: "journey", id: flowId, at });
+            focusTitle();
+          }}
+        />
+      )}
+      {shownScreen && !shownScreen.reference && (
         <div className="bw-board">
           <ScreenLine screen={shownScreen} />
-          <Artboard drawn={shownScreen.drawn} registryId={registryId} name={shownScreen.name} />
+          <Artboard drawn={shownScreen.drawn} registryId={registryId} name={shownScreen.name} system={system} />
         </div>
       )}
       {journey && (
-        <JourneyStage
-          key={journey.id}
-          journey={journey}
-          at={current.kind === "journey" ? current.at : 0}
-          onSelectStep={(at) => setSel({ kind: "journey", id: journey.id, at })}
+        <StepSource.Provider value={stepSource}>
+          <JourneyStage
+            key={journey.id}
+            journey={journey}
+            at={current.kind === "journey" ? current.at : 0}
+            onSelectStep={(at) => setSel({ kind: "journey", id: journey.id, at })}
+            screens={screens}
+            registryId={registryId}
+            stop={stop}
+            setStop={setStop}
+            mode={mode}
+            setMode={switchMode}
+            layout={layout}
+            onBuildForStep={buildForStep}
+            onOpenScreen={(id) => (screens.byId.get(id)?.reference ? openExample(id) : choose({ kind: "screen", id }))}
+          />
+        </StepSource.Provider>
+      )}
+      {current.kind === "outline" && (
+        <OutlineStage
+          system={system}
           screens={screens}
           registryId={registryId}
-          stop={stop}
-          setStop={setStop}
-          mode={mode}
-          setMode={switchMode}
-          layout={layout}
-          onBuildForStep={buildForStep}
-          onOpenScreen={(id) => choose({ kind: screens.byId.get(id)?.reference ? "example" : "screen", id })}
+          makesDrafts={makesDrafts}
+          uniqueName={uniqueName}
+          headingRef={outlineHeading}
+          onCreated={(flowId) => {
+            choose({ kind: "journey", id: flowId, at: 0 });
+            focusTitle();
+          }}
+          onDiscard={() => {
+            setFlowComposition((c) => ({ ...c, plan: null, planCalls: [], build: null }));
+            choose({ kind: "build" });
+            focusNew();
+          }}
         />
       )}
     </div>
   );
 
+  const inspectorTitle = `${ids}-inspector-title`;
+  const closeInspector = narrow ? (
+    <button type="button" className="bw-tool" onClick={() => closePanel("inspector")} data-testid="bw-inspector-close">
+      Close
+    </button>
+  ) : null;
   const inspector = (
     <aside
       ref={(el) => {
@@ -436,33 +1033,74 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
       data-testid="bw-inspector"
       hidden={!open.inspector || mode === "walk"}
       tabIndex={-1}
-      aria-labelledby={`${ids}-inspector-title`}
+      aria-labelledby={inspectorTitle}
       {...(narrow ? { role: "dialog", "aria-modal": true } : {})}
     >
-      <Inspector
-        titleId={`${ids}-inspector-title`}
-        selection={current}
-        screens={screens}
-        registryId={registryId}
-        onChoose={choose}
-        onNavigate={onNavigate}
-        onClose={narrow ? () => closePanel("inspector") : undefined}
-        onBuildForStep={buildForStep}
-        onSelectStep={(at) => journey && setSel({ kind: "journey", id: journey.id, at })}
-        onStepRemoved={() =>
-          // Back to the strip, on the step that took its place; on a phone the Inspector is the sheet in front.
-          requestAnimationFrame(() =>
-            requestAnimationFrame(() => {
-              const sheetTitle = narrow ? document.getElementById(`${ids}-inspector-title`) : null;
-              (sheetTitle ?? document.querySelector<HTMLElement>('[data-testid="bw-strip"]') ?? document.querySelector<HTMLElement>('[data-testid="bw-add-step"]'))?.focus();
-            }),
-          )
-        }
-        onRemoved={() => {
-          choose({ kind: "build" });
-          requestAnimationFrame(() => document.getElementById(`${ids}-list`)?.focus());
-        }}
-      />
+      {draft ? (
+        <DraftInspector
+          key={draft.id}
+          turn={draft}
+          titleId={inspectorTitle}
+          close={closeInspector}
+          system={system}
+          keepable={keepable(draft, contract)}
+          name={nameOf(draft)}
+          onName={(name) => setDraftName(projectId, draft.id, name)}
+          into={into[draft.id] ?? ""}
+          onInto={(key) => setInto((m) => ({ ...m, [draft.id]: key }))}
+          exampleId={exampleIds[draft.id] ?? ""}
+          onExampleId={(id) => setExampleIds((m) => ({ ...m, [draft.id]: id }))}
+          canChange={canRefineTurn(draft.progress) && !isDiscarded(draft) && !draft.accepted}
+          changedFrom={changedFrom(draft)}
+          changing={buildBusy}
+          onChange={(instruction) => askChange(draft, instruction)}
+        />
+      ) : current.kind === "outline" ? (
+        <>
+          <div className="bw-panel__head">
+            <h2 className="bw-panel__title" id={inspectorTitle}>
+              Outline
+            </h2>
+            {closeInspector}
+          </div>
+          <div className="bw-section">
+            <p className="bw-dim">Not created yet. Nothing is saved until you create the journey.</p>
+            <p className="bw-dim">
+              {makesDrafts
+                ? "Steps without a screen are drafted one at a time once the journey is created. Each draft joins the list, and goes into its step when you keep it."
+                : `With no model, a step is given ${system}’s example closest to its words, when one is close. A step no example is close to waits for its screen.`}
+            </p>
+          </div>
+        </>
+      ) : (
+        <StepSource.Provider value={stepSource}>
+          <Inspector
+            titleId={inspectorTitle}
+            selection={current}
+            screens={screens}
+            registryId={registryId}
+            system={system}
+            onChoose={(s) => (s.kind === "example" ? openExample(s.id) : choose(s))}
+            onNavigate={onNavigate}
+            onClose={narrow ? () => closePanel("inspector") : undefined}
+            onBuildForStep={buildForStep}
+            onSelectStep={(at) => journey && setSel({ kind: "journey", id: journey.id, at })}
+            onStepRemoved={() =>
+              // Back to the strip, on the step that took its place; on a phone the Inspector is the sheet in front.
+              requestAnimationFrame(() =>
+                requestAnimationFrame(() => {
+                  const sheetTitle = narrow ? document.getElementById(inspectorTitle) : null;
+                  (sheetTitle ?? document.querySelector<HTMLElement>('[data-testid="bw-strip"]') ?? document.querySelector<HTMLElement>('[data-testid="bw-add-step"]'))?.focus();
+                }),
+              )
+            }
+            onRemoved={() => {
+              choose({ kind: "build" });
+              requestAnimationFrame(() => document.getElementById(`${ids}-list`)?.focus());
+            }}
+          />
+        </StepSource.Provider>
+      )}
     </aside>
   );
 
@@ -517,20 +1155,28 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
     return () => document.removeEventListener("keydown", onKey);
   }, [walking]);
 
+  // Before the project can build (no contract, or its emit failed), Build's own readiness view says why.
+  if (!readiness.ready) return <BuildView onNavigate={onNavigate} />;
+
   const frameMode = tall ? "fixed" : "flow";
-  const toolbarTitle = onStage === "build" ? (
-    <p className="bw-toolbar__title">{title}</p>
-  ) : (
-    <h1 className="bw-toolbar__title" data-testid="bw-title">
-      {title}
-    </h1>
-  );
 
   return (
     <div ref={frameRef} className="bw" data-testid="build-frame" data-layout={layout} data-frame={frameMode} data-mode={mode} style={{ ["--bw-top" as string]: `${top}px` }}>
-      <style>{WORKSPACE_CSS}</style>
+      {/* The shell's buttons, dialogs and menus, then the workspace's own rules over them. Build used to sit inside the
+          older studio page, which brought the shell's stylesheet; now the workspace brings it. */}
+      <style>{SHELL_CSS + WORKSPACE_CSS}</style>
       <div className="bw-toolbar" data-testid="build-toolbar" data-stops={showingJourney || undefined} data-journey={journey ? true : undefined}>
-        <div className="bw-toolbar__name">{toolbarTitle}</div>
+        <div className="bw-toolbar__name">
+          {/* V6b: one heading names what the stage shows, always; the line beside it says what kind of thing it is. */}
+          <h1 className="bw-toolbar__title" data-testid="bw-title" tabIndex={-1}>
+            {title}
+          </h1>
+          {titleMeta && (
+            <span className="bw-toolbar__meta" data-testid="bw-title-meta">
+              {titleMeta}
+            </span>
+          )}
+        </div>
         {journey && (
           <div className="bw-mode" role="group" aria-label="Mode" data-testid="bw-mode">
             <button ref={editButton} type="button" className="bw-tool" aria-pressed={mode === "edit"} onClick={() => switchMode("edit")} data-testid="bw-mode-edit">
@@ -578,6 +1224,66 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
         {inspector}
         {sheet && <div className="bw-scrim" aria-hidden="true" onClick={() => closePanel(sheet as Panel)} />}
       </div>
+      {newOpen && (
+        <NewDialog
+          kind={kind}
+          onKind={setKind}
+          request={request}
+          onRequest={setRequest}
+          goal={flowComposition.goal}
+          onGoal={(goal) => setFlowComposition((c) => ({ ...c, goal }))}
+          system={system}
+          makesDrafts={makesDrafts}
+          busy={buildBusy}
+          planBusy={planBusy}
+          emptyPress={emptyPress}
+          noneClose={noneClose}
+          intent={intent}
+          onIntent={setIntent}
+          intoStep={intoStep}
+          onIntoStep={setIntoStep}
+          examples={homeExamples}
+          subtitle={subtitle}
+          registryId={registryId}
+          journeys={journeys}
+          onRun={run}
+          onOutline={() => void outline()}
+          onOpenExample={(id) => {
+            setNewOpen(false);
+            if (tour?.step === 1) setTour(null);
+            openExample(id);
+          }}
+          onJourney={(j) => {
+            if (tour?.step === 1) setTour(null);
+            startJourney(j);
+          }}
+          onEmptyJourney={() => void newEmptyJourney()}
+          onClose={closeNew}
+          onSettings={() => {
+            setNewOpen(false);
+            setTour(null);
+            onNavigate("settings");
+          }}
+          tour={tour?.step === 1 ? tourCard(1) : null}
+        />
+      )}
+      {/* The guided build's one live region: outside the dialog and the stage, so it is the same element at every step
+          and is never made inert by the dialog. */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <p className="bw-sr" role="status" aria-live="polite" data-testid="build-tour-live">
+            {tour ? `Guided first build, step ${tour.step} of 3: ${tourWords[tour.step].title}` : ""}
+          </p>,
+          document.body,
+        )}
+      {/* A draft that arrives without being shown says so here, and takes no focus (V6b M1). */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <p className="bw-sr" role="status" aria-live="polite" data-testid="bw-draft-live">
+            {draftNews}
+          </p>,
+          document.body,
+        )}
     </div>
   );
 }
@@ -657,4 +1363,3 @@ function ScreenItem({ screen, registryId, current, onChoose, testId, example }: 
     </li>
   );
 }
-

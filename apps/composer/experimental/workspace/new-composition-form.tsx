@@ -28,8 +28,11 @@ export function NewCompositionDialog({
   create,
   fromBlock,
   onClose,
+  initialWay,
 }: {
   binding: Binding;
+  /** V6b: where the dialog opens when Build's Reuse started it: from the screen's block, or blank. */
+  initialWay?: Way;
   /** The Sample: no blank start, only its blocks. */
   sample: boolean;
   create: (input: { name: string; purpose: string }) => Promise<string | null>;
@@ -38,7 +41,7 @@ export function NewCompositionDialog({
   onClose: () => void;
 }) {
   const purposes = sample ? [] : purposeGuide(binding);
-  const [way, setWay] = useState<Way>(sample ? "block" : "blank");
+  const [way, setWay] = useState<Way>(sample ? "block" : (initialWay ?? "blank"));
   const [name, setName] = useState("");
   // No purpose is chosen for the designer (condition 1): it decides which rule judges the draft.
   const [purpose, setPurpose] = useState("");

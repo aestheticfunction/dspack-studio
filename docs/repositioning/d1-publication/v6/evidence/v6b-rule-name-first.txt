@@ -1,0 +1,37 @@
+V6b: a refused draft names the rule it broke (criterion 3). Failing first.
+
+Browser: composer-v6b.spec.ts, "3: a draft that breaks one of the design system's rules leads with the rule's name..."
+Experimental build of 6a3dc55 with the styles fix only, before the Inspector named rules; the test
+file with this test added. The draft is refused (its pill and missing Keep pass); it fails at the rule's name.
+
+Running 1 test using 1 worker
+
+[1/1] [composer-experimental] › e2e/composer-v6b.spec.ts:203:1 › 3: a draft that breaks one of the design system's rules leads with the rule's name and its rationale; its id is only under Technical details
+  1) [composer-experimental] › e2e/composer-v6b.spec.ts:203:1 › 3: a draft that breaks one of the design system's rules leads with the rule's name and its rationale; its id is only under Technical details 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('bw-draft-why').getByTestId('bw-draft-rule-1').first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('bw-draft-why').getByTestId('bw-draft-rule-1').first()
+
+
+      215 |   // After the section's heading, the first thing it says is the rule's name, in words, then why the rule exists.
+      216 |   const rule = why.getByTestId("bw-draft-rule-1").first();
+    > 217 |   await expect(rule).toBeVisible();
+          |                      ^
+      218 |   expect(await why.evaluate((el) => (el.querySelector("h3")?.nextElementSibling as HTMLElement | null)?.getAttribute("data-testid"))).toBe("bw-draft-rules");
+      219 |   await expect(rule.locator(".bw-why__rule-name")).toHaveText("Button carries text");
+      220 |   await expect(rule).toContainText("is its only accessible-name channel in this contract");
+        at /home/user/v5/e2e/composer-v6b.spec.ts:217:22
+
+    Error Context: test-results/composer-v6b-3-a-draft-tha-0b2eb-nly-under-Technical-details-composer-experimental/error-context.md
+
+
+  1 failed
+    [composer-experimental] › e2e/composer-v6b.spec.ts:203:1 › 3: a draft that breaks one of the design system's rules leads with the rule's name and its rationale; its id is only under Technical details 

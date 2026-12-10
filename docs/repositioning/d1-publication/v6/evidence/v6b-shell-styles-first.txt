@@ -1,0 +1,55 @@
+V6b: the shell's styles on Build, and cut names. Failing first, against 6a3dc55.
+
+1. Browser: composer-v6b.spec.ts, "Build draws the shell's buttons and dialogs with their styles"
+   Experimental build of 6a3dc55; the test file with only this test added.
+
+
+Running 1 test using 1 worker
+
+[1/1] [composer-experimental] › e2e/composer-v6b.spec.ts:525:1 › Build draws the shell's buttons and dialogs with their styles
+  1) [composer-experimental] › e2e/composer-v6b.spec.ts:525:1 › Build draws the shell's buttons and dialogs with their styles 
+
+    Error: expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "rgba(0, 0, 0, 0)"
+
+      533 |     });
+      534 |   // New… is the list's one primary action: a filled button.
+    > 535 |   expect((await look("bw-new")).background).not.toBe(transparent);
+          |                                                 ^
+      536 |   await openNew(page, "screen");
+      537 |   await page.getByTestId("build-prompt").fill(EXPENSE);
+      538 |   const run = await look("build-run");
+        at e2e/composer-v6b.spec.ts:535:49
+
+    Error Context: test-results/composer-v6b-Build-draws-t-fa72f-d-dialogs-with-their-styles-composer-experimental/error-context.md
+
+
+  1 failed
+    [composer-experimental] › e2e/composer-v6b.spec.ts:525:1 › Build draws the shell's buttons and dialogs with their styles 
+
+2. Unit: names.test.ts, "never ends a cut name on a word that joins it to what was cut"
+   names.ts as committed at 6a3dc55; the test file with only this test added.
+
+   ✓ nameFromRequest (V6b criterion 1) > a form to submit an expense report for approval → Expense report for approval 5ms
+   ✓ nameFromRequest (V6b criterion 1) > A screen for notification preferences → Notification preferences 0ms
+   ✓ nameFromRequest (V6b criterion 1) > a page that shows recent orders → Recent orders 0ms
+   ✓ nameFromRequest (V6b criterion 1) > make me a settings screen → Settings screen 0ms
+   ✓ nameFromRequest (V6b criterion 1) > Delete my account → Delete my account 0ms
+   ✓ nameFromRequest (V6b criterion 1) > create a dialog to invite a teammate. → Teammate 0ms
+   ✓ nameFromRequest (V6b criterion 1) > checkout → Checkout 0ms
+   ✓ nameFromRequest (V6b criterion 1) > a list of invoices → List of invoices 0ms
+   ✓ nameFromRequest (V6b criterion 1) > a dialog with a confirm button → Dialog with a confirm button 0ms
+   ✓ nameFromRequest (V6b criterion 1) > a page to submit → Page to submit 0ms
+   ✓ nameFromRequest (V6b criterion 1) > is empty for an empty request 0ms
+   ✓ nameFromRequest (V6b criterion 1) > cuts on a word at the limit 0ms
+   × nameFromRequest (V6b criterion 1) > never ends a cut name on a word that joins it to what was cut 5ms
+   ✓ nameFromRequest (V6b criterion 1) > cuts a single overlong word 0ms
+   ✓ uniqueScreenName > numbers a name another screen has 0ms
+   ✓ uniqueScreenName > names an empty request 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  experimental/shell/journeys/names.test.ts > nameFromRequest (V6b criterion 1) > never ends a cut name on a word that joins it to what was cut
+Expected: "Documentation page header showing"
+Received: "Documentation page header showing where the"
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 passed (16)

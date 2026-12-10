@@ -77,3 +77,17 @@ export function placeOf(view: string): Place | null {
 export function placeView(view: string): string {
   return view === "component" || view === "mapper" ? "inventory" : view;
 }
+
+/**
+ * V6b (V6.0 section 5): a screen's Reuse section starts a composition from it. Compositions reads this once when it
+ * opens and opens New composition, from the screen's block where it has one: V4.1's bridge, moved into Reuse.
+ */
+let compositionFrom: string | null = null;
+export function startCompositionFrom(screenId: string): void {
+  compositionFrom = screenId;
+}
+export function takeCompositionStart(): string | null {
+  const id = compositionFrom;
+  compositionFrom = null;
+  return id;
+}

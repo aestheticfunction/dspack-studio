@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Flow, FlowStep } from "@dspack-studio/composer-core";
 import {
+  useLabel,
   addStep,
   journeyMeta,
   journeyNameTaken,
@@ -288,8 +289,9 @@ describe("walking through (V5.0 section 10)", () => {
 
 describe("results not kept (V5.0 section 6)", () => {
   it("says what leaving does", () => {
-    expect(leaveSentence(2)).toBe("2 results aren’t kept. Keep them, or leave without them.");
-    expect(leaveSentence(1)).toBe("1 result isn’t kept. Keep it, or leave without it.");
+    // V6b: in the list's own word, "draft" (criterion 1).
+    expect(leaveSentence(2)).toBe("2 drafts aren’t kept. Keep them, or leave without them.");
+    expect(leaveSentence(1)).toBe("1 draft isn’t kept. Keep it, or leave without it.");
   });
 });
 
@@ -356,5 +358,52 @@ describe("V5-3: what a card says moves its step on", () => {
     expect(first.rows.map((r) => r.checked)).toEqual([true, false]);
     expect(second.rows.map((r) => r.checked)).toEqual([false, false]);
     expect(first.rows.map((r) => r.words)).toEqual(second.rows.map((r) => r.words));
+  });
+});
+
+describe("refinement R4: identically labelled controls are told apart by role and container", () => {
+  it("names an AlertDialog whose opener and confirmation share their words by what each does", () => {
+    const m = movesOnRows(
+      screen({ id: "alertdialog", component: "AlertDialog", triggerLabel: "Delete account", cancelLabel: "Cancel", confirmLabel: "Delete account", action: { event: { name: "delete_account" } } }),
+      [],
+    );
+    expect(m.rows.map((r) => r.words)).toEqual([["Delete account · in the dialog · confirms"]]);
+    expect(m.unable).toEqual(["Cancel", "Delete account · opens the dialog"]);
+  });
+
+  it("names a button inside a Dialog that shares its opener's words as in the dialog", () => {
+    const m = movesOnRows(
+      screen(
+        { id: "root", component: "Dialog", triggerLabel: "Invite", closeLabel: "Cancel", child: "send" },
+        { id: "send", component: "Button", label: "Invite", action: { event: { name: "invite" } } },
+      ),
+      [],
+    );
+    expect(m.rows.map((r) => r.words)).toEqual([["Invite · in the dialog"]]);
+    expect(m.unable).toEqual(["Cancel", "Invite · opens the dialog"]);
+  });
+
+  it("leaves words that no other control shares as they are", () => {
+    const m = movesOnRows(
+      screen({ id: "alertdialog", component: "AlertDialog", triggerLabel: "Delete project", cancelLabel: "Keep project", confirmLabel: "Delete project and all data", action: { event: { name: "go" } } }),
+      [],
+    );
+    expect(m.rows[0]!.words).toEqual(["Delete project and all data"]);
+    expect(m.unable).toEqual(["Delete project", "Keep project"]);
+  });
+});
+
+describe("V6b: Used in links tell same-named journeys apart by where they start", () => {
+  const flows = [
+    { id: "f1", name: "Onboard", steps: [{ id: "a", title: "Invite", surfaceId: "s.invite" }, { id: "b", title: "Notify", surfaceId: "s.notify" }] },
+    { id: "f2", name: "Onboard", steps: [{ id: "a", title: "Expenses", surfaceId: "s.expense" }, { id: "b", title: "Notify", surfaceId: "s.notify" }] },
+    { id: "f3", name: "Other", steps: [{ id: "x", title: "Wait", surfaceId: "" }, { id: "y", title: "Notify", surfaceId: "s.notify" }] },
+  ];
+  const names: Record<string, string> = { "s.invite": "Invite a teammate", "s.expense": "Expense report" };
+  const name = (id: string) => names[id] ?? null;
+  it("adds where a journey starts only when another journey has its name", () => {
+    expect(useLabel({ flowId: "f1", flowName: "Onboard", stepId: "b", number: 2 }, flows, name)).toBe("Step 2 of “Onboard” (starts at Invite a teammate)");
+    expect(useLabel({ flowId: "f2", flowName: "Onboard", stepId: "b", number: 2 }, flows, name)).toBe("Step 2 of “Onboard” (starts at Expense report)");
+    expect(useLabel({ flowId: "f3", flowName: "Other", stepId: "y", number: 2 }, flows, name)).toBe("Step 2 of “Other”");
   });
 });

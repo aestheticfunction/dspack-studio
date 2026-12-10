@@ -112,7 +112,8 @@ async function importWireframeProject(page: Page, name: string) {
   const file = { composerProjectExport: "0.1", exportedAt: "2026-12-09T00:00:00.000Z", name, description: "", previewRegistry: "wireframe", contract: json("shadcn-v3.dspack.json"), profile: json("shadcn-v3.profile.json") };
   await page.getByTestId("nav-projects").click();
   await page.getByTestId("import-project-input").setInputFiles({ name: "wireframe.composerproject.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(file)) });
-  await expect(page.getByTestId("build-prompt")).toBeAttached();
+  // V6b: Build opens on its workspace; the request box is in New….
+  await expect(page.getByTestId("build-frame")).toBeVisible();
   const id = await page.evaluate((n) => (JSON.parse(localStorage.getItem("composer.projects.v1") ?? "[]") as Array<{ id: string; name: string }>).filter((p) => p.name === n).at(-1)?.id ?? null, name);
   if (!id) throw new Error(`no project named ${name}`);
   return id;
@@ -396,11 +397,12 @@ test.describe("V6a, criterion 17: a fact is a toast, a failure stays", () => {
     await newProject(page, "Dismissed");
     const toast = page.getByTestId("toast");
     await expect(toast).toBeVisible();
-    await page.getByTestId("build-prompt").focus();
+    // V6b: Build's request box is in New…; New… itself is what was focused before the toast here.
+    await page.getByTestId("bw-new").focus();
     await toast.getByRole("button", { name: "Project details" }).focus();
     await page.keyboard.press("Escape");
     await expect(toast).toHaveCount(0);
-    await expect(page.getByTestId("build-prompt")).toBeFocused();
+    await expect(page.getByTestId("bw-new")).toBeFocused();
   });
 
   test("17: a failure is not a toast: it stays where it was raised, as an alert, until dismissed", async ({ page }) => {

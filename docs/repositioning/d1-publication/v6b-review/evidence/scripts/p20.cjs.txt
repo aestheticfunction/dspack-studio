@@ -1,0 +1,31 @@
+// The draft's Keep bar per viewport: where it sits, what it covers, the toast, focused controls, and axe.
+const H = require('./lib.cjs'); const fs = require('fs'); const say = (...a) => console.log(...a);
+const AXE = fs.readFileSync('/home/user/dspack-studio/node_modules/.pnpm/axe-core@4.12.1/node_modules/axe-core/axe.min.js', 'utf8');
+const SIZES = (process.argv[2] || '390x844,360x740,320x568,640x512,844x390,1024x768,1440x900').split(',').map(x => x.split('x').map(Number));
+const src = process.argv[3] || 'shadcn'; const exId = process.argv[4] || 'ex.expense-report-form'; const scheme = process.argv[5] || 'dark';
+(async () => { for (const [w, h] of SIZES) await H.run({ w, h, models: ['scripted', 'hosted-ai'], model: true, touch: w < 900, scheme }, async (s) => {
+  const p = s.page; await H.newProject(s, 'Bar', src); await p.waitForTimeout(600);
+  s.model.next = () => H.ok(H.surfaceOf(exId, src)); s.model.intent = H.EX(src).find(e => e.id === exId).intent;
+  if (!(await s.T('bw-new').isVisible().catch(() => false))) await s.T('bw-toggle-list').click();
+  await s.T('bw-new').click(); await s.T('build-prompt').fill('a form for this'); await s.T('build-run').click(); await s.T('bw-keep-bar').waitFor({ timeout: 15000 }); await p.waitForTimeout(700);
+  const m = () => p.evaluate(() => { const R = (e) => { if (!e) return null; const b = e.getBoundingClientRect(); return { t: Math.round(b.top), b: Math.round(b.bottom), l: Math.round(b.left), r: Math.round(b.right) }; }; const q = (t) => document.querySelector(`[data-testid="${t}"]`);
+    const bar = q('bw-keep-bar'); const art = q('bw-artboard') || document.querySelector('[data-testid^="build-canvas-"]'); const toast = q('toast'); const cs = bar ? getComputedStyle(bar) : null; const keepWrap = q('bw-keep'); const kcs = keepWrap ? getComputedStyle(keepWrap) : null;
+    const btns = bar ? [...bar.querySelectorAll('button')].map(b => { const r = b.getBoundingClientRect(); return `${b.textContent.trim()} ${Math.round(r.width)}×${Math.round(r.height)}`; }) : [];
+    return { vh: innerHeight, scrollY: Math.round(scrollY), docH: document.documentElement.scrollHeight, bar: R(bar), barPos: cs?.position, wrapPos: kcs?.position, art: R(art), toast: R(toast?.querySelector('.nt-toast') || toast), btns, sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth }; });
+  const a = await m(); const artVisible = a.art ? Math.max(0, Math.min(a.vh, a.bar && a.bar.t < a.vh ? a.bar.t : a.vh, a.art.b) - Math.max(0, a.art.t)) : 0;
+  say(`\n[${w}×${h} ${src} ${scheme}] bar ${JSON.stringify(a.bar)} pos=${a.barPos}/${a.wrapPos} inView=${a.bar && a.bar.t >= 0 && a.bar.b <= a.vh} | art ${JSON.stringify(a.art)} visible above bar=${artVisible}px (${Math.round(100 * artVisible / a.vh)}%) | toast ${JSON.stringify(a.toast)} | docH ${a.docH} sideways ${a.sideways}`);
+  say(`   buttons: ${a.btns.join(' | ')}`);
+  await s.shot(`p20-${src}-${scheme}-${w}x${h}-draft.jpg`);
+  // Tab through the artboard's controls: is any focused control under the bar or the app chrome?
+  const first = p.locator('[data-testid="bw-artboard"] input, [data-testid="bw-artboard"] button, [data-testid="bw-artboard"] textarea, [data-testid="bw-artboard"] [tabindex="0"], [data-testid="bw-artboard"] select').first();
+  let covered = 0, steps = 0, out = [];
+  if (await first.count()) { await first.focus(); for (let i = 0; i < 30; i++) { const r = await p.evaluate(() => { const e = document.activeElement; const art = document.querySelector('[data-testid="bw-artboard"]'); if (!e || !art?.contains(e)) return null; const b = e.getBoundingClientRect(); const bar = document.querySelector('[data-testid="bw-keep-bar"]').getBoundingClientRect(); const fixedBar = getComputedStyle(document.querySelector('[data-testid="bw-keep-bar"]')).position; const hit = document.elementFromPoint(b.left + b.width / 2, Math.min(innerHeight - 1, Math.max(0, b.top + b.height / 2))); return { tag: e.tagName + ':' + (e.getAttribute('aria-label') || e.textContent || e.getAttribute('name') || '').trim().slice(0, 18), t: Math.round(b.top), b: Math.round(b.bottom), barT: Math.round(bar.top), barB: Math.round(bar.bottom), under: b.bottom > bar.top && b.top < bar.bottom, off: b.bottom > innerHeight || b.top < 0, hitOk: !!hit && (e.contains(hit) || hit.contains(e) || !!hit.closest('label')) }; }); if (!r) break; steps++; if (r.under || r.off || !r.hitOk) { covered++; out.push(JSON.stringify(r)); } await p.keyboard.press('Tab'); await p.waitForTimeout(120); } }
+  say(`   focus walk: ${steps} controls, ${covered} covered/off-screen ${out.slice(0, 3).join(' ')}`);
+  await s.shot(`p20-${src}-${scheme}-${w}x${h}-focused.jpg`);
+  // scroll to the end: is the artboard's last content clear of the bar?
+  await p.evaluate(() => { const sc = document.scrollingElement; sc.scrollTo(0, sc.scrollHeight); document.querySelectorAll('[data-testid="bw-stage"]').forEach(e => e.scrollTo(0, e.scrollHeight)); }); await p.waitForTimeout(400); const z = await m();
+  say(`   at the end: art bottom ${z.art?.b} bar top ${z.bar?.t} → last content ${z.art && z.bar ? (z.art.b <= z.bar.t + 1 ? 'clear of the bar' : `under the bar by ${z.art.b - z.bar.t}px`) : '?'}`);
+  // axe
+  await p.evaluate(() => window.scrollTo(0, 0)); await p.addScriptTag({ content: AXE }); const ax = await p.evaluate(async () => { const r = await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } }); return r.violations.map(v => `${v.id}(${v.impact}) ×${v.nodes.length}: ${v.nodes.slice(0, 2).map(n => n.target.join(' ')).join(' ; ').slice(0, 200)}`); });
+  say(`   axe: ${ax.length ? ax.join(' || ') : 'no violations'}`);
+}); })();

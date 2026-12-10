@@ -13,7 +13,7 @@
 import type { Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
 import { CORRECTED_ORDER, PREVIOUS_ORDER, compareWithOrder, followsCanvas, layerOrder, type Comparison } from "./support/layer-order";
-import { openCorpus, openNewProject, openSample } from "./workspace";
+import { buildIsOpen, openCorpus, openNewProject, openSample } from "./workspace";
 
 /**
  * The previous order took effect and was undone (the canary), and nothing moved on its own between the shipped reads,
@@ -88,9 +88,10 @@ test("on Build's first visit to a shadcn/ui project only shadcn/ui's starting-po
   await page.getByTestId("new-project-name").fill("Layers");
   await page.getByTestId("new-source-shadcn").click();
   await page.getByTestId("new-project-create").click();
-  await expect(page.getByTestId("build-prompt")).toBeVisible();
+  await buildIsOpen(page); // V6b: Build opens on its workspace; the request box is in New…
   // Compare the starting points drawn: every picture, not only the first, holds its rendered example.
-  const pictures = page.locator('[data-testid^="starter-thumb-"] [data-project-canvas="starter"]');
+  // V6b: the examples are on Build's Home, drawn by the shared thumbnail, whose drawing is named "thumb".
+  const pictures = page.locator('[data-testid^="starter-thumb-"] [data-project-canvas="thumb"]');
   await expect(pictures.first()).toBeVisible({ timeout: 30_000 });
   await expect
     .poll(() => pictures.evaluateAll((els) => els.length > 0 && els.every((e) => (e.textContent ?? "").trim() !== "")), { timeout: 30_000 })

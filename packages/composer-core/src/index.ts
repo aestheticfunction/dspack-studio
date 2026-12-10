@@ -97,6 +97,8 @@ export {
   planDeterministic,
   reconcilePlan,
   intentLabel,
+  tokenize,
+  wordsMatch,
   type BlockChoice,
   type GoalPlan,
 } from "./plan";

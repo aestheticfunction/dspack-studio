@@ -16,7 +16,7 @@ import { inflateSync } from "node:zlib";
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { openFromBlock, openNewProject, openSample, showBuildOptions } from "./workspace";
+import { askForScreen, buildIsOpen, keepDraft, openFromBlock, openNewProject, openSample } from "./workspace";
 
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
 const BLOCKS_ON = { enabled: true, references: ["shadcn", "astryx"], blocks: ["records-table", "auth-form", "guide-steps"] };
@@ -64,7 +64,7 @@ async function newProject(page: Page, name: string, source: "shadcn" | "astryx")
   await page.getByTestId("new-project-name").fill(name);
   await page.getByTestId(`new-source-${source}`).click();
   await page.getByTestId("new-project-create").click();
-  await expect(page.getByTestId("build-prompt")).toBeVisible();
+  await buildIsOpen(page); // V6b: Build opens on its workspace; the request box is in New…
 }
 
 async function compositions(page: Page) {
@@ -530,14 +530,10 @@ test.describe("V2.4 and V2.5, row 61: From a block you accepted in Build", () =>
       await page.setViewportSize({ width: w, height: h });
       await start(page, { blocks: true });
       await newProject(page, "Account", "shadcn");
-      await page.getByTestId("build-model").selectOption("scripted");
-      await showBuildOptions(page); // V4: Build's settings are behind Options
-      await page.getByTestId("build-intent").selectOption("structured-input");
-      await page.getByTestId("build-prompt").fill("a sign-in form with email and password");
-      await page.getByTestId("build-run").click();
-      await expect(page.getByTestId("build-gate-summary-1")).toBeVisible({ timeout: 30_000 });
-      await page.getByTestId("build-accept-1").click();
-      await expect(page.getByTestId("build-accepted-1")).toBeVisible();
+      // V6b: the request is made in New…, and the draft kept from its one Keep bar.
+      await askForScreen(page, "a sign-in form with email and password", { model: "scripted", intent: "structured-input" });
+      await expect(page.getByTestId("bw-draft-outcome")).toHaveText("Passed every check");
+      await keepDraft(page);
       await compositions(page);
       await openFromBlock(page); // V4: From a block is New composition's, a dialog over the gallery
       const list = page.getByTestId("accepted-list");

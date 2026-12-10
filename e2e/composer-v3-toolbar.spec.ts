@@ -19,7 +19,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { chooseVersion, confirmApproval, openNewProject, openSample, openVersionMenu } from "./workspace";
+import { buildIsOpen, chooseVersion, confirmApproval, openNewProject, openSample, openVersionMenu } from "./workspace";
 
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
 const LONG = "Northwind Benefits Enrollment — Employee Self-Service";
@@ -45,7 +45,7 @@ async function newProject(page: Page, name: string, source: "shadcn" | "astryx")
   await page.getByTestId("new-project-name").fill(name);
   await page.getByTestId(`new-source-${source}`).click();
   await page.getByTestId("new-project-create").click();
-  await expect(page.getByTestId("build-prompt")).toBeVisible();
+  await buildIsOpen(page); // V6b: Build opens on its workspace; the request box is in New…
 }
 
 async function compositions(page: Page) {

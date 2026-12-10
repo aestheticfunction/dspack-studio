@@ -17,6 +17,7 @@ export function Artboard({
   onAction,
   system = "the design system",
   width,
+  testId,
   children,
 }: {
   drawn: Drawn | null;
@@ -27,6 +28,8 @@ export function Artboard({
   system?: string;
   /** The board's largest width: 560 on the Storyboard, 760 on Screen. */
   width?: number;
+  /** V6b: the canvas's test id (a draft's is `build-canvas-<n>`, as Build's results have always been). */
+  testId?: string;
   children?: ReactNode;
 }) {
   // The V5 review, condition V3: a screen drawn partly or wholly as a wireframe says so above its artboard.
@@ -39,7 +42,7 @@ export function Artboard({
         </p>
       )}
       {drawn?.ok ? (
-        <ScreenCanvas emitted={drawn.emitted} registryId={registryId} operable={operable} onAction={onAction} label={operable ? name : undefined} name={name} />
+        <ScreenCanvas emitted={drawn.emitted} registryId={registryId} operable={operable} onAction={onAction} label={operable ? name : undefined} name={name} testId={testId} />
       ) : (
         <div className="bw-artboard__refused" data-testid="bw-artboard-refused">
           <p className="bw-artboard__lead">Doesn’t pass the design system’s rules now</p>

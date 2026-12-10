@@ -1,0 +1,16 @@
+#!/bin/bash
+W=/tmp/claude-0/s/849537705084/scratchpad/r16; cd /home/user/dspack-studio
+: > $W/build.status
+build() { local name=$1; shift; mkdir -p $W/$name/art
+  pnpm install --offline --frozen-lockfile > $W/logs/$name-install.log 2>&1; echo "$name install:$?" >> $W/build.status
+  pnpm build > $W/logs/$name-pkg.log 2>&1; echo "$name pkg:$?" >> $W/build.status
+  pnpm build:contracts >> $W/logs/$name-pkg.log 2>&1; echo "$name contracts:$?" >> $W/build.status
+  for t in "$@"; do case $t in
+      exp) pnpm --filter composer build:experimental > $W/logs/$name-exp.log 2>&1; echo "$name exp:$?" >> $W/build.status; rm -rf $W/$name/art/exp; cp -r apps/composer/out-experimental $W/$name/art/exp;;
+      local) pnpm --filter composer build:local > $W/logs/$name-local.log 2>&1; echo "$name local:$?" >> $W/build.status; rm -rf $W/$name/art/local; cp -r apps/composer/out-local $W/$name/art/local;;
+      default) pnpm --filter composer build > $W/logs/$name-default.log 2>&1; echo "$name default:$?" >> $W/build.status; rm -rf $W/$name/art/default; cp -r apps/composer/out $W/$name/art/default;;
+  esac; done
+  echo "$name done $(git rev-parse --short HEAD)" >> $W/build.status; }
+git checkout -q --detach 82a0f394dd885d973cabb143c1a1051b7becd1f9 && build main default
+git checkout -q --detach 46318631308f6d7c26443c7021bd701e62d25ba5 && build v6b default local exp
+echo ALLDONE >> $W/build.status

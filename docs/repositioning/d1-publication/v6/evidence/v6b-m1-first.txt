@@ -1,0 +1,210 @@
+M1 failing first: the new and amended Try again tests in e2e/composer-v6b.spec.ts, run against the experimental build of 4631863's code (equal to ec1544b's), before the correction.
+Command: npx playwright test -c playwright.composer-experimental.config.ts --project=composer-experimental --reporter=line --trace off --workers 4 e2e/composer-v6b.spec.ts -g "M1|29: a failed Try again"
+Expected: 8 fail, each for its stated reason; the refused-then-passed guard passes (that replacement is kept).
+After this run, test 29's title was changed from "…a successful one replaces it" to "…a successful one joins it", to say what its amended end checks; its body is the one run here. Its line is now 235.
+
+
+Running 9 tests using 1 worker
+
+[1/9] [composer-experimental] › e2e/composer-v6b.spec.ts:233:3 › V6b criterion 29: requests survive, and Try again never removes a draft it does not replace › 29: a failed Try again leaves the draft as it was and says so beside the bar; a successful one replaces it
+  1) [composer-experimental] › e2e/composer-v6b.spec.ts:233:3 › V6b criterion 29: requests survive, and Try again never removes a draft it does not replace › 29: a failed Try again leaves the draft as it was and says so beside the bar; a successful one replaces it 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('bw-unkept-1')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('bw-unkept-1')
+
+
+      252 |     await page.getByTestId("bw-try-again").click();
+      253 |     await expect(page.getByTestId("build-accept-3")).toBeVisible();
+    > 254 |     await expect(page.getByTestId("bw-unkept-1")).toBeVisible();
+          |                                                   ^
+      255 |     await expect(page.getByTestId("bw-try-failed")).toHaveCount(0);
+      256 |     await expect(page.locator('[data-testid^="bw-unkept-"]')).toHaveCount(2);
+      257 |   });
+        at e2e/composer-v6b.spec.ts:254:51
+
+
+
+[2/9] [composer-experimental] › e2e/composer-v6b.spec.ts:367:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1: Try again on a changed draft repeats the change against the draft it was made from; the changed draft stays until the new one is there, and after
+  2) [composer-experimental] › e2e/composer-v6b.spec.ts:367:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1: Try again on a changed draft repeats the change against the draft it was made from; the changed draft stays until the new one is there, and after 
+
+    Error: Try again on a change asks for no new plan
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 1
+    Received array:  [{"generation": false, "messages": [{"content": "add a field for the cost centre", "role": "user"}]}]
+
+      387 |     await expect(page.getByTestId("build-accept-3")).toBeVisible();
+      388 |     const made = model.calls.slice(before);
+    > 389 |     expect(made.filter((c) => !c.generation), "Try again on a change asks for no new plan").toHaveLength(0);
+          |                                                                                             ^
+      390 |     // The change, against the draft it was made from: that draft's request and screen, then the change's words.
+      391 |     expect(made[0]!.messages.map((m) => m.role)).toContain("assistant");
+      392 |     expect(said(made)).toContain(EXPENSE);
+        at e2e/composer-v6b.spec.ts:389:93
+
+
+
+[3/9] [composer-experimental] › e2e/composer-v6b.spec.ts:407:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1: Try again on a change that was not drafted repeats the change against its source, and takes its place
+  3) [composer-experimental] › e2e/composer-v6b.spec.ts:407:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1: Try again on a change that was not drafted repeats the change against its source, and takes its place 
+
+    Error: a change is repeated, not planned afresh
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 1
+    Received array:  [{"generation": false, "messages": [{"content": "add a field for the cost centre", "role": "user"}]}]
+
+      421 |     await expect(page.getByTestId("build-accept-3")).toBeVisible();
+      422 |     const made = model.calls.slice(before);
+    > 423 |     expect(made.filter((c) => !c.generation), "a change is repeated, not planned afresh").toHaveLength(0);
+          |                                                                                           ^
+      424 |     expect(said(made)).toContain(EXPENSE);
+      425 |     expect(said(made)).toContain(CHANGE);
+      426 |     await expect(page.getByTestId("bw-draft-caption")).toHaveText(`You asked to change it: “${CHANGE}”`);
+        at e2e/composer-v6b.spec.ts:423:91
+
+
+
+[4/9] [composer-experimental] › e2e/composer-v6b.spec.ts:433:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1: a change is repeated against the draft it was made from even after a newer draft passed and that draft was discarded
+  4) [composer-experimental] › e2e/composer-v6b.spec.ts:433:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1: a change is repeated against the draft it was made from even after a newer draft passed and that draft was discarded 
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 1
+    Received array:  [{"generation": false, "messages": [{"content": "add a field for the cost centre", "role": "user"}]}]
+
+      456 |     await expect(page.getByTestId("build-accept-4")).toBeVisible();
+      457 |     const made = model.calls.slice(before);
+    > 458 |     expect(made.filter((c) => !c.generation)).toHaveLength(0);
+          |                                               ^
+      459 |     expect(said(made)).toContain(EXPENSE);
+      460 |     expect(said(made)).not.toContain("notifications I get");
+      461 |     await expect(page.getByTestId("bw-draft-caption")).toHaveText(`You asked to change it: “${CHANGE}”`);
+        at e2e/composer-v6b.spec.ts:458:47
+
+
+
+[5/9] [composer-experimental] › e2e/composer-v6b.spec.ts:464:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1: passed, then passed: both stay, the new one is shown with focus, the rows say which is which, and either can be changed
+  5) [composer-experimental] › e2e/composer-v6b.spec.ts:464:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1: passed, then passed: both stay, the new one is shown with focus, the rows say which is which, and either can be changed 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('bw-unkept-1')
+    Expected substring: "My expense form"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('bw-unkept-1')
+
+
+      480 |     await expect(page.getByTestId("bw-unkept-2")).toHaveAttribute("aria-current", "true");
+      481 |     await expect(page.getByTestId("bw-try-failed")).toHaveCount(0);
+    > 482 |     await expect(page.getByTestId("bw-unkept-1")).toContainText("My expense form");
+          |                                                   ^
+      483 |     await expect(page.getByTestId("bw-unkept-1")).not.toContainText("Try");
+      484 |     await expect(page.getByTestId("bw-unkept-2")).toContainText("My expense form");
+      485 |     await expect(page.getByTestId("bw-unkept-2")).toContainText("Try 2");
+        at e2e/composer-v6b.spec.ts:482:51
+
+
+
+[6/9] [composer-experimental] › e2e/composer-v6b.spec.ts:496:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1: passed, then refused: the passing draft stays as it was, the refused one is not added, and the note says what happened without better or either
+  6) [composer-experimental] › e2e/composer-v6b.spec.ts:496:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1: passed, then refused: the passing draft stays as it was, the refused one is not added, and the note says what happened without better or either 
+
+    Error: expect(received).not.toMatch(expected)
+
+    Expected pattern: not /\bbetter\b|\beither\b/i
+    Received string:      "Trying again did not make a better draft: the new draft did not pass the checks either. This draft is unchanged."
+
+      508 |     await expect(note).toContainText("did not pass");
+      509 |     await expect(note).toContainText("This draft is unchanged");
+    > 510 |     expect(await note.innerText()).not.toMatch(/\bbetter\b|\beither\b/i);
+          |                                        ^
+      511 |     await expect(page.getByTestId("build-accept-1")).toBeVisible();
+      512 |     await expect(page.locator('[data-testid^="bw-unkept-"]')).toHaveCount(1);
+      513 |   });
+        at e2e/composer-v6b.spec.ts:510:40
+
+
+
+[7/9] [composer-experimental] › e2e/composer-v6b.spec.ts:515:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1: refused, then passed: the passing draft takes the refused one's place
+[8/9] [composer-experimental] › e2e/composer-v6b.spec.ts:532:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1 focus: a Try again that settles while the designer types the draft's name takes nothing from them, and says the new draft is ready
+  7) [composer-experimental] › e2e/composer-v6b.spec.ts:532:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1 focus: a Try again that settles while the designer types the draft's name takes nothing from them, and says the new draft is ready 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('bw-draft-name')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('bw-draft-name')
+        14 × locator resolved to <input maxlength="80" class="bw-input" value="Expense cla" data-testid="bw-draft-name"/>
+           - unexpected value "inactive"
+
+
+      548 |     await expect(page.getByTestId("bw-unkept-2")).toBeVisible();
+      549 |     await page.keyboard.type("im");
+    > 550 |     await expect(page.getByTestId("bw-draft-name")).toBeFocused();
+          |                                                     ^
+      551 |     await expect(page.getByTestId("bw-draft-name")).toHaveValue("Expense claim");
+      552 |     // The draft being named is still the one shown, and the new one is announced.
+      553 |     await expect(page.getByTestId("build-turn-1")).toBeVisible();
+        at e2e/composer-v6b.spec.ts:550:53
+
+
+
+[9/9] [composer-experimental] › e2e/composer-v6b.spec.ts:558:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1 focus: a Try again that settles after the designer moved elsewhere leaves their place and focus, and says the new draft is ready
+  8) [composer-experimental] › e2e/composer-v6b.spec.ts:558:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1 focus: a Try again that settles after the designer moved elsewhere leaves their place and focus, and says the new draft is ready 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('bw-new')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('bw-new')
+        14 × locator resolved to <button type="button" data-testid="bw-new" aria-haspopup="dialog" class="sh-btn sh-btn--primary bw-new__open">New…</button>
+           - unexpected value "inactive"
+
+
+      571 |
+      572 |     await expect(page.getByTestId("bw-unkept-2")).toBeVisible();
+    > 573 |     await expect(page.getByTestId("bw-new")).toBeFocused();
+          |                                              ^
+      574 |     await expect(page.getByTestId("build-turn-1")).toBeVisible();
+      575 |     await expect(page.getByTestId("bw-draft-live")).toContainText("Another draft");
+      576 |
+        at e2e/composer-v6b.spec.ts:573:46
+
+
+
+  8 failed
+    [composer-experimental] › e2e/composer-v6b.spec.ts:233:3 › V6b criterion 29: requests survive, and Try again never removes a draft it does not replace › 29: a failed Try again leaves the draft as it was and says so beside the bar; a successful one replaces it 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:367:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1: Try again on a changed draft repeats the change against the draft it was made from; the changed draft stays until the new one is there, and after 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:407:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1: Try again on a change that was not drafted repeats the change against its source, and takes its place 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:433:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1: a change is repeated against the draft it was made from even after a newer draft passed and that draft was discarded 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:464:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1: passed, then passed: both stay, the new one is shown with focus, the rows say which is which, and either can be changed 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:496:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1: passed, then refused: the passing draft stays as it was, the refused one is not added, and the note says what happened without better or either 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:532:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1 focus: a Try again that settles while the designer types the draft's name takes nothing from them, and says the new draft is ready 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:558:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1 focus: a Try again that settles after the designer moved elsewhere leaves their place and focus, and says the new draft is ready 
+  1 passed (44.1s)

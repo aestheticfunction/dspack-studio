@@ -1,0 +1,27 @@
+V6b: the Keep bar on a short window (criterion 25). Failing first.
+
+Experimental build of 65aa276, before the Keep bar stayed under the artboard on a short window. The new test in
+e2e/composer-v6b.spec.ts (criterion 25, a short window) fails: at 640 x 512 the bar stuck to the window's foot at
+452 px, over the artboard, which ran to 829 px. Exact-head CI on 65aa276 had failed the same way in
+e2e/composer-blocks-a11y.spec.ts (the Astryx auth-form's max and long-token calls, axe's target-size at 640 x 512):
+the form's third field sat under the bar. Its output is in V6b.md, section 9.
+
+Running 2 tests using 1 worker
+[1/2] [composer-experimental] › e2e/composer-v6b.spec.ts:521:1 › 25: on a phone the Keep bar is in view and covers neither the artboard's end nor a focused control
+[2/2] [composer-experimental] › e2e/composer-v6b.spec.ts:553:1 › 25: on a short window the Keep bar stays under the artboard and covers none of it
+  1) [composer-experimental] › e2e/composer-v6b.spec.ts:553:1 › 25: on a short window the Keep bar stays under the artboard and covers none of it 
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+    Expected: >= 829.34375
+    Received:    452
+      563 |   const canvasBottom = await canvas.evaluate((el) => el.getBoundingClientRect().bottom);
+      564 |   const barTop = await bar.evaluate((el) => el.getBoundingClientRect().top);
+    > 565 |   expect(barTop).toBeGreaterThanOrEqual(canvasBottom - 1);
+          |                  ^
+      566 |   // A phone's height keeps the bar in view (the test above); so does a window over 600 px tall.
+      567 |   await page.setViewportSize({ width: 640, height: 720 });
+      568 |   await canvas.evaluate((el) => el.scrollIntoView({ block: "start" }));
+        at /home/user/v5/e2e/composer-v6b.spec.ts:565:18
+    Error Context: test-results/composer-v6b-25-on-a-short-7b911-board-and-covers-none-of-it-composer-experimental/error-context.md
+  1 failed
+    [composer-experimental] › e2e/composer-v6b.spec.ts:553:1 › 25: on a short window the Keep bar stays under the artboard and covers none of it 
+  1 passed (5.3s)

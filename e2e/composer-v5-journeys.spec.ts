@@ -56,8 +56,8 @@ import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
 import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { fixtureProject, FLOWS, newProject, noSidewaysScroll as noSideways, screen, SCREENS, seed, start, storedFlows, storedScreens, type SeedFlow } from "./v5";
-import { goToView } from "./workspace";
+import { fixtureProject, FLOWS, newProject, noSidewaysScroll as noSideways, openNew, screen, SCREENS, seed, start, storedFlows, storedScreens, type SeedFlow } from "./v5";
+import { askForScreen, goToView } from "./workspace";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"];
 const list = (page: Page) => page.getByTestId("bw-list");
@@ -69,10 +69,11 @@ test.describe("V5-1: what is in the list, and what each thing is", () => {
     await start(page);
     await newProject(page, "Empty list");
     await expect(page.getByTestId("build-frame")).toBeVisible();
-    // A new project's Build still opens on its starting points (K3), beside the list.
-    await expect(page.getByTestId("build-home")).toBeVisible();
+    // A new project's Build still opens on its starting points (K3), beside the list. V6b: they are Home's.
+    await expect(page.getByTestId("bw-home")).toBeVisible();
     const empty = page.getByTestId("bw-empty");
-    await expect(empty).toContainText("A screen is one design you keep from Build.");
+    // V6b: a screen is also a copy of an example (Make it my screen, O2), so the sentence says so.
+    await expect(empty).toContainText("A screen is one design you keep: a draft you kept, or your own copy of an example.");
     await expect(empty).toContainText("A journey puts screens in order, to walk through them.");
     await expect(empty).toContainText("A composition is a screen an agent fills with data. It lives in Compositions, and each version is approved before agents use it.");
     // Once: the sentences are not repeated elsewhere on the page.
@@ -87,7 +88,8 @@ test.describe("V5-1: what is in the list, and what each thing is", () => {
     await newProject(page, "Examples");
     const examples = page.getByTestId("bw-examples");
     // shadcn/ui's reference has 14 examples; it refuses three now (pagination, breadcrumb and tooltip are declared casualties).
-    await expect(examples.locator("summary")).toHaveText("The design system’s examples (11)");
+    // V6b: the design system is named, as the project knows it.
+    await expect(examples.locator("summary")).toHaveText("Examples from shadcn/ui (11)");
     await expect(examples).not.toHaveAttribute("open", "");
     await examples.locator("summary").click();
     const items = examples.locator('[data-testid^="bw-example-"]');
@@ -100,7 +102,7 @@ test.describe("V5-1: what is in the list, and what each thing is", () => {
     await expect(page.getByTestId("bw-artboard").locator("[data-project-canvas]")).toBeVisible();
     await expect(page.getByTestId("bw-artboard").locator("[data-project-canvas]")).toHaveJSProperty("inert", true);
     await expect(inspector(page)).toContainText("Example");
-    await expect(inspector(page)).toContainText("from the design system");
+    await expect(inspector(page)).toContainText("from shadcn/ui");
   });
 
   test("14: a screen's Inspector says it is a screen, names every step that uses it, and keeps the bridge to Compositions", async ({ page }) => {
@@ -115,8 +117,9 @@ test.describe("V5-1: what is in the list, and what each thing is", () => {
     await expect(used).toContainText("Step 2 of “Bring a new customer on board”");
     // In Edit the artboard is readable and not operable.
     await expect(page.getByTestId("bw-artboard").locator("[data-project-canvas]")).toHaveJSProperty("inert", true);
-    // V4.1's bridge, and no conversion.
-    await expect(page.getByTestId("bw-bridge")).toContainText("start a composition for it");
+    // V4.1's bridge, as V6b's Reuse (criterion 7), and no conversion.
+    await expect(page.getByTestId("bw-reuse")).toContainText("A composition is this screen made reusable");
+    await expect(page.getByTestId("bw-start-composition")).toHaveText("Start a composition from this screen…");
     await expect(page.getByText(/Make this a composition/i)).toHaveCount(0);
     expect(await new AxeBuilder({ page }).withTags(TAGS).analyze().then((r) => r.violations.map((v) => v.id))).toEqual([]);
     // A use goes to that step.
@@ -124,7 +127,7 @@ test.describe("V5-1: what is in the list, and what each thing is", () => {
     await expect(page.getByTestId("bw-journey-flow.onboard")).toHaveAttribute("aria-current", "true");
     await expect(inspector(page)).toContainText("Step 2");
     await page.getByTestId("bw-screen-ex.kept-notify").click();
-    await page.getByTestId("bw-open-compositions").click();
+    await page.getByTestId("bw-start-composition").click();
     await expect(page.getByTestId("nav-compositions")).toHaveAttribute("aria-current", "page");
   });
 
@@ -201,57 +204,53 @@ test.describe("V5-1: journey names and results not kept", () => {
   });
 
   test("16: a second journey from the same starting point is given the next free name", async ({ page }) => {
+    // V6b: with no model, accepting an outline makes the journey at once (each step given a close example or left
+    // waiting), so there is nothing to wait for; the second comes from New…'s list of outlines.
     test.setTimeout(150_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     await start(page);
     const id = await newProject(page, "Twice");
-    const first = page.getByTestId("journey-starters").locator("[data-journey] button").first();
-    await first.click();
+    await page.getByTestId("bw-home").locator('[data-testid^="bw-home-journey-"]').first().click();
     const name = await page.getByTestId("flow-plan-name").inputValue();
     await page.getByTestId("flow-plan-accept").click();
-    await expect(page.getByTestId("flow-drive-status")).toContainText("The steps ran", { timeout: 60_000 });
-    await page.getByTestId("build-show-starters").click();
-    await page.getByTestId("build-more").getByTestId("journey-starters").locator("[data-journey] button").first().click();
+    await expect(page.getByTestId("bw-stage")).toHaveAttribute("data-showing", "journey");
+    await openNew(page, "journey");
+    await page.getByTestId("build-new-dialog").locator('[data-testid^="journey-"]').first().click();
     await page.getByTestId("flow-plan-accept").click();
-    await expect(page.getByTestId("flow-drive-status")).toContainText("The steps ran", { timeout: 60_000 });
-    expect((await storedFlows(page, id)).map((f) => f.name)).toEqual([name, `${name} 2`]);
+    await expect.poll(async () => (await storedFlows(page, id)).map((f) => f.name)).toEqual([name, `${name} 2`]);
   });
 
-  test("16: a result is listed under Not kept, selected and focused; Keep keeps it, Discard takes one off the list, and leaving with one asks once", async ({ page }) => {
+  test("16: a draft is listed under Drafts, selected and focused; Keep keeps it, Discard takes one off the list, and leaving with one asks once", async ({ page }) => {
+    // V6b: the list's group is "Drafts · not kept"; Keep and Discard are on the bar under the selected draft's artboard,
+    // not in the list (criteria 1 and 2).
     test.setTimeout(150_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     await start(page, { blocks: true });
     await newProject(page, "Unkept");
-    const build = async (n: number) => {
-      await page.getByTestId("build-model").selectOption("scripted");
-      if (!(await page.getByTestId("build-intent").isVisible())) await page.getByTestId("build-settings").click();
-      await page.getByTestId("build-intent").selectOption("structured-input");
-      await page.getByTestId("build-prompt").fill("a sign-in form with email and password");
-      await page.getByTestId("build-run").click();
-      await expect(page.getByTestId(`build-gate-summary-${n}`)).toBeVisible({ timeout: 30_000 });
-    };
+    const build = (n: number) => askForScreen(page, "a sign-in form with email and password", { intent: "structured-input", turn: n });
     await build(1);
     const group = page.getByTestId("bw-unkept");
-    await expect(group.getByRole("heading")).toHaveText("Not kept · lost if you reload or leave this project");
+    await expect(group.getByRole("heading")).toHaveText("Drafts · not kept");
     await expect(page.getByTestId("bw-unkept-1")).toHaveAttribute("aria-current", "true");
     await expect(page.getByTestId("build-turn-1")).toBeFocused();
     await expect(page.getByTestId("build-turn-1")).toBeInViewport();
 
     await build(2);
     await expect(page.getByTestId("bw-unkept-2")).toHaveAttribute("aria-current", "true");
-    await page.getByTestId("bw-discard-2").click();
+    await page.getByTestId("bw-draft-discard").click();
     await expect(page.getByTestId("bw-unkept-2")).toHaveCount(0);
     await expect(page.getByTestId("build-turn-2")).toHaveCount(0);
 
     // Leaving asks once, in place; staying keeps everything.
     await page.getByTestId("nav-projects").click();
-    await expect(page.getByTestId("leave-unkept")).toHaveText(/1 result isn’t kept\. Keep it, or leave without it\./);
+    await expect(page.getByTestId("leave-unkept")).toHaveText(/1 draft isn’t kept\. Keep it, or leave without it\./);
     await page.getByTestId("leave-stay").click();
     await expect(page.getByTestId("leave-unkept")).toHaveCount(0);
     await expect(page.getByTestId("bw-unkept-1")).toBeVisible();
 
-    // Keep takes it out of Not kept and lists it with the screens.
-    await page.getByTestId("bw-keep-1").click();
+    // Keep takes it out of Drafts and lists it with the screens.
+    await page.getByTestId("bw-unkept-1").click();
+    await page.getByTestId("build-accept-1").click();
     await expect(page.getByTestId("bw-unkept-1")).toHaveCount(0);
     await expect(page.getByTestId("bw-unkept")).toHaveCount(0);
     await expect(list(page).locator('[data-testid^="bw-screen-ex.chat-"]')).toHaveCount(1);
@@ -261,7 +260,7 @@ test.describe("V5-1: journey names and results not kept", () => {
     await expect(page.getByTestId("projects-home")).toBeVisible();
   });
 
-  test("16: with a result not kept, the browser's own leave warning is asked for; once nothing is at risk, it is not", async ({ page }) => {
+  test("16: with a draft not kept, the browser's own leave warning is asked for; once nothing is at risk, it is not", async ({ page }) => {
     test.setTimeout(120_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     await start(page, { blocks: true });
@@ -272,14 +271,10 @@ test.describe("V5-1: journey names and results not kept", () => {
       return e.defaultPrevented;
     });
     expect(await asks()).toBe(false);
-    await page.getByTestId("build-model").selectOption("scripted");
-    await page.getByTestId("build-settings").click();
-    await page.getByTestId("build-intent").selectOption("structured-input");
-    await page.getByTestId("build-prompt").fill("a sign-in form with email and password");
-    await page.getByTestId("build-run").click();
-    await expect(page.getByTestId("build-gate-summary-1")).toBeVisible({ timeout: 30_000 });
+    await askForScreen(page, "a sign-in form with email and password", { intent: "structured-input" });
+    await expect(page.getByTestId("bw-draft-outcome")).toHaveText("Passed every check");
     expect(await asks()).toBe(true);
-    await page.getByTestId("bw-discard-1").click();
+    await page.getByTestId("bw-draft-discard").click();
     expect(await asks()).toBe(false);
   });
 });
@@ -633,8 +628,9 @@ test.describe("V5-4: Walk through", () => {
     await expect(page.getByTestId("bw-walk")).toContainText("Show them the project they were invited to.");
     await expect(page.getByTestId("bw-walk")).toContainText("Waiting for its screen");
 
-    // The end.
-    await bar.getByRole("button", { name: "Next" }).click();
+    // The end. V6b (R7): the last step's Next says what it does.
+    await expect(bar.getByRole("button", { name: "Next" })).toHaveCount(0);
+    await bar.getByRole("button", { name: "Finish the journey" }).click();
     const end = page.getByTestId("bw-walk-end");
     await expect(end.getByRole("heading", { name: "End of the journey" })).toBeFocused();
     await expect(end).toContainText("You walked all 3 steps. Nothing was sent, and nothing was kept between steps.");
@@ -650,7 +646,7 @@ test.describe("V5-4: Walk through", () => {
     // Back to editing the last step: Edit, on that step, focus on the switch, the list as it was.
     await bar.getByRole("button", { name: "Next" }).click();
     await bar.getByRole("button", { name: "Next" }).click();
-    await bar.getByRole("button", { name: "Next" }).click();
+    await bar.getByRole("button", { name: "Finish the journey" }).click();
     await end.getByRole("button", { name: "Back to editing step 3" }).click();
     await expect(page.getByTestId("bw-mode-edit")).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByTestId("bw-mode-edit")).toBeFocused();
@@ -728,32 +724,30 @@ test.describe("V5-4: Walk through", () => {
 const shownText = (where: Locator) => where.innerText();
 
 test.describe("V5: progressive disclosure (section 11)", () => {
-  test("6: a result's replay notice, ids, timing and passed checks are under Technical details; the list says nothing of checks that pass", async ({ page }) => {
+  test("6: a draft's ids, timing and passed checks are under Technical details; the list says nothing of checks that pass", async ({ page }) => {
+    // V6b: a draft is on the stage as an artboard, with its Inspector beside it. The replay line is on the artboard
+    // ("Example replay: not generated from your request"): V6b shows it, so an example is never taken for work made for
+    // the request (the owner's V6b safeguard). The rest of what this test kept off the page still is.
     test.setTimeout(120_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     await start(page, { blocks: true });
     await newProject(page, "Disclosure");
-    await page.getByTestId("build-model").selectOption("scripted");
-    await page.getByTestId("build-settings").click();
-    await page.getByTestId("build-intent").selectOption("structured-input");
-    await page.getByTestId("build-prompt").fill("a sign-in form with email and password");
-    await page.getByTestId("build-run").click();
+    await askForScreen(page, "a sign-in form with email and password", { intent: "structured-input" });
     const turn = page.getByTestId("build-turn-1");
     await expect(turn.locator('[data-project-canvas="build"]')).toBeVisible({ timeout: 30_000 });
     await expect(page.getByTestId("build-accept-1")).toBeVisible();
 
-    // On the page: the request, its purpose, the picture and Keep. Not the replay box, an id, the timing line or a ✓.
+    // On the artboard: the request, that it is a replay, the outcome, the picture and Keep. Not an id, the timing or a ✓.
     const shown = await shownText(turn);
-    // The replay box's sentence (the name a sample is saved under still says "(demo replay)", beside Keep).
-    expect(shown).not.toMatch(/Demo replay[,:]|not generated from your request/);
-    // Screen ids. (A block sample's saved name, "The auth-form block's example", is made by the default build's naming.)
+    expect(shown).toContain("Example replay: not generated from your request.");
     expect(shown).not.toMatch(/\bex\.[\w.-]+/);
     expect(shown).not.toMatch(/\d+\.\d s\b|model calls?/);
     expect(shown).not.toMatch(/✓|Structurally valid|Uses only approved components|Follows your design-system rules|Renders in your design system/);
-    for (const id of ["build-replay-1", "build-receipt-1", "build-example-id-1", "build-block-note-1"]) await expect(page.getByTestId(id)).toBeHidden();
 
-    // Technical details holds each of them, and opens.
-    const technical = turn.locator("details.bs-technical");
+    // The Inspector's Technical details holds each of them, closed until opened.
+    const inspector = page.getByTestId("bw-inspector");
+    for (const id of ["build-replay-1", "build-receipt-1", "build-example-id-1", "build-block-note-1"]) await expect(page.getByTestId(id)).toBeHidden();
+    const technical = inspector.locator("details.bw-technical");
     await expect(technical).toHaveCount(1);
     await expect(technical.locator(":scope > summary")).toHaveText("Technical details");
     await technical.locator(":scope > summary").click();
@@ -761,29 +755,32 @@ test.describe("V5: progressive disclosure (section 11)", () => {
     await expect(technical).toContainText("Follows your design-system rules");
     await expect(technical).toContainText("Demo replay");
 
-    // The list names the result and what can be done with it; a check is mentioned only when one stopped it.
-    await expect(page.getByTestId("bw-unkept-1")).toContainText("a sign-in form with email and password");
+    // The list names the draft, by the name proposed from the request (V6.0 criterion 6); a check is mentioned only when
+    // one stopped it.
+    await expect(page.getByTestId("bw-unkept-1")).toContainText("Sign-in form with email and password");
     await expect(page.getByTestId("bw-unkept-1")).not.toContainText(/\bpass(ed|es)?\b|\bchecks?\b/i);
     expect(await new AxeBuilder({ page }).withTags(TAGS).include('[data-testid="build-turn-1"]').analyze().then((r) => r.violations)).toEqual([]);
 
-    // Kept: the confirmation names the screen, not its id.
+    // Kept: the notice that reports it names the screen, not its id (a confirmation, so a toast: V6a, criterion 17).
     await page.getByTestId("build-accept-1").click();
-    await expect(page.getByTestId("build-accepted-1")).toBeVisible();
-    expect(await shownText(page.getByTestId("build-accepted-1"))).not.toMatch(/\bex\.[\w.-]+/);
-    // And so does the notice that reports it: a confirmation, so a toast (V6a, criterion 17).
-    await expect(page.getByTestId("toast")).toContainText("Saved “");
+    await expect(page.getByTestId("build-turn-1")).toHaveCount(0);
+    await expect(page.getByTestId("toast")).toContainText("Kept “");
     expect(await shownText(page.getByTestId("toast"))).not.toMatch(/\bex\.[\w.-]+|structured-input/);
   });
 
   test("6: a replay of a screen the project has says so without its id", async ({ page }) => {
+    // V6b: with no model and no blocks, a request opens the closest example instead of replaying it (criterion 8), so
+    // the replay that is already one of the project's screens is reached with the blocks beta, as a draft.
+    test.setTimeout(120_000);
     await page.setViewportSize({ width: 1440, height: 900 });
-    await start(page);
+    await start(page, { blocks: true });
     await newProject(page, "Replay");
-    await page.getByTestId("build-prompt").fill("the detail view for a single customer order");
-    await page.getByTestId("build-run").click();
-    await expect(page.getByTestId("build-already-1")).toBeVisible({ timeout: 30_000 });
-    expect(await shownText(page.getByTestId("build-already-1"))).toMatch(/^Already in your project as “[^”]+”\. /);
-    expect(await shownText(page.getByTestId("build-turn-1"))).not.toMatch(/\bex\.[\w.-]+|Demo replay|\d+\.\d s\b/);
+    await askForScreen(page, "the detail view for a single customer order");
+    const turn = page.getByTestId("build-turn-1");
+    await expect(page.getByTestId("bw-unkept-1")).toContainText("Already one of this project’s screens");
+    await expect(turn).toContainText("This screen is already one of the project’s.");
+    await expect(page.getByTestId("build-accept-1")).toHaveCount(0);
+    expect(await shownText(turn)).not.toMatch(/\bex\.[\w.-]+|Demo replay|\d+\.\d s\b/);
   });
 
   test("6: a journey's step count is shown once, in the list, at every focus stop", async ({ page }) => {
@@ -826,7 +823,10 @@ test.describe("V5: progressive disclosure (section 11)", () => {
 });
 
 test.describe("V5: carried findings (section 11)", () => {
-  test("16: the model list answering late leaves the request box where it is, with focus and selection; the sections around it reorder", async ({ page }) => {
+  test("16: the model list answering late leaves the request box where it is, with focus and selection", async ({ page }) => {
+    // V6b: the request box is in New…. What this guards is unchanged: the list of models arriving while the designer types
+    // does not replace the box, move focus or lose the selection. (The sections no longer reorder around it: New… says
+    // what a request does without a model in one line, under the box.)
     await page.setViewportSize({ width: 1440, height: 900 });
     // The model list is held until the request has been typed into.
     let answer!: () => void;
@@ -843,35 +843,28 @@ test.describe("V5: carried findings (section 11)", () => {
     await page.goto("/");
     await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
     await newProject(page, "Late");
+    await openNew(page, "screen");
     const prompt = page.getByTestId("build-prompt");
-    await prompt.click();
+    await expect(prompt).toBeFocused();
     await page.keyboard.type("a list of overdue invoices");
     await prompt.evaluate((el: HTMLTextAreaElement) => {
       el.setSelectionRange(10, 18);
       (el as unknown as { mark: string }).mark = "the same box";
     });
-    const before = await page.evaluate(() => {
-      const box = document.querySelector('[data-testid="build-prompt"]')!;
-      const starters = document.querySelector('[data-testid="build-starters"]')!;
-      return box.compareDocumentPosition(starters) & Node.DOCUMENT_POSITION_FOLLOWING ? "box first" : "starters first";
-    });
 
     answer();
-    // No model: the starting points now lead (V4.1, K3), and the box they lead to is the one being typed in.
-    await expect(page.getByRole("heading", { name: "Or describe your own" })).toBeVisible({ timeout: 10_000 });
+    // No model: New… says a request opens the closest example, and the box is the one being typed in.
+    await expect(page.getByTestId("availability-build")).toContainText("closest example", { timeout: 10_000 });
     const after = await page.evaluate(() => {
       const box = document.querySelector<HTMLTextAreaElement>('[data-testid="build-prompt"]')!;
-      const starters = document.querySelector('[data-testid="build-starters"]')!;
       return {
         same: (box as unknown as { mark?: string }).mark === "the same box",
         focused: document.activeElement === box,
         selection: [box.selectionStart, box.selectionEnd],
         value: box.value,
-        order: box.compareDocumentPosition(starters) & Node.DOCUMENT_POSITION_FOLLOWING ? "box first" : "starters first",
       };
     });
-    expect(before).toBe("box first");
-    expect(after).toEqual({ same: true, focused: true, selection: [10, 18], value: "a list of overdue invoices", order: "starters first" });
+    expect(after).toEqual({ same: true, focused: true, selection: [10, 18], value: "a list of overdue invoices" });
   });
 
   test("16: From a block, in a project with none, says when blocks are offered, without naming a model", async ({ page }) => {
@@ -896,29 +889,25 @@ test.describe("The V5 review, condition V2: New… puts focus in its request box
     { what: "no model, on a phone", models: ["scripted"], size: { width: 390, height: 844 } },
     { what: "a model", models: ["scripted", "hosted-ai"], size: { width: 1440, height: 900 } },
   ]) {
-    test(`V2: with ${c.what}, from a journey on the stage, A journey, outlined and A screen each focus their box, in view`, async ({ page }) => {
+    test(`V2: with ${c.what}, from a journey on the stage, New…'s journey and screen each focus their box, in view`, async ({ page }) => {
+      // V6b: A journey, outlined and A screen are New…'s two kinds; the empty journey is New…'s "Start with no steps".
       await page.setViewportSize(c.size);
       await start(page, { models: c.models });
       await newProject(page, `New, ${c.what}`);
-      const openNew = async () => {
-        if (!(await page.getByTestId("bw-new").isVisible())) await page.getByTestId("bw-toggle-list").click();
-        await page.getByTestId("bw-new").click();
-      };
       // The stage shows a journey first, so New… has to bring the request back.
-      await openNew();
+      await openNew(page, "journey");
       await page.getByTestId("bw-new-empty").click();
       await expect(page.getByTestId("bw-stage")).toHaveAttribute("data-showing", "journey");
 
-      await openNew();
-      await page.getByTestId("bw-new-journey").click();
+      await openNew(page, "journey");
       const goal = page.getByTestId("build-flow-goal");
       await expect(goal).toBeFocused();
       await expect(goal).toBeInViewport({ ratio: 1 });
       await page.keyboard.type("Compare the plans, then sign up");
       await expect(goal).toHaveValue("Compare the plans, then sign up");
+      await page.getByTestId("build-new-cancel").click();
 
-      await openNew();
-      await page.getByTestId("bw-new-screen").click();
+      await openNew(page, "screen");
       const prompt = page.getByTestId("build-prompt");
       await expect(prompt).toBeFocused();
       await expect(prompt).toBeInViewport({ ratio: 1 });
@@ -933,7 +922,7 @@ async function wireframeProject(page: Page, name: string) {
   const file = { composerProjectExport: "0.1", exportedAt: "2026-12-08T00:00:00.000Z", name, description: "", previewRegistry: "wireframe", contract: json("shadcn-v3.dspack.json"), profile: json("shadcn-v3.profile.json") };
   await page.getByTestId("nav-projects").click();
   await page.getByTestId("import-project-input").setInputFiles({ name: "wireframe.composerproject.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(file)) });
-  await expect(page.getByTestId("build-prompt")).toBeAttached();
+  await expect(page.getByTestId("build-frame")).toBeVisible();
   const id = await page.evaluate((n) => (JSON.parse(localStorage.getItem("composer.projects.v1") ?? "[]") as Array<{ id: string; name: string }>).filter((p) => p.name === n).at(-1)?.id ?? null, name);
   if (!id) throw new Error(`no project named ${name}`);
   return id;
@@ -950,7 +939,7 @@ test.describe("The V5 review, condition V3: honest artboards", () => {
     await tabs.click();
     const board = page.getByTestId("bw-stage").getByTestId("bw-artboard");
     await expect(board).toHaveAttribute("data-drawn", "partly-wireframe");
-    await expect(board.getByTestId("bw-artboard-wire")).toHaveText("Partly a wireframe: the dashed boxes stand for components the design system has no drawing for here.");
+    await expect(board.getByTestId("bw-artboard-wire")).toHaveText("Partly a wireframe: the dashed boxes stand for components shadcn/ui has no drawing for here.");
     const sketch = board.locator('[data-wireframe="Tabs"]').first();
     for (const title of ["Overview", "Activity", "Access"]) await expect(sketch).toContainText(title);
     for (const raw of ["card_5", "activity_col", "__panels"]) await expect(board).not.toContainText(raw);

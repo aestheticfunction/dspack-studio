@@ -1,0 +1,629 @@
+
+Running 21 tests using 1 worker
+
+[1/21] [composer-experimental] › e2e/composer-v6b.spec.ts:73:3 › V6b criteria 1, 2 and 6: a draft artboard with one Keep › 1, 2, 6: a request makes a draft on an artboard; the bar under it is the one Keep; Keep names it, selects it and says so
+  1) [composer-experimental] › e2e/composer-v6b.spec.ts:73:3 › V6b criteria 1, 2 and 6: a draft artboard with one Keep › 1, 2, 6: a request makes a draft on an artboard; the bar under it is the one Keep; Keep names it, selects it and says so 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('build-new-dialog')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('build-new-dialog')
+
+
+       at v5.ts:52
+
+      50 |   if (!(await page.getByTestId("bw-new").isVisible())) await page.getByTestId("bw-toggle-list").click();
+      51 |   await page.getByTestId("bw-new").click();
+    > 52 |   await expect(page.getByTestId("build-new-dialog")).toBeVisible();
+         |                                                      ^
+      53 |   await page.getByTestId(kind === "screen" ? "build-kind-screen" : "build-kind-flow").click();
+      54 |   await expect(page.getByTestId(kind === "screen" ? "build-prompt" : "build-flow-goal")).toBeVisible();
+      55 | }
+        at openNew (/home/user/v5/e2e/v5.ts:52:54)
+        at ask (/home/user/v5/e2e/composer-v6b.spec.ts:61:3)
+        at /home/user/v5/e2e/composer-v6b.spec.ts:77:5
+
+    Error Context: test-results/composer-v6b-V6b-criteria--05971-s-it-selects-it-and-says-so-composer-experimental/error-context.md
+
+
+[2/21] [composer-experimental] › e2e/composer-v6b.spec.ts:124:3 › V6b criteria 1, 2 and 6: a draft artboard with one Keep › 2: Keep puts the draft into the step chosen in the Inspector, a waiting one or a new last one
+  2) [composer-experimental] › e2e/composer-v6b.spec.ts:124:3 › V6b criteria 1, 2 and 6: a draft artboard with one Keep › 2: Keep puts the draft into the step chosen in the Inspector, a waiting one or a new last one 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('build-new-dialog')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('build-new-dialog')
+
+
+       at v5.ts:52
+
+      50 |   if (!(await page.getByTestId("bw-new").isVisible())) await page.getByTestId("bw-toggle-list").click();
+      51 |   await page.getByTestId("bw-new").click();
+    > 52 |   await expect(page.getByTestId("build-new-dialog")).toBeVisible();
+         |                                                      ^
+      53 |   await page.getByTestId(kind === "screen" ? "build-kind-screen" : "build-kind-flow").click();
+      54 |   await expect(page.getByTestId(kind === "screen" ? "build-prompt" : "build-flow-goal")).toBeVisible();
+      55 | }
+        at openNew (/home/user/v5/e2e/v5.ts:52:54)
+        at ask (/home/user/v5/e2e/composer-v6b.spec.ts:61:3)
+        at /home/user/v5/e2e/composer-v6b.spec.ts:130:5
+
+    Error Context: test-results/composer-v6b-V6b-criteria--95449-iting-one-or-a-new-last-one-composer-experimental/error-context.md
+
+
+[3/21] [composer-experimental] › e2e/composer-v6b.spec.ts:145:3 › V6b criteria 1, 2 and 6: a draft artboard with one Keep › 2: Discard asks nothing; focus moves to the next draft, then to New…
+  3) [composer-experimental] › e2e/composer-v6b.spec.ts:145:3 › V6b criteria 1, 2 and 6: a draft artboard with one Keep › 2: Discard asks nothing; focus moves to the next draft, then to New… 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('build-new-dialog')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('build-new-dialog')
+
+
+       at v5.ts:52
+
+      50 |   if (!(await page.getByTestId("bw-new").isVisible())) await page.getByTestId("bw-toggle-list").click();
+      51 |   await page.getByTestId("bw-new").click();
+    > 52 |   await expect(page.getByTestId("build-new-dialog")).toBeVisible();
+         |                                                      ^
+      53 |   await page.getByTestId(kind === "screen" ? "build-kind-screen" : "build-kind-flow").click();
+      54 |   await expect(page.getByTestId(kind === "screen" ? "build-prompt" : "build-flow-goal")).toBeVisible();
+      55 | }
+        at openNew (/home/user/v5/e2e/v5.ts:52:54)
+        at ask (/home/user/v5/e2e/composer-v6b.spec.ts:61:3)
+        at /home/user/v5/e2e/composer-v6b.spec.ts:149:5
+
+    Error Context: test-results/composer-v6b-V6b-criteria--7639c-the-next-draft-then-to-New…-composer-experimental/error-context.md
+
+
+[4/21] [composer-experimental] › e2e/composer-v6b.spec.ts:168:1 › 3: a refused draft offers no Keep, leads with why, keeps the gate under Technical details, and is not drawn when the gates do not draw it
+  4) [composer-experimental] › e2e/composer-v6b.spec.ts:168:1 › 3: a refused draft offers no Keep, leads with why, keeps the gate under Technical details, and is not drawn when the gates do not draw it 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('build-new-dialog')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('build-new-dialog')
+
+
+       at v5.ts:52
+
+      50 |   if (!(await page.getByTestId("bw-new").isVisible())) await page.getByTestId("bw-toggle-list").click();
+      51 |   await page.getByTestId("bw-new").click();
+    > 52 |   await expect(page.getByTestId("build-new-dialog")).toBeVisible();
+         |                                                      ^
+      53 |   await page.getByTestId(kind === "screen" ? "build-kind-screen" : "build-kind-flow").click();
+      54 |   await expect(page.getByTestId(kind === "screen" ? "build-prompt" : "build-flow-goal")).toBeVisible();
+      55 | }
+        at openNew (/home/user/v5/e2e/v5.ts:52:54)
+        at ask (/home/user/v5/e2e/composer-v6b.spec.ts:61:3)
+        at /home/user/v5/e2e/composer-v6b.spec.ts:172:3
+
+    Error Context: test-results/composer-v6b-3-a-refused-d-2c0e8-en-the-gates-do-not-draw-it-composer-experimental/error-context.md
+
+
+[5/21] [composer-experimental] › e2e/composer-v6b.spec.ts:196:3 › V6b criterion 29: requests survive, and Try again never removes a draft it does not replace › 29: a failed Try again leaves the draft as it was and says so beside the bar; a successful one replaces it
+  5) [composer-experimental] › e2e/composer-v6b.spec.ts:196:3 › V6b criterion 29: requests survive, and Try again never removes a draft it does not replace › 29: a failed Try again leaves the draft as it was and says so beside the bar; a successful one replaces it 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('build-new-dialog')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('build-new-dialog')
+
+
+       at v5.ts:52
+
+      50 |   if (!(await page.getByTestId("bw-new").isVisible())) await page.getByTestId("bw-toggle-list").click();
+      51 |   await page.getByTestId("bw-new").click();
+    > 52 |   await expect(page.getByTestId("build-new-dialog")).toBeVisible();
+         |                                                      ^
+      53 |   await page.getByTestId(kind === "screen" ? "build-kind-screen" : "build-kind-flow").click();
+      54 |   await expect(page.getByTestId(kind === "screen" ? "build-prompt" : "build-flow-goal")).toBeVisible();
+      55 | }
+        at openNew (/home/user/v5/e2e/v5.ts:52:54)
+        at ask (/home/user/v5/e2e/composer-v6b.spec.ts:61:3)
+        at /home/user/v5/e2e/composer-v6b.spec.ts:201:5
+
+    Error Context: test-results/composer-v6b-V6b-criterion-59449--successful-one-replaces-it-composer-experimental/error-context.md
+
+
+[6/21] [composer-experimental] › e2e/composer-v6b.spec.ts:221:3 › V6b criterion 29: requests survive, and Try again never removes a draft it does not replace › 29: a request whose provider fails shows Not drafted with the request kept and Try again
+  6) [composer-experimental] › e2e/composer-v6b.spec.ts:221:3 › V6b criterion 29: requests survive, and Try again never removes a draft it does not replace › 29: a request whose provider fails shows Not drafted with the request kept and Try again 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('build-new-dialog')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('build-new-dialog')
+
+
+       at v5.ts:52
+
+      50 |   if (!(await page.getByTestId("bw-new").isVisible())) await page.getByTestId("bw-toggle-list").click();
+      51 |   await page.getByTestId("bw-new").click();
+    > 52 |   await expect(page.getByTestId("build-new-dialog")).toBeVisible();
+         |                                                      ^
+      53 |   await page.getByTestId(kind === "screen" ? "build-kind-screen" : "build-kind-flow").click();
+      54 |   await expect(page.getByTestId(kind === "screen" ? "build-prompt" : "build-flow-goal")).toBeVisible();
+      55 | }
+        at openNew (/home/user/v5/e2e/v5.ts:52:54)
+        at ask (/home/user/v5/e2e/composer-v6b.spec.ts:61:3)
+        at /home/user/v5/e2e/composer-v6b.spec.ts:225:5
+
+    Error Context: test-results/composer-v6b-V6b-criterion-53372--request-kept-and-Try-again-composer-experimental/error-context.md
+
+
+[7/21] [composer-experimental] › e2e/composer-v6b.spec.ts:234:3 › V6b criterion 29: requests survive, and Try again never removes a draft it does not replace › 29 and 4: cancelling New… keeps the request; the dialog is modal, contains focus, and Escape returns to New…
+  7) [composer-experimental] › e2e/composer-v6b.spec.ts:234:3 › V6b criterion 29: requests survive, and Try again never removes a draft it does not replace › 29 and 4: cancelling New… keeps the request; the dialog is modal, contains focus, and Escape returns to New… 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('build-new-dialog')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('build-new-dialog')
+
+
+       at v5.ts:52
+
+      50 |   if (!(await page.getByTestId("bw-new").isVisible())) await page.getByTestId("bw-toggle-list").click();
+      51 |   await page.getByTestId("bw-new").click();
+    > 52 |   await expect(page.getByTestId("build-new-dialog")).toBeVisible();
+         |                                                      ^
+      53 |   await page.getByTestId(kind === "screen" ? "build-kind-screen" : "build-kind-flow").click();
+      54 |   await expect(page.getByTestId(kind === "screen" ? "build-prompt" : "build-flow-goal")).toBeVisible();
+      55 | }
+        at openNew (/home/user/v5/e2e/v5.ts:52:54)
+        at /home/user/v5/e2e/composer-v6b.spec.ts:238:5
+
+    Error Context: test-results/composer-v6b-V6b-criterion-1b5fc--and-Escape-returns-to-New…-composer-experimental/error-context.md
+
+
+[8/21] [composer-experimental] › e2e/composer-v6b.spec.ts:264:3 › V6b criterion 29: requests survive, and Try again never removes a draft it does not replace › 4 (A3): an empty press says why beside Build, and the dialog stays
+  8) [composer-experimental] › e2e/composer-v6b.spec.ts:264:3 › V6b criterion 29: requests survive, and Try again never removes a draft it does not replace › 4 (A3): an empty press says why beside Build, and the dialog stays 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('build-new-dialog')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('build-new-dialog')
+
+
+       at v5.ts:52
+
+      50 |   if (!(await page.getByTestId("bw-new").isVisible())) await page.getByTestId("bw-toggle-list").click();
+      51 |   await page.getByTestId("bw-new").click();
+    > 52 |   await expect(page.getByTestId("build-new-dialog")).toBeVisible();
+         |                                                      ^
+      53 |   await page.getByTestId(kind === "screen" ? "build-kind-screen" : "build-kind-flow").click();
+      54 |   await expect(page.getByTestId(kind === "screen" ? "build-prompt" : "build-flow-goal")).toBeVisible();
+      55 | }
+        at openNew (/home/user/v5/e2e/v5.ts:52:54)
+        at /home/user/v5/e2e/composer-v6b.spec.ts:268:5
+
+    Error Context: test-results/composer-v6b-V6b-criterion-045c8--Build-and-the-dialog-stays-composer-experimental/error-context.md
+
+
+[9/21] [composer-experimental] › e2e/composer-v6b.spec.ts:278:3 › V6b criterion 5: no model, no dead ends › 5: an example opens read-only with its band and two actions, never as a draft
+  9) [composer-experimental] › e2e/composer-v6b.spec.ts:278:3 › V6b criterion 5: no model, no dead ends › 5: an example opens read-only with its band and two actions, never as a draft 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('bw-examples').locator('summary')
+    Expected pattern: /^Examples from shadcn\/ui \(\d+\)$/
+    Received string:  "The design system’s examples (11)"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('bw-examples').locator('summary')
+        14 × locator resolved to <summary>The design system’s examples (11)</summary>
+           - unexpected value "The design system’s examples (11)"
+
+
+      281 |     await newProject(page, "Examples");
+      282 |     await page.getByTestId("bw-examples").locator("summary").click();
+    > 283 |     await expect(page.getByTestId("bw-examples").locator("summary")).toHaveText(/^Examples from shadcn\/ui \(\d+\)$/);
+          |                                                                      ^
+      284 |     await page.getByTestId("bw-example-ex.notification-preferences").click();
+      285 |     await expect(page.getByTestId("bw-example-band")).toHaveText(/An example from shadcn\/ui\. Use it in a journey as it is, or make your own copy to change\./);
+      286 |     await expect(page.getByTestId("bw-use-in-journey")).toBeVisible();
+        at /home/user/v5/e2e/composer-v6b.spec.ts:283:70
+
+    Error Context: test-results/composer-v6b-V6b-criterion-b6983-wo-actions-never-as-a-draft-composer-experimental/error-context.md
+
+
+[10/21] [composer-experimental] › e2e/composer-v6b.spec.ts:292:3 › V6b criterion 5: no model, no dead ends › 5: Make it my screen keeps a distinct copy under a unique name, with its source named after a reload; the example is unchanged
+  10) [composer-experimental] › e2e/composer-v6b.spec.ts:292:3 › V6b criterion 5: no model, no dead ends › 5: Make it my screen keeps a distinct copy under a unique name, with its source named after a reload; the example is unchanged 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByTestId('bw-make-mine')
+
+
+      297 |       await page.getByTestId("bw-examples").locator("summary").click();
+      298 |       await page.getByTestId("bw-example-ex.notification-preferences").click();
+    > 299 |       await page.getByTestId("bw-make-mine").click();
+          |                                              ^
+      300 |       await expect(page.getByTestId("bw-make-mine-name")).toBeFocused();
+      301 |     };
+      302 |     await makeMine();
+        at makeMine (/home/user/v5/e2e/composer-v6b.spec.ts:299:46)
+        at /home/user/v5/e2e/composer-v6b.spec.ts:302:5
+
+    Error Context: test-results/composer-v6b-V6b-criterion-12b7c-ad-the-example-is-unchanged-composer-experimental/error-context.md
+
+
+[11/21] [composer-experimental] › e2e/composer-v6b.spec.ts:331:3 › V6b criterion 5: no model, no dead ends › 5: a no-model request opens the closest example and says it is not made from the words, or says none is close; no draft is made
+  11) [composer-experimental] › e2e/composer-v6b.spec.ts:331:3 › V6b criterion 5: no model, no dead ends › 5: a no-model request opens the closest example and says it is not made from the words, or says none is close; no draft is made 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('build-new-dialog')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('build-new-dialog')
+
+
+       at v5.ts:52
+
+      50 |   if (!(await page.getByTestId("bw-new").isVisible())) await page.getByTestId("bw-toggle-list").click();
+      51 |   await page.getByTestId("bw-new").click();
+    > 52 |   await expect(page.getByTestId("build-new-dialog")).toBeVisible();
+         |                                                      ^
+      53 |   await page.getByTestId(kind === "screen" ? "build-kind-screen" : "build-kind-flow").click();
+      54 |   await expect(page.getByTestId(kind === "screen" ? "build-prompt" : "build-flow-goal")).toBeVisible();
+      55 | }
+        at openNew (/home/user/v5/e2e/v5.ts:52:54)
+        at ask (/home/user/v5/e2e/composer-v6b.spec.ts:61:3)
+        at /home/user/v5/e2e/composer-v6b.spec.ts:335:5
+
+    Error Context: test-results/composer-v6b-V6b-criterion-67e2e-e-is-close-no-draft-is-made-composer-experimental/error-context.md
+
+
+[12/21] [composer-experimental] › e2e/composer-v6b.spec.ts:350:3 › V6b criterion 5: no model, no dead ends › 5: a no-model outline suggests only close examples; a step with none waits and says why; Create makes no draft
+  12) [composer-experimental] › e2e/composer-v6b.spec.ts:350:3 › V6b criterion 5: no model, no dead ends › 5: a no-model outline suggests only close examples; a step with none waits and says why; Create makes no draft 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('build-new-dialog')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('build-new-dialog')
+
+
+       at v5.ts:52
+
+      50 |   if (!(await page.getByTestId("bw-new").isVisible())) await page.getByTestId("bw-toggle-list").click();
+      51 |   await page.getByTestId("bw-new").click();
+    > 52 |   await expect(page.getByTestId("build-new-dialog")).toBeVisible();
+         |                                                      ^
+      53 |   await page.getByTestId(kind === "screen" ? "build-kind-screen" : "build-kind-flow").click();
+      54 |   await expect(page.getByTestId(kind === "screen" ? "build-prompt" : "build-flow-goal")).toBeVisible();
+      55 | }
+        at openNew (/home/user/v5/e2e/v5.ts:52:54)
+        at /home/user/v5/e2e/composer-v6b.spec.ts:354:5
+
+    Error Context: test-results/composer-v6b-V6b-criterion-5970d-s-why-Create-makes-no-draft-composer-experimental/error-context.md
+
+
+[13/21] [composer-experimental] › e2e/composer-v6b.spec.ts:377:3 › V6b criterion 5: no model, no dead ends › 5: Use in a journey… puts the example itself into a journey at a chosen place, and opens it there
+  13) [composer-experimental] › e2e/composer-v6b.spec.ts:377:3 › V6b criterion 5: no model, no dead ends › 5: Use in a journey… puts the example itself into a journey at a chosen place, and opens it there 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByTestId('bw-use-in-journey')
+
+
+      380 |     await page.getByTestId("bw-examples").locator("summary").click();
+      381 |     await page.getByTestId("bw-example-ex.delete-account-confirmation").click();
+    > 382 |     await page.getByTestId("bw-use-in-journey").click();
+          |                                                 ^
+      383 |     await page.getByTestId("bw-use-journey").selectOption("flow.teammate-1");
+      384 |     await page.getByTestId("bw-use-position").selectOption("2");
+      385 |     await page.getByTestId("bw-use-confirm").click();
+        at /home/user/v5/e2e/composer-v6b.spec.ts:382:49
+
+    Error Context: test-results/composer-v6b-V6b-criterion-d46f3-en-place-and-opens-it-there-composer-experimental/error-context.md
+
+
+[14/21] [composer-experimental] › e2e/composer-v6b.spec.ts:394:1 › 7: Used in links open each journey on its step and tell same-named journeys apart; Reuse starts a composition; nothing about conversion
+  14) [composer-experimental] › e2e/composer-v6b.spec.ts:394:1 › 7: Used in links open each journey on its step and tell same-named journeys apart; Reuse starts a composition; nothing about conversion 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('bw-used-in').getByRole('button')
+    Timeout: 5000ms
+    - Expected  - 2
+    + Received  + 2
+
+      Array [
+        "Step 2 of “Bring a new customer on board”",
+    -   "Step 2 of “Bring a teammate on board” (starts at Invite a teammate)",
+    -   "Step 2 of “Bring a teammate on board” (starts at Expense report)",
+    +   "Step 2 of “Bring a teammate on board”",
+    +   "Step 2 of “Bring a teammate on board”",
+      ]
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('bw-used-in').getByRole('button')
+        14 × locator resolved to 3 elements
+
+
+      396 |   await page.getByTestId("bw-screen-ex.kept-notify").click();
+      397 |   const links = page.getByTestId("bw-used-in").getByRole("button");
+    > 398 |   await expect(links).toHaveText([
+          |                       ^
+      399 |     "Step 2 of “Bring a new customer on board”",
+      400 |     "Step 2 of “Bring a teammate on board” (starts at Invite a teammate)",
+      401 |     "Step 2 of “Bring a teammate on board” (starts at Expense report)",
+        at /home/user/v5/e2e/composer-v6b.spec.ts:398:23
+
+    Error Context: test-results/composer-v6b-7-Used-in-lin-33a11-on-nothing-about-conversion-composer-experimental/error-context.md
+
+
+[15/21] [composer-experimental] › e2e/composer-v6b.spec.ts:417:1 › 20: the empty list's sentences leave once a screen is kept, and come back under ?
+  15) [composer-experimental] › e2e/composer-v6b.spec.ts:417:1 › 20: the empty list's sentences leave once a screen is kept, and come back under ? 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByTestId('bw-make-mine')
+
+
+      422 |   await page.getByTestId("bw-examples").locator("summary").click();
+      423 |   await page.getByTestId("bw-example-ex.notification-preferences").click();
+    > 424 |   await page.getByTestId("bw-make-mine").click();
+          |                                          ^
+      425 |   await page.getByTestId("bw-make-mine-confirm").click();
+      426 |   await expect(page.getByTestId("toast")).toBeVisible();
+      427 |   await expect(page.getByTestId("bw-empty")).toHaveCount(0);
+        at /home/user/v5/e2e/composer-v6b.spec.ts:424:42
+
+    Error Context: test-results/composer-v6b-20-the-empty--b782d-s-kept-and-come-back-under--composer-experimental/error-context.md
+
+
+[16/21] [composer-experimental] › e2e/composer-v6b.spec.ts:440:5 › V6b: the first visit › with no model: the project's name, "Nothing kept yet", the examples and an outline; Describe a screen only with a model
+  16) [composer-experimental] › e2e/composer-v6b.spec.ts:440:5 › V6b: the first visit › with no model: the project's name, "Nothing kept yet", the examples and an outline; Describe a screen only with a model 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('bw-home')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('bw-home')
+
+
+      442 |       await start(page, { models: c.models });
+      443 |       await newProject(page, "First visit");
+    > 444 |       await expect(page.getByTestId("bw-home")).toBeVisible();
+          |                                                 ^
+      445 |       await expect(page.getByTestId("bw-title")).toHaveText("First visit");
+      446 |       await expect(page.getByTestId("bw-title-meta")).toHaveText("Nothing kept yet");
+      447 |       await expect(page.locator("h1")).toHaveCount(1);
+        at /home/user/v5/e2e/composer-v6b.spec.ts:444:49
+
+    Error Context: test-results/composer-v6b-V6b-the-first-9060b--a-screen-only-with-a-model-composer-experimental/error-context.md
+
+
+[17/21] [composer-experimental] › e2e/composer-v6b.spec.ts:440:5 › V6b: the first visit › with a model: the project's name, "Nothing kept yet", the examples and an outline; Describe a screen only with a model
+  17) [composer-experimental] › e2e/composer-v6b.spec.ts:440:5 › V6b: the first visit › with a model: the project's name, "Nothing kept yet", the examples and an outline; Describe a screen only with a model 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('bw-home')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('bw-home')
+
+
+      442 |       await start(page, { models: c.models });
+      443 |       await newProject(page, "First visit");
+    > 444 |       await expect(page.getByTestId("bw-home")).toBeVisible();
+          |                                                 ^
+      445 |       await expect(page.getByTestId("bw-title")).toHaveText("First visit");
+      446 |       await expect(page.getByTestId("bw-title-meta")).toHaveText("Nothing kept yet");
+      447 |       await expect(page.locator("h1")).toHaveCount(1);
+        at /home/user/v5/e2e/composer-v6b.spec.ts:444:49
+
+    Error Context: test-results/composer-v6b-V6b-the-first-0ca22--a-screen-only-with-a-model-composer-experimental/error-context.md
+
+
+[18/21] [composer-experimental] › e2e/composer-v6b.spec.ts:459:3 › V6b: the first visit › 4 (A2): the guided first build runs inside New… and its steps are announced from one place
+  18) [composer-experimental] › e2e/composer-v6b.spec.ts:459:3 › V6b: the first visit › 4 (A2): the guided first build runs inside New… and its steps are announced from one place 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.elementHandle: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByTestId('build-tour-live')
+
+
+      461 |     await start(page);
+      462 |     await newProject(page, "Tour");
+    > 463 |     const live = await page.getByTestId("build-tour-live").elementHandle();
+          |                                                            ^
+      464 |     await page.getByTestId("build-tour-start").click();
+      465 |     await expect(page.getByTestId("build-new-dialog")).toBeVisible();
+      466 |     await expect(page.getByTestId("build-tour")).toHaveAttribute("data-step", "1");
+        at /home/user/v5/e2e/composer-v6b.spec.ts:463:60
+
+    Error Context: test-results/composer-v6b-V6b-the-first-e1fe8-re-announced-from-one-place-composer-experimental/error-context.md
+
+
+[19/21] [composer-experimental] › e2e/composer-v6b.spec.ts:481:1 › 25: on a phone the Keep bar is in view and covers neither the artboard's end nor a focused control
+  19) [composer-experimental] › e2e/composer-v6b.spec.ts:481:1 › 25: on a phone the Keep bar is in view and covers neither the artboard's end nor a focused control 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('build-new-dialog')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('build-new-dialog')
+
+
+       at v5.ts:52
+
+      50 |   if (!(await page.getByTestId("bw-new").isVisible())) await page.getByTestId("bw-toggle-list").click();
+      51 |   await page.getByTestId("bw-new").click();
+    > 52 |   await expect(page.getByTestId("build-new-dialog")).toBeVisible();
+         |                                                      ^
+      53 |   await page.getByTestId(kind === "screen" ? "build-kind-screen" : "build-kind-flow").click();
+      54 |   await expect(page.getByTestId(kind === "screen" ? "build-prompt" : "build-flow-goal")).toBeVisible();
+      55 | }
+        at openNew (/home/user/v5/e2e/v5.ts:52:54)
+        at ask (/home/user/v5/e2e/composer-v6b.spec.ts:61:3)
+        at /home/user/v5/e2e/composer-v6b.spec.ts:485:3
+
+    Error Context: test-results/composer-v6b-25-on-a-phone-b4608-s-end-nor-a-focused-control-composer-experimental/error-context.md
+
+
+[20/21] [composer-experimental] › e2e/composer-v6b.spec.ts:503:1 › R7: on the last step, Walk through's Next is Finish the journey and opens the end
+  20) [composer-experimental] › e2e/composer-v6b.spec.ts:503:1 › R7: on the last step, Walk through's Next is Finish the journey and opens the end 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('bw-walk-next')
+    Expected: "Next"
+    Received: "Next →"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('bw-walk-next')
+        14 × locator resolved to <button type="button" class="bw-tool" data-testid="bw-walk-next">…</button>
+           - unexpected value "Next →"
+
+
+      505 |   await page.getByTestId("bw-journey-flow.teammate-1").click();
+      506 |   await page.getByTestId("bw-mode-walk").click();
+    > 507 |   await expect(page.getByTestId("bw-walk-next")).toHaveText("Next");
+          |                                                  ^
+      508 |   await page.getByTestId("bw-walk-next").click();
+      509 |   await expect(page.getByTestId("bw-walk-next")).toHaveText("Finish the journey");
+      510 |   await page.getByTestId("bw-walk-next").click();
+        at /home/user/v5/e2e/composer-v6b.spec.ts:507:50
+
+    Error Context: test-results/composer-v6b-R7-on-the-las-4c56e-e-journey-and-opens-the-end-composer-experimental/error-context.md
+
+
+[21/21] [composer-experimental] › e2e/composer-v6b.spec.ts:514:1 › R4: Moves on names identically labelled controls by role and container
+  21) [composer-experimental] › e2e/composer-v6b.spec.ts:514:1 › R4: Moves on names identically labelled controls by role and container 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('bw-moves-on')
+    Expected substring: "Delete account · in the dialog · confirms"
+    Received string:    "Moves on when someone presses“Delete account”“Cancel” opens or closes a dialog on this screen, so it can’t move on."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('bw-moves-on')
+        14 × locator resolved to <section role="group" data-testid="bw-moves-on" class="bw-field-group bw-moves" aria-labelledby="«r1»-inspector-title-moves">…</section>
+           - unexpected value "Moves on when someone presses“Delete account”“Cancel” opens or closes a dialog on this screen, so it can’t move on."
+
+
+      522 |   await page.getByTestId("bw-journey-flow.delete").click();
+      523 |   const field = page.getByTestId("bw-moves-on");
+    > 524 |   await expect(field).toContainText("Delete account · in the dialog · confirms");
+          |                       ^
+      525 |   await expect(field).toContainText("Delete account · opens the dialog");
+      526 | });
+      527 |
+        at /home/user/v5/e2e/composer-v6b.spec.ts:524:23
+
+    Error Context: test-results/composer-v6b-R4-Moves-on-n-78ac0-trols-by-role-and-container-composer-experimental/error-context.md
+
+
+  21 failed
+    [composer-experimental] › e2e/composer-v6b.spec.ts:73:3 › V6b criteria 1, 2 and 6: a draft artboard with one Keep › 1, 2, 6: a request makes a draft on an artboard; the bar under it is the one Keep; Keep names it, selects it and says so 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:124:3 › V6b criteria 1, 2 and 6: a draft artboard with one Keep › 2: Keep puts the draft into the step chosen in the Inspector, a waiting one or a new last one 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:145:3 › V6b criteria 1, 2 and 6: a draft artboard with one Keep › 2: Discard asks nothing; focus moves to the next draft, then to New… 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:168:1 › 3: a refused draft offers no Keep, leads with why, keeps the gate under Technical details, and is not drawn when the gates do not draw it 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:196:3 › V6b criterion 29: requests survive, and Try again never removes a draft it does not replace › 29: a failed Try again leaves the draft as it was and says so beside the bar; a successful one replaces it 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:221:3 › V6b criterion 29: requests survive, and Try again never removes a draft it does not replace › 29: a request whose provider fails shows Not drafted with the request kept and Try again 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:234:3 › V6b criterion 29: requests survive, and Try again never removes a draft it does not replace › 29 and 4: cancelling New… keeps the request; the dialog is modal, contains focus, and Escape returns to New… 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:264:3 › V6b criterion 29: requests survive, and Try again never removes a draft it does not replace › 4 (A3): an empty press says why beside Build, and the dialog stays 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:278:3 › V6b criterion 5: no model, no dead ends › 5: an example opens read-only with its band and two actions, never as a draft 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:292:3 › V6b criterion 5: no model, no dead ends › 5: Make it my screen keeps a distinct copy under a unique name, with its source named after a reload; the example is unchanged 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:331:3 › V6b criterion 5: no model, no dead ends › 5: a no-model request opens the closest example and says it is not made from the words, or says none is close; no draft is made 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:350:3 › V6b criterion 5: no model, no dead ends › 5: a no-model outline suggests only close examples; a step with none waits and says why; Create makes no draft 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:377:3 › V6b criterion 5: no model, no dead ends › 5: Use in a journey… puts the example itself into a journey at a chosen place, and opens it there 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:394:1 › 7: Used in links open each journey on its step and tell same-named journeys apart; Reuse starts a composition; nothing about conversion 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:417:1 › 20: the empty list's sentences leave once a screen is kept, and come back under ? 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:440:5 › V6b: the first visit › with no model: the project's name, "Nothing kept yet", the examples and an outline; Describe a screen only with a model 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:440:5 › V6b: the first visit › with a model: the project's name, "Nothing kept yet", the examples and an outline; Describe a screen only with a model 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:459:3 › V6b: the first visit › 4 (A2): the guided first build runs inside New… and its steps are announced from one place 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:481:1 › 25: on a phone the Keep bar is in view and covers neither the artboard's end nor a focused control 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:503:1 › R7: on the last step, Walk through's Next is Finish the journey and opens the end 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:514:1 › R4: Moves on names identically labelled controls by role and container 

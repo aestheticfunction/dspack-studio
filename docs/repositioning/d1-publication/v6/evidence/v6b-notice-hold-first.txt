@@ -1,0 +1,18 @@
+   ✓ held failures (V6a criterion 17, V6b's owner safeguard) > a later notice from another operation never hides a failure: it is held 2ms
+   × held failures (V6a criterion 17, V6b's owner safeguard) > a failure on screen is cleared when its own operation then succeeds, and not held 14ms
+   × held failures (V6a criterion 17, V6b's owner safeguard) > a held failure is cleared when its own operation later succeeds, after other notices 1ms
+   ✓ held failures (V6a criterion 17, V6b's owner safeguard) > its own operation's progress or refusal does not resolve it 0ms
+   × held failures (V6a criterion 17, V6b's owner safeguard) > a success clears only its own operation's failures 1ms
+   ✓ held failures (V6a criterion 17, V6b's owner safeguard) > a failure with no subject is never resolved by a success, only dismissed 0ms
+   ✓ held failures (V6a criterion 17, V6b's owner safeguard) > dismissing the notice, or the same notice again, holds nothing new 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ { …(3) } ] to deeply equal []
+- Expected
++ Received
+AssertionError: expected [ { …(3) } ] to deeply equal []
+- Expected
++ Received
+AssertionError: expected [ { …(3) }, { …(3) }, { …(3) } ] to deeply equal [ { …(3) }, { …(3) } ]
+- Expected
++ Received
+      Tests  3 failed | 4 passed (7)

@@ -23,7 +23,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page, Request } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { confirmApproval, createDraft, openFromBlock, openNewProject, openPublish, openSample, projectAction, showBuildOptions } from "./workspace";
+import { askForScreen, buildIsOpen, confirmApproval, createDraft, keepDraft, openFromBlock, openNewProject, openPublish, openSample, projectAction } from "./workspace";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const DISMISSED = JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } });
@@ -53,7 +53,7 @@ async function newProject(page: Page, name: string, source: "shadcn" | "astryx")
   await page.getByTestId("new-project-name").fill(name);
   await page.getByTestId(`new-source-${source}`).click();
   await page.getByTestId("new-project-create").click();
-  await expect(page.getByTestId("build-prompt")).toBeVisible();
+  await buildIsOpen(page); // V6b: Build opens on its workspace; the request box is in New…
   return projectId(page, name);
 }
 
@@ -427,14 +427,10 @@ test.describe("D1.3a: a project's own compositions", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await start(page, { blocks: true });
     const id = await newProject(page, "Account", "shadcn");
-    await page.getByTestId("build-model").selectOption("scripted");
-    await showBuildOptions(page); // V4: Build's settings are behind Options
-    await page.getByTestId("build-intent").selectOption("structured-input");
-    await page.getByTestId("build-prompt").fill("a sign-in form with email and password");
-    await page.getByTestId("build-run").click();
-    await expect(page.getByTestId("build-gate-summary-1")).toBeVisible({ timeout: 30_000 });
-    await page.getByTestId("build-accept-1").click();
-    await expect(page.getByTestId("build-accepted-1")).toBeVisible();
+    // V6b: the request is made in New…, and the draft kept from its one Keep bar.
+    await askForScreen(page, "a sign-in form with email and password", { model: "scripted", intent: "structured-input" });
+    await expect(page.getByTestId("bw-draft-outcome")).toHaveText("Passed every check");
+    await keepDraft(page);
 
     await compositions(page);
     // V4: the empty gallery says where a composition can start, and From a block is New composition's, a dialog.
@@ -631,14 +627,10 @@ test.describe("D1.3a remediation, conditions 2 and 3: a shadcn/ui promotion", ()
     await page.setViewportSize({ width: 1440, height: 900 });
     await start(page, { blocks: true });
     const project = await newProject(page, "Account", "shadcn");
-    await page.getByTestId("build-model").selectOption("scripted");
-    await showBuildOptions(page); // V4: Build's settings are behind Options
-    await page.getByTestId("build-intent").selectOption("structured-input");
-    await page.getByTestId("build-prompt").fill("a sign-in form with email and password");
-    await page.getByTestId("build-run").click();
-    await expect(page.getByTestId("build-gate-summary-1")).toBeVisible({ timeout: 30_000 });
-    await page.getByTestId("build-accept-1").click();
-    await expect(page.getByTestId("build-accepted-1")).toBeVisible();
+    // V6b: the request is made in New…, and the draft kept from its one Keep bar.
+    await askForScreen(page, "a sign-in form with email and password", { model: "scripted", intent: "structured-input" });
+    await expect(page.getByTestId("bw-draft-outcome")).toHaveText("Passed every check");
+    await keepDraft(page);
     await compositions(page);
     await openFromBlock(page); // V4: From a block is New composition's, a dialog
     await expect(page.getByTestId("accepted-list")).toBeVisible({ timeout: 20_000 });
@@ -899,14 +891,10 @@ test.describe("D1.3a: responsive and accessible (AC60)", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await start(page, { blocks: true });
     await newProject(page, "Account", "shadcn");
-    await page.getByTestId("build-model").selectOption("scripted");
-    await showBuildOptions(page); // V4: Build's settings are behind Options
-    await page.getByTestId("build-intent").selectOption("structured-input");
-    await page.getByTestId("build-prompt").fill("a sign-in form with email and password");
-    await page.getByTestId("build-run").click();
-    await expect(page.getByTestId("build-gate-summary-1")).toBeVisible({ timeout: 30_000 });
-    await page.getByTestId("build-accept-1").click();
-    await expect(page.getByTestId("build-accepted-1")).toBeVisible();
+    // V6b: the request is made in New…, and the draft kept from its one Keep bar.
+    await askForScreen(page, "a sign-in form with email and password", { model: "scripted", intent: "structured-input" });
+    await expect(page.getByTestId("bw-draft-outcome")).toHaveText("Passed every check");
+    await keepDraft(page);
     await compositions(page);
     // An empty project on a phone: V4: its Compositions is the gallery, whose New composition is one tap away, and
     // closing the dialog returns focus there.

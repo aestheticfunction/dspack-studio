@@ -64,6 +64,7 @@ import { authorityDatabase, contextKey, SAMPLE_CONTEXT, scopedStore, type Worksp
 import { skipSentence } from "./sample-world";
 import { approveVersion, createDraft, discardDraftVersion, editDraft, plainDataReason, promoteBlockDraft } from "./authoring";
 import { AcceptedList, BlockList, mapEdit, PromotionDetails, removeEdit } from "./promotion-panel";
+import { takeCompositionStart } from "../shell/places";
 import { CheckRun } from "./content-editor";
 import { acceptedSurfaces, promoteAcceptedSurface, type AcceptedSurface } from "./build-blocks";
 import type { BlockDefinition } from "@dspack-studio/composer-core/blocks";
@@ -402,6 +403,13 @@ export function LibraryWorkspace({
   const [confirm, setConfirm] = useState<"discard" | null>(null);
   // V4: the New composition dialog, and the gallery's heading, where focus goes when the gallery opens.
   const [creating, setCreating] = useState(false);
+  // V6b (V6.0 section 5): a screen's Reuse section in Build starts a composition from it. Read once, when Compositions
+  // opens; New composition opens from the screen's block where it has one, else blank.
+  const startFrom = useRef<string | null>(null);
+  const [startWay, setStartWay] = useState<"blank" | "block" | undefined>(undefined);
+  useEffect(() => {
+    startFrom.current = takeCompositionStart();
+  }, []);
   const galleryHeading = useRef<HTMLHeadingElement>(null);
   /** The version menu's button: where focus returns after a version action that leaves the menu (V4.0, C1). */
   const versionButton = useRef<HTMLButtonElement | null>(null);
@@ -483,18 +491,40 @@ export function LibraryWorkspace({
   // D1.3a (AC54): a project's own accepted Build surfaces that are a block's exact expansion. Read once, from what the
   // shell handed in for the open project; the sample has none.
   const [surfaces, setSurfaces] = useState<AcceptedSurface[]>([]);
+  // V6b: whether they have been read, so a composition started from a screen knows whether that screen has a block.
+  const [surfacesRead, setSurfacesRead] = useState(false);
   useEffect(() => {
-    if (isSample || !accepted) return;
+    if (isSample || !accepted) {
+      setSurfacesRead(true);
+      return;
+    }
     let live = true;
     acceptedSurfaces(binding, accepted).then(
-      (s) => live && setSurfaces(s),
-      () => live && setSurfaces([]),
+      (s) => {
+        if (!live) return;
+        setSurfaces(s);
+        setSurfacesRead(true);
+      },
+      () => {
+        if (!live) return;
+        setSurfaces([]);
+        setSurfacesRead(true);
+      },
     );
     return () => {
       live = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // Once the compositions are loaded and the surfaces read, a composition started from a screen opens New composition.
+  // (Before any early return below: a hook after one would change the hook count between renders.)
+  useEffect(() => {
+    if (!ready || !surfacesRead || startFrom.current === null) return;
+    const from = startFrom.current;
+    startFrom.current = null;
+    setStartWay(surfaces.some((x) => x.surface === from) ? "block" : "blank");
+    setCreating(true);
+  }, [ready, surfacesRead, surfaces]);
   const [promoStatus, setPromoStatus] = useState<{ text: string; tone: "ok" | "bad" } | null>(null);
   // Agent eligibility (safeguards R4): evaluated whenever the library, the selection or the record changes, from
   // the authority as it is now; never stored.
@@ -1913,6 +1943,7 @@ export function LibraryWorkspace({
   /** Close the dialog; after something was made, focus goes to the new draft's heading unless the inspector took it. */
   const closeCreating = (made: boolean) => {
     setCreating(false);
+    setStartWay(undefined);
     if (made)
       setTimeout(() => {
         const at = document.activeElement;
@@ -1924,6 +1955,7 @@ export function LibraryWorkspace({
     <NewCompositionDialog
       binding={binding}
       sample={isSample}
+      initialWay={startWay}
       create={async (input) => {
         const p = await createNow(input);
         if (!p) closeCreating(true);

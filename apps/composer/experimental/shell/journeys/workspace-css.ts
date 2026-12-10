@@ -17,7 +17,10 @@ export const WORKSPACE_CSS = `
 /* As Compositions' toolbar (library.tsx): on a narrow, short screen it scrolls with the page, so it never covers the
    control that has focus (SC 2.4.11; the blocks a11y spec at 640 x 512 and 320 x 256). */
 .bw[data-layout="narrow"][data-frame="flow"] .bw-toolbar { position: static; }
-.bw-toolbar__name { min-width: 0; flex: 0 1 auto; }
+.bw-toolbar__name { min-width: 0; flex: 0 1 auto; display: flex; align-items: baseline; gap: 4px 10px; }
+.bw-toolbar__meta { flex: none; font-size: 12px; color: var(--fg-dim); white-space: nowrap; }
+.bw-toolbar__title:focus { outline: none; }
+.bw-toolbar__title:focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
 .bw-toolbar__title { margin: 0; font-family: var(--sans); font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--fg); text-transform: none; letter-spacing: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bw-spacer { flex: 1 1 auto; }
 .bw-toolbar__panels { display: inline-flex; gap: 4px; margin-left: auto; }
@@ -72,14 +75,13 @@ export const WORKSPACE_CSS = `
 .bw-body p { overflow-wrap: anywhere; }
 
 /* The list. */
-.bw-new { position: relative; margin: 4px 0 14px; }
-.bw-new__open { width: 100%; }
-.bw-new__menu { margin-top: 6px; display: grid; gap: 4px; padding: 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
-.bw-new__menu[hidden] { display: none; }
-.bw-new__item { display: grid; gap: 2px; width: 100%; min-height: var(--bw-target); padding: 8px 10px; text-align: left; font: inherit; color: var(--fg-body); background: transparent; border: 0; border-radius: 4px; cursor: pointer; }
-.bw-new__item:hover { background: var(--bg-2); color: var(--fg); }
-.bw-new__title { font-weight: 600; color: var(--fg); }
-.bw-new__text { font-size: 13px; color: var(--fg-dim); }
+.bw-new { position: relative; display: flex; gap: 6px; margin: 4px 0 14px; }
+.bw-new__open { flex: 1 1 auto; }
+.bw-help { flex: none; font-weight: 600; }
+.bw-help-panel { margin: -6px 0 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); font-size: 13px; }
+.bw-help-panel p, .bw-empty p { margin: 0 0 8px; line-height: 1.5; }
+.bw-help-panel p:last-child { margin-bottom: 0; }
+.bw-help-panel strong { color: var(--fg); font-weight: 600; }
 .bw-group { margin: 0 0 14px; }
 .bw-group__title { margin: 0 0 6px; font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--fg-dim); text-transform: none; letter-spacing: 0; }
 .bw-group--unkept .bw-group__title { color: var(--warn); }
@@ -118,12 +120,8 @@ export const WORKSPACE_CSS = `
 /* A wireframe part inside a native canvas draws with the canvas's own ink (library.tsx, .cl-frame). */
 .bw [data-project-canvas][data-design-system] > *, .bw [data-project-canvas][data-astryx-canvas] > * { --fg: currentColor; --line: color-mix(in srgb, currentColor 32%, transparent); --bg-1: color-mix(in srgb, currentColor 5%, transparent); }
 
-/* The stage. Build's request keeps the studio's own layout; a screen or a journey sits on the stage surface. */
-.bw-stage__studio { padding: 16px max(16px, env(safe-area-inset-right, 0px)) 32px max(16px, env(safe-area-inset-left, 0px)); }
-.bw-stage__studio[hidden] { display: none; }
-.bw-stage:not([data-showing="build"]) { background: ${STAGE}; }
-/* K5 in the frame: the stage scrolls, not the page, so a result is brought to the stage's top, not below a sticky bar. */
-.bw .bs-turns > article { scroll-margin-top: 8px; }
+/* The stage: whatever it shows sits on the stage surface, Home included. */
+.bw-stage { background: ${STAGE}; }
 .bw-board { flex: 1 0 auto; padding: 14px max(16px, env(safe-area-inset-right, 0px)) 32px max(16px, env(safe-area-inset-left, 0px)); min-width: 0; }
 .bw-board--empty { max-width: 560px; margin: 0 auto; }
 /* V5-2: a journey fills the stage; its board scrolls, and the dock (the strip, or Screen's fold) stays at the bottom. In
@@ -160,6 +158,7 @@ export const WORKSPACE_CSS = `
 .bw-card__sentence { color: var(--fg-body); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .bw-card__state { min-height: 1.35em; color: var(--fg-dim); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .bw-card__state--removed, .bw-card__state--refused { color: var(--warn); }
+.bw-card__source { color: var(--fg-dim); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bw-fold { flex: 1 1 auto; display: flex; align-items: center; gap: 8px; min-width: 0; }
 .bw-fold__where { flex: 1 1 auto; min-width: 0; margin: 0; text-align: center; font-size: 13px; color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -209,7 +208,6 @@ export const WORKSPACE_CSS = `
 .bw-input[aria-invalid="true"] { border-color: var(--err); }
 .bw-input--area { resize: vertical; line-height: 1.45; }
 .bw-uses { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.bw-bridge { margin: 14px 0 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; line-height: 1.5; color: var(--fg-body); }
 .bw-confirm { margin: 14px 0 0; padding: 10px 12px; border: 1px solid var(--err-line); border-radius: 6px; background: var(--err-soft); }
 .bw-confirm p { margin: 0; line-height: 1.5; }
 .bw-panel--inspector > .sh-btn { margin-top: 14px; }
@@ -247,6 +245,172 @@ export const WORKSPACE_CSS = `
 .bw-pick__item[aria-current] { border-color: var(--green); }
 .bw-pick .bw-item__thumb { width: 100%; }
 .bw-examples--pick { margin-top: 12px; }
+
+
+/* ------------------------------------------------ V6b ------------------------------------------------ */
+
+.bw-hint { display: block; margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: var(--fg-dim); }
+.bw-mono { font-family: var(--mono); font-size: 12px; overflow-wrap: anywhere; }
+.bw-quote { margin: 0; padding: 6px 10px; border-left: 3px solid var(--line); color: var(--fg); line-height: 1.5; overflow-wrap: anywhere; }
+.bw-panel__title { margin: 0; font-family: var(--sans); font-size: 16px; font-weight: 600; color: var(--fg); text-transform: none; letter-spacing: 0; }
+.bw-section { margin: 4px 0 0; }
+.bw-why { border-top: 0; padding-top: 0; margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line); border-left: 4px solid var(--warn); border-radius: 6px; background: var(--bg); }
+.bw-why .bw-label { color: var(--warn); }
+.bw-danger:not([aria-disabled="true"]):hover { color: var(--err); border-color: var(--err); }
+.bw-input--quiet { min-height: var(--bw-target); width: auto; max-width: 100%; border-color: var(--line-soft); background: transparent; }
+.bw-field-group--journey { margin-top: 0; padding-top: 0; border-top: 0; }
+.bw-overview-wrap { min-width: 0; }
+
+/* Home: the examples as a gallery, what to describe, the outlines. */
+.bw-home { flex: 1 0 auto; width: 100%; max-width: 1040px; margin: 0 auto; box-sizing: border-box; padding: 20px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 28px; align-content: start; }
+.bw-home__section { min-width: 0; }
+.bw-home__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.bw-home__h { margin: 0; font-family: var(--sans); font-size: 18px; font-weight: 600; line-height: 1.3; color: var(--fg); text-transform: none; letter-spacing: 0; text-wrap: balance; }
+.bw-home__sub { margin: 6px 0 12px; max-width: 66ch; font-size: 14px; line-height: 1.5; color: var(--fg-body); }
+.bw-home__unavailable { margin-top: 12px; font-size: 13px; color: var(--fg-dim); }
+.bw-home__describe { padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-1); }
+.bw-home__describe .bw-home__sub { margin-bottom: 12px; }
+
+/* The gallery: a card per example or outline, its name the one control. */
+.bw-gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 12px; }
+.bw-gallery--small { grid-template-columns: repeat(auto-fill, minmax(min(160px, 100%), 1fr)); gap: 8px; }
+.bw-gallery--journeys { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
+.bw-gcard { position: relative; display: grid; gap: 8px; align-content: start; min-width: 0; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.bw-gcard:hover, .bw-gcard:focus-within { border-color: var(--fg-faint); }
+.bw-gcard__body { display: grid; gap: 2px; min-width: 0; }
+.bw-gcard__go { padding: 0; margin: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--fg); text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+/* The whole card is the name's target; the name stays the one control, so Tab meets each card once. */
+.bw-gcard__go::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
+.bw .bw-gcard__go:focus-visible { outline: none; }
+.bw-gcard:has(.bw-gcard__go:focus-visible) { outline: 2px solid var(--green-bright); outline-offset: 2px; }
+.bw-gcard__meta { font-size: 12px; line-height: 1.4; color: var(--fg-dim); }
+.bw-gcard--journey { padding: 12px 14px; }
+.bw-trail { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 0; font-size: 12px; color: var(--fg-body); }
+.bw-trail li { display: inline-flex; align-items: center; }
+.bw-trail li + li::before { content: "→"; margin: 0 6px; color: var(--fg-faint); }
+
+/* New…: a dialog over Build, a sheet from the bottom on a phone. */
+/* V6b: New… is drawn outside .bw, so it sets its own target size: 44 px on a phone, as Build's controls were (V4.1). */
+.bw-modal { --bw-target: 32px; }
+.bw-modal { position: fixed; inset: 0; z-index: 60; display: grid; place-items: start center; padding: max(6vh, 16px) max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px)); box-sizing: border-box; overflow: auto; }
+.bw-modal__scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); }
+.bw-modal__dialog { position: relative; width: min(720px, 100%); box-sizing: border-box; padding: 18px 20px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-1); color: var(--fg-body); box-shadow: var(--shadow-menu, 0 12px 32px rgba(0,0,0,.35)); font-family: var(--sans); font-size: 14px; outline: none; display: grid; gap: 14px; }
+.bw-modal__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.bw-modal__title { margin: 0; font-family: var(--sans); font-size: 18px; font-weight: 600; color: var(--fg); text-transform: none; letter-spacing: 0; }
+.bw-modal :is(button, summary, input, textarea, select, [tabindex]):focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
+.bw-kind { display: inline-flex; justify-self: start; padding: 3px; gap: 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.bw-kind > button { min-height: var(--bw-target); padding: 0 14px; border: 0; border-radius: 6px; background: transparent; font: inherit; font-size: 13px; font-weight: 500; color: var(--fg-body); cursor: pointer; }
+.bw-kind > button[aria-checked="true"] { background: var(--bg-2); color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg-faint); }
+.bw-compose { border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.bw-compose:focus-within { border-color: var(--fg-faint); }
+.bw-prompt { display: block; width: 100%; box-sizing: border-box; min-height: 84px; padding: 12px 14px 6px; border: 0; background: transparent; resize: vertical; font: inherit; font-size: 15px; line-height: 1.5; color: var(--fg); }
+.bw-prompt::placeholder { color: var(--fg-faint); }
+.bw .bw-prompt:focus-visible, .bw-modal .bw-prompt:focus-visible { outline: none; }
+.bw-compose__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 8px 8px 10px; }
+.bw-model { display: inline-flex; min-width: 0; }
+.bw-new__note { margin: 0; font-size: 13px; line-height: 1.5; color: var(--fg-body); }
+.bw-new__note--none { padding: 8px 12px; border: 1px solid var(--line); border-left: 4px solid var(--warn); border-radius: 6px; background: var(--bg); }
+.bw-new__nomodel { margin: 0; }
+
+.bw-new__section { display: grid; gap: 8px; min-width: 0; }
+.bw-new__h { margin: 0; font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--fg-dim); text-transform: none; letter-spacing: 0; }
+.bw-options { font-size: 13px; }
+.bw-options__summary { cursor: pointer; color: var(--fg-dim); min-height: var(--bw-target); display: inline-flex; align-items: center; }
+.bw-options__summary:hover { color: var(--fg); }
+.bw-options__body { padding: 4px 0 0; }
+.bw-modal .bw-gcard .bw-thumb__sentence { display: none; }
+@media (max-width: 640px) {
+  .bw-modal { place-items: end stretch; padding: 0; --bw-target: 44px; }
+  .bw-modal .bw-new__nomodel .bw-link { min-height: var(--bw-target); display: inline-flex; align-items: center; }
+  .bw-modal__dialog { width: 100%; max-height: 92dvh; overflow: auto; border-radius: 14px 14px 0 0; padding-bottom: max(20px, env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+}
+
+/* The guided first build's card. */
+.bw-tour { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 14px; padding: 12px 14px; border: 1px solid var(--green); border-radius: 8px; background: var(--bg); }
+.bw-stage > .bw-tour { margin: 14px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
+.bw-tour__count { flex: none; margin: 2px 0 0; font-size: 12px; font-weight: 600; color: var(--green-bright); white-space: nowrap; }
+.bw-tour__body { flex: 1 1 240px; min-width: 0; }
+.bw-tour__title { margin: 0; font-weight: 600; color: var(--fg); outline: none; }
+.bw-tour__text { margin: 4px 0 0; max-width: 66ch; font-size: 13px; line-height: 1.5; color: var(--fg-body); }
+.bw-tour__actions { flex: none; display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* A draft: its pill and words over the artboard, its one bar under it. */
+.bw-draft { flex: 1 0 auto; display: flex; flex-direction: column; min-width: 0; outline: none; padding: 14px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
+.bw-draft:focus-visible { box-shadow: inset 0 0 0 2px var(--green-bright); }
+.bw-draft__head { width: 100%; max-width: var(--bw-board, 760px); margin: 0 auto 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13px; line-height: 1.4; }
+.bw-draft__caption { margin: 0; min-width: 0; color: var(--fg-body); overflow-wrap: anywhere; }
+.bw-draft__outcome { margin: 0; color: var(--fg-dim); }
+/* V6b: on the stage (darker than --bg in a light appearance) the warning colour is not 4.5:1, so a warning line is body
+   text with a rule in the warning colour beside it; the appearance tests guarantee --fg-body and --fg there. */
+.bw-draft__replay { margin: 0; flex-basis: 100%; color: var(--fg-body); font-size: 13px; padding-left: 8px; border-left: 3px solid var(--warn); }
+.bw-change { display: grid; gap: 8px; justify-items: start; }
+.bw-why__rules { margin: 6px 0 8px; display: grid; gap: 4px; color: var(--fg-body); }
+.bw-why__rule-name { display: block; font-weight: 600; color: var(--fg); }
+.bw-audit { white-space: pre-wrap; font-size: 11px; max-height: 220px; overflow: auto; color: var(--fg-dim); }
+.bw-change > textarea { width: 100%; resize: vertical; }
+.bw-draft__outcome--passed { color: var(--green-bright); }
+.bw-draft__outcome--refused { color: var(--fg); padding-left: 8px; border-left: 3px solid var(--warn); }
+.bw-draft__asked { color: var(--fg-dim); overflow-wrap: anywhere; }
+.bw-draft > .bw-artboard { width: 100%; }
+/* Not kept: a dashed outline around the drawn draft, warning-coloured when it did not pass. */
+.bw-draft .bw-canvas { outline: 2px dashed var(--fg-faint); outline-offset: 4px; }
+.bw-draft[data-state="refused"] .bw-canvas { outline-color: var(--warn); }
+.bw-draft [data-testid^="build-canvas-"] { scroll-margin-bottom: calc(var(--v6-keep-bar, 64px) + 12px); }
+.bw-pill { display: inline-flex; align-items: center; min-height: 22px; padding: 0 9px; border: 1px dashed var(--fg-faint); border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--fg); background: var(--bg-1); white-space: nowrap; }
+.bw-pill--refused, .bw-pill--unavailable { border-color: var(--warn); color: var(--warn); }
+.bw-pill--drafting { border-style: dotted; color: var(--fg-dim); }
+/* The Keep bar sticks to the stage's bottom (the window's, in the flowing frame) and never covers what it follows. */
+.bw-keep { position: sticky; bottom: 0; z-index: 5; margin: 16px calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 0; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); background: var(--bg-1); border-top: 1px solid var(--line); }
+.bw-keep__failed { max-width: var(--bw-board, 760px); margin: 10px auto 0; padding: 8px 12px; border: 1px solid var(--line); border-left: 4px solid var(--warn); border-radius: 6px; background: var(--bg); font-size: 13px; line-height: 1.5; color: var(--fg-body); }
+.bw-keep-bar { max-width: var(--bw-board, 760px); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 0 max(10px, env(safe-area-inset-bottom, 0px)); }
+.bw-keep-bar__text { margin: 0; min-width: 0; flex: 1 1 200px; font-size: 13px; line-height: 1.45; color: var(--fg-body); }
+.bw-keep-bar .bw-spacer { flex: 0 0 0; }
+.bw-stage:has(.bw-keep) { scroll-padding-bottom: calc(var(--v6-keep-bar, 64px) + 8px); }
+html:has(.bw[data-frame="flow"] .bw-keep) { scroll-padding-bottom: calc(var(--v6-keep-bar, 64px) + 8px); }
+@media (max-width: 480px) {
+  .bw-keep-bar__text { flex-basis: 100%; }
+  .bw-keep-bar .sh-btn { flex: 1 1 auto; }
+}
+/* A short window (a zoomed desktop, a phone on its side) has no room for it: the bar stays under the artboard, after
+   its last content, as the header scrolls away on a short window (af-ui.css). Stuck there, with the application bar
+   it took a third of 640 x 512 and covered the artboard's lower fields. */
+@media (max-height: 600px) {
+  .bw-keep { position: static; }
+}
+
+/* An example: its band, then its two actions' forms, then the artboard. */
+.bw-board--example { display: grid; gap: 12px; align-content: start; }
+.bw-example-band { width: 100%; max-width: var(--bw-board, 760px); margin: 0 auto; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-1); }
+.bw-example-band__text { flex: 1 1 260px; margin: 0; min-width: 0; font-size: 13px; line-height: 1.5; color: var(--fg-body); }
+.bw-example-band .bw-actions { margin: 0; }
+.bw-example-asked { width: 100%; max-width: var(--bw-board, 760px); margin: 0 auto; box-sizing: border-box; padding: 8px 14px; border-left: 4px solid var(--fg-faint); background: var(--bg-1); border-radius: 4px; font-size: 13px; line-height: 1.5; color: var(--fg-body); }
+.bw-inline-form { width: 100%; max-width: var(--bw-board, 760px); margin: 0 auto; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.bw-inline-form__title { margin: 0; font-weight: 600; color: var(--fg); }
+.bw-inline-form__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 0 12px; }
+.bw-inline-form .bw-actions { margin-top: 12px; }
+
+/* An outline, edited before its journey is created. */
+.bw-plan { flex: 1 0 auto; width: 100%; max-width: 860px; margin: 0 auto; box-sizing: border-box; padding: 18px max(16px, env(safe-area-inset-right, 0px)) 32px max(16px, env(safe-area-inset-left, 0px)); }
+.bw-plan__h { margin: 0; font-family: var(--sans); font-size: 18px; font-weight: 600; color: var(--fg); text-transform: none; letter-spacing: 0; outline: none; }
+.bw-plan__h:focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
+.bw-plan__name { max-width: 420px; }
+.bw-plan__steps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; counter-reset: none; }
+.bw-ostep { display: grid; grid-template-columns: 2em minmax(0, 1fr) auto; grid-template-areas: "n fields actions" ". screen screen"; gap: 8px 10px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.bw-ostep__n { grid-area: n; padding-top: 8px; font-weight: 600; color: var(--fg-dim); font-variant-numeric: tabular-nums; }
+.bw-ostep__fields { grid-area: fields; display: grid; gap: 6px; min-width: 0; }
+.bw-ostep__title { font-weight: 600; }
+.bw-ostep__actions { grid-area: actions; display: flex; gap: 4px; align-items: flex-start; }
+.bw-ostep__screen { grid-area: screen; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; min-width: 0; padding-top: 8px; border-top: 1px dashed var(--line-soft); }
+.bw-ostep__pick { display: flex; align-items: center; gap: 10px; flex: 1 1 240px; min-width: 0; }
+.bw-ostep__thumb { flex: none; width: 88px; }
+.bw-ostep__wait { flex: 1 1 240px; min-width: 0; }
+.bw-ostep__words { margin: 0; font-size: 13px; line-height: 1.45; color: var(--fg); }
+.bw-ostep__wait .bw-hint { margin-top: 2px; }
+.bw-plan__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+@media (max-width: 480px) {
+  .bw-ostep { grid-template-columns: minmax(0, 1fr); grid-template-areas: "n" "fields" "actions" "screen"; }
+  .bw-ostep__n { padding-top: 0; }
+}
 
 @media (max-width: 480px) {
   .bw-toolbar { padding-block: 4px; }

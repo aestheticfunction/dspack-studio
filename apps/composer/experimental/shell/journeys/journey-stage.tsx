@@ -20,7 +20,7 @@
  * is drawn afresh, so nothing typed or chosen is kept between steps. Focus goes to each step's heading, which is
  * announced; the toolbar's switch is the only way in and out (workspace.tsx).
  */
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
+import { useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import type { Flow } from "@dspack-studio/composer-core";
 import type { ShownPress } from "@dspack-studio/shadcn-form-renderers";
 import { useComposer } from "../../../app/state";
@@ -33,6 +33,8 @@ import { STATE_WORDS, WALK_INTRO, movesOnRows, nameInWords, patchStep, quoted, s
 import { ScreenPicker } from "./picker";
 import type { Screens } from "./screens";
 import { overviewChoice, rememberOverview, type Mode, type Stop } from "./selection";
+import { unmarkSuggested } from "./session";
+import { StepSource } from "./source";
 
 export interface JourneyStageProps {
   journey: Flow;
@@ -45,7 +47,8 @@ export interface JourneyStageProps {
   mode: Mode;
   setMode: (m: Mode) => void;
   layout: Layout;
-  onBuildForStep: (flowId: string, stepId: string, sentence: string) => void;
+  /** V6b: drafting a waiting step's screen; absent with no model, where a step's screen is chosen instead. */
+  onBuildForStep?: (flowId: string, stepId: string, sentence: string) => void;
   onOpenScreen: (id: string) => void;
 }
 
@@ -70,7 +73,7 @@ const sentName = (action: unknown): string | null => {
 };
 
 export function JourneyStage({ journey, at, onSelectStep, screens, registryId, stop, setStop, mode, setMode, onBuildForStep, onOpenScreen }: JourneyStageProps) {
-  const { flows, saveFlows } = useComposer();
+  const { flows, saveFlows, activeProject } = useComposer();
   const ids = useId();
   const optionId = (where: "strip" | "overview", i: number) => `${ids}-${where}-${i}`;
   const views = useMemo(() => stepViews(journey, screens), [journey, screens]);
@@ -230,7 +233,11 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
   }
 
   const { step, screen, state, own, name, sentence } = view;
-  const save = (surfaceId: string) => void saveFlows(patchStep(flows, journey.id, step.id, { surfaceId }));
+  const save = (surfaceId: string) => {
+    // V6b: a step whose screen is chosen again no longer shows a suggestion.
+    unmarkSuggested(activeProject?.id, journey.id, step.id);
+    void saveFlows(patchStep(flows, journey.id, step.id, { surfaceId }));
+  };
   const refocus = () => requestAnimationFrame(() => chooseButton.current?.focus());
   const label = `Steps of “${journey.name}”`;
   const width = stop === "screen" ? 760 : 560;
@@ -323,8 +330,15 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
             <p className="bw-walkbar__where">
               Step {index + 1} of {total}
             </p>
+            {/* V6b, R7: on the last step the button says what it does: it ends the walkthrough. */}
             <button type="button" className="bw-tool" onClick={() => walkOn(null)} data-testid="bw-walk-next">
-              Next <span aria-hidden="true">→</span>
+              {index === total - 1 ? (
+                "Finish the journey"
+              ) : (
+                <>
+                  Next <span aria-hidden="true">→</span>
+                </>
+              )}
             </button>
             <span className="bw-spacer" />
             <button type="button" className="bw-tool" onClick={() => walkTo(0)} data-testid="bw-walk-start-over">
@@ -379,9 +393,11 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
           <p className="bw-artboard__lead">{STATE_WORDS.waiting}</p>
           {sentence && <p>{sentence}</p>}
           <div className="bw-actions">
-            <button type="button" className="sh-btn sh-btn--primary" onClick={() => onBuildForStep(journey.id, step.id, sentence || step.title)} data-testid="bw-stage-build">
-              Build this screen
-            </button>
+            {onBuildForStep && (
+              <button type="button" className="sh-btn sh-btn--primary" onClick={() => onBuildForStep(journey.id, step.id, sentence || step.title)} data-testid="bw-stage-build">
+                Draft this screen…
+              </button>
+            )}
             {chooser("Choose a screen…")}
           </div>
         </div>
@@ -467,13 +483,15 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
 function StepCard({ id, view, total, selected, onSelect, onOpen, registryId, margin, wide }: { id: string; view: StepView; total: number; selected: boolean; onSelect: () => void; onOpen?: () => void; registryId: string | undefined; margin: number; wide?: boolean }) {
   const drawn = view.state === "ready" || view.state === "refused" ? (view.screen?.drawn ?? null) : null;
   const words = STATE_WORDS[view.state];
+  const source = useContext(StepSource)(view.step.id, view.screen);
   return (
-    <div id={id} role="option" aria-selected={selected} aria-label={stepLabel(view, total)} className="bw-card" data-state={view.state} data-testid={`bw-card-${view.step.id}`} onClick={onSelect} onDoubleClick={onOpen}>
+    <div id={id} role="option" aria-selected={selected} aria-label={`${stepLabel(view, total)}${source ? `. ${source}` : ""}`} className="bw-card" data-state={view.state} data-testid={`bw-card-${view.step.id}`} onClick={onSelect} onDoubleClick={onOpen}>
       <LazyThumb drawn={drawn} registryId={registryId} sentence={view.state === "waiting" ? view.sentence || undefined : undefined} margin={margin} tag />
       <span className="bw-card__title">
         <span className="bw-card__n">{view.index + 1}</span> <span className="bw-card__name">{view.name}</span>
       </span>
       {wide && view.sentence && view.state !== "waiting" && <span className="bw-card__sentence">{view.sentence}</span>}
+      {source && <span className="bw-card__source">{source}</span>}
       <span className={`bw-card__state bw-card__state--${view.state}`}>{words || view.moves}</span>
     </div>
   );

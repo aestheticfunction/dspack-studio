@@ -35,16 +35,44 @@ export async function newProject(page: Page, name: string, source: "shadcn" | "a
   await page.getByTestId("new-project-name").fill(name);
   await page.getByTestId(`new-source-${source}`).click();
   await page.getByTestId("new-project-create").click();
-  await expect(page.getByTestId("build-prompt")).toBeAttached();
+  // V6b: Build opens on its workspace; the request box is in New…, not on the page.
+  await expect(page.getByTestId("build-frame")).toBeVisible();
   const id = await page.evaluate((n) => (JSON.parse(localStorage.getItem("composer.projects.v1") ?? "[]") as Array<{ id: string; name: string }>).filter((p) => p.name === n).at(-1)?.id ?? null, name);
   if (!id) throw new Error(`no project named ${name}`);
   return id;
+}
+
+/**
+ * V6b: open New… from Build's list (opening the list first where it is a panel or sheet) and choose what to make. The
+ * dialog's request box takes focus.
+ */
+export async function openNew(page: Page, kind: "screen" | "journey" = "screen") {
+  if (!(await page.getByTestId("bw-new").isVisible())) await page.getByTestId("bw-toggle-list").click();
+  await page.getByTestId("bw-new").click();
+  await expect(page.getByTestId("build-new-dialog")).toBeVisible();
+  await page.getByTestId(kind === "screen" ? "build-kind-screen" : "build-kind-flow").click();
+  await expect(page.getByTestId(kind === "screen" ? "build-prompt" : "build-flow-goal")).toBeVisible();
 }
 
 type Json = Record<string, unknown>;
 const contract = (file: string) => JSON.parse(readFileSync(new URL(`../packages/contracts/${file}`, import.meta.url), "utf8")) as { examples: Json[] };
 const SHADCN = contract("shadcn-v3.dspack.json");
 const ASTRYX = contract("astryx.dspack.json");
+
+/**
+ * V6b: the deployed origin's hosted model, stubbed as composer-v6b.spec.ts stubs it, so a request makes a draft. No model
+ * is called: /api/propose answers with a plan for `intent`, then the design system's own worked example `example`. Call
+ * after `start` with "hosted-ai" among the models.
+ */
+export async function stubModel(page: Page, example: string, intent: string, source: "shadcn" | "astryx" = "shadcn") {
+  const surface = (source === "shadcn" ? SHADCN : ASTRYX).examples.find((e) => e.id === example)!.surface;
+  const ok = (json: unknown) => ({ json, raw: JSON.stringify(json), model: "claude-haiku-4.5", usage: { inputTokens: 1000, outputTokens: 50 }, calls: [{ inputTokens: 1000, outputTokens: 50, outcome: "ok", durationMs: 400 }] });
+  await page.route("**/api/propose", (route) => {
+    const body = JSON.parse(route.request().postData() ?? "{}") as Json;
+    const json = "$defs" in ((body.jsonSchema ?? {}) as Json) ? surface : { intent, feasible: true, restated: `A ${intent} surface.`, reason: "it fits", block: null, blockReason: "nothing fits" };
+    return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(ok(json)) });
+  });
+}
 
 /** A kept screen: a reference example's surface under a new id and name. */
 export function screen(from: string, id: string, name: string, source: "shadcn" | "astryx" = "shadcn"): Json {
