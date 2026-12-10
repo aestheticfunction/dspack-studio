@@ -218,7 +218,12 @@ test.describe("V6c: components are specimens (criterion 9)", () => {
       const b = f.querySelector("button")!;
       const fr = f.getBoundingClientRect();
       const r = b.getBoundingClientRect();
-      return { share: r.width / fr.width, scale: r.width / b.offsetWidth, dx: Math.abs(r.left + r.width / 2 - (fr.left + fr.width / 2)), dy: Math.abs(r.top + r.height / 2 - (fr.top + fr.height / 2)) };
+      // The drawn width against the button's own layout width, unrounded: offsetWidth is rounded to a whole pixel, so a
+      // button 112.19 px wide drawn at exactly its size would read 1.0017 against it (CI's fonts, run 48548529660).
+      const cs = getComputedStyle(b);
+      const edges = cs.boxSizing === "border-box" ? 0 : ["paddingLeft", "paddingRight", "borderLeftWidth", "borderRightWidth"].reduce((n, k) => n + parseFloat(cs.getPropertyValue(k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`))), 0);
+      const own = parseFloat(cs.width) + edges;
+      return { share: r.width / fr.width, scale: r.width / own, dx: Math.abs(r.left + r.width / 2 - (fr.left + fr.width / 2)), dy: Math.abs(r.top + r.height / 2 - (fr.top + fr.height / 2)) };
     });
     expect(m.share).toBeGreaterThan(0.3);
     expect(m.scale).toBeLessThanOrEqual(1.001);
