@@ -388,3 +388,68 @@ close items keep their schedule. The deferred focus move has now contributed to 
 another, the bounded application correction is brought forward rather than another test synchronization and another
 full CI cycle. The unexplained unit-test failure stays recorded without an invented cause. Repository's phone layout,
 WebKit and screen-reader checks remain outstanding.
+
+## 11. V6c integrated; V6d authorized
+
+The owner accepted V6c at the corrected head `2bffb2373c3f6a7a350b5812c0acb213af543a74`, exact-head CI run 48580012185.
+All three correctness checks of section 10 are closed. No further independent review.
+
+**The coverage baseline.** The corrected terms and specimen counts are accepted. Four items go to the catalog expansion
+programme, not V6:
+
+- valid reference specimens for Astryx Dialog's Standard and Fullscreen treatments;
+- correct shadcn/ui Badge variant rendering, alongside F2;
+- native rendering and interactive capability expansion;
+- broader upstream component inventory and contract coverage.
+
+No validation is relaxed to make a specimen available. The strict treatment comparison is a conservative presentation
+mechanism: it keeps treatments apart unless their markup and computed look match. It is not a formal guarantee of
+visual equivalence for arbitrary future design systems.
+
+**The merge.** #182 merged by merge commit `bbffc92724e45098300b192143c03480ddbb7289`, whose tree equals the accepted
+head's. GitHub refused to mark the pull request ready for review for about eight minutes (HTTP 503, "temporarily
+unavailable"); nothing was changed while it did.
+
+**Main CI on the merge commit** (run [48602403454](https://github.com/aestheticfunction/dspack-studio/actions/runs/48602403454); excerpt in [evidence/v6c-merge-main-ci.txt](evidence/v6c-merge-main-ci.txt)):
+
+| Job | Result |
+|---|---|
+| `test` | Succeeded, none flaky. Composer's unit tests 1,266; the authority 418 passed, 3 skipped; composer-core 949. The replay suite 109 passed, 4 skipped; the smoke configuration (the default build) 81 of 81; agent mode 82; the experimental suite 683 passed, 3 skipped; the local demonstration 56. `check-default-artifact`: "30 files clean of 98 markers". The same counts as the accepted head's run |
+| `protocol-p0` | Succeeded |
+| `production-hosted-ai-off` | Succeeded |
+| Workers Builds (`dspack-studio-composer`) | Succeeded |
+| The V5 budget | Counts exactly 6 / 12 and 6 / 20. Strip **1.04** and Overview **1.49**, both inside their watch ranges: row 5 of the performance watch ([V6.0.md](V6.0.md), section 16). Nothing recalibrated |
+
+**Production.** The normal automatic deployment of the default Composer. Every check was read-only; nothing was changed
+in Cloudflare.
+
+| Check | Result |
+|---|---|
+| Deployment | One new deployment, `a7be58f9-a8b6-40bb-9268-de5be576e61e` (2026-12-10 17:22 UTC), serving version `abdbeb42-dc6d-4665-b568-64bfc9f23567` at 100%, triggered by its upload. The previous, `24dea8ab`, was B1's ([evidence/v6c-merge-production-cloudflare.txt](evidence/v6c-merge-production-cloudflare.txt)) |
+| `HOSTED_AI` | `"off"` (plain text) on the active version, as is `BETA_OPERATOR_LOG` |
+| Hosted generation | Unavailable: `/api/models` answers `{"models":["scripted"]}` |
+| What production serves | The page and every file it loads, compared with a default build of the merge commit's tree ([evidence/v6c-merge-production-served.txt](evidence/v6c-merge-production-served.txt)). 13 of 16 files are byte-identical; the page differs by its build id, and the same two chunks as after #181 are named differently (the build-dependent difference recorded since D1.1b). 15 of the 16 are byte-identical to what production served after #181's merge, and the page differs only by its build id: V6c changed only the experimental build |
+| Default artifact | "30 files clean of 98 markers" on the default build; "16 files clean of 98 markers" over the files production serves |
+| Local-only artifact | CI's isolation step on the merge commit: the local-only artifact carries all four runner markers and the deployable experimental artifact none. The local demonstration passed 56 of 56. The local-only artifact is never deployed |
+| Existing production corrections | F1's containment and #178's dialog and button rendering specs, read-only against the deployed site: 17 of 17 ([evidence/v6c-merge-production-corrections.txt](evidence/v6c-merge-production-corrections.txt)) |
+| Production smoke | 31 passed, 1 failed: the clean-load test, with one console error, `net::ERR_TUNNEL_CONNECTION_FAILED`, from the Cloudflare Web Analytics beacon, which this session's egress proxy refuses ([evidence/v6c-merge-production-smoke.txt](evidence/v6c-merge-production-smoke.txt)). The accepted environmental exception ([../d11b/ACCEPTANCE.md](../d11b/ACCEPTANCE.md), section 3); nothing was widened to hide it |
+| No authority | No authority Worker (the scripts are `af-site`, `dspack-studio`, `dspack-studio-composer` and `regular-superhero`), no D1 database, no authority Durable Object namespace (the one namespace is `af-site`'s), no Workers route. The active version's bindings are `AI`, `ASSETS`, `BETA_OPERATOR_LOG`, `HOSTED_AI` and `PROPOSE_RATE_LIMIT` |
+
+The experimental workspace was not activated publicly, and no authority was deployed.
+
+**V6d, authorized:** Sample, Playground, Agents and the connected Publish experience in the workspace shell, per
+[V6.0.md](V6.0.md) section 7 and the owner's directions in section 10:
+
+- consistent navigation, typography, spacing, hierarchy and interaction across the destinations;
+- clear distinctions between designing, approving, testing, discovering and publishing a composition;
+- what an agent can discover, what it can use, and why something may not be available;
+- the shared Thumbnail for Agents' cards;
+- honest wording for a local demonstration, simulated behaviour and actual publication;
+- responsive layouts and keyboard access.
+
+Every governance, authority, protocol, privacy, confirmation, eligibility and publication safeguard is preserved: a
+designer-facing improvement, not a redesign of the authority. Its own draft PR with the applicable criteria closed,
+screens at desktop, tablet and phone in both appearances, failing-first tests, green exact-head CI, the three artifacts'
+isolation, and its limitations; then a stop for acceptance before merging it or starting V6e. If the deferred focus
+move causes another CI failure, bringing its bounded application correction forward is assessed rather than another
+test synchronization. The V6 close's refinements and the later roadmap keep their schedule.

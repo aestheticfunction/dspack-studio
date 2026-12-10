@@ -1,0 +1,8 @@
+What production serves after #182's merge, fetched read-only and compared with a default build of the merge commit's tree (bbffc92).
+
+served 16 files: 13 byte-identical to the local default build, 1 differ, 2 not in it
+  differs: index.html
+  only served: _next/static/chunks/app/page-7a4e8ecb006f40db.js
+  only served: _next/static/chunks/main-app-392e6a9158150230.js
+check-default-artifact: 16 files clean of 98 markers
+15 of 16 served files byte-identical to what production served after #181's merge; the 16th, index.html, differs only by its build id

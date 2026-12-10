@@ -1,0 +1,51 @@
+Main CI on the merge of #182 (V6c), bbffc92724e45098300b192143c03480ddbb7289.
+Run 48602403454, job 149352151421 (test): https://github.com/aestheticfunction/dspack-studio/actions/runs/48602403454
+Check runs on the merge commit: test success; protocol-p0 success; production-hosted-ai-off success; Workers Builds: dspack-studio-composer success.
+Excerpt: each step's name and its result lines, timestamps and colour codes removed.
+
+##[group]Run pnpm install --frozen-lockfile
+##[group]Run pnpm --filter @dspack-studio/contracts build:catalogs
+##[group]Run pnpm --filter @dspack-studio/contracts check:sync
+##[group]Run pnpm --filter @dspack-studio/contracts drift-check
+##[group]Run pnpm test
+packages/a2ui-versions test:       Tests  2 passed (2)
+packages/contracts test:       Tests  2 passed (2)
+packages/agui-bridge test:       Tests  10 passed (10)
+packages/a2ui-ingest test:       Tests  24 passed (24)
+packages/composer-core test:       Tests  949 passed (949)
+packages/replay test:       Tests  25 passed (25)
+packages/shadcn-renderers test:       Tests  39 passed (39)
+packages/wireframe-renderers test:       Tests  11 passed (11)
+packages/worker-runtime test:       Tests  19 passed (19)
+packages/block-bench test:       Tests  292 passed (292)
+apps/authority test:       Tests  418 passed | 3 skipped (421)
+packages/scenarios test:       Tests  5 passed (5)
+packages/shadcn-form-renderers test:       Tests  37 passed (37)
+apps/composer-runner test:       Tests  35 passed (35)
+apps/web test:       Tests  6 passed (6)
+apps/agent test:       Tests  60 passed (60)
+apps/composer test:       Tests  1266 passed (1266)
+##[group]Run pnpm -r typecheck
+##[group]Run pnpm --filter web build
+##[group]Run pnpm exec playwright install --with-deps chromium
+##[group]Run S3_INTEROP=1 pnpm --filter authority test test/s3-interop.test.ts
+      Tests  4 passed (4)
+##[group]Run pnpm exec playwright test
+  4 skipped
+  109 passed (1.3m)
+##[group]Run pnpm --filter composer build
+check-default-artifact: 30 files clean of 98 markers
+##[group]Run pnpm exec playwright test --config playwright.composer-smoke.config.ts
+  81 passed (55.5s)
+##[group]Run pnpm exec playwright test --config playwright.composer-agent.config.ts
+  82 passed (2.2m)
+##[group]Run pnpm --filter composer build:experimental
+##[group]Run pnpm exec playwright test --config playwright.composer-experimental.config.ts
+·························V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":527},"overview":{"mounted":12,"stageElements":828}},"20":{"strip":{"mounted":6,"stageElements":594},"overview":{"mounted":20,"stageElements":1365}}},"medians":{"12":{"strip":41.40000000002328,"overview":277.54999999993015},"20":{"strip":42.850000000034925,"overview":413.54999999993015}},"ratio":{"strip":1.0350241545896335,"overview":1.4900018014773346}}
+  3 skipped
+  683 passed (15.7m)
+##[group]Run pnpm --filter composer build:local
+##[group]Run node apps/composer/scripts/check-experimental-deploy.mjs --local-artifact
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+##[group]Run pnpm exec playwright test --config playwright.composer-local.config.ts
+  56 passed (3.0m)
