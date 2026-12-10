@@ -25,20 +25,47 @@ export const WORKSPACE_CSS = `
 .bw-spacer { flex: 1 1 auto; }
 .bw-toolbar__panels { display: inline-flex; gap: 4px; margin-left: auto; }
 /* V5-2 and V5-4: after the name, the switch between Edit and Walk through; in Walk through its label; the focus stops,
-   a group of their own, before the panel toggles. At narrow widths the name and the switch take the first row and the
-   rest the second, so what is seen is the order Tab follows. */
+   a group of their own, before the panel toggles. B1 replaces V5's two narrow rows with one compact row (below). */
 .bw-mode { display: inline-flex; flex: none; }
 .bw-mode .bw-tool { border-radius: 0; }
 .bw-mode .bw-tool:first-child { border-radius: 4px 0 0 4px; }
 .bw-mode .bw-tool:last-child { border-radius: 0 4px 4px 0; margin-left: -1px; }
-.bw-walk-label { flex: none; margin: 0; display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border: 1px solid var(--green); border-radius: 999px; color: var(--green-bright); font-size: 12px; line-height: 1.2; white-space: nowrap; }
-.bw-toolbar__break { display: none; }
+/* Walk through's label: it says nothing is sent, always; B1, it also shows and hides the introduction. */
+.bw-walk-label { flex: none; margin: 0; display: inline-flex; align-items: center; gap: 4px; min-height: var(--bw-target); padding: 0 10px; border: 1px solid var(--green); border-radius: 999px; background: transparent; color: var(--green-bright); font: inherit; font-size: 12px; line-height: 1.2; white-space: nowrap; cursor: pointer; }
+.bw-walk-label:hover { background: var(--bg-1); }
+.bw-walk-label[aria-expanded="true"] .bw-chevron { transform: rotate(180deg); }
+.bw-chevron { flex: none; }
 .bw-stops { display: inline-flex; flex-wrap: wrap; gap: 4px; }
 .bw-stops .bw-tool { padding: 0 8px; }
-.bw[data-layout="narrow"] .bw-toolbar[data-journey] .bw-toolbar__name { flex: 1 1 0; }
-.bw[data-layout="narrow"] .bw-toolbar[data-journey] .bw-toolbar__title { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.bw[data-layout="narrow"] .bw-toolbar[data-journey] .bw-toolbar__break { display: block; flex: 0 0 100%; height: 0; }
-.bw[data-layout="narrow"] .bw-toolbar[data-journey] .bw-spacer { display: none; }
+
+/* B1, the compact journey toolbar (V6b review, section 5.3): one row of the name block, View, the mode switch and the
+   Inspector, wherever V5's row would wrap. The name block is the list's opener: its button lies under the journey's
+   name (the h1) and the step line (an h2), and covers the block; the headings let a press through to it. Where the
+   row has no room, the controls move under the name together, rather than any control shrinking. */
+.bw-toolbar[data-compact] { gap: 4px; padding-block: 4px; }
+.bw-toolbar__name--opener { position: relative; flex: 1 1 112px; min-width: 112px; min-height: var(--bw-target); box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 0; padding: 3px 6px; cursor: pointer; }
+.bw-opener { position: absolute; inset: 0; z-index: 0; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.bw-toolbar__name--opener:hover > .bw-opener { border-color: var(--fg-faint); background: var(--bg-1); }
+.bw-opener[aria-expanded="true"] { background: var(--bg-2); border-color: var(--fg-dim); }
+.bw-opener:focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
+.bw-toolbar__name--opener > :not(.bw-opener) { position: relative; z-index: 1; min-width: 0; pointer-events: none; }
+.bw-toolbar__row { display: flex; align-items: center; gap: 4px; min-width: 0; color: var(--fg-dim); }
+.bw-toolbar__name--opener .bw-toolbar__title { flex: 0 1 auto; min-width: 0; font-size: 14px; line-height: 18px; }
+.bw-toolbar__name--opener .bw-toolbar__meta { font-size: 12px; line-height: 16px; overflow: hidden; text-overflow: ellipsis; }
+.bw-toolbar__line:not(:empty) + .bw-toolbar__meta { display: none; }
+.bw-toolbar__line .bw-line__head { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; line-height: 16px; color: var(--fg-body); }
+.bw-toolbar__line .bw-line__name { font-weight: 500; }
+.bw-toolbar__line .bw-line__head:focus { outline: none; }
+.bw-toolbar__line .bw-line__head:focus-visible { outline: 2px solid var(--green-bright); outline-offset: 1px; border-radius: 2px; }
+.bw-toolbar__controls { flex: none; display: flex; align-items: center; gap: 4px; min-width: 0; }
+.bw-toolbar__controls .bw-tool { padding: 0 8px; }
+.bw-toolbar[data-compact] + .bw-body .bw-journey__main { padding-top: 8px; }
+.bw-view { position: relative; flex: none; }
+.bw-view__pop { left: 0; right: auto; min-width: 200px; }
+.bw-view__item { gap: 10px; min-height: var(--bw-target); }
+.bw-view__check { flex: none; width: 1em; color: var(--green-bright); }
+.bw-view__name { flex: 1 1 auto; }
+.bw-view__key { flex: none; font-family: var(--mono, monospace); font-size: 11px; color: var(--fg-dim); padding: 1px 5px; border: 1px solid var(--line); border-radius: 3px; }
 
 /* Tools and links, as Compositions draws them. */
 .bw-tool { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: var(--bw-target); min-width: var(--bw-target); padding: 0 10px; font: inherit; font-size: 13px; font-weight: 500; color: var(--fg-body); background: transparent; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; white-space: nowrap; }
@@ -414,8 +441,6 @@ html:has(.bw[data-frame="flow"] .bw-keep) { scroll-padding-bottom: calc(var(--v6
 
 @media (max-width: 480px) {
   .bw-toolbar { padding-block: 4px; }
-  /* The stops show their pictures; their words stay their names. */
-  .bw-stop__words { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
   .bw-walkbar .bw-tool { padding: 0 8px; }
   .bw-add__words { display: none; }
   .bw-outline__row { grid-template-columns: 2em minmax(0, 1fr); }
