@@ -1,0 +1,31 @@
+V6d failing-first run: e2e/composer-v6d.spec.ts against the experimental build of main's code (bbffc92; the V6d branch's
+code was unchanged from main when this ran). 13 fail for the stated reasons; the three that pass are the no-sideways guards
+at 1440, 1024 and 820 px, which hold already and stay as regression checks.
+
+  ✘   1 [composer-experimental] › e2e/composer-v6d.spec.ts:85:3 › V6d, criterion 13: Agents in the shell › 13: one toolbar holds the title, the A2UI version and Ask again, and one sentence says what the page is (6.7s)
+  ✘   2 [composer-experimental] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13: a version agents could use is a card with its picture, name, version and standing; Open is its one action, and More holds the other two (7.1s)
+  ✘   3 [composer-experimental] › e2e/composer-v6d.spec.ts:133:3 › V6d, criterion 13: Agents in the shell › 13: More works by keyboard: Test in Playground starts the exact version (1.0m)
+  ✘   4 [composer-experimental] › e2e/composer-v6d.spec.ts:144:3 › V6d, criterion 13: Agents in the shell › 13: a version agents can't use yet keeps its reasons and opens in Compositions, at its Publish panel (6.8s)
+  ✘   5 [composer-experimental] › e2e/composer-v6d.spec.ts:159:3 › V6d, criterion 13: Agents in the shell › 13: Agents and the Playground say Compositions, never Library (1.7s)
+  ✘   6 [composer-experimental] › e2e/composer-v6d.spec.ts:179:3 › V6d, criterion 14: the Agents cards draw with the shared Thumbnail › 14: inert, hidden, quiet, no dialog semantics; near view only, at most four at once; drawing moves nothing (24.3s)
+  ✘   7 [composer-experimental] › e2e/composer-v6d.spec.ts:206:3 › V6d, criterion 14: the Agents cards draw with the shared Thumbnail › 14: at 390 px, only the pictures near view are mounted (21.6s)
+  ✘   8 [composer-experimental] › e2e/composer-v6d.spec.ts:220:3 › V6d, criterion 19: one h1 per sample page, the toolbar's title › 19: Compositions, the Playground and Agents each have one h1, the toolbar's title, and no heading repeats a place (1.6s)
+  ✓   9 [composer-experimental] › e2e/composer-v6d.spec.ts:251:5 › V6d, criteria 12 and 26: widths and appearances › 12 at 1440 px: Agents and the Playground scroll no sideways; on a phone every Agents control is 44 px (1.7s)
+  ✓  10 [composer-experimental] › e2e/composer-v6d.spec.ts:251:5 › V6d, criteria 12 and 26: widths and appearances › 12 at 1024 px: Agents and the Playground scroll no sideways; on a phone every Agents control is 44 px (1.6s)
+  ✓  11 [composer-experimental] › e2e/composer-v6d.spec.ts:251:5 › V6d, criteria 12 and 26: widths and appearances › 12 at 820 px: Agents and the Playground scroll no sideways; on a phone every Agents control is 44 px (2.0s)
+  ✘  12 [composer-experimental] › e2e/composer-v6d.spec.ts:251:5 › V6d, criteria 12 and 26: widths and appearances › 12 at 390 px: Agents and the Playground scroll no sideways; on a phone every Agents control is 44 px (1.8s)
+  ✘  13 [composer-experimental] › e2e/composer-v6d.spec.ts:272:7 › V6d, criteria 12 and 26: widths and appearances › 26 in dark at 1440 px: axe passes on Agents (with a resolution and More open) and the Playground (21.7s)
+  ✘  14 [composer-experimental] › e2e/composer-v6d.spec.ts:272:7 › V6d, criteria 12 and 26: widths and appearances › 26 in dark at 390 px: axe passes on Agents (with a resolution and More open) and the Playground (21.8s)
+  ✘  15 [composer-experimental] › e2e/composer-v6d.spec.ts:272:7 › V6d, criteria 12 and 26: widths and appearances › 26 in light at 1440 px: axe passes on Agents (with a resolution and More open) and the Playground (22.4s)
+  ✘  16 [composer-experimental] › e2e/composer-v6d.spec.ts:272:7 › V6d, criteria 12 and 26: widths and appearances › 26 in light at 390 px: axe passes on Agents (with a resolution and More open) and the Playground (22.5s)
+    Error: expect(locator).toHaveText(expected) failed
+    Error: expect(locator).toHaveText(expected) failed
+    Error: expect(locator).toHaveText(expected) failed
+    Error: expect(locator).toHaveAttribute(expected) failed
+    Error: expect(locator).toHaveAttribute(expected) failed
+    Error: expect(locator).toHaveAttribute(expected) failed
+    Error: expect(locator).toHaveAttribute(expected) failed
+    Error: expect(locator).toHaveAttribute(expected) failed
+    Error: expect(locator).toHaveAttribute(expected) failed
+  13 failed
+  3 passed (3.9m)
