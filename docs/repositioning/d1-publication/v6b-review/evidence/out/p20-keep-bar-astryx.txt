@@ -1,0 +1,18 @@
+
+[640×512 astryx light] bar {"t":552,"b":612,"l":16,"r":624} pos=static/static inView=false | art {"t":199,"b":535,"l":16,"r":624} visible above bar=313px (61%) | toast {"t":373,"b":435,"l":200,"r":440} | docH 612 sideways 0
+   buttons: Try again 88×40 | Discard 79×40 | Keep screen 110×40
+   focus walk: 3 controls, 1 covered/off-screen {"tag":"BUTTON:Create account","t":371,"b":403,"barT":452,"barB":512,"under":false,"off":false,"hitOk":false}
+   at the end: art bottom 435 bar top 452 → last content clear of the bar
+   axe: no violations
+
+[390×844 astryx light] bar {"t":582,"b":692,"l":16,"r":374} pos=static/sticky inView=true | art {"t":217,"b":565,"l":16,"r":374} visible above bar=348px (41%) | toast {"t":655,"b":717,"l":75,"r":315} | docH 844 sideways 0
+   buttons: Try again 107×44 | Discard 98×44 | Keep screen 129×44
+   focus walk: 3 controls, 0 covered/off-screen 
+   at the end: art bottom 565 bar top 582 → last content clear of the bar
+   axe: no violations
+
+[1440×900 astryx light] bar {"t":520,"b":580,"l":310,"r":1070} pos=static/sticky inView=true | art {"t":151,"b":503,"l":310,"r":1070} visible above bar=352px (39%) | toast {"t":761,"b":823,"l":1175,"r":1416} | docH 900 sideways 0
+   buttons: Try again 88×40 | Discard 79×40 | Keep screen 110×40
+   focus walk: 3 controls, 0 covered/off-screen 
+   at the end: art bottom 503 bar top 520 → last content clear of the bar
+   axe: no violations

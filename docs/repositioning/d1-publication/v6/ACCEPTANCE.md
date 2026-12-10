@@ -71,6 +71,7 @@ All in [V6.0.md](V6.0.md); the baseline text is at `c74875d`.
 | 17 | The sequence and the review policy as approved |
 | 3.2 (M1, after the V6b review) | Try again repeats the operation that made the draft, never removes a draft that passed, and keeps both when both pass; an arrival takes no focus from the designer and is announced instead; rows say which try and which change; the Inspector names a change's source; Ask for a change on every draft that passed |
 | 13 and 14 (M1) | Criterion 29 and its test restated as above |
+| 16 (after #180's merge) | Row 3 of the performance watch, with a focused local calibration; the range, limits and counts unchanged |
 
 ## 4. V6a, as authorized
 
@@ -184,3 +185,75 @@ integration with the usual main CI and production checks; B1 before V6c builds o
 through their gates; B3 to B6 and the refinements closed before V6's final acceptance. V6c's feature work does not
 begin until #180 is accepted and integrated. No C5c or F2 implementation, authority change, paid inference, public
 activation or recruitment.
+
+## 8. V6b integrated; M1 accepted; B1 authorized
+
+The owner accepted the targeted independent review of M1 and the retry's focus
+([../v6b-m1-review/REVIEW.md](../v6b-m1-review/REVIEW.md), `6ca47fb` on `claude/af-composer-d1-critique-kt764z`)
+**without conditions**. M1 is closed and no merge blocker remained. The accepted targets were #180 at
+`58842760483d40f7e8c28ba465af221c99a1c8b0`, CI run 48401376086.
+
+**The reviews, preserved.** The M1 review is in [../v6b-m1-review/](../v6b-m1-review/) with its provenance. The raw
+outputs the two earlier reviews' commits had lost (`.gitignore` ignores every `out/` directory) were recovered in
+`bace600` on the review branch and are brought unchanged into [../v5-final-review/](../v5-final-review/) (19 files) and
+[../v6b-review/](../v6b-review/) (24 files). Every brought blob equals `bace600`'s, the M1 review's equal `6ca47fb`'s,
+and each review's `SHA256SUMS` verifies in full: 49, 96 and 28 files. This travels in B1's first documentation commit
+(`e167691`), so the accepted head was not changed.
+
+**The merge.** #180 merged by merge commit `28cf4cb365fdb1f068fa9ffccde0872115c8db87`, whose tree equals the accepted
+head's.
+
+**Main CI on the merge commit** (run [48443101359](https://github.com/aestheticfunction/dspack-studio/actions/runs/48443101359); excerpt in [evidence/v6b-merge-main-ci.txt](evidence/v6b-merge-main-ci.txt)):
+
+| Job | Result |
+|---|---|
+| `test` | Succeeded, none flaky. Unit tests in every package (composer-core 949; the authority 418 passed, 3 skipped). The replay suite 109 passed, 4 skipped; the smoke configuration (the default build) 81 of 81; agent mode 82; the experimental suite 640 passed, 3 skipped; the local demonstration 56. `check-default-artifact`: "30 files clean of 98 markers". The same counts as the accepted head's run |
+| `protocol-p0` | Succeeded |
+| `production-hosted-ai-off` | Succeeded |
+| Workers Builds (`dspack-studio-composer`) | Succeeded |
+| The V5 budget | Counts exactly 6 / 12 and 6 / 20. Strip **1.09**, inside its range. Overview **1.76**, outside its watch range (1.40 to 1.70) and under its 2.1 limit: row 3 of the performance watch ([V6.0.md](V6.0.md), section 16), with a focused local calibration and no extra CI run |
+
+**Production.** The normal automatic deployment of the default Composer. Every check was read-only; nothing was changed
+in Cloudflare.
+
+| Check | Result |
+|---|---|
+| Deployment | One new deployment, `aee55783-9abf-41e2-a369-46b106e9dce5` (2026-12-10 00:50 UTC), serving version `ec5767d2-6ee3-4bb3-913a-e1576989a835` at 100%, triggered by its upload. The previous, `4cf78f9f`, was V6a's ([evidence/v6b-merge-production-cloudflare.txt](evidence/v6b-merge-production-cloudflare.txt)) |
+| `HOSTED_AI` | `"off"` (plain text) on the active version, as is `BETA_OPERATOR_LOG` |
+| Hosted generation | Unavailable: `/api/models` answers `{"models":["scripted"]}` |
+| What production serves | The page and every file it loads, compared with a default build of the merge commit's tree ([evidence/v6b-merge-production-served.txt](evidence/v6b-merge-production-served.txt)). 17 of 20 files are byte-identical. The page differs by its build id. Two chunks are named differently, with the same sizes as the local ones: the page chunk loads the same module (46145) under a different entry id, and `main-app` differs in one module id. This is the build-dependent difference recorded since D1.1b |
+| Default artifact | "30 files clean of 98 markers" on the default build; "20 files clean of 98 markers" over the files production serves |
+| Local-only artifact | CI's isolation step on the merge commit: the local-only artifact carries all four runner markers and the deployable experimental artifact none. The local demonstration passed 56 of 56. The local-only artifact is never deployed |
+| Existing production corrections | F1's containment and #178's dialog and button rendering specs, read-only against the deployed site: 17 of 17 ([evidence/v6b-merge-production-corrections.txt](evidence/v6b-merge-production-corrections.txt)) |
+| Production smoke | 31 passed, 1 failed: the clean-load test, with one console error, `net::ERR_TUNNEL_CONNECTION_FAILED`, from the Cloudflare Web Analytics beacon, which this session's egress proxy refuses ([evidence/v6b-merge-production-smoke.txt](evidence/v6b-merge-production-smoke.txt)). It is the accepted environmental exception ([../d11b/ACCEPTANCE.md](../d11b/ACCEPTANCE.md), section 3). Nothing was widened to hide it |
+| No authority | No authority Worker (the scripts are `af-site`, `dspack-studio`, `dspack-studio-composer` and `regular-superhero`), no D1 database, no authority Durable Object namespace (the one namespace is `af-site`'s), no Workers route. The active version's bindings are `AI`, `ASSETS`, `BETA_OPERATOR_LOG`, `HOSTED_AI` and `PROPOSE_RATE_LIMIT` |
+
+The experimental workspace was not activated publicly, and no authority was deployed.
+
+**M1's six refinements, accepted as non-blocking** (the review's section 7):
+
+| | Refinement | Where |
+|---|---|---|
+| R1 | Keep the try number and the settling information on the draft's own record, not in Build's page state, so alternate drafts stay told apart after leaving Build and returning; show the selected try on the stage and in the Inspector | With B5 (names), within V6 |
+| R4 | Tell same-named source drafts apart, without a version history | With B5 |
+| R2 | Decide whether the designer is still waiting by intentional interaction, not by DOM focus alone; never switch the draft under an open dialog or Inspector sheet; keep selection, text, scroll and editing context | The V6 close, with the deferred-focus correction |
+| R3 | Repeated identical outcomes can be announced again; visible, unintrusive completion feedback on phones | The V6 close |
+| R6 | Replacing a refused draft is consistent and never destroys active work | The V6 close |
+| R5 | A retried first request reuses its original planning context, without another planning call or a mismatched restatement; a regression test with a synthetic planner that would answer differently the second time | Within the remaining V6 work |
+
+**WebKit.** This environment has Chromium only; WebKit is not installed, and installing it is not authorized. R2's
+WebKit check therefore stays an explicit browser-verification requirement for the V6 close, and is not reported as
+verified.
+
+**The rest of V6 keeps its scope** (section 7): B3 to B6, the first visit's hierarchy, refusal explanations, the
+toast's placement (never over a focused control, an Inspector field or Keep / Discard) and the accessibility
+refinements, batched into the remaining increments without a review cycle each. B2's `x-source` provenance stays a
+separate correction after V6, before the conversion and Pilot A's save and restore.
+
+**B1, authorized.** The compact responsive toolbar, as section 7 describes it, with the 176 px fallback for Edit
+available if the compact row compromises readability or discoverability. Before-and-after measurements and screens are
+required; no independent review unless a material concern arises. B1 is recorded in [B1.md](B1.md).
+
+**The sequence:** #180 integrated and verified (above); B1 as a bounded, separately identifiable correction, with
+exact-head CI and the owner's acceptance; then V6c, which does not begin before B1 is accepted and integrated; then V6d,
+V6e and the close through their gates. No F2, C5c, conversion, portability or authority implementation.

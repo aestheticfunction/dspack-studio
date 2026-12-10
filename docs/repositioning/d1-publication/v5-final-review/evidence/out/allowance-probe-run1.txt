@@ -1,0 +1,42 @@
+
+Running 6 tests using 1 worker
+
+ALLOWANCE P1 named: {"elements":879,"changes":203,"unsettled":[]}
+ALLOWANCE P1 plain: {"elements":879,"changes":203,"unsettled":[]}
+  ✓  1 [probe] › e2e/tmp-r15/allowance.spec.ts:25:1 › P1: as shipped, with and without the name: the same comparison (6.5s)
+ALLOWANCE P2 changes on the list: [{"path":"div>aside#bw-list>details#bw-examples>ul","props":["block-size","border-block-end-color","border-block-start-color","border-bottom-color","border-inline-end-color","border-inline-start-color","border-left-color","border-right-color","border-top-color","color","column-rule-color","height","outline-color","perspective-origin","row-rule-color","text-decoration-color","text-emphasis-color","transform-origin","-webkit-text-fill-color","-webkit-text-stroke-color"]},{"path":"aside#bw-list>details#bw-examples>ul>li","props":["border-block-end-color","border-block-start-color","border-bottom-color","border-inline-end-color","border-inline-start-color","bord
+ALLOWANCE P2 unsettled: []
+  ✘  2 [probe] › e2e/tmp-r15/allowance.spec.ts:36:1 › P2: a cascade change on the named list itself is still counted when the list is still (4.1s)
+ALLOWANCE P3 unsettled: [{"path":"div>aside#bw-list>details#bw-examples>ul","named":true,"props":["block-size","height","perspective-origin","transform-origin"],"excluded":["block-size","height","perspective-origin","transform-origin"]}]
+ALLOWANCE P3 changes on the list: [{"props":["border-block-end-color","border-block-start-color","border-bottom-color","border-inline-end-color","border-inline-start-color","border-left-color","border-right-color","border-top-color","color","column-rule-color","outline-color","row-rule-color","text-decoration-color","text-emphasis-color","-webkit-text-fill-color","-webkit-text-stroke-color"]},{"props":["border-block-end-color","border-block-start-color","border-bottom-color","border-inline-end-color","border-inline-start-color","border-left-color","border-right-color","border-top-color","color","column-rule-color","outline-color","row-rule-color","text-decoration-color","text-emphasis-color"
+ALLOWANCE P3 changes on New…: [{"props":["letter-spacing"]}]
+  ✓  3 [probe] › e2e/tmp-r15/allowance.spec.ts:48:1 › P3: the list's height moving on its own, as on CI: only that is left out; a cascade change beside it is counted (3.9s)
+ALLOWANCE P4 error: "compareWithOrder: 1 element(s) moved on its own between the two reads of the shipped order. Only an element named in opts.moving may, and only its size or position:\n  div>aside#bw-list>details#bw-examples>ul: block-size: 38px -> 52px -> 66px; height: 38px -> 5"
+  ✓  4 [probe] › e2e/tmp-r15/allowance.spec.ts:61:1 › P4: without the name, the same moving height is refused (4.1s)
+ALLOWANCE P5 error: "compareWithOrder: 1 element(s) moved on its own between the two reads of the shipped order. Only an element named in opts.moving may, and only its size or position:\n  div>aside#bw-list>details#bw-examples>ul (named as moving): opacity: 0.24 -> 0.26 -> 0.28"
+  ✓  5 [probe] › e2e/tmp-r15/allowance.spec.ts:68:1 › P5: named, but something other than its size or position moves: refused (4.0s)
+ALLOWANCE P6 error: "compareWithOrder: 2 element(s) moved on its own between the two reads of the shipped order. Only an element named in opts.moving may, and only its size or position:\n  div#build-frame>div>aside#bw-list>div: block-size: 45px -> 51px -> 57px; height: 45px -> 51px"
+  ✓  6 [probe] › e2e/tmp-r15/allowance.spec.ts:75:1 › P6: named, and another element moves: refused (3.9s)
+
+
+  1) [probe] › e2e/tmp-r15/allowance.spec.ts:36:1 › P2: a cascade change on the named list itself is still counted when the list is still 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      41 |   say("P2 changes on the list", mine.map((m) => ({ path: m.path.slice(-60), props: m.props })));
+      42 |   say("P2 unsettled", c.unsettled);
+    > 43 |   expect(mine.some((m) => m.props.includes("color") && m.props.includes("padding-top") && m.props.includes("height"))).toBe(true);
+         |                                                                                                                        ^
+      44 |   // and the real spec's last assertion would fail on it
+      45 |   expect(c.changes.filter((x) => x.scope !== "shadcn" && !followsCanvas(x)).length).toBeGreaterThan(0);
+      46 | });
+        at /home/user/dspack-studio/e2e/tmp-r15/allowance.spec.ts:43:120
+
+    Error Context: test-results/allowance-P2-a-cascade-cha-fa999-nted-when-the-list-is-still-probe/error-context.md
+
+  1 failed
+    [probe] › e2e/tmp-r15/allowance.spec.ts:36:1 › P2: a cascade change on the named list itself is still counted when the list is still 
+  5 passed (27.9s)

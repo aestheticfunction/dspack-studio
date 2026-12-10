@@ -21,6 +21,7 @@
  * announced; the toolbar's switch is the only way in and out (workspace.tsx).
  */
 import { useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
+import { createPortal } from "react-dom";
 import type { Flow } from "@dspack-studio/composer-core";
 import type { ShownPress } from "@dspack-studio/shadcn-form-renderers";
 import { useComposer } from "../../../app/state";
@@ -50,6 +51,14 @@ export interface JourneyStageProps {
   /** V6b: drafting a waiting step's screen; absent with no model, where a step's screen is chosen instead. */
   onBuildForStep?: (flowId: string, stepId: string, sentence: string) => void;
   onOpenScreen: (id: string) => void;
+  /**
+   * B1: where a compact toolbar shows the step line. The step's heading (Edit's step line, Walk through's step) is drawn
+   * there instead of above the artboard: still a heading, still the one keyboard progression moves focus to.
+   */
+  lineSlot?: HTMLElement | null;
+  /** B1: whether Walk through's introduction is shown (the workspace's label shows and hides it), and its id. */
+  intro: boolean;
+  introId: string;
 }
 
 type OverviewAs = "cards" | "outline";
@@ -60,9 +69,6 @@ const overviewScroll = new Map<string, number>();
 /** Focus an element once the next frame has drawn it. */
 const focusSoon = (find: () => HTMLElement | null | undefined) => requestAnimationFrame(() => requestAnimationFrame(() => find()?.focus()));
 
-/** Whether Walk through's full sentence has been said in this session: it is said once, on first entry. */
-let walkIntroSaid = false;
-
 /** What a press in Walk through says when it does not move the step on. */
 type WalkNote = { kind: "press"; words: string } | { kind: "shown"; press: ShownPress };
 
@@ -72,7 +78,7 @@ const sentName = (action: unknown): string | null => {
   return typeof name === "string" && name ? name : null;
 };
 
-export function JourneyStage({ journey, at, onSelectStep, screens, registryId, stop, setStop, mode, setMode, onBuildForStep, onOpenScreen }: JourneyStageProps) {
+export function JourneyStage({ journey, at, onSelectStep, screens, registryId, stop, setStop, mode, setMode, onBuildForStep, onOpenScreen, lineSlot, intro, introId }: JourneyStageProps) {
   const { flows, saveFlows, activeProject } = useComposer();
   const ids = useId();
   const optionId = (where: "strip" | "overview", i: number) => `${ids}-${where}-${i}`;
@@ -124,7 +130,6 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
   const [ended, setEnded] = useState(false);
   const [note, setNote] = useState<WalkNote | null>(null);
   const [announce, setAnnounce] = useState("");
-  const [intro, setIntro] = useState(false);
   // Each visit to a step draws it afresh: nothing typed or chosen is kept between steps, or on Start over.
   const [visit, setVisit] = useState(0);
   const walkHead = useRef<HTMLHeadingElement>(null);
@@ -133,7 +138,8 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
   const actionSeen = useRef(false);
   const pressedWords = useRef<string | null>(null);
 
-  // Entering puts focus on the step's heading; the full sentence is said the first time only. Leaving clears the walk.
+  // Entering puts focus on the step's heading (the workspace shows the introduction the first time only). Leaving
+  // clears the walk.
   const enteredOnce = useRef(false);
   useLayoutEffect(() => {
     if (!walking && !enteredOnce.current) return;
@@ -141,12 +147,7 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
     setEnded(false);
     setNote(null);
     setAnnounce("");
-    if (!walking) {
-      setIntro(false);
-      return;
-    }
-    setIntro(!walkIntroSaid);
-    walkIntroSaid = true;
+    if (!walking) return;
     setVisit((v) => v + 1);
     focusSoon(() => walkHead.current);
   }, [walking]);
@@ -248,7 +249,6 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
 
   if (walking) {
     const first = index === 0;
-    const introId = `${ids}-walk-intro`;
     return (
       <div ref={root} className="bw-journey bw-walk" data-testid="bw-journey" data-mode="walk" data-state={ended ? "end" : state}>
         <div ref={main} className="bw-journey__main" data-testid="bw-walk">
@@ -279,19 +279,32 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
             </section>
           ) : (
             <>
-              <div className="bw-line">
-                <h2 ref={walkHead} className="bw-line__head" tabIndex={-1} aria-describedby={intro ? introId : undefined} data-testid="bw-walk-heading">
-                  <span className="bw-line__what">
-                    Step {index + 1}
-                    <span className="bw-sr"> of {total},</span>
-                  </span>
-                  <span className="bw-line__what" aria-hidden="true">
-                    ·
-                  </span>
-                  <span className="bw-line__name">{name}</span>
-                </h2>
-                {state === "ready" && sentence && <p className="bw-line__sentence">{sentence}</p>}
-              </div>
+              {(() => {
+                const heading = (
+                  <h2 ref={walkHead} className="bw-line__head" tabIndex={-1} aria-describedby={intro ? introId : undefined} data-testid="bw-walk-heading">
+                    <span className="bw-line__what">
+                      Step {index + 1}
+                      <span className="bw-sr"> of {total},</span>
+                    </span>{" "}
+                    <span className="bw-line__what" aria-hidden="true">
+                      ·
+                    </span>{" "}
+                    <span className="bw-line__name">{name}</span>
+                  </h2>
+                );
+                const said = state === "ready" && sentence;
+                return (
+                  <>
+                    {lineSlot && createPortal(heading, lineSlot)}
+                    {(!lineSlot || said) && (
+                      <div className="bw-line">
+                        {!lineSlot && heading}
+                        {said && <p className="bw-line__sentence">{sentence}</p>}
+                      </div>
+                    )}
+                  </>
+                );
+              })()}
               {state === "ready" && screen ? (
                 <div ref={setPressArea} onClickCapture={(e) => onPressCapture(e.target as HTMLElement)}>
                   <Artboard key={`${step.id}-${visit}`} drawn={screen.drawn} registryId={registryId} name={screen.name} width={560} operable onAction={(a) => walkOnNow.current(sentName(a))} />
@@ -359,24 +372,53 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
     </button>
   );
 
+  // The step line. B1: in a compact toolbar it is drawn there as "3/3  Customer order detail", the count always shown
+  // and as short as it can be, so the step's title keeps the room (on a 360 px phone, "3 of 3 · " left the title's first
+  // twelve characters no margin, and none at all in the fallback faces). Its text stays "Step 3 of 3 Customer order
+  // detail", as on the stage.
+  const stepLine = lineSlot ? (
+    <h2 ref={line} className="bw-line__head" tabIndex={-1} data-testid="bw-step-line">
+      <span className="bw-line__what bw-line__count">
+        <span aria-hidden="true">
+          {index + 1}/{total}
+        </span>
+        <span className="bw-sr">
+          Step {index + 1} of {total}
+        </span>
+      </span>{" "}
+      <span className="bw-line__name">{name}</span>
+      {own && screen && (
+        <>
+          {" "}
+          <span className="bw-line__screen bw-sr">{screen.name}</span>
+        </>
+      )}
+    </h2>
+  ) : (
+    <h2 ref={line} className="bw-line__head" tabIndex={-1} data-testid="bw-step-line">
+      {/* On Screen the position is in the fold below; the heading keeps it for assistive technology. */}
+      <span className={stop === "screen" ? "bw-line__what bw-sr" : "bw-line__what"}>
+        Step {index + 1} of {total}
+      </span>{" "}
+      <span className="bw-line__name">{name}</span>
+      {own && screen && (
+        <>
+          {" "}
+          <span className="bw-line__screen">{screen.name}</span>
+        </>
+      )}
+    </h2>
+  );
+
   const board = (
     <>
-      <div className="bw-line">
-        <h2 ref={line} className="bw-line__head" tabIndex={-1} data-testid="bw-step-line">
-          {/* On Screen the position is in the fold below; the heading keeps it for assistive technology. */}
-          <span className={stop === "screen" ? "bw-line__what bw-sr" : "bw-line__what"}>
-            Step {index + 1} of {total}
-          </span>{" "}
-          <span className="bw-line__name">{name}</span>
-          {own && screen && (
-            <>
-              {" "}
-              <span className="bw-line__screen">{screen.name}</span>
-            </>
-          )}
-        </h2>
-        {sentence && <p className="bw-line__sentence">{sentence}</p>}
-      </div>
+      {lineSlot && createPortal(stepLine, lineSlot)}
+      {(!lineSlot || sentence) && (
+        <div className="bw-line">
+          {!lineSlot && stepLine}
+          {sentence && <p className="bw-line__sentence">{sentence}</p>}
+        </div>
+      )}
       {state === "ready" && screen && <Artboard drawn={screen.drawn} registryId={registryId} name={screen.name} width={width} />}
       {state === "refused" && screen && (
         <Artboard drawn={screen.drawn} registryId={registryId} name={screen.name} width={width}>

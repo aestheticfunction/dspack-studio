@@ -1,0 +1,120 @@
+== 1440x900 a2ui 0.9.1
+  Overview {"sideways":0,"stageOver":0,"boards":0,"drawn":"","thumbs":13,"line":"","empty":0}
+  Storyboard {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":13,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  Screen {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":7,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  strip End {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":13,"line":"Step 6 of 6 Delete account","empty":0}
+  strip Home {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":13,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  walk 1 {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 1 of 6,·Invite a teammate","empty":0}
+  walk after Send {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 2 of 6,·Notification settings","empty":0}
+  walk last {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 6 of 6,·Delete account","empty":0}
+  after Escape {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":13,"line":"Step 6 of 6 Delete account","empty":0}
+  mode edit pressed=true focus=bw-mode-edit "Edit" top=114 bottom=146 vh=900 inView=true
+  errors: 0
+== 1024x768 a2ui 0.9.1
+  Overview {"sideways":0,"stageOver":0,"boards":0,"drawn":"","thumbs":7,"line":"","empty":0}
+  Storyboard {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":6,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  Screen {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":1,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  strip End {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":6,"line":"Step 6 of 6 Delete account","empty":0}
+  strip Home {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":6,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  walk 1 {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 1 of 6,·Invite a teammate","empty":0}
+  walk after Send {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 2 of 6,·Notification settings","empty":0}
+  walk last {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 6 of 6,·Delete account","empty":0}
+  after Escape {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":6,"line":"Step 6 of 6 Delete account","empty":0}
+  mode edit pressed=true focus=bw-mode-edit "Edit" top=114 bottom=146 vh=768 inView=true
+  errors: 0
+== 820x1180 a2ui 0.9.1
+  Overview {"sideways":0,"stageOver":0,"boards":0,"drawn":"","thumbs":6,"line":"","empty":0}
+  Storyboard {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":6,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  Screen {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  strip End {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":6,"line":"Step 6 of 6 Delete account","empty":0}
+  strip Home {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":6,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  walk 1 {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 1 of 6,·Invite a teammate","empty":0}
+  walk after Send {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 2 of 6,·Notification settings","empty":0}
+  walk last {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 6 of 6,·Delete account","empty":0}
+  after Escape {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":6,"line":"Step 6 of 6 Delete account","empty":0}
+  mode edit pressed=true focus=bw-mode-edit "Edit" top=152 bottom=196 vh=1180 inView=true
+  errors: 0
+== 390x844 a2ui 0.9.1
+  Overview {"sideways":0,"stageOver":0,"boards":0,"drawn":"","thumbs":6,"line":"","empty":0}
+  Storyboard {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":3,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  Screen {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  strip End {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":3,"line":"Step 6 of 6 Delete account","empty":0}
+  strip Home {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":3,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  walk 1 {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 1 of 6,·Invite a teammate","empty":0}
+  walk after Send {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 2 of 6,·Notification settings","empty":0}
+  walk last {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 6 of 6,·Delete account","empty":0}
+  after Escape {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":3,"line":"Step 6 of 6 Delete account","empty":0}
+  mode edit pressed=true focus=bw-mode-edit "Edit" top=169 bottom=213 vh=844 inView=true
+  errors: 0
+== 320x640 a2ui 0.9.1
+  Overview {"sideways":0,"stageOver":0,"boards":0,"drawn":"","thumbs":6,"line":"","empty":0}
+  Storyboard {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":3,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  Screen {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  strip End {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":3,"line":"Step 6 of 6 Delete account","empty":0}
+  strip Home {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":3,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  walk 1 {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 1 of 6,·Invite a teammate","empty":0}
+  walk after Send {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 2 of 6,·Notification settings","empty":0}
+  walk last {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 6 of 6,·Delete account","empty":0}
+  after Escape {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":3,"line":"Step 6 of 6 Delete account","empty":0}
+  mode edit pressed=true focus=bw-mode-edit "Edit" top=189 bottom=233 vh=640 inView=true
+  errors: 0
+== 1440x900 a2ui 1.0
+  Overview {"sideways":0,"stageOver":0,"boards":0,"drawn":"","thumbs":13,"line":"","empty":0}
+  Storyboard {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":13,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  Screen {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":7,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  strip End {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":13,"line":"Step 6 of 6 Delete account","empty":0}
+  strip Home {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":13,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  walk 1 {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 1 of 6,·Invite a teammate","empty":0}
+  walk after Send {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 2 of 6,·Notification settings","empty":0}
+  walk last {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 6 of 6,·Delete account","empty":0}
+  after Escape {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":13,"line":"Step 6 of 6 Delete account","empty":0}
+  mode edit pressed=true focus=bw-mode-edit "Edit" top=114 bottom=146 vh=900 inView=true
+  errors: 0
+== 1024x768 a2ui 1.0
+  Overview {"sideways":0,"stageOver":0,"boards":0,"drawn":"","thumbs":7,"line":"","empty":0}
+  Storyboard {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":6,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  Screen {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":1,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  strip End {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":6,"line":"Step 6 of 6 Delete account","empty":0}
+  strip Home {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":6,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  walk 1 {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 1 of 6,·Invite a teammate","empty":0}
+  walk after Send {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 2 of 6,·Notification settings","empty":0}
+  walk last {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 6 of 6,·Delete account","empty":0}
+  after Escape {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":6,"line":"Step 6 of 6 Delete account","empty":0}
+  mode edit pressed=true focus=bw-mode-edit "Edit" top=114 bottom=146 vh=768 inView=true
+  errors: 0
+== 820x1180 a2ui 1.0
+  Overview {"sideways":0,"stageOver":0,"boards":0,"drawn":"","thumbs":6,"line":"","empty":0}
+  Storyboard {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":6,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  Screen {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  strip End {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":6,"line":"Step 6 of 6 Delete account","empty":0}
+  strip Home {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":6,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  walk 1 {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 1 of 6,·Invite a teammate","empty":0}
+  walk after Send {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 2 of 6,·Notification settings","empty":0}
+  walk last {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 6 of 6,·Delete account","empty":0}
+  after Escape {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":6,"line":"Step 6 of 6 Delete account","empty":0}
+  mode edit pressed=true focus=bw-mode-edit "Edit" top=152 bottom=196 vh=1180 inView=true
+  errors: 0
+== 390x844 a2ui 1.0
+  Overview {"sideways":0,"stageOver":0,"boards":0,"drawn":"","thumbs":6,"line":"","empty":0}
+  Storyboard {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":3,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  Screen {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  strip End {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":3,"line":"Step 6 of 6 Delete account","empty":0}
+  strip Home {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":3,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  walk 1 {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 1 of 6,·Invite a teammate","empty":0}
+  walk after Send {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 2 of 6,·Notification settings","empty":0}
+  walk last {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 6 of 6,·Delete account","empty":0}
+  after Escape {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":3,"line":"Step 6 of 6 Delete account","empty":0}
+  mode edit pressed=true focus=bw-mode-edit "Edit" top=169 bottom=213 vh=844 inView=true
+  errors: 0
+== 320x640 a2ui 1.0
+  Overview {"sideways":0,"stageOver":0,"boards":0,"drawn":"","thumbs":6,"line":"","empty":0}
+  Storyboard {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":3,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  Screen {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  strip End {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":3,"line":"Step 6 of 6 Delete account","empty":0}
+  strip Home {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":3,"line":"Step 1 of 6 Invite a teammate","empty":0}
+  walk 1 {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 1 of 6,·Invite a teammate","empty":0}
+  walk after Send {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 2 of 6,·Notification settings","empty":0}
+  walk last {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":0,"line":"Step 6 of 6,·Delete account","empty":0}
+  after Escape {"sideways":0,"stageOver":0,"boards":1,"drawn":"native","thumbs":3,"line":"Step 6 of 6 Delete account","empty":0}
+  mode edit pressed=true focus=bw-mode-edit "Edit" top=189 bottom=233 vh=640 inView=true
+  errors: 0

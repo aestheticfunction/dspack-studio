@@ -1,0 +1,124 @@
+
+== 01. Try again settles while: typing the name in the Inspector
+   before arrival: focus bw-draft-name <input> value="Expense cla" | selected bw-unkept-1 | stage build-turn-1 | title "Expense cla / Draft · not kept" | rows #1  | dialog none | stage scroll 70
+      live: ""
+   after arrival, then typed "im": focus bw-draft-name <input> value="Expense claim" | selected bw-unkept-1 | stage build-turn-1 | title "Expense claim / Draft · not kept" | rows #2 [Try 2] #1  | dialog none | stage scroll 70
+      live: "Another draft of “Expense cla” is ready: try 2. It is listed under Drafts, not kept."
+   name field: "Expense claim"
+
+== 02. Try again settles while: typing in a field of the draft
+   before arrival: focus build-canvas-1 <input> value="Acme" | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | rows #1  | dialog none | stage scroll 70
+      live: ""
+   after arrival, then typed " Ltd": focus build-canvas-1 <input> value="Acme Ltd" | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | rows #2 [Try 2] #1  | dialog none | stage scroll 70
+      live: "Another draft of “Expense report for approval” is ready: try 2. It is listed under Drafts, not kept."
+   field: "Acme Ltd"
+
+== 03. Try again settles while: focus on New…
+   before arrival: focus bw-new <button> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | rows #1  | dialog none | stage scroll 70
+      live: ""
+   after arrival: focus bw-new <button> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | rows #2 [Try 2] #1  | dialog none | stage scroll 70
+      live: "Another draft of “Expense report for approval” is ready: try 2. It is listed under Drafts, not kept."
+
+== 04. Try again settles while: another draft selected
+   before arrival (draft 1 chosen; Try again was pressed on draft 2): focus bw-unkept-1 <button> | selected bw-unkept-1 | stage build-turn-1 | title "Settings for which notifications I get / Draft · not kept" | rows #2  #1  | dialog none | stage scroll 0
+      live: ""
+   after arrival: focus build-turn-1 <article> | selected bw-unkept-1 | stage build-turn-1 | title "Settings for which notifications I get / Draft · not kept" | rows #3 [Try 2] #2  #1  | dialog none | stage scroll 0
+      live: "Another draft of “Expense report for approval” is ready: try 2. It is listed under Drafts, not kept."
+
+== 05. Try again settles while: an example selected
+   before arrival: focus bw-example-ex.order-detail-summary <button> | selected bw-example-ex.order-detail-summary | stage (no draft on stage) | title "Customer order detail / Example" | rows #1  | dialog none | stage scroll 0
+      live: ""
+   after arrival: focus bw-title <h1> | selected bw-example-ex.order-detail-summary | stage (no draft on stage) | title "Customer order detail / Example" | rows #2 [Try 2] #1  | dialog none | stage scroll 0
+      live: "Another draft of “Expense report for approval” is ready: try 2. It is listed under Drafts, not kept."
+
+== 06. Try again settles while: New… open, typing a request
+   before arrival: focus build-prompt <textarea> value="a list of" | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | rows #1  | dialog none | stage scroll 70
+      live: ""
+   after arrival, then typed more: focus build-prompt <textarea> value="a list of overdue invoices" | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | rows #2 [Try 2] #1  | dialog none | stage scroll 70
+      live: "Another draft of “Expense report for approval” is ready: try 2. It is listed under Drafts, not kept."
+   request box: "a list of overdue invoices"
+   after Escape: focus bw-new <button> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | rows #2 [Try 2] #1  | dialog none | stage scroll 70
+      live: "Another draft of “Expense report for approval” is ready: try 2. It is listed under Drafts, not kept."
+
+== 07. Try again settles while: typing in Ask for a change
+   before arrival: focus bw-change-prompt <textarea> value="make the title" | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | rows #1  | dialog none | stage scroll 70
+      live: ""
+   after arrival, then typed more: focus bw-change-prompt <textarea> value="make the title say Welcome" | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | rows #2 [Try 2] #1  | dialog none | stage scroll 70
+      live: "Another draft of “Expense report for approval” is ready: try 2. It is listed under Drafts, not kept."
+   change box: "make the title say Welcome"
+
+== 08. Try again settles while: gone to Compositions, then back
+   in Compositions: / | leave dialog: 0 | focus nav-compositions <button> "Compositions" top=6 bottom=50 vh=
+   after arrival, still in Compositions: heading "All compositions" | focus nav-compositions <button> "Compositions" top=6 bottom=50 vh= | draft live region present 0
+   back in Build: focus nav-build <button> | selected bw-unkept-1 | stage build-turn-1 | title "My expense form / Draft · not kept" | rows #2  #1  | dialog none | stage scroll 0
+      live: ""
+   row 1: My expense form
+   row 2: My expense form
+
+== 09. Try again settles while: focus nowhere: clicked the stage's empty margin, still on the draft
+   before arrival: focus build-turn-1 <article> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | rows #1  | dialog none | stage scroll 70
+      live: ""
+   after arrival: focus build-turn-1 <article> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | rows #2 [Try 2] #1  | dialog none | stage scroll 70
+      live: "Another draft of “Expense report for approval” is ready: try 2. It is listed under Drafts, not kept."
+
+== 10. Try again settles while: focus nowhere: reading the draft, clicked its text (and scrolled it)
+   before arrival: focus build-canvas-1 <input> value="" | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | rows #1  | dialog none | stage scroll 70
+      live: ""
+   after arrival: focus build-canvas-1 <input> value="" | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | rows #2 [Try 2] #1  | dialog none | stage scroll 70
+      live: "Another draft of “Expense report for approval” is ready: try 2. It is listed under Drafts, not kept."
+
+== 11. Try again settles while: focus nowhere after a later navigation: another draft chosen, then its text clicked
+   before arrival (draft 1 chosen, focus nowhere; Try again was pressed on draft 2): focus build-turn-1 <article> | selected bw-unkept-1 | stage build-turn-1 | title "Settings for which notifications I get / Draft · not kept" | rows #2  #1  | dialog none | stage scroll 0
+      live: ""
+   after arrival: focus build-turn-1 <article> | selected bw-unkept-1 | stage build-turn-1 | title "Settings for which notifications I get / Draft · not kept" | rows #3 [Try 2] #2  #1  | dialog none | stage scroll 0
+      live: "Another draft of “Expense report for approval” is ready: try 2. It is listed under Drafts, not kept."
+
+== 12. Try again settles while: still waiting: focus left on Try again, the draft scrolled
+   before arrival: focus bw-try-again <button> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | rows #1  | dialog none | stage scroll 70
+      live: ""
+   after arrival: focus build-turn-2 <article> | selected bw-unkept-2 | stage build-turn-2 | title "Expense report for approval / Draft · not kept" | rows #2 [Try 2] #1  | dialog none | stage scroll 0
+      live: ""
+
+== 13. Try again settles while: New… open, focus nowhere inside the dialog (its text clicked)
+   before arrival: focus build-new-dialog <div> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | rows #1  | dialog none | stage scroll 70
+      live: ""
+   after arrival: focus build-new-dialog <div> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | rows #2 [Try 2] #1  | dialog none | stage scroll 70
+      live: "Another draft of “Expense report for approval” is ready: try 2. It is listed under Drafts, not kept."
+   after Escape: focus bw-new <button> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | rows #2 [Try 2] #1  | dialog none | stage scroll 70
+      live: "Another draft of “Expense report for approval” is ready: try 2. It is listed under Drafts, not kept."
+
+== 14. Try again settles while: a retry that fails while another draft is selected
+   before arrival: focus bw-unkept-1 <button> | selected bw-unkept-1 | stage build-turn-1 | title "Settings for which notifications I get / Draft · not kept" | rows #2  #1  | dialog none | stage scroll 0
+      live: ""
+   after arrival: focus build-turn-1 <article> | selected bw-unkept-1 | stage build-turn-1 | title "Settings for which notifications I get / Draft · not kept" | rows #2  #1  | dialog none | stage scroll 0
+      live: "Trying again made nothing: the model could not make a screen this time. “Expense report for approval” is unchanged."
+   back on the draft that was retried: focus build-turn-2 <article> | selected bw-unkept-2 | stage build-turn-2 | title "Expense report for approval / Draft · not kept" | rows #2  #1  | dialog none | stage scroll 0
+      live: "Trying again made nothing: the model could not make a screen this time. “Expense report for approval” is unchanged."
+      note: Trying again made nothing: the model could not make a screen this time. This draft is unchanged.
+
+== 15. Try again settles while: a refused draft retried; the designer moved to New…; the retry passes
+   before arrival: focus bw-new <button> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · did not pass" | rows #1 [Did not pass] | dialog none | stage scroll 0
+      live: ""
+   after arrival: focus bw-new <button> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · did not pass" | rows #2 [Try 2] #1 [Did not pass] | dialog none | stage scroll 0
+      live: "Another draft of “Expense report for approval” is ready: try 2. It is listed under Drafts, not kept."
+
+== 16. Try again settles while: a refused draft retried; another draft selected; the retry passes
+   before arrival: focus bw-unkept-1 <button> | selected bw-unkept-1 | stage build-turn-1 | title "Settings for which notifications I get / Draft · not kept" | rows #2 [Did not pass] #1  | dialog none | stage scroll 0
+      live: ""
+   after arrival: focus build-turn-1 <article> | selected bw-unkept-1 | stage build-turn-1 | title "Settings for which notifications I get / Draft · not kept" | rows #3 [Try 2] #1  | dialog none | stage scroll 0
+      live: "A new draft of “Expense report for approval” is ready: try 2. It replaces the one that did not pass."
+
+== 17. Try again settles while: phone 390 × 844: typing the name in the Inspector sheet
+   before arrival: focus bw-draft-name <input> value="Expense cla" | selected bw-unkept-1 | stage build-turn-1 | title "Expense cla / Draft · not kept" | rows #1  | dialog none | stage scroll 338
+      live: ""
+   after arrival, then typed "im": focus bw-draft-name <input> value="Expense claim" | selected bw-unkept-1 | stage build-turn-1 | title "Expense claim / Draft · not kept" | rows #2 [Try 2] #1  | dialog none | stage scroll 338
+      live: "Another draft of “Expense cla” is ready: try 2. It is listed under Drafts, not kept."
+   name field: "Expense claim" | sheet still open: true
+
+== 18. Try again settles while: a journey opened and walked
+   before arrival: focus bw-walk-heading <h2> | selected bw-journey-flow.flow-1 | stage (no draft on stage) | title "Journey with Invite teammates dialog / Journey" | rows #1  | dialog none | stage scroll 0
+      live: ""
+   after arrival: focus bw-walk-heading <h2> | selected bw-journey-flow.flow-1 | stage (no draft on stage) | title "Journey with Invite teammates dialog / Journey" | rows #2 [Try 2] #1  | dialog none | stage scroll 0
+      live: "Another draft of “Expense report for approval” is ready: try 2. It is listed under Drafts, not kept."
+   still walking: true
+EXIT 0

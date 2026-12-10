@@ -1,0 +1,37 @@
+Running 34 tests using 1 worker
+[1/34] [composer-experimental] › e2e/composer-v6b.spec.ts:76:3 › V6b criteria 1, 2 and 6: a draft artboard with one Keep › 1, 2, 6: a request makes a draft on an artboard; the bar under it is the one Keep; Keep names it, selects it and says so
+[2/34] [composer-experimental] › e2e/composer-v6b.spec.ts:133:3 › V6b criteria 1, 2 and 6: a draft artboard with one Keep › 2: Keep puts the draft into the step chosen in the Inspector, a waiting one or a new last one
+[3/34] [composer-experimental] › e2e/composer-v6b.spec.ts:154:3 › V6b criteria 1, 2 and 6: a draft artboard with one Keep › 2: Discard asks nothing; focus moves to the next draft, then to New…
+[4/34] [composer-experimental] › e2e/composer-v6b.spec.ts:177:1 › 3: a refused draft offers no Keep, leads with why, keeps the gate under Technical details, and is not drawn when the gates do not draw it
+[5/34] [composer-experimental] › e2e/composer-v6b.spec.ts:205:1 › 3: a draft that breaks one of the design system's rules leads with the rule's name and its rationale; its id is only under Technical details
+[6/34] [composer-experimental] › e2e/composer-v6b.spec.ts:235:3 › V6b criterion 29: requests survive, and Try again never removes a draft it does not replace › 29: a failed Try again leaves the draft as it was and says so beside the bar; a successful one joins it
+[7/34] [composer-experimental] › e2e/composer-v6b.spec.ts:261:3 › V6b criterion 29: requests survive, and Try again never removes a draft it does not replace › 29: a request whose provider fails shows Not drafted with the request kept and Try again
+[8/34] [composer-experimental] › e2e/composer-v6b.spec.ts:274:3 › V6b criterion 29: requests survive, and Try again never removes a draft it does not replace › 29 and 4: cancelling New… keeps the request; the dialog is modal, contains focus, and Escape returns to New…
+[9/34] [composer-experimental] › e2e/composer-v6b.spec.ts:304:3 › V6b criterion 29: requests survive, and Try again never removes a draft it does not replace › 4 (A3): an empty press says why beside Build, and the dialog stays
+[10/34] [composer-experimental] › e2e/composer-v6b.spec.ts:369:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1: Try again on a changed draft repeats the change against the draft it was made from; the changed draft stays until the new one is there, and after
+[11/34] [composer-experimental] › e2e/composer-v6b.spec.ts:409:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1: Try again on a change that was not drafted repeats the change against its source, and takes its place
+[12/34] [composer-experimental] › e2e/composer-v6b.spec.ts:435:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1: a change is repeated against the draft it was made from even after a newer draft passed and that draft was discarded
+[13/34] [composer-experimental] › e2e/composer-v6b.spec.ts:466:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1: passed, then passed: both stay, the new one is shown with focus, the rows say which is which, and either can be changed
+[14/34] [composer-experimental] › e2e/composer-v6b.spec.ts:498:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1: passed, then refused: the passing draft stays as it was, the refused one is not added, and the note says what happened without better or either
+[15/34] [composer-experimental] › e2e/composer-v6b.spec.ts:517:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1: refused, then passed: the passing draft takes the refused one's place
+[16/34] [composer-experimental] › e2e/composer-v6b.spec.ts:534:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1 focus: a Try again that settles while the designer types the draft's name takes nothing from them, and says the new draft is ready
+[17/34] [composer-experimental] › e2e/composer-v6b.spec.ts:560:3 › V6b M1: Try again repeats what made the draft, and never removes a draft that passed › M1 focus: a Try again that settles after the designer moved elsewhere leaves their place and focus, and says the new draft is ready
+[18/34] [composer-experimental] › e2e/composer-v6b.spec.ts:597:3 › V6b criterion 5: no model, no dead ends › 5: an example opens read-only with its band and two actions, never as a draft
+[19/34] [composer-experimental] › e2e/composer-v6b.spec.ts:611:3 › V6b criterion 5: no model, no dead ends › 5: Make it my screen keeps a distinct copy under a unique name, with its source named after a reload; the example is unchanged
+[20/34] [composer-experimental] › e2e/composer-v6b.spec.ts:651:3 › V6b criterion 5: no model, no dead ends › 5: a no-model request opens the closest example and says it is not made from the words, or says none is close; no draft is made
+[21/34] [composer-experimental] › e2e/composer-v6b.spec.ts:670:3 › V6b criterion 5: no model, no dead ends › 5: a no-model outline suggests only close examples; a step with none waits and says why; Create makes no draft
+[22/34] [composer-experimental] › e2e/composer-v6b.spec.ts:697:3 › V6b criterion 5: no model, no dead ends › 5: Use in a journey… puts the example itself into a journey at a chosen place, and opens it there
+[23/34] [composer-experimental] › e2e/composer-v6b.spec.ts:714:1 › 7: Used in links open each journey on its step and tell same-named journeys apart; Reuse starts a composition; nothing about conversion
+[24/34] [composer-experimental] › e2e/composer-v6b.spec.ts:737:1 › 20: the empty list's sentences leave once a screen is kept, and come back under ?
+[25/34] [composer-experimental] › e2e/composer-v6b.spec.ts:760:5 › V6b: the first visit › with no model: the project's name, "Nothing kept yet", the examples and an outline; Describe a screen only with a model
+[26/34] [composer-experimental] › e2e/composer-v6b.spec.ts:760:5 › V6b: the first visit › with a model: the project's name, "Nothing kept yet", the examples and an outline; Describe a screen only with a model
+[27/34] [composer-experimental] › e2e/composer-v6b.spec.ts:779:3 › V6b: the first visit › 4 (A2): the guided first build runs inside New… and its steps are announced from one place
+[28/34] [composer-experimental] › e2e/composer-v6b.spec.ts:801:1 › 25: on a phone the Keep bar is in view and covers neither the artboard's end nor a focused control
+[29/34] [composer-experimental] › e2e/composer-v6b.spec.ts:833:1 › 25: on a short window the Keep bar stays under the artboard and covers none of it
+[30/34] [composer-experimental] › e2e/composer-v6b.spec.ts:857:1 › Build draws the shell's buttons and dialogs with their styles
+[31/34] [composer-experimental] › e2e/composer-v6b.spec.ts:886:1 › R7: on the last step, Walk through's Next is Finish the journey and opens the end
+[32/34] [composer-experimental] › e2e/composer-v6b.spec.ts:897:1 › R4: Moves on names identically labelled controls by role and container
+[33/34] [composer-experimental] › e2e/composer-v6b.spec.ts:917:3 › 26: Home, New…, a draft that passed, a refused draft, an example and an outline pass axe in the dark appearance
+[34/34] [composer-experimental] › e2e/composer-v6b.spec.ts:917:3 › 26: Home, New…, a draft that passed, a refused draft, an example and an outline pass axe in the light appearance
+  34 passed (1.4m)
+EXIT 0

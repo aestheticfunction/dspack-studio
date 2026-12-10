@@ -1,0 +1,42 @@
+// M1 closure: what Try again and Ask for a change actually send to the synthetic model, per scenario.
+// Every reply is the expense form with a unique marker on its first label ("Merchant ·M3"), so the screen a later request
+// carries as its source can be named exactly.
+const H = require('./lib.cjs'); const say = (...a) => console.log(...a);
+const marked = (tag) => { const s = H.surfaceOf('ex.expense-report-form'); let done = false; const walk = (n) => { if (!n || typeof n !== 'object' || done) return; if (n.text === 'Merchant') { n.text = `Merchant ·${tag}`; done = true; return; } for (const v of Object.values(n)) if (v && typeof v === 'object') (Array.isArray(v) ? v : [v]).forEach(walk); }; walk(s.root); return s; };
+const R1 = 'a form to submit an expense report for approval', R2 = 'settings for which notifications I get';
+const C1 = 'add a field for the cost centre', C2 = 'make the amount field required', C3 = 'put the date first', C4 = 'rename Merchant to Vendor';
+H.run({ w: 1440, h: 900, models: ['scripted', 'hosted-ai'], model: true }, async (s) => {
+  const p = s.page; let k = 0; const next = (how = 'ok') => { k++; const tag = `M${k}`; s.model.next = () => how === 'down' ? H.down() : H.ok(marked(tag)); return tag; };
+  await H.newProject(s, 'What is sent'); await p.waitForTimeout(600);
+  const rows = () => p.locator('[data-testid^="bw-unkept-"]').evaluateAll(els => els.map(e => `#${e.getAttribute('data-testid').slice(10)}${e.getAttribute('aria-current') ? '*' : ''} ${e.textContent.replace(/\s+/g, ' ').trim()}`).join(' || '));
+  const settle = async (n) => { await p.waitForFunction((n) => !document.querySelector('[data-testid="bw-draft-drafting"]') && !document.querySelector('[data-testid="bw-try-again"][aria-disabled="true"]'), n, { timeout: 30000 }); await p.waitForTimeout(700); };
+  const label = () => p.locator('[data-testid="bw-stage"] [data-testid="bw-artboard"] label').first().innerText().catch(() => '(none)');
+  // Describe what a batch of calls carried.
+  const describe = (calls) => calls.map((c) => { const msgs = c.messages || []; const txt = (m) => typeof m.content === 'string' ? m.content : JSON.stringify(m.content);
+    if (!c.generation) return `   PLAN call: user "${txt(msgs.at(-1) || {}).slice(0, 90)}"`;
+    const out = [`   GENERATION call: ${msgs.length} messages`]; msgs.forEach((m, i) => { const t = txt(m); const mark = (t.match(/Merchant ·(M\d+)/) || [])[1]; out.push(`      [${i}] ${m.role}: ${m.role === 'user' ? `"${t.slice(0, 110)}"` : `a screen, ${t.length} chars, first label ${mark ? '"Merchant ·' + mark + '"' : /Merchant/.test(t) ? '"Merchant" (the design system\'s own example)' : /notif/i.test(t) ? '(a notifications screen)' : '(other)'}`}`); }); return out.join('\n'); }).join('\n');
+  const act = async (title, fn) => { const before = s.model.calls.length; await fn(); await settle(); const made = s.model.calls.slice(before); say(`\n== ${title}`); say(describe(made) || '   (no call made)'); say(`   now showing: ${await H.text(s.T('bw-title'))} | ${await H.text(s.T('bw-draft-caption')).catch(() => '')} | first label: ${await label()} | source line: ${await H.text(s.T('bw-draft-source')).catch(() => '-')}`); say(`   rows: ${await rows()}`); const note = await H.text(s.T('bw-try-failed')).catch(() => ''); if (note && note !== '(absent)') say(`   note: ${note}`); return made; };
+  const ask = async (text) => { await s.T('bw-new').click(); await s.T('build-kind-screen').click(); await s.T('build-prompt').fill(text); await s.T('build-run').click(); };
+  const change = async (text) => { await s.T('bw-change-prompt').fill(text); await s.T('build-refine').click(); };
+  const pick = async (id) => { await p.locator(`[data-testid="bw-unkept-${id}"]`).click(); await p.waitForTimeout(300); };
+
+  let t = next(); await act(`1. First request "${R1}" (reply ${t})`, () => ask(R1));
+  s.model.intent = 'preference-settings'; // from here a fresh plan would choose another purpose: a faithful retry must not follow it
+  t = next(); await act(`2. RETRY AN INITIAL REQUEST: Try again on draft 1 (reply ${t}); the stub's plan would now say "preference-settings"`, () => s.T('bw-try-again').click());
+  await pick(1); t = next(); await act(`3. Ask for a change on draft 1: "${C1}" (reply ${t})`, () => change(C1));
+  t = next(); await act(`4. RETRY A SUCCESSFUL REFINEMENT: Try again on the changed draft (reply ${t}). Its source is draft 1 (M1), not the changed draft (M3) and not try 2 (M2)`, () => s.T('bw-try-again').click());
+  await pick(2); t = next('down'); await act(`5. Ask for a change on draft 2 (try 2, M2): "${C2}", provider down`, () => change(C2));
+  t = next(); await act(`6. RETRY A FAILED REFINEMENT: Try again on the change that was not drafted (reply ${t}). Its source is draft 2 (M2)`, () => s.T('bw-try-again').click());
+  // discard the source of the first change (draft 1), then retry its change (draft 3)
+  await pick(1); await s.T('bw-draft-discard').click(); await p.waitForTimeout(400); say(`\n   (draft 1 discarded) rows: ${await rows()}`);
+  await pick(3); t = next(); await act(`7. RETRY AFTER THE SOURCE DRAFT WAS DISCARDED: Try again on draft 3 (changed from draft 1) (reply ${t})`, () => s.T('bw-try-again').click());
+  // a newer, unrelated draft passes
+  s.model.next = () => H.ok(H.surfaceOf('ex.notification-preferences')); k++; await act(`8. A newer, unrelated request "${R2}" passes`, () => ask(R2));
+  s.model.intent = 'record-collection';
+  await pick(2); t = next(); await act(`9. RETRY AN OLDER DRAFT AFTER A NEWER ONE PASSED: Try again on draft 2 (reply ${t}); the stub's plan would now say "record-collection"`, () => s.T('bw-try-again').click());
+  await pick(2); t = next(); await act(`10. REFINE AN OLDER PASSING DRAFT: Ask for a change on draft 2 (M2): "${C3}" (reply ${t}); the newest passing drafts are others`, () => change(C3));
+  await pick(4); t = next(); await act(`11. A change of a change: on draft 4 (M4, itself a change) ask "${C4}" (reply ${t})`, () => change(C4));
+  t = next(); await act(`12. Try again on that change of a change (reply ${t}). Its source is draft 4 (M4)`, () => s.T('bw-try-again').click());
+  await s.shot('q01-end-rows.jpg');
+  say('\nall rows at the end:\n   ' + (await rows()).split(' || ').join('\n   '));
+});

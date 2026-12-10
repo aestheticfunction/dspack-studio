@@ -118,6 +118,15 @@ test.describe("V5-1: the same three layouts as Compositions", () => {
 const strip = (page: Page) => page.getByTestId("bw-strip");
 const line = (page: Page) => page.getByTestId("bw-step-line");
 const stop = (page: Page, which: "overview" | "storyboard" | "screen") => page.getByTestId(`bw-stop-${which}`);
+/**
+ * The stage is on Storyboard, as its control says: V5's stop is pressed where the toolbar has room for the three stops;
+ * B1's View button is named for it where the journey's toolbar is compact (under 900 px, so at 820 and 390 here).
+ */
+async function onStoryboard(page: Page) {
+  const view = page.getByRole("button", { name: /^View:/ });
+  if (await view.count()) await expect(view).toHaveAccessibleName("View: Storyboard");
+  else await expect(stop(page, "storyboard")).toHaveAttribute("aria-pressed", "true");
+}
 
 /** A project with journeys of 3, 9, 12 and 20 steps, on Astryx, whose screens all draw. Returns its id. */
 async function longProject(page: Page, size: { width: number; height: number }) {
@@ -148,7 +157,7 @@ test.describe("V5-2: a long journey is usable at every width", () => {
       await longProject(page, size);
       for (const n of [3, 9, 12, 20]) {
         await showJourney(page, `flow.long-${n}`);
-        await expect(stop(page, "storyboard")).toHaveAttribute("aria-pressed", "true");
+        await onStoryboard(page);
         // The step 60% of the way along, reached with the strip's own keys.
         const target = Math.round((n - 1) * 0.6);
         await strip(page).focus();

@@ -1,0 +1,105 @@
+
+== 01. another draft selected, and the selection's own focus move allowed to finish first
+   before arrival, 0.9 s after choosing draft 1: focus build-turn-1 <article> | selected bw-unkept-1 | stage build-turn-1 | title "Settings for which notifications I get / Draft · not kept" | New… none | stage scroll 0
+      rows: #2 Expense report for approval | #1 Settings for which notifications I get
+      live: ""
+   after arrival: focus build-turn-1 <article> | selected bw-unkept-1 | stage build-turn-1 | title "Settings for which notifications I get / Draft · not kept" | New… none | stage scroll 0
+      rows: #3 Expense report for approvalTry 2 | #2 Expense report for approval | #1 Settings for which notifications I get
+      live: "Another draft of “Expense report for approval” is ready: try 2. It is listed under Drafts, not kept."
+
+== 02. focus nowhere, still on the draft (focus dropped by script)
+   before arrival: focus BODY (nowhere) | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | New… none | stage scroll 70
+      rows: #1 Expense report for approval
+      live: ""
+   after arrival: focus build-turn-2 <article> | selected bw-unkept-2 | stage build-turn-2 | title "Expense report for approval / Draft · not kept" | New… none | stage scroll 0
+      rows: #2 Expense report for approvalTry 2 | #1 Expense report for approval
+      live: ""
+
+== 03. focus nowhere, still on the draft: the Inspector's plain text clicked
+   before arrival: focus bw-inspector <aside> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | New… none | stage scroll 70
+      rows: #1 Expense report for approval
+      live: ""
+   after arrival: focus bw-inspector <aside> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | New… none | stage scroll 70
+      rows: #2 Expense report for approvalTry 2 | #1 Expense report for approval
+      live: "Another draft of “Expense report for approval” is ready: try 2. It is listed under Drafts, not kept."
+
+== 04. focus nowhere with New… open (focus dropped by script inside the open dialog)
+   before arrival: focus BODY (nowhere) | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | New… New… open | stage scroll 70
+      rows: #1 Expense report for approval
+      live: ""
+   after arrival: focus BODY (nowhere) | selected bw-unkept-2 | stage build-turn-2 | title "Expense report for approval / Draft · not kept" | New… New… open | stage scroll 0
+      rows: #2 Expense report for approvalTry 2 | #1 Expense report for approval
+      live: ""
+   focus is inside the dialog: false
+   after Tab: build-new-cancel <button> | inside the dialog true
+
+== 05. focus nowhere after choosing another draft (focus dropped by script)
+   before arrival: focus BODY (nowhere) | selected bw-unkept-1 | stage build-turn-1 | title "Settings for which notifications I get / Draft · not kept" | New… none | stage scroll 0
+      rows: #2 Expense report for approval | #1 Settings for which notifications I get
+      live: ""
+   after arrival: focus BODY (nowhere) | selected bw-unkept-1 | stage build-turn-1 | title "Settings for which notifications I get / Draft · not kept" | New… none | stage scroll 0
+      rows: #3 Expense report for approvalTry 2 | #2 Expense report for approval | #1 Settings for which notifications I get
+      live: "Another draft of “Expense report for approval” is ready: try 2. It is listed under Drafts, not kept."
+
+== 06. phone 390 × 844, Inspector sheet open, focus nowhere (focus dropped by script)
+   before arrival: focus BODY (nowhere) | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | New… none | stage scroll 361
+      rows: #1 Expense report for approval
+      live: ""
+   after arrival: focus BODY (nowhere) | selected bw-unkept-2 | stage build-turn-2 | title "Expense report for approval / Draft · not kept" | New… none | stage scroll 0
+      rows: #2 Expense report for approvalTry 2 | #1 Expense report for approval
+      live: ""
+   sheet still open: true
+
+== 07. phone 390 × 844, focus left on Try again: what a sighted designer sees when it arrives
+   after arrival: focus build-turn-2 <article> | selected bw-unkept-2 | stage build-turn-2 | title "Expense report for approval / Draft · not kept" | New… none | stage scroll 0
+      rows: #2 Expense report for approvalTry 2 | #1 Expense report for approval
+      live: ""
+
+== 08. away in Compositions: passed, then refused
+   back in Build: focus nav-build <button> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | New… none | stage scroll 0
+      rows: #2 Expense report for approvalDid not pass | #1 Expense report for approval
+      live: ""
+
+== 09. away in Compositions: refused, then passed
+   back in Build: focus nav-build <button> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · did not pass" | New… none | stage scroll 0
+      rows: #2 Expense report for approval | #1 Expense report for approvalDid not pass
+      live: ""
+
+== 10. away and back before it arrives: passed, then passed
+   back in Build, retry still being made: focus nav-build <button> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | New… none | stage scroll 0
+      rows: #2 Expense report for approvalDrafting… | #1 Expense report for approval
+      live: ""
+   Try again: aria-disabled null "Try again"
+   after arrival: focus nav-build <button> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | New… none | stage scroll 0
+      rows: #2 Expense report for approval | #1 Expense report for approval
+      live: ""
+
+== 11. the same words twice: two failed retries while another draft is selected
+   failure 1: live "Trying again made nothing: the model could not make a screen this time. “Expense report for approval” is unchanged."
+   failure 2: live "Trying again made nothing: the model could not make a screen this time. “Expense report for approval” is unchanged."
+   changes the live region made (what a screen reader is given): ["Trying again made nothing: the model could not make a screen this time. “Expense report for approval” is unchanged."]
+   region: role=status aria-live=polite aria-atomic=null | parent body
+
+== 12. alternates are independent: name, journey, change, discard, keep
+   two passing drafts: focus build-turn-2 <article> | selected bw-unkept-2 | stage build-turn-2 | title "Expense report for approval / Draft · not kept" | New… none | stage scroll 0
+      rows: #2 Expense report for approvalTry 2 | #1 Expense report for approval
+      live: ""
+   try 2 after renaming it and binding it: {"name":"Alerts version","into":"A new last step","article":"Draft: Alerts version, try 2","caption":"You asked for “a form to submit an expense report for approval”","source":"(absent)","purpose":"Structured input","keep":1,"change":1,"discard":0}
+   draft 1, untouched: {"name":"Expense report for approval","into":"No journey","article":"Draft: Expense report for approval","caption":"You asked for “a form to submit an expense report for approval”","source":"(absent)","purpose":"Structured input","keep":1,"change":1,"discard":0}
+   after a change asked of draft 1: focus build-turn-3 <article> | selected bw-unkept-3 | stage build-turn-3 | title "Expense report for approval / Draft · not kept" | New… none | stage scroll 0
+      rows: #3 Expense report for approvalChanged: add a field for the cost centre | #2 Alerts versionTry 2 | #1 Expense report for approval
+      live: ""
+   the changed draft: {"name":"Expense report for approval","into":"No journey","article":"Draft: Expense report for approval","caption":"You asked to change it: “add a field for the cost centre”","source":"A change to “Expense report for approval”.","purpose":"Structured input","keep":1,"change":1,"discard":0}
+   sent for the change: 1 call(s); plan calls 0; carries the expense form's Merchant field true; carries the notifications screen false
+   after discarding try 2: focus build-turn-1 <article> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | New… none | stage scroll 0
+      rows: #3 Expense report for approvalChanged: add a field for the cost centre | #1 Expense report for approval
+      live: ""
+   toast: (absent)
+   after keeping draft 1: focus bw-title <h1> | selected bw-screen-ex.chat-1 | stage (no draft on stage) | title "Expense report for approval / Screen" | New… none | stage scroll 0
+      rows: #3 Expense report for approvalChanged: add a field for the cost centre
+      live: ""
+   after Try again on the change whose source was kept: focus build-turn-4 <article> | selected bw-unkept-4 | stage build-turn-4 | title "Expense report for approval / Draft · not kept" | New… none | stage scroll 0
+      rows: #4 Expense report for approvalTry 2 · Changed: add a field for the cost centre | #3 Expense report for approvalChanged: add a field for the cost centre
+      live: ""
+   sent: 1 call(s); plan calls 0; carries Merchant true; note (absent)
+EXIT 0

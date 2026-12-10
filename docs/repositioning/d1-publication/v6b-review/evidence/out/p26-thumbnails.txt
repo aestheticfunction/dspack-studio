@@ -1,0 +1,8 @@
+[1440×900 cpu÷1] Home: thumbnails 22, mounted 11 after 826 ms (incl. project creation) | problems: none | page elements 877
+   New… open (+1578 ms): dialog thumbnails 11, mounted 11; whole page thumbnails 33, mounted 22 | problems: none | page elements 1542
+   typing 37 characters took 425 ms; value intact: true
+   Tab order after the box: build-run <button> "Open the closest example" top= → availability-settings <button> "Connect a local mo → build-settings <summary> "Options" top=353 bottom= → bw-new-example-ex.invite-teammates-dialog <button> → bw-new-example-ex.expense-report-form <button> "Op → bw-new-example-ex.order-detail-summary <button> "O
+[390×844 cpu÷4] Home: thumbnails 22, mounted 3 after 8144 ms (incl. project creation) | problems: none | page elements 532
+   New… open (+1694 ms): dialog thumbnails 11, mounted 6; whole page thumbnails 33, mounted 9 | problems: none | page elements 965
+   typing 37 characters took 2095 ms; value intact: true
+   Tab order after the box: build-run <button> "Open the closest example" top= → availability-settings <button> "Connect a local mo → build-settings <summary> "Options" top=438 bottom= → bw-new-example-ex.invite-teammates-dialog <button> → bw-new-example-ex.expense-report-form <button> "Op → bw-new-example-ex.order-detail-summary <button> "O

@@ -1,0 +1,80 @@
+[no model 1440x900] from starting points -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=505 bottom=599 vh=900 inView=true | typing lands: true | sideways 0
+[no model 1440x900] from starting points -> a screen: build-prompt "Describe what you want to build" top=505 bottom=581 vh=900 inView=true
+[no model 1440x900] from a journey on the stage -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=505 bottom=599 vh=900 inView=true | typing lands: true | sideways 0
+[no model 1440x900] from a journey on the stage -> a screen: build-prompt "Describe what you want to build" top=505 bottom=581 vh=900 inView=true
+[no model 1440x900] from a kept screen on the stage, stage scrolled -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=505 bottom=599 vh=900 inView=true | typing lands: true | sideways 0
+[no model 1440x900] from a kept screen on the stage, stage scrolled -> a screen: build-prompt "Describe what you want to build" top=505 bottom=581 vh=900 inView=true
+[no model 1440x900] from Walk through -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=505 bottom=599 vh=900 inView=true | typing lands: true | sideways 0
+[no model 1440x900] from Walk through -> a screen: build-prompt "Describe what you want to build" top=505 bottom=581 vh=900 inView=true
+[no model 1024x768] from starting points -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=438 bottom=532 vh=768 inView=true | typing lands: true | sideways 0
+[no model 1024x768] from starting points -> a screen: build-prompt "Describe what you want to build" top=438 bottom=514 vh=768 inView=true
+[no model 1024x768] from a journey on the stage -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=438 bottom=532 vh=768 inView=true | typing lands: true | sideways 0
+[no model 1024x768] from a journey on the stage -> a screen: build-prompt "Describe what you want to build" top=438 bottom=514 vh=768 inView=true
+[no model 1024x768] from a kept screen on the stage, stage scrolled -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=438 bottom=532 vh=768 inView=true | typing lands: true | sideways 0
+[no model 1024x768] from a kept screen on the stage, stage scrolled -> a screen: build-prompt "Describe what you want to build" top=438 bottom=514 vh=768 inView=true
+[no model 1024x768] from Walk through -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=438 bottom=532 vh=768 inView=true | typing lands: true | sideways 0
+[no model 1024x768] from Walk through -> a screen: build-prompt "Describe what you want to build" top=438 bottom=514 vh=768 inView=true
+[no model 820x1180] from starting points -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=669 bottom=763 vh=1180 inView=true | typing lands: true | sideways 0
+[no model 820x1180] from starting points -> a screen: build-prompt "Describe what you want to build" top=669 bottom=745 vh=1180 inView=true
+[no model 820x1180] from a journey on the stage -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=669 bottom=763 vh=1180 inView=true | typing lands: true | sideways 0
+[no model 820x1180] from a journey on the stage -> a screen: build-prompt "Describe what you want to build" top=669 bottom=745 vh=1180 inView=true
+[no model 820x1180] from a kept screen on the stage, stage scrolled -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=669 bottom=763 vh=1180 inView=true | typing lands: true | sideways 0
+[no model 820x1180] from a kept screen on the stage, stage scrolled -> a screen: build-prompt "Describe what you want to build" top=669 bottom=745 vh=1180 inView=true
+[no model 820x1180] from Walk through -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=669 bottom=763 vh=1180 inView=true | typing lands: true | sideways 0
+[no model 820x1180] from Walk through -> a screen: build-prompt "Describe what you want to build" top=669 bottom=745 vh=1180 inView=true
+[no model 390x844] from starting points -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=509 bottom=599 vh=844 inView=true | typing lands: true | sideways 0
+[no model 390x844] from starting points -> a screen: build-prompt "Describe what you want to build" top=509 bottom=576 vh=844 inView=true
+[no model 390x844] from a journey on the stage -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=509 bottom=599 vh=844 inView=true | typing lands: true | sideways 0
+[no model 390x844] from a journey on the stage -> a screen: build-prompt "Describe what you want to build" top=509 bottom=576 vh=844 inView=true
+[no model 390x844] from a kept screen on the stage, stage scrolled -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=509 bottom=599 vh=844 inView=true | typing lands: true | sideways 0
+[no model 390x844] from a kept screen on the stage, stage scrolled -> a screen: build-prompt "Describe what you want to build" top=509 bottom=576 vh=844 inView=true
+[no model 390x844] from Walk through -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=509 bottom=599 vh=844 inView=true | typing lands: true | sideways 0
+[no model 390x844] from Walk through -> a screen: build-prompt "Describe what you want to build" top=509 bottom=576 vh=844 inView=true
+[no model 1440x600] from starting points -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=355 bottom=449 vh=600 inView=true | typing lands: true | sideways 0
+[no model 1440x600] from starting points -> a screen: build-prompt "Describe what you want to build" top=355 bottom=431 vh=600 inView=true
+[no model 1440x600] from a journey on the stage -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=355 bottom=449 vh=600 inView=true | typing lands: true | sideways 0
+[no model 1440x600] from a journey on the stage -> a screen: build-prompt "Describe what you want to build" top=355 bottom=431 vh=600 inView=true
+[no model 1440x600] from a kept screen on the stage, stage scrolled -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=355 bottom=449 vh=600 inView=true | typing lands: true | sideways 0
+[no model 1440x600] from a kept screen on the stage, stage scrolled -> a screen: build-prompt "Describe what you want to build" top=355 bottom=431 vh=600 inView=true
+[no model 1440x600] from Walk through -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=355 bottom=449 vh=600 inView=true | typing lands: true | sideways 0
+[no model 1440x600] from Walk through -> a screen: build-prompt "Describe what you want to build" top=355 bottom=431 vh=600 inView=true
+[model 1440x900] from starting points -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=381 bottom=475 vh=900 inView=true | typing lands: true | sideways 0
+[model 1440x900] from starting points -> a screen: build-prompt "Describe what you want to build" top=381 bottom=457 vh=900 inView=true
+[model 1440x900] from a journey on the stage -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=381 bottom=475 vh=900 inView=true | typing lands: true | sideways 0
+[model 1440x900] from a journey on the stage -> a screen: build-prompt "Describe what you want to build" top=381 bottom=457 vh=900 inView=true
+[model 1440x900] from a kept screen on the stage, stage scrolled -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=381 bottom=475 vh=900 inView=true | typing lands: true | sideways 0
+[model 1440x900] from a kept screen on the stage, stage scrolled -> a screen: build-prompt "Describe what you want to build" top=381 bottom=457 vh=900 inView=true
+[model 1440x900] from Walk through -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=381 bottom=475 vh=900 inView=true | typing lands: true | sideways 0
+[model 1440x900] from Walk through -> a screen: build-prompt "Describe what you want to build" top=381 bottom=457 vh=900 inView=true
+[model 1024x768] from starting points -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=377 bottom=471 vh=768 inView=true | typing lands: true | sideways 0
+[model 1024x768] from starting points -> a screen: build-prompt "Describe what you want to build" top=377 bottom=453 vh=768 inView=true
+[model 1024x768] from a journey on the stage -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=377 bottom=471 vh=768 inView=true | typing lands: true | sideways 0
+[model 1024x768] from a journey on the stage -> a screen: build-prompt "Describe what you want to build" top=377 bottom=453 vh=768 inView=true
+[model 1024x768] from a kept screen on the stage, stage scrolled -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=377 bottom=471 vh=768 inView=true | typing lands: true | sideways 0
+[model 1024x768] from a kept screen on the stage, stage scrolled -> a screen: build-prompt "Describe what you want to build" top=377 bottom=453 vh=768 inView=true
+[model 1024x768] from Walk through -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=377 bottom=471 vh=768 inView=true | typing lands: true | sideways 0
+[model 1024x768] from Walk through -> a screen: build-prompt "Describe what you want to build" top=377 bottom=453 vh=768 inView=true
+[model 820x1180] from starting points -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=417 bottom=511 vh=1180 inView=true | typing lands: true | sideways 0
+[model 820x1180] from starting points -> a screen: build-prompt "Describe what you want to build" top=417 bottom=493 vh=1180 inView=true
+[model 820x1180] from a journey on the stage -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=417 bottom=511 vh=1180 inView=true | typing lands: true | sideways 0
+[model 820x1180] from a journey on the stage -> a screen: build-prompt "Describe what you want to build" top=417 bottom=493 vh=1180 inView=true
+[model 820x1180] from a kept screen on the stage, stage scrolled -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=417 bottom=511 vh=1180 inView=true | typing lands: true | sideways 0
+[model 820x1180] from a kept screen on the stage, stage scrolled -> a screen: build-prompt "Describe what you want to build" top=417 bottom=493 vh=1180 inView=true
+[model 820x1180] from Walk through -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=417 bottom=511 vh=1180 inView=true | typing lands: true | sideways 0
+[model 820x1180] from Walk through -> a screen: build-prompt "Describe what you want to build" top=417 bottom=493 vh=1180 inView=true
+[model 390x844] from starting points -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=451 bottom=541 vh=844 inView=true | typing lands: true | sideways 0
+[model 390x844] from starting points -> a screen: build-prompt "Describe what you want to build" top=451 bottom=517 vh=844 inView=true
+[model 390x844] from a journey on the stage -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=451 bottom=541 vh=844 inView=true | typing lands: true | sideways 0
+[model 390x844] from a journey on the stage -> a screen: build-prompt "Describe what you want to build" top=451 bottom=517 vh=844 inView=true
+[model 390x844] from a kept screen on the stage, stage scrolled -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=451 bottom=541 vh=844 inView=true | typing lands: true | sideways 0
+[model 390x844] from a kept screen on the stage, stage scrolled -> a screen: build-prompt "Describe what you want to build" top=451 bottom=517 vh=844 inView=true
+[model 390x844] from Walk through -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=451 bottom=541 vh=844 inView=true | typing lands: true | sideways 0
+[model 390x844] from Walk through -> a screen: build-prompt "Describe what you want to build" top=451 bottom=517 vh=844 inView=true
+[model 1440x600] from starting points -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=381 bottom=475 vh=600 inView=true | typing lands: true | sideways 0
+[model 1440x600] from starting points -> a screen: build-prompt "Describe what you want to build" top=381 bottom=457 vh=600 inView=true
+[model 1440x600] from a journey on the stage -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=381 bottom=475 vh=600 inView=true | typing lands: true | sideways 0
+[model 1440x600] from a journey on the stage -> a screen: build-prompt "Describe what you want to build" top=381 bottom=457 vh=600 inView=true
+[model 1440x600] from a kept screen on the stage, stage scrolled -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=381 bottom=475 vh=600 inView=true | typing lands: true | sideways 0
+[model 1440x600] from a kept screen on the stage, stage scrolled -> a screen: build-prompt "Describe what you want to build" top=381 bottom=457 vh=600 inView=true
+[model 1440x600] from Walk through -> journey, outlined: build-flow-goal "Describe the journey, step by step" top=381 bottom=475 vh=600 inView=true | typing lands: true | sideways 0
+[model 1440x600] from Walk through -> a screen: build-prompt "Describe what you want to build" top=381 bottom=457 vh=600 inView=true

@@ -1,0 +1,13 @@
+[1440-light] first-visit: axe clean | sideways 0 | theme workspace
+[1440-light] new-dialog: axe clean | sideways 0 | theme workspace
+[1440-light] draft: axe clean | sideways 0 | theme workspace
+[1440-light] second-draft: axe clean | sideways 0 | theme workspace
+[1440-light] kept-screen: axe clean | sideways 0 | theme workspace
+[1440-light] example: axe clean | sideways 0 | theme workspace
+[390-light] first-visit: axe clean | sideways 0 | theme workspace
+[390-light] new-dialog: axe clean | sideways 0 | theme workspace
+[390-light] draft: axe clean | sideways 0 | theme workspace
+[390-light] draft-inspector: axe clean | sideways 0 | theme workspace
+[390-light] second-draft: axe clean | sideways 0 | theme workspace
+[390-light] kept-screen: axe scrollable-region-focusable×1: .bw-stage | sideways 0 | theme workspace
+[390-light] example: axe clean | sideways 0 | theme workspace

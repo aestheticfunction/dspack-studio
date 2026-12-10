@@ -1,0 +1,12 @@
+e2e/composer-beta.spec.ts :: the owner
+e2e/composer-v4.spec.ts :: a project
+e2e/composer-v4.spec.ts :: the bar has Build, Compositions and Design system; Design system
+e2e/composer-v5-journeys.spec.ts :: 300 px: the dialog is clearly wider than its frame, which scrolls as a named region; Cancel ends the overflow, the opener brings it back
+e2e/composer-v5-journeys.spec.ts :: 320 px: the walked dialog stays inside its frame, which is F1
+e2e/composer-v5-journeys.spec.ts :: Escape inside the dialog closes it and stays in Walk through, focus on its opener; the next Escape returns to Edit
+e2e/composer-v5-journeys.spec.ts :: Escape on the opener of the open dialog returns to Edit: the dialog takes the key only from inside its panel
+e2e/composer-v5-journeys.spec.ts :: V2: with ${c.what}, from a journey on the stage, A journey, outlined and A screen each focus their box, in view
+e2e/composer-v5-journeys.spec.ts :: V3: shadcn/ui
+e2e/composer-v5-journeys.spec.ts :: V3: with no native drawing, a sketched control never moves a step on; a name ticked earlier is kept with Remove; the sketch names no action; Next moves on
+e2e/composer-v5-journeys.spec.ts :: by keyboard: Cancel closes the dialog and doesn
+e2e/composer-v5-journeys.spec.ts :: the Inspector and the walk agree: Send invitations moves the step on; the opener and Cancel can

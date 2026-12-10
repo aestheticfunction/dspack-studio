@@ -23,7 +23,7 @@
  * Nothing new is stored: journeys go through the project's one flow funnel (`saveFlows`), screens through its contract
  * (`saveContract`), and drafts stay in memory, as results always have.
  */
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { canRefineTurn, type Flow } from "@dspack-studio/composer-core";
 import { byOfferOrder, journeyPlan, journeyStarters, type JourneyStarter } from "../build-starters";
@@ -52,6 +52,7 @@ import { nameFromRequest } from "./names";
 import { draftName, isSuggested, newKind, rememberKind, rememberRequest, requestFor, setDraftName, useSessionVersion } from "./session";
 import { StepSource } from "./source";
 import { closeExample, type Candidate } from "./suggest";
+import { Chevron, STOPS, StopIcon, ViewMenu } from "./view-menu";
 
 type Panel = "list" | "inspector";
 type TourStep = 1 | 2 | 3;
@@ -72,6 +73,18 @@ const PLAIN: Record<string, string> = {
   wayfinding: "Where you are",
   "destructive-action": "Confirm before something is lost",
 };
+
+/**
+ * B1: under this toolbar width a journey's toolbar is compact (one row: the name block, View, the mode switch and the
+ * Inspector). V5's full row (a 38-character name, Edit and Walk through, the three stops with their words and both
+ * panel toggles) needs about 860 px; under 900 it wrapped. Decided by the toolbar's own width, not the window's.
+ */
+const COMPACT_BELOW = 900;
+/** B1: from this toolbar width the compact row has room for View's word and the mode switch's full "Walk through". */
+const ROOMY_FROM = 560;
+
+/** Whether Walk through's introduction has been shown in this session: shown on first use, then behind its label. */
+let walkIntroSaid = false;
 
 /** Focus something once the next frame has drawn it. */
 const focusSoon = (find: () => HTMLElement | null | undefined) => requestAnimationFrame(() => requestAnimationFrame(() => find()?.focus()));
@@ -144,6 +157,20 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
   // Whether the list was open when Walk through began, to put it back on the way out; and the switch's Edit button.
   const listBeforeWalk = useRef<boolean | null>(null);
   const editButton = useRef<HTMLButtonElement>(null);
+  const [walkIntro, setWalkIntro] = useState(false);
+  const walkIntroId = `${ids}-walk-intro`;
+  // B1: the toolbar's own width decides whether a journey's toolbar is compact, and whether it has room for words.
+  const [bar, setBar] = useState<HTMLDivElement | null>(null);
+  const [barWidth, setBarWidth] = useState(0);
+  useLayoutEffect(() => {
+    if (!bar) return;
+    setBarWidth(bar.getBoundingClientRect().width);
+    const watch = new ResizeObserver(([entry]) => entry && setBarWidth(entry.borderBoxSize?.[0]?.inlineSize ?? entry.contentRect.width));
+    watch.observe(bar);
+    return () => watch.disconnect();
+  }, [bar]);
+  // Where a compact toolbar shows the step line: the stage's heading is drawn there (JourneyStage's `lineSlot`).
+  const [lineSlot, setLineSlot] = useState<HTMLDivElement | null>(null);
 
   // A selection that no longer exists (a screen removed, a journey gone, a draft discarded) falls back to Home.
   const valid =
@@ -467,9 +494,13 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
     if (next === "walk") {
       listBeforeWalk.current = open.list;
       setOpen((o) => ({ list: false, inspector: narrow ? false : o.inspector }));
+      // B1: the introduction on first use; after that it waits behind the "Nothing is sent" label.
+      setWalkIntro(!walkIntroSaid);
+      walkIntroSaid = true;
       setMode("walk");
       return;
     }
+    setWalkIntro(false);
     setMode("edit");
     const list = listBeforeWalk.current;
     listBeforeWalk.current = null;
@@ -870,6 +901,9 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
   /* ------------------------------------------------ stage ------------------------------------------------ */
 
   const journey = current.kind === "journey" ? (flows.find((f) => f.id === current.id) ?? null) : null;
+  // B1: a journey's toolbar is one row wherever V5's would wrap (V6b review, section 5.3, option B).
+  const compact = journey !== null && barWidth > 0 && barWidth < COMPACT_BELOW;
+  const roomy = barWidth >= ROOMY_FROM;
   const shownScreen: Screen | null = current.kind === "screen" || current.kind === "example" ? (screens.byId.get(current.id) ?? null) : null;
   const draft = current.kind === "turn" ? (buildTurns.find((t) => t.id === current.id) ?? null) : null;
   // A journey step's screen says where it came from: an example the outline suggested this session, or one chosen.
@@ -990,6 +1024,9 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
             mode={mode}
             setMode={switchMode}
             layout={layout}
+            lineSlot={compact ? lineSlot : null}
+            intro={walkIntro}
+            introId={walkIntroId}
             onBuildForStep={buildForStep}
             onOpenScreen={(id) => (screens.byId.get(id)?.reference ? openExample(id) : choose({ kind: "screen", id }))}
           />
@@ -1160,63 +1197,110 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
 
   const frameMode = tall ? "fixed" : "flow";
 
+  // The switch between Edit and Walk through (V5.0 section 10). B1: where the row is short, the second segment reads
+  // "Walk"; its name stays "Walk through".
+  const modeSwitch = (j: Flow, fullWords: boolean) => (
+    <div className="bw-mode" role="group" aria-label="Mode" data-testid="bw-mode">
+      <button ref={editButton} type="button" className="bw-tool" aria-pressed={mode === "edit"} onClick={() => switchMode("edit")} data-testid="bw-mode-edit">
+        Edit
+      </button>
+      <button
+        type="button"
+        className="bw-tool"
+        aria-pressed={mode === "walk"}
+        aria-label={fullWords ? undefined : "Walk through"}
+        aria-disabled={j.steps.length === 0 || undefined}
+        title={j.steps.length === 0 ? "Add a step to walk through it" : undefined}
+        onClick={() => j.steps.length > 0 && switchMode("walk")}
+        data-testid="bw-mode-walk"
+      >
+        {fullWords ? "Walk through" : "Walk"}
+      </button>
+    </div>
+  );
+  // Walk through's label says nothing is sent, always. B1: it also shows and hides the introduction, which is shown
+  // on first use only.
+  const walkLabel = (
+    <button
+      type="button"
+      className="bw-walk-label"
+      aria-expanded={walkIntro}
+      aria-controls={walkIntro ? walkIntroId : undefined}
+      onClick={() => setWalkIntro((shown) => !shown)}
+      data-testid="bw-walk-label"
+    >
+      {phone ? "Nothing is sent" : "Walkthrough · nothing is sent"}
+      <Chevron />
+    </button>
+  );
+
   return (
     <div ref={frameRef} className="bw" data-testid="build-frame" data-layout={layout} data-frame={frameMode} data-mode={mode} style={{ ["--bw-top" as string]: `${top}px` }}>
       {/* The shell's buttons, dialogs and menus, then the workspace's own rules over them. Build used to sit inside the
           older studio page, which brought the shell's stylesheet; now the workspace brings it. */}
       <style>{SHELL_CSS + WORKSPACE_CSS}</style>
-      <div className="bw-toolbar" data-testid="build-toolbar" data-stops={showingJourney || undefined} data-journey={journey ? true : undefined}>
-        <div className="bw-toolbar__name">
-          {/* V6b: one heading names what the stage shows, always; the line beside it says what kind of thing it is. */}
-          <h1 className="bw-toolbar__title" data-testid="bw-title" tabIndex={-1}>
-            {title}
-          </h1>
-          {titleMeta && (
+      <div ref={setBar} className="bw-toolbar" data-testid="build-toolbar" data-stops={showingJourney || undefined} data-journey={journey ? true : undefined} data-compact={compact || undefined}>
+        {compact && journey ? (
+          // B1: the name block is the list's opener. Its button lies under the two headings and covers the block, so the
+          // journey's name stays the page's h1 and the step line a heading that takes focus. The headings let a press
+          // through (pointer-events: none), so a press anywhere on the block is a press of the button.
+          <div className="bw-toolbar__name bw-toolbar__name--opener">
+            <PanelToggle which="list" open={open.list} controls={`${ids}-list`} onToggle={() => togglePanel("list")} refFor={(el) => (toggles.current.list = el)} label={`${title}, list`} className="bw-opener" />
+            <span className="bw-toolbar__row">
+              <h1 className="bw-toolbar__title" data-testid="bw-title" tabIndex={-1}>
+                {title}
+              </h1>
+              <Chevron />
+            </span>
+            <div className="bw-toolbar__line" ref={setLineSlot} data-testid="bw-toolbar-line" />
+            {/* Overview has no step line: what the stage shows is said instead. */}
             <span className="bw-toolbar__meta" data-testid="bw-title-meta">
               {titleMeta}
             </span>
-          )}
-        </div>
-        {journey && (
-          <div className="bw-mode" role="group" aria-label="Mode" data-testid="bw-mode">
-            <button ref={editButton} type="button" className="bw-tool" aria-pressed={mode === "edit"} onClick={() => switchMode("edit")} data-testid="bw-mode-edit">
-              Edit
-            </button>
-            <button
-              type="button"
-              className="bw-tool"
-              aria-pressed={mode === "walk"}
-              aria-disabled={journey.steps.length === 0 || undefined}
-              title={journey.steps.length === 0 ? "Add a step to walk through it" : undefined}
-              onClick={() => journey.steps.length > 0 && switchMode("walk")}
-              data-testid="bw-mode-walk"
-            >
-              Walk through
-            </button>
+          </div>
+        ) : (
+          <div className="bw-toolbar__name">
+            {/* V6b: one heading names what the stage shows, always; the line beside it says what kind of thing it is. */}
+            <h1 className="bw-toolbar__title" data-testid="bw-title" tabIndex={-1}>
+              {title}
+            </h1>
+            {titleMeta && (
+              <span className="bw-toolbar__meta" data-testid="bw-title-meta">
+                {titleMeta}
+              </span>
+            )}
           </div>
         )}
-        {/* On a phone the name and the switch take the first row; what follows, the second. */}
-        {journey && <span className="bw-toolbar__break" aria-hidden="true" />}
-        {walking && (
-          <p className="bw-walk-label" data-testid="bw-walk-label">
-            {phone ? "Nothing is sent" : "Walkthrough · nothing is sent"}
-          </p>
-        )}
-        <span className="bw-spacer" />
-        {showingJourney && (
-          <div className="bw-stops" role="group" aria-label="Focus level" data-testid="bw-stops">
-            {STOPS.map(([which, words, key]) => (
-              <button key={which} type="button" className="bw-tool" aria-pressed={stop === which} aria-keyshortcuts={key} title={`${words} (${key})`} onClick={() => setStop(which)} data-testid={`bw-stop-${which}`}>
-                <StopIcon which={which} />
-                <span className="bw-stop__words">{words}</span>
-              </button>
-            ))}
+        {compact && journey ? (
+          <div className="bw-toolbar__controls">
+            {showingJourney && <ViewMenu stop={stop} setStop={setStop} words={roomy} />}
+            {modeSwitch(journey, roomy)}
+            {walking && walkLabel}
+            {!walking && (
+              <PanelToggle which="inspector" open={open.inspector} controls={`${ids}-inspector`} onToggle={() => togglePanel("inspector")} refFor={(el) => (toggles.current.inspector = el)} />
+            )}
           </div>
+        ) : (
+          <>
+            {journey && modeSwitch(journey, true)}
+            {walking && walkLabel}
+            <span className="bw-spacer" />
+            {showingJourney && (
+              <div className="bw-stops" role="group" aria-label="Focus level" data-testid="bw-stops">
+                {STOPS.map(([which, words, key]) => (
+                  <button key={which} type="button" className="bw-tool" aria-pressed={stop === which} aria-keyshortcuts={key} title={`${words} (${key})`} onClick={() => setStop(which)} data-testid={`bw-stop-${which}`}>
+                    <StopIcon which={which} />
+                    <span className="bw-stop__words">{words}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+            <div className="bw-toolbar__panels">
+              <PanelToggle which="list" open={open.list} controls={`${ids}-list`} onToggle={() => togglePanel("list")} refFor={(el) => (toggles.current.list = el)} />
+              {!walking && <PanelToggle which="inspector" open={open.inspector} controls={`${ids}-inspector`} onToggle={() => togglePanel("inspector")} refFor={(el) => (toggles.current.inspector = el)} />}
+            </div>
+          </>
         )}
-        <div className="bw-toolbar__panels">
-          <PanelToggle which="list" open={open.list} controls={`${ids}-list`} onToggle={() => togglePanel("list")} refFor={(el) => (toggles.current.list = el)} />
-          {!walking && <PanelToggle which="inspector" open={open.inspector} controls={`${ids}-inspector`} onToggle={() => togglePanel("inspector")} refFor={(el) => (toggles.current.inspector = el)} />}
-        </div>
       </div>
       <div className="bw-body">
         {list}
@@ -1288,13 +1372,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
   );
 }
 
-const STOPS: ReadonlyArray<readonly [Stop, string, string]> = [
-  ["overview", "Overview", "1"],
-  ["storyboard", "Storyboard", "2"],
-  ["screen", "Screen", "3"],
-];
-
-/** A phone's width, where the walkthrough's label is short and the stops show their pictures only. */
+/** A phone's width, where the walkthrough's label is short. */
 function usePhone(): boolean {
   const query = "(max-width: 480px)";
   const [phone, setPhone] = useState(() => typeof window !== "undefined" && window.matchMedia(query).matches);
@@ -1308,29 +1386,44 @@ function usePhone(): boolean {
   return phone;
 }
 
-/** Each stop's picture: every step, the strip under one, one screen. Its words stay its name. */
-function StopIcon({ which }: { which: Stop }) {
+/** A panel's toggle. B1: in a compact journey toolbar the list's toggle is the name block's opener (`className`), named
+    for the journey (`label`). */
+function PanelToggle({
+  which,
+  open,
+  controls,
+  onToggle,
+  refFor,
+  label,
+  className,
+}: {
+  which: Panel;
+  open: boolean;
+  controls: string;
+  onToggle: () => void;
+  refFor: (el: HTMLButtonElement | null) => void;
+  label?: string;
+  className?: string;
+}) {
+  const word = which === "list" ? "List" : "Inspector";
   return (
-    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
-      {which === "overview" ? (
-        <path d="M2.5 2.5h4.5v4.5h-4.5zM9 2.5h4.5v4.5h-4.5zM2.5 9h4.5v4.5h-4.5zM9 9h4.5v4.5h-4.5z" fill="none" stroke="currentColor" strokeWidth="1.2" />
-      ) : which === "storyboard" ? (
-        <path d="M2.5 2.5h11v7h-11zM2.5 12h3M6.5 12h3M10.5 12h3" fill="none" stroke="currentColor" strokeWidth="1.2" />
-      ) : (
-        <path d="M2.5 2.5h11v11h-11z" fill="none" stroke="currentColor" strokeWidth="1.2" />
+    <button
+      ref={refFor}
+      type="button"
+      className={className ?? "bw-tool bw-tool--icon"}
+      aria-expanded={open}
+      aria-controls={controls}
+      onClick={onToggle}
+      aria-label={label ?? word}
+      title={`${open ? "Hide" : "Show"} the ${word.toLowerCase()}`}
+      data-testid={`bw-toggle-${which}`}
+    >
+      {!className && (
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+          <rect x="2" y="2.5" width="12" height="11" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.3" />
+          {which === "list" ? <path d="M6 2.5v11" stroke="currentColor" strokeWidth="1.3" /> : <path d="M10 2.5v11" stroke="currentColor" strokeWidth="1.3" />}
+        </svg>
       )}
-    </svg>
-  );
-}
-
-function PanelToggle({ which, open, controls, onToggle, refFor }: { which: Panel; open: boolean; controls: string; onToggle: () => void; refFor: (el: HTMLButtonElement | null) => void }) {
-  const label = which === "list" ? "List" : "Inspector";
-  return (
-    <button ref={refFor} type="button" className="bw-tool bw-tool--icon" aria-expanded={open} aria-controls={controls} onClick={onToggle} aria-label={label} title={`${open ? "Hide" : "Show"} the ${label.toLowerCase()}`} data-testid={`bw-toggle-${which}`}>
-      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
-        <rect x="2" y="2.5" width="12" height="11" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.3" />
-        {which === "list" ? <path d="M6 2.5v11" stroke="currentColor" strokeWidth="1.3" /> : <path d="M10 2.5v11" stroke="currentColor" strokeWidth="1.3" />}
-      </svg>
     </button>
   );
 }

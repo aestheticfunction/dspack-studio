@@ -1,0 +1,31 @@
+CI run 48401376086 (GitHub Actions, workflow ci, event pull_request), head 58842760483d40f7e8c28ba465af221c99a1c8b0: completed, success.
+Jobs: test 148651699999 success; protocol-p0 148651699484 success; production-hosted-ai-off 148651703007 skipped.
+Lines extracted from the test job's log (timestamps kept):
+2026-12-09T20:46:26.7067946Z packages/a2ui-versions test:       Tests  2 passed (2)
+2026-12-09T20:46:28.6487479Z packages/contracts test:       Tests  2 passed (2)
+2026-12-09T20:46:29.0613987Z packages/agui-bridge test:       Tests  10 passed (10)
+2026-12-09T20:46:29.6806423Z packages/a2ui-ingest test:       Tests  24 passed (24)
+2026-12-09T20:46:49.3862190Z packages/composer-core test:       Tests  949 passed (949)
+2026-12-09T20:46:52.8098408Z packages/replay test:       Tests  25 passed (25)
+2026-12-09T20:46:54.3658562Z packages/shadcn-renderers test:       Tests  39 passed (39)
+2026-12-09T20:46:56.2135406Z packages/wireframe-renderers test:       Tests  11 passed (11)
+2026-12-09T20:47:31.4346268Z packages/worker-runtime test:       Tests  19 passed (19)
+2026-12-09T20:47:51.7356445Z packages/block-bench test:       Tests  292 passed (292)
+2026-12-09T20:48:30.8826194Z apps/authority test:       Tests  418 passed | 3 skipped (421)
+2026-12-09T20:48:32.0170459Z packages/scenarios test:       Tests  5 passed (5)
+2026-12-09T20:48:32.9866942Z packages/shadcn-form-renderers test:       Tests  37 passed (37)
+2026-12-09T20:48:41.4843666Z apps/composer-runner test:       Tests  35 passed (35)
+2026-12-09T20:48:42.7526746Z apps/web test:       Tests  6 passed (6)
+2026-12-09T20:49:00.2986731Z apps/agent test:       Tests  60 passed (60)
+2026-12-09T20:49:25.8299497Z apps/composer test:       Tests  1222 passed (1222)
+2026-12-09T20:51:20.6954052Z       Tests  4 passed (4)
+2026-12-09T20:52:41.3138251Z   4 skipped
+2026-12-09T20:52:41.3138463Z   109 passed (1.3m)
+2026-12-09T20:53:16.2223465Z check-default-artifact: 30 files clean of 98 markers
+2026-12-09T20:54:13.2845276Z   81 passed (56.4s)
+2026-12-09T20:56:31.1402825Z   82 passed (2.3m)
+2026-12-09T21:03:27.0449973Z ·························V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":527},"overview":{"mounted":12,"stageElements":828}},"20":{"strip":{"mounted":6,"stageElements":594},"overview":{"mounted":20,"stageElements":1365}}},"medians":{"12":{"strip":43.40000000002328,"overview":273.1500000000233},"20":{"strip":48.59999999997672,"overview":443.2499999998836}},"ratio":{"strip":1.1198156682016278,"overview":1.6227347611196992}}
+2026-12-09T21:12:15.0446813Z   3 skipped
+2026-12-09T21:12:15.0447099Z   640 passed (15.1m)
+2026-12-09T21:12:47.9161055Z check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+2026-12-09T21:15:49.8927120Z   56 passed (3.0m)

@@ -1,0 +1,36 @@
+
+== a. A draft arrives while New… is open again and the person is typing
+  New… reopened while drafting: box holds "" | Draft it disabled: true | why, in words: ""
+  after the draft arrived: dialog open 1 | title "Expense report for approval" / Drafting… | focus: build-prompt <textarea> "Describe the screen" top=174 bottom=260 vh=900 | box: "a second idea"
+  typing goes on into: "a second idea more"
+
+== b. A draft arrives while the person has opened an example and is naming a copy
+  before arrival: title "Notification preferences" / Example | focus: bw-make-mine-name <input> "" top=293 bottom=328 vh=900
+  after arrival: title "Notification preferences" / Example | focus: bw-make-mine-name <input> "" top=293 bottom=328 vh=900 | name form still open: 1 | its text: "My notification settings"
+
+== c. A draft arrives while the person is typing in another draft's Inspector (its name)
+  before arrival: title "Expense cla" / Draft · not kept | focus: bw-draft-name <input> "" top=588 bottom=623 vh=900
+  after arrival: title "Expense claim" / Draft · not kept | focus: bw-draft-name <input> "" top=588 bottom=623 vh=900 | draft 1 name now: "Expense claim" | rows: #2 Settings for which notifications I getDrafting… || #1 Expense claim
+
+== d. Leaving with drafts: another place, Projects, a reload
+  to Compositions: asked? 0 0
+  back in Build: title "Expense report for approval" / Draft · not kept | focus: nav-build <button> "Build" top=6 bottom=50 vh=900 | rows: #1 Expense report for approval
+  after Design system and back: rows: #1 Expense report for approval
+  to the older Preview page: asked? 0
+  back: rows: #1 Expense report for approval
+  to Projects: asked? 1 | 1 draft isn’t kept. Keep it, or leave without it. Stay Leave without it | focus: leave-stay <button> "Stay" top=111 bottom=151 vh=900
+  buttons: Stay | Leave without it
+  after the first button: title "Expense report for approval" / Draft · not kept | focus: nav-projects <button> "Projects" top=6 bottom=50 vh=900 | rows: #1 Expense report for approval
+  reload: browser asked? beforeunload:  | rows after: #1 Expense report for approval
+
+== e. Requests survive: cancel, Escape, the other kind, another project, after a draft, after a failure
+  Escape: dialog 0 | focus: bw-new <button> "New…" top=123 bottom=163 vh=900
+  reopened: screen box "a screen to pick a delivery slot"
+  Cancel: focus: bw-new <button> "New…" top=123 bottom=163 vh=900
+  reopened on kind: build-kind-flow | journey box "choose a slot, confirm the address, pay"
+  screen box "a screen to pick a delivery slot"
+  provider down: title "Not drafted" / Request kept | focus: build-turn-1 <article> "Draft: Delivery slot" top=105 bottom=900 vh=900 | stage: Request kept You asked for “a screen to pick a delivery slot” Not drafted The model could not make a screen this time, so nothing was drafted. Your request is kept: try again. You asked for a screen to pick a delivery sl
+  New… after the failure: box ""
+  Try again on Not drafted: title "Delivery slot" / Draft · not kept | focus: build-turn-2 <article> "Draft: Delivery slot" top=105 bottom=970 vh=900 | rows: #2 Delivery slot
+  New… after its draft was made: box ""
+  leave asks: 1 draft isn’t kept. Keep it, or leave without it. Stay Leave without it
