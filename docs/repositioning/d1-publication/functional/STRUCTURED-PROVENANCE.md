@@ -1,7 +1,8 @@
 # A1: structured provenance for screens made from examples
 
-**Planning only: the bounded scope the owner would authorize as A1 ([ROADMAP.md](ROADMAP.md), FR-3). Nothing here is
-implemented.** Written at the V6 closure, against `main` at `e3160cf`.
+**Authorized as A1** at the functional planning checkpoint (FR-3, [ROADMAP.md](ROADMAP.md), section 7.1), with SP-1 to
+SP-6 and the further requirements in that page's section 7.2. Written at the V6 closure, against `main` at `e3160cf`;
+what the implementation found and changed is recorded in [A1.md](A1.md).
 
 The owner approved the direction at V6b's review
 ([../v6b-review/REVIEW.md](../v6b-review/REVIEW.md), section 6; [../v6/ACCEPTANCE.md](../v6/ACCEPTANCE.md), section 7,

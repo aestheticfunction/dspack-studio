@@ -1,6 +1,7 @@
 # An own project's Agents and Playground: assessment
 
-**Planning only. Nothing here is implemented.** Written at the V6 closure, against `main` at `e3160cf`, alongside the
+**Adopted, not implemented.** The owner adopted P1 and PG-1 to PG-5 at the functional planning checkpoint (FR-6,
+[ROADMAP.md](ROADMAP.md), section 7.1); A5 still needs its own authorization. Written at the V6 closure, against `main` at `e3160cf`, alongside the
 conversion ([../v5/CONVERSION.md](../v5/CONVERSION.md)). It answers the owner's direction at the closure:
 
 > Elevate N-9 from a usability observation to an explicit product requirement and evaluate it alongside
@@ -57,7 +58,7 @@ authoring (a programme of its own).
 | **P1. The project's Agents, with "Try it as an agent would"** | The Agents destination in their own project: what a simulated agent on this device could use now and why not (step 7); and, on one composition, a deterministic walk through discover, choose, fill and show (step 6). No model, no task, nothing leaves the page | Discovery, eligibility, resolution, the governed host, the Thumbnail, the V6d Agents page, the example-data form | Small to medium: enable the destination for projects, one new panel, wording | **Recommended** for Pilot A |
 | **P2. A generic one-composition task**, so the Playground runs on any composition | A Playground run with a made-up task around the composition | Playground, planner | Medium | **Rejected.** `validateContract` requires a consequential action, a tool and a commitment. A generic task would either fail it or invent them, which is fabricated task readiness |
 | **P3. Designer-authored tasks** | A designer writes a task over their compositions (steps, tools, conditions, one consequential action and its confirmation), and the Playground runs it | Tasks, planner, Playground, confirmation registry | Large | **Deferred to Track B as B0.** Valuable, but it is the start of what Pilot B tests |
-| **P4. Model-driven selection and filling** | A model reads the agent-facing descriptions, chooses a composition for a request and proposes data | P1, plus a model | Medium, and needs model access | **Optional after P1**, only once model access (FR-7) is decided. Never the only way the simulation works |
+| **P4. Model-driven selection and filling** | A model reads the agent-facing descriptions, chooses a composition for a request and proposes data | P1, plus a model | Medium, and needs model access | **An open product decision** (owner, [ROADMAP.md](ROADMAP.md) section 7.3): a candidate enhancement before Pilot A, evaluated after P1 and FR-7 as a bounded, non-consequential, single-composition simulation. Not authorized; not yet a prerequisite; not deferred to Pilot B by default. Never the only way the simulation works |
 
 ---
 

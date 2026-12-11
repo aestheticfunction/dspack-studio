@@ -1,7 +1,8 @@
 # Composer after V6: the functional roadmap to Pilot A
 
-**Planning only. Nothing here is implemented, and nothing begins without its own authorization.** Written at the V6
-closure (`main` at `e3160cf`), for the owner's checkpoint that opens functional development.
+**The authoritative roadmap.** Written at the V6 closure (`main` at `e3160cf`) and **adopted by the owner at the
+functional planning checkpoint (`cbe32c7`)**, with decisions FR-1 to FR-6 approved (section 7.1). Each step still
+begins only with its own authorization; A1 is the only step authorized so far.
 
 This page **replaces** the two earlier versions of the roadmap:
 
@@ -225,22 +226,66 @@ flowchart LR
 
 ## 7. Decisions for this checkpoint
 
-**Needed now**, to start functional work:
+**Taken at the checkpoint** (section 7.1 records how):
 
 | # | Decision | Recommendation |
 |---|---|---|
 | FR-1 | Adopt this page as the roadmap, replacing [../v4/ROADMAP.md](../v4/ROADMAP.md) and #176's copy; #176 keeps only its C5c note | Adopt |
 | FR-2 | Track A's sequence, A1 to A9 (section 2.1) | Adopt |
 | FR-3 | Authorize **A1, structured provenance**, within [STRUCTURED-PROVENANCE.md](STRUCTURED-PROVENANCE.md), with its decisions SP-1 to SP-6 | Authorize |
-| FR-4 | Approve **F2's design** (F2-T1, F2-T4, F2-T5, F2-T6) now, so its emitter release can be prepared during A1's review; authorize its implementation, the emitter release (F2-T2) and the authority's pin (F2-T3) when A1 is accepted | Approve the design now; implementation after A1 |
+| FR-4 | Approve **F2's design** (F2-T1, F2-T4, F2-T5, F2-T6) now, so its implementation plan can be prepared during A1's review; authorize its implementation, the emitter release (F2-T2) and the authority's pin (F2-T3) separately, after A1 is accepted | Approve the design now; implementation after A1 |
 | FR-5 | Add **A4, data fields**, to Pilot A's prerequisites, within section 2.3 | Add |
 | FR-6 | Adopt **option P1** as the scope of an own project's Agents for Pilot A (A5), with decisions PG-1 to PG-5 in [PROJECT-AGENTS.md](PROJECT-AGENTS.md); P3 goes to Track B as B0 | Adopt |
+
+### 7.1 The owner's decisions at the functional planning checkpoint
+
+The owner accepted the formal V6 closure at `e3160cf` and this planning at `cbe32c7`, and approved FR-1 to FR-6 with
+these clarifications:
+
+| # | Decision | As approved |
+|---|---|---|
+| FR-1 | The roadmap | **Adopted.** This page is authoritative; [../v4/ROADMAP.md](../v4/ROADMAP.md) is superseded; #176 stays the C5c planning pull request |
+| FR-2 | The sequence | **A1 to A9 adopted** |
+| FR-3 | A1, structured provenance | **Authorized** within [STRUCTURED-PROVENANCE.md](STRUCTURED-PROVENANCE.md), SP-1 to SP-6, **including SP-1's bounded production storage and model-context changes**. No specification release, emitter release, toolchain pin change, authority deployment or approval transition. If A1 would need a compositions runtime-version change under the governance identity rules, it stops and reports. Further requirements: section 7.2 |
+| FR-4 | F2's design | **F2-T1, T4, T5 and T6 approved**: one coherent button-emphasis change set; six source-faithful variants; explicitly declared destructive confirmations; a distinct link treatment; visible focus; backwards rendering compatibility; explicit re-check and reapproval, never a silent approval migration; separate F2 and C5c toolchain transitions; `block-bench` on its existing emitter boundary. The emitter changes E1 to E7 stay together. **F2's implementation, the emitter release (F2-T2) and the authority's toolchain pin (F2-T3) need their own authorization after A1's acceptance.** Its implementation plan may be prepared during A1's review; nothing is modified or released before that authorization. The Badge fidelity finding stays with the renderer work, with an assessment of whether it belongs in F2's scope or a later catalog correction |
+| FR-5 | A4, data field authoring | **Added as a Pilot A prerequisite**, within section 2.3. A3 and A4 stay separate authorizations, but **their experience and acceptance criteria are designed together**: A3's specification accounts for A4's declarations and bindings, so a converted draft never leads to another dead end. Typed display data stays separate from C5c's collected input values; draft edits stay distinct from immutable approved versions |
+| FR-6 | An own project's Agents | **P1 and PG-1 to PG-5 adopted** as the minimum for Pilot A. No task, tool, confirmation requirement or task readiness is fabricated to expose a Playground. **P4 stays an explicit product decision** (section 7.3), not deferred to Pilot B by default |
+
+### 7.2 A1's further requirements
+
+- Keep four kinds apart: an intentional example copy, a kept replay, ordinary new work, and legacy provenance of
+  unknown kind. The source record stays independent of approval, eligibility, publication and execution.
+- Verify every reader and writer: Make it my screen; Build's Keep, browser and connected; the agent's example writer
+  and its retry comparison; whole-document saves; the older surface editor; browser storage; export and import; and
+  older readers and writers. Strict validation on write, tolerant reading. Legacy records are never rewritten and
+  their kind is never guessed. Where an older writer cannot keep the extension, the actual loss path is documented,
+  exercised with a representative older build where practical.
+- Reproduce problem 5 before correcting it, and check that no other route replays a changed designer screen under the
+  example's identity: an edited structured copy, an edited kept replay, legacy provenance, an ordinary duplicate, a
+  renamed or removed source, and several replay generations. Provenance never implies that current content equals
+  its source. SP-5 and SP-6 are reviewed against this; any adjustment is the smallest necessary, with no unrestricted
+  third kind and no version history.
+- Model context: the bounded de-duplication rule, shown on canonical comparison, missing sources, mismatched purposes,
+  legacy records and ordering; differences in prompt or description that affect an example's instructional value are
+  kept; surface equality is not claimed as broader equivalence. Measured on the existing synthetic fixture.
+- Delivery: a draft pull request with exact-head CI, then a stop for focused independent acceptance before merging,
+  because A1 changes shared writers and stored project data.
+
+### 7.3 P4, model-driven selection and filling: an open product decision
+
+P1 shows governed discovery, the designer's own choice, declared data and rendering. P4 could show a model choosing
+and filling an eligible composition from a designer's request, which may be the stronger demonstration of what
+Composer is for. The owner keeps it as a candidate enhancement **before Pilot A**, to be evaluated after P1 and the
+model-access decision (FR-7), as a bounded, non-consequential, single-composition simulation: eligible exact versions
+only, validated declared data, the existing governed host; nothing published or executed, no tools, no commitments.
+P1 never implies autonomous selection. P4 is not authorized and not yet a Pilot A prerequisite. The full project
+Playground and designer-authored tasks stay in Track B (B0).
 
 **Needed later**, before the step named:
 
 | # | Decision | Before |
 |---|---|---|
-| FR-7 | Model access for Pilot A (section 2.4) | A9 |
+| FR-7 | Model access for Pilot A (section 2.4) | A9; and before P4 is evaluated (section 7.3) |
 | FR-8 | Who runs the Safari, VoiceOver and iOS scripts, on which devices; and whether participants will use Windows, which would add NVDA | A8 |
 | PA-1 to PA-4 | Save and restore's own decisions ([../pilot-a/SAVE-AND-RESTORE.md](../pilot-a/SAVE-AND-RESTORE.md), section 7) | A6 |
 | C5c-D1 to D12 | C5c's architectural decisions (#176) | C1; **not** Pilot A |
