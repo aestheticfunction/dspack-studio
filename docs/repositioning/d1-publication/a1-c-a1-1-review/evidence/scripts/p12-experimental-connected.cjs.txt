@@ -1,0 +1,48 @@
+// P12: the experimental build of 0256a79 connected to the real agent on 8787: what a designer is shown when a kept
+// replay's source record is dropped. A scripted (replay) draft needs the blocks beta turned on in this build, since
+// without a model the workspace opens an example instead of drafting. The record is removed on its way to the agent,
+// as the PR's own test does, or left alone (argument "keep"). Scripted mode only; nothing leaves this machine.
+// Usage: node p12-experimental-connected.cjs <drop|keep> <label of the agent on 8787>
+const { open, text, W } = require('./lib.cjs'); const fs = require('fs'); const os = require('os'); const path = require('path');
+const how = process.argv[2] || 'drop'; const label = process.argv[3] || '?';
+(async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'a1-c1-exp-')); fs.cpSync(W + '/demo-project', root, { recursive: true });
+  const file = path.join(root, 'acme-ui.dspack.json'); const chat = () => JSON.parse(fs.readFileSync(file, 'utf8')).examples.filter((e) => /^ex\.chat-\d+$/.test(e.id));
+  console.log(`\n#### experimental build 0256a79, agent of ${label}; the record is ${how === 'drop' ? 'removed on its way to the agent' : 'left as sent'}`);
+  const s = await open({ build: 'exp' }); const { page, T } = s; page.setDefaultTimeout(15000);
+  const sent = [];
+  try {
+    await page.evaluate(() => localStorage.setItem('composer.experimental.v1', JSON.stringify({ blocks: true }))); await page.reload({ waitUntil: 'networkidle' });
+    await T('nav-projects').click(); await T('new-project-open').click(); await T('new-source-connect').click(); await T('new-project-connect').click();
+    await T('project-path').fill(root); await T('connect').click(); await T('build-frame').waitFor({ timeout: 20000 });
+    await T('bw-new').click(); await T('build-kind-screen').click(); await T('build-prompt').fill('a deployment status screen'); await T('build-run').click();
+    await T('bw-draft-pill').waitFor({ timeout: 30000 }); await page.waitForFunction(() => /Passed|did not/.test(document.querySelector('[data-testid=bw-draft-outcome]')?.textContent ?? ''), null, { timeout: 30000 });
+    console.log('   draft: ' + (await text(T('bw-draft-pill'))) + ' | ' + (await text(T('bw-draft-outcome'))) + ' | ' + (await text(T('bw-draft-replay'))).slice(0, 120));
+    await T('bw-ask-change').click().catch(() => {}); await T('bw-change-prompt').fill('make the title clearer'); await T('build-refine').click();
+    await page.waitForFunction(() => /change was not applied/.test(document.querySelector('[data-testid=bw-draft-replay]')?.textContent ?? ''), null, { timeout: 30000 });
+    await page.waitForFunction(() => /Passed/.test(document.querySelector('[data-testid=bw-draft-outcome]')?.textContent ?? ''), null, { timeout: 30000 });
+    console.log('   refined draft: ' + (await text(T('bw-draft-caption'))).slice(0, 100) + ' | ' + (await text(T('bw-draft-replay'))).slice(0, 100));
+    await page.route('**/project/save-example', async (route) => { const body = route.request().postDataJSON(); sent.push(body.example?.['x-source'] ?? null); if (how === 'drop' && body.example) delete body.example['x-source']; await route.continue({ postData: JSON.stringify(body) }); });
+    // Record every notice the page shows from the moment of Keep, with the time it was on screen.
+    await page.evaluate(() => { window.__seen = []; const t0 = performance.now(); const look = () => { for (const el of document.querySelectorAll('[data-testid=toast], [data-testid=notice], [role=status], [role=alert]')) { const words = (el.innerText || '').replace(/\s+/g, ' ').trim(); if (!words) continue; const id = (el.getAttribute('data-testid') || el.getAttribute('role')) + ': ' + words; let row = window.__seen.find((r) => r.id === id); if (!row) { row = { id, first: Math.round(performance.now() - t0), last: 0 }; window.__seen.push(row); } row.last = Math.round(performance.now() - t0); } }; window.__timer = setInterval(look, 100); });
+    await page.locator('[data-testid^=build-accept-]').last().click();
+    await page.waitForTimeout(1500); await s.shot(`p12-exp-${how}-1s.png`);
+    const full = await page.evaluate(() => document.body.innerText.includes('did not retain its source information'));
+    console.log(`   1.5 s after Keep: the page ${full ? 'shows' : 'does NOT show'} the words “did not retain its source information”`);
+    if (how === 'drop') {
+      // The toast's own button: does the place it opens carry the rest of the sentence?
+      const details = T('toast').getByRole('button', { name: /Project details/ });
+      if (await details.count()) { await details.click(); await page.waitForTimeout(500); console.log(`   after pressing the toast's “Project details”: the page ${(await page.evaluate(() => document.body.innerText.includes('did not retain'))) ? 'shows' : 'does NOT show'} the warning`); await s.shot('p12-exp-drop-project-details.png'); await page.keyboard.press('Escape'); }
+    }
+    await page.waitForTimeout(9000);
+    const seen = await page.evaluate(() => { clearInterval(window.__timer); return window.__seen; });
+    for (const r of seen) console.log(`   on screen ${(r.first / 1000).toFixed(1)}–${(r.last / 1000).toFixed(1)} s: ${r.id.slice(0, 330)}`);
+    console.log(`   ever shown anywhere on the page in those 10 s: ${seen.some((r) => r.id.includes('did not retain')) ? 'the warning' : 'no warning'}`);
+    const e = chat();
+    console.log(`   record sent by Composer: ${sent.map((r) => (r ? r.kind + ' of ' + r.example.id : 'none')).join(', ')}; on disk: ${e.map((x) => `${x.id} “${x.name}” record ${x['x-source'] ? 'kept' : 'none'}`).join('; ') || 'no kept entry'}`);
+    // Keep the same replay once more under the same name: is the second notice shown at all?
+    await s.shot(`p12-exp-${how}-10s.png`);
+  } catch (e) { console.log('   ERR', String(e.stack || e).slice(0, 700)); try { await s.shot('p12-error-' + Date.now() + '.png'); } catch {} }
+  if (s.log.length) console.log('   LOG', [...new Set(s.log)].slice(0, 3).join(' | '));
+  await s.close(); fs.rmSync(root, { recursive: true, force: true });
+})();

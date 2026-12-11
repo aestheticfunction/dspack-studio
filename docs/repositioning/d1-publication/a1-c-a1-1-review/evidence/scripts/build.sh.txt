@@ -1,0 +1,16 @@
+#!/bin/bash
+# Builds composer artifacts at the exact head under review (default, experimental, local-only).
+# Earlier artifacts are reused from the previous review: r20/base/art (e3160cf) and r20/head/art (14af99f).
+W=/tmp/claude-0/s/849537705084/scratchpad/r21; cd /home/user/dspack-studio
+: > $W/build.status
+HEAD=0256a79f91d29c214df69d549f8afb7f739d41a2
+git checkout -q --detach $HEAD || { echo "checkout failed" >> $W/build.status; exit 1; }
+pnpm install --offline --frozen-lockfile > $W/logs/head-install.log 2>&1; echo "head install:$?" >> $W/build.status
+pnpm build > $W/logs/head-pkg.log 2>&1; echo "head pkg:$?" >> $W/build.status
+pnpm build:contracts >> $W/logs/head-pkg.log 2>&1; echo "head contracts:$?" >> $W/build.status
+echo "PKGREADY" >> $W/build.status
+pnpm --filter composer build > $W/logs/head-default.log 2>&1; echo "head default:$?" >> $W/build.status; rm -rf $W/head/art/default; cp -r apps/composer/out $W/head/art/default
+echo "DEFAULTREADY" >> $W/build.status
+pnpm --filter composer build:experimental > $W/logs/head-exp.log 2>&1; echo "head exp:$?" >> $W/build.status; rm -rf $W/head/art/exp; cp -r apps/composer/out-experimental $W/head/art/exp
+pnpm --filter composer build:local > $W/logs/head-local.log 2>&1; echo "head local:$?" >> $W/build.status; rm -rf $W/head/art/local; cp -r apps/composer/out-local $W/head/art/local
+echo "head done $(git rev-parse --short HEAD)" >> $W/build.status; echo ALLDONE >> $W/build.status

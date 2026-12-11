@@ -1,0 +1,28 @@
+
+#### experimental build 0256a79, agent of 0256a79; the record is removed on its way to the agent
+   draft: Draft · not kept | Passed every check | Example replay: not generated from your request.
+   refined draft: You asked to change it: “make the title clearer” | Example replay: your change was not applied.
+   1.5 s after Keep: the page does NOT show the words “did not retain its source information”
+   after pressing the toast's “Project details”: the page does NOT show the warning
+   on screen 0.1–0.1 s: notice: Saving “Deployment status screen”…
+   on screen 0.3–1.6 s: toast: Kept “Deployment status screen” Project details
+   ever shown anywhere on the page in those 10 s: no warning
+   record sent by Composer: example-replay of ex.status-report-basic; on disk: ex.chat-1 “Deployment status screen” record none
+
+#### experimental build 0256a79, agent of 0256a79; the record is left as sent
+   draft: Draft · not kept | Passed every check | Example replay: not generated from your request.
+   refined draft: You asked to change it: “make the title clearer” | Example replay: your change was not applied.
+   1.5 s after Keep: the page does NOT show the words “did not retain its source information”
+   on screen 0.1–0.1 s: notice: Saving “Deployment status screen”…
+   on screen 0.3–6.2 s: toast: Kept “Deployment status screen”. It is one of your screens now, in your repository.
+   ever shown anywhere on the page in those 10 s: no warning
+   record sent by Composer: example-replay of ex.status-report-basic; on disk: ex.chat-1 “Deployment status screen” record kept
+
+#### experimental build 0256a79, agent of e3160cf; the record is left as sent (the real older agent drops it itself)
+   draft: Draft · not kept | Passed every check | Example replay: not generated from your request.
+   refined draft: You asked to change it: “make the title clearer” | Example replay: your change was not applied.
+   1.5 s after Keep: the page does NOT show the words “did not retain its source information”
+   on screen 0.1–0.1 s: notice: Saving “Deployment status screen”…
+   on screen 0.3–6.2 s: toast: Kept “Deployment status screen” Project details
+   ever shown anywhere on the page in those 10 s: no warning
+   record sent by Composer: example-replay of ex.status-report-basic; on disk: ex.chat-1 “Deployment status screen” record none

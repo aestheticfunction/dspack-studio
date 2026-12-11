@@ -1,0 +1,113 @@
+/**
+ * P5: the local agent's writers, exercised through its own route handler on a temporary copy of the demo project.
+ * The same script is run against the head's agent and against a checkout of e3160cf (the older agent).
+ * Usage (from apps/agent): npx tsx p5-agent.mts <label>
+ */
+import { cpSync, mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+const agentDir = "/home/user/dspack-studio/apps/agent";
+const { handleProjectRoute } = await import(join(agentDir, "src/project.ts"));
+const root = mkdtempSync(join(tmpdir(), "a1-review-agent-"));
+cpSync(join(agentDir, "../composer/demo-project"), root, { recursive: true });
+const file = join(root, "acme-ui.dspack.json");
+const read = () => JSON.parse(readFileSync(file, "utf8"));
+const stored = (id: string) => read().examples.find((e: any) => e.id === id);
+let n = 0;
+const op = () => `a1-review-op-${++n}`;
+async function call(route: string, body: Record<string, unknown>) {
+  let reply: { status: number; payload: any } | undefined;
+  await handleProjectRoute(`/project/${route}`, body, {} as never, {}, undefined, ((_r: unknown, status: number, payload: unknown) => (reply = { status, payload: payload as any })) as never);
+  return reply!;
+}
+function sse(route: string, body: Record<string, unknown>): Promise<{ status: number; events: any[] }> {
+  return new Promise((resolve, reject) => {
+    let status = 0;
+    const chunks: string[] = [];
+    const res: any = {
+      writeHead(code: number) { status = code; return res; },
+      write(chunk: string) { chunks.push(String(chunk)); return true; },
+      end() {
+        const events = chunks.join("").split("\n\n").map((b) => b.split("\n").find((l) => l.startsWith("data:"))).filter((l): l is string => !!l).map((l) => JSON.parse(l.slice(5)));
+        resolve({ status, events });
+      },
+    };
+    handleProjectRoute(`/project/${route}`, body, res, {}, "text/event-stream", ((_r: unknown, code: number, payload: unknown) => resolve({ status: code, events: [payload] })) as never).catch(reject);
+  });
+}
+const surfaceOf = (events: any[]) => events.find((e) => e.type === "CUSTOM" && e.name === "dspack.audit")?.value?.report?.attempts?.at(-1)?.surface;
+const texts = (node: any, out: string[] = []): string[] => {
+  if (node && typeof node === "object") {
+    if (typeof node.text === "string") out.push(node.text);
+    for (const v of Object.values(node)) texts(v, out);
+  }
+  return out;
+};
+const say = (label: string, value: unknown) => console.log(`   ${label}: ${typeof value === "string" ? value : JSON.stringify(value)}`);
+
+console.log(`#### agent at ${process.argv[2] ?? "?"}`);
+const basic = stored("ex.status-report-basic");
+const record = (kind = "example-replay"): any => ({ kind, example: { id: "ex.status-report-basic", name: "Basic deployment status" }, system: { name: "Acme UI", version: "0.1.0" } });
+const entry = (id: string, source: unknown, extra: Record<string, unknown> = {}) => ({ id, intent: "status-report", name: "Basic deployment status (demo replay)", prompt: "a status screen", surface: basic.surface, ...(source !== undefined ? { "x-source": source } : {}), ...extra });
+const answer = (r: { status: number; payload: any }) => `${r.status}${r.payload?.replayed ? " replayed" : ""}${r.payload?.findings?.length ? ` ${r.payload.findings.map((f: any) => `${f.code}`).join(",")}` : ""}`;
+const has = (e: any) => (e ? ("x-source" in e ? `record ${JSON.stringify(e["x-source"])}` : "no record") : "not written");
+
+console.log("\n== save-example");
+const a = await call("save-example", { path: root, example: entry("ex.r-1", record()), opId: op() });
+say("a well-formed record", `${answer(a)}; answer: ${has(a.payload.example)}; disk: ${has(stored("ex.r-1"))}`);
+say("   keys of the stored entry, in order", Object.keys(stored("ex.r-1") ?? {}).join(", "));
+const again = await call("save-example", { path: root, example: entry("ex.r-1", record()), opId: op() });
+say("the same save again", answer(again));
+const other = await call("save-example", { path: root, example: entry("ex.r-1", record("example-copy")), opId: op() });
+say("the same id and surface with a different record", `${answer(other)}; disk: ${has(stored("ex.r-1"))}`);
+const without = await call("save-example", { path: root, example: entry("ex.r-1", undefined), opId: op() });
+say("the same id and surface with no record", `${answer(without)}; disk: ${has(stored("ex.r-1"))}`);
+const nov = await call("save-example", { path: root, example: entry("ex.r-2", { ...record(), system: { name: "Acme UI" } }), opId: op() });
+say("a record with no version", `${answer(nov)}; disk: ${has(stored("ex.r-2"))}`);
+const ghost = await call("save-example", { path: root, example: entry("ex.r-3", { ...record(), example: { id: "ex.never-existed", name: "Never existed" } }), opId: op() });
+say("a well-formed record naming an example the project never had", `${answer(ghost)}; disk: ${has(stored("ex.r-3"))}`);
+const both = await call("save-example", { path: root, example: entry("ex.r-4", record(), { description: "Saved from a demo replay of ex.status-report-basic. It was not generated from a request." }), opId: op() });
+say("a record and the legacy sentence together", `${answer(both)}; disk: ${has(stored("ex.r-4"))}; description kept: ${!!stored("ex.r-4")?.description}`);
+const extra = await call("save-example", { path: root, example: entry("ex.r-5", record(), { "x-note": "by hand", "x-approval": "approved", approved: true }), opId: op() });
+say("other keys beside the record (x-note, x-approval, approved)", `${answer(extra)}; stored keys: ${Object.keys(stored("ex.r-5") ?? {}).join(", ")}`);
+
+console.log("\n== save-example with a malformed record");
+const bad: Array<[string, unknown]> = [
+  ["unknown kind", { ...record(), kind: "example-fork" }],
+  ["kind missing", { example: record().example, system: record().system }],
+  ["an extra key", { ...record(), approved: true }],
+  ["an extra key in system", { ...record(), system: { name: "Acme UI", version: "0.1.0", standing: "approved" } }],
+  ["blank name", { ...record(), example: { id: "ex.status-report-basic", name: " " } }],
+  ["a name of 201 characters", { ...record(), example: { id: "ex.status-report-basic", name: "n".repeat(201) } }],
+  ["version a number", { ...record(), system: { name: "Acme UI", version: 1 } }],
+  ["null", null],
+  ["a string", "ex.status-report-basic"],
+  ["an array", [record()]],
+];
+let i = 0;
+for (const [label, source] of bad) {
+  const id = `ex.bad-${++i}`;
+  const r = await call("save-example", { path: root, example: { id, intent: "status-report", prompt: "a status screen", surface: basic.surface, "x-source": source }, opId: op() });
+  say(label, `${answer(r)}; disk: ${has(stored(id))}`);
+}
+
+console.log("\n== whole-document save");
+const doc = read();
+doc.examples.push(entry("ex.w-good", record("example-copy")));
+doc.examples.push(entry("ex.w-extra", { ...record("example-copy"), digest: "sha256:abc" }));
+doc.examples.push(entry("ex.w-bad", { kind: "example-fork" }));
+const w = await call("save", { path: root, kind: "contract", document: doc, opId: op() });
+say("a document with a good record, one with an extra key, and a malformed one", `${w.status} ok=${w.payload.ok}${w.payload.findings?.length ? ` ${JSON.stringify(w.payload.findings).slice(0, 200)}` : ""}`);
+for (const id of ["ex.w-good", "ex.w-extra", "ex.w-bad", "ex.r-1"]) say(`   ${id}`, has(stored(id)));
+
+console.log("\n== scripted runs through /project/run");
+const fresh = await sse("run", { path: root, prompt: "a status screen", intent: "status-report", modelRef: "scripted" });
+const played = surfaceOf(fresh.events);
+say("fresh run plays (texts)", texts(played).slice(0, 4));
+const refined = await sse("run", { path: root, prompt: "make it clearer", intent: "status-report", modelRef: "scripted", conversation: [{ role: "user", content: "a status screen" }, { role: "assistant", content: JSON.stringify(played) }] });
+const once = surfaceOf(refined.events);
+const twice = surfaceOf((await sse("run", { path: root, prompt: "again", intent: "status-report", modelRef: "scripted", conversation: [{ role: "user", content: "a status screen" }, { role: "assistant", content: JSON.stringify(once) }] })).events);
+const diff = (x: any, y: any) => texts(x).map((t, k) => (t !== texts(y)[k] ? `text ${k + 1}: “${t}” -> “${texts(y)[k]}”` : null)).filter(Boolean);
+say("one scripted refinement changes", diff(played, once));
+say("a second changes", diff(once, twice));
+say("anything else in the surface changed", JSON.stringify(once).replace(/ \(refined\)/, "") !== JSON.stringify(played));

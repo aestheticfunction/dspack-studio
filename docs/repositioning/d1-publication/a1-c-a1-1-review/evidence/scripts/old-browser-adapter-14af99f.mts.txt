@@ -1,0 +1,31 @@
+// Extracted unchanged from apps/composer/app/hosted-build.ts at 14af99f: its firstTextNode and the refinement branch of scriptedRunAdapter.
+function firstTextNode(node: unknown): { text: string } | null {
+  if (!node || typeof node !== "object") return null;
+  const record = node as Record<string, unknown>;
+  if (typeof record.text === "string") return record as { text: string };
+  for (const value of Object.values(record)) {
+    if (Array.isArray(value)) {
+      for (const child of value) {
+        const found = firstTextNode(child);
+        if (found) return found;
+      }
+    } else if (value && typeof value === "object") {
+      const found = firstTextNode(value);
+      if (found) return found;
+    }
+  }
+  return null;
+}
+export function oldRefine(refined: Record<string, unknown>): void {
+        const textNode = firstTextNode(refined);
+        if (textNode) {
+          const existing = /^(.*?)(?: \(refined(?: (\d+))?\))$/.exec(textNode.text);
+          const base = existing ? existing[1] : textNode.text;
+          const next = existing ? Number(existing[2] ?? 1) + 1 : 1;
+          textNode.text = next === 1 ? `${base} (refined)` : `${base} (refined ${next})`;
+        } else {
+          const previous = /^refined(?: (\d+))?$/.exec(String((refined as { id?: string }).id ?? ""));
+          const next = previous ? Number(previous[1] ?? 1) + 1 : 1;
+          (refined as { id?: string }).id = next === 1 ? "refined" : `refined ${next}`;
+        }
+}
