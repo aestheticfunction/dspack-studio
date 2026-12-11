@@ -20,6 +20,7 @@
  * - C1 (V6b review, section 8) A stage that scrolls with nothing inside to tab to (a tall kept screen, read rather than
  *      operated) is a named tab stop, so the keyboard can scroll it; anywhere else the tab order is unchanged. B1's and
  *      V6e's axe checks now run every rule.
+ * - C2 (V6c, not measured) Repository's two columns stack on a phone rather than scrolling sideways.
  */
 import type { Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
@@ -577,4 +578,51 @@ test.describe("C1: a stage the keyboard cannot otherwise reach is a named tab st
     await page.setViewportSize({ width: 1440, height: 1400 });
     await expect(page.locator('.bw-journey__main[role="region"], [data-testid="bw-stage"][role="region"]')).toHaveCount(0);
   });
+});
+
+test.describe("C2: Repository's two columns stack on a phone", () => {
+  // Repository belongs to a connected repository only, and this suite runs without the local agent, so its layout is
+  // checked here through its own grid: the default build's inline style, read from its source, set on a section inside
+  // an older page's body exactly as React sets it. The real page, connected to the demo repository, was measured at 390
+  // and 320 px for the record (evidence/v6-close-c2-repository.txt).
+  const source = readFileSync(new URL("../apps/composer/app/views/repository-view.tsx", import.meta.url), "utf8");
+  const columns = /<section style=\{\{ display: "grid", gap: 24, gridTemplateColumns: "([^"]+)" \}\}>/.exec(source)?.[1];
+
+  for (const size of [
+    { width: 390, height: 844 },
+    { width: 320, height: 568 },
+    { width: 1024, height: 768 },
+  ]) {
+    test(`at ${size.width} px a section laid out as Repository's ${size.width < 700 ? "is one column, and the body does not scroll sideways" : "keeps its two columns"}`, async ({ page }) => {
+      expect(columns, "Repository's section is still laid out by its own inline grid").toBe("minmax(280px, 1fr) minmax(280px, 1fr)");
+      await page.setViewportSize(size);
+      await start(page);
+      await newProject(page, `C2 ${size.width}`);
+      await page.getByTestId("nav-design-system").click();
+      const rail = page.getByTestId("ds-rail");
+      if (!(await rail.isVisible())) await page.getByTestId("ds-toggle-rail").click();
+      const older = rail.getByTestId("ds-older-pages");
+      if (!(await older.evaluate((d) => (d as HTMLDetailsElement).open))) await older.locator("summary").click();
+      await rail.getByTestId("ds-open-rule-editor").click();
+      await expect(page.getByTestId("governance-summary")).toBeVisible();
+      const body = page.getByTestId("place-older-body");
+      await expect(body).not.toHaveAttribute("tabindex", "0");
+      const laid = await body.evaluate((b, columns) => {
+        const section = document.createElement("section");
+        section.style.display = "grid";
+        section.style.gap = "24px";
+        section.style.gridTemplateColumns = columns;
+        section.innerHTML = "<div><h2>The repository</h2><p>Rediscover and First bootstrap.</p></div><div><h2>Owners</h2><p>tokens, components</p></div>";
+        b.prepend(section);
+        return new Promise<{ tracks: number; scrolls: number }>((done) =>
+          requestAnimationFrame(() => done({ tracks: getComputedStyle(section).gridTemplateColumns.split(" ").length, scrolls: b.scrollWidth - b.clientWidth })),
+        );
+      }, columns!);
+      if (size.width < 700) {
+        expect(laid.tracks, "one column").toBe(1);
+        expect(laid.scrolls, "the body does not scroll sideways").toBeLessThanOrEqual(1);
+        await expect(body).not.toHaveAttribute("tabindex", "0");
+      } else expect(laid.tracks, "two columns where they fit").toBe(2);
+    });
+  }
 });

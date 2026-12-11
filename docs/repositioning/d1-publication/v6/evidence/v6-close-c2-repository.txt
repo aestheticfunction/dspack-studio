@@ -1,0 +1,35 @@
+V6 close, C2: Repository at 390 and 320 px (experimental build, Chromium)
+
+How measured: a scratch Playwright script (not committed) connected the demo repository (apps/composer/demo-project, copied to a temporary directory) to the experimental build through the local agent (pnpm --filter agent dev, loopback only), the way a person does: Projects, Connect a repository, the path, Connect. Then Design system, Technical details, Repository. At each size: the page's sideways scroll, the older page's body's own sideways scroll, the section's grid columns, controls under 24 px, and axe (WCAG 2.0/2.1/2.2 A and AA tags, every rule).
+
+Before (A + C1, experimental build without C2):
+390 x 844: {"sideways":0,"bodyScrolls":230,"bodyRole":"region","bodyLabel":"Repository, scrolls sideways","columns":"280px 280px","wide":12,"small":[{"id":"progress-surfaces-surfaces","w":51,"h":20}],"height":1141,"axe":[]}
+320 x 568: {"sideways":0,"bodyScrolls":300,"bodyRole":"region","bodyLabel":"Repository, scrolls sideways","columns":"280px 280px","wide":12,"small":[{"id":"progress-surfaces-surfaces","w":51,"h":20}],"height":1159,"axe":[]}
+1440 x 900: {"sideways":0,"bodyScrolls":0,"bodyRole":null,"bodyLabel":null,"columns":"514px 514px","wide":0,"small":[{"id":"progress-inventory-components","w":135,"h":20},{"id":"progress-mapper-mapping","w":100,"h":20},{"id":"progress-governance-intents","w":99,"h":20},{"id":"progress-governance-rules","w":89,"h":20},{"id":"progress-surfaces-surfaces","w":51,"h":20},{"id":"progress-validate-gates","w":70,"h":20}],"height":900,"axe":[]}
+
+The page did not scroll sideways, but Repository's two columns (each at least 280 px) did not fit: the older page's body scrolled 230 px at 390 and 300 px at 320, as a named region ("Repository, scrolls sideways"). Its second column (Ownership, Awaiting authorship) was off screen until scrolled. Screen: screens-close/c2-repository-390-before.png.
+
+The correction: one experimental-only CSS rule in shell/place-bar.tsx. Below 680 px, Repository's section (matched by its own inline grid, minmax(280px, ...), as the rule editor's is) is one column. repository-view.tsx, the default build's view, is unchanged.
+
+After (A + C1 + C2):
+390 x 844: {"sideways":0,"bodyScrolls":0,"bodyRole":null,"bodyLabel":null,"columns":"350px","wide":0,"small":[{"id":"progress-inventory-components","w":135,"h":20},{"id":"progress-surfaces-surfaces","w":51,"h":20},{"id":"progress-validate-gates","w":70,"h":20}],"height":1536,"axe":[]}
+320 x 568: {"sideways":0,"bodyScrolls":0,"bodyRole":null,"bodyLabel":null,"columns":"280px","wide":0,"small":[{"id":"progress-surfaces-surfaces","w":51,"h":20}],"height":1665,"axe":[]}
+1440 x 900: {"sideways":0,"bodyScrolls":0,"bodyRole":null,"bodyLabel":null,"columns":"514px 514px","wide":0,"small":[{"id":"progress-inventory-components","w":135,"h":20},{"id":"progress-mapper-mapping","w":100,"h":20},{"id":"progress-governance-intents","w":99,"h":20},{"id":"progress-governance-rules","w":89,"h":20},{"id":"progress-surfaces-surfaces","w":51,"h":20},{"id":"progress-validate-gates","w":70,"h":20}],"height":900,"axe":[]}
+  1 passed (5.9s)
+
+Nothing scrolls sideways, page or body; the body is no longer a scroll region; axe finds nothing at 390, 320 or 1440. Screens: screens-close/c2-repository-390-after.png, screens-close/c2-repository-320-after.png.
+
+Noted, not changed: the checklist's links (Components described, Surfaces, ...) are 20 px tall text links in the default build's view. axe's target-size rule passes them (WCAG 2.5.8's spacing exception); they are not 44 px. The view is the default build's and unchanged here; recorded as a remaining limitation of the older page.
+
+Committed regression (composer-v6-close.spec.ts, C2): the experimental suite runs without the local agent, so Repository itself cannot be opened there. The test reads Repository's grid from repository-view.tsx and sets it, as React does, on a section inside an older page's body: one column at 390 and 320, two at 1024. Failing-first against the build without the rule:
+1 passed (5.7s)
+1) [composer-experimental] › e2e/composer-v6-close.spec.ts:595:5 › C2: Repository's two columns stack on a phone › at 390 px a section laid out as Repository's is one column, and the body does not scroll sideways 
+2 failed
+2) [composer-experimental] › e2e/composer-v6-close.spec.ts:595:5 › C2: Repository's two columns stack on a phone › at 320 px a section laid out as Repository's is one column, and the body does not scroll sideways 
+[1/3] [composer-experimental] › e2e/composer-v6-close.spec.ts:595:5 › C2: Repository's two columns stack on a phone › at 390 px a section laid out as Repository's is one column, and the body does not scroll sideways
+[2/3] [composer-experimental] › e2e/composer-v6-close.spec.ts:595:5 › C2: Repository's two columns stack on a phone › at 320 px a section laid out as Repository's is one column, and the body does not scroll sideways
+[3/3] [composer-experimental] › e2e/composer-v6-close.spec.ts:595:5 › C2: Repository's two columns stack on a phone › at 1024 px a section laid out as Repository's keeps its two columns
+[composer-experimental] › e2e/composer-v6-close.spec.ts:595:5 › C2: Repository's two columns stack on a phone › at 320 px a section laid out as Repository's is one column, and the body does not scroll sideways 
+[composer-experimental] › e2e/composer-v6-close.spec.ts:595:5 › C2: Repository's two columns stack on a phone › at 390 px a section laid out as Repository's is one column, and the body does not scroll sideways 
+
+After the rule, with C1's two tests: 5 passed.
