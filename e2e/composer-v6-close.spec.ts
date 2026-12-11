@@ -21,6 +21,9 @@
  *      operated) is a named tab stop, so the keyboard can scroll it; anywhere else the tab order is unchanged. B1's and
  *      V6e's axe checks now run every rule.
  * - C2 (V6c, not measured) Repository's two columns stack on a phone rather than scrolling sideways.
+ *
+ * C-1 (the final V6 review's condition): a notice is held by a pointer moved onto it, never by one it was drawn under,
+ * and never past a change of place; it leaves about six seconds after it came.
  */
 import type { Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
@@ -807,6 +810,88 @@ test.describe("B4: a toast never covers the Keep bar, the artboard, the Inspecto
     await page.locator(".bw-dock button").first().focus();
     m = await toastCovers(page);
     expect(m!.covers).toEqual({});
+  });
+});
+
+/*
+ * C-1 (the final V6 review, docs/repositioning/d1-publication/v6-final-review/REVIEW.md, section 6): a toast was held by
+ * a hover that never ended. A toast drawn under a resting pointer (docked in a Keep bar where Keep or Draft it had just
+ * been pressed) was marked hovered without the pointer moving; when the toast then changed place its old node went away,
+ * no leave event came, and its six seconds never ran. Every press here is a real pointer press (Playwright moves the mouse
+ * and leaves it where it pressed), as the reviewer's probes were.
+ */
+const toastText = (page: Page) => page.getByTestId("toast").locator("p").first();
+test.describe("C-1: a toast leaves on time unless the pointer is moved onto it", () => {
+  test("keeping a short draft with the pointer: “Kept” stays its six seconds and then leaves, the pointer left on Keep", async ({ page }) => {
+    const model = await recordingModel(page);
+    model.intent = "preference-settings";
+    model.next = OTHER;
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await newProject(page, "C-1 short");
+    await expect(page.getByTestId("toast")).toHaveCount(0, { timeout: 10_000 });
+    await ask(page, "settings for which notifications I get");
+    await expect(page.getByTestId("bw-keep-bar")).toBeVisible();
+    await page.locator('[data-testid^="build-accept-"]').last().click();
+    await expect(toastText(page)).toHaveText(/^Kept /);
+    // It is not cut short: it is still there three seconds on.
+    await page.waitForTimeout(3000);
+    await expect(toastText(page)).toHaveText(/^Kept /);
+    // And it leaves: six seconds from Keep, with time to spare, not held by the pointer resting where Keep was.
+    await expect(page.getByTestId("toast")).toHaveCount(0, { timeout: 6000 });
+  });
+
+  test("keeping a short draft with another left, then showing that one: the toast changes place and still leaves on time", async ({ page }) => {
+    const model = await recordingModel(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await newProject(page, "C-1 two drafts");
+    await expect(page.getByTestId("toast")).toHaveCount(0, { timeout: 10_000 });
+    await ask(page, EXPENSE);
+    await expect(page.getByTestId("bw-keep-bar")).toBeVisible();
+    model.intent = "preference-settings";
+    model.next = OTHER;
+    await ask(page, "settings for which notifications I get");
+    await expect.poll(() => page.evaluate(() => document.querySelectorAll('[data-testid^="bw-unkept-"]').length)).toBe(2);
+    await page.locator('[data-testid^="build-accept-"]').last().click();
+    const kept = Date.now();
+    await expect(toastText(page)).toHaveText(/^Kept /);
+    // The draft left is shown: the toast is said in its Keep bar now.
+    await page.locator('[data-testid^="bw-unkept-"]').first().click();
+    await expect(page.getByTestId("toast")).toHaveAttribute("data-placed", "docked");
+    await expect(page.getByTestId("toast")).toHaveCount(0, { timeout: Math.max(1000, 8000 - (Date.now() - kept)) });
+  });
+
+  test("a refused first draft: the project's “Opened” toast, docked under the pointer that pressed Draft it, leaves on time", async ({ page }) => {
+    const model = await recordingModel(page);
+    model.next = REFUSED;
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await newProject(page, "C-1 refused");
+    const opened = Date.now();
+    await expect(toastText(page)).toHaveText(/^Opened /);
+    await ask(page, EXPENSE);
+    await expect(page.getByTestId("bw-try-again")).toBeVisible();
+    await expect(page.getByTestId("build-turn-1")).toHaveAttribute("data-state", "refused");
+    await expect(page.getByTestId("toast")).toHaveAttribute("data-placed", "docked");
+    await expect(page.getByTestId("toast")).toHaveCount(0, { timeout: Math.max(1000, 8000 - (Date.now() - opened)) });
+  });
+
+  test("a pointer moved onto the toast holds it as long as it stays, and the toast leaves once the pointer moves off", async ({ page }) => {
+    await recordingModel(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await newProject(page, "C-1 hover");
+    await ask(page, EXPENSE);
+    await expect(page.getByTestId("bw-keep-bar")).toBeVisible();
+    const toast = page.getByTestId("toast");
+    await expect(toast).toHaveAttribute("data-placed", "docked");
+    const text = (await toastText(page).textContent()) ?? "";
+    await toast.hover();
+    // Held well past its six seconds while the pointer is on it.
+    await page.waitForTimeout(7000);
+    await expect(toastText(page)).toHaveText(text);
+    // Off it: the time left runs (at least a second), and it leaves.
+    await page.getByTestId("bw-title").hover();
+    await page.waitForTimeout(500);
+    await expect(toast).toHaveCount(1);
+    await expect(toast).toHaveCount(0, { timeout: 7000 });
   });
 });
 
