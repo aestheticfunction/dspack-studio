@@ -550,11 +550,6 @@ test.describe("V5-3: what moves a step on", () => {
 const walkLabel = (page: Page) => page.getByTestId("bw-walk-label");
 const walkHeading = (page: Page) => page.getByTestId("bw-walk-heading");
 const walkBoard = (page: Page) => page.getByTestId("bw-walk").getByTestId("bw-artboard");
-/**
- * Two animation frames. Composer moves focus a frame after a mode switch (criterion 4); a test that moves focus itself
- * waits for that first, or Composer's move can land after the test's.
- */
-const frames = (page: Page) => page.evaluate(() => new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
 
 /** The journey walked by default: a step that moves on when Submit for approval is pressed (and not when Save draft
  * is), one that only Next moves on, and one that waits for its screen. */
@@ -660,10 +655,6 @@ test.describe("V5-4: Walk through", () => {
     await page.getByTestId("bw-mode-walk").click();
     await page.getByTestId("bw-walkbar").getByRole("button", { name: "Next" }).click();
     await expect(walkHeading(page)).toContainText("Step 2");
-    // Next moves focus to the step's heading two frames later; wait for it before focusing a control, or the move can
-    // land after this test's focus and take it (CI run 48554525577). The V6 close stops a deferred move overriding a
-    // newer focus change in the application itself.
-    await expect(walkHeading(page)).toBeFocused();
     // An open menu, select or dialog inside the artboard handles Escape itself, and says so (defaultPrevented).
     const restore = walkBoard(page).getByRole("button", { name: "Restore defaults" });
     await restore.evaluate((el) => el.addEventListener("keydown", (e) => e.key === "Escape" && e.preventDefault(), { once: true }));
@@ -1006,12 +997,10 @@ test.describe("The V5 review, condition V3: honest artboards", () => {
     await expect(walkHeading(page)).toContainText("Step 2");
 
     // Back in Edit, Remove drops the name and returns focus to the field's heading.
-    // Leaving Walk through gives focus back to the switch a frame after the press (criterion 4). The press focuses the
-    // switch itself, so the check below can pass before that frame: wait for it too, then move focus to the strip, or the
-    // switch takes it back (exact-head CI on `f629379` pressed Home on the switch; on `c6cfa8b` the strip lost focus).
+    // Leaving Walk through gives focus back to the switch (criterion 4). Focus moved to the strip straight after stays
+    // there: a deferred focus move yields to a newer one (V6 close, A1).
     await page.getByTestId("bw-mode-edit").click();
     await expect(page.getByTestId("bw-mode-edit")).toBeFocused();
-    await frames(page);
     await strip(page).focus();
     await expect(strip(page)).toBeFocused();
     await page.keyboard.press("Home");
@@ -1126,9 +1115,6 @@ test.describe("The V5 review's integration checks: the invitation dialog (#178) 
   test("Escape on the opener of the open dialog returns to Edit: the dialog takes the key only from inside its panel", async ({ page }) => {
     await walkProject(page, "Opener Escape", undefined, INVITE);
     await page.getByTestId("bw-mode-walk").click();
-    // Entering Walk through puts focus on the step's heading two frames later (criterion 4); wait for it before moving
-    // focus, or it lands after (exact-head CI on `c6cfa8b`).
-    await expect(walkHeading(page)).toBeFocused();
     const d = invitation(page);
     await expect(d.dialog).toBeVisible();
     // Shift+Tab from the dialog's first control reaches the opener, which says the dialog is open.
@@ -1145,9 +1131,6 @@ test.describe("The V5 review's integration checks: the invitation dialog (#178) 
   test("by keyboard: Cancel closes the dialog and doesn't move on; the opener reopens it; Send invitations moves on, focus on the next step's heading, announced", async ({ page }) => {
     await walkProject(page, "Dialog keys", undefined, INVITE);
     await page.getByTestId("bw-mode-walk").click();
-    // Entering Walk through puts focus on the step's heading two frames later (criterion 4); wait for it before moving
-    // focus, or it lands after (exact-head CI on `c6cfa8b`).
-    await expect(walkHeading(page)).toBeFocused();
     const d = invitation(page);
     const note = page.getByTestId("bw-walk-note");
     await expect(d.dialog).toBeVisible();
@@ -1185,9 +1168,6 @@ test.describe("The V5 review's integration checks: the invitation dialog (#178) 
   test("320 px: the walked dialog stays inside its frame, which is F1's; the page never scrolls sideways", async ({ page }) => {
     await walkProject(page, "Dialog 320", { width: 320, height: 720 }, INVITE);
     await page.getByTestId("bw-mode-walk").click();
-    // Entering Walk through puts focus on the step's heading two frames later (criterion 4); wait for it before moving
-    // focus, or it lands after (exact-head CI on `c6cfa8b`).
-    await expect(walkHeading(page)).toBeFocused();
     const d = invitation(page);
     await expect(d.dialog).toBeVisible();
     // The dialog's actions make it wider than the frame's content box: it runs into the frame's padding (on this
@@ -1216,9 +1196,6 @@ test.describe("The V5 review's integration checks: the invitation dialog (#178) 
   test("300 px: the dialog is clearly wider than its frame, which scrolls as a named region; Cancel ends the overflow, the opener brings it back", async ({ page }) => {
     await walkProject(page, "Dialog 300", { width: 300, height: 720 }, INVITE);
     await page.getByTestId("bw-mode-walk").click();
-    // Entering Walk through puts focus on the step's heading two frames later (criterion 4); wait for it before moving
-    // focus, or it lands after (exact-head CI on `c6cfa8b`).
-    await expect(walkHeading(page)).toBeFocused();
     const d = invitation(page);
     await expect(d.dialog).toBeVisible();
     await frameAgrees(d.frame, true);

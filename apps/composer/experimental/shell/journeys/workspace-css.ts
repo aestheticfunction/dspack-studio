@@ -420,6 +420,8 @@ export const WORKSPACE_CSS = `
 /* The Keep bar sticks to the stage's bottom (the window's, in the flowing frame) and never covers what it follows. */
 .bw-keep { position: sticky; bottom: 0; z-index: 5; margin: 16px calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 0; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); background: var(--bg-1); border-top: 1px solid var(--line); }
 .bw-keep__failed { max-width: var(--bw-board, 760px); margin: 10px auto 0; padding: 8px 12px; border: 1px solid var(--line); border-left: 4px solid var(--warn); border-radius: 6px; background: var(--bg); font-size: 13px; line-height: 1.5; color: var(--fg-body); }
+/* V6 close, A3: a try that is ready and not shown, in the bar's sentence; its Show is a full target. */
+.bw-keep-bar__ready .bw-link { min-height: var(--bw-target); display: inline-flex; align-items: center; vertical-align: middle; }
 .bw-keep-bar { max-width: var(--bw-board, 760px); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 0 max(10px, env(safe-area-inset-bottom, 0px)); }
 .bw-keep-bar__text { margin: 0; min-width: 0; flex: 1 1 200px; font-size: 13px; line-height: 1.45; color: var(--fg-body); }
 .bw-keep-bar .bw-spacer { flex: 0 0 0; }

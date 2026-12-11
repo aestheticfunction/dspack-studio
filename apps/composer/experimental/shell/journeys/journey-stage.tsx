@@ -37,6 +37,7 @@ import type { Screens } from "./screens";
 import { overviewChoice, rememberOverview, type Mode, type Stop } from "./selection";
 import { unmarkSuggested } from "./session";
 import { StepSource } from "./source";
+import { focusLater } from "../focus-later";
 
 export interface JourneyStageProps {
   journey: Flow;
@@ -68,7 +69,8 @@ type OverviewAs = "cards" | "outline";
 const overviewScroll = new Map<string, number>();
 
 /** Focus an element once the next frame has drawn it. */
-const focusSoon = (find: () => HTMLElement | null | undefined) => requestAnimationFrame(() => requestAnimationFrame(() => find()?.focus()));
+/** Focus something once the next frames have drawn it, unless something more recent has happened (A1, focus-later.ts). */
+const focusSoon = (find: () => HTMLElement | null | undefined) => focusLater(find);
 
 /** What a press in Walk through says when it does not move the step on. */
 type WalkNote = { kind: "press"; words: string } | { kind: "shown"; press: ShownPress };
@@ -240,7 +242,7 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
     unmarkSuggested(activeProject?.id, journey.id, step.id);
     void saveFlows(patchStep(flows, journey.id, step.id, { surfaceId }));
   };
-  const refocus = () => requestAnimationFrame(() => chooseButton.current?.focus());
+  const refocus = () => focusLater(() => chooseButton.current, { frames: 1 });
   const label = `Steps of “${journey.name}”`;
   const width = stop === "screen" ? 760 : 560;
   const openOnStoryboard = (i: number) => {

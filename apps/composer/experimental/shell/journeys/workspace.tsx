@@ -54,6 +54,7 @@ import { draftName, isSuggested, newKind, rememberKind, rememberRequest, request
 import { StepSource } from "./source";
 import { closeExample, type Candidate } from "./suggest";
 import { Chevron, STOPS, StopIcon, ViewMenu } from "./view-menu";
+import { focusLater } from "../focus-later";
 
 type Panel = "list" | "inspector";
 type TourStep = 1 | 2 | 3;
@@ -87,8 +88,8 @@ const ROOMY_FROM = 560;
 /** Whether Walk through's introduction has been shown in this session: shown on first use, then behind its label. */
 let walkIntroSaid = false;
 
-/** Focus something once the next frame has drawn it. */
-const focusSoon = (find: () => HTMLElement | null | undefined) => requestAnimationFrame(() => requestAnimationFrame(() => find()?.focus()));
+/** Focus something once the next frames have drawn it, unless something more recent has happened (A1, focus-later.ts). */
+const focusSoon = (find: () => HTMLElement | null | undefined) => focusLater(find);
 
 export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => void }) {
   const composer = useComposer();
@@ -118,7 +119,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
   const [frameRef, top] = usePageTop<HTMLDivElement>(120);
   const screens = useScreens();
   const registryId = useRegistryId();
-  useDiscardVersion();
+  const discardVersion = useDiscardVersion();
   const sessionVersion = useSessionVersion();
   const ids = useId();
   const turnsRef = useRef(buildTurns);
@@ -239,13 +240,12 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
     const page = takeOlderReturn();
     if (!page) return;
     setOpen((o) => (layout === "wide" ? { ...o, list: true } : { list: true, inspector: false }));
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => {
+    focusLater(() => document.querySelector<HTMLElement>(`[data-testid="${page.testId}"]`), {
+      before: () => {
         const details = document.querySelector<HTMLDetailsElement>('[data-testid="bw-older-pages"]');
         if (details) details.open = true;
-        document.querySelector<HTMLElement>(`[data-testid="${page.testId}"]`)?.focus();
-      }),
-    );
+      },
+    });
     // Once, when Build opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -253,11 +253,11 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
 
   const openPanel = (which: Panel) => {
     setOpen((o) => (layout === "wide" ? { ...o, [which]: true } : { list: which === "list", inspector: which === "inspector" }));
-    if (narrow) requestAnimationFrame(() => panels.current[which]?.focus());
+    if (narrow) focusLater(() => panels.current[which], { frames: 1 });
   };
   const closePanel = (which: Panel, returnFocus = true) => {
     setOpen((o) => ({ ...o, [which]: false }));
-    if (returnFocus) requestAnimationFrame(() => toggles.current[which]?.focus());
+    if (returnFocus) focusLater(() => toggles.current[which], { frames: 1 });
   };
   const togglePanel = (which: Panel) => (open[which] ? closePanel(which, false) : openPanel(which));
 
@@ -277,6 +277,18 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
   };
 
   const focusTitle = () => focusSoon(() => document.querySelector<HTMLElement>('[data-testid="bw-title"]'));
+  // Arriving in Build with focus nowhere (a new project, whose dialog closed with Projects; a project card that left with
+  // its page): focus goes to the page's name, so the next Tab starts from Build, not from the top of the page (V6 close, A5).
+  // A fallback: a move asked for on the way in (back from an older page, to the link that opened it) is made instead.
+  useEffect(() => {
+    focusLater(
+      () => {
+        const active = document.activeElement;
+        return !active || active === document.body ? document.querySelector<HTMLElement>('[data-testid="bw-title"]') : null;
+      },
+      { fallback: true },
+    );
+  }, []);
   /** New… when the list shows it; else the list's toggle, which shows it. */
   const focusNew = () =>
     focusSoon(() => {
@@ -284,13 +296,12 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
       return button && button.getClientRects().length > 0 ? button : toggles.current.list;
     });
   const focusDraft = (id: number) =>
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => {
+    focusLater(
+      () => {
         const el = document.querySelector<HTMLElement>(`[data-testid="build-turn-${id}"]`);
-        if (!el || el.contains(document.activeElement)) return;
-        el.scrollIntoView({ block: "nearest" });
-        el.focus({ preventScroll: true });
-      }),
+        return el && !el.contains(document.activeElement) ? el : null;
+      },
+      { preventScroll: true, before: (el) => el.scrollIntoView({ block: "nearest" }) },
     );
 
   /* ------------------------------------------------ drafts ------------------------------------------------ */
@@ -300,11 +311,22 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
   // draft that did not pass, or was not drafted, gives way to a new one that could be drawn. `retries` maps a new draft
   // to the one it repeats; `attempts` numbers the drafts made by Try again from the same first draft (that one is 1).
   const [retries, setRetries] = useState<ReadonlyMap<number, number>>(() => new Map());
-  const pendingRetry = useRef<{ old: number; root: number; n: number } | null>(null);
+  const pendingRetry = useRef<{ old: number; root: number; n: number; mark: number; name: string } | null>(null);
   const [attempts, setAttempts] = useState<Readonly<Record<number, { root: number; n: number }>>>({});
+  // What each try was asked with (V6 close, A2 and A3): the moment Try again was pressed, to tell whether the designer
+  // has done anything since, and the draft's name at that moment, which is the name its outcome is said under.
+  const asked = useRef(new Map<number, { mark: number; name: string }>());
   const [tryFailed, setTryFailed] = useState<ReadonlyMap<number, string>>(() => new Map());
-  // What a draft that arrives without taking focus says, once (a polite live region).
+  // A try that is ready but not shown, said beside the bar of the draft it repeats (A3, A4): `replaces` when it takes
+  // that draft's place once the designer moves on from it.
+  const [ready, setReady] = useState<ReadonlyMap<number, { fresh: number; n: number; replaces: boolean }>>(() => new Map());
+  // What a draft that arrives without taking focus says (a polite live region). Cleared and set again, so that the same
+  // sentence twice is said twice (A3).
   const [draftNews, setDraftNews] = useState("");
+  const announce = (text: string) => {
+    setDraftNews("");
+    requestAnimationFrame(() => setDraftNews(text));
+  };
   // Where Keep puts each draft, and a repository project's example id for it.
   const [into, setInto] = useState<Record<number, string>>({});
   const [exampleIds, setExampleIds] = useState<Record<number, string>>({});
@@ -324,8 +346,9 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
     if (!newest) return;
     if (pendingRetry.current !== null) {
       // Another try at a draft: its name and where it goes are the draft's, and the draft stays shown until it is settled.
-      const { old, root, n } = pendingRetry.current;
+      const { old, root, n, mark, name } = pendingRetry.current;
       pendingRetry.current = null;
+      asked.current.set(newest.id, { mark, name });
       setRetries((m) => new Map(m).set(newest.id, old));
       setAttempts((m) => ({ ...m, [newest.id]: { root, n } }));
       const repeated = buildTurns.find((t) => t.id === old);
@@ -347,7 +370,10 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
   }, [buildTurns.length]);
 
   // A Try again settles. Whether it is shown is the designer's: it is selected, with focus, only while they are still
-  // waiting on Try again (focus on it, or nowhere); otherwise it is announced and their place and focus stay (V6b M1).
+  // waiting on it (V6 close, A2): the draft it repeats is on the stage, nothing was pressed, typed or scrolled since Try
+  // again, no dialog or sheet is open, nothing is selected, and focus is on Try again or nowhere. Otherwise their place,
+  // focus, text, selection and scroll stay, and the new draft is said: in the live region, and beside the bar of the
+  // draft on the stage, where it can be shown with one press (A3).
   useEffect(() => {
     if (retries.size === 0) return;
     let next: Map<number, number> | null = null;
@@ -357,11 +383,12 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
       next ??= new Map(retries);
       next.delete(newId);
       const old = buildTurns.find((t) => t.id === oldId);
-      const name = old ? nameOf(old) : nameOf(fresh);
+      const ask = asked.current.get(newId);
+      asked.current.delete(newId);
+      const name = ask?.name ?? (old ? nameOf(old) : nameOf(fresh));
       const n = attempts[fresh.id]?.n ?? 2;
       const shown = current.kind === "turn" && current.id === oldId;
-      const active = document.activeElement;
-      const waiting = !active || active === document.body || (active as HTMLElement).dataset?.testid === "bw-try-again";
+      const waiting = shown && stillWaiting(ask?.mark);
       const freshState = draftState(fresh);
       const oldState = old && !isDiscarded(old) && !old.accepted ? draftState(old) : null;
       const clearNote = () =>
@@ -375,17 +402,21 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
         setSel({ kind: "turn", id: fresh.id });
         focusDraft(fresh.id);
       };
+      const offer = (replaces: boolean) => setReady((m) => new Map(m).set(oldId, { fresh: fresh.id, n, replaces }));
 
       if (oldState === null) {
         // The draft it repeats is gone (discarded or kept meanwhile): the new one is simply a draft.
-        if (shown && waiting) show();
-        else setDraftNews(`Another draft of “${name}” is ready: try ${n}.`);
+        if (waiting) show();
+        else announce(`Another draft of “${name}” is ready: try ${n}.`);
       } else if (oldState === "passed") {
         if (freshState === "passed") {
           // Both passed: both stay, and the designer chooses.
           clearNote();
-          if (shown && waiting) show();
-          else setDraftNews(`Another draft of “${name}” is ready: try ${n}. It is listed under Drafts, not kept.`);
+          if (waiting) show();
+          else {
+            if (shown) offer(false);
+            announce(`Another draft of “${name}” is ready: try ${n}. It is listed under Drafts, not kept.`);
+          }
         } else {
           discard(fresh);
           const what =
@@ -395,20 +426,18 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
                 ? "Trying again made a draft that did not pass the checks, so it was not added."
                 : "Trying again made nothing: the model could not make a screen this time.";
           setTryFailed((m) => new Map(m).set(oldId, `${what} This draft is unchanged.`));
-          if (!shown) setDraftNews(`${what} “${name}” is unchanged.`);
+          if (!shown) announce(`${what} “${name}” is unchanged.`);
         }
       } else if (freshState === "passed" || freshState === "refused") {
-        // The old one did not pass or was not drafted, and the new one could be drawn: it takes the old one's place, unless
-        // the designer is busy with the old one, when both stay.
+        // The old one did not pass or was not drafted, and the new one could be drawn: it takes the old one's place (A4),
+        // at once unless the designer is using the old one; then once they move on from it.
         if (shown && !waiting) {
-          setDraftNews(`Another draft of “${name}” is ready: try ${n}. It is listed under Drafts, not kept.`);
+          offer(true);
+          announce(`A new draft of “${name}” is ready: try ${n}. It takes the place of the one that ${oldState === "refused" ? "did not pass" : "was not drafted"} when you move on.`);
         } else {
-          setDraftName(projectId, fresh.id, name);
-          setInto((m) => (m[oldId] ? { ...m, [fresh.id]: m[oldId]! } : m));
-          discard(old!);
-          clearNote();
-          if (shown) show();
-          else setDraftNews(`A new draft of “${name}” is ready: try ${n}. It replaces the one that ${oldState === "refused" ? "did not pass" : "was not drafted"}.`);
+          replace(old!, fresh);
+          if (waiting) show();
+          else announce(`A new draft of “${name}” is ready: try ${n}. It replaces the one that ${oldState === "refused" ? "did not pass" : "was not drafted"}.`);
         }
       } else {
         discard(fresh);
@@ -418,13 +447,65 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
             : "Trying again made nothing: the model could not make a screen this time.";
         const kept = oldState === "unavailable" ? "Your request is kept." : "This draft is unchanged.";
         setTryFailed((m) => new Map(m).set(oldId, `${what} ${kept}`));
-        if (!shown) setDraftNews(`${what} “${name}” is unchanged.`);
+        if (!shown) announce(`${what} “${name}” is unchanged.`);
       }
     }
     if (next) setRetries(next);
     // Read once per change of the drafts.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [buildTurns, retries]);
+
+  /**
+   * Whether the designer is still waiting on a Try again pressed at `mark` (A2): nothing pressed, typed or scrolled since,
+   * no dialog or sheet open, nothing selected, and focus on Try again or nowhere. Where focus is alone cannot tell: Safari
+   * does not focus a pressed button, so a press elsewhere in the draft leaves focus on the page.
+   */
+  const stillWaiting = (mark: number | undefined) => {
+    if (mark === undefined || focusLater.actedSince(mark)) return false;
+    if (Array.from(document.querySelectorAll('[aria-modal="true"]')).some((el) => el.getClientRects().length > 0)) return false;
+    const selection = document.getSelection();
+    if (selection && !selection.isCollapsed) return false;
+    const active = document.activeElement as HTMLElement | null;
+    return !active || active === document.body || active.dataset.testid === "bw-try-again";
+  };
+
+  /** A draft that did not pass, or was not drafted, gives way to one that could be drawn: its name and place go with it. */
+  const replace = (old: BuildTurn, fresh: BuildTurn) => {
+    setDraftName(projectId, fresh.id, nameOf(old));
+    setInto((m) => (m[old.id] ? { ...m, [fresh.id]: m[old.id]! } : m));
+    discard(old);
+    setTryFailed((m) => {
+      if (!m.has(old.id)) return m;
+      const k = new Map(m);
+      k.delete(old.id);
+      return k;
+    });
+  };
+
+  // A try that is ready beside a draft: once the designer moves on from that draft, a try that replaces it takes its
+  // place (A4); once the try itself is shown, or is gone, nothing more is said.
+  useEffect(() => {
+    if (ready.size === 0) return;
+    let next: Map<number, { fresh: number; n: number; replaces: boolean }> | null = null;
+    for (const [oldId, r] of ready) {
+      const old = buildTurns.find((t) => t.id === oldId);
+      const fresh = buildTurns.find((t) => t.id === r.fresh);
+      const onOld = current.kind === "turn" && current.id === oldId;
+      const gone = !old || isDiscarded(old) || !!old.accepted || !fresh || isDiscarded(fresh) || !!fresh.accepted;
+      if (!gone && onOld) continue;
+      next ??= new Map(ready);
+      next.delete(oldId);
+      if (!gone && r.replaces) replace(old!, fresh!);
+    }
+    if (next) setReady(next);
+    // When the selection or the drafts change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [current, buildTurns, ready, discardVersion]);
+
+  const showReady = (fresh: number) => {
+    setSel({ kind: "turn", id: fresh });
+    focusDraft(fresh);
+  };
 
   // Kept: the screen it became is shown, with focus on its name.
   useEffect(() => {
@@ -457,7 +538,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
     });
     const root = attempts[turn.id]?.root ?? turn.id;
     const n = 1 + Math.max(1, ...Object.values(attempts).filter((a) => a.root === root).map((a) => a.n));
-    pendingRetry.current = { old: turn.id, root, n };
+    pendingRetry.current = { old: turn.id, root, n, mark: focusLater.mark(), name: nameOf(turn) };
     const modelRef = selectableModels.includes(turn.modelRef) ? turn.modelRef : activeModel;
     const run = source
       ? runBuild({ goal: turn.prompt, modelRef, refine: source.id })
@@ -538,7 +619,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
     const list = listBeforeWalk.current;
     listBeforeWalk.current = null;
     if (list !== null && !narrow) setOpen((o) => (layout === "wide" ? { ...o, list } : list ? { list: true, inspector: false } : o));
-    requestAnimationFrame(() => editButton.current?.focus());
+    focusLater(() => editButton.current, { frames: 1 });
   };
 
   /* ------------------------------------------------ New… ------------------------------------------------ */
@@ -1013,6 +1094,8 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
           attempt={attempts[draft.id]?.n ?? null}
           retrying={retryingOf.has(draft.id)}
           tryFailed={tryFailed.get(draft.id) ?? null}
+          ready={ready.get(draft.id) ?? null}
+          onShowReady={showReady}
           keeping={keeping === draft.id}
           onTryAgain={() => tryAgain(draft)}
           onDiscard={() => discardDraft(draft)}
@@ -1150,23 +1233,29 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
             screens={screens}
             registryId={registryId}
             system={system}
-            onChoose={(s) => (s.kind === "example" ? openExample(s.id) : choose(s))}
+            onChoose={(s) => {
+              // A link in the Inspector (Used in, a step's screen) opens another thing in its place: focus goes to that
+              // thing's name, not to the page, as the link leaves with what it was in (V6 close, A5).
+              if (s.kind === "example") openExample(s.id);
+              else {
+                choose(s);
+                focusTitle();
+              }
+            }}
             onNavigate={onNavigate}
             onClose={narrow ? () => closePanel("inspector") : undefined}
             onBuildForStep={buildForStep}
             onSelectStep={(at) => journey && setSel({ kind: "journey", id: journey.id, at })}
             onStepRemoved={() =>
               // Back to the strip, on the step that took its place; on a phone the Inspector is the sheet in front.
-              requestAnimationFrame(() =>
-                requestAnimationFrame(() => {
-                  const sheetTitle = narrow ? document.getElementById(inspectorTitle) : null;
-                  (sheetTitle ?? document.querySelector<HTMLElement>('[data-testid="bw-strip"]') ?? document.querySelector<HTMLElement>('[data-testid="bw-add-step"]'))?.focus();
-                }),
-              )
+              focusLater(() => {
+                const sheetTitle = narrow ? document.getElementById(inspectorTitle) : null;
+                return sheetTitle ?? document.querySelector<HTMLElement>('[data-testid="bw-strip"]') ?? document.querySelector<HTMLElement>('[data-testid="bw-add-step"]');
+              })
             }
             onRemoved={() => {
               choose({ kind: "build" });
-              requestAnimationFrame(() => document.getElementById(`${ids}-list`)?.focus());
+              focusLater(() => document.getElementById(`${ids}-list`), { frames: 1 });
             }}
           />
         </StepSource.Provider>

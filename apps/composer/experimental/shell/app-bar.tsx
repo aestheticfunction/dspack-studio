@@ -30,6 +30,7 @@ import { barModel, type BarDestination, type BarInput } from "./bar-model";
 import { leaveSentence } from "./journeys/model";
 import { atRisk, useDiscardVersion } from "./journeys/unkept";
 import { CHIP_CSS, ProjectChip } from "./project-chip";
+import { focusLater } from "./focus-later";
 
 export interface AppBarProps {
   /** What the shell knows; the bar's model is derived from it (bar-model.ts). */
@@ -183,7 +184,7 @@ function useLeaveGuard(inProject: boolean, leave: () => void) {
   }, [asking]);
   const close = () => {
     setAsking(null);
-    requestAnimationFrame(() => crumb.current?.focus());
+    focusLater(() => crumb.current, { frames: 1 });
   };
   // The question sits just below the bar, where it was asked; the bar may scroll away, so its place is measured.
   const go = () => (risky > 0 ? setAsking(Math.max(0, crumb.current?.closest("header")?.getBoundingClientRect().bottom ?? 58) + 6) : leave());

@@ -27,6 +27,7 @@ import { useComposer } from "../../app/state";
 import { relativeTime } from "../../app/ui";
 import type { StoredProject } from "../../app/projects";
 import { ActionMenu, Modal, SHELL_CSS } from "./shell-ui";
+import { focusLater } from "./focus-later";
 
 // V4.1 (K2): the pictures of what Composer makes are drawn by the compositions pipeline, loaded on its own so the page's
 // words and actions arrive first.
@@ -66,7 +67,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
   const keepIt = () => {
     const id = removing?.project.id;
     setRemoving(null);
-    if (id) requestAnimationFrame(() => menus.current.get(id)?.focus());
+    if (id) focusLater(() => menus.current.get(id), { frames: 1 });
   };
 
   const onImportFile = async (file: File | null) => {
@@ -95,7 +96,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
     if (keep && renameValue.trim()) renameProject(id, renameValue.trim());
     setRenaming(null);
     // Focus goes back to the card's menu, where Rename was chosen.
-    requestAnimationFrame(() => menus.current.get(id)?.focus());
+    focusLater(() => menus.current.get(id), { frames: 1 });
   };
   const askRemove = (p: StoredProject) => {
     void import("../workspace/project-records").then((m) => setRemoving({ project: p, count: m.compositionCount(undefined, p.id) })).catch(() => setRemoving({ project: p, count: null }));
@@ -385,7 +386,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
               deleteProject(removing.project.id);
               setRemoving(null);
               // The card is gone; focus goes to the page's primary.
-              requestAnimationFrame(() => newRef.current?.focus());
+              focusLater(() => newRef.current, { frames: 1 });
             }}
           />
         </Modal>

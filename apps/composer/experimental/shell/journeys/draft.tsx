@@ -75,6 +75,9 @@ export interface DraftStageProps {
   retrying: boolean;
   /** A Try again that made nothing to add, or could not run: said beside the bar. */
   tryFailed: string | null;
+  /** A try of this draft that is ready and not shown (V6 close, A3 and A4): said beside the bar, with Show. */
+  ready: { fresh: number; n: number; replaces: boolean } | null;
+  onShowReady: (fresh: number) => void;
   keeping: boolean;
   onTryAgain: () => void;
   onDiscard: () => void;
@@ -179,7 +182,19 @@ export function DraftStage(props: DraftStageProps) {
             </p>
           )}
           <div className="bw-keep-bar" role="group" aria-label="This draft" data-testid="bw-keep-bar">
-            {barText && <p className="bw-keep-bar__text">{barText}</p>}
+            {/* A try that is ready and not shown takes the bar's sentence (V6 close, A3 and A4): said once in the live
+                region, and seen here, where a designer on a phone with the list closed sees it too, in room the bar
+                already has. */}
+            {props.ready ? (
+              <p className="bw-keep-bar__text bw-keep-bar__ready" data-testid="bw-try-ready">
+                {props.ready.replaces ? `Try ${props.ready.n} is ready. It takes this draft’s place when you move on.` : `Try ${props.ready.n} is ready, under Drafts.`}{" "}
+                <button type="button" className="bw-link" onClick={() => props.onShowReady(props.ready!.fresh)} data-testid="bw-try-ready-show">
+                  Show try {props.ready.n}
+                </button>
+              </p>
+            ) : (
+              barText && <p className="bw-keep-bar__text">{barText}</p>
+            )}
             <span className="bw-spacer" />
             {/* With nothing to keep, Try again is the way forward (V6.0 section 3.3). */}
             <button type="button" className={keepable ? "sh-btn sh-btn--quiet" : "sh-btn sh-btn--primary"} aria-disabled={retrying || undefined} onClick={() => !retrying && props.onTryAgain()} data-testid="bw-try-again">

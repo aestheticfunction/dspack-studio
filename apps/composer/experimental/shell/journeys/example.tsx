@@ -28,6 +28,7 @@ import { Artboard } from "./artboard";
 import { uniqueJourneyName } from "./model";
 import { uniqueScreenName } from "./names";
 import type { Screen } from "./screens";
+import { focusLater } from "../focus-later";
 
 export interface ExampleStageProps {
   screen: Screen;
@@ -66,7 +67,7 @@ export function ExampleStage({ screen, system, registryId, askedFor, onMine, onU
   const close = (back: Open) => {
     setOpen(null);
     setError(null);
-    requestAnimationFrame(() => (back === "mine" ? mineButton : useButton).current?.focus());
+    focusLater(() => (back === "mine" ? mineButton : useButton).current, { frames: 1 });
   };
   const start = (which: Exclude<Open, null>) => {
     setError(null);
@@ -77,7 +78,7 @@ export function ExampleStage({ screen, system, registryId, askedFor, onMine, onU
       setPosition(String((first?.steps.length ?? 0) + 1));
     }
     setOpen(which);
-    requestAnimationFrame(() => (which === "mine" ? nameField : journeyField).current?.focus());
+    focusLater(() => (which === "mine" ? nameField : journeyField).current, { frames: 1 });
   };
 
   const makeMine = async () => {

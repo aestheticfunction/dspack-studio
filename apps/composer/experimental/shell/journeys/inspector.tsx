@@ -25,6 +25,7 @@ import type { Selection } from "./selection";
 import { MovesOnField } from "./moves-on";
 import { useJourneyEdits } from "./edits";
 import { MoveTo } from "./position";
+import { focusLater } from "../focus-later";
 
 export interface InspectorProps {
   titleId: string;
@@ -172,7 +173,7 @@ function ScreenInspector({ screen, screens, titleId, onChoose, onNavigate, onRem
                 className="sh-btn"
                 onClick={() => {
                   setAsking(false);
-                  requestAnimationFrame(() => removeButton.current?.focus());
+                  focusLater(() => removeButton.current, { frames: 1 });
                 }}
                 data-testid="bw-remove-keep"
               >
@@ -453,11 +454,11 @@ function StepFields({
           onPick={(id) => {
             setPicking(false);
             void onSave({ surfaceId: id });
-            requestAnimationFrame(() => chooseButton.current?.focus());
+            focusLater(() => chooseButton.current, { frames: 1 });
           }}
           onCancel={() => {
             setPicking(false);
-            requestAnimationFrame(() => chooseButton.current?.focus());
+            focusLater(() => chooseButton.current, { frames: 1 });
           }}
         />
       )}
@@ -540,7 +541,7 @@ function StepPosition({
               className="sh-btn"
               onClick={() => {
                 setAsking(false);
-                requestAnimationFrame(() => removeButton.current?.focus());
+                focusLater(() => removeButton.current, { frames: 1 });
               }}
               data-testid="bw-step-remove-cancel"
             >

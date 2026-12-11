@@ -21,6 +21,7 @@ import { useModalSheet } from "../../workspace/frame";
 import type { JourneyStarter } from "../build-starters";
 import { LazyThumb } from "./canvas";
 import type { Screen } from "./screens";
+import { focusLater } from "../focus-later";
 
 export type NewKind = "screen" | "journey";
 
@@ -81,7 +82,7 @@ export function NewDialog(props: NewDialogProps) {
   useModalSheet(true, "new", () => dialog.current, "bw-modal__scrim");
 
   // The request box takes focus when the dialog opens and when the kind is chosen by pressing it.
-  const focusBox = (which: NewKind) => requestAnimationFrame(() => (which === "journey" ? goalRef : promptRef).current?.focus());
+  const focusBox = (which: NewKind) => focusLater(() => (which === "journey" ? goalRef : promptRef).current, { frames: 1 });
   useEffect(() => {
     focusBox(kind);
     // Once, when the dialog opens.
@@ -100,7 +101,7 @@ export function NewDialog(props: NewDialogProps) {
     e.preventDefault();
     const next: NewKind = e.key === "Home" ? "screen" : e.key === "End" ? "journey" : kind === "screen" ? "journey" : "screen";
     onKind(next);
-    requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-testid="build-kind-${next === "screen" ? "screen" : "flow"}"]`)?.focus());
+    focusLater(() => document.querySelector<HTMLElement>(`[data-testid="build-kind-${next === "screen" ? "screen" : "flow"}"]`), { frames: 1 });
   };
   const choose = (next: NewKind) => {
     onKind(next);

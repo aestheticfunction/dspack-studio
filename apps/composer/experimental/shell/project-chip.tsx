@@ -13,6 +13,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useComposer } from "../../app/state";
 import { PROJECT_DETAILS_EVENT } from "./notices";
+import { focusLater } from "./focus-later";
 
 export interface ProjectChipProps {
   name: string;
@@ -45,7 +46,7 @@ export function ProjectChip({ name, title, kept, system, agent, exportable, onEx
   const close = (returnFocus: boolean) => {
     setOpen(false);
     setRenaming(false);
-    if (returnFocus) requestAnimationFrame(() => chip.current?.focus());
+    if (returnFocus) focusLater(() => chip.current, { frames: 1 });
   };
   const show = () => {
     setDraft(name);
