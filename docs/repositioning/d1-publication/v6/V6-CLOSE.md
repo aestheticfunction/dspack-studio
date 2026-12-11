@@ -3,7 +3,8 @@
 The owner asked, at V6e's authorization ([ACCEPTANCE.md](ACCEPTANCE.md), section 12), for everything carried to the
 V6 close to be consolidated into one bounded plan, so that the close finishes V6 rather than opening another visual
 redesign. This is that plan. The owner authorized it at V6e's acceptance ([ACCEPTANCE.md](ACCEPTANCE.md), section 13)
-and decided the four questions of section 3 before implementation began.
+and decided the four questions of section 3 before implementation began. What the close did, item by item, is in
+[V6-CLOSE-RECORD.md](V6-CLOSE-RECORD.md).
 
 **What the close is.** Corrections to what V6a to V6e built, already approved in substance, plus the integrated
 regression, the final screens and the independent review the owner scheduled for the close.
