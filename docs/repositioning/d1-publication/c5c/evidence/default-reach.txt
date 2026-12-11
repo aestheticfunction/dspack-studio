@@ -1,0 +1,5 @@
+Run at main f0d1754, merged into this branch; read-only.
+default build imports: @dspack-studio/composer-core, @dspack-studio/composer-core/blocks, @dspack-studio/composer-core/flow-fixtures
+@dspack-studio/composer-core: 13 files reached; under compositions/: none
+@dspack-studio/composer-core/blocks: 18 files reached; under compositions/: none
+@dspack-studio/composer-core/flow-fixtures: 1 files reached; under compositions/: none
