@@ -1,0 +1,182 @@
+V6 close, C-1: a notice that never left (the final V6 review, section 6)
+Chromium (Playwright 1.61.1), experimental build, 1440 x 900, real pointer presses. Composer's own worktree,
+branch at 69183f4 plus the C-1 correction. The full regression and the screens were not repeated (owner's direction).
+
+== 1. The frame probe (a temporary spec, not committed as a test; kept here as text) ==
+Each animation frame it records the toast's node (numbered on first sight), its parent, data-placed and pointer-events,
+and every mouseover, mousemove and mouseout that reaches the toast.
+
+// TEMPORARY probe for C-1 (not committed): trace the toast's node, place and mouse events around a dock change.
+import type { Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { expect, test } from "./a2ui-version";
+import { newProject, openNew, start } from "./v5";
+const SHADCN = JSON.parse(readFileSync(new URL("../packages/contracts/shadcn-v3.dspack.json", import.meta.url), "utf8")) as { examples: Array<Record<string, unknown>> };
+const surfaceOf = (id: string) => SHADCN.examples.find((e) => e.id === id)!.surface;
+const ok = (json: unknown) => ({ status: 200, body: { json, raw: JSON.stringify(json), model: "m", usage: { inputTokens: 1, outputTokens: 1 }, calls: [{ inputTokens: 1, outputTokens: 1, outcome: "ok", durationMs: 4 }] } });
+async function model(page: Page, next: () => unknown) {
+  await start(page, { models: ["scripted", "hosted-ai"] });
+  await page.route("**/api/propose", async (r) => {
+    const b = JSON.parse(r.request().postData() ?? "{}");
+    const gen = "$defs" in (b.jsonSchema ?? {});
+    const reply = gen ? ok(next()) : ok({ intent: "structured-input", feasible: true, restated: "x", reason: "x", block: null, blockReason: "x" });
+    return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(reply.body) });
+  });
+}
+const trace = (page: Page) => page.evaluate(() => {
+  const w = window as unknown as { __t: string[]; __n: WeakMap<Element, number>; __c: number };
+  w.__t = []; w.__n = new WeakMap(); w.__c = 0; const t0 = performance.now();
+  const id = (e: Element) => { if (!w.__n.has(e)) w.__n.set(e, ++w.__c); return w.__n.get(e); };
+  let last = "";
+  const loop = () => { const t = document.querySelector('[data-testid="toast"]'); const row = t ? `node#${id(t)} in ${t.parentElement?.getAttribute("data-testid") ?? t.parentElement?.tagName} #${t.parentElement ? id(t.parentElement) : 0} ${t.getAttribute("data-placed")} pe=${getComputedStyle(t).pointerEvents}` : "none"; if (row !== last) { w.__t.push(`${Math.round(performance.now() - t0)}ms ${row}`); last = row; } requestAnimationFrame(loop); };
+  loop();
+  document.addEventListener("mouseover", (e) => { const t = (e.target as Element).closest?.('[data-testid="toast"]'); if (t) w.__t.push(`${Math.round(performance.now() - t0)}ms mouseover node#${id(t)}`); }, true);
+  document.addEventListener("mousemove", (e) => { const t = (e.target as Element).closest?.('[data-testid="toast"]'); if (t) w.__t.push(`${Math.round(performance.now() - t0)}ms MOUSEMOVE node#${id(t)}`); }, true);
+  document.addEventListener("mouseout", (e) => { const t = (e.target as Element).closest?.('[data-testid="toast"]'); if (t) w.__t.push(`${Math.round(performance.now() - t0)}ms mouseout node#${id(t)}`); }, true);
+});
+const dump = async (page: Page, label: string) => console.log(`== ${label}\n   ` + (await page.evaluate(() => (window as unknown as { __t: string[] }).__t)).slice(0, 14).join("\n   "));
+
+test("short keep", async ({ page }) => {
+  test.setTimeout(90_000);
+  await model(page, () => surfaceOf("ex.notification-preferences"));
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await newProject(page, "probe short");
+  await expect(page.getByTestId("toast")).toHaveCount(0, { timeout: 10_000 });
+  await openNew(page); await page.getByTestId("build-prompt").fill("notification settings"); await page.getByTestId("build-run").click();
+  await expect(page.getByTestId("bw-keep-bar")).toBeVisible();
+  await trace(page);
+  await page.locator('[data-testid^="build-accept-"]').last().click();
+  await page.waitForTimeout(9000);
+  await dump(page, `short keep: toast count after 9 s = ${await page.getByTestId("toast").count()}`);
+});
+
+test("refused first", async ({ page }) => {
+  test.setTimeout(90_000);
+  await model(page, () => { const s = structuredClone(surfaceOf("ex.expense-report-form")) as { root: { children: Array<Record<string, unknown>> } }; delete s.root.children.at(-1)!.text; return s; });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await newProject(page, "probe refused");
+  await trace(page);
+  await openNew(page); await page.getByTestId("build-prompt").fill("the screen"); await page.getByTestId("build-run").click();
+  await expect(page.getByTestId("bw-try-again")).toBeVisible();
+  await page.waitForTimeout(12000);
+  await dump(page, `refused first: toast count 12 s after the draft = ${await page.getByTestId("toast").count()}`);
+});
+
+== 2. The probe at 69183f4's code (two runs): both cases reproduced; no mousemove ever reached the toast ==
+-- run 1
+== short keep: toast count after 9 s = 1
+   0ms none
+   204ms mouseover node#1
+   205ms node#1 in bw-toast-dock #2 docked pe=auto
+   216ms none
+   224ms node#3 in MAIN #4 foot pe=none
+   240ms node#3 in MAIN #4 moved pe=none
+== refused first: toast count 12 s after the draft = 1
+   1ms node#1 in MAIN #2 foot pe=none
+   256ms node#1 in MAIN #2 moved pe=none
+   445ms mouseover node#3
+   445ms node#3 in bw-toast-dock #4 docked pe=auto
+  2 passed (34.1s)
+-- run 2
+== short keep: toast count after 9 s = 1
+   0ms none
+   193ms mouseover node#1
+   193ms node#1 in bw-toast-dock #2 docked pe=auto
+   204ms none
+   217ms node#3 in MAIN #4 moved pe=none
+== refused first: toast count 12 s after the draft = 1
+   0ms node#1 in MAIN #2 foot pe=none
+   449ms mouseover node#3
+   449ms node#3 in bw-toast-dock #4 docked pe=auto
+  2 passed (31.8s)
+
+== 3. The C-1 tests, written first, run against 69183f4's build: 3 failed as intended, the control passed ==
+Running 4 tests using 1 worker
+[1/4] [composer-experimental] › e2e/composer-v6-close.spec.ts:822:3 › C-1: a toast leaves on time unless the pointer is moved onto it › keeping a short draft with the pointer: “Kept” stays its six seconds and then leaves, the pointer left on Keep
+  1) [composer-experimental] › e2e/composer-v6-close.spec.ts:822:3 › C-1: a toast leaves on time unless the pointer is moved onto it › keeping a short draft with the pointer: “Kept” stays its six seconds and then leaves, the pointer left on Keep 
+    Error: expect(locator).toHaveCount(expected) failed
+    Locator:  getByTestId('toast')
+    Expected: 0
+    Received: 1
+    Timeout:  6000ms
+    Call log:
+      - Expect "toHaveCount" with timeout 6000ms
+      - waiting for getByTestId('toast')
+        16 × locator resolved to 1 element
+           - unexpected value "1"
+    > 837 |     await expect(page.getByTestId("toast")).toHaveCount(0, { timeout: 6000 });
+          |                                             ^
+[2/4] [composer-experimental] › e2e/composer-v6-close.spec.ts:840:3 › C-1: a toast leaves on time unless the pointer is moved onto it › keeping a short draft with another left, then showing that one: the toast changes place and still leaves on time
+  2) [composer-experimental] › e2e/composer-v6-close.spec.ts:840:3 › C-1: a toast leaves on time unless the pointer is moved onto it › keeping a short draft with another left, then showing that one: the toast changes place and still leaves on time 
+    Error: expect(locator).toHaveCount(expected) failed
+    Locator:  getByTestId('toast')
+    Expected: 0
+    Received: 1
+    Timeout:  7863ms
+    Call log:
+      - Expect "toHaveCount" with timeout 7863ms
+      - waiting for getByTestId('toast')
+        20 × locator resolved to 1 element
+           - unexpected value "1"
+    > 857 |     await expect(page.getByTestId("toast")).toHaveCount(0, { timeout: Math.max(1000, 8000 - (Date.now() - kept)) });
+          |                                             ^
+[3/4] [composer-experimental] › e2e/composer-v6-close.spec.ts:860:3 › C-1: a toast leaves on time unless the pointer is moved onto it › a refused first draft: the project's “Opened” toast, docked under the pointer that pressed Draft it, leaves on time
+  3) [composer-experimental] › e2e/composer-v6-close.spec.ts:860:3 › C-1: a toast leaves on time unless the pointer is moved onto it › a refused first draft: the project's “Opened” toast, docked under the pointer that pressed Draft it, leaves on time 
+    Error: expect(locator).toHaveCount(expected) failed
+    Locator:  getByTestId('toast')
+    Expected: 0
+    Received: 1
+    Timeout:  7517ms
+    Call log:
+      - Expect "toHaveCount" with timeout 7517ms
+      - waiting for getByTestId('toast')
+        19 × locator resolved to 1 element
+           - unexpected value "1"
+    > 871 |     await expect(page.getByTestId("toast")).toHaveCount(0, { timeout: Math.max(1000, 8000 - (Date.now() - opened)) });
+          |                                             ^
+[4/4] [composer-experimental] › e2e/composer-v6-close.spec.ts:874:3 › C-1: a toast leaves on time unless the pointer is moved onto it › a pointer moved onto the toast holds it as long as it stays, and the toast leaves once the pointer moves off
+  3 failed
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:822:3 › C-1: a toast leaves on time unless the pointer is moved onto it › keeping a short draft with the pointer: “Kept” stays its six seconds and then leaves, the pointer left on Keep 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:840:3 › C-1: a toast leaves on time unless the pointer is moved onto it › keeping a short draft with another left, then showing that one: the toast changes place and still leaves on time 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:860:3 › C-1: a toast leaves on time unless the pointer is moved onto it › a refused first draft: the project's “Opened” toast, docked under the pointer that pressed Draft it, leaves on time 
+  1 passed (1.0m)
+
+== 4. The C-1 tests on the corrected build ==
+[1/4] [composer-experimental] › e2e/composer-v6-close.spec.ts:822:3 › C-1: a toast leaves on time unless the pointer is moved onto it › keeping a short draft with the pointer: “Kept” stays its six seconds and then leaves, the pointer left on Keep
+[2/4] [composer-experimental] › e2e/composer-v6-close.spec.ts:840:3 › C-1: a toast leaves on time unless the pointer is moved onto it › keeping a short draft with another left, then showing that one: the toast changes place and still leaves on time
+[3/4] [composer-experimental] › e2e/composer-v6-close.spec.ts:860:3 › C-1: a toast leaves on time unless the pointer is moved onto it › a refused first draft: the project's “Opened” toast, docked under the pointer that pressed Draft it, leaves on time
+[4/4] [composer-experimental] › e2e/composer-v6-close.spec.ts:874:3 › C-1: a toast leaves on time unless the pointer is moved onto it › a pointer moved onto the toast holds it as long as it stays, and the toast leaves once the pointer moves off
+  4 passed (52.6s)
+
+== 5. The probe on the corrected build: 'Kept' gone at 6.2 s, 'Opened' at 5.9 s ==
+== short keep: toast count after 9 s = 0
+   0ms none
+   225ms mouseover node#1
+   225ms node#1 in bw-toast-dock #2 docked pe=auto
+   235ms none
+   243ms node#3 in MAIN #4 foot pe=none
+   258ms node#3 in MAIN #4 moved pe=none
+   6239ms none
+== refused first: toast count 12 s after the draft = 0
+   0ms node#1 in MAIN #2 foot pe=none
+   461ms mouseover node#3
+   461ms node#3 in bw-toast-dock #4 docked pe=auto
+   5943ms none
+  2 passed (31.6s)
+
+== 6. Types ==
+apps/composer: tsc --noEmit, exit 0
+
+== 7. Adjacent tests on the corrected build (composer-experimental project) ==
+-- composer-v6-close.spec.ts (all), composer-v6a.spec.ts (all; criterion 17's notices and held failures), composer-v6b.spec.ts (all)
+  111 passed (2.8m)
+-- the toast checks in composer-d13a.spec.ts:380 and composer-v5-journeys.spec.ts:722
+  2 passed (5.7s)
+
+== 8. Composer's unit tests ==
+ Test Files  81 passed (81)
+      Tests  1302 passed (1302)
+
+== 9. Artifacts, built from this tree ==
+check-default-artifact: 30 files clean of 98 markers
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none

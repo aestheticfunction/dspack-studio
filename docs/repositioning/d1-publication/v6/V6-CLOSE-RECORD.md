@@ -6,6 +6,11 @@ based on `main` at `ed8c481` (V6e's merge), with groups A, B, C and D in separat
 run are in the pull request's description. It stops for the final independent review and the owner's acceptance and is
 not merged before that review.
 
+**The final review** ([../v6-final-review/REVIEW.md](../v6-final-review/REVIEW.md), at `2efce6c`) accepted V6 with one
+bounded condition, C-1, a notice that never left. The owner accepted its verdict and product assessment; C-1 is corrected
+on this pull request (section 11) and goes to a targeted independent acceptance. **V6 is recorded as the final major
+visual milestone**, subject to C-1's closure and the final integration.
+
 Everything here is in the experimental build (and the local-only build, which contains it). The default build's
 application files are unchanged (section 7). No gate, rule, approval, publication, confirmation, protocol schema,
 catalog, emitter, renderer, pin, authority or runner changed.
@@ -117,7 +122,9 @@ states at 1440 and 390 px:
 ## 4. K: not done
 
 **What K asked:** a compact Keep bar on short windows, only if it can be had without bringing back the fault the
-current bar fixed. **It is not done**, and nothing was traded for it.
+current bar fixed. **It is not done**, and nothing was traded for it. **The owner accepted it as a documented
+limitation** after the final review, which found no material usability or accessibility defect in the bar as it is. It is
+not to be redesigned.
 
 **What the bar measures now** (Chromium, the close's final build, a passing draft selected):
 
@@ -154,12 +161,17 @@ not screen-reader testing and are not presented as such.
 
 **Scripts for the owner or a tester:**
 
-- [V6-SAFARI.md](V6-SAFARI.md): about 30 minutes. R2, A1, B1's compact toolbar, V6e's moves, C1, B4, inert thumbnails
-  and focus return, with a table to record each result. It uses `e2e/manual/serve-synthetic-model.mjs`, a loopback-only
+- [V6-SAFARI.md](V6-SAFARI.md): about 30 minutes. R2, A1, B1's compact toolbar, V6e's moves, C1, B4 and C-1, inert
+  thumbnails and focus return, with a table to record each result; then an iOS section on a real iPhone, and storage
+  observations made over days, recorded apart from the checks. It uses `e2e/manual/serve-synthetic-model.mjs`, a loopback-only
   server for the experimental build that answers with a scripted model, so a draft can be made in Safari without any
   paid inference.
 - [V6-VOICEOVER.md](V6-VOICEOVER.md): the first visit, a draft and Try again, a refusal, keeping, a journey and its
-  moves, Walk through, and the panels and stage, with what VoiceOver should say.
+  moves, the Storyboard strip, Walk through and its heading, the panels and stage, and one pass over the headings and
+  landmarks of Compositions, Design system, Playground and Agents, with what VoiceOver should say.
+
+The final review's additions to both scripts (its section 8) are made. **No manual verification has been performed**:
+neither script has been run.
 
 Running both is a **Pilot A readiness requirement** (section 9).
 
@@ -199,8 +211,8 @@ None failed or flaky. The commands, counts and the byte comparison are in
 
 ## 8. Every test change
 
-**New:** `e2e/composer-v6-close.spec.ts` (A1 to A5, B3 to B6, R1, R4, R5, F, W1 to W7, C1, C2, D3), each written to fail
-first; `focus-later.test.ts`; `outliner.test.ts`.
+**New:** `e2e/composer-v6-close.spec.ts` (A1 to A5, B3 to B6, R1, R4, R5, F, W1 to W7, C1, C2, D3, and C-1's four tests,
+section 11), each written to fail first; `focus-later.test.ts`; `outliner.test.ts`. C-1 changed no existing test.
 
 **Existing tests changed**, each to the new behaviour, none loosened:
 
@@ -233,19 +245,87 @@ corrected without loosening what is asserted (B4's short draft, W5's phone sheet
 - Rules that apply to a whole category show the rule's general wording on a component's page (V6c).
 - Hosted generation stays off in production; every model answer in these tests and screens is synthetic.
 
-**Pilot A readiness requirements** that come from V6:
+**Pilot A readiness requirements**, as the owner confirmed them after the final review. None has been met yet:
 
-1. The Safari script, run in real Safari on macOS, and its record.
-2. The VoiceOver script, run with VoiceOver, and its record.
-3. A short check on iOS Safari with touch: the Keep bar, the list and Inspector sheets, Move to….
-4. The functional prerequisites, each under its own authorization: structured provenance, F2, the conversion, and save
-   and restore.
+1. **Structured provenance**, so what a screen came from survives the conversion and save and restore.
+2. **F2 and renderer fidelity.**
+3. **Screen-to-composition conversion.** Central to the product proposition: without it a pilot tests two separate
+   tools. Its priority within the agreed implementation sequence is kept.
+4. **Save and restore**, since work lives in one browser's storage.
+5. **Appropriate model access**, so participants can use the creative path, not examples only.
+6. **Real Safari, VoiceOver and iOS touch verification:** the Safari script in real Safari on macOS, the VoiceOver
+   script with VoiceOver, and the script's iOS section on a real iPhone, each recorded. The storage observations
+   (section 10 of the Safari script) are recorded separately, over days, and are not checks of one sitting.
+
+Each of 1 to 5 is under its own authorization; none is started.
+
+**For functional planning, not this pull request:** an own project has no Playground or Agents destination (the final
+review's N-9); a participant sees them only in the Sample. Whether an own project should have them is evaluated during
+functional planning, not as another visual milestone.
 
 ---
 
 ## 10. Criteria not met
 
-- **K** is not done (section 4).
-- **D6**, the independent review, is pending by design.
+- **K** is not done (section 4); the owner accepted it as a documented limitation.
+- **D6**, the independent review: done ([../v6-final-review/REVIEW.md](../v6-final-review/REVIEW.md)), accepted by the
+  owner with its one condition, C-1, now corrected and awaiting its targeted acceptance (section 11).
 - Every other item in [V6-CLOSE.md](V6-CLOSE.md) is done. The departures from V6.0 recorded at V6a to V6e stand as
   accepted; the close adds none beyond criterion 3's amendment (B3), which the owner directed.
+
+---
+
+## 11. The final review's condition, C-1: a notice that never left
+
+**The finding** ([../v6-final-review/REVIEW.md](../v6-final-review/REVIEW.md), section 6). After some ordinary mouse
+actions the notice stayed on screen for good: "Kept…" after keeping a draft shorter than the stage with the mouse, and
+"Opened…" when a project's first draft was refused. A regression from `main`, introduced by B4's docking.
+
+**Reproduced here first**, at `69183f4`'s code, with a frame-by-frame probe of the notice's node, its place and the
+pointer events it received (evidence: [evidence/v6-close-c1.txt](evidence/v6-close-c1.txt)), matching the reviewer's trace
+(`evidence/out/c6-toast-trigger.txt` in the review):
+
+- **Keeping a short draft.** On Keep the notice was drawn in the Keep bar for one frame, under the resting pointer, and
+  Chromium sent it `mouseover` with no move of the pointer, so it counted as hovered. The bar then went, and the notice
+  was drawn anew floating, where it ignores the pointer: no leave ever came, and its six seconds never ran. Nine seconds
+  later it was still there.
+- **A refused first draft.** "Opened…" floated, then was drawn anew in the refused draft's bar under the pointer still
+  resting where **Draft it** had been pressed: `mouseover`, no move, held. Twelve seconds after the draft it was still
+  there.
+
+**The correction** (`apps/composer/experimental/shell/notices.tsx`, the toast only):
+
+1. **The pointer holds the notice only by moving over it.** The hover hold now begins on `mousemove` over the notice,
+   not on `mouseenter`. A notice drawn under a pointer that does not move is not being looked at; one the designer moves
+   the pointer onto is held as before, and released when the pointer leaves.
+2. **A change of place ends the hover hold.** Docking, undocking or moving to another draft's bar draws the notice anew;
+   the old node's hover goes with it, so the hold is cleared there and the time left runs. The pointer holds the new node
+   again by moving onto it. In the same place, focus holds the notice only if focus is still in it: Chromium says
+   `blur` when a focused node goes, but a browser that does not would otherwise leave the same kind of hold behind. No
+   path found here moves the notice while focus is in it; Safari step 6.2 and the existing focus checks cover it.
+
+Nothing else changed: the notice's places (B4), its six seconds, Escape, its one button, failures and refusals (which are
+never toasts and stay until dismissed) and every announcement are as they were.
+
+**Tests** (`e2e/composer-v6-close.spec.ts`, "C-1", every press a real pointer press that leaves the mouse where it
+pressed):
+
+| Test | At `69183f4`'s code | Corrected |
+|---|---|---|
+| Keeping a short draft: "Kept" is still there at three seconds, gone by six | **Failed**: still there | Passed |
+| Keeping a short draft with another left, then showing that one: the notice moves into its bar and is gone within eight seconds of Keep | **Failed**: still there | Passed |
+| A refused first draft: "Opened" moves into the draft's bar under the pointer and is gone within eight seconds of opening | **Failed**: still there | Passed |
+| The control: a pointer moved onto the notice holds it past seven seconds; moved off, the notice stays at least the second left, then goes | Passed | Passed |
+
+The probe, run again on the corrected build, shows "Kept" gone at 6.2 s and "Opened" at 5.9 s.
+
+**Adjacent checks**, on the corrected build: the whole close spec, V6a's (criterion 17's notices and their held
+failures among them) and V6b's specs, and the two toast checks in the D1.3a and V5 journey specs (section 7 of the
+evidence file); Composer's unit tests; types; the default and local-only artifact checks. The full regression and the
+screens were not repeated, as the owner directed; the correction changes no layout.
+
+**Safari:** steps 6.4 to 6.6 of [V6-SAFARI.md](V6-SAFARI.md) repeat the two cases and the control with a real mouse.
+
+**N-1 to N-9**, the review's nonblocking observations, are kept as they are, for evaluation with real users or with the
+functional work they belong to; none is implemented here. N-1 (the floating notice sits over the panel toggles for its
+six seconds) is unchanged by C-1.

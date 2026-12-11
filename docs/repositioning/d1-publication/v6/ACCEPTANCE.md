@@ -567,3 +567,41 @@ The close ends with its own draft pull request, green exact-head CI and a stop f
 the owner's acceptance; it is not merged before that review. V6 is the last major visual milestone: no V7 is proposed
 or begun without evidence from actual users. F2, C5c, structured provenance, the conversion, save and restore, catalog
 expansion and portability are not started under this authorization.
+
+## 14. The final V6 review accepted; C-1 to close
+
+The owner accepted the independent final review of V6
+([../v6-final-review/REVIEW.md](../v6-final-review/REVIEW.md), commit `2efce6c` on
+`claude/af-composer-d1-critique-kt764z`; reviewed head #185 at `69183f474eafaeeba11b032206e9c41ceb050a62`, CI run
+[48714068132](https://github.com/aestheticfunction/dspack-studio/actions/runs/48714068132)): its overall verdict and
+its product assessment. The review is preserved unedited with its evidence and screens, and its provenance in
+[../v6-final-review/PROVENANCE.md](../v6-final-review/PROVENANCE.md). Its ignored `evidence/out/` directory was
+checked and is included (all 30 files).
+
+**V6 is the final major visual milestone.** The visual direction is accepted, the existing Keep bar layout included. No
+V7 is started and no settled design decision is reopened. V6 is recorded as closed subject to C-1's closure and the
+final integration.
+
+**The decisions:**
+
+1. **C-1, the one condition, is corrected on #185** and only C-1: the notice's hover hold no longer survives a change of
+   place, and begins only when the pointer moves over the notice
+   ([V6-CLOSE-RECORD.md](V6-CLOSE-RECORD.md), section 11). Failing-first tests with real pointer presses cover keeping
+   a short draft and a refused first draft; the control shows an intentional hover still holds the notice. The step is
+   added to the Safari script.
+2. **K is accepted as a documented limitation** and is not redesigned.
+3. **N-1 to N-9 stay as nonblocking observations**, for evaluation with real users or with their functional work. None
+   is implemented in this correction.
+4. **The review's additions to the Safari, iOS and VoiceOver scripts are accepted** and made. Immediate browser checks
+   are kept apart from the longer-term storage observations. No manual verification has been performed, and none is
+   claimed.
+5. **The Pilot A prerequisites stand:** structured provenance; F2 and renderer fidelity; screen-to-composition
+   conversion, central to the product proposition, its priority kept within the agreed sequence; save and restore;
+   appropriate model access; and real Safari, VoiceOver and iOS touch verification.
+6. **An own project has no Playground or Agents destination** (N-9). That capability is evaluated during functional
+   planning, without another visual milestone, and is not added in this pull request.
+
+**Bounds.** One push of the correction, its records and the preserved review, then exact-head CI, then a stop for a
+targeted independent acceptance of C-1. #185 is not merged until the owner authorizes it. No assertion weakened, no new
+skip, and no governance, catalog, emitter or authority change; no paid inference; no public activation. Structured
+provenance, F2, the conversion, save and restore, C5c and catalog expansion are not started.
