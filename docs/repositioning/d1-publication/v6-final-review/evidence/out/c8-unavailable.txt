@@ -1,0 +1,3 @@
+   stage: Request keptYou asked for “a map of today's delivery stops”Not draftedWhat you asked for needs a component shadcn/ui does not have, so nothing was drafted.You asked for a map of today's delivery stopsNothing was drafted.Try againDiscard
+   insp: Request Not kept · lost if you leave this project Why nothing was drafted It needs a map with pins, which shadcn/ui doesn’t have, so nothing was drafted. Ask for it with shadcn/ui’s own components instead, or see Design system for what shadcn/ui has. You asked for a map of today's delivery stops Answered by planner-x (hosted) Purpose Destructive action Technical details
+   generation calls made: 0 of 1

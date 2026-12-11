@@ -1,0 +1,49 @@
+
+== a. Walk through pressed, then Tab twice at once
+   right after bw-toggle-list; 0.9 s later bw-toggle-list
+
+== b. Walk through pressed, nothing else (the move should happen)
+   0.9 s later bw-walk-heading "Step 1 of 6, · Step A"
+
+== c. Walk through, then Next three times with no pause
+   right after bw-walk-next; 0.9 s later bw-walk-heading "Step 4 of 6, · Step D"; label "Walkthrough · nothing is sent"
+
+== d. Walk through pressed, focus moved by script in the same task (as assistive technology may)
+   0.9 s later bw-walk-heading "Step 1 of 6, · Step A"
+
+== e. Escape from Walk through, then a card pressed at once
+   right after bw-strip; 0.9 s later bw-strip; line "Step 4 of 6 Step D Screen D"
+
+== f. Overview, Storyboard, Screen pressed in a row, then typing a step title
+   focus bw-step-title; title "Step A renamed"
+
+== g. Send invitations pressed in Walk through (keyboard), then Tab at once
+   first control: Invite people
+   after Send invitations: focus bw-walk-heading "Step 2 of 6, · Step B"; label "Walkthrough · nothing is sent"
+
+== h. Used in link from a screen (A5)
+   link: Step 3 of “Six steps”
+   focus bw-title "Six steps"; line "Step 3 of 6 Step C Screen C"
+
+== i. Used in link by keyboard, then arrow key at once
+   right after bw-mode-edit; 0.9 s later bw-mode-edit
+
+== j. Start a new composition… then Back (A5)
+   in New composition: focus new-composition-name; name "Screen C"
+   after Escape: focus BODY; destination nav-compositions
+   back in Build: focus nav-build; title "Screen C"
+
+== k. remembered step: step 4 chosen, another journey, back; then Compositions and back; then reload
+   after a screen and back: line "Step 1 of 6 Step A Screen A"
+   after Compositions and back: title "Six steps" line "Step 1 of 6 Step A Screen A"
+   after reload: title "Six steps" line "Step 1 of 6 Step A Screen A"
+
+== l. step 4 chosen, then reload; then Compositions and back
+   after reload: title "Six steps" line "Step 4 of 6 Step D Screen D" focus bw-title "Six steps"
+   after Compositions and back: line "Step 4 of 6 Step D Screen D"
+
+== m. Walk through pressed, focus moved by script one frame later (no key, no press)
+   0.9 s later nav-settings
+
+== n. Walk through pressed, focus moved by script 0 ms later (a task later)
+   0.9 s later nav-settings

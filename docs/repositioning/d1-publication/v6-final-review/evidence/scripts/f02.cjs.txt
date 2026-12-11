@@ -1,0 +1,8 @@
+// First impression, continued: a fresh profile makes a project and arrives in Build. argv: scheme, width, height, "model" to offer the synthetic hosted model.
+const H = require('./lib.cjs'); const dump = require('./dump.cjs');
+const scheme = process.argv[2] || 'dark'; const w = +(process.argv[3] || 1440), h = +(process.argv[4] || 900); const withModel = process.argv[5] === 'model'; const tag = `${withModel ? 'model' : 'nomodel'}-${scheme}-${w}`;
+H.run({ fresh: true, w, h, models: withModel ? ['scripted', 'hosted-ai'] : ['scripted'], model: withModel, scheme, touch: w < 500 }, async (s) => { const p = s.page;
+  await s.T('new-project-open').click(); await s.T('new-project-name').fill('Field service app'); await s.T('new-source-shadcn').click(); await s.T('new-project-create').click(); await p.waitForTimeout(1500);
+  await dump(p, 'Build, first arrival', { max: 2600, ctl: 60 }); await s.shot(`f02-${tag}-01-build-arrival.jpg`); await s.shot(`f02-${tag}-01-build-arrival-full.jpg`, { fullPage: true });
+  console.log('   toasts/notices:', JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('[role=status],[role=alert]')].map(e => (e.getAttribute('data-testid') || '') + ': ' + e.textContent.replace(/\s+/g, ' ').trim().slice(0, 160)).filter(t => t.length > 3))));
+});

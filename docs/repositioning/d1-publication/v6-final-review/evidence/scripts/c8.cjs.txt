@@ -1,0 +1,8 @@
+// The unavailable path with my own request, and the first steps of a retried/changed unavailable request.
+const H = require('./lib.cjs'); const say = console.log;
+H.run({ models: ['scripted', 'hosted-ai'], model: true }, async (s) => { const p = s.page; p.setDefaultTimeout(8000); await H.newProject(s, 'U');
+  s.model.plan = () => H.ok({ intent: null, feasible: false, missingCapability: 'a map with pins', restated: 'A map of delivery stops.', reason: 'shadcn/ui has no map component.', block: null, blockReason: 'none' }, 'planner-x');
+  await s.T('bw-new').click(); await s.T('build-kind-screen').click(); await s.T('build-prompt').fill('a map of today\'s delivery stops'); await s.T('build-run').click(); await p.waitForTimeout(3000);
+  say('   stage: ' + await p.evaluate(() => { const e = document.querySelector('[data-testid="bw-stage"]'); const c = e.cloneNode(true); c.querySelectorAll('style,[data-testid="toast"]').forEach(x => x.remove()); return c.textContent.replace(/\s+/g, ' ').trim().slice(0, 600); }));
+  say('   insp: ' + await p.evaluate(() => (document.querySelector('[data-testid="bw-inspector"]')?.innerText || '').replace(/\s+/g, ' ').slice(0, 700)));
+  say('   generation calls made: ' + s.model.calls.filter(c => c.generation).length + ' of ' + s.model.calls.length); await s.shot('c8-unavailable-1440.jpg'); });

@@ -1,0 +1,51 @@
+
+== r1-1. R1/R4: two tries, leave Build, return, then reload
+   two tries: focus build-turn-2 <article> | selected bw-unkept-2 | stage build-turn-2 | title "Expense report for approval / Draft · not kept" | New… none | stage scroll 0
+      rows: #2 Expense report for approvalTry 2 | #1 Expense report for approvalTry 1
+      live: ""
+   stage try "Try 2" note "Try 2: made again from the same words." caption "You asked for “a form to submit an expense report for approval”"
+   back from Compositions: focus nav-build <button> | selected bw-unkept-2 | stage build-turn-2 | title "Expense report for approval / Draft · not kept" | New… none | stage scroll 0
+      rows: #2 Expense report for approvalTry 2 | #1 Expense report for approvalTry 1
+      live: ""
+   after reload: focus bw-title <h1> | selected (none) | stage (no draft on stage) | title "Focus / Nothing kept yet" | New… none | stage scroll 0
+      rows: 
+      live: ""
+   stage try "(absent)"
+
+== r1-2. R1: away and back before the retry arrives, then it arrives
+   toast while away: (absent)
+   back in Build: focus nav-build <button> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | New… none | stage scroll 0
+      rows: #2 Expense report for approvalTry 2 | #1 Expense report for approvalTry 1
+      live: "Another draft of “Expense report for approval” is ready: try 2. It is listed under Drafts, not kept."
+   ready "Try 2 is ready, under Drafts. Show try 2" | failed "(absent)" | keepbar "Try 2 is ready, under Drafts. Show try 2Try againDiscardKeep screen"
+
+== r5-1. R5: a retried first request plans once; W6: Made by is the model that answered
+   plans after first 1; made-by "stub-model-A (hosted)" label "Made by"
+   insp: Draft Not kept · lost if you leave this project You asked for a form to submit an expense report for approval Made by stub-model-A (hosted) Purpose Structured input Checks Passed every one of shadcn/ui’s checks. When you keep it Keep it as Put it into No journey Ask for a change Change it Makes a new draft from this one and checks it again. This draft stays as it is. Technical details
+   plans after retry 1; calls 3 (generation 2); made-by "stub-model-B (hosted)"
+   insp: Draft Not kept · lost if you leave this project You asked for a form to submit an expense report for approval Try 2: made again from the same words. Made by stub-model-B (hosted) Purpose Structured input Checks Passed every one of shadcn/ui’s checks. When you keep it Keep it as Put it into No journey Ask for a change Change it Makes a new draft from this one and checks it again. This draft stays as it is. Technical d
+   after a failed retry: plans 1; ready "(absent)" | failed "Trying again made nothing: the model could not make a screen this time. This draft is unchanged." | keepbar "Keep it? It joins the project’s screens. Discard removes it; nothing else changes.Try againDiscardKeep screen"
+   not drafted: label "Answered by" value "planner-x (hosted)"
+
+== b3-1. B3: three refusals: a rule, a component not drawn, a component the system does not have
+   two or more rules
+      stage: Draft · did not passYou asked for “a form with two rules broken”Did not pass shadcn/ui’s checksNot drawnshadcn/ui’s checks stopped this draft before it could be drawn, so nothing is drawn. The Inspector says why.Opened “B3”Project detailsIt did not pass, so it can’t be kept.Try againDiscard
+      what "It breaks one of shadcn/ui’s rules: Button carries text."
+      todo "Try again for another draft, or ask for the screen differently in New…."
+      why open undefined "Why it can’t be kept It breaks one of shadcn/ui’s rules: Button carries text. Try again for another draft, or ask for the screen differently in New…. Why this rule exists"
+      pill "Draft · did not pass" refused "Not drawn shadcn/ui’s checks stopped this draft before it could be drawn, so nothing is drawn. The Inspector says why." unavailable "(absent)"
+   a component the system has but Composer cannot draw (tooltip)
+      stage: Draft · did not passYou asked for “a form with a tooltip”shadcn/ui can’t draw itNot drawnTooltip: shadcn/ui can’t draw it here, so nothing is drawn. The Inspector says what you can do.Opened “B3”Project detailsshadcn/ui can’t draw it, so it can’t be kept.Try againDiscard
+      what "It needs Tooltip, which shadcn/ui can’t draw here. That is a gap in what shadcn/ui can draw, not a rule this draft broke."
+      todo "Ask for the screen without it, or see Design system for what shadcn/ui draws."
+      why open undefined "Why it can’t be kept It needs Tooltip, which shadcn/ui can’t draw here. That is a gap in what shadcn/ui can draw, not a rule this draft broke. Ask for the screen without it, or see Design system for what shadcn/ui draws."
+      pill "Draft · did not pass" refused "Not drawn Tooltip: shadcn/ui can’t draw it here, so nothing is drawn. The Inspector says what you can do." unavailable "(absent)"
+   a component the system does not have (carousel)
+      stage: Draft · did not passYou asked for “a form with a carousel”Did not pass shadcn/ui’s checksNot drawnshadcn/ui’s checks stopped this draft before it could be drawn, so nothing is drawn. The Inspector says why.Opened “B3”Project detailsIt did not pass, so it can’t be kept.Try againDiscard
+      what "It still breaks shadcn/ui’s rules for this kind of screen after several tries, so it can’t be kept."
+      todo "Try again for another draft."
+      why open undefined "Why it can’t be kept It still breaks shadcn/ui’s rules for this kind of screen after several tries, so it can’t be kept. Try again for another draft."
+      pill "Draft · did not pass" refused "Not drawn shadcn/ui’s checks stopped this draft before it could be drawn, so nothing is drawn. The Inspector says why." unavailable "(absent)"
+
+== b5-1. B5: duplicate and blank names on Keep
+   first name "Expense report for approval"; screens now: Merchant Use the name printed on the receipt, not the parent company. Amount in USD Date of purchase Expenses older than 90 days need a manager's note. Reimbursement method Add to the next payroll run Bank transfer within five working days Contractors must choose bank transfer; payroll is unavailable to them. Business purpose Required for anything over $75. Billable to a client Billable expenses appear on the client's next invoice. Save draft Submit for approval Expense report for approval | Notifications Changes are saved as you make them. Email me when A ticket is assigned to me A customer replies to a ticket I own A production deploy fails Weekly digest Monday morning Friday afternoon Do not send a digest Restore defaults Whatever comes | Screen Whatever comes Structured input | Whatever comes

@@ -1,0 +1,36 @@
+
+== a3-1. A3: the same failure twice is said twice; and the same success twice
+   failure 1: live "Trying again made nothing: the model could not make a screen this time. “Expense report for approval” is unchanged."
+   failure 2: live "Trying again made nothing: the model could not make a screen this time. “Expense report for approval” is unchanged."
+   live changes ["Trying again made nothing: the model could not make a screen this time. “Expense report for approval” is unchanged.","","Trying again made nothing: the model could not make a screen this time. “Expense report for approval” is unchanged."]
+   region role=status aria-live=polite atomic=null
+
+== a3-2. A3: 390, focus left on Try again: what is visible when it arrives
+   after: focus build-turn-2 <article> | selected bw-unkept-2 | stage build-turn-2 | title "Expense report for approval / Draft · not kept" | New… none | stage scroll 0
+      rows: #2 Expense report for approvalTry 2 | #1 Expense report for approvalTry 1
+      live: ""
+   ready "(absent)" | failed "(absent)" | keepbar "Keep it? It joins the project’s screens. Discard removes it; nothing else changes.Try againDiscardKeep screen"
+
+== a4-1. A4: refused draft, its name being typed, a passing try arrives
+   refused draft has a name field: false
+   after: focus bw-inspector <aside> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · did not pass" | New… none | stage scroll 0
+      rows: #2 Expense report for approvalTry 2 | #1 Expense report for approvalDid not pass · Try 1
+      live: "A new draft of “Expense report for approval” is ready: try 2. It takes the place of the one that did not pass when you move on."
+   ready "Try 2 is ready. It takes this draft’s place when you move on. Show try 2" | failed "(absent)" | keepbar "Try 2 is ready. It takes this draft’s place when you move on. Show try 2Try againDiscard"
+
+== a4-2. A4: refused draft, designer selected another draft, a passing try arrives
+   after: focus build-turn-1 <article> | selected bw-unkept-1 | stage build-turn-1 | title "Settings for which notifications I get / Draft · not kept" | New… none | stage scroll 0
+      rows: #3 Expense report for approvalTry 2 | #1 Settings for which notifications I get
+      live: "A new draft of “Expense report for approval” is ready: try 2. It replaces the one that did not pass."
+   ready "(absent)" | failed "(absent)" | keepbar "Keep it? It joins the project’s screens. Discard removes it; nothing else changes.Try againDiscardKeep screen"
+
+== a4-3. A4: refused draft, nothing done, a passing try arrives
+   after: focus build-turn-2 <article> | selected bw-unkept-2 | stage build-turn-2 | title "Expense report for approval / Draft · not kept" | New… none | stage scroll 0
+      rows: #2 Expense report for approvalTry 2
+      live: ""
+
+== a4-4. A4: refused draft, away in Compositions, a passing try arrives
+   back in Build: focus nav-build <button> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · did not pass" | New… none | stage scroll 0
+      rows: #2 Expense report for approvalTry 2 | #1 Expense report for approvalDid not pass · Try 1
+      live: "A new draft of “Expense report for approval” is ready: try 2. It takes the place of the one that did not pass when you move on."
+   ready "Try 2 is ready. It takes this draft’s place when you move on. Show try 2" | failed "(absent)" | keepbar "Try 2 is ready. It takes this draft’s place when you move on. Show try 2Try againDiscard"

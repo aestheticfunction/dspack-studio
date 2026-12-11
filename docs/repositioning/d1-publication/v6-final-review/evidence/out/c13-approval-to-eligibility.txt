@@ -1,0 +1,8 @@
+before: COULD USE NOW · 4 Ho | Hotel results v1, Hotel results v3, Hotel results v4, Hotel search v2
+   version status: Approved in the sample
+   version menu: v4 Approved in the sample | v3 Approved in the sample | v1 Approved in the sample | Create draft from v4 | Withdraw approval of v4…
+   confirmation is in the Inspector: Withdraw the approval of v4 on this device? v4 stays exactly as it is: its definition and its recorded checks do not change. Nothing may use it until its approval is restored: nothing new is shown from it, and nothing on a screen already shown runs. No other version is used in its place. It was approved in the sample: it is withdrawn on this device only, by a local record. Rest
+   after: version status "Approval withdrawn on this device"; toast ""
+after: COULD USE NOW · 3 Ho | Hotel results v1, Hotel results v3, Hotel search v2
+   NOT YET · 5 Review the conversion Estimate E-1042, Harbor Clinic fit-out Client Harbor Clinic Project name Harbor Clinic fit-out 2027 Project owner Avery Lindqvist Start date 2027-02-01 Convert E-1042 to a project? “Harbor Clinic fit-out 2027” is created for Harbor Clinic, and the estimate is marked converted. This cannot be undone. Not now Convert to project Change project details Cancel the conv
+   Playground, Reserve a hotel: Reserve a hotel Search for a stay, compare the hotels found, choose one and confirm a simulated reservation. Ready: Hotel search v2 · Hotel results v3 Start “Reserve a hotel”

@@ -1,0 +1,18 @@
+
+== k1. K: the Keep bar at 844×390 (phone on its side), 390×844, 1440×600
+   844×390: {"barTop":912,"barH":60,"pos":"static","inView":false,"stageTop":114,"stageH":858,"artTop":160,"artVisible":230,"docH":972,"sideways":0,"btn":["Try again 88×40","Discard 79×40","Keep screen 110×40"]}
+      Tab reaches the Keep bar after 11 presses: Try again top 340 bottom 380 of 390; outline solid 2px
+   390×844: {"barTop":734,"barH":110,"pos":"static","inView":true,"stageTop":149,"stageH":695,"artTop":258,"artVisible":477,"docH":844,"sideways":0,"btn":["Try again 107×44","Discard 98×44","Keep screen 129×44"]}
+   1440×600: {"barTop":910,"barH":60,"pos":"static","inView":false,"stageTop":105,"stageH":495,"artTop":151,"artVisible":449,"docH":600,"sideways":0,"btn":["Try again 88×40","Discard 79×40","Keep screen 110×40"]}
+   640×512: {"barTop":964,"barH":60,"pos":"static","inView":false,"stageTop":153,"stageH":871,"artTop":221,"artVisible":291,"docH":1024,"sideways":0,"btn":["Try again 88×40","Discard 79×40","Keep screen 110×40"]}
+      Tab reaches the Keep bar after 11 presses: Try again top 462 bottom 502 of 512; outline solid 2px
+   320×568: {"barTop":573,"barH":162,"pos":"static","inView":false,"stageTop":-363,"stageH":1097,"artTop":-254,"artVisible":556,"docH":1246,"sideways":0,"btn":["Try again 141×44","Discard 131×44","Keep screen 288×44"]}
+
+== c1. C1: the stage by keyboard, a tall kept screen and a tall draft; axe with every rule
+   draft, 1440×900: stage {"tabindex":null,"role":null,"name":null,"scrolls":true,"sh":937,"ch":795}
+   axe draft 1440×900: no violations
+   draft, 1440×560: stage {"tabindex":null,"role":null,"name":null,"scrolls":false,"sh":937,"ch":937}
+   axe draft 1440×560: no violations
+   kept screen, 1440×560: stage {"tabindex":null,"role":null,"name":null,"scrolls":false}
+   axe kept screen 1440×560: no violations
+   axe kept screen 390×844: no violations

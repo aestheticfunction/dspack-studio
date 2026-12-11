@@ -1,0 +1,12 @@
+
+== Keep by mouse, pointer left where Keep was
+   toast before Keep: 0
+   4 ms moved:Kept “Settings for notifications”. It is one of yo → still shown at 16000 ms
+
+== Keep by mouse, pointer then moved off
+   toast before Keep: 0
+   1 ms moved:Kept “Settings for notifications”. It is one of yo → still shown at 16000 ms
+
+== Keep by keyboard, pointer parked away
+   toast before Keep: 0
+   1 ms moved:Kept “Settings for notifications”. It is one of yo → 6072 ms (none)
