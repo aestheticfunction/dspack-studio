@@ -1,0 +1,222 @@
+# V6 close, D3: corrections found by reading the close's final screens as one product, each with a test that failed
+# against the experimental build the screens were taken from (group B committed, a21553d), and passed once corrected.
+# Command: npx playwright test -c playwright.composer-experimental.config.ts --project composer-experimental --reporter=line --trace off --workers <n> e2e/composer-v6-close.spec.ts -g <pattern>
+#
+# 1. A rule refusal's sentence: the rule's name was its own block, leaving "It breaks one of shadcn/ui's rules:" on one
+#    line and the rule, then a lone period, on the next. B3's rule test now reads the sentence whole.
+# 2. A drawing gap's sentence: the same break after "It needs". B3's gap test now reads its start whole.
+# 3. Where nothing was drafted (a component the design system does not have), the Inspector said "Made by" over a model
+#    that made nothing. It now says "Answered by". B3's unsupported-component test checks the label.
+# 4. At 390 px a draft's long name pushed the panel toggles onto a second toolbar row (129 px tall). The name now takes
+#    the row's remaining width, ellipsized, with its meta wrapping under it, and the toggles stay on the one row.
+# 5. New…'s Options, the note and the no-model line under the request box started 14 px left of the request's own text.
+#    They now line up with it.
+# 6. With no model, "Walk me through a first build" sat between the examples' heading and the line saying why there are
+#    only examples (at 390 px it wrapped under the heading). The why now follows the heading, then what the examples
+#    are, then the guided build: read and seen in that order.
+#
+# Items 1 to 5 were run together first (5 failed, as intended), then with the B1 and V6b specs after the fix (86 passed).
+# Item 6 was found on a second reading, after the retaken screens, and run on its own (2 failed, then 8 passed with F).
+
+## Items 1 to 5, before
+
+Running 5 tests using 1 worker
+
+[1/5] [composer-experimental] › e2e/composer-v6-close.spec.ts:531:3 › B3: a refusal says what is wrong, then what to do, then why the rule exists behind a disclosure › a rule breach: what is wrong names the rule, the count is the rules named, what to do follows, and the rationale is behind a disclosure
+  1) [composer-experimental] › e2e/composer-v6-close.spec.ts:531:3 › B3: a refusal says what is wrong, then what to do, then why the rule exists behind a disclosure › a rule breach: what is wrong names the rule, the count is the rules named, what to do follows, and the rationale is behind a disclosure 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - It breaks one of shadcn/ui’s rules: Button carries text.
+    + It breaks one of shadcn/ui’s rules:
+    + Button carries text
+    + .
+
+      545 |     await expect(named).toHaveText("Button carries text");
+      546 |     // The rule's name is part of the sentence, not a line of its own (the close's screens found it on its own line).
+    > 547 |     expect(await what.innerText()).toBe("It breaks one of shadcn/ui’s rules: Button carries text.");
+          |                                    ^
+      548 |     // The count is the rules named, and nothing else on the surface counts rules.
+      549 |     expect(await section.innerText()).not.toMatch(/rules? (is|are) not met/);
+      550 |     await expect(section.getByTestId("bw-draft-todo")).toContainText("Try again");
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:547:36
+
+    Error Context: test-results/composer-v6-close-B3-a-ref-ef488-nale-is-behind-a-disclosure-composer-experimental/error-context.md
+
+
+[2/5] [composer-experimental] › e2e/composer-v6-close.spec.ts:562:3 › B3: a refusal says what is wrong, then what to do, then why the rule exists behind a disclosure › a drawing gap: a component the design system cannot draw is said as a gap, never as a rule the draft broke
+  2) [composer-experimental] › e2e/composer-v6-close.spec.ts:562:3 › B3: a refusal says what is wrong, then what to do, then why the rule exists behind a disclosure › a drawing gap: a component the design system cannot draw is said as a gap, never as a rule the draft broke 
+
+    Error: expect(received).toMatch(expected)
+
+    Expected pattern: /^It needs Breadcrumb, which shadcn\/ui can’t draw here\. /
+    Received string:  "It needs
+    Breadcrumb
+    , which shadcn/ui can’t draw here. That is a gap in what shadcn/ui can draw, not a rule this draft broke."
+
+      573 |     await expect(what).toContainText("shadcn/ui can’t draw");
+      574 |     await expect(what).toContainText("not a rule");
+    > 575 |     expect(await what.innerText()).toMatch(/^It needs Breadcrumb, which shadcn\/ui can’t draw here\. /);
+          |                                    ^
+      576 |     expect(await section.innerText()).not.toMatch(/rules don’t allow|breaks|rules? (is|are) not met/);
+      577 |     await expect(section.getByTestId("bw-draft-todo")).toContainText("without");
+      578 |     await expect(section.getByTestId("bw-draft-rationale")).toHaveCount(0);
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:575:36
+
+    Error Context: test-results/composer-v6-close-B3-a-ref-56dd3-r-as-a-rule-the-draft-broke-composer-experimental/error-context.md
+
+
+[3/5] [composer-experimental] › e2e/composer-v6-close.spec.ts:584:3 › B3: a refusal says what is wrong, then what to do, then why the rule exists behind a disclosure › an unsupported component: what the request needs and the design system does not have is said, with what to do
+  3) [composer-experimental] › e2e/composer-v6-close.spec.ts:584:3 › B3: a refusal says what is wrong, then what to do, then why the rule exists behind a disclosure › an unsupported component: what the request needs and the design system does not have is said, with what to do 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('bw-draft-made-by-label')
+    Expected: "Answered by"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('bw-draft-made-by-label')
+
+
+      597 |     expect(generations(model)).toBe(0);
+      598 |     // Nothing was made, so the Inspector says who answered, not who made it.
+    > 599 |     await expect(page.getByTestId("bw-draft-made-by-label")).toHaveText("Answered by");
+          |                                                              ^
+      600 |   });
+      601 | });
+      602 |
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:599:62
+
+    Error Context: test-results/composer-v6-close-B3-a-ref-bccdd-ave-is-said-with-what-to-do-composer-experimental/error-context.md
+
+
+[4/5] [composer-experimental] › e2e/composer-v6-close.spec.ts:1128:3 › D3: corrections found by reading the close's final screens › at 390 px a draft's long name leaves the panel toggles on the toolbar's one row
+  4) [composer-experimental] › e2e/composer-v6-close.spec.ts:1128:3 › D3: corrections found by reading the close's final screens › at 390 px a draft's long name leaves the panel toggles on the toolbar's one row 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 120.796875
+    Received:   129
+
+      1137 |     const toggle = await box("bw-toggle-list");
+      1138 |     // One row: the toggle sits beside the name, not under it, and the toolbar is no taller than one 44 px target row.
+    > 1139 |     expect(toggle.y).toBeLessThan(title.y + title.height);
+           |                      ^
+      1140 |     expect((await box("build-toolbar")).height).toBeLessThanOrEqual(60);
+      1141 |     // Nothing is hidden for it: the meta is still shown.
+      1142 |     await expect(page.getByTestId("bw-title-meta")).toBeVisible();
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:1139:22
+
+    Error Context: test-results/composer-v6-close-D3-corre-6c225-es-on-the-toolbar-s-one-row-composer-experimental/error-context.md
+
+
+[5/5] [composer-experimental] › e2e/composer-v6-close.spec.ts:1145:3 › D3: corrections found by reading the close's final screens › New…'s Options lines up with the request it qualifies
+  5) [composer-experimental] › e2e/composer-v6-close.spec.ts:1145:3 › D3: corrections found by reading the close's final screens › New…'s Options lines up with the request it qualifies 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 2
+    Received:    14
+
+      1151 |     const pad = await page.getByTestId("build-prompt").evaluate((el) => parseFloat(getComputedStyle(el).paddingLeft));
+      1152 |     const options = (await page.getByTestId("build-settings").boundingBox())!;
+    > 1153 |     expect(Math.abs(options.x - (prompt.x + pad))).toBeLessThanOrEqual(2);
+           |                                                    ^
+      1154 |   });
+      1155 | });
+      1156 |
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:1153:52
+
+    Error Context: test-results/composer-v6-close-D3-corre-42ba2-th-the-request-it-qualifies-composer-experimental/error-context.md
+
+
+  5 failed
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:531:3 › B3: a refusal says what is wrong, then what to do, then why the rule exists behind a disclosure › a rule breach: what is wrong names the rule, the count is the rules named, what to do follows, and the rationale is behind a disclosure 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:562:3 › B3: a refusal says what is wrong, then what to do, then why the rule exists behind a disclosure › a drawing gap: a component the design system cannot draw is said as a gap, never as a rule the draft broke 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:584:3 › B3: a refusal says what is wrong, then what to do, then why the rule exists behind a disclosure › an unsupported component: what the request needs and the design system does not have is said, with what to do 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:1128:3 › D3: corrections found by reading the close's final screens › at 390 px a draft's long name leaves the panel toggles on the toolbar's one row 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:1145:3 › D3: corrections found by reading the close's final screens › New…'s Options lines up with the request it qualifies 
+
+## Items 1 to 5, after (with composer-v6b-b1.spec.ts and composer-v6b.spec.ts)
+Running 86 tests using 2 workers
+  86 passed (1.7m)
+
+## Item 6, before
+
+Running 2 tests using 1 worker
+
+[1/2] [composer-experimental] › e2e/composer-v6-close.spec.ts:1157:5 › D3: corrections found by reading the close's final screens › with no model, at 1440 px, the line saying why comes straight after the heading, before the guided build
+  1) [composer-experimental] › e2e/composer-v6-close.spec.ts:1157:5 › D3: corrections found by reading the close's final screens › with no model, at 1440 px, the line saying why comes straight after the heading, before the guided build 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "headingThenWhy": true,
+    -   "whyThenTour": true,
+    +   "whyThenTour": false,
+      }
+
+      1171 |         return { headingThenWhy: before(h, w), whyThenTour: before(w, t) };
+      1172 |       });
+    > 1173 |       expect(order).toEqual({ headingThenWhy: true, whyThenTour: true });
+           |                     ^
+      1174 |       expect((await tour.boundingBox())!.y).toBeGreaterThan((await why.boundingBox())!.y);
+      1175 |     });
+      1176 | });
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:1173:21
+
+    Error Context: test-results/composer-v6-close-D3-corre-54120-ing-before-the-guided-build-composer-experimental/error-context.md
+
+
+[2/2] [composer-experimental] › e2e/composer-v6-close.spec.ts:1157:5 › D3: corrections found by reading the close's final screens › with no model, at 390 px, the line saying why comes straight after the heading, before the guided build
+  2) [composer-experimental] › e2e/composer-v6-close.spec.ts:1157:5 › D3: corrections found by reading the close's final screens › with no model, at 390 px, the line saying why comes straight after the heading, before the guided build 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "headingThenWhy": true,
+    -   "whyThenTour": true,
+    +   "whyThenTour": false,
+      }
+
+      1171 |         return { headingThenWhy: before(h, w), whyThenTour: before(w, t) };
+      1172 |       });
+    > 1173 |       expect(order).toEqual({ headingThenWhy: true, whyThenTour: true });
+           |                     ^
+      1174 |       expect((await tour.boundingBox())!.y).toBeGreaterThan((await why.boundingBox())!.y);
+      1175 |     });
+      1176 | });
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:1173:21
+
+    Error Context: test-results/composer-v6-close-D3-corre-4d377-ing-before-the-guided-build-composer-experimental/error-context.md
+
+
+  2 failed
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:1157:5 › D3: corrections found by reading the close's final screens › with no model, at 1440 px, the line saying why comes straight after the heading, before the guided build 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:1157:5 › D3: corrections found by reading the close's final screens › with no model, at 390 px, the line saying why comes straight after the heading, before the guided build 
+
+## Item 6, after (with the F tests)
+
+Running 8 tests using 1 worker
+
+[1/8] [composer-experimental] › e2e/composer-v6-close.spec.ts:956:5 › F: the first visit leads with what the project can do › with a model, at 1440 px: describing a screen or a journey comes first, in view, with the examples after it
+[2/8] [composer-experimental] › e2e/composer-v6-close.spec.ts:956:5 › F: the first visit leads with what the project can do › with a model, at 390 px: describing a screen or a journey comes first, in view, with the examples after it
+[3/8] [composer-experimental] › e2e/composer-v6-close.spec.ts:971:5 › F: the first visit leads with what the project can do › with no model, at 1440 px: the examples come first, then the journeys, with one short line saying why
+[4/8] [composer-experimental] › e2e/composer-v6-close.spec.ts:971:5 › F: the first visit leads with what the project can do › with no model, at 390 px: the examples come first, then the journeys, with one short line saying why
+[5/8] [composer-experimental] › e2e/composer-v6-close.spec.ts:1128:3 › D3: corrections found by reading the close's final screens › at 390 px a draft's long name leaves the panel toggles on the toolbar's one row
+[6/8] [composer-experimental] › e2e/composer-v6-close.spec.ts:1145:3 › D3: corrections found by reading the close's final screens › New…'s Options lines up with the request it qualifies
+[7/8] [composer-experimental] › e2e/composer-v6-close.spec.ts:1157:5 › D3: corrections found by reading the close's final screens › with no model, at 1440 px, the line saying why comes straight after the heading, before the guided build
+[8/8] [composer-experimental] › e2e/composer-v6-close.spec.ts:1157:5 › D3: corrections found by reading the close's final screens › with no model, at 390 px, the line saying why comes straight after the heading, before the guided build
+  8 passed (10.0s)

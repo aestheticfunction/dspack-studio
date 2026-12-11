@@ -1,0 +1,8 @@
+// The Publish tab of a composition's Inspector: in the experimental artifact and in the local-only artifact (served statically, no local agent).
+const H = require('./lib.cjs');
+(async () => { for (const build of ['exp', 'local']) await H.run({ fresh: true, build, w: 1440, h: 900, models: ['scripted'] }, async (s) => { const p = s.page; const say = console.log; p.setDefaultTimeout(7000);
+  await s.T('nav-library').click(); await p.waitForTimeout(1500); await s.T('toggle-inspector').click(); await p.waitForTimeout(500);
+  const tabs = await p.evaluate(() => [...document.querySelectorAll('[data-testid^="tab-"]')].filter(e => e.getBoundingClientRect().width > 0).map(e => e.getAttribute('data-testid') + ':"' + e.innerText.trim() + '"').join(' ; ')); say(`\n== ${build}: Inspector tabs: ${tabs}`);
+  const pub = p.locator('[data-testid^="tab-"]', { hasText: 'Publish' }).first(); if (!(await pub.count())) { say('   no Publish tab'); return; } await pub.click(); await p.waitForTimeout(1500);
+  say('   Publish: ' + (await p.evaluate(() => { const t = document.querySelector('[data-testid="tab-publish"]') || [...document.querySelectorAll('[data-testid^="tab-"]')].find(e => /Publish/.test(e.innerText)); const panel = t.closest('aside') || t.closest('section') || document.querySelector('main'); return panel.innerText.replace(/\s+/g, ' ').slice(0, 2600); }))); await s.shot(`w6-${build}-publish-tab.jpg`);
+}); })();

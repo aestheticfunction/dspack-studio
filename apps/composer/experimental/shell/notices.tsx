@@ -22,15 +22,29 @@
  *
  * The toast never stands in the way: presses pass through it to what is under it, except on its one button. Escape in
  * it puts focus back where it was before the toast.
+ *
+ * **V6 close, B4: it covers nothing that matters.** While a draft is on Build's stage the toast is said in the draft's
+ * Keep bar, in room of its own above the bar's buttons (toast-dock.ts), so it covers neither the buttons, the artboard,
+ * the Inspector nor the focused control. Elsewhere it floats at the window's foot, and moves off what it would cover: a
+ * bar stuck to the window's foot or the Inspector (marked data-toast-avoid), and the focused control (toast-place.ts).
+ *
+ * **C-1 (the final V6 review): the pointer holds the toast only by moving onto it.** A toast drawn under a pointer that
+ * rests where Keep or Draft it was pressed is not being looked at, so it is held by a move over it, not by the pointer's
+ * mere presence. And a change of place (into a Keep bar, out of one, into another) draws the toast anew: the old node's
+ * hover is gone with it, and no leave would ever come for it, so the hover hold ends there, and focus holds it only if
+ * focus is still in it. Before this a notice drawn docked for one frame under the pointer, then floating, stayed for good.
  */
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { useComposer, type NoticeKind } from "../../app/state";
 import { nextHeld, type Held } from "./notice-hold";
+import { placeToast, type ToastPlace } from "./toast-place";
+import { useToastDock } from "./toast-dock";
 
 /** The event the toast's Project details sends; the application bar opens the chip's popover on it. */
 export const PROJECT_DETAILS_EVENT = "composer:project-details";
 
-/** About six seconds, as the specification says; the time runs only while the toast is neither hovered nor focused. */
+/** About six seconds, as the specification says; the time runs only while the pointer is not over it and focus not in it. */
 export const TOAST_MS = 6000;
 
 export interface NoticesProps {
@@ -148,11 +162,59 @@ function Stay({ text, kind, onDismiss }: { text: string; kind: NoticeKind | null
 
 function Toast({ text, kind, details, onGone }: { text: string; kind: NoticeKind | null; details: boolean; onGone: () => void }) {
   const [held, setHeld] = useState({ hover: false, focus: false });
+  // Said in a draft's Keep bar while there is one; floating, and moved off what it would cover, otherwise (B4).
+  const dock = useToastDock();
+  const self = useRef<HTMLDivElement | null>(null);
+  const [place, setPlace] = useState<ToastPlace>({ lift: 0, shift: 0, top: false });
+  const placed = useRef(place);
+  const replace = useCallback(() => {
+    const el = self.current;
+    if (!el || dock) return;
+    const next = placeToast(el, placed.current);
+    const was = placed.current;
+    if (next.lift === was.lift && next.shift === was.shift && next.top === was.top) return;
+    placed.current = next;
+    setPlace(next);
+  }, [dock]);
+  useEffect(() => {
+    if (dock) return;
+    replace();
+    let frame = 0;
+    const soon = () => {
+      if (!frame) frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        replace();
+      });
+    };
+    // Focus moves are answered at once, before anything reads the page; a scroll or a resize in the next frame. A bar
+    // that comes or goes without either is caught by the short tick, for as long as the toast is on screen.
+    document.addEventListener("focusin", replace);
+    document.addEventListener("focusout", soon);
+    window.addEventListener("scroll", soon, { capture: true, passive: true });
+    window.addEventListener("resize", soon);
+    const tick = window.setInterval(replace, 300);
+    return () => {
+      document.removeEventListener("focusin", replace);
+      document.removeEventListener("focusout", soon);
+      window.removeEventListener("scroll", soon, { capture: true });
+      window.removeEventListener("resize", soon);
+      window.clearInterval(tick);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [dock, replace]);
   const left = useRef(TOAST_MS);
   const gone = useRef(onGone);
   gone.current = onGone;
   // Where focus was before it came into the toast, to give it back when Escape dismisses the toast.
   const from = useRef<HTMLElement | null>(null);
+  // A change of place draws the toast anew (C-1): what held the old node is gone with it. The pointer holds it again by
+  // moving onto the new one; focus holds it only if it is in it (a browser may not say blur when a focused node goes).
+  useEffect(() => {
+    setHeld((h) => {
+      const focus = h.focus && !!self.current?.contains(document.activeElement);
+      return h.hover || focus !== h.focus ? { hover: false, focus } : h;
+    });
+  }, [dock]);
   // The time runs only while the toast is neither hovered nor focused; it resumes with what was left.
   useEffect(() => {
     if (held.hover || held.focus) return;
@@ -163,14 +225,21 @@ function Toast({ text, kind, details, onGone }: { text: string; kind: NoticeKind
       left.current = Math.max(1000, left.current - (Date.now() - began));
     };
   }, [held.hover, held.focus]);
-  return (
+  const floating = dock
+    ? undefined
+    : ({ "--nt-lift": `${place.lift}px`, "--nt-shift": `${place.shift}px` } as CSSProperties);
+  const node = (
     <div
-      className="nt-toast"
+      ref={self}
+      className={`nt-toast${dock ? " nt-toast--docked" : place.top ? " nt-toast--top" : ""}`}
+      style={floating}
       data-testid="toast"
+      data-placed={dock ? "docked" : place.top ? "top" : place.lift || place.shift ? "moved" : "foot"}
       data-kind={kind ?? undefined}
       role="status"
       aria-live="polite"
-      onMouseEnter={() => setHeld((h) => ({ ...h, hover: true }))}
+      // Held by a pointer that moves over it, not by one it was drawn under (C-1).
+      onMouseMove={() => setHeld((h) => (h.hover ? h : { ...h, hover: true }))}
       onMouseLeave={() => setHeld((h) => ({ ...h, hover: false }))}
       onFocus={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) from.current = e.relatedTarget as HTMLElement | null;
@@ -206,6 +275,7 @@ function Toast({ text, kind, details, onGone }: { text: string; kind: NoticeKind
       )}
     </div>
   );
+  return dock ? createPortal(node, dock) : node;
 }
 
 /** Composer's own tokens (globals.css). The toast sits at the foot of the window, clear of the notice under the bar. */
@@ -218,11 +288,16 @@ const NOTICE_CSS = `
 .nt__dismiss { flex: none; min-height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--fg-body); font: inherit; cursor: pointer; }
 .nt__dismiss:hover { color: var(--fg); border-color: var(--fg-faint); }
 .nt__dismiss:focus-visible, .nt-toast__btn:focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
-.nt-toast { position: fixed; z-index: 55; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px) + var(--v6-keep-bar, 0px)); transform: translateX(-50%); pointer-events: none; display: flex; align-items: center; gap: 12px; box-sizing: border-box; width: max-content; max-width: min(520px, calc(100vw - 32px)); padding: 8px 8px 8px 14px; background: var(--bg-1); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow-menu, 0 12px 32px rgba(0,0,0,.35)); font-family: var(--sans); font-size: 14px; line-height: 1.4; animation: nt-in .18s ease-out; }
+.nt-toast { position: fixed; z-index: 55; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px) + var(--nt-lift, 0px)); transform: translateX(-50%); pointer-events: none; display: flex; align-items: center; gap: 12px; box-sizing: border-box; width: max-content; max-width: min(520px, calc(100vw - 32px)); padding: 8px 8px 8px 14px; background: var(--bg-1); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow-menu, 0 12px 32px rgba(0,0,0,.35)); font-family: var(--sans); font-size: 14px; line-height: 1.4; animation: nt-in .18s ease-out; }
 .nt-toast__text { margin: 0; min-width: 0; overflow-wrap: break-word; }
 .nt-toast__btn { pointer-events: auto; flex: none; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--fg-body); font: inherit; cursor: pointer; }
 .nt-toast__btn:hover { color: var(--fg); border-color: var(--fg-faint); }
 @media (min-width: 900px) { .nt-toast { left: auto; right: max(24px, env(safe-area-inset-right, 0px)); transform: none; animation-name: nt-in-side; } }
+/* B4: moved off what it would cover. To the window's top when nothing lower is clear. */
+.nt-toast--top { bottom: auto; top: calc(16px + env(safe-area-inset-top, 0px)); }
+@media (min-width: 900px) { .nt-toast { right: calc(max(24px, env(safe-area-inset-right, 0px)) + var(--nt-shift, 0px)); } }
+/* B4: said in the draft's Keep bar, in room of its own above its buttons: in the page's flow, so it covers nothing. */
+.nt-toast--docked { position: static; transform: none; left: auto; right: auto; bottom: auto; width: auto; max-width: none; margin: 10px 0 0; pointer-events: auto; box-shadow: none; background: var(--bg-2, var(--bg-1)); animation: none; }
 @keyframes nt-in-side { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes nt-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
 @media (prefers-reduced-motion: reduce) { .nt-toast { animation: none; } }

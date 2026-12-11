@@ -15,7 +15,8 @@
  * states (waiting, removed, refused) says so in plain words, with its ways out, and nothing is drawn.
  *
  * **Walk through** (V5.0 section 10) is the experience, one screen at a time, with no stops: the artboard is operable, a
- * control that moves the step on shows the next step, any other says "Preview only, not run" once, where it was
+ * control that moves the step on shows the next step, any other says "Preview only, not run" once (or, for a control that
+ * sends nothing, that it doesn't move the journey on), where it was
  * pressed. A quiet bar holds Previous, the position, Next and Start over; after the last step, the end state. Every step
  * is drawn afresh, so nothing typed or chosen is kept between steps. Focus goes to each step's heading, which is
  * announced; the toolbar's switch is the only way in and out (workspace.tsx).
@@ -37,6 +38,8 @@ import type { Screens } from "./screens";
 import { overviewChoice, rememberOverview, type Mode, type Stop } from "./selection";
 import { unmarkSuggested } from "./session";
 import { StepSource } from "./source";
+import { focusLater } from "../focus-later";
+import { regionProps, useKeyboardScroll } from "../keyboard-scroll";
 
 export interface JourneyStageProps {
   journey: Flow;
@@ -68,10 +71,13 @@ type OverviewAs = "cards" | "outline";
 const overviewScroll = new Map<string, number>();
 
 /** Focus an element once the next frame has drawn it. */
-const focusSoon = (find: () => HTMLElement | null | undefined) => requestAnimationFrame(() => requestAnimationFrame(() => find()?.focus()));
+/** Focus something once the next frames have drawn it, unless something more recent has happened (A1, focus-later.ts). */
+const focusSoon = (find: () => HTMLElement | null | undefined) => focusLater(find);
 
 /** What a press in Walk through says when it does not move the step on. */
-type WalkNote = { kind: "press"; words: string } | { kind: "shown"; press: ShownPress };
+/** "press": an action that would send something, not run here. "local": a control that sends nothing (a dialog's opener
+ * or Cancel): it changes only this screen, so the note leads with the journey, not with "not run" (L4). */
+type WalkNote = { kind: "press"; words: string } | { kind: "local"; words: string } | { kind: "shown"; press: ShownPress };
 
 /** The action name an A2UI action carries. */
 const sentName = (action: unknown): string | null => {
@@ -133,6 +139,10 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
   const [announce, setAnnounce] = useState("");
   // Each visit to a step draws it afresh: nothing typed or chosen is kept between steps, or on Start over.
   const [visit, setVisit] = useState(0);
+  // C1: the stage scrolls; when what it shows has nothing to tab to (a kept screen is read, not operated, so its
+  // artboard is inert), the stage itself is the tab stop, named, so a keyboard can scroll to the end.
+  const reach = useKeyboardScroll(main, `${walking}/${stop}/${index}/${visit}`);
+  const mainRegion = regionProps(reach, walking ? `Walk through “${journey.name}”: step ${index + 1}` : stop === "overview" ? `Overview of “${journey.name}”` : `Step ${index + 1} of “${journey.name}”`);
   const walkHead = useRef<HTMLHeadingElement>(null);
   const endHead = useRef<HTMLHeadingElement>(null);
   const [pressArea, setPressArea] = useState<HTMLDivElement | null>(null);
@@ -189,7 +199,7 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
     actionSeen.current = false;
     pressedWords.current = button.textContent?.trim() || null;
     setTimeout(() => {
-      if (!actionSeen.current) setNote({ kind: "press", words: pressedWords.current ? `“${pressedWords.current}”` : "That control" });
+      if (!actionSeen.current) setNote({ kind: "local", words: pressedWords.current ? `“${pressedWords.current}”` : "That control" });
       pressedWords.current = null;
     }, 0);
   };
@@ -219,7 +229,7 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
   if (!view) {
     return (
       <div ref={root} className="bw-journey" data-testid="bw-journey" data-stop={stop}>
-        <div ref={main} className="bw-journey__main">
+        <div ref={main} className="bw-journey__main" {...mainRegion}>
           <div className="bw-board--empty">
             <div className="bw-line">
               <h2 ref={line} className="bw-line__head" tabIndex={-1} data-testid="bw-step-line">
@@ -229,7 +239,7 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
             <p className="bw-dim">A journey puts screens in order, to walk through them. Add its first step to start.</p>
           </div>
         </div>
-        <div className="bw-dock">{addButton}</div>
+        <div className="bw-dock" data-toast-avoid="">{addButton}</div>
       </div>
     );
   }
@@ -240,7 +250,7 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
     unmarkSuggested(activeProject?.id, journey.id, step.id);
     void saveFlows(patchStep(flows, journey.id, step.id, { surfaceId }));
   };
-  const refocus = () => requestAnimationFrame(() => chooseButton.current?.focus());
+  const refocus = () => focusLater(() => chooseButton.current, { frames: 1 });
   const label = `Steps of “${journey.name}”`;
   const width = stop === "screen" ? 760 : 560;
   const openOnStoryboard = (i: number) => {
@@ -252,7 +262,7 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
     const first = index === 0;
     return (
       <div ref={root} className="bw-journey bw-walk" data-testid="bw-journey" data-mode="walk" data-state={ended ? "end" : state}>
-        <div ref={main} className="bw-journey__main" data-testid="bw-walk">
+        <div ref={main} className="bw-journey__main" data-testid="bw-walk" {...mainRegion}>
           {intro && !ended && (
             <p id={introId} className="bw-walk__intro" data-testid="bw-walk-intro">
               {WALK_INTRO}
@@ -318,10 +328,12 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
                 </div>
               )}
               {note && (
-                <div className="bw-walk__note" role="status" data-testid="bw-walk-note">
+                <div className="bw-walk__note" data-toast-avoid="" role="status" data-testid="bw-walk-note">
                   <p>
                     {note.kind === "shown" ? (
                       <ShownNoteText press={note.press} />
+                    ) : note.kind === "local" ? (
+                      <>{note.words} doesn’t move this journey on. It changes only this screen, and sends nothing.</>
                     ) : (
                       <>
                         <strong>Preview only, not run.</strong> {note.words} doesn’t move this journey on.
@@ -337,7 +349,7 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
           )}
         </div>
         {!ended && (
-          <div className="bw-dock bw-walkbar" role="group" aria-label="Walk through" data-testid="bw-walkbar">
+          <div className="bw-dock bw-walkbar" data-toast-avoid="" role="group" aria-label="Walk through" data-testid="bw-walkbar">
             <button type="button" className="bw-tool" aria-disabled={first || undefined} onClick={() => !first && walkTo(index - 1)} data-testid="bw-walk-previous">
               <span aria-hidden="true">←</span> Previous
             </button>
@@ -462,7 +474,7 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
 
   return (
     <div ref={root} className="bw-journey" data-testid="bw-journey" data-stop={stop} data-state={state}>
-      <div ref={main} className="bw-journey__main">
+      <div ref={main} className="bw-journey__main" {...mainRegion}>
         {stop === "overview" ? (
           <Overview
             journeyId={journey.id}
@@ -487,13 +499,13 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
         )}
       </div>
       {stop === "storyboard" && (
-        <div className="bw-dock">
+        <div className="bw-dock" data-toast-avoid="">
           <Strip views={views} index={index} onSelect={onSelectStep} onEnter={() => line.current?.focus()} registryId={registryId} optionId={(i) => optionId("strip", i)} label={label} stripRef={strip} />
           {addButton}
         </div>
       )}
       {stop === "screen" && (
-        <div className="bw-dock">
+        <div className="bw-dock" data-toast-avoid="">
           <Fold index={index} total={total} name={name} onSelect={onSelectStep} />
         </div>
       )}
@@ -1011,7 +1023,7 @@ function Overview({
             ))}
           </div>
           {moving?.how === "keys" && (
-            <div className="bw-moving" role="group" aria-label={`Moving step ${moving.from + 1}`} data-testid="bw-overview-moving">
+            <div className="bw-moving" data-toast-avoid="" role="group" aria-label={`Moving step ${moving.from + 1}`} data-testid="bw-overview-moving">
               <p className="bw-moving__text">
                 Moving step {moving.from + 1}. <strong>{moving.to === moving.from ? "Where it was" : `Now step ${moving.to + 1} of ${total}`}</strong>
                 <span className="bw-moving__keys"> · Arrow keys, Home and End choose its place; Enter puts it there; Escape leaves it.</span>

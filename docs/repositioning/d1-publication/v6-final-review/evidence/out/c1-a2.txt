@@ -1,0 +1,55 @@
+
+== a2-1. A2: New… open and a request being typed when the retry arrives
+   before: focus build-prompt <textarea> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | New… New… open | stage scroll 142
+      rows: #1 Expense report for approvalTry 1
+      live: ""
+   after: focus build-prompt <textarea> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | New… New… open | stage scroll 142
+      rows: #2 Expense report for approvalTry 2 | #1 Expense report for approvalTry 1
+      live: "Another draft of “Expense report for approval” is ready: try 2. It is listed under Drafts, not kept."
+   prompt now "a page of open invoices" | focus inside dialog true
+   after closing New…: focus bw-new <button> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | New… none | stage scroll 142
+      rows: #2 Expense report for approvalTry 2 | #1 Expense report for approvalTry 1
+      live: "Another draft of “Expense report for approval” is ready: try 2. It is listed under Drafts, not kept."
+   ready "Try 2 is ready, under Drafts. Show try 2" | failed "(absent)" | keepbar "Try 2 is ready, under Drafts. Show try 2Try againDiscardKeep screen"
+
+== a2-2. A2: 390, Inspector sheet open, typing the draft name
+   after: focus bw-draft-name <input> | selected bw-unkept-1 | stage build-turn-1 | title "Expense claim for travel / Draft · not kept" | New… none | stage scroll 345
+      rows: #2 Expense report for approvalTry 2 | #1 Expense claim for travelTry 1
+      live: "Another draft of “Expense report for approval” is ready: try 2. It is listed under Drafts, not kept."
+   name "Expense claim for travel" | sheet open true
+   ready "Try 2 is ready, under Drafts. Show try 2" | failed "(absent)" | keepbar "Try 2 is ready, under Drafts. Show try 2Try againDiscardKeep screen"
+   bar/show {"bar":[728,116],"show":[62,44]}
+   after Show: focus build-turn-2 <article> | selected bw-unkept-2 | stage build-turn-2 | title "Expense report for approval / Draft · not kept" | New… none | stage scroll 0
+      rows: #2 Expense report for approvalTry 2 | #1 Expense claim for travelTry 1
+      live: "Another draft of “Expense report for approval” is ready: try 2. It is listed under Drafts, not kept."
+
+== a2-3. A2: text selected in the name field (mouse), no key pressed
+   after: focus bw-draft-name <input> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | New… none | stage scroll 142
+      rows: #2 Expense report for approvalTry 2 | #1 Expense report for approvalTry 1
+      live: "Another draft of “Expense report for approval” is ready: try 2. It is listed under Drafts, not kept."
+   selection before "approval" after "approval"
+   ready "Try 2 is ready, under Drafts. Show try 2" | failed "(absent)" | keepbar "Try 2 is ready, under Drafts. Show try 2Try againDiscardKeep screen"
+
+== a2-4. A2: stage scrolled by wheel, focus left on Try again
+   before: focus bw-try-again <button> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | New… none | stage scroll 422
+      rows: #1 Expense report for approvalTry 1
+      live: ""
+   after: focus bw-try-again <button> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | New… none | stage scroll 422
+      rows: #2 Expense report for approvalTry 2 | #1 Expense report for approvalTry 1
+      live: "Another draft of “Expense report for approval” is ready: try 2. It is listed under Drafts, not kept."
+   ready "Try 2 is ready, under Drafts. Show try 2" | failed "(absent)" | keepbar "Try 2 is ready, under Drafts. Show try 2Try againDiscardKeep screen"
+
+== a2-5. A2: nothing done, focus on Try again (should be shown)
+   after: focus build-turn-2 <article> | selected bw-unkept-2 | stage build-turn-2 | title "Expense report for approval / Draft · not kept" | New… none | stage scroll 0
+      rows: #2 Expense report for approvalTry 2 | #1 Expense report for approvalTry 1
+      live: ""
+   live changes []
+
+== a2-6. A2: keyboard user tabs on to the name field without typing
+   before: focus build-accept-1 <button> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | New… none | stage scroll 142
+      rows: #1 Expense report for approvalTry 1
+      live: ""
+   after: focus build-accept-1 <button> | selected bw-unkept-1 | stage build-turn-1 | title "Expense report for approval / Draft · not kept" | New… none | stage scroll 142
+      rows: #2 Expense report for approvalTry 2 | #1 Expense report for approvalTry 1
+      live: "Another draft of “Expense report for approval” is ready: try 2. It is listed under Drafts, not kept."
+   ready "Try 2 is ready, under Drafts. Show try 2" | failed "(absent)" | keepbar "Try 2 is ready, under Drafts. Show try 2Try againDiscardKeep screen"

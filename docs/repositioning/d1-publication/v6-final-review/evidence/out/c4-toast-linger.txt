@@ -1,0 +1,15 @@
+at 300 ms after Keep:
+   placed=moved box 896,40 520×57 opacity 1 visibility visible display flex z 55 pos fixed | parent MAIN parentBox [0,57,1440,843] parentDisplay block | topmost at its centre: build-toolbar | text "Kept “Settings for notifications”. It is one of your screens now, and "
+at 1500 ms after Keep:
+   placed=moved box 896,40 520×57 opacity 1 visibility visible display flex z 55 pos fixed | parent MAIN parentBox [0,57,1440,843] parentDisplay block | topmost at its centre: build-toolbar | text "Kept “Settings for notifications”. It is one of your screens now, and "
+at 4000 ms after Keep:
+   placed=moved box 896,40 520×57 opacity 1 visibility visible display flex z 55 pos fixed | parent MAIN parentBox [0,57,1440,843] parentDisplay block | topmost at its centre: build-toolbar | text "Kept “Settings for notifications”. It is one of your screens now, and "
+at 8000 ms after Keep:
+   placed=moved box 896,40 520×57 opacity 1 visibility visible display flex z 55 pos fixed | parent MAIN parentBox [0,57,1440,843] parentDisplay block | topmost at its centre: build-toolbar | text "Kept “Settings for notifications”. It is one of your screens now, and "
+at 20000 ms after Keep:
+   placed=moved box 896,40 520×57 opacity 1 visibility visible display flex z 55 pos fixed | parent MAIN parentBox [0,57,1440,843] parentDisplay block | topmost at its centre: build-toolbar | text "Kept “Settings for notifications”. It is one of your screens now, and "
+then the remaining draft selected:
+   placed=docked box 310,802 760×38 opacity 1 visibility visible display flex z 55 pos static | parent bw-toast-dock parentBox [310,802,760,38] parentDisplay block | topmost at its centre: the toast | text "Kept “Settings for notifications”. It is one of your screens now, and "
+8 s later:
+   placed=docked box 310,802 760×38 opacity 1 visibility visible display flex z 55 pos static | parent bw-toast-dock parentBox [310,802,760,38] parentDisplay block | topmost at its centre: the toast | text "Kept “Settings for notifications”. It is one of your screens now, and "
+   accessibility snapshot of status regions: ["toast: \".nt-wrap { display: grid; gap: 8px; max-width: var(--maxw, 1180px); margin: 0 au\"","build-tour-live: \"\"","bw-draft-live: \"\""]

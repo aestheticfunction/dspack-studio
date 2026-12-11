@@ -115,7 +115,8 @@ test.describe("V6b criteria 1, 2 and 6: a draft artboard with one Keep", () => {
     const inspector = page.getByTestId("bw-inspector");
     await expect(inspector).toContainText("Not kept · lost if you leave this project");
     await expect(inspector).toContainText(EXPENSE);
-    await expect(inspector).toContainText("Claude Haiku (hosted)");
+    // V6 close W6: Made by names the model that answered, as its reply names it (the stub answers as claude-haiku-4.5).
+    await expect(page.getByTestId("bw-draft-made-by")).toHaveText("claude-haiku-4.5 (hosted)");
     await expect(page.getByTestId("bw-draft-name")).toHaveValue("Expense report for approval");
     await page.getByTestId("bw-draft-name").fill("Expense report");
     await page.getByTestId("build-accept-1").click();
@@ -202,7 +203,7 @@ test("3: a refused draft offers no Keep, leads with why, keeps the gate under Te
   await expect(inspector.getByTestId("bw-draft-gates")).toContainText("breadcrumb");
 });
 
-test("3: a draft that breaks one of the design system's rules leads with the rule's name and its rationale; its id is only under Technical details", async ({ page }) => {
+test("3: a draft that breaks one of the design system's rules says which rule and what to do, with why the rule exists behind a disclosure; its id is only under Technical details", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   // The expense form with its submit button's words taken away: shadcn/ui's rule that a Button carries text refuses it.
   const broken = structuredClone(surfaceOf("ex.expense-report-form")) as { root: { children: Json[] } };
@@ -214,12 +215,15 @@ test("3: a draft that breaks one of the design system's rules leads with the rul
   await expect(page.getByTestId("bw-draft-pill")).toHaveText("Draft · did not pass");
   await expect(page.getByTestId("build-accept-1")).toHaveCount(0);
   const why = page.getByTestId("bw-draft-why");
-  // After the section's heading, the first thing it says is the rule's name, in words, then why the rule exists.
+  // After the section's heading, the first thing it says is what is wrong, naming the rule in words; then what to do;
+  // then why the rule exists, behind a disclosure (V6 close, B3, which reorders V6b's rule-then-rationale).
   const rule = why.getByTestId("bw-draft-rule-1").first();
   await expect(rule).toBeVisible();
-  expect(await why.evaluate((el) => (el.querySelector("h3")?.nextElementSibling as HTMLElement | null)?.getAttribute("data-testid"))).toBe("bw-draft-rules");
-  await expect(rule.locator(".bw-why__rule-name")).toHaveText("Button carries text");
-  await expect(rule).toContainText("is its only accessible-name channel in this contract");
+  expect(await why.evaluate((el) => (el.querySelector("h3")?.nextElementSibling as HTMLElement | null)?.getAttribute("data-testid"))).toBe("bw-draft-what");
+  await expect(rule).toHaveText("Button carries text");
+  const rationale = why.getByTestId("bw-draft-rationale");
+  await rationale.locator("summary").click();
+  await expect(rationale).toContainText("is its only accessible-name channel in this contract");
   // The rule's id, its gate and its code are not on the working surface; Technical details has them.
   const inspector = page.getByTestId("bw-inspector");
   const technical = /rule\.button-carries-text|\bS3\b/;
@@ -403,7 +407,9 @@ test.describe("V6b M1: Try again repeats what made the draft, and never removes 
     await expect(page.getByTestId("bw-unkept-3")).toContainText("Try 2");
     await expect(page.getByTestId("bw-unkept-3")).toContainText(`Changed: ${CHANGE}`);
     await expect(page.getByTestId("bw-unkept-2")).toContainText(`Changed: ${CHANGE}`);
-    await expect(page.getByTestId("bw-unkept-2")).not.toContainText("Try");
+    // V6 close R1 and R4: once a second try exists, the first is numbered too, so neither row is left unmarked.
+    await expect(page.getByTestId("bw-unkept-2")).toContainText("Try 1");
+    await expect(page.getByTestId("bw-unkept-2")).not.toContainText("Try 2");
   });
 
   test("M1: Try again on a change that was not drafted repeats the change against its source, and takes its place", async ({ page }) => {
@@ -482,7 +488,9 @@ test.describe("V6b M1: Try again repeats what made the draft, and never removes 
     await expect(page.getByTestId("bw-unkept-2")).toHaveAttribute("aria-current", "true");
     await expect(page.getByTestId("bw-try-failed")).toHaveCount(0);
     await expect(page.getByTestId("bw-unkept-1")).toContainText("My expense form");
-    await expect(page.getByTestId("bw-unkept-1")).not.toContainText("Try");
+    // V6 close R1 and R4: once a second try exists, the first is numbered too.
+    await expect(page.getByTestId("bw-unkept-1")).toContainText("Try 1");
+    await expect(page.getByTestId("bw-unkept-1")).not.toContainText("Try 2");
     await expect(page.getByTestId("bw-unkept-2")).toContainText("My expense form");
     await expect(page.getByTestId("bw-unkept-2")).toContainText("Try 2");
     await expect(page.getByTestId("bw-draft-name")).toHaveValue("My expense form");
@@ -619,20 +627,21 @@ test.describe("V6b criterion 5: no model, no dead ends", () => {
       await page.getByTestId("bw-make-mine").click();
       await expect(page.getByTestId("bw-make-mine-name")).toBeFocused();
     };
-    await makeMine();
-    await expect(page.getByTestId("bw-make-mine-name")).toHaveValue("Notification preferences");
-    await page.getByTestId("bw-make-mine-confirm").click();
-    await expect(page.getByTestId("toast")).toHaveText(/Kept “Notification preferences”/);
-    await expect(page.getByTestId("bw-title")).toHaveText("Notification preferences");
-    await expect(page.getByTestId("bw-title-meta")).not.toHaveText("Example");
-
+    // V6 close B5: a copy is never offered the example's own name, which the example keeps in the same list.
     await makeMine();
     await expect(page.getByTestId("bw-make-mine-name")).toHaveValue("Notification preferences 2");
     await page.getByTestId("bw-make-mine-confirm").click();
+    await expect(page.getByTestId("toast")).toHaveText(/Kept “Notification preferences 2”/);
     await expect(page.getByTestId("bw-title")).toHaveText("Notification preferences 2");
+    await expect(page.getByTestId("bw-title-meta")).not.toHaveText("Example");
+
+    await makeMine();
+    await expect(page.getByTestId("bw-make-mine-name")).toHaveValue("Notification preferences 3");
+    await page.getByTestId("bw-make-mine-confirm").click();
+    await expect(page.getByTestId("bw-title")).toHaveText("Notification preferences 3");
 
     const copies = await storedScreens(page, id);
-    expect(copies.map((s) => s.name)).toEqual(["Notification preferences", "Notification preferences 2"]);
+    expect(copies.map((s) => s.name)).toEqual(["Notification preferences 2", "Notification preferences 3"]);
     expect(new Set(copies.map((s) => s.id)).size).toBe(2);
     expect(copies.map((s) => s.id)).not.toContain("ex.notification-preferences");
     expect(copies.every((s) => s.description === "Saved from a demo replay of ex.notification-preferences. It was not generated from a request.")).toBe(true);
@@ -765,7 +774,9 @@ test.describe("V6b: the first visit", () => {
       await expect(page.getByTestId("bw-title")).toHaveText("First visit");
       await expect(page.getByTestId("bw-title-meta")).toHaveText("Nothing kept yet");
       await expect(page.locator("h1")).toHaveCount(1);
-      await expect(page.getByTestId("bw-home").getByRole("heading", { level: 2 }).first()).toHaveText("Start with shadcn/ui’s examples");
+      // V6 close F: with a model, making something leads; the examples follow it.
+      await expect(page.getByTestId("bw-home").getByRole("heading", { level: 2 }).first()).toHaveText(c.describe ? "What do you want to make?" : "Start with shadcn/ui’s examples");
+      await expect(page.getByTestId("bw-home-examples").getByRole("heading", { level: 2 })).toHaveText(c.describe ? "Or start from shadcn/ui’s examples" : "Start with shadcn/ui’s examples");
       await expect(page.getByTestId("bw-home").getByTestId("build-starters")).toBeVisible();
       await expect(page.getByTestId("bw-home-outline")).toBeVisible();
       await expect(page.getByTestId("bw-home-describe")).toHaveCount(c.describe ? 1 : 0);

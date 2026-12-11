@@ -1,0 +1,32 @@
+The V6 close: the full local regression (D2)
+
+One run on the close's final tree, after every correction: the code at 58c945c (the record's own commit changes
+documentation only). Chromium (Playwright's), this environment. Run on 2026-12-11.
+
+1. Composer unit tests (vitest): 1,302 of 1,302 passed.
+2. Types (tsc --noEmit): clean.
+
+3. Experimental suite, both A2UI projects (playwright.composer-experimental.config.ts, 806 tests, 2 workers):
+   803 passed, 3 skipped (the existing guards for the older protocol version), none failed or flaky, 18.2 minutes.
+   V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":531},"overview":{"mounted":12,"stageElements":831}},"20":{"strip":{"mounted":6,"stageElements":598},"overview":{"mounted":20,"stageElements":1368}}},"medians":{"12":{"strip":51.65000000037253,"overview":333.20000000018626},"20":{"strip":52.35000000055879,"overview":464.95000000018626}},"ratio":{"strip":1.01355275895801,"overview":1.395408163265085}}
+
+4. Default build (pnpm --filter composer build):
+   check-default-artifact: "30 files clean of 98 markers".
+   Against main's default build (ed8c481), both built in the same worktree: 24 of 30 files byte-identical. The other
+   six (index.html, 404.html, index.txt, the two build manifests and the webpack runtime) differ only by Next's build
+   id (8HsS-axe4lL-8y5-RErTc vs 9hgg3cMLxjaKZ6QAo5Aff), its per-build request id, and the webpack runtime's file name
+   (webpack-100fab48f4517d51.js vs webpack-12542a63a9ad2ee7.js), whose content is byte-identical.
+   Built in another worktree (/home/user/v5), the page, layout and main-app entry chunks also differ in webpack module
+   ids, which Next derives from absolute paths; with ids, hashes and module order set aside they are the same.
+
+5. Web suite (pnpm exec playwright test, after pnpm --filter web build): 109 passed, 4 skipped.
+   (A first attempt failed because apps/web had not been built in this worktree; a second also collected two temporary
+   screen-capture specs of the close's, which were then deleted. Neither is a product result.)
+6. Smoke (playwright.composer-smoke.config.ts): 81 passed.
+7. Agent mode (playwright.composer-agent.config.ts): 82 passed.
+8. Local-only build (pnpm --filter composer build:local):
+   check-experimental-deploy --local-artifact: "out-local carries all 4 runner markers; out-experimental carries none".
+   Local suite (playwright.composer-local.config.ts): 59 passed.
+
+None failed or flaky in any product suite. No CI run was started for this regression; exact-head CI is in the pull
+request's description.

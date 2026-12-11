@@ -21,6 +21,7 @@ import { useModalSheet } from "../../workspace/frame";
 import type { JourneyStarter } from "../build-starters";
 import { LazyThumb } from "./canvas";
 import type { Screen } from "./screens";
+import { focusLater } from "../focus-later";
 
 export type NewKind = "screen" | "journey";
 
@@ -81,7 +82,7 @@ export function NewDialog(props: NewDialogProps) {
   useModalSheet(true, "new", () => dialog.current, "bw-modal__scrim");
 
   // The request box takes focus when the dialog opens and when the kind is chosen by pressing it.
-  const focusBox = (which: NewKind) => requestAnimationFrame(() => (which === "journey" ? goalRef : promptRef).current?.focus());
+  const focusBox = (which: NewKind) => focusLater(() => (which === "journey" ? goalRef : promptRef).current, { frames: 1 });
   useEffect(() => {
     focusBox(kind);
     // Once, when the dialog opens.
@@ -100,7 +101,7 @@ export function NewDialog(props: NewDialogProps) {
     e.preventDefault();
     const next: NewKind = e.key === "Home" ? "screen" : e.key === "End" ? "journey" : kind === "screen" ? "journey" : "screen";
     onKind(next);
-    requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-testid="build-kind-${next === "screen" ? "screen" : "flow"}"]`)?.focus());
+    focusLater(() => document.querySelector<HTMLElement>(`[data-testid="build-kind-${next === "screen" ? "screen" : "flow"}"]`), { frames: 1 });
   };
   const choose = (next: NewKind) => {
     onKind(next);
@@ -173,13 +174,21 @@ export function NewDialog(props: NewDialogProps) {
       </label>
     ) : null;
 
+  // W2: with a model there and Example replay chosen, say that, and that the model menu above undoes it.
+  const replayChosen = activeModel === "scripted" && selectableModels.some((m) => m !== "scripted");
   const noModel = !makesDrafts ? (
-    <p className="bw-hint bw-new__nomodel" data-testid="availability-build">
-      No model is connected, so Build opens {system}’s closest example instead of making a screen from your words.{" "}
-      <button type="button" className="bw-link" onClick={props.onSettings} data-testid="availability-settings">
-        {agentUp ? "Choose a local model in Settings" : "Connect a local model in Settings"}
-      </button>
-    </p>
+    replayChosen ? (
+      <p className="bw-hint bw-new__nomodel" data-testid="availability-build">
+        Example replay is chosen, so Build opens {system}’s closest example instead of making a screen from your words. Choose a model above to draft from them.
+      </p>
+    ) : (
+      <p className="bw-hint bw-new__nomodel" data-testid="availability-build">
+        No model is connected, so Build opens {system}’s closest example instead of making a screen from your words.{" "}
+        <button type="button" className="bw-link" onClick={props.onSettings} data-testid="availability-settings">
+          {agentUp ? "Choose a local model in Settings" : "Connect a local model in Settings"}
+        </button>
+      </p>
+    )
   ) : null;
 
   const body = (
@@ -229,13 +238,19 @@ export function NewDialog(props: NewDialogProps) {
                   type="button"
                   className="sh-btn sh-btn--primary"
                   aria-disabled={busy || !request.trim() || undefined}
-                  aria-describedby={`${ids}-empty`}
+                  aria-describedby={busy ? `${ids}-busy ${ids}-empty` : `${ids}-empty`}
                   onClick={props.onRun}
                   data-testid="build-run"
                 >
                   {busy ? "Drafting…" : makesDrafts ? "Draft it" : "Open the closest example"}
                 </button>
               </div>
+              {/* W1: while a draft is being made, Draft it waits for it, and says so. */}
+              {busy && (
+                <p className="bw-new__note" id={`${ids}-busy`} data-testid="build-busy-note">
+                  A draft is being made. This one can be drafted when it is done; your words stay here.
+                </p>
+              )}
               <p className="bw-new__note" id={`${ids}-empty`} role="status" data-testid="build-empty-note">
                 {emptyPress ? "Say what the screen is for first, or start from an example below." : ""}
               </p>

@@ -136,9 +136,15 @@ test.describe("V5-5: thumbnails are pictures", () => {
  *   length, so a selection there should cost the same, a ratio of 1. A limit above each, with room for the noise the
  *   calibration found, fails when a change makes length cost more than it should.
  */
+/**
+ * The stage-element baselines were re-recorded at the V6 close (its item D1, as the owner decided): V5's (1,056, 1,357,
+ * 1,123 and 1,894) had left about twice the room V6's stage needs. These are the close's own counts, the same on its
+ * build locally and on V6e's merge in CI (docs/repositioning/d1-publication/v6/evidence/v6-close-d1-budget.txt). The
+ * quarter's tolerance, the exact mounted counts, the timing limits and the method are unchanged.
+ */
 const COUNTS = {
-  12: { strip: { mounted: 6, stageElements: 1056 }, overview: { mounted: 12, stageElements: 1357 } },
-  20: { strip: { mounted: 6, stageElements: 1123 }, overview: { mounted: 20, stageElements: 1894 } },
+  12: { strip: { mounted: 6, stageElements: 531 }, overview: { mounted: 12, stageElements: 831 } },
+  20: { strip: { mounted: 6, stageElements: 598 }, overview: { mounted: 20, stageElements: 1368 } },
 } as const;
 const ELEMENTS_OVER = 1.25;
 const THROTTLE = 4;

@@ -150,6 +150,9 @@ const PLACE_CSS = `
 /* The rule editor's two columns (intents, then Governance impact) need 704 px; narrower, they stack. Its layout is the
    default build's inline style, so it is matched by its own first column, the only grid there that sets one. */
 @media (max-width: 800px) { .pl-body section[style*="minmax(420px"] { grid-template-columns: minmax(0, 1fr) !important; } }
+/* Repository's two columns (the repository, then who owns which part of it) need 584 px; narrower, they stack rather than
+   the page scrolling sideways (V6 close, C2: at 390 px it scrolled 230 px). Matched the same way, by its own grid. */
+@media (max-width: 680px) { .pl-body section[style*="minmax(280px"] { grid-template-columns: minmax(0, 1fr) !important; } }
 /* Its form rows (two or three fields side by side) shrink with the window, and on a phone the fields stack. */
 .pl-body input, .pl-body select, .pl-body textarea { max-width: 100%; min-width: 0; box-sizing: border-box; }
 .pl-body [style*="grid-template-columns"] > * { min-width: 0; }

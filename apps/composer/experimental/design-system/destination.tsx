@@ -30,6 +30,7 @@ import { DS_CSS } from "./ds-css";
 import { categoriesOf, componentEntries, compositionUses, countsOf, surfaceUses, OTHER, type ComponentEntry, type ComponentState } from "./model";
 import { ChecksView, RulesView, checksStatus, showRule } from "./rules-checks";
 import { specimenKey, specimensOf, type Specimen } from "./specimen";
+import { focusLater } from "../shell/focus-later";
 
 type Panel = "rail" | "inspector";
 type Filter = "all" | "drawn" | "wireframe" | "gap";
@@ -91,11 +92,11 @@ export function DesignSystem({ view, agent, onNavigate }: { view: string; agent:
   const toggles = useRef<Record<Panel, HTMLButtonElement | null>>({ rail: null, inspector: null });
   const openPanel = (which: Panel) => {
     setOpen((o) => (layout === "wide" ? { ...o, [which]: true } : { rail: which === "rail", inspector: which === "inspector" }));
-    if (narrow) requestAnimationFrame(() => panels.current[which]?.focus());
+    if (narrow) focusLater(() => panels.current[which], { frames: 1 });
   };
   const closePanel = (which: Panel, returnFocus = true) => {
     setOpen((o) => ({ ...o, [which]: false }));
-    if (returnFocus) requestAnimationFrame(() => toggles.current[which]?.focus());
+    if (returnFocus) focusLater(() => toggles.current[which], { frames: 1 });
   };
   const togglePanel = (which: Panel) => (open[which] ? closePanel(which, false) : openPanel(which));
   const sheet = narrow ? (open.rail ? "rail" : open.inspector ? "inspector" : null) : null;
@@ -107,13 +108,12 @@ export function DesignSystem({ view, agent, onNavigate }: { view: string; agent:
     const from = takeDesignSystemReturn();
     if (!from) return;
     setOpen((o) => (layout === "wide" ? { ...o, rail: true } : { rail: true, inspector: false }));
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => {
+    focusLater(() => document.querySelector<HTMLElement>(`[data-testid="${from.testId}"]`), {
+      before: () => {
         const details = document.querySelector<HTMLDetailsElement>('[data-testid="ds-older-pages"]');
         if (details) details.open = true;
-        document.querySelector<HTMLElement>(`[data-testid="${from.testId}"]`)?.focus();
-      }),
-    );
+      },
+    });
     // Once, when the destination opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -127,16 +127,11 @@ export function DesignSystem({ view, agent, onNavigate }: { view: string; agent:
   const title = useRef<HTMLHeadingElement>(null);
   const go = useCallback(
     (next: string, then?: () => void) => {
-      const from = document.activeElement;
+      // Asked for first, so focus as it is now is the focus a later choice must differ from (A1, focus-later.ts).
+      focusLater(() => title.current);
       if (narrow) setOpen({ rail: false, inspector: false });
       onNavigate(next);
       then?.();
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() => {
-          const now = document.activeElement;
-          if (now === from || now === document.body || now === null || !now.isConnected) title.current?.focus();
-        }),
-      );
     },
     [narrow, onNavigate],
   );
@@ -436,6 +431,7 @@ export function DesignSystem({ view, agent, onNavigate }: { view: string; agent:
       role={narrow ? "dialog" : undefined}
       aria-modal={narrow ? true : undefined}
       data-testid="ds-inspector"
+      data-toast-avoid=""
     >
       <ComponentInspector
         entry={entry}

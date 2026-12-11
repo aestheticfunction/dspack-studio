@@ -28,6 +28,7 @@ import { Artboard } from "./artboard";
 import { uniqueJourneyName } from "./model";
 import { uniqueScreenName } from "./names";
 import type { Screen } from "./screens";
+import { focusLater } from "../focus-later";
 
 export interface ExampleStageProps {
   screen: Screen;
@@ -44,7 +45,9 @@ export interface ExampleStageProps {
 type Open = null | "mine" | "use";
 
 export function ExampleStage({ screen, system, registryId, askedFor, onMine, onUsed }: ExampleStageProps) {
-  const { contract, saveContract, flows, saveFlows, notify, busy, referenceExampleIds } = useComposer();
+  const { contract, saveContract, flows, saveFlows, notify, busy, activeModel, selectableModels } = useComposer();
+  // W2: Example replay chosen while a model is there is said as that, not as "no model".
+  const replayChosen = activeModel === "scripted" && selectableModels.some((m) => m !== "scripted");
   const ids = useId();
   const [open, setOpen] = useState<Open>(null);
   const [error, setError] = useState<string | null>(null);
@@ -53,8 +56,9 @@ export function ExampleStage({ screen, system, registryId, askedFor, onMine, onU
   const nameField = useRef<HTMLInputElement>(null);
   const journeyField = useRef<HTMLSelectElement>(null);
   const examples = ((contract?.examples ?? []) as Array<{ id: string; name?: string }>) ?? [];
-  // A copy's name is unique among the project's own screens; the design system's examples keep theirs.
-  const screenNames = examples.filter((e) => !referenceExampleIds?.has(e.id)).map((e) => e.name ?? e.id);
+  // B5: a copy's name is unique among every screen the project shows, the design system's examples included, so a copy
+  // is never offered (or kept under) the name of the example it was made from.
+  const screenNames = examples.map((e) => e.name ?? e.id);
   const [name, setName] = useState("");
   const [journey, setJourney] = useState("");
   const [position, setPosition] = useState("");
@@ -66,7 +70,7 @@ export function ExampleStage({ screen, system, registryId, askedFor, onMine, onU
   const close = (back: Open) => {
     setOpen(null);
     setError(null);
-    requestAnimationFrame(() => (back === "mine" ? mineButton : useButton).current?.focus());
+    focusLater(() => (back === "mine" ? mineButton : useButton).current, { frames: 1 });
   };
   const start = (which: Exclude<Open, null>) => {
     setError(null);
@@ -77,7 +81,7 @@ export function ExampleStage({ screen, system, registryId, askedFor, onMine, onU
       setPosition(String((first?.steps.length ?? 0) + 1));
     }
     setOpen(which);
-    requestAnimationFrame(() => (which === "mine" ? nameField : journeyField).current?.focus());
+    focusLater(() => (which === "mine" ? nameField : journeyField).current, { frames: 1 });
   };
 
   const makeMine = async () => {
@@ -152,7 +156,7 @@ export function ExampleStage({ screen, system, registryId, askedFor, onMine, onU
       </div>
       {askedFor !== null && (
         <p className="bw-example-asked" role="status" data-testid="bw-example-asked">
-          No model is connected, so this is {system}’s closest example, not a screen made from your words: “{askedFor}”.
+          {replayChosen ? "Example replay is chosen" : "No model is connected"}, so this is {system}’s closest example, not a screen made from your words: “{askedFor}”.
         </p>
       )}
 

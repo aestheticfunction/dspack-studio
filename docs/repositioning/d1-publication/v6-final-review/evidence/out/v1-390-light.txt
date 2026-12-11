@@ -1,0 +1,14 @@
+   01 landing: sideways 0; theme workspace; controls under 24 px 0; axe clean
+   02 new-project: sideways 0; theme workspace; controls under 24 px 0; axe clean
+   03 build-first-visit: sideways 0; theme workspace; controls under 24 px 14; axe clean
+   04 new-dialog: sideways 0; theme workspace; controls under 24 px 0; axe clean
+   05 draft: sideways 0; theme workspace; controls under 24 px 3; axe clean
+   06 journey-storyboard: sideways 0; theme workspace; controls under 24 px 0; axe clean
+   07 journey-overview: sideways 0; theme workspace; controls under 24 px 0; axe clean
+   08 walk-through: sideways 0; theme workspace; controls under 24 px 0; axe clean
+   09 design-system: sideways 0; theme workspace; controls under 24 px 34; axe clean
+   10 compositions-empty: sideways 0; theme workspace; controls under 24 px 1; axe clean
+   11 sample-compositions: sideways 0; theme workspace; controls under 24 px 0; axe clean
+   sample navigation: nav-projects=Projects, nav-settings=Settings
+   12 sample-playground: sideways 0; theme workspace; controls under 24 px 0; axe heading-order(moderate)×1 div[data-testid="pg-task-reserve-hotel"] > h3
+   13 sample-agents: sideways 0; theme workspace; controls under 24 px 0; axe clean

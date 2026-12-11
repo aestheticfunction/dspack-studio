@@ -1,0 +1,118 @@
+# V6 close, group A: failing-first run of e2e/composer-v6-close.spec.ts against main's experimental build (ed8c481, the V6e merge), before any group A code was built
+# Command: npx playwright test -c playwright.composer-experimental.config.ts --project composer-experimental --reporter=line --trace off --workers 3 e2e/composer-v6-close.spec.ts
+
+  1) [composer-experimental] › e2e/composer-v6-close.spec.ts:72:3 › A1: a deferred focus move yields to anything more recent › entering Walk through: a control focused before the heading's move keeps focus 
+    Error: expect(locator).not.toBeFocused() failed
+    Expected: not focused
+    Received: focused
+    > 78 |     await expect(walkHeading(page)).not.toBeFocused();
+    Error Context: test-results/composer-v6-close-A1-a-def-5a396--heading-s-move-keeps-focus-composer-experimental/error-context.md
+  2) [composer-experimental] › e2e/composer-v6-close.spec.ts:83:3 › A1: a deferred focus move yields to anything more recent › leaving Walk through: the strip, focused before the switch takes focus back, keeps it; Home then works on the strip 
+    Error: expect(locator).toBeFocused() failed
+    Expected: focused
+    Received: inactive
+    > 92 |     await expect(strip(page)).toBeFocused();
+    Error Context: test-results/composer-v6-close-A1-a-def-6b0f4-ome-then-works-on-the-strip-composer-experimental/error-context.md
+  3) [composer-experimental] › e2e/composer-v6-close.spec.ts:98:3 › A1: a deferred focus move yields to anything more recent › Next: a control in the artboard, focused before the next heading's move, keeps focus, and Escape there stays in Walk through 
+    Error: expect(locator).toBeFocused() failed
+    Expected: focused
+    Received: inactive
+    > 111 |     await expect(restore).toBeFocused();
+    Error Context: test-results/composer-v6-close-A1-a-def-137d7-there-stays-in-Walk-through-composer-experimental/error-context.md
+  4) [composer-experimental] › e2e/composer-v6-close.spec.ts:120:3 › A1: a deferred focus move yields to anything more recent › a key pressed after the change, even one that leaves focus where it is, stands: the move is not made 
+    Error: expect(locator).toBeFocused() failed
+    Expected: focused
+    Received: inactive
+    > 130 |     await expect(page.getByTestId("bw-mode-walk")).toBeFocused();
+    Error Context: test-results/composer-v6-close-A1-a-def-ebc50-stands-the-move-is-not-made-composer-experimental/error-context.md
+  5) [composer-experimental] › e2e/composer-v6-close.spec.ts:216:3 › A2: a settled Try again is shown only to a designer still waiting on it › with New… open, focus forced to the page: the stage behind the dialog keeps its draft, and the typed request stays 
+    Error: expect(received).toEqual(expected) // deep equality
+    - Expected  - 1
+    + Received  + 1
+    > 227 |     expect(await onStage(page)).toEqual(["build-turn-1"]);
+    Error Context: test-results/composer-v6-close-A2-a-set-239c9-and-the-typed-request-stays-composer-experimental/error-context.md
+  6) [composer-experimental] › e2e/composer-v6-close.spec.ts:230:3 › A2: a settled Try again is shown only to a designer still waiting on it › at 390 px with the Inspector sheet open, focus forced to the page: the sheet keeps its draft 
+    Error: expect(received).toEqual(expected) // deep equality
+    - Expected  - 1
+    + Received  + 1
+    > 241 |     expect(await onStage(page)).toEqual(["build-turn-1"]);
+    Error Context: test-results/composer-v6-close-A2-a-set-b217a-e-the-sheet-keeps-its-draft-composer-experimental/error-context.md
+  7) [composer-experimental] › e2e/composer-v6-close.spec.ts:245:3 › A2: a settled Try again is shown only to a designer still waiting on it › a press since Try again (as in Safari, where a pressed button takes no focus) stands: the draft and the stage's scroll stay 
+    Error: expect(received).toEqual(expected) // deep equality
+    - Expected  - 1
+    + Received  + 1
+    > 264 |     expect(await onStage(page)).toEqual(["build-turn-1"]);
+    Error Context: test-results/composer-v6-close-A2-a-set-094cc-and-the-stage-s-scroll-stay-composer-experimental/error-context.md
+  8) [composer-experimental] › e2e/composer-v6-close.spec.ts:268:3 › A2: a settled Try again is shown only to a designer still waiting on it › a selection in the caption stays selected 
+    Error: expect(received).toBe(expected) // Object.is equality
+    Expected: "You asked for “a form to submit an expense report for approval”"
+    Received: ""
+    > 278 |     expect(await page.evaluate(() => String(getSelection()))).toBe(chosen);
+    Error Context: test-results/composer-v6-close-A2-a-set-f30c2--the-caption-stays-selected-composer-experimental/error-context.md
+  9) [composer-experimental] › e2e/composer-v6-close.spec.ts:318:3 › A3: announcements repeat, and a phone shows that a try is ready › the same outcome twice is announced twice, under the name the draft had when Try again was pressed 
+    Error: announcement 2
+    Expected: 2
+    Received: 1
+    > 341 |       await expect.poll(async () => (await failed()).length, `announcement ${round}`).toBe(round);
+      343 |     const lines = await failed();
+    Error Context: test-results/composer-v6-close-A3-annou-470d1--when-Try-again-was-pressed-composer-experimental/error-context.md
+  10) [composer-experimental] › e2e/composer-v6-close.spec.ts:349:3 › A3: announcements repeat, and a phone shows that a try is ready › at 390 px, a try that is ready while the designer works in the draft is said beside the Keep bar, covering nothing; Show opens it 
+    Error: expect(locator).toBeVisible() failed
+    Expected: visible
+    Error: element(s) not found
+    > 357 |     await expect(ready).toBeVisible();
+    Error Context: test-results/composer-v6-close-A3-annou-9857f-ering-nothing-Show-opens-it-composer-experimental/error-context.md
+  11) [composer-experimental] › e2e/composer-v6-close.spec.ts:383:3 › A4: a passing try takes a refused draft's place, never while it is in use › while the designer reads the refused draft's details in the Inspector, it stays; once they move on, the passing try takes its place 
+    Error: expect(locator).toBeVisible() failed
+    Expected: visible
+    Error: element(s) not found
+    > 399 |     await expect(page.getByTestId("bw-try-ready")).toBeVisible();
+    Error Context: test-results/composer-v6-close-A4-a-pas-c9669-passing-try-takes-its-place-composer-experimental/error-context.md
+  12) [composer-experimental] › e2e/composer-v6-close.spec.ts:410:3 › A4: a passing try takes a refused draft's place, never while it is in use › while the designer types a new request in New… over the refused draft, nothing moves behind the dialog; after it closes, the try waits beside the bar 
+    Error: expect(locator).toBeVisible() failed
+    Expected: visible
+    Error: element(s) not found
+    > 433 |     await expect(page.getByTestId("bw-try-ready")).toBeVisible();
+    Error Context: test-results/composer-v6-close-A4-a-pas-a9219-he-try-waits-beside-the-bar-composer-experimental/error-context.md
+  13) [composer-experimental] › e2e/composer-v6-close.spec.ts:436:3 › A4: a passing try takes a refused draft's place, never while it is in use › with the refused draft's Inspector open and another draft then chosen, the same end: one draft, the passing one 
+    Error: expect(locator).toBeVisible() failed
+    Expected: visible
+    Error: element(s) not found
+    > 452 |     await expect(page.getByTestId("bw-try-ready")).toBeVisible();
+    Error Context: test-results/composer-v6-close-A4-a-pas-68d2f-d-one-draft-the-passing-one-composer-experimental/error-context.md
+  14) [composer-experimental] › e2e/composer-v6-close.spec.ts:483:3 › A5: focus has somewhere to go › a Used in link opens the journey with focus on its name 
+    Error: expect(received).toBe(expected) // Object.is equality
+    Expected: false
+    Received: true
+    > 490 |     expect(await onBody(page)).toBe(false);
+    Error Context: test-results/composer-v6-close-A5-focus-bada3-rney-with-focus-on-its-name-composer-experimental/error-context.md
+  15) [composer-experimental] › e2e/composer-v6-close.spec.ts:494:3 › A5: focus has somewhere to go › Leave it waiting moves focus to the step's Choose a screen… 
+    Error: expect(received).toBe(expected) // Object.is equality
+    Expected: false
+    Received: true
+    > 503 |     expect(await onBody(page)).toBe(false);
+    Error Context: test-results/composer-v6-close-A5-focus-bf6f6-the-step-s-Choose-a-screen…-composer-experimental/error-context.md
+  16) [composer-experimental] › e2e/composer-v6-close.spec.ts:507:3 › A5: focus has somewhere to go › a new project opens with focus on its first way to make something 
+    Error: expect(received).toBe(expected) // Object.is equality
+    Expected: false
+    Received: true
+    > 512 |     expect(await onBody(page)).toBe(false);
+    Error Context: test-results/composer-v6-close-A5-focus-51dee-first-way-to-make-something-composer-experimental/error-context.md
+  16 failed
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:72:3 › A1: a deferred focus move yields to anything more recent › entering Walk through: a control focused before the heading's move keeps focus 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:83:3 › A1: a deferred focus move yields to anything more recent › leaving Walk through: the strip, focused before the switch takes focus back, keeps it; Home then works on the strip 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:98:3 › A1: a deferred focus move yields to anything more recent › Next: a control in the artboard, focused before the next heading's move, keeps focus, and Escape there stays in Walk through 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:120:3 › A1: a deferred focus move yields to anything more recent › a key pressed after the change, even one that leaves focus where it is, stands: the move is not made 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:216:3 › A2: a settled Try again is shown only to a designer still waiting on it › with New… open, focus forced to the page: the stage behind the dialog keeps its draft, and the typed request stays 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:230:3 › A2: a settled Try again is shown only to a designer still waiting on it › at 390 px with the Inspector sheet open, focus forced to the page: the sheet keeps its draft 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:245:3 › A2: a settled Try again is shown only to a designer still waiting on it › a press since Try again (as in Safari, where a pressed button takes no focus) stands: the draft and the stage's scroll stay 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:268:3 › A2: a settled Try again is shown only to a designer still waiting on it › a selection in the caption stays selected 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:318:3 › A3: announcements repeat, and a phone shows that a try is ready › the same outcome twice is announced twice, under the name the draft had when Try again was pressed 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:349:3 › A3: announcements repeat, and a phone shows that a try is ready › at 390 px, a try that is ready while the designer works in the draft is said beside the Keep bar, covering nothing; Show opens it 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:383:3 › A4: a passing try takes a refused draft's place, never while it is in use › while the designer reads the refused draft's details in the Inspector, it stays; once they move on, the passing try takes its place 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:410:3 › A4: a passing try takes a refused draft's place, never while it is in use › while the designer types a new request in New… over the refused draft, nothing moves behind the dialog; after it closes, the try waits beside the bar 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:436:3 › A4: a passing try takes a refused draft's place, never while it is in use › with the refused draft's Inspector open and another draft then chosen, the same end: one draft, the passing one 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:483:3 › A5: focus has somewhere to go › a Used in link opens the journey with focus on its name 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:494:3 › A5: focus has somewhere to go › Leave it waiting moves focus to the step's Choose a screen… 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:507:3 › A5: focus has somewhere to go › a new project opens with focus on its first way to make something 
+  4 passed (1.5m)

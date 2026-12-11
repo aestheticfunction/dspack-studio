@@ -1,0 +1,42 @@
+
+== 1440×640
+   kept tall screen: ["bw-list: scrolls 610/535, tabindex -1, role null, name \"Screens and journeys\", tabbable inside 22","bw-stage: scrolls 836/535, tabindex 0, role region, name \"Screen E\", tabbable inside 0"]
+      focus on the stage; PageDown 0→301; End →301; ring solid 2px / none
+      Tab order to the stage: reached after 27 presses (… bw-screen-ex.k5 → Examples from shad → Technical details → bw-stage)
+   axe, every rule, kept tall screen: no violations
+   journey overview: ["bw-list: scrolls 610/535, tabindex -1, role null, name \"Screens and journeys\", tabbable inside 22","bw-inspector: scrolls 935/535, tabindex -1, role null, name \"\", tabbable inside 11"]
+   axe, every rule, journey overview: no violations
+   journey storyboard: ["bw-list: scrolls 610/535, tabindex -1, role null, name \"Screens and journeys\", tabbable inside 22","bw-journey__main: scrolls 552/355, tabindex 0, role region, name \"Step 1 of “Six steps”\", tabbable inside 0","bw-inspector: scrolls 935/535, tabindex -1, role null, name \"\", tabbable inside 11"]
+   axe, every rule, journey storyboard: no violations
+   journey screen: ["bw-list: scrolls 610/535, tabindex -1, role null, name \"Screens and journeys\", tabbable inside 22","bw-journey__main: scrolls 552/486, tabindex 0, role region, name \"Step 1 of “Six steps”\", tabbable inside 0","bw-inspector: scrolls 935/535, tabindex -1, role null, name \"\", tabbable inside 11"]
+   axe, every rule, journey screen: no violations
+   walk through: ["bw-walk: scrolls 625/486, tabindex null, role null, name \"\", tabbable inside 5"]
+   axe, every rule, walk through: no violations
+
+== 1024×700
+   kept tall screen: ["bw-stage: scrolls 836/595, tabindex 0, role region, name \"Screen E\", tabbable inside 0"]
+      focus on the stage; PageDown 0→241; End →241; ring solid 2px / none
+      Tab order to the stage: reached after 16 presses (… nav-settings → bw-toggle-list → bw-toggle-inspector → bw-stage)
+   axe, every rule, kept tall screen: no violations
+   journey overview: ["bw-inspector: scrolls 935/595, tabindex -1, role null, name \"\", tabbable inside 11"]
+   axe, every rule, journey overview: no violations
+   journey storyboard: ["bw-journey__main: scrolls 552/415, tabindex 0, role region, name \"Step 1 of “Six steps”\", tabbable inside 0","bw-inspector: scrolls 935/595, tabindex -1, role null, name \"\", tabbable inside 11"]
+   axe, every rule, journey storyboard: no violations
+   journey screen: ["bw-journey__main: scrolls 552/546, tabindex 0, role region, name \"Step 1 of “Six steps”\", tabbable inside 0","bw-inspector: scrolls 935/595, tabindex -1, role null, name \"\", tabbable inside 11"]
+   axe, every rule, journey screen: no violations
+   walk through: ["bw-walk: scrolls 625/546, tabindex null, role null, name \"\", tabbable inside 5"]
+   axe, every rule, walk through: no violations
+
+== 390×844
+   kept tall screen: ["bw-stage: scrolls 892/695, tabindex 0, role region, name \"Screen E\", tabbable inside 0"]
+      focus on the stage; PageDown 0→197; End →197; ring solid 2px / none
+      Tab order to the stage: reached after 12 presses (… nav-settings → bw-toggle-list → bw-toggle-inspector → bw-stage)
+   axe, every rule, kept tall screen: no violations
+   journey overview: ["bw-journey__main: scrolls 554/515, tabindex 0, role region, name \"Step 1 of “Six steps”\", tabbable inside 0"]
+   axe, every rule, journey overview: no violations
+   journey storyboard: ["bw-journey__main: scrolls 554/515, tabindex 0, role region, name \"Step 1 of “Six steps”\", tabbable inside 0"]
+   axe, every rule, journey storyboard: no violations
+   journey screen: ["bw-journey__main: scrolls 554/515, tabindex 0, role region, name \"Step 1 of “Six steps”\", tabbable inside 0"]
+   axe, every rule, journey screen: no violations
+   walk through: ["bw-walk: scrolls 666/634, tabindex null, role null, name \"\", tabbable inside 5"]
+   axe, every rule, walk through: no violations

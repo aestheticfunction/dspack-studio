@@ -1,0 +1,18 @@
+V6 close, C1: negative control for the keyboard-scroll correction
+Base: 05a65b1 (group A) plus C1, experimental build (out-experimental), Chromium, 390 x 844.
+Setup: B1's phone journey (e2e/composer-v6b-b1.spec.ts, phoneJourney): a 38-character journey of three kept screens,
+on step 3 ("Customer order detail"), whose screen is taller than the stage and has nothing to tab to (a kept screen's
+artboard is inert).
+Rules: axe-core with the WCAG 2.0/2.1/2.2 A and AA tags, every rule (no exclusions).
+
+1. With C1, the stage's scroll container is a named tab stop:
+C1 regions with C1: [{"testid":"bw-journey__main","tabindex":"0","label":"Step 3 of “Journey with every customer touchpoint”","scrolls":true}]
+axe with C1: []
+
+2. The same page, with C1's three attributes (role="region", tabindex="0", aria-label) removed from the stage's scroll
+containers in the page, and nothing else changed:
+axe without C1's attributes: ["scrollable-region-focusable: .bw-journey__main"]
+
+Result: 1 passed (3.6s). Without C1 the violation that B1's and V6e's specs used to exclude returns; with C1 it is gone,
+and both exclusions are removed (e2e/composer-v6b-b1.spec.ts, e2e/composer-v6e.spec.ts).
+The scratch test that produced this was run once and not committed.

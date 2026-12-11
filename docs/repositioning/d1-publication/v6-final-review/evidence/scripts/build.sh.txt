@@ -1,0 +1,23 @@
+#!/bin/bash
+W=/tmp/claude-0/s/849537705084/scratchpad/r18; cd /home/user/dspack-studio
+: > $W/build.status
+HEAD=69183f474eafaeeba11b032206e9c41ceb050a62; BASE=ed8c481930110d7276941330a884d2a3412465d4
+git checkout -q --detach $HEAD || { echo "checkout failed" >> $W/build.status; exit 1; }
+pnpm install --offline --frozen-lockfile > $W/logs/head-install.log 2>&1; echo "head install:$?" >> $W/build.status
+pnpm build > $W/logs/head-pkg.log 2>&1; echo "head pkg:$?" >> $W/build.status
+pnpm build:contracts >> $W/logs/head-pkg.log 2>&1; echo "head contracts:$?" >> $W/build.status
+pnpm --filter composer build:experimental > $W/logs/head-exp.log 2>&1; echo "head exp:$?" >> $W/build.status; rm -rf $W/head/art/exp; cp -r apps/composer/out-experimental $W/head/art/exp
+echo "EXPREADY" >> $W/build.status
+pnpm --filter composer build:local > $W/logs/head-local.log 2>&1; echo "head local:$?" >> $W/build.status; rm -rf $W/head/art/local; cp -r apps/composer/out-local $W/head/art/local
+pnpm --filter composer build > $W/logs/head-default.log 2>&1; echo "head default:$?" >> $W/build.status; rm -rf $W/head/art/default; cp -r apps/composer/out $W/head/art/default
+echo "head done $(git rev-parse --short HEAD)" >> $W/build.status
+git checkout -q --detach $BASE || { echo "base checkout failed" >> $W/build.status; exit 1; }
+pnpm install --offline --frozen-lockfile > $W/logs/base-install.log 2>&1; echo "base install:$?" >> $W/build.status
+pnpm build > $W/logs/base-pkg.log 2>&1; echo "base pkg:$?" >> $W/build.status
+pnpm build:contracts >> $W/logs/base-pkg.log 2>&1; echo "base contracts:$?" >> $W/build.status
+pnpm --filter composer build > $W/logs/base-default.log 2>&1; echo "base default:$?" >> $W/build.status; rm -rf $W/base/art/default; cp -r apps/composer/out $W/base/art/default
+pnpm --filter composer build:experimental > $W/logs/base-exp.log 2>&1; echo "base exp:$?" >> $W/build.status; rm -rf $W/base/art/exp; cp -r apps/composer/out-experimental $W/base/art/exp
+echo "base done $(git rev-parse --short HEAD)" >> $W/build.status
+git checkout -q --detach $HEAD; pnpm install --offline --frozen-lockfile > $W/logs/head-install2.log 2>&1; pnpm build > $W/logs/head-pkg2.log 2>&1; pnpm build:contracts >> $W/logs/head-pkg2.log 2>&1
+rm -rf apps/composer/out-experimental apps/composer/out-local apps/composer/out; cp -r $W/head/art/exp apps/composer/out-experimental; cp -r $W/head/art/local apps/composer/out-local; cp -r $W/head/art/default apps/composer/out
+echo "back at $(git rev-parse --short HEAD)" >> $W/build.status; echo ALLDONE >> $W/build.status

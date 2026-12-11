@@ -19,6 +19,9 @@ export const WORKSPACE_CSS = `
 .bw[data-layout="narrow"][data-frame="flow"] .bw-toolbar { position: static; }
 .bw-toolbar__name { min-width: 0; flex: 0 1 auto; display: flex; align-items: baseline; gap: 4px 10px; }
 .bw-toolbar__meta { flex: none; font-size: 12px; color: var(--fg-dim); white-space: nowrap; }
+/* The close's screens: on a narrow screen a long name takes the row's room and its meta goes under it, so the panel
+   toggles stay on the toolbar's one row. Nothing is hidden for it. */
+.bw[data-layout="narrow"] .bw-toolbar:not([data-compact]) > .bw-toolbar__name { flex: 1 1 0; flex-wrap: wrap; }
 .bw-toolbar__title:focus { outline: none; }
 .bw-toolbar__title:focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
 .bw-toolbar__title { margin: 0; font-family: var(--sans); font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--fg); text-transform: none; letter-spacing: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -326,8 +329,12 @@ export const WORKSPACE_CSS = `
 .bw-home__h { margin: 0; font-family: var(--sans); font-size: 18px; font-weight: 600; line-height: 1.3; color: var(--fg); text-transform: none; letter-spacing: 0; text-wrap: balance; }
 .bw-home__sub { margin: 6px 0 12px; max-width: 66ch; font-size: 14px; line-height: 1.5; color: var(--fg-body); }
 .bw-home__unavailable { margin-top: 12px; font-size: 13px; color: var(--fg-dim); }
-.bw-home__describe { padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-1); }
-.bw-home__describe .bw-home__sub { margin-bottom: 12px; }
+.bw-home__describe { padding: 20px 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-1); }
+.bw-home__describe .bw-home__sub { margin-bottom: 14px; }
+.bw-home__h--lead { font-size: 22px; letter-spacing: -0.01em; }
+.bw-home__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.bw-home__actions--after { margin-top: 2px; }
+.bw-home__note { margin: 6px 0 0; max-width: 66ch; font-size: 14px; line-height: 1.5; color: var(--fg); }
 
 /* The gallery: a card per example or outline, its name the one control. */
 .bw-gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 12px; }
@@ -369,6 +376,10 @@ export const WORKSPACE_CSS = `
 .bw-new__note { margin: 0; font-size: 13px; line-height: 1.5; color: var(--fg-body); }
 .bw-new__note--none { padding: 8px 12px; border: 1px solid var(--line); border-left: 4px solid var(--warn); border-radius: 6px; background: var(--bg); }
 .bw-new__nomodel { margin: 0; }
+/* The close's screens: what sits under the request box lines up with the request's own text. */
+.bw-compose > :is(.bw-new__note, .bw-new__nomodel, .bw-options) { margin-inline: 14px; }
+.bw-compose > .bw-options { margin-bottom: 4px; }
+.bw-compose > .bw-new__note--none { margin-bottom: 8px; }
 
 .bw-new__section { display: grid; gap: 8px; min-width: 0; }
 .bw-new__h { margin: 0; font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--fg-dim); text-transform: none; letter-spacing: 0; }
@@ -403,7 +414,8 @@ export const WORKSPACE_CSS = `
 .bw-draft__replay { margin: 0; flex-basis: 100%; color: var(--fg-body); font-size: 13px; padding-left: 8px; border-left: 3px solid var(--warn); }
 .bw-change { display: grid; gap: 8px; justify-items: start; }
 .bw-why__rules { margin: 6px 0 8px; display: grid; gap: 4px; color: var(--fg-body); }
-.bw-why__rule-name { display: block; font-weight: 600; color: var(--fg); }
+.bw-why__rule-name { font-weight: 600; color: var(--fg); }
+.bw-why__rules .bw-why__rule-name { display: block; }
 .bw-audit { white-space: pre-wrap; font-size: 11px; max-height: 220px; overflow: auto; color: var(--fg-dim); }
 .bw-change > textarea { width: 100%; resize: vertical; }
 .bw-draft__outcome--passed { color: var(--green-bright); }
@@ -420,6 +432,12 @@ export const WORKSPACE_CSS = `
 /* The Keep bar sticks to the stage's bottom (the window's, in the flowing frame) and never covers what it follows. */
 .bw-keep { position: sticky; bottom: 0; z-index: 5; margin: 16px calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 0; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); background: var(--bg-1); border-top: 1px solid var(--line); }
 .bw-keep__failed { max-width: var(--bw-board, 760px); margin: 10px auto 0; padding: 8px 12px; border: 1px solid var(--line); border-left: 4px solid var(--warn); border-radius: 6px; background: var(--bg); font-size: 13px; line-height: 1.5; color: var(--fg-body); }
+/* V6 close, A3: a try that is ready and not shown, in the bar's sentence; its Show is a full target. */
+.bw-keep-bar__ready .bw-link { min-height: var(--bw-target); display: inline-flex; align-items: center; vertical-align: middle; }
+/* B4: the toast is said here, above the bar's buttons, while there is one; empty, it takes no room. */
+.bw-keep__toast { max-width: var(--bw-board, 760px); margin: 0 auto; }
+.bw-keep__toast:empty { display: none; }
+.bw-keep-bar__wait { font-size: 13px; color: var(--fg-dim); }
 .bw-keep-bar { max-width: var(--bw-board, 760px); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 0 max(10px, env(safe-area-inset-bottom, 0px)); }
 .bw-keep-bar__text { margin: 0; min-width: 0; flex: 1 1 200px; font-size: 13px; line-height: 1.45; color: var(--fg-body); }
 .bw-keep-bar .bw-spacer { flex: 0 0 0; }

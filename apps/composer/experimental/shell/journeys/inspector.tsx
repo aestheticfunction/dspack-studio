@@ -25,6 +25,7 @@ import type { Selection } from "./selection";
 import { MovesOnField } from "./moves-on";
 import { useJourneyEdits } from "./edits";
 import { MoveTo } from "./position";
+import { focusLater } from "../focus-later";
 
 export interface InspectorProps {
   titleId: string;
@@ -140,18 +141,20 @@ function ScreenInspector({ screen, screens, titleId, onChoose, onNavigate, onRem
           <h3 className="bw-label" id={`${titleId}-reuse`}>
             Reuse
           </h3>
-          <p className="bw-dim">A composition is this screen made reusable: an agent fills it with different data, and each version is approved before agents use it.</p>
+          {/* B6: honest about what goes across. A new composition takes this screen's name and purpose; turning the screen
+              itself into a composition is not offered yet, so nothing says it is. */}
+          <p className="bw-dim">A composition is a screen an agent fills with data, approved before agents use it. A new one takes this screen’s name and purpose, not its layout or actions.</p>
           <div className="bw-actions">
             <button
               type="button"
               className="sh-btn"
               onClick={() => {
-                startCompositionFrom(screen.id);
+                startCompositionFrom({ screenId: screen.id, name: screen.name, purpose: screen.intent });
                 onNavigate("compositions");
               }}
               data-testid="bw-start-composition"
             >
-              Start a composition from this screen…
+              Start a new composition…
             </button>
           </div>
         </section>
@@ -172,7 +175,7 @@ function ScreenInspector({ screen, screens, titleId, onChoose, onNavigate, onRem
                 className="sh-btn"
                 onClick={() => {
                   setAsking(false);
-                  requestAnimationFrame(() => removeButton.current?.focus());
+                  focusLater(() => removeButton.current, { frames: 1 });
                 }}
                 data-testid="bw-remove-keep"
               >
@@ -453,11 +456,11 @@ function StepFields({
           onPick={(id) => {
             setPicking(false);
             void onSave({ surfaceId: id });
-            requestAnimationFrame(() => chooseButton.current?.focus());
+            focusLater(() => chooseButton.current, { frames: 1 });
           }}
           onCancel={() => {
             setPicking(false);
-            requestAnimationFrame(() => chooseButton.current?.focus());
+            focusLater(() => chooseButton.current, { frames: 1 });
           }}
         />
       )}
@@ -540,7 +543,7 @@ function StepPosition({
               className="sh-btn"
               onClick={() => {
                 setAsking(false);
-                requestAnimationFrame(() => removeButton.current?.focus());
+                focusLater(() => removeButton.current, { frames: 1 });
               }}
               data-testid="bw-step-remove-cancel"
             >

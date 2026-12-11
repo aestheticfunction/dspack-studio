@@ -534,11 +534,10 @@ test.describe("V6e: long journeys", () => {
       const { screens, flow } = longJourney(12, "shadcn", "flow.long-12");
       await seed(page, id, { screens, flows: [flow] });
       await openJourney(page, "flow.long-12");
-      // The stage is the only scroll region the keyboard cannot reach when a screen has nothing to tab to (V5's,
-      // carried to the V6 close with its exclusion, as in B1's spec). Everything else is checked with every rule.
+      // Every rule: where a step's screen has nothing to tab to, the stage is a named tab stop (V6 close, C1).
       const scan = async (what: string) =>
         expect(
-          (await new AxeBuilder({ page }).withTags(TAGS).disableRules(["scrollable-region-focusable"]).analyze()).violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(" ")}`),
+          (await new AxeBuilder({ page }).withTags(TAGS).analyze()).violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(" ")}`),
           what,
         ).toEqual([]);
       await selectOnStrip(page, 5);

@@ -1,0 +1,7 @@
+default artifact: head 30 files, 3879934 bytes; base 30 files, 3879934 bytes
+only at head: []
+only at base: []
+byte-identical: 27 of 30
+  differs: 404.html  head 10065 B, base 10065 B, delta +0
+  differs: index.html  head 7891 B, base 7891 B, delta +0
+  differs: index.txt  head 4507 B, base 4507 B, delta +0

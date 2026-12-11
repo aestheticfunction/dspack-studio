@@ -513,3 +513,95 @@ navigation mode. The shared shell and Thumbnail are used; Tabs keeps its honest 
 exact-head CI, the criteria closed, screens, the artifacts verified and its limitations; then a stop for acceptance.
 After V6e, the items carried to the V6 close are consolidated into one bounded plan ([V6-CLOSE.md](V6-CLOSE.md)); the
 close itself, F2, C5c, structured provenance, the conversion, save and restore, and portability are not started.
+
+---
+
+## 13. V6e integrated; the V6 close authorized
+
+The owner accepted V6e at `850db47d905a5c514b26654777c6ff3513f342ed`, exact-head CI run 48665285319, with the documented
+departures from V6.0 and the implementation of O5, and no further independent review at this checkpoint.
+
+**The merge.** #184 merged by merge commit `ed8c481930110d7276941330a884d2a3412465d4`, whose tree equals the accepted
+head's.
+
+**Main CI on the merge commit** (run [48692860678](https://github.com/aestheticfunction/dspack-studio/actions/runs/48692860678); excerpt in [evidence/v6e-merge-main-ci.txt](evidence/v6e-merge-main-ci.txt)):
+
+| Job | Result |
+|---|---|
+| `test` | Succeeded, none flaky. Composer's unit tests 1,277; the authority 418 passed, 3 skipped; composer-core 949. The replay suite 109 passed, 4 skipped; the smoke configuration (the default build) 81 of 81; agent mode 82; the experimental suite 749 passed, 3 skipped; the local demonstration 59. `check-default-artifact`: "30 files clean of 98 markers"; the isolation step: the local-only artifact carries all four runner markers, the deployable experimental artifact none |
+| `protocol-p0` | Succeeded |
+| `production-hosted-ai-off` | Succeeded |
+| Workers Builds (`dspack-studio-composer`) | Succeeded |
+| The V5 budget | Counts exactly 6 / 12 and 6 / 20 mounted; stage elements 531 / 831 and 598 / 1,368. Strip **1.06** and Overview **1.56**, both inside their watch ranges: row 7 of the performance watch ([V6.0.md](V6.0.md), section 16). Nothing recalibrated |
+
+**Production.** The normal automatic deployment of the default Composer. Every check was read-only; nothing was changed
+in Cloudflare.
+
+| Check | Result |
+|---|---|
+| Deployment | One new deployment, `7f0be3c7-7a97-439d-8488-e78b6e18e2de` (2026-12-11 01:48 UTC), serving version `2fb7abe4-d824-446d-aea3-3b4d6a622c55` at 100%, triggered by its upload. The previous, `f51ba328`, was V6d's ([evidence/v6e-merge-production-cloudflare.txt](evidence/v6e-merge-production-cloudflare.txt)) |
+| `HOSTED_AI` | `"off"` (plain text) on the active version, as is `BETA_OPERATOR_LOG` |
+| Hosted generation | Unavailable: `/api/models` answers `{"models":["scripted"]}` |
+| What production serves | The page and every file it loads (16, counting its six preloaded fonts), compared with a default build of the merge commit's tree, built in a separate clean worktree ([evidence/v6e-merge-production-served.txt](evidence/v6e-merge-production-served.txt)). 13 byte-identical; the page differs by its per-build ids and the names of two chunks, which are the files production has served since #182's merge: the build-dependent difference recorded since D1.1b. V6e changed only the experimental and local-only builds |
+| Default artifact | "30 files clean of 98 markers" on the default build; "16 files clean of 98 markers" over the files production serves |
+| Local-only artifact | CI's isolation step on the merge commit, as above. The local demonstration passed 59 of 59. The local-only artifact is never deployed |
+| Existing production corrections | F1's containment and #178's dialog and button rendering specs, read-only against the deployed site: 17 of 17 ([evidence/v6e-merge-production-corrections.txt](evidence/v6e-merge-production-corrections.txt)) |
+| Production smoke | 31 passed, 1 failed: the clean-load test, with the Cloudflare Web Analytics beacon's `net::ERR_TUNNEL_CONNECTION_FAILED`, which this session's egress proxy refuses ([evidence/v6e-merge-production-smoke.txt](evidence/v6e-merge-production-smoke.txt)). The accepted environmental exception ([../d11b/ACCEPTANCE.md](../d11b/ACCEPTANCE.md), section 3); nothing was widened to hide it |
+| No authority | No authority Worker (the scripts are `af-site`, `dspack-studio`, `dspack-studio-composer` and `regular-superhero`), no D1 database, no authority Durable Object namespace (the one namespace is `af-site`'s), no Workers route. The active version's bindings are `AI`, `ASSETS`, `BETA_OPERATOR_LOG`, `HOSTED_AI` and `PROPOSE_RATE_LIMIT` |
+
+The experimental workspace was not activated publicly, and no authority was deployed.
+
+**The V6 close, authorized** after the integration is verified: the bounded plan in [V6-CLOSE.md](V6-CLOSE.md), in its
+sequence, beginning with A1. The owner's four decisions, recorded in that plan's section 3 before implementation:
+
+1. **One consolidated pull request**, groups A, B, C and D separately identifiable in its history; no intermediate
+   acceptance unless a genuine architectural or product decision arises.
+2. **WebKit:** Chromium-only verification here, with a concise manual Safari script for R2, B1 and the relevant
+   interactions. Actual Safari verification is a Pilot A readiness requirement.
+3. **Screen reader:** a concise VoiceOver script. Actual assistive-technology testing is a Pilot A readiness
+   requirement; axe and live-region text assertions are not presented as equivalent to it.
+4. **Baselines:** the new measured element counts with the existing 1.25 tolerance; mounted-thumbnail counts exact;
+   the timing method and thresholds unchanged.
+
+The close ends with its own draft pull request, green exact-head CI and a stop for the final independent review and
+the owner's acceptance; it is not merged before that review. V6 is the last major visual milestone: no V7 is proposed
+or begun without evidence from actual users. F2, C5c, structured provenance, the conversion, save and restore, catalog
+expansion and portability are not started under this authorization.
+
+## 14. The final V6 review accepted; C-1 to close
+
+The owner accepted the independent final review of V6
+([../v6-final-review/REVIEW.md](../v6-final-review/REVIEW.md), commit `2efce6c` on
+`claude/af-composer-d1-critique-kt764z`; reviewed head #185 at `69183f474eafaeeba11b032206e9c41ceb050a62`, CI run
+[48714068132](https://github.com/aestheticfunction/dspack-studio/actions/runs/48714068132)): its overall verdict and
+its product assessment. The review is preserved unedited with its evidence and screens, and its provenance in
+[../v6-final-review/PROVENANCE.md](../v6-final-review/PROVENANCE.md). Its ignored `evidence/out/` directory was
+checked and is included (all 30 files).
+
+**V6 is the final major visual milestone.** The visual direction is accepted, the existing Keep bar layout included. No
+V7 is started and no settled design decision is reopened. V6 is recorded as closed subject to C-1's closure and the
+final integration.
+
+**The decisions:**
+
+1. **C-1, the one condition, is corrected on #185** and only C-1: the notice's hover hold no longer survives a change of
+   place, and begins only when the pointer moves over the notice
+   ([V6-CLOSE-RECORD.md](V6-CLOSE-RECORD.md), section 11). Failing-first tests with real pointer presses cover keeping
+   a short draft and a refused first draft; the control shows an intentional hover still holds the notice. The step is
+   added to the Safari script.
+2. **K is accepted as a documented limitation** and is not redesigned.
+3. **N-1 to N-9 stay as nonblocking observations**, for evaluation with real users or with their functional work. None
+   is implemented in this correction.
+4. **The review's additions to the Safari, iOS and VoiceOver scripts are accepted** and made. Immediate browser checks
+   are kept apart from the longer-term storage observations. No manual verification has been performed, and none is
+   claimed.
+5. **The Pilot A prerequisites stand:** structured provenance; F2 and renderer fidelity; screen-to-composition
+   conversion, central to the product proposition, its priority kept within the agreed sequence; save and restore;
+   appropriate model access; and real Safari, VoiceOver and iOS touch verification.
+6. **An own project has no Playground or Agents destination** (N-9). That capability is evaluated during functional
+   planning, without another visual milestone, and is not added in this pull request.
+
+**Bounds.** One push of the correction, its records and the preserved review, then exact-head CI, then a stop for a
+targeted independent acceptance of C-1. #185 is not merged until the owner authorizes it. No assertion weakened, no new
+skip, and no governance, catalog, emitter or authority change; no paid inference; no public activation. Structured
+provenance, F2, the conversion, save and restore, C5c and catalog expansion are not started.

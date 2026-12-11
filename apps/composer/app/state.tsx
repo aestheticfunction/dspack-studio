@@ -355,6 +355,8 @@ export interface ComposerState {
     refine?: boolean | number;
     intentOverride?: string;
     flowStepHint?: { flowId: string; stepId: string; title: string };
+    /** Experimental (V6 close R5): the plan a first request was made with, so Try again does not plan it again. */
+    plan?: GoalPlan;
   }) => Promise<"passed" | "failed" | "vocab-gap" | "not-run">;
   /** Accept a turn as a worked example; the agent mints the id (#42). An
    *  optional flow-step binding re-points that step at the minted id (P4) —
@@ -1526,6 +1528,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
       refine?: boolean | number;
       intentOverride?: string;
       flowStepHint?: { flowId: string; stepId: string; title: string };
+      plan?: GoalPlan;
     }): Promise<"passed" | "failed" | "vocab-gap" | "not-run"> => {
       if (buildBusy) return "not-run";
       if (!contract || !profile) {
@@ -1606,6 +1609,12 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
           const { block: _inherited, ...rest } = plan;
           plan = rest;
         }
+      } else if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && input.plan) {
+        // V6 close R5: Try again on a first request keeps the plan the request was made with. Planning it again would
+        // spend a call and could read the same words as another purpose. Its block choice is made afresh, as for any run.
+        const { block: _earlier, ...rest } = input.plan;
+        plan = rest;
+        if (runtime && blockCtx) plan = { ...plan, block: runtime.chooseBlock({ ctx: blockCtx, plan, intent: input.intentOverride ?? plan.intent, modelRef: input.modelRef, goal: input.goal }) };
       } else {
         ({ plan, calls: planCalls } = await planGoal(input.goal, input.modelRef, contract, blockCtx && blockCtx.offered.length > 0 ? { blocks: blockCtx.offered } : {}));
         planMs = performance.now() - t0;

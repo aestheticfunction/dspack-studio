@@ -1,0 +1,17 @@
+
+== t1. toast: opening a project at 1440, pointer parked away, nothing focused on it
+   ".nt-wrap { display: grid; gap: 8px; max-width: var(--maxw, 1" placed=foot at 1163,822 253×62 | covers: nothing
+   toast lifetime (project opened, idle): gone after ~5350 ms
+
+== t2. toast: same at 390
+   ".nt-wrap { display: grid; gap: 8px; max-width: var(--maxw, 1" placed=foot at 69,766 253×62 | covers: nothing
+   toast lifetime (project opened, idle, 390): gone after ~5587 ms
+
+== t3. toast: Kept, with another draft then on the stage; and on a journey; at 1440 and short
+   after Keep (screen on stage): ".nt-wrap { display: grid; gap: 8px; max-width: var(--maxw, 1" placed=moved at 896,40 520×57 | covers: nothing
+   then the other draft selected: ".nt-wrap { display: grid; gap: 8px; max-width: var(--maxw, 1" placed=docked at 310,802 760×38 | covers: Save draft (714×20 of 714×36); Submit for approval (714×6 of 714×36)
+   toast lifetime (kept, then a draft on stage): still shown after 14000 ms
+
+== t4. toast: 640×512 short window with a draft
+   ".nt-wrap { display: grid; gap: 8px; max-width: var(--maxw, 1" placed=docked at 16,974 608×62 | covers: nothing
+   keep bar {"bar":[1036,60],"pos":"static","docH":1096,"btn":["Try again 88×40","Discard 79×40","Keep screen 110×40"]}

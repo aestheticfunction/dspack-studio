@@ -1,0 +1,69 @@
+First-impression notes, written before reading V6-CLOSE.md, V6-CLOSE-RECORD.md, V6-SAFARI.md, V6-VOICEOVER.md or any of the
+implementation's final screens. Written from my own runs of the experimental artifact built at 69183f4, fresh browser
+profile, Chromium, no model and then my own synthetic model. Unedited afterwards.
+
+FIRST PAGE (fresh profile)
+- One clear sentence says what it is: "Design the screens your agents show people." The eyebrow says who it is for.
+- The paragraph under it names the three verbs: explore, shape into a reusable design, decide which versions an agent may use.
+- A real journey is drawn beside it (three screens), labelled as pictures. It is inert and hidden from assistive technology; one h1 is exposed.
+- "How Composer works" gives Build -> Compositions -> Approve in three cards. This is the model of the product, and it matches the navigation.
+- Three ways to start (shadcn/ui, Astryx, own repository) and two ways to look around (Sample, example projects).
+- Honest footers: "Everything stays in this browser", "Composer designs and checks what people see; it does not run anything."
+- Not dated, not uninviting. It reads as a product page for a design tool. Phone layout holds (390).
+- Keyboard order is sensible: skip link, brand, nav, New project, Import, then down the page.
+
+NEW PROJECT
+- Small dialog: name, design system, optional description. The shadcn/ui card says plainly that some components are wireframes "for now".
+
+BUILD, FIRST VISIT
+- No model: heading "Start with shadcn/ui's examples", with one sentence why ("No model is connected... Connect one in Settings").
+  Examples lead, journeys to outline follow. Nothing asks for words it cannot use.
+- Model: "What do you want to make?" with Describe a screen / Outline a journey, then examples as the alternative.
+- The left panel defines screen, journey and composition in three sentences. Good: the three nouns are told apart at the moment they matter.
+- "Technical details" in the list says "Two older pages hold what Build does not show yet" (Preview, surface editor). Collapsed, but the wording is the tool talking about its own history.
+- The "Opened <project>" toast sits over the first example at 390, and at 1440 it moves to the top right where it covers the panel toggles and the View switch for its six seconds.
+
+DRAFTING (synthetic model)
+- New... dialog is one field, a model choice and examples. Draft arrives on a dashed artboard, "Draft - not kept", with one Keep bar.
+- Inspector: You asked for / Made by / Purpose / Checks / Keep it as / Put it into / Ask for a change. Short, in the order a designer asks.
+- "Made by" shows the model the reply named (claude-haiku-4.5 from my stub), with "(hosted)".
+- Two passing drafts are "Try 1" and "Try 2"; neither is called better.
+- Refused draft: "Why it can't be kept: It breaks one of shadcn/ui's rules: Button carries text. Try again..., or ask differently in New.... > Why this rule exists". Concise, then rationale on demand.
+- Not drafted: "The model could not make a screen this time... Your request is kept: try again." The Inspector says "Answered by claude-haiku-4.5 (hosted)" although the draft itself failed; check what that names.
+- Toasts dock into the Keep bar. A "Kept ..." toast was still docked in the next draft's bar; check how long it lives.
+
+JOURNEYS
+- Outline editor: steps with a title, a sentence, a purpose and a suggested example each; Change / Leave it waiting. Clear.
+- Journey: Edit | Walk through, and Overview | Storyboard | Screen. Strip under the artboard, "10 later ->" at its edge.
+- Inspector for a step: title, what happens, screen, "Moves on when someone presses", Position (Move to step N, Move earlier, Move later).
+- Move by number worked and said "Moved to step 9 of 14."; focus stayed in the field. Drag in Overview worked with a drop line.
+- Walk through: a pill "Walkthrough - nothing is sent", one explanatory paragraph, Previous / Next / Start over. Pressing the action moved on.
+- Selection survives Overview -> Storyboard -> Screen. It did not survive going to another journey and back, or Compositions and back (step 1 again, Storyboard again). Check what was promised.
+
+COMPOSITIONS (Sample)
+- Gallery with drawn thumbnails and version pills ("Approved in the sample", "Asks for a private value", "Draft").
+- Authoring: example-data chips, "Passes the design rules", A2UI version, Inspector with Design / Checks / Publish.
+- A refused example explains itself: "Not shown, as expected. A comparison needs at least two options to choose from."
+
+BUILD -> COMPOSITIONS (own project)
+- Kept screen's Inspector: Reuse, "A new one takes this screen's name and purpose, not its layout or actions. Start a new composition..."
+- The form is prefilled and says "Its layout, actions and approval are not carried over."
+- The result is a card with a title. Honest, but it is the one place the path drops: a designer's screen does not become the composition.
+- The empty Compositions page and the dialog still say "block" ("from a block you accepted in Build", "From a block") and "Catalog or Governance", words the rest of the experimental workspace no longer uses.
+
+DESIGN SYSTEM
+- Components with specimens and Drawn / Wireframe / Gap labels and counts. Rules in sentences with the rule's JSON behind Technical details. Checks run in the browser.
+- A Gap card shows engineering prose ("A2UI names no hover or visibility event in client_to_server...", "dspack-emit#34"). Honest, but not written for a designer.
+
+PLAYGROUND AND AGENTS (Sample)
+- Playground: "Real: the screens... Simulated: the agent and its tools. Nothing is booked, created, paid or sent." A task that cannot run says why and links to the version to fix.
+- Agents: "Could use now" and "Not yet", each with a reason; "Approved in the sample - not published". This is where the product's distinct value is easiest to see.
+
+PUBLISH
+- Not a destination; a tab of a composition's Inspector. Experimental: "Not published. Publishing needs a connected authority... Approving a version on this device does not publish it."
+- Local artifact without its agent: "Can't reach the authority. Nothing from it can be shown, and nothing can be sent until it answers."
+
+OVERALL
+- It feels like one application: one top bar, one panel pattern (list | stage | Inspector), one vocabulary for status.
+- What a newcomer would still have to be told: what "A2UI 0.9.1" is; why Compositions starts empty after they have kept screens; and that Playground and Agents exist only in the Sample (their own project's navigation has Build, Compositions, Design system).
+written 2026-12-11T08:50Z

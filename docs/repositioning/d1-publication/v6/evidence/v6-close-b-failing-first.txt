@@ -1,0 +1,862 @@
+# V6 close, group B: failing-first runs of the group B tests in e2e/composer-v6-close.spec.ts (and V6b's criterion 3 test),
+# each against an experimental build made before that item's code was built: B3 against the build after C2 (ad10862);
+# B4 against the same build before B4's code; B5, R1, R4, B6, R5, F and W against the build at ad10862 with no group B code.
+# Command: npx playwright test -c playwright.composer-experimental.config.ts --project composer-experimental --reporter=line --trace off --workers <n> e2e/composer-v6-close.spec.ts [e2e/composer-v6b.spec.ts] -g <item>
+#
+# Two tests were corrected after these runs, before any of them passed, and are recorded here as corrected (see the
+# close's record):
+#  - W4 and W5 first failed on their own setup (W4 looked for the stage's Build button, which a journey in Overview
+#    does not show; W5 began without a project and at a window where every picture was already near). Both were
+#    rerun against the same build after the setup was corrected, and then failed for the intended reason (the second
+#    and third parts below).
+#  - Two measurements were corrected after the code was built, neither loosening what is asserted: B4's 390 px
+#    short-draft test counted the draft itself, which is focused and holds the docked toast in its own flow, as a
+#    focused control the toast covered; W5's last step closed New… but not the list sheet New… is opened from on a
+#    phone, which is itself a modal sheet the pictures behind it also wait for.
+
+## B3 (with C2's tests in the same run; the 5 passing tests are C1 and C2)
+
+Running 9 tests using 2 workers
+
+[1/9] [composer-experimental] › e2e/composer-v6-close.spec.ts:530:3 › B3: a refusal says what is wrong, then what to do, then why the rule exists behind a disclosure › a rule breach: what is wrong names the rule, the count is the rules named, what to do follows, and the rationale is behind a disclosure
+[2/9] [composer-experimental] › e2e/composer-v6b.spec.ts:205:1 › 3: a draft that breaks one of the design system's rules says which rule and what to do, with why the rule exists behind a disclosure; its id is only under Technical details
+  1) [composer-experimental] › e2e/composer-v6-close.spec.ts:530:3 › B3: a refusal says what is wrong, then what to do, then why the rule exists behind a disclosure › a rule breach: what is wrong names the rule, the count is the rules named, what to do follows, and the rationale is behind a disclosure 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 3
+
+      Array [
+    -   "bw-draft-what",
+    -   "bw-draft-todo",
+    -   "bw-draft-rationale",
+    +   "bw-draft-rules",
+    +   null,
+    +   null,
+      ]
+
+      537 |     const section = why(page);
+      538 |     // In order, after the heading: what is wrong, what to do, why the rule exists.
+    > 539 |     expect(await section.evaluate((el) => [...el.children].slice(1).map((c) => c.getAttribute("data-testid")))).toEqual(["bw-draft-what", "bw-draft-todo", "bw-draft-rationale"]);
+          |                                                                                                                 ^
+      540 |     const what = section.getByTestId("bw-draft-what");
+      541 |     await expect(what).toContainText("It breaks one of shadcn/ui’s rules");
+      542 |     const named = what.getByTestId("bw-draft-rule-1");
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:539:113
+
+    Error Context: test-results/composer-v6-close-B3-a-ref-ef488-nale-is-behind-a-disclosure-composer-experimental/error-context.md
+
+
+  2) [composer-experimental] › e2e/composer-v6b.spec.ts:205:1 › 3: a draft that breaks one of the design system's rules says which rule and what to do, with why the rule exists behind a disclosure; its id is only under Technical details 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "bw-draft-what"
+    Received: "bw-draft-rules"
+
+      219 |   const rule = why.getByTestId("bw-draft-rule-1").first();
+      220 |   await expect(rule).toBeVisible();
+    > 221 |   expect(await why.evaluate((el) => (el.querySelector("h3")?.nextElementSibling as HTMLElement | null)?.getAttribute("data-testid"))).toBe("bw-draft-what");
+          |                                                                                                                                       ^
+      222 |   await expect(rule).toHaveText("Button carries text");
+      223 |   const rationale = why.getByTestId("bw-draft-rationale");
+      224 |   await rationale.locator("summary").click();
+        at /home/user/v5/e2e/composer-v6b.spec.ts:221:135
+
+    Error Context: test-results/composer-v6b-3-a-draft-tha-3ff61-nly-under-Technical-details-composer-experimental/error-context.md
+
+
+[3/9] [composer-experimental] › e2e/composer-v6-close.spec.ts:559:3 › B3: a refusal says what is wrong, then what to do, then why the rule exists behind a disclosure › a drawing gap: a component the design system cannot draw is said as a gap, never as a rule the draft broke
+  3) [composer-experimental] › e2e/composer-v6-close.spec.ts:559:3 › B3: a refusal says what is wrong, then what to do, then why the rule exists behind a disclosure › a drawing gap: a component the design system cannot draw is said as a gap, never as a rule the draft broke 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('bw-draft-why').getByTestId('bw-draft-what')
+    Expected substring: "Breadcrumb"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('bw-draft-why').getByTestId('bw-draft-what')
+
+
+      567 |     const section = why(page);
+      568 |     const what = section.getByTestId("bw-draft-what");
+    > 569 |     await expect(what).toContainText("Breadcrumb");
+          |                        ^
+      570 |     await expect(what).toContainText("shadcn/ui can’t draw");
+      571 |     await expect(what).toContainText("not a rule");
+      572 |     expect(await section.innerText()).not.toMatch(/rules don’t allow|breaks|rules? (is|are) not met/);
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:569:24
+
+    Error Context: test-results/composer-v6-close-B3-a-ref-56dd3-r-as-a-rule-the-draft-broke-composer-experimental/error-context.md
+
+
+[4/9] [composer-experimental] › e2e/composer-v6-close.spec.ts:580:3 › B3: a refusal says what is wrong, then what to do, then why the rule exists behind a disclosure › an unsupported component: what the request needs and the design system does not have is said, with what to do
+  4) [composer-experimental] › e2e/composer-v6-close.spec.ts:580:3 › B3: a refusal says what is wrong, then what to do, then why the rule exists behind a disclosure › an unsupported component: what the request needs and the design system does not have is said, with what to do 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('bw-draft-why').getByTestId('bw-draft-what')
+    Expected substring: "a date-range picker"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('bw-draft-why').getByTestId('bw-draft-what')
+
+
+      587 |     const section = why(page);
+      588 |     const what = section.getByTestId("bw-draft-what");
+    > 589 |     await expect(what).toContainText("a date-range picker");
+          |                        ^
+      590 |     await expect(what).toContainText("shadcn/ui doesn’t have");
+      591 |     expect(await section.innerText()).not.toMatch(/\brule/i);
+      592 |     await expect(section.getByTestId("bw-draft-todo")).toContainText("Design system");
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:589:24
+
+    Error Context: test-results/composer-v6-close-B3-a-ref-bccdd-ave-is-said-with-what-to-do-composer-experimental/error-context.md
+
+
+[5/9] [composer-experimental] › e2e/composer-v6-close.spec.ts:620:3 › C1: a stage the keyboard cannot otherwise reach is a named tab stop › a tall kept screen with nothing to tab to: Tab reaches the stage, named after the step, and the keys scroll it to the end
+[6/9] [composer-experimental] › e2e/composer-v6-close.spec.ts:636:3 › C1: a stage the keyboard cannot otherwise reach is a named tab stop › where the stage has something to tab to, or does not scroll, it is not a tab stop: the tab order is unchanged
+[7/9] [composer-experimental] › e2e/composer-v6-close.spec.ts:667:5 › C2: Repository's two columns stack on a phone › at 390 px a section laid out as Repository's is one column, and the body does not scroll sideways
+[8/9] [composer-experimental] › e2e/composer-v6-close.spec.ts:667:5 › C2: Repository's two columns stack on a phone › at 320 px a section laid out as Repository's is one column, and the body does not scroll sideways
+[9/9] [composer-experimental] › e2e/composer-v6-close.spec.ts:667:5 › C2: Repository's two columns stack on a phone › at 1024 px a section laid out as Repository's keeps its two columns
+  4 failed
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:530:3 › B3: a refusal says what is wrong, then what to do, then why the rule exists behind a disclosure › a rule breach: what is wrong names the rule, the count is the rules named, what to do follows, and the rationale is behind a disclosure 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:559:3 › B3: a refusal says what is wrong, then what to do, then why the rule exists behind a disclosure › a drawing gap: a component the design system cannot draw is said as a gap, never as a rule the draft broke 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:580:3 › B3: a refusal says what is wrong, then what to do, then why the rule exists behind a disclosure › an unsupported component: what the request needs and the design system does not have is said, with what to do 
+    [composer-experimental] › e2e/composer-v6b.spec.ts:205:1 › 3: a draft that breaks one of the design system's rules says which rule and what to do, with why the rule exists behind a disclosure; its id is only under Technical details 
+  5 passed (25.2s)
+
+## B4
+
+Running 4 tests using 1 worker
+
+[1/4] [composer-experimental] › e2e/composer-v6-close.spec.ts:741:3 › B4: a toast never covers the Keep bar, the artboard, the Inspector, a bar at the foot or the focused control › 1440 x 900, a tall draft with the Keep bar stuck to the window's foot
+  1) [composer-experimental] › e2e/composer-v6-close.spec.ts:741:3 › B4: a toast never covers the Keep bar, the artboard, the Inspector, a bar at the foot or the focused control › 1440 x 900, a tall draft with the Keep bar stuck to the window's foot 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Object {}
+    + Object {
+    +   "inspector": 16043,
+    + }
+
+      750 |     const m = await toastCovers(page);
+      751 |     expect(m, "a toast is shown").not.toBeNull();
+    > 752 |     expect(m!.covers).toEqual({});
+          |                       ^
+      753 |   });
+      754 |
+      755 |   test("390 x 844, a short draft: the Keep bar follows the artboard, mid-window", async ({ page }) => {
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:752:23
+
+    Error Context: test-results/composer-v6-close-B4-a-toa-3a46e--stuck-to-the-window-s-foot-composer-experimental/error-context.md
+
+
+[2/4] [composer-experimental] › e2e/composer-v6-close.spec.ts:755:3 › B4: a toast never covers the Keep bar, the artboard, the Inspector, a bar at the foot or the focused control › 390 x 844, a short draft: the Keep bar follows the artboard, mid-window
+  2) [composer-experimental] › e2e/composer-v6-close.spec.ts:755:3 › B4: a toast never covers the Keep bar, the artboard, the Inspector, a bar at the foot or the focused control › 390 x 844, a short draft: the Keep bar follows the artboard, mid-window 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 6
+
+    - Object {}
+    + Object {
+    +   "focused build-turn-1": 16861,
+    +   "keep bar: Discard": 4299,
+    +   "keep bar: Keep screen": 3785,
+    +   "keep bar: Try again": 3178,
+    + }
+
+      763 |     await expect(page.getByTestId("toast")).toHaveCount(1);
+      764 |     const m = await toastCovers(page);
+    > 765 |     expect(m!.covers).toEqual({});
+          |                       ^
+      766 |   });
+      767 |
+      768 |   test("640 x 512, a short window: the Keep bar is not stuck, and the artboard's fields fill the window", async ({ page }) => {
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:765:23
+
+    Error Context: test-results/composer-v6-close-B4-a-toa-71bde-ows-the-artboard-mid-window-composer-experimental/error-context.md
+
+
+[3/4] [composer-experimental] › e2e/composer-v6-close.spec.ts:768:3 › B4: a toast never covers the Keep bar, the artboard, the Inspector, a bar at the foot or the focused control › 640 x 512, a short window: the Keep bar is not stuck, and the artboard's fields fill the window
+  3) [composer-experimental] › e2e/composer-v6-close.spec.ts:768:3 › B4: a toast never covers the Keep bar, the artboard, the Inspector, a bar at the foot or the focused control › 640 x 512, a short window: the Keep bar is not stuck, and the artboard's fields fill the window 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Object {}
+    + Object {
+    +   "artboard": 20111,
+    + }
+
+      776 |     await first.focus();
+      777 |     const m = await toastCovers(page);
+    > 778 |     expect(m!.covers).toEqual({});
+          |                       ^
+      779 |   });
+      780 |
+      781 |   test("390 x 844, a journey: the toast is lifted over the bar stuck to the window's foot, and moves off the focused control", async ({ page }) => {
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:778:23
+
+    Error Context: test-results/composer-v6-close-B4-a-toa-3ad2f-rd-s-fields-fill-the-window-composer-experimental/error-context.md
+
+
+[4/4] [composer-experimental] › e2e/composer-v6-close.spec.ts:781:3 › B4: a toast never covers the Keep bar, the artboard, the Inspector, a bar at the foot or the focused control › 390 x 844, a journey: the toast is lifted over the bar stuck to the window's foot, and moves off the focused control
+  4) [composer-experimental] › e2e/composer-v6-close.spec.ts:781:3 › B4: a toast never covers the Keep bar, the artboard, the Inspector, a bar at the foot or the focused control › 390 x 844, a journey: the toast is lifted over the bar stuck to the window's foot, and moves off the focused control 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByTestId('bw-examples').locator('summary')
+        - locator resolved to <summary>Examples from shadcn/ui (11)</summary>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        102 × waiting for element to be visible, enabled and stable
+            - element is not visible
+          - retrying click action
+            - waiting 500ms
+
+
+      785 |     // The project's own "Opened" toast is gone before the one this test is about.
+      786 |     await expect(page.getByTestId("toast")).toHaveCount(0, { timeout: 10_000 });
+    > 787 |     if ((await page.getByTestId("bw-examples").count()) && !(await page.getByTestId("bw-examples").evaluate((d) => (d as HTMLDetailsElement).open))) await page.getByTestId("bw-examples").locator("summary").click();
+          |                                                                                                                                                                                                               ^
+      788 |     await page.getByTestId("bw-example-ex.delete-account-confirmation").click();
+      789 |     await page.getByTestId("bw-use-in-journey").click();
+      790 |     await page.getByTestId("bw-use-confirm").click();
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:787:207
+
+    Error Context: test-results/composer-v6-close-B4-a-toa-6a7f0-ves-off-the-focused-control-composer-experimental/error-context.md
+
+
+  4 failed
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:741:3 › B4: a toast never covers the Keep bar, the artboard, the Inspector, a bar at the foot or the focused control › 1440 x 900, a tall draft with the Keep bar stuck to the window's foot 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:755:3 › B4: a toast never covers the Keep bar, the artboard, the Inspector, a bar at the foot or the focused control › 390 x 844, a short draft: the Keep bar follows the artboard, mid-window 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:768:3 › B4: a toast never covers the Keep bar, the artboard, the Inspector, a bar at the foot or the focused control › 640 x 512, a short window: the Keep bar is not stuck, and the artboard's fields fill the window 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:781:3 › B4: a toast never covers the Keep bar, the artboard, the Inspector, a bar at the foot or the focused control › 390 x 844, a journey: the toast is lifted over the bar stuck to the window's foot, and moves off the focused control 
+
+Running 1 test using 1 worker
+
+[1/1] [composer-experimental] › e2e/composer-v6-close.spec.ts:781:3 › B4: a toast never covers the Keep bar, the artboard, the Inspector, a bar at the foot or the focused control › 390 x 844, a journey: the toast is lifted over the bar stuck to the window's foot, and moves off the focused control
+  1) [composer-experimental] › e2e/composer-v6-close.spec.ts:781:3 › B4: a toast never covers the Keep bar, the artboard, the Inspector, a bar at the foot or the focused control › 390 x 844, a journey: the toast is lifted over the bar stuck to the window's foot, and moves off the focused control 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Object {}
+    + Object {
+    +   "dock": 27488,
+    + }
+
+      795 |     await expect(page.locator(".bw-dock").first()).toBeVisible();
+      796 |     let m = await toastCovers(page);
+    > 797 |     expect(m!.covers).toEqual({});
+          |                       ^
+      798 |     // The control at the window's foot takes focus: the toast is not over it.
+      799 |     await page.locator(".bw-dock button").first().focus();
+      800 |     m = await toastCovers(page);
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:797:23
+
+    Error Context: test-results/composer-v6-close-B4-a-toa-6a7f0-ves-off-the-focused-control-composer-experimental/error-context.md
+
+
+  1 failed
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:781:3 › B4: a toast never covers the Keep bar, the artboard, the Inspector, a bar at the foot or the focused control › 390 x 844, a journey: the toast is lifted over the bar stuck to the window's foot, and moves off the focused control 
+
+## B5, R1, R4, B6, R5, F, W (first run)
+
+Running 18 tests using 1 worker
+
+[1/18] [composer-experimental] › e2e/composer-v6-close.spec.ts:817:3 › B5: a kept screen's name is its own › the same request kept twice: the second is told apart, and stays so after a reload
+  1) [composer-experimental] › e2e/composer-v6-close.spec.ts:817:3 › B5: a kept screen's name is its own › the same request kept twice: the second is told apart, and stays so after a reload 
+
+    Error: kept names ["Expense report for approval","Expense report for approval"]
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 1
+
+      826 |     await expect.poll(() => keptNames(page, id).then((n) => n.length)).toBe(2);
+      827 |     const names = await keptNames(page, id);
+    > 828 |     expect(new Set(names).size, `kept names ${JSON.stringify(names)}`).toBe(2);
+          |                                                                        ^
+      829 |     await page.reload();
+      830 |     await expect(page.getByTestId("build-frame")).toBeVisible();
+      831 |     expect(await keptNames(page, id)).toEqual(names);
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:828:72
+
+    Error Context: test-results/composer-v6-close-B5-a-kep-d053e-and-stays-so-after-a-reload-composer-experimental/error-context.md
+
+
+[2/18] [composer-experimental] › e2e/composer-v6-close.spec.ts:834:3 › B5: a kept screen's name is its own › a blank name keeps the proposed name, not the request's words
+  2) [composer-experimental] › e2e/composer-v6-close.spec.ts:834:3 › B5: a kept screen's name is its own › a blank name keeps the proposed name, not the request's words 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   "Expense report for approval",
+    +   "a form to submit an expense report for approval",
+      ]
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      842 |     await page.getByTestId("bw-draft-name").fill("");
+      843 |     await page.getByTestId("build-accept-1").click();
+    > 844 |     await expect.poll(() => keptNames(page, id)).toEqual([proposed]);
+          |                                                  ^
+      845 |   });
+      846 |
+      847 |   test("a copy of an example is never offered the example's own name", async ({ page }) => {
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:844:50
+
+    Error Context: test-results/composer-v6-close-B5-a-kep-07d74-ame-not-the-request-s-words-composer-experimental/error-context.md
+
+
+[3/18] [composer-experimental] › e2e/composer-v6-close.spec.ts:847:3 › B5: a kept screen's name is its own › a copy of an example is never offered the example's own name
+  3) [composer-experimental] › e2e/composer-v6-close.spec.ts:847:3 › B5: a kept screen's name is its own › a copy of an example is never offered the example's own name 
+
+    Error: expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "Delete account confirmation"
+
+      856 |     const offered = page.locator('[data-testid="bw-mine-name"], [data-testid="bw-make-mine-name"]').first();
+      857 |     await expect(offered).toBeVisible();
+    > 858 |     expect(await offered.inputValue()).not.toBe(exampleName);
+          |                                            ^
+      859 |   });
+      860 | });
+      861 |
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:858:44
+
+    Error Context: test-results/composer-v6-close-B5-a-kep-da2ca-ered-the-example-s-own-name-composer-experimental/error-context.md
+
+
+[4/18] [composer-experimental] › e2e/composer-v6-close.spec.ts:863:3 › R1 and R4: a try keeps its number, and the selected try is shown › two tries that both pass are told apart on the stage, in the Inspector and in the list, after leaving Build and coming back
+  4) [composer-experimental] › e2e/composer-v6-close.spec.ts:863:3 › R1 and R4: a try keeps its number, and the selected try is shown › two tries that both pass are told apart on the stage, in the Inspector and in the list, after leaving Build and coming back 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('bw-draft-try')
+    Expected: "Try 2"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('bw-draft-try')
+
+
+      866 |     open();
+      867 |     await expect(page.locator('[data-testid="build-turn-2"]')).toHaveCount(1);
+    > 868 |     await expect(page.getByTestId("bw-draft-try")).toHaveText("Try 2");
+          |                                                    ^
+      869 |     await inspectorOpen(page);
+      870 |     await expect(page.getByTestId("bw-inspector")).toContainText("Try 2");
+      871 |     await page.getByTestId("nav-compositions").click();
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:868:52
+
+    Error Context: test-results/composer-v6-close-R1-and-R-f77ff-aving-Build-and-coming-back-composer-experimental/error-context.md
+
+
+[5/18] [composer-experimental] › e2e/composer-v6-close.spec.ts:881:3 › R1 and R4: a try keeps its number, and the selected try is shown › a change made from one of two same-named tries says which try it came from
+  5) [composer-experimental] › e2e/composer-v6-close.spec.ts:881:3 › R1 and R4: a try keeps its number, and the selected try is shown › a change made from one of two same-named tries says which try it came from 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('bw-inspector')
+    Expected pattern: /try 2/i
+    Received string:  "DraftNot kept · lost if you leave this projectYou asked to change itmake the amount field requiredA change to “Expense report for approval”.Made byClaude Haiku (hosted)PurposeStructured inputChecksPassed every one of shadcn/ui’s checks.When you keep itKeep it asPut it intoNo journeyAsk for a changeChange itMakes a new draft from this one and checks it again. This draft stays as it is.Technical detailsModelhosted-aiPurposestructured-inputChecksS1 PASSS2 PASSS3 PASS✓ Structurally valid✓ Uses only approved components✓ Follows your design-system rules✓ Renders in your design systemattempt 1: S1 PASSS2 PASSS3 PASSemit: A-gates reportedoutcome: passed1 model call (refine 1) · 1,000 input + 50 output tokens, provider-reported · first gated attempt 0.0 s · valid preview 0.1 s · emit 0.1 s · total 0.1 sfull-surface refinement (no block) · served by claude-haiku-4.5The id the screen is kept under. Leave it empty and one is made for you."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('bw-inspector')
+        - locator resolved to <aside tabindex="-1" id="«r12»-inspector" data-testid="bw-inspector" class="bw-panel bw-panel--inspector" aria-labelledby="«r12»-inspector-title">…</aside>
+        - unexpected value "DraftNot kept · lost if you leave this projectYou asked to change itmake the amount field requiredA change to “Expense report for approval”.Made byClaude Haiku (hosted)PurposeStructured inputChecksPassed every one of shadcn/ui’s checks.When you keep itKeep it asPut it intoNo journeyAsk for a changeChange itMakes a new draft from this one and checks it again. This draft stays as it is.Technical detailsModelhosted-aiPurposestructured-inputChecksS1 PASSS2 PASSS3 PASS✓ Structurally valid✓ Uses only approved components✓ Follows your design-system rules✓ Renders in your design systemattempt 1: S1 PASSS2 PASSS3 PASSemit: A-gates reportedoutcome: passed1 model call (refine 1) · 1,000 input + 50 output tokens, provider-reported · first gated attempt 0.0 s · valid preview 0.1 s · emit 0.1 s · total 0.1 sThe id the screen is kept under. Leave it empty and one is made for you."
+        13 × locator resolved to <aside tabindex="-1" id="«r12»-inspector" data-testid="bw-inspector" class="bw-panel bw-panel--inspector" aria-labelledby="«r12»-inspector-title">…</aside>
+           - unexpected value "DraftNot kept · lost if you leave this projectYou asked to change itmake the amount field requiredA change to “Expense report for approval”.Made byClaude Haiku (hosted)PurposeStructured inputChecksPassed every one of shadcn/ui’s checks.When you keep itKeep it asPut it intoNo journeyAsk for a changeChange itMakes a new draft from this one and checks it again. This draft stays as it is.Technical detailsModelhosted-aiPurposestructured-inputChecksS1 PASSS2 PASSS3 PASS✓ Structurally valid✓ Uses only approved components✓ Follows your design-system rules✓ Renders in your design systemattempt 1: S1 PASSS2 PASSS3 PASSemit: A-gates reportedoutcome: passed1 model call (refine 1) · 1,000 input + 50 output tokens, provider-reported · first gated attempt 0.0 s · valid preview 0.1 s · emit 0.1 s · total 0.1 sfull-surface refinement (no block) · served by claude-haiku-4.5The id the screen is kept under. Leave it empty and one is made for you."
+
+
+      890 |     await change.getByRole("button").last().click();
+      891 |     await expect(page.locator('[data-testid="build-turn-3"]')).toHaveCount(1);
+    > 892 |     await expect(page.getByTestId("bw-inspector")).toContainText(/try 2/i);
+          |                                                    ^
+      893 |   });
+      894 | });
+      895 |
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:892:52
+
+    Error Context: test-results/composer-v6-close-R1-and-R-325e0-says-which-try-it-came-from-composer-experimental/error-context.md
+
+
+[6/18] [composer-experimental] › e2e/composer-v6-close.spec.ts:899:3 › B6: Reuse starts a new composition from the screen's name and purpose, and claims nothing was carried › Start a new composition… opens New composition with the name and purpose filled in
+  6) [composer-experimental] › e2e/composer-v6-close.spec.ts:899:3 › B6: Reuse starts a new composition from the screen's name and purpose, and claims nothing was carried › Start a new composition… opens New composition with the name and purpose filled in 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('bw-reuse').getByTestId('bw-start-composition')
+    Expected: "Start a new composition…"
+    Received: "Start a composition from this screen…"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('bw-reuse').getByTestId('bw-start-composition')
+        14 × locator resolved to <button type="button" class="sh-btn" data-testid="bw-start-composition">Start a composition from this screen…</button>
+           - unexpected value "Start a composition from this screen…"
+
+
+      907 |     await inspectorOpen(page);
+      908 |     const reuse = page.getByTestId("bw-reuse");
+    > 909 |     await expect(reuse.getByTestId("bw-start-composition")).toHaveText("Start a new composition…");
+          |                                                             ^
+      910 |     await expect(reuse).not.toContainText("made reusable");
+      911 |     await reuse.getByTestId("bw-start-composition").click();
+      912 |     await expect(page.getByTestId("new-composition-name")).toHaveValue(name);
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:909:61
+
+    Error Context: test-results/composer-v6-close-B6-Reuse-405ea--name-and-purpose-filled-in-composer-experimental/error-context.md
+
+
+[7/18] [composer-experimental] › e2e/composer-v6-close.spec.ts:921:3 › R5: a retried first request keeps the plan it was made with › Try again makes no second planning call, though the planner would now read the request otherwise, and the draft keeps its purpose
+  7) [composer-experimental] › e2e/composer-v6-close.spec.ts:921:3 › R5: a retried first request keeps the plan it was made with › Try again makes no second planning call, though the planner would now read the request otherwise, and the draft keeps its purpose 
+
+    Error: planning calls
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 2
+
+      935 |     await expect.poll(() => generations(model)).toBe(before + 1);
+      936 |     await expect(page.locator('[data-testid="build-turn-2"]')).toHaveCount(1);
+    > 937 |     expect(plans(), "planning calls").toBe(1);
+          |                                       ^
+      938 |     await expect(purpose).toHaveText(first);
+      939 |   });
+      940 | });
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:937:39
+
+    Error Context: test-results/composer-v6-close-R5-a-ret-baa2f-the-draft-keeps-its-purpose-composer-experimental/error-context.md
+
+
+[8/18] [composer-experimental] › e2e/composer-v6-close.spec.ts:948:5 › F: the first visit leads with what the project can do › with a model, at 1440 px: describing a screen or a journey comes first, in view, with the examples after it
+  8) [composer-experimental] › e2e/composer-v6-close.spec.ts:948:5 › F: the first visit leads with what the project can do › with a model, at 1440 px: describing a screen or a journey comes first, in view, with the examples after it 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "bw-home-describe"
+    Received: null
+
+      952 |       await expect(page.getByTestId("bw-home")).toBeVisible();
+      953 |       const sections = await homeSections(page);
+    > 954 |       expect(sections[0]).toBe("bw-home-describe");
+          |                           ^
+      955 |       expect(sections).toContain("bw-home-examples");
+      956 |       await expect(page.getByTestId("bw-home-describe-open")).toBeInViewport();
+      957 |       await expect(page.getByTestId("bw-home-describe").getByTestId("bw-home-outline-open")).toBeInViewport();
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:954:27
+
+    Error Context: test-results/composer-v6-close-F-the-fi-f772f--with-the-examples-after-it-composer-experimental/error-context.md
+
+
+[9/18] [composer-experimental] › e2e/composer-v6-close.spec.ts:948:5 › F: the first visit leads with what the project can do › with a model, at 390 px: describing a screen or a journey comes first, in view, with the examples after it
+  9) [composer-experimental] › e2e/composer-v6-close.spec.ts:948:5 › F: the first visit leads with what the project can do › with a model, at 390 px: describing a screen or a journey comes first, in view, with the examples after it 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "bw-home-describe"
+    Received: null
+
+      952 |       await expect(page.getByTestId("bw-home")).toBeVisible();
+      953 |       const sections = await homeSections(page);
+    > 954 |       expect(sections[0]).toBe("bw-home-describe");
+          |                           ^
+      955 |       expect(sections).toContain("bw-home-examples");
+      956 |       await expect(page.getByTestId("bw-home-describe-open")).toBeInViewport();
+      957 |       await expect(page.getByTestId("bw-home-describe").getByTestId("bw-home-outline-open")).toBeInViewport();
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:954:27
+
+    Error Context: test-results/composer-v6-close-F-the-fi-663dc--with-the-examples-after-it-composer-experimental/error-context.md
+
+
+[10/18] [composer-experimental] › e2e/composer-v6-close.spec.ts:963:5 › F: the first visit leads with what the project can do › with no model, at 1440 px: the examples come first, then the journeys, with one short line saying why
+  10) [composer-experimental] › e2e/composer-v6-close.spec.ts:963:5 › F: the first visit leads with what the project can do › with no model, at 1440 px: the examples come first, then the journeys, with one short line saying why 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   "bw-home-examples",
+    +   null,
+        "bw-home-outline",
+      ]
+
+      967 |       await expect(page.getByTestId("bw-home")).toBeVisible();
+      968 |       const sections = await homeSections(page);
+    > 969 |       expect(sections.slice(0, 2)).toEqual(["bw-home-examples", "bw-home-outline"]);
+          |                                    ^
+      970 |       expect(sections).not.toContain("bw-home-describe");
+      971 |       await expect(page.getByTestId("build-starters").locator("li").first()).toBeInViewport();
+      972 |       const why = page.getByTestId("bw-home-no-model");
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:969:36
+
+    Error Context: test-results/composer-v6-close-F-the-fi-7fa4d-h-one-short-line-saying-why-composer-experimental/error-context.md
+
+
+[11/18] [composer-experimental] › e2e/composer-v6-close.spec.ts:963:5 › F: the first visit leads with what the project can do › with no model, at 390 px: the examples come first, then the journeys, with one short line saying why
+  11) [composer-experimental] › e2e/composer-v6-close.spec.ts:963:5 › F: the first visit leads with what the project can do › with no model, at 390 px: the examples come first, then the journeys, with one short line saying why 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   "bw-home-examples",
+    +   null,
+        "bw-home-outline",
+      ]
+
+      967 |       await expect(page.getByTestId("bw-home")).toBeVisible();
+      968 |       const sections = await homeSections(page);
+    > 969 |       expect(sections.slice(0, 2)).toEqual(["bw-home-examples", "bw-home-outline"]);
+          |                                    ^
+      970 |       expect(sections).not.toContain("bw-home-describe");
+      971 |       await expect(page.getByTestId("build-starters").locator("li").first()).toBeInViewport();
+      972 |       const why = page.getByTestId("bw-home-no-model");
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:969:36
+
+    Error Context: test-results/composer-v6-close-F-the-fi-89e21-h-one-short-line-saying-why-composer-experimental/error-context.md
+
+
+[12/18] [composer-experimental] › e2e/composer-v6-close.spec.ts:981:3 › W: wording and identity › W1: while a draft is being made, Draft it and another draft's Try again say why they wait
+  12) [composer-experimental] › e2e/composer-v6-close.spec.ts:981:3 › W: wording and identity › W1: while a draft is being made, Draft it and another draft's Try again say why they wait 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByTestId('bw-try-again')
+    Expected: "true"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" with timeout 5000ms
+      - waiting for getByTestId('bw-try-again')
+        14 × locator resolved to <button type="button" data-testid="bw-try-again" class="sh-btn sh-btn--quiet">Try again</button>
+           - unexpected value "null"
+
+
+      990 |     await listOpen(page);
+      991 |     await page.getByTestId("bw-unkept-1").click();
+    > 992 |     await expect(page.getByTestId("bw-try-again")).toHaveAttribute("aria-disabled", "true");
+          |                                                    ^
+      993 |     await expect(page.getByTestId("bw-try-again")).toHaveAccessibleDescription(/being made/);
+      994 |     await openNew(page, "screen");
+      995 |     await page.getByTestId("build-prompt").fill("a page that lists invoices");
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:992:52
+
+    Error Context: test-results/composer-v6-close-W-wordin-47265-Try-again-say-why-they-wait-composer-experimental/error-context.md
+
+
+[13/18] [composer-experimental] › e2e/composer-v6-close.spec.ts:1001:3 › W: wording and identity › W2: with a hosted model there, choosing Example replay says so, not that no model is connected
+  13) [composer-experimental] › e2e/composer-v6-close.spec.ts:1001:3 › W: wording and identity › W2: with a hosted model there, choosing Example replay says so, not that no model is connected 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('availability-build')
+    Expected substring: "Example replay is chosen"
+    Received string:    "No model is connected, so Build opens shadcn/ui’s closest example instead of making a screen from your words. Connect a local model in Settings"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('availability-build')
+        14 × locator resolved to <p class="bw-hint bw-new__nomodel" data-testid="availability-build">…</p>
+           - unexpected value "No model is connected, so Build opens shadcn/ui’s closest example instead of making a screen from your words. Connect a local model in Settings"
+
+
+      1005 |     await openNew(page, "screen");
+      1006 |     await page.getByTestId("build-model").selectOption("scripted");
+    > 1007 |     await expect(page.getByTestId("availability-build")).toContainText("Example replay is chosen");
+           |                                                          ^
+      1008 |     await expect(page.getByTestId("availability-build")).not.toContainText("No model is connected");
+      1009 |   });
+      1010 |
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:1007:58
+
+    Error Context: test-results/composer-v6-close-W-wordin-23df3--that-no-model-is-connected-composer-experimental/error-context.md
+
+
+[14/18] [composer-experimental] › e2e/composer-v6-close.spec.ts:1011:3 › W: wording and identity › W3: with no model, a journey written as a list of clauses is outlined as its steps, with nothing invented
+  14) [composer-experimental] › e2e/composer-v6-close.spec.ts:1011:3 › W: wording and identity › W3: with no model, a journey written as a list of clauses is outlined as its steps, with nothing invented 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  getByTestId('flow-plan-title-0')
+    Expected: "Sign up"
+    Received: "Sign up, verify email, choose a"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveValue" with timeout 5000ms
+      - waiting for getByTestId('flow-plan-title-0')
+        14 × locator resolved to <input aria-label="Step 1 title" data-testid="flow-plan-title-0" class="bw-input bw-ostep__title" value="Sign up, verify email, choose a"/>
+           - unexpected value "Sign up, verify email, choose a"
+
+
+      1017 |     await page.getByTestId("flow-plan-run").click();
+      1018 |     await expect(page.getByTestId("flow-plan-editor")).toBeVisible();
+    > 1019 |     await expect(page.getByTestId("flow-plan-title-0")).toHaveValue("Sign up");
+           |                                                         ^
+      1020 |     await expect(page.getByTestId("flow-plan-title-1")).toHaveValue("Verify email");
+      1021 |     await expect(page.getByTestId("flow-plan-title-2")).toHaveValue("Choose a plan");
+      1022 |     await expect(page.getByTestId("flow-plan-title-3")).toHaveCount(0);
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:1019:57
+
+    Error Context: test-results/composer-v6-close-W-wordin-1e516-steps-with-nothing-invented-composer-experimental/error-context.md
+
+
+[15/18] [composer-experimental] › e2e/composer-v6-close.spec.ts:1026:3 › W: wording and identity › W4: a journey step's draft is named after the step
+  15) [composer-experimental] › e2e/composer-v6-close.spec.ts:1026:3 › W: wording and identity › W4: a journey step's draft is named after the step 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByTestId('bw-stage-build')
+
+
+      1031 |     await listOpen(page);
+      1032 |     await page.getByTestId("bw-journey-flow.one").click();
+    > 1033 |     await page.getByTestId("bw-stage-build").click();
+           |                                              ^
+      1034 |     await page.getByTestId("build-run").click();
+      1035 |     await expect(page.locator('[data-testid^="build-turn-"]')).toHaveCount(1, { timeout: 10_000 });
+      1036 |     await listOpen(page);
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:1033:46
+
+    Error Context: test-results/composer-v6-close-W-wordin-c3d7b-aft-is-named-after-the-step-composer-experimental/error-context.md
+
+
+[16/18] [composer-experimental] › e2e/composer-v6-close.spec.ts:1042:3 › W: wording and identity › W5: with New… open over the first visit, no drawing starts behind it, and the drawing resumes once it closes
+  16) [composer-experimental] › e2e/composer-v6-close.spec.ts:1042:3 › W: wording and identity › W5: with New… open over the first visit, no drawing starts behind it, and the drawing resumes once it closes 
+
+    Error: some were still to draw when New… opened
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      1054 |     const started = later.filter((p, i) => at[i] !== "drawn" && at[i] !== "drawing" && (p === "drawing" || p === "drawn")).length;
+      1055 |     test.info().annotations.push({ type: "behind New…", description: `when opened ${JSON.stringify(at)}; 2.5 s later ${JSON.stringify(later)}` });
+    > 1056 |     expect(at.some((p) => p !== "drawn"), "some were still to draw when New… opened").toBe(true);
+           |                                                                                       ^
+      1057 |     expect(started, "drawings started behind New…").toBe(0);
+      1058 |     await page.getByTestId("build-new-cancel").click();
+      1059 |     await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:1056:87
+
+    Error Context: test-results/composer-v6-close-W-wordin-b5948-wing-resumes-once-it-closes-composer-experimental/error-context.md
+
+
+[17/18] [composer-experimental] › e2e/composer-v6-close.spec.ts:1063:3 › W: wording and identity › W6: Made by names the model that answered, where the reply says
+  17) [composer-experimental] › e2e/composer-v6-close.spec.ts:1063:3 › W: wording and identity › W6: Made by names the model that answered, where the reply says 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('bw-inspector').locator('section').filter({ has: getByRole('heading', { name: 'Made by', exact: true }) })
+    Expected substring: "claude-sonnet-4.5"
+    Received string:    "Made byClaude Haiku (hosted)"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('bw-inspector').locator('section').filter({ has: getByRole('heading', { name: 'Made by', exact: true }) })
+        14 × locator resolved to <section class="bw-field-group" aria-labelledby="«r12»-inspector-title-made">…</section>
+           - unexpected value "Made byClaude Haiku (hosted)"
+
+
+      1073 |     await inspectorOpen(page);
+      1074 |     const made = page.getByTestId("bw-inspector").locator("section").filter({ has: page.getByRole("heading", { name: "Made by", exact: true }) });
+    > 1075 |     await expect(made).toContainText("claude-sonnet-4.5");
+           |                        ^
+      1076 |     await expect(made).not.toContainText("Claude Haiku");
+      1077 |   });
+      1078 |
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:1075:24
+
+    Error Context: test-results/composer-v6-close-W-wordin-8de41-swered-where-the-reply-says-composer-experimental/error-context.md
+
+
+[18/18] [composer-experimental] › e2e/composer-v6-close.spec.ts:1079:3 › W: wording and identity › W7 (L4): pressing a dialog's opener or Cancel in Walk through says first that it doesn't move the journey on, not that it was not run
+  18) [composer-experimental] › e2e/composer-v6-close.spec.ts:1079:3 › W: wording and identity › W7 (L4): pressing a dialog's opener or Cancel in Walk through says first that it doesn't move the journey on, not that it was not run 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('bw-walk-note').locator('p')
+    Expected pattern: /^“Cancel” doesn’t move this journey on\./
+    Received string:  "Preview only, not run. “Cancel” doesn’t move this journey on."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('bw-walk-note').locator('p')
+        13 × locator resolved to <p>…</p>
+           - unexpected value "Preview only, not run. “Cancel” doesn’t move this journey on."
+
+
+      1091 |     await dialog.getByRole("button", { name: "Cancel" }).click();
+      1092 |     const note = page.getByTestId("bw-walk-note");
+    > 1093 |     await expect(note.locator("p")).toHaveText(/^“Cancel” doesn’t move this journey on\./);
+           |                                     ^
+      1094 |     await expect(note).not.toContainText("Preview only, not run");
+      1095 |   });
+      1096 | });
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:1093:37
+
+    Error Context: test-results/composer-v6-close-W-wordin-42c69--on-not-that-it-was-not-run-composer-experimental/error-context.md
+
+
+  18 failed
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:817:3 › B5: a kept screen's name is its own › the same request kept twice: the second is told apart, and stays so after a reload 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:834:3 › B5: a kept screen's name is its own › a blank name keeps the proposed name, not the request's words 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:847:3 › B5: a kept screen's name is its own › a copy of an example is never offered the example's own name 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:863:3 › R1 and R4: a try keeps its number, and the selected try is shown › two tries that both pass are told apart on the stage, in the Inspector and in the list, after leaving Build and coming back 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:881:3 › R1 and R4: a try keeps its number, and the selected try is shown › a change made from one of two same-named tries says which try it came from 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:899:3 › B6: Reuse starts a new composition from the screen's name and purpose, and claims nothing was carried › Start a new composition… opens New composition with the name and purpose filled in 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:921:3 › R5: a retried first request keeps the plan it was made with › Try again makes no second planning call, though the planner would now read the request otherwise, and the draft keeps its purpose 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:948:5 › F: the first visit leads with what the project can do › with a model, at 1440 px: describing a screen or a journey comes first, in view, with the examples after it 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:948:5 › F: the first visit leads with what the project can do › with a model, at 390 px: describing a screen or a journey comes first, in view, with the examples after it 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:963:5 › F: the first visit leads with what the project can do › with no model, at 1440 px: the examples come first, then the journeys, with one short line saying why 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:963:5 › F: the first visit leads with what the project can do › with no model, at 390 px: the examples come first, then the journeys, with one short line saying why 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:981:3 › W: wording and identity › W1: while a draft is being made, Draft it and another draft's Try again say why they wait 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:1001:3 › W: wording and identity › W2: with a hosted model there, choosing Example replay says so, not that no model is connected 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:1011:3 › W: wording and identity › W3: with no model, a journey written as a list of clauses is outlined as its steps, with nothing invented 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:1026:3 › W: wording and identity › W4: a journey step's draft is named after the step 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:1042:3 › W: wording and identity › W5: with New… open over the first visit, no drawing starts behind it, and the drawing resumes once it closes 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:1063:3 › W: wording and identity › W6: Made by names the model that answered, where the reply says 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:1079:3 › W: wording and identity › W7 (L4): pressing a dialog's opener or Cancel in Walk through says first that it doesn't move the journey on, not that it was not run 
+
+## W4 and W5, setup corrected
+
+Running 2 tests using 1 worker
+
+[1/2] [composer-experimental] › e2e/composer-v6-close.spec.ts:1026:3 › W: wording and identity › W4: a journey step's draft is named after the step
+  1) [composer-experimental] › e2e/composer-v6-close.spec.ts:1026:3 › W: wording and identity › W4: a journey step's draft is named after the step 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  getByTestId('bw-draft-name')
+    Expected: "The project"
+    Received: "Them the project they were invited to"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveValue" with timeout 5000ms
+      - waiting for getByTestId('bw-draft-name')
+        14 × locator resolved to <input maxlength="80" class="bw-input" data-testid="bw-draft-name" value="Them the project they were invited to"/>
+           - unexpected value "Them the project they were invited to"
+
+
+      1038 |     await page.locator('[data-testid^="bw-unkept-"]').first().click();
+      1039 |     await inspectorOpen(page);
+    > 1040 |     await expect(page.getByTestId("bw-draft-name")).toHaveValue("The project");
+           |                                                     ^
+      1041 |   });
+      1042 |
+      1043 |   test("W5: with New… open over the first visit, no drawing starts behind it, and the drawing resumes once it closes", async ({ page }) => {
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:1040:53
+
+    Error Context: test-results/composer-v6-close-W-wordin-c3d7b-aft-is-named-after-the-step-composer-experimental/error-context.md
+
+
+[2/2] [composer-experimental] › e2e/composer-v6-close.spec.ts:1043:3 › W: wording and identity › W5: with New… open over the first visit, no drawing starts behind it, and the drawing resumes once it closes
+  2) [composer-experimental] › e2e/composer-v6-close.spec.ts:1043:3 › W: wording and identity › W5: with New… open over the first visit, no drawing starts behind it, and the drawing resumes once it closes 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByTestId('nav-projects')
+
+
+       at v5.ts:33
+
+      31 | /** Start a project on a packaged design system, through the New project dialog. It opens on Build. Returns its id. */
+      32 | export async function newProject(page: Page, name: string, source: "shadcn" | "astryx" = "shadcn"): Promise<string> {
+    > 33 |   await page.getByTestId("nav-projects").click();
+         |                                          ^
+      34 |   await page.getByTestId("new-project-open").click();
+      35 |   await page.getByTestId("new-project-name").fill(name);
+      36 |   await page.getByTestId(`new-source-${source}`).click();
+        at newProject (/home/user/v5/e2e/v5.ts:33:42)
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:1047:11
+
+    Error Context: test-results/composer-v6-close-W-wordin-b5948-wing-resumes-once-it-closes-composer-experimental/error-context.md
+
+
+  2 failed
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:1026:3 › W: wording and identity › W4: a journey step's draft is named after the step 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:1043:3 › W: wording and identity › W5: with New… open over the first visit, no drawing starts behind it, and the drawing resumes once it closes 
+
+## W5, setup corrected again (start the project, a 390 x 700 window)
+
+Running 1 test using 1 worker
+
+[1/1] [composer-experimental] › e2e/composer-v6-close.spec.ts:1043:3 › W: wording and identity › W5: with New… open over the first visit, no drawing starts behind it, and the drawing resumes once it closes
+  1) [composer-experimental] › e2e/composer-v6-close.spec.ts:1043:3 › W: wording and identity › W5: with New… open over the first visit, no drawing starts behind it, and the drawing resumes once it closes 
+
+    Error: drawings started behind New…
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      1068 |     test.info().annotations.push({ type: "behind New…", description: `before ${JSON.stringify(before)}; with New… open ${JSON.stringify(behind)}` });
+      1069 |     expect(behind.filter((p, i) => before[i] === "far" && p !== "far").length, "the far ones came near behind New…").toBeGreaterThan(0);
+    > 1070 |     expect(started, "drawings started behind New…").toBe(0);
+           |                                                     ^
+      1071 |     await page.getByTestId("build-new-cancel").click();
+      1072 |     await expect
+      1073 |       .poll(async () => (await phases()).filter((p, i) => before[i] === "far" && p === "drawn").length, { timeout: 20_000 })
+        at /home/user/v5/e2e/composer-v6-close.spec.ts:1070:53
+
+    Error Context: test-results/composer-v6-close-W-wordin-b5948-wing-resumes-once-it-closes-composer-experimental/error-context.md
+
+
+  1 failed
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:1043:3 › W: wording and identity › W5: with New… open over the first visit, no drawing starts behind it, and the drawing resumes once it closes 

@@ -2,8 +2,9 @@
 
 The owner asked, at V6e's authorization ([ACCEPTANCE.md](ACCEPTANCE.md), section 12), for everything carried to the
 V6 close to be consolidated into one bounded plan, so that the close finishes V6 rather than opening another visual
-redesign. This is that plan. It is a plan only: nothing in it is implemented, and the close starts only on the
-owner's authorization.
+redesign. This is that plan. The owner authorized it at V6e's acceptance ([ACCEPTANCE.md](ACCEPTANCE.md), section 13)
+and decided the four questions of section 3 before implementation began. What the close did, item by item, is in
+[V6-CLOSE-RECORD.md](V6-CLOSE-RECORD.md).
 
 **What the close is.** Corrections to what V6a to V6e built, already approved in substance, plus the integrated
 regression, the final screens and the independent review the owner scheduled for the close.
@@ -86,20 +87,43 @@ Corrections found by the screens are batched before CI.
 
 ---
 
-## 3. Decisions for the owner
+## 3. The owner's decisions
 
-1. **One pull request or two.** Recommendation: **one**, "V6 close", with the four groups as separately identifiable
-   commits, one exact-head CI and the independent review at its end. Every item is a correction already approved in
-   substance, so a mid-point acceptance adds a CI cycle and a stop without a decision to make. The alternative is two:
-   A and C first (shared interaction code, product-owner acceptance), then B and D with the review.
-2. **WebKit.** This environment has Chromium only, and its Playwright must not be reinstalled to add WebKit; installing
-   tooling is not authorized. Recommendation: the close records R2 and the toolbar as **checked in Chromium only**, and
-   provides a short script of the R2 and B1 scenarios for a manual pass in Safari by the owner or at Pilot A's
-   preparation. Nothing is reported as verified in WebKit unless it was.
-3. **A screen-reader pass.** None is available here. Recommendation: the same as WebKit, a short VoiceOver script
-   (the step move, the Overview move, the toast, a refused draft, Walk through) for a manual pass, with the close
-   recording what was and was not heard.
-4. **The baselines' tolerance** (D1). Recommendation: keep 1.25 on the new counts, as above.
+Asked at V6e's checkpoint, decided at its acceptance (2026-12-11), and recorded here before any implementation.
+
+| # | Question | Decision |
+|---|---|---|
+| 1 | One pull request or two | **One consolidated pull request.** Groups A, B, C and D stay separately identifiable in its commit history. No intermediate acceptance unless a genuine architectural or product decision arises |
+| 2 | WebKit | **Chromium-only verification is accepted in this environment.** The close provides a concise manual Safari script covering R2, B1 and the relevant interaction scenarios. Actual Safari verification remains a **Pilot A readiness requirement**; nothing is reported as verified in WebKit |
+| 3 | A screen-reader pass | **A concise VoiceOver script.** Actual assistive-technology testing remains a **Pilot A readiness requirement**. Axe results and live-region text assertions are not presented as equivalent to screen-reader testing |
+| 4 | The baselines' tolerance | **The new measured baselines with the existing 1.25 tolerance.** The mounted-thumbnail counts stay exact; the calibrated timing method and the timing thresholds (1.35 and 2.1) are unchanged |
+
+**The owner's further directions for the close**, recorded with the decisions:
+
+- **A1 is an application correction.** The deferred focus move has caused enough test corrections and CI cycles: the
+  application changes, so that a deferred focus never overrides a more recent intentional interaction, selection,
+  navigation or editing operation. Compensating waits are removed where genuinely obsolete; waits that express a real
+  application readiness stay; no assertion is weakened.
+- **Draft arrivals and retries** keep the designer's active document, typed text, selection, scroll position and
+  editing context. The remaining M1 refinements are implemented as specified, without a version-history system.
+- **The first visit (F)** finally answers the owner's original concern that Composer's landing was dated, uninviting
+  and confusing: with a model, describing a screen or journey is the dominant start; without one, examples and journey
+  starting points that work lead; examples stay in both; the primary way to create is immediately found, phones
+  included; limitations are explained briefly and in context; example replay is never implied to be live generation.
+  Composer should read as a creative application with governance underneath, not a governance application with
+  creativity added.
+- **Reuse stays honest;** the conversion stays deferred.
+- **Overlays:** notices, announcements, sticky bars, dialogs, sheets and the Keep bar never obscure actionable content
+  or interrupt active work. Target sizes and focus visibility are never traded for less chrome.
+- **D:** every V6 destination at the specified widths in both appearances, including first visits, creative work, long
+  journeys, refused and unavailable states, Design system, Compositions, Playground, Agents and connected Publish,
+  reviewed as one product. Focused failing-first tests; visual corrections batched before pushing; one final full local
+  run; one exact-head CI unless a genuine failure needs a fix; no CI run only for documentation or the performance
+  watch.
+- **The checkpoint:** the close's own draft pull request with closure against every item here, green exact-head CI,
+  the final screens, the new baselines, the three artifacts verified, the Safari and VoiceOver scripts, the remaining
+  limitations and Pilot A readiness requirements, and an account of any criterion not met. Then a stop for the final
+  independent review and the owner's acceptance; the close is not merged before that review.
 
 ---
 

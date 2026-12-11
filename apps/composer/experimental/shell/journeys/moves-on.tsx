@@ -16,6 +16,7 @@
 import { useRef } from "react";
 import type { FlowStep } from "@dspack-studio/composer-core";
 import { nameInWords, quoted, removeStaleName, toggleMovesOn, unableSentence, wireframedSentence, type MovesOn } from "./model";
+import { focusLater } from "../focus-later";
 
 export function MovesOnField({ step, number, total, moves, titleId, onSave }: { step: FlowStep; number: number; total: number; moves: MovesOn | null; titleId: string; onSave: (patch: Partial<FlowStep>) => Promise<void> }) {
   const heading = useRef<HTMLHeadingElement>(null);
@@ -65,7 +66,7 @@ export function MovesOnField({ step, number, total, moves, titleId, onSave }: { 
               aria-label={`Remove ${quoted(row.words)}`}
               onClick={async () => {
                 await save(removeStaleName(step.advanceOn, row.name));
-                requestAnimationFrame(() => heading.current?.focus());
+                focusLater(() => heading.current, { frames: 1 });
               }}
             >
               Remove
@@ -83,7 +84,7 @@ export function MovesOnField({ step, number, total, moves, titleId, onSave }: { 
               aria-label={`Remove “${words}”`}
               onClick={async () => {
                 await save(removeStaleName(step.advanceOn, name));
-                requestAnimationFrame(() => heading.current?.focus());
+                focusLater(() => heading.current, { frames: 1 });
               }}
             >
               Remove

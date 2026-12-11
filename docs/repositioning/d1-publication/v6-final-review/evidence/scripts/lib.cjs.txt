@@ -1,0 +1,52 @@
+// Shared helper for the V6 final review's probes (from the M1 review's lib). A fresh browser context per run; my own fixtures and my own synthetic model, never a paid call. o.fresh leaves the profile untouched: nothing is dismissed for the person.
+const { chromium } = require('playwright'); const fs = require('fs');
+const W = '/tmp/claude-0/s/849537705084/scratchpad/r18';
+const PORT = { exp: 3731, base: 3732, def: 3733, local: 3734 };
+const DISMISSED = JSON.stringify({ schema: 'composer.experimental.workspace/onboarding', version: 1, data: { dismissed: true } });
+const EX = n => JSON.parse(fs.readFileSync(W + '/contracts/' + n + '.json', 'utf8')).examples;
+const surfaceOf = (id, src = 'shadcn') => structuredClone(EX(src).find(e => e.id === id).surface);
+const screen = (from, id, name, src = 'shadcn') => { const b = EX(src).find(e => e.id === from); if (!b) throw new Error('no ' + from); return { ...b, id, name, prompt: String(b.prompt ?? name) }; };
+// The synthetic model: /api/propose answers a plan, then whatever next() says. Nothing leaves this machine.
+const ok = (json, model = 'claude-haiku-4.5') => ({ status: 200, body: { json, raw: JSON.stringify(json), model, usage: { inputTokens: 1000, outputTokens: 50 }, calls: [{ inputTokens: 1000, outputTokens: 50, outcome: 'ok', durationMs: 400 }] } });
+const down = () => ({ status: 502, body: { error: 'provider-unavailable', cause: 'provider', message: 'The shared generation gateway is busy right now.', usage: null, calls: [{ inputTokens: null, outputTokens: null, outcome: 'provider-error', durationMs: 45000 }] } });
+async function open(o = {}) {
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: o.w || 1440, height: o.h || 900 }, deviceScaleFactor: o.dsf || 1, reducedMotion: o.motion ? 'no-preference' : 'reduce', colorScheme: o.scheme || 'dark', hasTouch: !!o.touch });
+  const page = await ctx.newPage(); const log = []; const seen = [];
+  page.on('console', m => { if (m.type() === 'error' && !/ERR_CONNECTION_REFUSED|503|502|Failed to load resource/.test(m.text())) log.push('console ' + m.text().slice(0, 300)); });
+  page.on('pageerror', e => log.push('pageerror ' + e.message.slice(0, 300)));
+  await page.route('**/api/**', r => r.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"unavailable"}' }));
+  await page.route('**/api/models', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ models: o.models || ['scripted'] }) }));
+  const model = { intent: 'structured-input', next: () => ok(surfaceOf('ex.expense-report-form')), plan: null, delay: 0, hold: null, gate() { let open; this.hold = new Promise(r => (open = r)); return () => { this.hold = null; open(); }; }, calls: seen, flow: () => ok({ name: 'Bring a new teammate in', steps: [{ title: 'Invite the teammate', goal: 'a dialog to invite a teammate by email with a role', intent: 'overlay-task' }, { title: 'Choose notifications', goal: 'settings for which notifications the teammate gets', intent: 'preference-settings' }, { title: 'Pick a plan', goal: 'compare three pricing plans and choose one', intent: 'record-collection' }] }) };
+  if (o.model) await page.route('**/api/propose', async r => {
+    const body = JSON.parse(r.request().postData() ?? '{}'); const generation = '$defs' in (body.jsonSchema ?? {});
+    seen.push({ messages: body.messages, intentHint: body.intent ?? body.intentId ?? null, bodyKeys: Object.keys(body), generation, keys: Object.keys(body), system: String(body.system ?? '').slice(0, 200), prompt: JSON.stringify(body.messages ?? body.prompt ?? '').slice(0, 4000), schemaKeys: Object.keys(body.jsonSchema?.properties ?? {}) });
+    const isFlow = !!body.jsonSchema?.properties?.steps;
+    const reply = generation ? model.next(body) : isFlow ? model.flow(body) : (model.plan ? model.plan(body) : ok({ intent: model.intent, feasible: true, restated: `A ${model.intent} surface.`, reason: 'it fits', block: null, blockReason: 'nothing fits' }));
+    if (generation && model.hold) await model.hold;
+    if (model.delay) await new Promise(res => setTimeout(res, model.delay));
+    return r.fulfill({ status: reply.status, contentType: 'application/json', body: JSON.stringify(reply.body) }).catch(() => {});
+  });
+  if (o.dismiss !== false && !o.fresh) await page.addInitScript(v => { if (!localStorage.getItem('composer.experimental.workspace.onboarding')) localStorage.setItem('composer.experimental.workspace.onboarding', v); }, DISMISSED);
+  if (o.a2ui === '1.0') await page.addInitScript(() => sessionStorage.setItem('composer.experimental.workspace.a2uiVersion', '1.0'));
+  if (o.light) await page.addInitScript(() => { try { localStorage.setItem('composer.appearance.v1', 'neutral-light'); localStorage.setItem('composer.experimental.workspace.appearance', JSON.stringify({ schema: 'composer.experimental.workspace/appearance', version: 1, data: { base: 'neutral-light', custom: { scheme: 'light', surfaceHue: 'sky', tint: 'whisper', depth: 'dim', warmth: 'neutral', contrast: 'standard', accentHue: 'teal', chroma: 'clear', presence: 'balance', weight: 'medium', elevation: 'soft' }, workspace: { density: 'comfortable', textScale: 'standard', labelCase: 'sentence', display: 'brand', surround: 'workspace' } } })); } catch {} });
+  await page.goto('http://localhost:' + PORT[o.build || 'exp'] + '/', { waitUntil: 'networkidle' });
+  await page.waitForFunction(() => document.querySelector('[data-testid=app-bar]')?.getAttribute('data-settled') === 'true', null, { timeout: 30000 }).catch(() => {});
+  const T = id => page.getByTestId(id);
+  const shot = (name, a = {}) => page.screenshot({ path: W + '/shots/' + name, ...(name.endsWith('.jpg') ? { type: 'jpeg', quality: 80 } : {}), ...a });
+  return { browser, ctx, page, T, shot, log, model, close: () => browser.close() };
+}
+async function run(o, fn) { const s = await open(o); try { await fn(s); } catch (e) { console.log('ERR', String(e.stack || e).slice(0, 1200)); try { await s.shot('error-' + Date.now() + '.png'); } catch {} } finally { if (s.log.length) console.log('LOG', [...new Set(s.log)].slice(0, 8).join(' || ')); await s.close(); } }
+async function newProject(s, name, source = 'shadcn') {
+  await s.T('nav-projects').click(); await s.T('new-project-open').click(); await s.T('new-project-name').fill(name); await s.T('new-source-' + source).click(); await s.T('new-project-create').click();
+  await s.T('build-frame').waitFor();
+  return s.page.evaluate(n => JSON.parse(localStorage.getItem('composer.projects.v1') ?? '[]').filter(p => p.name === n).at(-1)?.id, name);
+}
+async function seed(s, id, { screens, flows }) {
+  await s.page.evaluate(({ id, screens, flows }) => { if (screens) localStorage.setItem('composer.project.examples.' + id, JSON.stringify(screens)); if (flows) localStorage.setItem('composer.project.flows.' + id, JSON.stringify(flows)); }, { id, screens, flows });
+  await s.page.reload({ waitUntil: 'networkidle' }); await s.T('build-frame').waitFor(); await s.page.waitForTimeout(600);
+}
+const focus = page => page.evaluate(() => { const a = document.activeElement; if (!a) return 'none'; const r = a.getBoundingClientRect(); return (a.closest('[data-testid]')?.getAttribute('data-testid') || a.tagName) + ' <' + a.tagName.toLowerCase() + '> "' + (a.getAttribute('aria-label') || a.textContent || '').trim().slice(0, 40) + '" top=' + Math.round(r.top) + ' bottom=' + Math.round(r.bottom) + ' vh=' + innerHeight; });
+const sideways = page => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+const text = async (loc) => (await loc.innerText().catch(() => '(absent)')).replace(/\s+/g, ' ').trim();
+module.exports = { open, run, newProject, seed, screen, surfaceOf, EX, ok, down, focus, sideways, text, W, PORT };

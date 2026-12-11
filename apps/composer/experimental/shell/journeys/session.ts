@@ -10,8 +10,11 @@
  * - **The steps an outline filled with a suggested example** (section 4), so their cards say "Suggested example" for
  *   the rest of the session. After a reload they are examples in a journey, and say "Example".
  * - **Whether the last New… was for a screen or a journey.**
+ * - **What Try again knows about each draft** (V6 close R1): which try it is, the draft a try repeats until it settles,
+ *   what a try that failed left to say, a try that is ready, and where each draft goes when kept. It is kept per project
+ *   here, beside the draft, not in Build's page, so leaving Build and coming back finds the same tries.
  */
-import { useSyncExternalStore } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 const listeners = new Set<() => void>();
 let version = 0;
@@ -66,6 +69,20 @@ export function setDraftName(projectId: string | null | undefined, turnId: numbe
   changed();
 }
 
+/**
+ * B5: the name Composer proposed for a draft, when it was not made from the draft's own request: a change's or a try's
+ * draft inherits the name of the draft it came from, and a journey step's draft is named after the step. It is also the
+ * draft's name until the designer changes it, and the name a draft keeps when its name is left blank.
+ */
+const proposals = new Map<string, string>();
+export function proposeDraftName(projectId: string | null | undefined, turnId: number, name: string): void {
+  proposals.set(draftKey(projectId, turnId), name);
+  setDraftName(projectId, turnId, name);
+}
+export function proposedName(projectId: string | null | undefined, turnId: number): string | undefined {
+  return proposals.get(draftKey(projectId, turnId));
+}
+
 /* ------------------------------------------- suggested examples ------------------------------------------- */
 
 const suggested = new Set<string>();
@@ -83,4 +100,40 @@ export function isSuggested(projectId: string | null | undefined, flowId: string
 /** A step whose example was changed or replaced is no longer a suggestion. */
 export function unmarkSuggested(projectId: string | null | undefined, flowId: string, stepId: string): void {
   if (suggested.delete(stepKey(projectId, flowId, stepId))) changed();
+}
+
+/* ------------------------------------------------ tries ------------------------------------------------ */
+
+const held = new Map<string, unknown>();
+const heldKey = (projectId: string | null | undefined, name: string) => `${key(projectId)}::${name}`;
+
+/**
+ * State kept for the session per project, read and set like `useState`. A change re-renders every reader. Updates apply
+ * at once, in order, so two functional updates in one event both see the one before.
+ */
+export function useDraftState<T>(projectId: string | null | undefined, name: string, init: () => T): [T, (next: T | ((prev: T) => T)) => void] {
+  useSessionVersion();
+  const k = heldKey(projectId, name);
+  if (!held.has(k)) held.set(k, init());
+  const value = held.get(k) as T;
+  const set = useCallback(
+    (next: T | ((prev: T) => T)) => {
+      const prev = (held.has(k) ? held.get(k) : init()) as T;
+      const value = typeof next === "function" ? (next as (prev: T) => T)(prev) : next;
+      if (Object.is(value, prev)) return;
+      held.set(k, value);
+      changed();
+    },
+    // `init` only seeds a store that is not there yet.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [k],
+  );
+  return [value, set];
+}
+
+/** A mutable box kept for the session per project, like `useRef`; setting it re-renders nothing. */
+export function draftRef<T>(projectId: string | null | undefined, name: string, init: () => T): { current: T } {
+  const k = heldKey(projectId, `ref:${name}`);
+  if (!held.has(k)) held.set(k, { current: init() });
+  return held.get(k) as { current: T };
 }

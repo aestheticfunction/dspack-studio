@@ -111,16 +111,22 @@ export function placeView(view: string): string {
 
 /**
  * V6b (V6.0 section 5): a screen's Reuse section starts a composition from it. Compositions reads this once when it
- * opens and opens New composition, from the screen's block where it has one: V4.1's bridge, moved into Reuse.
+ * opens and opens New composition, from the screen's block where it has one: V4.1's bridge, moved into Reuse. B6: the
+ * screen's name and purpose go with it, so a blank start is filled in with them; nothing else of the screen does.
  */
-let compositionFrom: string | null = null;
-export function startCompositionFrom(screenId: string): void {
-  compositionFrom = screenId;
+export interface CompositionStart {
+  screenId: string;
+  name: string;
+  purpose: string;
 }
-export function takeCompositionStart(): string | null {
-  const id = compositionFrom;
+let compositionFrom: CompositionStart | null = null;
+export function startCompositionFrom(start: CompositionStart): void {
+  compositionFrom = start;
+}
+export function takeCompositionStart(): CompositionStart | null {
+  const start = compositionFrom;
   compositionFrom = null;
-  return id;
+  return start;
 }
 
 /**

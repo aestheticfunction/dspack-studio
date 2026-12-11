@@ -26,6 +26,7 @@ import { ScreenPicker } from "./picker";
 import type { Screens } from "./screens";
 import { markSuggested } from "./session";
 import { closeExample, type Candidate } from "./suggest";
+import { focusLater } from "../focus-later";
 
 /** An outline step, with the screen the designer chose for it: an id, `null` to leave it waiting, or none chosen. */
 type OutlineStep = FlowPlan["steps"][number] & { chosen?: string | null };
@@ -209,7 +210,11 @@ export function OutlineStage({ system, screens, registryId, makesDrafts, uniqueN
                     >
                       Change…
                     </button>
-                    <button type="button" className="sh-btn sh-btn--quiet" aria-label={`Leave step ${i + 1} waiting`} onClick={() => patch(i, { chosen: null })} disabled={busy} data-testid={`flow-plan-wait-${i}`}>
+                    <button type="button" className="sh-btn sh-btn--quiet" aria-label={`Leave step ${i + 1} waiting`} onClick={() => {
+                        patch(i, { chosen: null });
+                        // The button leaves with the pick; focus goes to the step's Choose a screen… (V6 close, A5).
+                        focusLater(() => pickButtons.current[i], { frames: 1 });
+                      }} disabled={busy} data-testid={`flow-plan-wait-${i}`}>
                       Leave it waiting
                     </button>
                   </>
@@ -275,12 +280,12 @@ export function OutlineStage({ system, screens, registryId, makesDrafts, uniqueN
             const at = picking;
             setPicking(null);
             patch(at, { chosen: id });
-            requestAnimationFrame(() => pickButtons.current[at]?.focus());
+            focusLater(() => pickButtons.current[at], { frames: 1 });
           }}
           onCancel={() => {
             const at = picking;
             setPicking(null);
-            requestAnimationFrame(() => pickButtons.current[at]?.focus());
+            focusLater(() => pickButtons.current[at], { frames: 1 });
           }}
         />
       )}
