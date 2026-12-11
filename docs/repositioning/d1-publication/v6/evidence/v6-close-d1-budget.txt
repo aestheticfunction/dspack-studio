@@ -1,0 +1,17 @@
+# V6 close, D1: the V5 budget test (e2e/composer-v5-drawing.spec.ts, criterion 11) on the close's experimental build
+# (group B committed, a21553d), before its baselines were changed. Its counts become the new stage-element baselines;
+# the 1.25 tolerance, the exact mounted counts, the timing limits (strip 1.35, Overview 2.1) and the method are unchanged.
+# The same counts were measured on V6e's merge in CI (row 7 of the performance watch, V6.0.md section 16).
+#
+# Gate before: stage elements at most 1,320 / 1,696 / 1,403 / 2,367 (V5's baselines x 1.25).
+# Gate after:  stage elements at most 663 / 1,038 / 747 / 1,710 (these counts x 1.25).
+# Command: npx playwright test -c playwright.composer-experimental.config.ts --project composer-experimental --reporter=line --trace off --workers 1 e2e/composer-v5-drawing.spec.ts -g "stay within the budget"
+
+
+Running 1 test using 1 worker
+
+[1/1] [composer-experimental] › e2e/composer-v5-drawing.spec.ts:206:3 › V5-5: the budget for long journeys › 11: on the strip and Overview, a twelve-step Astryx journey and a twenty-step one stay within the budget
+[composer-experimental] › e2e/composer-v5-drawing.spec.ts:206:3 › V5-5: the budget for long journeys › 11: on the strip and Overview, a twelve-step Astryx journey and a twenty-step one stay within the budget
+V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":531},"overview":{"mounted":12,"stageElements":831}},"20":{"strip":{"mounted":6,"stageElements":598},"overview":{"mounted":20,"stageElements":1368}}},"medians":{"12":{"strip":53.049999999813735,"overview":283.60000000009313},"20":{"strip":56,"overview":451.25}},"ratio":{"strip":1.0556079170630843,"overview":1.5911495063464451}}
+
+  1 passed (58.2s)
