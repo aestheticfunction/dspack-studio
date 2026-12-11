@@ -521,8 +521,35 @@ close itself, F2, C5c, structured provenance, the conversion, save and restore, 
 The owner accepted V6e at `850db47d905a5c514b26654777c6ff3513f342ed`, exact-head CI run 48665285319, with the documented
 departures from V6.0 and the implementation of O5, and no further independent review at this checkpoint.
 
-**The merge.** #184 merged by merge commit `ed8c481930110d7276941330a884d2a3412465d4`. Its verification on `main` and in
-production follows below.
+**The merge.** #184 merged by merge commit `ed8c481930110d7276941330a884d2a3412465d4`, whose tree equals the accepted
+head's.
+
+**Main CI on the merge commit** (run [48692860678](https://github.com/aestheticfunction/dspack-studio/actions/runs/48692860678); excerpt in [evidence/v6e-merge-main-ci.txt](evidence/v6e-merge-main-ci.txt)):
+
+| Job | Result |
+|---|---|
+| `test` | Succeeded, none flaky. Composer's unit tests 1,277; the authority 418 passed, 3 skipped; composer-core 949. The replay suite 109 passed, 4 skipped; the smoke configuration (the default build) 81 of 81; agent mode 82; the experimental suite 749 passed, 3 skipped; the local demonstration 59. `check-default-artifact`: "30 files clean of 98 markers"; the isolation step: the local-only artifact carries all four runner markers, the deployable experimental artifact none |
+| `protocol-p0` | Succeeded |
+| `production-hosted-ai-off` | Succeeded |
+| Workers Builds (`dspack-studio-composer`) | Succeeded |
+| The V5 budget | Counts exactly 6 / 12 and 6 / 20 mounted; stage elements 531 / 831 and 598 / 1,368. Strip **1.06** and Overview **1.56**, both inside their watch ranges: row 7 of the performance watch ([V6.0.md](V6.0.md), section 16). Nothing recalibrated |
+
+**Production.** The normal automatic deployment of the default Composer. Every check was read-only; nothing was changed
+in Cloudflare.
+
+| Check | Result |
+|---|---|
+| Deployment | One new deployment, `7f0be3c7-7a97-439d-8488-e78b6e18e2de` (2026-12-11 01:48 UTC), serving version `2fb7abe4-d824-446d-aea3-3b4d6a622c55` at 100%, triggered by its upload. The previous, `f51ba328`, was V6d's ([evidence/v6e-merge-production-cloudflare.txt](evidence/v6e-merge-production-cloudflare.txt)) |
+| `HOSTED_AI` | `"off"` (plain text) on the active version, as is `BETA_OPERATOR_LOG` |
+| Hosted generation | Unavailable: `/api/models` answers `{"models":["scripted"]}` |
+| What production serves | The page and every file it loads (16, counting its six preloaded fonts), compared with a default build of the merge commit's tree, built in a separate clean worktree ([evidence/v6e-merge-production-served.txt](evidence/v6e-merge-production-served.txt)). 13 byte-identical; the page differs by its per-build ids and the names of two chunks, which are the files production has served since #182's merge: the build-dependent difference recorded since D1.1b. V6e changed only the experimental and local-only builds |
+| Default artifact | "30 files clean of 98 markers" on the default build; "16 files clean of 98 markers" over the files production serves |
+| Local-only artifact | CI's isolation step on the merge commit, as above. The local demonstration passed 59 of 59. The local-only artifact is never deployed |
+| Existing production corrections | F1's containment and #178's dialog and button rendering specs, read-only against the deployed site: 17 of 17 ([evidence/v6e-merge-production-corrections.txt](evidence/v6e-merge-production-corrections.txt)) |
+| Production smoke | 31 passed, 1 failed: the clean-load test, with the Cloudflare Web Analytics beacon's `net::ERR_TUNNEL_CONNECTION_FAILED`, which this session's egress proxy refuses ([evidence/v6e-merge-production-smoke.txt](evidence/v6e-merge-production-smoke.txt)). The accepted environmental exception ([../d11b/ACCEPTANCE.md](../d11b/ACCEPTANCE.md), section 3); nothing was widened to hide it |
+| No authority | No authority Worker (the scripts are `af-site`, `dspack-studio`, `dspack-studio-composer` and `regular-superhero`), no D1 database, no authority Durable Object namespace (the one namespace is `af-site`'s), no Workers route. The active version's bindings are `AI`, `ASSETS`, `BETA_OPERATOR_LOG`, `HOSTED_AI` and `PROPOSE_RATE_LIMIT` |
+
+The experimental workspace was not activated publicly, and no authority was deployed.
 
 **The V6 close, authorized** after the integration is verified: the bounded plan in [V6-CLOSE.md](V6-CLOSE.md), in its
 sequence, beginning with A1. The owner's four decisions, recorded in that plan's section 3 before implementation:
