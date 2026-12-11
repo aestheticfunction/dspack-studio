@@ -1,0 +1,34 @@
+
+== a draft, Keep, and a journey step at A2UI 0.9.1 (default)
+   draft drawn: {"inputs":4,"buttons":" /  /  / Save draft / Submit for approval","labels":7,"text":452}
+   Inspector says: Checks Passed every one of shadcn/ui’s checks. When you keep it Kee
+   kept: title "Expense report"; version shown anywhere: 
+   axe: clean
+
+== a draft, Keep, and a journey step at A2UI 1.0
+   draft drawn: {"inputs":4,"buttons":" /  /  / Save draft / Submit for approval","labels":7,"text":452}
+   Inspector says: Checks Passed every one of shadcn/ui’s checks. When you keep it Kee
+   kept: title "Expense report"; version shown anywhere: 
+   axe: clean
+
+== controls under 24 px
+   Build first visit: 1× button#starter-ex.invite-teammates-* 225×21 "Invite teammates dialo" inArtboard=false
+      1× button#starter-ex.expense-report-* 225×21 "Expense report submiss" inArtboard=false
+      1× button#starter-ex.order-detail-* 225×21 "Customer order detail" inArtboard=false
+      1× button#starter-ex.support-ticket-* 225×21 "Support ticket queue" inArtboard=false
+      1× button#starter-ex.notification-* 225×21 "Notification preferenc" inArtboard=false
+      1× button#starter-ex.project-workspace-* 225×21 "Project workspace pane" inArtboard=false
+      1× button#starter-ex.customer-context-* 225×21 "Customer context side " inArtboard=false
+      1× button#starter-ex.import-run-* 225×21 "Import run status" inArtboard=false
+   Design system: 1× button#ds-open-catalog-* 142×21 "Open the catalog table" inArtboard=false
+      1× button#ds-open-rule-* 126×21 "Open the rule editor" inArtboard=false
+      1× button#ds-open-* 110×21 "Open the mapper" inArtboard=false
+      1× button.ds-card__open 198×21 "Button" inArtboard=false
+      1× button.ds-card__open 198×21 "Alert Dialog" inArtboard=false
+      1× button.ds-card__open 198×21 "Dialog" inArtboard=false
+      1× button.ds-card__open 198×21 "Card" inArtboard=false
+      1× button.ds-card__open 198×21 "Input" inArtboard=false
+
+== Playground at exp: axe heading-order(moderate) div[data-testid="pg-task-reserve-hotel"] > h3; headings H2:Conversation | H1:Choose a task | H3:Reserve a hotel | H3:Convert an estimat | H2:Inspector
+
+== Playground at base: axe heading-order(moderate) div[data-testid="pg-task-reserve-hotel"] > h3; headings H2:Conversation | H1:Choose a task | H3:Reserve a hotel | H3:Convert an estimat | H2:Inspector

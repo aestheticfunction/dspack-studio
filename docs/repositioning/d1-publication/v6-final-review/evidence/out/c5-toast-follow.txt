@@ -1,0 +1,13 @@
+== 1440, Keep by mouse
+   9 s after Keep: (none)
+   the List toggle under it can be pressed: yes
+   list shown before true after false
+   a draft selected: (none)
+   9 s after a second Keep, by keyboard: (none)
+   last draft selected: (none)
+== 390 touch, Keep by tap
+   1.2 s after Keep: foot 16,771 358×57 pointer-events none "Kept “Settings for notifications”. It is one" over: no control
+   9 s after Keep: (none)
+== 1440, Discard by mouse, and Keep by mouse with one draft only
+   9 s after Discard: (none)
+   9 s after Keep (only draft): (none)

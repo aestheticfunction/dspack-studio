@@ -1,0 +1,43 @@
+
+== keeping a short draft by mouse, 1 other draft(s) left, window 1440×900
+   Keep bar 629–689 static; Keep pressed at 1015,659
+   281ms MOUSEOVER on the notice at 1015,659
+   282ms frame docked 310,639–1070,677 pe=auto
+   305ms frame foot 896,827–1416,884 pe=none
+   324ms frame moved 896,40–1416,97 pe=none
+   9 s later the notice is STILL SHOWN
+
+== keeping a short draft by mouse, 0 other draft(s) left, window 1440×900
+   Keep bar 629–689 static; Keep pressed at 1015,659
+   233ms MOUSEOVER on the notice at 1015,659
+   233ms frame docked 310,639–1070,677 pe=auto
+   259ms frame foot 896,827–1416,884 pe=none
+   271ms frame moved 896,40–1416,97 pe=none
+   9 s later the notice is STILL SHOWN
+
+== keeping a tall draft by mouse, 1 other draft(s) left, window 1440×900
+   Keep bar 840–900 static; Keep pressed at 1015,870
+   265ms frame docked 310,802–1070,840 pe=auto
+   290ms frame foot 896,827–1416,884 pe=none
+   300ms frame moved 896,40–1416,97 pe=none
+   9 s later the notice is gone
+
+== keeping a tall draft by mouse, 0 other draft(s) left, window 1440×900
+   Keep bar 840–900 static; Keep pressed at 1015,870
+   212ms frame docked 310,802–1070,840 pe=auto
+   239ms frame moved 896,40–1416,97 pe=none
+   9 s later the notice is gone
+
+== keeping a short draft by mouse, 0 other draft(s) left, window 1440×700
+   Keep bar 629–689 static; Keep pressed at 1015,659
+   222ms frame docked 310,602–1070,640 pe=auto
+   243ms frame moved 896,40–1416,97 pe=none
+   9 s later the notice is gone
+
+== keeping a tall draft by mouse, 0 other draft(s) left, window 1440×1100
+   Keep bar 910–970 static; Keep pressed at 1015,940
+   208ms MOUSEOVER on the notice at 1015,940
+   208ms frame docked 310,920–1070,958 pe=auto
+   229ms frame foot 896,1027–1416,1084 pe=none
+   253ms frame moved 896,40–1416,97 pe=none
+   9 s later the notice is STILL SHOWN

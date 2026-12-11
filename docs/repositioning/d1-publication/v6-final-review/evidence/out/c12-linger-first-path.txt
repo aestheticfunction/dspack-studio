@@ -1,0 +1,6 @@
+1440×900 mouse, a tall draft: 0.7 s docked → 6.0 s (none)
+1440×900 mouse, a short draft: 0.6 s docked → 6.2 s (none)
+1440×900 mouse, a refused draft: 0.6 s docked → STILL SHOWN at 20 s
+390×844 touch, a tall draft: 0.6 s docked → 6.2 s (none)
+390×844 touch, a short draft: 0.5 s docked → 6.1 s (none)
+1024×768 mouse, a tall draft: 0.5 s docked → 6.1 s (none)

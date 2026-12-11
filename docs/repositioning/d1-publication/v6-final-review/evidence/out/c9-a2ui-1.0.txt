@@ -1,0 +1,11 @@
+
+== b. Walk through pressed, nothing else (the move should happen)
+   0.9 s later bw-walk-heading "Step 1 of 6, · Step A"
+
+== g. Send invitations pressed in Walk through (keyboard), then Tab at once
+   first control: Invite people
+   after Send invitations: focus bw-walk-heading "Step 2 of 6, · Step B"; label "Walkthrough · nothing is sent"
+
+== h. Used in link from a screen (A5)
+   link: Step 3 of “Six steps”
+   focus bw-title "Six steps"; line "Step 3 of 6 Step C Screen C"

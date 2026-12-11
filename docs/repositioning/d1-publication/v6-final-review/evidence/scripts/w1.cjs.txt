@@ -1,0 +1,28 @@
+// Build's creative path with the synthetic model, as a newcomer would take it. argv: width height [light]
+const H = require('./lib.cjs'); const dump = require('./dump.cjs');
+const w = +(process.argv[2] || 1440), h = +(process.argv[3] || 900); const light = process.argv[4] === 'light'; const tag = `${light ? 'light' : 'dark'}-${w}`;
+const GOOD = () => H.ok(H.surfaceOf('ex.expense-report-form')); const OTHER = () => H.ok(H.surfaceOf('ex.notification-preferences'));
+const REFUSED = () => { const s = H.surfaceOf('ex.expense-report-form'); delete s.root.children.at(-1).text; return H.ok(s); };
+const insp = (p) => p.evaluate(() => { const e = document.querySelector('[data-testid="bw-inspector"]'); return e ? e.innerText.replace(/\s+/g, ' ').trim().slice(0, 1500) : '(no inspector)'; });
+const stage = (p) => p.evaluate(() => { const e = document.querySelector('[data-testid="bw-stage"]'); if (!e) return '(no stage)'; const c = e.cloneNode(true); c.querySelectorAll('[data-testid^="build-canvas-"], style').forEach(x => x.remove()); return c.textContent.replace(/\s+/g, ' ').trim().slice(0, 700); });
+const wait = async (p) => { await p.locator('[data-testid="bw-try-again"]').waitFor({ timeout: 40000 }); await p.waitForFunction(() => !document.querySelector('[data-testid="bw-draft-drafting"]'), null, { timeout: 40000 }); await p.waitForTimeout(700); };
+H.run({ fresh: true, light, w, h, models: ['scripted', 'hosted-ai'], model: true, touch: w < 500 }, async (s) => { const p = s.page; const say = console.log; let n = 0; const shot = (name) => s.shot(`w1-${tag}-${String(++n).padStart(2, '0')}-${name}.jpg`);
+  await s.T('new-project-open').click(); await s.T('new-project-name').fill('Field service app'); await s.T('new-source-shadcn').click(); await s.T('new-project-create').click(); await p.waitForTimeout(1200);
+  await p.getByRole('button', { name: 'Describe a screen…' }).click(); await p.waitForTimeout(500); await dump(p, 'New… dialog, from "Describe a screen…"', { max: 700 }); await shot('new-dialog');
+  await s.T('build-prompt').fill('a form to submit an expense report for approval'); s.model.next = GOOD; await s.T('build-run').click(); await p.waitForTimeout(900); say('\n-- while drafting: stage: ' + await stage(p)); await shot('drafting');
+  await wait(p); say('\n-- a draft that passed\n   stage: ' + await stage(p) + '\n   inspector: ' + await insp(p)); await shot('draft-passed');
+  if (w < 900) { await s.T('bw-toggle-inspector').click(); await p.waitForTimeout(400); say('   inspector (sheet): ' + await insp(p)); await shot('draft-inspector-sheet'); await s.T('bw-inspector-close').click().catch(() => {}); await p.waitForTimeout(300); }
+  // a second passing draft
+  s.model.next = OTHER; await s.T('bw-try-again').click(); await p.locator('[data-testid="bw-unkept-2"]').waitFor({ timeout: 40000 }); await p.waitForTimeout(1500); say('\n-- two passing drafts: rows: ' + (await p.locator('[data-testid^="bw-unkept-"]').allInnerTexts()).map(t => t.replace(/\s+/g, ' ')).join(' | ') + '\n   stage: ' + await stage(p)); await shot('two-drafts');
+  // keep the second
+  await p.locator('[data-testid="build-accept-2"]').click(); await p.waitForTimeout(1500); await dump(p, 'after Keep', { max: 500, ctl: 12 }); say('   inspector: ' + await insp(p)); await shot('kept');
+  // a refused draft
+  if (!(await s.T('bw-new').isVisible().catch(() => false))) await s.T('bw-toggle-list').click(); await s.T('bw-new').click(); await p.waitForTimeout(400); await s.T('build-kind-screen').click().catch(() => {}); await s.T('build-prompt').fill('a form to claim travel costs'); s.model.next = REFUSED; await s.T('build-run').click(); await wait(p);
+  say('\n-- a refused draft\n   stage: ' + await stage(p) + '\n   inspector: ' + await insp(p)); await shot('draft-refused');
+  if (w < 900) { await s.T('bw-toggle-inspector').click(); await p.waitForTimeout(400); say('   inspector (sheet): ' + await insp(p)); await shot('refused-inspector-sheet'); await s.T('bw-inspector-close').click().catch(() => {}); await p.waitForTimeout(300); }
+  // the provider fails
+  if (!(await s.T('bw-new').isVisible().catch(() => false))) await s.T('bw-toggle-list').click(); await s.T('bw-new').click(); await p.waitForTimeout(400); await s.T('build-kind-screen').click().catch(() => {}); await s.T('build-prompt').fill('a page of open invoices'); s.model.next = () => H.down(); await s.T('build-run').click(); await wait(p);
+  say('\n-- not drafted (the model failed)\n   stage: ' + await stage(p) + '\n   inspector: ' + await insp(p)); await shot('not-drafted');
+  say('\n-- rows now: ' + (await p.locator('[data-testid^="bw-unkept-"]').allInnerTexts()).map(t => t.replace(/\s+/g, ' ')).join(' | '));
+  say('   model calls made: ' + s.model.calls.length + '; models named in replies: synthetic stub "claude-haiku-4.5"');
+});

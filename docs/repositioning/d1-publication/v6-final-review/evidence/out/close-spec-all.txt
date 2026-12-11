@@ -1,0 +1,54 @@
+A1: a deferred focus move yields to anything more recent › Next: a control in the artboard, focused before the next heading's move, keeps focus, and
+A1: a deferred focus move yields to anything more recent › a key pressed after the change, even one that leaves focus where it is, stands: the move 
+A1: a deferred focus move yields to anything more recent › entering Walk through: a control focused before the heading's move keeps focus
+A1: a deferred focus move yields to anything more recent › leaving Walk through: the strip, focused before the switch takes focus back, keeps it; Ho
+A1: a deferred focus move yields to anything more recent › with nothing in between, each move is still made: the heading on entering, the next headi
+A2: a settled Try again is shown only to a designer still waiting on it › a press since Try again (as in Safari, where a pressed button takes no foc
+A2: a settled Try again is shown only to a designer still waiting on it › a selection in a text field, made with the keyboard, stays with the text a
+A2: a settled Try again is shown only to a designer still waiting on it › a selection in the caption stays selected
+A2: a settled Try again is shown only to a designer still waiting on it › at 390 px with the Inspector sheet open, focus forced to the page: the she
+A2: a settled Try again is shown only to a designer still waiting on it › control: a designer who did nothing since Try again is shown the new draft
+A2: a settled Try again is shown only to a designer still waiting on it › with New… open, focus forced to the page: the stage behind the dialog ke
+A3: announcements repeat, and a phone shows that a try is ready › at 390 px, a try that is ready while the designer works in the draft is said in th
+A3: announcements repeat, and a phone shows that a try is ready › the same outcome twice is announced twice, under the name the draft had when Try a
+A4: a passing try takes a refused draft's place, never while it is in use › control: a refused draft not on the stage gives way at once
+A4: a passing try takes a refused draft's place, never while it is in use › while the designer reads the refused draft's details in the Inspector, i
+A4: a passing try takes a refused draft's place, never while it is in use › while the designer types a new request in New… over the refused draft,
+A4: a passing try takes a refused draft's place, never while it is in use › with the refused draft's Inspector open and another draft then chosen, t
+A5: focus has somewhere to go › Leave it waiting moves focus to the step's Choose a screen…
+A5: focus has somewhere to go › a Used in link opens the journey with focus on its name
+A5: focus has somewhere to go › a new project opens with focus on its first way to make something
+B3: a refusal says what is wrong, then what to do, then why the rule exists behind a disclosure › a drawing gap: a component the design system canno
+B3: a refusal says what is wrong, then what to do, then why the rule exists behind a disclosure › a rule breach: what is wrong names the rule, the c
+B3: a refusal says what is wrong, then what to do, then why the rule exists behind a disclosure › an unsupported component: what the request needs a
+B4: a toast never covers the Keep bar, the artboard, the Inspector, a bar at the foot or the focused control › 1440 x 900, a tall draft with the Kee
+B4: a toast never covers the Keep bar, the artboard, the Inspector, a bar at the foot or the focused control › 390 x 844, a journey: the toast is li
+B4: a toast never covers the Keep bar, the artboard, the Inspector, a bar at the foot or the focused control › 390 x 844, a short draft: the Keep ba
+B4: a toast never covers the Keep bar, the artboard, the Inspector, a bar at the foot or the focused control › 640 x 512, a short window: the Keep b
+B5: a kept screen's name is its own › a blank name keeps the proposed name, not the request's words
+B5: a kept screen's name is its own › a copy of an example is never offered the example's own name
+B5: a kept screen's name is its own › the same request kept twice: the second is told apart, and stays so after a reload
+B6: Reuse starts a new composition from the screen's name and purpose, and claims nothing was carried › Start a new composition… opens New composi
+C1: a stage the keyboard cannot otherwise reach is a named tab stop › a tall kept screen with nothing to tab to: Tab reaches the stage, named after 
+C1: a stage the keyboard cannot otherwise reach is a named tab stop › where the stage has something to tab to, or does not scroll, it is not a tab s
+C2: Repository's two columns stack on a phone › at 1024 px a section laid out as Repository's keeps its two columns
+C2: Repository's two columns stack on a phone › at 320 px a section laid out as Repository's is one column, and the body does not scroll sideways
+C2: Repository's two columns stack on a phone › at 390 px a section laid out as Repository's is one column, and the body does not scroll sideways
+D3: corrections found by reading the close's final screens › New…'s Options lines up with the request it qualifies
+D3: corrections found by reading the close's final screens › at 390 px a draft's long name leaves the panel toggles on the toolbar's one row
+D3: corrections found by reading the close's final screens › with no model, at 1440 px, the line saying why comes straight after the heading, before
+D3: corrections found by reading the close's final screens › with no model, at 390 px, the line saying why comes straight after the heading, before 
+F: the first visit leads with what the project can do › with a model, at 1440 px: describing a screen or a journey comes first, in view, with the ex
+F: the first visit leads with what the project can do › with a model, at 390 px: describing a screen or a journey comes first, in view, with the exa
+F: the first visit leads with what the project can do › with no model, at 1440 px: the examples come first, then the journeys, with one short line s
+F: the first visit leads with what the project can do › with no model, at 390 px: the examples come first, then the journeys, with one short line sa
+R1 and R4: a try keeps its number, and the selected try is shown › a change made from one of two same-named tries says which try it came from
+R1 and R4: a try keeps its number, and the selected try is shown › two tries that both pass are told apart on the stage, in the Inspector and in the
+R5: a retried first request keeps the plan it was made with › Try again makes no second planning call, though the planner would now read the request
+W: wording and identity › W1: while a draft is being made, Draft it and another draft's Try again say why they wait
+W: wording and identity › W2: with a hosted model there, choosing Example replay says so, not that no model is connected
+W: wording and identity › W3: with no model, a journey written as a list of clauses is outlined as its steps, with nothing invented
+W: wording and identity › W4: a journey step's draft is named after the step
+W: wording and identity › W5: with New… open over the first visit, no drawing starts behind it, and the drawing resumes once it closes
+W: wording and identity › W6: Made by names the model that answered, where the reply says
+W: wording and identity › W7 (L4): pressing a dialog's opener or Cancel in Walk through says first that it doesn't move the journey on, not that it 

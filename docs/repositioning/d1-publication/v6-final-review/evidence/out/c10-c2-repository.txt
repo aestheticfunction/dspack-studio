@@ -1,0 +1,13 @@
+
+-- Repository
+   url / | title "Composer · Aesthetic Function" | theme null | focus body | sideways overflow 0 | words in main 186
+   nav: COMPOSER · Projects · demo This device only · Local repository · Build · Compositions · Design system* · Settings
+   headings: h1: REPOSITORY | h2: WHAT REMAINS | h2: OWNERSHIP | h3: Awaiting authorship
+   controls (11): button#place-older-back "Back to Design system" ; button#rediscover "REDISCOVER" ; button#discover "FIRST BOOTSTRAP" ; button#start-building "START BUILDING" ; button#progress-inventory-components "Components described" ; button#progress-inventory-props "Props enriched" ; button#progress-mapper-mapping "Mapping decided" ; button#progress-governance-intents "Intents authored" ; button#progress-governance-rules "Rules authored" ; button#progress-surfaces-surfaces "Surfaces" ; button#progress-validate-gates "Gates green"
+   text: Repository is an older page of Design system, kept for what Design system does not show yet: the connected repository and its files.Back to Design systemRepositoryThis project reads and writes files in your repository through the local agent. Refresh the discovered catalog, and decide what happens to entries you have edited or removed — nothing leaves your machine.RediscoverFirst bootstrapRediscover merges per component entry (ledger v2): tool-owned entries refresh, entries you edited are preserved verbatim, new components are added, deleted ones stay deleted until you decide below. First boot
+   1440×900: {"page":0,"scrollers":[],"grids":["514px 514px"],"offScreen":0,"h1":"Repository"}
+      axe, every rule: no violations
+   390×844: {"page":0,"scrollers":[],"grids":["350px"],"offScreen":0,"h1":"Repository"}
+      axe, every rule: no violations
+   320×568: {"page":0,"scrollers":[],"grids":["280px"],"offScreen":0,"h1":"Repository"}
+      axe, every rule: no violations

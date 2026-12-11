@@ -1,0 +1,7 @@
+
+== u1. unavailable: the planner says the system has no such component; and names on Keep
+   stage: Draft · not keptYou asked for “a carousel of product photos”Passed every checkMerchantUse the name printed on the receipt, not the parent company.Amount in USDDate of purchaseExpenses older than 90 days need a manager's note.Reimbursement methodAdd to the next payroll runBank transfer within five working daysContractors must choose bank transfer; payroll is unavailable to them.Business purposeRequired for anything over $75.Billable to a clientBillable expenses appear on the client's next invoice
+   insp: Draft Not kept · lost if you leave this project You asked for a carousel of product photos Made by claude-haiku-4.5 (hosted) Purpose Record detail Checks Passed every one of shadcn/ui’s checks. When you keep it Keep it as Put it into No journey Ask for a change Change it Makes a new draft from this one and checks it again. This draft stays as it is. Technical details
+   kept "Expense report for approval" twice, then a blank name over proposed "Whatever comes": Expense report for approval | Expense report for approval 2 | Whatever comes | Screen/Whatever comes/Structured input | 
+   stored names: Expense report for approval | Expense report for approval 2 | Whatever comes
+   reload with an unkept draft: browser asked first true; drafts after 0

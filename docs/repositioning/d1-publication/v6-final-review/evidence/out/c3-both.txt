@@ -1,0 +1,14 @@
+
+#### base ed8c481
+
+== Keep by mouse, pointer left where Keep was
+   toast before Keep: 0
+   1 ms null:Kept “Settings for notifications”. It is one of yo → 6087 ms (none)
+
+== Keep by mouse, pointer then moved off
+   toast before Keep: 0
+   2 ms null:Kept “Settings for notifications”. It is one of yo → 6074 ms (none)
+
+== Keep by keyboard, pointer parked away
+   toast before Keep: 0
+   1 ms null:Kept “Settings for notifications”. It is one of yo → 6071 ms (none)
