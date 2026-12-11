@@ -1,0 +1,24 @@
+
+== default build of 14af99f
+   Kept replay
+      before: record {"kind":"example-replay","example":{"id":"ex.plan-comparison","name":"Plan comparison"},"system":{"name":"Astryx","version":"0.1.4"}}
+      after the editor saved it: record {"kind":"example-replay","example":{"id":"ex.plan-comparison","name":"Plan comparison"},"system":{"name":"Astryx","version":"0.1.4"}}; surface changed: true
+   Record with later keys
+      before: record {"kind":"example-copy","example":{"id":"ex.plan-comparison","name":"Plan comparison"},"system":{"name":"Astryx","version":"0.1.4"},"digest":"sha256:abc"}
+      after the editor saved it: record {"kind":"example-copy","example":{"id":"ex.plan-comparison","name":"Plan comparison"},"system":{"name":"Astryx","version":"0.1.4"},"digest":"sha256:abc"}; surface changed: true
+   Malformed record
+      before: record {"kind":"example-fork"}
+      after the editor saved it: record {"kind":"example-fork"}; surface changed: true
+   an entry the editor did not open (Copy): record {"kind":"example-copy","example":{"id":"ex.plan-comparison","name":"Plan comparison"},"system":{"name":"Astryx","version":"0.1.4"}}
+
+== default build of e3160cf (an older build)
+   Kept replay
+      before: record {"kind":"example-replay","example":{"id":"ex.plan-comparison","name":"Plan comparison"},"system":{"name":"Astryx","version":"0.1.4"}}
+      after the editor saved it: no record; surface changed: true
+   Record with later keys
+      before: record {"kind":"example-copy","example":{"id":"ex.plan-comparison","name":"Plan comparison"},"system":{"name":"Astryx","version":"0.1.4"},"digest":"sha256:abc"}
+      after the editor saved it: no record; surface changed: true
+   Malformed record
+      before: record {"kind":"example-fork"}
+      after the editor saved it: no record; surface changed: true
+   an entry the editor did not open (Copy): record {"kind":"example-copy","example":{"id":"ex.plan-comparison","name":"Plan comparison"},"system":{"name":"Astryx","version":"0.1.4"}}

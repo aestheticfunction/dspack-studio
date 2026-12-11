@@ -1,0 +1,31 @@
+first text node found in the example: "Delete account (refined)"
+copy record: {"kind":"example-copy","example":{"id":"ex.delete-account-confirmation","name":"Delete account confirmation"},"system":{"name":"shadcn/ui","version":"3.2.0"}}
+kept replay record: {"kind":"example-replay","example":{"id":"ex.delete-account-confirmation","name":"Delete account confirmation"},"system":{"name":"shadcn/ui","version":"3.2.0"}}
+
+== today (contract version 3.2.0)
+   a replay of this purpose plays ex.chat-2 and is named “Delete account confirmation” (ex.delete-account-confirmation)
+   model context for the purpose, ids sent: ex.delete-account-confirmation, ex.delete-project-confirmation, ex.chat-2
+   Inspector, the copy: Made from the shadcn/ui example “Delete account confirmation”.
+   Inspector, the kept replay: Kept from a demo replay of the shadcn/ui example “Delete account confirmation”. It differs from that example now.
+   a fresh replay of the packaged example is “already in the project”: ex.delete-account-confirmation
+
+== after the packaged example changes (contract version 3.3.0)
+   a replay of this purpose plays ex.chat-2 and is named “Delete account confirmation (demo replay)” (ex.chat-2)
+   model context for the purpose, ids sent: ex.delete-account-confirmation, ex.delete-project-confirmation, ex.chat-1, ex.chat-2
+   Inspector, the copy: Made from the shadcn/ui example “Delete account confirmation”. It differs from that example now.
+   Inspector, the kept replay: Kept from a demo replay of the shadcn/ui example “Delete account confirmation”. It differs from that example now.
+   a fresh replay of the packaged example is “already in the project”: ex.delete-account-confirmation
+
+== … and is also renamed (contract version 3.3.0)
+   a replay of this purpose plays ex.chat-2 and is named “Delete account confirmation (demo replay)” (ex.chat-2)
+   model context for the purpose, ids sent: ex.delete-account-confirmation, ex.delete-project-confirmation, ex.chat-1, ex.chat-2
+   Inspector, the copy: Made from the shadcn/ui example “Delete account confirmation” (now “Delete account, confirmed”). It differs from that example now.
+   Inspector, the kept replay: Kept from a demo replay of the shadcn/ui example “Delete account confirmation” (now “Delete account, confirmed”). It differs from that example now.
+   a fresh replay of the packaged example is “already in the project”: ex.delete-account-confirmation
+
+== … or is removed (contract version 3.3.0)
+   a replay of this purpose plays ex.chat-2 and is named “Delete account confirmation (demo replay)” (ex.chat-2)
+   model context for the purpose, ids sent: ex.delete-project-confirmation, ex.chat-1, ex.chat-2
+   Inspector, the copy: Made from the shadcn/ui 3.2.0 example “Delete account confirmation”, which is no longer in this project.
+   Inspector, the kept replay: Kept from a demo replay of “Delete account confirmation” (shadcn/ui 3.2.0), which is no longer in this project.
+   a fresh replay of the packaged example is “already in the project”: (the example is gone)

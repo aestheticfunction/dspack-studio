@@ -1,0 +1,37 @@
+#### agent at 14af99f
+
+== save-example
+   a well-formed record: 200; answer: record {"kind":"example-replay","example":{"id":"ex.status-report-basic","name":"Basic deployment status"},"system":{"name":"Acme UI","version":"0.1.0"}}; disk: record {"kind":"example-replay","example":{"id":"ex.status-report-basic","name":"Basic deployment status"},"system":{"name":"Acme UI","version":"0.1.0"}}
+      keys of the stored entry, in order: id, intent, name, prompt, surface, x-source
+   the same save again: 200 replayed
+   the same id and surface with a different record: 409 example-exists; disk: record {"kind":"example-replay","example":{"id":"ex.status-report-basic","name":"Basic deployment status"},"system":{"name":"Acme UI","version":"0.1.0"}}
+   the same id and surface with no record: 409 example-exists; disk: record {"kind":"example-replay","example":{"id":"ex.status-report-basic","name":"Basic deployment status"},"system":{"name":"Acme UI","version":"0.1.0"}}
+   a record with no version: 200; disk: record {"kind":"example-replay","example":{"id":"ex.status-report-basic","name":"Basic deployment status"},"system":{"name":"Acme UI"}}
+   a well-formed record naming an example the project never had: 200; disk: record {"kind":"example-replay","example":{"id":"ex.never-existed","name":"Never existed"},"system":{"name":"Acme UI","version":"0.1.0"}}
+   a record and the legacy sentence together: 200; disk: record {"kind":"example-replay","example":{"id":"ex.status-report-basic","name":"Basic deployment status"},"system":{"name":"Acme UI","version":"0.1.0"}}; description kept: true
+   other keys beside the record (x-note, x-approval, approved): 200; stored keys: id, intent, name, prompt, surface, x-source
+
+== save-example with a malformed record
+   unknown kind: 422 example-source-invalid; disk: not written
+   kind missing: 422 example-source-invalid; disk: not written
+   an extra key: 422 example-source-invalid; disk: not written
+   an extra key in system: 422 example-source-invalid; disk: not written
+   blank name: 422 example-source-invalid; disk: not written
+   a name of 201 characters: 422 example-source-invalid; disk: not written
+   version a number: 422 example-source-invalid; disk: not written
+   null: 422 example-source-invalid; disk: not written
+   a string: 422 example-source-invalid; disk: not written
+   an array: 422 example-source-invalid; disk: not written
+
+== whole-document save
+   a document with a good record, one with an extra key, and a malformed one: 200 ok=true
+      ex.w-good: record {"kind":"example-copy","example":{"id":"ex.status-report-basic","name":"Basic deployment status"},"system":{"name":"Acme UI","version":"0.1.0"}}
+      ex.w-extra: record {"kind":"example-copy","example":{"id":"ex.status-report-basic","name":"Basic deployment status"},"system":{"name":"Acme UI","version":"0.1.0"},"digest":"sha256:abc"}
+      ex.w-bad: record {"kind":"example-fork"}
+      ex.r-1: record {"kind":"example-replay","example":{"id":"ex.status-report-basic","name":"Basic deployment status"},"system":{"name":"Acme UI","version":"0.1.0"}}
+
+== scripted runs through /project/run
+   fresh run plays (texts): ["Deployment status"]
+   one scripted refinement changes: ["text 1: “Deployment status” -> “Deployment status (refined)”"]
+   a second changes: ["text 1: “Deployment status (refined)” -> “Deployment status (refined 2)”"]
+   anything else in the surface changed: false

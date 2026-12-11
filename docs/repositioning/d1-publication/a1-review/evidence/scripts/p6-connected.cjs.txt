@@ -1,0 +1,44 @@
+// P6: Build's Keep when connected to a local agent, in the head's DEFAULT build. Run once with the head's agent and
+// once with the agent of e3160cf (an older agent), to see what a mixed pair stores and says. Scripted mode only.
+// Usage: node p6-connected.cjs <label of the agent running on 8787>
+const { open, text } = require('./lib.cjs'); const fs = require('fs'); const os = require('os'); const path = require('path');
+const label = process.argv[2] || '?';
+(async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'a1-review-connected-'));
+  fs.cpSync('/home/user/dspack-studio/apps/composer/demo-project', root, { recursive: true });
+  const disk = () => JSON.parse(fs.readFileSync(path.join(root, 'acme-ui.dspack.json'), 'utf8'));
+  const brief = (e) => e ? `“${e.name}”; record ${e['x-source'] ? JSON.stringify(e['x-source']) : 'none'}; description ${e.description ? JSON.stringify(e.description) : 'none'}` : '(absent)';
+  console.log(`\n#### Composer default build 14af99f, connected to the agent of ${label}`);
+  const s = await open({ build: 'def', dismiss: false }); const { page, T } = s;
+  try {
+    await T('nav-projects').click(); await T('new-source-connect').click(); await T('new-project-connect').click();
+    await T('project-path').fill(root); await T('connect').click();
+    await T('notice').filter({ hasText: 'Connected to' }).waitFor({ timeout: 20000 });
+    await T('nav-build').click(); await T('build-prompt').waitFor({ timeout: 20000 });
+    const turn = async (n, words, refine) => {
+      await T('build-prompt').fill(words); await T(refine ? 'build-refine' : 'build-run').click();
+      await page.waitForFunction((n) => /Follows your design-system rules/.test(document.querySelector(`[data-testid=build-gate-summary-${n}]`)?.textContent ?? ''), n, { timeout: 40000 });
+    };
+    await turn(1, 'a deployment status screen', false);
+    console.log('   first replay says: ' + (await text(T('build-replay-1'))).slice(0, 170));
+    await turn(2, 'make the title clearer', true);
+    await T('build-accept-2').click(); await T('build-accepted-2').waitFor({ timeout: 20000 });
+    console.log('   kept; the turn says: ' + (await text(T('build-accepted-2'))).slice(0, 170));
+    console.log('   notice: ' + (await text(T('notice').last())).slice(0, 200));
+    const first = disk().examples.find((e) => /^ex\.chat-\d+$/.test(e.id));
+    console.log(`   on disk ${first?.id}: ${brief(first)}`);
+    await turn(3, 'the status screen again', false);
+    console.log('   the next replay says: ' + (await text(T('build-replay-3'))).slice(0, 200));
+    await turn(4, 'make the title clearer', true);
+    await T('build-accept-4').click(); await T('build-accepted-4').waitFor({ timeout: 20000 });
+    console.log('   kept again; the turn says: ' + (await text(T('build-accepted-4'))).slice(0, 170));
+    const all = disk().examples.filter((e) => /^ex\.chat-\d+$/.test(e.id));
+    console.log(`   on disk ${all.at(-1)?.id}: ${brief(all.at(-1))}`);
+    // Reconnect in a fresh page: does what is shown match the disk?
+    await page.reload({ waitUntil: 'networkidle' });
+    await T('nav-surfaces').click().catch(() => {});
+    console.log('   after a reload, kept entries on disk: ' + all.map((e) => `${e.id} ${e['x-source'] ? 'with a record' : e.description ? 'with the sentence' : 'no source at all'}`).join('; '));
+  } catch (e) { console.log('   ERR', String(e.stack || e).slice(0, 700)); try { await s.shot('p6-error-' + Date.now() + '.png'); } catch {} }
+  if (s.log.length) console.log('   LOG', [...new Set(s.log)].slice(0, 3).join(' | '));
+  await s.close();
+})();

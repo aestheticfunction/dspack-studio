@@ -1,0 +1,189 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/agent
+
+ ❯ src/project.test.ts (46 tests | 6 failed) 12243ms
+   ✓ connect > returns manifest, ledger states, and the surface inventory 51ms
+   ✓ connect > refuses a relative path and a directory without project.json 0ms
+   ✓ emit > runs the real gates, writes out/, and reports the casualty refusal as a finding 140ms
+   ✓ emit > is the shared emit seam plus file writing: same verdict, same findings, same A2UI versions 190ms
+   ✓ acknowledged casualties (#30) > stops acknowledging when the authored reason is removed, without touching other findings 96ms
+   ✓ acknowledged casualties (#30) > never acknowledges a refusal caused by an unknown component 83ms
+   ✓ validate > passes the contract harness and distinguishes vocabulary from profile casualties 145ms
+   ✓ rediscover > merges a real source change at ledger granularity: adds the new component, preserves enrichment  3030ms
+   ✓ rediscover > refuses a malformed restoreTopLevel with 400 before touching the project 1ms
+   ✓ rediscover > skip-and-ask: a hand-deleted entry is never silently restored; tombstoning ends the asking  2472ms
+   ✓ rediscover > restoredConflict: authored sub-component blocks re-add until the explicit restore-top-level intent  4508ms
+   ✓ save > refuses dropping the bootstrap ledger 1ms
+   ✓ save > accepts a harness-valid contract edit and reports the new ledger state 4ms
+   ✓ save > refuses a schema-invalid profile with pathed findings 1ms
+   ✓ build runs (/project/run, scripted) > streams a deterministic fail->repair->pass run scoped to the project 127ms
+   ✓ build runs (/project/run, scripted) > accepts HttpAgent-shaped bodies (RunAgentInput.forwardedProps) 103ms
+   ✓ build runs (/project/run, scripted) > refinement is non-vacuous under scripted: the refined surface differs ONLY when the prior surface is supplied 226ms
+   ✓ build runs (/project/run, scripted) > refuses a malformed conversation with 400 before running anything 1ms
+   ✓ accepting a build result (/project/save-example, fail-closed) > rejects lint-invalid surfaces server-side with the gate findings 1ms
+   ✓ accepting a build result (/project/save-example, fail-closed) > rejects a surface the EMITTER refuses, even though every S-gate passes 76ms
+   ✓ accepting a build result (/project/save-example, fail-closed) > rejects unknown intents and malformed ids 1ms
+   ✓ accepting a build result (/project/save-example, fail-closed) > accepts a governed surface, preserves the ledger, and feeds the next run's few-shot + scripted playback 152ms
+   ✓ safe worked-example persistence (#42) and honest scripted absence (#43) > mints a collision-free id from the contract on disk when the client supplies none 153ms
+   ✓ safe worked-example persistence (#42) and honest scripted absence (#43) > REFUSES an explicit id that already exists rather than overwriting it 1ms
+   ✓ safe worked-example persistence (#42) and honest scripted absence (#43) > the newly accepted example is consumable as few-shot and scripted plays the latest without replacing older ones 71ms
+   ✓ safe worked-example persistence (#42) and honest scripted absence (#43) > an intent with no matching example never borrows another intent's: scripted refuses honestly 2ms
+   ✓ flows in the manifest + /project/save-flow (P4 Phase B) > save-flow validates, writes project.json atomically, and preserves every other field verbatim 1ms
+   ✓ flows in the manifest + /project/save-flow (P4 Phase B) > connect carries the manifest flows to the client (repository parity) 1ms
+   ✓ flows in the manifest + /project/save-flow (P4 Phase B) > refuses malformed flows with the ProjectError idiom and touches nothing 1ms
+   ✓ flows in the manifest + /project/save-flow (P4 Phase B) > an EMPTY array removes the flows key — the browser store's empty-removes-key rule 3ms
+   ✓ flows in the manifest + /project/save-flow (P4 Phase B) > a step's sentence (V5.0 D4) is kept by the save route and carried back by connect; a sentence that is not a string refuses 5ms
+   ✓ write operations: settle, fencing and duplicate deliveries > settle reports an applied save as applied 4ms
+   ✓ write operations: settle, fencing and duplicate deliveries > an operation settled before it arrives is fenced: a late delivery writes nothing 1ms
+   ✓ write operations: settle, fencing and duplicate deliveries > a duplicate delivery of an applied save does not write again, so it cannot undo a later save 5ms
+   ✓ write operations: settle, fencing and duplicate deliveries > a profile save is fenced the same way 1ms
+   ✓ write operations: settle, fencing and duplicate deliveries > a flow save is fenced the same way, and a duplicate delivery does not write again 1ms
+   ✓ write operations: settle, fencing and duplicate deliveries > an acceptance under a stable id is made once: retrying it with identical content is answered as made 84ms
+   ✓ write operations: settle, fencing and duplicate deliveries > a different example under an existing id is refused, never overwritten 1ms
+   ✓ write operations: settle, fencing and duplicate deliveries > an acceptance settled before it arrives writes nothing 71ms
+   ✓ write operations: settle, fencing and duplicate deliveries > settle needs a well-formed opId 1ms
+   × A1: the source record on the agent's writers > 4: keeps a well-formed source record exactly as sent, beside a kept replay's surface 81ms
+     → expected undefined to deeply equal { kind: 'example-replay', …(2) }
+   × A1: the source record on the agent's writers > 4: refuses a malformed source record with a finding, and writes nothing 83ms
+     → unknown kind: expected 200 to be 422 // Object.is equality
+   × A1: the source record on the agent's writers > 4: a retry is recognised only when its source record is the same too 81ms
+     → expected 200 to be 409 // Object.is equality
+   × A1: the source record on the agent's writers > 5: a whole-document save keeps every source record byte for byte 4ms
+     → expected undefined to deeply equal { kind: 'example-replay', …(2) }
+   × A1: the source record on the agent's writers > 7: a scripted run never plays an example copy, even the latest one, and even when it was changed 165ms
+     → expected '{"dspackSurface":"0.1","system":"Acme…' not to contain 'A copy changed in place'
+   × A1: the source record on the agent's writers > 13: the governance report is the same with and without source records 5ms
+     → expected 1 to be greater than or equal to 3
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/project.test.ts > A1: the source record on the agent's writers > 4: keeps a well-formed source record exactly as sent, beside a kept replay's surface
+AssertionError: expected undefined to deeply equal { kind: 'example-replay', …(2) }
+
+- Expected: 
+{
+  "example": {
+    "id": "ex.status-report-basic",
+    "name": "Basic deployment status",
+  },
+  "kind": "example-replay",
+  "system": {
+    "name": "Acme UI",
+    "version": "0.1.0",
+  },
+}
+
++ Received: 
+undefined
+
+ ❯ src/project.test.ts:788:47
+    786|     const saved = await call("save-example", { path: root, example, op…
+    787|     expect(saved.status).toBe(200);
+    788|     expect(saved.payload.example["x-source"]).toEqual(record());
+       |                                               ^
+    789|     expect(stored("ex.a1-replay-1")["x-source"]).toEqual(record());
+    790|     expect(stored("ex.a1-replay-1").description).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/project.test.ts > A1: the source record on the agent's writers > 4: refuses a malformed source record with a finding, and writes nothing
+AssertionError: unknown kind: expected 200 to be 422 // Object.is equality
+
+- Expected
++ Received
+
+- 422
++ 200
+
+ ❯ src/project.test.ts:809:37
+    807|         opId: op(),
+    808|       });
+    809|       expect(refused.status, label).toBe(422);
+       |                                     ^
+    810|       expect(refused.payload.ok, label).toBe(false);
+    811|       expect(refused.payload.findings[0].code, label).toBe("example-so…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/project.test.ts > A1: the source record on the agent's writers > 4: a retry is recognised only when its source record is the same too
+AssertionError: expected 200 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 200
+
+ ❯ src/project.test.ts:832:26
+    830|     // The same id, surface and words, but a different source: a diffe…
+    831|     const other = await call("save-example", { path: root, example: { …
+    832|     expect(other.status).toBe(409);
+       |                          ^
+    833|     expect(other.payload.findings[0].code).toBe("example-exists");
+    834|     expect(stored("ex.a1-replay-2")["x-source"]).toEqual(record());
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/project.test.ts > A1: the source record on the agent's writers > 5: a whole-document save keeps every source record byte for byte
+AssertionError: expected undefined to deeply equal { kind: 'example-replay', …(2) }
+
+- Expected: 
+{
+  "example": {
+    "id": "ex.status-report-basic",
+    "name": "Basic deployment status",
+  },
+  "kind": "example-replay",
+  "system": {
+    "name": "Acme UI",
+    "version": "0.1.0",
+  },
+}
+
++ Received: 
+undefined
+
+ ❯ src/project.test.ts:851:91
+    849|     expect(saved.payload.ok).toBe(true);
+    850|     expect(JSON.stringify(stored("ex.a1-copy-whole"))).toBe(JSON.strin…
+    851|     for (const id of ["ex.a1-replay-1", "ex.a1-replay-2"]) expect(stor…
+       |                                                                                           ^
+    852|   });
+    853| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/project.test.ts > A1: the source record on the agent's writers > 7: a scripted run never plays an example copy, even the latest one, and even when it was changed
+AssertionError: expected '{"dspackSurface":"0.1","system":"Acme…' not to contain 'A copy changed in place'
+
+Expected: "A copy changed in place"
+Received: "{"dspackSurface":"0.1","system":"Acme UI","intent":"status-report","root":{"component":"info-card","id":"report","children":[{"component":"info-card-header","children":[{"component":"info-card-title","text":"A copy changed in place"}]},{"component":"info-card-body","children":[{"component":"tag-pill","id":"state","props":{"hue":"green","label":"Healthy"}},{"component":"note-field","id":"notes","props":{"label":"Operator notes","resizable":true}}]},{"component":"info-card-footer","children":[{"component":"action-button","id":"ack","props":{"tone":"brand","label":"Acknowledge"}}]}]}}"
+
+ ❯ src/project.test.ts:868:62
+    866|     const { status, events } = await sseCall("run", { path: root, prom…
+    867|     expect(status).toBe(200);
+    868|     expect(JSON.stringify(surfaceOfRun(events).surface)).not.toContain…
+       |                                                              ^
+    869|   });
+    870| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/project.test.ts > A1: the source record on the agent's writers > 13: the governance report is the same with and without source records
+AssertionError: expected 1 to be greater than or equal to 3
+ ❯ src/project.test.ts:876:25
+    874|     const doc = JSON.parse(readFileSync(join(twin, "acme-ui.dspack.jso…
+    875|     const withRecords = doc.examples.filter((e: any) => e["x-source"])…
+    876|     expect(withRecords).toBeGreaterThanOrEqual(3);
+       |                         ^
+    877|     for (const entry of doc.examples) delete entry["x-source"];
+    878|     writeFileSync(join(twin, "acme-ui.dspack.json"), JSON.stringify(do…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 40 passed (46)
+   Start at  17:56:46
+   Duration  15.33s (transform 1.03s, setup 0ms, collect 2.48s, tests 12.24s, environment 0ms, prepare 405ms)
+

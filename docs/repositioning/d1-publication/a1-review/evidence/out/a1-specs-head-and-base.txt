@@ -1,0 +1,158 @@
+
+Running 10 tests using 2 workers
+
+  ✓   1 [default-14af99f] › e2e/composer-a1-provenance.spec.ts:43:1 › A1, test 12: keeping a demo replay stores a source record, and no sentence in the description (3.5s)
+  ✓   2 [experimental-14af99f] › e2e/composer-a1-experimental.spec.ts:28:3 › A1: structured provenance in the workspace › 1 and 2: Make it my screen records its source, and after a reload the Inspector names it; the example is unchanged (3.8s)
+  ✓   4 [experimental-14af99f] › e2e/composer-a1-experimental.spec.ts:52:3 › A1: structured provenance in the workspace › 2 and 11: a changed copy, a source no longer in the project, and a record kept before A1 (2.3s)
+  ✓   3 [default-14af99f] › e2e/composer-a1-provenance.spec.ts:78:1 › A1, problem 5 and test 3: a kept replay changed in Surfaces keeps its record, and is replayed under its own name (2.7s)
+  ✘   6 [default-e3160cf] › e2e/composer-a1-provenance.spec.ts:43:1 › A1, test 12: keeping a demo replay stores a source record, and no sentence in the description (1.9s)
+  ✓   5 [experimental-14af99f] › e2e/composer-a1-experimental.spec.ts:75:3 › A1: structured provenance in the workspace › 10: two unchanged copies add nothing to what the model is sent; the review measured 3,405 characters without them (2.9s)
+  ✘   8 [experimental-e3160cf] › e2e/composer-a1-experimental.spec.ts:28:3 › A1: structured provenance in the workspace › 1 and 2: Make it my screen records its source, and after a reload the Inspector names it; the example is unchanged (2.1s)
+  ✘   7 [default-e3160cf] › e2e/composer-a1-provenance.spec.ts:78:1 › A1, problem 5 and test 3: a kept replay changed in Surfaces keeps its record, and is replayed under its own name (7.8s)
+  ✘   9 [experimental-e3160cf] › e2e/composer-a1-experimental.spec.ts:52:3 › A1: structured provenance in the workspace › 2 and 11: a changed copy, a source no longer in the project, and a record kept before A1 (7.8s)
+  ✘  10 [experimental-e3160cf] › e2e/composer-a1-experimental.spec.ts:75:3 › A1: structured provenance in the workspace › 10: two unchanged copies add nothing to what the model is sent; the review measured 3,405 characters without them (2.7s)
+
+
+  1) [default-e3160cf] › e2e/composer-a1-provenance.spec.ts:43:1 › A1, test 12: keeping a demo replay stores a source record, and no sentence in the description 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    Expected: {"example": {"id": "ex.plan-comparison", "name": "Plan comparison"}, "kind": "example-replay", "system": {"name": "Astryx", "version": "0.1.4"}}
+    Received: undefined
+
+      47 |   const sample = examples.find((e) => e.id === "ex.plan-comparison")!;
+      48 |   const kept = examples.find((e) => e.id === "ex.chat-1")!;
+    > 49 |   expect(kept["x-source"]).toEqual(RECORD);
+         |                            ^
+      50 |   expect(kept.description).toBeUndefined();
+      51 |   expect(kept.prompt).toBe(sample.prompt);
+      52 |   // A replay is kept after a scripted "refinement", which marks the title; the instruction itself was not applied.
+        at /home/user/dspack-studio/e2e/composer-a1-provenance.spec.ts:49:28
+
+    Error Context: test-results/composer-a1-provenance-A1--71763-sentence-in-the-description-default-e3160cf/error-context.md
+
+  2) [default-e3160cf] › e2e/composer-a1-provenance.spec.ts:78:1 › A1, problem 5 and test 3: a kept replay changed in Surfaces keeps its record, and is replayed under its own name 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    Expected: {"example": {"id": "ex.plan-comparison", "name": "Plan comparison"}, "kind": "example-replay", "system": {"name": "Astryx", "version": "0.1.4"}}
+    Received: undefined
+
+      102 |   expect(JSON.stringify(kept.surface)).toContain("Choose your own plan");
+      103 |   // Soft, so a build without the record still reaches the replay below and shows problem 5 itself.
+    > 104 |   expect.soft(kept["x-source"]).toEqual(RECORD);
+          |                                 ^
+      105 |
+      106 |   // Problem 5: a fresh replay of the same purpose plays the latest kept screen, which is now the designer's own
+      107 |   // changed one. It must be named as that screen, never as Astryx's Plan comparison.
+        at /home/user/dspack-studio/e2e/composer-a1-provenance.spec.ts:104:33
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('build-replay-3')
+    Expected substring: "Plan comparison (demo replay)"
+    Received string:    "Demo replay, not generated from your request.This is “Plan comparison” (ex.plan-comparison), a surface this project already has for the same purpose. To build from your own words, choose a hosted or local model."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('build-replay-3')
+        14 × locator resolved to <div role="note" data-testid="build-replay-3">…</div>
+           - unexpected value "Demo replay, not generated from your request.This is “Plan comparison” (ex.plan-comparison), a surface this project already has for the same purpose. To build from your own words, choose a hosted or local model."
+
+
+      112 |   const notice = page.getByTestId("build-replay-3");
+      113 |   await expect(page.getByTestId("build-canvas-3")).toContainText("Choose your own plan");
+    > 114 |   await expect(notice).toContainText("Plan comparison (demo replay)");
+          |                        ^
+      115 |   await expect(notice).toContainText("ex.chat-1");
+      116 |   await expect(notice).not.toContainText("ex.plan-comparison");
+      117 | });
+        at /home/user/dspack-studio/e2e/composer-a1-provenance.spec.ts:114:24
+
+    Error Context: test-results/composer-a1-provenance-A1--f303a-replayed-under-its-own-name-default-e3160cf/error-context.md
+
+  3) [experimental-e3160cf] › e2e/composer-a1-experimental.spec.ts:28:3 › A1: structured provenance in the workspace › 1 and 2: Make it my screen records its source, and after a reload the Inspector names it; the example is unchanged 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    Expected: {"example": {"id": "ex.notification-preferences", "name": "Notification preferences"}, "kind": "example-copy", "system": {"name": "shadcn/ui", "version": "3.2.0"}}
+    Received: undefined
+
+      33 |
+      34 |     const [copy] = await storedScreens(page, id);
+    > 35 |     expect(copy!["x-source"]).toEqual({ kind: "example-copy", example: { id: "ex.notification-preferences", name: "Notification preferences" }, system: SYSTEM });
+         |                               ^
+      36 |     expect(copy!.description).toBeUndefined();
+      37 |     expect(copy!.name).toBe("Notification preferences 2");
+      38 |     expect(copy!.prompt).toBe(example("ex.notification-preferences").prompt);
+        at /home/user/dspack-studio/e2e/composer-a1-experimental.spec.ts:35:31
+
+    Error Context: test-results/composer-a1-experimental-A-dc2ec-it-the-example-is-unchanged-experimental-e3160cf/error-context.md
+
+  4) [experimental-e3160cf] › e2e/composer-a1-experimental.spec.ts:52:3 › A1: structured provenance in the workspace › 2 and 11: a changed copy, a source no longer in the project, and a record kept before A1 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('bw-screen-source')
+    Expected: "Made from the shadcn/ui example “Notification preferences”. It differs from that example now."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('bw-screen-source')
+
+
+      64 |
+      65 |     await page.getByTestId("bw-screen-ex.chat-1").click();
+    > 66 |     await expect(page.getByTestId("bw-screen-source")).toHaveText("Made from the shadcn/ui example “Notification preferences”. It differs from that example now.");
+         |                                                        ^
+      67 |     await page.getByTestId("bw-screen-ex.chat-2").click();
+      68 |     await expect(page.getByTestId("bw-screen-source")).toHaveText(`Made from the shadcn/ui ${SYSTEM.version} example “Old preferences”, which is no longer in this project.`);
+      69 |     await page.getByTestId("bw-screen-ex.chat-3").click();
+        at /home/user/dspack-studio/e2e/composer-a1-experimental.spec.ts:66:56
+
+    Error Context: test-results/composer-a1-experimental-A-2737a-and-a-record-kept-before-A1-experimental-e3160cf/error-context.md
+
+  5) [experimental-e3160cf] › e2e/composer-a1-experimental.spec.ts:75:3 › A1: structured provenance in the workspace › 10: two unchanged copies add nothing to what the model is sent; the review measured 3,405 characters without them 
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 2
+    Received length: 0
+    Received array:  []
+
+      91 |     await makeMine(page, "ex.expense-report-form");
+      92 |     expect(await storedScreens(page, id)).toHaveLength(2);
+    > 93 |     expect.soft((await storedScreens(page, id)).filter((s) => (s["x-source"] as Json | undefined)?.kind === "example-copy")).toHaveLength(2);
+         |                                                                                                                              ^
+      94 |
+      95 |     await openNew(page, "screen");
+      96 |     await page.getByTestId("build-prompt").fill("a form to request time off");
+        at /home/user/dspack-studio/e2e/composer-a1-experimental.spec.ts:93:126
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 3
+    Received length: 7
+    Received array:  [[Object], [Object], [Object], [Object], [Object], [Object], [Object]]
+
+      100 |     const messages = generations[0]!.messages as Array<{ role: string; content: unknown }>;
+      101 |     test.info().annotations.push({ type: "model context", description: `${messages.length} messages, ${JSON.stringify(messages).length} characters` });
+    > 102 |     expect(messages).toHaveLength(3);
+          |                      ^
+      103 |     expect(JSON.stringify(messages).length).toBe(3405);
+      104 |     expect(messages.at(-1)!.content).toBe("A structured-input surface.");
+      105 |   });
+        at /home/user/dspack-studio/e2e/composer-a1-experimental.spec.ts:102:22
+
+    Error Context: test-results/composer-a1-experimental-A-4509d-405-characters-without-them-experimental-e3160cf/error-context.md
+
+  5 failed
+    [default-e3160cf] › e2e/composer-a1-provenance.spec.ts:43:1 › A1, test 12: keeping a demo replay stores a source record, and no sentence in the description 
+    [default-e3160cf] › e2e/composer-a1-provenance.spec.ts:78:1 › A1, problem 5 and test 3: a kept replay changed in Surfaces keeps its record, and is replayed under its own name 
+    [experimental-e3160cf] › e2e/composer-a1-experimental.spec.ts:28:3 › A1: structured provenance in the workspace › 1 and 2: Make it my screen records its source, and after a reload the Inspector names it; the example is unchanged 
+    [experimental-e3160cf] › e2e/composer-a1-experimental.spec.ts:52:3 › A1: structured provenance in the workspace › 2 and 11: a changed copy, a source no longer in the project, and a record kept before A1 
+    [experimental-e3160cf] › e2e/composer-a1-experimental.spec.ts:75:3 › A1: structured provenance in the workspace › 10: two unchanged copies add nothing to what the model is sent; the review measured 3,405 characters without them 
+  5 passed (25.6s)

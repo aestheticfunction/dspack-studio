@@ -1,0 +1,94 @@
+== strict on write: exampleSourceProblems
+   the documented shape: accepted
+   no version: accepted
+   kind example-replay: accepted
+   kind unknown: refused: x-source.kind must be one of example-copy, example-replay
+   kind missing: refused: x-source.kind must be one of example-copy, example-replay
+   an extra top-level key: refused: x-source has an unknown key 'approved'
+   an extra key in example: refused: x-source.example has an unknown key 'digest'
+   an extra key in system: refused: x-source.system has an unknown key 'approval'
+   blank name: refused: x-source.example.name must not be blank
+   id a number: refused: x-source.example.id must be a string
+   version a number: refused: x-source.system.version must be a string
+   version an empty string: refused: x-source.system.version must not be blank
+   version null: refused: x-source.system.version must be a string
+   a name of 201 characters: refused: x-source.example.name must be at most 200 characters
+   a name of 200 characters: accepted
+   null: refused: x-source must be an object
+   an array: refused: x-source must be an object
+   a string: refused: x-source must be an object
+   example an array: refused: x-source.example must be an object
+
+== tolerant on read: exampleSourceOf
+   the documented shape: {"structured":true,"kind":"example-copy","example":{"id":"ex.a","name":"A"},"system":{"name":"S","version":"1.0.0"}}
+   extra keys a later version might add (top, example, system): {"structured":true,"kind":"example-copy","example":{"id":"ex.a","name":"A"},"system":{"name":"S","version":"1.0.0"}}
+   malformed (unknown kind), no sentence: none
+   malformed, with the legacy sentence: {"structured":false,"kind":"unknown","example":{"id":"ex.a"}}
+   well formed, with the legacy sentence naming another id: {"structured":true,"kind":"example-copy","example":{"id":"ex.a","name":"A"},"system":{"name":"S","version":"1.0.0"}}
+   legacy sentence only: {"structured":false,"kind":"unknown","example":{"id":"ex.a"}}
+   a designer's description that merely mentions a replay: none
+   a model's refinement sentence (SP-5): none
+   a URL string, as Astryx components carry under the same key: none
+   an {evidence, amendment} object, as one shadcn rule carries: none
+   no record, no description: none
+   null entry: none
+
+== what the writers produce
+   Keep, named contract with a version: name “Plan comparison (demo replay)”; record {"kind":"example-replay","example":{"id":"ex.plan","name":"Plan comparison"},"system":{"name":"Astryx","version":"0.1.4"}}; description none
+   Keep, contract with a name and no version: name “Plan comparison (demo replay)”; record {"kind":"example-replay","example":{"id":"ex.plan","name":"Plan comparison"},"system":{"name":"Astryx"}}; description none
+   Keep, contract with a blank version: name “Plan comparison (demo replay)”; record {"kind":"example-replay","example":{"id":"ex.plan","name":"Plan comparison"},"system":{"name":"Astryx"}}; description none
+   Keep, contract with a numeric version: name “Plan comparison (demo replay)”; record {"kind":"example-replay","example":{"id":"ex.plan","name":"Plan comparison"},"system":{"name":"Astryx"}}; description none
+   Keep, contract with no name: name “Plan comparison (demo replay)”; record none; description "Saved from a demo replay of ex.plan. It was not generated from a request."
+   Keep, contract with a blank name: name “Plan comparison (demo replay)”; record none; description "Saved from a demo replay of ex.plan. It was not generated from a request."
+   Keep, no system passed (an older caller): name “Plan comparison (demo replay)”; record none; description "Saved from a demo replay of ex.plan. It was not generated from a request."
+   Keep, a block's example call as root: name “Pricing table (demo replay)”; record none; description "Saved from a demo replay of block:pricing-table. It was not generated from a request."
+   Keep, no known root: name “an earlier surface (demo replay)”; record none; description "Saved from a demo replay of an earlier surface. It was not generated from a request."
+   Keep, a sample with no name: name “ex.plan (demo replay)”; record {"kind":"example-replay","example":{"id":"ex.plan","name":"ex.plan"},"system":{"name":"Astryx","version":"0.1.4"}}; description none
+   Keep, a sample name of 201 characters: name “nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn (demo replay)”; record none; description "Saved from a demo replay  …
+   Keep after a model applied a refinement (SP-5): name “Plan comparison (refined)”; record none; description "Refined by a model from the demo sample ex.plan. The request typed before that sample was not applied."
+   Keep of a model's own screen: name “a form”; record none; description none
+   exampleReplaySource, block root: null
+   Make it my screen, ordinary: {"id":"ex.chat-2","intent":"i","name":"Mine","prompt":"Ask for A","surface":{"a":1},"x-source":{"kind":"example-copy","example":{"id":"ex.a","name":"A"},"system":{"name":"shadcn/ui","version":"3.2.0"}}}
+   Make it my screen, example with no name or prompt: {"id":"ex.chat-2","intent":"i","name":"Mine","prompt":"ex.a","surface":{"a":1},"x-source":{"kind":"example-copy","example":{"id":"ex.a","name":"ex.a"},"system":{"name":"shadcn/ui","version":"3.2.0"}}}
+   Make it my screen, example name of 201 characters: throws: The copy's source cannot be recorded: x-source.example.name must be at most 200 characters
+   sourceSystemOf, contract name of 201 characters: null
+
+== existingExampleFor: a copy never counts as the replay kept already
+   only a copy holds the surface: none
+   a kept replay holds it: r
+   a legacy entry holds it: l
+
+== model context: examplesForModel (ids sent, in order)
+   source only: ex.a
+   source and one unchanged copy: ex.a
+   source and two unchanged copies: ex.a
+   a copy whose surface changed: ex.a, c1
+   a copy whose surface differs only by key order: ex.a
+   a copy whose surface gained “ (refined)” on its text: ex.a, c1
+   a copy with other instructional words (prompt): ex.a, c1
+   a copy with no prompt but a description, where the source has a prompt: ex.a
+   a copy with another name only (the name is not in the pair): ex.a
+   a copy with a designer's description and the same prompt: ex.a
+   a copy under another purpose: ex.a, c1
+   a copy whose source is missing: c1
+   two copies whose source is missing: c1, c2
+   a copy of a copy (two generations), all unchanged: ex.a
+   a copy of a changed copy, itself unchanged from it: ex.a, c1
+   the copy stored BEFORE its source: ex.a
+   two copies that name each other, no other source: c1
+   three in a cycle: c1
+   a copy that names itself: ex.a, c1
+   an ordinary duplicate with no record: ex.a, ex.b
+   a kept replay with the scripted marker: ex.a, r1
+   a kept replay record with an identical surface: ex.a
+   a legacy entry, unchanged: ex.a
+   a legacy entry whose source has no prompt either (both fall to description / id): ex.a, l1
+   order kept: x, source, copy, y, changed copy: x, ex.a, y, c2
+   a malformed record on an unchanged duplicate: ex.a, c1
+
+== contractForModel changes only the model's view
+   stored contract unchanged after the call: true
+   same object returned: false
+   examples in the model's view: ex.a
+   every other key is the same value: true
+   a contract with no examples array is returned as it is: true

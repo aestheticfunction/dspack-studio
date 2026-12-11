@@ -1,0 +1,24 @@
+== export from the head’s default build
+   top-level keys of the file: composerProjectExport, exportedAt, name, description, previewRegistry, contract, profile
+   Copy: byte for byte
+   Kept replay: byte for byte
+   Record with later keys: byte for byte
+   Malformed record: byte for byte
+   Legacy sentence: byte for byte
+   Record without a version: byte for byte
+
+== imported into the default build of 14af99f
+   Copy: byte for byte
+   Kept replay: byte for byte
+   Record with later keys: byte for byte
+   Malformed record: byte for byte
+   Legacy sentence: byte for byte
+   Record without a version: byte for byte
+
+== imported into the default build of e3160cf (an older build)
+   Copy: byte for byte
+   Kept replay: byte for byte
+   Record with later keys: byte for byte
+   Malformed record: byte for byte
+   Legacy sentence: byte for byte
+   Record without a version: byte for byte

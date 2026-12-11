@@ -1,0 +1,10 @@
+
+#### Composer default build 14af99f, connected to the agent of e3160cf
+   first replay says: Demo replay, not generated from your request. This is “Basic deployment status” (ex.status-report-basic), a surface this project already has for the same purpose. To buil
+   kept; the turn says: Saved as “Basic deployment status (demo replay)” ex.chat-1 — it is one of your project’s surfaces, and context the next build learns from.
+   notice: Saved “Basic deployment status (demo replay)” (ex.chat-1) to your repository — it is one of your surfaces now, and context the next 'status-report' build learns from.
+   on disk ex.chat-1: “Basic deployment status (demo replay)”; record none; description none
+   the next replay says: Demo replay, not generated from your request. This is “Basic deployment status (demo replay)” (ex.chat-1), a surface this project already has for the same purpose. To build from your own words, choose
+   kept again; the turn says: Saved as “Basic deployment status (demo replay) (demo replay)” ex.chat-2 — it is one of your project’s surfaces, and context the next build learns from.
+   on disk ex.chat-2: “Basic deployment status (demo replay) (demo replay)”; record none; description none
+   after a reload, kept entries on disk: ex.chat-1 no source at all; ex.chat-2 no source at all
