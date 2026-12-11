@@ -27,6 +27,12 @@
  * Keep bar, in room of its own above the bar's buttons (toast-dock.ts), so it covers neither the buttons, the artboard,
  * the Inspector nor the focused control. Elsewhere it floats at the window's foot, and moves off what it would cover: a
  * bar stuck to the window's foot or the Inspector (marked data-toast-avoid), and the focused control (toast-place.ts).
+ *
+ * **C-1 (the final V6 review): the pointer holds the toast only by moving onto it.** A toast drawn under a pointer that
+ * rests where Keep or Draft it was pressed is not being looked at, so it is held by a move over it, not by the pointer's
+ * mere presence. And a change of place (into a Keep bar, out of one, into another) draws the toast anew: the old node's
+ * hover is gone with it, and no leave would ever come for it, so the hover hold ends there, and focus holds it only if
+ * focus is still in it. Before this a notice drawn docked for one frame under the pointer, then floating, stayed for good.
  */
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -38,7 +44,7 @@ import { useToastDock } from "./toast-dock";
 /** The event the toast's Project details sends; the application bar opens the chip's popover on it. */
 export const PROJECT_DETAILS_EVENT = "composer:project-details";
 
-/** About six seconds, as the specification says; the time runs only while the toast is neither hovered nor focused. */
+/** About six seconds, as the specification says; the time runs only while the pointer is not over it and focus not in it. */
 export const TOAST_MS = 6000;
 
 export interface NoticesProps {
@@ -201,6 +207,14 @@ function Toast({ text, kind, details, onGone }: { text: string; kind: NoticeKind
   gone.current = onGone;
   // Where focus was before it came into the toast, to give it back when Escape dismisses the toast.
   const from = useRef<HTMLElement | null>(null);
+  // A change of place draws the toast anew (C-1): what held the old node is gone with it. The pointer holds it again by
+  // moving onto the new one; focus holds it only if it is in it (a browser may not say blur when a focused node goes).
+  useEffect(() => {
+    setHeld((h) => {
+      const focus = h.focus && !!self.current?.contains(document.activeElement);
+      return h.hover || focus !== h.focus ? { hover: false, focus } : h;
+    });
+  }, [dock]);
   // The time runs only while the toast is neither hovered nor focused; it resumes with what was left.
   useEffect(() => {
     if (held.hover || held.focus) return;
@@ -224,7 +238,8 @@ function Toast({ text, kind, details, onGone }: { text: string; kind: NoticeKind
       data-kind={kind ?? undefined}
       role="status"
       aria-live="polite"
-      onMouseEnter={() => setHeld((h) => ({ ...h, hover: true }))}
+      // Held by a pointer that moves over it, not by one it was drawn under (C-1).
+      onMouseMove={() => setHeld((h) => (h.hover ? h : { ...h, hover: true }))}
       onMouseLeave={() => setHeld((h) => ({ ...h, hover: false }))}
       onFocus={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) from.current = e.relatedTarget as HTMLElement | null;
