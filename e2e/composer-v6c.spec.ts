@@ -458,6 +458,10 @@ test.describe("V6c: older pages and the frame", () => {
         if (open === "ds-open-rule-editor") expect(scrolls, "the rule editor stacks rather than scrolling").toBe(false);
         await page.getByTestId("place-older-back").click();
         await expect(page.getByTestId("ds-frame")).toBeVisible();
+        // Back returns to the rail with its Technical details open and focus on the link that opened the page, as the
+        // test above checks at 1440. Technical details opens with that focus move, a frame or two after the rail is
+        // drawn: reading it in between and then pressing its summary closes it again (CI on deafe80).
+        await expect(page.getByTestId(open)).toBeFocused();
       }
     }
   });
