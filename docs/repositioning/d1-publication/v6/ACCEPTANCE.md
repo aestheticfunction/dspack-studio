@@ -513,3 +513,30 @@ navigation mode. The shared shell and Thumbnail are used; Tabs keeps its honest 
 exact-head CI, the criteria closed, screens, the artifacts verified and its limitations; then a stop for acceptance.
 After V6e, the items carried to the V6 close are consolidated into one bounded plan ([V6-CLOSE.md](V6-CLOSE.md)); the
 close itself, F2, C5c, structured provenance, the conversion, save and restore, and portability are not started.
+
+---
+
+## 13. V6e integrated; the V6 close authorized
+
+The owner accepted V6e at `850db47d905a5c514b26654777c6ff3513f342ed`, exact-head CI run 48665285319, with the documented
+departures from V6.0 and the implementation of O5, and no further independent review at this checkpoint.
+
+**The merge.** #184 merged by merge commit `ed8c481930110d7276941330a884d2a3412465d4`. Its verification on `main` and in
+production follows below.
+
+**The V6 close, authorized** after the integration is verified: the bounded plan in [V6-CLOSE.md](V6-CLOSE.md), in its
+sequence, beginning with A1. The owner's four decisions, recorded in that plan's section 3 before implementation:
+
+1. **One consolidated pull request**, groups A, B, C and D separately identifiable in its history; no intermediate
+   acceptance unless a genuine architectural or product decision arises.
+2. **WebKit:** Chromium-only verification here, with a concise manual Safari script for R2, B1 and the relevant
+   interactions. Actual Safari verification is a Pilot A readiness requirement.
+3. **Screen reader:** a concise VoiceOver script. Actual assistive-technology testing is a Pilot A readiness
+   requirement; axe and live-region text assertions are not presented as equivalent to it.
+4. **Baselines:** the new measured element counts with the existing 1.25 tolerance; mounted-thumbnail counts exact;
+   the timing method and thresholds unchanged.
+
+The close ends with its own draft pull request, green exact-head CI and a stop for the final independent review and
+the owner's acceptance; it is not merged before that review. V6 is the last major visual milestone: no V7 is proposed
+or begun without evidence from actual users. F2, C5c, structured provenance, the conversion, save and restore, catalog
+expansion and portability are not started under this authorization.
