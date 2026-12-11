@@ -10,16 +10,16 @@
  * - **Make it my screen…** keeps a distinct copy among the project's screens, under a unique name the designer can
  *   change, with the example it came from recorded as its source. The example itself is unchanged.
  *
- * Provenance needs no new storage: the copy is saved as a replay of the example is (`acceptedExampleEntry` with the
- * example as its root), so its description names the example's id, `replayRootOf` reads it back after a reload, and
- * the screen's Inspector names its source. The stored sentence says "demo replay", as every replay's does; the screen
- * shows the designer "From the shadcn/ui example …" instead.
+ * A1: the copy records its source in an `x-source` record (`exampleCopyEntry`; STRUCTURED-PROVENANCE.md): the kind
+ * "example-copy", the example's id and name as they are now, and the design system's name and version. It survives a
+ * reload, and the screen's Inspector reads it back (`provenance.ts`). The description is left for the designer: no
+ * sentence is written into it. The record says where the screen came from, never that it is still the same.
  *
  * A request made with no model opens its closest example here, with a sentence that says it was not made from the
  * request (section 4): an example is never presented as a screen made for the designer's words.
  */
 import { useEffect, useId, useRef, useState } from "react";
-import { acceptedExampleEntry } from "@dspack-studio/composer-core";
+import { exampleCopyEntry, sourceSystemOf } from "@dspack-studio/composer-core";
 import { mintStepId, nextFlowId } from "../../../app/flows";
 import { nextChatExampleId } from "../../../app/projects";
 import { useComposer } from "../../../app/state";
@@ -88,20 +88,30 @@ export function ExampleStage({ screen, system, registryId, askedFor, onMine, onU
     if (!contract || busy) return;
     const chosen = uniqueScreenName(name.trim() || screen.name, screenNames);
     const id = nextChatExampleId(examples.map((e) => e.id));
-    const entry = acceptedExampleEntry({
-      id,
-      intent: screen.intent,
-      thread: [{ prompt: screen.prompt ?? screen.name, applied: false }],
-      surface: screen.surface,
-      root: { id: screen.id, name: screen.name, ...(screen.prompt ? { prompt: screen.prompt } : {}) },
-    });
+    // A1: the copy's source is recorded, or nothing is kept: a copy is never written without saying where it came from.
+    const sourceSystem = sourceSystemOf(contract);
+    let entry: ReturnType<typeof exampleCopyEntry>;
+    try {
+      if (!sourceSystem) throw new Error("no design system name");
+      entry = exampleCopyEntry({
+        id,
+        intent: screen.intent,
+        name: chosen,
+        surface: screen.surface,
+        example: { id: screen.id, name: screen.name, prompt: screen.prompt },
+        system: sourceSystem,
+      });
+    } catch {
+      setError(`Where “${screen.name}” came from can’t be recorded, so a copy isn’t kept.`);
+      return;
+    }
     // The copy goes through the same check every kept screen does; a copy the rules refuse is not kept.
     const errors = lintOneSurface(id, entry.surface, contract).filter((f) => f.severity === "error");
     if (errors.length > 0) {
       setError(`“${screen.name}” doesn’t pass ${system}’s rules now, so a copy can’t be kept.`);
       return;
     }
-    const outcome = await saveContract({ ...contract, examples: [...examples, { ...entry, name: chosen }] }, { label: `Keep “${chosen}”` });
+    const outcome = await saveContract({ ...contract, examples: [...examples, entry] }, { label: `Keep “${chosen}”` });
     if (!outcome.saved) {
       setError(outcome.reason === "refused" ? `It was not kept: ${outcome.messages.join("; ")}` : `It was not kept: ${outcome.message}`);
       return;

@@ -25,6 +25,7 @@ import { AdapterOutputError } from "@aestheticfunction/dspack-gen/adapter-types"
 import { loadProfile } from "@aestheticfunction/dspack-emit";
 import { createPipelineEventMapper } from "@dspack-studio/agui-bridge";
 import {
+  contractForModel,
   normalizeUsage,
   proposeBody,
   scriptedReplaySource,
@@ -487,7 +488,8 @@ export function streamHostedBuild(
       const map = createPipelineEventMapper({ threadId: `build-${input.path}`, runId });
 
       await runPipeline({
-        contract: contract as Parameters<typeof runPipeline>[0]["contract"],
+        // A1 (test 10): an unchanged copy of an example is not sent to the model twice; only the model's view changes.
+        contract: contractForModel(contract) as Parameters<typeof runPipeline>[0]["contract"],
         intent,
         prompt: input.prompt,
         adapter,

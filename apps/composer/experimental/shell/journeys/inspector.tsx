@@ -11,7 +11,6 @@
  * the example it came from. Removing a screen asks once, in place, naming its uses; the steps keep their words.
  */
 import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { replayRootOf } from "@dspack-studio/composer-core";
 import type { Flow, FlowStep } from "@dspack-studio/composer-core";
 import { useComposer } from "../../../app/state";
 import { LazyThumb, drawnAs, refusalWords } from "./canvas";
@@ -19,6 +18,7 @@ import { journeyNameTaken, movedWords, movesOnRows, patchStep, quoted, removalSe
 import { startCompositionFrom } from "../places";
 import { unmarkSuggested } from "./session";
 import { StepSource } from "./source";
+import { sourceLine } from "./provenance";
 import { ScreenPicker } from "./picker";
 import type { Screen, Screens } from "./screens";
 import type { Selection } from "./selection";
@@ -80,9 +80,9 @@ function ScreenInspector({ screen, screens, titleId, onChoose, onNavigate, onRem
   const { flows, contract, saveContract } = useComposer();
   const uses = usedIn(flows, screen.id);
   const screenName = (id: string) => screens.byId.get(id)?.name ?? null;
-  // V6b (O2): a copy of an example names it; the stored description holds the example's id, read back after a reload.
-  const rootId = screen.reference ? null : replayRootOf(screen.description);
-  const root = rootId ? screens.byId.get(rootId) ?? null : null;
+  // A1: a kept screen made from an example names its source from the stored record, still after a rename or removal,
+  // and says when the two differ now (provenance.ts).
+  const sourceSaid = sourceLine(screen, (id) => screens.byId.get(id), system);
   const [asking, setAsking] = useState(false);
   const removeButton = useRef<HTMLButtonElement>(null);
   const keepButton = useRef<HTMLButtonElement>(null);
@@ -108,9 +108,9 @@ function ScreenInspector({ screen, screens, titleId, onChoose, onNavigate, onRem
         {screen.name}
       </p>
       <p className="bw-dim">{screen.reference ? `Example · from ${system}` : `Kept · ${uses.length === 0 ? "not in a journey yet" : `used in ${useCount(uses)} journey${useCount(uses) === 1 ? "" : "s"}`}`}</p>
-      {rootId && (
+      {sourceSaid && (
         <p className="bw-dim" data-testid="bw-screen-source">
-          {root ? `From the ${system} example “${root.name}”` : `From one of ${system}’s examples`}
+          {sourceSaid}
         </p>
       )}
       {!screen.drawn.ok && (

@@ -30,6 +30,7 @@ import {
   canRefineTurn,
   createCallRecorder,
   acceptedExampleEntry,
+  sourceSystemOf,
   existingExampleFor,
   scriptedReplaySource,
   type ReplaySource,
@@ -1825,7 +1826,8 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
         }
         const root = turn.replayOf ?? turn.replayAncestor;
         const recorded = (savedId: string) =>
-          acceptedExampleEntry({ id: savedId, intent: turn.intent, thread, surface: turn.progress.surface, ...(root ? { root } : {}) });
+          // A1: a kept demo replay records its example as an `x-source` record, naming this project's design system.
+          acceptedExampleEntry({ id: savedId, intent: turn.intent, thread, surface: turn.progress.surface, ...(root ? { root } : {}), system: sourceSystemOf(contract) });
 
         /**
          * Accept-into-step (P4 Phase B), applied INSIDE the decision lock at
@@ -1977,6 +1979,8 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
           prompt: String(sent.prompt ?? ""),
           ...(sent.description ? { description: String(sent.description) } : {}),
           surface: sent.surface,
+          // A1: the agent writes a well-formed source record as sent (apps/agent/src/project.ts exampleEntry).
+          ...(sent["x-source"] ? { "x-source": sent["x-source"] } : {}),
         };
         const label = `accepting '${identity}'`;
         // V6b (L2): the experimental build's progress names the screen, not its id.

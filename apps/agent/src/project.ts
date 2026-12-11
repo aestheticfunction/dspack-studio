@@ -43,6 +43,9 @@ import {
   finding,
   projectEmit,
   scriptedReplaySource,
+  EXAMPLE_SOURCE,
+  exampleSourceProblems,
+  contractForModel,
   type ComposerFinding,
   type ProjectManifest,
   type SurfaceToEmit,
@@ -542,7 +545,7 @@ async function runProject(ctx: ProjectContext, body: Record<string, unknown>, re
   const map = createPipelineEventMapper({ threadId, runId });
   try {
     await runPipeline({
-      contract: contract as Parameters<typeof runPipeline>[0]["contract"],
+      contract: contractForModel(contract) as Parameters<typeof runPipeline>[0]["contract"],
       intent,
       prompt,
       adapter,
@@ -607,7 +610,7 @@ export async function runInlineGenerate(body: Record<string, unknown>, res: Serv
   const map = createPipelineEventMapper({ threadId, runId });
   try {
     await runPipeline({
-      contract: contract as Parameters<typeof runPipeline>[0]["contract"],
+      contract: contractForModel(contract) as Parameters<typeof runPipeline>[0]["contract"],
       intent,
       prompt,
       adapter,
@@ -650,6 +653,14 @@ async function saveExample(ctx: ProjectContext, body: Record<string, unknown>) {
   if (!raw.surface || typeof raw.surface !== "object") throw new ProjectError(400, "example.surface must be a surface document");
   const prompt = String(raw.prompt ?? "");
   if (!prompt) throw new ProjectError(400, "example.prompt is required (the ask that produced this surface)");
+  // A1: a source record is written only when it is exactly the record this version writes (strict on write, SP-2), and
+  // is checked before the retry comparison, so a malformed record is never answered as an acceptance already made.
+  if (raw[EXAMPLE_SOURCE] !== undefined) {
+    const problems = exampleSourceProblems(raw[EXAMPLE_SOURCE]);
+    if (problems.length > 0) {
+      return { status: 422, payload: { ok: false, findings: [finding("document", "example-source-invalid", "error", `example.${EXAMPLE_SOURCE}`, problems.join("; "))] } };
+    }
+  }
 
   const opId = writeOperation(body);
   const contract = readJson(ctx.contractPath) as Record<string, unknown>;
@@ -744,7 +755,11 @@ async function saveExample(ctx: ProjectContext, body: Record<string, unknown>) {
   return { status: 200, payload: { ok: true, findings: [], example: entry, ledger: await ledgerStatus(document) } };
 }
 
-/** The worked example an acceptance writes: the same fields, in the same order, every time. */
+/**
+ * The worked example an acceptance writes: the same fields, in the same order, every time. A1: with the source record
+ * the acceptance carried, when it carried one (already checked by `saveExample`). Composer predicts this entry to judge
+ * a retry (`state.tsx`, "The example exactly as the agent writes it"), so the two change together.
+ */
 function exampleEntry(id: string, raw: Record<string, unknown>, prompt: string) {
   return {
     id,
@@ -753,6 +768,7 @@ function exampleEntry(id: string, raw: Record<string, unknown>, prompt: string) 
     prompt,
     ...(raw.description ? { description: String(raw.description) } : {}),
     surface: raw.surface,
+    ...(raw[EXAMPLE_SOURCE] !== undefined ? { [EXAMPLE_SOURCE]: structuredClone(raw[EXAMPLE_SOURCE]) } : {}),
   };
 }
 

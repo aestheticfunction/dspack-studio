@@ -29,6 +29,7 @@ import {
   createCallRecorder,
   planDeterministic,
   reconcilePlan,
+  contractForModel,
   scriptedReplaySource,
   type BlockChoice,
   type CallRecorder,
@@ -373,7 +374,8 @@ export async function runHostedBlockBuild(args: {
   const pipeline = async (adapter: StructuralAdapter, maxRepairs: number, trace: BlockTrace) => {
     let announced = false;
     await runPipeline({
-      contract: contract as Parameters<typeof runPipeline>[0]["contract"],
+      // A1 (test 10): an unchanged copy of an example is not sent to the model twice; only the model's view changes.
+      contract: contractForModel(contract) as Parameters<typeof runPipeline>[0]["contract"],
       intent,
       prompt: input.prompt,
       adapter: adapter as never,

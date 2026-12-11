@@ -92,6 +92,21 @@ export {
   type ThreadTurn,
 } from "./build";
 export {
+  EXAMPLE_SOURCE,
+  exampleSourceOf,
+  exampleSourceProblems,
+  sourceSystemOf,
+  exampleCopyEntry,
+  exampleReplaySource,
+  sameSurface,
+  examplesForModel,
+  contractForModel,
+  type ExampleSourceKind,
+  type ExampleSource,
+  type ExampleSourceRead,
+  type SourceSystem,
+} from "./example-source";
+export {
   buildPlanRequest,
   planSchema,
   planDeterministic,

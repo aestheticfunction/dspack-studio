@@ -6,6 +6,7 @@
  * (RUN_STARTED / STEP_* / CUSTOM dspack.* / RUN_FINISHED).
  */
 import { gatesSummary, type ComposerFinding } from "./findings";
+import { exampleReplaySource, exampleSourceOf, replayDescription, replayRootOf, type ExampleSource, type SourceSystem } from "./example-source";
 
 /* ------------------------------------------------------------------ */
 /* Readiness: the catalog is setup for building. Every reason names    */
@@ -461,31 +462,34 @@ export interface ReplaySource {
   prompt?: string;
 }
 
-/** The description every saved demo replay carries, and how it is read back. */
-const REPLAY_DESCRIPTION = /^Saved from a demo replay of (\S+?)\. It was not generated from a request\.$/;
-export function replayDescription(rootId: string): string {
-  return `Saved from a demo replay of ${rootId}. It was not generated from a request.`;
-}
-/** The root sample a saved replay copy names in its description, if any. */
-export function replayRootOf(description: unknown): string | null {
-  return typeof description === "string" ? (REPLAY_DESCRIPTION.exec(description)?.[1] ?? null) : null;
-}
+/**
+ * The description a saved demo replay carried before A1, and how it is read back. It lives with the rest of an
+ * example's provenance in example-source.ts; A1 stops writing it where a record can be written (SP-3).
+ */
+export { replayDescription, replayRootOf };
 
-export function scriptedReplaySource<E extends { id?: unknown; intent?: unknown; name?: unknown; prompt?: unknown; description?: unknown }>(
+export function scriptedReplaySource<E extends { id?: unknown; intent?: unknown; name?: unknown; prompt?: unknown; description?: unknown; surface?: unknown }>(
   examples: readonly E[] | undefined,
   intent: string,
 ): (ReplaySource & { example: E }) | null {
   const all = examples ?? [];
-  const example = all.filter((e) => e.intent === intent).at(-1);
+  // A1 (SP-4): a deliberate copy of an example (Make it my screen) is the designer's own screen. A replay never plays
+  // it, changed or not, so the last example of the purpose that is not a copy is played.
+  const example = all.filter((e) => e.intent === intent && exampleSourceOf(e as Record<string, unknown>)?.kind !== "example-copy").at(-1);
   if (!example) return null;
-  // The PLAYED example may itself be a saved replay copy. Name the sample it
-  // copies instead, so a replay of a replay neither stacks "(demo replay)"
-  // nor points at the copy. Bounded: a cycle cannot loop.
+  // The PLAYED example may itself be a saved replay. Name the sample it was
+  // kept from instead, so a replay of a replay neither stacks "(demo replay)"
+  // nor points at the copy, but only while that sample's surface is exactly
+  // the one played (A1, problem 5): a kept replay the designer changed is
+  // played under its own name, never its sample's. Bounded: a cycle cannot loop.
+  const played = canonical(example.surface);
   let root: E = example;
+  const seen = new Set<E>([example]);
   for (let hops = 0; hops < all.length; hops++) {
-    const rootId = replayRootOf(root.description);
+    const rootId = exampleSourceOf(root as Record<string, unknown>)?.example.id;
     const next = rootId ? all.find((e) => e.id === rootId) : undefined;
-    if (!next || next === root) break;
+    if (!next || seen.has(next) || canonical(next.surface) !== played) break;
+    seen.add(next);
     root = next;
   }
   return {
@@ -544,8 +548,14 @@ export function acceptedExampleEntry(input: {
   surface: unknown;
   /** The sample a Demo replay at the start of the thread played. */
   root?: ReplaySource;
-}): { id: string; intent: string; name: string; prompt: string; description?: string; surface: unknown } {
-  const { id, intent, thread, surface, root } = input;
+  /**
+   * The design system a kept replay's record names (A1). With it, a kept replay of a named sample carries an `x-source`
+   * record instead of the description's sentence (SP-3). Without it, or for a block's example call or a thread with no
+   * known root, the sentence is written as before.
+   */
+  system?: SourceSystem | null;
+}): { id: string; intent: string; name: string; prompt: string; description?: string; surface: unknown; "x-source"?: ExampleSource } {
+  const { id, intent, thread, surface, root, system } = input;
   const later = thread.slice(1);
   const applied = later.filter((t) => t.applied).map((t) => t.prompt);
   const skipped = later.filter((t) => !t.applied).length;
@@ -565,6 +575,8 @@ export function acceptedExampleEntry(input: {
   const label = replayLabel(sample);
   const base = sample.prompt ?? label;
   if (applied.length === 0) {
+    const record = root ? exampleReplaySource(root, system) : null;
+    if (record) return { id, intent, name: withSuffix(label, " (demo replay)"), prompt: base, surface, "x-source": record };
     return { id, intent, name: withSuffix(label, " (demo replay)"), prompt: base, description: replayDescription(sample.id), surface };
   }
   return {
@@ -608,7 +620,8 @@ export function existingExampleFor<E extends { id?: unknown; intent?: unknown; s
   surface: unknown,
 ): E | null {
   const key = canonical(surface);
-  return (examples ?? []).find((e) => e.intent === intent && canonical(e.surface) === key) ?? null;
+  // A1 (SP-4): a deliberate copy is the designer's own screen, not the replay kept already.
+  return (examples ?? []).find((e) => e.intent === intent && exampleSourceOf(e as Record<string, unknown>)?.kind !== "example-copy" && canonical(e.surface) === key) ?? null;
 }
 
 /**
@@ -644,15 +657,20 @@ export function findProbableReplays(
   const seen: Array<{ id: string; intent: unknown; prompt: unknown; key: string }> = [];
   const findings: ReplayFinding[] = [];
   for (const example of examples) {
+    const source = exampleSourceOf(example as Record<string, unknown>);
+    // A1 (SP-4): a deliberate copy of an example is neither a replay nor a source of one.
+    if (source?.kind === "example-copy") continue;
     const key = canonical(example.surface, true);
     if (!base.has(example.id)) {
-      const source = seen.find((s) => s.intent === example.intent && s.key === key);
-      if (source) {
+      const earlier = seen.find((s) => s.intent === example.intent && s.key === key);
+      if (earlier) {
+        // Labelled: a kept replay's record, or the sentence a kept replay or copy carried before A1.
+        const labelled = !!source;
         const fromBuild =
           /^ex\.chat-\d+$/.test(example.id) ||
           (typeof example.name === "string" && example.name.length > 0 && typeof example.prompt === "string" && example.prompt.startsWith(example.name));
-        if (replayRootOf(example.description)) findings.push({ id: example.id, source: source.id, kind: "labelled-replay" });
-        else if (fromBuild && example.prompt !== source.prompt) findings.push({ id: example.id, source: source.id, kind: "probable-replay" });
+        if (labelled) findings.push({ id: example.id, source: earlier.id, kind: "labelled-replay" });
+        else if (fromBuild && example.prompt !== earlier.prompt) findings.push({ id: example.id, source: earlier.id, kind: "probable-replay" });
       }
     }
     seen.push({ id: example.id, intent: example.intent, prompt: example.prompt, key });
