@@ -1,0 +1,76 @@
+// P7 (C-A1-2): where the provenance warning is shown, against a real local agent on 8787, in the default (port 3751)
+// and experimental (port 3753) builds at the correction. Usage: node p7.cjs <agent label>. Scripted mode; no model.
+const { open, text } = require('./lib.cjs'); const fs = require('fs'); const os = require('os'); const path = require('path');
+const label = process.argv[2] || '?';
+const inView = (loc) => loc.evaluate((el) => { const r = el.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), vh: innerHeight, fully: r.top >= 0 && r.bottom <= innerHeight && r.height > 0 }; }).catch(() => null);
+function project() {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'a1-c-a1-2-'));
+  fs.cpSync('<repository>/apps/composer/demo-project', root, { recursive: true });
+  return { root, disk: () => JSON.parse(fs.readFileSync(path.join(root, 'acme-ui.dspack.json'), 'utf8')) };
+}
+const brief = (e) => e ? `${e.id} “${e.name}”; record ${e['x-source'] ? 'kept (' + e['x-source'].kind + ')' : 'none'}` : '(absent)';
+const tag = label.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+async function def(size) {
+  const p = project();
+  const s = await open({ build: 'def', dismiss: false, w: size.w, h: size.h }); const { page, T } = s;
+  try {
+    console.log(`\n## Default build, ${size.w} x ${size.h}, agent of ${label}`);
+    await T('nav-projects').click(); await T('new-source-connect').click(); await T('new-project-connect').click();
+    await T('project-path').fill(p.root); await T('connect').click();
+    await T('notice').filter({ hasText: 'Connected to' }).waitFor({ timeout: 20000 });
+    await T('nav-build').click(); await T('build-prompt').waitFor({ timeout: 20000 });
+    const turn = async (n, words, refine) => {
+      await T('build-prompt').fill(words); await T(refine ? 'build-refine' : 'build-run').click();
+      await page.waitForFunction((n) => /Follows your design-system rules/.test(document.querySelector(`[data-testid=build-gate-summary-${n}]`)?.textContent ?? ''), n, { timeout: 40000 });
+    };
+    await turn(1, 'a deployment status screen', false);
+    await turn(2, 'make the title clearer', true);
+    await T('build-accept-2').click(); await T('build-accepted-2').waitFor({ timeout: 20000 });
+    await page.waitForTimeout(400);
+    const line = T('build-accepted-2');
+    console.log('- the turn\'s line: ' + (await text(line)));
+    const focused = await page.evaluate(() => document.activeElement?.closest('[data-testid]')?.getAttribute('data-testid') ?? document.activeElement?.tagName);
+    console.log('- focus on: ' + focused);
+    const w = T('build-source-not-retained-2');
+    console.log('- warning on the line: ' + ((await w.count()) ? 'yes, ' + JSON.stringify(await inView(w)) : 'no'));
+    console.log('- notice at the top: ' + (await text(T('notice').last())) + ' ' + JSON.stringify(await inView(T('notice').last())));
+    console.log('- on disk: ' + brief(p.disk().examples.filter((e) => /^ex\.chat-\d+$/.test(e.id)).at(-1)));
+    await s.shot(`c-a1-2-default-${size.w}-${tag}.png`);
+  } catch (e) { console.log('ERR', String(e.stack || e).slice(0, 700)); } finally { await s.close(); }
+}
+async function exp(size) {
+  const p = project();
+  const s = await open({ build: 'exp', w: size.w, h: size.h }); const { page, T } = s;
+  try {
+    console.log(`\n## Experimental build, ${size.w} x ${size.h}, agent of ${label}`);
+    await page.evaluate(() => localStorage.setItem('composer.experimental.v1', JSON.stringify({ blocks: true })));
+    await page.reload({ waitUntil: 'networkidle' });
+    await T('nav-projects').click(); await T('new-project-open').click(); await T('new-source-connect').click(); await T('new-project-connect').click();
+    await T('project-path').fill(p.root); await T('connect').click();
+    await T('build-frame').waitFor({ timeout: 20000 });
+    if (!(await T('bw-new').isVisible())) await T('bw-toggle-list').click();
+    await T('bw-new').click(); await T('build-kind-screen').click();
+    await T('build-prompt').fill('a deployment status screen'); await T('build-run').click();
+    await page.getByTestId('bw-draft-outcome').filter({ hasText: 'Passed' }).waitFor({ timeout: 30000 });
+    const insp = T('bw-toggle-inspector');
+    if ((await insp.getAttribute('aria-expanded')) !== 'true') await insp.click();
+    await T('bw-change-prompt').fill('make the title clearer'); await T('build-refine').click();
+    await page.getByTestId('bw-draft-replay').filter({ hasText: 'change was not applied' }).waitFor({ timeout: 30000 });
+    if (size.w < 700 && (await insp.getAttribute('aria-expanded')) === 'true') await insp.click();
+    await page.locator('[data-testid^=build-accept-]').last().click();
+    await page.waitForTimeout(800);
+    const toast = page.getByTestId('toast');
+    console.log('- toast: ' + ((await toast.count()) ? await text(toast.first()) : '(none)'));
+    const w = T('notice-source-warning');
+    console.log('- standing warning: ' + ((await w.count()) ? (await text(T('notice-source-warning-text'))) + ' ' + JSON.stringify(await inView(w)) : '(none)'));
+    const focused = await page.evaluate(() => document.activeElement?.closest('[data-testid]')?.getAttribute('data-testid') ?? document.activeElement?.tagName);
+    console.log('- focus on: ' + focused);
+    await s.shot(`c-a1-2-experimental-${size.w}-${tag}.png`);
+    await page.waitForTimeout(7500);
+    console.log('- after 7.5 s: toast ' + ((await toast.count()) ? 'still shown' : 'gone') + '; warning ' + ((await w.count()) ? 'still shown, ' + JSON.stringify(await inView(w)) : 'gone'));
+    console.log('- on disk: ' + brief(p.disk().examples.filter((e) => /^ex\.chat-\d+$/.test(e.id)).at(-1)));
+  } catch (e) { console.log('ERR', String(e.stack || e).slice(0, 700)); try { await s.shot('p7-error-' + Date.now() + '.png'); } catch {} } finally { await s.close(); }
+}
+(async () => {
+  for (const size of [{ w: 1440, h: 900 }, { w: 390, h: 844 }]) { await def(size); await exp(size); }
+})();

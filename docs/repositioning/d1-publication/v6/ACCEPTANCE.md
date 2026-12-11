@@ -642,3 +642,29 @@ exception), hosted AI off, no authority, and the experimental workspace not acti
 
 No functional implementation begins until that checkpoint is accepted. No activation, authority deployment, paid
 inference or further delegated review.
+
+## 16. A1, structured provenance: the reviews, and C-A1-2
+
+A1 is on aestheticfunction/dspack-studio#186, a draft, recorded in [../functional/A1.md](../functional/A1.md).
+
+1. **The independent review of `14af99f`** (`10de1f1`) was accepted subject to C-A1-1, the replay attribution. The
+   owner also authorized the mixed-version warning. Both were built in `f3e629e`, `ef4e815`, `5eab34b` and `46022c1`
+   (A1.md, section 14); exact-head CI on `0256a79` passed (run 48857924596).
+2. **The targeted review of `0256a79`** (`25a7917`, preserved unedited under
+   [../a1-c-a1-1-review/](../a1-c-a1-1-review/PROVENANCE.md), its 41 checksums verified and its ignored `evidence/out/`
+   included) was accepted. C-A1-1 is closed. Structured provenance, replay attribution, exact model-context
+   deduplication and mixed-version save reconciliation are accepted.
+3. **C-A1-2, the warning not reaching a sighted designer,** is corrected in one bounded batch (A1.md, section 15):
+   - the default build says the warning on the turn's own focused "Saved as …" line, in view, as well as in the notice;
+   - the experimental and local-only builds keep the save as the ordinary toast and show the whole warning in a notice
+     of its own that stays until dismissed, takes no focus, and is raised again by each save that loses the record;
+   - "Check what was saved" says both the save and the loss.
+   Tests were written first (`52cda8c`); 12 of 15 new browser tests failed against `0256a79`'s code, and the three that
+   passed are the compatible-agent controls. All 15 pass with the fix (`db397e9`).
+4. **N-1** is accepted, with one regression test and one line in the record. **N-2 to N-5** remain nonblocking
+   observations.
+5. **Unchanged:** the provenance schema, the marker-attribution rule, governance (`r1a-3`), catalog, emitter,
+   protocol, authority, approval, eligibility, discovery and publication. V6 remains closed.
+
+A1 stops for targeted acceptance of C-A1-2. It is not merged, nothing is deployed, the experimental workspace is not
+activated, and neither the Badge correction nor F2 has started.
