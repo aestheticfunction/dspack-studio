@@ -23,7 +23,8 @@ It was scheduled after V6 and before the conversion and save and restore, and do
 **Corrected after implementation.** Where the work found this page wrong or too broad, the text below says so in place
 ("Corrected at A1"), and [A1.md](A1.md) gives the evidence: the older editor's Duplicate (sections 1.1, 3.1, 8), the
 replay walk (sections 1 and 3.2), the Inspector's wording (section 3.2), the model-context rule (section 4), and the
-older builds now exercised (section 1.1).
+older builds now exercised (section 1.1). *Corrected after the independent review* ("C-A1-1"): the replay walk's
+marker exception (section 3.2), and the mixed-version warning (section 1.1); [A1.md](A1.md), section 14.
 
 ---
 
@@ -55,7 +56,7 @@ The owner asked for this to be verified, not assumed. Read at `e3160cf`:
 | **Browser storage** (`saveExamplesDelta`, `loadExamplesDelta`, `examplesDelta` in `app/projects.ts`) | Keeps it. Whole entries are serialized | Code; covered by the reload test |
 | **Project export and import** | Expected to keep it: the export writes the merged contract and import copies example entries whole (`projects.ts`). Not yet exercised with an `x-` key | A round-trip test below |
 | **dspack-gen 0.5.0** (model context) | Ignores it. Few-shot pairs use `prompt ?? description ?? id` and the surface; no `x-` key reaches a model | Code (`dist/core/compiler.js`) |
-| **An older Composer bundle or agent** reading a newer project | Ignores the key, as the specification requires; it shows a copy as an ordinary screen with no source line. Only possible through a file exported from a newer version | *Corrected at A1:* exercised with real `e3160cf` builds. The older agent's `save-example` drops the record and accepts a malformed one; the older Surfaces editor drops the record of the entry it saves ([A1.md](A1.md), section 6) |
+| **An older Composer bundle or agent** reading a newer project | Ignores the key, as the specification requires; it shows a copy as an ordinary screen with no source line. Only possible through a file exported from a newer version | *Corrected at A1:* exercised with real `e3160cf` builds. The older agent's `save-example` drops the record and accepts a malformed one; the older Surfaces editor drops the record of the entry it saves ([A1.md](A1.md), section 6). *Since the correction batch*, a current Composer says so when a connected older agent saves a screen without its record ([A1.md](A1.md), section 14) |
 
 So the review's statement that "existing entries pass through a save untouched" holds for entries a writer does not
 touch, but **two writers drop the key from the entry they write.** Both are in scope.
@@ -121,7 +122,7 @@ came from; it is not approval standing, and nothing about approval, eligibility,
 | Reader | Change |
 |---|---|
 | **The screen Inspector** (`journeys/inspector.tsx`) | Reads `exampleSourceOf` first, then the legacy sentence. With a structured source it names the example and the design system **from the record**, so the line stays when the example is renamed or removed, and says so then. *Corrected at A1* to the built wording: "(now “…”)" for a rename; "…, which is no longer in this project." for a removal; and "It differs from that example now." whenever the surfaces differ. Copies say "Made from …"; kept replays "Kept from a demo replay of …" |
-| **`scriptedReplaySource`** | Chooses the last example of the purpose that is **not an `example-copy`** to play. Following a replay back to its root reads `x-source` first, then the sentence. *Corrected at A1:* it follows a source only while that source's surface is the one played, apart from the scripted marker (" (refined)", " (refined N)"), so a kept replay a designer changed is played under its own name (problem 5); see [A1.md](A1.md), section 4, A-1 |
+| **`scriptedReplaySource`** | Chooses the last example of the purpose that is **not an `example-copy`** to play. Following a replay back to its root reads `x-source` first, then the sentence. *Corrected at A1:* it follows a source only while that source's surface is the one played, apart from the scripted marker (" (refined)", " (refined N)"), so a kept replay a designer changed is played under its own name (problem 5); see [A1.md](A1.md), section 4, A-1. *Corrected after the independent review (C-A1-1):* the marker is ignored **only where scripted refinement writes it**, the end of the first text node by the same depth-first walk, or the top-level `id` when the surface has no text node; everything else is compared exactly ([A1.md](A1.md), section 14) |
 | **`existingExampleFor`** (Build's "already in your project as …", `unkept.ts`, `build-view.tsx`) | Ignores `example-copy` entries, so a deliberate copy never makes Build say a replay is already kept as the designer's screen (SP-4) |
 | **`findProbableReplays`** | Reports `example-replay` and legacy entries as before; never reports an `example-copy` |
 | **Model context** (new helper, section 4) | Leaves out unchanged copies and kept replays |
@@ -206,7 +207,9 @@ Each is written against `main` first, and the ones marked **fails today** must f
 - No change to the shared specification, dspack-gen, the emitter, the authority, or any pin.
 - No `x-source` on compositions; the conversion (A3) decides how a composition records the screen it came from,
   reading this field.
-- No version history of screens, no ancestry beyond one source, no "update from the example".
+- No version history of screens, no ancestry beyond one source, no "update from the example". The record is a
+  **source claim, not a verified editing history**: whether a screen still matches its example is worked out by
+  comparing surfaces, never read from the record.
 - No change to how approval, eligibility, discovery or publication behave, and no wording that suggests a copy shares
   its example's standing.
 - No general pass-through of other `x-` keys through the agent's example writer.

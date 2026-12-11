@@ -75,7 +75,7 @@ Three things the earlier roadmap did not account for. Each was read in the code 
 | # | Step | What it delivers | Depends on | Production | Planned in |
 |---|---|---|---|---|---|
 | **A1** | **Structured provenance** | `x-source` on example entries: copies and kept replays told apart, the source kept through every writer, unchanged copies not sent twice as model context | Nothing new | **Yes, small**: shared `composer-core` and the agent change what a kept replay stores; nothing visible changes in the default build (decision SP-1), apart from problem 5's correction | [STRUCTURED-PROVENANCE.md](STRUCTURED-PROVENANCE.md); as built, [A1.md](A1.md) |
-| **A2** | **F2, button emphasis**, and the renderer fidelity it carries | Six variants, declared destructive confirms, triggers' own emphasis, visible focus; one emitter release and its toolchain transition | The owner's approval of the design and the emitter release; **the authority's toolchain pin named in its authorization** (F2-T3) | **Yes.** The default build's shadcn/ui buttons change | [../f2/F2.md](../f2/F2.md); implementation plan, [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), with the Badge correction as A2-0 if the owner places it so (decision F2-B) |
+| **A2** | **F2, button emphasis**, and the renderer fidelity it carries | Six variants, declared destructive confirms, triggers' own emphasis, visible focus; one emitter release and its toolchain transition | The owner's approval of the design and the emitter release; **the authority's toolchain pin named in its authorization** (F2-T3) | **Yes.** The default build's shadcn/ui buttons change | [../f2/F2.md](../f2/F2.md); implementation plan, [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), with the Badge correction as A2-0, its own production PR before F2 (decision F2-B, decided) |
 | **A3** | **The screen-to-composition conversion**, first cut | "Make a composition from this screen…" in a screen's Reuse section, with its honest report and device provenance record | A1 (a copied example's source is read through it); A2 (the rendering it converts, and the release difference it is tested against) | No. Experimental | [../v5/CONVERSION.md](../v5/CONVERSION.md) |
 | **A4** | **Data fields in compositions** (new) | Declare a typed data field on a draft, bind text to it, give the example data a value; so a converted composition can be filled by an agent | A3 (its main source of drafts with no data). Useful without it for blank compositions | No. Experimental | Section 2.3 |
 | **A5** | **An own project's Agents view** (new; N-9) | The smallest credible version: what an agent could use now and why not, and "Try it as an agent would" on one composition, simulated on this device | A3 and A4 for its value; the existing discovery, eligibility and governed host | No. Experimental | [PROJECT-AGENTS.md](PROJECT-AGENTS.md), option P1 |
@@ -296,12 +296,27 @@ A1 was provisionally accepted at `14af99f`, subject to focused independent accep
 | F2 | Its implementation plan is prepared during the review ([../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md)). Nothing implemented, released, changed in the contracts or moved in the authority's pins |
 | P4 | Stays visible here (section 7.3, and its candidate row in section 2.1) |
 
+### 7.5 The owner's decisions on the independent review of A1
+
+The independent review at `10de1f1` ([../a1-review/REVIEW.md](../a1-review/REVIEW.md)) was **accepted, subject to
+closing C-A1-1**. It confirms the architecture, the structured record, model-context deduplication, the compatibility
+boundaries and governance isolation; those are not reopened.
+
+| | Decision |
+|---|---|
+| C-A1-1 | **The narrowed comparison is authorized** and is built on #186 ([A1.md](A1.md), section 14): the scripted marker is ignored only on the first text node, by the same depth-first walk scripted refinement uses, and the top-level `id` only when the surface has no text node. Everything else is compared exactly. The walk is shared by the browser, the agent and the comparison. The ambiguity when a designer writes, removes or renumbers a marker at exactly that place is **accepted**; no digest, ancestry, version history or new record shape |
+| Source claim | The record is a source claim, not a verified editing history |
+| Model context | Stays strictly exact; no marker normalization |
+| Mixed versions | **Authorized** as a bounded production-facing correction under A1: when a connected agent saves a screen but does not keep its source record, Composer says the screen was saved and the source information was not kept. No retry, rewrite or reconstruction. Updating the agent preserves future records; it does not recover lost ones |
+| F2-B | **Decided: Badge is corrected in its own small production PR, A2-0, before F2.** It restores the four declared treatments from the design system's own visual semantics, with no catalog, emitter or governance change. Before implementing it: confirm the effect on governed confirmation surfaces and any renderer-review requirement, and keep before-and-after evidence of the eight Badges in the four packaged examples. **Not started**; neither A2-0 nor F2 starts during A1's correction |
+| F2 | Its plan is accepted in direction. Its implementation, the emitter release and the authority's pin change still need their own authorization |
+| A3 to A5, P4 | The differentiator demonstration is evaluated as one designer-to-agent experience: conversion, data fields, own-project Agents, and possibly P4. P4 is **not** authorized and **not yet** a Pilot A prerequisite |
+
 **Needed later**, before the step named:
 
 | # | Decision | Before |
 |---|---|---|
 | FR-7 | Model access for Pilot A (section 2.4) | A9; and before P4 is evaluated (section 7.3) |
-| F2-B | The Badge correction: its own PR (A2-0) before F2, recommended, or F2's first commit ([../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), section 3) | A2 |
 | FR-8 | Who runs the Safari, VoiceOver and iOS scripts, on which devices; and whether participants will use Windows, which would add NVDA | A8 |
 | PA-1 to PA-4 | Save and restore's own decisions ([../pilot-a/SAVE-AND-RESTORE.md](../pilot-a/SAVE-AND-RESTORE.md), section 7) | A6 |
 | C5c-D1 to D12 | C5c's architectural decisions (#176) | C1; **not** Pilot A |

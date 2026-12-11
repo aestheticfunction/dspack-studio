@@ -10,7 +10,7 @@ authority's toolchain pin (F2-T3), after A1's acceptance.
 | Implements | [F2.md](F2.md), whose decisions F2-T1, F2-T4, F2-T5 and F2-T6 the owner approved (FR-4) |
 | Roadmap place | A2, after A1 and before A3 ([../functional/ROADMAP.md](../functional/ROADMAP.md)) |
 | Facts | Re-read for this plan at A1's reviewed head, `14af99f` (section 1) |
-| Changes production | Yes. The default build's shadcn/ui buttons, and the Badge correction if the owner places it as recommended (section 3) |
+| Changes production | Yes. The default build's shadcn/ui buttons. The Badge correction changes production too, in its own PR before F2 (section 3, decided) |
 
 ## 1. Where things stand today
 
@@ -76,6 +76,12 @@ contract, profile, pin or runtime version, so it does not change `toolchainSha25
 It would have failing-first tests, before-and-after screens of the four examples and the Design system's Badge page,
 and the usual post-merge checks. If the owner prefers one PR, it can instead be the first commit of F2's PR, kept
 separately identifiable. Either way it stays "with the renderer work", as FR-4 asks.
+
+**Decided** at the owner's acceptance of the A1 review: **its own PR, A2-0, before F2**. It restores all four declared
+treatments from the design system's own visual semantics, with no catalog, emitter or governance change. Before it is
+implemented: confirm its effect on governed confirmation surfaces and any renderer-review requirement, and keep
+before-and-after evidence of the eight Badges in the four packaged examples. Not started; it does not start during
+A1's correction.
 
 ## 4. Sequence
 
@@ -147,7 +153,7 @@ Each is an intended consequence of an approved decision, named here in advance. 
 | Test | Today | After | Decision |
 |---|---|---|---|
 | `e2e/composer-v6c.spec.ts`, "shadcn/ui Button: three treatments for six source variants…" | 3 treatments, collapse note | 6 treatments, no note | F2 decision 2 |
-| `e2e/composer-v6c.spec.ts`, "shadcn/ui Badge: … one treatment" | 1 treatment | 4 treatments | F2-B, if A2-0 lands |
+| `e2e/composer-v6c.spec.ts`, "shadcn/ui Badge: … one treatment" | 1 treatment | 4 treatments | F2-B; changes in A2-0, before F2 |
 
 Two renderer tests in `packages/shadcn-renderers/src/shadcn-v3-surface.test.tsx` keep their assertions:
 - "default, primary and borderless are three different buttons" becomes the test that old-catalog surfaces still draw.
@@ -188,7 +194,7 @@ is changed.
 | — | F2's implementation in this repository | After A1's acceptance |
 | F2-T2 | The emitter release in `aestheticfunction/dspack-emit` | After A1's acceptance |
 | F2-T3 | The authority's toolchain pin moving with `composer-core` | After A1's acceptance, named explicitly |
-| **F2-B** | The Badge correction as its own PR, A2-0, before F2 (recommended), or as F2's first commit | **New, for the owner** |
+| **F2-B** | The Badge correction as its own PR, A2-0, before F2 | **Decided**; A2-0 not started |
 
 ## 9. Not in F2
 
