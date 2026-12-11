@@ -126,6 +126,10 @@ import {
 
 export type Mode = "demo" | "agent";
 
+/** A1: said when a connected agent saved a screen but did not keep the source record Composer sent with it. */
+export const SOURCE_NOT_RETAINED =
+  "Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves.";
+
 /** V6a: a notice's kind (V6.0.md, section 9). */
 export type NoticeKind = "fact" | "confirmation" | "progress" | "refusal" | "failure";
 
@@ -1982,6 +1986,13 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
           // A1: the agent writes a well-formed source record as sent (apps/agent/src/project.ts exampleEntry).
           ...(sent["x-source"] ? { "x-source": sent["x-source"] } : {}),
         };
+        // A1, the mixed-version warning: a local agent older than A1 writes the entry without the source record Composer
+        // sent, and answers without it. The screen is saved; its source information is not. Composer says both, and
+        // never retries, rewrites the file or reconstructs the record.
+        const sentSource = sent["x-source"] as unknown;
+        let sourceDropped = false;
+        const keptSource = (entry: Record<string, unknown> | undefined) =>
+          sentSource === undefined || (entry?.["x-source"] !== undefined && canonicalJson(entry["x-source"]) === canonicalJson(sentSource));
         const label = `accepting '${identity}'`;
         // V6b (L2): the experimental build's progress names the screen, not its id.
         const saying = process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? `Saving “${String(sent.name ?? identity)}”…` : `Saving: ${label}…`;
@@ -1992,16 +2003,19 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
               t.id === turnId ? { ...t, accepted: identity, acceptFindings: undefined, ...(bound.stepTitle ? { acceptedIntoStep: bound.stepTitle } : {}) } : t,
             ),
           );
+          // A1: a standing fact, not a transient confirmation, and never a failure: the screen is saved.
+          const lost = sourceDropped ? ` ${SOURCE_NOT_RETAINED}` : "";
           if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && (!bound.note || bound.stepTitle)) {
-            setNotice(`Kept “${savedName ?? identity}”${bound.stepTitle ? `, now step “${bound.stepTitle}”` : ""}. It is one of your screens now, in your repository.`, "confirmation");
+            setNotice(`Kept “${savedName ?? identity}”${bound.stepTitle ? `, now step “${bound.stepTitle}”` : ""}. It is one of your screens now, in your repository.${lost}`, lost ? "fact" : "confirmation");
             return;
           }
           setNotice(
             (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1"
               ? `Saved “${savedName ?? identity}” to your repository — it is one of your screens now, and context the next build learns from.`
               : `Saved “${savedName ?? identity}” (${identity}) to your repository — it is one of your surfaces now, and context the next '${turn.intent}' build learns from.`) +
-              bound.note,
-            bound.note ? undefined : "confirmation",
+              bound.note +
+              lost,
+            lost ? "fact" : bound.note ? undefined : "confirmation",
           );
         };
         setNotice(saying, "progress");
@@ -2009,6 +2023,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
           label,
           send: (opId) => agentSaveExample(projectPath, sent as never, opId),
           onSaved: (v) => {
+            sourceDropped = !keptSource(v.example as Record<string, unknown> | undefined);
             const doc = structuredClone(contractRef.current ?? contract);
             doc.examples = [...examplesOf(doc).filter((e) => e.id !== identity), (v.example ?? intended) as Record<string, unknown>];
             showConfirmed(doc, v.ledger);
@@ -2016,7 +2031,16 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
           judge: (disk) => {
             const found = examplesOf(disk.contract as Record<string, any> | null).find((e) => e.id === identity);
             if (!found) return "not-saved";
-            return canonicalJson(found) === canonicalJson(intended) ? "saved" : "changed";
+            if (canonicalJson(found) === canonicalJson(intended)) return "saved";
+            // A1: the same screen without the record Composer sent is this save, written by an agent older than A1.
+            if (sentSource !== undefined && found["x-source"] === undefined) {
+              const { "x-source": _record, ...withoutRecord } = intended;
+              if (canonicalJson(found) === canonicalJson(withoutRecord)) {
+                sourceDropped = true;
+                return "saved";
+              }
+            }
+            return "changed";
           },
           adopt: (disk) => {
             if (disk.contract) showConfirmed(disk.contract as Record<string, any>, disk.ledger);
