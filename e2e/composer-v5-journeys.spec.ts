@@ -117,9 +117,10 @@ test.describe("V5-1: what is in the list, and what each thing is", () => {
     await expect(used).toContainText("Step 2 of “Bring a new customer on board”");
     // In Edit the artboard is readable and not operable.
     await expect(page.getByTestId("bw-artboard").locator("[data-project-canvas]")).toHaveJSProperty("inert", true);
-    // V4.1's bridge, as V6b's Reuse (criterion 7), and no conversion.
-    await expect(page.getByTestId("bw-reuse")).toContainText("A composition is this screen made reusable");
-    await expect(page.getByTestId("bw-start-composition")).toHaveText("Start a composition from this screen…");
+    // V4.1's bridge, as V6b's Reuse (criterion 7), and no conversion. V6 close B6: it starts a new composition, and says
+    // only the screen's name and purpose go with it.
+    await expect(page.getByTestId("bw-reuse")).toContainText("not its layout or actions");
+    await expect(page.getByTestId("bw-start-composition")).toHaveText("Start a new composition…");
     await expect(page.getByText(/Make this a composition/i)).toHaveCount(0);
     expect(await new AxeBuilder({ page }).withTags(TAGS).analyze().then((r) => r.violations.map((v) => v.id))).toEqual([]);
     // A use goes to that step.

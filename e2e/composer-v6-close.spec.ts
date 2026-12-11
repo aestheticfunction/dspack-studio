@@ -46,14 +46,14 @@ const WALK: SeedFlow = {
   ],
 };
 
-async function walkProject(page: Page, name: string, size = { width: 1440, height: 900 }) {
+async function walkProject(page: Page, name: string, size = { width: 1440, height: 900 }, walk: SeedFlow = WALK) {
   await page.setViewportSize(size);
   await start(page);
   const id = await newProject(page, name);
-  await seed(page, id, { screens: SCREENS(), flows: [WALK] });
+  await seed(page, id, { screens: SCREENS(), flows: [walk] });
   if ((await page.getByTestId("bw-toggle-list").getAttribute("aria-expanded")) !== "true") await page.getByTestId("bw-toggle-list").click();
-  await page.getByTestId(`bw-journey-${WALK.id}`).click();
-  await expect(line(page)).toContainText("Step 1 of 3");
+  await page.getByTestId(`bw-journey-${walk.id}`).click();
+  await expect(line(page)).toContainText(`Step 1 of ${walk.steps.length}`);
   return id;
 }
 
@@ -163,7 +163,7 @@ type Reply = { status: number; body: unknown };
 const ok = (json: unknown): Reply => ({ status: 200, body: { json, raw: JSON.stringify(json), model: "claude-haiku-4.5", usage: { inputTokens: 1000, outputTokens: 50 }, calls: [{ inputTokens: 1000, outputTokens: 50, outcome: "ok", durationMs: 400 }] } });
 const planFor = (intent: string): Reply => ok({ intent, feasible: true, restated: `A ${intent} surface.`, reason: "it fits", block: null, blockReason: "nothing fits" });
 type Call = { generation: boolean };
-type Model = { intent: string; next: () => Reply; hold: Promise<void> | null; calls: Call[] };
+type Model = { intent: string; next: () => Reply; hold: Promise<void> | null; calls: Call[]; plan?: () => Reply };
 /** The deployed origin's hosted model, stubbed: it records each request and can hold a generation until `open()`. */
 async function recordingModel(page: Page): Promise<Model> {
   const model: Model = { intent: "structured-input", next: () => ok(surfaceOf("ex.expense-report-form")), hold: null, calls: [] };
@@ -174,7 +174,7 @@ async function recordingModel(page: Page): Promise<Model> {
     model.calls.push({ generation });
     const hold = generation ? model.hold : null;
     if (hold) await hold;
-    const reply = generation ? model.next() : planFor(model.intent);
+    const reply = generation ? model.next() : (model.plan?.() ?? planFor(model.intent));
     return route.fulfill({ status: reply.status, contentType: "application/json", body: JSON.stringify(reply.body) });
   });
   return model;
@@ -522,6 +522,78 @@ test.describe("A5: focus has somewhere to go", () => {
   });
 });
 
+/* ------------------------------------------- group B: the creative path ------------------------------------------- */
+
+/** The Inspector's "Why it can't be kept" section of a draft, at 1440 px, where the Inspector is beside the stage. */
+const why = (page: Page) => page.getByTestId("bw-draft-why");
+
+test.describe("B3: a refusal says what is wrong, then what to do, then why the rule exists behind a disclosure", () => {
+  test("a rule breach: what is wrong names the rule, the count is the rules named, what to do follows, and the rationale is behind a disclosure", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const model = await recordingModel(page);
+    model.next = REFUSED;
+    await newProject(page, "B3 rule");
+    await ask(page, EXPENSE);
+    await expect(page.getByTestId("bw-draft-pill")).toHaveText("Draft · did not pass");
+    const section = why(page);
+    // In order, after the heading: what is wrong, what to do, why the rule exists.
+    expect(await section.evaluate((el) => [...el.children].slice(1).map((c) => c.getAttribute("data-testid")))).toEqual(["bw-draft-what", "bw-draft-todo", "bw-draft-rationale"]);
+    const what = section.getByTestId("bw-draft-what");
+    await expect(what).toContainText("It breaks one of shadcn/ui’s rules");
+    const named = what.getByTestId("bw-draft-rule-1");
+    await expect(named).toHaveCount(1);
+    await expect(named).toHaveText("Button carries text");
+    // The count is the rules named, and nothing else on the surface counts rules.
+    expect(await section.innerText()).not.toMatch(/rules? (is|are) not met/);
+    await expect(section.getByTestId("bw-draft-todo")).toContainText("Try again");
+    // The rationale is there, closed: one press away, not in the way.
+    const rationale = section.getByTestId("bw-draft-rationale");
+    await expect(rationale).not.toHaveAttribute("open", "");
+    await expect(rationale.locator("summary")).toHaveText("Why this rule exists");
+    await expect(rationale.getByText("is its only accessible-name channel in this contract", { exact: false })).toBeHidden();
+    await rationale.locator("summary").click();
+    await expect(rationale.getByText("is its only accessible-name channel in this contract", { exact: false })).toBeVisible();
+    // The rule's id and gate stay under Technical details.
+    expect(await section.innerText()).not.toMatch(/rule\.button-carries-text|\bS3\b/);
+  });
+
+  test("a drawing gap: a component the design system cannot draw is said as a gap, never as a rule the draft broke", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const model = await recordingModel(page);
+    model.intent = "wayfinding";
+    model.next = () => ok(surfaceOf("ex.docs-article-trail"));
+    await newProject(page, "B3 gap");
+    await ask(page, "a documentation page header showing where the article sits");
+    await expect(page.getByTestId("bw-draft-pill")).toHaveText("Draft · did not pass");
+    const section = why(page);
+    const what = section.getByTestId("bw-draft-what");
+    await expect(what).toContainText("Breadcrumb");
+    await expect(what).toContainText("shadcn/ui can’t draw");
+    await expect(what).toContainText("not a rule");
+    expect(await section.innerText()).not.toMatch(/rules don’t allow|breaks|rules? (is|are) not met/);
+    await expect(section.getByTestId("bw-draft-todo")).toContainText("without");
+    await expect(section.getByTestId("bw-draft-rationale")).toHaveCount(0);
+    // The stage says the same, not that checks stopped a rule breach.
+    await expect(page.getByTestId("bw-draft-refused")).toContainText("can’t draw");
+    await expect(page.getByTestId("bw-keep-bar")).not.toContainText("did not pass");
+  });
+
+  test("an unsupported component: what the request needs and the design system does not have is said, with what to do", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const model = await recordingModel(page);
+    model.plan = () => ok({ intent: "structured-input", feasible: false, missingCapability: "a date-range picker", restated: "A date-range picker.", reason: "there is none", block: null, blockReason: "nothing fits" });
+    await newProject(page, "B3 missing");
+    await ask(page, "pick a date range for a report");
+    await expect(page.getByTestId("bw-draft-unavailable")).toBeVisible();
+    const section = why(page);
+    const what = section.getByTestId("bw-draft-what");
+    await expect(what).toContainText("a date-range picker");
+    await expect(what).toContainText("shadcn/ui doesn’t have");
+    expect(await section.innerText()).not.toMatch(/\brule/i);
+    await expect(section.getByTestId("bw-draft-todo")).toContainText("Design system");
+    expect(generations(model)).toBe(0);
+  });
+});
 
 const TALL: SeedFlow = {
   id: "flow.tall",
@@ -625,4 +697,424 @@ test.describe("C2: Repository's two columns stack on a phone", () => {
       } else expect(laid.tracks, "two columns where they fit").toBe(2);
     });
   }
+});
+
+/* --------------------------------------- B4: the toast and the bars --------------------------------------- */
+
+/**
+ * What the toast covers, in px of overlap: the Keep bar's buttons, what can be seen of the artboard (above the Keep bar,
+ * which the artboard may run under), the Inspector, a bar stuck to the window's foot, and the focused control. Each is
+ * measured only where it is on screen.
+ */
+const toastCovers = (page: Page) =>
+  page.evaluate(() => {
+    const toast = document.querySelector<HTMLElement>('[data-testid="toast"]');
+    if (!toast) return null;
+    const t = toast.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const vw = window.innerWidth;
+    const area = (r: { top: number; bottom: number; left: number; right: number }) => {
+      const top = Math.max(r.top, t.top, 0);
+      const bottom = Math.min(r.bottom, t.bottom, vh);
+      const left = Math.max(r.left, t.left, 0);
+      const right = Math.min(r.right, t.right, vw);
+      return bottom > top && right > left ? Math.round((bottom - top) * (right - left)) : 0;
+    };
+    const keep = document.querySelector<HTMLElement>('[data-testid="bw-keep"]');
+    const keepTop = keep && keep.getClientRects().length ? keep.getBoundingClientRect().top : Infinity;
+    const out: Record<string, number> = {};
+    for (const b of document.querySelectorAll<HTMLElement>('[data-testid="bw-keep-bar"] button')) out[`keep bar: ${b.textContent?.trim()}`] = area(b.getBoundingClientRect());
+    const board = document.querySelector<HTMLElement>('[data-testid="bw-stage"] [data-testid^="build-canvas-"]');
+    if (board) {
+      const r = board.getBoundingClientRect();
+      out.artboard = area({ top: r.top, bottom: Math.min(r.bottom, keepTop), left: r.left, right: r.right });
+    }
+    const inspector = document.querySelector<HTMLElement>('[data-testid="bw-inspector"]');
+    if (inspector && inspector.getClientRects().length) out.inspector = area(inspector.getBoundingClientRect());
+    for (const d of document.querySelectorAll<HTMLElement>(".bw-dock")) if (d.getClientRects().length) out[`dock`] = area(d.getBoundingClientRect());
+    // The focused control. A focused container that holds the toast in its own flow (the draft, whose Keep bar the toast is
+    // docked in) is not covered by it: the toast takes room of its own there. A toast laid over it would still count.
+    const a = document.activeElement as HTMLElement | null;
+    const inFlowInside = !!a && a.contains(toast) && getComputedStyle(toast).position === "static";
+    if (a && a !== document.body && !toast.contains(a) && !inFlowInside) out[`focused ${a.dataset.testid ?? a.tagName}`] = area(a.getBoundingClientRect());
+    return { visible: t.bottom > 0 && t.top < vh, covers: Object.fromEntries(Object.entries(out).filter(([, v]) => v > 0)) };
+  });
+
+test.describe("B4: a toast never covers the Keep bar, the artboard, the Inspector, a bar at the foot or the focused control", () => {
+  test("1440 x 900, a tall draft with the Keep bar stuck to the window's foot", async ({ page }) => {
+    await recordingModel(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await newProject(page, "B4 tall");
+    await ask(page, EXPENSE);
+    await expect(page.getByTestId("bw-keep-bar")).toBeVisible();
+    await expect(page.getByTestId("toast")).toHaveCount(1);
+    if ((await page.getByTestId("bw-toggle-inspector").getAttribute("aria-expanded")) !== "true") await page.getByTestId("bw-toggle-inspector").click();
+    await page.getByTestId("bw-try-again").focus();
+    const m = await toastCovers(page);
+    expect(m, "a toast is shown").not.toBeNull();
+    expect(m!.covers).toEqual({});
+  });
+
+  test("390 x 844, a short draft: the Keep bar follows the artboard, mid-window", async ({ page }) => {
+    const model = await recordingModel(page);
+    model.intent = "destructive-action";
+    model.next = () => ok(surfaceOf("ex.delete-account-confirmation"));
+    await page.setViewportSize({ width: 390, height: 844 });
+    await newProject(page, "B4 short");
+    await ask(page, "a confirmation before an account is deleted");
+    await expect(page.getByTestId("bw-keep-bar")).toBeVisible();
+    await expect(page.getByTestId("toast")).toHaveCount(1);
+    const m = await toastCovers(page);
+    expect(m!.covers).toEqual({});
+  });
+
+  test("640 x 512, a short window: the Keep bar is not stuck, and the artboard's fields fill the window", async ({ page }) => {
+    await recordingModel(page);
+    await page.setViewportSize({ width: 640, height: 512 });
+    await newProject(page, "B4 short window");
+    await ask(page, EXPENSE);
+    await expect(page.getByTestId("bw-keep")).toHaveCount(1);
+    await expect(page.getByTestId("toast")).toHaveCount(1);
+    const first = page.getByTestId("build-canvas-1").locator("input, textarea, button").first();
+    await first.focus();
+    const m = await toastCovers(page);
+    expect(m!.covers).toEqual({});
+  });
+
+  test("390 x 844, a journey: the toast is lifted over the bar stuck to the window's foot, and moves off the focused control", async ({ page }) => {
+    // Chosen at 1440, where the examples are on Home; the journey is then looked at on a phone.
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    await newProject(page, "B4 journey");
+    // The project's own "Opened" toast is gone before the one this test is about.
+    await expect(page.getByTestId("toast")).toHaveCount(0, { timeout: 10_000 });
+    if (!(await page.getByTestId("bw-examples").evaluate((d) => (d as HTMLDetailsElement).open))) await page.getByTestId("bw-examples").locator("summary").click();
+    await page.getByTestId("bw-example-ex.delete-account-confirmation").click();
+    await page.getByTestId("bw-use-in-journey").click();
+    await page.getByTestId("bw-use-confirm").click();
+    await expect(page.getByTestId("bw-stage")).toHaveAttribute("data-showing", "journey");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.getByTestId("toast")).toBeVisible();
+    await expect(page.locator(".bw-dock").first()).toBeVisible();
+    let m = await toastCovers(page);
+    expect(m!.covers).toEqual({});
+    // The control at the window's foot takes focus: the toast is not over it.
+    await page.locator(".bw-dock button").first().focus();
+    m = await toastCovers(page);
+    expect(m!.covers).toEqual({});
+  });
+});
+
+/* ------------------------------------- B5, R1 and R4: names and tries ------------------------------------- */
+
+const inspectorOpen = async (page: Page) => {
+  if ((await page.getByTestId("bw-toggle-inspector").getAttribute("aria-expanded")) !== "true") await page.getByTestId("bw-toggle-inspector").click();
+};
+const listOpen = async (page: Page) => {
+  if ((await page.getByTestId("bw-toggle-list").getAttribute("aria-expanded")) !== "true") await page.getByTestId("bw-toggle-list").click();
+};
+const keptNames = (page: Page, projectId: string) =>
+  page.evaluate((id) => (JSON.parse(localStorage.getItem(`composer.project.examples.${id}`) ?? "[]") as Array<{ name?: string }>).map((e) => e.name ?? ""), projectId);
+
+test.describe("B5: a kept screen's name is its own", () => {
+  test("the same request kept twice: the second is told apart, and stays so after a reload", async ({ page }) => {
+    await recordingModel(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const id = await newProject(page, "B5 twice");
+    await ask(page, EXPENSE);
+    await page.getByTestId("build-accept-1").click();
+    await expect(page.getByTestId("bw-screen-name")).toBeVisible();
+    await ask(page, EXPENSE);
+    await page.getByTestId("build-accept-2").click();
+    await expect.poll(() => keptNames(page, id).then((n) => n.length)).toBe(2);
+    const names = await keptNames(page, id);
+    expect(new Set(names).size, `kept names ${JSON.stringify(names)}`).toBe(2);
+    await page.reload();
+    await expect(page.getByTestId("build-frame")).toBeVisible();
+    expect(await keptNames(page, id)).toEqual(names);
+  });
+
+  test("a blank name keeps the proposed name, not the request's words", async ({ page }) => {
+    await recordingModel(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const id = await newProject(page, "B5 blank");
+    await ask(page, EXPENSE);
+    await inspectorOpen(page);
+    const proposed = await page.getByTestId("bw-draft-name").inputValue();
+    expect(proposed).not.toBe("");
+    await page.getByTestId("bw-draft-name").fill("");
+    await page.getByTestId("build-accept-1").click();
+    await expect.poll(() => keptNames(page, id)).toEqual([proposed]);
+  });
+
+  test("a copy of an example is never offered the example's own name", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    await newProject(page, "B5 copy");
+    await listOpen(page);
+    if (!(await page.getByTestId("bw-examples").evaluate((d) => (d as HTMLDetailsElement).open))) await page.getByTestId("bw-examples").locator("summary").click();
+    await page.getByTestId("bw-example-ex.delete-account-confirmation").click();
+    const exampleName = (await page.getByTestId("bw-screen-name").textContent())!.trim();
+    await page.getByTestId("bw-make-mine").click();
+    const offered = page.locator('[data-testid="bw-mine-name"], [data-testid="bw-make-mine-name"]').first();
+    await expect(offered).toBeVisible();
+    expect(await offered.inputValue()).not.toBe(exampleName);
+  });
+});
+
+test.describe("R1 and R4: a try keeps its number, and the selected try is shown", () => {
+  test("two tries that both pass are told apart on the stage, in the Inspector and in the list, after leaving Build and coming back", async ({ page }) => {
+    const model = await recordingModel(page);
+    const open = await retrying(page, model, "R1 tries", OTHER);
+    open();
+    await expect(page.locator('[data-testid="build-turn-2"]')).toHaveCount(1);
+    await expect(page.getByTestId("bw-draft-try")).toHaveText("Try 2");
+    await inspectorOpen(page);
+    await expect(page.getByTestId("bw-inspector")).toContainText("Try 2");
+    await page.getByTestId("nav-compositions").click();
+    await page.getByTestId("nav-build").click();
+    await expect(page.getByTestId("build-frame")).toBeVisible();
+    await listOpen(page);
+    await expect(page.getByTestId("bw-unkept-2")).toContainText("Try 2");
+    await expect(page.getByTestId("bw-unkept-1")).toContainText("Try 1");
+    await page.getByTestId("bw-unkept-1").click();
+    await expect(page.getByTestId("bw-draft-try")).toHaveText("Try 1");
+  });
+
+  test("a change made from one of two same-named tries says which try it came from", async ({ page }) => {
+    const model = await recordingModel(page);
+    const open = await retrying(page, model, "R4 change", OTHER);
+    open();
+    await expect(page.locator('[data-testid="build-turn-2"]')).toHaveCount(1);
+    model.next = GOOD;
+    await inspectorOpen(page);
+    const change = page.getByTestId("bw-ask-change");
+    await change.locator("textarea, input").first().fill("make the amount field required");
+    await change.getByRole("button").last().click();
+    await expect(page.locator('[data-testid="build-turn-3"]')).toHaveCount(1);
+    await expect(page.getByTestId("bw-inspector")).toContainText(/try 2/i);
+  });
+});
+
+/* ------------------------------------------- B6: Reuse is honest ------------------------------------------- */
+
+test.describe("B6: Reuse starts a new composition from the screen's name and purpose, and claims nothing was carried", () => {
+  test("Start a new composition… opens New composition with the name and purpose filled in", async ({ page }) => {
+    await recordingModel(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await newProject(page, "B6");
+    await ask(page, EXPENSE);
+    await page.getByTestId("build-accept-1").click();
+    await expect(page.getByTestId("bw-screen-name")).toBeVisible();
+    const name = (await page.getByTestId("bw-screen-name").textContent())!.trim();
+    await inspectorOpen(page);
+    const reuse = page.getByTestId("bw-reuse");
+    await expect(reuse.getByTestId("bw-start-composition")).toHaveText("Start a new composition…");
+    await expect(reuse).not.toContainText("made reusable");
+    await reuse.getByTestId("bw-start-composition").click();
+    await expect(page.getByTestId("new-composition-name")).toHaveValue(name);
+    await expect(page.getByTestId("new-composition-purpose")).toHaveValue("structured-input");
+    await expect(page.getByTestId("new-composition-from")).toContainText("not carried over");
+  });
+});
+
+/* ------------------------------------------- R5: a retry's plan ------------------------------------------- */
+
+test.describe("R5: a retried first request keeps the plan it was made with", () => {
+  test("Try again makes no second planning call, though the planner would now read the request otherwise, and the draft keeps its purpose", async ({ page }) => {
+    const model = await recordingModel(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await newProject(page, "R5");
+    await ask(page, EXPENSE);
+    await expect(page.getByTestId("bw-keep-bar")).toBeVisible();
+    const plans = () => model.calls.filter((c) => !c.generation).length;
+    expect(plans()).toBe(1);
+    await inspectorOpen(page);
+    const purpose = page.getByTestId("bw-inspector").locator("section").filter({ has: page.getByRole("heading", { name: "Purpose", exact: true }) }).locator("p");
+    const first = (await purpose.textContent())!;
+    model.plan = () => planFor("destructive-action");
+    const before = generations(model);
+    await page.getByTestId("bw-try-again").click();
+    await expect.poll(() => generations(model)).toBe(before + 1);
+    await expect(page.locator('[data-testid="build-turn-2"]')).toHaveCount(1);
+    expect(plans(), "planning calls").toBe(1);
+    await expect(purpose).toHaveText(first);
+  });
+});
+
+/* ------------------------------------------- F: the first visit ------------------------------------------- */
+
+const homeSections = (page: Page) => page.getByTestId("bw-home").locator(":scope > section").evaluateAll((els) => els.map((e) => e.getAttribute("data-testid")));
+
+test.describe("F: the first visit leads with what the project can do", () => {
+  for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }])
+    test(`with a model, at ${size.width} px: describing a screen or a journey comes first, in view, with the examples after it`, async ({ page }) => {
+      await page.setViewportSize(size);
+      await start(page, { models: ["scripted", "hosted-ai"] });
+      await newProject(page, `F model ${size.width}`);
+      await expect(page.getByTestId("bw-home")).toBeVisible();
+      const sections = await homeSections(page);
+      expect(sections[0]).toBe("bw-home-describe");
+      expect(sections).toContain("bw-home-examples");
+      await expect(page.getByTestId("bw-home-describe-open")).toBeInViewport();
+      await expect(page.getByTestId("bw-home-describe").getByTestId("bw-home-outline-open")).toBeInViewport();
+      await expect(page.getByTestId("build-starters").locator("li").first()).toBeAttached();
+      if (size.width < 900) await expect(page.getByTestId("bw-toggle-list")).toHaveAttribute("aria-expanded", "false");
+    });
+
+  for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }])
+    test(`with no model, at ${size.width} px: the examples come first, then the journeys, with one short line saying why`, async ({ page }) => {
+      await page.setViewportSize(size);
+      await start(page);
+      await newProject(page, `F none ${size.width}`);
+      await expect(page.getByTestId("bw-home")).toBeVisible();
+      const sections = await homeSections(page);
+      expect(sections.slice(0, 2)).toEqual(["bw-home-examples", "bw-home-outline"]);
+      expect(sections).not.toContain("bw-home-describe");
+      await expect(page.getByTestId("build-starters").locator("li").first()).toBeInViewport();
+      const why = page.getByTestId("bw-home-no-model");
+      await expect(why).toBeVisible();
+      expect(((await why.textContent()) ?? "").length).toBeLessThan(160);
+    });
+});
+
+/* ------------------------------------------- W: wording and identity ------------------------------------------- */
+
+test.describe("W: wording and identity", () => {
+  test("W1: while a draft is being made, Draft it and another draft's Try again say why they wait", async ({ page }) => {
+    const model = await recordingModel(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await newProject(page, "W1");
+    await ask(page, EXPENSE);
+    await expect(page.getByTestId("bw-keep-bar")).toBeVisible();
+    const open = holdGenerations(model);
+    await ask(page, "a settings page for notifications");
+    await expect(page.locator('[data-testid="build-turn-2"]')).toHaveAttribute("data-state", "drafting");
+    await listOpen(page);
+    await page.getByTestId("bw-unkept-1").click();
+    await expect(page.getByTestId("bw-try-again")).toHaveAttribute("aria-disabled", "true");
+    await expect(page.getByTestId("bw-try-again")).toHaveAccessibleDescription(/being made/);
+    await openNew(page, "screen");
+    await page.getByTestId("build-prompt").fill("a page that lists invoices");
+    await expect(page.getByTestId("build-run")).toHaveAttribute("aria-disabled", "true");
+    await expect(page.getByTestId("build-run")).toHaveAccessibleDescription(/being made/);
+    open();
+  });
+
+  test("W2: with a hosted model there, choosing Example replay says so, not that no model is connected", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page, { models: ["scripted", "hosted-ai"] });
+    await newProject(page, "W2");
+    await openNew(page, "screen");
+    await page.getByTestId("build-model").selectOption("scripted");
+    await expect(page.getByTestId("availability-build")).toContainText("Example replay is chosen");
+    await expect(page.getByTestId("availability-build")).not.toContainText("No model is connected");
+  });
+
+  test("W3: with no model, a journey written as a list of clauses is outlined as its steps, with nothing invented", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    await newProject(page, "W3");
+    await openNew(page, "journey");
+    await page.getByTestId("build-flow-goal").fill("Sign up, verify email, choose a plan");
+    await page.getByTestId("flow-plan-run").click();
+    await expect(page.getByTestId("flow-plan-editor")).toBeVisible();
+    await expect(page.getByTestId("flow-plan-title-0")).toHaveValue("Sign up");
+    await expect(page.getByTestId("flow-plan-title-1")).toHaveValue("Verify email");
+    await expect(page.getByTestId("flow-plan-title-2")).toHaveValue("Choose a plan");
+    await expect(page.getByTestId("flow-plan-title-3")).toHaveCount(0);
+    await expect(page.getByTestId("flow-plan-editor")).not.toContainText("Review the outcome");
+  });
+
+  test("W4: a journey step's draft is named after the step", async ({ page }) => {
+    await recordingModel(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const id = await newProject(page, "W4");
+    await seed(page, id, { flows: [{ id: "flow.one", name: "Show the project", steps: [{ id: "project", title: "The project", surfaceId: "", description: "Show them the project they were invited to." }] }] });
+    await listOpen(page);
+    await page.getByTestId("bw-journey-flow.one").click();
+    await inspectorOpen(page);
+    await page.getByTestId("bw-build-this").click();
+    await page.getByTestId("build-run").click();
+    await expect(page.locator('[data-testid^="build-turn-"]')).toHaveCount(1, { timeout: 10_000 });
+    await listOpen(page);
+    await page.locator('[data-testid^="bw-unkept-"]').first().click();
+    await inspectorOpen(page);
+    await expect(page.getByTestId("bw-draft-name")).toHaveValue("The project");
+  });
+
+  test("W5: with New… open over the first visit, no drawing starts behind it, and the drawing resumes once it closes", async ({ page }) => {
+    // On a phone the examples are one column, so the later ones are far and undrawn. While New… is open the page behind it
+    // is scrolled by script, so they come near: the case of a thumbnail that would start drawing behind the dialog. They
+    // must wait for it to close.
+    await page.setViewportSize({ width: 390, height: 700 });
+    await start(page);
+    await newProject(page, "W5");
+    await expect(page.getByTestId("bw-home")).toBeVisible();
+    const phases = () =>
+      page.evaluate(() => [...document.querySelectorAll('[data-testid="bw-home"] [data-thumbnail-phase]')].map((e) => e.getAttribute("data-thumbnail-phase")));
+    await expect.poll(async () => (await phases()).filter((p) => p === "drawn").length, { timeout: 20_000 }).toBeGreaterThan(0);
+    await page.waitForTimeout(1500);
+    const before = await phases();
+    expect(before.length, "thumbnails on the first visit").toBeGreaterThan(4);
+    expect(before.some((p) => p === "far"), `some still far before New… opens: ${JSON.stringify(before)}`).toBe(true);
+    await openNew(page, "screen");
+    await page.evaluate(() => {
+      const last = [...document.querySelectorAll('[data-testid="bw-home"] [data-thumbnail-phase]')].pop() as HTMLElement;
+      let el: HTMLElement | null = last.parentElement;
+      while (el && !/(auto|scroll)/.test(getComputedStyle(el).overflowY)) el = el.parentElement;
+      (el ?? document.scrollingElement!).scrollTop = 1e6;
+    });
+    await page.waitForTimeout(2500);
+    const behind = await phases();
+    const started = behind.filter((p, i) => before[i] === "far" && (p === "drawing" || p === "drawn")).length;
+    test.info().annotations.push({ type: "behind New…", description: `before ${JSON.stringify(before)}; with New… open ${JSON.stringify(behind)}` });
+    expect(behind.filter((p, i) => before[i] === "far" && p !== "far").length, "the far ones came near behind New…").toBeGreaterThan(0);
+    expect(started, "drawings started behind New…").toBe(0);
+    await page.getByTestId("build-new-cancel").click();
+    // On a phone New… is opened from the list, which is itself a sheet over the page: the pictures behind it wait for it
+    // too, and draw once a person closes it.
+    if (await page.getByTestId("bw-list").isVisible()) {
+      await page.waitForTimeout(600);
+      expect((await phases()).filter((p, i) => before[i] === "far" && (p === "drawing" || p === "drawn")).length, "drawings started behind the list").toBe(0);
+      await page.getByTestId("bw-list-close").click();
+    }
+    await expect
+      .poll(async () => (await phases()).filter((p, i) => before[i] === "far" && p === "drawn").length, { timeout: 20_000 })
+      .toBeGreaterThan(0);
+  });
+
+  test("W6: Made by names the model that answered, where the reply says", async ({ page }) => {
+    const model = await recordingModel(page);
+    model.next = () => {
+      const r = GOOD();
+      (r.body as Record<string, unknown>).model = "claude-sonnet-4.5";
+      return r;
+    };
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await newProject(page, "W6");
+    await ask(page, EXPENSE);
+    await inspectorOpen(page);
+    const made = page.getByTestId("bw-inspector").locator("section").filter({ has: page.getByRole("heading", { name: "Made by", exact: true }) });
+    await expect(made).toContainText("claude-sonnet-4.5");
+    await expect(made).not.toContainText("Claude Haiku");
+  });
+
+  test("W7 (L4): pressing a dialog's opener or Cancel in Walk through says first that it doesn't move the journey on, not that it was not run", async ({ page }) => {
+    await walkProject(page, "W7", undefined, {
+      id: "flow.invite",
+      name: "Invite and notify",
+      steps: [
+        { id: "invite", title: "Invite a teammate", surfaceId: "ex.kept-invite", advanceOn: ["send_invitations"] },
+        { id: "notify", title: "Notification settings", surfaceId: "ex.kept-notify" },
+      ],
+    });
+    await page.getByTestId("bw-mode-walk").click();
+    const dialog = walkBoard(page).getByRole("dialog", { name: "Invite people to Northwind" });
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole("button", { name: "Cancel" }).click();
+    const note = page.getByTestId("bw-walk-note");
+    await expect(note.locator("p")).toHaveText(/^“Cancel” doesn’t move this journey on\./);
+    await expect(note).not.toContainText("Preview only, not run");
+  });
 });
