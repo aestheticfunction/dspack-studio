@@ -55,6 +55,7 @@ import { StepSource } from "./source";
 import { closeExample, type Candidate } from "./suggest";
 import { Chevron, STOPS, StopIcon, ViewMenu } from "./view-menu";
 import { focusLater } from "../focus-later";
+import { regionProps, useKeyboardScroll } from "../keyboard-scroll";
 
 type Panel = "list" | "inspector";
 type TourStep = 1 | 2 | 3;
@@ -204,6 +205,10 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
     (sel.kind === "journey" && flows.some((f) => f.id === sel.id)) ||
     (sel.kind === "outline" && flowComposition.plan !== null);
   const current: Selection = valid ? sel : { kind: "build" };
+  // C1: the stage scrolls; when what it shows has nothing to tab to (a kept screen is read, not operated), the stage is
+  // itself the tab stop, named after what it shows, so a keyboard can scroll to the end.
+  const stageRef = useRef<HTMLDivElement>(null);
+  const stageReach = useKeyboardScroll(stageRef, `${current.kind}/${"id" in current ? String(current.id) : ""}`);
 
   // V6e (O5): where Build is in a journey, kept on this device by the step's id, so reordering never changes which step
   // comes back. Nothing is kept for an example workspace.
@@ -1064,7 +1069,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
               : "";
 
   const stage = (
-    <div className="bw-stage" data-testid="bw-stage" data-showing={onStage}>
+    <div ref={stageRef} className="bw-stage" data-testid="bw-stage" data-showing={onStage} {...regionProps(stageReach, title)}>
       {tour && tour.step > 1 && tourCard(tour.step)}
       {onStage === "home" && (
         <Home

@@ -224,14 +224,11 @@ test("B1: View is a named menu of Overview, Storyboard and Screen; the mode swit
   // The keys still change the stop.
   await page.locator("body").press("2");
   await expect(page.getByRole("button", { name: "View: Storyboard" })).toBeVisible();
-  // One rule is left out here, and only here: this step's screen (an order's detail) has nothing to tab to and is
-  // taller than the stage, so the stage is a scroll region the keyboard cannot reach. That is V5's, found by the V6b
-  // review (section 8, reproduced at adca753) and carried to the V6 close, which removes this exclusion. The walk test
-  // below checks the whole page with every rule.
+  // Every rule. This step's screen (an order's detail) has nothing to tab to and is taller than the stage: the stage is
+  // then a named tab stop of its own, so the keyboard can scroll it (V6 close, C1; before it, this rule was left out here).
   expect(
     await new AxeBuilder({ page })
       .withTags(TAGS)
-      .disableRules(["scrollable-region-focusable"])
       .analyze()
       .then((r) => r.violations.map((v) => v.id)),
   ).toEqual([]);

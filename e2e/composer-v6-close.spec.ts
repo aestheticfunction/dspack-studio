@@ -15,11 +15,16 @@
  *      it is listed and said beside the bar, and takes the refused one's place once they move on.
  * - A5 (V6b review, refinement 9) Focus has somewhere to go after a Used in link, after "Leave it waiting", and on
  *      opening a new project: never the page's body.
+ *
+ * Group C, accessibility and layout:
+ * - C1 (V6b review, section 8) A stage that scrolls with nothing inside to tab to (a tall kept screen, read rather than
+ *      operated) is a named tab stop, so the keyboard can scroll it; anywhere else the tab order is unchanged. B1's and
+ *      V6e's axe checks now run every rule.
  */
 import type { Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { expect, test } from "./a2ui-version";
-import { newProject, openNew, seed, SCREENS, start, type SeedFlow } from "./v5";
+import { newProject, openNew, screen, seed, SCREENS, start, type SeedFlow } from "./v5";
 
 const line = (page: Page) => page.getByTestId("bw-step-line");
 const strip = (page: Page) => page.getByTestId("bw-strip");
@@ -516,3 +521,60 @@ test.describe("A5: focus has somewhere to go", () => {
   });
 });
 
+
+const TALL: SeedFlow = {
+  id: "flow.tall",
+  name: "Check an order",
+  steps: [
+    { id: "expense", title: "Expense report", surfaceId: "ex.kept-expense" },
+    { id: "order", title: "Customer order detail", surfaceId: "ex.kept-order" },
+  ],
+};
+
+/** A phone, on a step whose kept screen is taller than the stage: a kept screen is read, not operated, so nothing in it takes Tab. */
+async function tallStep(page: Page) {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await start(page);
+  const id = await newProject(page, "C1 tall");
+  await seed(page, id, { screens: [...SCREENS(), screen("ex.order-detail-summary", "ex.kept-order", "Customer order detail")], flows: [TALL] });
+  if ((await page.getByTestId("bw-toggle-list").getAttribute("aria-expanded")) !== "true") await page.getByTestId("bw-toggle-list").click();
+  await page.getByTestId(`bw-journey-${TALL.id}`).click();
+  await strip(page).focus();
+  await page.keyboard.press("End");
+  await expect(line(page)).toContainText("2 of 2");
+}
+
+test.describe("C1: a stage the keyboard cannot otherwise reach is a named tab stop", () => {
+  test("a tall kept screen with nothing to tab to: Tab reaches the stage, named after the step, and the keys scroll it to the end", async ({ page }) => {
+    await tallStep(page);
+    const region = page.getByRole("region", { name: "Step 2 of “Check an order”" });
+    await expect(region).toHaveAttribute("tabindex", "0");
+    // The stage comes before the strip in the tab order: Shift+Tab from the strip reaches it, before anything above it.
+    await strip(page).focus();
+    await page.keyboard.press("Shift+Tab");
+    await expect(region).toBeFocused();
+    const before = await region.evaluate((el) => ({ top: el.scrollTop, max: el.scrollHeight - el.clientHeight }));
+    expect(before.max, "the stage scrolls").toBeGreaterThan(0);
+    await page.keyboard.press("End");
+    await expect.poll(() => region.evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop)).toBeLessThanOrEqual(1);
+    await page.keyboard.press("Home");
+    await expect.poll(() => region.evaluate((el) => el.scrollTop)).toBe(0);
+  });
+
+  test("where the stage has something to tab to, or does not scroll, it is not a tab stop: the tab order is unchanged", async ({ page }) => {
+    await tallStep(page);
+    await expect(page.getByRole("region", { name: "Step 2 of “Check an order”" })).toHaveCount(1);
+    // Walk through draws the screen to be operated: its fields and Next take Tab, so the stage needs no stop of its own.
+    await page.getByTestId("bw-mode-walk").click();
+    await expect(walkHeading(page)).toBeVisible();
+    await expect(page.locator('[data-testid="bw-walk"][tabindex]')).toHaveCount(0);
+    await expect(page.locator('[data-testid="bw-walk"][role="region"]')).toHaveCount(0);
+    // A short step that fits does not scroll.
+    await page.getByTestId("bw-mode-edit").click();
+    await strip(page).focus();
+    await page.keyboard.press("Home");
+    await expect(line(page)).toContainText("1 of 2");
+    await page.setViewportSize({ width: 1440, height: 1400 });
+    await expect(page.locator('.bw-journey__main[role="region"], [data-testid="bw-stage"][role="region"]')).toHaveCount(0);
+  });
+});

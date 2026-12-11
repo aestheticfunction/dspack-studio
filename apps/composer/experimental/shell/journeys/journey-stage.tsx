@@ -38,6 +38,7 @@ import { overviewChoice, rememberOverview, type Mode, type Stop } from "./select
 import { unmarkSuggested } from "./session";
 import { StepSource } from "./source";
 import { focusLater } from "../focus-later";
+import { regionProps, useKeyboardScroll } from "../keyboard-scroll";
 
 export interface JourneyStageProps {
   journey: Flow;
@@ -135,6 +136,10 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
   const [announce, setAnnounce] = useState("");
   // Each visit to a step draws it afresh: nothing typed or chosen is kept between steps, or on Start over.
   const [visit, setVisit] = useState(0);
+  // C1: the stage scrolls; when what it shows has nothing to tab to (a kept screen is read, not operated, so its
+  // artboard is inert), the stage itself is the tab stop, named, so a keyboard can scroll to the end.
+  const reach = useKeyboardScroll(main, `${walking}/${stop}/${index}/${visit}`);
+  const mainRegion = regionProps(reach, walking ? `Walk through “${journey.name}”: step ${index + 1}` : stop === "overview" ? `Overview of “${journey.name}”` : `Step ${index + 1} of “${journey.name}”`);
   const walkHead = useRef<HTMLHeadingElement>(null);
   const endHead = useRef<HTMLHeadingElement>(null);
   const [pressArea, setPressArea] = useState<HTMLDivElement | null>(null);
@@ -221,7 +226,7 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
   if (!view) {
     return (
       <div ref={root} className="bw-journey" data-testid="bw-journey" data-stop={stop}>
-        <div ref={main} className="bw-journey__main">
+        <div ref={main} className="bw-journey__main" {...mainRegion}>
           <div className="bw-board--empty">
             <div className="bw-line">
               <h2 ref={line} className="bw-line__head" tabIndex={-1} data-testid="bw-step-line">
@@ -254,7 +259,7 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
     const first = index === 0;
     return (
       <div ref={root} className="bw-journey bw-walk" data-testid="bw-journey" data-mode="walk" data-state={ended ? "end" : state}>
-        <div ref={main} className="bw-journey__main" data-testid="bw-walk">
+        <div ref={main} className="bw-journey__main" data-testid="bw-walk" {...mainRegion}>
           {intro && !ended && (
             <p id={introId} className="bw-walk__intro" data-testid="bw-walk-intro">
               {WALK_INTRO}
@@ -464,7 +469,7 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
 
   return (
     <div ref={root} className="bw-journey" data-testid="bw-journey" data-stop={stop} data-state={state}>
-      <div ref={main} className="bw-journey__main">
+      <div ref={main} className="bw-journey__main" {...mainRegion}>
         {stop === "overview" ? (
           <Overview
             journeyId={journey.id}
