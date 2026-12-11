@@ -141,18 +141,20 @@ function ScreenInspector({ screen, screens, titleId, onChoose, onNavigate, onRem
           <h3 className="bw-label" id={`${titleId}-reuse`}>
             Reuse
           </h3>
-          <p className="bw-dim">A composition is this screen made reusable: an agent fills it with different data, and each version is approved before agents use it.</p>
+          {/* B6: honest about what goes across. A new composition takes this screen's name and purpose; turning the screen
+              itself into a composition is not offered yet, so nothing says it is. */}
+          <p className="bw-dim">A composition is a screen an agent fills with data, approved before agents use it. A new one takes this screen’s name and purpose, not its layout or actions.</p>
           <div className="bw-actions">
             <button
               type="button"
               className="sh-btn"
               onClick={() => {
-                startCompositionFrom(screen.id);
+                startCompositionFrom({ screenId: screen.id, name: screen.name, purpose: screen.intent });
                 onNavigate("compositions");
               }}
               data-testid="bw-start-composition"
             >
-              Start a composition from this screen…
+              Start a new composition…
             </button>
           </div>
         </section>

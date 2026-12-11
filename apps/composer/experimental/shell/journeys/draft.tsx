@@ -18,13 +18,14 @@
  * Nothing here decides governance: Keep goes through `acceptBuildTurn`, which keeps only a passing draft.
  */
 import { buildFailure, intentLabel, type BuildFailure } from "@dspack-studio/composer-core";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { useComposer, type BuildTurn } from "../../../app/state";
 import { Artboard } from "./artboard";
 import { drawScreen } from "./canvas";
 import { TechnicalDetails } from "../../../app/views/build-view";
 import { modelLabel } from "./new-dialog";
 import { settled } from "./unkept";
+import { releaseToastDock, setToastDock } from "../toast-dock";
 
 export type DraftState = "drafting" | "passed" | "refused" | "unavailable";
 
@@ -62,6 +63,81 @@ export function whyNotKept(turn: BuildTurn, failure: BuildFailure | null, system
   }
 }
 
+/** A component's name from its id, as the gallery names components: "data-table" reads "Data table". */
+function componentName(id: string): string {
+  const words = id.replace(/[_.-]+/g, " ").trim();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+/** The components a refusal says the design system cannot draw (a renderer or catalog gap), by id. */
+function undrawable(failure: BuildFailure | null): string[] {
+  if (!failure || (failure.kind !== "emit-refusal" && failure.kind !== "emit-gate")) return [];
+  // A refusal with the draft's own rule findings is a rule breach, whatever the catalog said after it.
+  if (failure.reasons.some((r) => r.gate && /^S[123]$/.test(r.gate))) return [];
+  const ids = new Set<string>();
+  for (const r of failure.reasons) for (const m of r.message.matchAll(/component '([\w-]+)'/g)) ids.add(m[1]!);
+  return [...ids];
+}
+
+/**
+ * Why a draft can't be kept, as the designer reads it (V6 close, B3): first what is wrong, in plain words; then what
+ * they can do; then, behind a disclosure, why each rule it broke exists. A rule it broke is said as one; something the
+ * design system cannot draw, or does not have, is said as a gap, never as a rule. `rules` are the rules named, and the
+ * only count said is theirs.
+ */
+export interface Refusal {
+  kind: "rules" | "cant-draw" | "missing" | "other";
+  /** What is wrong, said before the names (if any) and ending where they start. */
+  what: string;
+  /** Rules broken (kind "rules") or components not drawn (kind "cant-draw"), by name. */
+  names: Array<{ id: string; name: string }>;
+  /** What is wrong, said after the names. */
+  after: string;
+  /** What the designer can do. */
+  todo: string;
+  /** Why each rule exists, in its owner's words: [name, rationale]; never synthesized. */
+  rationale: Array<[string, string]>;
+}
+
+export function explainRefusal(turn: BuildTurn, failure: BuildFailure | null, system: string): Refusal {
+  const missing = turn.kind === "vocab-gap" ? ((turn.plan as { missingCapability?: string | null } | undefined)?.missingCapability ?? null) : null;
+  if (turn.kind === "vocab-gap")
+    return {
+      kind: "missing",
+      what: missing ? `It needs ${missing}, which ${system} doesn’t have, so nothing was drafted.` : `What you asked for needs a component ${system} doesn’t have, so nothing was drafted.`,
+      names: [],
+      after: "",
+      todo: `Ask for it with ${system}’s own components instead, or see Design system for what ${system} has.`,
+      rationale: [],
+    };
+  const rules = [...new Map((failure?.reasons ?? []).filter((r) => r.gate === "S3" && r.code).map((r) => [r.code!, r.rationale ?? ""])).entries()];
+  const loose = [...new Set((failure?.reasons ?? []).filter((r) => !(r.gate === "S3" && r.code)).map((r) => r.rationale).filter((r): r is string => !!r))];
+  if (rules.length > 0) {
+    const n = rules.length;
+    return {
+      kind: "rules",
+      what: `It breaks ${n === 1 ? "one" : n} of ${system}’s rules: `,
+      names: rules.map(([code]) => ({ id: code, name: ruleName(code) })),
+      after: ".",
+      todo: `Try again for another draft, or ask for the screen differently in New….`,
+      rationale: [...rules.filter(([, r]) => r).map(([code, r]) => [ruleName(code), r] as [string, string]), ...loose.map((r) => ["", r] as [string, string])],
+    };
+  }
+  const gap = undrawable(failure);
+  if (gap.length > 0 || failure?.kind === "emit-refusal")
+    return {
+      kind: "cant-draw",
+      what: gap.length ? "It needs " : `It needs something ${system} can’t draw here`,
+      names: gap.map((id) => ({ id, name: componentName(id) })),
+      after: gap.length
+        ? `, which ${system} can’t draw here. That is a gap in what ${system} can draw, not a rule this draft broke.`
+        : `. That is a gap in what ${system} can draw, not a rule this draft broke.`,
+      todo: `Ask for the screen without ${gap.length === 1 ? "it" : "them"}, or see Design system for what ${system} draws.`,
+      rationale: [],
+    };
+  return { kind: "other", what: whyNotKept(turn, failure, system), names: [], after: "", todo: failure?.kind === "invariant" ? "" : "Try again for another draft.", rationale: loose.map((r) => ["", r] as [string, string]) };
+}
+
 export interface DraftStageProps {
   turn: BuildTurn;
   /** The draft's name: the one Keep will keep it under. */
@@ -69,10 +145,12 @@ export interface DraftStageProps {
   system: string;
   registryId: string | undefined;
   keepable: boolean;
-  /** Which try at its first draft this is (2 and on), or null for the first. */
+  /** Which try this draft is, where the same request has others (1 for the first), or null where it has none. */
   attempt: number | null;
   /** A Try again of this draft is running: this draft stays shown until the new one is settled. */
   retrying: boolean;
+  /** W1: another draft is being made, so Try again waits for it, and says so. */
+  waiting: boolean;
   /** A Try again that made nothing to add, or could not run: said beside the bar. */
   tryFailed: string | null;
   /** A try of this draft that is ready and not shown (V6 close, A3 and A4): said beside the bar, with Show. */
@@ -90,7 +168,8 @@ export function DraftStage(props: DraftStageProps) {
   const state = draftState(turn);
   // The safe path every surface is drawn by: a surface the gates refuse to emit is not drawn.
   const drawn = state === "passed" || state === "refused" ? drawScreen(contract, profile, `build-${turn.id}`, turn.progress.surface) : null;
-  const outcome = state === "passed" ? "Passed every check" : state === "refused" ? `Did not pass ${system}’s checks` : null;
+  const refusal = state === "refused" ? explainRefusal(turn, buildFailure(turn.progress, { calls: turn.calls ?? [] }), system) : null;
+  const outcome = state === "passed" ? "Passed every check" : state === "refused" ? (refusal?.kind === "cant-draw" ? `${system} can’t draw it` : `Did not pass ${system}’s checks`) : null;
   // The bar's height, for the toast to sit above it (notices.tsx) and for the artboard's end and a focused control to
   // stay clear of it (criterion 25). Cleared when the draft leaves the stage.
   const keepRef = useRef<HTMLDivElement>(null);
@@ -107,6 +186,14 @@ export function DraftStage(props: DraftStageProps) {
       observer?.disconnect();
       root.style.removeProperty("--v6-keep-bar");
     };
+  }, [hasBar]);
+  // B4: a toast is said here, in the Keep bar, above its buttons, while the bar is on screen: it covers nothing.
+  const dockRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = dockRef.current;
+    if (!el) return;
+    setToastDock(el);
+    return () => releaseToastDock(el);
   }, [hasBar]);
 
   let board: ReactNode;
@@ -133,10 +220,15 @@ export function DraftStage(props: DraftStageProps) {
     // is the one that is read, not operated (V5).
     board = <Artboard drawn={drawn} registryId={registryId} name={name} system={system} operable onAction={() => undefined} testId={`build-canvas-${turn.id}`} />;
   } else {
+    const gap = refusal?.kind === "cant-draw" ? refusal : null;
     board = (
       <div className="bw-artboard bw-artboard--state" data-testid="bw-draft-refused">
         <p className="bw-artboard__lead">Not drawn</p>
-        <p>{system}’s checks stopped this draft before it could be drawn, so nothing is drawn. The Inspector says why.</p>
+        <p>
+          {gap
+            ? `${gap.names.length ? gap.names.map((n) => n.name).join(", ") : "Part of it"}: ${system} can’t draw ${gap.names.length === 1 ? "it" : "them"} here, so nothing is drawn. The Inspector says what you can do.`
+            : `${system}’s checks stopped this draft before it could be drawn, so nothing is drawn. The Inspector says why.`}
+        </p>
       </div>
     );
   }
@@ -149,7 +241,9 @@ export function DraftStage(props: DraftStageProps) {
         : state === "passed"
           ? "This screen is already one of the project’s."
           : state === "refused"
-            ? "It did not pass, so it can’t be kept."
+            ? refusal?.kind === "cant-draw"
+              ? `${system} can’t draw it, so it can’t be kept.`
+              : "It did not pass, so it can’t be kept."
             : "Nothing was drafted.";
 
   return (
@@ -158,6 +252,12 @@ export function DraftStage(props: DraftStageProps) {
         <span className={`bw-pill bw-pill--${state}`} data-testid="bw-draft-pill">
           {draftMeta(turn)}
         </span>
+        {/* R4: which try is on the stage, where the same request has others. */}
+        {props.attempt && (
+          <span className="bw-pill bw-pill--try" data-testid="bw-draft-try">
+            Try {props.attempt}
+          </span>
+        )}
         <p className="bw-draft__caption" data-testid="bw-draft-caption">
           {turn.refinement ? "You asked to change it: " : "You asked for "}“{turn.prompt}”
         </p>
@@ -176,6 +276,7 @@ export function DraftStage(props: DraftStageProps) {
       {board}
       {state !== "drafting" && (
         <div ref={keepRef} className="bw-keep" data-testid="bw-keep">
+          <div ref={dockRef} className="bw-keep__toast" data-testid="bw-toast-dock" />
           {tryFailed && (
             <p className="bw-keep__failed" role="alert" data-testid="bw-try-failed">
               {tryFailed}
@@ -197,7 +298,20 @@ export function DraftStage(props: DraftStageProps) {
             )}
             <span className="bw-spacer" />
             {/* With nothing to keep, Try again is the way forward (V6.0 section 3.3). */}
-            <button type="button" className={keepable ? "sh-btn sh-btn--quiet" : "sh-btn sh-btn--primary"} aria-disabled={retrying || undefined} onClick={() => !retrying && props.onTryAgain()} data-testid="bw-try-again">
+            {/* W1: while another draft is being made, Try again waits, and says why where it is. */}
+            {props.waiting && !retrying && (
+              <span className="bw-keep-bar__wait" id={`bw-try-wait-${turn.id}`} data-testid="bw-try-wait">
+                Another draft is being made.
+              </span>
+            )}
+            <button
+              type="button"
+              className={keepable ? "sh-btn sh-btn--quiet" : "sh-btn sh-btn--primary"}
+              aria-disabled={retrying || props.waiting || undefined}
+              aria-describedby={props.waiting && !retrying ? `bw-try-wait-${turn.id}` : undefined}
+              onClick={() => !retrying && !props.waiting && props.onTryAgain()}
+              data-testid="bw-try-again"
+            >
               {retrying ? "Trying again…" : "Try again"}
             </button>
             <button type="button" className="sh-btn sh-btn--quiet" onClick={props.onDiscard} data-testid="bw-draft-discard">
@@ -233,8 +347,10 @@ export interface DraftInspectorProps {
   onExampleId: (id: string) => void;
   /** The draft passed, so a change can be asked of it (V6a's Refine). */
   canChange: boolean;
-  /** A change's draft: the name of the draft it was made from. */
-  changedFrom: string | null;
+  /** Which try this draft is, when the same request has other tries (R4). */
+  attempt: number | null;
+  /** A change's draft: the draft it was made from, by name and, when it has other tries, which try. */
+  changedFrom: { name: string; attempt: number | null } | null;
   /** A draft is being made: a change waits. */
   changing: boolean;
   onChange: (instruction: string) => void;
@@ -250,14 +366,13 @@ export function DraftInspector(props: DraftInspectorProps) {
   const { turn, titleId, close, system, keepable } = props;
   const { contract, flows } = useComposer();
   const state = draftState(turn);
+  const servedModel =
+    turn.modelRef === "scripted" ? undefined : [...(turn.calls ?? [])].reverse().find((c) => c.source === "provider" && typeof c.model === "string" && c.model)?.model;
   const failure = state === "drafting" ? null : buildFailure(turn.progress, { calls: turn.calls ?? [] });
-  const why = state === "refused" || state === "unavailable" ? whyNotKept(turn, failure, system) : "";
-  // The rules it broke, by name, each with its owner's rationale (V6.0 criterion 3): governance's findings carry the rule's
-  // id, which reads as a name once its "rule." prefix and hyphens are gone, as the Library names rules. The id itself, the
-  // gate and the finding's own words stay under Technical details.
-  const rules = [...new Map((failure?.reasons ?? []).filter((r) => r.gate === "S3" && r.code).map((r) => [r.code!, r.rationale])).entries()];
-  const rationales = [...new Set((failure?.reasons ?? []).filter((r) => !(r.gate === "S3" && r.code)).map((r) => r.rationale).filter((r): r is string => !!r))];
-  const unmet = new Set((failure?.reasons ?? []).map((r) => `${r.gate ?? ""} ${r.code || r.message}`)).size;
+  // Why it can't be kept (V6.0 criterion 3, as the V6 close's B3 orders it): what is wrong, what to do, then why the
+  // rule exists behind a disclosure. A rule is named from its id, as the Library names rules; the id itself, the gate
+  // and the finding's own words stay under Technical details.
+  const refusal = state === "refused" || state === "unavailable" ? explainRefusal(turn, failure, system) : null;
   const purpose = turn.intent ? intentLabel((contract ?? {}) as Record<string, unknown>, turn.intent) : "";
   const gates = ((turn.progress.attempts ?? []) as Array<{ gates?: Array<{ gate: string; status: string }> }>).at(-1)?.gates ?? [];
   return (
@@ -269,36 +384,41 @@ export function DraftInspector(props: DraftInspectorProps) {
         {close}
       </div>
       <p className="bw-dim">Not kept · lost if you leave this project</p>
-      {why && (
+      {refusal && (refusal.what || refusal.names.length > 0) && (
         <section className="bw-field-group bw-why" data-testid="bw-draft-why" aria-labelledby={`${titleId}-why`}>
           <h3 className="bw-label" id={`${titleId}-why`}>
             {state === "unavailable" ? "Why nothing was drafted" : "Why it can’t be kept"}
           </h3>
-          {rules.length > 0 && (
-            <ul className="bw-plain bw-why__rules" data-testid="bw-draft-rules">
-              {rules.map(([code, rationale]) => (
-                <li key={code} data-testid={`bw-draft-rule-${turn.id}`}>
-                  <strong className="bw-why__rule-name">{ruleName(code)}</strong>
-                  {rationale && <span data-testid={`build-rationale-${turn.id}`}> Why this rule exists: {rationale}</span>}
-                </li>
-              ))}
-            </ul>
-          )}
-          <p>{why}</p>
-          {/* A rationale that came without a rule's id, in its owner's words (never synthesized): why the rule exists. */}
-          {rationales.length > 0 && (
-            <ul className="bw-plain bw-why__rules">
-              {rationales.map((r, i) => (
-                <li key={i} data-testid={`build-rationale-${turn.id}`}>
-                  Why this rule exists: {r}
-                </li>
-              ))}
-            </ul>
-          )}
-          {state === "refused" && failure && failure.reasons.length > 0 && (
-            <p className="bw-dim">
-              {unmet} of {system}’s rules {unmet === 1 ? "is" : "are"} not met. Technical details lists {unmet === 1 ? "it" : "them"}.
+          <p data-testid="bw-draft-what">
+            {refusal.what}
+            {refusal.names.map((n, i) => (
+              <Fragment key={n.id}>
+                {i > 0 && ", "}
+                <strong className="bw-why__rule-name" data-testid={refusal.kind === "rules" ? `bw-draft-rule-${turn.id}` : `bw-draft-gap-${turn.id}`}>
+                  {n.name}
+                </strong>
+              </Fragment>
+            ))}
+            {refusal.after}
+          </p>
+          {refusal.todo && (
+            <p className="bw-why__todo" data-testid="bw-draft-todo">
+              {refusal.todo}
             </p>
+          )}
+          {/* Why the rule exists, in its owner's words (never synthesized): one press away, not in the way. */}
+          {refusal.rationale.length > 0 && (
+            <details className="bw-why__more" data-testid="bw-draft-rationale">
+              <summary>{refusal.rationale.length === 1 ? "Why this rule exists" : "Why these rules exist"}</summary>
+              <ul className="bw-plain bw-why__rules">
+                {refusal.rationale.map(([name, r], i) => (
+                  <li key={i} data-testid={`build-rationale-${turn.id}`}>
+                    {name && <strong className="bw-why__rule-name">{name}. </strong>}
+                    {r}
+                  </li>
+                ))}
+              </ul>
+            </details>
           )}
         </section>
       )}
@@ -307,9 +427,14 @@ export function DraftInspector(props: DraftInspectorProps) {
           {turn.refinement ? "You asked to change it" : "You asked for"}
         </h3>
         <p className="bw-quote">{turn.prompt}</p>
+        {props.attempt && (
+          <p className="bw-dim" data-testid="bw-draft-try-note">
+            Try {props.attempt}: {props.attempt === 1 ? "the first draft made for this." : "made again from the same words."}
+          </p>
+        )}
         {props.changedFrom && (
           <p className="bw-dim" data-testid="bw-draft-source">
-            A change to “{props.changedFrom}”.
+            A change to “{props.changedFrom.name}”{props.changedFrom.attempt ? `, try ${props.changedFrom.attempt}` : ""}.
           </p>
         )}
       </section>
@@ -317,7 +442,8 @@ export function DraftInspector(props: DraftInspectorProps) {
         <h3 className="bw-label" id={`${titleId}-made`}>
           Made by
         </h3>
-        <p>{modelLabel(turn.modelRef)}</p>
+        {/* W6: the model that answered, where the reply names it; otherwise the model that was chosen. */}
+        <p data-testid="bw-draft-made-by">{servedModel ? `${servedModel}${turn.modelRef === "hosted-ai" ? " (hosted)" : ""}` : modelLabel(turn.modelRef)}</p>
       </section>
       {purpose && (
         <section className="bw-field-group" aria-labelledby={`${titleId}-purpose`}>

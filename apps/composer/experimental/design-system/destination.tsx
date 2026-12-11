@@ -431,6 +431,7 @@ export function DesignSystem({ view, agent, onNavigate }: { view: string; agent:
       role={narrow ? "dialog" : undefined}
       aria-modal={narrow ? true : undefined}
       data-testid="ds-inspector"
+      data-toast-avoid=""
     >
       <ComponentInspector
         entry={entry}

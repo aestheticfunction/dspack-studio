@@ -15,7 +15,8 @@
  * states (waiting, removed, refused) says so in plain words, with its ways out, and nothing is drawn.
  *
  * **Walk through** (V5.0 section 10) is the experience, one screen at a time, with no stops: the artboard is operable, a
- * control that moves the step on shows the next step, any other says "Preview only, not run" once, where it was
+ * control that moves the step on shows the next step, any other says "Preview only, not run" once (or, for a control that
+ * sends nothing, that it doesn't move the journey on), where it was
  * pressed. A quiet bar holds Previous, the position, Next and Start over; after the last step, the end state. Every step
  * is drawn afresh, so nothing typed or chosen is kept between steps. Focus goes to each step's heading, which is
  * announced; the toolbar's switch is the only way in and out (workspace.tsx).
@@ -74,7 +75,9 @@ const overviewScroll = new Map<string, number>();
 const focusSoon = (find: () => HTMLElement | null | undefined) => focusLater(find);
 
 /** What a press in Walk through says when it does not move the step on. */
-type WalkNote = { kind: "press"; words: string } | { kind: "shown"; press: ShownPress };
+/** "press": an action that would send something, not run here. "local": a control that sends nothing (a dialog's opener
+ * or Cancel): it changes only this screen, so the note leads with the journey, not with "not run" (L4). */
+type WalkNote = { kind: "press"; words: string } | { kind: "local"; words: string } | { kind: "shown"; press: ShownPress };
 
 /** The action name an A2UI action carries. */
 const sentName = (action: unknown): string | null => {
@@ -196,7 +199,7 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
     actionSeen.current = false;
     pressedWords.current = button.textContent?.trim() || null;
     setTimeout(() => {
-      if (!actionSeen.current) setNote({ kind: "press", words: pressedWords.current ? `“${pressedWords.current}”` : "That control" });
+      if (!actionSeen.current) setNote({ kind: "local", words: pressedWords.current ? `“${pressedWords.current}”` : "That control" });
       pressedWords.current = null;
     }, 0);
   };
@@ -236,7 +239,7 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
             <p className="bw-dim">A journey puts screens in order, to walk through them. Add its first step to start.</p>
           </div>
         </div>
-        <div className="bw-dock">{addButton}</div>
+        <div className="bw-dock" data-toast-avoid="">{addButton}</div>
       </div>
     );
   }
@@ -325,10 +328,12 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
                 </div>
               )}
               {note && (
-                <div className="bw-walk__note" role="status" data-testid="bw-walk-note">
+                <div className="bw-walk__note" data-toast-avoid="" role="status" data-testid="bw-walk-note">
                   <p>
                     {note.kind === "shown" ? (
                       <ShownNoteText press={note.press} />
+                    ) : note.kind === "local" ? (
+                      <>{note.words} doesn’t move this journey on. It changes only this screen, and sends nothing.</>
                     ) : (
                       <>
                         <strong>Preview only, not run.</strong> {note.words} doesn’t move this journey on.
@@ -344,7 +349,7 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
           )}
         </div>
         {!ended && (
-          <div className="bw-dock bw-walkbar" role="group" aria-label="Walk through" data-testid="bw-walkbar">
+          <div className="bw-dock bw-walkbar" data-toast-avoid="" role="group" aria-label="Walk through" data-testid="bw-walkbar">
             <button type="button" className="bw-tool" aria-disabled={first || undefined} onClick={() => !first && walkTo(index - 1)} data-testid="bw-walk-previous">
               <span aria-hidden="true">←</span> Previous
             </button>
@@ -494,13 +499,13 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
         )}
       </div>
       {stop === "storyboard" && (
-        <div className="bw-dock">
+        <div className="bw-dock" data-toast-avoid="">
           <Strip views={views} index={index} onSelect={onSelectStep} onEnter={() => line.current?.focus()} registryId={registryId} optionId={(i) => optionId("strip", i)} label={label} stripRef={strip} />
           {addButton}
         </div>
       )}
       {stop === "screen" && (
-        <div className="bw-dock">
+        <div className="bw-dock" data-toast-avoid="">
           <Fold index={index} total={total} name={name} onSelect={onSelectStep} />
         </div>
       )}
@@ -1018,7 +1023,7 @@ function Overview({
             ))}
           </div>
           {moving?.how === "keys" && (
-            <div className="bw-moving" role="group" aria-label={`Moving step ${moving.from + 1}`} data-testid="bw-overview-moving">
+            <div className="bw-moving" data-toast-avoid="" role="group" aria-label={`Moving step ${moving.from + 1}`} data-testid="bw-overview-moving">
               <p className="bw-moving__text">
                 Moving step {moving.from + 1}. <strong>{moving.to === moving.from ? "Where it was" : `Now step ${moving.to + 1} of ${total}`}</strong>
                 <span className="bw-moving__keys"> · Arrow keys, Home and End choose its place; Enter puts it there; Escape leaves it.</span>

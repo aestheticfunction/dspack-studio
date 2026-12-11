@@ -131,13 +131,39 @@ function inViewOrder(a: Ticket, b: Ticket) {
   return Math.round(ra.top) - Math.round(rb.top) || ra.left - rb.left;
 }
 
+/**
+ * V6 close W5: whether a dialog is open over the page and `el` is behind it. A picture behind New… would only repeat what
+ * the dialog shows, so it waits until the dialog closes; the dialog's own pictures draw. A dialog drawn inside a
+ * thumbnail is a picture, not a dialog, and does not count.
+ */
+function behindOpenDialog(el: HTMLElement): boolean {
+  for (const dialog of document.querySelectorAll<HTMLElement>('[aria-modal="true"]')) {
+    if (dialog.closest("[data-thumbnail]") || dialog.getClientRects().length === 0) continue;
+    if (!dialog.contains(el)) return true;
+  }
+  return false;
+}
+
+let recheck: ReturnType<typeof setTimeout> | null = null;
+
 function pump() {
-  while (drawing < DRAWING_AT_ONCE && waiting.size > 0) {
-    const next = [...waiting].sort(inViewOrder)[0]!;
+  let blocked = false;
+  for (const next of [...waiting].sort(inViewOrder)) {
+    if (drawing >= DRAWING_AT_ONCE) break;
+    if (behindOpenDialog(next.el)) {
+      blocked = true;
+      continue;
+    }
     waiting.delete(next);
     drawing++;
     next.grant();
   }
+  // A picture held behind a dialog is looked at again shortly: the dialog closing changes nothing the queue sees.
+  if (blocked && recheck === null)
+    recheck = setTimeout(() => {
+      recheck = null;
+      pump();
+    }, 250);
 }
 
 /** Ask for a place to draw. Returns a release that gives the place back (or leaves the queue), once. */

@@ -1272,7 +1272,7 @@ export function PlaygroundView(props: PlaygroundProps) {
 
   const tabs: InspectorTab[] = ["trace", "task", "screen", "version"];
   const inspector = (
-    <aside id="cl-inspector" className={`cl-panel cl-panel--inspector pg-panel${open.inspector ? " cl-panel--open" : ""}`} {...props.drawerProps("inspector")} hidden={!open.inspector} tabIndex={-1} ref={(el) => props.panelRef("inspector", el)} data-testid="pg-inspector">
+    <aside id="cl-inspector" className={`cl-panel cl-panel--inspector pg-panel${open.inspector ? " cl-panel--open" : ""}`} {...props.drawerProps("inspector")} hidden={!open.inspector} tabIndex={-1} ref={(el) => props.panelRef("inspector", el)} data-testid="pg-inspector" data-toast-avoid="">
       <div className="cl-panel__head">
         <h2 className="cl-h" id="cl-inspector-title">Inspector</h2>
         {layout === "narrow" && (

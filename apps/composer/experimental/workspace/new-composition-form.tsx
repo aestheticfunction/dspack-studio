@@ -29,10 +29,13 @@ export function NewCompositionDialog({
   fromBlock,
   onClose,
   initialWay,
+  initialFill,
 }: {
   binding: Binding;
   /** V6b: where the dialog opens when Build's Reuse started it: from the screen's block, or blank. */
   initialWay?: Way;
+  /** B6: Build's Reuse started it from a screen: its name, its purpose, and the screen's name to say so. */
+  initialFill?: { name: string; purpose: string; screen: string };
   /** The Sample: no blank start, only its blocks. */
   sample: boolean;
   create: (input: { name: string; purpose: string }) => Promise<string | null>;
@@ -42,9 +45,10 @@ export function NewCompositionDialog({
 }) {
   const purposes = sample ? [] : purposeGuide(binding);
   const [way, setWay] = useState<Way>(sample ? "block" : (initialWay ?? "blank"));
-  const [name, setName] = useState("");
-  // No purpose is chosen for the designer (condition 1): it decides which rule judges the draft.
-  const [purpose, setPurpose] = useState("");
+  const [name, setName] = useState(initialFill?.name ?? "");
+  // No purpose is chosen for the designer (condition 1): it decides which rule judges the draft. Started from a screen
+  // (B6), it is the purpose the designer's screen already has, where it can be chosen here; otherwise none.
+  const [purpose, setPurpose] = useState(() => (initialFill && purposes.some((p) => p.id === initialFill.purpose && !p.unavailable) ? initialFill.purpose : ""));
   const [problem, setProblem] = useState<{ text: string; at: "name" | "purpose" | "create" } | null>(null);
   const [busy, setBusy] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
@@ -149,6 +153,11 @@ export function NewCompositionDialog({
           {chosen ? [chosen.about, chosen.needs].filter(Boolean).join(" ") : "It decides which design rules check the screen."}
         </p>
       </div>
+      {initialFill && (
+        <p className="nc-note" data-testid="new-composition-from">
+          Named after “{initialFill.screen}”{purpose === initialFill.purpose && purpose ? ", for the same purpose" : ""}. Its layout, actions and approval are not carried over.
+        </p>
+      )}
       {problem && (
         <p className="nc-problem" role="alert" id={`${id}-problem`} data-testid="new-composition-problem">
           {problem.text}

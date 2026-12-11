@@ -64,7 +64,7 @@ import { authorityDatabase, contextKey, SAMPLE_CONTEXT, scopedStore, type Worksp
 import { skipSentence } from "./sample-world";
 import { approveVersion, createDraft, discardDraftVersion, editDraft, plainDataReason, promoteBlockDraft } from "./authoring";
 import { AcceptedList, BlockList, mapEdit, PromotionDetails, removeEdit } from "./promotion-panel";
-import { takeCompositionOpen, takeCompositionStart } from "../shell/places";
+import { takeCompositionOpen, takeCompositionStart, type CompositionStart } from "../shell/places";
 import { CheckRun } from "./content-editor";
 import { acceptedSurfaces, promoteAcceptedSurface, type AcceptedSurface } from "./build-blocks";
 import type { BlockDefinition } from "@dspack-studio/composer-core/blocks";
@@ -405,8 +405,9 @@ export function LibraryWorkspace({
   const [creating, setCreating] = useState(false);
   // V6b (V6.0 section 5): a screen's Reuse section in Build starts a composition from it. Read once, when Compositions
   // opens; New composition opens from the screen's block where it has one, else blank.
-  const startFrom = useRef<string | null>(null);
+  const startFrom = useRef<CompositionStart | null>(null);
   const [startWay, setStartWay] = useState<"blank" | "block" | undefined>(undefined);
+  const [startFill, setStartFill] = useState<{ name: string; purpose: string; screen: string } | undefined>(undefined);
   // V6c: a component's In use list in Design system opens one of the project's compositions. Read once, when it opens.
   const openFrom = useRef<{ id: string; version: number } | null>(null);
   useEffect(() => {
@@ -525,7 +526,8 @@ export function LibraryWorkspace({
     if (!ready || !surfacesRead || startFrom.current === null) return;
     const from = startFrom.current;
     startFrom.current = null;
-    setStartWay(surfaces.some((x) => x.surface === from) ? "block" : "blank");
+    setStartWay(surfaces.some((x) => x.surface === from.screenId) ? "block" : "blank");
+    setStartFill({ name: from.name, purpose: from.purpose, screen: from.name });
     setCreating(true);
   }, [ready, surfacesRead, surfaces]);
   const [promoStatus, setPromoStatus] = useState<{ text: string; tone: "ok" | "bad" } | null>(null);
@@ -1962,6 +1964,7 @@ export function LibraryWorkspace({
       binding={binding}
       sample={isSample}
       initialWay={startWay}
+      initialFill={startFill}
       create={async (input) => {
         const p = await createNow(input);
         if (!p) closeCreating(true);
@@ -2978,6 +2981,7 @@ export function LibraryWorkspace({
       tabIndex={-1}
       ref={(el) => void (panels.current.inspector = el)}
       data-testid="inspector"
+      data-toast-avoid=""
     >
       <div className="cl-panel__head">
         <h2 className="cl-h" id="cl-inspector-title">
