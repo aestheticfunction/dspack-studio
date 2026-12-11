@@ -1,0 +1,22 @@
+{
+  "agent": "e3160cf apps/agent",
+  "saveExample": {
+    "status": 200,
+    "answerHasRecord": false,
+    "diskHasRecord": false
+  },
+  "retry": {
+    "status": 200,
+    "replayed": true
+  },
+  "malformed": {
+    "status": 200,
+    "diskHasEntry": true,
+    "diskHasRecord": false
+  },
+  "wholeSave": {
+    "status": 200,
+    "ok": true,
+    "diskHasRecord": true
+  }
+}

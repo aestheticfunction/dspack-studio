@@ -1,0 +1,22 @@
+{
+  "agent": "A1 apps/agent",
+  "saveExample": {
+    "status": 200,
+    "answerHasRecord": true,
+    "diskHasRecord": true
+  },
+  "retry": {
+    "status": 200,
+    "replayed": true
+  },
+  "malformed": {
+    "status": 422,
+    "diskHasEntry": false,
+    "diskHasRecord": false
+  },
+  "wholeSave": {
+    "status": 200,
+    "ok": true,
+    "diskHasRecord": true
+  }
+}
