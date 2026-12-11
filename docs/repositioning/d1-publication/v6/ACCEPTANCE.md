@@ -605,3 +605,40 @@ final integration.
 targeted independent acceptance of C-1. #185 is not merged until the owner authorizes it. No assertion weakened, no new
 skip, and no governance, catalog, emitter or authority change; no paid inference; no public activation. Structured
 provenance, F2, the conversion, save and restore, C5c and catalog expansion are not started.
+
+## 15. V6 accepted, integrated and closed; functional planning
+
+The owner accepted V6 and the C-1 correction at `c61a24bd4f0c4397cb123decaf7ff253fe858a75`, with the targeted
+independent review of C-1 ([../v6-c1-review/REVIEW.md](../v6-c1-review/REVIEW.md), commit `ea9319e`) and no remaining
+merge conditions.
+
+**The merge.** #185 merged by merge commit `e3160cfba05e0be3b3447b697389dc8dcfeed7ca`, pinned to the accepted head;
+its tree, `71298f1a…`, equals the accepted head's.
+
+**The integration checks** are in [V6-CLOSURE.md](V6-CLOSURE.md), section 3, with their evidence in
+`evidence/v6-close-merge-*.txt`: main CI (run 48789448679), the automatic production deployment, the default artifact,
+what production serves, the production corrections (17 of 17), production smoke (31 of 32, the accepted beacon
+exception), hosted AI off, no authority, and the experimental workspace not activated.
+
+**Recorded at the owner's direction:**
+
+1. **The C-1 review is preserved unedited** with its evidence and provenance under
+   [../v6-c1-review/](../v6-c1-review/PROVENANCE.md), in this documentation increment; the accepted head was not changed
+   to include it. Its ignored `evidence/out/` directory is included (all 13 files), and its 20 checksums verify.
+2. **The new nonblocking observation, N-10:** focus falls to the page body when a notice joins the Keep bar while
+   focus is inside it; the same before C-1's correction ([V6-CLOSURE.md](V6-CLOSURE.md), section 6). Step 6.7 of
+   [V6-SAFARI.md](V6-SAFARI.md) records what Safari does.
+3. **The integration run's performance**: row 8 of the performance watch ([V6.0.md](V6.0.md), section 16).
+4. **V6 is the final major visual milestone.** No V7 is proposed; the visual redesign is not reopened. Visual
+   refinements from here are driven by functional requirements or by actual user evaluation.
+
+**Functional planning** follows, as the owner directed, prepared for the next checkpoint and not begun:
+
+- the updated roadmap and its dependencies, [../functional/ROADMAP.md](../functional/ROADMAP.md), replacing
+  [../v4/ROADMAP.md](../v4/ROADMAP.md);
+- the bounded structured-provenance scope, [../functional/STRUCTURED-PROVENANCE.md](../functional/STRUCTURED-PROVENANCE.md);
+- N-9 elevated to a product requirement and assessed alongside the conversion,
+  [../functional/PROJECT-AGENTS.md](../functional/PROJECT-AGENTS.md).
+
+No functional implementation begins until that checkpoint is accepted. No activation, authority deployment, paid
+inference or further delegated review.

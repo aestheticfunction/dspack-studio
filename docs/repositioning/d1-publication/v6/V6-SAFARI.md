@@ -107,6 +107,7 @@ In a journey with at least five steps.
 | 6.4 | C-1. Serve with `DRAFTS=other` (a short draft). In a window about 1440 × 900, so the Keep bar sits just after the draft rather than at the window's foot: make a draft, wait for the notice to go, then click **Keep screen** with the mouse and leave the mouse where it is | "Kept “…”" leaves in about six seconds. Before the correction it stayed for good |
 | 6.5 | C-1. Serve with `DRAFTS=refused`. Open a new project and, at once, describe a screen and click **Draft it**; leave the mouse where it is | The draft is refused; "Opened “…”" moves into its bar under the mouse and leaves about six seconds after the project opened |
 | 6.6 | C-1, the control. Make a draft; while its notice is in the bar, move the mouse onto the notice and keep it there for ten seconds; then move it away | The notice stays while the mouse is on it, and leaves a few seconds after the mouse moves off |
+| 6.7 | C-1, the focus half (the targeted review's case I, optional). Open a new project, describe a screen and click **Draft it**; while the first draft is being made, press Tab until focus is on the "Opened “…”" notice's button, and leave it there until the draft arrives | The notice moves into the draft's bar and leaves about six seconds later. Note where focus is afterwards: in Chromium it falls to the page body (observation N-10, [V6-CLOSURE.md](V6-CLOSURE.md)); record what Safari does |
 
 ## 7. Thumbnails are pictures, never controls
 
