@@ -9,6 +9,10 @@ import {
   movesOnRows,
   movesOnWords,
   moveStep,
+  moveStepTo,
+  movedWords,
+  movingWords,
+  positionFrom,
   patchStep,
   removalSentence,
   removeStaleName,
@@ -265,6 +269,51 @@ describe("reordering", () => {
     expect(moveStep(f, 1, 1).steps.map((s) => s.id)).toEqual(["a", "c", "b"]);
     expect(moveStep(f, 0, -1)).toBe(f);
     expect(moveStep(f, 2, 1)).toBe(f);
+  });
+
+  // V6e (V6.0 section 10, criterion 21): one move takes a step to any position.
+  const twenty = flow(
+    "f",
+    "Long",
+    Array.from({ length: 20 }, (_, i) => step({ id: `s${i + 1}`, title: `Step ${i + 1}`, surfaceId: `ex.s${i + 1}`, description: `What step ${i + 1} is for.`, ...(i === 17 ? { advanceOn: ["send"], on: [{ event: "send", to: "s19" }] } : {}) })),
+  );
+  it("moves step 18 to step 2 of 20 in one move, keeping every step's own fields", () => {
+    const moved = moveStepTo(twenty, 17, 1);
+    expect(moved.steps.map((s) => s.id)).toEqual(["s1", "s18", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s11", "s12", "s13", "s14", "s15", "s16", "s17", "s19", "s20"]);
+    expect(moved.steps[1]).toBe(twenty.steps[17]);
+    expect(moved.steps[1]).toEqual({ id: "s18", title: "Step 18", surfaceId: "ex.s18", description: "What step 18 is for.", advanceOn: ["send"], on: [{ event: "send", to: "s19" }] });
+    expect(moved.steps).toHaveLength(20);
+    expect(new Set(moved.steps)).toEqual(new Set(twenty.steps));
+    expect({ ...moved, steps: [] }).toEqual({ ...twenty, steps: [] });
+  });
+  it("moves forward and backward across several positions, to the first and the last", () => {
+    expect(moveStepTo(twenty, 2, 9).steps.slice(0, 11).map((s) => s.id)).toEqual(["s1", "s2", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s3", "s11"]);
+    expect(moveStepTo(twenty, 19, 0).steps.map((s) => s.id).slice(0, 3)).toEqual(["s20", "s1", "s2"]);
+    expect(moveStepTo(twenty, 0, 19).steps.map((s) => s.id).slice(-3)).toEqual(["s19", "s20", "s1"]);
+    // A move and its reverse give the journey back.
+    expect(moveStepTo(moveStepTo(twenty, 17, 1), 1, 17).steps).toEqual(twenty.steps);
+  });
+  it("leaves the journey as it is for the same position, or one outside it", () => {
+    expect(moveStepTo(twenty, 4, 4)).toBe(twenty);
+    expect(moveStepTo(twenty, 4, 20)).toBe(twenty);
+    expect(moveStepTo(twenty, 4, -1)).toBe(twenty);
+    expect(moveStepTo(twenty, 20, 0)).toBe(twenty);
+    expect(moveStepTo(twenty, 1.5, 3)).toBe(twenty);
+  });
+  it("reads a typed position, and refuses one outside the journey with its range", () => {
+    expect(positionFrom("2", 20, 17)).toEqual({ ok: true, to: 1 });
+    expect(positionFrom(" 20 ", 20, 0)).toEqual({ ok: true, to: 19 });
+    expect(positionFrom("18", 20, 17)).toEqual({ ok: false, message: "It is already step 18.", same: true });
+    for (const typed of ["0", "21", "-3", "2.5", "two", "", "  ", "1e1", "0x2"]) expect(positionFrom(typed, 20, 17)).toEqual({ ok: false, message: "Enter a step from 1 to 20.", same: false });
+    expect(positionFrom("5", 3, 0)).toEqual({ ok: false, message: "Enter a step from 1 to 3.", same: false });
+    expect(positionFrom("1", 1, 0)).toEqual({ ok: false, message: "It is already step 1.", same: true });
+  });
+  it("says where a moving step would go, and where it went", () => {
+    const names = (i: number) => `Step ${i + 1} title`;
+    expect(movingWords(13, 3, 20, names)).toBe("Step 14, moving: now step 4 of 20, before “Step 4 title”.");
+    expect(movingWords(3, 13, 20, names)).toBe("Step 4, moving: now step 14 of 20, after “Step 14 title”.");
+    expect(movingWords(13, 13, 20, names)).toBe("Step 14, moving: back at step 14, where it was.");
+    expect(movedWords(3, 20)).toBe("Moved to step 4 of 20.");
   });
 });
 

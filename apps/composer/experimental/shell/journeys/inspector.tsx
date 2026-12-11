@@ -15,7 +15,7 @@ import { replayRootOf } from "@dspack-studio/composer-core";
 import type { Flow, FlowStep } from "@dspack-studio/composer-core";
 import { useComposer } from "../../../app/state";
 import { LazyThumb, drawnAs, refusalWords } from "./canvas";
-import { journeyNameTaken, movesOnRows, patchStep, quoted, removalSentence, stepState, titleShown, useLabel, usedIn, type Use } from "./model";
+import { journeyNameTaken, movedWords, movesOnRows, patchStep, quoted, removalSentence, stepState, titleShown, useLabel, usedIn, type Use } from "./model";
 import { startCompositionFrom } from "../places";
 import { unmarkSuggested } from "./session";
 import { StepSource } from "./source";
@@ -24,6 +24,7 @@ import type { Screen, Screens } from "./screens";
 import type { Selection } from "./selection";
 import { MovesOnField } from "./moves-on";
 import { useJourneyEdits } from "./edits";
+import { MoveTo } from "./position";
 
 export interface InspectorProps {
   titleId: string;
@@ -246,7 +247,8 @@ function JourneyInspector({ journey, at, titleId, screens, registryId, onChoose,
           onSave={saveStep}
           onChoose={onChoose}
           onBuildForStep={onBuildForStep}
-          onMove={(delta) => void edits.move(index, delta)}
+          onMove={(delta) => edits.move(index, delta)}
+          onMoveTo={(to) => edits.moveTo(index, to)}
           onRemove={async () => {
             if ((await edits.remove(index)) !== null) onStepRemoved();
           }}
@@ -276,6 +278,7 @@ function StepFields({
   onChoose,
   onBuildForStep,
   onMove,
+  onMoveTo,
   onRemove,
   close,
 }: {
@@ -288,7 +291,8 @@ function StepFields({
   onSave: (patch: Partial<FlowStep>) => Promise<void>;
   onChoose: (s: Selection) => void;
   onBuildForStep?: (flowId: string, stepId: string, sentence: string) => void;
-  onMove: (delta: -1 | 1) => void;
+  onMove: (delta: -1 | 1) => Promise<boolean>;
+  onMoveTo: (to: number) => Promise<boolean>;
   onRemove: () => Promise<void>;
   close: ReactNode;
 }) {
@@ -386,7 +390,7 @@ function StepFields({
 
       <MovesOnField step={step} number={number} total={journey.steps.length} moves={moves} titleId={titleId} onSave={onSave} />
 
-      <StepOrder number={number} total={journey.steps.length} name={title.trim() || screen?.name || step.title} hasScreen={screen !== null} titleId={titleId} onMove={onMove} onRemove={onRemove} />
+      <StepPosition number={number} total={journey.steps.length} name={title.trim() || screen?.name || step.title} hasScreen={screen !== null} titleId={titleId} onMove={onMove} onMoveTo={onMoveTo} onRemove={onRemove} />
 
       <Technical>
         <dl className="bw-dl">
@@ -462,10 +466,33 @@ function StepFields({
 }
 
 /**
- * V5-2: where the step is in its journey. Moving keeps focus on the button and the selection on the step; at either end
- * the button says it cannot move further and keeps focus (aria-disabled, not disabled). Removing asks once, in place.
+ * V5-2, V6e: where the step is in its journey (V6.0 section 10, criterion 21). Its number, Move to step N (one move to
+ * any position), and Earlier and Later. Every move keeps focus on the control used and the selection on the step, and
+ * the status below says where it went; at either end Earlier or Later says it cannot move further and keeps focus
+ * (aria-disabled, not disabled). No keyboard shortcut: Alt+arrow is the browser's. Removing asks once, in place.
  */
-function StepOrder({ number, total, name, hasScreen, titleId, onMove, onRemove }: { number: number; total: number; name: string; hasScreen: boolean; titleId: string; onMove: (delta: -1 | 1) => void; onRemove: () => Promise<void> }) {
+function StepPosition({
+  number,
+  total,
+  name,
+  hasScreen,
+  titleId,
+  onMove,
+  onMoveTo,
+  onRemove,
+}: {
+  number: number;
+  total: number;
+  name: string;
+  hasScreen: boolean;
+  titleId: string;
+  onMove: (delta: -1 | 1) => Promise<boolean>;
+  onMoveTo: (to: number) => Promise<boolean>;
+  onRemove: () => Promise<void>;
+}) {
+  const [said, setSaid] = useState("");
+  const say = (words: string) => setSaid(words);
+  const step = async (delta: -1 | 1) => say((await onMove(delta)) ? movedWords(number - 1 + delta, total) : "The move wasn’t saved. The step is where it was.");
   const [asking, setAsking] = useState(false);
   const removeButton = useRef<HTMLButtonElement>(null);
   const keepButton = useRef<HTMLButtonElement>(null);
@@ -475,18 +502,29 @@ function StepOrder({ number, total, name, hasScreen, titleId, onMove, onRemove }
   const first = number === 1;
   const last = number === total;
   return (
-    <section className="bw-field-group" aria-labelledby={`${titleId}-order`}>
-      <h3 className="bw-label" id={`${titleId}-order`}>
-        Order
+    <section className="bw-field-group bw-position" aria-labelledby={`${titleId}-position`} data-testid="bw-step-position-section">
+      <h3 className="bw-label" id={`${titleId}-position`}>
+        Position
       </h3>
-      <div className="bw-actions bw-actions--first">
-        <button type="button" className="sh-btn" aria-disabled={first || undefined} onClick={() => !first && onMove(-1)} data-testid="bw-step-earlier">
-          Move earlier
-        </button>
-        <button type="button" className="sh-btn" aria-disabled={last || undefined} onClick={() => !last && onMove(1)} data-testid="bw-step-later">
-          Move later
-        </button>
-      </div>
+      <p className="bw-position__where" data-testid="bw-step-position-where">
+        Step {number} of {total}
+      </p>
+      {total > 1 && (
+        <>
+          <MoveTo at={number - 1} total={total} onMoveTo={onMoveTo} say={say} testIds={{ field: "bw-step-position", move: "bw-step-move", error: "bw-step-position-error" }} />
+          <div className="bw-actions">
+            <button type="button" className="sh-btn" aria-disabled={first || undefined} onClick={() => !first && void step(-1)} data-testid="bw-step-earlier">
+              Move earlier
+            </button>
+            <button type="button" className="sh-btn" aria-disabled={last || undefined} onClick={() => !last && void step(1)} data-testid="bw-step-later">
+              Move later
+            </button>
+          </div>
+        </>
+      )}
+      <p className="bw-position__said" role="status" data-testid="bw-step-position-status">
+        {said}
+      </p>
       {asking ? (
         <div className="bw-confirm" role="group" aria-labelledby={`${titleId}-remove-step`}>
           <p id={`${titleId}-remove-step`} data-testid="bw-step-remove-question">

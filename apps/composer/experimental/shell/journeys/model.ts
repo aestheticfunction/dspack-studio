@@ -49,6 +49,38 @@ export function moveStep(flow: Flow, at: number, delta: -1 | 1): Flow {
   return { ...flow, steps };
 }
 
+/**
+ * V6e (V6.0 section 10): the journey with one step taken from `from` and put at `to`, both zero-based; every step keeps
+ * its own fields. The same journey for the same position, or one outside it.
+ */
+export function moveStepTo(flow: Flow, from: number, to: number): Flow {
+  const n = flow.steps.length;
+  const inside = (i: number) => Number.isInteger(i) && i >= 0 && i < n;
+  if (!inside(from) || !inside(to) || from === to) return flow;
+  const steps = flow.steps.slice();
+  const [step] = steps.splice(from, 1);
+  steps.splice(to, 0, step!);
+  return { ...flow, steps };
+}
+
+/** A typed step number, read for a move: the zero-based position, or what to say instead. */
+export function positionFrom(typed: string, total: number, at: number): { ok: true; to: number } | { ok: false; message: string; same: boolean } {
+  const text = typed.trim();
+  const n = /^[0-9]+$/.test(text) ? Number(text) : NaN;
+  if (!Number.isSafeInteger(n) || n < 1 || n > total) return { ok: false, message: `Enter a step from 1 to ${total}.`, same: false };
+  if (n - 1 === at) return { ok: false, message: `It is already step ${n}.`, same: true };
+  return { ok: true, to: n - 1 };
+}
+
+/** Where a moving step would go (Overview's move, V6.0 section 10): its number now, and its place among the others. */
+export function movingWords(from: number, to: number, total: number, nameAt: (i: number) => string): string {
+  if (to === from) return `Step ${from + 1}, moving: back at step ${from + 1}, where it was.`;
+  return `Step ${from + 1}, moving: now step ${to + 1} of ${total}, ${to < from ? "before" : "after"} ${quoted([nameAt(to)])}.`;
+}
+
+/** What a move says once it is done. */
+export const movedWords = (to: number, total: number) => `Moved to step ${to + 1} of ${total}.`;
+
 /** A new step, at the end, waiting for its screen; the selection goes to it (V5-2). */
 export function addStep(flow: Flow): { flow: Flow; at: number } {
   const id = mintStepId("", new Set(flow.steps.map((s) => s.id)));

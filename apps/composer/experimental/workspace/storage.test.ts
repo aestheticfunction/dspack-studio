@@ -173,6 +173,33 @@ describe("schema versioning and recovery", () => {
     expect(store.touched.every((k) => k.startsWith(NAMESPACE))).toBe(true);
   });
 
+  it("a journey's place holds the journey's id, its step's id and position, and nothing else (V6e, O5)", async () => {
+    const store = memoryStore();
+    expect(readRecord("journeyPlace", store)).toEqual({ status: "missing", value: { place: null } });
+    const place = { journey: "flow.onboard", step: "step.invite-a-teammate", at: 3 };
+    expect(writeRecord("journeyPlace", { place }, store)).toEqual({ ok: true });
+    expect(readRecord("journeyPlace", store)).toEqual({ status: "ok", value: { place } });
+    expect(writeRecord("journeyPlace", { place: null }, store)).toEqual({ ok: true });
+    // Ids and a position only: no title, sentence, screen, name, value or second journey.
+    for (const refused of [
+      { place: { ...place, title: "Invite a teammate" } },
+      { place: { ...place, at: -1 } },
+      { place: { ...place, at: 1.5 } },
+      { place: { ...place, at: 10_000 } },
+      { place: { ...place, journey: "" } },
+      { place: { ...place, step: "x".repeat(129) } },
+      { place: { ...place, step: "a\nb" } },
+      { place: { journey: "flow.onboard", at: 3 } },
+      { place, other: { journey: "flow.other", step: "s1", at: 0 } },
+      { places: [place] },
+    ])
+      expect(writeRecord("journeyPlace", refused as never, store)).toMatchObject({ ok: false });
+    expect(store.touched.every((k) => k.startsWith(NAMESPACE))).toBe(true);
+    // Kept per project, never shared between contexts.
+    const { GLOBAL_KINDS } = await import("./context");
+    expect(GLOBAL_KINDS.has("journeyPlace")).toBe(false);
+  });
+
   it("missing, unavailable and malformed records give the defaults, the same way every time", () => {
     expect(readRecord("library", memoryStore())).toEqual({ status: "missing", value: DEFAULT_PREFS });
     const blocked = memoryStore();

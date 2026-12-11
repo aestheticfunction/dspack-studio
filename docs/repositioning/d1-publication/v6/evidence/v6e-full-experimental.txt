@@ -1,0 +1,14 @@
+V6e: the full experimental browser suite, run locally once before pushing
+Code: b11841c + 1f8cca6 (b0fac7e's tree; later commits are documentation only)
+Build: pnpm --filter composer build:experimental (out-experimental), served on port 3315
+Command: npx playwright test -c playwright.composer-experimental.config.ts --reporter=line --trace off --workers 4
+Projects: composer-experimental, composer-experimental-a2ui-1.0
+
+--- the last lines of the run ---
+[749/752] [composer-experimental-a2ui-1.0] › e2e/composer-withdrawal.spec.ts:198:5 › approval withdrawal › axe at 390 px: the withdrawal confirmation and a withdrawn version, with no exceptions
+[750/752] [composer-experimental-a2ui-1.0] › e2e/composer-v6e.spec.ts:445:3 › V6e: long journeys › O5: the selected step comes back after a reload, by its id, on this device only
+[751/752] [composer-experimental-a2ui-1.0] › e2e/composer-v6e.spec.ts:525:5 › V6e: long journeys › axe passes while moving, in Overview and in the Inspector, in dark; nothing scrolls sideways
+[752/752] [composer-experimental-a2ui-1.0] › e2e/composer-v6e.spec.ts:525:5 › V6e: long journeys › axe passes while moving, in Overview and in the Inspector, in light; nothing scrolls sideways
+  3 skipped
+  749 passed (10.5m)
+exit 0

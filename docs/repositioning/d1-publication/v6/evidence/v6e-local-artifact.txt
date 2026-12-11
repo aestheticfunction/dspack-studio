@@ -1,0 +1,3 @@
+Local-only artifact at V6e's code (b11841c), built locally 2026-12-10 with build:local.
+
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none

@@ -1,0 +1,11 @@
+Default artifact at V6e's code (b11841c, tests 1f8cca6), built locally 2026-12-10.
+
+check-default-artifact: 30 files clean of 98 markers
+
+Compared with the default build of V6d's tree (the same as main e256f46's default build):
+- 30 files each. 27 byte-identical.
+- _buildManifest.js and _ssgManifest.js: identical, under a different build-id directory.
+- index.html, index.txt, 404.html: identical once Next's per-build ids are normalised
+  (build id tesIeiSxGqK3JtngJacQs -> 70pZLT9u9BMq-OwO-SfdQ; two further per-build ids,
+  VlAUGki2TNJtypJgZ9h7I -> z4JYi5I1mk_2MTDc-8J8m and MPHcVVbqS0BILDbXYWURO -> Famr3RosUyKKGLWSu6-LS).
+No application file of the default build changed.

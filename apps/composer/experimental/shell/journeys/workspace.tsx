@@ -47,6 +47,7 @@ import { Home } from "./home";
 import { NewDialog, type NewKind } from "./new-dialog";
 import { DraftInspector, DraftStage, draftMeta, draftState } from "./draft";
 import { ExampleStage } from "./example";
+import { forgetPlace, keepPlace, keptPlace } from "./place";
 import { OutlineStage } from "./outline";
 import { nameFromRequest } from "./names";
 import { draftName, isSuggested, newKind, rememberKind, rememberRequest, requestFor, setDraftName, useSessionVersion } from "./session";
@@ -143,14 +144,35 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
     return { names: refused.map((s) => s.name), casualties: [...new Set(refused.flatMap((s) => (s.drawn.ok ? [] : s.drawn.casualties)))] };
   }, [screens.byId]);
 
-  const [sel, setSelState] = useState<Selection>(() => lastSelection(projectId));
+  // V6e (O5): with nothing chosen yet in this project this session, Build reopens the journey it showed last here, on
+  // the step that was selected (place.ts), as soon as the project's journeys are known: at once for a project in this
+  // browser, or when the local agent's manifest arrives.
+  const [sel, setSelState] = useState<Selection>(() => {
+    const left = lastSelection(projectId);
+    if (left.kind !== "build" || composer.isExample) return left;
+    const kept = keptPlace(projectId, flows);
+    return kept ? { kind: "journey", id: kept.id, at: kept.at } : left;
+  });
+  const chosen = useRef(sel.kind !== "build");
   const setSel = useCallback(
     (next: Selection) => {
+      chosen.current = true;
       setSelState(next);
       keepSelection(projectId, next);
+      // Leaving the journeys for anything else: a reload returns to that, not to a journey left behind.
+      if (next.kind !== "journey") forgetPlace(projectId);
     },
     [projectId],
   );
+  useEffect(() => {
+    if (chosen.current || composer.isExample) return;
+    const kept = keptPlace(projectId, flows);
+    if (!kept) return;
+    chosen.current = true;
+    const next: Selection = { kind: "journey", id: kept.id, at: kept.at };
+    setSelState(next);
+    keepSelection(projectId, next);
+  }, [projectId, flows, composer.isExample]);
   const [stop, setStop] = useState<Stop>("storyboard");
   const [mode, setMode] = useState<Mode>("edit");
   const phone = usePhone();
@@ -181,6 +203,17 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
     (sel.kind === "journey" && flows.some((f) => f.id === sel.id)) ||
     (sel.kind === "outline" && flowComposition.plan !== null);
   const current: Selection = valid ? sel : { kind: "build" };
+
+  // V6e (O5): where Build is in a journey, kept on this device by the step's id, so reordering never changes which step
+  // comes back. Nothing is kept for an example workspace.
+  const placeJourney = current.kind === "journey" ? flows.find((f) => f.id === current.id) : undefined;
+  const placeAt = current.kind === "journey" && placeJourney ? Math.max(0, Math.min(current.at, placeJourney.steps.length - 1)) : -1;
+  const placeStep = placeJourney?.steps[placeAt]?.id;
+  useEffect(() => {
+    if (composer.isExample || !placeJourney) return;
+    if (placeStep) keepPlace(projectId, { journey: placeJourney.id, step: placeStep, at: placeAt });
+    else forgetPlace(projectId);
+  }, [projectId, composer.isExample, placeJourney, placeStep, placeAt]);
   const onStage = current.kind === "build" ? "home" : current.kind === "turn" ? "draft" : current.kind;
 
   /* ------------------------------------------------ panels ------------------------------------------------ */
