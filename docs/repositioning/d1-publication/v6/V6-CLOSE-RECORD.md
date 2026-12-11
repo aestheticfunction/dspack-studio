@@ -212,7 +212,8 @@ None failed or flaky. The commands, counts and the byte comparison are in
 ## 8. Every test change
 
 **New:** `e2e/composer-v6-close.spec.ts` (A1 to A5, B3 to B6, R1, R4, R5, F, W1 to W7, C1, C2, D3, and C-1's four tests,
-section 11), each written to fail first; `focus-later.test.ts`; `outliner.test.ts`. C-1 changed no existing test.
+section 11), each written to fail first; `focus-later.test.ts`; `outliner.test.ts`. C-1's correction changed no existing
+test; its first CI run led to one test change, in `composer-v6c.spec.ts` (section 11, "CI").
 
 **Existing tests changed**, each to the new behaviour, none loosened:
 
@@ -325,6 +326,25 @@ evidence file); Composer's unit tests; types; the default and local-only artifac
 screens were not repeated, as the owner directed; the correction changes no layout.
 
 **Safari:** steps 6.4 to 6.6 of [V6-SAFARI.md](V6-SAFARI.md) repeat the two cases and the control with a real mouse.
+
+**CI.** The first exact-head run, on `deafe80`, passed everything but one test of 810 in the experimental suite:
+`composer-v6c.spec.ts`, "at 390 and 320 px the older pages scroll no sideways either", which timed out pressing "Open
+the mapper" in Design system's rail because the button was hidden. C-1 does not reach that path: Design system has no Keep
+bar, so the notice never changes place there, and a floating notice was held the same way before and after. The test
+passed 6 of 6 locally on the corrected build.
+
+The cause, most likely: on Back from an older page, Design system draws the rail at once, but opens its Technical details
+with the deferred focus move that puts focus back on the link (A1), a frame or two later. Recorded frame by frame here, the
+rail showed with Technical details closed for about 30 ms, and about 160 ms with the processor slowed six times. The test
+reads whether Technical details is open and, if not, presses its summary; read inside that gap, the press lands after the
+application has opened it and closes it again. A person cannot press within those frames, and the gap could not be hit
+from outside the page here, so this rests on the timeline and CI's failure, not on a reproduction.
+
+**The change**, test only: after Back, the test now expects focus on the link that opened the older page, as the test
+before it already does at 1440 px. That is what V6c specifies, and it holds only once Technical details is open. No
+assertion removed or loosened. The test passed 6 of 6 again, and the whole V6c spec, 32 tests over both A2UI versions,
+passed. The application is unchanged; opening Technical details with the rail rather than with the focus move would close
+the gap in the application too, and is left as it is, outside C-1's bounds.
 
 **N-1 to N-9**, the review's nonblocking observations, are kept as they are, for evaluation with real users or with the
 functional work they belong to; none is implemented here. N-1 (the floating notice sits over the panel toggles for its

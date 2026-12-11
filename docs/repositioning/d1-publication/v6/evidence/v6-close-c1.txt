@@ -180,3 +180,55 @@ apps/composer: tsc --noEmit, exit 0
 == 9. Artifacts, built from this tree ==
 check-default-artifact: 30 files clean of 98 markers
 check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+
+== 10. Exact-head CI on deafe80 (run 48761902150): one failure, in a V6c test C-1 does not reach ==
+Every other job and suite passed: Composer unit 1,302; composer-core 949; authority 418 (3 skipped); web 109; smoke 81;
+agent mode 82; protocol-p0; Workers Builds. The experimental suite:
+  1 failed
+  3 skipped
+  806 passed (18.0m)
+
+  1) [composer-experimental] › e2e/composer-v6c.spec.ts:430:3 › V6c: older pages and the frame › at 390 and 320 px the older pages scroll no sideways either: the catalog table's tables scroll in their own named region, the rule editor stacks 
+    Test timeout of 60000ms exceeded.
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByTestId('ds-rail').getByTestId('ds-open-mapping')
+        - locator resolved to <button type="button" class="bw-link" data-testid="ds-open-mapping">Open the mapper</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        113 × waiting for element to be visible, enabled and stable
+            - element is not visible
+          - retrying click action
+            - waiting 500ms
+      444 |         const older = r.getByTestId("ds-older-pages");
+      445 |         if (!(await older.evaluate((d) => (d as HTMLDetailsElement).open))) await older.locator("summary").click();
+    > 446 |         await r.getByTestId(open).click();
+          |                                   ^
+      447 |         await expect(page.getByTestId("place-older")).toBeVisible();
+      448 |         if (ready) await expect(page.getByTestId(ready)).toBeVisible();
+      449 |         expect(await sideways(page), `${open} at ${size.width}`).toBe(0);
+
+-- the same test, six times on the corrected build, before any change
+  6 passed (16.7s)
+
+-- the return timeline after Back at 390 px (a temporary probe, not committed): the rail is drawn with Technical details
+-- closed; it opens with the deferred focus move to the link
+== cpu x1: details open when the test checks = true
+   10ms frame=false rail=false details=undefined focus=BODY
+   51ms frame=true rail=true details=false focus=BODY
+   81ms frame=true rail=true details=true focus=ds-open-catalog-table
+== cpu x6: details open when the test checks = true
+   6ms frame=false rail=false details=undefined focus=BODY
+   222ms frame=true rail=true details=false focus=BODY
+   380ms frame=true rail=true details=true focus=ds-open-catalog-table
+
+-- after the test change (expect focus on the opening link after Back): the test six times, then the whole V6c spec
+  6 passed (15.1s)
+  32 passed (1.1m)
