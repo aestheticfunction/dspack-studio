@@ -1,0 +1,60 @@
+== readers of the record outside its own module (head, non-test source)
+      9 apps/agent/src/project.ts
+      2 apps/composer/app/hosted-build.ts
+      2 apps/composer/app/scenario-entry.ts
+      4 apps/composer/app/state.tsx
+      2 apps/composer/experimental/blocks-runtime.ts
+      5 apps/composer/experimental/shell/journeys/example.tsx
+      3 apps/composer/experimental/shell/journeys/provenance.ts
+      3 apps/composer/experimental/shell/journeys/screens.ts
+     10 packages/composer-core/src/index.ts
+
+== under compositions, authority, discovery, tasks, prepared, blocks (composer-core) and apps/authority, apps/composer-runner, packages/contracts
+(end of list)
+
+== x-source in packaged contracts (other meanings, pre-existing)
+packages/contracts/astryx.compositions.json:0
+packages/contracts/astryx.dspack.json:26
+packages/contracts/astryx.profile.json:0
+packages/contracts/package.json:0
+packages/contracts/shadcn-ui.dspack.json:0
+packages/contracts/shadcn-v3.dspack.json:1
+packages/contracts/shadcn-v3.profile.json:0
+packages/contracts/tsconfig.json:0
+
+== COMPOSITIONS_RUNTIME_VERSION
+56:export const COMPOSITIONS_RUNTIME_VERSION = "r1a-3";
+56:export const COMPOSITIONS_RUNTIME_VERSION = "r1a-3";
+
+== paths changed e3160cf..14af99f outside docs/
+ apps/agent/src/project.test.ts                     | 132 +++++++-
+ apps/agent/src/project.ts                          |  22 +-
+ apps/composer/app/hosted-build.ts                  |   4 +-
+ apps/composer/app/model-context.test.ts            |  66 ++++
+ apps/composer/app/project-portability.test.ts      |  44 +++
+ apps/composer/app/scenario-entry.test.ts           |  39 +++
+ apps/composer/app/scenario-entry.ts                |  34 ++
+ apps/composer/app/state.tsx                        |   6 +-
+ apps/composer/app/views/scenario-view.tsx          |  12 +-
+ apps/composer/experimental/blocks-runtime.ts       |   4 +-
+ .../experimental/shell/journeys/example.tsx        |  36 ++-
+ .../experimental/shell/journeys/inspector.tsx      |  12 +-
+ .../experimental/shell/journeys/provenance.test.ts |  59 ++++
+ .../experimental/shell/journeys/provenance.ts      |  39 +++
+ .../experimental/shell/journeys/screens.ts         |   7 +-
+ e2e/composer-a1-experimental.spec.ts               | 106 +++++++
+ e2e/composer-a1-provenance.spec.ts                 | 117 +++++++
+ e2e/composer-build.spec.ts                         |  10 +-
+ e2e/composer-prod-smoke.spec.ts                    |  11 +-
+ e2e/composer-v6b.spec.ts                           |   8 +-
+ packages/composer-core/src/build.ts                |  66 ++--
+ packages/composer-core/src/composer-core.test.ts   |  13 +-
+ packages/composer-core/src/example-source.test.ts  | 348 +++++++++++++++++++++
+ packages/composer-core/src/example-source.ts       | 217 +++++++++++++
+ packages/composer-core/src/index.ts                |  15 +
+ playwright.composer-experimental.config.ts         |   2 +-
+ playwright.composer-smoke.config.ts                |   2 +-
+ 27 files changed, 1361 insertions(+), 70 deletions(-)
+
+== changed under governance, authority, runner, catalogs, renderers, emitters, pins, lockfile
+(none listed above means none)

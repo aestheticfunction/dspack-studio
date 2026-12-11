@@ -1,0 +1,37 @@
+
+#### experimental build: 14af99f
+
+== A. model context for “a form to request time off” (purpose structured-input)
+   0 unchanged copies (stored: 0; with a record: 0; with the sentence: 0): 3 messages, 3405 characters; user turns: a form to submit an expense report for | A structured-input surface.
+   1 unchanged copy (stored: 1; with a record: 1; with the sentence: 0): 3 messages, 3405 characters; user turns: a form to submit an expense report for | A structured-input surface.
+   2 unchanged copies (stored: 2; with a record: 2; with the sentence: 0): 3 messages, 3405 characters; user turns: a form to submit an expense report for | A structured-input surface.
+   a copy whose surface was changed: 5 messages, 6754 characters; user turns: a form to submit an expense report for | a form to submit an expense report for | A structured-input surface.; storage unchanged by the request: true
+   a copy whose words (prompt) were changed: 5 messages, 6737 characters; user turns: a form to submit an expense report for | An expense form, but for travel | A structured-input surface.; storage unchanged by the request: true
+   a copy that was only renamed: 3 messages, 3405 characters; user turns: a form to submit an expense report for | A structured-input surface.; storage unchanged by the request: true
+   an unchanged copy whose record names a missing example: 5 messages, 6753 characters; user turns: a form to submit an expense report for | a form to submit an expense report for | A structured-input surface.; storage unchanged by the request: true
+   an unchanged duplicate with no record: 5 messages, 6753 characters; user turns: a form to submit an expense report for | a form to submit an expense report for | A structured-input surface.; storage unchanged by the request: true
+   an unchanged legacy entry (the sentence): 3 messages, 3405 characters; user turns: a form to submit an expense report for | A structured-input surface.; storage unchanged by the request: true
+   an unchanged copy and a copy of that copy: 3 messages, 3405 characters; user turns: a form to submit an expense report for | A structured-input surface.; storage unchanged by the request: true
+   an unchanged copy with a malformed record: 5 messages, 6753 characters; user turns: a form to submit an expense report for | a form to submit an expense report for | A structured-input surface.; storage unchanged by the request: true
+
+== B. storage, reload and the Inspector
+   Make it my screen stores: {"id":"ex.chat-1","intent":"preference-settings","name":"Notification preferences 2","prompt":"a settings panel for notification preferences","surface":"(surface)","x-source":{"kind":"example-copy","example":{"id":"ex.notification-preferences","name":"Notification preferences"},"system":{"name":"shadcn/ui","version":"3.2.0"}}}
+   its surface equals the example’s: true
+   after a reload the Inspector says: Made from the shadcn/ui example “Notification preferences”. | stored bytes unchanged: true
+   A copy, unchanged: Made from the shadcn/ui example “Notification preferences”.
+   A copy, changed: Made from the shadcn/ui example “Notification preferences”. It differs from that example now.
+   A copy of a renamed example: Made from the shadcn/ui example “Alert settings” (now “Notification preferences”).
+   A copy of a removed example: Made from the shadcn/ui 3.1.0 example “Retired example”, which is no longer in this project.
+   A copy, no version recorded: Made from the shadcn/ui example “Retired example”, which is no longer in this project.
+   A kept replay: Kept from a demo replay of the shadcn/ui example “Notification preferences”. It differs from that example now.
+   A kept replay of a removed example: Kept from a demo replay of “Retired example” (shadcn/ui 3.2.0), which is no longer in this project.
+   A record that names my own screen: Kept from a demo replay of your screen “A copy, unchanged”.
+   Legacy sentence: From the shadcn/ui example “Notification preferences”
+   Legacy sentence, source gone: From one of shadcn/ui’s examples
+   Malformed record: (no source line)
+   Malformed record beside the sentence: From the shadcn/ui example “Notification preferences”
+   A record with keys a later version might add: Made from the shadcn/ui example “Notification preferences”.
+   A record that claims approval words in its name: Made from the shadcn/ui example “Approved and published” (now “Notification preferences”).
+   Ordinary screen, no record: (no source line)
+   A model’s refinement of a replay (SP-5): (no source line)
+   reading rewrote nothing (stored bytes unchanged): true

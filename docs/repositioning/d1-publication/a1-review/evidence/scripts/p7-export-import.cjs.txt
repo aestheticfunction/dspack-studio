@@ -1,0 +1,49 @@
+// P7: export a project whose screens carry every kind of record, import the file into a clean browser, and compare
+// the entries. Default build of the head, then the file from the head imported into the default build of e3160cf.
+const { open, EX } = require('./lib.cjs'); const fs = require('fs');
+const SYSTEM = { name: 'Astryx', version: '0.1.4' };
+const plan = EX('astryx').find((e) => e.id === 'ex.plan-comparison');
+const rec = (kind, extra = {}) => ({ kind, example: { id: 'ex.plan-comparison', name: 'Plan comparison' }, system: SYSTEM, ...extra });
+const e = (id, name, extra) => ({ id, intent: plan.intent, name, prompt: plan.prompt, surface: plan.surface, ...extra });
+const screens = [
+  e('ex.chat-1', 'Copy', { 'x-source': rec('example-copy') }),
+  e('ex.chat-2', 'Kept replay', { 'x-source': rec('example-replay') }),
+  e('ex.chat-3', 'Record with later keys', { 'x-source': rec('example-copy', { digest: 'sha256:abc' }) }),
+  e('ex.chat-4', 'Malformed record', { 'x-source': { kind: 'example-fork' } }),
+  e('ex.chat-5', 'Legacy sentence', { description: 'Saved from a demo replay of ex.plan-comparison. It was not generated from a request.' }),
+  e('ex.chat-6', 'Record without a version', { 'x-source': { kind: 'example-copy', example: { id: 'ex.plan-comparison', name: 'Plan comparison' }, system: { name: 'Astryx' } } }),
+];
+const projectId = (page, name) => page.evaluate((n) => JSON.parse(localStorage.getItem('composer.projects.v1') ?? '[]').filter((p) => p.name === n).at(-1)?.id, name);
+// An imported project keeps its whole contract under composer.project.vocab.<id>; a design-system project keeps its own screens under composer.project.examples.<id>.
+const kept = (page, id) => page.evaluate((id) => { const find = (v) => Array.isArray(v?.examples) ? v.examples : v && typeof v === 'object' ? Object.values(v).map(find).find(Boolean) : null; const vocab = JSON.parse(localStorage.getItem('composer.project.vocab.' + id) ?? 'null'); return find(vocab) ?? JSON.parse(localStorage.getItem('composer.project.examples.' + id) ?? '[]'); }, id);
+(async () => {
+  const s = await open({ build: 'def', dismiss: false }); const { page, T } = s; let file = null;
+  try {
+    await T('nav-projects').click(); await T('new-project-name').fill('P7 source'); await T('new-source-astryx').click(); await T('new-project-create').click(); await T('build-prompt').waitFor();
+    const id = await projectId(page, 'P7 source');
+    await page.evaluate(({ id, screens }) => localStorage.setItem('composer.project.examples.' + id, JSON.stringify(screens)), { id, screens });
+    await page.reload({ waitUntil: 'networkidle' }); await T('build-prompt').waitFor();
+    const [download] = await Promise.all([page.waitForEvent('download'), T('project-export').click()]);
+    file = '/tmp/claude-0/s/849537705084/scratchpad/r20/out/p7-exported-project.json'; await download.saveAs(file);
+    const exported = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const out = exported.contract.examples.filter((x) => /^ex\.chat-/.test(x.id));
+    console.log('== export from the head’s default build');
+    console.log('   top-level keys of the file: ' + Object.keys(exported).join(', '));
+    for (const x of screens) { const y = out.find((o) => o.id === x.id); console.log(`   ${x.name}: ${y ? (JSON.stringify(y) === JSON.stringify(x) ? 'byte for byte' : 'CHANGED: ' + JSON.stringify({ ...y, surface: 0 })) : 'MISSING'}`); }
+  } catch (err) { console.log('ERR', String(err.stack || err).slice(0, 500)); }
+  await s.close();
+  for (const build of ['def', 'defbase']) {
+    const t = await open({ build, dismiss: false });
+    try {
+      await t.T('nav-projects').click();
+      await t.T('import-project-input').setInputFiles(file);
+      await t.page.waitForFunction(() => JSON.parse(localStorage.getItem('composer.projects.v1') ?? '[]').length > 0, null, { timeout: 15000 });
+      await t.page.waitForTimeout(800);
+      const ids = await t.page.evaluate(() => JSON.parse(localStorage.getItem('composer.projects.v1') ?? '[]').map((p) => p.id));
+      const got = await kept(t.page, ids.at(-1));
+      console.log(`\n== imported into the default build of ${build === 'def' ? '14af99f' : 'e3160cf (an older build)'}`);
+      for (const x of screens) { const y = (got ?? []).find((o) => o.id === x.id); console.log(`   ${x.name}: ${y ? (JSON.stringify(y) === JSON.stringify(x) ? 'byte for byte' : 'CHANGED: ' + JSON.stringify({ ...y, surface: 0 })) : 'MISSING'}`); }
+    } catch (err) { console.log('ERR', String(err.stack || err).slice(0, 500)); }
+    await t.close();
+  }
+})();

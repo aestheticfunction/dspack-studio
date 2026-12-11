@@ -1,0 +1,130 @@
+
+== G genuine
+   one refinement, kept, unchanged
+      head: ex.chat-1 named after ex.plan   [honest: sample] | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+   two generations: (refined), then (refined 2)
+      head: ex.chat-2 named after ex.plan   [honest: sample] | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+   three generations
+      head: ex.chat-3 named after ex.plan   [honest: sample] | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+   a second generation whose record names the first kept screen
+      head: ex.chat-2 named after ex.plan   [honest: sample] | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+   legacy sentence, unchanged
+      head: ex.chat-1 named after ex.plan   [honest: sample] | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+   key order differs, nothing else
+      head: ex.chat-1 named after ex.plan   [honest: sample] | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+
+== D first text
+   first text reworded, marker kept: “Choose your own plan (refined)”
+      head: ex.chat-1 as itself   [honest: itself] | next Keep: “Plan comparison (demo replay) (demo replay)”, record example-replay of ex.chat-1 “Plan comparison (demo replay)”
+   first text: marker removed (now equal to the sample)
+      head: ex.chat-1 named after ex.plan   [honest: sample (same content)] | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+   first text: marker number changed to (refined 7)
+      head: ex.chat-1 named after ex.plan   [honest: cannot be told from seven refinements] | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+   first text: a second marker typed after the first
+      head: ex.chat-1 as itself   [honest: itself] | next Keep: “Plan comparison (demo replay) (demo replay)”, record example-replay of ex.chat-1 “Plan comparison (demo replay)”
+   first text: marker in other letters, “(Refined)”
+      head: ex.chat-1 as itself   [honest: itself] | next Keep: “Plan comparison (demo replay) (demo replay)”, record example-replay of ex.chat-1 “Plan comparison (demo replay)”
+
+== D later text
+   third text “Continue (edited)”
+      head: ex.chat-1 as itself   [honest: itself] | next Keep: “Plan comparison (demo replay) (demo replay)”, record example-replay of ex.chat-1 “Plan comparison (demo replay)”
+   third text “Continue (refined)”
+      head: ex.chat-1 named after ex.plan   [honest: itself]  <-- narrowed differs: ex.chat-1 as itself | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+   third text “Continue (refined 3)”
+      head: ex.chat-1 named after ex.plan   [honest: itself]  <-- narrowed differs: ex.chat-1 as itself | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+   second text “Popular (refined)”
+      head: ex.chat-1 named after ex.plan   [honest: itself]  <-- narrowed differs: ex.chat-1 as itself | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+   every text given a marker
+      head: ex.chat-1 named after ex.plan   [honest: itself]  <-- narrowed differs: ex.chat-1 as itself | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+   no scripted marker at all, only “Continue (refined)”
+      head: ex.chat-1 named after ex.plan   [honest: itself]  <-- narrowed differs: ex.chat-1 as itself | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+
+== D property
+   a label “Continue (refined)”
+      head: ex.chat-1 named after ex.plan   [honest: itself]  <-- narrowed differs: ex.chat-1 as itself | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+   a variant “secondary (refined)”
+      head: ex.chat-1 named after ex.plan   [honest: itself]  <-- narrowed differs: ex.chat-1 as itself | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+   a component's id “go (refined 2)”
+      head: ex.chat-1 named after ex.plan   [honest: itself]  <-- narrowed differs: ex.chat-1 as itself | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+   the component name “button (refined)”
+      head: ex.chat-1 named after ex.plan   [honest: itself]  <-- narrowed differs: ex.chat-1 as itself | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+
+== D top id
+   a top-level id “refined” on a surface that has text
+      head: ex.chat-1 named after ex.plan   [honest: itself]  <-- narrowed differs: ex.chat-1 as itself | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+   a top-level id “refined 4” on a surface that has text
+      head: ex.chat-1 named after ex.plan   [honest: itself]  <-- narrowed differs: ex.chat-1 as itself | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+   a top-level id “mine” on a surface that has text
+      head: ex.chat-1 as itself   [honest: itself] | next Keep: “Plan comparison (demo replay) (demo replay)”, record example-replay of ex.chat-1 “Plan comparison (demo replay)”
+
+== D structure
+   a new text node “New (refined)” added
+      head: ex.chat-1 as itself   [honest: itself] | next Keep: “Plan comparison (demo replay) (demo replay)”, record example-replay of ex.chat-1 “Plan comparison (demo replay)”
+   the second node removed
+      head: ex.chat-1 as itself   [honest: itself] | next Keep: “Plan comparison (demo replay) (demo replay)”, record example-replay of ex.chat-1 “Plan comparison (demo replay)”
+
+== R sample has it
+   sample's second text is “Olive oil (refined)”; kept replay unchanged
+      head: ex.chat-1 named after ex.plan   [honest: sample] | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+   … the designer changes it to “Olive oil”
+      head: ex.chat-1 named after ex.plan   [honest: itself]  <-- narrowed differs: ex.chat-1 as itself | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+   … the designer changes it to “Olive oil (refined 2)”
+      head: ex.chat-1 named after ex.plan   [honest: itself]  <-- narrowed differs: ex.chat-1 as itself | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+
+== N no text
+   sample has no text and no top-level id; one refinement
+      head: ex.chat-1 named after ex.plan   [honest: sample] | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+   … two generations (id “refined 2”)
+      head: ex.chat-2 named after ex.plan   [honest: sample] | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+   sample has no text but a top-level id “orig”; one refinement overwrites it
+      head: ex.chat-1 as itself   [honest: sample (scripted change only)] | next Keep: “Plan comparison (demo replay) (demo replay)”, record example-replay of ex.chat-1 “Plan comparison (demo replay)”
+   sample has no text; the designer sets id “refined 9” by hand
+      head: ex.chat-1 named after ex.plan   [honest: cannot be told from nine refinements] | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+
+== S source
+   the source is missing
+      head: ex.chat-1 as itself   [honest: itself] | next Keep: “Plan comparison (demo replay) (demo replay)”, record example-replay of ex.chat-1 “Plan comparison (demo replay)”
+   the source was renamed, same surface
+      head: ex.chat-1 named after ex.plan   [honest: sample, under its new name] | next Keep: “Pricing tiers (demo replay)”, record example-replay of ex.plan “Pricing tiers”
+   the source id now holds another surface
+      head: ex.chat-1 as itself   [honest: itself] | next Keep: “Plan comparison (demo replay) (demo replay)”, record example-replay of ex.chat-1 “Plan comparison (demo replay)”
+   the source changed by a marker-shaped ending only (“Continue (refined)”)
+      head: ex.chat-1 named after ex.plan   [honest: itself]  <-- narrowed differs: ex.chat-1 as itself | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+   a structured copy is the last of the purpose, unchanged
+      head: ex.plan as itself   [honest: the sample is played] | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+   a structured copy is the last, changed
+      head: ex.plan as itself   [honest: the sample is played] | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+   only copies of the purpose exist
+      head: nothing   [honest: nothing to play]
+   legacy sentence, edited
+      head: ex.chat-1 as itself   [honest: itself] | next Keep: “Plan comparison (demo replay) (demo replay)”, record example-replay of ex.chat-1 “Plan comparison (demo replay)”
+   legacy sentence, edited by a marker-shaped ending
+      head: ex.chat-1 named after ex.plan   [honest: itself]  <-- narrowed differs: ex.chat-1 as itself | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+   legacy sentence, no marker at all (a pre-A1 copy), unchanged
+      head: ex.chat-1 named after ex.plan   [honest: sample (same content)] | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+   ordinary duplicate: no record, same surface
+      head: ex.chat-1 as itself   [honest: itself] | next Keep: “Plan comparison (demo replay) (demo replay)”, record example-replay of ex.chat-1 “Plan comparison (demo replay)”
+   malformed record, no sentence
+      head: ex.chat-1 as itself   [honest: itself (the record is unreadable)] | next Keep: “Plan comparison (demo replay) (demo replay)”, record example-replay of ex.chat-1 “Plan comparison (demo replay)”
+   malformed record beside a legacy sentence
+      head: ex.chat-1 named after ex.plan   [honest: sample (read from the sentence)] | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+   a kept replay's record names a copy with the same surface
+      head: ex.chat-2 named after ex.plan   [honest: see the note] | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+
+== S cycle
+   two kept replays that name each other
+      head: ex.b named after ex.a   [honest: ends] | next Keep: “Plan comparison (demo replay) (demo replay)”, record example-replay of ex.a “Plan comparison (demo replay)”
+   a kept replay that names itself
+      head: ex.chat-1 as itself   [honest: itself] | next Keep: “Plan comparison (demo replay) (demo replay)”, record example-replay of ex.chat-1 “Plan comparison (demo replay)”
+   a cycle of three with the sample outside it
+      head: ex.c named after ex.a   [honest: ends] | next Keep: “Plan comparison (demo replay) (demo replay)”, record example-replay of ex.a “Plan comparison (demo replay)”
+
+== S cross
+   the record names another purpose's example with the same surface
+      head: ex.chat-1 named after ex.other   [honest: see the note] | next Keep: “Another purpose's example (demo replay)”, record example-replay of ex.other “Another purpose's example”
+   another purpose's copy is last in the contract
+      head: ex.plan as itself   [honest: the sample is played] | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+   another purpose's kept replay names this purpose's sample
+      head: ex.chat-1 named after ex.plan   [honest: this purpose's own] | next Keep: “Plan comparison (demo replay)”, record example-replay of ex.plan “Plan comparison”
+
+== findProbableReplays, kept replay whose third text is “Continue (refined)”: [{"id":"ex.chat-1","source":"ex.plan","kind":"labelled-replay"}]

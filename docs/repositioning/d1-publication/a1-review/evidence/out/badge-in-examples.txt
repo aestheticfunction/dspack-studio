@@ -1,0 +1,16 @@
+shadcn/ui 3.2.0 at 14af99f: Badge nodes in each packaged example, with props.variant
+   ex.delete-account-confirmation      no badge
+   ex.delete-project-confirmation      no badge
+   ex.support-ticket-queue             destructive, secondary, outline
+   ex.workspace-members-directory      default, secondary, outline
+   ex.expense-report-form              no badge
+   ex.notification-preferences         no badge
+   ex.order-detail-summary             secondary
+   ex.invite-teammates-dialog          no badge
+   ex.project-workspace-panels         no badge
+   ex.docs-article-trail               no badge
+   ex.usage-help-affordances           no badge
+   ex.customer-context-sheet           no badge
+   ex.import-run-status                destructive
+   ex.orders-table-loading             no badge
+total: 8 badge nodes; destructive 2, secondary 3, outline 2, default 1

@@ -1,0 +1,116 @@
+// P4: the experimental workspace. (A) What a model is sent with 0, 1 and 2 unchanged copies made by the real
+// Make it my screen, and with changed ones; (B) what is stored, what survives a reload, and what the Inspector says
+// for each kind of record. The model is my stub on the loopback address; nothing is sent anywhere else.
+// Usage: node p4-workspace.cjs <exp|expbase> [A|B]
+const { open, newProject, seed, screen, text, EX } = require('./lib.cjs');
+const build = process.argv[2] || 'exp'; const part = process.argv[3] || 'AB';
+const SYSTEM = { name: 'shadcn/ui', version: '3.2.0' };
+const stored = (page, id) => page.evaluate((id) => localStorage.getItem('composer.project.examples.' + id), id);
+async function makeMine(s, exampleId) {
+  const { page, T } = s;
+  if (!(await T('bw-examples').evaluate((d) => d.open))) await T('bw-examples').locator('summary').click();
+  await T('bw-example-' + exampleId).click(); await T('bw-make-mine').click(); await T('bw-make-mine-name').waitFor(); await T('bw-make-mine-confirm').click();
+  await page.waitForFunction(() => document.querySelector('[data-testid=bw-title-meta]')?.textContent !== 'Example');
+}
+async function ask(s, words) {
+  const { page, T } = s; const before = s.model.calls.filter((c) => c.generation).length;
+  if (!(await T('bw-new').isVisible())) await T('bw-toggle-list').click();
+  await T('bw-new').click(); await T('build-kind-screen').click(); await T('build-prompt').fill(words); await T('build-run').click();
+  await page.waitForFunction(() => !document.querySelector('[data-testid=build-new-dialog]'));
+  for (let i = 0; i < 100 && s.model.calls.filter((c) => c.generation).length === before; i++) await page.waitForTimeout(100);
+  const call = s.model.calls.filter((c) => c.generation)[before];
+  if (!call) return 'no generation call seen';
+  const users = call.messages.filter((m) => m.role === 'user').map((m) => String(m.content).slice(0, 38));
+  return `${call.messages.length} messages, ${JSON.stringify(call.messages).length} characters; user turns: ${users.join(' | ')}`;
+}
+(async () => {
+  console.log(`\n#### experimental build: ${build === 'exp' ? '14af99f' : 'e3160cf (main)'}`);
+  if (part.includes('A')) {
+    console.log('\n== A. model context for “a form to request time off” (purpose structured-input)');
+    for (const copies of [0, 1, 2]) {
+      const s = await open({ build, model: true, models: ['scripted', 'hosted-ai'] });
+      try {
+        const id = await newProject(s, 'P4 context ' + copies);
+        for (let i = 0; i < copies; i++) await makeMine(s, 'ex.expense-report-form');
+        const kept = JSON.parse((await stored(s.page, id)) ?? '[]');
+        console.log(`   ${copies} unchanged cop${copies === 1 ? 'y' : 'ies'} (stored: ${kept.length}; with a record: ${kept.filter((e) => e['x-source']).length}; with the sentence: ${kept.filter((e) => /demo replay of/.test(e.description ?? '')).length}): ${await ask(s, 'a form to request time off')}`);
+      } catch (e) { console.log('   ERR', String(e.stack || e).slice(0, 400)); }
+      await s.close();
+    }
+    // Changed copies and other shapes, seeded into storage as this build would read them.
+    const record = (kind = 'example-copy') => ({ kind, example: { id: 'ex.expense-report-form', name: 'Expense report submission' }, system: SYSTEM });
+    const base = () => screen('ex.expense-report-form', 'ex.chat-1', 'Expense report submission 2');
+    const changedSurface = () => { const e = base(); e.surface = JSON.parse(JSON.stringify(e.surface).replace('Submit', 'Send it')); return e; };
+    const variants = [
+      ['a copy whose surface was changed', [{ ...changedSurface(), 'x-source': record() }]],
+      ['a copy whose words (prompt) were changed', [{ ...base(), prompt: 'An expense form, but for travel', 'x-source': record() }]],
+      ['a copy that was only renamed', [{ ...base(), name: 'My expenses', 'x-source': record() }]],
+      ['an unchanged copy whose record names a missing example', [{ ...base(), 'x-source': { ...record(), example: { id: 'ex.gone', name: 'Gone' } } }]],
+      ['an unchanged duplicate with no record', [{ ...base() }]],
+      ['an unchanged legacy entry (the sentence)', [{ ...base(), description: 'Saved from a demo replay of ex.expense-report-form. It was not generated from a request.' }]],
+      ['an unchanged copy and a copy of that copy', [{ ...base(), 'x-source': record() }, { ...base(), id: 'ex.chat-2', name: 'Expense report submission 3', 'x-source': { ...record(), example: { id: 'ex.chat-1', name: 'Expense report submission 2' } } }]],
+      ['an unchanged copy with a malformed record', [{ ...base(), 'x-source': { kind: 'fork' } }]],
+    ];
+    for (const [label, screens] of variants) {
+      const s = await open({ build, model: true, models: ['scripted', 'hosted-ai'] });
+      try {
+        const id = await newProject(s, 'P4 v'); await seed(s, id, { screens });
+        const before = await stored(s.page, id);
+        console.log(`   ${label}: ${await ask(s, 'a form to request time off')}; storage unchanged by the request: ${before === (await stored(s.page, id))}`);
+      } catch (e) { console.log('   ERR ' + label, String(e.stack || e).slice(0, 300)); }
+      await s.close();
+    }
+  }
+  if (part.includes('B')) {
+    console.log('\n== B. storage, reload and the Inspector');
+    const s = await open({ build });
+    try {
+      const { page, T } = s; const id = await newProject(s, 'P4 store');
+      await makeMine(s, 'ex.notification-preferences');
+      const made = JSON.parse(await stored(page, id));
+      console.log('   Make it my screen stores: ' + JSON.stringify({ ...made[0], surface: '(surface)' }));
+      console.log('   its surface equals the example’s: ' + (JSON.stringify(made[0].surface) === JSON.stringify(EX('shadcn').find((e) => e.id === 'ex.notification-preferences').surface)));
+      const raw = await stored(page, id);
+      await page.reload({ waitUntil: 'networkidle' }); await T('build-frame').waitFor();
+      await T('bw-screen-' + made[0].id).click();
+      console.log('   after a reload the Inspector says: ' + await text(T('bw-screen-source')) + ' | stored bytes unchanged: ' + (raw === await stored(page, id)));
+    } catch (e) { console.log('   ERR', String(e.stack || e).slice(0, 400)); }
+    await s.close();
+
+    const rec = (kind, exampleId, name, system = SYSTEM) => ({ kind, example: { id: exampleId, name }, system });
+    const from = (src, id, name, extra) => ({ ...screen(src, id, name), ...extra });
+    const marked = (e) => ({ ...e, surface: JSON.parse(JSON.stringify(e.surface).replace('"text":"', '"text":"(m) ')) });
+    const screens = [
+      from('ex.notification-preferences', 'ex.chat-1', 'A copy, unchanged', { 'x-source': rec('example-copy', 'ex.notification-preferences', 'Notification preferences') }),
+      marked(from('ex.notification-preferences', 'ex.chat-2', 'A copy, changed', { 'x-source': rec('example-copy', 'ex.notification-preferences', 'Notification preferences') })),
+      from('ex.notification-preferences', 'ex.chat-3', 'A copy of a renamed example', { 'x-source': rec('example-copy', 'ex.notification-preferences', 'Alert settings') }),
+      from('ex.notification-preferences', 'ex.chat-4', 'A copy of a removed example', { 'x-source': rec('example-copy', 'ex.retired', 'Retired example', { name: 'shadcn/ui', version: '3.1.0' }) }),
+      from('ex.notification-preferences', 'ex.chat-5', 'A copy, no version recorded', { 'x-source': { kind: 'example-copy', example: { id: 'ex.retired', name: 'Retired example' }, system: { name: 'shadcn/ui' } } }),
+      marked(from('ex.notification-preferences', 'ex.chat-6', 'A kept replay', { 'x-source': rec('example-replay', 'ex.notification-preferences', 'Notification preferences') })),
+      from('ex.notification-preferences', 'ex.chat-7', 'A kept replay of a removed example', { 'x-source': rec('example-replay', 'ex.retired', 'Retired example') }),
+      from('ex.notification-preferences', 'ex.chat-8', 'A record that names my own screen', { 'x-source': rec('example-replay', 'ex.chat-1', 'A copy, unchanged') }),
+      from('ex.notification-preferences', 'ex.chat-9', 'Legacy sentence', { description: 'Saved from a demo replay of ex.notification-preferences. It was not generated from a request.' }),
+      from('ex.notification-preferences', 'ex.chat-10', 'Legacy sentence, source gone', { description: 'Saved from a demo replay of ex.retired. It was not generated from a request.' }),
+      from('ex.notification-preferences', 'ex.chat-11', 'Malformed record', { 'x-source': { kind: 'example-fork', example: { id: 'ex.notification-preferences' } } }),
+      from('ex.notification-preferences', 'ex.chat-12', 'Malformed record beside the sentence', { 'x-source': 'ex.notification-preferences', description: 'Saved from a demo replay of ex.notification-preferences. It was not generated from a request.' }),
+      from('ex.notification-preferences', 'ex.chat-13', 'A record with keys a later version might add', { 'x-source': { ...rec('example-copy', 'ex.notification-preferences', 'Notification preferences'), digest: 'sha256:abc', approval: 'approved' } }),
+      from('ex.notification-preferences', 'ex.chat-14', 'A record that claims approval words in its name', { 'x-source': rec('example-copy', 'ex.notification-preferences', 'Approved and published') }),
+      from('ex.notification-preferences', 'ex.chat-15', 'Ordinary screen, no record', {}),
+      from('ex.notification-preferences', 'ex.chat-16', 'A model’s refinement of a replay (SP-5)', { description: 'Refined by a model from the demo sample ex.notification-preferences. The request typed before that sample was not applied.' }),
+    ];
+    const t = await open({ build });
+    try {
+      const { page, T } = t; const id = await newProject(t, 'P4 inspector'); await seed(t, id, { screens });
+      const raw = await stored(page, id);
+      for (const e of screens) {
+        await T('bw-screen-' + e.id).click(); await page.waitForTimeout(120);
+        const line = (await T('bw-screen-source').count()) ? await text(T('bw-screen-source')) : '(no source line)';
+        console.log(`   ${e.name}: ${line}`);
+      }
+      console.log('   reading rewrote nothing (stored bytes unchanged): ' + (raw === await stored(page, id)));
+      await t.shot(`p4-${build}-inspector.png`);
+    } catch (e) { console.log('   ERR', String(e.stack || e).slice(0, 500)); }
+    if (t.log.length) console.log('   LOG', [...new Set(t.log)].slice(0, 3).join(' | '));
+    await t.close();
+  }
+})();

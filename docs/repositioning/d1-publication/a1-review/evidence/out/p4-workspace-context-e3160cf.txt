@@ -1,0 +1,15 @@
+
+#### experimental build: e3160cf (main)
+
+== A. model context for “a form to request time off” (purpose structured-input)
+   0 unchanged copies (stored: 0; with a record: 0; with the sentence: 0): 3 messages, 3405 characters; user turns: a form to submit an expense report for | A structured-input surface.
+   1 unchanged copy (stored: 1; with a record: 0; with the sentence: 1): 5 messages, 6753 characters; user turns: a form to submit an expense report for | a form to submit an expense report for | A structured-input surface.
+   2 unchanged copies (stored: 2; with a record: 0; with the sentence: 2): 7 messages, 10101 characters; user turns: a form to submit an expense report for | a form to submit an expense report for | a form to submit an expense report for | A structured-input surface.
+   a copy whose surface was changed: 5 messages, 6754 characters; user turns: a form to submit an expense report for | a form to submit an expense report for | A structured-input surface.; storage unchanged by the request: true
+   a copy whose words (prompt) were changed: 5 messages, 6737 characters; user turns: a form to submit an expense report for | An expense form, but for travel | A structured-input surface.; storage unchanged by the request: true
+   a copy that was only renamed: 5 messages, 6753 characters; user turns: a form to submit an expense report for | a form to submit an expense report for | A structured-input surface.; storage unchanged by the request: true
+   an unchanged copy whose record names a missing example: 5 messages, 6753 characters; user turns: a form to submit an expense report for | a form to submit an expense report for | A structured-input surface.; storage unchanged by the request: true
+   an unchanged duplicate with no record: 5 messages, 6753 characters; user turns: a form to submit an expense report for | a form to submit an expense report for | A structured-input surface.; storage unchanged by the request: true
+   an unchanged legacy entry (the sentence): 5 messages, 6753 characters; user turns: a form to submit an expense report for | a form to submit an expense report for | A structured-input surface.; storage unchanged by the request: true
+   an unchanged copy and a copy of that copy: 7 messages, 10101 characters; user turns: a form to submit an expense report for | a form to submit an expense report for | a form to submit an expense report for | A structured-input surface.; storage unchanged by the request: true
+   an unchanged copy with a malformed record: 5 messages, 6753 characters; user turns: a form to submit an expense report for | a form to submit an expense report for | A structured-input surface.; storage unchanged by the request: true

@@ -1,0 +1,145 @@
+/**
+ * P3: the record's writer and reader boundaries, and the model-context rule, in the head's core.
+ * Calls the head's own functions; fixtures are this probe's. Run with the agent package's tsx at the head.
+ */
+import {
+  acceptedExampleEntry,
+  contractForModel,
+  exampleCopyEntry,
+  exampleReplaySource,
+  exampleSourceOf,
+  exampleSourceProblems,
+  examplesForModel,
+  existingExampleFor,
+  sourceSystemOf,
+} from "/home/user/dspack-studio/packages/composer-core/src/index.ts";
+
+type Any = Record<string, any>;
+const say = (label: string, value: unknown) => console.log(`   ${label}: ${typeof value === "string" ? value : JSON.stringify(value)}`);
+const good = (): Any => ({ kind: "example-copy", example: { id: "ex.a", name: "A" }, system: { name: "S", version: "1.0.0" } });
+
+console.log("== strict on write: exampleSourceProblems");
+const writes: Array<[string, unknown]> = [
+  ["the documented shape", good()],
+  ["no version", { ...good(), system: { name: "S" } }],
+  ["kind example-replay", { ...good(), kind: "example-replay" }],
+  ["kind unknown", { ...good(), kind: "unknown" }],
+  ["kind missing", { example: good().example, system: good().system }],
+  ["an extra top-level key", { ...good(), approved: true }],
+  ["an extra key in example", { ...good(), example: { id: "ex.a", name: "A", digest: "x" } }],
+  ["an extra key in system", { ...good(), system: { name: "S", version: "1", approval: "approved" } }],
+  ["blank name", { ...good(), example: { id: "ex.a", name: "   " } }],
+  ["id a number", { ...good(), example: { id: 7, name: "A" } }],
+  ["version a number", { ...good(), system: { name: "S", version: 3 } }],
+  ["version an empty string", { ...good(), system: { name: "S", version: "" } }],
+  ["version null", { ...good(), system: { name: "S", version: null } }],
+  ["a name of 201 characters", { ...good(), example: { id: "ex.a", name: "n".repeat(201) } }],
+  ["a name of 200 characters", { ...good(), example: { id: "ex.a", name: "n".repeat(200) } }],
+  ["null", null],
+  ["an array", [good()]],
+  ["a string", "ex.a"],
+  ["example an array", { ...good(), example: ["ex.a", "A"] }],
+];
+for (const [label, value] of writes) say(label, exampleSourceProblems(value).length === 0 ? "accepted" : `refused: ${exampleSourceProblems(value).join("; ")}`.slice(0, 190));
+
+console.log("\n== tolerant on read: exampleSourceOf");
+const sentence = "Saved from a demo replay of ex.a. It was not generated from a request.";
+const reads: Array<[string, Any | null | undefined]> = [
+  ["the documented shape", { "x-source": good() }],
+  ["extra keys a later version might add (top, example, system)", { "x-source": { ...good(), digest: "abc", example: { id: "ex.a", name: "A", at: "2027" }, system: { name: "S", version: "1.0.0", channel: "beta" } } }],
+  ["malformed (unknown kind), no sentence", { "x-source": { ...good(), kind: "fork" } }],
+  ["malformed, with the legacy sentence", { "x-source": { kind: "fork" }, description: sentence }],
+  ["well formed, with the legacy sentence naming another id", { "x-source": good(), description: "Saved from a demo replay of ex.other. It was not generated from a request." }],
+  ["legacy sentence only", { description: sentence }],
+  ["a designer's description that merely mentions a replay", { description: "Saved from a demo replay of ex.a. It was not generated from a request. Edited by me." }],
+  ["a model's refinement sentence (SP-5)", { description: "Refined by a model from the demo sample ex.a. The request typed before that sample was not applied." }],
+  ["a URL string, as Astryx components carry under the same key", { "x-source": "https://example.invalid/component" }],
+  ["an {evidence, amendment} object, as one shadcn rule carries", { "x-source": { evidence: "e", amendment: "a" } }],
+  ["no record, no description", {}],
+  ["null entry", null],
+];
+for (const [label, entry] of reads) say(label, exampleSourceOf(entry) ?? "none");
+
+console.log("\n== what the writers produce");
+const sample = { id: "ex.plan", name: "Plan comparison", prompt: "Compare the plans" };
+const thread = [{ prompt: "hotel", applied: false }, { prompt: "clearer", applied: false }];
+const keep = (root: Any | undefined, system: Any | null | undefined, t = thread) => {
+  const e = acceptedExampleEntry({ id: "ex.chat-1", intent: "i", thread: t, surface: { a: 1 }, ...(root ? { root } : {}), ...(system !== undefined ? { system } : {}) } as never) as Any;
+  return `name “${e.name}”; record ${e["x-source"] ? JSON.stringify(e["x-source"]) : "none"}; description ${e.description ? JSON.stringify(e.description) : "none"}`;
+};
+say("Keep, named contract with a version", keep(sample, sourceSystemOf({ name: "Astryx", version: "0.1.4" })));
+say("Keep, contract with a name and no version", keep(sample, sourceSystemOf({ name: "Astryx" })));
+say("Keep, contract with a blank version", keep(sample, sourceSystemOf({ name: "Astryx", version: "  " })));
+say("Keep, contract with a numeric version", keep(sample, sourceSystemOf({ name: "Astryx", version: 2 })));
+say("Keep, contract with no name", keep(sample, sourceSystemOf({ version: "1" })));
+say("Keep, contract with a blank name", keep(sample, sourceSystemOf({ name: " " })));
+say("Keep, no system passed (an older caller)", keep(sample, undefined));
+say("Keep, a block's example call as root", keep({ id: "block:pricing-table", name: "Pricing table" }, sourceSystemOf({ name: "Astryx", version: "0.1.4" })));
+say("Keep, no known root", keep(undefined, sourceSystemOf({ name: "Astryx", version: "0.1.4" })));
+say("Keep, a sample with no name", keep({ id: "ex.plan" }, sourceSystemOf({ name: "Astryx", version: "0.1.4" })));
+say("Keep, a sample name of 201 characters", keep({ id: "ex.plan", name: "n".repeat(201) }, sourceSystemOf({ name: "Astryx", version: "0.1.4" })).slice(0, 140) + " …");
+say("Keep after a model applied a refinement (SP-5)", keep(sample, sourceSystemOf({ name: "Astryx", version: "0.1.4" }), [{ prompt: "hotel", applied: false }, { prompt: "clearer", applied: true }]));
+say("Keep of a model's own screen", keep(undefined, sourceSystemOf({ name: "Astryx", version: "0.1.4" }), [{ prompt: "a form", applied: true }]));
+say("exampleReplaySource, block root", exampleReplaySource({ id: "block:x", name: "X" }, { name: "S" }) ?? "null");
+const copy = (example: Any, system: Any) => {
+  try {
+    return exampleCopyEntry({ id: "ex.chat-2", intent: "i", name: "Mine", surface: { a: 1 }, example: example as never, system: system as never });
+  } catch (e) {
+    return `throws: ${(e as Error).message}`.slice(0, 170);
+  }
+};
+say("Make it my screen, ordinary", copy({ id: "ex.a", name: "A", prompt: "Ask for A" }, { name: "shadcn/ui", version: "3.2.0" }));
+say("Make it my screen, example with no name or prompt", copy({ id: "ex.a" }, { name: "shadcn/ui", version: "3.2.0" }));
+say("Make it my screen, example name of 201 characters", copy({ id: "ex.a", name: "n".repeat(201) }, { name: "shadcn/ui", version: "3.2.0" }));
+say("sourceSystemOf, contract name of 201 characters", sourceSystemOf({ name: "n".repeat(201), version: "1" }) ?? "null");
+
+console.log("\n== existingExampleFor: a copy never counts as the replay kept already");
+const s = { a: 1 };
+say("only a copy holds the surface", existingExampleFor([{ id: "c", intent: "i", surface: s, "x-source": good() }] as never, "i", s)?.id ?? "none");
+say("a kept replay holds it", existingExampleFor([{ id: "r", intent: "i", surface: s, "x-source": { ...good(), kind: "example-replay" } }] as never, "i", s)?.id ?? "none");
+say("a legacy entry holds it", existingExampleFor([{ id: "l", intent: "i", surface: s, description: sentence }] as never, "i", s)?.id ?? "none");
+
+console.log("\n== model context: examplesForModel (ids sent, in order)");
+const surf = (t = "Title"): Any => ({ root: { component: "card", children: [{ component: "heading", text: t }] } });
+const base = (id = "ex.a", extra: Any = {}): Any => ({ id, intent: "form", name: "A", prompt: "Ask for A", surface: surf(), ...extra });
+const cp = (id: string, of = "ex.a", extra: Any = {}): Any => ({ id, intent: "form", name: `Copy ${id}`, prompt: "Ask for A", surface: surf(), "x-source": { kind: "example-copy", example: { id: of, name: "A" }, system: { name: "S", version: "1" } }, ...extra });
+const sent = (list: Any[]) => examplesForModel(list).map((e) => e.id).join(", ") || "(none)";
+const ctx: Array<[string, Any[]]> = [
+  ["source only", [base()]],
+  ["source and one unchanged copy", [base(), cp("c1")]],
+  ["source and two unchanged copies", [base(), cp("c1"), cp("c2")]],
+  ["a copy whose surface changed", [base(), cp("c1", "ex.a", { surface: surf("Mine") })]],
+  ["a copy whose surface differs only by key order", [base(), cp("c1", "ex.a", { surface: { root: { children: [{ text: "Title", component: "heading" }], component: "card" } } })]],
+  ["a copy whose surface gained “ (refined)” on its text", [base(), cp("c1", "ex.a", { surface: surf("Title (refined)") })]],
+  ["a copy with other instructional words (prompt)", [base(), cp("c1", "ex.a", { prompt: "Ask for A, politely" })]],
+  ["a copy with no prompt but a description, where the source has a prompt", [base(), cp("c1", "ex.a", { prompt: undefined, description: "Ask for A" })]],
+  ["a copy with another name only (the name is not in the pair)", [base(), cp("c1", "ex.a", { name: "Renamed" })]],
+  ["a copy with a designer's description and the same prompt", [base(), cp("c1", "ex.a", { description: "Why this is right" })]],
+  ["a copy under another purpose", [base(), cp("c1", "ex.a", { intent: "other" })]],
+  ["a copy whose source is missing", [cp("c1", "ex.gone")]],
+  ["two copies whose source is missing", [cp("c1", "ex.gone"), cp("c2", "ex.gone")]],
+  ["a copy of a copy (two generations), all unchanged", [base(), cp("c1"), cp("c2", "c1")]],
+  ["a copy of a changed copy, itself unchanged from it", [base(), cp("c1", "ex.a", { surface: surf("Mine") }), cp("c2", "c1", { surface: surf("Mine") })]],
+  ["the copy stored BEFORE its source", [cp("c1"), base()]],
+  ["two copies that name each other, no other source", [cp("c1", "c2"), cp("c2", "c1")]],
+  ["three in a cycle", [cp("c1", "c3"), cp("c2", "c1"), cp("c3", "c2")]],
+  ["a copy that names itself", [base(), cp("c1", "c1")]],
+  ["an ordinary duplicate with no record", [base(), base("ex.b")]],
+  ["a kept replay with the scripted marker", [base(), cp("r1", "ex.a", { surface: surf("Title (refined)"), "x-source": { kind: "example-replay", example: { id: "ex.a", name: "A" }, system: { name: "S" } } })]],
+  ["a kept replay record with an identical surface", [base(), cp("r1", "ex.a", { "x-source": { kind: "example-replay", example: { id: "ex.a", name: "A" }, system: { name: "S" } } })]],
+  ["a legacy entry, unchanged", [base(), { ...base("l1"), description: "Saved from a demo replay of ex.a. It was not generated from a request." }]],
+  ["a legacy entry whose source has no prompt either (both fall to description / id)", [{ id: "ex.a", intent: "form", surface: surf() }, { id: "l1", intent: "form", description: "Saved from a demo replay of ex.a. It was not generated from a request.", surface: surf() }]],
+  ["order kept: x, source, copy, y, changed copy", [base("x", { surface: surf("X") }), base(), cp("c1"), base("y", { surface: surf("Y") }), cp("c2", "ex.a", { surface: surf("Mine") })]],
+  ["a malformed record on an unchanged duplicate", [base(), cp("c1", "ex.a", { "x-source": { kind: "fork" } })]],
+];
+for (const [label, list] of ctx) say(label, sent(list));
+
+console.log("\n== contractForModel changes only the model's view");
+const contract: Any = { name: "S", version: "1", intents: [{ id: "form" }], components: [{ name: "card" }], rules: [{ id: "r1" }], examples: [base(), cp("c1"), cp("c2")] };
+const before = JSON.stringify(contract);
+const view = contractForModel(contract);
+say("stored contract unchanged after the call", JSON.stringify(contract) === before);
+say("same object returned", view === contract);
+say("examples in the model's view", view.examples.map((e: Any) => e.id).join(", "));
+say("every other key is the same value", Object.keys(contract).filter((k) => k !== "examples").every((k) => view[k] === contract[k]));
+say("a contract with no examples array is returned as it is", contractForModel({ name: "S" } as Any) && true);

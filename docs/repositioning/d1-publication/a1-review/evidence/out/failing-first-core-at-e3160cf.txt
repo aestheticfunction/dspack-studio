@@ -1,0 +1,125 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/packages/composer-core
+
+ ❯ src/composer-core.test.ts (77 tests | 1 failed) 52ms
+   ✓ project manifest > parses a valid manifest and applies defaults 2ms
+   ✓ project manifest > rejects a non-https catalogIdBase with a pathed issue 1ms
+   ✓ project manifest > rejects unknown keys (strict manifest) 0ms
+   ✓ project manifest flows (P4 Phase B) > accepts an OPTIONAL flows array of well-formed flows (repository parity) 1ms
+   ✓ project manifest flows (P4 Phase B) > manifests WITHOUT flows still parse — old projects unaffected 0ms
+   ✓ project manifest flows (P4 Phase B) > rejects malformed flows with a flows-pathed issue (never a silent drop) 1ms
+   ✓ ledger reading (pinned to real dspack-export output) > matches dspack-export's sectionHash on the pristine document 5ms
+   ✓ ledger reading (pinned to real dspack-export output) > reports pristine sections tool-owned and unbootstrapped governance absent 1ms
+   ✓ ledger reading (pinned to real dspack-export output) > reports enrichment: edited components human-owned, authored governance human-authored 1ms
+   ✓ ledger reading (pinned to real dspack-export output) > preservesLedger guards ledger deletion, not content edits 0ms
+   ✓ ledger v2 (entry-level, pinned to a real dspack-export 0.5.0 golden) > matches dspack-export's per-entry hashes byte for byte 1ms
+   ✓ ledger v2 (entry-level, pinned to a real dspack-export 0.5.0 golden) > reports the pristine v2 golden all tool-owned, section state derived from entries 0ms
+   ✓ ledger v2 (entry-level, pinned to a real dspack-export 0.5.0 golden) > v1 documents stay section-level: no entry states invented 0ms
+   ✓ ledger v2 (entry-level, pinned to a real dspack-export 0.5.0 golden) > distinguishes human-owned, unattributed, orphaned, and tombstoned entries 3ms
+   ✓ ledger v2 (entry-level, pinned to a real dspack-export 0.5.0 golden) > round-trips byte-stably through save/reload with ownership intact 1ms
+   ✓ ledger v2 (entry-level, pinned to a real dspack-export 0.5.0 golden) > restoreComponent clears exactly the orphaned record, nothing else 1ms
+   ✓ ledger v2 (entry-level, pinned to a real dspack-export 0.5.0 golden) > addTombstone/removeTombstone round-trip; tombstoning an orphan retires its hash 1ms
+   ✓ ledger v2 (entry-level, pinned to a real dspack-export 0.5.0 golden) > v2 actions refuse on v1 documents (version floor) 0ms
+   ✓ ledger v2 (entry-level, pinned to a real dspack-export 0.5.0 golden) > preservesLedger also guards wholesale deletion-memory destruction on v2 0ms
+   ✓ freshDelta acceptance (explicit, scalar leaves and pure additions only) > applies a scalar leaf replacement to the entry 0ms
+   ✓ freshDelta acceptance (explicit, scalar leaves and pure additions only) > applies a pure prop addition, refuses overwriting an existing prop 0ms
+   ✓ freshDelta acceptance (explicit, scalar leaves and pure additions only) > appends only new enum values; refuses unsupported paths 0ms
+   ✓ freshDelta acceptance (explicit, scalar leaves and pure additions only) > preserves authored order (append-only) and refuses non-list authored values 0ms
+   ✓ freshDelta acceptance (explicit, scalar leaves and pure additions only) > addTombstone deduplicates and is byte-bounded; clearTombstone removes exactly one id 1ms
+   ✓ findings > counts by severity 0ms
+   ✓ adapter manifests > ships the initial trio with the documented seam bindings 0ms
+   ✓ acknowledged casualties (#30) > classifies a refusal whose only unresolvable id is an authored casualty with a reason 0ms
+   ✓ acknowledged casualties (#30) > does NOT classify an unknown component, however similarly the message might read 0ms
+   ✓ acknowledged casualties (#30) > does NOT classify a casualty declared without a usable reason 0ms
+   ✓ acknowledged casualties (#30) > refuses to classify when an unknown component accompanies the casualty (ambiguous cause) 0ms
+   ✓ acknowledged casualties (#30) > does NOT classify a refusal with no unresolvable id (some other defect) 0ms
+   ✓ acknowledged casualties (#30) > never reads message text: an ordinary error mentioning a casualty stays unresolved 0ms
+   ✓ gate arithmetic and summary (#30) > keeps acknowledged casualties out of the unresolved-error count but preserves the finding 0ms
+   ✓ gate arithmetic and summary (#30) > summarizes a passing project with singular and plural acknowledgements 0ms
+   ✓ gate arithmetic and summary (#30) > never lets an acknowledged casualty make a failing project look green 0ms
+   ✓ gate arithmetic and summary (#30) > acknowledgement never spreads to other findings on the same surface 0ms
+   ✓ gate arithmetic and summary (#30) > stays not-done when emit has not run, whatever the findings say 0ms
+   ✓ build readiness (the runway to Build) > is ready only when contract, profile, intent, mapping, gates, and an example all exist 0ms
+   ✓ build readiness (the runway to Build) > names the exact blocking condition for every gap 0ms
+   ✓ build readiness (the runway to Build) > acknowledged casualties do not block building 0ms
+   ✓ folding a streamed build run > yields attempts with gates, the verbatim repair, emit, and the final surface 1ms
+   ✓ folding a streamed build run > distinguishes a vocabulary gap from a formatting failure, structurally 0ms
+   ✓ folding a streamed build run > surfaces stream errors as an error status 0ms
+   ✓ structured build failures (#41) > an S3 governance failure names the rule, its message, its location, and the owner's rationale 1ms
+   ✓ structured build failures (#41) > an S1/S2 failure reports its gate errors verbatim (no findings exist for those gates) 0ms
+   ✓ structured build failures (#41) > an emit refusal renders the emitter's verbatim refusal, not a bare outcome 0ms
+   ✓ structured build failures (#41) > an emit A-gate failure names the gate and its errors 0ms
+   ✓ structured build failures (#41) > an adapter failure carries the typed error and an actionable explanation 0ms
+   ✓ structured build failures (#41) > repair exhaustion is named as such, with the last attempt's reasons 0ms
+   ✓ structured build failures (#41) > a passing run has no failure, and successful gates are never hidden 0ms
+   ✓ structured build failures (#41) > Refine and Accept are offered only for a completed run with a valid surface 0ms
+   ✓ structured build failures (#41) > a vocabulary gap stays distinguishable from malformed model output 0ms
+   ✓ worked-example prompt provenance (#42) > keeps the ORIGINAL request as the prompt and records refinements deterministically 0ms
+   ✓ interface blocks: the dspack.block event and the invariant failure (Phase 1A) > stores the trace on the turn; a passed run keeps the pipeline's outcome 0ms
+   ✓ interface blocks: the dspack.block event and the invariant failure (Phase 1A) > an invariant failure is a Composer-side outcome: no audit report, a finished turn, an honest failure 0ms
+   ✓ interface blocks: the dspack.block event and the invariant failure (Phase 1A) > after a block phase, a one-attempt exhausted run reads as repair-exhausted, and the wording counts the block calls 0ms
+   ✓ interface blocks: the dspack.block event and the invariant failure (Phase 1A) > a failed-adapter run after a block phase still says how many block calls preceded it 0ms
+   ✓ interface blocks: the dspack.block event and the invariant failure (Phase 1A) > a provider failure DURING the block call names the block call, and the replayed attempt is not counted as a call 0ms
+   ✓ demo replay integrity (M0 trust fix a) > replays the LAST example of the intent, and names it 0ms
+   ✓ demo replay integrity (M0 trust fix a) > a replay of a saved replay names the ROOT sample, never the copy 0ms
+   × demo replay integrity (M0 trust fix a) > A1, problem 5: a saved replay that was changed afterwards is replayed under its own name, never its sample's 12ms
+     → expected 'ex.plan-comparison' to be 'ex.chat-1' // Object.is equality
+   ✓ demo replay integrity (M0 trust fix a) > a generated surface is recorded under the request that produced it (unchanged) 0ms
+   ✓ demo replay integrity (M0 trust fix a) > a replay is recorded under the replayed example, never under the typed request 0ms
+   ✓ demo replay integrity (M0 trust fix a) > a scripted refinement of a replay is still a replay: its instruction is not recorded 0ms
+   ✓ demo replay integrity (M0 trust fix a) > a MODEL's refinement of a replay keeps the replay ancestry, is not labelled a replay, and never records the typed request 0ms
+   ✓ demo replay integrity (M0 trust fix a) > a scripted edit inside a generated thread is not recorded as applied 0ms
+   ✓ demo replay integrity (M0 trust fix a) > a replay of an example with no prompt falls back to the example's own name, not the request 0ms
+   ✓ demo replay integrity (M0 trust fix a) > the suffix always survives the 80-character cut 0ms
+   ✓ demo replay integrity (M0 trust fix a) > existingExampleFor finds an exact same-purpose surface and nothing else 0ms
+   ✓ findProbableReplays (M0 example integrity) > leaves the packaged examples alone 1ms
+   ✓ findProbableReplays (M0 example integrity) > flags a replay saved under an unrelated request (the pre-fix shape) 1ms
+   ✓ findProbableReplays (M0 example integrity) > flags a scripted refinement of a replay 1ms
+   ✓ findProbableReplays (M0 example integrity) > flags a scripted refinement that marked the surface's top-level id (a surface with no text) 0ms
+   ✓ findProbableReplays (M0 example integrity) > only strips the marker scripted mode appends, at the end of a string 0ms
+   ✓ findProbableReplays (M0 example integrity) > does not flag an author's deliberate paraphrase example (no Build accept signature) 1ms
+   ✓ findProbableReplays (M0 example integrity) > reports a labelled replay (the post-fix shape) without flagging it 2ms
+   ✓ findProbableReplays (M0 example integrity) > does not flag a different surface, or the same surface under a different purpose 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/example-source.test.ts [ src/example-source.test.ts ]
+Error: Cannot find module './example-source' imported from '/home/user/dspack-studio/packages/composer-core/src/example-source.test.ts'
+ ❯ src/example-source.test.ts:12:1
+     10| import { readFileSync } from "node:fs";
+     11| import { fileURLToPath } from "node:url";
+     12| import {
+       | ^
+     13|   EXAMPLE_SOURCE,
+     14|   exampleCopyEntry,
+
+Caused by: Error: Failed to load url ./example-source (resolved id: ./example-source) in /home/user/dspack-studio/packages/composer-core/src/example-source.test.ts. Does the file exist?
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@7.3.6_@types+node@22.20.1_jiti@2.7.0_lightningcss@1.32.0_tsx@4.23.0/node_modules/vite/dist/node/chunks/config.js:22739:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/composer-core.test.ts > demo replay integrity (M0 trust fix a) > A1, problem 5: a saved replay that was changed afterwards is replayed under its own name, never its sample's
+AssertionError: expected 'ex.plan-comparison' to be 'ex.chat-1' // Object.is equality
+
+Expected: "ex.chat-1"
+Received: "ex.plan-comparison"
+
+ ❯ src/composer-core.test.ts:896:24
+    894|     const source = scriptedReplaySource([...examples, changed], "trans…
+    895|     expect(source?.example).toBe(changed); // what plays is the change…
+    896|     expect(source?.id).toBe("ex.chat-1"); // …so it is named as itself,
+       |                        ^
+    897|     expect(source?.name).toBe("Plan comparison (demo replay)"); // not…
+    898|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  1 failed | 76 passed (77)
+   Start at  17:57:02
+   Duration  570ms (transform 315ms, setup 0ms, collect 283ms, tests 52ms, environment 0ms, prepare 141ms)
+
