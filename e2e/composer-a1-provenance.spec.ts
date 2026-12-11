@@ -53,6 +53,26 @@ test("A1, test 12: keeping a demo replay stores a source record, and no sentence
   expect(JSON.stringify(kept.surface)).toContain("Choose a plan (refined)");
   // The kept note still names the sample it came from.
   await expect(page.getByTestId("build-accepted-2")).toContainText("Plan comparison (demo replay)");
+
+  // SP-1, no visible change: the scripted marker a replay is kept with is not a change, so a fresh replay of the same
+  // purpose, which plays the kept screen, is still named after Astryx's Plan comparison, as before A1…
+  await page.getByTestId("build-prompt").fill(HOTEL);
+  await page.getByTestId("build-run").click();
+  await expect(page.getByTestId("build-gate-summary-3")).toContainText("Follows your design-system rules", { timeout: 30_000 });
+  await expect(page.getByTestId("build-canvas-3")).toContainText("Choose a plan (refined)");
+  await expect(page.getByTestId("build-replay-3")).toContainText("ex.plan-comparison");
+  await expect(page.getByTestId("build-replay-3")).not.toContainText("ex.chat-1");
+  // …and a second generation, kept in turn, neither stacks the suffix nor records the first kept screen as its source.
+  await page.getByTestId("build-prompt").fill("make the title clearer");
+  await page.getByTestId("build-refine").click();
+  await expect(page.getByTestId("build-gate-summary-4")).toContainText("Follows your design-system rules", { timeout: 30_000 });
+  await page.getByTestId("build-accept-4").click();
+  await expect(page.getByTestId("build-accepted-4")).toContainText("Plan comparison (demo replay)");
+  await expect(page.getByTestId("build-accepted-4")).not.toContainText("(demo replay) (demo replay)");
+  const again = (await exportedExamples(page)).find((e) => e.id === "ex.chat-2")!;
+  expect(again["x-source"]).toEqual(RECORD);
+  expect(again.name).toBe("Plan comparison (demo replay)");
+  expect(JSON.stringify(again.surface)).toContain("Choose a plan (refined 2)");
 });
 
 test("A1, problem 5 and test 3: a kept replay changed in Surfaces keeps its record, and is replayed under its own name", async ({ page }) => {

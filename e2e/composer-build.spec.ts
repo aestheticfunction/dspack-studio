@@ -146,11 +146,17 @@ test("Accept persists the worked example, survives reload, and the next run rece
   // project's own status-report example (plus a scripted edit), not an answer
   // to the words typed, so it is recorded under that example's prompt and
   // says where it came from (M0 trust fix a). The typed words never become
-  // its few-shot pairing.
+  // its few-shot pairing. Since A1 (SP-3) it says so in an `x-source` record,
+  // written through the agent, not in a sentence in its description.
   const source = doc.examples.filter((e: any) => e.intent === "status-report" && e.id !== saved.id).at(-1);
   expect(saved.prompt).toBe(source.prompt);
   expect(saved.name).toMatch(/\(demo replay\)$/);
-  expect(saved.description).toContain(`demo replay of ${source.id}`);
+  expect(saved.description).toBeUndefined();
+  expect(saved["x-source"]).toEqual({
+    kind: "example-replay",
+    example: { id: source.id, name: source.name?.trim() ? source.name : source.id },
+    system: { name: doc.name, ...(doc.version ? { version: doc.version } : {}) },
+  });
   expect(JSON.stringify(saved)).not.toContain("a deployment status screen");
   expect(JSON.stringify(saved.surface)).toContain("(refined)");
   expect(doc.metadata["x-bootstrap"]).toBeDefined();

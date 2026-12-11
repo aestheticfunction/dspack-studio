@@ -205,9 +205,24 @@ describe("A1 test 7: a replay never plays a changed screen under its source's na
     expect(play([E, duplicate])).toEqual({ id: "ex.expense-2", name: "Expense report (copy)", played: "ex.expense-2" });
   });
 
-  it("a scripted marker is a change: a marked replay plays under its own name", () => {
+  it("the scripted marker a replay is kept with is not a change; a designer's change beside it is", () => {
+    // Build keeps a replay only after a scripted "refinement", which marks the first text (" (refined)", then
+    // " (refined 2)" and so on). That marker alone leaves the replay named after its example, as before A1.
     const marked = replayOf(E, "ex.chat-1", { surface: surface("Expenses (refined)") });
-    expect(play([E, marked])).toEqual({ id: "ex.chat-1", name: "Expense report (demo replay)", played: "ex.chat-1" });
+    expect(play([E, marked])).toEqual({ id: "ex.expense", name: "Expense report", played: "ex.chat-1" });
+    const markedTwice = replayOf(E, "ex.chat-1", { surface: surface("Expenses (refined 2)") });
+    expect(play([E, markedTwice])).toEqual({ id: "ex.expense", name: "Expense report", played: "ex.chat-1" });
+    const changed = replayOf(E, "ex.chat-1", { surface: surface("My expenses (refined)") });
+    expect(play([E, changed])).toEqual({ id: "ex.chat-1", name: "Expense report (demo replay)", played: "ex.chat-1" });
+  });
+
+  it("marked generations, kept one after another, name the example and never stack the suffix", () => {
+    const g1 = replayOf(E, "ex.chat-1", { surface: surface("Expenses (refined)") });
+    const first = scriptedReplaySource([E, g1], "i")!;
+    const g2 = acceptedExampleEntry({ id: "ex.chat-2", intent: "i", thread: [{ prompt: "w", applied: false }, { prompt: "x", applied: false }], surface: surface("Expenses (refined 2)"), root: first, system: SYSTEM });
+    expect(g2.name).toBe("Expense report (demo replay)");
+    expect(g2[EXAMPLE_SOURCE]).toEqual({ kind: "example-replay", example: { id: "ex.expense", name: "Expense report" }, system: SYSTEM });
+    expect(play([E, g1, g2])).toEqual({ id: "ex.expense", name: "Expense report", played: "ex.chat-2" });
   });
 
   it("a renamed source is named as it is now; a removed one is not named at all", () => {

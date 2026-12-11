@@ -479,16 +479,18 @@ export function scriptedReplaySource<E extends { id?: unknown; intent?: unknown;
   if (!example) return null;
   // The PLAYED example may itself be a saved replay. Name the sample it was
   // kept from instead, so a replay of a replay neither stacks "(demo replay)"
-  // nor points at the copy, but only while that sample's surface is exactly
-  // the one played (A1, problem 5): a kept replay the designer changed is
-  // played under its own name, never its sample's. Bounded: a cycle cannot loop.
-  const played = canonical(example.surface);
+  // nor points at the copy, but only while that sample's surface is the one
+  // played (A1, problem 5): a kept replay the designer changed is played under
+  // its own name, never its sample's. The scripted marker a replay is kept with
+  // (" (refined)", " (refined N)") is not a change, so an unchanged kept replay
+  // is still named after its sample, as before A1. Bounded: a cycle cannot loop.
+  const played = canonical(example.surface, true);
   let root: E = example;
   const seen = new Set<E>([example]);
   for (let hops = 0; hops < all.length; hops++) {
     const rootId = exampleSourceOf(root as Record<string, unknown>)?.example.id;
     const next = rootId ? all.find((e) => e.id === rootId) : undefined;
-    if (!next || seen.has(next) || canonical(next.surface) !== played) break;
+    if (!next || seen.has(next) || canonical(next.surface, true) !== played) break;
     seen.add(next);
     root = next;
   }
