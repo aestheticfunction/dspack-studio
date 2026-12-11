@@ -69,7 +69,6 @@ export function Home(props: HomeProps) {
         <h2 className="bw-home__h" id={`${ids}-ex`}>
           {props.makesDrafts ? `Or start from ${system}’s examples` : `Start with ${system}’s examples`}
         </h2>
-        {!props.makesDrafts && tour}
       </div>
       {!props.makesDrafts && (
         <p className="bw-home__note" data-testid="bw-home-no-model">
@@ -79,6 +78,8 @@ export function Home(props: HomeProps) {
         </p>
       )}
       <p className="bw-home__sub">Each passes {system}’s checks. Use one as it is, or make your own copy to change.</p>
+      {/* The close's screens: with no model, why comes straight after the heading, and the guided build after it. */}
+      {!props.makesDrafts && <div className="bw-home__actions bw-home__actions--after">{tour}</div>}
       <ul className="bw-gallery" data-testid="build-starters">
         {props.examples.map((s) => (
           <li key={s.id} className="bw-gcard" data-starter={s.id}>

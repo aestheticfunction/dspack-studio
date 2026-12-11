@@ -543,6 +543,8 @@ test.describe("B3: a refusal says what is wrong, then what to do, then why the r
     const named = what.getByTestId("bw-draft-rule-1");
     await expect(named).toHaveCount(1);
     await expect(named).toHaveText("Button carries text");
+    // The rule's name is part of the sentence, not a line of its own (the close's screens found it on its own line).
+    expect(await what.innerText()).toBe("It breaks one of shadcn/ui’s rules: Button carries text.");
     // The count is the rules named, and nothing else on the surface counts rules.
     expect(await section.innerText()).not.toMatch(/rules? (is|are) not met/);
     await expect(section.getByTestId("bw-draft-todo")).toContainText("Try again");
@@ -570,6 +572,7 @@ test.describe("B3: a refusal says what is wrong, then what to do, then why the r
     await expect(what).toContainText("Breadcrumb");
     await expect(what).toContainText("shadcn/ui can’t draw");
     await expect(what).toContainText("not a rule");
+    expect(await what.innerText()).toMatch(/^It needs Breadcrumb, which shadcn\/ui can’t draw here\. /);
     expect(await section.innerText()).not.toMatch(/rules don’t allow|breaks|rules? (is|are) not met/);
     await expect(section.getByTestId("bw-draft-todo")).toContainText("without");
     await expect(section.getByTestId("bw-draft-rationale")).toHaveCount(0);
@@ -592,6 +595,8 @@ test.describe("B3: a refusal says what is wrong, then what to do, then why the r
     expect(await section.innerText()).not.toMatch(/\brule/i);
     await expect(section.getByTestId("bw-draft-todo")).toContainText("Design system");
     expect(generations(model)).toBe(0);
+    // Nothing was made, so the Inspector says who answered, not who made it.
+    await expect(page.getByTestId("bw-draft-made-by-label")).toHaveText("Answered by");
   });
 });
 
@@ -1117,4 +1122,55 @@ test.describe("W: wording and identity", () => {
     await expect(note.locator("p")).toHaveText(/^“Cancel” doesn’t move this journey on\./);
     await expect(note).not.toContainText("Preview only, not run");
   });
+});
+
+test.describe("D3: corrections found by reading the close's final screens", () => {
+  test("at 390 px a draft's long name leaves the panel toggles on the toolbar's one row", async ({ page }) => {
+    const model = await recordingModel(page);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await newProject(page, "D3 toolbar");
+    await ask(page, EXPENSE);
+    await expect(page.getByTestId("bw-keep-bar")).toBeVisible();
+    expect(generations(model)).toBe(1);
+    const box = async (id: string) => (await page.getByTestId(id).boundingBox())!;
+    const title = await box("bw-title");
+    const toggle = await box("bw-toggle-list");
+    // One row: the toggle sits beside the name, not under it, and the toolbar is no taller than one 44 px target row.
+    expect(toggle.y).toBeLessThan(title.y + title.height);
+    expect((await box("build-toolbar")).height).toBeLessThanOrEqual(60);
+    // Nothing is hidden for it: the meta is still shown.
+    await expect(page.getByTestId("bw-title-meta")).toBeVisible();
+  });
+
+  test("New…'s Options lines up with the request it qualifies", async ({ page }) => {
+    await recordingModel(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await newProject(page, "D3 options");
+    await openNew(page, "screen");
+    const prompt = (await page.getByTestId("build-prompt").boundingBox())!;
+    const pad = await page.getByTestId("build-prompt").evaluate((el) => parseFloat(getComputedStyle(el).paddingLeft));
+    const options = (await page.getByTestId("build-settings").boundingBox())!;
+    expect(Math.abs(options.x - (prompt.x + pad))).toBeLessThanOrEqual(2);
+  });
+
+  for (const width of [1440, 390])
+    test(`with no model, at ${width} px, the line saying why comes straight after the heading, before the guided build`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await start(page);
+      await newProject(page, `D3 why ${width}`);
+      const examples = page.getByTestId("bw-home-examples");
+      const why = examples.getByTestId("bw-home-no-model");
+      const tour = examples.getByTestId("build-tour-start");
+      await expect(why).toBeVisible();
+      await expect(tour).toBeVisible();
+      // Read in this order and seen in this order: the heading, why, what the examples are, then the guided build.
+      const order = await examples.evaluate((section) => {
+        const at = (sel: string) => section.querySelector(sel)!;
+        const before = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+        const h = at("h2"), w = at('[data-testid="bw-home-no-model"]'), t = at('[data-testid="build-tour-start"]');
+        return { headingThenWhy: before(h, w), whyThenTour: before(w, t) };
+      });
+      expect(order).toEqual({ headingThenWhy: true, whyThenTour: true });
+      expect((await tour.boundingBox())!.y).toBeGreaterThan((await why.boundingBox())!.y);
+    });
 });

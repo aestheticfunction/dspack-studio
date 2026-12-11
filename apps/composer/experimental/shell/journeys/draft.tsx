@@ -439,8 +439,9 @@ export function DraftInspector(props: DraftInspectorProps) {
         )}
       </section>
       <section className="bw-field-group" aria-labelledby={`${titleId}-made`}>
-        <h3 className="bw-label" id={`${titleId}-made`}>
-          Made by
+        {/* The close's screens: where nothing was drafted, the model answered; it made nothing. */}
+        <h3 className="bw-label" id={`${titleId}-made`} data-testid="bw-draft-made-by-label">
+          {state === "unavailable" ? "Answered by" : "Made by"}
         </h3>
         {/* W6: the model that answered, where the reply names it; otherwise the model that was chosen. */}
         <p data-testid="bw-draft-made-by">{servedModel ? `${servedModel}${turn.modelRef === "hosted-ai" ? " (hosted)" : ""}` : modelLabel(turn.modelRef)}</p>
