@@ -1,0 +1,4 @@
+
+== N. a failure is not a toast: a project whose stored screens cannot be read
+   c61a24b: (no notice); 9.5 s later not shown; after Dismiss: (none to dismiss)
+   69183f4: (no notice); 9.5 s later not shown; after Dismiss: (none to dismiss)

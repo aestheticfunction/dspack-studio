@@ -1,0 +1,41 @@
+default artifact, c61a24b vs main ed8c481: 30 files / 3879934 B  vs  30 files / 3879934 B; only in first 0, only in second 0; byte-identical 27 of 30
+   differs: 404.html  same size 10065 B, 72 bytes differ, first at 1272: 'tic/chunks/webpack-100fab48f4517d51.js"/><sc'
+   differs: index.html  same size 7891 B, 72 bytes differ, first at 1272: 'tic/chunks/webpack-100fab48f4517d51.js"/><sc'
+   differs: index.txt  same size 4507 B, 42 bytes differ, first at 1078: '"]\n0:{"P":null,"b":"K4JV26rDj1hX4PeiqWaTQ","'
+default artifact, c61a24b vs 69183f4: 30 files / 3879934 B  vs  30 files / 3879934 B; only in first 0, only in second 0; byte-identical 27 of 30
+   differs: 404.html  same size 10065 B, 41 bytes differ, first at 4380: '{\\"P\\":null,\\"b\\":\\"K4JV26rDj1hX4PeiqWaTQ\\",'
+   differs: index.html  same size 7891 B, 39 bytes differ, first at 3756: '{\\"P\\":null,\\"b\\":\\"K4JV26rDj1hX4PeiqWaTQ\\",'
+   differs: index.txt  same size 4507 B, 39 bytes differ, first at 1078: '"]\n0:{"P":null,"b":"K4JV26rDj1hX4PeiqWaTQ","'
+local-only artifact, c61a24b vs 69183f4: 57 files / 5633687 B  vs  57 files / 5633509 B; only in first 3, only in second 3; byte-identical 50 of 54
+   differs: 404.html  same size 10065 B, 71 bytes differ, first at 1271: 'atic/chunks/webpack-125d6756dbfc8db9.js"/><s'
+   differs: _next/static/chunks/webpack-HASH.js  same size 5457 B, 141 bytes differ, first at 113: 'o=t[a]={exports:{}},c=!0;try{e[a](o,o.export'
+   differs: index.html  same size 7891 B, 72 bytes differ, first at 1271: 'atic/chunks/webpack-125d6756dbfc8db9.js"/><s'
+   differs: index.txt  same size 4507 B, 42 bytes differ, first at 1078: '"]\n0:{"P":null,"b":"JhxzSv2To1KkfmQrOeoLz","'
+experimental artifact, c61a24b vs 69183f4: 57 files / 5535335 B  vs  57 files / 5535157 B; only in first 3, only in second 3; byte-identical 50 of 54
+   differs: 404.html  same size 10065 B, 74 bytes differ, first at 1271: 'atic/chunks/webpack-458b340287091ec5.js"/><s'
+   differs: _next/static/chunks/webpack-HASH.js  same size 5457 B, 46 bytes differ, first at 1387: '33ef587fe9a258",58:"39e25a1eddeafd8f",65:"bb'
+   differs: index.html  same size 7891 B, 74 bytes differ, first at 1271: 'atic/chunks/webpack-458b340287091ec5.js"/><s'
+   differs: index.txt  same size 4507 B, 42 bytes differ, first at 1078: '"]\n0:{"P":null,"b":"CogUHtrcv2QHrps-9njor","'
+== changed paths since 69183f4 outside docs:
+apps/composer/experimental/shell/notices.tsx
+e2e/composer-v6-close.spec.ts
+e2e/composer-v6c.spec.ts
+check-default-artifact: 30 files clean of 98 markers
+check-experimental-deploy: configs and artifact pass
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+== experimental: files named differently at c61a24b and 69183f4
+   _next/static/BUILD/_buildManifest.js: 505 B vs 505 B (+0) identical content
+   _next/static/BUILD/_ssgManifest.js: 80 B vs 80 B (+0) identical content
+   _next/static/chunks/373.H.js: 62479 B vs 62479 B (+0) content differs
+   _next/static/chunks/58.H.js: 10237 B vs 10059 B (+178) content differs; onMouseMove in new 1 / old 0, onMouseEnter in new 0 / old 1
+   _next/static/chunks/822.H.js: 268603 B vs 268603 B (+0) content differs
+   _next/static/chunks/webpack-H.js: 5457 B vs 5457 B (+0) content differs
+== local-only: files named differently at c61a24b and 69183f4
+   _next/static/BUILD/_buildManifest.js: 505 B vs 505 B (+0) identical content
+   _next/static/BUILD/_ssgManifest.js: 80 B vs 80 B (+0) identical content
+   _next/static/chunks/373.H.js: 62479 B vs 62479 B (+0) content differs
+   _next/static/chunks/58.H.js: 10237 B vs 10059 B (+178) content differs; onMouseMove in new 1 / old 0, onMouseEnter in new 0 / old 1
+   _next/static/chunks/822.H.js: 268603 B vs 268603 B (+0) content differs
+   _next/static/chunks/webpack-H.js: 5457 B vs 5457 B (+0) content differs
+   experimental chunk 373: 9 bytes differ in 1 run(s): '","generatedAt":"2026-12-11T12:09:40.053Z","v' was '08:34:54.494'
+   experimental chunk 822: 9 bytes differ in 1 run(s): '","generatedAt":"2026-12-11T12:09:39.891Z","v' was '08:34:54.355'

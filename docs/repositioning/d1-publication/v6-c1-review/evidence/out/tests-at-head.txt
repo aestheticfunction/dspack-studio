@@ -1,0 +1,18 @@
+
+Running 12 tests using 2 workers
+
+  ✓   2 [composer-experimental] › e2e/composer-v6a.spec.ts:355:5 › V6a, criterion 17: a fact is a toast, a failure stays › 17: at 390 px the toast is as wide as its words need, inside the window, and breaks no word (2.3s)
+  ✓   3 [composer-experimental] › e2e/composer-v6a.spec.ts:355:5 › V6a, criterion 17: a fact is a toast, a failure stays › 17: at 820 px the toast is as wide as its words need, inside the window, and breaks no word (1.4s)
+  ✓   4 [composer-experimental] › e2e/composer-v6a.spec.ts:370:3 › V6a, criterion 17: a fact is a toast, a failure stays › 17: opening a project says so once, as a status toast that takes no focus, leaves, and is not repeated in the session (8.6s)
+  ✓   5 [composer-experimental] › e2e/composer-v6a.spec.ts:394:3 › V6a, criterion 17: a fact is a toast, a failure stays › 17: Escape dismisses the toast and puts focus back where it was before the toast (1.4s)
+  ✓   1 [composer-experimental] › e2e/composer-v6-close.spec.ts:825:3 › C-1: a toast leaves on time unless the pointer is moved onto it › keeping a short draft with the pointer: “Kept” stays its six seconds and then leaves, the pointer left on Keep (15.6s)
+  ✓   6 [composer-experimental] › e2e/composer-v6a.spec.ts:408:3 › V6a, criterion 17: a fact is a toast, a failure stays › 17: a failure is not a toast: it stays where it was raised, as an alert, until dismissed (8.9s)
+  ✓   8 [composer-experimental] › e2e/composer-v6a.spec.ts:426:3 › V6a, criterion 17: a fact is a toast, a failure stays › 17: a later confirmation never hides an unresolved failure: the toast shows beside it, and the failure stays until dismissed (8.5s)
+  ✓   7 [composer-experimental] › e2e/composer-v6-close.spec.ts:843:3 › C-1: a toast leaves on time unless the pointer is moved onto it › keeping a short draft with another left, then showing that one: the toast changes place and still leaves on time (15.5s)
+  ✓   9 [composer-experimental] › e2e/composer-v6c.spec.ts:416:3 › V6c: older pages and the frame › Technical details at the foot of the rail open the catalog table (with interface blocks) and the rule editor, and come back (2.2s)
+  ✓  11 [composer-experimental] › e2e/composer-v6c.spec.ts:430:3 › V6c: older pages and the frame › at 390 and 320 px the older pages scroll no sideways either: the catalog table's tables scroll in their own named region, the rule editor stacks (4.2s)
+  ✓  10 [composer-experimental] › e2e/composer-v6-close.spec.ts:863:3 › C-1: a toast leaves on time unless the pointer is moved onto it › a refused first draft: the project's “Opened” toast, docked under the pointer that pressed Draft it, leaves on time (7.9s)
+  ✓  12 [composer-experimental] › e2e/composer-v6-close.spec.ts:877:3 › C-1: a toast leaves on time unless the pointer is moved onto it › a pointer moved onto the toast holds it as long as it stays, and the toast leaves once the pointer moves off (14.7s)
+
+  12 passed (56.3s)
+exit 0
