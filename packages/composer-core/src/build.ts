@@ -6,6 +6,7 @@
  * (RUN_STARTED / STEP_* / CUSTOM dspack.* / RUN_FINISHED).
  */
 import { gatesSummary, type ComposerFinding } from "./findings";
+import { withoutScriptedMarker } from "./scripted-marker";
 import { exampleReplaySource, exampleSourceOf, replayDescription, replayRootOf, type ExampleSource, type SourceSystem } from "./example-source";
 
 /* ------------------------------------------------------------------ */
@@ -481,16 +482,19 @@ export function scriptedReplaySource<E extends { id?: unknown; intent?: unknown;
   // kept from instead, so a replay of a replay neither stacks "(demo replay)"
   // nor points at the copy, but only while that sample's surface is the one
   // played (A1, problem 5): a kept replay the designer changed is played under
-  // its own name, never its sample's. The scripted marker a replay is kept with
-  // (" (refined)", " (refined N)") is not a change, so an unchanged kept replay
-  // is still named after its sample, as before A1. Bounded: a cycle cannot loop.
-  const played = canonical(example.surface, true);
+  // its own name, never its sample's. What scripted refinement writes (its
+  // marker on the FIRST text, or the top-level id of a surface with no text) is
+  // not a change, so an unchanged kept replay is still named after its sample, as
+  // before A1. A marker-shaped string anywhere else is the designer's (C-A1-1).
+  // When equivalence cannot be shown, the screen is named as itself. Bounded: a
+  // cycle cannot loop.
+  const played = canonical(withoutScriptedMarker(example.surface));
   let root: E = example;
   const seen = new Set<E>([example]);
   for (let hops = 0; hops < all.length; hops++) {
     const rootId = exampleSourceOf(root as Record<string, unknown>)?.example.id;
     const next = rootId ? all.find((e) => e.id === rootId) : undefined;
-    if (!next || seen.has(next) || canonical(next.surface, true) !== played) break;
+    if (!next || seen.has(next) || canonical(withoutScriptedMarker(next.surface)) !== played) break;
     seen.add(next);
     root = next;
   }
@@ -593,20 +597,18 @@ export function acceptedExampleEntry(input: {
 
 /**
  * Canonical JSON for comparing surfaces: key order and undefined values do
- * not matter. With `stripMarkers`, the scripted refinement marker that
- * scripted mode APPENDS to the first text node (" (refined)", " (refined N)")
- * is removed from the end of strings, and a top-level `id` that scripted
- * mode set to "refined"/"refined N" (a surface with no text node) is ignored.
+ * not matter; every value is compared exactly. The replay comparisons first
+ * remove what scripted refinement writes, and only that (`withoutScriptedMarker`,
+ * scripted-marker.ts); model context compares exactly (example-source.ts).
  */
-function canonical(value: unknown, stripMarkers = false, top = true): string {
-  if (Array.isArray(value)) return `[${value.map((v) => canonical(v, stripMarkers, false)).join(",")}]`;
+function canonical(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map((v) => canonical(v)).join(",")}]`;
   if (value && typeof value === "object") {
     const entries = Object.entries(value as Record<string, unknown>)
-      .filter(([k, v]) => v !== undefined && !(stripMarkers && top && k === "id" && typeof v === "string" && /^refined(?: \d+)?$/.test(v)))
+      .filter(([, v]) => v !== undefined)
       .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
-    return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${canonical(v, stripMarkers, false)}`).join(",")}}`;
+    return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${canonical(v)}`).join(",")}}`;
   }
-  if (typeof value === "string" && stripMarkers) return JSON.stringify(value.replace(/ \(refined(?: \d+)?\)$/, ""));
   return JSON.stringify(value);
 }
 
@@ -632,8 +634,10 @@ export function existingExampleFor<E extends { id?: unknown; intent?: unknown; s
  * Before the replay fix, accepting a scripted build saved a copy of an
  * existing example under the typed request. Such an entry is recognisable
  * without guessing at wording. All of these hold:
- * - its surface, with scripted-refinement markers removed, is canonically
- *   identical to an EARLIER example of the same purpose;
+ * - its surface, without what scripted refinement writes (its marker on the
+ *   first text, or the top-level id of a surface with no text; C-A1-1, the same
+ *   narrowed comparison the replay walk uses), is canonically identical to an
+ *   EARLIER example of the same purpose;
  * - it carries Build's accept signature: an id Build minted (`ex.chat-N`),
  *   or a prompt that begins with its name (Build records the goal as both);
  * - its prompt differs from that earlier example's.
@@ -662,7 +666,7 @@ export function findProbableReplays(
     const source = exampleSourceOf(example as Record<string, unknown>);
     // A1 (SP-4): a deliberate copy of an example is neither a replay nor a source of one.
     if (source?.kind === "example-copy") continue;
-    const key = canonical(example.surface, true);
+    const key = canonical(withoutScriptedMarker(example.surface));
     if (!base.has(example.id)) {
       const earlier = seen.find((s) => s.intent === example.intent && s.key === key);
       if (earlier) {

@@ -43,6 +43,7 @@ import {
   finding,
   projectEmit,
   scriptedReplaySource,
+  markScriptedRefinement,
   EXAMPLE_SOURCE,
   exampleSourceProblems,
   contractForModel,
@@ -432,25 +433,6 @@ function parseConversation(raw: unknown): ConversationTurn[] | undefined {
   return raw as ConversationTurn[];
 }
 
-/** Deep-walk a surface and return the first node carrying visible text. */
-function firstTextNode(node: unknown): { text: string } | null {
-  if (!node || typeof node !== "object") return null;
-  const record = node as Record<string, unknown>;
-  if (typeof record.text === "string") return record as { text: string };
-  for (const value of Object.values(record)) {
-    if (Array.isArray(value)) {
-      for (const child of value) {
-        const found = firstTextNode(child);
-        if (found) return found;
-      }
-    } else if (value && typeof value === "object") {
-      const found = firstTextNode(value);
-      if (found) return found;
-    }
-  }
-  return null;
-}
-
 /**
  * Scripted mode is the deterministic zero-model twin of a real chat run:
  *  - a FRESH run scripts a contract-derived S2 violation first, then the
@@ -469,20 +451,7 @@ function scriptedRunAdapter(example: { surface: unknown }, conversation: Convers
     if (priorRaw) {
       try {
         const refined = JSON.parse(priorRaw) as Record<string, unknown>;
-        const textNode = firstTextNode(refined);
-        if (textNode) {
-          // MONOTONIC, never idempotent: successive refinements must each
-          // produce a genuinely different surface, or the twin would report
-          // a byte-identical no-op as a successful refinement (#43).
-          const existing = /^(.*?)(?: \(refined(?: (\d+))?\))$/.exec(textNode.text);
-          const base = existing ? existing[1] : textNode.text;
-          const next = existing ? Number(existing[2] ?? 1) + 1 : 1;
-          textNode.text = next === 1 ? `${base} (refined)` : `${base} (refined ${next})`;
-        } else {
-          const previous = /^refined(?: (\d+))?$/.exec(String((refined as { id?: string }).id ?? ""));
-          const next = previous ? Number(previous[1] ?? 1) + 1 : 1;
-          (refined as { id?: string }).id = next === 1 ? "refined" : `refined ${next}`;
-        }
+        markScriptedRefinement(refined);
         // Three entries so a refinement can survive bounded repair too — a
         // refinement run must never die with a script-exhaustion error.
         return new ScriptedAdapter([{ output: refined }, { output: refined }, { output: refined }]);

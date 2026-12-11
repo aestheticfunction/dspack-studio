@@ -106,6 +106,7 @@ export {
   type ExampleSourceRead,
   type SourceSystem,
 } from "./example-source";
+export { firstTextNode, markScriptedRefinement, withoutScriptedMarker } from "./scripted-marker";
 export {
   buildPlanRequest,
   planSchema,
