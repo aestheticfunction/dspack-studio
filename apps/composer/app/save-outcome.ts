@@ -69,7 +69,8 @@ export interface UnconfirmedSave {
   /** Show what the project holds, whatever the verdict. */
   adopt: (persisted: ConnectPayload) => void;
   /** Runs once the save is found to have landed (for example, to retire the decided row). */
-  onConfirmed?: () => void | Promise<void>;
+  /** Returns what the confirmation adds, if anything (A1, C-A1-2: the source record was not kept). */
+  onConfirmed?: () => void | string | Promise<void | string>;
 }
 
 /** The outcome a caller acts on. Only `saved: true` may be described as done. */

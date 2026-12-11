@@ -33,6 +33,10 @@
  * mere presence. And a change of place (into a Keep bar, out of one, into another) draws the toast anew: the old node's
  * hover is gone with it, and no leave would ever come for it, so the hover hold ends there, and focus holds it only if
  * focus is still in it. Before this a notice drawn docked for one frame under the pointer, then floating, stayed for good.
+ *
+ * **A1, C-A1-2: a save whose source record the connected agent did not keep.** The save is an ordinary confirmation (the
+ * toast); the loss is a warning of its own beside the notices, said whole, never shortened to its first sentence, never
+ * expiring, and said again for each save that loses the record. It takes no focus, and stays until dismissed.
  */
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -87,7 +91,7 @@ function headline(text: string, kind: NoticeKind | null) {
 }
 
 export function Notices({ left, departures, view }: NoticesProps) {
-  const { notice, noticeKind, noticeSubject, dismissNotice, activeProject } = useComposer();
+  const { notice, noticeKind, noticeSubject, dismissNotice, activeProject, sourceWarning, dismissSourceWarning } = useComposer();
   // Failures another notice replaced before they were dismissed, oldest first.
   const [held, setHeld] = useState<readonly Held[]>([]);
   const previous = useRef<Held | null>(null);
@@ -131,11 +135,13 @@ export function Notices({ left, departures, view }: NoticesProps) {
     // V4.1: the project's "Opened …" notice is not repeated above the Compositions gallery.
     stays = <Stay text={current} kind={noticeKind} onDismiss={dismissNotice} />;
   }
-  if (shownHeld.length === 0 && !stays) return toast;
+  const warning = sourceWarning ? <SourceWarning key={sourceWarning.id} text={sourceWarning.text} onDismiss={dismissSourceWarning} /> : null;
+  if (shownHeld.length === 0 && !stays && !warning) return toast;
   return (
     <>
       <div className="nt-wrap">
         <style>{NOTICE_CSS}</style>
+        {warning}
         {shownHeld.map((h) => (
           <Stay key={h.text} text={h.text} kind={h.kind} onDismiss={() => release(h.text)} />
         ))}
@@ -156,6 +162,20 @@ function Stay({ text, kind, onDismiss }: { text: string; kind: NoticeKind | null
           Dismiss
         </button>
       )}
+    </div>
+  );
+}
+
+/** A1, C-A1-2: the provenance warning. A status (polite), not an alert: the screen was saved; nothing failed. */
+function SourceWarning({ text, onDismiss }: { text: string; onDismiss: () => void }) {
+  return (
+    <div className="nt nt--warning" data-testid="notice-source-warning" data-kind="warning" role="status" aria-live="polite">
+      <p className="nt__text" data-testid="notice-source-warning-text">
+        {text}
+      </p>
+      <button type="button" className="nt__dismiss" onClick={onDismiss} aria-label={`Dismiss: ${text.slice(0, 77)}…`}>
+        Dismiss
+      </button>
     </div>
   );
 }
@@ -283,6 +303,7 @@ const NOTICE_CSS = `
 .nt-wrap { display: grid; gap: 8px; max-width: var(--maxw, 1180px); margin: 0 auto; padding: 12px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
 .nt { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; line-height: 1.45; color: var(--fg-body); border: 1px solid var(--line); border-radius: 6px; padding: 8px 8px 8px 12px; background: var(--bg-1); }
 .nt--failure { border-color: color-mix(in srgb, var(--warn) 55%, var(--line)); }
+.nt--warning { border-color: color-mix(in srgb, var(--warn) 55%, var(--line)); }
 .nt--progress { color: var(--fg-dim); padding-right: 12px; }
 .nt__text { margin: 6px 0; flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
 .nt__dismiss { flex: none; min-height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--fg-body); font: inherit; cursor: pointer; }
