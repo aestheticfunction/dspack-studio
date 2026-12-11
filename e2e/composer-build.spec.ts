@@ -275,6 +275,117 @@ test("A1: when the dropping agent's answer is lost, reading the project back sti
   await expect(notice).not.toContainText(/changed meanwhile|not saved/i);
 });
 
+/**
+ * C-A1-2 (the targeted review of 0256a79, section 4): the warning must reach a sighted designer where they are. In the
+ * default build that is the turn's own "Saved as …" line, which is in view and takes focus when Keep is pressed; the
+ * notice at the top of the page may be more than a window above it. Visibility is asserted in the viewport, not by
+ * the text being somewhere in the page.
+ */
+async function dropSourceRecord(page: Page, options: { loseAnswer?: boolean } = {}) {
+  await page.route("**/project/save-example", async (route) => {
+    const body = route.request().postDataJSON() as Record<string, any>;
+    if (body.example) delete body.example["x-source"];
+    if (options.loseAnswer) {
+      await route.fetch({ postData: JSON.stringify(body) });
+      await route.abort("failed");
+      return;
+    }
+    await route.continue({ postData: JSON.stringify(body) });
+  });
+}
+
+/** No visible control on the page lies under `box`, except those inside `own`. */
+async function coversNoControl(page: Page, testId: string) {
+  const covered = await page.evaluate((id) => {
+    const own = document.querySelector(`[data-testid="${id}"]`);
+    if (!own) return ["(the warning is missing)"];
+    const a = own.getBoundingClientRect();
+    const out: string[] = [];
+    for (const el of document.querySelectorAll("button, a[href], input, select, textarea, [tabindex]:not([tabindex='-1'])")) {
+      if (own.contains(el) || el.contains(own)) continue;
+      const b = el.getBoundingClientRect();
+      if (b.width === 0 || b.height === 0) continue;
+      if (b.left < a.right && a.left < b.right && b.top < a.bottom && a.top < b.bottom) out.push((el.textContent || el.getAttribute("aria-label") || el.tagName).trim().slice(0, 40));
+    }
+    return out;
+  }, testId);
+  expect(covered).toEqual([]);
+}
+
+for (const size of [{ width: 1440, height: 900, name: "desktop" }, { width: 390, height: 844, name: "phone" }]) {
+  test(`C-A1-2: default build, ${size.name}: the warning is on the turn's own Saved line, in view, with focus on that line`, async ({ page }) => {
+    await page.setViewportSize({ width: size.width, height: size.height });
+    await ready(page);
+    await dropSourceRecord(page);
+    await keepRefinedReplay(page);
+
+    const line = page.getByTestId("build-accepted-2");
+    await expect(line).toBeFocused();
+    await expect(line).toContainText(/Saved as “.+\(demo replay\)”/);
+    const warning = page.getByTestId("build-source-not-retained-2");
+    await expect(warning).toHaveText(NOT_RETAINED);
+    await expect(warning).toBeInViewport({ ratio: 1 });
+    // The save and the loss are said apart: the save first, in its own words, then the warning.
+    await expect(line).not.toContainText(/not saved|failed|refused/i);
+    await coversNoControl(page, "build-source-not-retained-2");
+    // The polite notice still carries it, as before, for a screen reader.
+    await expect(page.getByTestId("notice")).toContainText(NOT_RETAINED);
+  });
+}
+
+test("C-A1-2: default build: a compatible agent keeps the record, and no warning is shown on the line or in the notice", async ({ page }) => {
+  await ready(page);
+  await keepRefinedReplay(page);
+  await expect(page.getByTestId("build-accepted-2")).toBeFocused();
+  await expect(page.getByTestId("build-source-not-retained-2")).toHaveCount(0);
+  await expect(page.getByTestId("build-accepted-2")).not.toContainText("did not retain");
+  await expect(page.getByTestId("notice")).not.toContainText("did not retain");
+});
+
+test("C-A1-2: default build: each save that genuinely loses the record says so on its own line", async ({ page }) => {
+  const project = await ready(page);
+  await dropSourceRecord(page);
+  await keepRefinedReplay(page);
+  await expect(page.getByTestId("build-source-not-retained-2")).toHaveText(NOT_RETAINED);
+
+  await runScripted(page, "another deployment status screen");
+  await scriptedEdit(page, 4);
+  await page.getByTestId("build-accept-4").click();
+  await expect(page.getByTestId("build-accepted-4")).toContainText(/ex\.chat-\d+/);
+  await expect(page.getByTestId("build-accepted-4")).toBeFocused();
+  const second = page.getByTestId("build-source-not-retained-4");
+  await expect(second).toHaveText(NOT_RETAINED);
+  await expect(second).toBeInViewport({ ratio: 1 });
+  await expect(page.getByTestId("build-source-not-retained-2")).toHaveText(NOT_RETAINED);
+  const kept = project.contract().examples.filter((e: any) => /^ex\.chat-\d+$/.test(e.id));
+  expect(kept).toHaveLength(2);
+  expect(kept.every((e: any) => e["x-source"] === undefined)).toBe(true);
+});
+
+test("C-A1-2: default build: Check what was saved confirms the save and says the source information was not retained", async ({ page }) => {
+  const project = await ready(page);
+  await dropSourceRecord(page, { loseAnswer: true });
+  // The answer is lost and the project cannot be read back yet: saves pause until Composer checks.
+  await page.route("**/project/connect", (route) => route.abort("failed"));
+  await runScripted(page, "a deployment status screen");
+  await scriptedEdit(page);
+  await page.getByTestId("build-accept-2").click();
+  const unconfirmed = page.getByTestId("decision-unconfirmed");
+  await expect(unconfirmed).toBeVisible();
+
+  await page.unroute("**/project/connect");
+  await unconfirmed.getByRole("button", { name: "Check what was saved" }).click();
+  await expect(unconfirmed).toHaveCount(0);
+  const notice = page.getByTestId("notice");
+  await expect(notice).toContainText(/Checked: accepting 'ex\.chat-\d+' was saved\./);
+  await expect(notice).toContainText(NOT_RETAINED);
+  await expect(notice).not.toContainText(/not saved|changed while saving/i);
+  await expect(page.getByTestId("build-source-not-retained-2")).toHaveText(NOT_RETAINED);
+  const kept = project.contract().examples.filter((e: any) => /^ex\.chat-\d+$/.test(e.id));
+  expect(kept).toHaveLength(1);
+  expect(kept[0]["x-source"]).toBeUndefined();
+});
+
 test("an ask beyond the approved vocabulary is a named gap, never silently invented", async ({ page }) => {
   const project = await ready(page);
   // Make the scripted violation stand: cut the repair budget by deleting the

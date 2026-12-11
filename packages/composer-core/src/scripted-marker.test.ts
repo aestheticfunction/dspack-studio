@@ -27,6 +27,18 @@ describe("C-A1-1: where scripted refinement writes", () => {
     expect(s.root.children.map((c) => c.text)).toEqual(["Choose a plan (refined 3)", "Continue"]);
   });
 
+  it("N-1: numbers refinements the same way when the first text holds a line break", () => {
+    // The targeted review of 0256a79 (N-1): each adapter's own walk, before C-A1-1, did not see a marker after a line
+    // break, so a second refinement gave "… (refined) (refined)". The shared walk numbers it, and removes it the same way.
+    const s = { root: { children: [{ text: "Status\nAll systems" }, { text: "Continue" }] } };
+    markScriptedRefinement(s);
+    markScriptedRefinement(s);
+    expect(s.root.children.map((c) => c.text)).toEqual(["Status\nAll systems (refined 2)", "Continue"]);
+    markScriptedRefinement(s);
+    expect(s.root.children[0].text).toBe("Status\nAll systems (refined 3)");
+    expect(withoutScriptedMarker(s)).toEqual({ root: { children: [{ text: "Status\nAll systems" }, { text: "Continue" }] } });
+  });
+
   it("marks the top-level id only when the surface has no text", () => {
     const bare: Record<string, unknown> = { id: "orig", root: { component: "divider" } };
     markScriptedRefinement(bare);
