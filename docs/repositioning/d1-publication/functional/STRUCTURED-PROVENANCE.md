@@ -20,6 +20,11 @@ The owner approved the direction at V6b's review
 
 It was scheduled after V6 and before the conversion and save and restore, and does not block anything already merged.
 
+**Corrected after implementation.** Where the work found this page wrong or too broad, the text below says so in place
+("Corrected at A1"), and [A1.md](A1.md) gives the evidence: the older editor's Duplicate (sections 1.1, 3.1, 8), the
+replay walk (sections 1 and 3.2), the Inspector's wording (section 3.2), the model-context rule (section 4), and the
+older builds now exercised (section 1.1).
+
 ---
 
 ## 1. What is wrong today
@@ -35,7 +40,7 @@ items marked *review* were also reproduced in V6b's review.
 | 2 | **Only the example's id is recorded.** No name, no design-system version. If the example is renamed or removed, the Inspector's "From the … example" line disappears without a word | `journeys/inspector.tsx:84` resolves the id against today's screens | *Review* |
 | 3 | **The description is not the designer's.** The schema defines it as "What the example shows and why it is correct"; the replay sentence is neither | dspack-spec 0.4.4, `exampleEntry` | *Review* |
 | 4 | **A copy is reported as a kept replay** by the example-integrity report | `findProbableReplays` (`composer-core/src/build.ts:639`) | *Review*; not shown in the interface today |
-| 5 | **A demo replay can play a changed copy under the example's name.** A replay plays the *last* example of a purpose, which after Make it my screen is the copy, then follows the copy's description back and names the original example. If the designer has changed the copy, the replay shows their screen labelled as the design system's example | `scriptedReplaySource` (`build.ts:474`), used by `hosted-build.ts:467`, `state.tsx:385`, `build-starters.ts:77`, `blocks-runtime.ts:360` and the agent's `project.ts:522` | **New at this checkpoint, from reading the code; not yet reproduced in a browser.** Test 7 below makes it a failing-first test |
+| 5 | **A demo replay can play a changed copy under the example's name.** A replay plays the *last* example of a purpose, which after Make it my screen is the copy, then follows the copy's description back and names the original example. If the designer has changed the copy, the replay shows their screen labelled as the design system's example | `scriptedReplaySource` (`build.ts:474`), used by `hosted-build.ts:467`, `state.tsx:385`, `build-starters.ts:77`, `blocks-runtime.ts:360` and the agent's `project.ts:522` | **New at this checkpoint, from reading the code.** Corrected at A1: reproduced in the **default build**, through a kept replay edited in Surfaces, so SP-4 alone does not close it ([A1.md](A1.md), section 3) |
 | 6 | **Copies and kept replays cannot be told apart**, so nothing can treat a deliberate copy differently | Both write the same sentence | *Review* |
 
 ### 1.1 How the older writers actually behave
@@ -45,12 +50,12 @@ The owner asked for this to be verified, not assumed. Read at `e3160cf`:
 | Writer | Behaviour with an extra `x-source` on an example | Verified how |
 |---|---|---|
 | **The agent's `/project/save-example`** (connected Build Keep) | **Drops it.** `exampleEntry` (`apps/agent/src/project.ts:748`) rebuilds the entry from `id`, `intent`, `name`, `prompt`, `description` and `surface` only. Its retry check compares that rebuilt entry, and Composer rebuilds the same fields to predict it (`state.tsx`, "The example exactly as the agent writes it"), so both must change together | Code |
-| **The older surface editor** (the default build's Scenarios editor, also reached from a screen's Edit in the experimental shell) | **Drops it when that example is saved.** `save()` in `app/views/scenario-view.tsx` rebuilds the entry from its form's fields and the surface. Other examples in the same document are untouched. Its Duplicate copies the description, so duplicating a legacy copy today also duplicates its "demo replay of" sentence | Code |
+| **The older surface editor** (the default build's Scenarios editor, also reached from a screen's Edit in the experimental shell) | **Drops it when that example is saved.** `save()` in `app/views/scenario-view.tsx` rebuilds the entry from its form's fields and the surface. Other examples in the same document are untouched. *Corrected at A1:* this page said its Duplicate copies a legacy sentence. The editor's only copy action is on reference rows, which never carry a source, so that cannot happen | Code; exercised against an `e3160cf` build ([A1.md](A1.md), section 6) |
 | **The agent's `/project/save`** (whole-document saves, such as Make it my screen when connected) | Keeps it. The document is checked by `documentReport` against the specification's schema, which allows `^x-` keys on an example, and written whole | Code; a regression test below |
 | **Browser storage** (`saveExamplesDelta`, `loadExamplesDelta`, `examplesDelta` in `app/projects.ts`) | Keeps it. Whole entries are serialized | Code; covered by the reload test |
 | **Project export and import** | Expected to keep it: the export writes the merged contract and import copies example entries whole (`projects.ts`). Not yet exercised with an `x-` key | A round-trip test below |
 | **dspack-gen 0.5.0** (model context) | Ignores it. Few-shot pairs use `prompt ?? description ?? id` and the surface; no `x-` key reaches a model | Code (`dist/core/compiler.js`) |
-| **An older Composer bundle or agent** reading a newer project | Ignores the key, as the specification requires; it would show a copy as an ordinary screen with no source line. Only possible through a file exported from a newer version | Specification; not tested (no older build is in use) |
+| **An older Composer bundle or agent** reading a newer project | Ignores the key, as the specification requires; it shows a copy as an ordinary screen with no source line. Only possible through a file exported from a newer version | *Corrected at A1:* exercised with real `e3160cf` builds. The older agent's `save-example` drops the record and accepts a malformed one; the older Surfaces editor drops the record of the entry it saves ([A1.md](A1.md), section 6) |
 
 So the review's statement that "existing entries pass through a save untouched" holds for entries a writer does not
 touch, but **two writers drop the key from the entry they write.** Both are in scope.
@@ -109,14 +114,14 @@ came from; it is not approval standing, and nothing about approval, eligibility,
 | **Make it my screen** (`journeys/example.tsx`, `makeMine`) | Writes `x-source` with `kind: "example-copy"`; **no replay sentence** in the description, which starts empty and is the designer's | Experimental only, as today |
 | **Build's Keep of a demo replay** (`acceptedExampleEntry`, the replay case; `state.tsx` for the browser and connected paths) | Writes `x-source` with `kind: "example-replay"` and the root's id and name; **stops writing** the sentence into the description (SP-3). A model's refinement of a replay is unchanged (SP-5) | **Shared**: the default build writes it too (SP-1) |
 | **The agent's `/project/save-example`** | `exampleEntry` carries a well-formed `x-source` and refuses a malformed one with a finding; the retry check includes it; Composer's prediction of the stored entry includes it | Shared (the agent) |
-| **The older surface editor** (`scenario-view.tsx`, `save()`) | Keeps the edited entry's `x-source` when it saves that entry. Its Duplicate does not carry it: a duplicate is a new screen of the designer's (SP-6) | **Shared**: the default build |
+| **The older surface editor** (`scenario-view.tsx`, `save()`) | Keeps the edited entry's `x-source` when it saves that entry, verbatim. A copy started from a reference row gets none: it is a new screen of the designer's (SP-6) | **Shared**: the default build |
 
 ### 3.2 Readers
 
 | Reader | Change |
 |---|---|
-| **The screen Inspector** (`journeys/inspector.tsx`) | Reads `exampleSourceOf` first, then the legacy sentence. With a structured source it names the example and the design system **from the record**, so the line stays when the example is renamed or removed, and says so then ("no longer in shadcn/ui 3.2.0"). Copies say "Made from …"; kept replays "Kept from a demo replay of …" |
-| **`scriptedReplaySource`** | Chooses the last example of the purpose that is **not an `example-copy`** to play, so a replay never plays a designer's screen under the example's name (problem 5). Following a replay back to its root reads `x-source` first, then the sentence |
+| **The screen Inspector** (`journeys/inspector.tsx`) | Reads `exampleSourceOf` first, then the legacy sentence. With a structured source it names the example and the design system **from the record**, so the line stays when the example is renamed or removed, and says so then. *Corrected at A1* to the built wording: "(now “…”)" for a rename; "…, which is no longer in this project." for a removal; and "It differs from that example now." whenever the surfaces differ. Copies say "Made from …"; kept replays "Kept from a demo replay of …" |
+| **`scriptedReplaySource`** | Chooses the last example of the purpose that is **not an `example-copy`** to play. Following a replay back to its root reads `x-source` first, then the sentence. *Corrected at A1:* it follows a source only while that source's surface is the one played, apart from the scripted marker (" (refined)", " (refined N)"), so a kept replay a designer changed is played under its own name (problem 5); see [A1.md](A1.md), section 4, A-1 |
 | **`existingExampleFor`** (Build's "already in your project as …", `unkept.ts`, `build-view.tsx`) | Ignores `example-copy` entries, so a deliberate copy never makes Build say a replay is already kept as the designer's screen (SP-4) |
 | **`findProbableReplays`** | Reports `example-replay` and legacy entries as before; never reports an `example-copy` |
 | **Model context** (new helper, section 4) | Leaves out unchanged copies and kept replays |
@@ -139,6 +144,11 @@ example is in the same contract under the same purpose, and their surfaces are c
 markers (" (refined)") are removed, the comparison `findProbableReplays` already uses. Anything else, including any
 change a designer made to a copy, is sent. No judgement of whether a change is "meaningful" is attempted: a changed
 copy is new material.
+
+*Corrected at A1 (narrower):* the built rule compares the exact few-shot pair the model reads (the intent, the user
+turn `prompt ?? description ?? id`, and the surface as canonical JSON) and removes no marker. A kept replay, which
+always carries the scripted marker, is therefore still sent, as it was before A1. Applied through `contractForModel`
+at `hosted-build.ts`, `blocks-runtime.ts` and the agent's two calls ([A1.md](A1.md), section 7).
 
 **What this does not change:** dspack-gen (no release), the contract as stored, the order of the examples that are
 sent, or the scripted replay, which reads examples directly and is covered by section 3.2.
@@ -213,7 +223,7 @@ Each is written against `main` first, and the ones marked **fails today** must f
 | SP-3 | Stop writing the replay sentence into descriptions; read it as a fallback indefinitely; do not rewrite old records | Adopt. Old copies and replays cannot be told apart, so a rewrite would have to guess |
 | SP-4 | Replay lookups ignore `example-copy` entries (`scriptedReplaySource`, `existingExampleFor`, `findProbableReplays`) | Adopt |
 | SP-5 | A model's refinement of a demo replay gets no `x-source`; its existing description sentence stays. It is a model's new material, not a copy or a replay | Adopt. A third kind can come with the conversion if it needs one |
-| SP-6 | The older editor keeps an entry's `x-source`; its Duplicate does not carry it | Adopt |
+| SP-6 | The older editor keeps an entry's `x-source`; a copy from a reference row gets none (*corrected at A1*: the editor has no Duplicate of a project entry) | Adopt |
 
 **Size.** Roughly: one core module with its tests, the agent's writer, two Composer writers, four readers and one
 helper at three call sites. One pull request, one exact-head CI run, then the production check. Independent review is
