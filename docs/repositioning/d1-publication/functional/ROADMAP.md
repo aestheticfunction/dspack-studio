@@ -75,10 +75,11 @@ Three things the earlier roadmap did not account for. Each was read in the code 
 | # | Step | What it delivers | Depends on | Production | Planned in |
 |---|---|---|---|---|---|
 | **A1** | **Structured provenance** | `x-source` on example entries: copies and kept replays told apart, the source kept through every writer, unchanged copies not sent twice as model context | Nothing new | **Yes, small**: shared `composer-core` and the agent change what a kept replay stores; nothing visible changes in the default build (decision SP-1), apart from problem 5's correction | [STRUCTURED-PROVENANCE.md](STRUCTURED-PROVENANCE.md); as built, [A1.md](A1.md) |
-| **A2** | **F2, button emphasis**, and the renderer fidelity it carries | Six variants, declared destructive confirms, triggers' own emphasis, visible focus; one emitter release and its toolchain transition | The owner's approval of the design and the emitter release; **the authority's toolchain pin named in its authorization** (F2-T3) | **Yes.** The default build's shadcn/ui buttons change | [../f2/F2.md](../f2/F2.md) |
+| **A2** | **F2, button emphasis**, and the renderer fidelity it carries | Six variants, declared destructive confirms, triggers' own emphasis, visible focus; one emitter release and its toolchain transition | The owner's approval of the design and the emitter release; **the authority's toolchain pin named in its authorization** (F2-T3) | **Yes.** The default build's shadcn/ui buttons change | [../f2/F2.md](../f2/F2.md); implementation plan, [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), with the Badge correction as A2-0 if the owner places it so (decision F2-B) |
 | **A3** | **The screen-to-composition conversion**, first cut | "Make a composition from this screen…" in a screen's Reuse section, with its honest report and device provenance record | A1 (a copied example's source is read through it); A2 (the rendering it converts, and the release difference it is tested against) | No. Experimental | [../v5/CONVERSION.md](../v5/CONVERSION.md) |
 | **A4** | **Data fields in compositions** (new) | Declare a typed data field on a draft, bind text to it, give the example data a value; so a converted composition can be filled by an agent | A3 (its main source of drafts with no data). Useful without it for blank compositions | No. Experimental | Section 2.3 |
 | **A5** | **An own project's Agents view** (new; N-9) | The smallest credible version: what an agent could use now and why not, and "Try it as an agent would" on one composition, simulated on this device | A3 and A4 for its value; the existing discovery, eligibility and governed host | No. Experimental | [PROJECT-AGENTS.md](PROJECT-AGENTS.md), option P1 |
+| *(candidate)* | **P4, model-driven selection and filling** | A model chooses and fills one eligible composition from a designer's request, simulated on this device: eligible exact versions only, validated declared data, the governed host; nothing published or executed, no tools, no commitments | A5 (P1); A7's model-access decision (FR-7) | No. Experimental | Section 7.3. **Not authorized and not yet a prerequisite**: evaluated after A5 and A7, then decided |
 | **A6** | **Save and restore** a project with its compositions | One additive `compositions` section on format 0.1; restore as a new project; no approval transferred | A1 and A3 (their provenance travels as provenance); A2 (a real release difference to test). **A6a**, the default build's "this file has compositions" notice, ships one release earlier | **A6a: yes, small** | [../pilot-a/SAVE-AND-RESTORE.md](../pilot-a/SAVE-AND-RESTORE.md) |
 | **A7** | **Model access for Pilot A** | The owner's decision on how participants reach a model (section 2.4); implementation only if the chosen option needs it | Nothing in A1 to A6 waits for it | Depends on the option | Section 2.4 |
 | **A8** | **Readiness verification on real devices** | The Safari script in Safari on macOS, the VoiceOver script with VoiceOver, the iOS section on a real iPhone, each recorded by a person; the storage observations recorded over days | A1 to A6 built, so the checks cover what participants will use | No | The two scripts |
@@ -198,6 +199,8 @@ flowchart LR
   A2["A2 · F2"] --> A3
   A3 --> A4["A4 · Data fields"]
   A4 --> A5["A5 · Own project's Agents"]
+  A5 -.-> P4["P4 · Model-driven simulation (candidate)"]
+  A7 -.-> P4
   A1 --> A6["A6 · Save and restore"]
   A2 --> A6
   A3 --> A6
@@ -281,11 +284,24 @@ only, validated declared data, the existing governed host; nothing published or 
 P1 never implies autonomous selection. P4 is not authorized and not yet a Pilot A prerequisite. The full project
 Playground and designer-authored tasks stay in Track B (B0).
 
+### 7.4 The owner's decisions at A1's provisional acceptance
+
+A1 was provisionally accepted at `14af99f`, subject to focused independent acceptance, and is not merged before it.
+
+| | Decision |
+|---|---|
+| A-1 | **Retained** for unchanged scripted replays: no stacked "(demo replay)" suffixes and no other change to the default build's experience. **Its scope goes to the independent review:** the exception must cover the actual scripted transformation (the first text node, or the top-level `id` of a surface with no text), not any designer text that ends in " (refined)" or " (refined N)". No correction is pushed before the reviewer establishes whether this is a real attribution defect |
+| A-2 | **Accepted**: model context leaves out an example only when its few-shot pair is exactly its source's |
+| Older writers | The documented limitations, and no automatic legacy migration, **accepted** |
+| F2 | Its implementation plan is prepared during the review ([../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md)). Nothing implemented, released, changed in the contracts or moved in the authority's pins |
+| P4 | Stays visible here (section 7.3, and its candidate row in section 2.1) |
+
 **Needed later**, before the step named:
 
 | # | Decision | Before |
 |---|---|---|
 | FR-7 | Model access for Pilot A (section 2.4) | A9; and before P4 is evaluated (section 7.3) |
+| F2-B | The Badge correction: its own PR (A2-0) before F2, recommended, or F2's first commit ([../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), section 3) | A2 |
 | FR-8 | Who runs the Safari, VoiceOver and iOS scripts, on which devices; and whether participants will use Windows, which would add NVDA | A8 |
 | PA-1 to PA-4 | Save and restore's own decisions ([../pilot-a/SAVE-AND-RESTORE.md](../pilot-a/SAVE-AND-RESTORE.md), section 7) | A6 |
 | C5c-D1 to D12 | C5c's architectural decisions (#176) | C1; **not** Pilot A |
