@@ -1,0 +1,12 @@
+
+== A. keep a short draft; pointer left on Keep
+   c61a24b: 0.0 s moved “Kept “Settings for not…” → 6.1 s (gone)
+   69183f4: 0.0 s moved “Kept “Settings for not…” → STILL SHOWN at 16 s
+
+== B. two drafts; keep the short one; then show the tall one
+   c61a24b: 0.0 s moved “Kept “Settings for not…” → 1.5 s docked “Kept “Settings for not…” → 6.0 s (gone)
+   69183f4: 0.0 s moved “Kept “Settings for not…” → 1.5 s docked “Kept “Settings for not…” → STILL SHOWN at 16 s
+
+== C. two drafts; keep the tall one; then show the short one, pointer resting where its bar will be
+   c61a24b: 0.0 s moved “Kept “Expense form”. I…” → 1.6 s docked “Kept “Expense form”. I…” → 6.1 s (gone)
+   69183f4: 0.0 s moved “Kept “Expense form”. I…” → 1.6 s docked “Kept “Expense form”. I…” → 6.1 s (gone)

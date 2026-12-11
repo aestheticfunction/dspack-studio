@@ -1,0 +1,8 @@
+
+== G. Tab into the notice's button: held; Escape: gone, focus back
+   c61a24b: button “Project details” focused for 8 s: still shown; after Escape: gone; focus before bw-title <h1> "G" top=70 bottom=91 vh=90 | after bw-title <h1> "G" top=70 bottom=91 vh=90
+   69183f4: button “Project details” focused for 8 s: still shown; after Escape: gone; focus before bw-title <h1> "G" top=70 bottom=91 vh=90 | after bw-title <h1> "G" top=70 bottom=91 vh=90
+
+== H. focus in the notice, then focus moved away: it leaves
+   c61a24b: focused 7 s: still shown; after focus left: gone after 5.9 s
+   69183f4: focused 7 s: still shown; after focus left: gone after 5.9 s

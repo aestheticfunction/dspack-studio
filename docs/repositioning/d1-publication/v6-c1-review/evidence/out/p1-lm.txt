@@ -1,0 +1,8 @@
+
+== L. pointer on a docked notice; a kept screen is then chosen by keyboard, so the bar goes and the same notice floats
+   c61a24b: hovered while docked, then: 0.0 s moved “Kept “Settings for not…” → 5.9 s (gone)
+   69183f4: hovered while docked, then: 0.0 s moved “Kept “Settings for not…” → STILL SHOWN at 18 s
+
+== M. pointer on a docked notice; another draft is then chosen by keyboard, so the same notice moves to that draft's bar
+   c61a24b: hovered while docked, then moved to the other bar (the resting pointer is over it there): 0.0 s docked “Kept “Settings for not…” → 5.5 s (gone)
+   69183f4: hovered while docked, then moved to the other bar (the resting pointer is over it there): 0.0 s docked “Kept “Settings for not…” → STILL SHOWN at 18 s

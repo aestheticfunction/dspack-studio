@@ -1,0 +1,16 @@
+
+== I. focus in the floating notice while the first draft is being made; the draft arrives and the notice docks
+      after the draft arrived: focus BODY <body> "Skip to content
+.ab-leave { position:
+   c61a24b: focus toast <button> "Project details" top=44 ; 0.0 s moved “Opened “I”…” [focus in it] → 2.2 s docked “Opened “I”…” → 5.7 s (gone)
+      after the draft arrived: focus BODY <body> "Skip to content
+.ab-leave { position:
+   69183f4: focus toast <button> "Project details" top=44 ; 0.0 s moved “Opened “I”…” [focus in it] → 2.2 s docked “Opened “I”…” → STILL SHOWN at 20 s
+
+== J. 390 touch: keep a short draft by tap
+   c61a24b: 0.0 s foot “Kept “Settings for not…” → 6.1 s (gone)
+   69183f4: 0.0 s foot “Kept “Settings for not…” → 6.1 s (gone)
+
+== K. the announcement: role, live setting and words of the Kept notice
+   c61a24b: role=status aria-live=polite words “Kept “Settings for notifications”. It is one of your screens now, and context the next build learns from.” focus in it false
+   69183f4: role=status aria-live=polite words “Kept “Settings for notifications”. It is one of your screens now, and context the next build learns from.” focus in it false

@@ -1,0 +1,11 @@
+== preserved review on the PR branch (pr185 = c61a24bd4f0c4397cb123decaf7ff253fe858a75) vs review commit 2efce6c
+files in v6-final-review at pr185: 93; at 2efce6c: 92
+diff 2efce6c..pr185 in that folder:
+ .../d1-publication/v6-final-review/PROVENANCE.md   | 124 +++++++++++++++++++++
+ 1 file changed, 124 insertions(+)
+sha256sum -c evidence/SHA256SUMS on an archive of the PR's copy: all 91 listed files OK
+
+== recovered evidence/out of earlier reviews: PR branch vs review branch (claude/af-composer-d1-critique-kt764z = 2efce6c)
+v5-final-review: pr185 19 files, review branch 19 files, differing: 0
+v6b-review: pr185 24 files, review branch 24 files, differing: 0
+v6b-m1-review: pr185 10 files, review branch 10 files, differing: 0
