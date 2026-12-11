@@ -1,0 +1,252 @@
+/**
+ * P10: the shared scripted marker at 0256a79.
+ *
+ * (a) Differential: the head's markScriptedRefinement against the code each adapter held at 14af99f (extracted
+ *     unchanged from git into old/browser.mts and old/agent.mts), over hand-picked and generated surfaces, for four
+ *     successive refinements each.
+ * (b) withoutScriptedMarker: where it removes, what it leaves, and that it never changes what it is given.
+ * (c) The replay walk and the model context on frozen stored data: nothing is written.
+ * (d) Model context stays exact: a copy that differs from its example only by the scripted marker is still sent.
+ *
+ * Run from apps/agent at the head: npx tsx <this file>
+ */
+import {
+  markScriptedRefinement,
+  withoutScriptedMarker,
+  firstTextNode,
+  scriptedReplaySource,
+  findProbableReplays,
+  examplesForModel,
+  contractForModel,
+} from "/home/user/dspack-studio/packages/composer-core/src/index.ts";
+import { oldRefine as oldBrowser } from "/tmp/claude-0/s/849537705084/scratchpad/r21/old/browser.mts";
+import { oldRefine as oldAgent } from "/tmp/claude-0/s/849537705084/scratchpad/r21/old/agent.mts";
+
+type Any = Record<string, any>;
+const clone = <T,>(v: T): T => structuredClone(v);
+const J = (v: unknown) => JSON.stringify(v);
+const freeze = <T,>(v: T): T => {
+  if (v && typeof v === "object") {
+    Object.values(v as Any).forEach(freeze);
+    Object.freeze(v);
+  }
+  return v;
+};
+
+/* ---------------- (a) differential ---------------- */
+const TEXTS = [
+  "Choose a plan",
+  "",
+  " ",
+  "Choose a plan (refined)",
+  "Choose a plan (refined 2)",
+  "Choose a plan (refined 9)",
+  "Choose a plan (refined 10)",
+  "Choose a plan (refined 0)",
+  "Choose a plan (refined 01)",
+  "Choose a plan (refined 99999999999999999999)",
+  "Choose a plan (refined) (refined)",
+  "Choose a plan (refined) ",
+  "Choose a plan(refined)",
+  "(refined)",
+  " (refined)",
+  " (refined 3)",
+  "Choose a plan (Refined)",
+  "Choose a plan (refined  2)",
+  "Choose a plan (refined -1)",
+  "Olive oil (refined) and more",
+  "Line one\nLine two",
+  "Line one\nLine two (refined)",
+  "Line one\nLine two (refined 4)",
+  "Line one (refined)\nLine two",
+  "Line one\r\nLine two (refined)",
+  "Line one Line two (refined)",
+  "Tab\there (refined)",
+  "Emoji 🌿 (refined 2)",
+];
+const withText = (t: string): Any => ({ dspackSurface: "0.1", root: { component: "card", children: [{ component: "heading", text: t }, { component: "button", text: "Continue" }] } });
+const SHAPES: Array<[string, Any]> = [
+  ...TEXTS.map((t): [string, Any] => [`first text ${J(t)}`, withText(t)]),
+  ["text on the root itself", { text: "Root", root: { component: "x", text: "Inner" } }],
+  ["first node's text is a number, a later one is a string", { root: { children: [{ component: "a", text: 5 }, { component: "b", text: "Later" }] } }],
+  ["text only inside a nested array of arrays", { root: { rows: [[{ text: "Deep" }]] } }],
+  ["key order: children before text on the same node", { root: { children: [{ text: "Child" }], text: "Parent" } }],
+  ["key order: an id-like key before the node with text", { z: { text: "Z first" }, a: { text: "A second" } }],
+  ["no text, no id", { root: { component: "divider" } }],
+  ["no text, id 'refined'", { id: "refined", root: { component: "divider" } }],
+  ["no text, id 'refined 3'", { id: "refined 3", root: { component: "divider" } }],
+  ["no text, id 'refined 0'", { id: "refined 0", root: { component: "divider" } }],
+  ["no text, id 'orig'", { id: "orig", root: { component: "divider" } }],
+  ["no text, id 5 (a number)", { id: 5, root: { component: "divider" } }],
+  ["no text, id null", { id: null, root: { component: "divider" } }],
+  ["no text, id 'Refined'", { id: "Refined", root: { component: "divider" } }],
+  ["no text, id 'refined 2 '", { id: "refined 2 ", root: { component: "divider" } }],
+  ["text is null everywhere", { root: { text: null, children: [{ text: null }] } }],
+  ["an empty object", {}],
+];
+// Generated surfaces: a small seeded generator, so the run is repeatable.
+let seed = 20261211;
+const rnd = (n: number) => {
+  seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+  return seed % n;
+};
+const WORDS = ["Save", "Plan", "Status (refined)", "Total (refined 3)", "A\nB", "A\nB (refined)", "refined", "(refined 2)", ""];
+const node = (depth: number): Any => {
+  const n: Any = {};
+  const keys = ["component", "id", "text", "label", "children", "props", "slot"].sort(() => rnd(3) - 1);
+  for (const k of keys) {
+    const roll = rnd(10);
+    if (k === "children" && depth < 3 && roll < 6) n.children = Array.from({ length: rnd(4) }, () => node(depth + 1));
+    else if (k === "props" && roll < 4) n.props = { variant: WORDS[rnd(WORDS.length)], nested: depth < 3 && rnd(2) ? node(depth + 1) : 1 };
+    else if (k === "slot" && depth < 3 && roll < 3) n.slot = node(depth + 1);
+    else if (k === "text" && roll < 4) n.text = roll === 0 ? rnd(9) : WORDS[rnd(WORDS.length)];
+    else if ((k === "id" || k === "label" || k === "component") && roll < 6) n[k] = WORDS[rnd(WORDS.length)];
+  }
+  return n;
+};
+const GENERATED: Array<[string, Any]> = Array.from({ length: 4000 }, (_, i): [string, Any] => [`generated ${i}`, { ...(rnd(4) === 0 ? { id: ["refined", "refined 2", "mine"][rnd(3)] } : {}), root: node(0) }]);
+
+function differential(set: Array<[string, Any]>, say: boolean) {
+  let same = 0;
+  const different: string[] = [];
+  let copiesDisagree = 0;
+  for (const [label, start] of set) {
+    let a = clone(start);
+    let b = clone(start);
+    let c = clone(start);
+    let equal = true;
+    const trail: string[] = [];
+    for (let g = 1; g <= 4; g++) {
+      oldBrowser(a);
+      oldAgent(b);
+      markScriptedRefinement(c);
+      if (J(a) !== J(b)) copiesDisagree++;
+      if (J(a) !== J(c)) {
+        equal = false;
+        const o = firstTextNode(a)?.text ?? `id ${J(a.id)}`;
+        const n = firstTextNode(c)?.text ?? `id ${J(c.id)}`;
+        trail.push(`generation ${g}: before the change ${J(o)}, at the head ${J(n)}`);
+        break;
+      }
+    }
+    if (equal) same++;
+    else different.push(`${label}\n         ${trail.join("\n         ")}`);
+  }
+  if (say) for (const d of different) console.log(`      DIFFERS  ${d}`);
+  return { same, different: different.length, copiesDisagree, list: different };
+}
+console.log("== (a) markScriptedRefinement against the two adapters' code at 14af99f, four refinements each");
+const hand = differential(SHAPES, true);
+console.log(`   hand-picked: ${SHAPES.length} surfaces; same ${hand.same}, different ${hand.different}; the two old copies disagreed with each other ${hand.copiesDisagree} times`);
+const gen = differential(GENERATED, false);
+const genLine = gen.list.filter((d) => !/\\n|\\r|\\u2028/.test(d)).length;
+console.log(`   generated: ${GENERATED.length} surfaces; same ${gen.same}, different ${gen.different}; of the different, ${gen.different - genLine} have a line break in the first text and ${genLine} do not`);
+if (gen.list[0]) console.log(`      an example  ${gen.list[0]}`);
+
+/* ---------------- (b) withoutScriptedMarker ---------------- */
+console.log("\n== (b) withoutScriptedMarker");
+const rows: Array<[string, Any, string]> = [
+  ["marker on the first text", withText("Choose a plan (refined 2)"), "removed there only"],
+  ["marker on the second text only", { root: { children: [{ text: "Choose a plan" }, { text: "Continue (refined)" }] } }, "kept"],
+  ["marker on both", { root: { children: [{ text: "Choose a plan (refined)" }, { text: "Continue (refined)" }] } }, "first removed, second kept"],
+  ["two markers on the first text", withText("Choose a plan (refined) (refined 2)"), "only the last removed"],
+  ["a label, a variant, a component id and a component name ending in the marker", { root: { component: "button (refined)", id: "go (refined 2)", label: "Go (refined)", props: { variant: "x (refined)" }, children: [{ text: "Title" }] } }, "all kept"],
+  ["top-level id 'refined' on a surface with text", { id: "refined", root: { text: "Title" } }, "id kept"],
+  ["top-level id 'refined 4', no text", { id: "refined 4", root: { component: "divider" } }, "id removed"],
+  ["top-level id 'mine', no text", { id: "mine", root: { component: "divider" } }, "id kept"],
+  ["a nested id 'refined', no text", { root: { id: "refined", component: "divider" } }, "kept"],
+  ["first text has a line break before the marker", withText("Line one\nLine two (refined)"), "removed"],
+  ["first text is only the marker", withText(" (refined)"), "removed, leaving an empty text"],
+];
+for (const [label, surface, expect] of rows) {
+  const frozen = freeze(clone(surface));
+  const before = J(frozen);
+  let out: unknown;
+  let threw = "";
+  try {
+    out = withoutScriptedMarker(frozen);
+  } catch (e) {
+    threw = String(e);
+  }
+  console.log(`   ${label}  [expect: ${expect}]\n      in : ${before}\n      out: ${threw || J(out)}\n      input unchanged: ${J(frozen) === before}; a separate object: ${out !== frozen}`);
+}
+for (const odd of [null, undefined, "a string (refined)", 5, [{ text: "In an array (refined)" }]] as unknown[]) console.log(`   not an object ${J(odd)} -> ${J(withoutScriptedMarker(odd))}`);
+// Inverse on what scripted refinement writes, for generated surfaces: without(mark^n(s)) equals without(s).
+let inverseHolds = 0;
+let inverseFails = 0;
+const failures: string[] = [];
+for (const [label, start] of [...SHAPES, ...GENERATED]) {
+  const s = clone(start);
+  const base = J(withoutScriptedMarker(s));
+  let ok = true;
+  for (let g = 0; g < 3; g++) {
+    markScriptedRefinement(s);
+    if (J(withoutScriptedMarker(s)) !== base) ok = false;
+  }
+  if (ok) inverseHolds++;
+  else {
+    inverseFails++;
+    if (failures.length < 6) failures.push(label);
+  }
+}
+console.log(`   after one, two and three scripted refinements, the comparison form equals the original's: ${inverseHolds} of ${inverseHolds + inverseFails}`);
+if (failures.length) console.log(`      not equal for: ${failures.join(" | ")}`);
+
+/* ---------------- (c) nothing is written while comparing ---------------- */
+console.log("\n== (c) comparing on frozen stored data");
+const INTENT = "compare-plans";
+const sample = { id: "ex.plan", intent: INTENT, name: "Plan comparison", prompt: "Compare the plans", surface: withText("Choose a plan") };
+const record = { kind: "example-replay", example: { id: "ex.plan", name: "Plan comparison" }, system: { name: "S", version: "1.0.0" } };
+const keptSurface = clone(sample.surface);
+markScriptedRefinement(keptSurface);
+const stored = freeze([sample, { id: "ex.chat-1", intent: INTENT, name: "Plan comparison (demo replay)", prompt: "Compare the plans", surface: keptSurface, "x-source": record }]);
+const snapshot = J(stored);
+try {
+  const r = scriptedReplaySource(stored as never, INTENT) as Any;
+  console.log(`   scriptedReplaySource on frozen examples: plays ${r.example.id}, named after ${r.id}; examples unchanged: ${J(stored) === snapshot}`);
+  const p = findProbableReplays(stored as never, ["ex.plan"]);
+  console.log(`   findProbableReplays on frozen examples: ${J(p)}; unchanged: ${J(stored) === snapshot}`);
+} catch (e) {
+  console.log(`   THREW on frozen data: ${e}`);
+}
+
+/* ---------------- (d) model context is exact ---------------- */
+console.log("\n== (d) model context");
+const copyRecord = { kind: "example-copy", example: { id: "ex.plan", name: "Plan comparison" }, system: { name: "S", version: "1.0.0" } };
+const copy = (surface: Any, extra: Any = {}) => ({ id: "ex.copy", intent: INTENT, name: "My plan", prompt: "Compare the plans", surface, "x-source": copyRecord, ...extra });
+const sent = (examples: Any[]) => (examplesForModel(examples as never) as Any[]).map((e) => e.id).join(", ");
+const marked = clone(sample.surface);
+markScriptedRefinement(marked);
+const laterMarked = clone(sample.surface);
+laterMarked.root.children[1].text = "Continue (refined)";
+const reordered = { root: clone(sample.surface.root), dspackSurface: "0.1" };
+console.log(`   an exact copy: sent ${sent([sample, copy(clone(sample.surface))])}`);
+console.log(`   a copy with keys in another order: sent ${sent([sample, copy(reordered)])}`);
+console.log(`   a copy whose FIRST text gained the scripted marker: sent ${sent([sample, copy(marked)])}`);
+console.log(`   a copy whose later text ends in the marker: sent ${sent([sample, copy(laterMarked)])}`);
+console.log(`   a kept replay (record of kind example-replay) with the scripted marker: sent ${sent([sample, { ...copy(marked), id: "ex.chat-1", "x-source": record }])}`);
+console.log(`   a kept replay identical to its example: sent ${sent([sample, { ...copy(clone(sample.surface)), id: "ex.chat-1", "x-source": record }])}`);
+const contract = freeze({ name: "S", version: "1.0.0", examples: [sample, copy(clone(sample.surface))] });
+const before = J(contract);
+const forModel = contractForModel(contract as never) as Any;
+console.log(`   contractForModel on a frozen contract: ${forModel.examples.length} of ${contract.examples.length} examples sent; stored contract unchanged: ${J(contract) === before}`);
+
+/* ---------------- (e) which surfaces the comparison form does not survive a scripted refinement for ---------------- */
+{
+  let overwrittenId = 0;
+  let other = 0;
+  const others: string[] = [];
+  for (const [label, start] of [...SHAPES, ...GENERATED]) {
+    const s = clone(start);
+    const base = J(withoutScriptedMarker(s));
+    markScriptedRefinement(s);
+    if (J(withoutScriptedMarker(s)) === base) continue;
+    const ownId = !firstTextNode(start) && start.id !== undefined && !(typeof start.id === "string" && /^refined(?: \d+)?$/.test(start.id));
+    if (ownId) overwrittenId++;
+    else {
+      other++;
+      if (others.length < 5) others.push(label);
+    }
+  }
+  console.log(`\n== (e) not equal after a scripted refinement: ${overwrittenId} are surfaces with no text and a top-level id of their own, which scripted refinement overwrites; any other kind: ${other}${others.length ? ` (${others.join(" | ")})` : ""}`);
+}

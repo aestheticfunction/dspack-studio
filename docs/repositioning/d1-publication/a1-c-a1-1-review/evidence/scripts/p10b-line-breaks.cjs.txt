@@ -1,0 +1,10 @@
+// P10b: do any packaged or demo examples have a first text with a line break (the one input for which scripted
+// refinement differs between 14af99f and 0256a79), or no text node with a top-level id of their own?
+const fs = require('fs'), path = require('path');
+const first = (n) => { if (!n || typeof n !== 'object') return null; if (typeof n.text === 'string') return n; for (const v of Object.values(n)) { if (Array.isArray(v)) { for (const c of v) { const f = first(c); if (f) return f; } } else if (v && typeof v === 'object') { const f = first(v); if (f) return f; } } return null; };
+const files = []; const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (e.name === 'node_modules' || e.name.startsWith('.') || e.name.startsWith('out') || e.name === 'dist') continue; const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else if (e.name.endsWith('.dspack.json')) files.push(p); } };
+walk('packages'); walk('apps');
+const BREAK = new RegExp('[\\n\\r\\u2028\\u2029]');
+let n = 0, nl = 0, none = 0, ownid = 0;
+for (const f of files) { let c; try { c = JSON.parse(fs.readFileSync(f, 'utf8')); } catch { continue; } for (const e of c.examples || []) { n++; const t = first(e.surface); if (!t) { none++; if (e.surface && e.surface.id !== undefined) ownid++; } else if (BREAK.test(t.text)) { nl++; console.log('   line break in the first text: ' + f + ' ' + e.id); } } }
+console.log(`${files.length} contract files in packages/ and apps/ at 0256a79, ${n} examples: first text has a line break in ${nl}; no text node in ${none} (of those, with a top-level id of their own: ${ownid})`);

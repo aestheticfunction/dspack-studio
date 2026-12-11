@@ -1,0 +1,1 @@
+10 contract files in packages/ and apps/ at 0256a79, 50 examples: first text has a line break in 0; no text node in 0 (of those, with a top-level id of their own: 0)

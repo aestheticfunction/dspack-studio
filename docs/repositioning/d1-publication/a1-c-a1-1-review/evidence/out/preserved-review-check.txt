@@ -1,0 +1,5 @@
+== my previous review (commit 10de1f1) as preserved in the pull request at 0256a79
+files: in the pull request 43, in 10de1f1 42
+files whose content differs or that exist on one side only:
+   only in the pull request: 03fab0bb2da8a1a551a64301cc1db7bb16a3ae60 docs/repositioning/d1-publication/a1-review/PROVENANCE.md
+sha256sum -c evidence/SHA256SUMS in the pull request's copy: all 41 match

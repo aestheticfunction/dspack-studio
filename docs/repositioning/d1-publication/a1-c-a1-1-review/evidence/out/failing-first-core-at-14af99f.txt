@@ -1,0 +1,49 @@
+== the head's two new unit test files run against the code of 14af99f
+   ✓ C-A1-1: genuine scripted generations keep their sample's name > one, two and three generations, and a second generation whose record names the first kept screen 3ms
+   ✓ C-A1-1: genuine scripted generations keep their sample's name > an unchanged legacy entry, and a kept replay whose keys are in another order 1ms
+   ✓ C-A1-1: genuine scripted generations keep their sample's name > a surface with no text: the top-level id scripted refinement sets, over two generations 0ms
+   ✓ C-A1-1: genuine scripted generations keep their sample's name > a sample whose own string already ends like the marker keeps that string as it is 0ms
+   × C-A1-1: a marker-shaped change anywhere but the first text is a designer's change > a later text: the second, the third, every one, and with no scripted marker at all 9ms
+     → expected { played: 'ex.chat-1', …(1) } to deeply equal { played: 'ex.chat-1', …(1) }
+   × C-A1-1: a marker-shaped change anywhere but the first text is a designer's change > a property: a label, a variant, a component's id, a component's name 2ms
+     → expected { played: 'ex.chat-1', …(1) } to deeply equal { played: 'ex.chat-1', …(1) }
+   × C-A1-1: a marker-shaped change anywhere but the first text is a designer's change > a top-level id of the marker's form on a surface that has text 1ms
+     → expected { played: 'ex.chat-1', …(1) } to deeply equal { played: 'ex.chat-1', …(1) }
+   × C-A1-1: a marker-shaped change anywhere but the first text is a designer's change > a sample's own marker-shaped string, removed or renumbered by the designer 1ms
+     → expected { played: 'ex.chat-1', …(1) } to deeply equal { played: 'ex.chat-1', …(1) }
+   × C-A1-1: a marker-shaped change anywhere but the first text is a designer's change > a source example that changed by a marker-shaped ending only 1ms
+     → expected { played: 'ex.chat-1', …(1) } to deeply equal { played: 'ex.chat-1', …(1) }
+   × C-A1-1: a marker-shaped change anywhere but the first text is a designer's change > a legacy entry edited by a marker-shaped ending 1ms
+     → expected { played: 'ex.chat-1', …(1) } to deeply equal { played: 'ex.chat-1', …(1) }
+   × C-A1-1: a marker-shaped change anywhere but the first text is a designer's change > when the walk finds a different first text than the one scripted refinement marked, the screen is named as itself 1ms
+     → expected { played: 'ex.chat-1', …(1) } to deeply equal { played: 'ex.chat-1', …(1) }
+   × C-A1-1: the next Keep records what the replay was named after > a changed screen's next Keep records that screen, not the sample, and genuine generations never stack the suffix 2ms
+     → expected 'ex.plan' to be 'ex.chat-1' // Object.is equality
+   ✓ C-A1-1: the documented limit, at the one place scripted refinement writes > a marker removed, renumbered or typed on the first text cannot be told from scripted refinement 0ms
+   ✓ C-A1-1: model context stays exact > a copy whose first text gained the marker is still sent to the model; an unchanged copy is not 1ms
+   × C-A1-1: findProbableReplays uses the same narrowed comparison > still flags a scripted refinement, and no longer treats a marker-shaped edit elsewhere as one 3ms
+     → expected [ { id: 'ex.chat-1', …(2) } ] to deeply equal []
+ FAIL  src/scripted-marker.test.ts [ src/scripted-marker.test.ts ]
+Error: Cannot find module './scripted-marker' imported from '/home/user/dspack-studio/packages/composer-core/src/scripted-marker.test.ts'
+Caused by: Error: Failed to load url ./scripted-marker (resolved id: ./scripted-marker) in /home/user/dspack-studio/packages/composer-core/src/scripted-marker.test.ts. Does the file exist?
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/replay-attribution.test.ts > C-A1-1: a marker-shaped change anywhere but the first text is a designer's change > a later text: the second, the third, every one, and with no scripted marker at all
+AssertionError: expected { played: 'ex.chat-1', …(1) } to deeply equal { played: 'ex.chat-1', …(1) }
+ FAIL  src/replay-attribution.test.ts > C-A1-1: a marker-shaped change anywhere but the first text is a designer's change > a property: a label, a variant, a component's id, a component's name
+AssertionError: expected { played: 'ex.chat-1', …(1) } to deeply equal { played: 'ex.chat-1', …(1) }
+ FAIL  src/replay-attribution.test.ts > C-A1-1: a marker-shaped change anywhere but the first text is a designer's change > a top-level id of the marker's form on a surface that has text
+AssertionError: expected { played: 'ex.chat-1', …(1) } to deeply equal { played: 'ex.chat-1', …(1) }
+ FAIL  src/replay-attribution.test.ts > C-A1-1: a marker-shaped change anywhere but the first text is a designer's change > a sample's own marker-shaped string, removed or renumbered by the designer
+AssertionError: expected { played: 'ex.chat-1', …(1) } to deeply equal { played: 'ex.chat-1', …(1) }
+ FAIL  src/replay-attribution.test.ts > C-A1-1: a marker-shaped change anywhere but the first text is a designer's change > a source example that changed by a marker-shaped ending only
+AssertionError: expected { played: 'ex.chat-1', …(1) } to deeply equal { played: 'ex.chat-1', …(1) }
+ FAIL  src/replay-attribution.test.ts > C-A1-1: a marker-shaped change anywhere but the first text is a designer's change > a legacy entry edited by a marker-shaped ending
+AssertionError: expected { played: 'ex.chat-1', …(1) } to deeply equal { played: 'ex.chat-1', …(1) }
+ FAIL  src/replay-attribution.test.ts > C-A1-1: a marker-shaped change anywhere but the first text is a designer's change > when the walk finds a different first text than the one scripted refinement marked, the screen is named as
+AssertionError: expected { played: 'ex.chat-1', …(1) } to deeply equal { played: 'ex.chat-1', …(1) }
+ FAIL  src/replay-attribution.test.ts > C-A1-1: the next Keep records what the replay was named after > a changed screen's next Keep records that screen, not the sample, and genuine generations never stack the suffix
+AssertionError: expected 'ex.plan' to be 'ex.chat-1' // Object.is equality
+ FAIL  src/replay-attribution.test.ts > C-A1-1: findProbableReplays uses the same narrowed comparison > still flags a scripted refinement, and no longer treats a marker-shaped edit elsewhere as one
+AssertionError: expected [ { id: 'ex.chat-1', …(2) } ] to deeply equal []
+ Test Files  2 failed (2)
+      Tests  9 failed | 6 passed (15)

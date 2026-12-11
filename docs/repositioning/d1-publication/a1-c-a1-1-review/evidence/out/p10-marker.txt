@@ -1,0 +1,85 @@
+== (a) markScriptedRefinement against the two adapters' code at 14af99f, four refinements each
+      DIFFERS  first text "Line one\nLine two"
+         generation 2: before the change "Line one\nLine two (refined) (refined)", at the head "Line one\nLine two (refined 2)"
+      DIFFERS  first text "Line one\nLine two (refined)"
+         generation 1: before the change "Line one\nLine two (refined) (refined)", at the head "Line one\nLine two (refined 2)"
+      DIFFERS  first text "Line one\nLine two (refined 4)"
+         generation 1: before the change "Line one\nLine two (refined 4) (refined)", at the head "Line one\nLine two (refined 5)"
+      DIFFERS  first text "Line one (refined)\nLine two"
+         generation 2: before the change "Line one (refined)\nLine two (refined) (refined)", at the head "Line one (refined)\nLine two (refined 2)"
+      DIFFERS  first text "Line one\r\nLine two (refined)"
+         generation 1: before the change "Line one\r\nLine two (refined) (refined)", at the head "Line one\r\nLine two (refined 2)"
+      DIFFERS  first text "Line one Line two (refined)"
+         generation 1: before the change "Line one Line two (refined) (refined)", at the head "Line one Line two (refined 2)"
+   hand-picked: 44 surfaces; same 38, different 6; the two old copies disagreed with each other 0 times
+   generated: 4000 surfaces; same 3759, different 241; of the different, 241 have a line break in the first text and 0 do not
+      an example  generated 2
+         generation 2: before the change "A\nB (refined) (refined)", at the head "A\nB (refined 2)"
+
+== (b) withoutScriptedMarker
+   marker on the first text  [expect: removed there only]
+      in : {"dspackSurface":"0.1","root":{"component":"card","children":[{"component":"heading","text":"Choose a plan (refined 2)"},{"component":"button","text":"Continue"}]}}
+      out: {"dspackSurface":"0.1","root":{"component":"card","children":[{"component":"heading","text":"Choose a plan"},{"component":"button","text":"Continue"}]}}
+      input unchanged: true; a separate object: true
+   marker on the second text only  [expect: kept]
+      in : {"root":{"children":[{"text":"Choose a plan"},{"text":"Continue (refined)"}]}}
+      out: {"root":{"children":[{"text":"Choose a plan"},{"text":"Continue (refined)"}]}}
+      input unchanged: true; a separate object: true
+   marker on both  [expect: first removed, second kept]
+      in : {"root":{"children":[{"text":"Choose a plan (refined)"},{"text":"Continue (refined)"}]}}
+      out: {"root":{"children":[{"text":"Choose a plan"},{"text":"Continue (refined)"}]}}
+      input unchanged: true; a separate object: true
+   two markers on the first text  [expect: only the last removed]
+      in : {"dspackSurface":"0.1","root":{"component":"card","children":[{"component":"heading","text":"Choose a plan (refined) (refined 2)"},{"component":"button","text":"Continue"}]}}
+      out: {"dspackSurface":"0.1","root":{"component":"card","children":[{"component":"heading","text":"Choose a plan (refined)"},{"component":"button","text":"Continue"}]}}
+      input unchanged: true; a separate object: true
+   a label, a variant, a component id and a component name ending in the marker  [expect: all kept]
+      in : {"root":{"component":"button (refined)","id":"go (refined 2)","label":"Go (refined)","props":{"variant":"x (refined)"},"children":[{"text":"Title"}]}}
+      out: {"root":{"component":"button (refined)","id":"go (refined 2)","label":"Go (refined)","props":{"variant":"x (refined)"},"children":[{"text":"Title"}]}}
+      input unchanged: true; a separate object: true
+   top-level id 'refined' on a surface with text  [expect: id kept]
+      in : {"id":"refined","root":{"text":"Title"}}
+      out: {"id":"refined","root":{"text":"Title"}}
+      input unchanged: true; a separate object: true
+   top-level id 'refined 4', no text  [expect: id removed]
+      in : {"id":"refined 4","root":{"component":"divider"}}
+      out: {"root":{"component":"divider"}}
+      input unchanged: true; a separate object: true
+   top-level id 'mine', no text  [expect: id kept]
+      in : {"id":"mine","root":{"component":"divider"}}
+      out: {"id":"mine","root":{"component":"divider"}}
+      input unchanged: true; a separate object: true
+   a nested id 'refined', no text  [expect: kept]
+      in : {"root":{"id":"refined","component":"divider"}}
+      out: {"root":{"id":"refined","component":"divider"}}
+      input unchanged: true; a separate object: true
+   first text has a line break before the marker  [expect: removed]
+      in : {"dspackSurface":"0.1","root":{"component":"card","children":[{"component":"heading","text":"Line one\nLine two (refined)"},{"component":"button","text":"Continue"}]}}
+      out: {"dspackSurface":"0.1","root":{"component":"card","children":[{"component":"heading","text":"Line one\nLine two"},{"component":"button","text":"Continue"}]}}
+      input unchanged: true; a separate object: true
+   first text is only the marker  [expect: removed, leaving an empty text]
+      in : {"dspackSurface":"0.1","root":{"component":"card","children":[{"component":"heading","text":" (refined)"},{"component":"button","text":"Continue"}]}}
+      out: {"dspackSurface":"0.1","root":{"component":"card","children":[{"component":"heading","text":""},{"component":"button","text":"Continue"}]}}
+      input unchanged: true; a separate object: true
+   not an object null -> null
+   not an object undefined -> undefined
+   not an object "a string (refined)" -> "a string (refined)"
+   not an object 5 -> 5
+   not an object [{"text":"In an array (refined)"}] -> [{"text":"In an array (refined)"}]
+   after one, two and three scripted refinements, the comparison form equals the original's: 3216 of 4044
+      not equal for: no text, id 'orig' | no text, id 5 (a number) | no text, id null | no text, id 'Refined' | no text, id 'refined 2 ' | generated 1
+
+== (c) comparing on frozen stored data
+   scriptedReplaySource on frozen examples: plays ex.chat-1, named after ex.plan; examples unchanged: true
+   findProbableReplays on frozen examples: [{"id":"ex.chat-1","source":"ex.plan","kind":"labelled-replay"}]; unchanged: true
+
+== (d) model context
+   an exact copy: sent ex.plan
+   a copy with keys in another order: sent ex.plan
+   a copy whose FIRST text gained the scripted marker: sent ex.plan, ex.copy
+   a copy whose later text ends in the marker: sent ex.plan, ex.copy
+   a kept replay (record of kind example-replay) with the scripted marker: sent ex.plan, ex.chat-1
+   a kept replay identical to its example: sent ex.plan
+   contractForModel on a frozen contract: 1 of 2 examples sent; stored contract unchanged: true
+
+== (e) not equal after a scripted refinement: 828 are surfaces with no text and a top-level id of their own, which scripted refinement overwrites; any other kind: 0

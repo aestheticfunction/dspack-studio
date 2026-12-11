@@ -1,0 +1,52 @@
+default 0256a79 vs default 14af99f: 30 files / 3883913 B  vs  30 files / 3883509 B (+404 B); identical 24 of 30
+   differs: 404.html  10065 B vs 10065 B (+0)
+   only in default 0256a79: _next/static/chunks/414.H.js (689510 B)
+   differs: _next/static/chunks/app/page-H.js  3559 B vs 3556 B (+3)
+   differs: _next/static/chunks/webpack-H.js  3587 B vs 3586 B (+1)
+   differs: index.html  7891 B vs 7891 B (+0)
+   differs: index.txt  4507 B vs 4507 B (+0)
+   only in default 14af99f: _next/static/chunks/14.H.js
+default 0256a79 vs default e3160cf (main): 30 files / 3883913 B  vs  30 files / 3879934 B (+3979 B); identical 24 of 30
+   differs: 404.html  10065 B vs 10065 B (+0)
+   only in default 0256a79: _next/static/chunks/414.H.js (689510 B)
+   differs: _next/static/chunks/app/page-H.js  3559 B vs 3559 B (+0)
+   differs: _next/static/chunks/webpack-H.js  3587 B vs 3587 B (+0)
+   differs: index.html  7891 B vs 7891 B (+0)
+   differs: index.txt  4507 B vs 4507 B (+0)
+   only in default e3160cf (main): _next/static/chunks/201.H.js
+experimental 0256a79 vs experimental 14af99f: 57 files / 5540737 B  vs  57 files / 5540281 B (+456 B); identical 47 of 57
+   differs: 404.html  10065 B vs 10065 B (+0)
+   differs: _next/static/chunks/146.H.js  10092 B vs 10091 B (+1)
+   differs: _next/static/chunks/176.H.js  706542 B vs 706089 B (+453)
+   differs: _next/static/chunks/373.H.js  62479 B vs 62479 B (+0)
+   differs: _next/static/chunks/528.H.js  290411 B vs 290410 B (+1)
+   differs: _next/static/chunks/729.H.js  11207 B vs 11206 B (+1)
+   differs: _next/static/chunks/822.H.js  268603 B vs 268603 B (+0)
+   differs: _next/static/chunks/webpack-H.js  5457 B vs 5457 B (+0)
+   differs: index.html  7891 B vs 7891 B (+0)
+   differs: index.txt  4507 B vs 4507 B (+0)
+local-only 0256a79 vs local-only 14af99f: 57 files / 5639089 B  vs  57 files / 5638633 B (+456 B); identical 47 of 57
+   differs: 404.html  10065 B vs 10065 B (+0)
+   differs: _next/static/chunks/146.H.js  10092 B vs 10091 B (+1)
+   differs: _next/static/chunks/176.H.js  706542 B vs 706089 B (+453)
+   differs: _next/static/chunks/373.H.js  62479 B vs 62479 B (+0)
+   differs: _next/static/chunks/528.H.js  290411 B vs 290410 B (+1)
+   differs: _next/static/chunks/729.H.js  11207 B vs 11206 B (+1)
+   differs: _next/static/chunks/822.H.js  268603 B vs 268603 B (+0)
+   differs: _next/static/chunks/webpack-H.js  5457 B vs 5457 B (+0)
+   differs: index.html  7891 B vs 7891 B (+0)
+   differs: index.txt  4507 B vs 4507 B (+0)
+
+== words of the warning and of the marker module in each artifact (files containing them)
+default: 'did not retain its source information' in 1 file(s); 'Made from the' in 0 file(s)
+exp: 'did not retain its source information' in 1 file(s); 'Made from the' in 1 file(s)
+local: 'did not retain its source information' in 1 file(s); 'Made from the' in 1 file(s)
+
+== the build's own artifact checks at 0256a79 (from my build logs)
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 98 markers
+
+== runner markers, counted on my builds of 0256a79 (the four markers of the PR's check-experimental-deploy.mjs)
+default:  /runner/v1/ in 0 file(s);  X-Composer-Runner in 0 file(s);  X-Runner-Instance in 0 file(s);  Local test authority (synthetic) in 0 file(s);
+exp:  /runner/v1/ in 0 file(s);  X-Composer-Runner in 0 file(s);  X-Runner-Instance in 0 file(s);  Local test authority (synthetic) in 0 file(s);
+local:  /runner/v1/ in 1 file(s);  X-Composer-Runner in 1 file(s);  X-Runner-Instance in 1 file(s);  Local test authority (synthetic) in 1 file(s);
