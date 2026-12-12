@@ -415,7 +415,11 @@ Composer's dependency, the two toolchain pins and both prepared-gates locks are 
 ### 12.2 Blocked: the tag
 
 Pushing the annotated tag `v0.10.0` to `2017b47`, which starts the release workflow, was refused by this session's
-git proxy (HTTP 403). It was not retried and not worked around. **Nothing is tagged or published**; the registry's latest
+git proxy (HTTP 403). It was not retried and not worked around. On the owner's authorization, creating the annotated
+tag through GitHub's REST API was tried next (preflight passed: target `2017b47`, its main CI green, only the changelog
+line differing from `9e23116`, no tag, no registry version, push permission, no rulesets). The first call, creating the
+tag object, was refused by the session's proxy: "Write access to this GitHub API path is not permitted through this
+proxy" (HTTP 403). Nothing was created, and no other mechanism was tried. **Nothing is tagged or published**; the registry's latest
 is still 0.9.0. The owner decides how the tag is created.
 
 ### 12.3 Observations recorded at the release, not part of it
