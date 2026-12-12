@@ -1,0 +1,35 @@
+# Physical resolution after the generator and lint move (published registry packages; no override)
+apps/composer: generator 0.7.1; its emitter 0.10.0; lint sha256 e1130dcdc7f1c378
+apps/agent: generator 0.7.1; its emitter 0.10.0; lint sha256 e1130dcdc7f1c378
+apps/web: generator 0.7.1; its emitter 0.10.0; lint sha256 e1130dcdc7f1c378
+apps/authority: generator 0.7.1; its emitter 0.10.0; lint sha256 e1130dcdc7f1c378
+packages/worker-runtime: generator 0.7.1; its emitter 0.10.0; lint sha256 e1130dcdc7f1c378
+packages/composer-core: generator 0.7.1; its emitter 0.10.0; lint sha256 e1130dcdc7f1c378
+packages/block-bench: generator 0.5.0; its emitter 0.7.0; lint sha256 e1130dcdc7f1c378
+
+# Direct emitter consumers
+apps/agent: emitter 0.10.0
+apps/composer: emitter 0.10.0
+packages/composer-core: emitter 0.10.0
+packages/contracts: emitter 0.10.0
+packages/shadcn-form-renderers: emitter 0.10.0
+packages/shadcn-renderers: emitter 0.10.0
+packages/block-bench: emitter 0.7.0
+
+# The theme alias (outside F2; not on the emission path)
+apps/composer dspack-gen-theme: generator 0.6.0; its emitter 0.7.0
+
+# pnpm overrides
+package.json:0
+pnpm-workspace.yaml:0
+
+# registry integrity recorded in pnpm-lock.yaml
+  '@aestheticfunction/dspack-emit@0.10.0':
+    resolution: {integrity: sha512-CVDjz4JBoYaXnfaB1XIvIxGwNr2Y/Txwx0xbQQsmh8hkX9EY02+Dtot56a+v+u2o+DvEgI7Gm6dg2bGhiN/KEQ==}
+--
+  '@aestheticfunction/dspack-gen@0.7.1':
+    resolution: {integrity: sha512-oqHoEXgSUtA2HWuufrW1EOciJe/0vhwVWGu0SvkFR2kOpomscSVUPEbL3hESv0xHEbigVOeCyCN04haCp03y7Q==}
+--
+  '@aestheticfunction/dspack-emit@0.10.0':
+    dependencies:
+registry dist.integrity for @aestheticfunction/dspack-gen@0.7.1 (npm view, 2026-12-12): sha512-oqHoEXgSUtA2HWuufrW1EOciJe/0vhwVWGu0SvkFR2kOpomscSVUPEbL3hESv0xHEbigVOeCyCN04haCp03y7Q== (equal to the lockfile's)

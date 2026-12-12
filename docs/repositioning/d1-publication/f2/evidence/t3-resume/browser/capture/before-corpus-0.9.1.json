@@ -1,0 +1,83 @@
+{
+ "a2uiVersion": "0.9.1",
+ "ex.delete-account-confirmation": {
+  "trigger": {
+   "fill": "oklch(1 0 0)",
+   "fillIsToken": "background",
+   "ink": "oklch(0.141 0.005 285.823)",
+   "border": "oklch(0.92 0.004 286.32)",
+   "mode": "light"
+  },
+  "confirm": {
+   "fill": "oklch(0.21 0.006 285.885)",
+   "fillIsToken": "primary",
+   "ink": "oklch(0.985 0 0)",
+   "border": null,
+   "mode": "light"
+  },
+  "cancel": {
+   "fill": "oklch(1 0 0)",
+   "fillIsToken": "background",
+   "ink": "oklch(0.141 0.005 285.823)",
+   "border": "oklch(0.92 0.004 286.32)",
+   "mode": "light"
+  }
+ },
+ "ex.delete-project-confirmation": {
+  "trigger": {
+   "fill": "oklch(1 0 0)",
+   "fillIsToken": "background",
+   "ink": "oklch(0.141 0.005 285.823)",
+   "border": "oklch(0.92 0.004 286.32)",
+   "mode": "light"
+  },
+  "confirm": {
+   "fill": "oklch(0.21 0.006 285.885)",
+   "fillIsToken": "primary",
+   "ink": "oklch(0.985 0 0)",
+   "border": null,
+   "mode": "light"
+  },
+  "cancel": {
+   "fill": "oklch(1 0 0)",
+   "fillIsToken": "background",
+   "ink": "oklch(0.141 0.005 285.823)",
+   "border": "oklch(0.92 0.004 286.32)",
+   "mode": "light"
+  }
+ },
+ "ex.invite-teammates-dialog": {
+  "trigger": {
+   "fill": "oklch(1 0 0)",
+   "fillIsToken": "background",
+   "ink": "oklch(0.141 0.005 285.823)",
+   "border": "oklch(0.92 0.004 286.32)",
+   "mode": "light"
+  }
+ },
+ "ex.order-detail-summary": {
+  "Download invoice": {
+   "fill": "oklch(1 0 0)",
+   "fillIsToken": "background",
+   "ink": "oklch(0.141 0.005 285.823)",
+   "border": "oklch(0.92 0.004 286.32)",
+   "mode": "light"
+  },
+  "Start a return": {
+   "fill": "oklch(1 0 0)",
+   "fillIsToken": "background",
+   "ink": "oklch(0.141 0.005 285.823)",
+   "border": "oklch(0.92 0.004 286.32)",
+   "mode": "light"
+  }
+ },
+ "ex.customer-context-sheet": {
+  "Open full profile": {
+   "fill": "oklch(1 0 0)",
+   "fillIsToken": "background",
+   "ink": "oklch(0.141 0.005 285.823)",
+   "border": "oklch(0.92 0.004 286.32)",
+   "mode": "light"
+  }
+ }
+}

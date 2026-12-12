@@ -121,6 +121,19 @@ final review's N-9).
 | 8.3 | **Playground** (Sample): the same | Record the heading levels as heard. The final review found the Playground goes from level 1 to level 3 (a best-practice result `main` shares) |
 | 8.4 | **Agents** (Sample): the same | One level-1 heading; the "Could use now" and "Not yet" groups each announced with their count; each card read once, with its reasons in "Not yet" |
 
+## 9. F2: buttons and confirmations
+
+Added with F2 ([F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md) section 16). **Not run.** F2 changes how buttons look,
+and must change nothing about what they are called or what they do. In a **shadcn/ui** project.
+
+| # | Do | Expect to hear |
+|---|---|---|
+| 9.1 | In Build, open **Delete account confirmation**; VO to its opener | "Delete account, button". Its emphasis is not spoken: red is a visual treatment, and the name carries the meaning |
+| 9.2 | VO-Space on it | The dialog is announced with its title and its description; **Cancel** and the confirming button are each "button", named by their labels, read once |
+| 9.3 | VO-Space on the confirming button | Record what is announced. Nothing is sent or run from Build |
+| 9.4 | A screen with a **Link**-styled button | It is announced as a button, never as a link: its treatment does not change what it is |
+| 9.5 | **Design system ▸ Button**, VO-Right through the six treatments | Each treatment's name read once; nothing inside a specimen is reachable or read |
+
 ## Record
 
 | Section | macOS / Safari / VoiceOver | What was heard where it differed | Result |
@@ -133,3 +146,4 @@ final review's N-9).
 | 6. Walk through | | | |
 | 7. Panels and stage | | | |
 | 8. Other destinations | | | |
+| 9. F2 buttons | | | |

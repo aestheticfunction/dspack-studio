@@ -157,6 +157,23 @@ over days. They are recorded separately and are never reported as results of the
 
 - **Screen readers**: [V6-VOICEOVER.md](V6-VOICEOVER.md).
 
+## 12. F2: the six button treatments
+
+Added with F2 ([F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md) section 16). **Not run:** F2's colours, rings and
+target sizes were measured in Chromium only. Use the setup above, in a **shadcn/ui** project, in the light appearance
+and again in the dark one (the bar's appearance control).
+
+| # | Do | Expect |
+|---|---|---|
+| 12.1 | **Design system ▸ Button** | Six treatments, named Default, Destructive, Outline, Secondary, Ghost and Link, each visibly different from the other five. No note about variants drawn alike |
+| 12.2 | In Build, open the example **Delete account confirmation**; then **Delete project confirmation** | Each opener is a filled red button with light text that reads clearly. Open each: the confirming button is the same red; the cancelling button is outlined |
+| 12.3 | Open **Invite teammates dialog** | Its opener, **Invite people**, is the filled primary button, not an outlined one |
+| 12.4 | With section 3's Tab setting on, Tab to each button in 12.2 and 12.3, and to the confirming button inside an open dialog | Each shows one ring, two pixels wide with a two-pixel gap, in the text colour of the page. There is no second, browser-drawn outline beside it. On the red buttons the ring is clearly visible against the page and against the dialog |
+| 12.5 | Click a button with the mouse | No ring appears (Safari does not focus a clicked button; nothing here depends on it) |
+| 12.6 | Move the pointer over the red opener, in light and in dark | It darkens; its text stays clearly readable |
+| 12.7 | In the dark appearance, look at an outlined button on the page, on a card and in a dialog | It shows the surface it sits on, with a visible border; it is never a lighter filled block |
+| 12.8 | On an iPhone (section 9's device), tap each button in 12.2 and 12.3 and inside their dialogs | The whole button answers the tap; none is hard to hit. (No packaged example has a Link-treatment button; where a drafted screen has one, the whole button answers, not only its text) |
+
 ## Record
 
 | Section | Safari / macOS | Result | Notes |
@@ -171,3 +188,4 @@ over days. They are recorded separately and are never reported as results of the
 | 8. Focus return | | | |
 | 9. iOS and touch | iOS: | | |
 | 10. Storage, over days | | | Observations, not checks |
+| 12. F2 buttons | | | Light and dark |

@@ -1,0 +1,223 @@
+{
+ "ex.delete-account-confirmation": {
+  "theme": {
+   "primary": "#e4e4e7",
+   "secondary": "#27272a",
+   "destructive": "#ff6467",
+   "background": "#09090b",
+   "card": "#18181b",
+   "foreground": "#fafafa"
+  },
+  "looks": {
+   "trigger": {
+    "fill": "#09090b",
+    "ink": "#fafafa",
+    "surface": "#18181b",
+    "border": "#3a3a3d",
+    "underline": false,
+    "filled": true,
+    "text": 19.06,
+    "width": 135,
+    "height": 36,
+    "outline": "none",
+    "focus": null
+   },
+   "confirm": {
+    "fill": "#e4e4e7",
+    "ink": "#18181b",
+    "surface": "#09090b",
+    "border": null,
+    "underline": false,
+    "filled": true,
+    "text": 13.96,
+    "width": 133,
+    "height": 36,
+    "outline": "none",
+    "focus": null
+   },
+   "cancel": {
+    "fill": "#09090b",
+    "ink": "#fafafa",
+    "surface": "#09090b",
+    "border": "#2e2e2f",
+    "underline": false,
+    "filled": false,
+    "text": 19.06,
+    "width": 80,
+    "height": 36,
+    "outline": "none",
+    "focus": null
+   }
+  },
+  "axeContrast": []
+ },
+ "ex.delete-project-confirmation": {
+  "theme": {
+   "primary": "#e4e4e7",
+   "secondary": "#27272a",
+   "destructive": "#ff6467",
+   "background": "#09090b",
+   "card": "#18181b",
+   "foreground": "#fafafa"
+  },
+  "looks": {
+   "trigger": {
+    "fill": "#09090b",
+    "ink": "#fafafa",
+    "surface": "#18181b",
+    "border": "#3a3a3d",
+    "underline": false,
+    "filled": true,
+    "text": 19.06,
+    "width": 960,
+    "height": 36,
+    "outline": "none",
+    "focus": null
+   },
+   "confirm": {
+    "fill": "#e4e4e7",
+    "ink": "#18181b",
+    "surface": "#09090b",
+    "border": null,
+    "underline": false,
+    "filled": true,
+    "text": 13.96,
+    "width": 206,
+    "height": 36,
+    "outline": "none",
+    "focus": null
+   },
+   "cancel": {
+    "fill": "#09090b",
+    "ink": "#fafafa",
+    "surface": "#09090b",
+    "border": "#2e2e2f",
+    "underline": false,
+    "filled": false,
+    "text": 19.06,
+    "width": 119,
+    "height": 36,
+    "outline": "none",
+    "focus": null
+   }
+  },
+  "axeContrast": []
+ },
+ "ex.invite-teammates-dialog": {
+  "theme": {
+   "primary": "#e4e4e7",
+   "secondary": "#27272a",
+   "destructive": "#ff6467",
+   "background": "#09090b",
+   "card": "#18181b",
+   "foreground": "#fafafa"
+  },
+  "looks": {
+   "trigger": {
+    "fill": "#09090b",
+    "ink": "#fafafa",
+    "surface": "#0c0a09",
+    "border": "#302f2e",
+    "underline": false,
+    "filled": false,
+    "text": 19.06,
+    "width": 120,
+    "height": 36,
+    "outline": "none",
+    "focus": null
+   },
+   "cancel": {
+    "fill": "#09090b",
+    "ink": "#fafafa",
+    "surface": "#09090b",
+    "border": "#2e2e2f",
+    "underline": false,
+    "filled": false,
+    "text": 19.06,
+    "width": 80,
+    "height": 36,
+    "outline": "none",
+    "focus": null
+   },
+   "action": {
+    "fill": "#e4e4e7",
+    "ink": "#18181b",
+    "surface": "#09090b",
+    "border": null,
+    "underline": false,
+    "filled": true,
+    "text": 13.96,
+    "width": 139,
+    "height": 36,
+    "outline": "none",
+    "focus": null
+   }
+  },
+  "axeContrast": []
+ },
+ "ex.order-detail-summary": {
+  "theme": {
+   "primary": "#e4e4e7",
+   "secondary": "#27272a",
+   "destructive": "#ff6467",
+   "background": "#09090b",
+   "card": "#18181b",
+   "foreground": "#fafafa"
+  },
+  "looks": {
+   "Download invoice": {
+    "fill": "#09090b",
+    "ink": "#fafafa",
+    "surface": "#18181b",
+    "border": "#3a3a3d",
+    "underline": false,
+    "filled": true,
+    "text": 19.06,
+    "width": 960,
+    "height": 36,
+    "outline": "none",
+    "focus": null
+   },
+   "Start a return": {
+    "fill": "#09090b",
+    "ink": "#fafafa",
+    "surface": "#18181b",
+    "border": "#3a3a3d",
+    "underline": false,
+    "filled": true,
+    "text": 19.06,
+    "width": 960,
+    "height": 36,
+    "outline": "none",
+    "focus": null
+   }
+  },
+  "axeContrast": []
+ },
+ "ex.customer-context-sheet": {
+  "theme": {
+   "primary": "#e4e4e7",
+   "secondary": "#27272a",
+   "destructive": "#ff6467",
+   "background": "#09090b",
+   "card": "#18181b",
+   "foreground": "#fafafa"
+  },
+  "looks": {
+   "Open full profile": {
+    "fill": "#09090b",
+    "ink": "#fafafa",
+    "surface": "#0c0a09",
+    "border": "#302f2e",
+    "underline": false,
+    "filled": false,
+    "text": 19.06,
+    "width": 177,
+    "height": 36,
+    "outline": "none",
+    "focus": null
+   }
+  },
+  "axeContrast": []
+ }
+}

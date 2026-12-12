@@ -1,0 +1,26 @@
+diff --git a/apps/authority/prepared-gates.lock.json b/apps/authority/prepared-gates.lock.json
+index e672836..be5568f 100644
+--- a/apps/authority/prepared-gates.lock.json
++++ b/apps/authority/prepared-gates.lock.json
+@@ -17,7 +17,7 @@
+   "contractSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
+   "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
+   "toolchain": {
+-   "lint": "0.5.0",
++   "lint": "0.7.1",
+    "emit": "0.10.0",
+    "runtime": "r1a-3"
+   },
+diff --git a/packages/worker-runtime/prepared-gates.lock.json b/packages/worker-runtime/prepared-gates.lock.json
+index e672836..be5568f 100644
+--- a/packages/worker-runtime/prepared-gates.lock.json
++++ b/packages/worker-runtime/prepared-gates.lock.json
+@@ -17,7 +17,7 @@
+   "contractSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
+   "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
+   "toolchain": {
+-   "lint": "0.5.0",
++   "lint": "0.7.1",
+    "emit": "0.10.0",
+    "runtime": "r1a-3"
+   },

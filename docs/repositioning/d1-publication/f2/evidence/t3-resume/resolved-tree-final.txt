@@ -1,0 +1,44 @@
+# Physical resolution at the F2 head (published registry packages; realpaths under node_modules/.pnpm)
+
+## The generator, and the emitter beside it
+apps/agent: @aestheticfunction/dspack-gen (^0.7.1) -> dspack-gen 0.7.1; the emitter it loads: 0.10.0
+apps/authority: @aestheticfunction/dspack-gen (0.7.1) -> dspack-gen 0.7.1; the emitter it loads: 0.10.0
+apps/composer: @aestheticfunction/dspack-gen (^0.7.1) -> dspack-gen 0.7.1; the emitter it loads: 0.10.0
+apps/composer: dspack-gen-theme (npm:@aestheticfunction/dspack-gen@0.6.0) -> dspack-gen 0.6.0; the emitter it loads: 0.7.0
+apps/web: @aestheticfunction/dspack-gen (^0.7.1) -> dspack-gen 0.7.1; the emitter it loads: 0.10.0
+packages/block-bench: @aestheticfunction/dspack-gen (^0.7.1) -> dspack-gen 0.7.1; the emitter it loads: 0.10.0
+packages/composer-core: @aestheticfunction/dspack-gen (^0.7.1) -> dspack-gen 0.7.1; the emitter it loads: 0.10.0
+packages/worker-runtime: @aestheticfunction/dspack-gen (0.7.1) -> dspack-gen 0.7.1; the emitter it loads: 0.10.0
+
+## Direct emitter consumers
+apps/agent: @aestheticfunction/dspack-emit (^0.10.0) -> dspack-emit 0.10.0
+apps/composer: @aestheticfunction/dspack-emit (^0.10.0) -> dspack-emit 0.10.0
+packages/block-bench: @aestheticfunction/dspack-emit (^0.10.0) -> dspack-emit 0.10.0
+packages/composer-core: @aestheticfunction/dspack-emit (^0.10.0) -> dspack-emit 0.10.0
+packages/contracts: @aestheticfunction/dspack-emit (^0.10.0) -> dspack-emit 0.10.0
+packages/shadcn-form-renderers: @aestheticfunction/dspack-emit (^0.10.0) -> dspack-emit 0.10.0
+packages/shadcn-renderers: @aestheticfunction/dspack-emit (^0.10.0) -> dspack-emit 0.10.0
+
+## Overrides
+package.json pnpm.overrides: {}; overrides: {}
+pnpm-workspace.yaml overrides: none
+
+## Copies in the store
+@aestheticfunction+dspack-emit@0.10.0
+@aestheticfunction+dspack-emit@0.7.0
+@aestheticfunction+dspack-emit@0.9.0
+@aestheticfunction+dspack-gen@0.5.0_zod@3.25.76
+@aestheticfunction+dspack-gen@0.5.0_zod@4.4.3
+@aestheticfunction+dspack-gen@0.6.0_zod@4.4.3
+@aestheticfunction+dspack-gen@0.7.1_zod@3.25.76
+@aestheticfunction+dspack-gen@0.7.1_zod@4.4.3
+  dspack-emit@0.10.0     2
+  dspack-emit@0.9.0      0
+  dspack-emit@0.7.0      2
+  dspack-gen@0.7.1       3
+  dspack-gen@0.6.0       4
+  dspack-gen@0.5.0       0
+
+(The store directory still holds dspack-emit 0.9.0 and dspack-gen 0.5.0 from earlier installs in this checkout; the
+lockfile names neither, and a clean `pnpm install --frozen-lockfile`, as CI's, does not fetch them. dspack-emit 0.7.0
+and dspack-gen 0.6.0 are the theme alias's, outside F2 and off the emission path.)

@@ -1,0 +1,68 @@
+/**
+ * F2 evidence capture in the EXPERIMENTAL build's reference corpus, at the A2UI version the Playwright project selects
+ * (0.9.1 or 1.0): the five buttons F2 corrects and the two confirmations, photographed, with each button's painted
+ * fill, ink and border. Asserts nothing about emphasis. Chromium emulation: not a device, not a screen reader.
+ *
+ *   F2_EVIDENCE_OUT=<dir> F2_EVIDENCE_PHASE=before|after
+ */
+import { mkdirSync, writeFileSync } from "node:fs";
+import type { Locator } from "@playwright/test";
+import { expect, test } from "./a2ui-version";
+import { start } from "./v5";
+import { openCorpus, openSample } from "./workspace";
+
+const OUT = process.env.F2_EVIDENCE_OUT!;
+const PHASE = process.env.F2_EVIDENCE_PHASE ?? "after";
+mkdirSync(OUT, { recursive: true });
+
+const look = (button: Locator) =>
+  button.evaluate(async (el) => {
+    await Promise.all(el.getAnimations().map((a) => a.finished.catch(() => undefined)));
+    const probe = (css: string) => {
+      const p = document.createElement("span");
+      p.style.backgroundColor = css;
+      el.parentElement!.appendChild(p);
+      const v = getComputedStyle(p).backgroundColor;
+      p.remove();
+      return v;
+    };
+    const cs = getComputedStyle(el);
+    const fill = cs.backgroundColor;
+    const named = [["primary", "var(--primary)"], ["secondary", "var(--secondary)"], ["destructive", "var(--destructive)"], ["background", "var(--background)"], ["card", "var(--card)"]].find(([, css]) => probe(css!) === fill)?.[0];
+    return { fill, fillIsToken: named ?? null, ink: cs.color, border: Number.parseFloat(cs.borderTopWidth) > 0 ? cs.borderTopColor : null, mode: el.closest("[data-mode]")?.getAttribute("data-mode") ?? null };
+  });
+
+test("capture the five buttons and the two confirmations in the reference corpus", async ({ page }, info) => {
+  test.setTimeout(180_000);
+  const version = (info.project.metadata as { a2uiVersion?: string }).a2uiVersion ?? "0.9.1";
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await start(page);
+  await openSample(page);
+  await expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
+  await openCorpus(page);
+  await expect(page.getByTestId("corpus")).toHaveAttribute("data-version", version);
+  await page.getByTestId("corpus-reference").selectOption("shadcn");
+  await expect(page.getByTestId("corpus")).toHaveAttribute("data-loaded", "shadcn");
+  const board = page.getByTestId("corpus-canvas");
+  const out: Record<string, unknown> = { a2uiVersion: version };
+  for (const [id, wait, buttons] of [
+    ["ex.delete-account-confirmation", "Cancel", [["trigger", 'button[aria-haspopup="dialog"]'], ["confirm", "Delete account"], ["cancel", "Cancel"]]],
+    ["ex.delete-project-confirmation", "Keep project", [["trigger", 'button[aria-haspopup="dialog"]'], ["confirm", "Delete project and all data"], ["cancel", "Keep project"]]],
+    ["ex.invite-teammates-dialog", "Invite people", [["trigger", "Invite people"]]],
+    ["ex.order-detail-summary", "Download invoice", [["Download invoice", "Download invoice"], ["Start a return", "Start a return"]]],
+    ["ex.customer-context-sheet", "Open full profile", [["Open full profile", "Open full profile"]]],
+  ] as const) {
+    await page.getByTestId("corpus-surface").selectOption(id);
+    await expect(board.getByRole("button", { name: wait, exact: true }).first()).toBeVisible();
+    await page.mouse.move(0, 0);
+    const looks: Record<string, unknown> = {};
+    for (const [what, how] of buttons) {
+      const alert = board.getByRole("alertdialog");
+      const locator = how.startsWith("button[") ? board.locator(how) : (await alert.count()) ? alert.getByRole("button", { name: how, exact: true }) : board.getByRole("button", { name: how, exact: true });
+      looks[what] = (await locator.count()) ? await look(locator.first()) : null;
+    }
+    out[id] = looks;
+    await board.screenshot({ path: `${OUT}/${PHASE}-corpus-${version}-${id.replace("ex.", "")}.png` });
+  }
+  writeFileSync(`${OUT}/${PHASE}-corpus-${version}.json`, `${JSON.stringify(out, null, 1)}\n`);
+});

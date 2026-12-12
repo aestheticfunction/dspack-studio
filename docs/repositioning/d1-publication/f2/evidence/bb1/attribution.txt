@@ -1,0 +1,63 @@
+top level: benchVersion 1 -> 2; a2uiChecks undefined -> "each A2UI version's own messages, emitted in that version's form, are gated against that version's own catalog. Bench version 1 gated the 0.9.1 messages against both catalogs."
+
+== shadcn-v3
+requests.generation: 22 of 22 request records changed; bytes 4970683 -> 4984179 (+13496, 0.272%); tokens 1179899 -> 1182958 (+3059)
+  destructive-action fresh: 15dd49aaa77a -> 0f8a8e569b42; bytes 229789 -> 230484 (+695); tokens 54409 -> 54564 (+155)
+  destructive-action refine: b22bc8354a45 -> b507cffb5ced; bytes 231989 -> 232730 (+741); tokens 54814 -> 54978 (+164)
+  record-collection fresh: c0275a2f2ae6 -> 57205efe011f; bytes 239209 -> 239812 (+603); tokens 56427 -> 56564 (+137)
+  record-collection refine: 0a8f86ed54b3 -> f8d1187fd49e; bytes 243462 -> 244065 (+603); tokens 57223 -> 57360 (+137)
+  structured-input fresh: 4bfd3cb16bfa -> cf5c443d78c2; bytes 223077 -> 223680 (+603); tokens 53014 -> 53151 (+137)
+  structured-input refine: a175fde080e9 -> 4faaccf4e9df; bytes 226400 -> 227003 (+603); tokens 53637 -> 53774 (+137)
+  preference-settings fresh: 203d5c5193b3 -> bf3e7354c7dd; bytes 222268 -> 222871 (+603); tokens 52850 -> 52987 (+137)
+  preference-settings refine: 654dc91b815a -> fc1ce6c3dfd6; bytes 224633 -> 225236 (+603); tokens 53298 -> 53435 (+137)
+  record-detail fresh: 6f2039e74e64 -> 0b21c30f5ab8; bytes 223325 -> 223928 (+603); tokens 53107 -> 53244 (+137)
+  record-detail refine: b62d686e60dd -> 039186867cd2; bytes 225895 -> 226498 (+603); tokens 53614 -> 53751 (+137)
+  overlay-task fresh: 34dec38f6c75 -> 6959bf8fc38a; bytes 223186 -> 223789 (+603); tokens 53076 -> 53213 (+137)
+  overlay-task refine: 54d87ccc332d -> 433a233961c2; bytes 225176 -> 225779 (+603); tokens 53440 -> 53577 (+137)
+  panel-navigation fresh: 8ff42cec279c -> fd1a4b889d86; bytes 222615 -> 223218 (+603); tokens 52965 -> 53102 (+137)
+  panel-navigation refine: 19a6f9a52f3b -> 85a0874047a1; bytes 225387 -> 225990 (+603); tokens 53497 -> 53634 (+137)
+  wayfinding fresh: 6b9db124060b -> 647a1f99f807; bytes 219807 -> 220410 (+603); tokens 52413 -> 52550 (+137)
+  wayfinding refine: c6af7c5730ad -> 468dcd3d6c4f; bytes 222010 -> 222613 (+603); tokens 52818 -> 52955 (+137)
+  supplementary-detail fresh: 6fee635e561b -> 1ac01c30110d; bytes 222305 -> 222908 (+603); tokens 52924 -> 53061 (+137)
+  supplementary-detail refine: 153823e4e6f5 -> d1e545e73ce4; bytes 224053 -> 224656 (+603); tokens 53265 -> 53402 (+137)
+  status-feedback fresh: c71600ae014f -> 245686027b2c; bytes 221995 -> 222598 (+603); tokens 52836 -> 52973 (+137)
+  status-feedback refine: 7c866940be23 -> 73ba321e5059; bytes 223672 -> 224275 (+603); tokens 53154 -> 53291 (+137)
+  loading-state fresh: e13f92c6aa9c -> 73f5e6694d0c; bytes 223839 -> 224442 (+603); tokens 53262 -> 53399 (+137)
+  loading-state refine: 980fd91ae7a6 -> d8eb11a0efec; bytes 226591 -> 227194 (+603); tokens 53856 -> 53993 (+137)
+requests.planning: 0 of 4 request records changed; bytes 31778 -> 31778 (+0, 0.000%); tokens 6607 -> 6607 (+0)
+outputs: 16 values differ
+  ex.delete-account-confirmation surface.bytes: 711 -> 751
+  ex.delete-account-confirmation surface.tokens: 152 -> 161
+  ex.delete-account-confirmation a2ui.bytes: 711 -> 773
+  ex.delete-account-confirmation a2ui.tokens: 171 -> 183
+  ex.delete-account-confirmation jsonRender.bytes: 1283 -> 1312
+  ex.delete-account-confirmation jsonRender.tokens: 280 -> 285
+  ex.delete-project-confirmation surface.bytes: 1858 -> 1898
+  ex.delete-project-confirmation surface.tokens: 393 -> 402
+  ex.delete-project-confirmation a2ui.bytes: 1850 -> 1912
+  ex.delete-project-confirmation a2ui.tokens: 427 -> 439
+  ex.delete-project-confirmation jsonRender.bytes: 3179 -> 3208
+  ex.delete-project-confirmation jsonRender.tokens: 705 -> 710
+  ex.order-detail-summary a2ui.bytes: 1803 -> 1805
+  ex.invite-teammates-dialog a2ui.bytes: 1576 -> 1603
+  ex.invite-teammates-dialog a2ui.tokens: 359 -> 364
+  ex.customer-context-sheet a2ui.bytes: 1925 -> 1927
+drafts: 5 values differ
+  blk.support-queue todaySurfaceSchemaTokens: 47091 -> 47211
+  blk.sign-in todaySurfaceSchemaTokens: 47090 -> 47210
+  blk.sign-in a2ui.bytes: 1650 -> 1644
+  blk.sign-in a2ui.tokens: 396 -> 395
+  blk.tomato-pasta todaySurfaceSchemaTokens: 47090 -> 47210
+parity: 0 values differ
+A2UI gate verdicts: 84 recorded; 84 pass, 0 fail, 0 not executed; 0 differ from the committed record
+against the uncorrected cross-version check on the same toolchain and contract: 1 verdict(s) differ: outputs:ex.orders-table-loading:1.0:A3 false -> true
+
+== astryx
+requests.generation: 0 of 12 request records changed; bytes 489423 -> 489423 (+0, 0.000%); tokens 115848 -> 115848 (+0)
+requests.planning: 0 of 4 request records changed; bytes 15559 -> 15559 (+0, 0.000%); tokens 3217 -> 3217 (+0)
+outputs: 0 values differ
+drafts: 0 values differ
+parity: 0 values differ
+leak: 0 values differ
+A2UI gate verdicts: 84 recorded; 84 pass, 0 fail, 0 not executed; 0 differ from the committed record
+against the uncorrected cross-version check on the same toolchain and contract: 0 verdict(s) differ

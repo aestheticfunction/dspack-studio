@@ -1,0 +1,15 @@
+== ex.delete-account-confirmation: surface changed
+  AlertDialog#alertdialog: triggerVariant undefined -> "destructive"; confirmVariant undefined -> "destructive"
+== ex.delete-project-confirmation: surface changed
+  Button#button: variant "default" -> "outline"
+  AlertDialog#alertdialog: triggerVariant undefined -> "destructive"; confirmVariant undefined -> "destructive"
+== ex.order-detail-summary: surface unchanged
+  Button#button: variant "default" -> "outline"
+  Button#button_2: variant "default" -> "secondary"
+== ex.invite-teammates-dialog: surface unchanged
+  Dialog#root: triggerVariant undefined -> "primary"
+== ex.customer-context-sheet: surface unchanged
+  Button#button: variant "default" -> "secondary"
+== blk.sign-in (golden): surface unchanged
+  Button#auth_forgot: variant "borderless" -> "link"
+  Button#auth_provider_google: variant "default" -> "outline"
