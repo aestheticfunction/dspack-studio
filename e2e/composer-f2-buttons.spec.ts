@@ -1,0 +1,376 @@
+/**
+ * F2, button emphasis, in the default build (docs/repositioning/d1-publication/f2/F2.md). The shadcn/ui catalog used
+ * to carry three values for Button's six variants, so outline, secondary and destructive were drawn alike, ghost and
+ * link alike, and a dialog's trigger and confirm had no emphasis to draw. F2 carries each of the six one to one, the
+ * trigger's from the Button inside it, and the confirm's from the alert-dialog's declared `actionVariant`.
+ *
+ * Checked here as a person sees it, in Chromium: the colours actually painted on Preview's canvas, in its light and
+ * dark modes, on a page, on a card and in a dialog; the contrast of each label against what is painted behind it
+ * (4.5:1), by computation and by axe; the keyboard focus ring (2px, 2px off the button, 3:1 against the gap and against
+ * the surface around it); and that a press still dispatches what it did. The six appear together in no shipped
+ * example, so a project file brings three, the way a teammate's project or a model's screen would.
+ *
+ * This is browser emulation, not a device and not a screen reader: the manual Safari, iOS and VoiceOver scripts carry
+ * those checks, and none of them has been run here.
+ */
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import { newProject } from "./support/composer-browser";
+
+const CANVAS = '[data-project-canvas="composer"]';
+const REFERENCE = fileURLToPath(new URL("../apps/composer/shadcn-v3-project/", import.meta.url));
+/** The contract's six variants, and the name each button carries in the fixtures. */
+const SIX = ["default", "secondary", "outline", "destructive", "ghost", "link"] as const;
+const label = (variant: string) => `${variant[0]!.toUpperCase()}${variant.slice(1)} action`;
+const six = () => SIX.map((variant) => ({ component: "button", props: { variant }, text: label(variant) }));
+
+/** The shipped shadcn/ui project, plus the six buttons on a page (a form), on a card, and in a dialog's footer. */
+function sixButtonProject(): Record<string, unknown> {
+  const contract = JSON.parse(readFileSync(`${REFERENCE}shadcn-ui.dspack.json`, "utf8")) as Record<string, any>;
+  const profile = JSON.parse(readFileSync(`${REFERENCE}shadcn-v3.profile.json`, "utf8")) as Record<string, unknown>;
+  const copyOf = (id: string, as: string, name: string) => {
+    const copy = JSON.parse(JSON.stringify(contract.examples.find((e: any) => e.id === id)));
+    copy.id = as;
+    copy.name = name;
+    return copy;
+  };
+  const onPage = copyOf("ex.expense-report-form", "ex.f2-page", "Six buttons on a page");
+  onPage.surface.root.children = [...onPage.surface.root.children.filter((c: any) => c.component !== "button"), ...six()];
+  const onCard = copyOf("ex.order-detail-summary", "ex.f2-card", "Six buttons on a card");
+  onCard.surface.root.children.find((c: any) => c.component === "card-footer").children = six();
+  const inDialog = copyOf("ex.invite-teammates-dialog", "ex.f2-dialog", "Six buttons in a dialog");
+  const content = inDialog.surface.root.children.find((c: any) => c.component === "dialog-content");
+  const footer = content.children.find((c: any) => c.component === "dialog-footer");
+  footer.children = [...footer.children.filter((c: any) => c.component !== "button"), ...six()];
+  contract.examples = [...contract.examples, onPage, onCard, inDialog];
+  return { composerProjectExport: "0.1", exportedAt: new Date(0).toISOString(), name: "Six buttons", description: "Every Button variant the shadcn/ui catalog declares.", previewRegistry: "shadcn", contract, profile };
+}
+
+async function openPreview(page: Page) {
+  await page.getByTestId("nav-preview").click();
+  await page.getByTestId("registry-shadcn").click();
+}
+
+async function importSix(page: Page, size = { width: 1440, height: 900 }) {
+  await page.setViewportSize(size);
+  await page.goto("/");
+  await page.getByTestId("nav-projects").click();
+  await page.getByTestId("import-project-input").setInputFiles({ name: "buttons.composerproject.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(sixButtonProject()), "utf8") });
+  await expect(page.getByTestId("project-context")).toContainText("Six buttons");
+  await openPreview(page);
+}
+
+async function shipped(page: Page) {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await newProject(page, "shadcn", "Buttons");
+  await openPreview(page);
+}
+
+async function show(page: Page, surface: string, button: string): Promise<Locator> {
+  await page.getByTestId(`surface-${surface}`).click();
+  const canvas = page.locator(CANVAS);
+  await expect(canvas.getByRole("button", { name: button, exact: true })).toBeVisible();
+  return canvas;
+}
+
+/** Switch Preview's canvas to the given mode (the toggle reads "canvas: light" or "canvas: dark"). */
+async function canvasMode(page: Page, mode: "light" | "dark") {
+  const toggle = page.getByRole("button", { name: /^canvas: (light|dark)$/ });
+  if ((await toggle.textContent())?.trim() !== `canvas: ${mode}`) await toggle.click();
+  await expect(toggle).toHaveText(`canvas: ${mode}`);
+}
+
+/**
+ * What is painted for one button: its fill and ink as the browser composites them (a translucent fill over whatever
+ * is behind it), the surface around it, the contrast of its label, its size, and its focus ring when it has one. Every
+ * colour is read back from a canvas pixel, so oklch, color-mix and alpha all resolve to what is on screen.
+ */
+function painted(button: Locator) {
+  return button.evaluate(async (el) => {
+    await Promise.all(el.getAnimations().map((a) => a.finished.catch(() => undefined)));
+    const ctx = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true })!;
+    type Rgba = [number, number, number, number];
+    const rgba = (css: string): Rgba => {
+      ctx.clearRect(0, 0, 1, 1);
+      ctx.fillStyle = "rgba(0,0,0,0)";
+      ctx.fillStyle = css;
+      ctx.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+      // Un-premultiplied by the canvas already; alpha as 0..1.
+      return [r!, g!, b!, a! / 255];
+    };
+    const over = (top: Rgba, under: Rgba): Rgba => {
+      const a = top[3] + under[3] * (1 - top[3]);
+      if (a === 0) return [0, 0, 0, 0];
+      const mix = (i: 0 | 1 | 2) => (top[i] * top[3] + under[i] * under[3] * (1 - top[3])) / a;
+      return [mix(0), mix(1), mix(2), a];
+    };
+    /** The opaque colour painted behind `from`'s own content: its backgrounds and its ancestors', composited. */
+    const behind = (from: Element | null): Rgba => {
+      const layers: Rgba[] = [];
+      for (let n: Element | null = from; n; n = n.parentElement) {
+        const c = rgba(getComputedStyle(n).backgroundColor);
+        if (c[3] > 0) layers.push(c);
+        if (c[3] === 1) break;
+      }
+      let out: Rgba = [255, 255, 255, 1];
+      for (const layer of layers.reverse()) out = over(layer, out);
+      return out;
+    };
+    const lum = (c: Rgba) => {
+      const f = (v: number) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+      return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]);
+    };
+    const ratio = (a: Rgba, b: Rgba) => {
+      const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x) as [number, number];
+      return Math.round(((hi + 0.05) / (lo + 0.05)) * 100) / 100;
+    };
+    const hex = (c: Rgba) => `#${[c[0], c[1], c[2]].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
+
+    const cs = getComputedStyle(el);
+    const fill = behind(el);
+    const surface = behind(el.parentElement);
+    const ink = over(rgba(cs.color), fill);
+    // The ring: box-shadows with no offset and no blur. Tailwind draws the offset gap as one (its spread is the
+    // offset) and the ring as another (its spread is offset + width).
+    const rings = cs.boxShadow
+      .split(/,(?![^(]*\))/)
+      .map((s) => s.trim().match(/^(.*?)\s(-?[\d.]+)px\s(-?[\d.]+)px\s(-?[\d.]+)px\s(-?[\d.]+)px$/))
+      .filter((m): m is RegExpMatchArray => !!m && Number(m[2]) === 0 && Number(m[3]) === 0 && Number(m[4]) === 0 && Number(m[5]) > 0 && rgba(m[1]!)[3] > 0)
+      .map((m) => ({ spread: Number(m[5]), colour: over(rgba(m[1]!), surface) }))
+      .sort((a, b) => a.spread - b.spread);
+    const gap = rings[0];
+    const ring = rings[1];
+    const box = el.getBoundingClientRect();
+    return {
+      tag: el.tagName,
+      type: el.getAttribute("type"),
+      fill: hex(fill),
+      ink: hex(ink),
+      surface: hex(surface),
+      filled: ratio(fill, surface) > 1.02,
+      border: Number.parseFloat(cs.borderTopWidth) > 0 ? hex(over(rgba(cs.borderTopColor), surface)) : null,
+      underline: cs.textDecorationLine.includes("underline"),
+      text: ratio(ink, fill),
+      width: Math.round(box.width),
+      height: Math.round(box.height),
+      opacity: cs.opacity,
+      pointerEvents: cs.pointerEvents,
+      outline: cs.outlineStyle,
+      focus: ring && gap ? { gap: gap.spread, width: ring.spread - gap.spread, ringVsGap: ratio(ring.colour, gap.colour), ringVsSurface: ratio(ring.colour, surface), ring: hex(ring.colour) } : null,
+      focusVisible: el.matches(":focus-visible"),
+    };
+  });
+}
+
+/** The theme's tokens as painted on this canvas, composited over the page. */
+const tokens = (canvas: Locator) =>
+  canvas.evaluate((root) => {
+    const ctx = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true })!;
+    const host = root.querySelector("[data-a2ui-component]")?.parentElement ?? root;
+    const hex = (css: string) => {
+      const p = document.createElement("span");
+      p.style.backgroundColor = css;
+      host.appendChild(p);
+      const resolved = getComputedStyle(p).backgroundColor;
+      p.remove();
+      ctx.clearRect(0, 0, 1, 1);
+      ctx.fillStyle = resolved;
+      ctx.fillRect(0, 0, 1, 1);
+      const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+      return `#${[r!, g!, b!].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+    };
+    return { primary: hex("var(--primary)"), secondary: hex("var(--secondary)"), destructive: hex("var(--destructive)"), background: hex("var(--background)"), card: hex("var(--card)"), foreground: hex("var(--foreground)") };
+  });
+
+const contrastByAxe = async (page: Page) =>
+  (await new AxeBuilder({ page }).include(`${CANVAS} button`).withRules(["color-contrast"]).analyze()).violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.html} ${n.failureSummary?.split("\n").pop()?.trim()}`));
+
+/** Move keyboard focus onto `button`, by the keyboard: `:focus-visible` is what a keyboard user gets. */
+async function tabTo(page: Page, button: Locator) {
+  await button.focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(button).toBeFocused();
+}
+
+const PLACES = [
+  ["a page", "ex.f2-page"],
+  ["a card", "ex.f2-card"],
+  ["a dialog", "ex.f2-dialog"],
+] as const;
+
+for (const mode of ["light", "dark"] as const) {
+  for (const [place, surface] of PLACES) {
+    test(`the six variants on ${place}, canvas ${mode}: six different buttons, each label 4.5:1 on what is painted behind it`, async ({ page }) => {
+      await importSix(page);
+      await canvasMode(page, mode);
+      const canvas = await show(page, surface, label("default"));
+      const theme = await tokens(canvas);
+      const looks: Record<string, Awaited<ReturnType<typeof painted>>> = {};
+      for (const variant of SIX) looks[variant] = await painted(canvas.getByRole("button", { name: label(variant), exact: true }));
+
+      // Six different drawings.
+      expect(new Set(Object.values(looks).map((l) => `${l.fill}|${l.ink}|${l.border}|${l.underline}|${l.filled}`)).size).toBe(6);
+      // Each is shadcn/ui's own treatment, in the theme's own colours.
+      expect(looks.default!.fill).toBe(theme.primary);
+      expect(looks.secondary!.fill).toBe(theme.secondary);
+      expect(looks.outline!.border).not.toBeNull();
+      expect(looks.outline!.fill).toBe(theme.background);
+      expect(looks.destructive!.filled).toBe(true);
+      expect(looks.destructive!.fill).not.toBe(looks.default!.fill);
+      expect(looks.destructive!.fill).not.toBe(looks.secondary!.fill);
+      if (mode === "light") expect(looks.destructive!.fill).toBe(theme.destructive);
+      else expect(looks.destructive!.fill).not.toBe(theme.destructive); // softened, so its white label reads
+      expect(looks.ghost!.filled).toBe(false);
+      expect(looks.ghost!.border).toBeNull();
+      expect(looks.ghost!.underline).toBe(false);
+      expect(looks.link!.filled).toBe(false);
+      expect(looks.link!.border).toBeNull();
+      expect(looks.link!.ink).toBe(theme.primary);
+
+      // Every label reads: 4.5:1 against what is painted behind it, by computation and by axe.
+      for (const variant of SIX) expect(looks[variant]!.text, `${variant} label on ${place}, ${mode}`).toBeGreaterThanOrEqual(4.5);
+      expect(await contrastByAxe(page)).toEqual([]);
+
+      // A link-styled button is still a button, with the whole of a button's target.
+      for (const variant of SIX) {
+        expect(looks[variant]!.tag).toBe("BUTTON");
+        expect(looks[variant]!.type).toBe("button");
+        expect(looks[variant]!.height, `${variant} height`).toBe(36);
+        expect(looks[variant]!.width, `${variant} width`).toBeGreaterThanOrEqual(44);
+      }
+    });
+
+    test(`keyboard focus on ${place}, canvas ${mode}: a 2px ring, 2px off the button, 3:1 against the gap and the surface`, async ({ page }) => {
+      await importSix(page);
+      await canvasMode(page, mode);
+      const canvas = await show(page, surface, label("default"));
+      for (const variant of SIX) {
+        const button = canvas.getByRole("button", { name: label(variant), exact: true });
+        await tabTo(page, button);
+        const look = await painted(button);
+        expect(look.focusVisible, `${variant}: keyboard focus`).toBe(true);
+        expect(look.outline, `${variant}: the ring replaces the outline`).toBe("none");
+        expect(look.focus, `${variant}: a ring is drawn`).not.toBeNull();
+        expect(look.focus!.width, `${variant}: ring width`).toBe(2);
+        expect(look.focus!.gap, `${variant}: ring offset`).toBe(2);
+        expect(look.focus!.ringVsGap, `${variant}: ring against the gap`).toBeGreaterThanOrEqual(3);
+        expect(look.focus!.ringVsSurface, `${variant}: ring against the surface`).toBeGreaterThanOrEqual(3);
+      }
+    });
+  }
+
+  test(`hover, canvas ${mode}: each of the six answers the pointer, and its label still reads`, async ({ page }) => {
+    await importSix(page);
+    await canvasMode(page, mode);
+    const canvas = await show(page, "ex.f2-card", label("default"));
+    for (const variant of SIX) {
+      const button = canvas.getByRole("button", { name: label(variant), exact: true });
+      await page.mouse.move(0, 0);
+      const rest = await painted(button);
+      await button.hover();
+      const hover = await painted(button);
+      expect(`${hover.fill}|${hover.ink}|${hover.underline}`, `${variant} hover`).not.toBe(`${rest.fill}|${rest.ink}|${rest.underline}`);
+      expect(hover.text, `${variant} label under the pointer`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  test(`shipped confirmations, canvas ${mode}: the delete triggers and confirms are destructive, Cancel is outlined, and all read`, async ({ page }) => {
+    await shipped(page);
+    await canvasMode(page, mode);
+    for (const [surface, trigger, confirm, cancel] of [
+      ["ex.delete-account-confirmation", "Delete account", "Delete account", "Cancel"],
+      ["ex.delete-project-confirmation", "Delete project", "Delete project and all data", "Keep project"],
+    ] as const) {
+      const canvas = await show(page, surface, cancel);
+      const alert = canvas.getByRole("alertdialog");
+      const opener = canvas.locator('button[aria-haspopup="dialog"]');
+      await expect(opener).toHaveText(trigger);
+      const [t, c, k] = [await painted(opener), await painted(alert.getByRole("button", { name: confirm, exact: true })), await painted(alert.getByRole("button", { name: cancel, exact: true }))];
+      const theme = await tokens(canvas);
+      for (const [what, look] of [["trigger", t], ["confirm", c]] as const) {
+        expect(look.filled, `${surface} ${what} is filled`).toBe(true);
+        expect(look.fill, `${surface} ${what} is not the primary`).not.toBe(theme.primary);
+        expect(look.fill, `${surface} ${what} is not the secondary`).not.toBe(theme.secondary);
+        expect(look.text, `${surface} ${what} label`).toBeGreaterThanOrEqual(4.5);
+      }
+      expect(t.fill).toBe(c.fill);
+      if (mode === "light") expect(c.fill).toBe(theme.destructive);
+      expect(k.border, `${surface} cancel is outlined`).not.toBeNull();
+      expect(k.fill).toBe(theme.background);
+      expect(k.text).toBeGreaterThanOrEqual(4.5);
+      expect(await contrastByAxe(page)).toEqual([]);
+    }
+  });
+
+  test(`shipped triggers and buttons, canvas ${mode}: Invite people is the primary; Download invoice is outlined and Start a return secondary`, async ({ page }) => {
+    await shipped(page);
+    await canvasMode(page, mode);
+    let canvas = await show(page, "ex.invite-teammates-dialog", "Invite people");
+    let theme = await tokens(canvas);
+    const invite = await painted(canvas.getByRole("button", { name: "Invite people", exact: true }));
+    expect(invite.fill).toBe(theme.primary);
+    expect(invite.text).toBeGreaterThanOrEqual(4.5);
+    // Its close control stays outlined, and its action stays the primary.
+    expect((await painted(canvas.getByRole("button", { name: "Cancel", exact: true }))).border).not.toBeNull();
+    expect((await painted(canvas.getByRole("button", { name: "Send invitations" }))).fill).toBe(theme.primary);
+
+    canvas = await show(page, "ex.order-detail-summary", "Download invoice");
+    theme = await tokens(canvas);
+    const [invoice, ret] = [await painted(canvas.getByRole("button", { name: "Download invoice" })), await painted(canvas.getByRole("button", { name: "Start a return" }))];
+    expect(invoice.border).not.toBeNull();
+    expect(invoice.fill).toBe(theme.card);
+    expect(ret.fill).toBe(theme.secondary);
+    expect(ret.border).toBeNull();
+    expect(await contrastByAxe(page)).toEqual([]);
+  });
+}
+
+test("a press does what it did: the destructive confirm dispatches the dialog's own action, by the keyboard too; the trigger and Cancel dispatch nothing", async ({ page }) => {
+  await shipped(page);
+  const canvas = await show(page, "ex.delete-account-confirmation", "Cancel");
+  const alert = canvas.getByRole("alertdialog");
+  await canvas.locator('button[aria-haspopup="dialog"]').click();
+  await alert.getByRole("button", { name: "Cancel", exact: true }).click();
+  await expect(page.getByTestId("action-log")).toHaveCount(0);
+  const confirm = alert.getByRole("button", { name: "Delete account", exact: true });
+  await tabTo(page, confirm);
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("action-log")).toHaveText("actions dispatched: delete_account");
+});
+
+test("a link-styled button is pressed like any other, by pointer and by keyboard, and underlines under the pointer", async ({ page }) => {
+  await importSix(page);
+  const canvas = await show(page, "ex.f2-card", label("link"));
+  const link = canvas.getByRole("button", { name: label("link"), exact: true });
+  await expect(canvas.getByRole("link")).toHaveCount(0);
+  await page.mouse.move(0, 0);
+  expect((await painted(link)).underline).toBe(false);
+  await link.hover();
+  expect((await painted(link)).underline).toBe(true);
+  await link.click();
+  await expect(page.getByTestId("action-log")).toContainText("actions dispatched:");
+  const after = await page.getByTestId("action-log").innerText();
+  await tabTo(page, link);
+  await page.keyboard.press("Space");
+  await expect(page.getByTestId("action-log")).not.toHaveText(after);
+});
+
+test("at 390px the six still read and still show their ring", async ({ page }) => {
+  await importSix(page, { width: 390, height: 844 });
+  await canvasMode(page, "dark");
+  const canvas = await show(page, "ex.f2-card", label("default"));
+  for (const variant of SIX) {
+    const button = canvas.getByRole("button", { name: label(variant), exact: true });
+    await button.scrollIntoViewIfNeeded();
+    await tabTo(page, button);
+    const look = await painted(button);
+    expect(look.text, `${variant} label`).toBeGreaterThanOrEqual(4.5);
+    expect(look.focus?.ringVsSurface ?? 0, `${variant} ring`).toBeGreaterThanOrEqual(3);
+    expect(look.height).toBe(36);
+  }
+});
