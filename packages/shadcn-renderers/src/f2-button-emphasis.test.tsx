@@ -438,7 +438,12 @@ describe("the renderers (F2.md 3.4)", () => {
       buttons(drawOne("AlertDialog", { triggerLabel: "Open", triggerVariant: "destructive", title: "T", description: "D", confirmLabel: "Confirm", confirmVariant: "destructive", action: () => {} })).find((b) => b.text === "Confirm")!.cls,
       buttons(drawOne("Dialog", { triggerLabel: "Open", triggerVariant: "destructive", title: "T" })).find((b) => b.text === "Open")!.cls,
     ];
-    for (const cls of destructive) expect(has(cls, "in-data-[mode=dark]:bg-destructive/60"), cls).toBe(true);
+    // `bg-destructive-soft` is the dark theme's 60%, opaque (styles.css): the same red on a card and in a dialog.
+    for (const cls of destructive) {
+      expect(has(cls, "in-data-[mode=dark]:bg-destructive-soft"), cls).toBe(true);
+      // No alpha fill is left: one would paint a different red on each surface, and a paler one under the pointer.
+      expect(cls.split(/\s+/).filter((name) => /(^|:)bg-destructive\/\d+$/.test(name)), cls).toEqual([]);
+    }
   });
 
   it("every emphasis sets its own ink, so none takes the colour of what it is drawn in", () => {

@@ -29,9 +29,22 @@
  * FOCUS. A 2px ring, 2px off the button, over the canvas colour. The ring is the foreground colour, not `--ring`:
  * measured on this theme, `--ring` is 2.62:1 against the light canvas, under the 3:1 a focus indicator needs, where the
  * foreground is 19.9:1 light and 17 to 19:1 dark. The gap keeps the ring apart from a filled button of its own colour.
+ * The ring is the only indicator: styles.css keeps a host's own `:focus-visible` outline off these buttons, and gives
+ * them an outline where colours are forced and a shadow is not drawn.
  *
- * DESTRUCTIVE IN THE DARK THEME is softened to 60%, as shadcn/ui's own is and as Badge's is here: at full strength the
- * dark theme's red under white text is 2.77:1; softened it is above 6:1 on the page, the card and the dialog.
+ * OUTLINE IN THE DARK THEME shows the surface it is on. The canvas colour is shadcn/ui's fill for it, and in the light
+ * theme a card is that colour too. In the dark theme a card is lighter than the canvas, so the canvas colour on a card
+ * was a black well, heavier to the eye than the secondary button beside it ("Download invoice" above "Start a
+ * return"). shadcn/ui's own dark outline lets the surface through under a 4.5% veil (`dark:bg-input/30`); here it is
+ * the surface itself, so on the page and in a dialog it is still exactly the canvas colour.
+ *
+ * DESTRUCTIVE'S FILLS ARE OPAQUE, so a destructive button is one red wherever it is drawn: the trigger on a card and
+ * the confirm in its dialog are the same button to the eye. shadcn/ui states them as alpha (`/90` under the pointer,
+ * `/60` in the dark theme), which paints a different colour on each surface and, under the pointer on a light surface,
+ * a paler red than at rest: 4.34:1 under its white label. Here the dark theme's fill is that same 60%, mixed with the
+ * canvas colour (styles.css): exactly what shadcn/ui paints on the page and in a dialog, and the same on a card. At
+ * full strength the dark theme's red under white text is 2.77:1; softened it is above 6:1. Under the pointer the fill
+ * deepens instead of paling, in both themes, so the label reads better there, never worse.
  */
 import type { FC } from "react";
 import { cva } from "class-variance-authority";
@@ -50,11 +63,14 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         // Outline and ghost set their ink as the others do: inherited, it is whatever the button is drawn in, the
         // pale ink of a wireframe parent included ("Open full profile" in the customer context Sheet: 1.32:1).
-        outline: "border border-input bg-background text-foreground shadow-sm hover:bg-accent hover:text-accent-foreground",
+        // In the dark theme the outline's fill is the surface it is on (see OUTLINE IN THE DARK THEME above).
+        outline:
+          "border border-input bg-background text-foreground shadow-sm hover:bg-accent hover:text-accent-foreground in-data-[mode=dark]:bg-transparent",
         ghost: "text-foreground hover:bg-accent hover:text-accent-foreground",
-        // The dark theme's hover is stated too: left to `hover:bg-destructive/90` it would undo the softening.
+        // Opaque fills (see DESTRUCTIVE'S FILLS above; the three are defined in styles.css). The dark theme's hover is
+        // stated too: left to the light theme's it would undo the softening.
         destructive:
-          "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90 in-data-[mode=dark]:bg-destructive/60 in-data-[mode=dark]:hover:bg-destructive/50",
+          "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive-deep in-data-[mode=dark]:bg-destructive-soft in-data-[mode=dark]:hover:bg-destructive-softer",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {

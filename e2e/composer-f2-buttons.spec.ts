@@ -219,7 +219,17 @@ for (const mode of ["light", "dark"] as const) {
       expect(looks.default!.fill).toBe(theme.primary);
       expect(looks.secondary!.fill).toBe(theme.secondary);
       expect(looks.outline!.border).not.toBeNull();
-      expect(looks.outline!.fill).toBe(theme.background);
+      // In the light theme, the canvas colour: shadcn/ui's fill for it. In the dark theme the outline has no fill of
+      // its own and shows what it is on: the card on a card, which is lighter than the dark canvas ("Download invoice",
+      // below, was a well darker than its card); the panel in a dialog; and on a page whatever the page paints, which
+      // in Preview is Composer's own dark canvas, a shade off the theme's.
+      if (mode === "light") expect(looks.outline!.fill).toBe(theme.background);
+      else {
+        expect(looks.outline!.filled).toBe(false);
+        expect(looks.outline!.fill).toBe(looks.outline!.surface);
+        if (place === "a card") expect(looks.outline!.fill).toBe(theme.card);
+        if (place === "a dialog") expect(looks.outline!.fill).toBe(theme.background);
+      }
       expect(looks.destructive!.filled).toBe(true);
       expect(looks.destructive!.fill).not.toBe(looks.default!.fill);
       expect(looks.destructive!.fill).not.toBe(looks.secondary!.fill);
@@ -372,5 +382,24 @@ test("at 390px the six still read and still show their ring", async ({ page }) =
     expect(look.text, `${variant} label`).toBeGreaterThanOrEqual(4.5);
     expect(look.focus?.ringVsSurface ?? 0, `${variant} ring`).toBeGreaterThanOrEqual(3);
     expect(look.height).toBe(36);
+  }
+});
+
+test("where colours are forced the ring is not drawn, so each button shows an outline instead; otherwise the ring is the only indicator", async ({ page }) => {
+  await importSix(page);
+  const canvas = await show(page, "ex.f2-card", label("default"));
+  const indicator = (button: Locator) =>
+    button.evaluate((el) => {
+      const cs = getComputedStyle(el);
+      return { style: cs.outlineStyle, width: Number.parseFloat(cs.outlineWidth), offset: Number.parseFloat(cs.outlineOffset) };
+    });
+  for (const variant of SIX) {
+    const button = canvas.getByRole("button", { name: label(variant), exact: true });
+    await tabTo(page, button);
+    // Composer's own `:focus-visible` outline (green, 2.4:1 on a light canvas) is not drawn around the ring.
+    expect((await indicator(button)).style, `${variant}: no outline beside the ring`).toBe("none");
+    await page.emulateMedia({ forcedColors: "active" });
+    expect(await indicator(button), `${variant}: an outline where colours are forced`).toEqual({ style: "solid", width: 2, offset: 2 });
+    await page.emulateMedia({ forcedColors: "none" });
   }
 });

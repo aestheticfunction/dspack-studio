@@ -27,7 +27,8 @@ const emphasis = (button: Locator) =>
     const cs = getComputedStyle(el);
     const fill = cs.backgroundColor;
     const dark = el.closest("[data-mode]")?.getAttribute("data-mode") === "dark";
-    const destructive = dark ? probe("color-mix(in oklab, var(--destructive) 60%, transparent)") : probe("var(--destructive)");
+    // The dark theme's destructive fill is opaque: its 60%, mixed with the canvas colour (ButtonRender, styles.css).
+    const destructive = dark ? probe("color-mix(in srgb, var(--destructive) 60%, var(--background))") : probe("var(--destructive)");
     if (fill === destructive) return "destructive";
     if (fill === probe("var(--primary)")) return "primary";
     if (fill === probe("var(--secondary)")) return "secondary";
