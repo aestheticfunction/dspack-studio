@@ -60,7 +60,9 @@ async function canvasMode(page: Page, mode: "light" | "dark") {
 
 /** The painted background, border and ink of the badge reading `label`, and what the theme's tokens resolve to there. */
 async function painted(canvas: Locator, label: string) {
-  return canvas.locator(BADGE, { hasText: label }).evaluate((el) => {
+  return canvas.locator(BADGE, { hasText: label }).evaluate(async (el) => {
+    // Badges fade their colours (`transition-colors`); measure once the canvas-mode switch has settled.
+    await Promise.all(el.getAnimations().map((a) => a.finished));
     const probe = (prop: string, token: string) => {
       const p = document.createElement("span");
       p.style.setProperty(prop, `var(${token})`);
@@ -78,6 +80,14 @@ async function painted(canvas: Locator, label: string) {
         primary: probe("background-color", "--primary"),
         secondary: probe("background-color", "--secondary"),
         destructive: probe("background-color", "--destructive"),
+        destructive60: (() => {
+          const p = document.createElement("span");
+          p.style.backgroundColor = "color-mix(in oklab, var(--destructive) 60%, transparent)";
+          el.parentElement!.appendChild(p);
+          const v = getComputedStyle(p).backgroundColor;
+          p.remove();
+          return v;
+        })(),
         border: probe("border-top-color", "--border"),
         foreground: probe("color", "--foreground"),
       },
@@ -111,7 +121,7 @@ for (const mode of ["light", "dark"] as const) {
     // Destructive is the theme's destructive colour: full strength in light, softened to 60% in dark so its white
     // label keeps its contrast (shadcn/ui's own dark treatment).
     if (mode === "light") expect(attention.background).toBe(attention.theme.destructive);
-    else expect(attention.background).toMatch(/^oklch\(0\.704 0\.191 22\.216 \/ 0\.6\)$|^color\(srgb .* \/ 0\.6\)$/);
+    else expect(attention.background).toBe(attention.theme.destructive60);
   });
 
   test(`all four declared variants, canvas ${mode}: four different badges, each the theme's own, each readable`, async ({ page }) => {
