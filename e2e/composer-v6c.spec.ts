@@ -514,6 +514,33 @@ test.describe("V6c: older pages and the frame", () => {
     await expect(page.getByTestId("ds-treatments")).toBeVisible();
   });
 
+  test("a component page too tall for the window, with nothing on it to tab to, is a named tab stop the keys scroll (F2: Button has six treatments)", async ({ page }) => {
+    await designSystem(page);
+    // The gallery has cards to tab to, so its stage is not a tab stop of its own: the tab order there is unchanged.
+    await expect(page.getByTestId("ds-stage")).not.toHaveAttribute("tabindex");
+    await openComponent(page, "button");
+    await expect(page.getByTestId("ds-treatments")).toHaveAttribute("data-compared", "true", { timeout: 20_000 });
+    const stage = page.getByRole("region", { name: "Button" });
+    await expect(stage).toHaveAttribute("data-testid", "ds-stage");
+    await expect(stage).toHaveAttribute("tabindex", "0");
+    const before = await stage.evaluate((el) => ({ top: el.scrollTop, max: el.scrollHeight - el.clientHeight }));
+    expect(before.max, "the stage scrolls").toBeGreaterThan(0);
+    // Reached by the keyboard, it shows where focus is, and the keys scroll it to the end and back.
+    // The rail comes first in the tab order, with a row for each category.
+    await page.getByTestId("ds-title").focus();
+    for (let i = 0; i < 60 && !(await stage.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press("Tab");
+    await expect(stage).toBeFocused();
+    const ring = await stage.evaluate((el) => {
+      const cs = getComputedStyle(el);
+      return { visible: el.matches(":focus-visible"), style: cs.outlineStyle, width: Number.parseFloat(cs.outlineWidth) };
+    });
+    expect(ring).toEqual({ visible: true, style: "solid", width: 2 });
+    await page.keyboard.press("End");
+    await expect.poll(() => stage.evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop)).toBeLessThanOrEqual(1);
+    await page.keyboard.press("Home");
+    await expect.poll(() => stage.evaluate((el) => el.scrollTop)).toBe(0);
+  });
+
   for (const scheme of ["dark", "light"] as const) {
     test(`axe passes on every view in ${scheme} (criterion 26)`, async ({ page }) => {
       // Composer's appearance is its own setting (the system's colour scheme alone leaves it dark).
