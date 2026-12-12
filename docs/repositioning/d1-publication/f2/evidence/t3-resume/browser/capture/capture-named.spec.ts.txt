@@ -1,0 +1,157 @@
+/**
+ * F2 evidence capture: the plan's named screens (F2-IMPLEMENTATION section 7) that the earlier captures did not take.
+ * It asserts nothing about emphasis; it photographs. Chromium emulation: not a device, not a screen reader.
+ *
+ *   F2_EVIDENCE_OUT=<dir> F2_EVIDENCE_PHASE=before|after
+ *
+ * "before" is main (07b6cdf) built and served from its own checkout; "after" is this branch. Three Playwright projects:
+ *   experimental  the Design system's Button page and Build's artboard, 1440 and 390 px, Composer dark and light
+ *   default       Preview at 390 px: both delete confirmations and Invite teammates, canvas light and dark
+ *   web           the exhibits site drawing the project-deletion scenario with shadcn/ui, and keyboard focus on a button
+ */
+import { mkdirSync } from "node:fs";
+import { expect, test, type Page } from "@playwright/test";
+import { newProject as newDefaultProject } from "./support/composer-browser";
+import { newProject, screen, seed, start } from "./v5";
+
+const OUT = process.env.F2_EVIDENCE_OUT!;
+const PHASE = process.env.F2_EVIDENCE_PHASE ?? "after";
+mkdirSync(OUT, { recursive: true });
+const shot = (page: Page, name: string) => page.screenshot({ path: `${OUT}/${PHASE}-${name}.png` });
+
+const SIX = ["default", "secondary", "outline", "destructive", "ghost", "link"] as const;
+const label = (variant: string) => `${variant[0]!.toUpperCase()}${variant.slice(1)} action`;
+type Node = { component: string; children?: Node[]; [k: string]: unknown };
+
+/** A kept screen with the six variants in a card's footer: the order summary example, its two buttons replaced. */
+function sixScreen() {
+  const copy = JSON.parse(JSON.stringify(screen("ex.order-detail-summary", "ex.f2-six", "Six buttons"))) as { surface: { root: Node } };
+  copy.surface.root.children!.find((c) => c.component === "card-footer")!.children = SIX.map((variant) => ({ component: "button", props: { variant }, text: label(variant) }));
+  return copy as unknown as Record<string, unknown>;
+}
+const KEPT = () => [
+  sixScreen(),
+  screen("ex.delete-project-confirmation", "ex.f2-delete-project", "Delete project"),
+  screen("ex.delete-account-confirmation", "ex.f2-delete-account", "Delete account"),
+  screen("ex.invite-teammates-dialog", "ex.f2-invite", "Invite teammates"),
+];
+const SIZES = [
+  [1440, 900],
+  [390, 844],
+] as const;
+
+test.describe("experimental", () => {
+  test.beforeEach(({}, info) => test.skip(info.project.name !== "experimental", "another server's group"));
+  for (const scheme of ["dark", "light"] as const) {
+    for (const [width, height] of SIZES) {
+      test(`Design system Button page and Build artboards, ${scheme}, ${width}`, async ({ page }) => {
+        test.setTimeout(240_000);
+        const wide = async () => page.setViewportSize({ width: 1440, height: 900 });
+        const target = async () => {
+          await page.setViewportSize({ width, height });
+          await page.mouse.move(0, 0);
+          await page.waitForTimeout(600);
+        };
+        await wide();
+        await start(page);
+        if (scheme === "light") {
+          await page.getByTestId("nav-settings").click();
+          await page.getByTestId("theme-neutral-light").click();
+          await expect(page.getByTestId("theme-neutral-light")).toHaveAttribute("aria-pressed", "true");
+        }
+        const id = await newProject(page, "F2 screens");
+        await seed(page, id, { screens: KEPT() });
+
+        await page.getByTestId("nav-design-system").click();
+        await expect(page.getByTestId("ds-gallery")).toBeVisible();
+        await page.getByTestId("inventory-button").click();
+        await expect(page.getByTestId("ds-treatments")).toHaveAttribute("data-compared", "true", { timeout: 60_000 });
+        await target();
+        await shot(page, `ds-button-${width}-${scheme}`);
+        await page.getByTestId("ds-treatments").screenshot({ path: `${OUT}/${PHASE}-ds-button-treatments-${width}-${scheme}.png` });
+
+        for (const [screenId, name] of [
+          ["ex.f2-six", "six"],
+          ["ex.f2-delete-project", "delete-project"],
+          ["ex.f2-delete-account", "delete-account"],
+          ["ex.f2-invite", "invite"],
+        ] as const) {
+          await wide();
+          await page.getByTestId("nav-build").click();
+          await expect(page.getByTestId("build-frame")).toBeVisible();
+          await page.getByTestId(`bw-screen-${screenId}`).click();
+          await expect(page.getByTestId("bw-stage").getByRole("button").first()).toBeVisible({ timeout: 30_000 });
+          await target();
+          await shot(page, `build-${name}-${width}-${scheme}`);
+          // The artboard itself, whole: on a phone the footer's buttons are below the first screenful.
+          await page.getByTestId("bw-stage").locator("[data-project-canvas]").first().screenshot({ path: `${OUT}/${PHASE}-build-${name}-artboard-${width}-${scheme}.png` });
+        }
+      });
+    }
+  }
+});
+
+test.describe("default", () => {
+  test.beforeEach(({}, info) => test.skip(info.project.name !== "default", "another server's group"));
+  for (const mode of ["light", "dark"] as const) {
+    test(`Preview at 390: the confirmations and the invite dialog, canvas ${mode}`, async ({ page }) => {
+      test.setTimeout(120_000);
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto("/");
+      await newDefaultProject(page, "shadcn", "Buttons");
+      await page.getByTestId("nav-preview").click();
+      await page.getByTestId("registry-shadcn").click();
+      const toggle = page.getByRole("button", { name: /^canvas: (light|dark)$/ });
+      if ((await toggle.textContent())?.trim() !== `canvas: ${mode}`) await toggle.click();
+      await expect(toggle).toHaveText(`canvas: ${mode}`);
+      const canvas = page.locator('[data-project-canvas="composer"]');
+      for (const [surface, wait] of [
+        ["ex.delete-project-confirmation", "Keep project"],
+        ["ex.delete-account-confirmation", "Cancel"],
+        ["ex.invite-teammates-dialog", "Invite people"],
+      ] as const) {
+        await page.setViewportSize({ width: 1440, height: 900 });
+        await page.getByTestId(`surface-${surface}`).click();
+        await expect(canvas.getByRole("button", { name: wait, exact: true })).toBeVisible();
+        await page.setViewportSize({ width: 390, height: 844 });
+        await page.mouse.move(0, 0);
+        await page.waitForTimeout(500);
+        await canvas.scrollIntoViewIfNeeded();
+        await canvas.screenshot({ path: `${OUT}/${PHASE}-preview-390-${surface.replace("ex.", "")}-${mode}.png` });
+      }
+    });
+  }
+});
+
+test.describe("web", () => {
+  test.beforeEach(({}, info) => test.skip(info.project.name !== "web", "another server's group"));
+  test("the exhibits site, project deletion drawn with shadcn/ui, at rest and with keyboard focus", async ({ page }) => {
+    const CANVAS = "section[data-canvas][data-design-system=shadcn]";
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.addInitScript(() => localStorage.setItem("dspack-studio-tour-done", "1"));
+    await page.goto("/");
+    await page.getByTestId("scenario-project-deletion").click();
+    await page.getByTestId("view-canvas").click();
+    await page.getByTestId("design-system-shadcn").click();
+    await page.getByTestId("view-replay").click();
+    await page.getByTestId("scrubber").focus();
+    await page.keyboard.press("End");
+    const canvas = page.locator(CANVAS);
+    await expect(canvas.locator("button").first()).toBeVisible();
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(400);
+    await canvas.screenshot({ path: `${OUT}/${PHASE}-web-project-deletion.png` });
+    const buttons = canvas.locator("button:not([disabled])");
+    const n = await buttons.count();
+    for (let i = 0; i < Math.min(n, 3); i++) {
+      const b = buttons.nth(i);
+      await b.focus();
+      await page.keyboard.press("Shift+Tab");
+      await page.keyboard.press("Tab");
+      if (await b.evaluate((el) => el.matches(":focus-visible"))) {
+        await page.waitForTimeout(250);
+        await canvas.screenshot({ path: `${OUT}/${PHASE}-web-project-deletion-focus-${i}.png` });
+      }
+    }
+  });
+});
