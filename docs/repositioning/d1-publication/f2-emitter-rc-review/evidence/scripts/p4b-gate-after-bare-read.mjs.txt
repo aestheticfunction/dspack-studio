@@ -1,0 +1,18 @@
+/**
+ * P4b: follow-up to P4 (c) and (a). A bare read (no value map, no default) onto a destination that is not a closed
+ * enumeration is emitted as stated. Does the catalog gate (A3) then hold the emitted instance to the slot's type?
+ * Under 0.9.0 and 0.10.0 for the verbatim self.props read; under 0.10.0 for E2's label read.
+ *   node p4b-gate-after-bare-read.mjs <dir of 0.9.0 package> <dir of 0.10.0 package> <contracts dir>
+ */
+import { readFileSync } from "node:fs"; import { join } from "node:path"; import { pathToFileURL } from "node:url";
+const [oldDir, newDir, contracts] = process.argv.slice(2);
+const OLD = await import(pathToFileURL(join(oldDir, "dist/index.js")).href), NEW = await import(pathToFileURL(join(newDir, "dist/index.js")).href);
+const read = (p) => JSON.parse(readFileSync(join(contracts, p), "utf8")); const plan = (p, id) => p.components.find((c) => c.dspackId === id);
+const doc = read("shadcn-v3.dspack.json");
+const gate = (api, profileJson, surface, v) => { try { const profile = api.loadProfile(profileJson); const r = api.emitSurface(surface, doc, { profile, a2uiVersion: v }); const t = api.transform(doc, v, { messages: r.messages }, profile); const g = t.report.json.validation.gates.find((x) => /instance/.test(x.name ?? x.gate ?? JSON.stringify(x))); return `emitted; the catalog gate ${t.report.json.validation.pass ? "PASSES" : "refuses"} it`; } catch (e) { return `refused at emission: ${String(e.message).split("\n")[0].slice(0, 140)}`; } };
+const c5c = () => { const p = read("shadcn-v3.profile.json"); const sw = plan(p, "switch"); delete sw.propMap.checked; sw.structural.checked = { schema: { $ref: "#/$defs/DynamicBoolean" }, description: "x", synthNote: "x" }; sw.surface = { routes: [{ from: ["self.props.checked"], to: "prop:checked" }] }; return p; };
+const sw = (value) => ({ dspackSurface: "0.1", system: doc.name, intent: "preference-settings", root: { component: "card", children: [{ component: "switch", id: "s1", props: { checked: value } }] } });
+for (const v of ["0.9.1", "1.0"]) for (const [what, value] of [["a word, “yes”", "yes"], ["true", true], ["a binding", { path: "/a" }]]) console.log(`verbatim self.props.checked onto a DynamicBoolean slot, A2UI ${v}, checked ${what}: 0.9.0 ${gate(OLD, c5c(), sw(value), v)}; 0.10.0 ${gate(NEW, c5c(), sw(value), v)}`);
+const e2 = (schema) => { const p = read("shadcn-v3.profile.json"); plan(p, "alert-dialog").structural.triggerVariant = { schema, description: "x", synthNote: "x" }; plan(p, "alert-dialog").surface.routes.push({ from: ["sub(alert-dialog-trigger).label.props.variant"], to: "prop:triggerVariant" }); return p; };
+const ad = (value) => ({ dspackSurface: "0.1", system: doc.name, intent: "destructive-action", root: { component: "card", children: [{ component: "alert-dialog", children: [{ component: "alert-dialog-trigger", children: [{ component: "button", props: { variant: value }, text: "Open" }] }, { component: "alert-dialog-content", children: [{ component: "alert-dialog-title", text: "Sure?" }, { component: "alert-dialog-footer", children: [{ component: "alert-dialog-cancel", text: "Cancel" }, { component: "alert-dialog-action", text: "Go" }] }] }] }] } });
+for (const v of ["0.9.1", "1.0"]) for (const [slot, schema] of [["a plain string slot", { type: "string" }], ["a DynamicString slot", { $ref: "#/$defs/DynamicString" }]]) for (const [what, value] of [["“fancy”", "fancy"], ["a binding", { path: "/a" }], ["a number", 3]]) console.log(`E2 label read onto ${slot}, A2UI ${v}, the Button states ${what}: 0.10.0 ${gate(NEW, e2(schema), ad(value), v)}`);

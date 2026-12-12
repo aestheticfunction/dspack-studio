@@ -1,0 +1,12 @@
+A2UI 0.9.1 (emitter 0.10.0): pass true
+   {"name":"schema-compile + no-external-ref","pass":true,"detail":"Catalog compiles as a draft-2020-12 JSON Schema; every $ref is internal and resolves."}
+   {"name":"catalog-shape","pass":true,"detail":"Catalog satisfies the A2UI v0.9.1 catalog-shape meta-schema."}
+   {"name":"instance","pass":true,"detail":"All 2 surface component instance(s) validate against #/$defs/anyComponent."}
+   the emitted Switch: {"id":"s1","component":"Switch","checked":{"path":"/a"}}
+   the catalog's DynamicBoolean: {"description":"Represents a boolean","oneOf":[{"type":"boolean"},{"$ref":"#/$defs/DataBinding"},{"allOf":[{"$ref":"#/$defs/FunctionCall"},{"properties":{"returnType":{"const":"boolean"}}}]}]}
+A2UI 1.0 (emitter 0.10.0): pass false
+   {"name":"schema-compile + no-external-ref","pass":true,"detail":"Catalog compiles as a draft-2020-12 JSON Schema; every $ref is internal or a listed common_types.json type, and resolves."}
+   {"name":"catalog-shape","pass":true,"detail":"Catalog satisfies the official A2UI v1.0 catalog definition and dspack's v1.0 invariants."}
+   {"name":"instance","pass":false,"detail":"10 instance validation error(s).","errors":["Switch#s1: /checked must be boolean","Switch#s1: /checked must have required property '@path'","Switch#s1: /checked must NOT have additional properties ('path')","Switch#s1: /checked must have required property '@call'","Switch#s1: /checked must NOT be valid","Switch#s1: /checked must have required property '@call'","Switch#s1: /checked must NOT have unevaluated properties ('path')","Switch#s1: /checked must match exactly one schema in oneOf","Switch#s1: /checked must NOT have unevaluated properties ('path')","Switch#s1: /checked must match exactly one schema in oneOf"],"errorDetails":[{"instance":"Switch#
+   the emitted Switch: {"id":"s1","component":"Switch","checked":{"path":"/a"}}
+   the catalog's DynamicBoolean: "(not in this catalog; referenced from common_types.json)"

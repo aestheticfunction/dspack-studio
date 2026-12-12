@@ -1,0 +1,20 @@
+== packages/contracts
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+== packages/shadcn-renderers
+ Test Files  5 passed (5)
+      Tests  51 passed (51)
+== packages/shadcn-form-renderers
+ Test Files  5 passed (5)
+      Tests  37 passed (37)
+== apps/agent
+ Test Files  4 passed (4)
+      Tests  66 passed (66)
+== apps/composer
+ FAIL  app/registries.test.ts [ app/registries.test.ts ]
+ FAIL  app/required-prop-consumption.test.ts [ app/required-prop-consumption.test.ts ]
+ Test Files  2 failed | 82 passed (84)
+      Tests  1306 passed (1306)
+== apps/composer, the two files that needed scripts/demo-assets.mjs first (my omission)
+ Test Files  2 passed (2)
+      Tests  14 passed (14)

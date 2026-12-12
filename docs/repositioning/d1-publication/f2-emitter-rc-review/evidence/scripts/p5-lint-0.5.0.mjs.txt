@@ -1,0 +1,41 @@
+/**
+ * P5: the published lint (dspack-gen 0.5.0, as installed in a scratch worktree of dspack-studio main) against the
+ * compound's own actionVariant. The F2 contract is Composer's production shadcn/ui v3 contract plus the declaration.
+ *
+ *   node p5-lint-0.5.0.mjs <path to dspack-gen core entry> <contracts dir>
+ */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+const [core, contracts] = process.argv.slice(2);
+const { lintSurface } = await import(pathToFileURL(core).href);
+const doc = JSON.parse(readFileSync(join(contracts, "shadcn-v3.dspack.json"), "utf8"));
+const today = structuredClone(doc);
+doc.components["alert-dialog"].props.actionVariant = { ...structuredClone(doc.components.button.props.variant), description: "Emphasis of the confirm action, stated by the designer." };
+const base = doc.examples.find((e) => e.id === "ex.delete-account-confirmation").surface;
+const walk = (n, f) => { f(n); for (const c of n.children ?? []) walk(c, f); };
+const variant = (mutate) => { const s = structuredClone(base); walk(s.root, (n) => mutate(n)); return s; };
+const onDialog = (props) => (n) => { if (n.component === "alert-dialog") n.props = { ...(n.props ?? {}), ...props }; };
+const onAction = (props) => (n) => { if (n.component === "alert-dialog-action") n.props = { ...(n.props ?? {}), ...props }; };
+const cases = [
+  ["no actionVariant (today's example), F2 contract", base, doc, true],
+  ["actionVariant destructive", variant(onDialog({ actionVariant: "destructive" })), doc, true],
+  ["actionVariant default", variant(onDialog({ actionVariant: "default" })), doc, true],
+  ["actionVariant outline", variant(onDialog({ actionVariant: "outline" })), doc, true],
+  ["actionVariant fancy", variant(onDialog({ actionVariant: "fancy" })), doc, false],
+  ["actionVariant primary (the catalog's word)", variant(onDialog({ actionVariant: "primary" })), doc, false],
+  ["actionVariant a binding", variant(onDialog({ actionVariant: { path: "/emphasis" } })), doc, false],
+  ["actionVariant 7", variant(onDialog({ actionVariant: 7 })), doc, false],
+  ["variant on alert-dialog-action (the sub-component, as the first candidate assumed)", variant(onAction({ variant: "destructive" })), doc, false],
+  ["actionVariant destructive, but today's contract (no declaration)", variant(onDialog({ actionVariant: "destructive" })), today, false],
+];
+let wrong = 0;
+for (const [name, surface, contract, expectPass] of cases) {
+  const r = lintSurface(surface, contract);
+  const failed = r.gates.filter((g) => (g.errors ?? []).length > 0).map((g) => `${g.gate}: ${(g.errors ?? []).join(" | ").slice(0, 200)}`);
+  const errors = r.findings.filter((f) => f.level === "error").map((f) => `${f.ruleId}: ${String(f.message).slice(0, 160)}`);
+  const ok = r.pass === expectPass;
+  if (!ok) wrong++;
+  console.log(`${ok ? "ok  " : "FAIL"} ${name}: pass=${r.pass}${failed.length ? `; gates ${failed.join("; ")}` : ""}${errors.length ? `; errors ${errors.join("; ")}` : ""}`);
+}
+console.log(`\n${cases.length} cases; ${wrong} not as expected`);

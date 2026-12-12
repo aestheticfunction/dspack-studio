@@ -1,0 +1,15 @@
+/** P4c: why the catalog gate refuses a verbatim { path } on a DynamicBoolean slot at A2UI 1.0 (both emitters). Prints the gate's own detail.
+ *   node p4c-binding-at-1.0.mjs <dir of package> <contracts dir> */
+import { readFileSync } from "node:fs"; import { join } from "node:path"; import { pathToFileURL } from "node:url";
+const [dir, contracts] = process.argv.slice(2); const api = await import(pathToFileURL(join(dir, "dist/index.js")).href);
+const read = (p) => JSON.parse(readFileSync(join(contracts, p), "utf8")); const doc = read("shadcn-v3.dspack.json");
+const p = read("shadcn-v3.profile.json"); const sw = p.components.find((c) => c.dspackId === "switch"); delete sw.propMap.checked; sw.structural.checked = { schema: { $ref: "#/$defs/DynamicBoolean" }, description: "x", synthNote: "x" }; sw.surface = { routes: [{ from: ["self.props.checked"], to: "prop:checked" }] };
+const profile = api.loadProfile(p);
+for (const v of ["0.9.1", "1.0"]) {
+  const r = api.emitSurface({ dspackSurface: "0.1", system: doc.name, intent: "preference-settings", root: { component: "card", children: [{ component: "switch", id: "s1", props: { checked: { path: "/a" } } }] } }, doc, { profile, a2uiVersion: v });
+  const t = api.transform(doc, v, { messages: r.messages }, profile);
+  console.log(`A2UI ${v} (emitter ${JSON.parse(readFileSync(join(dir, "package.json"), "utf8")).version}): pass ${t.report.json.validation.pass}`);
+  for (const g of t.report.json.validation.gates) console.log(`   ${JSON.stringify(g).slice(0, 700)}`);
+  console.log(`   the emitted Switch: ${JSON.stringify(r.messages.flatMap((m) => m.updateComponents?.components ?? []).find((c) => c.component === "Switch"))}`);
+  console.log(`   the catalog's DynamicBoolean: ${JSON.stringify(t.catalog.$defs?.DynamicBoolean ?? "(not in this catalog; referenced from common_types.json)").slice(0, 300)}`);
+}

@@ -1,0 +1,32 @@
+# The published 0.9.0 package against the packed 0.10.0 candidate, file by file
+files: 0.9.0 130; 0.10.0 131
+## only in one
+75a76
+> ./src/f2-button-emphasis.test.ts
+## differing content
+./dist/targets/a2ui/surface.js
+./dist/transform/mapping.js
+./dist/transform/model.d.ts
+./dist/transform/model.js
+./dist/transform/parse-v2.d.ts
+./dist/transform/parse-v2.js
+./dist/transform/profile-schema-v2.js
+./dist/transform/validate-v2.js
+./package.json
+./src/targets/a2ui/surface.ts
+./src/transform/mapping.ts
+./src/transform/model.ts
+./src/transform/parse-v2.ts
+./src/transform/profile-schema-v2.ts
+./src/transform/profile.v2.schema.json
+./src/transform/validate-v2.ts
+## dist/validate, dist/targets/json-render, dist/targets/a2ui/dialect*: identical?
+dist/validate identical
+dist/targets/json-render identical
+dialect.js identical
+## package.json differences
+2c2
+< version "0.9.0"
+---
+> version "0.10.0"
+## the candidate tarball against the installed copy: 131 files; differing: 0

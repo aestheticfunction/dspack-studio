@@ -1,0 +1,41 @@
+== (a) C5c's verbatim route for Switch.checked
+   0.9.0 A2UI 0.9.1: class cannot-represent; target (dropped); dropped-prop warning true; gates pass true
+   0.9.0 A2UI 1.0: class cannot-represent; target (dropped); dropped-prop warning true; gates pass true
+   0.10.0 A2UI 0.9.1: class maps-cleanly; target components.Switch.properties.checked; dropped-prop warning false; gates pass true
+   0.10.0 A2UI 1.0: class maps-cleanly; target components.Switch.properties.checked; dropped-prop warning false; gates pass true
+   A2UI 0.9.1, checked literal true: identical under 0.9.0 and 0.10.0; emitted checked true
+   A2UI 0.9.1, checked literal false: identical under 0.9.0 and 0.10.0; emitted checked false
+   A2UI 0.9.1, checked a binding { path }: identical under 0.9.0 and 0.10.0; emitted checked {"path":"/prefs/email"}
+   A2UI 0.9.1, checked absent: identical under 0.9.0 and 0.10.0; emitted checked undefined
+   A2UI 0.9.1, checked a word: identical under 0.9.0 and 0.10.0; emitted checked "yes"
+   A2UI 1.0, checked literal true: identical under 0.9.0 and 0.10.0; emitted checked true
+   A2UI 1.0, checked literal false: identical under 0.9.0 and 0.10.0; emitted checked false
+   A2UI 1.0, checked a binding { path }: identical under 0.9.0 and 0.10.0; emitted checked {"path":"/prefs/email"}
+   A2UI 1.0, checked absent: identical under 0.9.0 and 0.10.0; emitted checked undefined
+   A2UI 1.0, checked a word: identical under 0.9.0 and 0.10.0; emitted checked "yes"
+
+== (b) a self.props selector that is only a fallback in a chain (0.10.0's report)
+   0.9.0: REFUSED ProfileLoadError: profile does not conform to profile.v2.schema.json (surface syntax) (1 issue): /components/1/surface/routes/0/from/1: fallback chain mixes write phases ('self.props.heading' resolves in a different phase than the first selector); a route resolves in exactly on
+   0.10.0: REFUSED ProfileLoadError: profile does not conform to profile.v2.schema.json (surface syntax) (1 issue): /components/1/surface/routes/0/from/1: fallback chain mixes write phases ('self.props.heading' resolves in a different phase than the first selector); a route resolves in exactly on
+
+== (c) E2's label read with no value map and no default, onto destinations that are not closed (0.10.0)
+   a plain string slot; the trigger's Button states “destructive”: emitted triggerVariant "destructive"
+   a plain string slot; the trigger's Button states “default”: emitted triggerVariant "default"
+   a plain string slot; the trigger's Button states “fancy”: emitted triggerVariant "fancy"
+   a plain string slot; the trigger's Button states a binding: emitted triggerVariant {"path":"/x"}
+   a plain string slot; the trigger's Button states absent: emitted triggerVariant undefined
+   a bindable slot (DynamicString); the trigger's Button states “destructive”: emitted triggerVariant "destructive"
+   a bindable slot (DynamicString); the trigger's Button states “default”: emitted triggerVariant "default"
+   a bindable slot (DynamicString); the trigger's Button states “fancy”: emitted triggerVariant "fancy"
+   a bindable slot (DynamicString); the trigger's Button states a binding: emitted triggerVariant {"path":"/x"}
+   a bindable slot (DynamicString); the trigger's Button states absent: emitted triggerVariant undefined
+   the closed six, still with no map; the trigger's Button states “destructive”: emitted triggerVariant "destructive"
+   the closed six, still with no map; the trigger's Button states “default”: REFUSED EmitSurfaceError: v2:routes/6 (sub(alert-dialog-trigger).label.props.variant → triggerVariant): 'button' at $.root.children[0].children[0].children[0] states variant "default" outside 'trigger
+   the closed six, still with no map; the trigger's Button states “fancy”: REFUSED EmitSurfaceError: v2:routes/6 (sub(alert-dialog-trigger).label.props.variant → triggerVariant): 'button' at $.root.children[0].children[0].children[0] states variant "fancy" outside 'triggerVa
+   the closed six, still with no map; the trigger's Button states a binding: REFUSED EmitSurfaceError: v2:routes/6 (sub(alert-dialog-trigger).label.props.variant → triggerVariant): 'button' at $.root.children[0].children[0].children[0] states variant {"path":"/x"} outside 'tri
+   the closed six, still with no map; the trigger's Button states absent: emitted triggerVariant undefined
+
+== (d) F2's own pair: what the 0.10.0 report says about the confirm's property
+   A2UI 0.9.1: actionVariant class synthesis-defaults; target components.AlertDialog.properties.confirmVariant; dropped-prop warning false; Button.variant class synthesis-defaults; gates pass true
+      note: "Carried by the surface route v2:routes/7 (self.props.actionVariant -> prop:confirmVariant) into the plan's declared 'confirmVariant', through its value map (default→primary, secondary→secondary, outline→outline, destructive→destructive, ghost→ghost, link→link), with default 'primary' written only when alert-dialog-action is present; nothing is written without alert-dialog-action; a value outside 'confirmVariant''s vocabulary is refused at emission."
+   A2UI 1.0: actionVariant class synthesis-defaults; target components.AlertDialog.properties.confirmVariant; dropped-prop warning false; Button.variant class synthesis-defaults; gates pass true

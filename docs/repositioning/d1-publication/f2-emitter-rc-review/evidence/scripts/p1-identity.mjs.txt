@@ -1,0 +1,85 @@
+/**
+ * P1 (E7): the published 0.9.0 (installed from the npm registry) against the packed 0.10.0 candidate (installed from
+ * the tarball packed at 9e23116), over Composer's three contract/profile pairs as they stand on dspack-studio main,
+ * at both A2UI versions.
+ *
+ * (a) Catalog, report (JSON without generatedAt, and Markdown), mapping, and every packaged example's emission
+ *     (messages, warnings, fidelity, or the refusal's text): compared as serialized text.
+ * (b) A differential over perturbed surfaces: every packaged example, with each property of each node removed, set to
+ *     an unknown word, to a number, to a binding, and each child removed in turn. Both emitters must agree on the
+ *     whole result or on the refusal's text. This is not a test of what is right; it is a test that 0.10.0 does what
+ *     0.9.0 did for profiles that use none of the new route features.
+ *
+ *   node p1-identity.mjs <dir of 0.9.0 package> <dir of 0.10.0 package> <contracts dir>
+ */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { createHash } from "node:crypto";
+
+const [oldDir, newDir, contracts] = process.argv.slice(2);
+const load = async (d) => ({ api: await import(pathToFileURL(join(d, "dist/index.js")).href), version: JSON.parse(readFileSync(join(d, "package.json"), "utf8")).version });
+const OLD = await load(oldDir), NEW = await load(newDir);
+console.log(`old: ${OLD.version}   new: ${NEW.version}`);
+const read = (p) => JSON.parse(readFileSync(join(contracts, p), "utf8"));
+const sha = (s) => createHash("sha256").update(s).digest("hex").slice(0, 12);
+
+const pairs = (api) => [
+  { name: "astryx", doc: read("astryx.dspack.json"), profile: api.loadProfile(read("astryx.profile.json")) },
+  { name: "shadcn-ui (older contract, the emitter's packaged profile)", doc: read("shadcn-ui.dspack.json"), profile: api.shadcnProfile },
+  { name: "shadcn-v3 (production pair)", doc: read("shadcn-v3.dspack.json"), profile: api.loadProfile(read("shadcn-v3.profile.json")) },
+];
+const emit = (api, surface, doc, profile, v) => {
+  try { const r = api.emitSurface(surface, doc, { profile, a2uiVersion: v }); return JSON.stringify({ messages: r.messages, warnings: r.warnings, fidelity: r.fidelity }); }
+  catch (e) { return `REFUSED ${e.constructor.name}: ${e.message}`; }
+};
+const walk = (n, f, path = "$.root") => { f(n, path); (n.children ?? []).forEach((c, i) => walk(c, f, `${path}.children[${i}]`)); };
+const at = (root, path) => { let n = root; for (const m of path.matchAll(/children\[(\d+)\]/g)) n = n.children[Number(m[1])]; return n; };
+
+let compared = 0, differing = 0, fuzz = 0, fuzzDiff = 0, fuzzRefusedBoth = 0;
+const P_OLD = pairs(OLD.api), P_NEW = pairs(NEW.api);
+for (let i = 0; i < P_OLD.length; i++) {
+  const o = P_OLD[i], n = P_NEW[i];
+  for (const v of ["0.9.1", "1.0"]) {
+    const outputs = (api, p) => {
+      const t = api.transform(p.doc, v, { messages: [] }, p.profile);
+      const { generatedAt: _g, ...report } = t.report.json;
+      return { catalog: JSON.stringify(t.catalog), "report.json": JSON.stringify(report), "report.md": t.report.md, mapping: JSON.stringify(t.mapping) };
+    };
+    const a = outputs(OLD.api, o), b = outputs(NEW.api, n);
+    const line = [];
+    for (const k of Object.keys(a)) { compared++; const same = a[k] === b[k]; if (!same) differing++; line.push(`${k} ${same ? "identical" : "DIFFERS"} (${sha(a[k])})`); }
+    const examples = o.doc.examples ?? [];
+    let exSame = 0, refusedBoth = 0;
+    for (const ex of examples) {
+      const x = emit(OLD.api, ex.surface, o.doc, o.profile, v), y = emit(NEW.api, ex.surface, n.doc, n.profile, v);
+      if (x === y) { exSame++; if (x.startsWith("REFUSED")) refusedBoth++; } else console.log(`   DIFFERS: ${o.name} ${v} ${ex.id}\n      old: ${x.slice(0, 300)}\n      new: ${y.slice(0, 300)}`);
+    }
+    compared++; if (exSame !== examples.length) differing++;
+    console.log(`${o.name}, A2UI ${v}: ${line.join("; ")}; examples ${exSame} of ${examples.length} identical (${refusedBoth} refused the same way by both)`);
+
+    // (b) perturbed surfaces
+    let cases = 0, diff = 0, bothRefuse = 0;
+    for (const ex of examples) {
+      const targets = [];
+      walk(ex.surface.root, (node, path) => { for (const prop of Object.keys(node.props ?? {})) targets.push({ path, prop }); (node.children ?? []).forEach((_c, j) => targets.push({ path, child: j })); if (node.text !== undefined) targets.push({ path, text: true }); });
+      for (const t of targets) {
+        const variants = t.prop !== undefined
+          ? [["removed", (nd) => { delete nd.props[t.prop]; }], ["unknown word", (nd) => { nd.props[t.prop] = "zzz-unknown"; }], ["number", (nd) => { nd.props[t.prop] = 5; }], ["binding", (nd) => { nd.props[t.prop] = { path: "/x" }; }], ["null", (nd) => { nd.props[t.prop] = null; }]]
+          : t.child !== undefined
+            ? [["child removed", (nd) => { nd.children.splice(t.child, 1); }]]
+            : [["text removed", (nd) => { delete nd.text; }], ["text emptied", (nd) => { nd.text = ""; }]];
+        for (const [what, mutate] of variants) {
+          const s = structuredClone(ex.surface); mutate(at(s.root, t.path));
+          const x = emit(OLD.api, s, o.doc, o.profile, v), y = emit(NEW.api, structuredClone(s), n.doc, n.profile, v);
+          cases++; if (x.startsWith("REFUSED") && x === y) bothRefuse++;
+          if (x !== y) { diff++; if (diff <= 5) console.log(`   FUZZ DIFFERS: ${o.name} ${v} ${ex.id} ${t.path} ${t.prop ?? (t.child !== undefined ? "child " + t.child : "text")} ${what}\n      old: ${x.slice(0, 260)}\n      new: ${y.slice(0, 260)}`); }
+        }
+      }
+    }
+    fuzz += cases; fuzzDiff += diff; fuzzRefusedBoth += bothRefuse;
+    console.log(`   perturbed surfaces: ${cases} cases, ${diff} differing, ${bothRefuse} refused the same way by both`);
+  }
+}
+console.log(`\n(a) outputs compared: ${compared}; differing: ${differing}`);
+console.log(`(b) perturbed surfaces: ${fuzz}; differing: ${fuzzDiff}; refused identically by both: ${fuzzRefusedBoth}`);
