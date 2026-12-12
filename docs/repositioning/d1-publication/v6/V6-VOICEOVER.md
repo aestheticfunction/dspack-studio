@@ -7,7 +7,8 @@ does not show whether, when or how VoiceOver speaks it. The owner decided the cl
 
 About 40 minutes. It follows one designer's path: the first visit, a draft, a refusal, keeping, a journey, moving a
 step and walking through; then one pass over the other destinations' headings and landmarks (section 8). Sections 5.7,
-6.5 and 8 are the final V6 review's additions (its section 8).
+6.5 and 8 are the final V6 review's additions (its section 8). Steps 4.3 to 4.5, the standing provenance warning, were
+added at A1's acceptance and need the local-only build with an older agent (section 4).
 
 ## Setup
 
@@ -60,6 +61,18 @@ Server back to `DRAFTS=good`. Make a draft and press **Keep screen**.
 |---|---|---|
 | 4.1 | After **Keep screen** | "Kept “…”" spoken politely, without focus moving into the notice |
 | 4.2 | Tab | Focus continues from where it was; the notice is reachable only if you go to it |
+
+**The standing provenance warning** (added at A1's acceptance; observation O-6 in
+[../functional/A1.md](../functional/A1.md), section 16). It needs a save whose source record is lost: the **local-only
+build** connected to a local agent from **before A1** (`main` at `e3160cf`), as in A1.md section 15 and
+`functional/a1-evidence/c-a1-2/p7-warning.cjs.txt`. Make a screen from an example with **Make it my screen**, then
+**Keep screen**.
+
+| # | Do | Expect to hear |
+|---|---|---|
+| 4.3 | After **Keep screen** | The ordinary save, then, once and politely, without focus moving: "Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves." Record whether it is spoken at all, whether in full, and whether the save's own announcement cuts it off |
+| 4.4 | Keep a second such screen | The warning spoken again for the second save |
+| 4.5 | Find the warning (VO-Right, or Tab to its **Dismiss**), then press Dismiss | Dismiss named as the warning's own. Record where focus goes after it; the review found it falls to the page body (O-2) |
 
 ## 5. A journey and moving a step
 

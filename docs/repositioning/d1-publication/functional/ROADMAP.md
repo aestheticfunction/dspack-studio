@@ -2,7 +2,8 @@
 
 **The authoritative roadmap.** Written at the V6 closure (`main` at `e3160cf`) and **adopted by the owner at the
 functional planning checkpoint (`cbe32c7`)**, with decisions FR-1 to FR-6 approved (section 7.1). Each step still
-begins only with its own authorization; A1 is the only step authorized so far.
+begins only with its own authorization. **A1 is accepted, merged (`7c57bcd`) and closed** (section 7.6); the Badge
+correction, A2-0, is the step authorized now.
 
 This page **replaces** the two earlier versions of the roadmap:
 
@@ -37,8 +38,9 @@ The owner's direction for this page:
 |---|---|---|
 | **The visual programme, V1 to V6** | **Closed.** V6 merged at `e3160cf` and verified in production | [../v6/V6-CLOSURE.md](../v6/V6-CLOSURE.md) |
 | Rendering fidelity so far | The layer order (#173), F1's containment (#177) and the dialog drawing (#178) are in production. V6 closed with today's shadcn/ui buttons, because F2 was not run beside it | [../f2/F2.md](../f2/F2.md), section 9 |
-| **F2**, button emphasis | Technical design written; **awaiting the owner's approval** (F2-T1 to F2-T6). Changes production | [../f2/F2.md](../f2/F2.md) |
-| **Structured provenance** (`x-source`) | **Approved in direction** at V6b's review; scope written now | [STRUCTURED-PROVENANCE.md](STRUCTURED-PROVENANCE.md) |
+| **F2**, button emphasis | Design approved (F2-T1, T4, T5, T6); implementation plan accepted in direction. **Implementation, emitter release and the authority's pin need their own authorization.** Changes production | [../f2/F2.md](../f2/F2.md), [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md) |
+| **The Badge correction**, A2-0 | **Authorized** at A1's integration; its own production PR, before F2 and separate from it | [../badge-rendering/BADGE.md](../badge-rendering/BADGE.md) |
+| **Structured provenance** (`x-source`), A1 | **Closed.** Accepted in full and merged at `7c57bcd` (aestheticfunction/dspack-studio#186), verified on `main` and in production | [A1.md](A1.md), section 16 |
 | **The conversion** | **Accepted as rules**, with the V5 review's seven amendments. Not built | [../v5/CONVERSION.md](../v5/CONVERSION.md) |
 | **An own project's Playground and Agents** | **A product requirement** from this checkpoint; assessed now | [PROJECT-AGENTS.md](PROJECT-AGENTS.md) |
 | **Pilot A's save and restore** | A bounded plan; its four decisions (PA-1 to PA-4) not yet taken | [../pilot-a/SAVE-AND-RESTORE.md](../pilot-a/SAVE-AND-RESTORE.md) |
@@ -74,7 +76,7 @@ Three things the earlier roadmap did not account for. Each was read in the code 
 
 | # | Step | What it delivers | Depends on | Production | Planned in |
 |---|---|---|---|---|---|
-| **A1** | **Structured provenance** | `x-source` on example entries: copies and kept replays told apart, the source kept through every writer, unchanged copies not sent twice as model context | Nothing new | **Yes, small**: shared `composer-core` and the agent change what a kept replay stores; nothing visible changes in the default build (decision SP-1), apart from problem 5's correction | [STRUCTURED-PROVENANCE.md](STRUCTURED-PROVENANCE.md); as built, [A1.md](A1.md) |
+| **A1** | **Structured provenance** · **closed** (`7c57bcd`) | `x-source` on example entries: copies and kept replays told apart, the source kept through every writer, unchanged copies not sent twice as model context | Nothing new | **Yes, small**: shared `composer-core` and the agent change what a kept replay stores; nothing visible changes in the default build (decision SP-1), apart from problem 5's correction | [STRUCTURED-PROVENANCE.md](STRUCTURED-PROVENANCE.md); as built, [A1.md](A1.md) |
 | **A2** | **F2, button emphasis**, and the renderer fidelity it carries | Six variants, declared destructive confirms, triggers' own emphasis, visible focus; one emitter release and its toolchain transition | The owner's approval of the design and the emitter release; **the authority's toolchain pin named in its authorization** (F2-T3) | **Yes.** The default build's shadcn/ui buttons change | [../f2/F2.md](../f2/F2.md); implementation plan, [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), with the Badge correction as A2-0, its own production PR before F2 (decision F2-B, decided) |
 | **A3** | **The screen-to-composition conversion**, first cut | "Make a composition from this screen…" in a screen's Reuse section, with its honest report and device provenance record | A1 (a copied example's source is read through it); A2 (the rendering it converts, and the release difference it is tested against) | No. Experimental | [../v5/CONVERSION.md](../v5/CONVERSION.md) |
 | **A4** | **Data fields in compositions** (new) | Declare a typed data field on a draft, bind text to it, give the example data a value; so a converted composition can be filled by an agent | A3 (its main source of drafts with no data). Useful without it for blank compositions | No. Experimental | Section 2.3 |
@@ -194,7 +196,7 @@ A solid arrow is a dependency; a dotted arrow is an order chosen, not a dependen
 
 ```mermaid
 flowchart LR
-  V6["V6 · done"] --> A1["A1 · Structured provenance"]
+  V6["V6 · done"] --> A1["A1 · Structured provenance · done"]
   A1 --> A3["A3 · Conversion"]
   A2["A2 · F2"] --> A3
   A3 --> A4["A4 · Data fields"]
@@ -209,7 +211,8 @@ flowchart LR
   A6 --> A8
   A7["A7 · Model access decision"] --> A9["A9 · Pilot A"]
   A8 --> A9
-  A1 -.-> A2
+  A1 -.-> A20["A2-0 · Badge"]
+  A20 -.-> A2
   A2 --> C1["C1 · C5c"]
   C1 --> C2["C2 · Native controls in production"]
   A8 --> C2
@@ -308,9 +311,25 @@ boundaries and governance isolation; those are not reopened.
 | Source claim | The record is a source claim, not a verified editing history |
 | Model context | Stays strictly exact; no marker normalization |
 | Mixed versions | **Authorized** as a bounded production-facing correction under A1: when a connected agent saves a screen but does not keep its source record, Composer says the screen was saved and the source information was not kept. No retry, rewrite or reconstruction. Updating the agent preserves future records; it does not recover lost ones |
-| F2-B | **Decided: Badge is corrected in its own small production PR, A2-0, before F2.** It restores the four declared treatments from the design system's own visual semantics, with no catalog, emitter or governance change. Before implementing it: confirm the effect on governed confirmation surfaces and any renderer-review requirement, and keep before-and-after evidence of the eight Badges in the four packaged examples. **Not started**; neither A2-0 nor F2 starts during A1's correction |
+| F2-B | **Decided: Badge is corrected in its own small production PR, A2-0, before F2.** It restores the four declared treatments from the design system's own visual semantics, with no catalog, emitter or governance change. Before implementing it: confirm the effect on governed confirmation surfaces and any renderer-review requirement, and keep before-and-after evidence of the eight Badges in the four packaged examples. **Not started**; neither A2-0 nor F2 starts during A1's correction. *(Correction, section 7.6: the four examples author eight Badges, but only two are drawn.)* |
 | F2 | Its plan is accepted in direction. Its implementation, the emitter release and the authority's pin change still need their own authorization |
 | A3 to A5, P4 | The differentiator demonstration is evaluated as one designer-to-agent experience: conversion, data fields, own-project Agents, and possibly P4. P4 is **not** authorized and **not yet** a Pilot A prerequisite |
+
+### 7.6 The owner's decisions at A1's integration
+
+The final targeted review of C-A1-2 at `edb7d4b` ([../a1-c-a1-2-review/REVIEW.md](../a1-c-a1-2-review/REVIEW.md)) was
+accepted. C-A1-2 is closed and **A1 is accepted in full**.
+
+| | Decision |
+|---|---|
+| A1 | **Merged** at the accepted head `7daa49f` by merge commit `7c57bcd`, and verified: main CI, the automatic production deployment, the default artifact's boundaries, hosted AI off, production smoke, the authority absent ([../v6/ACCEPTANCE.md](../v6/ACCEPTANCE.md), section 17). **Closed**; no further A1 refinement is authorized |
+| The final review | Preserved unedited with its evidence, checksums and provenance ([../a1-c-a1-2-review/](../a1-c-a1-2-review/PROVENANCE.md)), carried in the next authorized PR, not in a documentation-only CI cycle |
+| Observations | The review's six, O-1 to O-6 ([A1.md](A1.md), section 16), **recorded and not implemented**. The standing warning's announcement is added to the VoiceOver script (steps 4.3 to 4.5). The accepted mobile chrome limitation stays accepted |
+| A2-0, Badge | **Authorized**, as its own draft PR, separate from F2: confirm the four shadcn/ui variants against their intended treatments; failing-first tests; correct the renderer mapping with no catalog, contract, emitter, protocol, governance runtime or authority pin change; before-and-after evidence of the packaged examples and the Design system specimens; both A2UI versions; Astryx unaffected; light and dark, with foreground and background contrast; approval standing and the confirmation-contract boundaries kept. Stops for acceptance |
+| A correction to section 7.5 | The four packaged shadcn/ui examples author **eight** Badges, but the default build draws **two**: order-detail-summary's "Delivered" and import-run-status's "Needs attention", in both A2UI versions. support-ticket-queue's three are emitted as table-cell text, and workspace-members-directory is not emitted under the current profile. A2-0's evidence covers the two drawn, plus all four variants side by side ([../badge-rendering/BADGE.md](../badge-rendering/BADGE.md)) |
+| F2 | Unchanged: implementation, the emitter release and the authority's pin change need their own authorization. Not combined with A2-0 |
+| A3, A4, A5, P4 | **Kept connected**: the designer-to-agent experience is planned as one, and the own-project agent demonstration is a product requirement, not a cosmetic destination. P4 stays a candidate, not authorized |
+| Not authorized | Further V6 work, further A1 refinement, paid inference, delegated agents, experimental activation, an authority deployment |
 
 **Needed later**, before the step named:
 
