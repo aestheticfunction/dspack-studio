@@ -764,7 +764,7 @@ and the recorded live runs, which carry their own toolchain identity, are not to
 With that toolchain and the regenerated records, `block-bench` passes 292 of 292 and Composer's request-record tests
 47 of 47.
 
-**Decision F2-BB, for the owner, before F2's Composer pull request** (it does not hold up the generator candidate):
+**Decision F2-BB, put to the owner** (decided as **BB1**: 14.10):
 
 | | Option | Consequence |
 |---|---|---|
@@ -811,6 +811,26 @@ With that toolchain and the regenerated records, `block-bench` passes 292 of 292
 2. Release housekeeping, merge, the tag (which this session cannot create: the owner pushed the emitter's), publication
    by the release workflow, and verification of the published package against the packed candidate's file hashes
    ([evidence/g1/candidate/packed-0.7.1-file-hashes.txt](evidence/g1/candidate/packed-0.7.1-file-hashes.txt)).
-3. Decision F2-BB.
-4. Then, here: the generator and lint pins in their own commit, `block-bench` as decided, F2's renderer corrections and
+3. ~~Decision F2-BB~~: decided, BB1 (14.10).
+4. Then, here: the generator and lint pins in their own commit, `block-bench` moved and regenerated (14.10), F2's renderer corrections and
    the whole of 13.8, and the draft pull request.
+
+### 14.10 F2-BB decided: BB1
+
+The owner decided F2-BB as **BB1** on the report of 14.7. **Nothing is done yet**: the move and the regeneration are held
+until dspack-gen 0.7.1 is independently accepted, published and verified, and then belong to F2's Composer pull request.
+aestheticfunction/dspack-gen#62's review target, `b0df6bb`, does not change for it.
+
+| | Decision |
+|---|---|
+| F2-BB | **BB1.** `block-bench` moves to the generator and emitter Composer uses, in F2's integration |
+| Supersedes | The earlier rule that `block-bench` keeps its emitter (F2-T5's dependency boundary, FR-4), and the limit of two regenerated request records (14.1) |
+| Accepted as measured | The 22 affected shadcn/ui generation request records, and the request-byte increase of 0.27% (14.7) |
+| Versions | The **published and verified** dspack-gen 0.7.1 and dspack-emit 0.10.0; never the packed candidate or a local copy |
+| How | Regenerate the deterministic records with `block-bench`'s own script (`pnpm --filter @dspack-studio/block-bench bench`). No hash is edited by hand to satisfy an assertion |
+| Preserved | The recorded live-model results, which carry their own toolchain identity, and the benchmark's method |
+| Explained | Every changed measurement and gate verdict, attributed to the toolchain or to F2's contract, as 14.7 did in scratch. The one verdict expected to change is `ex.orders-table-loading` at A2UI 1.0, gate A3, `true` → `false`. Anything beyond what 14.7 measured is reported before it is accepted |
+| Not allowed | A live model or any inference cost; a frozen pre-F2 contract kept only to hold an older dependency (BB2) |
+
+In F2's Composer pull request this is its own commit, after the generator and lint pins and before the renderer
+corrections, so the regenerated records can be checked against 14.7's measurements on their own.

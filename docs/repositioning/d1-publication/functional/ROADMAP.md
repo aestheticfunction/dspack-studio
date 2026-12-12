@@ -11,7 +11,8 @@ before its pull request**: Build's generator, dspack-gen 0.5.0, carries its own 
 revised profile. **The owner decided F2-G as G1** (section 7.9): a dspack-gen release compatible with dspack-emit
 0.10.0. Its candidate, 0.7.1, is the draft aestheticfunction/dspack-gen#62 at `b0df6bb`, with exact-head CI green,
 **waiting for targeted independent acceptance; not merged, tagged or published** (F2-IMPLEMENTATION section 14). One
-decision is open, **F2-BB**, on `block-bench`. `main` is unchanged.
+decision followed, **F2-BB = BB1** (section 7.10): `block-bench` moves to Composer's generator and emitter in F2's
+integration, held until 0.7.1 is published and verified. `main` is unchanged.
 
 This page **replaces** the two earlier versions of the roadmap:
 
@@ -404,7 +405,7 @@ Made on the F2-T3 stop report (F2-IMPLEMENTATION section 13). The record of the 
 | External methods | gstack, pstack and tstack read at their current revisions and applied selectively; supplemental only; nothing installed, no script of theirs run (F2-IMPLEMENTATION 14.2) |
 | Stop | At the review-ready generator candidate. No merge, tag or publish; no Composer deployment; no hosted AI; no C5c; no A3 |
 
-**Reported back, for decision (F2-BB).** `block-bench` loads the shipped shadcn/ui profile with its own emitter, 0.7.0,
+**Reported back, for decision (F2-BB; decided as BB1, section 7.10).** `block-bench` loads the shipped shadcn/ui profile with its own emitter, 0.7.0,
 which refuses the revised profile, so it can neither run its suite nor regenerate its records while it keeps that
 emitter. And F2's contract changes all 22 recorded shadcn/ui generation requests, not two. The recommendation is BB1:
 move `block-bench` to the generator and emitter Composer uses and regenerate its deterministic records with its own
@@ -414,6 +415,18 @@ hold up the generator's acceptance.
 **For catalog expansion and repository import (Track C), from this stop:** a package that both Composer and its
 generator depend on has to move in both, in order: emitter, then generator, then Composer. Any future emitter release
 that changes what a profile may say needs the generator's range checked before Composer's work begins.
+
+### 7.10 The owner's decision on F2-BB
+
+| | Decision |
+|---|---|
+| F2-BB | **BB1.** `block-bench` moves to the same generator and emitter versions as Composer during F2's integration |
+| Supersedes | Keeping `block-bench`'s emitter (F2-T5's boundary under FR-4), and regenerating only two request records (7.9) |
+| Accepted | The 22 affected shadcn/ui request records and the measured 0.27% request-byte increase |
+| Conditions | The published and verified dspack-gen 0.7.1 and dspack-emit 0.10.0; regeneration through `block-bench`'s own script; live-model history and the benchmark's method preserved; every changed measurement and gate verdict explained; no live model, no inference cost; no frozen outdated contract; no hash edited by hand |
+| Held | Until dspack-gen 0.7.1 is independently accepted, published and verified. aestheticfunction/dspack-gen#62's review target does not change; nothing is merged, tagged or published, and Composer's implementation does not continue at this checkpoint |
+
+Record: F2-IMPLEMENTATION section 14.10.
 
 ## 8. Unchanged boundaries
 
