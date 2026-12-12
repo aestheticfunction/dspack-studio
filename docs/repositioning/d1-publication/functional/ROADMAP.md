@@ -5,8 +5,9 @@ functional planning checkpoint (`cbe32c7`)**, with decisions FR-1 to FR-6 approv
 begins only with its own authorization. **A1 is accepted, merged (`7c57bcd`) and closed** (section 7.6). **A2-0, the
 Badge correction, is accepted, merged (`07b6cdf`) and closed** (section 7.7). **F2 is authorized**; its stop condition was
 resolved by the owner's decision F2-L, **L1** (section 7.8), and **the revised emitter release candidate was accepted**
-(review `00d3e04`). F2-T2 is under way: the emitter's PR is merged (`2017b47`); the tag, and so the release, is
-pending (F2-IMPLEMENTATION section 12). Nothing is published, and Composer is unchanged.
+(review `00d3e04`). **F2-T2 is complete: dspack-emit 0.10.0 is published** from `2017b47` (tag `v0.10.0`, release
+run 48971698382), byte-identical to the reviewed package (F2-IMPLEMENTATION section 12). Composer is unchanged; F2-T3
+waits for its own authorization.
 
 This page **replaces** the two earlier versions of the roadmap:
 
@@ -41,7 +42,7 @@ The owner's direction for this page:
 |---|---|---|
 | **The visual programme, V1 to V6** | **Closed.** V6 merged at `e3160cf` and verified in production | [../v6/V6-CLOSURE.md](../v6/V6-CLOSURE.md) |
 | Rendering fidelity so far | The layer order (#173), F1's containment (#177) and the dialog drawing (#178) are in production. V6 closed with today's shadcn/ui buttons, because F2 was not run beside it | [../f2/F2.md](../f2/F2.md), section 9 |
-| **F2**, button emphasis | **Authorized** at A2-0's integration, with F2-T2 (the emitter's release work) and F2-T3 (the authority's pin). Its stop condition (lint refuses a property on a sub-component) is resolved by **F2-L = L1**: the confirm's emphasis is declared on the `alert-dialog` compound as `actionVariant`. **The revised release candidate (0.10.0, emitter `9e23116`) is ready for targeted independent acceptance.** Nothing published. Changes production | [../f2/F2.md](../f2/F2.md), [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), sections 10 and 11 |
+| **F2**, button emphasis | **Authorized** at A2-0's integration, with F2-T2 (the emitter's release work) and F2-T3 (the authority's pin). Its stop condition (lint refuses a property on a sub-component) is resolved by **F2-L = L1**: the confirm's emphasis is declared on the `alert-dialog` compound as `actionVariant`. **dspack-emit 0.10.0 is published** (F2-T2 complete, byte-identical to the accepted candidate); F2-T3, Composer's adoption and the authority's pin, waits for authorization. Changes production | [../f2/F2.md](../f2/F2.md), [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), sections 10 and 11 |
 | **The Badge correction**, A2-0 | **Closed.** Accepted and merged at `07b6cdf` (aestheticfunction/dspack-studio#187), verified on `main` and in production | [../badge-rendering/BADGE.md](../badge-rendering/BADGE.md), section 9 |
 | **Structured provenance** (`x-source`), A1 | **Closed.** Accepted in full and merged at `7c57bcd` (aestheticfunction/dspack-studio#186), verified on `main` and in production | [A1.md](A1.md), section 16 |
 | **The conversion** | **Accepted as rules**, with the V5 review's seven amendments. Not built | [../v5/CONVERSION.md](../v5/CONVERSION.md) |

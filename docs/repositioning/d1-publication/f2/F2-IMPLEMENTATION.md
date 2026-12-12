@@ -412,15 +412,27 @@ Composer's dependency, the two toolchain pins and both prepared-gates locks are 
 | Merge | Squash-merged, as the repository's releases are, pinned to `7de6c70`: **`2017b47`**, parent `86b55d5`. Its tree is `7de6c70`'s; against the accepted `9e23116` the only difference is the changelog heading |
 | Main CI | Green on `2017b47` (run 48967715017, 432 tests, every step) |
 
-### 12.2 Blocked: the tag
+### 12.2 The tag and the release
 
-Pushing the annotated tag `v0.10.0` to `2017b47`, which starts the release workflow, was refused by this session's
-git proxy (HTTP 403). It was not retried and not worked around. On the owner's authorization, creating the annotated
-tag through GitHub's REST API was tried next (preflight passed: target `2017b47`, its main CI green, only the changelog
-line differing from `9e23116`, no tag, no registry version, push permission, no rulesets). The first call, creating the
-tag object, was refused by the session's proxy: "Write access to this GitHub API path is not permitted through this
-proxy" (HTTP 403). Nothing was created, and no other mechanism was tried. **Nothing is tagged or published**; the registry's latest
-is still 0.9.0. The owner decides how the tag is created.
+Pushing the annotated tag `v0.10.0` from this session was refused by its git proxy (HTTP 403), and creating it through
+GitHub's REST API was refused by the session's API proxy ("Write access to this GitHub API path is not permitted
+through this proxy", HTTP 403). Neither was retried or worked around. **The owner pushed the tag.**
+
+| Check | Result |
+|---|---|
+| Tag | Annotated tag object `938b8f116cc4abb12bfb9260eb1b6af830a92318`, `v0.10.0`, message "dspack-emit 0.10.0: button emphasis for dspack-studio F2 (L1)", pointing at `2017b4709a1c777c10bbfaf0c4a98eb433d4f405` |
+| Release workflow | Run 48971698382 (push of tag `v0.10.0`, commit `2017b47`): success. Tag matches package.json, `npm ci`, demo install, 432 tests, build, `npm publish --access public` with provenance (Sigstore transparency-log index 4369533162) |
+| Main CI on `2017b47` | Run 48967715017, success (`test`; the `publish` check also succeeded) |
+| Registry | `@aestheticfunction/dspack-emit@0.10.0`, `latest` = 0.10.0, 131 files, gitHead `2017b47`, shasum `a1261a801299eee6c217d4ea93cd6d7c9f03a9f4`, tarball https://registry.npmjs.org/@aestheticfunction/dspack-emit/-/dspack-emit-0.10.0.tgz. The first lookup right after publishing returned 404; it resolved within a minute |
+| Published tarball | SHA-256 `8d2fcb208aedb9c77144311f2829e45cb028657b42ec2d98a4e2b61c0ac43826`, byte-identical to the reviewed package. There is no archive-level difference to account for |
+| File by file | All 131 files identical to the review's `evidence/out/packed-0.10.0-file-hashes.txt`; no file added, missing or changed |
+| Install and boundary smoke | The emitter's own `scripts/pack-test.sh`, run against the registry package (only its build and pack lines replaced): pack-and-install, profile-as-data, v2, browser-boundary, bin and strict-surface smokes all OK |
+
+Evidence: `f2/evidence/release-0.10.0/`.
+
+**Composer is unchanged.** dspack-studio `main` is still `07b6cdf`; no emitter dependency, authority pin,
+worker-runtime pin or prepared-gates lock moved, and no F2 Composer PR exists. F2-T2 is complete. F2-T3 (Composer's
+dependency, the authority's pin, the locks and F2's Composer PR) waits for its own authorization.
 
 ### 12.3 Observations recorded at the release, not part of it
 
