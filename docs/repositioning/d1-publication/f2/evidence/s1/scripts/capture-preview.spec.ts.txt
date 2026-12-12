@@ -1,0 +1,43 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import { expect, test, type Page } from "@playwright/test";
+import { newProject } from "./support/composer-browser";
+import { whatIsCut } from "./support/fit";
+const OUT = process.env.CAP_OUT!;
+const CANVAS = '[data-project-canvas="composer"]';
+test.use({ deviceScaleFactor: 2 });
+async function mode(page: Page, m: "light" | "dark") {
+  const t = page.getByRole("button", { name: /^canvas: (light|dark)$/ });
+  if ((await t.textContent())?.trim() !== `canvas: ${m}`) await t.click();
+  await expect(t).toHaveText(`canvas: ${m}`);
+}
+test("capture preview", async ({ page }) => {
+  test.setTimeout(120_000);
+  mkdirSync(OUT, { recursive: true });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await newProject(page, "shadcn", "Buttons");
+  await page.getByTestId("nav-preview").click();
+  await page.getByTestId("registry-shadcn").click();
+  const rows: Record<string, unknown> = {};
+  const shots: [string, number, "light" | "dark"][] = [
+    ["ex.delete-project-confirmation", 1440, "light"], ["ex.delete-project-confirmation", 390, "light"], ["ex.delete-project-confirmation", 390, "dark"],
+    ["ex.delete-project-confirmation", 360, "light"], ["ex.delete-project-confirmation", 768, "light"],
+    ["ex.delete-account-confirmation", 390, "light"], ["ex.invite-teammates-dialog", 390, "light"],
+  ];
+  for (const [surface, width, m] of shots) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.getByTestId(`surface-${surface}`).click();
+    await mode(page, m);
+    const canvas = page.locator(CANVAS);
+    await expect(canvas.getByRole("button").first()).toBeVisible();
+    await canvas.evaluate((el) => el.scrollTo(0, 0));
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(300);
+    const fit = await whatIsCut(canvas);
+    const doc = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    rows[`preview ${surface} ${width} ${m}`] = { ...fit, documentOverflow: doc };
+    await canvas.screenshot({ path: `${OUT}/preview-${surface.replace("ex.", "")}-${width}-${m}.png` });
+  }
+  await mode(page, "light");
+  writeFileSync(`${OUT}/preview-measured.json`, JSON.stringify(rows, null, 1));
+});

@@ -1,0 +1,44 @@
+{
+ "preview ex.delete-project-confirmation 1440 light": {
+  "overflow": 0,
+  "cut": [],
+  "ringCut": [],
+  "documentOverflow": 0
+ },
+ "preview ex.delete-project-confirmation 390 light": {
+  "overflow": 0,
+  "cut": [],
+  "ringCut": [],
+  "documentOverflow": 0
+ },
+ "preview ex.delete-project-confirmation 390 dark": {
+  "overflow": 0,
+  "cut": [],
+  "ringCut": [],
+  "documentOverflow": 0
+ },
+ "preview ex.delete-project-confirmation 360 light": {
+  "overflow": 8,
+  "cut": [],
+  "ringCut": [],
+  "documentOverflow": 0
+ },
+ "preview ex.delete-project-confirmation 768 light": {
+  "overflow": 0,
+  "cut": [],
+  "ringCut": [],
+  "documentOverflow": 0
+ },
+ "preview ex.delete-account-confirmation 390 light": {
+  "overflow": 0,
+  "cut": [],
+  "ringCut": [],
+  "documentOverflow": 0
+ },
+ "preview ex.invite-teammates-dialog 390 light": {
+  "overflow": 0,
+  "cut": [],
+  "ringCut": [],
+  "documentOverflow": 0
+ }
+}

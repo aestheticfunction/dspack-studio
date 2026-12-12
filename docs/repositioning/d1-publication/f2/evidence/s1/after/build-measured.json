@@ -1,0 +1,36 @@
+{
+ "edit 1440": {
+  "overflow": 0,
+  "cut": [],
+  "ringCut": [],
+  "documentOverflow": 0
+ },
+ "edit 768": {
+  "overflow": 0,
+  "cut": [],
+  "ringCut": [],
+  "documentOverflow": 0
+ },
+ "edit 390": {
+  "overflow": 0,
+  "cut": [],
+  "ringCut": [],
+  "documentOverflow": 0
+ },
+ "edit 360": {
+  "overflow": 0,
+  "cut": [],
+  "ringCut": [],
+  "documentOverflow": 0
+ },
+ "walk 390": {
+  "overflow": 0,
+  "cut": [],
+  "ringCut": []
+ },
+ "walk 390 confirm focused": {
+  "overflow": 0,
+  "cut": [],
+  "ringCut": []
+ }
+}

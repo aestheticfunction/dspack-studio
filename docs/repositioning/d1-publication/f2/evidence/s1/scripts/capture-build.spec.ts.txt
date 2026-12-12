@@ -1,0 +1,39 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import { expect, test } from "@playwright/test";
+import { whatIsCut } from "./support/fit";
+import { newProject, screen, seed, start, type SeedFlow } from "./v5";
+const OUT = process.env.CAP_OUT!;
+test.use({ deviceScaleFactor: 2 });
+const FLOW: SeedFlow = { id: "flow.s1", name: "Deletion", steps: [{ id: "delete", title: "Delete project", surfaceId: "ex.s1-delete-project", advanceOn: ["delete_project_and_all_data"] }, { id: "account", title: "Delete account", surfaceId: "ex.s1-delete-account" }] };
+test("capture build", async ({ page }) => {
+  test.setTimeout(180_000);
+  mkdirSync(OUT, { recursive: true });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await start(page);
+  const id = await newProject(page, "S1 deletion");
+  await seed(page, id, { screens: [screen("ex.delete-project-confirmation", "ex.s1-delete-project", "Delete project"), screen("ex.delete-account-confirmation", "ex.s1-delete-account", "Delete account")], flows: [FLOW] });
+  if ((await page.getByTestId("bw-toggle-list").getAttribute("aria-expanded")) !== "true") await page.getByTestId("bw-toggle-list").click();
+  await page.getByTestId(`bw-journey-${FLOW.id}`).click();
+  await expect(page.getByTestId("bw-stage").getByRole("button").first()).toBeVisible({ timeout: 30_000 });
+  const rows: Record<string, unknown> = {};
+  for (const width of [1440, 768, 390, 360]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(400);
+    const frame = page.getByTestId("bw-stage").locator("[data-project-canvas]").first();
+    await expect(frame.getByRole("alertdialog")).toBeVisible();
+    rows[`edit ${width}`] = { ...(await whatIsCut(frame)), documentOverflow: await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth) };
+    await page.screenshot({ path: `${OUT}/build-edit-${width}.png` });
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByTestId("bw-mode-walk").click();
+  const live = page.getByTestId("bw-walk").locator("[data-project-canvas]").first();
+  await expect(live.getByRole("alertdialog")).toBeVisible();
+  rows["walk 390"] = await whatIsCut(live);
+  const confirm = live.getByRole("alertdialog").getByRole("button", { name: "Delete project and all data", exact: true });
+  for (let i = 0; i < 30 && !(await confirm.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press("Tab");
+  await expect(confirm).toBeFocused();
+  rows["walk 390 confirm focused"] = await whatIsCut(live);
+  await page.screenshot({ path: `${OUT}/build-walk-390-confirm-focused.png` });
+  writeFileSync(`${OUT}/build-measured.json`, JSON.stringify(rows, null, 1));
+});

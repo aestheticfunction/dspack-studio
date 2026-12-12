@@ -1,0 +1,42 @@
+{
+ "exhibits 1440": {
+  "overflow": 0,
+  "cut": [],
+  "ringCut": [],
+  "buttons": [
+   {
+    "text": "Cancel",
+    "x": 608,
+    "y": 839,
+    "w": 80
+   },
+   {
+    "text": "Delete Account",
+    "x": 696,
+    "y": 839,
+    "w": 135
+   }
+  ],
+  "documentOverflow": 0
+ },
+ "exhibits 390": {
+  "overflow": 0,
+  "cut": [],
+  "ringCut": [],
+  "buttons": [
+   {
+    "text": "Cancel",
+    "x": 219,
+    "y": 793,
+    "w": 80
+   },
+   {
+    "text": "Delete Account",
+    "x": 164,
+    "y": 837,
+    "w": 135
+   }
+  ],
+  "documentOverflow": 0
+ }
+}

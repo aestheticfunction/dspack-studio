@@ -1104,7 +1104,7 @@ build, on a page, a card and a dialog, light and dark. Before is main at `07b6cd
 | | Before | After |
 |---|---|---|
 | Distinct treatments of the six variants | 3 of 6, in all six places | **6 of 6**, in all six places |
-| Unfaithful buttons on the reference surfaces (the button table) | 10 rows: five buttons at each A2UI version | **0** of 40 rows in scope (`button-table-after.txt`); 4 rows outside F2 are named (a Sheet is not drawn natively; an Alert's action is a declared casualty) |
+| Unfaithful buttons on the reference surfaces (the button table) | 10 rows: five buttons at each A2UI version | **0**. Of the table's 40 rows across both A2UI versions: 34 evaluated and source-faithful, 2 not applicable, 4 outside F2 (a Sheet is not drawn natively; an Alert's action is a declared casualty). The 34, in light and dark, are 68 source-matched renderings (`button-table-after.txt`; section 17.6) |
 | Label contrast, lowest | not the defect | Light destructive `#e7000b` under `#fafafa`: **4.57:1** (5.41 under the pointer). Dark destructive `#9d3f42` under `#fafafa`: 6.24 (7.79). Every other pair 13.96 to 19.9. axe colour-contrast findings: 0 |
 | Focus indicator | None drawn by the renderer (the host's outline only) | A ring 2 px wide at a 2 px offset; ring against the gap and against the surface 16.97 to 19.9:1 (needs 3:1). The host's outline is not drawn with it |
 | Size | 36 px high | 36 px high, all six; widths equal within a place |
@@ -1264,3 +1264,130 @@ Exact-head CI is recorded in the pull request's description, so that recording i
 
 Independent acceptance of the pull request. Merging and deploying need the owner's own authorization; so do C5c, A3
 and everything after.
+
+## 17. S1: the project-deletion confirmation at phone width
+
+### 17.1 The owner's decision
+
+The independent F2 Composer review (`3c72efa` on `claude/af-composer-d1-critique-kt764z`, preserved unedited at
+[../f2-composer-acceptance-review/REVIEW.md](../f2-composer-acceptance-review/REVIEW.md) with its 129 checksummed
+evidence files) was accepted, with no architectural or governance defect reopened. The owner decided that its finding
+**S1**, the mobile confirmation overflow F2 introduced, is resolved **before** pull request #188 merges. Every other
+accepted finding stays accepted. Not authorized: merging, deploying, A3, a foundational package change, hosted AI,
+or any claim of Safari, iOS or VoiceOver validation. The emitter, generator, contract, profile, benchmark method and
+toolchain identities are unchanged.
+
+### 17.2 Cause
+
+F2's shared Button class carries shadcn/ui's `whitespace-nowrap`, so Cancel's label no longer wraps. Both dialog
+footers in `@dspack-studio/shadcn-renderers` were single, non-wrapping flex rows (`flex justify-end gap-2`), and the
+dialog panel (`max-w-lg … p-6`) is as wide as its content. The row's two buttons therefore set the dialog's minimum
+width: the review measured 345 px on main and about 383 px with F2. At 390 px the drawing ran past its frame, and in
+Build's Edit, which cannot pan its inert artboard, the cut text and part of the confirm label could not be reached.
+
+### 17.3 The correction (`a9669bc`)
+
+One class in each footer: `flex flex-wrap justify-end gap-2` (AlertDialogRender, line 73; DialogRender, line 139).
+
+- **Container-aware, not viewport-aware.** The footer's minimum width becomes its longest single action, so the
+  dialog fits whatever room its own container gives it: a phone window, a narrow artboard in a wide desktop window,
+  or a thumbnail. Where both actions fit, the row is exactly as before.
+- **Order kept.** The actions wrap in document order, right-aligned: Cancel above the confirm. Visual order, reading
+  order and Tab order stay the same.
+- **Not chosen:** shadcn/ui's own `flex-col-reverse sm:flex-row sm:justify-end` footer. It switches on the window's
+  width, so a narrow artboard in a desktop window would keep the overflow, and it reverses the visual order of the
+  actions against their Tab order. Container queries were also not used: they need a sized container, which would
+  stop the dialog shrinking to its content.
+- **Unchanged:** the six Button treatments, sizes and semantics; labels, actions and payloads; the confirmation
+  emphasis; focus rings; dismissal; both A2UI versions; historical messages. No overflow is hidden, no text shrunk,
+  no label truncated, and the shared Button class is untouched.
+
+### 17.4 Failing first, then passing
+
+New tests: `e2e/support/fit.ts` measures, for each text node and button, whether it lies inside every clipping
+ancestor and the window, and whether a 4 px focus ring would; the S1 tests use it.
+
+| Suite | At `d736c06` | With the correction |
+|---|---|---|
+| Default build, `composer-f2-buttons.spec.ts` S1 (360, 390, 768, 1440; narrow drawing in a 1440 window; longer labels) | 4 failed (360, 390, narrow drawing, longer labels), 2 passed (768, 1440) | 7 of 7 pass (the long-label case is now two tests, 17.7) |
+| Experimental, `composer-f2-buttons-experimental.spec.ts` S1 (Build Edit and Walk at 360 and 390; corpus at 390 at both A2UI versions) | 4 failed, 2 skipped by design (Build at 1.0) | 4 pass, 2 skipped by design |
+
+### 17.5 Measured, before and after
+
+`overflow` is how far the drawing extends past its visible area, in px. Before is the reviewed head `d736c06`; after
+adds the correction. Evidence: `evidence/s1/before/` and `after/` (`*-measured.json` and photographs at 2×), scripts
+in `evidence/s1/scripts/`.
+
+| Where | Before: overflow / cut | After: overflow / cut |
+|---|---|---|
+| Preview, delete project, 390, light and dark | 105 / 10 texts or buttons, 3 rings | **0 / none** |
+| Preview, delete project, 360 | 135 / 13 | **8 / none** (the card's own padding and border pass the edge; no text, button or ring) |
+| Build Edit, 390 | 87 / 10 | **0 / none** |
+| Build Edit, 360 | 117 / 10 | **0 / none** |
+| Walk through, 390, confirm focused | 87 / 10 | **0 / none**, its ring whole |
+| Preview, delete project, 768 and 1440 | 0 | 0, pixel-identical |
+| Preview, delete account, 390 | 0 | 0 (visible change, 17.6) |
+| Preview, invitation dialog, 390 | 0 | 0, pixel-identical |
+| Exhibits site, project deletion with shadcn/ui, 1440 | 0 | 0, pixel-identical |
+| Exhibits site, 390 | 0 | 0 (visible change, 17.6) |
+
+The before figures agree with the review's. The document never scrolls sideways, before or after. At 1440 the
+desktop control is one row, an 8 px gap, 36 px buttons and a 25 px right inset, as before.
+
+### 17.6 What else changes, and the button table
+
+- **Account deletion at 390 px stacks its actions.** Before, its card was 320 px wide in a 308 px column and drew 12
+  px into the canvas padding; nothing was cut. Now it fits, and its two actions (220 px together, 208 px of room)
+  take a line each.
+- **The exhibits site's dialog at 390 px stacks its actions.** Before, the panel was 271 px, its one-row minimum,
+  in 258 px of room inside the card, spilling 13 px into the card's padding. Now it fills the column, with Cancel
+  above Delete Account. The exhibits site at 1440 is unchanged.
+- **Build's list and Inspector thumbnails.** A thumbnail lays the screen out about 240 px wide, so a delete dialog
+  there now draws narrow and tall with stacked actions, where it used to overflow and be framed whole. The artboard
+  at 768 is pixel-identical; at 1440 only the thumbnails differ.
+- **The button table, restated.** It has 40 rows across both A2UI versions: **34** evaluated and source-faithful,
+  **2** not applicable, **4** outside F2. The 34, measured in light and dark, are **68** independently verified
+  source-matched renderings. Section 16.7's cell said "0 of 40 rows in scope"; it now says this.
+
+### 17.7 Longer labels, and the limit that remains
+
+- Labels that fit the dialog one at a time ("Keep this project for now" and "Delete project and all data", at 390 px)
+  take a line each; nothing is cut.
+- A single label wider than the room the dialog has (about 206 px for a button at 390 px in Preview) still widens the
+  dialog to that one label, never to the whole row. shadcn/ui's Button does not wrap its label; that is the review's
+  inherited I2 item, unchanged here. No shipped label reaches it. Arbitrary labels and translation are not covered.
+
+### 17.8 Tests whose fixtures S1 invalidated
+
+Several existing tests used the shipped delete-project and invitation dialogs *because* they overflowed at phone
+width. S1 makes both fit, so those tests now point at surfaces that are still genuinely wide. No assertion was
+weakened.
+
+| Test | Was | Now |
+|---|---|---|
+| F1 canvas containment: wide-surface list | included delete project | `ex.expense-report-form`, `ex.order-detail-summary`; the fits guard now checks delete project as fitting |
+| F1: Tab into a scrolled frame | delete project | `ex.long-labels`, a delete-project copy with longer dialog labels (the expense form's buttons are each wider than the frame) |
+| F1: Build, and the frame following the window | delete project | an expense report, built by the scripted planner, and `ex.expense-report-form` |
+| V5 journeys at 320 px | invitation dialog overflows | the precondition now states the dialog fits its frame |
+| V5 journeys at 300 px | invitation dialog | the same dialog with a 222 px send label, still wider than its frame, its button whole |
+| V6a R3 | the expense screen in Edit at 320 | an invitation screen with a long send label |
+
+### 17.9 Verification
+
+- Renderer unit tests 107 of 107; Composer unit tests 1,360 of 1,360; workspace typecheck clean.
+- Default suite (`playwright.composer-smoke.config.ts`): 120 of 120.
+- Experimental, targeted (v5 drawing, journeys and layout; v6a; v6b; v6b-b1; v6c; v6-close; v6e; layer order;
+  renderer fidelity; p2b; c5; F2 experimental; A1 experimental): 273 passed, 2 skipped, 3 failed on fixture
+  assumptions (17.8), which then passed.
+- Exhibits site (`playwright.config.ts`): 109 passed, 4 skipped.
+- Exact-head CI: recorded on the pull request.
+
+Chromium only. Not a device, not Safari, not a screen reader.
+
+### 17.10 Recorded for later, not done
+
+- **Edit cannot pan its inert artboard** (the review's I1). S1 removes the case F2 made worse; content wider than
+  the artboard is still unreachable in Edit. A designer-experience item, not redesigned here.
+- **A single label wider than the dialog's room** still widens it (I2, 17.7).
+- **At 360 px in Preview** the delete-project card's padding and border reach 8 px past the canvas; nothing it
+  holds is cut.

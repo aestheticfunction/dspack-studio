@@ -459,6 +459,19 @@ Record: F2-IMPLEMENTATION section 15.
 **Where it stands:** implemented and verified locally, as a draft pull request from `claude/vibrant-shannon-v2fuf0`
 for independent acceptance. Record: F2-IMPLEMENTATION section 16.
 
+### 7.13 The owner's decision on S1 (the F2 Composer review)
+
+| | Decision |
+|---|---|
+| The review | Accepted (`3c72efa`); no architectural or governance defect reopens F2. Preserved unedited under `d1-publication/f2-composer-acceptance-review/` |
+| S1 | **Resolved before #188 merges**: the project-deletion confirmation at phone width, which F2's non-wrapping Button label widened. Corrected in the two dialog footers by wrapping actions when their container cannot hold one row; desktop unchanged; nothing hidden, shrunk or truncated |
+| Other findings | Remain accepted as recorded |
+| Edit cannot pan its artboard (I1) | Recorded for future designer-experience work; not redesigned under S1 |
+| Not authorized | Merging; deploying; A3; foundational package changes; hosted AI; claiming Safari, iOS or VoiceOver validation |
+
+**Where it stands:** corrected on #188 for targeted independent verification of S1. Record: F2-IMPLEMENTATION
+section 17.
+
 ## 8. Unchanged boundaries
 
 - The experimental, default and local artifacts stay separate; the default build changes only in a step marked
