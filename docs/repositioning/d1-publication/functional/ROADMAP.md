@@ -10,7 +10,8 @@ run 48971698382), byte-identical to the reviewed package (F2-IMPLEMENTATION sect
 before its pull request**: Build's generator, dspack-gen 0.5.0, carries its own emitter (0.7.0), which refuses the
 revised profile. **The owner decided F2-G as G1** (section 7.9): a dspack-gen release compatible with dspack-emit
 0.10.0. Its candidate, 0.7.1, is the draft aestheticfunction/dspack-gen#62 at `b0df6bb`, with exact-head CI green,
-**waiting for targeted independent acceptance; not merged, tagged or published** (F2-IMPLEMENTATION section 14). One
+**independently accepted** (review `d7e36ab`) **and merged as `1d427e0`; its tag waits for the owner, because this
+session cannot create tags, so it is not yet published** (F2-IMPLEMENTATION sections 14 and 15). One
 decision followed, **F2-BB = BB1** (section 7.10): `block-bench` moves to Composer's generator and emitter in F2's
 integration, held until 0.7.1 is published and verified. `main` is unchanged.
 
@@ -427,6 +428,18 @@ that changes what a profile may say needs the generator's range checked before C
 | Held | Until dspack-gen 0.7.1 is independently accepted, published and verified. aestheticfunction/dspack-gen#62's review target does not change; nothing is merged, tagged or published, and Composer's implementation does not continue at this checkpoint |
 
 Record: F2-IMPLEMENTATION section 14.10.
+
+### 7.11 The owner's decisions at dspack-gen 0.7.1's release authorization
+
+| | Decision |
+|---|---|
+| Release | dspack-gen 0.7.1 from aestheticfunction/dspack-gen#62 (`b0df6bb`), with only its changelog heading dated. **Merged** (`1d427e0`, same tree as the release-ready `e315df6`; main CI green). **The tag was refused by this session's proxy on both routes**, so publication and its verification wait for the owner to push `v0.7.1` |
+| F2-BB1, added | `block-bench` emits per A2UI version and validates each against its own catalog, with failing-first tests, distinct passed/failed/not-executed gates, regeneration by its script, the changed method explained, live-model history untouched, no model calls. Not the cross-version comparison or its bare `false`. Implemented with BB1, not now |
+| F2's Composer acceptance | Still requires the twelve browser failures fixed (six keyboard focus, one hover contrast, two dark fills, one stale selector, two scrollable-region keyboard access) |
+| Theme alias | Recorded as outside the emission path; no theme-dependency consolidation now |
+| Held | Composer's generator and lint pins, BB1, the twelve failures and F2's Composer pull request, until 0.7.1 is published and verified and the owner authorizes F2-T3's resumption |
+
+Record: F2-IMPLEMENTATION section 15.
 
 ## 8. Unchanged boundaries
 
