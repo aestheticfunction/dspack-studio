@@ -12,24 +12,37 @@
  * the "Cancel" on the flagship delete-confirmation surface. Both are honored:
  * a literal label when the catalog gives one, the built child otherwise.
  *
- * TWO CATALOGS, TWO VOCABULARIES FOR THE EMPHASIS. The neutral catalog names
- * shadcn's own treatments (primary, secondary, ghost, destructive). shadcn/ui
- * v3 carries A2UI's basic vocabulary instead, into which the emitter projects
- * shadcn's six variants: `primary` (shadcn's default), `default` (outline,
- * secondary and destructive) and `borderless` (ghost and link). Knowing only
- * the neutral names drew every shadcn/ui v3 button as the primary one, a
- * "Cancel" beside "Delete" included. `default` is drawn as shadcn's outline,
- * the treatment most of the buttons it stands for have; `borderless` as ghost.
- * Which of outline, secondary or destructive a `default` button was is not in
- * what the emitter sends, so it cannot be drawn
- * (docs/repositioning/d1-publication/dialog-rendering/DIALOG.md, section 4).
+ * THE EMPHASIS, ONE TO ONE (F2). shadcn/ui v3 carries shadcn's own six variants: `primary` (shadcn's default),
+ * `secondary`, `outline`, `destructive`, `ghost` and `link`, each drawn as shadcn/ui draws it. The neutral catalog
+ * names four of them (primary, secondary, ghost, destructive) and they are the same treatments. An omitted variant is
+ * the catalog's declared default, `primary`, in both. Nothing here reads a label: a button is destructive because the
+ * design says so, never because it says "Delete".
+ *
+ * BEFORE F2 the shadcn/ui catalog carried A2UI's basic vocabulary instead, three values for the six: `primary`,
+ * `default` (outline, secondary and destructive) and `borderless` (ghost and link). A surface emitted under that
+ * catalog can still be drawn: `default` keeps the outline it had and `borderless` the ghost
+ * (docs/repositioning/d1-publication/dialog-rendering/DIALOG.md, section 4). The new catalog emits neither.
+ *
+ * `link` is still a button: the same element, the same height and padding, so the same target; only its look is a
+ * link's. Every treatment sets its own ink, so none takes the colour of what it is drawn in.
+ *
+ * FOCUS. A 2px ring, 2px off the button, over the canvas colour. The ring is the foreground colour, not `--ring`:
+ * measured on this theme, `--ring` is 2.62:1 against the light canvas, under the 3:1 a focus indicator needs, where the
+ * foreground is 19.9:1 light and 17 to 19:1 dark. The gap keeps the ring apart from a filled button of its own colour.
+ *
+ * DESTRUCTIVE IN THE DARK THEME is softened to 60%, as shadcn/ui's own is and as Badge's is here: at full strength the
+ * dark theme's red under white text is 2.77:1; softened it is above 6:1 on the page, the card and the dialog.
  */
 import type { FC } from "react";
 import { cva } from "class-variance-authority";
 import { cn } from "../cn";
 
+/** The focus ring every button here shows to the keyboard (see FOCUS above). */
+export const FOCUS_RING =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
+  `inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors ${FOCUS_RING} disabled:pointer-events-none disabled:opacity-50`,
   {
     variants: {
       variant: {
@@ -39,7 +52,10 @@ const buttonVariants = cva(
         // pale ink of a wireframe parent included ("Open full profile" in the customer context Sheet: 1.32:1).
         outline: "border border-input bg-background text-foreground shadow-sm hover:bg-accent hover:text-accent-foreground",
         ghost: "text-foreground hover:bg-accent hover:text-accent-foreground",
-        destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
+        // The dark theme's hover is stated too: left to `hover:bg-destructive/90` it would undo the softening.
+        destructive:
+          "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90 in-data-[mode=dark]:bg-destructive/60 in-data-[mode=dark]:hover:bg-destructive/50",
+        link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
         default: "h-9 px-4 py-2",
@@ -51,22 +67,36 @@ const buttonVariants = cva(
   },
 );
 
-/** Catalog variant -> shadcn variant: the neutral catalog's names, then A2UI basic's (shadcn/ui v3). An omitted
- *  variant is the catalog's declared default, `primary`, in both. */
-const VARIANT: Record<string, "default" | "secondary" | "outline" | "ghost" | "destructive"> = {
+/** One of shadcn/ui's six button treatments (`default` is shadcn's name for the primary one). */
+export type Treatment = "default" | "secondary" | "outline" | "ghost" | "destructive" | "link";
+
+/** Catalog emphasis -> shadcn treatment: the six (F2) and the neutral catalog's four, then the two values the
+ *  shadcn/ui catalog carried before F2 (`default`, `borderless`), which keep the treatment they had. */
+const TREATMENT: Record<string, Treatment> = {
   primary: "default",
   secondary: "secondary",
-  ghost: "ghost",
+  outline: "outline",
   destructive: "destructive",
+  ghost: "ghost",
+  link: "link",
   default: "outline",
   borderless: "ghost",
 };
+
+/**
+ * The classes of a button with the catalog emphasis `emphasis`, or `otherwise` when the catalog states none (or one
+ * this registry does not know). Button, and the trigger, cancel, close and confirm of the two dialogs, are all drawn
+ * with it, so an emphasis looks the same wherever it is stated.
+ */
+export const buttonClass = (emphasis: unknown, otherwise: Treatment, size: "default" | "sm" | "lg" = "default") =>
+  cn(buttonVariants({ variant: (typeof emphasis === "string" ? TREATMENT[emphasis] : undefined) ?? otherwise, size }));
+
 const SIZE: Record<string, "default" | "sm" | "lg"> = { sm: "sm", md: "default", lg: "lg" };
 
 export const ButtonRender: FC<any> = ({ props, buildChild }) => (
   <button
     type="button"
-    className={cn(buttonVariants({ variant: VARIANT[props.variant as string] ?? "default", size: SIZE[props.size as string] ?? "default" }))}
+    className={buttonClass(props.variant, "default", SIZE[props.size as string] ?? "default")}
     disabled={Boolean(props.isDisabled)}
     title={props.tooltip}
     onClick={() => props.action?.()}

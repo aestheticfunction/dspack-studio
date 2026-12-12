@@ -16,30 +16,26 @@
  * "Delete project" both vanished from the flagship destructive surface. The
  * trigger renders only when the catalog declares one, so the neutral catalog's
  * panel-only rendering is unchanged.
+ *
+ * THE EMPHASIS IS THE DESIGN'S (F2). shadcn/ui v3 carries `triggerVariant`, the
+ * emphasis of the Button the design put inside the trigger, and
+ * `confirmVariant`, the emphasis the design declared for the confirm on the
+ * dialog itself (`actionVariant` in the contract). Both are drawn with
+ * Button's own six treatments. Neither is read from a label: a confirm reading
+ * "Delete everything" with no declared emphasis is the primary button.
+ * - The trigger with no `triggerVariant` (a surface emitted before F2) keeps
+ *   the outline it had.
+ * - The confirm takes `confirmVariant`, then the neutral catalog's
+ *   `actionVariant`, then primary. A2UI's binder never applies a schema
+ *   default, so an omitted emphasis arrives as undefined: defaulting to
+ *   destructive would dress every ungoverned confirmation as dangerous, the
+ *   opposite failure to a destructive action drawn as an ordinary button.
+ * - Cancel is the outline button, as shadcn/ui's AlertDialogCancel is.
+ * The confirm's label, action and what it dispatches are untouched.
  */
 import { useId, type FC } from "react";
-import { cva } from "class-variance-authority";
 import { cn } from "../cn";
-
-const actionVariants = cva(
-  "inline-flex h-9 items-center justify-center whitespace-nowrap rounded-md px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
-  {
-    variants: {
-      variant: {
-        primary: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
-        secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
-      },
-    },
-    // The catalog's declared default for `actionVariant` is `primary`, and
-    // A2UI's binder never applies the schema default — an omitted variant
-    // arrives as undefined. Defaulting to `destructive` here dressed every
-    // ungoverned confirmation as dangerous, which is the opposite failure to
-    // a destructive action that renders as an ordinary button.
-    defaultVariants: { variant: "primary" },
-  },
-);
+import { buttonClass } from "./ButtonRender";
 
 export const AlertDialogRender: FC<any> = ({ props }) => {
   const titleId = useId();
@@ -57,7 +53,7 @@ export const AlertDialogRender: FC<any> = ({ props }) => {
   {hasTrigger && (
     <button
       type="button"
-      className="mb-3 inline-flex h-9 items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+      className={cn("mb-3", buttonClass(props.triggerVariant, "outline"))}
       aria-haspopup="dialog"
       aria-controls={panelId}
     >
@@ -78,14 +74,14 @@ export const AlertDialogRender: FC<any> = ({ props }) => {
       {props.cancelLabel && (
         <button
           type="button"
-          className="inline-flex h-9 items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+          className={buttonClass("outline", "outline")}
         >
           {String(props.cancelLabel)}
         </button>
       )}
       <button
         type="button"
-        className={cn(actionVariants({ variant: (props.actionVariant as any) ?? "primary" }))}
+        className={buttonClass(props.confirmVariant ?? props.actionVariant, "default")}
         onClick={() => props.action?.()}
       >
         {String(confirmLabel ?? "")}

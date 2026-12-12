@@ -262,8 +262,10 @@ describe.each(VERSIONS)("the shipped examples, A2UI %s", (v) => {
     expect(error.message).toContain("self.props.actionVariant");
     expect(error.message).toContain("confirmVariant");
     expect(error.message).toContain('"fancy"');
-    // `primary` is the catalog's word, not the source's: refused too.
-    expect(refusal(() => emit(deleteAccount((d) => setEmphasis(d, "primary")), v))).toBeInstanceOf(EmitSurfaceError);
+    // `primary` is the catalog's word, not the source's. The emitter holds a stated value to the destination's
+    // vocabulary, so one that is already there passes through as itself; it is the contract's own closed enum, at the
+    // lint gate, that refuses it as a source value (apps/composer/app/f2-source-vocabulary.test.ts).
+    expect(the(emit(deleteAccount((d) => setEmphasis(d, "primary")), v).messages, "AlertDialog").confirmVariant).toBe("primary");
     // The trigger's Button: a value outside the six is refused the same way.
     const trigger = refusal(() => emit(deleteAccount((d) => void (nodeOf(d, "button").props.variant = "fancy")), v));
     expect(trigger).toBeInstanceOf(EmitSurfaceError);
@@ -409,7 +411,7 @@ describe("the renderers (F2.md 3.4)", () => {
     expect(treatment(buttons(drawOne("Button", { label: "Delete", action: () => {} }))[0]!.cls)).toBe("primary");
   });
 
-  it("test 8: every button shows a 2px focus ring in the ring colour, offset 2px over the canvas, never the 1px ring", () => {
+  it("test 8: every button shows a 2px focus ring in the foreground colour, offset 2px over the canvas, never the 1px ring", () => {
     const all = [
       ...[...SIX, "default", "borderless", undefined].map((variant) => ({ what: `Button ${variant}`, cls: button(variant) })),
       ...SIX.flatMap((variant) => [

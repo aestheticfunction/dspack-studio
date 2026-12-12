@@ -15,8 +15,9 @@
  *
  * - The trigger, when declared, comes first, as AlertDialog's does: it names
  *   what it opens (`aria-controls`), that it opens a dialog, and whether it is
- *   open. The catalog does not say how emphatic it is, so it takes the same
- *   outline treatment as AlertDialog's trigger.
+ *   open. Its emphasis is the design's (F2): `triggerVariant`, from the Button
+ *   the design put inside the trigger, drawn with Button's own six treatments.
+ *   A trigger with none (a surface emitted before F2) keeps the outline it had.
  * - The dialog is open when drawn, so its content shows, and drawing it takes
  *   no focus. It can be dismissed as the catalog says a Dialog can (its close
  *   control, or Escape from inside it), which hides it and returns focus to the
@@ -36,11 +37,10 @@
  */
 import { useEffect, useId, useRef, useState, type FC, type KeyboardEvent } from "react";
 import { cn } from "../cn";
+import { buttonClass } from "./ButtonRender";
 
-/** The outline treatment AlertDialog's trigger and cancel use, with its own ink (`text-foreground`), as Button's
- *  outline has: inherited, it would be whatever the dialog is drawn in. */
-const OUTLINE =
-  "inline-flex h-9 items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground";
+/** The close control is the outline button, as AlertDialog's cancel is. */
+const OUTLINE = buttonClass("outline", "outline");
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 const present = (value: unknown) => value != null && value !== "";
@@ -94,7 +94,7 @@ export const DialogRender: FC<any> = ({ props, buildChild }) => {
         <button
           ref={trigger}
           type="button"
-          className={cn("mb-3", OUTLINE)}
+          className={cn("mb-3", buttonClass(props.triggerVariant, "outline"))}
           aria-haspopup="dialog"
           aria-expanded={open}
           aria-controls={panelId}
