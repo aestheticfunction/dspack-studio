@@ -136,7 +136,7 @@ export const DialogRender: FC<any> = ({ props, buildChild }) => {
         )}
         {props.child ? buildChild(props.child) : null}
         {(hasClose || props.footer) && (
-          <div className="flex justify-end gap-2">
+          <div className="flex flex-wrap justify-end gap-2">
             {hasClose && (
               <button type="button" className={OUTLINE} onClick={dismiss}>
                 {String(props.closeLabel)}

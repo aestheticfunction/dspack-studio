@@ -70,7 +70,7 @@ export const AlertDialogRender: FC<any> = ({ props }) => {
   >
     <h2 id={titleId} className="text-lg font-semibold">{String(props.title ?? "")}</h2>
     <p id={descriptionId} className="text-sm text-muted-foreground">{String(props.description ?? "")}</p>
-    <div className="flex justify-end gap-2 pt-2">
+    <div className="flex flex-wrap justify-end gap-2 pt-2">
       {props.cancelLabel && (
         <button
           type="button"
