@@ -15,7 +15,7 @@
     "@dspack-studio/composer-core": "workspace:*"
   },
   "devDependencies": {
-    "@aestheticfunction/dspack-gen": "0.5.0",
+    "@aestheticfunction/dspack-gen": "0.7.1",
     "@types/node": "^22.0.0",
     "esbuild": "0.28.1",
     "miniflare": "5.20261113.0-beta",
