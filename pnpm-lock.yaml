@@ -379,11 +379,11 @@ importers:
   packages/block-bench:
     dependencies:
       '@aestheticfunction/dspack-emit':
-        specifier: ^0.7.0
-        version: 0.7.0
+        specifier: ^0.10.0
+        version: 0.10.0
       '@aestheticfunction/dspack-gen':
-        specifier: ^0.5.0
-        version: 0.5.0(zod@4.4.3)
+        specifier: ^0.7.1
+        version: 0.7.1(zod@4.4.3)
       '@dspack-studio/composer-core':
         specifier: workspace:*
         version: link:../composer-core
@@ -655,11 +655,6 @@ packages:
   '@aestheticfunction/dspack-export@0.5.0':
     resolution: {integrity: sha512-wW0bVYww8ylG4oosAClWUwQXWMcPsBkx5XmP0x5ytQEMAcBOUKXrSk9hFAiwON41lfP22mNpR7SLyAHPBZvOtA==}
     engines: {node: '>=22.0.0'}
-    hasBin: true
-
-  '@aestheticfunction/dspack-gen@0.5.0':
-    resolution: {integrity: sha512-mqqs4xLkZIJw9j06OskhNDgw1rXDXqJwCxgYmvi1/aleSlWRmhsEeNRZLZVgsLPB2Zd33yv68xmS5AyKy3jdrA==}
-    engines: {node: '>=20.0.0'}
     hasBin: true
 
   '@aestheticfunction/dspack-gen@0.6.0':
@@ -2886,16 +2881,6 @@ snapshots:
       typescript: 5.9.3
     transitivePeerDependencies:
       - supports-color
-
-  '@aestheticfunction/dspack-gen@0.5.0(zod@4.4.3)':
-    dependencies:
-      '@aestheticfunction/dspack-emit': 0.7.0
-      '@anthropic-ai/sdk': 0.109.1(zod@4.4.3)
-      ajv: 8.20.0
-      ajv-formats: 3.0.1(ajv@8.20.0)
-      undici: 6.27.0
-    transitivePeerDependencies:
-      - zod
 
   '@aestheticfunction/dspack-gen@0.6.0(zod@4.4.3)':
     dependencies:

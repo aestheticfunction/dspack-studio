@@ -14,8 +14,8 @@
     "pilot": "tsx live/pilot/cli.ts"
   },
   "dependencies": {
-    "@aestheticfunction/dspack-emit": "^0.7.0",
-    "@aestheticfunction/dspack-gen": "^0.5.0",
+    "@aestheticfunction/dspack-emit": "^0.10.0",
+    "@aestheticfunction/dspack-gen": "^0.7.1",
     "@dspack-studio/composer-core": "workspace:*"
   },
   "devDependencies": {
