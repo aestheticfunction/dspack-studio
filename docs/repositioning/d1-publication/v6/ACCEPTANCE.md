@@ -710,3 +710,50 @@ The owner accepted the final targeted review of C-A1-2 at `edb7d4b`
 authority's pin change still need their own authorization. A3, A4, A5 and the P4 candidate stay connected in the
 functional planning. No further V6 work or A1 refinement, paid inference, delegated agents, experimental activation
 or authority deployment.
+
+## 18. A2-0 accepted, integrated and closed; F2 authorized
+
+The owner accepted A2-0, the Badge renderer correction, at `ee37c166335959248ff9edc69b299915d6427b0b`, with no further
+independent review for a bounded correction ([../badge-rendering/BADGE.md](../badge-rendering/BADGE.md)).
+
+**Before merging:** the accepted head was still #187's head, its base was `main` at `7c57bcd`, GitHub reported it
+mergeable, and its exact-head CI (run 48912732407) had passed every check.
+
+**The merge.** aestheticfunction/dspack-studio#187 merged by merge commit
+`07b6cdf1ac16de861835c18805f774ceae00b9a0`, pinned to the accepted head; its tree equals the accepted head's.
+
+**The integration checks**, with their evidence in `../badge-rendering/evidence/a20-merge-*.txt`:
+
+| Check | Result |
+|---|---|
+| Main CI (run 48918516011) | `test`, `protocol-p0`, `production-hosted-ai-off` and the Workers Builds check passed. Unit tests: shadcn-renderers 51, composer-core 1,019, Composer 1,320, agent 66, authority 418 (3 skipped). Browser suites: web 109 (4 skipped), smoke and product 87, agent mode 90, experimental 810 (3 skipped), local-only 59, against the real agent 10. None failed or flaky |
+| Production deployment | Automatic, from the merge's version upload; the new version serves 100% of traffic |
+| Default artifact | A clean build of `07b6cdf`: 30 files clean of all 98 markers. Production serves the same files apart from the build-dependent ones (its pages, build manifests and entry chunks, which differ only by build id and module ids); its 26 fetched files are clean of the 98 markers, and its stylesheet carries the Badge rules |
+| Production smoke | 31 of 32, the one failure the accepted beacon exception |
+| Production corrections and Badge | 21 of 21: the canvas containment, dialog rendering and Badge rendering specs against production |
+| Hosted AI | Off: `HOSTED_AI` is `off`, and `/api/models` offers only `scripted` |
+| Authority | Absent: no D1 database, no authority Durable Object namespace, no routes |
+| Local-only artifact | Only it carries the runner (`check-experimental-deploy`) |
+| Experimental workspace | Not activated; its deploy workflow has not run |
+| Performance watch | Row 10 ([V6.0.md](V6.0.md), section 16): strip 1.04, Overview 1.695, counts exact, in range. It completes the ten-merge watch; nothing recalibrated |
+
+**Recorded at the owner's direction:**
+
+1. **A2-0 is closed** here, in the roadmap ([../functional/ROADMAP.md](../functional/ROADMAP.md), section 7.7) and in
+   [../badge-rendering/BADGE.md](../badge-rendering/BADGE.md), section 9.
+2. **The omitted-variant limitation stays** for future catalog and renderer work, unchanged (BADGE.md section 7): a Badge
+   with no variant draws as the neutral grey, not shadcn/ui's default.
+3. **A separate rendering accessibility observation:** wireframe text on light canvases in the default build is faint.
+   The wireframe renderer draws its text in `var(--fg, inherit)`, and the default build's page sets `--fg` to a light
+   colour for its dark theme, so on Preview's white canvas the Progress wireframe's text measures about 1.2:1 to 1.3:1.
+   The experimental canvases reset `--fg` and are not affected. Avatar's wireframe uses the same rule. It is recorded,
+   not corrected: it does not reopen V6 or widen A2-0 (BADGE.md section 9).
+4. **The performance watch's result** is recorded without recalibration (V6.0.md section 16, row 10).
+
+**Authorized next: F2,** within F2.md and F2-IMPLEMENTATION.md, including F2-T2 (the emitter's release work, E1 to E7,
+proposed as 0.10.0) and F2-T3 (the authority's toolchain pin and the prepared gates' verification), with targeted
+independent acceptance of the emitter's release candidate before anything is published. F2's work reached a stop
+condition before that checkpoint: lint refuses a property on a sub-component
+([../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), section 10). Nothing is published, and the decision is the
+owner's. No C5c, catalog expansion, renderer consolidation, native Tabs, A3 or other functional work; no authority
+deployment, experimental activation, paid inference or delegated agents.

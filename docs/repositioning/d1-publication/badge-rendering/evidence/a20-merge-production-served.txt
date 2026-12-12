@@ -1,0 +1,38 @@
+What production serves after #187's merge, fetched read-only and compared with a default build of the merge
+commit's tree (07b6cdf, built in a separate clean worktree; nothing in it was changed).
+check-default-artifact on that build: 30 files clean of 98 markers.
+
+identical /_next/static/media/26d4368bf94c0ec4.p.woff2
+identical /_next/static/media/295ddeef6cfadcce.p.woff2
+identical /_next/static/media/98e207f02528a563.p.woff2
+identical /_next/static/media/d3ebbfd689654d3a.p.woff2
+identical /_next/static/media/db96af6b531dc71f.p.woff2
+identical /_next/static/media/dd843ebd3ff03195.p.woff2
+identical /_next/static/css/f859f995e0561fd6.css
+identical /_next/static/css/187a16d83569bf31.css
+identical /_next/static/css/bd69822ffaa2e6c5.css
+identical /_next/static/chunks/webpack-73f2ec7de0f85ff7.js
+identical /_next/static/chunks/fa638812-86c14648ca955a2a.js
+identical /_next/static/chunks/306-9f4e5b9dbc23e6f8.js
+renamed   /_next/static/chunks/main-app-392e6a9158150230.js <-> /_next/static/chunks/main-app-33efce41e8feb207.js  bytes 530/530  equal-modulo-module-ids=true
+renamed   /_next/static/chunks/app/page-8e5c1dac8287e684.js <-> /_next/static/chunks/app/page-1d19890600faa3ae.js  bytes 3559/3559  equal-modulo-module-ids=false
+identical /_next/static/chunks/polyfills-42372ed130431b0a.js
+prod refs 15 local refs 15
+
+Every file of the clean build, fetched from production by its own name and compared byte for byte: 22 of 30
+identical: the six fonts, the three stylesheets, and thirteen chunks (webpack, framework, main, polyfills,
+306, fa638812, the four lazily loaded chunks 414, 624, 690246ab and c76334c5, the not-found page, and pages/_app and
+pages/_error). The other eight are the
+build-dependent ones recorded at every earlier merge: index.html and index.txt (they name the build's chunks), the
+build-id folder's two manifests, the main-app, page and layout entry chunks (named by content, so renamed), and
+404.html, which production answers with a 307 to /404.
+
+The page chunk differs from the local build only by its entry module id (39060 in production, 68028 locally), and
+main-app is equal apart from module ids. The layout chunk is referenced by neither index.html nor index.txt in either
+build, so it was not fetched under production's name.
+
+The marker check (check-default-artifact's own list, pointed at the 26 files fetched from production, including
+production's own index.html, index.txt, page and main-app chunks): clean of 98 markers.
+
+The stylesheet f859f995e0561fd6.css replaces 343127325d7dd169.css served after #186: it carries the Badge's new rules, among them the softened
+dark destructive fill (bg-destructive/60), and production serves the same bytes as the clean build.

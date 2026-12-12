@@ -1,0 +1,30 @@
+A2-0 (the Badge renderer correction), main CI on the merge.
+Merge 07b6cdf1ac16de861835c18805f774ceae00b9a0 of aestheticfunction/dspack-studio#187 (head ee37c16), tree identical to the head.
+Run 48918516011 (ci.yml, push to main). Job "test", check run 150451528701, 02:20:07Z to 02:56:10Z, success.
+Other checks on the merge: protocol-p0 success; production-hosted-ai-off success; Workers Builds: dspack-studio-composer success.
+Counts below are copied from the job log (timestamps and colour codes removed).
+
+Unit tests (pnpm test)
+  a2ui-versions 2; contracts 2; agui-bridge 10; a2ui-ingest 24; composer-core 1019; replay 25;
+  shadcn-renderers 51; wireframe-renderers 11; worker-runtime 19; block-bench 292;
+  authority 418 passed | 3 skipped (421); scenarios 5; shadcn-form-renderers 37; composer-runner 35;
+  web 6; agent 66; composer 1320.
+  S3_INTEROP=1 authority s3-interop: 4 passed.
+Types: pnpm -r typecheck passed.
+
+Browser suites
+  web (playwright test):                         109 passed, 4 skipped
+  default build:                                 check-default-artifact: 30 files clean of 98 markers
+  smoke and product (composer-smoke):            87 passed
+  agent mode (composer-agent):                   90 passed
+  experimental (composer-experimental):          810 passed, 3 skipped
+  local-only isolation:                          check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+  local-only (composer-local):                   59 passed
+  against the real local agent (agent-experimental): 10 passed
+  No test reported flaky; none failed.
+
+V5 budget (from the experimental suite's log line)
+  counts: 12 steps  strip mounted 6, stage 531; overview mounted 12, stage 831
+          20 steps  strip mounted 6, stage 598; overview mounted 20, stage 1368
+  medians (ms): 12 steps strip 41.45, overview 240.80; 20 steps strip 43.10, overview 408.20
+  ratio: strip 1.04, overview 1.70 (1.6952)

@@ -142,3 +142,35 @@ section 3).
 | `apps/web` build and suite | 109 passed, 4 skipped |
 
 The full regression is left to exact-head CI.
+
+## 9. Accepted, merged and closed
+
+The owner accepted A2-0 at `ee37c16` with no further independent review. aestheticfunction/dspack-studio#187 merged
+by merge commit `07b6cdf`, pinned to the accepted head, and was verified on `main` and in production
+([../v6/ACCEPTANCE.md](../v6/ACCEPTANCE.md), section 18; evidence in `evidence/a20-merge-*.txt`):
+
+- **Main CI** (run 48918516011) passed every check: smoke and product 87, experimental 810 (3 skipped), local-only 59,
+  shadcn-renderers' 51 unit tests.
+- **Production** redeployed automatically and serves the Badge rules (`bg-destructive/60` among them); smoke 31 of 32,
+  the one failure the accepted beacon exception; the canvas containment, dialog rendering and Badge rendering specs 21
+  of 21 against production.
+- **Unchanged:** the default artifact clean of all 98 markers, hosted AI off, the authority absent, only the local-only
+  build carrying the runner.
+
+**The omitted-variant limitation stays** (section 7), for future catalog and renderer work: a Badge with no `variant`
+draws as `neutral`, not shadcn/ui's `default`. No shipped screen omits it. It is not changed now.
+
+**A separate rendering accessibility observation, not part of A2-0.** Wireframe text is faint on the default build's
+light canvases. It shows in this correction's own screens:
+[screens/after-preview-import-run-status-light.png](screens/after-preview-import-run-status-light.png), the Progress
+wireframe's "PROGRESS / Rows processed / 74".
+
+- **The cause.** The wireframe renderer draws its text in `var(--fg, inherit)`
+  (`packages/wireframe-renderers/src/registry.tsx`). In the default build, `--fg` is the page's own light text colour
+  for its dark theme (`apps/composer/app/globals.css`), so the wireframe inherits it on Preview's white canvas.
+- **Measured** on that screen: the text's pixels against white are about 1.2:1 to 1.3:1, far below 4.5:1.
+- **Avatar's wireframe** uses the same rule and is presumably affected the same way; it was not measured separately.
+- **The experimental canvases are not affected.** They reset `--fg` to `currentColor`.
+
+It is recorded, not corrected. It does not reopen V6 and does not widen A2-0. Its correction is a renderer change with
+its own authorization.
