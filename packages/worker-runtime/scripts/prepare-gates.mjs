@@ -23,7 +23,7 @@ const dir = mkdtempSync(join(tmpdir(), "prepared-gates-"));
 try {
   const outfile = join(dir, "build.mjs");
   await build({ entryPoints: [join(ROOT, "src/prepared-gates-build.ts")], outfile, bundle: true, format: "esm", platform: "node", target: "node22", logLevel: "silent" });
-  const { generate } = await import(pathToFileURL(outfile).href);
+  const { generate, lockDifferences } = await import(pathToFileURL(outfile).href);
   const { artifact, lock } = await generate({ ajv: version("ajv"), ajvFormats: version("ajv-formats") });
   mkdirSync(join(ROOT, "generated"), { recursive: true });
   writeFileSync(join(ROOT, "generated/prepared-gates.json"), JSON.stringify(artifact));
@@ -40,7 +40,9 @@ try {
       process.exit(1);
     }
     if (JSON.stringify(committed) !== JSON.stringify(lock)) {
-      console.error(`prepare-gates: the artifact built from these inputs (${lock.artifactSha256}) is not the one the lock names (${committed.artifactSha256}).`);
+      const differs = lockDifferences(committed, lock);
+      console.error("prepare-gates: the lock built from these inputs is not the committed lock.");
+      for (const line of differs.length ? differs : ["the same values, in a different order"]) console.error(`  ${line}`);
       console.error("Regenerate the lock deliberately with --update-lock: it changes the server's toolchain pin, so every server approval needs a person again.");
       process.exit(1);
     }
