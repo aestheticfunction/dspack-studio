@@ -131,7 +131,7 @@ describe("the contract (F2.md 3.1): the alert dialog declares its confirm's emph
     expect(stated.sort()).toEqual(["ex.delete-account-confirmation: destructive", "ex.delete-project-confirmation: destructive"]);
   });
 
-  it("no sub-component carries a property in any example (lint 0.5.0 refuses one)", () => {
+  it("no sub-component carries a property in any example (the lint refuses one, at 0.7.1 as at 0.5.0)", () => {
     for (const e of contract.examples) {
       if (!e.surface) continue;
       walk(e.surface.root, (n) => {
@@ -360,6 +360,18 @@ describe("the renderers (F2.md 3.4)", () => {
     expect(new Set(SIX.map(button)).size).toBe(6);
     // An omitted variant is the catalog's default, primary.
     expect(button(undefined)).toBe(button("primary"));
+  });
+
+  it("a disabled button is disabled on the element, whatever its emphasis, and keeps its treatment; one not disabled is not", () => {
+    for (const variant of SIX) {
+      const html = drawOne("Button", { label: "Go", variant, isDisabled: true, action: () => {} });
+      expect(html, variant).toMatch(/<button[^>]*\sdisabled=""/);
+      const cls = buttons(html)[0]!.cls;
+      expect(cls, variant).toBe(button(variant));
+      // What the stylesheet does with it: half opacity and no pointer (measured in the browser, composer-f2-buttons.spec.ts).
+      expect(has(cls, "disabled:opacity-50") && has(cls, "disabled:pointer-events-none"), variant).toBe(true);
+      expect(drawOne("Button", { label: "Go", variant, action: () => {} }), variant).not.toMatch(/\sdisabled=""/);
+    }
   });
 
   it("link is its own treatment, not ghost's: primary-coloured text, underlined on hover, the same height and padding as the others", () => {

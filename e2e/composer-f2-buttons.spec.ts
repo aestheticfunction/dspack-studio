@@ -370,6 +370,55 @@ test("a link-styled button is pressed like any other, by pointer and by keyboard
   await expect(page.getByTestId("action-log")).not.toHaveText(after);
 });
 
+for (const mode of ["light", "dark"] as const) {
+  // The shadcn/ui profile carries Button's `variant` only: its `disabled` does not reach the catalog (as before F2; it
+  // belongs to catalog expansion), so no screen can bring a disabled button to this canvas. The renderer disables the
+  // element when a message says so (f2-button-emphasis.test.tsx); what the browser then draws is measured here by
+  // disabling the drawn element itself.
+  test(`disabled, canvas ${mode}: a disabled button is dimmed to half, keeps its own treatment, and takes no pointer, no keyboard focus and no press`, async ({ page }) => {
+    await importSix(page);
+    await canvasMode(page, mode);
+    const canvas = await show(page, "ex.f2-card", label("default"));
+    const enabled: Record<string, Awaited<ReturnType<typeof painted>>> = {};
+    for (const variant of SIX) enabled[variant] = await painted(canvas.getByRole("button", { name: label(variant), exact: true }));
+    for (const variant of SIX) {
+      const button = canvas.getByRole("button", { name: label(variant), exact: true });
+      await button.evaluate((el) => ((el as HTMLButtonElement).disabled = true));
+      await expect(button).toBeDisabled();
+      const look = await painted(button);
+      expect(look.opacity, `${variant}: dimmed`).toBe("0.5");
+      expect(look.pointerEvents, `${variant}: takes no pointer`).toBe("none");
+      // Dimmed, not redrawn: the same fill, ink, border and size as the live button.
+      expect(`${look.fill}|${look.ink}|${look.border}|${look.width}x${look.height}`, `${variant}: its own treatment`).toBe(`${enabled[variant]!.fill}|${enabled[variant]!.ink}|${enabled[variant]!.border}|${enabled[variant]!.width}x${enabled[variant]!.height}`);
+      await button.click({ force: true });
+    }
+    await expect(page.getByTestId("action-log")).toHaveCount(0);
+    // The keyboard passes over all six.
+    for (let i = 0; i < 40; i++) {
+      await page.keyboard.press("Tab");
+      expect(await canvas.locator("button:disabled:focus").count()).toBe(0);
+    }
+  });
+
+  test(`pressed, canvas ${mode}: a button held down is drawn as it is under the pointer (shadcn/ui states no pressed style), and a pointer press draws no ring`, async ({ page }) => {
+    await importSix(page);
+    await canvasMode(page, mode);
+    const canvas = await show(page, "ex.f2-card", label("default"));
+    for (const variant of SIX) {
+      const button = canvas.getByRole("button", { name: label(variant), exact: true });
+      await button.hover();
+      const hover = await painted(button);
+      await page.mouse.down();
+      const held = await painted(button);
+      await page.mouse.up();
+      expect(`${held.fill}|${held.ink}|${held.border}|${held.underline}`, `${variant} held`).toBe(`${hover.fill}|${hover.ink}|${hover.border}|${hover.underline}`);
+      expect(held.text, `${variant} label while held`).toBeGreaterThanOrEqual(4.5);
+      expect(held.focusVisible, `${variant}: no keyboard ring for a pointer press`).toBe(false);
+      expect(held.focus, `${variant}: no ring drawn`).toBeNull();
+    }
+  });
+}
+
 test("at 390px the six still read and still show their ring", async ({ page }) => {
   await importSix(page, { width: 390, height: 844 });
   await canvasMode(page, "dark");
