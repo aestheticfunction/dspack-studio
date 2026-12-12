@@ -1,0 +1,26 @@
+/**
+ * P17: the head's N-1 unit test, checked against my own finding of N-1. The test's input and steps, run through
+ * (i) the head's shared markScriptedRefinement and (ii) the code each adapter held at 14af99f (extracted unchanged
+ * from git in the earlier review: r21/old/browser.mts and r21/old/agent.mts). The test covers N-1 if its assertions
+ * hold for (i) and fail for (ii).
+ * Run from apps/agent at the head: npx tsx <this file>
+ */
+import { markScriptedRefinement, withoutScriptedMarker } from "/home/user/dspack-studio/packages/composer-core/src/index.ts";
+import { oldRefine as oldBrowser } from "/tmp/claude-0/s/849537705084/scratchpad/r21/old/browser.mts";
+import { oldRefine as oldAgent } from "/tmp/claude-0/s/849537705084/scratchpad/r21/old/agent.mts";
+const make = () => ({ root: { children: [{ text: "Status\nAll systems" }, { text: "Continue" }] } }) as any;
+const J = (v: unknown) => JSON.stringify(v);
+for (const [name, refine] of [["head 7daa49f, shared walk", (s: any) => { markScriptedRefinement(s); return s; }], ["14af99f, browser adapter's own walk", oldBrowser], ["14af99f, agent adapter's own walk", oldAgent]] as const) {
+  let s = make();
+  s = refine(s) ?? s; s = refine(s) ?? s;
+  const two = s.root.children.map((c: any) => c.text);
+  s = refine(s) ?? s;
+  const three = s.root.children[0].text;
+  const a1 = J(two) === J(["Status\nAll systems (refined 2)", "Continue"]);
+  const a2 = three === "Status\nAll systems (refined 3)";
+  console.log(`${name}\n   after two refinements: ${J(two)}  -> the test's first assertion ${a1 ? "holds" : "FAILS"}\n   after three: ${J(three)}  -> the second assertion ${a2 ? "holds" : "FAILS"}`);
+}
+const s = make(); markScriptedRefinement(s); markScriptedRefinement(s); markScriptedRefinement(s);
+console.log(`head: withoutScriptedMarker restores the original: ${J(withoutScriptedMarker(s)) === J(make())}; the marked surface is left as it was: ${s.root.children[0].text === "Status\nAll systems (refined 3)"}`);
+// Other line-break forms my differential found (CRLF, a marker before the break): what the head does, for the record.
+for (const t of ["Line one\r\nLine two", "Line one (refined)\nLine two", "Line one Line two"]) { const x: any = { root: { children: [{ text: t }] } }; markScriptedRefinement(x); markScriptedRefinement(x); console.log(`head: ${J(t)} twice -> ${J(x.root.children[0].text)}; removal restores it: ${J((withoutScriptedMarker(x) as any).root.children[0].text) === J(t)}`); }

@@ -1,0 +1,26 @@
+
+######## experimental build 7daa49f; agent of e3160cf; the record is sent untouched
+
+== 1440x900
+   a second draft open while the warning stands: warning 69–119, whole true; Keep bar 360–420, inside the window: true; Keep control 767–807 (110x40), a pointer at its centre meets “Keep screen”; stage 167–900; sideways overflow 0 px
+   after a Keep that never reached the agent: notice-source-warning (warning) 69–119, wholly inside the window: true: “Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves. Dismiss”
+   after a Keep that never reached the agent: notice (failure) 127–195, wholly inside the window: true: “Not saved: accepting 'ex.chat-2' did not complete (Failed to fetch; the agent confirmed the operation was not applied, and the project is unchanged). ”
+   workspace toolbar 195–243; the stage starts at 243 of 900; focus on build-accept-4 <button>; on disk: ex.chat-1 record none
+
+== 390x844
+   a second draft open while the warning stands: warning 108–213, whole true; Keep bar 735–844, inside the window: false; Keep control 790–834 (129x44), a pointer at its centre meets “Keep screen”; stage 266–844; sideways overflow 0 px
+   after a Keep that never reached the agent: notice-source-warning (warning) 108–213, wholly inside the window: true: “Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves. Dismiss”
+   after a Keep that never reached the agent: notice (failure) 221–346, wholly inside the window: true: “Not saved: accepting 'ex.chat-2' did not complete (Failed to fetch; the agent confirmed the operation was not applied, and the project is unchanged). ”
+   workspace toolbar 346–399; the stage starts at 399 of 844; focus on build-accept-4 <button>; on disk: ex.chat-1 record none
+
+== 320x568
+   a second draft open while the warning stands: warning 108–232, whole true; Keep bar 909–1070, inside the window: false; Keep control 1016–1060 (288x44), a pointer at its centre meets “nothing”; stage 285–1070; sideways overflow 0 px
+   after a Keep that never reached the agent: notice-source-warning (warning) -494–-370, wholly inside the window: false: “Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves. Dismiss”
+   after a Keep that never reached the agent: notice (failure) -362–-219, wholly inside the window: false: “Not saved: accepting 'ex.chat-2' did not complete (Failed to fetch; the agent confirmed the operation was not applied, and the project is unchanged). ”
+   workspace toolbar -219–-166; the stage starts at -166 of 568; focus on build-accept-4 <button>; on disk: ex.chat-1 record none
+
+== 640x512
+   a second draft open while the warning stands: warning 108–176, whole true; Keep bar 807–867, inside the window: false; Keep control 817–857 (110x40), a pointer at its centre meets “nothing”; stage 233–867; sideways overflow 0 px
+   after a Keep that never reached the agent: notice-source-warning (warning) -341–-273, wholly inside the window: false: “Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves. Dismiss”
+   after a Keep that never reached the agent: notice (failure) -265–-179, wholly inside the window: false: “Not saved: accepting 'ex.chat-2' did not complete (Failed to fetch; the agent confirmed the operation was not applied, and the project is unchanged). ”
+   workspace toolbar -179–-122; the stage starts at -122 of 512; focus on build-accept-4 <button>; on disk: ex.chat-1 record none

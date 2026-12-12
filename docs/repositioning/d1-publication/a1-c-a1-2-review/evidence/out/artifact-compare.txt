@@ -1,0 +1,61 @@
+default 7daa49f vs default 0256a79: 30 files / 3884464 B  vs  30 files / 3883913 B (+551 B); identical 25 of 30
+   differs: 404.html  10065 B vs 10065 B (+0)
+   differs: _next/static/chunks/414.H.js  690061 B vs 689510 B (+551)
+   differs: _next/static/chunks/webpack-H.js  3587 B vs 3587 B (+0)
+   differs: index.html  7891 B vs 7891 B (+0)
+   differs: index.txt  4507 B vs 4507 B (+0)
+default 7daa49f vs default e3160cf (main): 30 files / 3884464 B  vs  30 files / 3879934 B (+4530 B); identical 24 of 30
+   differs: 404.html  10065 B vs 10065 B (+0)
+   only in default 7daa49f: _next/static/chunks/414.H.js (690061 B)
+   differs: _next/static/chunks/app/page-H.js  3559 B vs 3559 B (+0)
+   differs: _next/static/chunks/webpack-H.js  3587 B vs 3587 B (+0)
+   differs: index.html  7891 B vs 7891 B (+0)
+   differs: index.txt  4507 B vs 4507 B (+0)
+   only in default e3160cf (main): _next/static/chunks/201.H.js
+experimental 7daa49f vs experimental 0256a79: 57 files / 5541830 B  vs  57 files / 5540737 B (+1093 B); identical 49 of 57
+   differs: 404.html  10065 B vs 10065 B (+0)
+   differs: _next/static/chunks/176.H.js  707020 B vs 706542 B (+478)
+   differs: _next/static/chunks/373.H.js  62479 B vs 62479 B (+0)
+   differs: _next/static/chunks/58.H.js  10852 B vs 10237 B (+615)
+   differs: _next/static/chunks/822.H.js  268603 B vs 268603 B (+0)
+   differs: _next/static/chunks/webpack-H.js  5457 B vs 5457 B (+0)
+   differs: index.html  7891 B vs 7891 B (+0)
+   differs: index.txt  4507 B vs 4507 B (+0)
+local-only 7daa49f vs local-only 0256a79: 57 files / 5640182 B  vs  57 files / 5639089 B (+1093 B); identical 49 of 57
+   differs: 404.html  10065 B vs 10065 B (+0)
+   differs: _next/static/chunks/176.H.js  707020 B vs 706542 B (+478)
+   differs: _next/static/chunks/373.H.js  62479 B vs 62479 B (+0)
+   differs: _next/static/chunks/58.H.js  10852 B vs 10237 B (+615)
+   differs: _next/static/chunks/822.H.js  268603 B vs 268603 B (+0)
+   differs: _next/static/chunks/webpack-H.js  5457 B vs 5457 B (+0)
+   differs: index.html  7891 B vs 7891 B (+0)
+   differs: index.txt  4507 B vs 4507 B (+0)
+
+== where the correction's own words and markers are, per artifact of 7daa49f (number of files containing each)
+   default: "did not retain its source information": 1 file(s)
+   default: "notice-source-warning": 0 file(s)
+   default: "build-source-not-retained-": 1 file(s)
+   default: "/runner/v1/": 0 file(s)
+   default: "X-Composer-Runner": 0 file(s)
+   default: "X-Runner-Instance": 0 file(s)
+   default: "Local test authority (synthetic)": 0 file(s)
+   exp: "did not retain its source information": 1 file(s)
+   exp: "notice-source-warning": 1 file(s)
+   exp: "build-source-not-retained-": 1 file(s)
+   exp: "/runner/v1/": 0 file(s)
+   exp: "X-Composer-Runner": 0 file(s)
+   exp: "X-Runner-Instance": 0 file(s)
+   exp: "Local test authority (synthetic)": 0 file(s)
+   local: "did not retain its source information": 1 file(s)
+   local: "notice-source-warning": 1 file(s)
+   local: "build-source-not-retained-": 1 file(s)
+   local: "/runner/v1/": 1 file(s)
+   local: "X-Composer-Runner": 1 file(s)
+   local: "X-Runner-Instance": 1 file(s)
+   local: "Local test authority (synthetic)": 1 file(s)
+
+== the PR's own isolation checks on my builds
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+exit 0
+check-default-artifact: 30 files clean of 98 markers
+exit 0

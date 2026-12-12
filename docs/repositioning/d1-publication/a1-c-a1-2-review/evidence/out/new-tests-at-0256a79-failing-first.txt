@@ -1,0 +1,337 @@
+# The head's own C-A1-2 tests (e2e at 7daa49f) against my build of 0256a79 (before the correction). Agent on 8787: 7daa49f (apps/agent is unchanged since 0256a79).
+
+Running 15 tests using 1 worker
+
+  ✘   1 [default-0256a79] › e2e/composer-build.spec.ts:316:3 › C-A1-2: default build, desktop: the warning is on the turn's own Saved line, in view, with focus on that line (7.4s)
+  ✘   2 [default-0256a79] › e2e/composer-build.spec.ts:316:3 › C-A1-2: default build, phone: the warning is on the turn's own Saved line, in view, with focus on that line (6.8s)
+  ✓   3 [default-0256a79] › e2e/composer-build.spec.ts:336:1 › C-A1-2: default build: a compatible agent keeps the record, and no warning is shown on the line or in the notice (1.8s)
+  ✘   4 [default-0256a79] › e2e/composer-build.spec.ts:345:1 › C-A1-2: default build: each save that genuinely loses the record says so on its own line (6.7s)
+  ✘   5 [default-0256a79] › e2e/composer-build.spec.ts:365:1 › C-A1-2: default build: Check what was saved confirms the save and says the source information was not retained (6.9s)
+  ✘   6 [experimental-0256a79] › e2e/composer-a1-warning-experimental.spec.ts:93:3 › C-A1-2, desktop: an agent that drops the record: the save is a toast, the whole warning stays in view until dismissed (7.4s)
+  ✘   7 [experimental-0256a79] › e2e/composer-a1-warning-experimental.spec.ts:93:3 › C-A1-2, phone: an agent that drops the record: the save is a toast, the whole warning stays in view until dismissed (7.1s)
+  ✓   8 [experimental-0256a79] › e2e/composer-a1-warning-experimental.spec.ts:134:1 › C-A1-2: a compatible agent keeps the record: the ordinary toast, and no warning (3.0s)
+  ✘   9 [experimental-0256a79] › e2e/composer-a1-warning-experimental.spec.ts:147:1 › C-A1-2: each save that genuinely loses the record is said again, also after the first warning was dismissed (6.8s)
+  ✘  10 [experimental-0256a79] › e2e/composer-a1-warning-experimental.spec.ts:165:1 › C-A1-2: Check what was saved confirms the save, and the warning stays beside it (7.1s)
+  ✘  11 [local-0256a79] › e2e/composer-a1-warning-experimental.spec.ts:93:3 › C-A1-2, desktop: an agent that drops the record: the save is a toast, the whole warning stays in view until dismissed (7.1s)
+  ✘  12 [local-0256a79] › e2e/composer-a1-warning-experimental.spec.ts:93:3 › C-A1-2, phone: an agent that drops the record: the save is a toast, the whole warning stays in view until dismissed (7.2s)
+  ✓  13 [local-0256a79] › e2e/composer-a1-warning-experimental.spec.ts:134:1 › C-A1-2: a compatible agent keeps the record: the ordinary toast, and no warning (3.2s)
+  ✘  14 [local-0256a79] › e2e/composer-a1-warning-experimental.spec.ts:147:1 › C-A1-2: each save that genuinely loses the record is said again, also after the first warning was dismissed (6.8s)
+  ✘  15 [local-0256a79] › e2e/composer-a1-warning-experimental.spec.ts:165:1 › C-A1-2: Check what was saved confirms the save, and the warning stays beside it (7.2s)
+
+
+  1) [default-0256a79] › e2e/composer-build.spec.ts:316:3 › C-A1-2: default build, desktop: the warning is on the turn's own Saved line, in view, with focus on that line 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('build-source-not-retained-2')
+    Expected: "Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('build-source-not-retained-2')
+
+
+      324 |     await expect(line).toContainText(/Saved as “.+\(demo replay\)”/);
+      325 |     const warning = page.getByTestId("build-source-not-retained-2");
+    > 326 |     await expect(warning).toHaveText(NOT_RETAINED);
+          |                           ^
+      327 |     await expect(warning).toBeInViewport({ ratio: 1 });
+      328 |     // The save and the loss are said apart: the save first, in its own words, then the warning.
+      329 |     await expect(line).not.toContainText(/not saved|failed|refused/i);
+        at /home/user/dspack-studio/e2e/composer-build.spec.ts:326:27
+
+    Error Context: test-results/composer-build-C-A1-2-defa-5ad36-iew-with-focus-on-that-line-default-0256a79/error-context.md
+
+  2) [default-0256a79] › e2e/composer-build.spec.ts:316:3 › C-A1-2: default build, phone: the warning is on the turn's own Saved line, in view, with focus on that line 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('build-source-not-retained-2')
+    Expected: "Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('build-source-not-retained-2')
+
+
+      324 |     await expect(line).toContainText(/Saved as “.+\(demo replay\)”/);
+      325 |     const warning = page.getByTestId("build-source-not-retained-2");
+    > 326 |     await expect(warning).toHaveText(NOT_RETAINED);
+          |                           ^
+      327 |     await expect(warning).toBeInViewport({ ratio: 1 });
+      328 |     // The save and the loss are said apart: the save first, in its own words, then the warning.
+      329 |     await expect(line).not.toContainText(/not saved|failed|refused/i);
+        at /home/user/dspack-studio/e2e/composer-build.spec.ts:326:27
+
+    Error Context: test-results/composer-build-C-A1-2-defa-026bb-iew-with-focus-on-that-line-default-0256a79/error-context.md
+
+  3) [default-0256a79] › e2e/composer-build.spec.ts:345:1 › C-A1-2: default build: each save that genuinely loses the record says so on its own line 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('build-source-not-retained-2')
+    Expected: "Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('build-source-not-retained-2')
+
+
+      347 |   await dropSourceRecord(page);
+      348 |   await keepRefinedReplay(page);
+    > 349 |   await expect(page.getByTestId("build-source-not-retained-2")).toHaveText(NOT_RETAINED);
+          |                                                                 ^
+      350 |
+      351 |   await runScripted(page, "another deployment status screen");
+      352 |   await scriptedEdit(page, 4);
+        at /home/user/dspack-studio/e2e/composer-build.spec.ts:349:65
+
+    Error Context: test-results/composer-build-C-A1-2-defa-7120c-ord-says-so-on-its-own-line-default-0256a79/error-context.md
+
+  4) [default-0256a79] › e2e/composer-build.spec.ts:365:1 › C-A1-2: default build: Check what was saved confirms the save and says the source information was not retained 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('notice')
+    Expected substring: "Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves."
+    Received string:    "Checked: accepting 'ex.chat-1' was saved."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('notice')
+        14 × locator resolved to <p role="status" aria-live="polite" data-testid="notice">Checked: accepting 'ex.chat-1' was saved.</p>
+           - unexpected value "Checked: accepting 'ex.chat-1' was saved."
+
+
+      379 |   const notice = page.getByTestId("notice");
+      380 |   await expect(notice).toContainText(/Checked: accepting 'ex\.chat-\d+' was saved\./);
+    > 381 |   await expect(notice).toContainText(NOT_RETAINED);
+          |                        ^
+      382 |   await expect(notice).not.toContainText(/not saved|changed while saving/i);
+      383 |   await expect(page.getByTestId("build-source-not-retained-2")).toHaveText(NOT_RETAINED);
+      384 |   const kept = project.contract().examples.filter((e: any) => /^ex\.chat-\d+$/.test(e.id));
+        at /home/user/dspack-studio/e2e/composer-build.spec.ts:381:24
+
+    Error Context: test-results/composer-build-C-A1-2-defa-1bc7f-nformation-was-not-retained-default-0256a79/error-context.md
+
+  5) [experimental-0256a79] › e2e/composer-a1-warning-experimental.spec.ts:93:3 › C-A1-2, desktop: an agent that drops the record: the save is a toast, the whole warning stays in view until dismissed 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('notice-source-warning')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('notice-source-warning')
+
+
+      104 |     // The loss, said whole, in a notice of its own that stays.
+      105 |     const warning = page.getByTestId("notice-source-warning");
+    > 106 |     await expect(warning).toBeVisible();
+          |                           ^
+      107 |     await expect(warning.getByTestId("notice-source-warning-text")).toHaveText(NOT_RETAINED);
+      108 |     await expect(warning).toHaveAttribute("role", "status");
+      109 |     await expect(warning).toBeInViewport({ ratio: 1 });
+        at /home/user/dspack-studio/e2e/composer-a1-warning-experimental.spec.ts:106:27
+
+    Error Context: test-results/composer-a1-warning-experi-7fec2-ays-in-view-until-dismissed-experimental-0256a79/error-context.md
+
+  6) [experimental-0256a79] › e2e/composer-a1-warning-experimental.spec.ts:93:3 › C-A1-2, phone: an agent that drops the record: the save is a toast, the whole warning stays in view until dismissed 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('notice-source-warning')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('notice-source-warning')
+
+
+      104 |     // The loss, said whole, in a notice of its own that stays.
+      105 |     const warning = page.getByTestId("notice-source-warning");
+    > 106 |     await expect(warning).toBeVisible();
+          |                           ^
+      107 |     await expect(warning.getByTestId("notice-source-warning-text")).toHaveText(NOT_RETAINED);
+      108 |     await expect(warning).toHaveAttribute("role", "status");
+      109 |     await expect(warning).toBeInViewport({ ratio: 1 });
+        at /home/user/dspack-studio/e2e/composer-a1-warning-experimental.spec.ts:106:27
+
+    Error Context: test-results/composer-a1-warning-experi-017b6-ays-in-view-until-dismissed-experimental-0256a79/error-context.md
+
+  7) [experimental-0256a79] › e2e/composer-a1-warning-experimental.spec.ts:147:1 › C-A1-2: each save that genuinely loses the record is said again, also after the first warning was dismissed 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('notice-source-warning')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('notice-source-warning')
+
+
+      151 |   await keep(page);
+      152 |   const warning = page.getByTestId("notice-source-warning");
+    > 153 |   await expect(warning).toBeVisible();
+          |                         ^
+      154 |   await warning.getByRole("button", { name: /^Dismiss/ }).click();
+      155 |   await expect(warning).toHaveCount(0);
+      156 |
+        at /home/user/dspack-studio/e2e/composer-a1-warning-experimental.spec.ts:153:25
+
+    Error Context: test-results/composer-a1-warning-experi-bc588-first-warning-was-dismissed-experimental-0256a79/error-context.md
+
+  8) [experimental-0256a79] › e2e/composer-a1-warning-experimental.spec.ts:165:1 › C-A1-2: Check what was saved confirms the save, and the warning stays beside it 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('notice-source-warning')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('notice-source-warning')
+
+
+      177 |   await expect(page.getByTestId("toast")).toContainText(/Checked: .+ was saved/);
+      178 |   const warning = page.getByTestId("notice-source-warning");
+    > 179 |   await expect(warning).toBeVisible();
+          |                         ^
+      180 |   await expect(warning.getByTestId("notice-source-warning-text")).toHaveText(NOT_RETAINED);
+      181 |   await expect(warning).toBeInViewport({ ratio: 1 });
+      182 |   const kept = chatEntries(project);
+        at /home/user/dspack-studio/e2e/composer-a1-warning-experimental.spec.ts:179:25
+
+    Error Context: test-results/composer-a1-warning-experi-1eb1f-the-warning-stays-beside-it-experimental-0256a79/error-context.md
+
+  9) [local-0256a79] › e2e/composer-a1-warning-experimental.spec.ts:93:3 › C-A1-2, desktop: an agent that drops the record: the save is a toast, the whole warning stays in view until dismissed 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('notice-source-warning')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('notice-source-warning')
+
+
+      104 |     // The loss, said whole, in a notice of its own that stays.
+      105 |     const warning = page.getByTestId("notice-source-warning");
+    > 106 |     await expect(warning).toBeVisible();
+          |                           ^
+      107 |     await expect(warning.getByTestId("notice-source-warning-text")).toHaveText(NOT_RETAINED);
+      108 |     await expect(warning).toHaveAttribute("role", "status");
+      109 |     await expect(warning).toBeInViewport({ ratio: 1 });
+        at /home/user/dspack-studio/e2e/composer-a1-warning-experimental.spec.ts:106:27
+
+    Error Context: test-results/composer-a1-warning-experi-7fec2-ays-in-view-until-dismissed-local-0256a79/error-context.md
+
+  10) [local-0256a79] › e2e/composer-a1-warning-experimental.spec.ts:93:3 › C-A1-2, phone: an agent that drops the record: the save is a toast, the whole warning stays in view until dismissed 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('notice-source-warning')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('notice-source-warning')
+
+
+      104 |     // The loss, said whole, in a notice of its own that stays.
+      105 |     const warning = page.getByTestId("notice-source-warning");
+    > 106 |     await expect(warning).toBeVisible();
+          |                           ^
+      107 |     await expect(warning.getByTestId("notice-source-warning-text")).toHaveText(NOT_RETAINED);
+      108 |     await expect(warning).toHaveAttribute("role", "status");
+      109 |     await expect(warning).toBeInViewport({ ratio: 1 });
+        at /home/user/dspack-studio/e2e/composer-a1-warning-experimental.spec.ts:106:27
+
+    Error Context: test-results/composer-a1-warning-experi-017b6-ays-in-view-until-dismissed-local-0256a79/error-context.md
+
+  11) [local-0256a79] › e2e/composer-a1-warning-experimental.spec.ts:147:1 › C-A1-2: each save that genuinely loses the record is said again, also after the first warning was dismissed 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('notice-source-warning')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('notice-source-warning')
+
+
+      151 |   await keep(page);
+      152 |   const warning = page.getByTestId("notice-source-warning");
+    > 153 |   await expect(warning).toBeVisible();
+          |                         ^
+      154 |   await warning.getByRole("button", { name: /^Dismiss/ }).click();
+      155 |   await expect(warning).toHaveCount(0);
+      156 |
+        at /home/user/dspack-studio/e2e/composer-a1-warning-experimental.spec.ts:153:25
+
+    Error Context: test-results/composer-a1-warning-experi-bc588-first-warning-was-dismissed-local-0256a79/error-context.md
+
+  12) [local-0256a79] › e2e/composer-a1-warning-experimental.spec.ts:165:1 › C-A1-2: Check what was saved confirms the save, and the warning stays beside it 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('notice-source-warning')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('notice-source-warning')
+
+
+      177 |   await expect(page.getByTestId("toast")).toContainText(/Checked: .+ was saved/);
+      178 |   const warning = page.getByTestId("notice-source-warning");
+    > 179 |   await expect(warning).toBeVisible();
+          |                         ^
+      180 |   await expect(warning.getByTestId("notice-source-warning-text")).toHaveText(NOT_RETAINED);
+      181 |   await expect(warning).toBeInViewport({ ratio: 1 });
+      182 |   const kept = chatEntries(project);
+        at /home/user/dspack-studio/e2e/composer-a1-warning-experimental.spec.ts:179:25
+
+    Error Context: test-results/composer-a1-warning-experi-1eb1f-the-warning-stays-beside-it-local-0256a79/error-context.md
+
+  12 failed
+    [default-0256a79] › e2e/composer-build.spec.ts:316:3 › C-A1-2: default build, desktop: the warning is on the turn's own Saved line, in view, with focus on that line 
+    [default-0256a79] › e2e/composer-build.spec.ts:316:3 › C-A1-2: default build, phone: the warning is on the turn's own Saved line, in view, with focus on that line 
+    [default-0256a79] › e2e/composer-build.spec.ts:345:1 › C-A1-2: default build: each save that genuinely loses the record says so on its own line 
+    [default-0256a79] › e2e/composer-build.spec.ts:365:1 › C-A1-2: default build: Check what was saved confirms the save and says the source information was not retained 
+    [experimental-0256a79] › e2e/composer-a1-warning-experimental.spec.ts:93:3 › C-A1-2, desktop: an agent that drops the record: the save is a toast, the whole warning stays in view until dismissed 
+    [experimental-0256a79] › e2e/composer-a1-warning-experimental.spec.ts:93:3 › C-A1-2, phone: an agent that drops the record: the save is a toast, the whole warning stays in view until dismissed 
+    [experimental-0256a79] › e2e/composer-a1-warning-experimental.spec.ts:147:1 › C-A1-2: each save that genuinely loses the record is said again, also after the first warning was dismissed 
+    [experimental-0256a79] › e2e/composer-a1-warning-experimental.spec.ts:165:1 › C-A1-2: Check what was saved confirms the save, and the warning stays beside it 
+    [local-0256a79] › e2e/composer-a1-warning-experimental.spec.ts:93:3 › C-A1-2, desktop: an agent that drops the record: the save is a toast, the whole warning stays in view until dismissed 
+    [local-0256a79] › e2e/composer-a1-warning-experimental.spec.ts:93:3 › C-A1-2, phone: an agent that drops the record: the save is a toast, the whole warning stays in view until dismissed 
+    [local-0256a79] › e2e/composer-a1-warning-experimental.spec.ts:147:1 › C-A1-2: each save that genuinely loses the record is said again, also after the first warning was dismissed 
+    [local-0256a79] › e2e/composer-a1-warning-experimental.spec.ts:165:1 › C-A1-2: Check what was saved confirms the save, and the warning stays beside it 
+  3 passed (1.7m)

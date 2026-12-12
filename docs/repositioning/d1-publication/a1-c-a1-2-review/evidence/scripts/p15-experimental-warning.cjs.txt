@@ -1,0 +1,123 @@
+// P15: the EXPERIMENTAL or LOCAL-ONLY build of 7daa49f connected to a real local agent on 8787: the standing
+// provenance warning. A scripted (replay) draft needs the blocks beta, since without a model the workspace opens an
+// example instead of drafting. "drop" removes the record on its way to the agent; "asis" sends it untouched (the real
+// older agent drops it itself; the current agent keeps it). Scripted replays only; nothing leaves this machine.
+// Usage: BUILD=exp|local node p15-experimental-warning.cjs <asis|drop> <label of the agent on 8787> [sizes|persist|check ...]
+const { open, text, W } = require('./lib.cjs'); const fs = require('fs'); const os = require('os'); const path = require('path');
+const how = process.argv[2] || 'asis'; const label = process.argv[3] || '?'; const parts = process.argv.slice(4); const want = (p) => parts.length === 0 || parts.includes(p);
+const BUILD = process.env.BUILD || 'exp'; const KIND = BUILD === 'exp' ? 'experimental' : 'local-only';
+const SENTENCE = 'Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves.';
+
+const measure = (page, sel) => page.evaluate((sel) => {
+  const el = document.querySelector(sel); if (!el) return null;
+  const r = el.getBoundingClientRect();
+  const pts = [[r.left + 3, r.top + 3], [r.right - 3, r.top + 3], [r.left + 3, r.bottom - 3], [r.right - 3, r.bottom - 3], [(r.left + r.right) / 2, (r.top + r.bottom) / 2]];
+  const coveredAt = pts.filter(([x, y]) => { const t = document.elementFromPoint(x, y); return !(t && (el.contains(t) || t.contains(el))); }).length;
+  const over = [];
+  for (const c of document.querySelectorAll("button, a[href], input, select, textarea, summary, [tabindex]:not([tabindex='-1'])")) { if (el.contains(c) || c.contains(el)) continue; const b = c.getBoundingClientRect(); if (b.width === 0 || b.height === 0) continue; if (b.left < r.right && r.left < b.right && b.top < r.bottom && r.top < b.bottom) over.push((c.textContent || c.getAttribute('aria-label') || c.tagName).trim().slice(0, 30)); }
+  return { top: Math.round(r.top), bottom: Math.round(r.bottom), height: Math.round(r.height), whole: r.top >= 0 && r.left >= 0 && r.bottom <= innerHeight && r.right <= innerWidth, coveredAt, over, words: (el.innerText || '').replace(/\s+/g, ' ').trim(), role: el.getAttribute('role'), live: el.getAttribute('aria-live') };
+}, sel);
+const WARN = '[data-testid="notice-source-warning"]'; const WTEXT = '[data-testid="notice-source-warning-text"]';
+const where = (m) => (m ? `${m.top}–${m.bottom} px (${m.height} px tall); wholly inside the window: ${m.whole}; points drawn over by something else: ${m.coveredAt} of 5; controls under its box: ${m.over.length ? m.over.join(' | ') : 'none'}` : 'ABSENT');
+const focusOf = (page) => page.evaluate(() => { const a = document.activeElement; return a ? (a.getAttribute('data-testid') || a.closest('[data-testid]')?.getAttribute('data-testid') || a.tagName) + ' <' + a.tagName.toLowerCase() + '>' : 'none'; });
+const box = (page, id) => page.evaluate((id) => { const el = document.querySelector(`[data-testid="${id}"]`); if (!el) return null; const r = el.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), height: Math.round(r.height), inWindow: r.height > 0 && r.top >= 0 && r.bottom <= innerHeight }; }, id);
+
+async function session(w, h, fn) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'a1-c2-exp-')); fs.cpSync(W + '/demo-project', root, { recursive: true });
+  const file = path.join(root, 'acme-ui.dspack.json'); const chat = () => JSON.parse(fs.readFileSync(file, 'utf8')).examples.filter((e) => /^ex\.chat-\d+$/.test(e.id));
+  const s = await open({ build: BUILD, w, h }); const { page, T } = s; page.setDefaultTimeout(20000);
+  s.drop = how === 'drop'; s.lose = false; const phone = w < 700;
+  const draft = async (words) => {
+    if (!(await T('bw-new').isVisible())) await T('bw-toggle-list').click();
+    await T('bw-new').click(); await T('build-kind-screen').click(); await T('build-prompt').fill(words); await T('build-run').click();
+    await page.waitForFunction(() => /Passed/.test(document.querySelector('[data-testid=bw-draft-outcome]')?.textContent ?? ''), null, { timeout: 30000 });
+    const insp = T('bw-toggle-inspector'); if ((await insp.getAttribute('aria-expanded')) !== 'true') await insp.click();
+    await T('bw-change-prompt').fill('make the title clearer'); await T('build-refine').click();
+    await page.waitForFunction(() => /change was not applied/.test(document.querySelector('[data-testid=bw-draft-replay]')?.textContent ?? ''), null, { timeout: 30000 });
+    await page.waitForFunction(() => /Passed/.test(document.querySelector('[data-testid=bw-draft-outcome]')?.textContent ?? ''), null, { timeout: 30000 });
+    if (phone && (await insp.getAttribute('aria-expanded')) === 'true') await insp.click();
+  };
+  const keep = async () => { await page.locator('[data-testid^=build-accept-]').last().click(); };
+  try {
+    await page.evaluate(() => localStorage.setItem('composer.experimental.v1', JSON.stringify({ blocks: true }))); await page.reload({ waitUntil: 'networkidle' });
+    await T('nav-projects').click(); await T('new-project-open').click(); await T('new-source-connect').click(); await T('new-project-connect').click();
+    await T('project-path').fill(root); await T('connect').click(); await T('build-frame').waitFor();
+    await page.route('**/project/save-example', async (route) => { const body = route.request().postDataJSON(); if (s.drop && body.example) delete body.example['x-source']; if (s.lose) { await route.fetch({ postData: JSON.stringify(body) }); return route.abort('failed'); } return route.continue({ postData: JSON.stringify(body) }); });
+    await fn({ s, page, T, draft, keep, chat, phone });
+  } catch (e) { console.log('   ERR', String(e.stack || e).slice(0, 600)); try { await s.shot(`p15-error-${Date.now()}.png`); } catch {} }
+  if (s.log.length) console.log('   LOG', [...new Set(s.log)].slice(0, 3).join(' | '));
+  await s.close(); fs.rmSync(root, { recursive: true, force: true });
+}
+const stored = (chat) => chat().map((e) => `${e.id} record ${e['x-source'] ? 'kept' : 'none'}`).join('; ') || 'no kept entry';
+
+(async () => {
+  console.log(`\n######## ${KIND} build 7daa49f; agent of ${label}; the record is ${how === 'drop' ? 'removed on its way to the agent' : 'sent untouched'}`);
+  if (want('sizes')) for (const [w, h] of [[1440, 900], [390, 844], [320, 568], [640, 512]]) {
+    await session(w, h, async ({ s, page, T, draft, keep, chat }) => {
+      console.log(`\n== ${w}x${h}`);
+      await draft('a deployment status screen');
+      const stageBefore = await box(page, 'bw-stage'); const barBefore = await box(page, 'bw-keep-bar'); const focusBefore = await focusOf(page);
+      await keep(); await T('toast').waitFor({ timeout: 20000 }).catch(() => {}); await page.waitForTimeout(700);
+      const toast = await text(T('toast')); const warn = await measure(page, WARN); const words = await measure(page, WTEXT);
+      console.log(`   the toast: “${toast.slice(0, 160)}”; carries the warning: ${toast.includes('did not retain')}`);
+      console.log(`   the warning: ${where(warn)}`);
+      if (warn) console.log(`      whole sentence: ${words?.words === SENTENCE}; role ${warn.role}, aria-live ${warn.live}; focus inside it: ${await page.evaluate((sel) => !!document.querySelector(sel)?.contains(document.activeElement), WARN)}`);
+      console.log(`   focus before Keep: ${focusBefore}; after: ${await focusOf(page)}; sideways overflow ${await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)} px; page scrolled ${await page.evaluate(() => Math.round(scrollY))} px`);
+      const stageAfter = await box(page, 'bw-stage'); const toolbar = await box(page, 'build-toolbar'); const appbar = await box(page, 'app-bar');
+      console.log(`   the stage: before Keep ${stageBefore?.top}–${stageBefore?.bottom} (${stageBefore?.height} px), with the warning ${stageAfter?.top}–${stageAfter?.bottom} (${stageAfter?.height} px); the Keep bar before Keep: ${barBefore ? `${barBefore.top}–${barBefore.bottom}, inside the window: ${barBefore.inWindow}` : 'none'}`);
+      console.log(`   application bar ${appbar?.top}–${appbar?.bottom}; workspace toolbar ${toolbar?.top}–${toolbar?.bottom}, inside the window: ${toolbar?.inWindow}; chrome above the stage: ${stageAfter?.top} px of ${h}`);
+      await s.shot(`p15-${BUILD}-${w}x${h}-${how}-agent-${label}-after-keep.png`);
+      if (warn) {
+        await page.waitForTimeout(7500);
+        const later = await measure(page, WARN);
+        console.log(`   8 s later: the toast is ${(await T('toast').count()) ? 'still there' : 'gone'}; the warning: ${later ? `still there, ${later.top}–${later.bottom}, whole sentence ${(await measure(page, WTEXT))?.words === SENTENCE}` : 'GONE'}`);
+        // Reach Dismiss with the keyboard alone, from the top of the page.
+        await page.evaluate(() => { document.activeElement?.blur?.(); scrollTo(0, 0); });
+        let tabs = 0; let reached = false; for (; tabs < 40; tabs++) { await page.keyboard.press('Tab'); if (await page.evaluate((sel) => document.activeElement?.closest(sel) !== null && document.activeElement?.tagName === 'BUTTON', WARN)) { reached = true; break; } }
+        const ring = reached ? await page.evaluate(() => { const c = getComputedStyle(document.activeElement); return `${c.outlineStyle} ${c.outlineWidth}`; }) : '';
+        const name = reached ? await page.evaluate(() => document.activeElement.getAttribute('aria-label') || document.activeElement.textContent) : '';
+        const size = reached ? await page.evaluate(() => { const r = document.activeElement.getBoundingClientRect(); return `${Math.round(r.width)}x${Math.round(r.height)}`; }) : '';
+        console.log(`   Dismiss by keyboard: ${reached ? `reached after ${tabs + 1} Tab presses; focus ring ${ring}; ${size} px; named “${name.slice(0, 60)}”` : 'NOT reached in 40 Tab presses'}`);
+        if (reached) { await page.keyboard.press('Enter'); await page.waitForTimeout(400); console.log(`   after Enter: the warning is ${(await page.locator(WARN).count()) ? 'STILL THERE' : 'gone'}; focus on ${await focusOf(page)}; the stage ${(await box(page, 'bw-stage'))?.top}–${(await box(page, 'bw-stage'))?.bottom}`); }
+      }
+      console.log(`   on disk: ${stored(chat)}`);
+    });
+  }
+  if (want('persist')) await session(1440, 900, async ({ s, page, T, draft, keep, chat }) => {
+    console.log('\n== persistence and repeats (1440x900): one save that loses the record, then other things happen');
+    const shown = async () => { const m = await measure(page, WARN); return m ? `shown, ${m.top}–${m.bottom}, whole sentence ${(await measure(page, WTEXT))?.words === SENTENCE}, in the window ${m.whole}` : 'not shown'; };
+    s.drop = true; await draft('a deployment status screen'); await keep(); await page.locator(WARN).waitFor();
+    console.log(`   1. after a save that lost the record: ${await shown()}; warnings on the page: ${await page.locator(WARN).count()}`);
+    s.drop = false; await draft('an incident summary screen'); await keep(); await T('toast').waitFor().catch(() => {}); await page.waitForTimeout(600);
+    console.log(`   2. after a second save whose record was kept (toast “${(await text(T('toast'))).slice(0, 60)}”): ${await shown()}`);
+    await page.waitForTimeout(7000);
+    console.log(`   3. after that toast has gone: ${await shown()}`);
+    for (const nav of ['nav-compositions', 'nav-design-system', 'nav-settings', 'nav-build']) { if (await T(nav).count()) { await T(nav).click(); await page.waitForTimeout(700); console.log(`   4. at ${nav.replace('nav-', '')}: ${await shown()}`); } }
+    await page.locator(WARN).getByRole('button').click(); await page.waitForTimeout(300);
+    console.log(`   5. after Dismiss (pointer): ${await shown()}; focus on ${await focusOf(page)}`);
+    s.drop = true; await draft('a release notes screen'); await keep(); await page.locator(WARN).waitFor({ timeout: 20000 }).catch(() => {});
+    console.log(`   6. after a third save that lost the record: ${await shown()}; focus inside it: ${await page.evaluate((sel) => !!document.querySelector(sel)?.contains(document.activeElement), WARN)}`);
+    await draft('a maintenance window screen'); await keep(); await T('toast').waitFor().catch(() => {}); await page.waitForTimeout(600);
+    console.log(`   7. after a fourth, also lost, without dismissing: ${await shown()}; warnings on the page: ${await page.locator(WARN).count()}`);
+    console.log(`   on disk: ${stored(chat)}`);
+    await T('nav-projects').click(); await page.waitForTimeout(600);
+    console.log(`   8. at Projects (the project is still open): ${await shown()}`);
+    await page.reload({ waitUntil: 'networkidle' }); await page.waitForTimeout(800);
+    console.log(`   9. after reloading the page: ${await shown()}`);
+  });
+  if (want('check')) await session(1440, 900, async ({ s, page, T, draft, keep, chat }) => {
+    console.log('\n== the answer lost and the agent unreachable; then “Check what was saved” (1440x900)');
+    await draft('a deployment status screen');
+    s.lose = true; let blocked = true; await page.route('**/project/settle', (route) => (blocked ? route.abort('failed') : route.continue()));
+    await keep(); await T('decision-unconfirmed').waitFor();
+    console.log(`   after Keep: saves paused; warning ${(await page.locator(WARN).count()) ? 'shown' : 'not shown'}; on disk: ${stored(chat)}`);
+    blocked = false; s.lose = false;
+    await T('decision-unconfirmed').getByRole('button').click(); await T('toast').filter({ hasText: 'Checked' }).waitFor({ timeout: 20000 }); await page.waitForTimeout(500);
+    const warn = await measure(page, WARN);
+    console.log(`   after the check: the toast “${(await text(T('toast'))).slice(0, 120)}”`);
+    console.log(`   the warning: ${where(warn)}; whole sentence: ${(await measure(page, WTEXT))?.words === SENTENCE}; saves paused: ${(await T('decision-unconfirmed').count()) > 0}; on disk: ${stored(chat)}`);
+    await s.shot(`p15-${BUILD}-check-${how}-agent-${label}.png`);
+    await page.waitForTimeout(7500);
+    console.log(`   8 s later: toast ${(await T('toast').count()) ? 'still there' : 'gone'}; warning ${(await page.locator(WARN).count()) ? 'still there' : 'GONE'}`);
+  });
+})();

@@ -1,0 +1,66 @@
+## Paths changed 0256a79..7daa49f, outside docs/
+ .github/workflows/ci.yml                           |   4 +
+ apps/composer/app/save-outcome.ts                  |   3 +-
+ apps/composer/app/state.tsx                        |  65 ++++++--
+ apps/composer/app/views/build-view.tsx             |  14 +-
+ apps/composer/experimental/shell/notices.tsx       |  25 ++-
+ e2e/composer-a1-warning-experimental.spec.ts       | 185 +++++++++++++++++++++
+ e2e/composer-build.spec.ts                         | 111 +++++++++++++
+ packages/composer-core/src/scripted-marker.test.ts |  12 ++
+ playwright.composer-agent-experimental.config.ts   |  51 ++++++
+ 9 files changed, 451 insertions(+), 19 deletions(-)
+
+## Paths changed under protected areas (expect none)
+(end)
+
+## All non-doc paths
+.github/workflows/ci.yml
+apps/composer/app/save-outcome.ts
+apps/composer/app/state.tsx
+apps/composer/app/views/build-view.tsx
+apps/composer/experimental/shell/notices.tsx
+e2e/composer-a1-warning-experimental.spec.ts
+e2e/composer-build.spec.ts
+packages/composer-core/src/scripted-marker.test.ts
+playwright.composer-agent-experimental.config.ts
+
+## COMPOSITIONS_RUNTIME_VERSION
+7daa49f:packages/composer-core/src/compositions/governance.ts:56:export const COMPOSITIONS_RUNTIME_VERSION = "r1a-3";
+0256a79:packages/composer-core/src/compositions/governance.ts:56:export const COMPOSITIONS_RUNTIME_VERSION = "r1a-3";
+
+## Workflow diff
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 6ca6f98..c9b6fef 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -93,6 +93,10 @@ jobs:
+         run: node apps/composer/scripts/check-experimental-deploy.mjs --local-artifact
+       - name: Playwright (the local demonstration — the connected workspace against the local runner)
+         run: pnpm exec playwright test --config playwright.composer-local.config.ts
++      # C-A1-2: what the experimental and local-only builds tell a designer when a connected agent saves a kept screen
++      # without its source record. Both artifacts served as static files beside the real local agent; no model is called.
++      - name: Playwright (composer experimental and local-only builds against the real local agent)
++        run: pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts
+       - name: Upload Playwright report on failure
+         if: failure()
+         uses: actions/upload-artifact@v4
+
+## Test titles removed / added (e2e and unit), and skips
+-- e2e/composer-a1-warning-experimental.spec.ts
+> test("C-A1-2: Check what was saved confirms the save, and the warning stays beside it", async ({ page }) => {
+> test("C-A1-2: a compatible agent keeps the record: the ordinary toast, and no warning", async ({ page }) => {
+> test("C-A1-2: each save that genuinely loses the record is said again, also after the first warning was dismissed", async ({ page }) => {
+> test(`C-A1-2, ${size.name}: an agent that drops the record: the save is a toast, the whole warning stays in view until dismissed`, async ({ page }) => {
+   lines removed from the file: 0
+   skip/only/fixme/retries added: 0
+-- e2e/composer-build.spec.ts
+> test("C-A1-2: default build: Check what was saved confirms the save and says the source information was not retained", async ({ page }) => {
+> test("C-A1-2: default build: a compatible agent keeps the record, and no warning is shown on the line or in the notice", async ({ page }) => {
+> test("C-A1-2: default build: each save that genuinely loses the record says so on its own line", async ({ page }) => {
+> test(`C-A1-2: default build, ${size.name}: the warning is on the turn's own Saved line, in view, with focus on that line`, async ({ page }) => {
+   lines removed from the file: 0
+   skip/only/fixme/retries added: 0
+-- packages/composer-core/src/scripted-marker.test.ts
+> it("N-1: numbers refinements the same way when the first text holds a line break", () => {
+   lines removed from the file: 0
+   skip/only/fixme/retries added: 0

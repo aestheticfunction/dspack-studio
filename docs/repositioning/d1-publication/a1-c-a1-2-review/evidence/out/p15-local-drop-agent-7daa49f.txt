@@ -1,0 +1,56 @@
+
+######## local-only build 7daa49f; agent of 7daa49f; the record is removed on its way to the agent
+
+== 1440x900
+   the toast: “Kept “Deployment status screen”. It is one of your screens now, in your repository.”; carries the warning: false
+   the warning: 69–119 px (50 px tall); wholly inside the window: true; points drawn over by something else: 0 of 5; controls under its box: none
+      whole sentence: true; role status, aria-live polite; focus inside it: false
+   focus before Keep: build-turn-2 <article>; after: bw-title <h1>; sideways overflow 0 px; page scrolled 0 px
+   the stage: before Keep 105–900 (795 px), with the warning 167–900 (733 px); the Keep bar before Keep: 743–803, inside the window: true
+   application bar 0–57; workspace toolbar 119–167, inside the window: true; chrome above the stage: 167 px of 900
+   8 s later: the toast is gone; the warning: still there, 69–119, whole sentence true
+   Dismiss by keyboard: reached after 21 Tab presses; focus ring solid 2px; 68x32 px; named “Dismiss: Screen saved, but the connected agent did not retai”
+   after Enter: the warning is gone; focus on BODY <body>; the stage 105–900
+   on disk: ex.chat-1 record none
+
+== 390x844
+   the toast: “Kept “Deployment status screen”. It is one of your screens now, in your repository.”; carries the warning: false
+   the warning: 108–213 px (105 px tall); wholly inside the window: true; points drawn over by something else: 0 of 5; controls under its box: none
+      whole sentence: true; role status, aria-live polite; focus inside it: false
+   focus before Keep: build-turn-2 <article>; after: bw-title <h1>; sideways overflow 0 px; page scrolled 0 px
+   the stage: before Keep 149–844 (695 px), with the warning 266–844 (578 px); the Keep bar before Keep: 734–844, inside the window: true
+   application bar 0–96; workspace toolbar 213–266, inside the window: true; chrome above the stage: 266 px of 844
+   8 s later: the toast is gone; the warning: still there, 108–213, whole sentence true
+   Dismiss by keyboard: reached after 12 Tab presses; focus ring solid 2px; 68x32 px; named “Dismiss: Screen saved, but the connected agent did not retai”
+   after Enter: the warning is gone; focus on BODY <body>; the stage 149–844
+   on disk: ex.chat-1 record none
+
+== 320x568
+   the toast: “Kept “Deployment status screen”. It is one of your screens now, in your repository.”; carries the warning: false
+   the warning: 108–232 px (124 px tall); wholly inside the window: true; points drawn over by something else: 0 of 5; controls under its box: none
+      whole sentence: true; role status, aria-live polite; focus inside it: false
+   focus before Keep: build-turn-2 <article>; after: bw-title <h1>; sideways overflow 0 px; page scrolled 0 px
+   the stage: before Keep 149–982 (833 px), with the warning 285–873 (588 px); the Keep bar before Keep: 820–982, inside the window: false
+   application bar 0–96; workspace toolbar 232–285, inside the window: true; chrome above the stage: 285 px of 568
+   8 s later: the toast is gone; the warning: still there, 108–232, whole sentence true
+   Dismiss by keyboard: reached after 11 Tab presses; focus ring solid 2px; 68x32 px; named “Dismiss: Screen saved, but the connected agent did not retai”
+   after Enter: the warning is gone; focus on BODY <body>; the stage 149–737
+   on disk: ex.chat-1 record none
+
+== 640x512
+   the toast: “Kept “Deployment status screen”. It is one of your screens now, in your repository.”; carries the warning: false
+   the warning: 108–176 px (68 px tall); wholly inside the window: true; points drawn over by something else: 0 of 5; controls under its box: none
+      whole sentence: true; role status, aria-live polite; focus inside it: false
+   focus before Keep: build-turn-2 <article>; after: bw-title <h1>; sideways overflow 0 px; page scrolled 0 px
+   the stage: before Keep 153–835 (682 px), with the warning 233–794 (561 px); the Keep bar before Keep: 775–835, inside the window: false
+   application bar 0–96; workspace toolbar 176–233, inside the window: true; chrome above the stage: 233 px of 512
+   8 s later: the toast is gone; the warning: still there, 108–176, whole sentence true
+   Dismiss by keyboard: reached after 12 Tab presses; focus ring solid 2px; 68x32 px; named “Dismiss: Screen saved, but the connected agent did not retai”
+   after Enter: the warning is gone; focus on BODY <body>; the stage 153–714
+   on disk: ex.chat-1 record none
+
+== the answer lost and the agent unreachable; then “Check what was saved” (1440x900)
+   after Keep: saves paused; warning not shown; on disk: ex.chat-1 record none
+   after the check: the toast “Checked: accepting 'ex.chat-1' was saved.”
+   the warning: 69–119 px (50 px tall); wholly inside the window: true; points drawn over by something else: 0 of 5; controls under its box: none; whole sentence: true; saves paused: false; on disk: ex.chat-1 record none
+   8 s later: toast gone; warning still there
