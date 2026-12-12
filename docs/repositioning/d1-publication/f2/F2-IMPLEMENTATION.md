@@ -396,3 +396,34 @@ gates themselves did not change.
 Acceptance criteria F2 adds under L1, beside section 10's: the confirm's emphasis is the alert dialog's declared
 `actionVariant`, read through the published emitter; a dialog without a confirm action carries no confirm emphasis;
 the two delete examples' new surfaces flow through A1's provenance and model-context rules as section 5 describes.
+
+## 12. F2-T2: releasing 0.10.0
+
+The owner accepted the targeted independent review of the candidate (`00d3e04`, preserved unedited in
+[../f2-emitter-rc-review/](../f2-emitter-rc-review/REVIEW.md); 36 of 36 checksums verify) and authorized F2-T2. F2-T3,
+Composer's dependency, the two toolchain pins and both prepared-gates locks are **not** moved.
+
+### 12.1 Done
+
+| Step | Result |
+|---|---|
+| Release gates | PR #48 at the accepted head; exact-head CI green (run 48961908036, 432 tests); `main` has no branch protection, rules or rulesets; no review threads; version 0.10.0; no `v0.10.0` tag; the registry's latest is 0.9.0 and 0.10.0 does not exist |
+| Release housekeeping | One release-only commit, `7de6c70`, dates the changelog heading, as 0.8.0's and 0.9.0's release commits did. `CHANGELOG.md` is not in the package (`files`: `dist`, `src`, `LICENSE`, `README.md`), and packing `7de6c70` gives the reviewed bytes exactly (`8d2fcb20…c43826`). Its CI: green (run 48967569385, 432 tests) |
+| Merge | Squash-merged, as the repository's releases are, pinned to `7de6c70`: **`2017b47`**, parent `86b55d5`. Its tree is `7de6c70`'s; against the accepted `9e23116` the only difference is the changelog heading |
+| Main CI | Green on `2017b47` (run 48967715017, 432 tests, every step) |
+
+### 12.2 Blocked: the tag
+
+Pushing the annotated tag `v0.10.0` to `2017b47`, which starts the release workflow, was refused by this session's
+git proxy (HTTP 403). It was not retried and not worked around. **Nothing is tagged or published**; the registry's latest
+is still 0.9.0. The owner decides how the tag is created.
+
+### 12.3 Observations recorded at the release, not part of it
+
+| Observation | Where it goes |
+|---|---|
+| The concurrent-withdrawal assertion (`withdrawal.test.ts`) depends on which hash settles first | A separate maintenance item |
+| `prepare-gates` prints the same digest twice when only the recorded toolchain differs | A targeted wording fix in F2's Composer PR |
+| A nested alert dialog's confirm label can come from the inner dialog's action, while the emphasis is the outer's own (review O-1) | An existing limitation, not an L1 regression; kept for future compound-support work |
+| A verbatim route cannot carry one binding valid at both A2UI versions (review section 8) | C5c's own design |
+| Browser and renderer acceptance of the six variants, trigger and confirm emphasis, focus and contrast | F2's Composer PR |

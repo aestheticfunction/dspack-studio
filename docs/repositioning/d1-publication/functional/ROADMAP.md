@@ -4,8 +4,9 @@
 functional planning checkpoint (`cbe32c7`)**, with decisions FR-1 to FR-6 approved (section 7.1). Each step still
 begins only with its own authorization. **A1 is accepted, merged (`7c57bcd`) and closed** (section 7.6). **A2-0, the
 Badge correction, is accepted, merged (`07b6cdf`) and closed** (section 7.7). **F2 is authorized**; its stop condition was
-resolved by the owner's decision F2-L, **L1** (section 7.8), and **the revised emitter release candidate is ready for
-targeted independent acceptance**. Nothing is published.
+resolved by the owner's decision F2-L, **L1** (section 7.8), and **the revised emitter release candidate was accepted**
+(review `00d3e04`). F2-T2 is under way: the emitter's PR is merged (`2017b47`); the tag, and so the release, is
+pending (F2-IMPLEMENTATION section 12). Nothing is published, and Composer is unchanged.
 
 This page **replaces** the two earlier versions of the roadmap:
 
