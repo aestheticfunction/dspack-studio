@@ -321,7 +321,7 @@ const HOTEL =
 async function exportedExamples(page: Page) {
   const [download] = await Promise.all([page.waitForEvent("download"), page.getByTestId("project-export").click()]);
   return (JSON.parse(readFileSync((await download.path())!, "utf8")) as {
-    contract: { examples: Array<{ id: string; name?: string; prompt?: string; description?: string; surface: unknown }> };
+    contract: { examples: Array<{ id: string; name?: string; prompt?: string; description?: string; surface: unknown; "x-source"?: unknown }> };
   }).contract.examples;
 }
 
@@ -354,14 +354,17 @@ test("a demo replay names what it replays, adds no duplicate, and a scripted edi
   await page.getByTestId("build-accept-2").click();
   await expect(page.getByTestId("build-accepted-2")).toContainText("Plan comparison (demo replay)");
 
-  // The saved record: the sample's own prompt, a description of where it came
-  // from, and no trace of the typed request or the unapplied instruction.
+  // The saved record: the sample's own prompt, where it came from, and no trace
+  // of the typed request or the unapplied instruction. A1 (SP-3): where it came
+  // from is a structured `x-source` record, no longer a sentence written into
+  // the description, which is the designer's to write.
   const examples = await exportedExamples(page);
   const source = examples.find((e) => e.id === "ex.plan-comparison")!;
   const saved = examples.find((e) => e.id === "ex.chat-1")!;
   expect(saved.name).toBe("Plan comparison (demo replay)");
   expect(saved.prompt).toBe(source.prompt);
-  expect(saved.description).toBe("Saved from a demo replay of ex.plan-comparison. It was not generated from a request.");
+  expect(saved.description).toBeUndefined();
+  expect(saved["x-source"]).toEqual({ kind: "example-replay", example: { id: "ex.plan-comparison", name: "Plan comparison" }, system: { name: "Astryx", version: "0.1.4" } });
   expect(JSON.stringify(saved)).not.toContain("hotel");
   expect(JSON.stringify(saved)).not.toContain("clearer");
 });

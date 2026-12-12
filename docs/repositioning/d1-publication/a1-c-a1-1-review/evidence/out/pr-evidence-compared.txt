@@ -1,0 +1,49 @@
+== the PR's correction evidence (a1-evidence/c-a1-1) against my own runs at 0256a79
+p1-attribution.mts.txt: the script committed with my review at 10de1f1, unchanged but for its run note and import path
+p1-attribution-after.txt: identical to my rerun, all 53 cases
+p2-replay-ui-after.txt, lines naming the replay:
+== a. no change (control)	   the next replay is named after: Astryx’s sample (ex.plan-comparison)
+== b. heading reworded: “Choose your own plan”	   the next replay is named after: the kept screen (ex.chat-1)
+== c. a later text given “ (refined)”	   the next replay is named after: the kept screen (ex.chat-1)
+== d. a later text given “ (refined 3)”	   the next replay is named after: the kept screen (ex.chat-1)
+== e. a later text given “ (edited)”	   the next replay is named after: the kept screen (ex.chat-1)
+== f. the heading’s marker changed to “ (refined 7)”	   the next replay is named after: Astryx’s sample (ex.plan-comparison)
+== g. the heading’s marker removed	   the next replay is named after: Astryx’s sample (ex.plan-comparison)
+mine:
+== a. no change (control)	   the next replay is named after: Astryx’s sample (ex.plan-comparison)
+== b. heading reworded: “Choose your own plan”	   the next replay is named after: the kept screen (ex.chat-1)
+== c. a later text given “ (refined)”	   the next replay is named after: the kept screen (ex.chat-1)
+== d. a later text given “ (refined 3)”	   the next replay is named after: the kept screen (ex.chat-1)
+== e. a later text given “ (edited)”	   the next replay is named after: the kept screen (ex.chat-1)
+== f. the heading’s marker changed to “ (refined 7)”	   the next replay is named after: Astryx’s sample (ex.plan-comparison)
+== g. the heading’s marker removed	   the next replay is named after: Astryx’s sample (ex.plan-comparison)
+p6-connected-e3160cf-agent.txt:
+
+#### Composer default build at the correction, connected to the agent of e3160cf
+   first replay says: Demo replay, not generated from your request. This is “Basic deployment status” (ex.status-report-basic), a surface this project already has for the same purpose. To buil
+   Composer sent: record {"kind":"example-replay","example":{"id":"ex.status-report-basic","name":"Basic deployment status"},"system":{"name":"Acme UI","version":"0.1.0"}}
+   the agent answered: ok true; record none
+   kept; the turn says: Saved as “Basic deployment status (demo replay)” ex.chat-1 — it is one of your project’s surfaces, and context the next build learns from.
+   notice: Saved “Basic deployment status (demo replay)” (ex.chat-1) to your repository — it is one of your surfaces now, and context the next 'status-report' build learns from. Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves.
+   on disk ex.chat-1: “Basic deployment status (demo replay)”; record none; description none
+   the next replay says: Demo replay, not generated from your request. This is “Basic deployment status (demo replay)” (ex.chat-1), a surface this project already has for the same purpose. To build from your own words, choose
+   Composer sent: record {"kind":"example-replay","example":{"id":"ex.chat-1","name":"Basic deployment status (demo replay)"},"system":{"name":"Acme UI","version":"0.1.0"}}
+   the agent answered: ok true; record none
+   kept again; the turn says: Saved as “Basic deployment status (demo replay) (demo replay)” ex.chat-2 — it is one of your project’s surfaces, and context the next build learns from.
+   on disk ex.chat-2: “Basic deployment status (demo replay) (demo replay)”; record none; description none
+   after a reload, kept entries on disk: ex.chat-1 no source at all; ex.chat-2 no source at all
+p6-connected-current-agent.txt:
+
+#### Composer default build at the correction, connected to the agent of this correction
+   first replay says: Demo replay, not generated from your request. This is “Basic deployment status” (ex.status-report-basic), a surface this project already has for the same purpose. To buil
+   Composer sent: record {"kind":"example-replay","example":{"id":"ex.status-report-basic","name":"Basic deployment status"},"system":{"name":"Acme UI","version":"0.1.0"}}
+   the agent answered: ok true; record {"kind":"example-replay","example":{"id":"ex.status-report-basic","name":"Basic deployment status"},"system":{"name":"Acme UI","version":"0.1.0"}}
+   kept; the turn says: Saved as “Basic deployment status (demo replay)” ex.chat-1 — it is one of your project’s surfaces, and context the next build learns from.
+   notice: Saved “Basic deployment status (demo replay)” (ex.chat-1) to your repository — it is one of your surfaces now, and context the next 'status-report' build learns from.
+   on disk ex.chat-1: “Basic deployment status (demo replay)”; record {"kind":"example-replay","example":{"id":"ex.status-report-basic","name":"Basic deployment status"},"system":{"name":"Acme UI","version":"0.1.0"}}; description none
+   the next replay says: Demo replay, not generated from your request. This is “Basic deployment status” (ex.status-report-basic), a surface this project already has for the same purpose. To build from your own words, choose 
+   Composer sent: record {"kind":"example-replay","example":{"id":"ex.status-report-basic","name":"Basic deployment status"},"system":{"name":"Acme UI","version":"0.1.0"}}
+   the agent answered: ok true; record {"kind":"example-replay","example":{"id":"ex.status-report-basic","name":"Basic deployment status"},"system":{"name":"Acme UI","version":"0.1.0"}}
+   kept again; the turn says: Saved as “Basic deployment status (demo replay)” ex.chat-2 — it is one of your project’s surfaces, and context the next build learns from.
+   on disk ex.chat-2: “Basic deployment status (demo replay)”; record {"kind":"example-replay","example":{"id":"ex.status-report-basic","name":"Basic deployment status"},"system":{"name":"Acme UI","version":"0.1.0"}}; description none
+   after a reload, kept entries on disk: ex.chat-1 with a record; ex.chat-2 with a record

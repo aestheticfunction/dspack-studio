@@ -1,0 +1,75 @@
+
+#### A. nothing intercepted   [Composer default build 0256a79; agent of e3160cf]
+   after Keep
+      notice: Saved “Basic deployment status (demo replay)” (ex.chat-1) to your repository — it is one of your surfaces now, and context the next 'status-report' build learns from. Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves.
+      says saved: true; carries the warning: true; failure wording (refused, failed, not saved, changed): false
+      the turn: Saved as “Basic deployment status (demo replay)” ex.chat-1 — it is one of your project’s surfaces, and context the next build learns from.; saves paused: false
+      on disk: 1 kept entry (1 more than at the start)
+         ex.chat-1 “Basic deployment status (demo replay)”; record none; description none; first text "Deployment status (refined)"
+      requests so far: save-example 1, settle 0; agent's answers: 200 ok without a record
+      record sent yes; answer's record equals it: n/a; disk's record equals it: no record on disk
+   Composer's own state, read through the next replay: Demo replay, not generated from your request. This is “Basic deployment status (demo replay)” (ex.chat-1), a surface this project already has for the same purpose. To build from your own words, choose
+   the file changed since the start: true; total save-example requests 1, settle 0
+
+#### B. the answer is lost after the agent wrote   [Composer default build 0256a79; agent of e3160cf]
+   after Keep
+      notice: Saved “Basic deployment status (demo replay)” (ex.chat-1) to your repository — it is one of your surfaces now, and context the next 'status-report' build learns from. Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves.
+      says saved: true; carries the warning: true; failure wording (refused, failed, not saved, changed): false
+      the turn: Saved as “Basic deployment status (demo replay)” ex.chat-1 — it is one of your project’s surfaces, and context the next build learns from.; saves paused: false
+      on disk: 1 kept entry (1 more than at the start)
+         ex.chat-1 “Basic deployment status (demo replay)”; record none; description none; first text "Deployment status (refined)"
+      requests so far: save-example 1, settle 1; agent's answers: none received
+      record sent yes; answer's record equals it: n/a; disk's record equals it: no record on disk
+   Composer's own state, read through the next replay: Demo replay, not generated from your request. This is “Basic deployment status (demo replay)” (ex.chat-1), a surface this project already has for the same purpose. To build from your own words, choose
+   the file changed since the start: true; total save-example requests 1, settle 1
+
+#### F. an unrelated entry already holds the identity on disk (another surface), unknown to Composer   [Composer default build 0256a79; agent of e3160cf]
+   after Keep
+      notice: Accept refused: 'ex.chat-1' already holds a different surface in this project, so nothing was written. Accept again to save this surface under a new id.
+      says saved: false; carries the warning: false; failure wording (refused, failed, not saved, changed): true
+      the turn: not marked as kept; saves paused: false
+      on disk: 1 kept entry (1 more than at the start)
+         ex.chat-1 “Somebody else's screen”; record none; description "InfoCard with a titled header, a status pill and notes field in the body, one acknowledging action."; first text "Deployment status"
+      requests so far: save-example 1, settle 0; agent's answers: 409 example-exists
+      record sent yes; answer's record equals it: n/a; disk's record equals it: no record on disk
+   Composer's own state, read through the next replay: Demo replay, not generated from your request. This is “Somebody else's screen” (ex.chat-1), a surface this project already has for the same purpose. To build from your own words, choose a hosted or lo
+   the file changed since the start: true; total save-example requests 1, settle 0
+
+#### K. the request never reaches the agent (nothing written); then Keep again   [Composer default build 0256a79; agent of e3160cf]
+   after Keep
+      notice: Not saved: accepting 'ex.chat-1' did not complete (Failed to fetch; the agent confirmed the operation was not applied, and the project is unchanged). It is still open; you can try again.
+      says saved: false; carries the warning: false; failure wording (refused, failed, not saved, changed): true
+      the turn: not marked as kept; saves paused: false
+      on disk: 0 kept entries (0 more than at the start)
+      requests so far: save-example 1, settle 1; agent's answers: none received
+      record sent yes; answer's record equals it: n/a; disk's record equals it: no record on disk
+   after a second Keep
+      notice: Saved “Basic deployment status (demo replay)” (ex.chat-1) to your repository — it is one of your surfaces now, and context the next 'status-report' build learns from. Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves.
+      says saved: true; carries the warning: true; failure wording (refused, failed, not saved, changed): false
+      the turn: Saved as “Basic deployment status (demo replay)” ex.chat-1 — it is one of your project’s surfaces, and context the next build learns from.; saves paused: false
+      on disk: 1 kept entry (1 more than at the start)
+         ex.chat-1 “Basic deployment status (demo replay)”; record none; description none; first text "Deployment status (refined)"
+      requests so far: save-example 2, settle 1; agent's answers: 200 ok without a record
+      record sent yes; answer's record equals it: n/a; disk's record equals it: no record on disk
+   Composer's own state, read through the next replay: Demo replay, not generated from your request. This is “Basic deployment status (demo replay)” (ex.chat-1), a surface this project already has for the same purpose. To build from your own words, choose
+   the file changed since the start: true; total save-example requests 2, settle 1
+
+#### L. the answer is lost and the agent cannot be reached to settle; then “Check what was saved”   [Composer default build 0256a79; agent of e3160cf]
+   after Keep
+      notice: Not confirmed: Composer could not tell whether accepting 'ex.chat-1' was saved (Failed to fetch). Decisions are paused until you check what was saved.
+      says saved: false; carries the warning: false; failure wording (refused, failed, not saved, changed): true
+      the turn: not marked as kept; saves paused: true
+      on disk: 1 kept entry (1 more than at the start)
+         ex.chat-1 “Basic deployment status (demo replay)”; record none; description none; first text "Deployment status (refined)"
+      requests so far: save-example 1, settle 1; agent's answers: none received
+      record sent yes; answer's record equals it: n/a; disk's record equals it: no record on disk
+   after “Check what was saved”
+      notice: Checked: accepting 'ex.chat-1' was saved.
+      says saved: true; carries the warning: false; failure wording (refused, failed, not saved, changed): false
+      the turn: Saved as “Basic deployment status (demo replay)” ex.chat-1 — it is one of your project’s surfaces, and context the next build learns from.; saves paused: false
+      on disk: 1 kept entry (1 more than at the start)
+         ex.chat-1 “Basic deployment status (demo replay)”; record none; description none; first text "Deployment status (refined)"
+      requests so far: save-example 1, settle 2; agent's answers: none received
+      record sent yes; answer's record equals it: n/a; disk's record equals it: no record on disk
+   Composer's own state, read through the next replay: Demo replay, not generated from your request. This is “Basic deployment status (demo replay)” (ex.chat-1), a surface this project already has for the same purpose. To build from your own words, choose
+   the file changed since the start: true; total save-example requests 1, settle 2

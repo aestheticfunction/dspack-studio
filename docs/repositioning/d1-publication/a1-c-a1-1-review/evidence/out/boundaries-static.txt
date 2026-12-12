@@ -1,0 +1,92 @@
+== paths changed 14af99f..0256a79 outside docs/
+M	apps/agent/src/project.ts
+M	apps/composer/app/hosted-build.ts
+M	apps/composer/app/state.tsx
+M	e2e/composer-build.spec.ts
+M	packages/composer-core/src/build.ts
+M	packages/composer-core/src/index.ts
+A	packages/composer-core/src/replay-attribution.test.ts
+A	packages/composer-core/src/scripted-marker.test.ts
+A	packages/composer-core/src/scripted-marker.ts
+
+== paths changed e3160cf..0256a79 under governance-relevant places (expect none)
+(end)
+
+== all non-doc, non-test paths changed e3160cf..0256a79
+apps/agent/src/project.ts
+apps/composer/app/hosted-build.ts
+apps/composer/app/scenario-entry.ts
+apps/composer/app/state.tsx
+apps/composer/app/views/scenario-view.tsx
+apps/composer/experimental/blocks-runtime.ts
+apps/composer/experimental/shell/journeys/example.tsx
+apps/composer/experimental/shell/journeys/inspector.tsx
+apps/composer/experimental/shell/journeys/provenance.ts
+apps/composer/experimental/shell/journeys/screens.ts
+packages/composer-core/src/build.ts
+packages/composer-core/src/example-source.ts
+packages/composer-core/src/index.ts
+packages/composer-core/src/scripted-marker.ts
+playwright.composer-experimental.config.ts
+playwright.composer-smoke.config.ts
+
+== COMPOSITIONS_RUNTIME_VERSION
+e3160cf: export const COMPOSITIONS_RUNTIME_VERSION = "r1a-3";
+14af99f: export const COMPOSITIONS_RUNTIME_VERSION = "r1a-3";
+pr186b: export const COMPOSITIONS_RUNTIME_VERSION = "r1a-3";
+
+== readers of the record or the marker module under governance code at the head
+(end)
+
+== where the marker module is used at the head (non-test)
+apps/agent/src/project.ts:46:  markScriptedRefinement,
+apps/agent/src/project.ts:454:        markScriptedRefinement(refined);
+apps/composer/app/hosted-build.ts:32:  markScriptedRefinement,
+apps/composer/app/hosted-build.ts:57: * marker itself is composer-core's `markScriptedRefinement`, shared with the
+apps/composer/app/hosted-build.ts:67:        markScriptedRefinement(refined);
+packages/composer-core/src/build.ts:9:import { withoutScriptedMarker } from "./scripted-marker";
+packages/composer-core/src/build.ts:491:  const played = canonical(withoutScriptedMarker(example.surface));
+packages/composer-core/src/build.ts:497:    if (!next || seen.has(next) || canonical(withoutScriptedMarker(next.surface)) !== played) break;
+packages/composer-core/src/build.ts:601: * remove what scripted refinement writes, and only that (`withoutScriptedMarker`,
+packages/composer-core/src/build.ts:602: * scripted-marker.ts); model context compares exactly (example-source.ts).
+packages/composer-core/src/build.ts:669:    const key = canonical(withoutScriptedMarker(example.surface));
+packages/composer-core/src/index.ts:109:export { firstTextNode, markScriptedRefinement, withoutScriptedMarker } from "./scripted-marker";
+packages/composer-core/src/scripted-marker.ts:17:export function firstTextNode(node: unknown): { text: string } | null {
+packages/composer-core/src/scripted-marker.ts:24:        const found = firstTextNode(child);
+packages/composer-core/src/scripted-marker.ts:28:      const found = firstTextNode(value);
+packages/composer-core/src/scripted-marker.ts:36:export function markScriptedRefinement(surface: Record<string, unknown>): void {
+packages/composer-core/src/scripted-marker.ts:37:  const textNode = firstTextNode(surface);
+packages/composer-core/src/scripted-marker.ts:55:export function withoutScriptedMarker(surface: unknown): unknown {
+packages/composer-core/src/scripted-marker.ts:58:  const textNode = firstTextNode(copy);
+
+== findProbableReplays callers at the head
+packages/composer-core/src/build.ts:658:export function findProbableReplays(
+packages/composer-core/src/composer-core.test.ts:43:  findProbableReplays,
+packages/composer-core/src/composer-core.test.ts:994:describe("findProbableReplays (M0 example integrity)", () => {
+packages/composer-core/src/composer-core.test.ts:1002:    expect(findProbableReplays(astryx.examples, baseIds)).toEqual([]);
+packages/composer-core/src/composer-core.test.ts:1003:    expect(findProbableReplays(astryx.examples)).toEqual([]);
+packages/composer-core/src/composer-core.test.ts:1008:    expect(findProbableReplays([...astryx.examples, saved], baseIds)).toEqual([{ id: "
+packages/composer-core/src/composer-core.test.ts:1015:    expect(findProbableReplays([...astryx.examples, saved], baseIds)).toEqual([{ id: "
+packages/composer-core/src/composer-core.test.ts:1021:    expect(findProbableReplays([source, saved], ["ex.textless"])).toEqual([]); // the 
+packages/composer-core/src/composer-core.test.ts:1023:    expect(findProbableReplays([sourceWithoutId, saved], ["ex.textless"])).toEqual([{ 
+packages/composer-core/src/composer-core.test.ts:1029:    expect(findProbableReplays([source, other], ["ex.s"])).toEqual([]);
+packages/composer-core/src/composer-core.test.ts:1034:    expect(findProbableReplays([...astryx.examples, paraphrase], baseIds)).toEqual([])
+packages/composer-core/src/composer-core.test.ts:1039:    expect(findProbableReplays([...astryx.examples, saved], baseIds)).toEqual([{ id: "
+packages/composer-core/src/composer-core.test.ts:1045:    expect(findProbableReplays([...astryx.examples, other, elsewhere], baseIds)).toEqu
+packages/composer-core/src/example-source.test.ts:20:import { acceptedExampleEntry, existingExampleFor, findProbableReplays, scriptedReplayS
+packages/composer-core/src/example-source.test.ts:264:  it("9: findProbableReplays never reports a copy, and reports a structured kept repla
+packages/composer-core/src/example-source.test.ts:266:    expect(findProbableReplays([E, copyOf(E, "ex.chat-1")], base)).toEqual([]);
+packages/composer-core/src/example-source.test.ts:267:    expect(findProbableReplays([E, replayOf(E, "ex.chat-2")], base)).toEqual([{ id: "e
+packages/composer-core/src/example-source.test.ts:268:    expect(findProbableReplays([E, legacyOf(E, "ex.chat-3")], base)).toEqual([{ id: "e
+packages/composer-core/src/index.ts:78:  findProbableReplays,
+packages/composer-core/src/replay-attribution.test.ts:14:import { acceptedExampleEntry, findProbableReplays, scriptedReplaySource } from "./
+packages/composer-core/src/replay-attribution.test.ts:195:describe("C-A1-1: findProbableReplays uses the same narrowed comparison", () => {
+packages/composer-core/src/replay-attribution.test.ts:198:    expect(findProbableReplays([sample(), refinedReplay] as never, ["ex.plan"])).t
+packages/composer-core/src/replay-attribution.test.ts:200:    expect(findProbableReplays([sample(), elsewhere] as never, ["ex.plan"])).toEqu
+
+== test integrity 14af99f..0256a79
+skip/fixme/only/retries added: 0
+test titles removed: 0
+test titles added: 23
+lines removed from existing test files: 0
+playwright configs changed: 0

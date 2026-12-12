@@ -30,7 +30,7 @@ import {
 import { mintStepId, nextFlowId, type StepBinding } from "../flows";
 import { planFlow } from "../planning";
 import type { BuildTurn, FlowBuildState } from "../state";
-import { useComposer } from "../state";
+import { SOURCE_NOT_RETAINED, useComposer } from "../state";
 import { blockingFindings, surfaceEntriesById, surfaceTitle } from "../surface-identity";
 import { Eyebrow } from "../ui";
 import { CanvasFrame } from "../canvas-frame";
@@ -491,6 +491,16 @@ function BlockNote({ turn }: { turn: BuildTurn }) {
  * A kept result's confirmation (experimental): the screen by its name, with its id under Technical details. The
  * sentence takes focus when Keep unmounts, as the default's does.
  */
+/** A1, C-A1-2: on the turn's own "Saved as" line, so the warning is read where the save is said and focus goes. */
+function SourceNotRetained({ turn }: { turn: BuildTurn }) {
+  if (!turn.acceptSourceLost) return null;
+  return (
+    <span data-testid={`build-source-not-retained-${turn.id}`} style={{ display: "block", marginTop: 4, color: "var(--warn)" }}>
+      {SOURCE_NOT_RETAINED}
+    </span>
+  );
+}
+
 function Kept({ turn, title, focusRef }: { turn: BuildTurn; title: string; focusRef: Ref<HTMLParagraphElement> }) {
   return (
     <div data-testid={`build-accepted-${turn.id}`} style={{ fontSize: 12, margin: "12px 0 0" }}>
@@ -507,6 +517,7 @@ function Kept({ turn, title, focusRef }: { turn: BuildTurn; title: string; focus
             project&rsquo;s screens, and context the next build learns from.
           </>
         )}
+        <SourceNotRetained turn={turn} />
       </p>
       <details className="bs-technical" style={{ marginTop: 4 }}>
         <summary style={{ cursor: "pointer", color: "var(--fg-dim)" }}>Technical details</summary>
@@ -788,6 +799,7 @@ export function TurnBlock({ turn, intoFlowStep }: { turn: BuildTurn; intoFlowSte
               your project&rsquo;s surfaces, and context the next build learns from.
             </>
           )}
+          <SourceNotRetained turn={turn} />
         </p>
       ))}
     </article>

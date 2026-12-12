@@ -1,0 +1,23 @@
+#!/bin/bash
+# Builds composer artifacts at the base (default, experimental) and at the exact head under review (experimental, local-only, default).
+# Leaves the checkout detached at the head with the outputs in place.
+W=/tmp/claude-0/s/849537705084/scratchpad/r20; cd /home/user/dspack-studio
+: > $W/build.status
+BASE=e3160cfba05e0be3b3447b697389dc8dcfeed7ca
+HEAD=14af99fab1bb4681a99b44fe9adbd648c2c4da3f
+git checkout -q --detach $BASE || { echo "checkout failed" >> $W/build.status; exit 1; }
+pnpm install --offline --frozen-lockfile > $W/logs/base-install.log 2>&1; echo "base install:$?" >> $W/build.status
+pnpm build > $W/logs/base-pkg.log 2>&1; echo "base pkg:$?" >> $W/build.status
+pnpm build:contracts >> $W/logs/base-pkg.log 2>&1; echo "base contracts:$?" >> $W/build.status
+pnpm --filter composer build > $W/logs/base-default.log 2>&1; echo "base default:$?" >> $W/build.status; rm -rf $W/base/art/default; cp -r apps/composer/out $W/base/art/default
+pnpm --filter composer build:experimental > $W/logs/base-exp.log 2>&1; echo "base exp:$?" >> $W/build.status; rm -rf $W/base/art/exp; cp -r apps/composer/out-experimental $W/base/art/exp
+echo "BASEREADY" >> $W/build.status
+git checkout -q --detach $HEAD || { echo "checkout failed" >> $W/build.status; exit 1; }
+pnpm install --offline --frozen-lockfile > $W/logs/head-install.log 2>&1; echo "head install:$?" >> $W/build.status
+pnpm build > $W/logs/head-pkg.log 2>&1; echo "head pkg:$?" >> $W/build.status
+pnpm build:contracts >> $W/logs/head-pkg.log 2>&1; echo "head contracts:$?" >> $W/build.status
+pnpm --filter composer build:experimental > $W/logs/head-exp.log 2>&1; echo "head exp:$?" >> $W/build.status; rm -rf $W/head/art/exp; cp -r apps/composer/out-experimental $W/head/art/exp
+echo "EXPREADY" >> $W/build.status
+pnpm --filter composer build:local > $W/logs/head-local.log 2>&1; echo "head local:$?" >> $W/build.status; rm -rf $W/head/art/local; cp -r apps/composer/out-local $W/head/art/local
+pnpm --filter composer build > $W/logs/head-default.log 2>&1; echo "head default:$?" >> $W/build.status; rm -rf $W/head/art/default; cp -r apps/composer/out $W/head/art/default
+echo "head done $(git rev-parse --short HEAD)" >> $W/build.status; echo ALLDONE >> $W/build.status

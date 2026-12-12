@@ -43,6 +43,10 @@ import {
   finding,
   projectEmit,
   scriptedReplaySource,
+  markScriptedRefinement,
+  EXAMPLE_SOURCE,
+  exampleSourceProblems,
+  contractForModel,
   type ComposerFinding,
   type ProjectManifest,
   type SurfaceToEmit,
@@ -429,25 +433,6 @@ function parseConversation(raw: unknown): ConversationTurn[] | undefined {
   return raw as ConversationTurn[];
 }
 
-/** Deep-walk a surface and return the first node carrying visible text. */
-function firstTextNode(node: unknown): { text: string } | null {
-  if (!node || typeof node !== "object") return null;
-  const record = node as Record<string, unknown>;
-  if (typeof record.text === "string") return record as { text: string };
-  for (const value of Object.values(record)) {
-    if (Array.isArray(value)) {
-      for (const child of value) {
-        const found = firstTextNode(child);
-        if (found) return found;
-      }
-    } else if (value && typeof value === "object") {
-      const found = firstTextNode(value);
-      if (found) return found;
-    }
-  }
-  return null;
-}
-
 /**
  * Scripted mode is the deterministic zero-model twin of a real chat run:
  *  - a FRESH run scripts a contract-derived S2 violation first, then the
@@ -466,20 +451,7 @@ function scriptedRunAdapter(example: { surface: unknown }, conversation: Convers
     if (priorRaw) {
       try {
         const refined = JSON.parse(priorRaw) as Record<string, unknown>;
-        const textNode = firstTextNode(refined);
-        if (textNode) {
-          // MONOTONIC, never idempotent: successive refinements must each
-          // produce a genuinely different surface, or the twin would report
-          // a byte-identical no-op as a successful refinement (#43).
-          const existing = /^(.*?)(?: \(refined(?: (\d+))?\))$/.exec(textNode.text);
-          const base = existing ? existing[1] : textNode.text;
-          const next = existing ? Number(existing[2] ?? 1) + 1 : 1;
-          textNode.text = next === 1 ? `${base} (refined)` : `${base} (refined ${next})`;
-        } else {
-          const previous = /^refined(?: (\d+))?$/.exec(String((refined as { id?: string }).id ?? ""));
-          const next = previous ? Number(previous[1] ?? 1) + 1 : 1;
-          (refined as { id?: string }).id = next === 1 ? "refined" : `refined ${next}`;
-        }
+        markScriptedRefinement(refined);
         // Three entries so a refinement can survive bounded repair too — a
         // refinement run must never die with a script-exhaustion error.
         return new ScriptedAdapter([{ output: refined }, { output: refined }, { output: refined }]);
@@ -542,7 +514,7 @@ async function runProject(ctx: ProjectContext, body: Record<string, unknown>, re
   const map = createPipelineEventMapper({ threadId, runId });
   try {
     await runPipeline({
-      contract: contract as Parameters<typeof runPipeline>[0]["contract"],
+      contract: contractForModel(contract) as Parameters<typeof runPipeline>[0]["contract"],
       intent,
       prompt,
       adapter,
@@ -607,7 +579,7 @@ export async function runInlineGenerate(body: Record<string, unknown>, res: Serv
   const map = createPipelineEventMapper({ threadId, runId });
   try {
     await runPipeline({
-      contract: contract as Parameters<typeof runPipeline>[0]["contract"],
+      contract: contractForModel(contract) as Parameters<typeof runPipeline>[0]["contract"],
       intent,
       prompt,
       adapter,
@@ -650,6 +622,14 @@ async function saveExample(ctx: ProjectContext, body: Record<string, unknown>) {
   if (!raw.surface || typeof raw.surface !== "object") throw new ProjectError(400, "example.surface must be a surface document");
   const prompt = String(raw.prompt ?? "");
   if (!prompt) throw new ProjectError(400, "example.prompt is required (the ask that produced this surface)");
+  // A1: a source record is written only when it is exactly the record this version writes (strict on write, SP-2), and
+  // is checked before the retry comparison, so a malformed record is never answered as an acceptance already made.
+  if (raw[EXAMPLE_SOURCE] !== undefined) {
+    const problems = exampleSourceProblems(raw[EXAMPLE_SOURCE]);
+    if (problems.length > 0) {
+      return { status: 422, payload: { ok: false, findings: [finding("document", "example-source-invalid", "error", `example.${EXAMPLE_SOURCE}`, problems.join("; "))] } };
+    }
+  }
 
   const opId = writeOperation(body);
   const contract = readJson(ctx.contractPath) as Record<string, unknown>;
@@ -744,7 +724,11 @@ async function saveExample(ctx: ProjectContext, body: Record<string, unknown>) {
   return { status: 200, payload: { ok: true, findings: [], example: entry, ledger: await ledgerStatus(document) } };
 }
 
-/** The worked example an acceptance writes: the same fields, in the same order, every time. */
+/**
+ * The worked example an acceptance writes: the same fields, in the same order, every time. A1: with the source record
+ * the acceptance carried, when it carried one (already checked by `saveExample`). Composer predicts this entry to judge
+ * a retry (`state.tsx`, "The example exactly as the agent writes it"), so the two change together.
+ */
 function exampleEntry(id: string, raw: Record<string, unknown>, prompt: string) {
   return {
     id,
@@ -753,6 +737,7 @@ function exampleEntry(id: string, raw: Record<string, unknown>, prompt: string) 
     prompt,
     ...(raw.description ? { description: String(raw.description) } : {}),
     surface: raw.surface,
+    ...(raw[EXAMPLE_SOURCE] !== undefined ? { [EXAMPLE_SOURCE]: structuredClone(raw[EXAMPLE_SOURCE]) } : {}),
   };
 }
 

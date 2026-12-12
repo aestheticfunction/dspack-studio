@@ -1,0 +1,13 @@
+// Compares two static export directories file by file. Hashed file names are matched by their name with the hash removed.
+const fs = require('fs'); const path = require('path'); const crypto = require('crypto');
+const [, , a, b, la, lb] = process.argv;
+const walk = (d, base = d, out = []) => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p, base, out); else out.push(path.relative(base, p)); } return out; };
+const norm = (f) => f.replace(/_next\/static\/[A-Za-z0-9_-]{15,}\//, '_next/static/BUILD/').replace(/([.-])[0-9a-f]{16}(\.(js|css))$/, '$1H$2');
+const index = (d) => new Map(walk(d).map((f) => [norm(f), path.join(d, f)]));
+const A = index(a), B = index(b); const size = (m) => [...m.values()].reduce((s, f) => s + fs.statSync(f).size, 0);
+const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+let same = 0; const diff = [];
+for (const [k, fa] of A) { const fb = B.get(k); if (!fb) { diff.push(`only in ${la}: ${k} (${fs.statSync(fa).size} B)`); continue; } if (sha(fa) === sha(fb)) same++; else { const sa = fs.statSync(fa).size, sb = fs.statSync(fb).size; diff.push(`differs: ${k}  ${sa} B vs ${sb} B (${sa - sb >= 0 ? '+' : ''}${sa - sb})`); } }
+for (const k of B.keys()) if (!A.has(k)) diff.push(`only in ${lb}: ${k}`);
+console.log(`${la} vs ${lb}: ${A.size} files / ${size(A)} B  vs  ${B.size} files / ${size(B)} B (${size(A) - size(B) >= 0 ? '+' : ''}${size(A) - size(B)} B); identical ${same} of ${A.size}`);
+for (const d of diff) console.log('   ' + d);

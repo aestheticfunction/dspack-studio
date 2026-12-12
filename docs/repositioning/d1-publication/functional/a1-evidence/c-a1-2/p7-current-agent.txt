@@ -1,0 +1,28 @@
+
+## Default build, 1440 x 900, agent of current
+- the turn's line: Saved as “Basic deployment status (demo replay)” ex.chat-1 — it is one of your project’s surfaces, and context the next build learns from.
+- focus on: build-accepted-2
+- warning on the line: no
+- notice at the top: Saved “Basic deployment status (demo replay)” (ex.chat-1) to your repository — it is one of your surfaces now, and context the next 'status-report' build learns from. {"top":-1151,"bottom":-1113,"vh":900,"fully":false}
+- on disk: ex.chat-1 “Basic deployment status (demo replay)”; record kept (example-replay)
+
+## Experimental build, 1440 x 900, agent of current
+- toast: Kept “Deployment status screen”. It is one of your screens now, in your repository.
+- standing warning: (none)
+- focus on: bw-title
+- after 7.5 s: toast gone; warning gone
+- on disk: ex.chat-1 “Deployment status screen”; record kept (example-replay)
+
+## Default build, 390 x 844, agent of current
+- the turn's line: Saved as “Basic deployment status (demo replay)” ex.chat-1 — it is one of your project’s surfaces, and context the next build learns from.
+- focus on: build-accepted-2
+- warning on the line: no
+- notice at the top: Saved “Basic deployment status (demo replay)” (ex.chat-1) to your repository — it is one of your surfaces now, and context the next 'status-report' build learns from. {"top":-1754,"bottom":-1658,"vh":844,"fully":false}
+- on disk: ex.chat-1 “Basic deployment status (demo replay)”; record kept (example-replay)
+
+## Experimental build, 390 x 844, agent of current
+- toast: Kept “Deployment status screen”. It is one of your screens now, in your repository.
+- standing warning: (none)
+- focus on: bw-title
+- after 7.5 s: toast gone; warning gone
+- on disk: ex.chat-1 “Deployment status screen”; record kept (example-replay)

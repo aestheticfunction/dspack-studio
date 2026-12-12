@@ -1,5 +1,9 @@
 # Composer's roadmap: the visual programme and the programmes after it
 
+> **Superseded at the V6 closure** by [../functional/ROADMAP.md](../functional/ROADMAP.md), which carries this page's
+> three tracks forward with the functional prerequisites for Pilot A. This page is kept as the record of the C5
+> checkpoint; read the newer one for the current sequence.
+
 **Updated at the C5 checkpoint** (C5a and C5b, with V5's design exploration). This replaces the V4 version of this page.
 The owner asked for "concrete proposed sequencing and dependencies rather than leaving these programmes as an
 indefinite wishlist". Section 2 is that sequence. Section 5 reads it programme by programme.

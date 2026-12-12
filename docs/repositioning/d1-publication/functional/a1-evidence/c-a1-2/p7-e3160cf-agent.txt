@@ -1,0 +1,28 @@
+
+## Default build, 1440 x 900, agent of e3160cf
+- the turn's line: Saved as “Basic deployment status (demo replay)” ex.chat-1 — it is one of your project’s surfaces, and context the next build learns from. Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves.
+- focus on: build-accepted-2
+- warning on the line: yes, {"top":772,"bottom":790,"vh":900,"fully":true}
+- notice at the top: Saved “Basic deployment status (demo replay)” (ex.chat-1) to your repository — it is one of your surfaces now, and context the next 'status-report' build learns from. Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves. {"top":-1192,"bottom":-1135,"vh":900,"fully":false}
+- on disk: ex.chat-1 “Basic deployment status (demo replay)”; record none
+
+## Experimental build, 1440 x 900, agent of e3160cf
+- toast: Kept “Deployment status screen”. It is one of your screens now, in your repository.
+- standing warning: Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves. {"top":69,"bottom":119,"vh":900,"fully":true}
+- focus on: bw-title
+- after 7.5 s: toast gone; warning still shown, {"top":69,"bottom":119,"vh":900,"fully":true}
+- on disk: ex.chat-1 “Deployment status screen”; record none
+
+## Default build, 390 x 844, agent of e3160cf
+- the turn's line: Saved as “Basic deployment status (demo replay)” ex.chat-1 — it is one of your project’s surfaces, and context the next build learns from. Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves.
+- focus on: build-accepted-2
+- warning on the line: yes, {"top":680,"bottom":734,"vh":844,"fully":true}
+- notice at the top: Saved “Basic deployment status (demo replay)” (ex.chat-1) to your repository — it is one of your surfaces now, and context the next 'status-report' build learns from. Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves. {"top":-1851,"bottom":-1716,"vh":844,"fully":false}
+- on disk: ex.chat-1 “Basic deployment status (demo replay)”; record none
+
+## Experimental build, 390 x 844, agent of e3160cf
+- toast: Kept “Deployment status screen”. It is one of your screens now, in your repository.
+- standing warning: Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves. {"top":108,"bottom":213,"vh":844,"fully":true}
+- focus on: bw-title
+- after 7.5 s: toast gone; warning still shown, {"top":108,"bottom":213,"vh":844,"fully":true}
+- on disk: ex.chat-1 “Deployment status screen”; record none

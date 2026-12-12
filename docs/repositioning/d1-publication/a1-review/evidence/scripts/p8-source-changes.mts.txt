@@ -1,0 +1,52 @@
+/**
+ * P8: a source example that changes later, as F2 is expected to change shadcn/ui's two delete-confirmation examples.
+ * Uses the head's packaged shadcn/ui contract, the head's core functions and the Inspector's own sourceLine.
+ * "After" simulates a later design-system release by changing the packaged example's surface and the contract version;
+ * the simulated change is this probe's, not F2's actual change.
+ */
+import { readFileSync } from "node:fs";
+import { scriptedReplaySource, examplesForModel, exampleCopyEntry, acceptedExampleEntry, sourceSystemOf, existingExampleFor } from "/home/user/dspack-studio/packages/composer-core/src/index.ts";
+import { writeFileSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+// The Inspector's sourceLine, loaded from the head's own file. The app is not an ES module package, so the file's text
+// is copied unchanged to a temporary .mts with only its import of the core pointed at the core's source.
+const provenance = readFileSync("/home/user/dspack-studio/apps/composer/experimental/shell/journeys/provenance.ts", "utf8").replace('"@dspack-studio/composer-core"', '"/home/user/dspack-studio/packages/composer-core/src/index.ts"');
+const provenanceFile = join(mkdtempSync(join(tmpdir(), "a1-review-")), "provenance.mts"); writeFileSync(provenanceFile, provenance);
+const { sourceLine } = await import(provenanceFile);
+type Any = Record<string, any>;
+const contract = JSON.parse(readFileSync("/home/user/dspack-studio/packages/contracts/shadcn-v3.dspack.json", "utf8")) as Any;
+const ID = "ex.delete-account-confirmation";
+const sample = contract.examples.find((e: Any) => e.id === ID);
+const system = sourceSystemOf(contract)!;
+const firstText = (n: any): any => (n && typeof n === "object" ? (typeof n.text === "string" ? n : Object.values(n).map(firstText).find(Boolean)) : null);
+const refined = structuredClone(sample.surface); const t = firstText(refined); if (t) t.text += " (refined)";
+const copy = exampleCopyEntry({ id: "ex.chat-1", intent: sample.intent, name: `${sample.name} 2`, surface: structuredClone(sample.surface), example: sample, system });
+const kept = acceptedExampleEntry({ id: "ex.chat-2", intent: sample.intent, thread: [{ prompt: "a", applied: false }, { prompt: "b", applied: false }], surface: refined, root: { id: sample.id, name: sample.name, prompt: sample.prompt }, system });
+console.log(`first text node found in the example: ${t ? JSON.stringify(t.text) : "none (the scripted marker would go to the top-level id)"}`);
+console.log(`copy record: ${JSON.stringify(copy["x-source"])}\nkept replay record: ${JSON.stringify(kept["x-source"])}`);
+
+function report(label: string, c: Any) {
+  const examples = [...c.examples, copy, kept];
+  const src = scriptedReplaySource(examples, sample.intent)!;
+  const lookup = (id: string) => { const e = examples.find((x) => x.id === id); return e ? { name: e.name, surface: e.surface, reference: c.examples.includes(e) } : undefined; };
+  const line = (e: Any) => sourceLine({ reference: false, surface: e.surface, source: (awaitSource(e)) }, lookup as never, "shadcn/ui");
+  console.log(`\n== ${label} (contract version ${c.version})`);
+  console.log(`   a replay of this purpose plays ${src.example.id} and is named “${src.name}” (${src.id})`);
+  console.log(`   model context for the purpose, ids sent: ${examplesForModel(examples).filter((e: Any) => e.intent === sample.intent).map((e: Any) => e.id).join(", ")}`);
+  console.log(`   Inspector, the copy: ${line(copy)}`);
+  console.log(`   Inspector, the kept replay: ${line(kept)}`);
+  console.log(`   a fresh replay of the packaged example is “already in the project”: ${c.examples.find((e: Any) => e.id === ID) ? (existingExampleFor(examples, sample.intent, c.examples.find((e: Any) => e.id === ID).surface)?.id ?? "no") : "(the example is gone)"}`);
+}
+import { exampleSourceOf } from "/home/user/dspack-studio/packages/composer-core/src/index.ts";
+function awaitSource(e: Any) { return exampleSourceOf(e); }
+
+report("today", contract);
+const later = structuredClone(contract); later.version = "3.3.0";
+const changed = later.examples.find((e: Any) => e.id === ID);
+const node = firstText(changed.surface); if (node) node.text = `${node.text} permanently`;
+report("after the packaged example changes", later);
+const renamed = structuredClone(later); renamed.examples.find((e: Any) => e.id === ID).name = "Delete account, confirmed";
+report("… and is also renamed", renamed);
+const removed = structuredClone(later); removed.examples = removed.examples.filter((e: Any) => e.id !== ID);
+report("… or is removed", { ...removed, examples: removed.examples });

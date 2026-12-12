@@ -30,6 +30,7 @@ import {
   canRefineTurn,
   createCallRecorder,
   acceptedExampleEntry,
+  sourceSystemOf,
   existingExampleFor,
   scriptedReplaySource,
   type ReplaySource,
@@ -125,6 +126,10 @@ import {
 
 export type Mode = "demo" | "agent";
 
+/** A1: said when a connected agent saved a screen but did not keep the source record Composer sent with it. */
+export const SOURCE_NOT_RETAINED =
+  "Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves.";
+
 /** V6a: a notice's kind (V6.0.md, section 9). */
 export type NoticeKind = "fact" | "confirmation" | "progress" | "refusal" | "failure";
 
@@ -196,6 +201,9 @@ export interface BuildTurn {
    *  reuses it, so a lost answer can never lead to a second surface; cleared only when a different surface turns
    *  out to hold it, so that the next Accept is a new acceptance under a new id. */
   acceptIdentity?: string;
+  /** A1, C-A1-2: the connected agent saved this turn's screen but did not keep the source record Composer sent. Said on
+   *  the turn's own "Saved as" line, where the save is said and focus goes, not only in a notice far above it. */
+  acceptSourceLost?: boolean;
   /** The inferred governed context + feasibility for this turn (goal-first). */
   plan?: GoalPlan;
   /** While the goal is being routed to a governed context. */
@@ -250,6 +258,14 @@ export interface ComposerState {
   noticeSubject: string | null;
   /** Clear the notice: the experimental build's Dismiss, and the toast leaving. */
   dismissNotice: () => void;
+  /**
+   * A1, C-A1-2: in the experimental and local-only builds, the warning that a connected agent saved a screen without its
+   * source record, apart from the notice. The save is said as an ordinary confirmation; this stays, whole, until the
+   * designer dismisses it, and each save that loses the record raises it anew (a new id). The default build says it on
+   * the turn's own line and in its notice instead, and never sets this.
+   */
+  sourceWarning: { id: number; text: string } | null;
+  dismissSourceWarning: () => void;
   /** V6b: give the notice from the experimental workspace, with its kind and the operation it belongs to. */
   notify: (text: string, kind?: NoticeKind, subject?: string) => void;
   selected: string | null; // contract component id
@@ -425,6 +441,14 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
   }, []);
   const dismissNotice = useCallback(() => setNotice(null), [setNotice]);
   const notify = useCallback((text: string, kind?: NoticeKind, subject?: string) => setNotice(text, kind, subject), [setNotice]);
+  // A1, C-A1-2: the experimental build's standing provenance warning (see `sourceWarning` above).
+  const [sourceWarning, setSourceWarning] = useState<{ id: number; text: string } | null>(null);
+  const sourceWarnings = useRef(0);
+  const raiseSourceWarning = useCallback(() => {
+    sourceWarnings.current += 1;
+    setSourceWarning({ id: sourceWarnings.current, text: SOURCE_NOT_RETAINED });
+  }, []);
+  const dismissSourceWarning = useCallback(() => setSourceWarning(null), []);
   const setProjectNotice = setNotice;
   const [selected, setSelected] = useState<string | null>(null);
   const [extraSurfaces, setExtraSurfaces] = useState<Array<{ name: string; surface: unknown }>>([]);
@@ -874,7 +898,8 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
       onSaved: (value: V) => void;
       judge: (persisted: ConnectPayload) => Verdict;
       adopt: (persisted: ConnectPayload) => void;
-      onConfirmed?: () => void | Promise<void>;
+      /** Returns what the confirmation adds, if anything (A1, C-A1-2: the source record was not kept). */
+      onConfirmed?: () => void | string | Promise<void | string>;
     }): Promise<SaveOutcome> => {
       if (unconfirmedRef.current) {
         return { saved: false, reason: "failed", message: `saves are paused until Composer checks whether ${unconfirmedRef.current.label} was saved` };
@@ -1308,8 +1333,11 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
       unconfirmedRef.current = null;
       setUnconfirmed(null);
       if (found === "saved") {
-        await pending.onConfirmed?.();
-        setNotice(`Checked: ${pending.label} was saved.`, "confirmation");
+        // A1, C-A1-2: what the save's own confirmation would have added (that the source record was not kept) is said
+        // with the check, not replaced by it. The experimental build keeps it in its standing warning instead.
+        const note = await pending.onConfirmed?.();
+        const added = typeof note === "string" && note && process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL !== "1" ? ` ${note}` : "";
+        setNotice(`Checked: ${pending.label} was saved.${added}`, "confirmation");
       } else if (found === "not-saved") {
         setNotice(`Checked: ${pending.label} was not saved, and it can no longer be applied. Nothing changed in the project; you can try again.`);
       } else {
@@ -1505,6 +1533,8 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
     buildStream.current = null;
     setBuildTurns([]);
     setBuildBusy(false);
+    // A1, C-A1-2: the provenance warning belongs to the project its save was made in.
+    setSourceWarning(null);
     // A composition belongs to the project it was planned in — every caller of
     // this is a project transition (open, close, connect, import).
     setFlowComposition(EMPTY_FLOW_COMPOSITION);
@@ -1825,7 +1855,8 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
         }
         const root = turn.replayOf ?? turn.replayAncestor;
         const recorded = (savedId: string) =>
-          acceptedExampleEntry({ id: savedId, intent: turn.intent, thread, surface: turn.progress.surface, ...(root ? { root } : {}) });
+          // A1: a kept demo replay records its example as an `x-source` record, naming this project's design system.
+          acceptedExampleEntry({ id: savedId, intent: turn.intent, thread, surface: turn.progress.surface, ...(root ? { root } : {}), system: sourceSystemOf(contract) });
 
         /**
          * Accept-into-step (P4 Phase B), applied INSIDE the decision lock at
@@ -1977,34 +2008,55 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
           prompt: String(sent.prompt ?? ""),
           ...(sent.description ? { description: String(sent.description) } : {}),
           surface: sent.surface,
+          // A1: the agent writes a well-formed source record as sent (apps/agent/src/project.ts exampleEntry).
+          ...(sent["x-source"] ? { "x-source": sent["x-source"] } : {}),
         };
+        // A1, the mixed-version warning: a local agent older than A1 writes the entry without the source record Composer
+        // sent, and answers without it. The screen is saved; its source information is not. Composer says both, and
+        // never retries, rewrites the file or reconstructs the record.
+        const sentSource = sent["x-source"] as unknown;
+        let sourceDropped = false;
+        const keptSource = (entry: Record<string, unknown> | undefined) =>
+          sentSource === undefined || (entry?.["x-source"] !== undefined && canonicalJson(entry["x-source"]) === canonicalJson(sentSource));
         const label = `accepting '${identity}'`;
         // V6b (L2): the experimental build's progress names the screen, not its id.
         const saying = process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? `Saving “${String(sent.name ?? identity)}”…` : `Saving: ${label}…`;
-        const finish = async (savedName: string | undefined) => {
+        const finish = async (savedName: string | undefined): Promise<string | undefined> => {
           const bound = await bindStep(identity);
+          const lost = sourceDropped;
           setBuildTurns((prev) =>
             prev.map((t) =>
-              t.id === turnId ? { ...t, accepted: identity, acceptFindings: undefined, ...(bound.stepTitle ? { acceptedIntoStep: bound.stepTitle } : {}) } : t,
+              t.id === turnId
+                ? { ...t, accepted: identity, acceptFindings: undefined, ...(bound.stepTitle ? { acceptedIntoStep: bound.stepTitle } : {}), ...(lost ? { acceptSourceLost: true } : {}) }
+                : t,
             ),
           );
-          if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && (!bound.note || bound.stepTitle)) {
+          // A1, C-A1-2: the save is said as a save, and never as a failure. That its source record was not kept is said
+          // where the designer will see it: the default build on the turn's own focused "Saved as" line and in its
+          // notice; the experimental and local-only builds in a warning that stays, whole, until dismissed, apart from
+          // the ordinary confirmation (which is a toast that leaves).
+          const experimental = process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1";
+          if (lost && experimental) raiseSourceWarning();
+          if (experimental && (!bound.note || bound.stepTitle)) {
             setNotice(`Kept “${savedName ?? identity}”${bound.stepTitle ? `, now step “${bound.stepTitle}”` : ""}. It is one of your screens now, in your repository.`, "confirmation");
-            return;
+            return lost ? SOURCE_NOT_RETAINED : undefined;
           }
           setNotice(
-            (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1"
+            (experimental
               ? `Saved “${savedName ?? identity}” to your repository — it is one of your screens now, and context the next build learns from.`
               : `Saved “${savedName ?? identity}” (${identity}) to your repository — it is one of your surfaces now, and context the next '${turn.intent}' build learns from.`) +
-              bound.note,
+              bound.note +
+              (lost && !experimental ? ` ${SOURCE_NOT_RETAINED}` : ""),
             bound.note ? undefined : "confirmation",
           );
+          return lost ? SOURCE_NOT_RETAINED : undefined;
         };
         setNotice(saying, "progress");
         const accepted = await persistThroughAgent({
           label,
           send: (opId) => agentSaveExample(projectPath, sent as never, opId),
           onSaved: (v) => {
+            sourceDropped = !keptSource(v.example as Record<string, unknown> | undefined);
             const doc = structuredClone(contractRef.current ?? contract);
             doc.examples = [...examplesOf(doc).filter((e) => e.id !== identity), (v.example ?? intended) as Record<string, unknown>];
             showConfirmed(doc, v.ledger);
@@ -2012,7 +2064,16 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
           judge: (disk) => {
             const found = examplesOf(disk.contract as Record<string, any> | null).find((e) => e.id === identity);
             if (!found) return "not-saved";
-            return canonicalJson(found) === canonicalJson(intended) ? "saved" : "changed";
+            if (canonicalJson(found) === canonicalJson(intended)) return "saved";
+            // A1: the same screen without the record Composer sent is this save, written by an agent older than A1.
+            if (sentSource !== undefined && found["x-source"] === undefined) {
+              const { "x-source": _record, ...withoutRecord } = intended;
+              if (canonicalJson(found) === canonicalJson(withoutRecord)) {
+                sourceDropped = true;
+                return "saved";
+              }
+            }
+            return "changed";
           },
           adopt: (disk) => {
             if (disk.contract) showConfirmed(disk.contract as Record<string, any>, disk.ledger);
@@ -2048,7 +2109,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
         setBusy(null);
       }
     },
-    [contract, profile, projectPath, buildTurns, recomputeEmit, mode, saveContract, activeProjectId, flows, saveFlows],
+    [contract, profile, projectPath, buildTurns, recomputeEmit, mode, saveContract, activeProjectId, flows, saveFlows, raiseSourceWarning],
   );
 
   const runEmit = useCallback(async () => {
@@ -2114,6 +2175,8 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
       noticeKind,
       noticeSubject,
       dismissNotice,
+      sourceWarning,
+      dismissSourceWarning,
       notify,
       selected,
       setSelected,
@@ -2171,7 +2234,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
       experimental,
       setExperimental,
     }),
-    [mode, agentUp, projectPath, manifest, contract, profile, ledger, rediscovery, emit, validate, busy, notice, noticeKind, noticeSubject, dismissNotice, notify, selected, connect, referenceId, loadReference, referenceExampleIds, projects, activeProject, newProject, openProject, closeProject, renameProject, duplicateProject, deleteProject, importProject, exportProject, blockProvenanceFor, openExample, exampleProject, duplicateExample, discover, rediscover, saveContract, unconfirmed, checkSavedState, saveProfile, resolveDeletion, resolveConflict, clearTombstone, acceptFreshFact, runEmit, runValidate, flows, saveFlows, buildTurns, buildBusy, buildModels, selectableModels, generationAvailability, activeModel, setActiveModel, providerConfig, storedProviders, openaiKey, configureLocalProvider, readiness, runBuild, acceptBuildTurn, clearBuildThread, flowComposition, experimental, setExperimental],
+    [mode, agentUp, projectPath, manifest, contract, profile, ledger, rediscovery, emit, validate, busy, notice, noticeKind, noticeSubject, dismissNotice, sourceWarning, dismissSourceWarning, notify, selected, connect, referenceId, loadReference, referenceExampleIds, projects, activeProject, newProject, openProject, closeProject, renameProject, duplicateProject, deleteProject, importProject, exportProject, blockProvenanceFor, openExample, exampleProject, duplicateExample, discover, rediscover, saveContract, unconfirmed, checkSavedState, saveProfile, resolveDeletion, resolveConflict, clearTombstone, acceptFreshFact, runEmit, runValidate, flows, saveFlows, buildTurns, buildBusy, buildModels, selectableModels, generationAvailability, activeModel, setActiveModel, providerConfig, storedProviders, openaiKey, configureLocalProvider, readiness, runBuild, acceptBuildTurn, clearBuildThread, flowComposition, experimental, setExperimental],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

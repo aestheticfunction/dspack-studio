@@ -105,3 +105,47 @@ describe("project export — optional blockProvenance field on version 0.1 (Phas
     expect(result).not.toHaveProperty("blockProvenance");
   });
 });
+
+describe("A1, test 6: export and import keep every source record byte for byte", () => {
+  // Written as literals, not through composer-core's writers, so this guards the file format itself.
+  const base = (shadcnContract as unknown as { examples: Array<Record<string, unknown>> }).examples;
+  const expense = base.find((e) => e.id === "ex.expense-report-form")!;
+  const system = { name: "shadcn/ui", version: (shadcnContract as unknown as { version: string }).version };
+  const copy = {
+    id: "ex.chat-1",
+    intent: expense.intent,
+    name: "Expense report form 2",
+    prompt: expense.prompt,
+    surface: expense.surface,
+    "x-source": { kind: "example-copy", example: { id: "ex.expense-report-form", name: expense.name }, system },
+  };
+  const replay = {
+    id: "ex.chat-2",
+    intent: expense.intent,
+    name: "Expense report form (demo replay)",
+    prompt: "an expense form",
+    surface: expense.surface,
+    "x-source": { kind: "example-replay", example: { id: "ex.expense-report-form", name: expense.name }, system },
+  };
+  const legacy = {
+    id: "ex.chat-3",
+    intent: expense.intent,
+    name: "Expense report form (demo replay)",
+    prompt: "an expense form",
+    description: "Saved from a demo replay of ex.expense-report-form. It was not generated from a request.",
+    surface: expense.surface,
+  };
+
+  it("round-trips a copy, a kept replay and a legacy entry unchanged", () => {
+    const examples = [...base, copy, replay, legacy];
+    const contract = { ...(shadcnContract as unknown as Record<string, unknown>), examples };
+    const text = JSON.stringify(buildProjectExport({ ...baseInput, vocab: { ...vocab, contract } }));
+    const result = parseProjectImport(text);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    const imported = (result.vocab.contract as { examples: Array<Record<string, unknown>> }).examples;
+    for (const entry of [copy, replay, legacy]) {
+      expect(JSON.stringify(imported.find((e) => e.id === entry.id))).toBe(JSON.stringify(entry));
+    }
+  });
+});

@@ -1,0 +1,29 @@
+// P13: after a connected Keep in the DEFAULT build, is the notice that carries the warning inside the window?
+// Real agent on 8787 (label given). Sizes: 1440x900, 1280x720, 390x844. Reports the notice's position, the page's
+// scroll offset, and what is in view. Also scrolls to the top to show the notice is there. Scripted mode only.
+// Usage: [BUILD=def|defprev] node p13-notice-in-view.cjs <label of the agent on 8787>
+const { open, text, W } = require('./lib.cjs'); const fs = require('fs'); const os = require('os'); const path = require('path');
+const label = process.argv[2] || '?'; const BUILD = process.env.BUILD || 'def'; const NAME = BUILD === 'def' ? '0256a79' : '14af99f';
+(async () => {
+  for (const [w, h] of [[1440, 900], [1280, 720], [390, 844]]) {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'a1-c1-view-')); fs.cpSync(W + '/demo-project', root, { recursive: true });
+    const s = await open({ build: BUILD, dismiss: false, w, h }); const { page, T } = s; page.setDefaultTimeout(20000);
+    try {
+      if (w < 700 && await T('nav-toggle').count()) await T('nav-toggle').click().catch(() => {});
+      await T('nav-projects').click(); await T('new-source-connect').click(); await T('new-project-connect').click();
+      await T('project-path').fill(root); await T('connect').click(); await T('notice').filter({ hasText: 'Connected to' }).waitFor();
+      await T('nav-build').click(); await T('build-prompt').waitFor();
+      const turn = async (n, words, refine) => { await T('build-prompt').fill(words); await T(refine ? 'build-refine' : 'build-run').click(); await page.waitForFunction((n) => /Follows your design-system rules/.test(document.querySelector(`[data-testid=build-gate-summary-${n}]`)?.textContent ?? ''), n, { timeout: 40000 }); };
+      await turn(1, 'a deployment status screen', false); await turn(2, 'make the title clearer', true);
+      await T('build-accept-2').scrollIntoViewIfNeeded(); await T('build-accept-2').click(); await T('build-accepted-2').waitFor(); await page.waitForTimeout(1200);
+      const m = await page.evaluate(() => { const box = (id) => { const el = document.querySelector(`[data-testid=${id}]`); if (!el) return null; const r = el.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), inView: r.bottom > 0 && r.top < innerHeight, words: (el.textContent || '').replace(/\s+/g, ' ').trim() }; }; return { scrollY: Math.round(scrollY), page: document.documentElement.scrollHeight, vh: innerHeight, notice: box('notice'), accepted: box('build-accepted-2'), focus: document.activeElement?.getAttribute('data-testid') || document.activeElement?.tagName }; });
+      console.log(`\n== ${w}x${h}, default build ${NAME}, agent of ${label}`);
+      console.log(`   page scrolled ${m.scrollY} px of ${m.page} (window ${m.vh}); focus on ${m.focus}`);
+      console.log(`   the notice: top ${m.notice?.top}, bottom ${m.notice?.bottom}; inside the window: ${m.notice?.inView}; carries the warning: ${/did not retain/.test(m.notice?.words ?? '')}`);
+      console.log(`   the turn's own line: top ${m.accepted?.top}; inside the window: ${m.accepted?.inView}; carries the warning: ${/did not retain/.test(m.accepted?.words ?? '')}\n      “${m.accepted?.words.slice(0, 140)}”`);
+      await s.shot(`p13-${NAME}-${w}x${h}-after-keep.png`);
+      await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300); await s.shot(`p13-${NAME}-${w}x${h}-scrolled-to-top.png`);
+    } catch (e) { console.log(`\n== ${w}x${h}\n   ERR`, String(e.stack || e).slice(0, 500)); try { await s.shot('p13-error-' + w + '.png'); } catch {} }
+    await s.close(); fs.rmSync(root, { recursive: true, force: true });
+  }
+})();

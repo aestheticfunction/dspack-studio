@@ -1,0 +1,11 @@
+== skip, fixme, only or retries added in test files e3160cf..14af99f
+none
+== removed lines in existing test files
+131	1	apps/agent/src/project.test.ts
+44	0	apps/composer/app/project-portability.test.ts
+8	2	e2e/composer-build.spec.ts
+7	4	e2e/composer-prod-smoke.spec.ts
+6	2	e2e/composer-v6b.spec.ts
+12	1	packages/composer-core/src/composer-core.test.ts
+== test titles removed (lines starting with - that declare a test)
+none

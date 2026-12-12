@@ -1,0 +1,336 @@
+# Composer after V6: the functional roadmap to Pilot A
+
+**The authoritative roadmap.** Written at the V6 closure (`main` at `e3160cf`) and **adopted by the owner at the
+functional planning checkpoint (`cbe32c7`)**, with decisions FR-1 to FR-6 approved (section 7.1). Each step still
+begins only with its own authorization; A1 is the only step authorized so far.
+
+This page **replaces** the two earlier versions of the roadmap:
+
+- [../v4/ROADMAP.md](../v4/ROADMAP.md) on `main`, written at the C5 checkpoint, before V5;
+- the three-track version on the C5c planning pull request (#176, branch `claude/c5c-note`), written after V5.
+
+The three-track structure the owner accepted in principle ([../v6/ACCEPTANCE.md](../v6/ACCEPTANCE.md), section 6)
+carries over, with its decisions R-3 (three tracks after V6), R-4 (no visual milestone without evidence from users)
+and R-7 (C5c is not a Pilot A prerequisite). R-5, which named Pilot A's prerequisites as that page's A1 to A4, is
+replaced by Track A below (decision FR-2); R-6, F2 running beside V6, is moot now that V6 is closed. What is new is
+Track A's content: four prerequisites the earlier version did not have, and a sequence for them. #176 keeps its C5c design note; its copy of
+the roadmap is superseded by this page and should be dropped when #176 is next updated.
+
+The owner's direction for this page:
+
+- **V6 was the final major visual milestone.** Visual changes from here are driven by functional requirements or by
+  what actual users show; no V7 is proposed.
+- **Priorities, in order:** structured provenance; F2 and renderer fidelity; screen-to-composition conversion; save and
+  restore; appropriate model access; Safari, VoiceOver and real iOS verification; Pilot A.
+- **An own project's Playground and Agents is now a product requirement** (the final V6 review's N-9), evaluated
+  alongside the conversion ([PROJECT-AGENTS.md](PROJECT-AGENTS.md)).
+- **Pilot A is designer evaluation; Pilot B is live agent consumption and publication.** Pilot A does not depend on the
+  whole catalog, portability or live-agent programmes, and does not pull Pilot B into it.
+- **C5c, catalog expansion, DSPack portability, design-system repository import and live-agent publication stay
+  visible** in their own tracks.
+
+---
+
+## 1. Where things stand
+
+| What | Status | Record |
+|---|---|---|
+| **The visual programme, V1 to V6** | **Closed.** V6 merged at `e3160cf` and verified in production | [../v6/V6-CLOSURE.md](../v6/V6-CLOSURE.md) |
+| Rendering fidelity so far | The layer order (#173), F1's containment (#177) and the dialog drawing (#178) are in production. V6 closed with today's shadcn/ui buttons, because F2 was not run beside it | [../f2/F2.md](../f2/F2.md), section 9 |
+| **F2**, button emphasis | Technical design written; **awaiting the owner's approval** (F2-T1 to F2-T6). Changes production | [../f2/F2.md](../f2/F2.md) |
+| **Structured provenance** (`x-source`) | **Approved in direction** at V6b's review; scope written now | [STRUCTURED-PROVENANCE.md](STRUCTURED-PROVENANCE.md) |
+| **The conversion** | **Accepted as rules**, with the V5 review's seven amendments. Not built | [../v5/CONVERSION.md](../v5/CONVERSION.md) |
+| **An own project's Playground and Agents** | **A product requirement** from this checkpoint; assessed now | [PROJECT-AGENTS.md](PROJECT-AGENTS.md) |
+| **Pilot A's save and restore** | A bounded plan; its four decisions (PA-1 to PA-4) not yet taken | [../pilot-a/SAVE-AND-RESTORE.md](../pilot-a/SAVE-AND-RESTORE.md) |
+| **C5c**, collected values | Design note, revised for P1 to P4; **planning only**, on #176, awaiting architectural acceptance | #176, `c5c/C5C.md` |
+| Manual verification | Safari, VoiceOver and iOS scripts written; **none has been run** | [../v6/V6-SAFARI.md](../v6/V6-SAFARI.md), [../v6/V6-VOICEOVER.md](../v6/V6-VOICEOVER.md) |
+| The live-agent work so far | The local authority (S1 to S3), the local runner and the connected Agents view: synthetic and local; no authority deployed | [../PUBLICATION.md](../PUBLICATION.md) |
+
+### 1.1 What reviewing the plans against the integrated code found
+
+Three things the earlier roadmap did not account for. Each was read in the code at `e3160cf`, not inferred.
+
+1. **A converted composition cannot yet be given data.** The conversion makes a draft whose `data` is empty, and its
+   report tells the designer to "bind it to data in the template" ([../v5/CONVERSION.md](../v5/CONVERSION.md),
+   section 3). But nothing in Compositions declares a new data field: the template editor binds text to fields already
+   declared (`fieldsInScope`, `template-editing.ts`), and the example form "never adds a field that is not declared"
+   (`data-form.tsx`). Fields come only from a block's promotion or a blank composition's one `title`. So the step the
+   report sends a designer to is a dead end, and an agent has nothing to "populate". This is the missing
+   **typed-bindings** step on the display side, and it is added to Track A as A4.
+2. **An own project has no agent view at all.** The Agents and Playground destinations, discovery and resolution are
+   gated to the Sample (`isSample`, `workspace/library.tsx`), though discovery itself is context-generic
+   (`workspace/discovery.ts`) and each project already has its own device authority and approvals. Added as A5.
+3. **The provenance helpers now meet a copy they were not written for.** Make it my screen (V6b) stores a copy of an
+   example as if it were a kept replay. Beyond the four issues V6b recorded, reading the code shows a fifth: a demo
+   replay plays the *last* example of a purpose (`scriptedReplaySource`), which after Make it my screen is the copy,
+   and then names the *original* example as what it replayed. If the copy has been changed since, the replay is
+   mislabelled. Not yet reproduced in a browser; the provenance scope makes it a failing-first test.
+
+---
+
+## 2. Track A: Pilot A, the design tool
+
+### 2.1 The sequence
+
+| # | Step | What it delivers | Depends on | Production | Planned in |
+|---|---|---|---|---|---|
+| **A1** | **Structured provenance** | `x-source` on example entries: copies and kept replays told apart, the source kept through every writer, unchanged copies not sent twice as model context | Nothing new | **Yes, small**: shared `composer-core` and the agent change what a kept replay stores; nothing visible changes in the default build (decision SP-1), apart from problem 5's correction | [STRUCTURED-PROVENANCE.md](STRUCTURED-PROVENANCE.md); as built, [A1.md](A1.md) |
+| **A2** | **F2, button emphasis**, and the renderer fidelity it carries | Six variants, declared destructive confirms, triggers' own emphasis, visible focus; one emitter release and its toolchain transition | The owner's approval of the design and the emitter release; **the authority's toolchain pin named in its authorization** (F2-T3) | **Yes.** The default build's shadcn/ui buttons change | [../f2/F2.md](../f2/F2.md); implementation plan, [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), with the Badge correction as A2-0, its own production PR before F2 (decision F2-B, decided) |
+| **A3** | **The screen-to-composition conversion**, first cut | "Make a composition from this screen…" in a screen's Reuse section, with its honest report and device provenance record | A1 (a copied example's source is read through it); A2 (the rendering it converts, and the release difference it is tested against) | No. Experimental | [../v5/CONVERSION.md](../v5/CONVERSION.md) |
+| **A4** | **Data fields in compositions** (new) | Declare a typed data field on a draft, bind text to it, give the example data a value; so a converted composition can be filled by an agent | A3 (its main source of drafts with no data). Useful without it for blank compositions | No. Experimental | Section 2.3 |
+| **A5** | **An own project's Agents view** (new; N-9) | The smallest credible version: what an agent could use now and why not, and "Try it as an agent would" on one composition, simulated on this device | A3 and A4 for its value; the existing discovery, eligibility and governed host | No. Experimental | [PROJECT-AGENTS.md](PROJECT-AGENTS.md), option P1 |
+| *(candidate)* | **P4, model-driven selection and filling** | A model chooses and fills one eligible composition from a designer's request, simulated on this device: eligible exact versions only, validated declared data, the governed host; nothing published or executed, no tools, no commitments | A5 (P1); A7's model-access decision (FR-7) | No. Experimental | Section 7.3. **Not authorized and not yet a prerequisite**: evaluated after A5 and A7, then decided |
+| **A6** | **Save and restore** a project with its compositions | One additive `compositions` section on format 0.1; restore as a new project; no approval transferred | A1 and A3 (their provenance travels as provenance); A2 (a real release difference to test). **A6a**, the default build's "this file has compositions" notice, ships one release earlier | **A6a: yes, small** | [../pilot-a/SAVE-AND-RESTORE.md](../pilot-a/SAVE-AND-RESTORE.md) |
+| **A7** | **Model access for Pilot A** | The owner's decision on how participants reach a model (section 2.4); implementation only if the chosen option needs it | Nothing in A1 to A6 waits for it | Depends on the option | Section 2.4 |
+| **A8** | **Readiness verification on real devices** | The Safari script in Safari on macOS, the VoiceOver script with VoiceOver, the iOS section on a real iPhone, each recorded by a person; the storage observations recorded over days | A1 to A6 built, so the checks cover what participants will use | No | The two scripts |
+| **A9** | **Pilot A** | Designer evaluation | A1 to A8; the owner's decisions on activation (where the experimental workspace is reachable) and participants | Yes, in whatever form activation takes | Section 5 |
+
+**Order and why.**
+
+- **A1 first.** It is the smallest, and both A3 and A6 read what it stores: the conversion's record names the screen's
+  source, and save and restore carries it. It also fixes a correctness gap V6 opened (section 1.1, item 3) while the
+  number of stored copies is still small.
+- **A2 next, and its design can be approved now.** It is the one large production change on the track, and
+  [../v5/CONVERSION.md](../v5/CONVERSION.md) places the conversion after it so drafts are made from screens drawn as
+  the design system intends. A1 and A2 touch different code (A1: `composer-core/src/build.ts`, the agent's example
+  writer, the experimental Inspector; A2: the emitter, the shadcn/ui contract and profile, the renderers, the
+  toolchain pins), so A2's emitter release can be prepared while A1 is in review. They merge one at a time.
+- **A3 then A4, back to back.** The conversion is central to the product proposition; data fields make its
+  authoring-needed path completable. Pilot A needs both.
+- **A5 after A4.** It can be built earlier, but until a designer can convert a screen and give it data, there is little
+  of their own for an agent to use.
+- **A6 last of the building steps**, as its plan says, with A6a one release before it.
+
+### 2.2 What changed from the earlier Track A
+
+| Earlier (#176's roadmap) | Now | Why |
+|---|---|---|
+| A1 F2 | A2 | Structured provenance goes first (owner's priority order) |
+| A2 Conversion | A3, followed by A4 | Section 1.1, item 1 |
+| A3 Save and restore | A6 | Unchanged in content; it now also carries A1's provenance |
+| A4 The screen-reader pass (B5), two screen readers | A8, real Safari, VoiceOver and iOS | The owner's readiness requirements after V6. A second screen reader (NVDA on Windows) is added only if participants will use Windows (decision FR-8) |
+| A5 Pilot A | A9 | |
+| (none) | A1 structured provenance; A4 data fields; A5 an own project's Agents; A7 model access | Owner's priorities after V6, and section 1.1 |
+
+### 2.3 A4, data fields: the bounded scope
+
+Not designed in detail here; this is the scope the owner would authorize.
+
+- **In:** on a draft composition, "Add a data field…" with a name and a type: text, number, true or false, and a list
+  of items with text and number fields (the shape the Sample's own compositions use). The field appears in the
+  template editor's existing "Add a field" list and in the existing example-data form. Removing a field that the
+  template still uses is refused, naming the uses. Every edit goes through `editComposition` and the composition's own
+  data checks (`expand.ts`), as today.
+- **And, for repeated rows:** "Repeat for each item in ‹list›" on a row, which the conversion report already promises
+  ("replace them with a list bound to data"). If this proves larger than the scalar fields, it is split out and the
+  conversion report says so in the meantime.
+- **Out:** inputs beyond text (C5c's kinds), parameters authoring beyond today's editor, data sources, and anything an
+  agent sends back (that is inputs and actions, which exist).
+- **Unchanged:** approval, the authority's pins, the confirmation registry, and approved definitions. Approved versions
+  stay immutable; fields are added to drafts.
+
+### 2.4 Model access: the options
+
+Pilot A asks whether a designer can explore screens and journeys with a model. Production has hosted generation off,
+and no paid inference is authorized. The decision is needed before A9, not before A1 to A6.
+
+| Option | What participants get | Cost and risk |
+|---|---|---|
+| **(a) No model** | Examples, journey starters and demo replays only. Build says so before anyone types | No cost. Tests reuse, not creation: the creative path's main question goes unasked |
+| **(b) The participant's own local model** | The local agent with a model on their machine (the existing Ollama path) | No paid inference. Setup is heavy for designers; quality varies by machine and model |
+| **(c) Hosted generation for the pilot's deployment only** | The existing hosted path, switched on for the experimental deployment, with a spending cap, rate limit and an end date | Paid inference, which needs explicit authorization. The production default build stays off |
+| **(d) Moderated sessions** | A facilitator's machine runs the model (b) while the participant drives | No paid inference; no unmoderated use; fewer participants |
+
+**Recommendation:** decide with the pilot's form. For moderated sessions, (d). For unmoderated participants, (c), with
+its cap and end date authorized explicitly. (a) only as the fallback the product already handles.
+
+---
+
+## 3. Track C: capabilities
+
+Unchanged in content; dependencies updated for A1 to A6. Each step is experimental first.
+
+| # | Step | Depends on | Production | Planned in |
+|---|---|---|---|---|
+| C1 | **C5c. Collected values**: booleans, choices and long text; the runtime version raised (its own toolchain transition); the shadcn/ui overlay profile | A2's emitter release (its report correction, E5); the owner's architectural decision (C5C.md, section 10) | No | #176, `c5c/C5C.md` |
+| C2 | **shadcn/ui's native controls in the default build** | C1; A8's screen-reader results | Yes | [../d13a/CATALOG.md](../d13a/CATALOG.md), section 2 |
+| C3 | **Astryx tranche 1**, forms and feedback (10 components) | C1, whose kinds its controls share | No | CATALOG, section 3 |
+| C4 | **DSPack portability**: the format beyond Pilot A's copy, its import report and compatibility policy | C1; **A6**, which it extends; **A1**, whose `x-source` shape it either adopts or versions | Experimental first | [../d13a/PORTABILITY.md](../d13a/PORTABILITY.md) |
+| C5 | **shadcn/ui group B**, then **Astryx tranche 2**, then **shadcn/ui group C**; native Tabs where its renderer is scheduled | C2 and C3 | Experimental first, each | CATALOG; [../v6/V6c-COVERAGE.md](../v6/V6c-COVERAGE.md) is the baseline |
+| C6 | **Importing a design-system repository** | C4; V6's Design system (its home); a renderer strategy for a system Composer has no renderers for | No | [../PLAN.md](../PLAN.md) |
+
+The coverage carry-forwards the owner set at V6c's integration stay here: valid reference specimens for Astryx
+Dialog's Standard and Fullscreen treatments, Badge's variants drawn correctly (with A2), native rendering and
+interactive capability, and broader upstream inventory. No validation is relaxed to make a specimen available.
+
+**Order within the track:** C1, then C2 and C3 in either order, then C4, C5 and C6. Pilot A's evidence may reorder C3 to
+C6.
+
+## 4. Track B: live agents and Pilot B
+
+| # | Step | Depends on | Production | Planned in |
+|---|---|---|---|---|
+| B0 | **Designer-authored agent tasks** (new): a task over a project's own compositions, with its steps, tools, conditions and its one consequential action, so an agent can act across several compositions in a designer's project | A5, which it extends from one composition to a task; C1 for any non-text input in a task | No | A design note when authorized ([PROJECT-AGENTS.md](PROJECT-AGENTS.md), option P3) |
+| B1 | **Live agent consumption and publication** through a deployed authority | An authority deployment decision, **not authorized**; C1; reviewed confirmation contracts for any consequential step | Yes. The first step that deploys an authority | [../PUBLICATION.md](../PUBLICATION.md) |
+| B2 | **Pilot B** | A9; B1; its own deployment and release decision | Yes | Section 5 |
+
+Pilot A shows what an agent *would* do with a designer's own composition, on their device (A5). It does not show an
+agent completing a task with tools and a consequential commitment in their project (B0), or any agent outside the
+page using it (B1). Those stay in Track B.
+
+---
+
+## 5. The pilots
+
+- **Pilot A** asks whether a design-system team can explore screens and journeys, turn a screen into a reusable
+  composition, give it data and actions, approve it on their device, and understand what an agent would do with it and
+  why it is or is not available, all in their own project.
+- **Pilot B** asks whether an agent, through a deployed authority, correctly uses an approved composition.
+- Participant recruitment and public activation stay outside this work until the owner authorizes them.
+
+## 6. The dependencies, drawn
+
+A solid arrow is a dependency; a dotted arrow is an order chosen, not a dependency.
+
+```mermaid
+flowchart LR
+  V6["V6 · done"] --> A1["A1 · Structured provenance"]
+  A1 --> A3["A3 · Conversion"]
+  A2["A2 · F2"] --> A3
+  A3 --> A4["A4 · Data fields"]
+  A4 --> A5["A5 · Own project's Agents"]
+  A5 -.-> P4["P4 · Model-driven simulation (candidate)"]
+  A7 -.-> P4
+  A1 --> A6["A6 · Save and restore"]
+  A2 --> A6
+  A3 --> A6
+  A6a["A6a · Default build's notice"] --> A6
+  A5 --> A8["A8 · Safari, VoiceOver, iOS"]
+  A6 --> A8
+  A7["A7 · Model access decision"] --> A9["A9 · Pilot A"]
+  A8 --> A9
+  A1 -.-> A2
+  A2 --> C1["C1 · C5c"]
+  C1 --> C2["C2 · Native controls in production"]
+  A8 --> C2
+  C1 --> C3["C3 · Astryx tranche 1"]
+  C1 --> C4["C4 · DSPack portability"]
+  A6 --> C4
+  C2 --> C5["C5 · Group B, tranche 2, group C"]
+  C3 --> C5
+  C4 --> C6["C6 · Repository import"]
+  A5 --> B0["B0 · Designer-authored tasks"]
+  C1 --> B1["B1 · Live agents"]
+  B0 -.-> B1
+  A9 --> B2["B2 · Pilot B"]
+  B1 --> B2
+  A9 -.-> C3
+```
+
+## 7. Decisions for this checkpoint
+
+**Taken at the checkpoint** (section 7.1 records how):
+
+| # | Decision | Recommendation |
+|---|---|---|
+| FR-1 | Adopt this page as the roadmap, replacing [../v4/ROADMAP.md](../v4/ROADMAP.md) and #176's copy; #176 keeps only its C5c note | Adopt |
+| FR-2 | Track A's sequence, A1 to A9 (section 2.1) | Adopt |
+| FR-3 | Authorize **A1, structured provenance**, within [STRUCTURED-PROVENANCE.md](STRUCTURED-PROVENANCE.md), with its decisions SP-1 to SP-6 | Authorize |
+| FR-4 | Approve **F2's design** (F2-T1, F2-T4, F2-T5, F2-T6) now, so its implementation plan can be prepared during A1's review; authorize its implementation, the emitter release (F2-T2) and the authority's pin (F2-T3) separately, after A1 is accepted | Approve the design now; implementation after A1 |
+| FR-5 | Add **A4, data fields**, to Pilot A's prerequisites, within section 2.3 | Add |
+| FR-6 | Adopt **option P1** as the scope of an own project's Agents for Pilot A (A5), with decisions PG-1 to PG-5 in [PROJECT-AGENTS.md](PROJECT-AGENTS.md); P3 goes to Track B as B0 | Adopt |
+
+### 7.1 The owner's decisions at the functional planning checkpoint
+
+The owner accepted the formal V6 closure at `e3160cf` and this planning at `cbe32c7`, and approved FR-1 to FR-6 with
+these clarifications:
+
+| # | Decision | As approved |
+|---|---|---|
+| FR-1 | The roadmap | **Adopted.** This page is authoritative; [../v4/ROADMAP.md](../v4/ROADMAP.md) is superseded; #176 stays the C5c planning pull request |
+| FR-2 | The sequence | **A1 to A9 adopted** |
+| FR-3 | A1, structured provenance | **Authorized** within [STRUCTURED-PROVENANCE.md](STRUCTURED-PROVENANCE.md), SP-1 to SP-6, **including SP-1's bounded production storage and model-context changes**. No specification release, emitter release, toolchain pin change, authority deployment or approval transition. If A1 would need a compositions runtime-version change under the governance identity rules, it stops and reports. Further requirements: section 7.2 |
+| FR-4 | F2's design | **F2-T1, T4, T5 and T6 approved**: one coherent button-emphasis change set; six source-faithful variants; explicitly declared destructive confirmations; a distinct link treatment; visible focus; backwards rendering compatibility; explicit re-check and reapproval, never a silent approval migration; separate F2 and C5c toolchain transitions; `block-bench` on its existing emitter boundary. The emitter changes E1 to E7 stay together. **F2's implementation, the emitter release (F2-T2) and the authority's toolchain pin (F2-T3) need their own authorization after A1's acceptance.** Its implementation plan may be prepared during A1's review; nothing is modified or released before that authorization. The Badge fidelity finding stays with the renderer work, with an assessment of whether it belongs in F2's scope or a later catalog correction |
+| FR-5 | A4, data field authoring | **Added as a Pilot A prerequisite**, within section 2.3. A3 and A4 stay separate authorizations, but **their experience and acceptance criteria are designed together**: A3's specification accounts for A4's declarations and bindings, so a converted draft never leads to another dead end. Typed display data stays separate from C5c's collected input values; draft edits stay distinct from immutable approved versions |
+| FR-6 | An own project's Agents | **P1 and PG-1 to PG-5 adopted** as the minimum for Pilot A. No task, tool, confirmation requirement or task readiness is fabricated to expose a Playground. **P4 stays an explicit product decision** (section 7.3), not deferred to Pilot B by default |
+
+### 7.2 A1's further requirements
+
+- Keep four kinds apart: an intentional example copy, a kept replay, ordinary new work, and legacy provenance of
+  unknown kind. The source record stays independent of approval, eligibility, publication and execution.
+- Verify every reader and writer: Make it my screen; Build's Keep, browser and connected; the agent's example writer
+  and its retry comparison; whole-document saves; the older surface editor; browser storage; export and import; and
+  older readers and writers. Strict validation on write, tolerant reading. Legacy records are never rewritten and
+  their kind is never guessed. Where an older writer cannot keep the extension, the actual loss path is documented,
+  exercised with a representative older build where practical.
+- Reproduce problem 5 before correcting it, and check that no other route replays a changed designer screen under the
+  example's identity: an edited structured copy, an edited kept replay, legacy provenance, an ordinary duplicate, a
+  renamed or removed source, and several replay generations. Provenance never implies that current content equals
+  its source. SP-5 and SP-6 are reviewed against this; any adjustment is the smallest necessary, with no unrestricted
+  third kind and no version history.
+- Model context: the bounded de-duplication rule, shown on canonical comparison, missing sources, mismatched purposes,
+  legacy records and ordering; differences in prompt or description that affect an example's instructional value are
+  kept; surface equality is not claimed as broader equivalence. Measured on the existing synthetic fixture.
+- Delivery: a draft pull request with exact-head CI, then a stop for focused independent acceptance before merging,
+  because A1 changes shared writers and stored project data.
+
+### 7.3 P4, model-driven selection and filling: an open product decision
+
+P1 shows governed discovery, the designer's own choice, declared data and rendering. P4 could show a model choosing
+and filling an eligible composition from a designer's request, which may be the stronger demonstration of what
+Composer is for. The owner keeps it as a candidate enhancement **before Pilot A**, to be evaluated after P1 and the
+model-access decision (FR-7), as a bounded, non-consequential, single-composition simulation: eligible exact versions
+only, validated declared data, the existing governed host; nothing published or executed, no tools, no commitments.
+P1 never implies autonomous selection. P4 is not authorized and not yet a Pilot A prerequisite. The full project
+Playground and designer-authored tasks stay in Track B (B0).
+
+### 7.4 The owner's decisions at A1's provisional acceptance
+
+A1 was provisionally accepted at `14af99f`, subject to focused independent acceptance, and is not merged before it.
+
+| | Decision |
+|---|---|
+| A-1 | **Retained** for unchanged scripted replays: no stacked "(demo replay)" suffixes and no other change to the default build's experience. **Its scope goes to the independent review:** the exception must cover the actual scripted transformation (the first text node, or the top-level `id` of a surface with no text), not any designer text that ends in " (refined)" or " (refined N)". No correction is pushed before the reviewer establishes whether this is a real attribution defect |
+| A-2 | **Accepted**: model context leaves out an example only when its few-shot pair is exactly its source's |
+| Older writers | The documented limitations, and no automatic legacy migration, **accepted** |
+| F2 | Its implementation plan is prepared during the review ([../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md)). Nothing implemented, released, changed in the contracts or moved in the authority's pins |
+| P4 | Stays visible here (section 7.3, and its candidate row in section 2.1) |
+
+### 7.5 The owner's decisions on the independent review of A1
+
+The independent review at `10de1f1` ([../a1-review/REVIEW.md](../a1-review/REVIEW.md)) was **accepted, subject to
+closing C-A1-1**. It confirms the architecture, the structured record, model-context deduplication, the compatibility
+boundaries and governance isolation; those are not reopened.
+
+| | Decision |
+|---|---|
+| C-A1-1 | **The narrowed comparison is authorized** and is built on #186 ([A1.md](A1.md), section 14): the scripted marker is ignored only on the first text node, by the same depth-first walk scripted refinement uses, and the top-level `id` only when the surface has no text node. Everything else is compared exactly. The walk is shared by the browser, the agent and the comparison. The ambiguity when a designer writes, removes or renumbers a marker at exactly that place is **accepted**; no digest, ancestry, version history or new record shape |
+| Source claim | The record is a source claim, not a verified editing history |
+| Model context | Stays strictly exact; no marker normalization |
+| Mixed versions | **Authorized** as a bounded production-facing correction under A1: when a connected agent saves a screen but does not keep its source record, Composer says the screen was saved and the source information was not kept. No retry, rewrite or reconstruction. Updating the agent preserves future records; it does not recover lost ones |
+| F2-B | **Decided: Badge is corrected in its own small production PR, A2-0, before F2.** It restores the four declared treatments from the design system's own visual semantics, with no catalog, emitter or governance change. Before implementing it: confirm the effect on governed confirmation surfaces and any renderer-review requirement, and keep before-and-after evidence of the eight Badges in the four packaged examples. **Not started**; neither A2-0 nor F2 starts during A1's correction |
+| F2 | Its plan is accepted in direction. Its implementation, the emitter release and the authority's pin change still need their own authorization |
+| A3 to A5, P4 | The differentiator demonstration is evaluated as one designer-to-agent experience: conversion, data fields, own-project Agents, and possibly P4. P4 is **not** authorized and **not yet** a Pilot A prerequisite |
+
+**Needed later**, before the step named:
+
+| # | Decision | Before |
+|---|---|---|
+| FR-7 | Model access for Pilot A (section 2.4) | A9; and before P4 is evaluated (section 7.3) |
+| FR-8 | Who runs the Safari, VoiceOver and iOS scripts, on which devices; and whether participants will use Windows, which would add NVDA | A8 |
+| PA-1 to PA-4 | Save and restore's own decisions ([../pilot-a/SAVE-AND-RESTORE.md](../pilot-a/SAVE-AND-RESTORE.md), section 7) | A6 |
+| C5c-D1 to D12 | C5c's architectural decisions (#176) | C1; **not** Pilot A |
+| — | Activation (where the experimental workspace is reachable) and participants | A9 |
+| — | An authority deployment | B1 |
+
+## 8. Unchanged boundaries
+
+- The experimental, default and local artifacts stay separate; the default build changes only in a step marked
+  "Production: yes", each with a post-merge production check.
+- Hosted AI stays off in production; no paid inference until FR-7 authorizes it, if it does.
+- No authority is deployed; no participants are recruited; no public activation.
+- No device export, restore or conversion transfers approval or publication status, now or later.
+- Provenance is information, never approval standing.
+- No change to the authority, the runner, the contract, the emitter, the protocol baselines or the confirmation
+  registry unless a step's own authorization names it. A2 is the first step whose authorization must name the
+  authority's toolchain pin.

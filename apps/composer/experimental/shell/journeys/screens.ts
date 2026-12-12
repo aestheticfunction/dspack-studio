@@ -8,7 +8,7 @@
  * condition V3): a control drawn as one is a disabled sketch, so it is never offered as what moves a step on.
  */
 import { useMemo } from "react";
-import { intentLabel } from "@dspack-studio/composer-core";
+import { exampleSourceOf, intentLabel, type ExampleSourceRead } from "@dspack-studio/composer-core";
 import { useComposer } from "../../../app/state";
 import { wireframedNames } from "../../workspace/registries";
 import { drawScreen, type Drawn } from "./canvas";
@@ -23,6 +23,8 @@ export interface Screen {
   surface: unknown;
   /** One of the design system's own examples, not a kept screen. */
   reference: boolean;
+  /** A1: where a kept screen came from (its `x-source` record, or the sentence kept before A1); null for none. */
+  source?: ExampleSourceRead | null;
   drawn: Drawn;
   /** The component names drawn as a wireframe here, for the project's registry: none of their controls can be pressed. */
   wireframed: ReadonlySet<string>;
@@ -38,7 +40,7 @@ export interface Screens {
 
 const NONE: ReadonlySet<string> = new Set();
 
-type Example = { id: string; name?: unknown; intent?: unknown; prompt?: unknown; description?: unknown; surface?: unknown };
+type Example = { id: string; name?: unknown; intent?: unknown; prompt?: unknown; description?: unknown; surface?: unknown; [key: string]: unknown };
 
 export function useScreens(): Screens {
   const { contract, profile, emit, referenceExampleIds, isExample, manifest } = useComposer();
@@ -72,6 +74,7 @@ export function useScreens(): Screens {
         ...(typeof e.description === "string" ? { description: e.description } : {}),
         surface: e.surface,
         reference: !isExample && referenceExampleIds !== null && referenceExampleIds.has(e.id),
+        source: exampleSourceOf(e),
         drawn,
         wireframed: wireframedFor(drawn),
       };

@@ -1,0 +1,37 @@
+#### agent at e3160cf
+
+== save-example
+   a well-formed record: 200; answer: no record; disk: no record
+      keys of the stored entry, in order: id, intent, name, prompt, surface
+   the same save again: 200 replayed
+   the same id and surface with a different record: 200 replayed; disk: no record
+   the same id and surface with no record: 200 replayed; disk: no record
+   a record with no version: 200; disk: no record
+   a well-formed record naming an example the project never had: 200; disk: no record
+   a record and the legacy sentence together: 200; disk: no record; description kept: true
+   other keys beside the record (x-note, x-approval, approved): 200; stored keys: id, intent, name, prompt, surface
+
+== save-example with a malformed record
+   unknown kind: 200; disk: no record
+   kind missing: 200; disk: no record
+   an extra key: 200; disk: no record
+   an extra key in system: 200; disk: no record
+   blank name: 200; disk: no record
+   a name of 201 characters: 200; disk: no record
+   version a number: 200; disk: no record
+   null: 200; disk: no record
+   a string: 200; disk: no record
+   an array: 200; disk: no record
+
+== whole-document save
+   a document with a good record, one with an extra key, and a malformed one: 200 ok=true
+      ex.w-good: record {"kind":"example-copy","example":{"id":"ex.status-report-basic","name":"Basic deployment status"},"system":{"name":"Acme UI","version":"0.1.0"}}
+      ex.w-extra: record {"kind":"example-copy","example":{"id":"ex.status-report-basic","name":"Basic deployment status"},"system":{"name":"Acme UI","version":"0.1.0"},"digest":"sha256:abc"}
+      ex.w-bad: record {"kind":"example-fork"}
+      ex.r-1: no record
+
+== scripted runs through /project/run
+   fresh run plays (texts): ["Deployment status"]
+   one scripted refinement changes: ["text 1: “Deployment status” -> “Deployment status (refined)”"]
+   a second changes: ["text 1: “Deployment status (refined)” -> “Deployment status (refined 2)”"]
+   anything else in the surface changed: false

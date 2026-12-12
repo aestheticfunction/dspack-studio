@@ -644,12 +644,16 @@ test.describe("V6b criterion 5: no model, no dead ends", () => {
     expect(copies.map((s) => s.name)).toEqual(["Notification preferences 2", "Notification preferences 3"]);
     expect(new Set(copies.map((s) => s.id)).size).toBe(2);
     expect(copies.map((s) => s.id)).not.toContain("ex.notification-preferences");
-    expect(copies.every((s) => s.description === "Saved from a demo replay of ex.notification-preferences. It was not generated from a request.")).toBe(true);
+    // A1: the source is a structured `x-source` record (kind, the example's id and name, the design system's name and
+    // version), no longer a sentence in the description.
+    const record = { kind: "example-copy", example: { id: "ex.notification-preferences", name: "Notification preferences" }, system: { name: "shadcn/ui", version: "3.2.0" } };
+    expect(copies.every((s) => s.description === undefined && JSON.stringify(s["x-source"]) === JSON.stringify(record))).toBe(true);
 
     await page.reload();
     await expect(page.getByTestId("build-frame")).toBeVisible();
     await page.getByTestId(`bw-screen-${copies[0]!.id}`).click();
-    await expect(page.getByTestId("bw-screen-source")).toHaveText("From the shadcn/ui example “Notification preferences”");
+    // A1: a copy says it was made from the example, where a kept replay says it was kept from one.
+    await expect(page.getByTestId("bw-screen-source")).toHaveText("Made from the shadcn/ui example “Notification preferences”.");
     // The example itself is still there, as it was.
     await page.getByTestId("bw-examples").locator("summary").click();
     await page.getByTestId("bw-example-ex.notification-preferences").click();

@@ -1,0 +1,36 @@
+default 14af99f vs default e3160cf: 30 files / 3883509 B  vs  30 files / 3879934 B (+3575 B); identical 24 of 30
+   differs: 404.html  10065 B vs 10065 B (+0)
+   only in default 14af99f: _next/static/chunks/14.H.js (689110 B)
+   differs: _next/static/chunks/app/page-H.js  3556 B vs 3559 B (-3)
+   differs: _next/static/chunks/webpack-H.js  3586 B vs 3587 B (-1)
+   differs: index.html  7891 B vs 7891 B (+0)
+   differs: index.txt  4507 B vs 4507 B (+0)
+   only in default e3160cf: _next/static/chunks/201.H.js
+
+experimental 14af99f vs experimental e3160cf: 57 files / 5540281 B  vs  57 files / 5535335 B (+4946 B); identical 46 of 57
+   differs: 404.html  10065 B vs 10065 B (+0)
+   differs: _next/static/chunks/146.H.js  10091 B vs 10082 B (+9)
+   only in experimental 14af99f: _next/static/chunks/176.H.js (706089 B)
+   differs: _next/static/chunks/373.H.js  62479 B vs 62479 B (+0)
+   only in experimental 14af99f: _next/static/chunks/528.H.js (290410 B)
+   differs: _next/static/chunks/729.H.js  11206 B vs 11207 B (-1)
+   differs: _next/static/chunks/822.H.js  268603 B vs 268603 B (+0)
+   differs: _next/static/chunks/app/page-H.js  3559 B vs 3559 B (+0)
+   differs: _next/static/chunks/webpack-H.js  5457 B vs 5457 B (+0)
+   differs: index.html  7891 B vs 7891 B (+0)
+   differs: index.txt  4507 B vs 4507 B (+0)
+   only in experimental e3160cf: _next/static/chunks/114.H.js
+   only in experimental e3160cf: _next/static/chunks/555.H.js
+
+== the chunk that holds the composer core, default build
+685531 base/art/default/_next/static/chunks/201.f6c3c9db82304aba.js
+689110 head/art/default/_next/static/chunks/14.73b5799eaf7a4723.js
+   'x-source' in default 14af99f: 1 file(s); in default e3160cf: 1
+   'example-copy' in default 14af99f: 1 file(s); in default e3160cf: 1
+   'example-replay' in default 14af99f: 1 file(s); in default e3160cf: 0
+   'example-source-invalid' in default 14af99f: 0 file(s); in default e3160cf: 0
+   'Make it my screen' wording ('Made from') in default 14af99f: 0 file(s); in experimental 14af99f: 1
+
+== marker checks on my build of 14af99f
+check-default-artifact: 30 files clean of 98 markers
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none

@@ -22,6 +22,7 @@ import { saveIssue } from "../save-outcome";
 import { Eyebrow, ViewHeader, ViewMessage } from "../ui";
 import { surfaceTitle } from "../surface-identity";
 import { browserEmit, lintOneSurface } from "../validation";
+import { savedScenarioEntry } from "../scenario-entry";
 
 const field = {
   fontFamily: "var(--mono)",
@@ -218,14 +219,9 @@ export function ScenarioView() {
     if (!draftSurface) return;
     const id = meta.id.startsWith("ex.") ? meta.id : `ex.${meta.id}`;
     const doc = structuredClone(contract);
-    const entry = {
-      id,
-      intent: meta.intent,
-      ...(meta.name ? { name: meta.name } : {}),
-      ...(meta.prompt ? { prompt: meta.prompt } : {}),
-      ...(meta.description ? { description: meta.description } : {}),
-      surface: { ...draftSurface },
-    };
+    // A1 (SP-6): an entry being edited keeps its source record; a new one has none (scenario-entry.ts).
+    const original = editing && editing !== "(new)" ? ((doc.examples ?? []) as Array<Record<string, unknown>>).find((e) => e.id === editing) : null;
+    const entry = savedScenarioEntry({ id, meta, surface: draftSurface, original });
     doc.examples = [...(doc.examples ?? []).filter((e: any) => e.id !== id && e.id !== editing), entry];
     const result = await saveContract(doc, { label: `saving the surface '${id}'` });
     if (!result.saved) {

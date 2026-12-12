@@ -1,0 +1,96 @@
+
+Running 4 tests using 1 worker
+
+  ✘  1 [composer-experimental] › e2e/composer-v6-close.spec.ts:825:3 › C-1: a toast leaves on time unless the pointer is moved onto it › keeping a short draft with the pointer: “Kept” stays its six seconds and then leaves, the pointer left on Keep (17.5s)
+  ✘  2 [composer-experimental] › e2e/composer-v6-close.spec.ts:843:3 › C-1: a toast leaves on time unless the pointer is moved onto it › keeping a short draft with another left, then showing that one: the toast changes place and still leaves on time (17.1s)
+  ✘  3 [composer-experimental] › e2e/composer-v6-close.spec.ts:863:3 › C-1: a toast leaves on time unless the pointer is moved onto it › a refused first draft: the project's “Opened” toast, docked under the pointer that pressed Draft it, leaves on time (9.3s)
+  ✓  4 [composer-experimental] › e2e/composer-v6-close.spec.ts:877:3 › C-1: a toast leaves on time unless the pointer is moved onto it › a pointer moved onto the toast holds it as long as it stays, and the toast leaves once the pointer moves off (14.8s)
+
+
+  1) [composer-experimental] › e2e/composer-v6-close.spec.ts:825:3 › C-1: a toast leaves on time unless the pointer is moved onto it › keeping a short draft with the pointer: “Kept” stays its six seconds and then leaves, the pointer left on Keep 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('toast')
+    Expected: 0
+    Received: 1
+    Timeout:  6000ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 6000ms
+      - waiting for getByTestId('toast')
+        16 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      838 |     await expect(toastText(page)).toHaveText(/^Kept /);
+      839 |     // And it leaves: six seconds from Keep, with time to spare, not held by the pointer resting where Keep was.
+    > 840 |     await expect(page.getByTestId("toast")).toHaveCount(0, { timeout: 6000 });
+          |                                             ^
+      841 |   });
+      842 |
+      843 |   test("keeping a short draft with another left, then showing that one: the toast changes place and still leaves on time", async ({ page }) => {
+        at /home/user/dspack-studio/e2e/composer-v6-close.spec.ts:840:45
+
+    Error Context: test-results/composer-v6-close-C-1-a-to-044a4-es-the-pointer-left-on-Keep-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-v6-close.spec.ts:843:3 › C-1: a toast leaves on time unless the pointer is moved onto it › keeping a short draft with another left, then showing that one: the toast changes place and still leaves on time 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('toast')
+    Expected: 0
+    Received: 1
+    Timeout:  7869ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 7869ms
+      - waiting for getByTestId('toast')
+        20 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      858 |     await page.locator('[data-testid^="bw-unkept-"]').first().click();
+      859 |     await expect(page.getByTestId("toast")).toHaveAttribute("data-placed", "docked");
+    > 860 |     await expect(page.getByTestId("toast")).toHaveCount(0, { timeout: Math.max(1000, 8000 - (Date.now() - kept)) });
+          |                                             ^
+      861 |   });
+      862 |
+      863 |   test("a refused first draft: the project's “Opened” toast, docked under the pointer that pressed Draft it, leaves on time", async ({ page }) => {
+        at /home/user/dspack-studio/e2e/composer-v6-close.spec.ts:860:45
+
+    Error Context: test-results/composer-v6-close-C-1-a-to-02fde-ce-and-still-leaves-on-time-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-v6-close.spec.ts:863:3 › C-1: a toast leaves on time unless the pointer is moved onto it › a refused first draft: the project's “Opened” toast, docked under the pointer that pressed Draft it, leaves on time 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('toast')
+    Expected: 0
+    Received: 1
+    Timeout:  7541ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 7541ms
+      - waiting for getByTestId('toast')
+        19 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      872 |     await expect(page.getByTestId("build-turn-1")).toHaveAttribute("data-state", "refused");
+      873 |     await expect(page.getByTestId("toast")).toHaveAttribute("data-placed", "docked");
+    > 874 |     await expect(page.getByTestId("toast")).toHaveCount(0, { timeout: Math.max(1000, 8000 - (Date.now() - opened)) });
+          |                                             ^
+      875 |   });
+      876 |
+      877 |   test("a pointer moved onto the toast holds it as long as it stays, and the toast leaves once the pointer moves off", async ({ page }) => {
+        at /home/user/dspack-studio/e2e/composer-v6-close.spec.ts:874:45
+
+    Error Context: test-results/composer-v6-close-C-1-a-to-b77ea-sed-Draft-it-leaves-on-time-composer-experimental/error-context.md
+
+  3 failed
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:825:3 › C-1: a toast leaves on time unless the pointer is moved onto it › keeping a short draft with the pointer: “Kept” stays its six seconds and then leaves, the pointer left on Keep 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:843:3 › C-1: a toast leaves on time unless the pointer is moved onto it › keeping a short draft with another left, then showing that one: the toast changes place and still leaves on time 
+    [composer-experimental] › e2e/composer-v6-close.spec.ts:863:3 › C-1: a toast leaves on time unless the pointer is moved onto it › a refused first draft: the project's “Opened” toast, docked under the pointer that pressed Draft it, leaves on time 
+  1 passed (1.0m)
+exit 1

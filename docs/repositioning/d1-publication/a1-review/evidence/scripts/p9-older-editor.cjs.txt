@@ -1,0 +1,31 @@
+// P9: the Surfaces editor saving an entry that carries a record, in the head's default build and in the default build
+// of e3160cf (an older build). The project is the file P7 exported from the head.
+const { open } = require('./lib.cjs');
+const FILE = '/tmp/claude-0/s/849537705084/scratchpad/r20/out/p7-exported-project.json';
+// An imported project keeps its contract under composer.project.vocab.<id> and what was saved since under
+// composer.project.examples.<id>; the entry saved last wins.
+const examples = (page) => page.evaluate(() => { const id = JSON.parse(localStorage.getItem('composer.projects.v1') ?? '[]').at(-1)?.id; const find = (v) => Array.isArray(v?.examples) ? v.examples : v && typeof v === 'object' ? Object.values(v).map(find).find(Boolean) : null; const base = find(JSON.parse(localStorage.getItem('composer.project.vocab.' + id) ?? 'null')) ?? []; const entries = []; const walk = (v) => { if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') { if (typeof v.id === 'string' && v.surface) entries.push(v); else Object.values(v).forEach(walk); } }; walk(JSON.parse(localStorage.getItem('composer.project.examples.' + id) ?? 'null')); const map = new Map(base.map((e) => [e.id, e])); for (const e of entries) map.set(e.id, e); return [...map.values()]; });
+const has = (e) => e ? (e['x-source'] ? 'record ' + JSON.stringify(e['x-source']) : 'no record') + (e.description ? '; description ' + JSON.stringify(e.description) : '') : '(absent)';
+(async () => {
+  for (const build of ['def', 'defbase']) {
+    const t = await open({ build, dismiss: false }); const { page, T } = t;
+    try {
+      await T('nav-projects').click(); await T('import-project-input').setInputFiles(FILE);
+      await page.waitForFunction(() => JSON.parse(localStorage.getItem('composer.projects.v1') ?? '[]').length > 0); await page.waitForTimeout(800);
+      console.log(`\n== default build of ${build === 'def' ? '14af99f' : 'e3160cf (an older build)'}`);
+      for (const id of ['ex.chat-2', 'ex.chat-3', 'ex.chat-4']) {
+        const before = (await examples(page)).find((e) => e.id === id);
+        await T('nav-surfaces').click(); await T('edit-' + id).click();
+        const fields = page.locator('[data-testid^="node-text-"]'); await fields.first().waitFor();
+        let i = 0; while (i < await fields.count() && !(await fields.nth(i).inputValue()).trim()) i++; // the first text field with words in it
+        await fields.nth(i).fill((await fields.nth(i).inputValue()) + ' (changed)');
+        await T('save-scenario').click(); await T('scenario-' + id).waitFor(); await page.waitForTimeout(800);
+        const after = (await examples(page)).find((e) => e.id === id);
+        console.log(`   ${before.name}\n      before: ${has(before)}\n      after the editor saved it: ${has(after)}; surface changed: ${JSON.stringify(after.surface) !== JSON.stringify(before.surface)}`);
+      }
+      const untouched = (await examples(page)).find((e) => e.id === 'ex.chat-1');
+      console.log(`   an entry the editor did not open (Copy): ${has(untouched)}`);
+    } catch (err) { console.log('ERR', String(err.stack || err).slice(0, 500)); }
+    await t.close();
+  }
+})();

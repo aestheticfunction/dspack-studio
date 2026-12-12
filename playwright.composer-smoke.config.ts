@@ -33,7 +33,7 @@ export default defineConfig({
     { name: "composer-smoke", testMatch: "composer-prod-smoke.spec.ts" },
     {
       name: "composer-product",
-      testMatch: ["composer-surfaces.spec.ts", "composer-flows.spec.ts", "composer-governance.spec.ts", "composer-p2b-default.spec.ts", "composer-layer-order.spec.ts", "composer-canvas-containment.spec.ts", "composer-dialog-rendering.spec.ts"],
+      testMatch: ["composer-surfaces.spec.ts", "composer-flows.spec.ts", "composer-governance.spec.ts", "composer-p2b-default.spec.ts", "composer-layer-order.spec.ts", "composer-canvas-containment.spec.ts", "composer-dialog-rendering.spec.ts", "composer-a1-provenance.spec.ts"],
     },
   ],
   webServer: [

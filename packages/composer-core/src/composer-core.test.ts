@@ -872,7 +872,9 @@ describe("demo replay integrity (M0 trust fix a)", () => {
   });
 
   it("a replay of a saved replay names the ROOT sample, never the copy", () => {
-    const copy = acceptedExampleEntry({ id: "ex.chat-1", intent: "transactional-review", thread: [{ prompt: hotel, applied: false }], surface: { c: 2 }, root: sample });
+    // A1: a saved replay holds its sample's own surface, so this one does (it used { c: 2 }). A saved replay whose
+    // surface differs from its sample's is one that was changed afterwards: that is problem 5, the next test.
+    const copy = acceptedExampleEntry({ id: "ex.chat-1", intent: "transactional-review", thread: [{ prompt: hotel, applied: false }], surface: { c: 1 }, root: sample });
     const withCopy = [...examples, copy];
     const source = scriptedReplaySource(withCopy, "transactional-review");
     expect(source?.example).toBe(copy); // the copy is what plays (it is the last)…
@@ -884,6 +886,15 @@ describe("demo replay integrity (M0 trust fix a)", () => {
     expect(again.description).toBe("Saved from a demo replay of ex.plan-comparison. It was not generated from a request.");
     expect(replayRootOf(again.description)).toBe("ex.plan-comparison");
     expect(replayRootOf("Something else")).toBeNull();
+  });
+
+  it("A1, problem 5: a saved replay that was changed afterwards is replayed under its own name, never its sample's", () => {
+    const kept = acceptedExampleEntry({ id: "ex.chat-1", intent: "transactional-review", thread: [{ prompt: hotel, applied: false }], surface: { c: 1 }, root: sample });
+    const changed = { ...kept, surface: { c: 1, title: "A change made after it was kept" } };
+    const source = scriptedReplaySource([...examples, changed], "transactional-review");
+    expect(source?.example).toBe(changed); // what plays is the changed screen…
+    expect(source?.id).toBe("ex.chat-1"); // …so it is named as itself,
+    expect(source?.name).toBe("Plan comparison (demo replay)"); // not as "Plan comparison"
   });
 
   it("a generated surface is recorded under the request that produced it (unchanged)", () => {

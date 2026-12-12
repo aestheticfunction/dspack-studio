@@ -146,11 +146,17 @@ test("Accept persists the worked example, survives reload, and the next run rece
   // project's own status-report example (plus a scripted edit), not an answer
   // to the words typed, so it is recorded under that example's prompt and
   // says where it came from (M0 trust fix a). The typed words never become
-  // its few-shot pairing.
+  // its few-shot pairing. Since A1 (SP-3) it says so in an `x-source` record,
+  // written through the agent, not in a sentence in its description.
   const source = doc.examples.filter((e: any) => e.intent === "status-report" && e.id !== saved.id).at(-1);
   expect(saved.prompt).toBe(source.prompt);
   expect(saved.name).toMatch(/\(demo replay\)$/);
-  expect(saved.description).toContain(`demo replay of ${source.id}`);
+  expect(saved.description).toBeUndefined();
+  expect(saved["x-source"]).toEqual({
+    kind: "example-replay",
+    example: { id: source.id, name: source.name?.trim() ? source.name : source.id },
+    system: { name: doc.name, ...(doc.version ? { version: doc.version } : {}) },
+  });
   expect(JSON.stringify(saved)).not.toContain("a deployment status screen");
   expect(JSON.stringify(saved.surface)).toContain("(refined)");
   expect(doc.metadata["x-bootstrap"]).toBeDefined();
@@ -166,6 +172,218 @@ test("Accept persists the worked example, survives reload, and the next run rece
   await page.getByTestId("nav-build").click();
   await runScripted(page, "the status screen again");
   await expect(page.getByTestId("build-canvas-1")).toContainText("(refined)");
+});
+
+/**
+ * A1, the mixed-version warning (the A1 review, section 3.4; the owner's correction batch). Composer sends the kept
+ * replay's `x-source` record to the agent. A local agent older than A1 writes the entry without it and answers
+ * without it. The screen IS saved: Composer says so, and says plainly that the source information was not kept.
+ */
+const NOT_RETAINED = "Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves.";
+
+async function keepRefinedReplay(page: Page) {
+  await runScripted(page, "a deployment status screen");
+  await scriptedEdit(page);
+  await page.getByTestId("build-accept-2").click();
+  await expect(page.getByTestId("build-accepted-2")).toContainText(/ex\.chat-\d+/);
+}
+
+test("A1: an agent that keeps the source record gets the ordinary saved confirmation, and the record it returned is the one on disk", async ({ page }) => {
+  const project = await ready(page);
+  const answers: Array<Record<string, any>> = [];
+  page.on("response", async (response) => {
+    if (response.url().endsWith("/project/save-example") && response.request().method() === "POST") answers.push(await response.json());
+  });
+  await keepRefinedReplay(page);
+
+  const notice = page.getByTestId("notice");
+  await expect(notice).toContainText(/Saved “.+\(demo replay\)” \(ex\.chat-\d+\) to your repository/);
+  await expect(notice).not.toContainText("did not retain");
+  const saved = project.contract().examples.find((e: any) => /^ex\.chat-\d+$/.test(e.id));
+  expect(saved["x-source"]?.kind).toBe("example-replay");
+  expect(answers).toHaveLength(1);
+  expect(answers[0].example["x-source"]).toEqual(saved["x-source"]);
+});
+
+test("A1: an agent that drops the source record still saves the screen, and Composer says the source information was not retained", async ({ page }) => {
+  const project = await ready(page);
+  const before = project.contract().examples.length;
+  // The older agent's behaviour (the A1 review's p6 evidence, an agent of e3160cf): it builds the entry it writes
+  // from the fields it knows, so the record never reaches the file and is absent from its answer. Reproduced here
+  // against the real agent by removing the record on the way to it; everything after that is the agent's own.
+  const sentRecords: unknown[] = [];
+  const answers: Array<Record<string, any>> = [];
+  await page.route("**/project/save-example", async (route) => {
+    const body = route.request().postDataJSON() as Record<string, any>;
+    sentRecords.push(body.example?.["x-source"]);
+    if (body.example) delete body.example["x-source"];
+    await route.continue({ postData: JSON.stringify(body) });
+  });
+  page.on("response", async (response) => {
+    if (response.url().endsWith("/project/save-example") && response.request().method() === "POST") answers.push(await response.json());
+  });
+  await keepRefinedReplay(page);
+
+  // Composer did send a record.
+  expect(sentRecords).toHaveLength(1);
+  expect((sentRecords[0] as Record<string, unknown>)?.kind).toBe("example-replay");
+  // The agent saved the screen, without the record, and answered without it.
+  expect(answers).toHaveLength(1);
+  expect(answers[0].ok).toBe(true);
+  expect(answers[0].example["x-source"]).toBeUndefined();
+  const doc = project.contract();
+  expect(doc.examples).toHaveLength(before + 1); // one screen: no retry, no second entry
+  const saved = doc.examples.find((e: any) => /^ex\.chat-\d+$/.test(e.id));
+  expect(saved["x-source"]).toBeUndefined(); // nothing reconstructed or fabricated
+  expect(saved.description).toBeUndefined();
+  expect(saved.name).toMatch(/\(demo replay\)$/);
+
+  // A save, said as a save, then the loss, said as it is.
+  const notice = page.getByTestId("notice");
+  await expect(notice).toContainText(/Saved “.+\(demo replay\)” \(ex\.chat-\d+\) to your repository/);
+  await expect(notice).toContainText(NOT_RETAINED);
+  await expect(notice).not.toContainText(/not saved|failed|refused/i);
+  await expect(page.getByTestId("build-accepted-2")).toContainText(saved.id);
+
+  // The next replay is of an ordinary screen of this project, named as itself (the existing fallback).
+  await page.reload();
+  await connect(page, project.root);
+  await page.getByTestId("nav-build").click();
+  await runScripted(page, "the status screen again");
+  await expect(page.getByTestId("build-turn-1")).toContainText(saved.name);
+});
+
+test("A1: when the dropping agent's answer is lost, reading the project back still finds a saved screen, not a changed project", async ({ page }) => {
+  const project = await ready(page);
+  const before = project.contract().examples.length;
+  // The same older-agent behaviour, and the answer lost after the write: Composer settles by reading the project back.
+  await page.route("**/project/save-example", async (route) => {
+    const body = route.request().postDataJSON() as Record<string, any>;
+    if (body.example) delete body.example["x-source"];
+    await route.fetch({ postData: JSON.stringify(body) });
+    await route.abort("failed");
+  });
+  await keepRefinedReplay(page);
+
+  const doc = project.contract();
+  expect(doc.examples).toHaveLength(before + 1);
+  const saved = doc.examples.find((e: any) => /^ex\.chat-\d+$/.test(e.id));
+  expect(saved["x-source"]).toBeUndefined();
+  const notice = page.getByTestId("notice");
+  await expect(notice).toContainText(/Saved “.+\(demo replay\)” \(ex\.chat-\d+\) to your repository/);
+  await expect(notice).toContainText(NOT_RETAINED);
+  await expect(notice).not.toContainText(/changed meanwhile|not saved/i);
+});
+
+/**
+ * C-A1-2 (the targeted review of 0256a79, section 4): the warning must reach a sighted designer where they are. In the
+ * default build that is the turn's own "Saved as …" line, which is in view and takes focus when Keep is pressed; the
+ * notice at the top of the page may be more than a window above it. Visibility is asserted in the viewport, not by
+ * the text being somewhere in the page.
+ */
+async function dropSourceRecord(page: Page, options: { loseAnswer?: boolean } = {}) {
+  await page.route("**/project/save-example", async (route) => {
+    const body = route.request().postDataJSON() as Record<string, any>;
+    if (body.example) delete body.example["x-source"];
+    if (options.loseAnswer) {
+      await route.fetch({ postData: JSON.stringify(body) });
+      await route.abort("failed");
+      return;
+    }
+    await route.continue({ postData: JSON.stringify(body) });
+  });
+}
+
+/** No visible control on the page lies under `box`, except those inside `own`. */
+async function coversNoControl(page: Page, testId: string) {
+  const covered = await page.evaluate((id) => {
+    const own = document.querySelector(`[data-testid="${id}"]`);
+    if (!own) return ["(the warning is missing)"];
+    const a = own.getBoundingClientRect();
+    const out: string[] = [];
+    for (const el of document.querySelectorAll("button, a[href], input, select, textarea, [tabindex]:not([tabindex='-1'])")) {
+      if (own.contains(el) || el.contains(own)) continue;
+      const b = el.getBoundingClientRect();
+      if (b.width === 0 || b.height === 0) continue;
+      if (b.left < a.right && a.left < b.right && b.top < a.bottom && a.top < b.bottom) out.push((el.textContent || el.getAttribute("aria-label") || el.tagName).trim().slice(0, 40));
+    }
+    return out;
+  }, testId);
+  expect(covered).toEqual([]);
+}
+
+for (const size of [{ width: 1440, height: 900, name: "desktop" }, { width: 390, height: 844, name: "phone" }]) {
+  test(`C-A1-2: default build, ${size.name}: the warning is on the turn's own Saved line, in view, with focus on that line`, async ({ page }) => {
+    await page.setViewportSize({ width: size.width, height: size.height });
+    await ready(page);
+    await dropSourceRecord(page);
+    await keepRefinedReplay(page);
+
+    const line = page.getByTestId("build-accepted-2");
+    await expect(line).toBeFocused();
+    await expect(line).toContainText(/Saved as “.+\(demo replay\)”/);
+    const warning = page.getByTestId("build-source-not-retained-2");
+    await expect(warning).toHaveText(NOT_RETAINED);
+    await expect(warning).toBeInViewport({ ratio: 1 });
+    // The save and the loss are said apart: the save first, in its own words, then the warning.
+    await expect(line).not.toContainText(/not saved|failed|refused/i);
+    await coversNoControl(page, "build-source-not-retained-2");
+    // The polite notice still carries it, as before, for a screen reader.
+    await expect(page.getByTestId("notice")).toContainText(NOT_RETAINED);
+  });
+}
+
+test("C-A1-2: default build: a compatible agent keeps the record, and no warning is shown on the line or in the notice", async ({ page }) => {
+  await ready(page);
+  await keepRefinedReplay(page);
+  await expect(page.getByTestId("build-accepted-2")).toBeFocused();
+  await expect(page.getByTestId("build-source-not-retained-2")).toHaveCount(0);
+  await expect(page.getByTestId("build-accepted-2")).not.toContainText("did not retain");
+  await expect(page.getByTestId("notice")).not.toContainText("did not retain");
+});
+
+test("C-A1-2: default build: each save that genuinely loses the record says so on its own line", async ({ page }) => {
+  const project = await ready(page);
+  await dropSourceRecord(page);
+  await keepRefinedReplay(page);
+  await expect(page.getByTestId("build-source-not-retained-2")).toHaveText(NOT_RETAINED);
+
+  await runScripted(page, "another deployment status screen");
+  await scriptedEdit(page, 4);
+  await page.getByTestId("build-accept-4").click();
+  await expect(page.getByTestId("build-accepted-4")).toContainText(/ex\.chat-\d+/);
+  await expect(page.getByTestId("build-accepted-4")).toBeFocused();
+  const second = page.getByTestId("build-source-not-retained-4");
+  await expect(second).toHaveText(NOT_RETAINED);
+  await expect(second).toBeInViewport({ ratio: 1 });
+  await expect(page.getByTestId("build-source-not-retained-2")).toHaveText(NOT_RETAINED);
+  const kept = project.contract().examples.filter((e: any) => /^ex\.chat-\d+$/.test(e.id));
+  expect(kept).toHaveLength(2);
+  expect(kept.every((e: any) => e["x-source"] === undefined)).toBe(true);
+});
+
+test("C-A1-2: default build: Check what was saved confirms the save and says the source information was not retained", async ({ page }) => {
+  const project = await ready(page);
+  await dropSourceRecord(page, { loseAnswer: true });
+  // The answer is lost and the project cannot be read back yet: saves pause until Composer checks.
+  await page.route("**/project/connect", (route) => route.abort("failed"));
+  await runScripted(page, "a deployment status screen");
+  await scriptedEdit(page);
+  await page.getByTestId("build-accept-2").click();
+  const unconfirmed = page.getByTestId("decision-unconfirmed");
+  await expect(unconfirmed).toBeVisible();
+
+  await page.unroute("**/project/connect");
+  await unconfirmed.getByRole("button", { name: "Check what was saved" }).click();
+  await expect(unconfirmed).toHaveCount(0);
+  const notice = page.getByTestId("notice");
+  await expect(notice).toContainText(/Checked: accepting 'ex\.chat-\d+' was saved\./);
+  await expect(notice).toContainText(NOT_RETAINED);
+  await expect(notice).not.toContainText(/not saved|changed while saving/i);
+  await expect(page.getByTestId("build-source-not-retained-2")).toHaveText(NOT_RETAINED);
+  const kept = project.contract().examples.filter((e: any) => /^ex\.chat-\d+$/.test(e.id));
+  expect(kept).toHaveLength(1);
+  expect(kept[0]["x-source"]).toBeUndefined();
 });
 
 test("an ask beyond the approved vocabulary is a named gap, never silently invented", async ({ page }) => {

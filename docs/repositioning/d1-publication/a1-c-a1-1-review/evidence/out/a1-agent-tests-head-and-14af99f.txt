@@ -1,0 +1,55 @@
+== the three A1 agent-mode tests of 0256a79 against my build of 0256a79 (default) and the head's agent
+Running 3 tests using 1 worker
+  ✓  1 [composer-agent] › e2e/composer-build.spec.ts:191:1 › A1: an agent that keeps the source record gets the ordinary saved confirmation, and the record it returned is the one on disk (2.4s)
+  ✓  2 [composer-agent] › e2e/composer-build.spec.ts:208:1 › A1: an agent that drops the source record still saves the screen, and Composer says the source information was not retained (3.1s)
+  ✓  3 [composer-agent] › e2e/composer-build.spec.ts:256:1 › A1: when the dropping agent's answer is lost, reading the project back still finds a saved screen, not a changed project (1.8s)
+  3 passed (8.7s)
+
+== the same three tests against my build of 14af99f (default), same agent
+Running 3 tests using 1 worker
+  ✓  1 [composer-agent] › e2e/composer-build.spec.ts:191:1 › A1: an agent that keeps the source record gets the ordinary saved confirmation, and the record it returned is the one on disk (1.9s)
+  ✘  2 [composer-agent] › e2e/composer-build.spec.ts:208:1 › A1: an agent that drops the source record still saves the screen, and Composer says the source information was not retained (6.8s)
+  ✘  3 [composer-agent] › e2e/composer-build.spec.ts:256:1 › A1: when the dropping agent's answer is lost, reading the project back still finds a saved screen, not a changed project (6.6s)
+  1) [composer-agent] › e2e/composer-build.spec.ts:208:1 › A1: an agent that drops the source record still saves the screen, and Composer says the source information was not retained 
+    Error: expect(locator).toContainText(expected) failed
+    Locator: getByTestId('notice')
+    Expected substring: "Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves."
+    Received string:    "Saved “Basic deployment status (demo replay)” (ex.chat-1) to your repository — it is one of your surfaces now, and context the next 'status-report' build learns from."
+    Timeout: 5000ms
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('notice')
+        14 × locator resolved to <p role="status" aria-live="polite" data-testid="notice">Saved “Basic deployment status (demo replay)” (ex…</p>
+           - unexpected value "Saved “Basic deployment status (demo replay)” (ex.chat-1) to your repository — it is one of your surfaces now, and context the next 'status-report' build learns from."
+      242 |   const notice = page.getByTestId("notice");
+      243 |   await expect(notice).toContainText(/Saved “.+\(demo replay\)” \(ex\.chat-\d+\) to your repository/);
+    > 244 |   await expect(notice).toContainText(NOT_RETAINED);
+          |                        ^
+      245 |   await expect(notice).not.toContainText(/not saved|failed|refused/i);
+      246 |   await expect(page.getByTestId("build-accepted-2")).toContainText(saved.id);
+      247 |
+        at /home/user/dspack-studio/e2e/composer-build.spec.ts:244:24
+    Error Context: test-results/composer-build-A1-an-agent-d08fa-nformation-was-not-retained-composer-agent/error-context.md
+  2) [composer-agent] › e2e/composer-build.spec.ts:256:1 › A1: when the dropping agent's answer is lost, reading the project back still finds a saved screen, not a changed project 
+    Error: expect(locator).toContainText(expected) failed
+    Locator: getByTestId('build-accepted-2')
+    Expected pattern: /ex\.chat-\d+/
+    Timeout: 5000ms
+    Error: element(s) not found
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('build-accepted-2')
+      186 |   await scriptedEdit(page);
+      187 |   await page.getByTestId("build-accept-2").click();
+    > 188 |   await expect(page.getByTestId("build-accepted-2")).toContainText(/ex\.chat-\d+/);
+          |                                                      ^
+      189 | }
+      190 |
+      191 | test("A1: an agent that keeps the source record gets the ordinary saved confirmation, and the record it returned is the one on disk", async ({ page }) => {
+        at keepRefinedReplay (/home/user/dspack-studio/e2e/composer-build.spec.ts:188:54)
+        at /home/user/dspack-studio/e2e/composer-build.spec.ts:266:3
+    Error Context: test-results/composer-build-A1-when-the-dd69a-creen-not-a-changed-project-composer-agent/error-context.md
+  2 failed
+    [composer-agent] › e2e/composer-build.spec.ts:208:1 › A1: an agent that drops the source record still saves the screen, and Composer says the source information was not retained 
+    [composer-agent] › e2e/composer-build.spec.ts:256:1 › A1: when the dropping agent's answer is lost, reading the project back still finds a saved screen, not a changed project 
+  1 passed (16.7s)

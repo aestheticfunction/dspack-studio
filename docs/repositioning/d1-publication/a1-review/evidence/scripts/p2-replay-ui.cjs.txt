@@ -1,0 +1,74 @@
+// P2: replay attribution through the real interface of the DEFAULT build, scripted mode only (no model is called).
+// For each case: a new Astryx project; replay the hotel request, refine once (scripted), Keep; change the kept screen
+// in the older Surfaces editor; replay again; refine and Keep that too. Reports what the replay is named, and what
+// the second Keep stores. Usage: node p2-replay-ui.cjs <def|defbase> [case letters]
+const { open, text, W } = require('./lib.cjs'); const fs = require('fs');
+const build = process.argv[2] || 'def'; const only = process.argv[3] || '';
+const HOTEL = 'Create a hotel reservation experience where a user can search for hotels by destination, check-in date, check-out date and number of guests, compare available hotels, select a hotel and room, review the reservation details, and confirm the booking.';
+const OK = 'Follows your design-system rules';
+
+// Each case edits the kept replay's text fields: (values) => index and new value, or null for no edit.
+const CASES = [
+  ['a', 'no change (control)', null],
+  ['b', 'heading reworded: “Choose your own plan”', (v) => ({ i: v.findIndex((t) => t.startsWith('Choose a plan')), to: 'Choose your own plan' })],
+  ['c', 'a later text given “ (refined)”', (v) => { const i = later(v); return { i, to: v[i] + ' (refined)' }; }],
+  ['d', 'a later text given “ (refined 3)”', (v) => { const i = later(v); return { i, to: v[i] + ' (refined 3)' }; }],
+  ['e', 'a later text given “ (edited)”', (v) => { const i = later(v); return { i, to: v[i] + ' (edited)' }; }],
+  ['f', 'the heading’s marker changed to “ (refined 7)”', (v) => ({ i: v.findIndex((t) => t.startsWith('Choose a plan')), to: 'Choose a plan (refined 7)' })],
+  ['g', 'the heading’s marker removed', (v) => ({ i: v.findIndex((t) => t.startsWith('Choose a plan')), to: 'Choose a plan' })],
+];
+const later = (v) => { const first = v.findIndex((t) => t.startsWith('Choose a plan')); const i = v.findIndex((t, n) => n > first && t.trim().length > 0); if (i < 0) throw new Error('no later text'); return i; };
+
+async function stored(page) {
+  return page.evaluate(() => {
+    const projects = JSON.parse(localStorage.getItem('composer.projects.v1') ?? '[]'); const id = projects.at(-1)?.id;
+    const raw = localStorage.getItem('composer.project.examples.' + id); return raw ? JSON.parse(raw) : null;
+  });
+}
+const entries = (delta) => (Array.isArray(delta) ? delta : (delta?.added ?? delta?.examples ?? Object.values(delta ?? {}).find(Array.isArray) ?? []));
+const brief = (e) => e ? `“${e.name}” record ${e['x-source'] ? `${e['x-source'].kind} of ${e['x-source'].example.id} “${e['x-source'].example.name}” (${e['x-source'].system.name} ${e['x-source'].system.version ?? ''})`.trim() : 'none'}; description ${e.description ? JSON.stringify(e.description) : 'none'}` : '(absent)';
+
+(async () => {
+  console.log(`\n#### default build: ${build === 'def' ? '14af99f' : 'e3160cf (main)'}`);
+  for (const [letter, label, change] of CASES) {
+    if (only && !only.includes(letter)) continue;
+    const s = await open({ build, dismiss: false });
+    const { page, T } = s;
+    try {
+      await T('nav-projects').click(); await T('new-project-name').fill('P2 ' + letter); await T('new-source-astryx').click(); await T('new-project-create').click();
+      await T('build-prompt').waitFor();
+      await T('build-model').selectOption('scripted');
+      await T('build-prompt').fill(HOTEL); await T('build-run').click();
+      await page.waitForFunction((ok) => document.querySelector('[data-testid=build-gate-summary-1]')?.textContent?.includes(ok), OK, { timeout: 30000 });
+      const first = await text(T('build-replay-1'));
+      await T('build-prompt').fill('make the title clearer'); await T('build-refine').click();
+      await page.waitForFunction((ok) => document.querySelector('[data-testid=build-gate-summary-2]')?.textContent?.includes(ok), OK, { timeout: 30000 });
+      await T('build-accept-2').click(); await T('build-accepted-2').waitFor();
+      let what = '(unchanged)';
+      if (change) {
+        await T('nav-surfaces').click(); await T('edit-ex.chat-1').click();
+        const fields = page.locator('[data-testid^="node-text-"]'); await fields.first().waitFor();
+        const values = []; for (let i = 0; i < await fields.count(); i++) values.push(await fields.nth(i).inputValue());
+        const { i, to } = change(values);
+        what = `text field ${i + 1} of ${values.length}: “${values[i]}” -> “${to}”`;
+        await fields.nth(i).fill(to);
+        await T('save-scenario').click(); await T('scenario-ex.chat-1').waitFor();
+        await T('nav-build').click();
+      }
+      const afterEdit = entries(await stored(page)).find((e) => e.id === 'ex.chat-1');
+      await T('build-prompt').fill(HOTEL); await T('build-run').click();
+      await page.waitForFunction((ok) => document.querySelector('[data-testid=build-gate-summary-3]')?.textContent?.includes(ok), OK, { timeout: 30000 });
+      const replay = await text(T('build-replay-3'));
+      await T('build-prompt').fill('make the title clearer'); await T('build-refine').click();
+      await page.waitForFunction((ok) => document.querySelector('[data-testid=build-gate-summary-4]')?.textContent?.includes(ok), OK, { timeout: 30000 });
+      await T('build-accept-4').click(); await T('build-accepted-4').waitFor();
+      const accepted = await text(T('build-accepted-4'));
+      const second = entries(await stored(page)).find((e) => e.id === 'ex.chat-2');
+      const named = /ex\.chat-1/.test(replay) ? 'the kept screen (ex.chat-1)' : /ex\.plan-comparison/.test(replay) ? 'Astryx’s sample (ex.plan-comparison)' : '?';
+      console.log(`\n== ${letter}. ${label}\n   edit: ${what}\n   first replay says: ${first.slice(0, 150)}\n   ex.chat-1 after the edit: ${brief(afterEdit)}\n   the next replay is named after: ${named}\n      its words: ${replay.slice(0, 190)}\n   kept again: ${accepted.slice(0, 120)}\n   ex.chat-2 stored: ${brief(second)}`);
+      if (letter === 'c' || letter === 'b') await s.shot(`p2-${build}-${letter}.png`);
+    } catch (e) { console.log(`\n== ${letter}. ${label}\n   ERR ${String(e.stack || e).slice(0, 600)}`); try { await s.shot(`p2-error-${build}-${letter}.png`); } catch {} }
+    if (s.log.length) console.log('   LOG', [...new Set(s.log)].slice(0, 3).join(' | '));
+    await s.close();
+  }
+})();

@@ -11,7 +11,7 @@
  * ledger preservation.
  */
 import { beforeAll, describe, expect, it } from "vitest";
-import { cpSync, mkdtempSync, readFileSync } from "node:fs";
+import { cpSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -755,5 +755,135 @@ describe("write operations: settle, fencing and duplicate deliveries", () => {
   it("settle needs a well-formed opId", async () => {
     expect((await call("settle", { path: root })).status).toBe(400);
     expect((await call("settle", { path: root, opId: "bad id!" })).status).toBe(400);
+  });
+});
+
+// A1, structured provenance: where a worked example came from is recorded in an `x-source` extension, a fixed shape the
+// agent checks strictly on write and keeps exactly as sent. It is provenance only: it changes no gate, no rule and no
+// approval, and a copy of an example is never replayed as that example.
+describe("A1: the source record on the agent's writers", () => {
+  const contractFile = () => join(root, "acme-ui.dspack.json");
+  const readContract = () => JSON.parse(readFileSync(contractFile(), "utf8"));
+  let n = 0;
+  const op = () => `a1-op-${Date.now()}-${++n}`;
+  const basic = () => readContract().examples.find((e: any) => e.id === "ex.status-report-basic");
+  const record = (kind = "example-replay") => ({
+    kind,
+    example: { id: "ex.status-report-basic", name: "Basic deployment status" },
+    system: { name: "Acme UI", version: "0.1.0" },
+  });
+  const stored = (id: string) => readContract().examples.find((e: any) => e.id === id);
+
+  it("4: keeps a well-formed source record exactly as sent, beside a kept replay's surface", async () => {
+    const example = {
+      id: "ex.a1-replay-1",
+      intent: "status-report",
+      name: "Basic deployment status (demo replay)",
+      prompt: "a status screen",
+      surface: basic().surface,
+      "x-source": record(),
+    };
+    const saved = await call("save-example", { path: root, example, opId: op() });
+    expect(saved.status).toBe(200);
+    expect(saved.payload.example["x-source"]).toEqual(record());
+    expect(stored("ex.a1-replay-1")["x-source"]).toEqual(record());
+    expect(stored("ex.a1-replay-1").description).toBeUndefined();
+  });
+
+  it("4: refuses a malformed source record with a finding, and writes nothing", async () => {
+    const cases: Array<[string, unknown]> = [
+      ["unknown kind", { ...record(), kind: "example-fork" }],
+      ["extra key", { ...record(), note: "kept by hand" }],
+      ["extra key in example", { ...record(), example: { ...record().example, surface: {} } }],
+      ["wrong type", { ...record(), example: { id: 5, name: "Basic deployment status" } }],
+      ["not an object", "ex.status-report-basic"],
+      ["no system", { kind: "example-replay", example: record().example }],
+    ];
+    for (const [label, source] of cases) {
+      const id = `ex.a1-bad-${cases.findIndex(([l]) => l === label)}`;
+      const refused = await call("save-example", {
+        path: root,
+        example: { id, intent: "status-report", prompt: "a status screen", surface: basic().surface, "x-source": source },
+        opId: op(),
+      });
+      expect(refused.status, label).toBe(422);
+      expect(refused.payload.ok, label).toBe(false);
+      expect(refused.payload.findings[0].code, label).toBe("example-source-invalid");
+      expect(refused.payload.findings[0].target, label).toBe("example.x-source");
+      expect(stored(id), label).toBeUndefined();
+    }
+  });
+
+  it("4: a retry is recognised only when its source record is the same too", async () => {
+    const example = {
+      id: "ex.a1-replay-2",
+      intent: "status-report",
+      name: "Basic deployment status (demo replay)",
+      prompt: "a status screen",
+      surface: basic().surface,
+      "x-source": record(),
+    };
+    expect((await call("save-example", { path: root, example, opId: op() })).status).toBe(200);
+    const retry = await call("save-example", { path: root, example, opId: op() });
+    expect(retry.status).toBe(200);
+    expect(retry.payload).toMatchObject({ ok: true, replayed: true });
+    // The same id, surface and words, but a different source: a different example, refused, never overwritten.
+    const other = await call("save-example", { path: root, example: { ...example, "x-source": record("example-copy") }, opId: op() });
+    expect(other.status).toBe(409);
+    expect(other.payload.findings[0].code).toBe("example-exists");
+    expect(stored("ex.a1-replay-2")["x-source"]).toEqual(record());
+  });
+
+  it("5: a whole-document save keeps every source record byte for byte", async () => {
+    const doc = readContract();
+    const copy = {
+      id: "ex.a1-copy-whole",
+      intent: "status-report",
+      name: "Basic deployment status 2",
+      prompt: basic().prompt,
+      surface: basic().surface,
+      "x-source": record("example-copy"),
+    };
+    doc.examples.push(copy);
+    const saved = await call("save", { path: root, kind: "contract", document: doc, opId: op() });
+    expect(saved.payload.ok).toBe(true);
+    expect(JSON.stringify(stored("ex.a1-copy-whole"))).toBe(JSON.stringify(copy));
+    for (const id of ["ex.a1-replay-1", "ex.a1-replay-2"]) expect(stored(id)["x-source"]).toEqual(record());
+  });
+
+  it("7: a scripted run never plays an example copy, even the latest one, and even when it was changed", async () => {
+    const changed = basic().surface;
+    changed.root.children[0].children[0].text = "A copy changed in place";
+    const copy = {
+      id: "ex.a1-copy-changed",
+      intent: "status-report",
+      name: "Basic deployment status 3",
+      prompt: basic().prompt,
+      surface: changed,
+      "x-source": record("example-copy"),
+    };
+    expect((await call("save-example", { path: root, example: copy, opId: op() })).status).toBe(200);
+    const { status, events } = await sseCall("run", { path: root, prompt: "a status screen", intent: "status-report", modelRef: "scripted" });
+    expect(status).toBe(200);
+    expect(JSON.stringify(surfaceOfRun(events).surface)).not.toContain("A copy changed in place");
+  });
+
+  it("13: the governance report is the same with and without source records", async () => {
+    const twin = mkdtempSync(join(tmpdir(), "composer-project-a1-"));
+    cpSync(root, twin, { recursive: true });
+    const doc = JSON.parse(readFileSync(join(twin, "acme-ui.dspack.json"), "utf8"));
+    const withRecords = doc.examples.filter((e: any) => e["x-source"]).length;
+    expect(withRecords).toBeGreaterThanOrEqual(3);
+    for (const entry of doc.examples) delete entry["x-source"];
+    writeFileSync(join(twin, "acme-ui.dspack.json"), JSON.stringify(doc, null, 2) + "\n");
+    const a = await call("validate", { path: root });
+    const b = await call("validate", { path: twin });
+    expect(a.status).toBe(200);
+    expect(a.payload.ok).toBe(b.payload.ok);
+    expect(a.payload.findings).toEqual(b.payload.findings);
+    const ea = await call("emit", { path: root });
+    const eb = await call("emit", { path: twin });
+    expect(ea.payload.catalog).toEqual(eb.payload.catalog);
+    expect(ea.payload.findings).toEqual(eb.payload.findings);
   });
 });

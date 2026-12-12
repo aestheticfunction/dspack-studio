@@ -93,6 +93,10 @@ jobs:
         run: node apps/composer/scripts/check-experimental-deploy.mjs --local-artifact
       - name: Playwright (the local demonstration — the connected workspace against the local runner)
         run: pnpm exec playwright test --config playwright.composer-local.config.ts
+      # C-A1-2: what the experimental and local-only builds tell a designer when a connected agent saves a kept screen
+      # without its source record. Both artifacts served as static files beside the real local agent; no model is called.
+      - name: Playwright (composer experimental and local-only builds against the real local agent)
+        run: pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts
       - name: Upload Playwright report on failure
         if: failure()
         uses: actions/upload-artifact@v4

@@ -1,0 +1,12 @@
+
+== D. open a project and describe a screen at once; the first draft is refused
+   c61a24b: 0.0 s foot “Opened “D”…” → 0.5 s docked “Opened “D”…” → 6.0 s (gone)
+   69183f4: 0.0 s foot “Opened “D”…” → 0.5 s docked “Opened “D”…” → STILL SHOWN at 20 s
+
+== E. pointer moved onto a docked notice and kept there 9 s, then moved off
+   c61a24b: 15 s after it came, with the pointer on it for 9 s: still shown; after the pointer left: gone after 4.9 s
+   69183f4: 15 s after it came, with the pointer on it for 9 s: still shown; after the pointer left: gone after 5.0 s
+
+== F. pointer on a docked notice, then Keep by keyboard (the bar goes while it is hovered)
+   c61a24b: hovered while docked, then the bar went: 0.0 s moved “Kept “Expense form”. I…” → 6.1 s (gone)
+   69183f4: hovered while docked, then the bar went: 0.0 s moved “Kept “Expense form”. I…” → 6.1 s (gone)

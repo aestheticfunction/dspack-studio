@@ -1,0 +1,36 @@
+
+== 1440x900, default build 0256a79, agent of e3160cf
+   page scrolled 1279 px of 2179 (window 900); focus on build-accepted-2
+   the notice: top -1170, bottom -1113; inside the window: false; carries the warning: true
+   the turn's own line: top 772; inside the window: true; carries the warning: false
+      “Saved as “Basic deployment status (demo replay)” ex.chat-1 — it is one of your project’s surfaces, and context the next build learns from.”
+
+== 1280x720, default build 0256a79, agent of e3160cf
+   page scrolled 1459 px of 2179 (window 720); focus on build-accepted-2
+   the notice: top -1350, bottom -1293; inside the window: false; carries the warning: true
+   the turn's own line: top 592; inside the window: true; carries the warning: false
+      “Saved as “Basic deployment status (demo replay)” ex.chat-1 — it is one of your project’s surfaces, and context the next build learns from.”
+
+== 390x844, default build 0256a79, agent of e3160cf
+   page scrolled 2061 px of 2905 (window 844); focus on build-accepted-2
+   the notice: top -1793, bottom -1658; inside the window: false; carries the warning: true
+   the turn's own line: top 680; inside the window: true; carries the warning: false
+      “Saved as “Basic deployment status (demo replay)” ex.chat-1 — it is one of your project’s surfaces, and context the next build learns from.”
+
+== 1440x900, default build 14af99f, agent of e3160cf
+   page scrolled 1260 px of 2160 (window 900); focus on build-accepted-2
+   the notice: top -1151, bottom -1113; inside the window: false; carries the warning: false
+   the turn's own line: top 772; inside the window: true; carries the warning: false
+      “Saved as “Basic deployment status (demo replay)” ex.chat-1 — it is one of your project’s surfaces, and context the next build learns from.”
+
+== 1280x720, default build 14af99f, agent of e3160cf
+   page scrolled 1440 px of 2160 (window 720); focus on build-accepted-2
+   the notice: top -1331, bottom -1293; inside the window: false; carries the warning: false
+   the turn's own line: top 592; inside the window: true; carries the warning: false
+      “Saved as “Basic deployment status (demo replay)” ex.chat-1 — it is one of your project’s surfaces, and context the next build learns from.”
+
+== 390x844, default build 14af99f, agent of e3160cf
+   page scrolled 2022 px of 2866 (window 844); focus on build-accepted-2
+   the notice: top -1754, bottom -1658; inside the window: false; carries the warning: false
+   the turn's own line: top 680; inside the window: true; carries the warning: false
+      “Saved as “Basic deployment status (demo replay)” ex.chat-1 — it is one of your project’s surfaces, and context the next build learns from.”

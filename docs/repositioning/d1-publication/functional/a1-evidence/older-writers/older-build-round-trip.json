@@ -1,0 +1,64 @@
+{
+  "writtenByA1": [
+    {
+      "id": "ex.chat-1",
+      "name": "Plan comparison (demo replay)",
+      "x-source": {
+        "kind": "example-replay",
+        "example": {
+          "id": "ex.plan-comparison",
+          "name": "Plan comparison"
+        },
+        "system": {
+          "name": "Astryx",
+          "version": "0.1.4"
+        }
+      }
+    }
+  ],
+  "olderImported": true,
+  "olderReplayNote": "Demo replay, not generated from your request. This is “Plan comparison 2” (ex.chat-2), a surface this project already has for the same purpose. To build from your own words, choose a hosted or local model.",
+  "afterOlderEdit": [
+    {
+      "id": "ex.chat-2",
+      "name": "Plan comparison 2",
+      "x-source": {
+        "kind": "example-copy",
+        "example": {
+          "id": "ex.plan-comparison",
+          "name": "Plan comparison"
+        },
+        "system": {
+          "name": "Astryx",
+          "version": "0.1.4"
+        }
+      }
+    },
+    {
+      "id": "ex.chat-1",
+      "name": "Plan comparison (demo replay)"
+    }
+  ],
+  "a1ReplayNoteAfter": "Demo replay, not generated from your request. This is “Plan comparison (demo replay)” (ex.chat-1), a surface this project already has for the same purpose. To build from your own words, choose a hosted or local model.",
+  "readBackByA1": [
+    {
+      "id": "ex.chat-2",
+      "name": "Plan comparison 2",
+      "x-source": {
+        "kind": "example-copy",
+        "example": {
+          "id": "ex.plan-comparison",
+          "name": "Plan comparison"
+        },
+        "system": {
+          "name": "Astryx",
+          "version": "0.1.4"
+        }
+      }
+    },
+    {
+      "id": "ex.chat-1",
+      "name": "Plan comparison (demo replay)"
+    }
+  ]
+}

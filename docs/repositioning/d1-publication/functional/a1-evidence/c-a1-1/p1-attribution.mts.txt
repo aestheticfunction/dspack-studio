@@ -1,0 +1,230 @@
+/**
+ * P1: who a scripted replay is attributed to, at the head under review.
+ *
+ * Calls the head's own scriptedReplaySource and acceptedExampleEntry. The scripted refinement below is copied from
+ * apps/composer/app/hosted-build.ts (firstTextNode and scriptedRunAdapter's refinement branch); apps/agent/src/project.ts
+ * holds the same code. The "narrowed" column is this probe's own reference version of the candidate correction, to see
+ * what it would change. It is not in the repository.
+ *
+ * Run at the correction: copy this file to a .mts name in this folder, then run it with tsx from apps/agent (cd apps/agent && npx tsx <path to it>)
+ */
+import { scriptedReplaySource, acceptedExampleEntry, exampleSourceOf, findProbableReplays } from "../../../../../../packages/composer-core/src/index.ts";
+
+type Any = Record<string, any>;
+const clone = <T,>(v: T): T => structuredClone(v);
+
+/* ---- copied from hosted-build.ts ---- */
+function firstTextNode(node: unknown): { text: string } | null {
+  if (!node || typeof node !== "object") return null;
+  const record = node as Record<string, unknown>;
+  if (typeof record.text === "string") return record as { text: string };
+  for (const value of Object.values(record)) {
+    if (Array.isArray(value)) {
+      for (const child of value) {
+        const found = firstTextNode(child);
+        if (found) return found;
+      }
+    } else if (value && typeof value === "object") {
+      const found = firstTextNode(value);
+      if (found) return found;
+    }
+  }
+  return null;
+}
+function scriptedRefine(prior: unknown): Any {
+  const refined = clone(prior) as Any;
+  const textNode = firstTextNode(refined);
+  if (textNode) {
+    const existing = /^(.*?)(?: \(refined(?: (\d+))?\))$/.exec(textNode.text);
+    const base = existing ? existing[1] : textNode.text;
+    const next = existing ? Number(existing[2] ?? 1) + 1 : 1;
+    textNode.text = next === 1 ? `${base} (refined)` : `${base} (refined ${next})`;
+  } else {
+    const previous = /^refined(?: (\d+))?$/.exec(String(refined.id ?? ""));
+    const next = previous ? Number(previous[1] ?? 1) + 1 : 1;
+    refined.id = next === 1 ? "refined" : `refined ${next}`;
+  }
+  return refined;
+}
+
+/* ---- this probe's reference version of the candidate correction ---- */
+function exact(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(exact).join(",")}]`;
+  if (value && typeof value === "object") {
+    const entries = Object.entries(value as Any).filter(([, v]) => v !== undefined).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+    return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${exact(v)}`).join(",")}}`;
+  }
+  return JSON.stringify(value) ?? "null";
+}
+/** The surface with the scripted marker removed only where scripted refinement writes it. */
+function withoutScriptedMarker(surface: unknown): string {
+  const copy = clone(surface) as Any;
+  if (copy && typeof copy === "object") {
+    const node = firstTextNode(copy);
+    if (node) node.text = node.text.replace(/ \(refined(?: \d+)?\)$/, "");
+    else if (typeof copy.id === "string" && /^refined(?: \d+)?$/.test(copy.id)) delete copy.id;
+  }
+  return exact(copy);
+}
+function narrowed(examples: Any[], intent: string): { played: string; named: string } | null {
+  const example = examples.filter((e) => e.intent === intent && exampleSourceOf(e)?.kind !== "example-copy").at(-1);
+  if (!example) return null;
+  const played = withoutScriptedMarker(example.surface);
+  let root = example;
+  const seen = new Set([example]);
+  for (let hops = 0; hops < examples.length; hops++) {
+    const id = exampleSourceOf(root)?.example.id;
+    const next = id ? examples.find((e) => e.id === id) : undefined;
+    if (!next || seen.has(next) || withoutScriptedMarker(next.surface) !== played) break;
+    seen.add(next);
+    root = next;
+  }
+  return { played: String(example.id), named: String(root.id) };
+}
+
+/* ---- fixtures ---- */
+const INTENT = "compare-plans";
+const surface = (): Any => ({
+  dspackSurface: "0.1",
+  system: "S",
+  intent: INTENT,
+  root: {
+    component: "card",
+    id: "plan",
+    children: [
+      { component: "heading", text: "Choose a plan" },
+      { component: "badge", variant: "secondary", text: "Popular" },
+      { component: "button", id: "go", label: "Continue", text: "Continue" },
+    ],
+  },
+});
+const sample = (s: Any = surface()): Any => ({ id: "ex.plan", intent: INTENT, name: "Plan comparison", prompt: "Compare the plans", surface: s });
+const record = (id = "ex.plan", name = "Plan comparison", kind = "example-replay"): Any => ({ kind, example: { id, name }, system: { name: "S", version: "1.0.0" } });
+const kept = (id: string, s: Any, source: Any | null = record(), extra: Any = {}): Any => ({
+  id,
+  intent: INTENT,
+  name: "Plan comparison (demo replay)",
+  prompt: "Compare the plans",
+  surface: s,
+  ...(source ? { "x-source": source } : {}),
+  ...extra,
+});
+const legacy = (id: string, s: Any, root = "ex.plan"): Any => kept(id, s, null, { description: `Saved from a demo replay of ${root}. It was not generated from a request.` });
+const gen = (n: number, from: Any = surface()) => Array.from({ length: n }).reduce<Any>((s) => scriptedRefine(s), from);
+const edit = (s: Any, f: (s: Any) => void): Any => {
+  const c = clone(s);
+  f(c);
+  return c;
+};
+const kids = (s: Any) => s.root.children as Any[];
+
+interface Case {
+  group: string;
+  label: string;
+  examples: Any[];
+  /** What an honest attribution is: "sample", "itself", or free words. */
+  honest: string;
+}
+const cases: Case[] = [];
+const add = (group: string, label: string, examples: Any[], honest: string) => cases.push({ group, label, examples, honest });
+
+// G: what scripted refinement really writes
+add("G genuine", "one refinement, kept, unchanged", [sample(), kept("ex.chat-1", gen(1))], "sample");
+add("G genuine", "two generations: (refined), then (refined 2)", [sample(), kept("ex.chat-1", gen(1)), kept("ex.chat-2", gen(2))], "sample");
+add("G genuine", "three generations", [sample(), kept("ex.chat-1", gen(1)), kept("ex.chat-2", gen(2)), kept("ex.chat-3", gen(3))], "sample");
+add("G genuine", "a second generation whose record names the first kept screen", [sample(), kept("ex.chat-1", gen(1)), kept("ex.chat-2", gen(2), record("ex.chat-1", "Plan comparison (demo replay)"))], "sample");
+add("G genuine", "legacy sentence, unchanged", [sample(), legacy("ex.chat-1", gen(1))], "sample");
+add("G genuine", "key order differs, nothing else", [sample(), kept("ex.chat-1", { root: gen(1).root, intent: INTENT, system: "S", dspackSurface: "0.1" })], "sample");
+
+// D: a designer changed the kept replay afterwards (the older editor keeps the record)
+add("D first text", "first text reworded, marker kept: “Choose your own plan (refined)”", [sample(), kept("ex.chat-1", edit(gen(1), (s) => (kids(s)[0].text = "Choose your own plan (refined)")))], "itself");
+add("D first text", "first text: marker removed (now equal to the sample)", [sample(), kept("ex.chat-1", edit(gen(1), (s) => (kids(s)[0].text = "Choose a plan")))], "sample (same content)");
+add("D first text", "first text: marker number changed to (refined 7)", [sample(), kept("ex.chat-1", edit(gen(1), (s) => (kids(s)[0].text = "Choose a plan (refined 7)")))], "cannot be told from seven refinements");
+add("D first text", "first text: a second marker typed after the first", [sample(), kept("ex.chat-1", edit(gen(1), (s) => (kids(s)[0].text = "Choose a plan (refined) (refined)")))], "itself");
+add("D first text", "first text: marker in other letters, “(Refined)”", [sample(), kept("ex.chat-1", edit(gen(1), (s) => (kids(s)[0].text = "Choose a plan (Refined)")))], "itself");
+add("D later text", "third text “Continue (edited)”", [sample(), kept("ex.chat-1", edit(gen(1), (s) => (kids(s)[2].text = "Continue (edited)")))], "itself");
+add("D later text", "third text “Continue (refined)”", [sample(), kept("ex.chat-1", edit(gen(1), (s) => (kids(s)[2].text = "Continue (refined)")))], "itself");
+add("D later text", "third text “Continue (refined 3)”", [sample(), kept("ex.chat-1", edit(gen(1), (s) => (kids(s)[2].text = "Continue (refined 3)")))], "itself");
+add("D later text", "second text “Popular (refined)”", [sample(), kept("ex.chat-1", edit(gen(1), (s) => (kids(s)[1].text = "Popular (refined)")))], "itself");
+add("D later text", "every text given a marker", [sample(), kept("ex.chat-1", edit(gen(1), (s) => kids(s).forEach((k, i) => i > 0 && (k.text = `${k.text} (refined 2)`))))], "itself");
+add("D later text", "no scripted marker at all, only “Continue (refined)”", [sample(), kept("ex.chat-1", edit(surface(), (s) => (kids(s)[2].text = "Continue (refined)")))], "itself");
+add("D property", "a label “Continue (refined)”", [sample(), kept("ex.chat-1", edit(gen(1), (s) => (kids(s)[2].label = "Continue (refined)")))], "itself");
+add("D property", "a variant “secondary (refined)”", [sample(), kept("ex.chat-1", edit(gen(1), (s) => (kids(s)[1].variant = "secondary (refined)")))], "itself");
+add("D property", "a component's id “go (refined 2)”", [sample(), kept("ex.chat-1", edit(gen(1), (s) => (kids(s)[2].id = "go (refined 2)")))], "itself");
+add("D property", "the component name “button (refined)”", [sample(), kept("ex.chat-1", edit(gen(1), (s) => (kids(s)[2].component = "button (refined)")))], "itself");
+add("D top id", "a top-level id “refined” on a surface that has text", [sample(), kept("ex.chat-1", edit(gen(1), (s) => (s.id = "refined")))], "itself");
+add("D top id", "a top-level id “refined 4” on a surface that has text", [sample(), kept("ex.chat-1", edit(gen(1), (s) => (s.id = "refined 4")))], "itself");
+add("D top id", "a top-level id “mine” on a surface that has text", [sample(), kept("ex.chat-1", edit(gen(1), (s) => (s.id = "mine")))], "itself");
+add("D structure", "a new text node “New (refined)” added", [sample(), kept("ex.chat-1", edit(gen(1), (s) => kids(s).push({ component: "text", text: "New (refined)" })))], "itself");
+add("D structure", "the second node removed", [sample(), kept("ex.chat-1", edit(gen(1), (s) => kids(s).splice(1, 1)))], "itself");
+
+// R: the sample itself has a string ending in the marker's form; the designer removes or changes it
+const oily = () => edit(surface(), (s) => (kids(s)[1].text = "Olive oil (refined)"));
+add("R sample has it", "sample's second text is “Olive oil (refined)”; kept replay unchanged", [sample(oily()), kept("ex.chat-1", gen(1, oily()))], "sample");
+add("R sample has it", "… the designer changes it to “Olive oil”", [sample(oily()), kept("ex.chat-1", edit(gen(1, oily()), (s) => (kids(s)[1].text = "Olive oil")))], "itself");
+add("R sample has it", "… the designer changes it to “Olive oil (refined 2)”", [sample(oily()), kept("ex.chat-1", edit(gen(1, oily()), (s) => (kids(s)[1].text = "Olive oil (refined 2)")))], "itself");
+
+// N: surfaces with no text node (scripted refinement sets the top-level id instead)
+const bare = (id?: string): Any => ({ dspackSurface: "0.1", system: "S", intent: INTENT, ...(id ? { id } : {}), root: { component: "divider", id: "line" } });
+add("N no text", "sample has no text and no top-level id; one refinement", [sample(bare()), kept("ex.chat-1", gen(1, bare()))], "sample");
+add("N no text", "… two generations (id “refined 2”)", [sample(bare()), kept("ex.chat-1", gen(1, bare())), kept("ex.chat-2", gen(2, bare()))], "sample");
+add("N no text", "sample has no text but a top-level id “orig”; one refinement overwrites it", [sample(bare("orig")), kept("ex.chat-1", gen(1, bare("orig")))], "sample (scripted change only)");
+add("N no text", "sample has no text; the designer sets id “refined 9” by hand", [sample(bare()), kept("ex.chat-1", edit(bare(), (s) => (s.id = "refined 9")))], "cannot be told from nine refinements");
+
+// S: sources
+add("S source", "the source is missing", [kept("ex.chat-1", gen(1))], "itself");
+add("S source", "the source was renamed, same surface", [{ ...sample(), name: "Pricing tiers" }, kept("ex.chat-1", gen(1))], "sample, under its new name");
+add("S source", "the source id now holds another surface", [sample(edit(surface(), (s) => (kids(s)[2].text = "Buy now"))), kept("ex.chat-1", gen(1))], "itself");
+add("S source", "the source changed by a marker-shaped ending only (“Continue (refined)”)", [sample(edit(surface(), (s) => (kids(s)[2].text = "Continue (refined)"))), kept("ex.chat-1", gen(1))], "itself");
+add("S source", "a structured copy is the last of the purpose, unchanged", [sample(), kept("ex.chat-1", surface(), record("ex.plan", "Plan comparison", "example-copy"))], "the sample is played");
+add("S source", "a structured copy is the last, changed", [sample(), kept("ex.chat-1", edit(surface(), (s) => (kids(s)[0].text = "Mine")), record("ex.plan", "Plan comparison", "example-copy"))], "the sample is played");
+add("S source", "only copies of the purpose exist", [kept("ex.chat-1", surface(), record("ex.gone", "Gone", "example-copy"))], "nothing to play");
+add("S source", "legacy sentence, edited", [sample(), legacy("ex.chat-1", edit(gen(1), (s) => (kids(s)[2].text = "Buy now")))], "itself");
+add("S source", "legacy sentence, edited by a marker-shaped ending", [sample(), legacy("ex.chat-1", edit(gen(1), (s) => (kids(s)[2].text = "Continue (refined)")))], "itself");
+add("S source", "legacy sentence, no marker at all (a pre-A1 copy), unchanged", [sample(), legacy("ex.chat-1", surface())], "sample (same content)");
+add("S source", "ordinary duplicate: no record, same surface", [sample(), kept("ex.chat-1", gen(1), null)], "itself");
+add("S source", "malformed record, no sentence", [sample(), kept("ex.chat-1", gen(1), { kind: "example-replay", example: { id: "ex.plan" }, system: { name: "S" } })], "itself (the record is unreadable)");
+add("S source", "malformed record beside a legacy sentence", [sample(), kept("ex.chat-1", gen(1), { kind: "nonsense" }, { description: "Saved from a demo replay of ex.plan. It was not generated from a request." })], "sample (read from the sentence)");
+add("S source", "a kept replay's record names a copy with the same surface", [sample(), kept("ex.copy", surface(), record("ex.plan", "Plan comparison", "example-copy")), kept("ex.chat-2", gen(1), record("ex.copy", "My plan"))], "see the note");
+add("S cycle", "two kept replays that name each other", [kept("ex.a", gen(1), record("ex.b", "B")), kept("ex.b", gen(2), record("ex.a", "A"))], "ends");
+add("S cycle", "a kept replay that names itself", [sample(), kept("ex.chat-1", gen(1), record("ex.chat-1", "Itself"))], "itself");
+add("S cycle", "a cycle of three with the sample outside it", [sample(), kept("ex.a", gen(1), record("ex.c", "C")), kept("ex.b", gen(2), record("ex.a", "A")), kept("ex.c", gen(3), record("ex.b", "B"))], "ends");
+const other = (): Any => ({ id: "ex.other", intent: "another-purpose", name: "Another purpose's example", prompt: "Other", surface: surface() });
+add("S cross", "the record names another purpose's example with the same surface", [other(), kept("ex.chat-1", gen(1), record("ex.other", "Another purpose's example"))], "see the note");
+add("S cross", "another purpose's copy is last in the contract", [sample(), { ...kept("ex.chat-9", surface(), record("ex.plan", "Plan comparison", "example-copy")), intent: "another-purpose" }], "the sample is played");
+add("S cross", "another purpose's kept replay names this purpose's sample", [sample(), kept("ex.chat-1", gen(1)), { ...kept("ex.chat-9", gen(1)), intent: "another-purpose" }], "this purpose's own");
+
+/* ---- run ---- */
+const says = (r: { played: string; named: string } | null) => (r ? (r.played === r.named ? `${r.played} as itself` : `${r.played} named after ${r.named}`) : "nothing");
+let group = "";
+for (const c of cases) {
+  if (c.group !== group) {
+    group = c.group;
+    console.log(`\n== ${group}`);
+  }
+  const head = scriptedReplaySource(c.examples as never, INTENT) as (Any & { example: Any }) | null;
+  const atHead = head ? { played: String(head.example.id), named: String(head.id) } : null;
+  const candidate = narrowed(c.examples, INTENT);
+  let next = "";
+  if (head) {
+    // What Build's Keep of this replay (after one more scripted refinement) would store.
+    const entry = acceptedExampleEntry({
+      id: "ex.chat-next",
+      intent: INTENT,
+      thread: [
+        { prompt: "anything", applied: false },
+        { prompt: "more", applied: false },
+      ],
+      surface: scriptedRefine(head.example.surface),
+      root: { id: head.id, ...(head.name ? { name: head.name } : {}), ...(head.prompt ? { prompt: head.prompt } : {}) },
+      system: { name: "S", version: "1.0.0" },
+    }) as Any;
+    next = ` | next Keep: “${entry.name}”, record ${entry["x-source"] ? `${entry["x-source"].kind} of ${entry["x-source"].example.id} “${entry["x-source"].example.name}”` : "none"}`;
+  }
+  const changed = says(atHead) !== says(candidate) ? `  <-- narrowed differs: ${says(candidate)}` : "";
+  console.log(`   ${c.label}\n      head: ${says(atHead)}   [honest: ${c.honest}]${changed}${next}`);
+}
+
+/* ---- findProbableReplays on the same marker-shaped edit (it only reports) ---- */
+const edited = [sample(), kept("ex.chat-1", edit(gen(1), (s) => (kids(s)[2].text = "Continue (refined)")))];
+console.log(`\n== findProbableReplays, kept replay whose third text is “Continue (refined)”: ${JSON.stringify(findProbableReplays(edited as never, ["ex.plan"]))}`);

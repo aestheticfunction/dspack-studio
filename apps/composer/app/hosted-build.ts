@@ -25,9 +25,11 @@ import { AdapterOutputError } from "@aestheticfunction/dspack-gen/adapter-types"
 import { loadProfile } from "@aestheticfunction/dspack-emit";
 import { createPipelineEventMapper } from "@dspack-studio/agui-bridge";
 import {
+  contractForModel,
   normalizeUsage,
   proposeBody,
   scriptedReplaySource,
+  markScriptedRefinement,
   type CallOperation,
   type CallRecorder,
   type ModelCallRecord,
@@ -45,33 +47,16 @@ export interface HostedReference {
   profile: Record<string, unknown>;
 }
 
-/** First node in the surface tree carrying a text string (refinement anchor). */
-function firstTextNode(node: unknown): { text: string } | null {
-  if (!node || typeof node !== "object") return null;
-  const record = node as Record<string, unknown>;
-  if (typeof record.text === "string") return record as { text: string };
-  for (const value of Object.values(record)) {
-    if (Array.isArray(value)) {
-      for (const child of value) {
-        const found = firstTextNode(child);
-        if (found) return found;
-      }
-    } else if (value && typeof value === "object") {
-      const found = firstTextNode(value);
-      if (found) return found;
-    }
-  }
-  return null;
-}
-
 /**
  * The scripted deterministic twin — a byte-for-byte mirror of the agent's
  * scriptedRunAdapter (apps/agent/src/project.ts). Fresh runs replay the intent's
  * worked example behind ONE deliberately-violating first attempt, so the demo
  * shows the governance actually working: S1 rejects a bad proposal, repair
  * re-proposes, the clean surface passes. Refinements mutate the prior surface
- * MONOTONICALLY so a refinement is never a byte-identical no-op (#43). Keep in
- * sync with the agent (candidate for extraction into composer-core).
+ * MONOTONICALLY so a refinement is never a byte-identical no-op (#43). The
+ * marker itself is composer-core's `markScriptedRefinement`, shared with the
+ * agent and with the replay comparison that ignores it (C-A1-1). Keep the rest
+ * in sync with the agent.
  */
 export function scriptedRunAdapter(surface: unknown, conversation: BuildRunInput["conversation"]): ScriptedAdapter {
   if (conversation && conversation.length > 0) {
@@ -79,17 +64,7 @@ export function scriptedRunAdapter(surface: unknown, conversation: BuildRunInput
     if (priorRaw) {
       try {
         const refined = JSON.parse(priorRaw) as Record<string, unknown>;
-        const textNode = firstTextNode(refined);
-        if (textNode) {
-          const existing = /^(.*?)(?: \(refined(?: (\d+))?\))$/.exec(textNode.text);
-          const base = existing ? existing[1] : textNode.text;
-          const next = existing ? Number(existing[2] ?? 1) + 1 : 1;
-          textNode.text = next === 1 ? `${base} (refined)` : `${base} (refined ${next})`;
-        } else {
-          const previous = /^refined(?: (\d+))?$/.exec(String((refined as { id?: string }).id ?? ""));
-          const next = previous ? Number(previous[1] ?? 1) + 1 : 1;
-          (refined as { id?: string }).id = next === 1 ? "refined" : `refined ${next}`;
-        }
+        markScriptedRefinement(refined);
         return new ScriptedAdapter([{ output: refined }, { output: refined }, { output: refined }]);
       } catch {
         /* Fall through: an unparseable prior surface behaves like a fresh run. */
@@ -487,7 +462,8 @@ export function streamHostedBuild(
       const map = createPipelineEventMapper({ threadId: `build-${input.path}`, runId });
 
       await runPipeline({
-        contract: contract as Parameters<typeof runPipeline>[0]["contract"],
+        // A1 (test 10): an unchanged copy of an example is not sent to the model twice; only the model's view changes.
+        contract: contractForModel(contract) as Parameters<typeof runPipeline>[0]["contract"],
         intent,
         prompt: input.prompt,
         adapter,

@@ -1,0 +1,65 @@
+
+#### default build: e3160cf (main)
+
+== a. no change (control)
+   edit: (unchanged)
+   first replay says: Demo replay, not generated from your request. This is “Plan comparison” (ex.plan-comparison), a surface this project already has for the same purpose.
+   ex.chat-1 after the edit: “Plan comparison (demo replay)” record none; description "Saved from a demo replay of ex.plan-comparison. It was not generated from a request."
+   the next replay is named after: Astryx’s sample (ex.plan-comparison)
+      its words: Demo replay, not generated from your request. This is “Plan comparison” (ex.plan-comparison), a surface this project already has for the same purpose. To build from your own words, choose a 
+   kept again: Saved as “Plan comparison (demo replay)” ex.chat-2 — it is one of your project’s surfaces, and context the next build le
+   ex.chat-2 stored: “Plan comparison (demo replay)” record none; description "Saved from a demo replay of ex.plan-comparison. It was not generated from a request."
+
+== b. heading reworded: “Choose your own plan”
+   edit: text field 2 of 10: “Choose a plan (refined)” -> “Choose your own plan”
+   first replay says: Demo replay, not generated from your request. This is “Plan comparison” (ex.plan-comparison), a surface this project already has for the same purpose.
+   ex.chat-1 after the edit: “Plan comparison (demo replay)” record none; description "Saved from a demo replay of ex.plan-comparison. It was not generated from a request."
+   the next replay is named after: Astryx’s sample (ex.plan-comparison)
+      its words: Demo replay, not generated from your request. This is “Plan comparison” (ex.plan-comparison), a surface this project already has for the same purpose. To build from your own words, choose a 
+   kept again: Saved as “Plan comparison (demo replay)” ex.chat-2 — it is one of your project’s surfaces, and context the next build le
+   ex.chat-2 stored: “Plan comparison (demo replay)” record none; description "Saved from a demo replay of ex.plan-comparison. It was not generated from a request."
+
+== c. a later text given “ (refined)”
+   edit: text field 3 of 10: “Two plans, compared on what they include. Pick one to continue.” -> “Two plans, compared on what they include. Pick one to continue. (refined)”
+   first replay says: Demo replay, not generated from your request. This is “Plan comparison” (ex.plan-comparison), a surface this project already has for the same purpose.
+   ex.chat-1 after the edit: “Plan comparison (demo replay)” record none; description "Saved from a demo replay of ex.plan-comparison. It was not generated from a request."
+   the next replay is named after: Astryx’s sample (ex.plan-comparison)
+      its words: Demo replay, not generated from your request. This is “Plan comparison” (ex.plan-comparison), a surface this project already has for the same purpose. To build from your own words, choose a 
+   kept again: Saved as “Plan comparison (demo replay)” ex.chat-2 — it is one of your project’s surfaces, and context the next build le
+   ex.chat-2 stored: “Plan comparison (demo replay)” record none; description "Saved from a demo replay of ex.plan-comparison. It was not generated from a request."
+
+== d. a later text given “ (refined 3)”
+   edit: text field 3 of 10: “Two plans, compared on what they include. Pick one to continue.” -> “Two plans, compared on what they include. Pick one to continue. (refined 3)”
+   first replay says: Demo replay, not generated from your request. This is “Plan comparison” (ex.plan-comparison), a surface this project already has for the same purpose.
+   ex.chat-1 after the edit: “Plan comparison (demo replay)” record none; description "Saved from a demo replay of ex.plan-comparison. It was not generated from a request."
+   the next replay is named after: Astryx’s sample (ex.plan-comparison)
+      its words: Demo replay, not generated from your request. This is “Plan comparison” (ex.plan-comparison), a surface this project already has for the same purpose. To build from your own words, choose a 
+   kept again: Saved as “Plan comparison (demo replay)” ex.chat-2 — it is one of your project’s surfaces, and context the next build le
+   ex.chat-2 stored: “Plan comparison (demo replay)” record none; description "Saved from a demo replay of ex.plan-comparison. It was not generated from a request."
+
+== e. a later text given “ (edited)”
+   edit: text field 3 of 10: “Two plans, compared on what they include. Pick one to continue.” -> “Two plans, compared on what they include. Pick one to continue. (edited)”
+   first replay says: Demo replay, not generated from your request. This is “Plan comparison” (ex.plan-comparison), a surface this project already has for the same purpose.
+   ex.chat-1 after the edit: “Plan comparison (demo replay)” record none; description "Saved from a demo replay of ex.plan-comparison. It was not generated from a request."
+   the next replay is named after: Astryx’s sample (ex.plan-comparison)
+      its words: Demo replay, not generated from your request. This is “Plan comparison” (ex.plan-comparison), a surface this project already has for the same purpose. To build from your own words, choose a 
+   kept again: Saved as “Plan comparison (demo replay)” ex.chat-2 — it is one of your project’s surfaces, and context the next build le
+   ex.chat-2 stored: “Plan comparison (demo replay)” record none; description "Saved from a demo replay of ex.plan-comparison. It was not generated from a request."
+
+== f. the heading’s marker changed to “ (refined 7)”
+   edit: text field 2 of 10: “Choose a plan (refined)” -> “Choose a plan (refined 7)”
+   first replay says: Demo replay, not generated from your request. This is “Plan comparison” (ex.plan-comparison), a surface this project already has for the same purpose.
+   ex.chat-1 after the edit: “Plan comparison (demo replay)” record none; description "Saved from a demo replay of ex.plan-comparison. It was not generated from a request."
+   the next replay is named after: Astryx’s sample (ex.plan-comparison)
+      its words: Demo replay, not generated from your request. This is “Plan comparison” (ex.plan-comparison), a surface this project already has for the same purpose. To build from your own words, choose a 
+   kept again: Saved as “Plan comparison (demo replay)” ex.chat-2 — it is one of your project’s surfaces, and context the next build le
+   ex.chat-2 stored: “Plan comparison (demo replay)” record none; description "Saved from a demo replay of ex.plan-comparison. It was not generated from a request."
+
+== g. the heading’s marker removed
+   edit: text field 2 of 10: “Choose a plan (refined)” -> “Choose a plan”
+   first replay says: Demo replay, not generated from your request. This is “Plan comparison” (ex.plan-comparison), a surface this project already has for the same purpose.
+   ex.chat-1 after the edit: “Plan comparison (demo replay)” record none; description "Saved from a demo replay of ex.plan-comparison. It was not generated from a request."
+   the next replay is named after: Astryx’s sample (ex.plan-comparison)
+      its words: Demo replay, not generated from your request. This is “Plan comparison” (ex.plan-comparison), a surface this project already has for the same purpose. To build from your own words, choose a 
+   kept again: Saved as “Plan comparison (demo replay)” ex.chat-2 — it is one of your project’s surfaces, and context the next build le
+   ex.chat-2 stored: “Plan comparison (demo replay)” record none; description "Saved from a demo replay of ex.plan-comparison. It was not generated from a request."

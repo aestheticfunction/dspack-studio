@@ -1,0 +1,4 @@
+c61a24b, nothing pressed: 63 ms open=false focus=body → 90 ms open=true focus=ds-open-catalog-table  | at the end: open=true, the link shown=true
+c61a24b, a press inside the gap: 63 ms open=false focus=body → 63 ms PRESSED the summary while it was closed → 73 ms open=true focus=body  | at the end: open=true, the link shown=true
+69183f4, nothing pressed: 53 ms open=false focus=body → 80 ms open=true focus=ds-open-catalog-table  | at the end: open=true, the link shown=true
+69183f4, a press inside the gap: 58 ms open=false focus=body → 58 ms PRESSED the summary while it was closed → 63 ms open=true focus=body  | at the end: open=true, the link shown=true
