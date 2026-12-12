@@ -1,0 +1,17 @@
+6c6
+< cd "$(dirname "$0")/.."
+---
+> cd "/tmp/claude-0/-home-user/b38b24c1-1a3f-5a1f-9ae9-5d532d5fc189/scratchpad/f2/release/tagroot"
+11,12c11
+< npm run build >/dev/null
+< TARBALL="$(npm pack --pack-destination "$WORK" 2>/dev/null | tail -1)"
+---
+> TARBALL="$(cd "$WORK" && npm pack --silent @aestheticfunction/dspack-emit@0.10.0 2>/dev/null | tail -1)"
+--- running against the registry's @aestheticfunction/dspack-emit@0.10.0
+packed: aestheticfunction-dspack-emit-0.10.0.tgz
+pack-and-install smoke: OK (A1-A3 pass; typed errors intact)
+profile-as-data smoke: OK (byte-identical; fail-closed)
+v2 smoke: OK (keystone byte-identical; unknown-version/grammar/functions/structural-$ref all refuse; ledger present)
+browser-boundary smoke: OK (loader chain has no node builtins in dist)
+bin smoke: OK (installed dspack-emit emits with --profile; refuses invalid profile)
+strict-surface smoke: OK (exit 5 on lossy; emitted bytes identical with and without the flag)
