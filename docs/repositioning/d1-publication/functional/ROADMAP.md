@@ -6,8 +6,9 @@ begins only with its own authorization. **A1 is accepted, merged (`7c57bcd`) and
 Badge correction, is accepted, merged (`07b6cdf`) and closed** (section 7.7). **F2 is authorized**; its stop condition was
 resolved by the owner's decision F2-L, **L1** (section 7.8), and **the revised emitter release candidate was accepted**
 (review `00d3e04`). **F2-T2 is complete: dspack-emit 0.10.0 is published** from `2017b47` (tag `v0.10.0`, release
-run 48971698382), byte-identical to the reviewed package (F2-IMPLEMENTATION section 12). Composer is unchanged; F2-T3
-waits for its own authorization.
+run 48971698382), byte-identical to the reviewed package (F2-IMPLEMENTATION section 12). **F2-T3 was authorized and is stopped
+before its pull request**: Build's generator, dspack-gen 0.5.0, carries its own emitter (0.7.0), which refuses the
+revised profile. It waits for the owner's decision F2-G (F2-IMPLEMENTATION section 13). `main` is unchanged.
 
 This page **replaces** the two earlier versions of the roadmap:
 

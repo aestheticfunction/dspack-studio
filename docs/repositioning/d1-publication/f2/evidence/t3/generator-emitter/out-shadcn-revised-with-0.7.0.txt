@@ -1,0 +1,15 @@
+# shadcn-revised: dspack-gen 0.5.0 over dspack-emit 0.7.0
+ex.delete-account-confirmation         THROWN ProfileParseError profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed f
+ex.delete-project-confirmation         THROWN ProfileParseError profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed f
+ex.support-ticket-queue                THROWN ProfileParseError profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed f
+ex.workspace-members-directory         failed-gate  exit=3 gates=0 pass result=b40b8b5389115816 messages=0c9aba5396433d73
+ex.expense-report-form                 THROWN ProfileParseError profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed f
+ex.notification-preferences            THROWN ProfileParseError profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed f
+ex.order-detail-summary                THROWN ProfileParseError profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed f
+ex.invite-teammates-dialog             THROWN ProfileParseError profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(dialog-trigger).label.props.variant' is not a selector (closed forms: 
+ex.project-workspace-panels            THROWN ProfileParseError profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed f
+ex.docs-article-trail                  failed-gate  exit=3 gates=0 pass result=70bc44de9aaf4d61 messages=a9135f331f98263e
+ex.usage-help-affordances              failed-gate  exit=3 gates=0 pass result=e90e8099f0f12196 messages=7ebaed730cd40493
+ex.customer-context-sheet              THROWN ProfileParseError profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed f
+ex.import-run-status                   THROWN ProfileParseError profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed f
+ex.orders-table-loading                THROWN ProfileParseError profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed f

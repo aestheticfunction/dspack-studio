@@ -1,0 +1,2 @@
+prepare-gates: the artifact built from these inputs (038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6) is not the one the lock names (038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6).
+Regenerate the lock deliberately with --update-lock: it changes the server's toolchain pin, so every server approval needs a person again.

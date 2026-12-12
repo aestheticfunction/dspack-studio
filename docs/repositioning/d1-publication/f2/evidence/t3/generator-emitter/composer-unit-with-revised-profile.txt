@@ -1,0 +1,13 @@
+ FAIL  app/hosted-build.test.ts > the real call sites send the Phase 0 request bytes > shadcn-v3: streamHostedBuild posts exactly the generation goldens, fresh and refine
+ FAIL  app/hosted-build.test.ts > the flag alone changes nothing: with the flag on and no eligible blocks, the real call sites still send the Phase 0 bytes > shadcn-v3: streamHostedBuild with no block run posts the fresh generation goldens
+ FAIL  lib/blocks-ratchet.test.mjs > blocks ratchet: shadcn-v3 > records-table / blk.support-queue: expansion equals its golden, and passes the real pipeline at attempt 0
+ FAIL  lib/blocks-ratchet.test.mjs > blocks ratchet: shadcn-v3 > auth-form / blk.sign-in: expansion equals its golden, and passes the real pipeline at attempt 0
+ FAIL  lib/blocks-ratchet.test.mjs > blocks ratchet: shadcn-v3 > guide-steps / blk.tomato-pasta: expansion equals its golden, and passes the real pipeline at attempt 0
+ FAIL  lib/blocks-ratchet.test.mjs > blocks ratchet: shadcn-v3 > records-table / min boundary call: B1 and B2 hold, and the expansion passes the real pipeline
+ FAIL  lib/blocks-ratchet.test.mjs > blocks ratchet: shadcn-v3 > records-table / max boundary call: B1 and B2 hold, and the expansion passes the real pipeline
+ FAIL  lib/blocks-ratchet.test.mjs > blocks ratchet: shadcn-v3 > auth-form / min boundary call: B1 and B2 hold, and the expansion passes the real pipeline
+ FAIL  lib/blocks-ratchet.test.mjs > blocks ratchet: shadcn-v3 > auth-form / max boundary call: B1 and B2 hold, and the expansion passes the real pipeline
+ FAIL  lib/blocks-ratchet.test.mjs > blocks ratchet: shadcn-v3 > guide-steps / min boundary call: B1 and B2 hold, and the expansion passes the real pipeline
+ FAIL  lib/blocks-ratchet.test.mjs > blocks ratchet: shadcn-v3 > guide-steps / max boundary call: B1 and B2 hold, and the expansion passes the real pipeline
+ Test Files  2 failed | 84 passed (86)
+      Tests  11 failed | 1321 passed (1332)

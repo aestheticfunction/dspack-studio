@@ -1,0 +1,5 @@
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  12:43:59
+   Duration  311ms (transform 82ms, setup 0ms, collect 128ms, tests 17ms, environment 0ms, prepare 41ms)
+

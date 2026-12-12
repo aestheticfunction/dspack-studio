@@ -1,0 +1,39 @@
+Emitted with dspack-emit 0.9.0 (before the dependency commit) and the published 0.10.0 (after it), in F2's worktree on main 07b6cdf, by f2-identity.ts.
+36 of 36 entries identical.
+
+identical  astryx.0.9.1.catalog.json  eec059dd9fbbda67
+identical  astryx.0.9.1.examples.count  6
+identical  astryx.0.9.1.examples.json  5d7c86f9cafdb71c
+identical  astryx.0.9.1.mapping.json  ba5df2a174071afd
+identical  astryx.0.9.1.report.json  b6fec964bdb4f9f7
+identical  astryx.0.9.1.report.md  8c5e89acc1297655
+identical  astryx.1.0.catalog.json  f3c65037723753e2
+identical  astryx.1.0.examples.count  6
+identical  astryx.1.0.examples.json  e8a3641331f3ecba
+identical  astryx.1.0.mapping.json  ba5df2a174071afd
+identical  astryx.1.0.report.json  a9cba92ea614fae5
+identical  astryx.1.0.report.md  70927bcb216008e4
+identical  shadcn-v2-packaged-v1.0.9.1.catalog.json  64d16fd80b4c472c
+identical  shadcn-v2-packaged-v1.0.9.1.examples.count  2
+identical  shadcn-v2-packaged-v1.0.9.1.examples.json  9c0570cc678a815f
+identical  shadcn-v2-packaged-v1.0.9.1.mapping.json  3f40f95ab10e2f52
+identical  shadcn-v2-packaged-v1.0.9.1.report.json  797352bde6a0be10
+identical  shadcn-v2-packaged-v1.0.9.1.report.md  8a15c678dd95a393
+identical  shadcn-v2-packaged-v1.1.0.catalog.json  6148810b11dd655a
+identical  shadcn-v2-packaged-v1.1.0.examples.count  2
+identical  shadcn-v2-packaged-v1.1.0.examples.json  f61564e392cf2248
+identical  shadcn-v2-packaged-v1.1.0.mapping.json  3f40f95ab10e2f52
+identical  shadcn-v2-packaged-v1.1.0.report.json  826bb9c5eff35c00
+identical  shadcn-v2-packaged-v1.1.0.report.md  86a147efdaabd96a
+identical  shadcn-v3-production.0.9.1.catalog.json  929fcc139e7d0487
+identical  shadcn-v3-production.0.9.1.examples.count  14
+identical  shadcn-v3-production.0.9.1.examples.json  4738e731ee0ff209
+identical  shadcn-v3-production.0.9.1.mapping.json  4cbd68aab62b2d60
+identical  shadcn-v3-production.0.9.1.report.json  106ef27c9337cfe8
+identical  shadcn-v3-production.0.9.1.report.md  6a6f9253dc7de43e
+identical  shadcn-v3-production.1.0.catalog.json  c395936bd12986c4
+identical  shadcn-v3-production.1.0.examples.count  14
+identical  shadcn-v3-production.1.0.examples.json  a1af687cc028722d
+identical  shadcn-v3-production.1.0.mapping.json  4cbd68aab62b2d60
+identical  shadcn-v3-production.1.0.report.json  0cb26d52ede9b99b
+identical  shadcn-v3-production.1.0.report.md  b4b4f2ebf14203c1

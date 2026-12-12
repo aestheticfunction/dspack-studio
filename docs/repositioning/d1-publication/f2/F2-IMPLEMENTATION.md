@@ -443,3 +443,137 @@ dependency, the authority's pin, the locks and F2's Composer PR) waits for its o
 | A nested alert dialog's confirm label can come from the inner dialog's action, while the emphasis is the outer's own (review O-1) | An existing limitation, not an L1 regression; kept for future compound-support work |
 | A verbatim route cannot carry one binding valid at both A2UI versions (review section 8) | C5c's own design |
 | Browser and renderer acceptance of the six variants, trigger and confirm emphasis, focus and contrast | F2's Composer PR |
+
+## 13. F2-T3: stopped at the generator's own emitter
+
+F2-T3 (Composer's integration) is stopped before its pull request. The accepted design cannot be integrated as
+written: the generator Build runs carries its own emitter, and that emitter refuses the revised profile. This is the
+stop condition "the implementation requires a material deviation from the accepted F2 design". Nothing is pushed to a
+pull request, merged or deployed.
+
+### 13.1 Done before the stop (commits on `claude/vibrant-shannon-v2fuf0`, no pull request)
+
+| Commit | What | State |
+|---|---|---|
+| `72e00f4` | Dependency only: the six consumers on the published `^0.10.0`, both toolchain pins, both prepared-gates locks. `block-bench` stays on `^0.7.0` | Complete. Checkpoint in 13.2 |
+| `e68d43b` | Failing-first tests: renderer, provenance, lock diagnostic, two browser specs | Complete. Results before any fix in [evidence/t3/failing-first/](evidence/t3/failing-first/) |
+| `7f6aee1` | The gate preparation's refusal lists what differs, not one digest twice | Complete. 6 of 6 tests; refusal and exit code unchanged ([before](evidence/t3/failing-first/prepare-gates-diagnostic-before.txt), [after](evidence/t3/failing-first/prepare-gates-diagnostic-after.txt)) |
+| `f4462d4` | Renderer: six treatments, trigger and confirm emphasis, link, focus ring, dark destructive | Complete at unit level: 105 of 105. Not yet checked in a browser |
+| `92eac91` | Contract and profile (L1), copies in `packages/contracts`, blocks sidecar re-bound | **Not integrable**: 13.3 |
+
+### 13.2 The dependency-only checkpoint (`72e00f4`)
+
+| Check | Result |
+|---|---|
+| Installed package | The registry's `@aestheticfunction/dspack-emit@0.10.0`, not a packed substitute |
+| Existing outputs | 36 of 36 catalogs, messages and reports byte-identical between 0.9.0 and 0.10.0 ([identity-compare.txt](evidence/t3/dependency-only/identity-compare.txt)) |
+| Prepared-gates artifact digest | Unchanged, `038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6`, in both packages |
+| Toolchain identity | Changes: `42eae5b4…` under 0.9.0, `47e0106a…` under 0.10.0 |
+| Approvals | Each approval made under 0.9.0 reads "needs re-check"; none carries over ([transition-result.txt](evidence/t3/dependency-only/transition-result.txt)) |
+| Prepared gates from the previous toolchain | Refused: the authority's boundary test fails before the pin moves and passes 17 of 17 after; `prepare-gates` exits 1 in both packages until the lock is rebuilt deliberately |
+| Unit suites | All pass: contracts 2, shadcn-renderers 51, composer-core 1,019, shadcn-form-renderers 37, agent 66, worker-runtime 19, authority 418 (3 skipped), Composer 1,320 |
+
+### 13.3 What stopped it
+
+**Build generates through dspack-gen's `runPipeline`, and dspack-gen brings its own emitter.** Composer pins
+dspack-gen 0.5.0, which depends on `dspack-emit ^0.7.0`. So there are two emitters in the workspace:
+
+| Emitter | Used by | Version today | After `72e00f4` |
+|---|---|---|---|
+| Composer's own (`composer-core`'s emit seam, the renderers' tests, the Design system, the reference corpus, the authority) | Named in the toolchain identity | 0.9.0 | 0.10.0 |
+| The generator's (inside dspack-gen 0.5.0) | Build, in the browser and in the local agent: its gate after lint, and the messages Build's artboard draws (`surfaceMessages`, through `agui-bridge`) | 0.7.0 | 0.7.0 |
+
+Emitter 0.7.0 does not know the routes F2 adds, and refuses the whole profile when it loads it:
+
+```
+ProfileParseError: profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0:
+'sub(alert-dialog-trigger).label.props.variant' is not a selector …
+```
+
+With the revised profile, measured ([evidence/t3/generator-emitter/](evidence/t3/generator-emitter/)):
+
+| Check | Result |
+|---|---|
+| The pinned generator's pipeline on the 14 shadcn/ui examples | 11 throw `ProfileParseError`; the other 3 are the declared casualties, refused before the profile is read |
+| Composer's unit suite | 11 of 1,332 fail: the shadcn-v3 blocks ratchet (9, this error) and the generation request goldens (2, see 13.5) |
+| In the application | Every Build in a shadcn/ui project would end in this error, in the default build too |
+| Astryx | Unaffected: its profile is unchanged |
+
+Refusing is the correct behaviour for an older emitter, and the release review confirmed it for 0.9.0. What nobody
+checked is that an older emitter is still on Build's path. The plan (sections 1 to 9), the release-candidate
+rehearsal (11.3) and the release review all ran Composer's suites with the candidate installed **and today's
+profile**, and checked the revised examples with lint alone. The pipeline was never run with the revised profile until
+the blocks ratchet did it here.
+
+No published generator can read the revised profile either: the latest, dspack-gen 0.7.0, depends on
+`dspack-emit ^0.9.0`, and 0.9.0 refuses it the same way.
+
+### 13.4 What was measured for the options
+
+A scratch copy of each generator, with a chosen emitter beneath it. Nothing in the repository's install was changed.
+
+| Generator | Emitter beneath | Today's Astryx (6 examples) | Today's shadcn/ui (14) | Revised shadcn/ui (14) |
+|---|---|---|---|---|
+| 0.5.0 (pinned) | 0.7.0 (as installed) | 6 pass | 11 pass, 3 declared casualties | 11 thrown |
+| 0.5.0 | 0.10.0 | Identical, byte for byte | 13 identical; **`ex.orders-table-loading` now fails** | 10 pass, 3 casualties, the same 1 fails |
+| 0.7.0 (latest) | 0.9.0 (as published) | 6 pass | 11 pass, 3 casualties | 11 thrown |
+| 0.7.0 | 0.10.0 | Identical to 0.7.0 over 0.9.0 | Identical to 0.7.0 over 0.9.0 | 11 pass, 3 casualties |
+
+The one failure under 0.5.0 over 0.10.0 is structural, not a defect in either package. Generator 0.5.0 emits one set of
+messages and checks it against both A2UI versions' catalogs; since emitter 0.8.0 the 1.0 catalog is its own, and a
+0.9.1-form Spinner (`aria-label`) is not valid in it
+([detail](evidence/t3/generator-emitter/orders-table-loading-gen-0.5.0-over-0.10.0.txt)). Generator 0.7.0 was written
+for that and passes.
+
+### 13.5 A second, smaller consequence: the generation request goldens
+
+`apps/composer/app/hosted-build.test.ts` hashes the request Build sends a model against
+`packages/block-bench/results.json`. The contract is part of that request, and F2 adds `actionVariant` to
+`alert-dialog` and to the two delete examples, so the two shadcn-v3 generation hashes change. That is the intended
+effect of L1 (a model is offered the six values), and it would follow under any option below. F2.md's file table says
+`block-bench` is unchanged, which is right for its goldens (source surfaces) and its emitter dependency, and wrong for
+these two request hashes. Re-recording them is a hash update only: no model is called.
+
+### 13.6 Options (decision F2-G)
+
+| | What | Needs | Leaves |
+|---|---|---|---|
+| **G1** (recommended) | A dspack-gen patch release, 0.7.1, whose only change is its dependency: `dspack-emit ^0.10.0`. Composer's generator and both lint pins move from 0.5.0 to it, as a third isolated commit in this same toolchain transition | A dspack-gen change and release, with its own checkpoint (byte-identity of lint verdicts, request bytes and pipeline reports for today's contracts) and review, as the emitter had. The lint pin moves, so the toolchain identity changes for a second reason; approvals already need a re-check under F2 | One emitter everywhere. It also ends today's split, where the toolchain identity names 0.9.0 while Build's messages come from 0.7.0 |
+| G2 | No release: move Composer to the published dspack-gen 0.7.0 and add a workspace override that puts emitter 0.10.0 beneath it | The same lint-pin move as G1, and an override: the generator would run over an emitter it was not published with, in this repository only | A standing override to remove later; the identity would say "gen 0.7.0" for a combination nobody published |
+| G3 | Keep dspack-gen 0.5.0 and override its emitter to 0.10.0 | Nothing released; no lint-pin move | **A regression**: any surface with a Spinner fails A2UI 1.0's instance gate in Build (13.4). Not recommended |
+| G4 | Hold F2's contract and profile. Integrate only what stands alone: the dependency move, the diagnostic and the renderer | Nothing | No visible change: the catalog still carries three treatments. F2 waits for the generator |
+
+Not offered: handing the generator a cut-down profile its emitter can read while Composer draws from the full one. It
+would put two profiles behind one project and gate a surface against a catalog other than the one it is drawn with.
+
+G1 and G2 both contradict two standing instructions: "do not change dspack-gen" (G1) and "no additional lint
+release" / the lint pin staying at 0.5.0 (both). That is why this is the owner's decision and not an implementation
+detail.
+
+### 13.7 Decisions taken so far without explicit guidance
+
+For the eventual completion report; none is final until the pull request is reviewed.
+
+1. The dependency commit comes before the failing-first tests (the plan, 4.1, had tests first), so the dependency-only
+   transition can be assessed on its own.
+2. `fixture-006` is an Astryx fixture and F2 does not touch it; left as found.
+3. Composer stores no emitted messages, so there is no stored-message re-check to test. Compatibility is tested by
+   drawing a catalog from before F2 and by the instance gates.
+4. Buttons draw their keyboard ring in `--foreground`, not `--ring`: measured in Chromium, `--ring` is 2.62:1 against
+   the light canvas, under the 3:1 required. The theme token is unchanged; other controls' rings stay as they are and
+   are recorded as an observation.
+5. The 3:1 is measured against the gap and the surface around the button, not against every button fill.
+6. A source value already in the catalog's vocabulary (`actionVariant: "primary"`) passes the released emitter; the
+   contract's closed enum at the lint gate refuses it. A test that assumed the emitter refuses it was corrected, and a
+   lint-gate test added (`f2-source-vocabulary.test.ts`).
+7. Buttons are 36px high, shadcn/ui's own size: above WCAG 2.2 AA's 24px, below the 44px Composer uses for its chrome.
+8. The default build's Preview and Build's artboard draw A2UI 0.9.1 only, so A2UI 1.0 browser evidence comes from the
+   experimental reference corpus.
+9. `Design system`'s model test now expects six treatments at the catalog level, the same planned change as the
+   browser test's.
+
+### 13.8 Not done
+
+Browser verification of the renderer; before-and-after screens; contrast and focus measurements in the record; the
+full regression; artifact checks; the Safari, VoiceOver and iOS script steps; the pull request and its CI. They wait
+for F2-G, because every one of them depends on Build drawing the revised catalog.

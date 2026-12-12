@@ -1,0 +1,12 @@
+import { readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+const [dir, contractPath, profilePath, id] = process.argv.slice(2);
+const gen = await import(pathToFileURL(`${dir}/node_modules/@aestheticfunction/dspack-gen/dist/browser.js`).href);
+const contract = JSON.parse(readFileSync(contractPath, "utf8"));
+const profile = JSON.parse(readFileSync(profilePath, "utf8"));
+const e = contract.examples.find((x) => x.id === id);
+const { report, ...rest } = await gen.runPipeline({ contract, intent: e.intent, prompt: "probe", adapter: new gen.ScriptedAdapter([{ output: e.surface }]), maxRepairs: 0, emitProfile: profile, now: () => new Date(0) });
+console.log("result keys:", Object.keys(rest), "emitted keys:", Object.keys(report.emitted ?? {}));
+for (const v of report.emitted?.validations ?? []) for (const g of v.gates) if (!g.pass) console.log(v.a2uiVersion, g.gate, JSON.stringify(g).slice(0, 700));
+const msgs = report.emitted?.messages ?? rest.messages;
+if (msgs) console.log("messages:", JSON.stringify(msgs).slice(0, 300));

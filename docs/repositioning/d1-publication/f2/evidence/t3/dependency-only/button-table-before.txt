@@ -1,0 +1,54 @@
+
+A2UI 0.9.1
+example | source component | source variant | shadcn/ui draws | emitted | drawn | faithful
+ex.delete-account-confirmation | button in alert-dialog-trigger | destructive | destructive | AlertDialog.triggerLabel, no emphasis | outline | NO
+ex.delete-account-confirmation | alert-dialog-cancel in alert-dialog-footer | - | outline | AlertDialog.cancelLabel | outline | yes
+ex.delete-account-confirmation | alert-dialog-action in alert-dialog-footer | - (alert-dialog.actionVariant) | primary | AlertDialog.confirmLabel, no emphasis | primary | yes
+ex.delete-project-confirmation | button in card-footer | outline | outline | Button.variant default | outline | yes
+ex.delete-project-confirmation | button in alert-dialog-trigger | destructive | destructive | AlertDialog.triggerLabel, no emphasis | outline | NO
+ex.delete-project-confirmation | alert-dialog-cancel in alert-dialog-footer | - | outline | AlertDialog.cancelLabel | outline | yes
+ex.delete-project-confirmation | alert-dialog-action in alert-dialog-footer | - (alert-dialog.actionVariant) | primary | AlertDialog.confirmLabel, no emphasis | primary | yes
+ex.workspace-members-directory | button in dropdown-menu-trigger | outline | outline | (example not emitted under the profile) | - | n/a
+ex.expense-report-form | button in form | outline | outline | Button.variant default | outline | yes
+ex.expense-report-form | button in form | - | primary | Button.variant (omitted) | primary | yes
+ex.notification-preferences | button in card-footer | outline | outline | Button.variant default | outline | yes
+ex.order-detail-summary | button in card-footer | outline | outline | Button.variant default | outline | yes
+ex.order-detail-summary | button in card-footer | secondary | secondary | Button.variant default | outline | NO
+ex.invite-teammates-dialog | button in dialog-trigger | - | primary | Dialog.triggerLabel, no emphasis | outline | NO
+ex.invite-teammates-dialog | dialog-close in dialog-footer | - | (none given) | Dialog.closeLabel | outline | n/a, no treatment in the source
+ex.invite-teammates-dialog | button in dialog-footer | - | primary | Button.variant (omitted) | primary | yes
+ex.usage-help-affordances | button in tooltip-trigger | ghost | ghost | (example not emitted under the profile) | - | n/a
+ex.usage-help-affordances | button in popover-trigger | outline | outline | (example not emitted under the profile) | - | n/a
+ex.customer-context-sheet | button in sheet-trigger | outline | outline | Sheet.triggerLabel, no emphasis | (Sheet wireframe: label only) | NO (outside F2)
+ex.customer-context-sheet | button in sheet-footer | secondary | secondary | Button.variant default | outline | NO
+ex.import-run-status | button in alert-action | outline | outline | (not emitted as a button: flattened) | (not drawn as a button) | NO (outside F2)
+ex.import-run-status | button in card-footer | outline | outline | Button.variant default | outline | yes
+ex.import-run-status | button in card-footer | - | primary | Button.variant (omitted) | primary | yes
+
+A2UI 1.0
+example | source component | source variant | shadcn/ui draws | emitted | drawn | faithful
+ex.delete-account-confirmation | button in alert-dialog-trigger | destructive | destructive | AlertDialog.triggerLabel, no emphasis | outline | NO
+ex.delete-account-confirmation | alert-dialog-cancel in alert-dialog-footer | - | outline | AlertDialog.cancelLabel | outline | yes
+ex.delete-account-confirmation | alert-dialog-action in alert-dialog-footer | - (alert-dialog.actionVariant) | primary | AlertDialog.confirmLabel, no emphasis | primary | yes
+ex.delete-project-confirmation | button in card-footer | outline | outline | Button.variant default | outline | yes
+ex.delete-project-confirmation | button in alert-dialog-trigger | destructive | destructive | AlertDialog.triggerLabel, no emphasis | outline | NO
+ex.delete-project-confirmation | alert-dialog-cancel in alert-dialog-footer | - | outline | AlertDialog.cancelLabel | outline | yes
+ex.delete-project-confirmation | alert-dialog-action in alert-dialog-footer | - (alert-dialog.actionVariant) | primary | AlertDialog.confirmLabel, no emphasis | primary | yes
+ex.workspace-members-directory | button in dropdown-menu-trigger | outline | outline | (example not emitted under the profile) | - | n/a
+ex.expense-report-form | button in form | outline | outline | Button.variant default | outline | yes
+ex.expense-report-form | button in form | - | primary | Button.variant (omitted) | primary | yes
+ex.notification-preferences | button in card-footer | outline | outline | Button.variant default | outline | yes
+ex.order-detail-summary | button in card-footer | outline | outline | Button.variant default | outline | yes
+ex.order-detail-summary | button in card-footer | secondary | secondary | Button.variant default | outline | NO
+ex.invite-teammates-dialog | button in dialog-trigger | - | primary | Dialog.triggerLabel, no emphasis | outline | NO
+ex.invite-teammates-dialog | dialog-close in dialog-footer | - | (none given) | Dialog.closeLabel | outline | n/a, no treatment in the source
+ex.invite-teammates-dialog | button in dialog-footer | - | primary | Button.variant (omitted) | primary | yes
+ex.usage-help-affordances | button in tooltip-trigger | ghost | ghost | (example not emitted under the profile) | - | n/a
+ex.usage-help-affordances | button in popover-trigger | outline | outline | (example not emitted under the profile) | - | n/a
+ex.customer-context-sheet | button in sheet-trigger | outline | outline | Sheet.triggerLabel, no emphasis | (Sheet wireframe: label only) | NO (outside F2)
+ex.customer-context-sheet | button in sheet-footer | secondary | secondary | Button.variant default | outline | NO
+ex.import-run-status | button in alert-action | outline | outline | (not emitted as a button: flattened) | (not drawn as a button) | NO (outside F2)
+ex.import-run-status | button in card-footer | outline | outline | Button.variant default | outline | yes
+ex.import-run-status | button in card-footer | - | primary | Button.variant (omitted) | primary | yes
+
+40 measured rows over both versions (examples not emitted excluded): 10 unfaithful in F2's scope, 4 unfaithful outside it

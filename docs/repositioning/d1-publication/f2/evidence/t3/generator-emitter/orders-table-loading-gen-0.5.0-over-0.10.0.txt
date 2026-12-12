@@ -1,0 +1,2 @@
+result keys: [ 'exitCode' ] emitted keys: [ 'target', 'surfaceMessages', 'warnings', 'validations' ]
+1.0 A3 {"gate":"A3","name":"instance","pass":false,"errors":["Spinner#spinner: (root) must NOT have unevaluated properties ('aria-label')"]}

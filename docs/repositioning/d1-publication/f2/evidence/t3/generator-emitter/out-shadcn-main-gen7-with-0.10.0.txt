@@ -1,0 +1,15 @@
+# shadcn-main: dspack-gen 0.7.0 over dspack-emit 0.10.0
+ex.delete-account-confirmation         passed       exit=0 gates=5 pass result=fd9e122509967ffa messages=7432d8193806cd67
+ex.delete-project-confirmation         passed       exit=0 gates=5 pass result=39d35417340ba806 messages=d4b624eb44bc06d4
+ex.support-ticket-queue                passed       exit=0 gates=5 pass result=0964a925553d9c98 messages=67885251d6859243
+ex.workspace-members-directory         failed-gate  exit=3 gates=0 pass result=1d715d28738db989 messages=0c9aba5396433d73
+ex.expense-report-form                 passed       exit=0 gates=5 pass result=69730d8131d6c72f messages=4c1cecfb7352a0c9
+ex.notification-preferences            passed       exit=0 gates=5 pass result=0beea82c7a44d3d3 messages=83f5721f877b7552
+ex.order-detail-summary                passed       exit=0 gates=5 pass result=cf011ca138ad722f messages=d299d32727a30f8f
+ex.invite-teammates-dialog             passed       exit=0 gates=5 pass result=611fb574908b2638 messages=9d7eda6e9ecff1fa
+ex.project-workspace-panels            passed       exit=0 gates=5 pass result=ba8b56d4c7e6f923 messages=c0bb157e057c8785
+ex.docs-article-trail                  failed-gate  exit=3 gates=0 pass result=f02e5520c52d0ed0 messages=a9135f331f98263e
+ex.usage-help-affordances              failed-gate  exit=3 gates=0 pass result=07ab769fa7a08d82 messages=7ebaed730cd40493
+ex.customer-context-sheet              passed       exit=0 gates=5 pass result=866164ea663ea698 messages=f0976473a1c24732
+ex.import-run-status                   passed       exit=0 gates=5 pass result=ef4a44cc707678a7 messages=0d59833c786b550a
+ex.orders-table-loading                passed       exit=0 gates=5 pass result=86c6834b59ff2368 messages=7d6dbe682c76f89b

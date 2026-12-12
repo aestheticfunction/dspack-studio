@@ -1,0 +1,387 @@
+
+Running 21 tests using 1 worker
+
+  ✘   1 [composer-product] › e2e/composer-f2-buttons.spec.ts:208:5 › the six variants on a page, canvas light: six different buttons, each label 4.5:1 on what is painted behind it (994ms)
+  ✘   2 [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a page, canvas light: a 2px ring, 2px off the button, 3:1 against the gap and the surface (1.1s)
+  ✘   3 [composer-product] › e2e/composer-f2-buttons.spec.ts:208:5 › the six variants on a card, canvas light: six different buttons, each label 4.5:1 on what is painted behind it (986ms)
+  ✘   4 [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a card, canvas light: a 2px ring, 2px off the button, 3:1 against the gap and the surface (1.0s)
+  ✘   5 [composer-product] › e2e/composer-f2-buttons.spec.ts:208:5 › the six variants on a dialog, canvas light: six different buttons, each label 4.5:1 on what is painted behind it (926ms)
+  ✘   6 [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a dialog, canvas light: a 2px ring, 2px off the button, 3:1 against the gap and the surface (1.0s)
+  ✓   7 [composer-product] › e2e/composer-f2-buttons.spec.ts:267:3 › hover, canvas light: each of the six answers the pointer, and its label still reads (2.3s)
+  ✘   8 [composer-product] › e2e/composer-f2-buttons.spec.ts:282:3 › shipped confirmations, canvas light: the delete triggers and confirms are destructive, Cancel is outlined, and all read (919ms)
+  ✘   9 [composer-product] › e2e/composer-f2-buttons.spec.ts:310:3 › shipped triggers and buttons, canvas light: Invite people is the primary; Download invoice is outlined and Start a return secondary (998ms)
+  ✘  10 [composer-product] › e2e/composer-f2-buttons.spec.ts:208:5 › the six variants on a page, canvas dark: six different buttons, each label 4.5:1 on what is painted behind it (974ms)
+  ✘  11 [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a page, canvas dark: a 2px ring, 2px off the button, 3:1 against the gap and the surface (1.1s)
+  ✘  12 [composer-product] › e2e/composer-f2-buttons.spec.ts:208:5 › the six variants on a card, canvas dark: six different buttons, each label 4.5:1 on what is painted behind it (1.0s)
+  ✘  13 [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a card, canvas dark: a 2px ring, 2px off the button, 3:1 against the gap and the surface (1.1s)
+  ✘  14 [composer-product] › e2e/composer-f2-buttons.spec.ts:208:5 › the six variants on a dialog, canvas dark: six different buttons, each label 4.5:1 on what is painted behind it (1.2s)
+  ✘  15 [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a dialog, canvas dark: a 2px ring, 2px off the button, 3:1 against the gap and the surface (1.3s)
+  ✓  16 [composer-product] › e2e/composer-f2-buttons.spec.ts:267:3 › hover, canvas dark: each of the six answers the pointer, and its label still reads (2.4s)
+  ✘  17 [composer-product] › e2e/composer-f2-buttons.spec.ts:282:3 › shipped confirmations, canvas dark: the delete triggers and confirms are destructive, Cancel is outlined, and all read (984ms)
+  ✘  18 [composer-product] › e2e/composer-f2-buttons.spec.ts:310:3 › shipped triggers and buttons, canvas dark: Invite people is the primary; Download invoice is outlined and Start a return secondary (1.1s)
+  ✓  19 [composer-product] › e2e/composer-f2-buttons.spec.ts:333:1 › a press does what it did: the destructive confirm dispatches the dialog's own action, by the keyboard too; the trigger and Cancel dispatch nothing (965ms)
+  ✘  20 [composer-product] › e2e/composer-f2-buttons.spec.ts:346:1 › a link-styled button is pressed like any other, by pointer and by keyboard, and underlines under the pointer (1.0s)
+  ✘  21 [composer-product] › e2e/composer-f2-buttons.spec.ts:363:1 › at 390px the six still read and still show their ring (1.1s)
+
+
+  1) [composer-product] › e2e/composer-f2-buttons.spec.ts:208:5 › the six variants on a page, canvas light: six different buttons, each label 4.5:1 on what is painted behind it 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 6
+    Received: 3
+
+      215 |
+      216 |       // Six different drawings.
+    > 217 |       expect(new Set(Object.values(looks).map((l) => `${l.fill}|${l.ink}|${l.border}|${l.underline}|${l.filled}`)).size).toBe(6);
+          |                                                                                                                          ^
+      218 |       // Each is shadcn/ui's own treatment, in the theme's own colours.
+      219 |       expect(looks.default!.fill).toBe(theme.primary);
+      220 |       expect(looks.secondary!.fill).toBe(theme.secondary);
+        at /home/user/v5/e2e/composer-f2-buttons.spec.ts:217:122
+
+    Error Context: test-results/composer-f2-buttons-the-si-9c190-n-what-is-painted-behind-it-composer-product/error-context.md
+
+  2) [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a page, canvas light: a 2px ring, 2px off the button, 3:1 against the gap and the surface 
+
+    Error: default: the ring replaces the outline
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "none"
+    Received: "solid"
+
+      255 |         const look = await painted(button);
+      256 |         expect(look.focusVisible, `${variant}: keyboard focus`).toBe(true);
+    > 257 |         expect(look.outline, `${variant}: the ring replaces the outline`).toBe("none");
+          |                                                                           ^
+      258 |         expect(look.focus, `${variant}: a ring is drawn`).not.toBeNull();
+      259 |         expect(look.focus!.width, `${variant}: ring width`).toBe(2);
+      260 |         expect(look.focus!.gap, `${variant}: ring offset`).toBe(2);
+        at /home/user/v5/e2e/composer-f2-buttons.spec.ts:257:75
+
+    Error Context: test-results/composer-f2-buttons-keyboa-faa75-nst-the-gap-and-the-surface-composer-product/error-context.md
+
+  3) [composer-product] › e2e/composer-f2-buttons.spec.ts:208:5 › the six variants on a card, canvas light: six different buttons, each label 4.5:1 on what is painted behind it 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 6
+    Received: 3
+
+      215 |
+      216 |       // Six different drawings.
+    > 217 |       expect(new Set(Object.values(looks).map((l) => `${l.fill}|${l.ink}|${l.border}|${l.underline}|${l.filled}`)).size).toBe(6);
+          |                                                                                                                          ^
+      218 |       // Each is shadcn/ui's own treatment, in the theme's own colours.
+      219 |       expect(looks.default!.fill).toBe(theme.primary);
+      220 |       expect(looks.secondary!.fill).toBe(theme.secondary);
+        at /home/user/v5/e2e/composer-f2-buttons.spec.ts:217:122
+
+    Error Context: test-results/composer-f2-buttons-the-si-83e1c-n-what-is-painted-behind-it-composer-product/error-context.md
+
+  4) [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a card, canvas light: a 2px ring, 2px off the button, 3:1 against the gap and the surface 
+
+    Error: default: the ring replaces the outline
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "none"
+    Received: "solid"
+
+      255 |         const look = await painted(button);
+      256 |         expect(look.focusVisible, `${variant}: keyboard focus`).toBe(true);
+    > 257 |         expect(look.outline, `${variant}: the ring replaces the outline`).toBe("none");
+          |                                                                           ^
+      258 |         expect(look.focus, `${variant}: a ring is drawn`).not.toBeNull();
+      259 |         expect(look.focus!.width, `${variant}: ring width`).toBe(2);
+      260 |         expect(look.focus!.gap, `${variant}: ring offset`).toBe(2);
+        at /home/user/v5/e2e/composer-f2-buttons.spec.ts:257:75
+
+    Error Context: test-results/composer-f2-buttons-keyboa-8c479-nst-the-gap-and-the-surface-composer-product/error-context.md
+
+  5) [composer-product] › e2e/composer-f2-buttons.spec.ts:208:5 › the six variants on a dialog, canvas light: six different buttons, each label 4.5:1 on what is painted behind it 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 6
+    Received: 3
+
+      215 |
+      216 |       // Six different drawings.
+    > 217 |       expect(new Set(Object.values(looks).map((l) => `${l.fill}|${l.ink}|${l.border}|${l.underline}|${l.filled}`)).size).toBe(6);
+          |                                                                                                                          ^
+      218 |       // Each is shadcn/ui's own treatment, in the theme's own colours.
+      219 |       expect(looks.default!.fill).toBe(theme.primary);
+      220 |       expect(looks.secondary!.fill).toBe(theme.secondary);
+        at /home/user/v5/e2e/composer-f2-buttons.spec.ts:217:122
+
+    Error Context: test-results/composer-f2-buttons-the-si-24479-n-what-is-painted-behind-it-composer-product/error-context.md
+
+  6) [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a dialog, canvas light: a 2px ring, 2px off the button, 3:1 against the gap and the surface 
+
+    Error: default: the ring replaces the outline
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "none"
+    Received: "solid"
+
+      255 |         const look = await painted(button);
+      256 |         expect(look.focusVisible, `${variant}: keyboard focus`).toBe(true);
+    > 257 |         expect(look.outline, `${variant}: the ring replaces the outline`).toBe("none");
+          |                                                                           ^
+      258 |         expect(look.focus, `${variant}: a ring is drawn`).not.toBeNull();
+      259 |         expect(look.focus!.width, `${variant}: ring width`).toBe(2);
+      260 |         expect(look.focus!.gap, `${variant}: ring offset`).toBe(2);
+        at /home/user/v5/e2e/composer-f2-buttons.spec.ts:257:75
+
+    Error Context: test-results/composer-f2-buttons-keyboa-0775c-nst-the-gap-and-the-surface-composer-product/error-context.md
+
+  7) [composer-product] › e2e/composer-f2-buttons.spec.ts:282:3 › shipped confirmations, canvas light: the delete triggers and confirms are destructive, Cancel is outlined, and all read 
+
+    Error: ex.delete-account-confirmation trigger is filled
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      294 |       const theme = await tokens(canvas);
+      295 |       for (const [what, look] of [["trigger", t], ["confirm", c]] as const) {
+    > 296 |         expect(look.filled, `${surface} ${what} is filled`).toBe(true);
+          |                                                             ^
+      297 |         expect(look.fill, `${surface} ${what} is not the primary`).not.toBe(theme.primary);
+      298 |         expect(look.fill, `${surface} ${what} is not the secondary`).not.toBe(theme.secondary);
+      299 |         expect(look.text, `${surface} ${what} label`).toBeGreaterThanOrEqual(4.5);
+        at /home/user/v5/e2e/composer-f2-buttons.spec.ts:296:61
+
+    Error Context: test-results/composer-f2-buttons-shippe-f792d-el-is-outlined-and-all-read-composer-product/error-context.md
+
+  8) [composer-product] › e2e/composer-f2-buttons.spec.ts:310:3 › shipped triggers and buttons, canvas light: Invite people is the primary; Download invoice is outlined and Start a return secondary 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "#18181b"
+    Received: "#ffffff"
+
+      314 |     let theme = await tokens(canvas);
+      315 |     const invite = await painted(canvas.getByRole("button", { name: "Invite people", exact: true }));
+    > 316 |     expect(invite.fill).toBe(theme.primary);
+          |                         ^
+      317 |     expect(invite.text).toBeGreaterThanOrEqual(4.5);
+      318 |     // Its close control stays outlined, and its action stays the primary.
+      319 |     expect((await painted(canvas.getByRole("button", { name: "Cancel", exact: true }))).border).not.toBeNull();
+        at /home/user/v5/e2e/composer-f2-buttons.spec.ts:316:25
+
+    Error Context: test-results/composer-f2-buttons-shippe-bacaf-nd-Start-a-return-secondary-composer-product/error-context.md
+
+  9) [composer-product] › e2e/composer-f2-buttons.spec.ts:208:5 › the six variants on a page, canvas dark: six different buttons, each label 4.5:1 on what is painted behind it 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 6
+    Received: 3
+
+      215 |
+      216 |       // Six different drawings.
+    > 217 |       expect(new Set(Object.values(looks).map((l) => `${l.fill}|${l.ink}|${l.border}|${l.underline}|${l.filled}`)).size).toBe(6);
+          |                                                                                                                          ^
+      218 |       // Each is shadcn/ui's own treatment, in the theme's own colours.
+      219 |       expect(looks.default!.fill).toBe(theme.primary);
+      220 |       expect(looks.secondary!.fill).toBe(theme.secondary);
+        at /home/user/v5/e2e/composer-f2-buttons.spec.ts:217:122
+
+    Error Context: test-results/composer-f2-buttons-the-si-5433d-n-what-is-painted-behind-it-composer-product/error-context.md
+
+  10) [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a page, canvas dark: a 2px ring, 2px off the button, 3:1 against the gap and the surface 
+
+    Error: default: the ring replaces the outline
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "none"
+    Received: "solid"
+
+      255 |         const look = await painted(button);
+      256 |         expect(look.focusVisible, `${variant}: keyboard focus`).toBe(true);
+    > 257 |         expect(look.outline, `${variant}: the ring replaces the outline`).toBe("none");
+          |                                                                           ^
+      258 |         expect(look.focus, `${variant}: a ring is drawn`).not.toBeNull();
+      259 |         expect(look.focus!.width, `${variant}: ring width`).toBe(2);
+      260 |         expect(look.focus!.gap, `${variant}: ring offset`).toBe(2);
+        at /home/user/v5/e2e/composer-f2-buttons.spec.ts:257:75
+
+    Error Context: test-results/composer-f2-buttons-keyboa-341b2-nst-the-gap-and-the-surface-composer-product/error-context.md
+
+  11) [composer-product] › e2e/composer-f2-buttons.spec.ts:208:5 › the six variants on a card, canvas dark: six different buttons, each label 4.5:1 on what is painted behind it 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 6
+    Received: 3
+
+      215 |
+      216 |       // Six different drawings.
+    > 217 |       expect(new Set(Object.values(looks).map((l) => `${l.fill}|${l.ink}|${l.border}|${l.underline}|${l.filled}`)).size).toBe(6);
+          |                                                                                                                          ^
+      218 |       // Each is shadcn/ui's own treatment, in the theme's own colours.
+      219 |       expect(looks.default!.fill).toBe(theme.primary);
+      220 |       expect(looks.secondary!.fill).toBe(theme.secondary);
+        at /home/user/v5/e2e/composer-f2-buttons.spec.ts:217:122
+
+    Error Context: test-results/composer-f2-buttons-the-si-8f852-n-what-is-painted-behind-it-composer-product/error-context.md
+
+  12) [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a card, canvas dark: a 2px ring, 2px off the button, 3:1 against the gap and the surface 
+
+    Error: default: the ring replaces the outline
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "none"
+    Received: "solid"
+
+      255 |         const look = await painted(button);
+      256 |         expect(look.focusVisible, `${variant}: keyboard focus`).toBe(true);
+    > 257 |         expect(look.outline, `${variant}: the ring replaces the outline`).toBe("none");
+          |                                                                           ^
+      258 |         expect(look.focus, `${variant}: a ring is drawn`).not.toBeNull();
+      259 |         expect(look.focus!.width, `${variant}: ring width`).toBe(2);
+      260 |         expect(look.focus!.gap, `${variant}: ring offset`).toBe(2);
+        at /home/user/v5/e2e/composer-f2-buttons.spec.ts:257:75
+
+    Error Context: test-results/composer-f2-buttons-keyboa-d4df0-nst-the-gap-and-the-surface-composer-product/error-context.md
+
+  13) [composer-product] › e2e/composer-f2-buttons.spec.ts:208:5 › the six variants on a dialog, canvas dark: six different buttons, each label 4.5:1 on what is painted behind it 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 6
+    Received: 3
+
+      215 |
+      216 |       // Six different drawings.
+    > 217 |       expect(new Set(Object.values(looks).map((l) => `${l.fill}|${l.ink}|${l.border}|${l.underline}|${l.filled}`)).size).toBe(6);
+          |                                                                                                                          ^
+      218 |       // Each is shadcn/ui's own treatment, in the theme's own colours.
+      219 |       expect(looks.default!.fill).toBe(theme.primary);
+      220 |       expect(looks.secondary!.fill).toBe(theme.secondary);
+        at /home/user/v5/e2e/composer-f2-buttons.spec.ts:217:122
+
+    Error Context: test-results/composer-f2-buttons-the-si-81f45-n-what-is-painted-behind-it-composer-product/error-context.md
+
+  14) [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a dialog, canvas dark: a 2px ring, 2px off the button, 3:1 against the gap and the surface 
+
+    Error: default: the ring replaces the outline
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "none"
+    Received: "solid"
+
+      255 |         const look = await painted(button);
+      256 |         expect(look.focusVisible, `${variant}: keyboard focus`).toBe(true);
+    > 257 |         expect(look.outline, `${variant}: the ring replaces the outline`).toBe("none");
+          |                                                                           ^
+      258 |         expect(look.focus, `${variant}: a ring is drawn`).not.toBeNull();
+      259 |         expect(look.focus!.width, `${variant}: ring width`).toBe(2);
+      260 |         expect(look.focus!.gap, `${variant}: ring offset`).toBe(2);
+        at /home/user/v5/e2e/composer-f2-buttons.spec.ts:257:75
+
+    Error Context: test-results/composer-f2-buttons-keyboa-58ce1-nst-the-gap-and-the-surface-composer-product/error-context.md
+
+  15) [composer-product] › e2e/composer-f2-buttons.spec.ts:282:3 › shipped confirmations, canvas dark: the delete triggers and confirms are destructive, Cancel is outlined, and all read 
+
+    Error: ex.delete-account-confirmation confirm is not the primary
+
+    expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "#e4e4e7"
+
+      295 |       for (const [what, look] of [["trigger", t], ["confirm", c]] as const) {
+      296 |         expect(look.filled, `${surface} ${what} is filled`).toBe(true);
+    > 297 |         expect(look.fill, `${surface} ${what} is not the primary`).not.toBe(theme.primary);
+          |                                                                        ^
+      298 |         expect(look.fill, `${surface} ${what} is not the secondary`).not.toBe(theme.secondary);
+      299 |         expect(look.text, `${surface} ${what} label`).toBeGreaterThanOrEqual(4.5);
+      300 |       }
+        at /home/user/v5/e2e/composer-f2-buttons.spec.ts:297:72
+
+    Error Context: test-results/composer-f2-buttons-shippe-8fa2f-el-is-outlined-and-all-read-composer-product/error-context.md
+
+  16) [composer-product] › e2e/composer-f2-buttons.spec.ts:310:3 › shipped triggers and buttons, canvas dark: Invite people is the primary; Download invoice is outlined and Start a return secondary 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "#e4e4e7"
+    Received: "#09090b"
+
+      314 |     let theme = await tokens(canvas);
+      315 |     const invite = await painted(canvas.getByRole("button", { name: "Invite people", exact: true }));
+    > 316 |     expect(invite.fill).toBe(theme.primary);
+          |                         ^
+      317 |     expect(invite.text).toBeGreaterThanOrEqual(4.5);
+      318 |     // Its close control stays outlined, and its action stays the primary.
+      319 |     expect((await painted(canvas.getByRole("button", { name: "Cancel", exact: true }))).border).not.toBeNull();
+        at /home/user/v5/e2e/composer-f2-buttons.spec.ts:316:25
+
+    Error Context: test-results/composer-f2-buttons-shippe-668a1-nd-Start-a-return-secondary-composer-product/error-context.md
+
+  17) [composer-product] › e2e/composer-f2-buttons.spec.ts:346:1 › a link-styled button is pressed like any other, by pointer and by keyboard, and underlines under the pointer 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      352 |   expect((await painted(link)).underline).toBe(false);
+      353 |   await link.hover();
+    > 354 |   expect((await painted(link)).underline).toBe(true);
+          |                                           ^
+      355 |   await link.click();
+      356 |   await expect(page.getByTestId("action-log")).toContainText("actions dispatched:");
+      357 |   const after = await page.getByTestId("action-log").innerText();
+        at /home/user/v5/e2e/composer-f2-buttons.spec.ts:354:43
+
+    Error Context: test-results/composer-f2-buttons-a-link-b3207-nderlines-under-the-pointer-composer-product/error-context.md
+
+  18) [composer-product] › e2e/composer-f2-buttons.spec.ts:363:1 › at 390px the six still read and still show their ring 
+
+    Error: default ring
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 3
+    Received:    0
+
+      371 |     const look = await painted(button);
+      372 |     expect(look.text, `${variant} label`).toBeGreaterThanOrEqual(4.5);
+    > 373 |     expect(look.focus?.ringVsSurface ?? 0, `${variant} ring`).toBeGreaterThanOrEqual(3);
+          |                                                               ^
+      374 |     expect(look.height).toBe(36);
+      375 |   }
+      376 | });
+        at /home/user/v5/e2e/composer-f2-buttons.spec.ts:373:63
+
+    Error Context: test-results/composer-f2-buttons-at-390-39ed9-d-and-still-show-their-ring-composer-product/error-context.md
+
+  18 failed
+    [composer-product] › e2e/composer-f2-buttons.spec.ts:208:5 › the six variants on a page, canvas light: six different buttons, each label 4.5:1 on what is painted behind it 
+    [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a page, canvas light: a 2px ring, 2px off the button, 3:1 against the gap and the surface 
+    [composer-product] › e2e/composer-f2-buttons.spec.ts:208:5 › the six variants on a card, canvas light: six different buttons, each label 4.5:1 on what is painted behind it 
+    [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a card, canvas light: a 2px ring, 2px off the button, 3:1 against the gap and the surface 
+    [composer-product] › e2e/composer-f2-buttons.spec.ts:208:5 › the six variants on a dialog, canvas light: six different buttons, each label 4.5:1 on what is painted behind it 
+    [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a dialog, canvas light: a 2px ring, 2px off the button, 3:1 against the gap and the surface 
+    [composer-product] › e2e/composer-f2-buttons.spec.ts:282:3 › shipped confirmations, canvas light: the delete triggers and confirms are destructive, Cancel is outlined, and all read 
+    [composer-product] › e2e/composer-f2-buttons.spec.ts:310:3 › shipped triggers and buttons, canvas light: Invite people is the primary; Download invoice is outlined and Start a return secondary 
+    [composer-product] › e2e/composer-f2-buttons.spec.ts:208:5 › the six variants on a page, canvas dark: six different buttons, each label 4.5:1 on what is painted behind it 
+    [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a page, canvas dark: a 2px ring, 2px off the button, 3:1 against the gap and the surface 
+    [composer-product] › e2e/composer-f2-buttons.spec.ts:208:5 › the six variants on a card, canvas dark: six different buttons, each label 4.5:1 on what is painted behind it 
+    [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a card, canvas dark: a 2px ring, 2px off the button, 3:1 against the gap and the surface 
+    [composer-product] › e2e/composer-f2-buttons.spec.ts:208:5 › the six variants on a dialog, canvas dark: six different buttons, each label 4.5:1 on what is painted behind it 
+    [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a dialog, canvas dark: a 2px ring, 2px off the button, 3:1 against the gap and the surface 
+    [composer-product] › e2e/composer-f2-buttons.spec.ts:282:3 › shipped confirmations, canvas dark: the delete triggers and confirms are destructive, Cancel is outlined, and all read 
+    [composer-product] › e2e/composer-f2-buttons.spec.ts:310:3 › shipped triggers and buttons, canvas dark: Invite people is the primary; Download invoice is outlined and Start a return secondary 
+    [composer-product] › e2e/composer-f2-buttons.spec.ts:346:1 › a link-styled button is pressed like any other, by pointer and by keyboard, and underlines under the pointer 
+    [composer-product] › e2e/composer-f2-buttons.spec.ts:363:1 › at 390px the six still read and still show their ring 
+  3 passed (34.4s)

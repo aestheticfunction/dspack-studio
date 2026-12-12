@@ -1,0 +1,7 @@
+# astryx-main: dspack-gen 0.7.0 over dspack-emit 0.10.0
+ex.delete-project-confirmation         passed       exit=0 gates=5 pass result=adb8bdc84433c986 messages=245b34eba8d5a07f
+ex.book-consultation                   passed       exit=0 gates=5 pass result=53b5df2fdd8746cf messages=d39eb1d8ad4a3032
+ex.recipe-creator                      passed       exit=0 gates=5 pass result=2f738b6abf17c154 messages=4560183360285df9
+ex.support-ticket-triage               passed       exit=0 gates=5 pass result=9ace15168defcc3c messages=7b7731a33d8a4601
+ex.signup-basic                        passed       exit=0 gates=5 pass result=b856e823731d00a8 messages=3cdc3730a34bc42f
+ex.plan-comparison                     passed       exit=0 gates=5 pass result=daa4dc25558c727d messages=2def722d9fb9ddfe
