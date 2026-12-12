@@ -1,0 +1,9 @@
+   × the engine > uses the lint and emitter versions installed, and the gate preparation its lock names 8ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/boundaries.test.ts > the engine > uses the lint and emitter versions installed, and the gate preparation its lock names
+AssertionError: expected { lint: '0.5.0', emit: '0.10.0' } to deeply equal { lint: '0.5.0', emit: '0.9.0' }
+- Expected
++ Received
+-   "emit": "0.9.0",
++   "emit": "0.10.0",
+      Tests  1 failed | 16 skipped (17)

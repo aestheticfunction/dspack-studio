@@ -1,0 +1,7 @@
+packed: aestheticfunction-dspack-emit-0.10.0.tgz
+pack-and-install smoke: OK (A1-A3 pass; typed errors intact)
+profile-as-data smoke: OK (byte-identical; fail-closed)
+v2 smoke: OK (keystone byte-identical; unknown-version/grammar/functions/structural-$ref all refuse; ledger present)
+browser-boundary smoke: OK (loader chain has no node builtins in dist)
+bin smoke: OK (installed dspack-emit emits with --profile; refuses invalid profile)
+strict-surface smoke: OK (exit 5 on lossy; emitted bytes identical with and without the flag)

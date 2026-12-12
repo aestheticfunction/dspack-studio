@@ -1,0 +1,8 @@
+  PASS  J2 structure  example ex.support-ticket-queue
+  PASS  J3 instance   example ex.support-ticket-queue
+  PASS  J2 structure  surface/delete-account.dsurface.json
+  PASS  J3 instance   surface/delete-account.dsurface.json
+  PASS  J2 structure  generated/delete-account.spec.json (CLI artifact)
+  PASS  J3 instance   generated/delete-account.spec.json (CLI artifact)
+  PASS  J3 non-vacuity  corrupted spec is refused
+json-render gates: all PASS (J2, J3 over the governed corpus; non-vacuity proven)
