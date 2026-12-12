@@ -1,0 +1,172 @@
+
+ RUN  v3.2.7 <scratch>/c/packages/block-bench
+
+ ❯ src/per-version.test.ts (13 tests | 10 failed) 3948ms
+   ✓ F2-BB1: why the cross-version comparison was wrong (the emitter's own verdicts) > the Spinner example emits different messages for the two versions 18ms
+   ✓ F2-BB1: why the cross-version comparison was wrong (the emitter's own verdicts) > each version's messages pass that version's catalog, and fail the other's instance gate  417ms
+   × F2-BB1: the bench gates each version's own messages > records the Spinner example as passing A1-A3 at both versions 205ms
+     → expected { '0.9.1': { A1: true, …(2) }, …(1) } to deeply equal { '0.9.1': { A1: true, …(2) }, …(1) }
+   × F2-BB1: the bench gates each version's own messages > gates, for every worked example of both references, exactly what the emitter says of that version's own messages 3152ms
+     → ex.orders-table-loading at 1.0: expected { A1: true, A2: true, A3: false } to deeply equal { A1: true, A2: true, A3: true }
+   ✓ F2-BB1: the bench gates each version's own messages > keeps the recorded message size and action names those of the 0.9.1 messages, as before 143ms
+   × F2-BB1: a genuinely invalid instance still fails > exposes the per-version gate the bench records with 3ms
+     → expected 'undefined' to be 'function' // Object.is equality
+   × F2-BB1: a genuinely invalid instance still fails > a component the 0.9.1 catalog does not have fails A3 at 0.9.1 2ms
+     → gate is not a function
+   × F2-BB1: a genuinely invalid instance still fails > a property of the wrong type fails A3 at 0.9.1 1ms
+     → gate is not a function
+   × F2-BB1: a genuinely invalid instance still fails > a component the 1.0 catalog does not have fails A3 at 1.0 1ms
+     → gate is not a function
+   × F2-BB1: a genuinely invalid instance still fails > a property of the wrong type fails A3 at 1.0 1ms
+     → gate is not a function
+   × F2-BB1: passed, failed and not-executed are three states > exposes one rule for 'every A2UI gate passed' 1ms
+     → expected 'undefined' to be 'function' // Object.is equality
+   × F2-BB1: passed, failed and not-executed are three states > counts a version as passed only when A1, A2 and A3 each ran and passed 0ms
+     → allPass is not a function
+   × F2-BB1: passed, failed and not-executed are three states > a version whose messages cannot be emitted is recorded as not executed, never as a verdict 1ms
+     → expected 'undefined' to be 'function' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/per-version.test.ts > F2-BB1: the bench gates each version's own messages > records the Spinner example as passing A1-A3 at both versions
+AssertionError: expected { '0.9.1': { A1: true, …(2) }, …(1) } to deeply equal { '0.9.1': { A1: true, …(2) }, …(1) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -5,8 +5,8 @@[39m
+[2m      "A3": true,[22m
+[2m    },[22m
+[2m    "1.0": {[22m
+[2m      "A1": true,[22m
+[2m      "A2": true,[22m
+[32m-     "A3": true,[39m
+[31m+     "A3": false,[39m
+[2m    },[22m
+[2m  }[22m
+
+ ❯ src/per-version.test.ts:54:31
+     52|     const checks = bench.protocolChecks(spinner.surface, shadcn.contra…
+     53|     expect(checks.a2ui.refusal).toBeUndefined();
+     54|     expect(checks.a2ui.gates).toEqual({ "0.9.1": { A1: true, A2: true,…
+       |                               ^
+     55|   });
+     56| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  src/per-version.test.ts > F2-BB1: the bench gates each version's own messages > gates, for every worked example of both references, exactly what the emitter says of that version's own messages
+AssertionError: ex.orders-table-loading at 1.0: expected { A1: true, A2: true, A3: false } to deeply equal { A1: true, A2: true, A3: true }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "A1": true,[22m
+[2m    "A2": true,[22m
+[32m-   "A3": true,[39m
+[31m+   "A3": false,[39m
+[2m  }[22m
+
+ ❯ src/per-version.test.ts:64:72
+     62|         for (const version of ["0.9.1", "1.0"] as const) {
+     63|           const own = emitSurface(ex.surface as never, inputs.contract…
+     64|           expect(checks.a2ui.gates[version], `${ex.id} at ${version}`)…
+       |                                                                        ^
+     65|         }
+     66|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  src/per-version.test.ts > F2-BB1: a genuinely invalid instance still fails > exposes the per-version gate the bench records with
+AssertionError: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: [32m"[7mf[27mun[7mction[27m"[39m
+Received: [31m"un[7mdefined[27m"[39m
+
+ ❯ src/per-version.test.ts:91:25
+     89| 
+     90|   it("exposes the per-version gate the bench records with", () => {
+     91|     expect(typeof gate).toBe("function");
+       |                         ^
+     92|   });
+     93| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  src/per-version.test.ts > F2-BB1: a genuinely invalid instance still fails > a component the 0.9.1 catalog does not have fails A3 at 0.9.1
+ FAIL  src/per-version.test.ts > F2-BB1: a genuinely invalid instance still fails > a component the 1.0 catalog does not have fails A3 at 1.0
+TypeError: gate is not a function
+ ❯ src/per-version.test.ts:97:14
+     95|     it(`a component the ${version} catalog does not have fails A3 at $…
+     96|       const messages = own(version);
+     97|       expect(gate!(messages, version, shadcn.contract, shadcn.profile)…
+       |              ^
+     98|       firstInstance(messages).component = "NotInTheCatalog";
+     99|       expect(gate!(messages, version, shadcn.contract, shadcn.profile)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  src/per-version.test.ts > F2-BB1: a genuinely invalid instance still fails > a property of the wrong type fails A3 at 0.9.1
+ FAIL  src/per-version.test.ts > F2-BB1: a genuinely invalid instance still fails > a property of the wrong type fails A3 at 1.0
+TypeError: gate is not a function
+ ❯ src/per-version.test.ts:107:14
+    105|       expect(text).toBeDefined();
+    106|       text.text = { not: "a string or a binding" };
+    107|       expect(gate!(messages, version, shadcn.contract, shadcn.profile)…
+       |              ^
+    108|     });
+    109|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  src/per-version.test.ts > F2-BB1: passed, failed and not-executed are three states > exposes one rule for 'every A2UI gate passed'
+AssertionError: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: [32m"[7mf[27mun[7mction[27m"[39m
+Received: [31m"un[7mdefined[27m"[39m
+
+ ❯ src/per-version.test.ts:116:28
+    114| 
+    115|   it("exposes one rule for 'every A2UI gate passed'", () => {
+    116|     expect(typeof allPass).toBe("function");
+       |                            ^
+    117|   });
+    118| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  src/per-version.test.ts > F2-BB1: passed, failed and not-executed are three states > counts a version as passed only when A1, A2 and A3 each ran and passed
+TypeError: allPass is not a function
+ ❯ src/per-version.test.ts:121:12
+    119|   it("counts a version as passed only when A1, A2 and A3 each ran and …
+    120|     const pass = { A1: true, A2: true, A3: true };
+    121|     expect(allPass!({ "0.9.1": pass, "1.0": pass })).toBe(true);
+       |            ^
+    122|     // Failed.
+    123|     expect(allPass!({ "0.9.1": pass, "1.0": { A1: true, A2: true, A3: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  src/per-version.test.ts > F2-BB1: passed, failed and not-executed are three states > a version whose messages cannot be emitted is recorded as not executed, never as a verdict
+AssertionError: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: [32m"[7mf[27mun[7mction[27m"[39m
+Received: [31m"un[7mdefined[27m"[39m
+
+ ❯ src/per-version.test.ts:135:26
+    133|   it("a version whose messages cannot be emitted is recorded as not ex…
+    134|     const gates = (bench as Json).gatesByVersion as undefined | ((emit…
+    135|     expect(typeof gates).toBe("function");
+       |                          ^
+    136|     const own = (version: string) => emitSurface(spinner.surface as ne…
+    137|     const recorded = gates!((version) => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 3 passed (13)
+   Start at  21:24:26
+   Duration  5.57s (transform 371ms, setup 0ms, collect 1.38s, tests 3.95s, environment 0ms, prepare 57ms)
+

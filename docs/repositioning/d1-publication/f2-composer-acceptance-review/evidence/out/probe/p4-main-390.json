@@ -1,0 +1,44 @@
+{
+ "build": "main",
+ "edit": {
+  "before": {
+   "left": 0,
+   "max": 49,
+   "inert": true
+  },
+  "afterFingerPan": {
+   "left": 0,
+   "max": 49,
+   "inert": true
+  }
+ },
+ "walk": {
+  "before": {
+   "left": 0,
+   "max": 49,
+   "inert": false
+  },
+  "afterFingerPan": {
+   "left": 0,
+   "max": 49,
+   "inert": false
+  },
+  "afterWheel": {
+   "left": 49,
+   "max": 49,
+   "inert": false
+  }
+ },
+ "editAgain": {
+  "before": {
+   "left": 0,
+   "max": 49,
+   "inert": true
+  },
+  "afterWheel": {
+   "left": 0,
+   "max": 49,
+   "inert": true
+  }
+ }
+}

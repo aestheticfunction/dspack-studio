@@ -1,0 +1,8 @@
+import { defineConfig } from "@playwright/test";
+import base from "./playwright.composer-smoke.config";
+export default defineConfig({
+  ...base,
+  retries: 0,
+  use: { ...base.use, deviceScaleFactor: 2, launchOptions: { executablePath: "/opt/pw-browsers/chromium" } },
+  projects: [{ name: "r25-default", testDir: "e2e/zz-r25", testMatch: [process.env.R25_MATCH ?? "d*.spec.ts"] }],
+});

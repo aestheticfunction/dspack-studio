@@ -1,0 +1,83 @@
+
+ RUN  v3.2.7 <scratch>/c/apps/composer
+
+stderr | lib/zz-r25-pipeline.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+stdout | lib/zz-r25-pipeline.test.ts > R25 C2: what this install resolves > the generator is the candidate and the emitter is 0.10.0
+R24 installed toolchain: {"lint":"0.7.1","emit":"0.10.0"}
+
+stdout | lib/zz-r25-pipeline.test.ts > R25 C2: shadcn-v3, every packaged example through the pipeline > fresh: passes with version-correct gates, or is refused as a declared casualty; the request is recorded
+R24 shadcn-v3 fresh: {"passed":11,"casualty":3}
+
+stdout | lib/zz-r25-pipeline.test.ts > R25 C2: shadcn-v3, every packaged example through the pipeline > messages at A2UI 1.0: every non-casualty passes, gated as instances of the 1.0 catalog
+R24 shadcn-v3 at 1.0: {"passed":11}
+
+stdout | lib/zz-r25-pipeline.test.ts > R25 C2: shadcn-v3, every packaged example through the pipeline > refinement: the conversation reaches the model request, and the run passes
+R24 shadcn-v3 refinement: {"freshMessages":5,"refineMessages":7}
+
+stdout | lib/zz-r25-pipeline.test.ts > R25 C2: shadcn-v3, every packaged example through the pipeline > repair: a refused answer and then the good one passes on the second attempt, with the repair text sent to the model
+R24 shadcn-v3 repair: {"repaired":"passed","exhausted":"failed-lint-exhausted"}
+
+stdout | lib/zz-r25-pipeline.test.ts > R25 C2: astryx, every packaged example through the pipeline > fresh: passes with version-correct gates, or is refused as a declared casualty; the request is recorded
+R24 astryx fresh: {"passed":6,"casualty":0}
+
+stdout | lib/zz-r25-pipeline.test.ts > R25 C2: astryx, every packaged example through the pipeline > messages at A2UI 1.0: every non-casualty passes, gated as instances of the 1.0 catalog
+R24 astryx at 1.0: {"passed":6}
+
+stdout | lib/zz-r25-pipeline.test.ts > R25 C2: astryx, every packaged example through the pipeline > refinement: the conversation reaches the model request, and the run passes
+R24 astryx refinement: {"freshMessages":3,"refineMessages":5}
+
+stdout | lib/zz-r25-pipeline.test.ts > R25 C2: astryx, every packaged example through the pipeline > repair: a refused answer and then the good one passes on the second attempt, with the repair text sent to the model
+R24 astryx repair: {"repaired":"passed","exhausted":"failed-lint-exhausted"}
+
+stdout | lib/zz-r25-pipeline.test.ts > R25 C2: shadcn/ui, F2's emphasis through the pipeline and the renderer > ex.delete-account-confirmation at A2UI 0.9.1: the confirm is destructive in the messages and in what is drawn
+R24 ex.delete-account-confirmation at 0.9.1: {"confirmVariant":"destructive","triggerVariant":"destructive","confirmDrawnDestructive":true}
+
+stdout | lib/zz-r25-pipeline.test.ts > R25 C2: shadcn/ui, F2's emphasis through the pipeline and the renderer > ex.delete-project-confirmation at A2UI 0.9.1: the confirm is destructive in the messages and in what is drawn
+R24 ex.delete-project-confirmation at 0.9.1: {"confirmVariant":"destructive","triggerVariant":"destructive","confirmDrawnDestructive":true}
+
+stdout | lib/zz-r25-pipeline.test.ts > R25 C2: shadcn/ui, F2's emphasis through the pipeline and the renderer > the six confirm emphases and the undeclared one, at A2UI 0.9.1
+R24 confirm emphases at 0.9.1: {"default":"primary","destructive":"destructive","outline":"outline","secondary":"secondary","ghost":"ghost","link":"link","undefined":"primary"}
+
+stdout | lib/zz-r25-pipeline.test.ts > R25 C2: shadcn/ui, F2's emphasis through the pipeline and the renderer > the six Button variants at A2UI 0.9.1: six catalog values and six different treatments drawn
+R24 button variants at 0.9.1: {"default":"primary","destructive":"destructive","outline":"outline","secondary":"secondary","ghost":"ghost","link":"link","distinctDrawn":6}
+
+stdout | lib/zz-r25-pipeline.test.ts > R25 C2: shadcn/ui, F2's emphasis through the pipeline and the renderer > ex.delete-account-confirmation at A2UI 1.0: the confirm is destructive in the messages and in what is drawn
+R24 ex.delete-account-confirmation at 1.0: {"confirmVariant":"destructive","triggerVariant":"destructive","confirmDrawnDestructive":true}
+
+stdout | lib/zz-r25-pipeline.test.ts > R25 C2: shadcn/ui, F2's emphasis through the pipeline and the renderer > ex.delete-project-confirmation at A2UI 1.0: the confirm is destructive in the messages and in what is drawn
+R24 ex.delete-project-confirmation at 1.0: {"confirmVariant":"destructive","triggerVariant":"destructive","confirmDrawnDestructive":true}
+
+stdout | lib/zz-r25-pipeline.test.ts > R25 C2: shadcn/ui, F2's emphasis through the pipeline and the renderer > the six confirm emphases and the undeclared one, at A2UI 1.0
+R24 confirm emphases at 1.0: {"default":"primary","destructive":"destructive","outline":"outline","secondary":"secondary","ghost":"ghost","link":"link","undefined":"primary"}
+
+stdout | lib/zz-r25-pipeline.test.ts > R25 C2: shadcn/ui, F2's emphasis through the pipeline and the renderer > the six Button variants at A2UI 1.0: six catalog values and six different treatments drawn
+R24 button variants at 1.0: {"default":"primary","destructive":"destructive","outline":"outline","secondary":"secondary","ghost":"ghost","link":"link","distinctDrawn":6}
+
+stdout | lib/zz-r25-pipeline.test.ts > R25 C2: shadcn/ui, F2's emphasis through the pipeline and the renderer > invalid emphasis and bindings are refused at lint S2, with exit 2 and nothing emitted
+R24 refused at S2: ["alert-dialog.actionVariant=\"fancy\"","alert-dialog.actionVariant=\"primary\"","alert-dialog.actionVariant={\"path\":\"/emphasis\"}","alert-dialog.actionVariant={\"@path\":\"/emphasis\"}","alert-dialog.actionVariant=7","alert-dialog.actionVariant=\"\"","button.variant=\"fancy\"","button.variant=\"primary\"","button.variant={\"path\":\"/v\"}","button.variant={\"@path\":\"/v\"}","alert-dialog-action.variant=\"destructive\""]
+
+stdout | lib/zz-r25-pipeline.test.ts > R25 C2: shadcn/ui, F2's emphasis through the pipeline and the renderer > the Spinner example: 0.9 messages by default, and the 1.0 form passes the 1.0 instance gate and is drawn
+R24 spinner: {"default":{"0.9.1":{"gates":"A1:pass A2:pass A3:pass","instancesGated":true},"1.0":{"gates":"A1:pass A2:pass","instancesGated":false}},"at10":{"0.9.1":{"gates":"A1:pass A2:pass","instancesGated":false},"1.0":{"gates":"A1:pass A2:pass A3:pass","instancesGated":true}},"spinner09":{"id":"spinner","component":"Spinner","className":"size-4","aria-label":"Loading orders"},"spinner10":{"id":"spinner","component":"Spinner","className":"size-4","@accessibility":{"label":"Loading orders"}}}
+
+stdout | lib/zz-r25-pipeline.test.ts > R25 C2: shadcn/ui, F2's emphasis through the pipeline and the renderer > every non-casualty example draws through the registry at both versions with nothing unimplemented
+R24 drawn: {"surfaces":22,"drawnByTheWireframeFallback":["Avatar","Checkbox","Progress","RadioGroup","Separator","Sheet","Spinner","Switch","Tabs","Textarea"]}
+
+ ✓ lib/zz-r25-pipeline.test.ts (21 tests) 10715ms
+   ✓ R25 C2: shadcn-v3, every packaged example through the pipeline > fresh: passes with version-correct gates, or is refused as a declared casualty; the request is recorded  2181ms
+   ✓ R25 C2: shadcn-v3, every packaged example through the pipeline > messages at A2UI 1.0: every non-casualty passes, gated as instances of the 1.0 catalog  1224ms
+   ✓ R25 C2: astryx, every packaged example through the pipeline > fresh: passes with version-correct gates, or is refused as a declared casualty; the request is recorded  909ms
+   ✓ R25 C2: astryx, every packaged example through the pipeline > messages at A2UI 1.0: every non-casualty passes, gated as instances of the 1.0 catalog  656ms
+   ✓ R25 C2: shadcn/ui, F2's emphasis through the pipeline and the renderer > the six confirm emphases and the undeclared one, at A2UI 0.9.1  544ms
+   ✓ R25 C2: shadcn/ui, F2's emphasis through the pipeline and the renderer > the six Button variants at A2UI 0.9.1: six catalog values and six different treatments drawn  546ms
+   ✓ R25 C2: shadcn/ui, F2's emphasis through the pipeline and the renderer > the six confirm emphases and the undeclared one, at A2UI 1.0  600ms
+   ✓ R25 C2: shadcn/ui, F2's emphasis through the pipeline and the renderer > the six Button variants at A2UI 1.0: six catalog values and six different treatments drawn  618ms
+   ✓ R25 C2: shadcn/ui, F2's emphasis through the pipeline and the renderer > every non-casualty example draws through the registry at both versions with nothing unimplemented  2118ms
+
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+   Start at  21:25:37
+   Duration  12.19s (transform 456ms, setup 0ms, collect 1.24s, tests 10.72s, environment 0ms, prepare 51ms)
+
+exit 0

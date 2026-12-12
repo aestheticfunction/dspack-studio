@@ -1,0 +1,7 @@
+composer-smoke exit 0
+web exit 1
+composer-local exit 0
+composer-agent exit 0
+composer-experimental exit 0
+done
+web(rerun) exit 0

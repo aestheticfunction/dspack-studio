@@ -1,0 +1,48 @@
+// Review probe P4 (temporary), experimental build, 390 x 844 with emulated touch: can a finger pan the artboard of the
+// project-deletion screen sideways in Edit, and in Walk through. Runs on the candidate and on main (R25_MAIN=1).
+import { writeFileSync } from "node:fs";
+import { expect, test } from "@playwright/test";
+import { newProject, screen, seed, start, type SeedFlow } from "../v5";
+
+const OUT = process.env.R25_OUT!;
+const TAG = process.env.R25_MAIN ? "main" : "cand";
+test.use({ hasTouch: true });
+test.beforeEach(({}, info) => test.skip(info.project.name !== "r25-0.9.1", "one protocol version is enough here"));
+const FLOW: SeedFlow = { id: "flow.r25", name: "R25 deletion", steps: [{ id: "delete", title: "Delete project", surfaceId: "ex.r25-delete-project" }] };
+
+test(`${TAG} touch pan 390`, async ({ page }) => {
+  test.setTimeout(240_000);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await start(page);
+  const id = await newProject(page, "R25 P4");
+  await seed(page, id, { screens: [screen("ex.delete-project-confirmation", "ex.r25-delete-project", "Delete project")], flows: [FLOW] });
+  if ((await page.getByTestId("bw-toggle-list").getAttribute("aria-expanded")) !== "true") await page.getByTestId("bw-toggle-list").click();
+  await page.getByTestId(`bw-journey-${FLOW.id}`).click();
+  await expect(page.getByTestId("bw-stage").getByRole("button").first()).toBeVisible({ timeout: 30_000 });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(700);
+  const cdp = await page.context().newCDPSession(page);
+  const frame = (scope: string) => page.locator(`${scope} [data-project-canvas]`).first();
+  const left = (scope: string) => frame(scope).evaluate((f) => ({ left: Math.round(f.scrollLeft), max: f.scrollWidth - f.clientWidth, inert: f.hasAttribute("inert") }));
+  const pan = async (scope: string) => { const b = (await frame(scope).boundingBox())!; await cdp.send("Input.synthesizeScrollGesture", { x: Math.round(b.x + b.width / 2), y: Math.round(b.y + 200), xDistance: -160, yDistance: 0, gestureSourceType: "touch", speed: 600 }); await page.waitForTimeout(500); };
+  const out: any = { build: TAG, edit: { before: await left('[data-testid="bw-stage"]') } };
+  await pan('[data-testid="bw-stage"]');
+  out.edit.afterFingerPan = await left('[data-testid="bw-stage"]');
+  await page.getByTestId("bw-mode-walk").click();
+  await expect(page.getByTestId("bw-mode-walk")).toHaveAttribute("aria-pressed", "true");
+  await page.waitForTimeout(600);
+  out.walk = { before: await left('[data-testid="bw-walk"]') };
+  await pan('[data-testid="bw-walk"]');
+  out.walk.afterFingerPan = await left('[data-testid="bw-walk"]');
+  // Controls: a sideways wheel over the frame in Walk through (the frame is live), then back in Edit (it is inert).
+  const wheel = async (scope: string) => { const b = (await frame(scope).boundingBox())!; await page.mouse.move(b.x + b.width / 2, b.y + 200); await page.mouse.wheel(200, 0); await page.waitForTimeout(500); };
+  await wheel('[data-testid="bw-walk"]');
+  out.walk.afterWheel = await left('[data-testid="bw-walk"]');
+  await page.getByTestId("bw-mode-edit").click();
+  await expect(page.getByTestId("bw-mode-edit")).toHaveAttribute("aria-pressed", "true");
+  await page.waitForTimeout(600);
+  out.editAgain = { before: await left('[data-testid="bw-stage"]') };
+  await wheel('[data-testid="bw-stage"]');
+  out.editAgain.afterWheel = await left('[data-testid="bw-stage"]');
+  writeFileSync(`${OUT}/p4-${TAG}-390.json`, JSON.stringify(out, null, 1));
+});

@@ -1,0 +1,103 @@
+# Extract of exact-head CI run 49018040007 (job test), head d736c06; ANSI codes removed; full log not kept
+2026-12-12T19:45:53.2193618Z packages/a2ui-versions test:  Test Files  1 passed (1)
+2026-12-12T19:45:53.2197437Z packages/a2ui-versions test:       Tests  2 passed (2)
+2026-12-12T19:45:56.4278215Z packages/contracts test:  Test Files  1 passed (1)
+2026-12-12T19:45:56.4338175Z packages/contracts test:       Tests  2 passed (2)
+2026-12-12T19:45:56.7548914Z packages/agui-bridge test:  Test Files  3 passed (3)
+2026-12-12T19:45:56.7629104Z packages/agui-bridge test:       Tests  10 passed (10)
+2026-12-12T19:45:58.2090210Z packages/a2ui-ingest test:  Test Files  4 passed (4)
+2026-12-12T19:45:58.2130043Z packages/a2ui-ingest test:       Tests  24 passed (24)
+2026-12-12T19:46:27.6718274Z packages/composer-core test:  Test Files  52 passed (52)
+2026-12-12T19:46:27.6759234Z packages/composer-core test:       Tests  1025 passed (1025)
+2026-12-12T19:46:30.2880526Z apps/authority test: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+2026-12-12T19:46:32.6100907Z packages/replay test:  Test Files  6 passed (6)
+2026-12-12T19:46:32.6182698Z packages/replay test:       Tests  25 passed (25)
+2026-12-12T19:46:38.8725781Z packages/wireframe-renderers test:  Test Files  1 passed (1)
+2026-12-12T19:46:38.8801308Z packages/wireframe-renderers test:       Tests  11 passed (11)
+2026-12-12T19:46:42.8748190Z packages/worker-runtime test: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+2026-12-12T19:46:42.9335008Z packages/shadcn-renderers test:  Test Files  8 passed (8)
+2026-12-12T19:46:42.9377120Z packages/shadcn-renderers test:       Tests  107 passed (107)
+2026-12-12T19:47:37.0777856Z packages/worker-runtime test:  Test Files  1 passed (1)
+2026-12-12T19:47:37.0797769Z packages/worker-runtime test:       Tests  19 passed (19)
+2026-12-12T19:48:13.9061263Z packages/block-bench test:  Test Files  20 passed (20)
+2026-12-12T19:48:13.9072390Z packages/block-bench test:       Tests  305 passed (305)
+2026-12-12T19:48:57.6144946Z apps/authority test:  Test Files  40 passed (40)
+2026-12-12T19:48:57.6149345Z apps/authority test:       Tests  418 passed | 3 skipped (421)
+2026-12-12T19:48:59.2202094Z packages/scenarios test:  Test Files  1 passed (1)
+2026-12-12T19:48:59.2258963Z packages/scenarios test:       Tests  5 passed (5)
+2026-12-12T19:48:59.4618218Z apps/composer-runner test: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+2026-12-12T19:49:00.9626368Z packages/shadcn-form-renderers test:  Test Files  5 passed (5)
+2026-12-12T19:49:00.9667898Z packages/shadcn-form-renderers test:       Tests  37 passed (37)
+2026-12-12T19:49:12.9513880Z apps/composer-runner test:  Test Files  4 passed (4)
+2026-12-12T19:49:12.9527398Z apps/composer-runner test:       Tests  35 passed (35)
+2026-12-12T19:49:14.7332949Z apps/web test:  Test Files  1 passed (1)
+2026-12-12T19:49:14.7378564Z apps/web test:       Tests  6 passed (6)
+2026-12-12T19:49:43.5606726Z apps/agent test:  Test Files  4 passed (4)
+2026-12-12T19:49:43.5661259Z apps/agent test:       Tests  66 passed (66)
+2026-12-12T19:50:27.9304547Z apps/composer test:  Test Files  87 passed (87)
+2026-12-12T19:50:27.9357602Z apps/composer test:       Tests  1360 passed (1360)
+2026-12-12T19:50:39.2085727Z apps/authority typecheck: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+2026-12-12T19:50:52.1598517Z packages/worker-runtime typecheck: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+2026-12-12T19:50:57.7500413Z apps/composer-runner typecheck: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+2026-12-12T19:52:38.1336651Z prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+2026-12-12T19:52:48.0278493Z  Test Files  1 passed (1)
+2026-12-12T19:52:48.0279514Z       Tests  4 passed (4)
+2026-12-12T19:54:28.3310743Z   4 skipped
+2026-12-12T19:54:28.3311033Z   109 passed (1.7m)
+2026-12-12T19:55:19.5200347Z check-default-artifact: 30 files clean of 98 markers
+2026-12-12T19:57:08.1886961Z   113 passed (1.8m)
+2026-12-12T20:00:21.2495427Z   90 passed (3.2m)
+2026-12-12T20:14:04.9580942Z ·····················V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":531},"overview":{"mounted":12,"stageElements":831}},"20":{"strip":{"mounted":6,"stageElements":598},"overview":{"mounted":20,"stageElements":1368}}},"medians":{"12":{"strip":65.90000000002328,"overview":379.699999999837},"20":{"strip":70.90000000002328,"overview":634.0499999999302}},"ratio":{"strip":1.0758725341426136,"overview":1.6698709507511253}}
+2026-12-12T20:24:51.0596983Z   3 skipped
+2026-12-12T20:24:51.0597333Z   815 passed (23.6m)
+2026-12-12T20:25:41.5818124Z check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+2026-12-12T20:25:43.9828708Z [WebServer] prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+2026-12-12T20:29:25.9703506Z   59 passed (3.7m)
+2026-12-12T20:30:28.6064008Z   10 passed (1.0m)
+
+# Extract of job protocol-p0
+2026-12-12T19:45:36.6946581Z packages/contracts prepare:   [PASS] schema-compile + no-external-ref — Catalog compiles as a draft-2020-12 JSON Schema; every $ref is internal and resolves.
+2026-12-12T19:45:36.6948884Z packages/contracts prepare:   [PASS] catalog-shape — Catalog satisfies the A2UI v0.9.1 catalog-shape meta-schema.
+2026-12-12T19:45:36.6951351Z packages/contracts prepare:   [PASS] instance — All 6 surface component instance(s) validate against #/$defs/anyComponent.
+2026-12-12T19:45:36.7645041Z packages/contracts prepare:   [PASS] schema-compile + no-external-ref — Catalog compiles as a draft-2020-12 JSON Schema; every $ref is internal or a listed common_types.json type, and resolves.
+2026-12-12T19:45:36.7647559Z packages/contracts prepare:   [PASS] catalog-shape — Catalog satisfies the official A2UI v1.0 catalog definition and dspack's v1.0 invariants.
+2026-12-12T19:45:36.8251064Z packages/contracts prepare:   [PASS] schema-compile + no-external-ref — Catalog compiles as a draft-2020-12 JSON Schema; every $ref is internal and resolves.
+2026-12-12T19:45:36.8254010Z packages/contracts prepare:   [PASS] catalog-shape — Catalog satisfies the A2UI v0.9.1 catalog-shape meta-schema.
+2026-12-12T19:45:36.8255417Z packages/contracts prepare:   [PASS] instance — All 2 surface component instance(s) validate against #/$defs/anyComponent.
+2026-12-12T19:45:36.8771509Z packages/contracts prepare:   [PASS] schema-compile + no-external-ref — Catalog compiles as a draft-2020-12 JSON Schema; every $ref is internal or a listed common_types.json type, and resolves.
+2026-12-12T19:45:36.8774547Z packages/contracts prepare:   [PASS] catalog-shape — Catalog satisfies the official A2UI v1.0 catalog definition and dspack's v1.0 invariants.
+2026-12-12T19:48:45.0746891Z since the historical baseline baseline.json: 99 rows changed
+2026-12-12T19:48:45.0747445Z since the historical baseline baseline.p1a.json: 64 rows changed
+2026-12-12T19:48:45.0748004Z since the historical baseline baseline.p1b.json: 34 rows changed
+2026-12-12T19:48:45.0748405Z baseline unchanged
+
+# Extract of main's CI (run 48918516011, head 07b6cdf, job test) for comparison
+2026-12-12T02:20:38.1040818Z packages/a2ui-versions test:       Tests  2 passed (2)
+2026-12-12T02:20:40.4355420Z packages/contracts test:       Tests  2 passed (2)
+2026-12-12T02:20:40.7297638Z packages/agui-bridge test:       Tests  10 passed (10)
+2026-12-12T02:20:41.5354370Z packages/a2ui-ingest test:       Tests  24 passed (24)
+2026-12-12T02:21:04.1539705Z packages/composer-core test:       Tests  1019 passed (1019)
+2026-12-12T02:21:07.5319662Z packages/replay test:       Tests  25 passed (25)
+2026-12-12T02:21:09.2789764Z packages/shadcn-renderers test:       Tests  51 passed (51)
+2026-12-12T02:21:10.8965126Z packages/wireframe-renderers test:       Tests  11 passed (11)
+2026-12-12T02:21:50.9099744Z packages/worker-runtime test:       Tests  19 passed (19)
+2026-12-12T02:22:10.9779100Z packages/block-bench test:       Tests  292 passed (292)
+2026-12-12T02:22:54.3444629Z apps/authority test:       Tests  418 passed | 3 skipped (421)
+2026-12-12T02:22:55.5696086Z packages/scenarios test:       Tests  5 passed (5)
+2026-12-12T02:22:56.7490645Z packages/shadcn-form-renderers test:       Tests  37 passed (37)
+2026-12-12T02:23:06.1514478Z apps/composer-runner test:       Tests  35 passed (35)
+2026-12-12T02:23:07.4074399Z apps/web test:       Tests  6 passed (6)
+2026-12-12T02:23:26.4033634Z apps/agent test:       Tests  66 passed (66)
+2026-12-12T02:23:58.4793794Z apps/composer test:       Tests  1320 passed (1320)
+2026-12-12T02:25:32.7927248Z       Tests  4 passed (4)
+2026-12-12T02:26:55.8220455Z   4 skipped
+2026-12-12T02:26:55.8220686Z   109 passed (1.4m)
+2026-12-12T02:27:33.2233798Z check-default-artifact: 30 files clean of 98 markers
+2026-12-12T02:28:39.6637760Z   87 passed (1.1m)
+2026-12-12T02:31:12.7526475Z   90 passed (2.5m)
+2026-12-12T02:42:17.7883290Z ···············V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":531},"overview":{"mounted":12,"stageElements":831}},"20":{"strip":{"mounted":6,"stageElements":598},"overview":{"mounted":20,"stageElements":1368}}},"medians":{"12":{"strip":41.449999999953434,"overview":240.79999999993015},"20":{"strip":43.10000000009313,"overview":408.20000000006985}},"ratio":{"strip":1.039806996384597,"overview":1.6951827242532735}}
+2026-12-12T02:51:14.3596581Z   3 skipped
+2026-12-12T02:51:14.3597001Z   810 passed (19.3m)
+2026-12-12T02:51:51.8054212Z check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+2026-12-12T02:55:13.0992341Z   59 passed (3.3m)
+2026-12-12T02:56:09.1951717Z   10 passed (55.4s)

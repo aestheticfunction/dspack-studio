@@ -1,0 +1,448 @@
+
+== cand 1440px canvas light
+ex.delete-account-confirmation: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   alertdialog: x240 w512 right 752 clipRight 1440 cut 0
+   button "Delete account": x240 w132.8 h36 right 372.8 cutRight 0 cutLeft 0 nowrap fill #e7000b ink #fafafa edge #e7000b 4.57
+   button "Cancel" (dialog): x505.7 w80.5 h36 right 586.2 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #f1f1f1 19.9
+   button "Delete account" (dialog): x594.2 w132.8 h36 right 727 cutRight 0 cutLeft 0 nowrap fill #e7000b ink #fafafa edge #e7000b 4.57
+ex.delete-project-confirmation: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   alertdialog: x240 w512 right 752 clipRight 1440 cut 0
+   button "Cancel": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Delete project": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #e7000b ink #fafafa edge #e7000b 4.57
+   button "Keep project" (dialog): x394.1 w118.8 h36 right 512.9 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Delete project and all data" (dialog): x520.9 w206.1 h36 right 727 cutRight 0 cutLeft 0 nowrap fill #e7000b ink #fafafa edge #e7000b 4.57
+ex.r25-undeclared: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   alertdialog: x240 w512 right 752 clipRight 1440 cut 0
+   button "Delete account": x240 w132.8 h36 right 372.8 cutRight 0 cutLeft 0 nowrap fill #e7000b ink #fafafa edge #e7000b 4.57
+   button "Cancel" (dialog): x488.2 w80.5 h36 right 568.6 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Delete everything" (dialog): x576.6 w150.4 h36 right 727 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #f1f1f1 16.97
+ex.r25-declared: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   alertdialog: x240 w512 right 752 clipRight 1440 cut 0
+   button "Delete account": x240 w132.8 h36 right 372.8 cutRight 0 cutLeft 0 nowrap fill #e7000b ink #fafafa edge #e7000b 4.57
+   button "Cancel" (dialog): x546 w80.5 h36 right 626.5 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Continue" (dialog): x634.5 w92.5 h36 right 727 cutRight 0 cutLeft 0 nowrap fill #e7000b ink #fafafa edge #e7000b 4.57
+ex.r25-link-confirm: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   alertdialog: x240 w512 right 752 clipRight 1440 cut 0
+   button "Delete account": x240 w132.8 h36 right 372.8 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #18181b edge #ffffff 17.72
+   button "Cancel" (dialog): x505.7 w80.5 h36 right 586.2 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #f1f1f1 19.9
+   button "Delete account" (dialog): x594.2 w132.8 h36 right 727 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #18181b edge #ffffff 17.72
+ex.r25-long: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   alertdialog: x240 w512 right 752 clipRight 1440 cut 0
+   button "Cancel": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Delete project": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #e7000b ink #fafafa edge #e7000b 4.57
+   button "Keep the workspace and everything in it exactly as it is tod" (dialog): x-292.3 w442.1 h36 right 149.8 cutRight 0 cutLeft 292.3 nowrap fill #ffffff ink #09090b edge #000000 19.9
+   button "Permanently delete this workspace, every project in it and a" (dialog): x157.8 w569.2 h36 right 727 cutRight 0 cutLeft 0 nowrap fill #e7000b ink #fafafa edge #e7000b 4.57
+ex.invite-teammates-dialog: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   dialog: x215 w512 right 727 clipRight 1440 cut 0
+   button "Invite people": x215 w117.9 h36 right 332.9 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97
+   button "Cancel" (dialog): x474.6 w80.5 h36 right 555.1 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #f1f1f1 19.9
+   button "Send invitations" (dialog): x563.1 w138.9 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97
+ex.r25-dialog: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   dialog: x215 w512 right 727 clipRight 1440 cut 0
+   button "Invite people": x215 w117.9 h36 right 332.9 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97
+   button "Cancel" (dialog): x458 w80.5 h36 right 538.5 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Default button" (dialog): x546.5 w155.5 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97
+   button "Secondary button" (dialog): x546.5 w155.5 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #f4f4f5 ink #18181b edge #f4f4f5 16.12
+   button "Outline button" (dialog): x546.5 w155.5 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Destructive button" (dialog): x546.5 w155.5 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #e7000b ink #fafafa edge #e7000b 4.57
+   button "Ghost button" (dialog): x546.5 w155.5 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #ffffff 19.9
+   button "Link button" (dialog): x546.5 w155.5 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #18181b edge #ffffff 17.72
+ex.r25-card: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   button "Default button": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97
+   button "Secondary button": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #f4f4f5 ink #18181b edge #f4f4f5 16.12
+   button "Outline button": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Destructive button": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #e7000b ink #fafafa edge #e7000b 4.57
+   button "Ghost button": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #ffffff 19.9
+   button "Link button": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #18181b edge #ffffff 17.72
+
+== cand 1440px canvas dark
+ex.delete-account-confirmation: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   alertdialog: x240 w512 right 752 clipRight 1440 cut 0
+   button "Delete account": x240 w132.8 h36 right 372.8 cutRight 0 cutLeft 0 nowrap fill #9d3f42 ink #fafafa edge #9d3f42 6.24
+   button "Cancel" (dialog): x505.7 w80.5 h36 right 586.2 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #070709 19.06
+   button "Delete account" (dialog): x594.2 w132.8 h36 right 727 cutRight 0 cutLeft 0 nowrap fill #9d3f42 ink #fafafa edge #9d3f42 6.24
+ex.delete-project-confirmation: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   alertdialog: x240 w512 right 752 clipRight 1440 cut 0
+   button "Cancel": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #3b3b3d 16.97
+   button "Delete project": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #9d3f42 ink #fafafa edge #9d3f42 6.24
+   button "Keep project" (dialog): x394.1 w118.8 h36 right 512.9 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Delete project and all data" (dialog): x520.9 w206.1 h36 right 727 cutRight 0 cutLeft 0 nowrap fill #9d3f42 ink #fafafa edge #9d3f42 6.24
+ex.r25-undeclared: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   alertdialog: x240 w512 right 752 clipRight 1440 cut 0
+   button "Delete account": x240 w132.8 h36 right 372.8 cutRight 0 cutLeft 0 nowrap fill #9d3f42 ink #fafafa edge #9d3f42 6.24
+   button "Cancel" (dialog): x488.2 w80.5 h36 right 568.6 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Delete everything" (dialog): x576.6 w150.4 h36 right 727 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #070709 13.96
+ex.r25-declared: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   alertdialog: x240 w512 right 752 clipRight 1440 cut 0
+   button "Delete account": x240 w132.8 h36 right 372.8 cutRight 0 cutLeft 0 nowrap fill #9d3f42 ink #fafafa edge #9d3f42 6.24
+   button "Cancel" (dialog): x546 w80.5 h36 right 626.5 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Continue" (dialog): x634.5 w92.5 h36 right 727 cutRight 0 cutLeft 0 nowrap fill #9d3f42 ink #fafafa edge #9d3f42 6.24
+ex.r25-link-confirm: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   alertdialog: x240 w512 right 752 clipRight 1440 cut 0
+   button "Delete account": x240 w132.8 h36 right 372.8 cutRight 0 cutLeft 0 nowrap fill #09090b ink #e4e4e7 edge #09090b 15.68
+   button "Cancel" (dialog): x505.7 w80.5 h36 right 586.2 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #070709 19.06
+   button "Delete account" (dialog): x594.2 w132.8 h36 right 727 cutRight 0 cutLeft 0 nowrap fill #09090b ink #e4e4e7 edge #09090b 15.68
+ex.r25-long: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   alertdialog: x240 w512 right 752 clipRight 1440 cut 0
+   button "Cancel": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #3b3b3d 16.97
+   button "Delete project": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #9d3f42 ink #fafafa edge #9d3f42 6.24
+   button "Keep the workspace and everything in it exactly as it is tod" (dialog): x-292.3 w442.1 h36 right 149.8 cutRight 0 cutLeft 292.3 nowrap fill #131310 ink #fafafa edge #000000 17.83
+   button "Permanently delete this workspace, every project in it and a" (dialog): x157.8 w569.2 h36 right 727 cutRight 0 cutLeft 0 nowrap fill #9d3f42 ink #fafafa edge #9d3f42 6.24
+ex.invite-teammates-dialog: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   dialog: x215 w512 right 727 clipRight 1440 cut 0
+   button "Invite people": x215 w117.9 h36 right 332.9 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #e4e4e7 13.96
+   button "Cancel" (dialog): x474.6 w80.5 h36 right 555.1 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #070709 19.06
+   button "Send invitations" (dialog): x563.1 w138.9 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #e4e4e7 13.96
+ex.r25-dialog: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   dialog: x215 w512 right 727 clipRight 1440 cut 0
+   button "Invite people": x215 w117.9 h36 right 332.9 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #e4e4e7 13.96
+   button "Cancel" (dialog): x458 w80.5 h36 right 538.5 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Default button" (dialog): x546.5 w155.5 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #e4e4e7 13.96
+   button "Secondary button" (dialog): x546.5 w155.5 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #27272a ink #fafafa edge #27272a 14.27
+   button "Outline button" (dialog): x546.5 w155.5 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Destructive button" (dialog): x546.5 w155.5 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #9d3f42 ink #fafafa edge #9d3f42 6.24
+   button "Ghost button" (dialog): x546.5 w155.5 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #09090b 19.06
+   button "Link button" (dialog): x546.5 w155.5 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #09090b ink #e4e4e7 edge #09090b 15.68
+ex.r25-card: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   button "Default button": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #e4e4e7 13.96
+   button "Secondary button": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #27272a ink #fafafa edge #27272a 14.27
+   button "Outline button": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #3b3b3d 16.97
+   button "Destructive button": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #9d3f42 ink #fafafa edge #9d3f42 6.24
+   button "Ghost button": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97
+   button "Link button": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #18181b ink #e4e4e7 edge #18181b 13.96
+
+== cand 390px canvas light
+ex.delete-account-confirmation: window 390 doc 390/390 canvas x20 w350 client/scroll 348/348
+   alertdialog: x66 w271.3 right 337.3 clipRight 390 cut 0
+   button "Delete account": x66 w132.8 h36 right 198.8 cutRight 0 cutLeft 0 nowrap fill #e7000b ink #fafafa edge #e7000b 4.57
+   button "Cancel" (dialog): x91 w80.5 h36 right 171.5 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Delete account" (dialog): x179.5 w132.8 h36 right 312.3 cutRight 0 cutLeft 0 nowrap fill #e7000b ink #fafafa edge #e7000b 4.57
+ex.delete-project-confirmation: window 390 doc 390/390 canvas x20 w350 client/scroll 348/453
+   alertdialog: x66 w382.9 right 448.9 clipRight 370 cut 78.9 scrollable in [div[role=region]. auto 348/453]
+   button "Cancel": x66 w382.9 h36 right 448.9 cutRight 78.9 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9 scrollable in [div[role=region]. auto 348/453]
+   button "Delete project": x66 w382.9 h36 right 448.9 cutRight 78.9 cutLeft 0 nowrap fill #e7000b ink #fafafa edge #e7000b 4.57 scrollable in [div[role=region]. auto 348/453]
+   button "Keep project" (dialog): x91 w118.8 h36 right 209.8 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9 scrollable in [div[role=region]. auto 348/453]
+   button "Delete project and all data" (dialog): x217.8 w206.1 h36 right 423.9 cutRight 53.9 cutLeft 0 nowrap fill #e7000b ink #fafafa edge #e7000b 4.57 scrollable in [div[role=region]. auto 348/453]
+ex.r25-undeclared: window 390 doc 390/390 canvas x20 w350 client/scroll 348/359
+   alertdialog: x66 w288.8 right 354.8 clipRight 370 cut 0 scrollable in [div[role=region]. auto 348/359]
+   button "Delete account": x66 w132.8 h36 right 198.8 cutRight 0 cutLeft 0 nowrap fill #e7000b ink #fafafa edge #e7000b 4.57 scrollable in [div[role=region]. auto 348/359]
+   button "Cancel" (dialog): x91 w80.5 h36 right 171.5 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9 scrollable in [div[role=region]. auto 348/359]
+   button "Delete everything" (dialog): x179.5 w150.4 h36 right 329.8 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97 scrollable in [div[role=region]. auto 348/359]
+ex.r25-declared: window 390 doc 390/390 canvas x20 w350 client/scroll 348/348
+   alertdialog: x66 w258 right 324 clipRight 390 cut 0
+   button "Delete account": x66 w132.8 h36 right 198.8 cutRight 0 cutLeft 0 nowrap fill #e7000b ink #fafafa edge #e7000b 4.57
+   button "Cancel" (dialog): x118 w80.5 h36 right 198.5 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Continue" (dialog): x206.5 w92.5 h36 right 299 cutRight 0 cutLeft 0 nowrap fill #e7000b ink #fafafa edge #e7000b 4.57
+ex.r25-link-confirm: window 390 doc 390/390 canvas x20 w350 client/scroll 348/348
+   alertdialog: x66 w271.3 right 337.3 clipRight 390 cut 0
+   button "Delete account": x66 w132.8 h36 right 198.8 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #18181b edge #ffffff 17.72
+   button "Cancel" (dialog): x91 w80.5 h36 right 171.5 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Delete account" (dialog): x179.5 w132.8 h36 right 312.3 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #18181b edge #ffffff 17.72
+ex.r25-long: window 390 doc 390/390 canvas x20 w350 client/scroll 348/582
+   alertdialog: x66 w512 right 578 clipRight 370 cut 208 scrollable in [div[role=region]. auto 348/582]
+   button "Cancel": x66 w512 h36 right 578 cutRight 208 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9 scrollable in [div[role=region]. auto 348/582]
+   button "Delete project": x66 w512 h36 right 578 cutRight 208 cutLeft 0 nowrap fill #e7000b ink #fafafa edge #e7000b 4.57 scrollable in [div[role=region]. auto 348/582]
+   button "Keep the workspace and everything in it exactly as it is tod" (dialog): x-466.3 w442.1 h36 right -24.2 cutRight 0 cutLeft 486.3 nowrap fill #000000 ink #000000 edge #000000 1 scrollable in [div[role=region]. auto 348/582]
+   button "Permanently delete this workspace, every project in it and a" (dialog): x-16.2 w569.2 h36 right 553 cutRight 183 cutLeft 36.2 nowrap fill #e7000b ink #fafafa edge #000000 4.57 scrollable in [div[role=region]. auto 348/582]
+ex.invite-teammates-dialog: window 390 doc 390/390 canvas x20 w350 client/scroll 348/348
+   dialog: x41 w308 right 349 clipRight 390 cut 0
+   button "Invite people": x41 w117.9 h36 right 158.9 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97
+   button "Cancel" (dialog): x96.6 w80.5 h36 right 177.1 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #f1f1f1 19.9
+   button "Send invitations" (dialog): x185.1 w138.9 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97
+ex.r25-dialog: window 390 doc 390/390 canvas x20 w350 client/scroll 348/348
+   dialog: x41 w308 right 349 clipRight 390 cut 0
+   button "Invite people": x41 w117.9 h36 right 158.9 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97
+   button "Cancel" (dialog): x80 w80.5 h36 right 160.5 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Default button" (dialog): x168.5 w155.5 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97
+   button "Secondary button" (dialog): x168.5 w155.5 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #f4f4f5 ink #18181b edge #f4f4f5 16.12
+   button "Outline button" (dialog): x168.5 w155.5 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Destructive button" (dialog): x168.5 w155.5 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #e7000b ink #fafafa edge #e7000b 4.57
+   button "Ghost button" (dialog): x168.5 w155.5 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #ffffff 19.9
+   button "Link button" (dialog): x168.5 w155.5 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #18181b edge #ffffff 17.72
+ex.r25-card: window 390 doc 390/390 canvas x20 w350 client/scroll 348/373
+   button "Default button": x66 w302.9 h36 right 368.9 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97 scrollable in [div[role=region]. auto 348/373]
+   button "Secondary button": x66 w302.9 h36 right 368.9 cutRight 0 cutLeft 0 nowrap fill #f4f4f5 ink #18181b edge #f4f4f5 16.12 scrollable in [div[role=region]. auto 348/373]
+   button "Outline button": x66 w302.9 h36 right 368.9 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9 scrollable in [div[role=region]. auto 348/373]
+   button "Destructive button": x66 w302.9 h36 right 368.9 cutRight 0 cutLeft 0 nowrap fill #e7000b ink #fafafa edge #e7000b 4.57 scrollable in [div[role=region]. auto 348/373]
+   button "Ghost button": x66 w302.9 h36 right 368.9 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #ffffff 19.9 scrollable in [div[role=region]. auto 348/373]
+   button "Link button": x66 w302.9 h36 right 368.9 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #18181b edge #ffffff 17.72 scrollable in [div[role=region]. auto 348/373]
+
+== cand 390px canvas dark
+ex.delete-account-confirmation: window 390 doc 390/390 canvas x20 w350 client/scroll 348/348
+   alertdialog: x66 w271.3 right 337.3 clipRight 390 cut 0
+   button "Delete account": x66 w132.8 h36 right 198.8 cutRight 0 cutLeft 0 nowrap fill #9d3f42 ink #fafafa edge #9d3f42 6.24
+   button "Cancel" (dialog): x91 w80.5 h36 right 171.5 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Delete account" (dialog): x179.5 w132.8 h36 right 312.3 cutRight 0 cutLeft 0 nowrap fill #9d3f42 ink #fafafa edge #9d3f42 6.24
+ex.delete-project-confirmation: window 390 doc 390/390 canvas x20 w350 client/scroll 348/453
+   alertdialog: x66 w382.9 right 448.9 clipRight 370 cut 78.9 scrollable in [div[role=region]. auto 348/453]
+   button "Cancel": x66 w382.9 h36 right 448.9 cutRight 78.9 cutLeft 0 nowrap fill #18181b ink #fafafa edge #3b3b3d 16.97 scrollable in [div[role=region]. auto 348/453]
+   button "Delete project": x66 w382.9 h36 right 448.9 cutRight 78.9 cutLeft 0 nowrap fill #9d3f42 ink #fafafa edge #9d3f42 6.24 scrollable in [div[role=region]. auto 348/453]
+   button "Keep project" (dialog): x91 w118.8 h36 right 209.8 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06 scrollable in [div[role=region]. auto 348/453]
+   button "Delete project and all data" (dialog): x217.8 w206.1 h36 right 423.9 cutRight 53.9 cutLeft 0 nowrap fill #9d3f42 ink #fafafa edge #9d3f42 6.24 scrollable in [div[role=region]. auto 348/453]
+ex.r25-undeclared: window 390 doc 390/390 canvas x20 w350 client/scroll 348/359
+   alertdialog: x66 w288.8 right 354.8 clipRight 370 cut 0 scrollable in [div[role=region]. auto 348/359]
+   button "Delete account": x66 w132.8 h36 right 198.8 cutRight 0 cutLeft 0 nowrap fill #9d3f42 ink #fafafa edge #9d3f42 6.24 scrollable in [div[role=region]. auto 348/359]
+   button "Cancel" (dialog): x91 w80.5 h36 right 171.5 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06 scrollable in [div[role=region]. auto 348/359]
+   button "Delete everything" (dialog): x179.5 w150.4 h36 right 329.8 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #e4e4e7 13.96 scrollable in [div[role=region]. auto 348/359]
+ex.r25-declared: window 390 doc 390/390 canvas x20 w350 client/scroll 348/348
+   alertdialog: x66 w258 right 324 clipRight 390 cut 0
+   button "Delete account": x66 w132.8 h36 right 198.8 cutRight 0 cutLeft 0 nowrap fill #9d3f42 ink #fafafa edge #9d3f42 6.24
+   button "Cancel" (dialog): x118 w80.5 h36 right 198.5 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Continue" (dialog): x206.5 w92.5 h36 right 299 cutRight 0 cutLeft 0 nowrap fill #9d3f42 ink #fafafa edge #9d3f42 6.24
+ex.r25-link-confirm: window 390 doc 390/390 canvas x20 w350 client/scroll 348/348
+   alertdialog: x66 w271.3 right 337.3 clipRight 390 cut 0
+   button "Delete account": x66 w132.8 h36 right 198.8 cutRight 0 cutLeft 0 nowrap fill #09090b ink #e4e4e7 edge #09090b 15.68
+   button "Cancel" (dialog): x91 w80.5 h36 right 171.5 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Delete account" (dialog): x179.5 w132.8 h36 right 312.3 cutRight 0 cutLeft 0 nowrap fill #09090b ink #e4e4e7 edge #09090b 15.68
+ex.r25-long: window 390 doc 390/390 canvas x20 w350 client/scroll 348/582
+   alertdialog: x66 w512 right 578 clipRight 370 cut 208 scrollable in [div[role=region]. auto 348/582]
+   button "Cancel": x66 w512 h36 right 578 cutRight 208 cutLeft 0 nowrap fill #18181b ink #fafafa edge #3b3b3d 16.97 scrollable in [div[role=region]. auto 348/582]
+   button "Delete project": x66 w512 h36 right 578 cutRight 208 cutLeft 0 nowrap fill #9d3f42 ink #fafafa edge #9d3f42 6.24 scrollable in [div[role=region]. auto 348/582]
+   button "Keep the workspace and everything in it exactly as it is tod" (dialog): x-466.3 w442.1 h36 right -24.2 cutRight 0 cutLeft 486.3 nowrap fill #000000 ink #000000 edge #000000 1 scrollable in [div[role=region]. auto 348/582]
+   button "Permanently delete this workspace, every project in it and a" (dialog): x-16.2 w569.2 h36 right 553 cutRight 183 cutLeft 36.2 nowrap fill #9d3f42 ink #fafafa edge #000000 6.24 scrollable in [div[role=region]. auto 348/582]
+ex.invite-teammates-dialog: window 390 doc 390/390 canvas x20 w350 client/scroll 348/348
+   dialog: x41 w308 right 349 clipRight 390 cut 0
+   button "Invite people": x41 w117.9 h36 right 158.9 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #e4e4e7 13.96
+   button "Cancel" (dialog): x96.6 w80.5 h36 right 177.1 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #070709 19.06
+   button "Send invitations" (dialog): x185.1 w138.9 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #e4e4e7 13.96
+ex.r25-dialog: window 390 doc 390/390 canvas x20 w350 client/scroll 348/348
+   dialog: x41 w308 right 349 clipRight 390 cut 0
+   button "Invite people": x41 w117.9 h36 right 158.9 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #e4e4e7 13.96
+   button "Cancel" (dialog): x80 w80.5 h36 right 160.5 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Default button" (dialog): x168.5 w155.5 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #e4e4e7 13.96
+   button "Secondary button" (dialog): x168.5 w155.5 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #27272a ink #fafafa edge #27272a 14.27
+   button "Outline button" (dialog): x168.5 w155.5 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Destructive button" (dialog): x168.5 w155.5 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #9d3f42 ink #fafafa edge #9d3f42 6.24
+   button "Ghost button" (dialog): x168.5 w155.5 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #09090b 19.06
+   button "Link button" (dialog): x168.5 w155.5 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #09090b ink #e4e4e7 edge #09090b 15.68
+ex.r25-card: window 390 doc 390/390 canvas x20 w350 client/scroll 348/373
+   button "Default button": x66 w302.9 h36 right 368.9 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #e4e4e7 13.96 scrollable in [div[role=region]. auto 348/373]
+   button "Secondary button": x66 w302.9 h36 right 368.9 cutRight 0 cutLeft 0 nowrap fill #27272a ink #fafafa edge #27272a 14.27 scrollable in [div[role=region]. auto 348/373]
+   button "Outline button": x66 w302.9 h36 right 368.9 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #3b3b3d 16.97 scrollable in [div[role=region]. auto 348/373]
+   button "Destructive button": x66 w302.9 h36 right 368.9 cutRight 0 cutLeft 0 nowrap fill #9d3f42 ink #fafafa edge #9d3f42 6.24 scrollable in [div[role=region]. auto 348/373]
+   button "Ghost button": x66 w302.9 h36 right 368.9 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97 scrollable in [div[role=region]. auto 348/373]
+   button "Link button": x66 w302.9 h36 right 368.9 cutRight 0 cutLeft 0 nowrap fill #18181b ink #e4e4e7 edge #18181b 13.96 scrollable in [div[role=region]. auto 348/373]
+
+== main 1440px canvas light
+ex.delete-account-confirmation: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   alertdialog: x240 w512 right 752 clipRight 1440 cut 0
+   button "Delete account": x240 w134.8 h36 right 374.8 cutRight 0 cutLeft 0 normal fill #18181b ink #fafafa edge #18181b 16.97
+   button "Cancel" (dialog): x505.7 w80.5 h36 right 586.2 cutRight 0 cutLeft 0 normal fill #ffffff ink #09090b edge #f1f1f1 19.9
+   button "Delete account" (dialog): x594.2 w132.8 h36 right 727 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97
+ex.delete-project-confirmation: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   alertdialog: x240 w512 right 752 clipRight 1440 cut 0
+   button "Cancel": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Delete project": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 normal fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Keep project" (dialog): x394.1 w118.8 h36 right 512.9 cutRight 0 cutLeft 0 normal fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Delete project and all data" (dialog): x520.9 w206.1 h36 right 727 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97
+ex.r25-undeclared: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   alertdialog: x240 w512 right 752 clipRight 1440 cut 0
+   button "Delete account": x240 w134.8 h36 right 374.8 cutRight 0 cutLeft 0 normal fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Cancel" (dialog): x488.2 w80.5 h36 right 568.6 cutRight 0 cutLeft 0 normal fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Delete everything" (dialog): x576.6 w150.4 h36 right 727 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #f1f1f1 16.97
+ex.r25-declared: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   alertdialog: x240 w512 right 752 clipRight 1440 cut 0
+   button "Delete account": x240 w134.8 h36 right 374.8 cutRight 0 cutLeft 0 normal fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Cancel" (dialog): x546 w80.5 h36 right 626.5 cutRight 0 cutLeft 0 normal fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Continue" (dialog): x634.5 w92.5 h36 right 727 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97
+ex.r25-link-confirm: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   alertdialog: x240 w512 right 752 clipRight 1440 cut 0
+   button "Delete account": x240 w134.8 h36 right 374.8 cutRight 0 cutLeft 0 normal fill #18181b ink #fafafa edge #18181b 16.97
+   button "Cancel" (dialog): x505.7 w80.5 h36 right 586.2 cutRight 0 cutLeft 0 normal fill #ffffff ink #09090b edge #f1f1f1 19.9
+   button "Delete account" (dialog): x594.2 w132.8 h36 right 727 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97
+ex.r25-long: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   alertdialog: x240 w512 right 752 clipRight 1440 cut 0
+   button "Cancel": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Delete project": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 normal fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Keep the workspace and everything in it exactly as it is tod" (dialog): x41.9 w107.9 h36 right 149.8 cutRight 0 cutLeft 0 normal fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Permanently delete this workspace, every project in it and a" (dialog): x157.8 w569.2 h36 right 727 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97
+ex.invite-teammates-dialog: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   dialog: x215 w512 right 727 clipRight 1440 cut 0
+   button "Invite people": x215 w119.9 h36 right 334.9 cutRight 0 cutLeft 0 normal fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Cancel" (dialog): x474.6 w80.5 h36 right 555.1 cutRight 0 cutLeft 0 normal fill #ffffff ink #09090b edge #f1f1f1 19.9
+   button "Send invitations" (dialog): x563.1 w138.9 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97
+ex.r25-dialog: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   dialog: x215 w512 right 727 clipRight 1440 cut 0
+   button "Invite people": x215 w119.9 h36 right 334.9 cutRight 0 cutLeft 0 normal fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Cancel" (dialog): x456 w80.5 h36 right 536.5 cutRight 0 cutLeft 0 normal fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Default button" (dialog): x544.5 w157.5 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97
+   button "Secondary button" (dialog): x544.5 w157.5 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Outline button" (dialog): x544.5 w157.5 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Destructive button" (dialog): x544.5 w157.5 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Ghost button" (dialog): x544.5 w157.5 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #ffffff 19.9
+   button "Link button" (dialog): x544.5 w157.5 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #ffffff 19.9
+ex.r25-card: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   button "Default button": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97
+   button "Secondary button": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Outline button": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Destructive button": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Ghost button": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #ffffff 19.9
+   button "Link button": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #ffffff 19.9
+
+== main 1440px canvas dark
+ex.delete-account-confirmation: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   alertdialog: x240 w512 right 752 clipRight 1440 cut 0
+   button "Delete account": x240 w134.8 h36 right 374.8 cutRight 0 cutLeft 0 normal fill #e4e4e7 ink #18181b edge #e4e4e7 13.96
+   button "Cancel" (dialog): x505.7 w80.5 h36 right 586.2 cutRight 0 cutLeft 0 normal fill #09090b ink #fafafa edge #070709 19.06
+   button "Delete account" (dialog): x594.2 w132.8 h36 right 727 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #e4e4e7 13.96
+ex.delete-project-confirmation: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   alertdialog: x240 w512 right 752 clipRight 1440 cut 0
+   button "Cancel": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Delete project": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 normal fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Keep project" (dialog): x394.1 w118.8 h36 right 512.9 cutRight 0 cutLeft 0 normal fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Delete project and all data" (dialog): x520.9 w206.1 h36 right 727 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #e4e4e7 13.96
+ex.r25-undeclared: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   alertdialog: x240 w512 right 752 clipRight 1440 cut 0
+   button "Delete account": x240 w134.8 h36 right 374.8 cutRight 0 cutLeft 0 normal fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Cancel" (dialog): x488.2 w80.5 h36 right 568.6 cutRight 0 cutLeft 0 normal fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Delete everything" (dialog): x576.6 w150.4 h36 right 727 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #070709 13.96
+ex.r25-declared: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   alertdialog: x240 w512 right 752 clipRight 1440 cut 0
+   button "Delete account": x240 w134.8 h36 right 374.8 cutRight 0 cutLeft 0 normal fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Cancel" (dialog): x546 w80.5 h36 right 626.5 cutRight 0 cutLeft 0 normal fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Continue" (dialog): x634.5 w92.5 h36 right 727 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #e4e4e7 13.96
+ex.r25-link-confirm: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   alertdialog: x240 w512 right 752 clipRight 1440 cut 0
+   button "Delete account": x240 w134.8 h36 right 374.8 cutRight 0 cutLeft 0 normal fill #e4e4e7 ink #18181b edge #e4e4e7 13.96
+   button "Cancel" (dialog): x505.7 w80.5 h36 right 586.2 cutRight 0 cutLeft 0 normal fill #09090b ink #fafafa edge #070709 19.06
+   button "Delete account" (dialog): x594.2 w132.8 h36 right 727 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #e4e4e7 13.96
+ex.r25-long: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   alertdialog: x240 w512 right 752 clipRight 1440 cut 0
+   button "Cancel": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Delete project": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 normal fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Keep the workspace and everything in it exactly as it is tod" (dialog): x41.9 w107.9 h36 right 149.8 cutRight 0 cutLeft 0 normal fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Permanently delete this workspace, every project in it and a" (dialog): x157.8 w569.2 h36 right 727 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #e4e4e7 13.96
+ex.invite-teammates-dialog: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   dialog: x215 w512 right 727 clipRight 1440 cut 0
+   button "Invite people": x215 w119.9 h36 right 334.9 cutRight 0 cutLeft 0 normal fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Cancel" (dialog): x474.6 w80.5 h36 right 555.1 cutRight 0 cutLeft 0 normal fill #09090b ink #fafafa edge #070709 19.06
+   button "Send invitations" (dialog): x563.1 w138.9 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #e4e4e7 13.96
+ex.r25-dialog: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   dialog: x215 w512 right 727 clipRight 1440 cut 0
+   button "Invite people": x215 w119.9 h36 right 334.9 cutRight 0 cutLeft 0 normal fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Cancel" (dialog): x456 w80.5 h36 right 536.5 cutRight 0 cutLeft 0 normal fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Default button" (dialog): x544.5 w157.5 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #e4e4e7 13.96
+   button "Secondary button" (dialog): x544.5 w157.5 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Outline button" (dialog): x544.5 w157.5 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Destructive button" (dialog): x544.5 w157.5 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Ghost button" (dialog): x544.5 w157.5 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #09090b 19.06
+   button "Link button" (dialog): x544.5 w157.5 h36 right 702 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #09090b 19.06
+ex.r25-card: window 1440 doc 1440/1440 canvas x194 w1052 client/scroll 1050/1050
+   button "Default button": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #e4e4e7 13.96
+   button "Secondary button": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Outline button": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Destructive button": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Ghost button": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97
+   button "Link button": x240 w960 h36 right 1200 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97
+
+== main 390px canvas light
+ex.delete-account-confirmation: window 390 doc 390/390 canvas x20 w350 client/scroll 348/348
+   alertdialog: x66 w271.3 right 337.3 clipRight 390 cut 0
+   button "Delete account": x66 w134.8 h36 right 200.8 cutRight 0 cutLeft 0 normal fill #18181b ink #fafafa edge #18181b 16.97
+   button "Cancel" (dialog): x91 w80.5 h36 right 171.5 cutRight 0 cutLeft 0 normal fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Delete account" (dialog): x179.5 w132.8 h36 right 312.3 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97
+ex.delete-project-confirmation: window 390 doc 390/390 canvas x20 w350 client/scroll 348/415
+   alertdialog: x66 w345 right 411 clipRight 370 cut 41 scrollable in [div[role=region]. auto 348/415]
+   button "Cancel": x66 w345 h36 right 411 cutRight 41 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9 scrollable in [div[role=region]. auto 348/415]
+   button "Delete project": x66 w345 h36 right 411 cutRight 41 cutLeft 0 normal fill #ffffff ink #09090b edge #e4e4e7 19.9 scrollable in [div[role=region]. auto 348/415]
+   button "Keep project" (dialog): x91 w80.9 h36 right 171.9 cutRight 0 cutLeft 0 normal fill #ffffff ink #09090b edge #e4e4e7 19.9 scrollable in [div[role=region]. auto 348/415]
+   button "Delete project and all data" (dialog): x179.9 w206.1 h36 right 386 cutRight 16 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97 scrollable in [div[role=region]. auto 348/415]
+ex.r25-undeclared: window 390 doc 390/390 canvas x20 w350 client/scroll 348/359
+   alertdialog: x66 w288.8 right 354.8 clipRight 370 cut 0 scrollable in [div[role=region]. auto 348/359]
+   button "Delete account": x66 w134.8 h36 right 200.8 cutRight 0 cutLeft 0 normal fill #ffffff ink #09090b edge #e4e4e7 19.9 scrollable in [div[role=region]. auto 348/359]
+   button "Cancel" (dialog): x91 w80.5 h36 right 171.5 cutRight 0 cutLeft 0 normal fill #ffffff ink #09090b edge #e4e4e7 19.9 scrollable in [div[role=region]. auto 348/359]
+   button "Delete everything" (dialog): x179.5 w150.4 h36 right 329.8 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97 scrollable in [div[role=region]. auto 348/359]
+ex.r25-declared: window 390 doc 390/390 canvas x20 w350 client/scroll 348/348
+   alertdialog: x66 w258 right 324 clipRight 390 cut 0
+   button "Delete account": x66 w134.8 h36 right 200.8 cutRight 0 cutLeft 0 normal fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Cancel" (dialog): x118 w80.5 h36 right 198.5 cutRight 0 cutLeft 0 normal fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Continue" (dialog): x206.5 w92.5 h36 right 299 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97
+ex.r25-link-confirm: window 390 doc 390/390 canvas x20 w350 client/scroll 348/348
+   alertdialog: x66 w271.3 right 337.3 clipRight 390 cut 0
+   button "Delete account": x66 w134.8 h36 right 200.8 cutRight 0 cutLeft 0 normal fill #18181b ink #fafafa edge #18181b 16.97
+   button "Cancel" (dialog): x91 w80.5 h36 right 171.5 cutRight 0 cutLeft 0 normal fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Delete account" (dialog): x179.5 w132.8 h36 right 312.3 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97
+ex.r25-long: window 390 doc 390/390 canvas x20 w350 client/scroll 348/582
+   alertdialog: x66 w512 right 578 clipRight 370 cut 208 scrollable in [div[role=region]. auto 348/582]
+   button "Cancel": x66 w512 h36 right 578 cutRight 208 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9 scrollable in [div[role=region]. auto 348/582]
+   button "Delete project": x66 w512 h36 right 578 cutRight 208 cutLeft 0 normal fill #ffffff ink #09090b edge #e4e4e7 19.9 scrollable in [div[role=region]. auto 348/582]
+   button "Keep the workspace and everything in it exactly as it is tod" (dialog): x-132.1 w107.9 h36 right -24.2 cutRight 0 cutLeft 152.1 normal fill #000000 ink #000000 edge #000000 1 scrollable in [div[role=region]. auto 348/582]
+   button "Permanently delete this workspace, every project in it and a" (dialog): x-16.2 w569.2 h36 right 553 cutRight 183 cutLeft 36.2 nowrap fill #18181b ink #fafafa edge #000000 16.97 scrollable in [div[role=region]. auto 348/582]
+ex.invite-teammates-dialog: window 390 doc 390/390 canvas x20 w350 client/scroll 348/348
+   dialog: x41 w308 right 349 clipRight 390 cut 0
+   button "Invite people": x41 w119.9 h36 right 160.9 cutRight 0 cutLeft 0 normal fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Cancel" (dialog): x96.6 w80.5 h36 right 177.1 cutRight 0 cutLeft 0 normal fill #ffffff ink #09090b edge #f1f1f1 19.9
+   button "Send invitations" (dialog): x185.1 w138.9 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97
+ex.r25-dialog: window 390 doc 390/390 canvas x20 w350 client/scroll 348/348
+   dialog: x41 w308 right 349 clipRight 390 cut 0
+   button "Invite people": x41 w119.9 h36 right 160.9 cutRight 0 cutLeft 0 normal fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Cancel" (dialog): x78 w80.5 h36 right 158.5 cutRight 0 cutLeft 0 normal fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Default button" (dialog): x166.5 w157.5 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97
+   button "Secondary button" (dialog): x166.5 w157.5 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Outline button" (dialog): x166.5 w157.5 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Destructive button" (dialog): x166.5 w157.5 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9
+   button "Ghost button" (dialog): x166.5 w157.5 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #ffffff 19.9
+   button "Link button" (dialog): x166.5 w157.5 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #ffffff 19.9
+ex.r25-card: window 390 doc 390/390 canvas x20 w350 client/scroll 348/373
+   button "Default button": x66 w302.9 h36 right 368.9 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97 scrollable in [div[role=region]. auto 348/373]
+   button "Secondary button": x66 w302.9 h36 right 368.9 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9 scrollable in [div[role=region]. auto 348/373]
+   button "Outline button": x66 w302.9 h36 right 368.9 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9 scrollable in [div[role=region]. auto 348/373]
+   button "Destructive button": x66 w302.9 h36 right 368.9 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #e4e4e7 19.9 scrollable in [div[role=region]. auto 348/373]
+   button "Ghost button": x66 w302.9 h36 right 368.9 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #ffffff 19.9 scrollable in [div[role=region]. auto 348/373]
+   button "Link button": x66 w302.9 h36 right 368.9 cutRight 0 cutLeft 0 nowrap fill #ffffff ink #09090b edge #ffffff 19.9 scrollable in [div[role=region]. auto 348/373]
+
+== main 390px canvas dark
+ex.delete-account-confirmation: window 390 doc 390/390 canvas x20 w350 client/scroll 348/348
+   alertdialog: x66 w271.3 right 337.3 clipRight 390 cut 0
+   button "Delete account": x66 w134.8 h36 right 200.8 cutRight 0 cutLeft 0 normal fill #e4e4e7 ink #18181b edge #e4e4e7 13.96
+   button "Cancel" (dialog): x91 w80.5 h36 right 171.5 cutRight 0 cutLeft 0 normal fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Delete account" (dialog): x179.5 w132.8 h36 right 312.3 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #e4e4e7 13.96
+ex.delete-project-confirmation: window 390 doc 390/390 canvas x20 w350 client/scroll 348/415
+   alertdialog: x66 w345 right 411 clipRight 370 cut 41 scrollable in [div[role=region]. auto 348/415]
+   button "Cancel": x66 w345 h36 right 411 cutRight 41 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06 scrollable in [div[role=region]. auto 348/415]
+   button "Delete project": x66 w345 h36 right 411 cutRight 41 cutLeft 0 normal fill #09090b ink #fafafa edge #2e2e30 19.06 scrollable in [div[role=region]. auto 348/415]
+   button "Keep project" (dialog): x91 w80.9 h36 right 171.9 cutRight 0 cutLeft 0 normal fill #09090b ink #fafafa edge #2e2e30 19.06 scrollable in [div[role=region]. auto 348/415]
+   button "Delete project and all data" (dialog): x179.9 w206.1 h36 right 386 cutRight 16 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #e4e4e7 13.96 scrollable in [div[role=region]. auto 348/415]
+ex.r25-undeclared: window 390 doc 390/390 canvas x20 w350 client/scroll 348/359
+   alertdialog: x66 w288.8 right 354.8 clipRight 370 cut 0 scrollable in [div[role=region]. auto 348/359]
+   button "Delete account": x66 w134.8 h36 right 200.8 cutRight 0 cutLeft 0 normal fill #09090b ink #fafafa edge #2e2e30 19.06 scrollable in [div[role=region]. auto 348/359]
+   button "Cancel" (dialog): x91 w80.5 h36 right 171.5 cutRight 0 cutLeft 0 normal fill #09090b ink #fafafa edge #2e2e30 19.06 scrollable in [div[role=region]. auto 348/359]
+   button "Delete everything" (dialog): x179.5 w150.4 h36 right 329.8 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #e4e4e7 13.96 scrollable in [div[role=region]. auto 348/359]
+ex.r25-declared: window 390 doc 390/390 canvas x20 w350 client/scroll 348/348
+   alertdialog: x66 w258 right 324 clipRight 390 cut 0
+   button "Delete account": x66 w134.8 h36 right 200.8 cutRight 0 cutLeft 0 normal fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Cancel" (dialog): x118 w80.5 h36 right 198.5 cutRight 0 cutLeft 0 normal fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Continue" (dialog): x206.5 w92.5 h36 right 299 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #e4e4e7 13.96
+ex.r25-link-confirm: window 390 doc 390/390 canvas x20 w350 client/scroll 348/348
+   alertdialog: x66 w271.3 right 337.3 clipRight 390 cut 0
+   button "Delete account": x66 w134.8 h36 right 200.8 cutRight 0 cutLeft 0 normal fill #e4e4e7 ink #18181b edge #e4e4e7 13.96
+   button "Cancel" (dialog): x91 w80.5 h36 right 171.5 cutRight 0 cutLeft 0 normal fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Delete account" (dialog): x179.5 w132.8 h36 right 312.3 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #e4e4e7 13.96
+ex.r25-long: window 390 doc 390/390 canvas x20 w350 client/scroll 348/582
+   alertdialog: x66 w512 right 578 clipRight 370 cut 208 scrollable in [div[role=region]. auto 348/582]
+   button "Cancel": x66 w512 h36 right 578 cutRight 208 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06 scrollable in [div[role=region]. auto 348/582]
+   button "Delete project": x66 w512 h36 right 578 cutRight 208 cutLeft 0 normal fill #09090b ink #fafafa edge #2e2e30 19.06 scrollable in [div[role=region]. auto 348/582]
+   button "Keep the workspace and everything in it exactly as it is tod" (dialog): x-132.1 w107.9 h36 right -24.2 cutRight 0 cutLeft 152.1 normal fill #000000 ink #000000 edge #000000 1 scrollable in [div[role=region]. auto 348/582]
+   button "Permanently delete this workspace, every project in it and a" (dialog): x-16.2 w569.2 h36 right 553 cutRight 183 cutLeft 36.2 nowrap fill #e4e4e7 ink #131310 edge #000000 14.67 scrollable in [div[role=region]. auto 348/582]
+ex.invite-teammates-dialog: window 390 doc 390/390 canvas x20 w350 client/scroll 348/348
+   dialog: x41 w308 right 349 clipRight 390 cut 0
+   button "Invite people": x41 w119.9 h36 right 160.9 cutRight 0 cutLeft 0 normal fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Cancel" (dialog): x96.6 w80.5 h36 right 177.1 cutRight 0 cutLeft 0 normal fill #09090b ink #fafafa edge #070709 19.06
+   button "Send invitations" (dialog): x185.1 w138.9 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #e4e4e7 13.96
+ex.r25-dialog: window 390 doc 390/390 canvas x20 w350 client/scroll 348/348
+   dialog: x41 w308 right 349 clipRight 390 cut 0
+   button "Invite people": x41 w119.9 h36 right 160.9 cutRight 0 cutLeft 0 normal fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Cancel" (dialog): x78 w80.5 h36 right 158.5 cutRight 0 cutLeft 0 normal fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Default button" (dialog): x166.5 w157.5 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #e4e4e7 13.96
+   button "Secondary button" (dialog): x166.5 w157.5 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Outline button" (dialog): x166.5 w157.5 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Destructive button" (dialog): x166.5 w157.5 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06
+   button "Ghost button" (dialog): x166.5 w157.5 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #09090b 19.06
+   button "Link button" (dialog): x166.5 w157.5 h36 right 324 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #09090b 19.06
+ex.r25-card: window 390 doc 390/390 canvas x20 w350 client/scroll 348/373
+   button "Default button": x66 w302.9 h36 right 368.9 cutRight 0 cutLeft 0 nowrap fill #e4e4e7 ink #18181b edge #e4e4e7 13.96 scrollable in [div[role=region]. auto 348/373]
+   button "Secondary button": x66 w302.9 h36 right 368.9 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06 scrollable in [div[role=region]. auto 348/373]
+   button "Outline button": x66 w302.9 h36 right 368.9 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06 scrollable in [div[role=region]. auto 348/373]
+   button "Destructive button": x66 w302.9 h36 right 368.9 cutRight 0 cutLeft 0 nowrap fill #09090b ink #fafafa edge #2e2e30 19.06 scrollable in [div[role=region]. auto 348/373]
+   button "Ghost button": x66 w302.9 h36 right 368.9 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97 scrollable in [div[role=region]. auto 348/373]
+   button "Link button": x66 w302.9 h36 right 368.9 cutRight 0 cutLeft 0 nowrap fill #18181b ink #fafafa edge #18181b 16.97 scrollable in [div[role=region]. auto 348/373]

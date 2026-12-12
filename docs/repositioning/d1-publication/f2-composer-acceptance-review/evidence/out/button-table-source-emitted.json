@@ -1,0 +1,724 @@
+[
+ {
+  "example": "ex.delete-account-confirmation",
+  "intent": "destructive-action",
+  "version": "0.9.1",
+  "source": [
+   {
+    "role": "alert-dialog-trigger",
+    "label": "Delete account",
+    "variant": "destructive"
+   },
+   {
+    "role": "alert-dialog-cancel",
+    "label": "Cancel",
+    "variant": "(shadcn: outline)"
+   },
+   {
+    "role": "alert-dialog-action",
+    "label": "Delete account",
+    "variant": "actionVariant=destructive"
+   }
+  ],
+  "emitted": [
+   {
+    "kind": "AlertDialog",
+    "id": "alertdialog",
+    "triggerLabel": "Delete account",
+    "triggerVariant": "destructive",
+    "cancelLabel": "Cancel",
+    "confirmLabel": "Delete account",
+    "confirmVariant": "destructive"
+   }
+  ],
+  "refusal": null
+ },
+ {
+  "example": "ex.delete-account-confirmation",
+  "intent": "destructive-action",
+  "version": "1.0",
+  "source": [
+   {
+    "role": "alert-dialog-trigger",
+    "label": "Delete account",
+    "variant": "destructive"
+   },
+   {
+    "role": "alert-dialog-cancel",
+    "label": "Cancel",
+    "variant": "(shadcn: outline)"
+   },
+   {
+    "role": "alert-dialog-action",
+    "label": "Delete account",
+    "variant": "actionVariant=destructive"
+   }
+  ],
+  "emitted": [
+   {
+    "kind": "AlertDialog",
+    "id": "alertdialog",
+    "triggerLabel": "Delete account",
+    "triggerVariant": "destructive",
+    "cancelLabel": "Cancel",
+    "confirmLabel": "Delete account",
+    "confirmVariant": "destructive"
+   }
+  ],
+  "refusal": null
+ },
+ {
+  "example": "ex.delete-project-confirmation",
+  "intent": "destructive-action",
+  "version": "0.9.1",
+  "source": [
+   {
+    "role": "button",
+    "label": "Cancel",
+    "variant": "outline"
+   },
+   {
+    "role": "alert-dialog-trigger",
+    "label": "Delete project",
+    "variant": "destructive"
+   },
+   {
+    "role": "alert-dialog-cancel",
+    "label": "Keep project",
+    "variant": "(shadcn: outline)"
+   },
+   {
+    "role": "alert-dialog-action",
+    "label": "Delete project and all data",
+    "variant": "actionVariant=destructive"
+   }
+  ],
+  "emitted": [
+   {
+    "kind": "Button",
+    "id": "button",
+    "variant": "outline",
+    "label": "button_label"
+   },
+   {
+    "kind": "AlertDialog",
+    "id": "alertdialog",
+    "triggerLabel": "Delete project",
+    "triggerVariant": "destructive",
+    "cancelLabel": "Keep project",
+    "confirmLabel": "Delete project and all data",
+    "confirmVariant": "destructive"
+   }
+  ],
+  "refusal": null
+ },
+ {
+  "example": "ex.delete-project-confirmation",
+  "intent": "destructive-action",
+  "version": "1.0",
+  "source": [
+   {
+    "role": "button",
+    "label": "Cancel",
+    "variant": "outline"
+   },
+   {
+    "role": "alert-dialog-trigger",
+    "label": "Delete project",
+    "variant": "destructive"
+   },
+   {
+    "role": "alert-dialog-cancel",
+    "label": "Keep project",
+    "variant": "(shadcn: outline)"
+   },
+   {
+    "role": "alert-dialog-action",
+    "label": "Delete project and all data",
+    "variant": "actionVariant=destructive"
+   }
+  ],
+  "emitted": [
+   {
+    "kind": "Button",
+    "id": "button",
+    "variant": "outline",
+    "label": "button_label"
+   },
+   {
+    "kind": "AlertDialog",
+    "id": "alertdialog",
+    "triggerLabel": "Delete project",
+    "triggerVariant": "destructive",
+    "cancelLabel": "Keep project",
+    "confirmLabel": "Delete project and all data",
+    "confirmVariant": "destructive"
+   }
+  ],
+  "refusal": null
+ },
+ {
+  "example": "ex.support-ticket-queue",
+  "intent": "record-collection",
+  "version": "0.9.1",
+  "source": [],
+  "emitted": [],
+  "refusal": null
+ },
+ {
+  "example": "ex.support-ticket-queue",
+  "intent": "record-collection",
+  "version": "1.0",
+  "source": [],
+  "emitted": [],
+  "refusal": null
+ },
+ {
+  "example": "ex.workspace-members-directory",
+  "intent": "record-collection",
+  "version": "0.9.1",
+  "source": [
+   {
+    "role": "select-trigger (no button inside)",
+    "label": "All roles",
+    "variant": "(none)"
+   },
+   {
+    "role": "dropdown-menu-trigger",
+    "label": "Member actions",
+    "variant": "outline",
+    "size": "sm"
+   }
+  ],
+  "emitted": [],
+  "refusal": "component 'pagination' is a declared casualty (cannot-represent) of the 'shadcn/ui v3 — production A2UI catalog' profile"
+ },
+ {
+  "example": "ex.workspace-members-directory",
+  "intent": "record-collection",
+  "version": "1.0",
+  "source": [
+   {
+    "role": "select-trigger (no button inside)",
+    "label": "All roles",
+    "variant": "(none)"
+   },
+   {
+    "role": "dropdown-menu-trigger",
+    "label": "Member actions",
+    "variant": "outline",
+    "size": "sm"
+   }
+  ],
+  "emitted": [],
+  "refusal": "component 'pagination' is a declared casualty (cannot-represent) of the 'shadcn/ui v3 — production A2UI catalog' profile"
+ },
+ {
+  "example": "ex.expense-report-form",
+  "intent": "structured-input",
+  "version": "0.9.1",
+  "source": [
+   {
+    "role": "button",
+    "label": "Save draft",
+    "variant": "outline"
+   },
+   {
+    "role": "button",
+    "label": "Submit for approval",
+    "variant": "(none: default)"
+   }
+  ],
+  "emitted": [
+   {
+    "kind": "Button",
+    "id": "button",
+    "variant": "outline",
+    "label": "button_label"
+   },
+   {
+    "kind": "Button",
+    "id": "button_2",
+    "label": "button_2_label"
+   }
+  ],
+  "refusal": null
+ },
+ {
+  "example": "ex.expense-report-form",
+  "intent": "structured-input",
+  "version": "1.0",
+  "source": [
+   {
+    "role": "button",
+    "label": "Save draft",
+    "variant": "outline"
+   },
+   {
+    "role": "button",
+    "label": "Submit for approval",
+    "variant": "(none: default)"
+   }
+  ],
+  "emitted": [
+   {
+    "kind": "Button",
+    "id": "button",
+    "variant": "outline",
+    "label": "button_label"
+   },
+   {
+    "kind": "Button",
+    "id": "button_2",
+    "label": "button_2_label"
+   }
+  ],
+  "refusal": null
+ },
+ {
+  "example": "ex.notification-preferences",
+  "intent": "preference-settings",
+  "version": "0.9.1",
+  "source": [
+   {
+    "role": "button",
+    "label": "Restore defaults",
+    "variant": "outline"
+   }
+  ],
+  "emitted": [
+   {
+    "kind": "Button",
+    "id": "button",
+    "variant": "outline",
+    "label": "button_label"
+   }
+  ],
+  "refusal": null
+ },
+ {
+  "example": "ex.notification-preferences",
+  "intent": "preference-settings",
+  "version": "1.0",
+  "source": [
+   {
+    "role": "button",
+    "label": "Restore defaults",
+    "variant": "outline"
+   }
+  ],
+  "emitted": [
+   {
+    "kind": "Button",
+    "id": "button",
+    "variant": "outline",
+    "label": "button_label"
+   }
+  ],
+  "refusal": null
+ },
+ {
+  "example": "ex.order-detail-summary",
+  "intent": "record-detail",
+  "version": "0.9.1",
+  "source": [
+   {
+    "role": "button",
+    "label": "Download invoice",
+    "variant": "outline"
+   },
+   {
+    "role": "button",
+    "label": "Start a return",
+    "variant": "secondary"
+   }
+  ],
+  "emitted": [
+   {
+    "kind": "Button",
+    "id": "button",
+    "variant": "outline",
+    "label": "button_label"
+   },
+   {
+    "kind": "Button",
+    "id": "button_2",
+    "variant": "secondary",
+    "label": "button_2_label"
+   }
+  ],
+  "refusal": null
+ },
+ {
+  "example": "ex.order-detail-summary",
+  "intent": "record-detail",
+  "version": "1.0",
+  "source": [
+   {
+    "role": "button",
+    "label": "Download invoice",
+    "variant": "outline"
+   },
+   {
+    "role": "button",
+    "label": "Start a return",
+    "variant": "secondary"
+   }
+  ],
+  "emitted": [
+   {
+    "kind": "Button",
+    "id": "button",
+    "variant": "outline",
+    "label": "button_label"
+   },
+   {
+    "kind": "Button",
+    "id": "button_2",
+    "variant": "secondary",
+    "label": "button_2_label"
+   }
+  ],
+  "refusal": null
+ },
+ {
+  "example": "ex.invite-teammates-dialog",
+  "intent": "overlay-task",
+  "version": "0.9.1",
+  "source": [
+   {
+    "role": "dialog-trigger",
+    "label": "Invite people",
+    "variant": "(none: default)"
+   },
+   {
+    "role": "select-trigger (no button inside)",
+    "label": "Member",
+    "variant": "(none)"
+   },
+   {
+    "role": "button",
+    "label": "Send invitations",
+    "variant": "(none: default)"
+   }
+  ],
+  "emitted": [
+   {
+    "kind": "Dialog",
+    "id": "root",
+    "triggerLabel": "Invite people",
+    "triggerVariant": "primary"
+   },
+   {
+    "kind": "Button",
+    "id": "button",
+    "label": "button_label"
+   }
+  ],
+  "refusal": null
+ },
+ {
+  "example": "ex.invite-teammates-dialog",
+  "intent": "overlay-task",
+  "version": "1.0",
+  "source": [
+   {
+    "role": "dialog-trigger",
+    "label": "Invite people",
+    "variant": "(none: default)"
+   },
+   {
+    "role": "select-trigger (no button inside)",
+    "label": "Member",
+    "variant": "(none)"
+   },
+   {
+    "role": "button",
+    "label": "Send invitations",
+    "variant": "(none: default)"
+   }
+  ],
+  "emitted": [
+   {
+    "kind": "Dialog",
+    "id": "root",
+    "triggerLabel": "Invite people",
+    "triggerVariant": "primary"
+   },
+   {
+    "kind": "Button",
+    "id": "button",
+    "label": "button_label"
+   }
+  ],
+  "refusal": null
+ },
+ {
+  "example": "ex.project-workspace-panels",
+  "intent": "panel-navigation",
+  "version": "0.9.1",
+  "source": [
+   {
+    "role": "tabs-trigger (no button inside)",
+    "label": "Overview",
+    "variant": "(none)"
+   },
+   {
+    "role": "tabs-trigger (no button inside)",
+    "label": "Activity",
+    "variant": "(none)"
+   },
+   {
+    "role": "tabs-trigger (no button inside)",
+    "label": "Access",
+    "variant": "(none)"
+   }
+  ],
+  "emitted": [],
+  "refusal": null
+ },
+ {
+  "example": "ex.project-workspace-panels",
+  "intent": "panel-navigation",
+  "version": "1.0",
+  "source": [
+   {
+    "role": "tabs-trigger (no button inside)",
+    "label": "Overview",
+    "variant": "(none)"
+   },
+   {
+    "role": "tabs-trigger (no button inside)",
+    "label": "Activity",
+    "variant": "(none)"
+   },
+   {
+    "role": "tabs-trigger (no button inside)",
+    "label": "Access",
+    "variant": "(none)"
+   }
+  ],
+  "emitted": [],
+  "refusal": null
+ },
+ {
+  "example": "ex.docs-article-trail",
+  "intent": "wayfinding",
+  "version": "0.9.1",
+  "source": [],
+  "emitted": [],
+  "refusal": "component 'breadcrumb' is a declared casualty (cannot-represent) of the 'shadcn/ui v3 — production A2UI catalog' profile"
+ },
+ {
+  "example": "ex.docs-article-trail",
+  "intent": "wayfinding",
+  "version": "1.0",
+  "source": [],
+  "emitted": [],
+  "refusal": "component 'breadcrumb' is a declared casualty (cannot-represent) of the 'shadcn/ui v3 — production A2UI catalog' profile"
+ },
+ {
+  "example": "ex.usage-help-affordances",
+  "intent": "supplementary-detail",
+  "version": "0.9.1",
+  "source": [
+   {
+    "role": "tooltip-trigger",
+    "label": "Overage rate",
+    "variant": "ghost",
+    "size": "sm"
+   },
+   {
+    "role": "popover-trigger",
+    "label": "How usage is measured",
+    "variant": "outline",
+    "size": "sm"
+   },
+   {
+    "role": "accordion-trigger (no button inside)",
+    "label": "What happens when I pass the included volume?",
+    "variant": "(none)"
+   },
+   {
+    "role": "accordion-trigger (no button inside)",
+    "label": "When does the counter reset?",
+    "variant": "(none)"
+   }
+  ],
+  "emitted": [],
+  "refusal": "component 'tooltip' is a declared casualty (cannot-represent) of the 'shadcn/ui v3 — production A2UI catalog' profile an"
+ },
+ {
+  "example": "ex.usage-help-affordances",
+  "intent": "supplementary-detail",
+  "version": "1.0",
+  "source": [
+   {
+    "role": "tooltip-trigger",
+    "label": "Overage rate",
+    "variant": "ghost",
+    "size": "sm"
+   },
+   {
+    "role": "popover-trigger",
+    "label": "How usage is measured",
+    "variant": "outline",
+    "size": "sm"
+   },
+   {
+    "role": "accordion-trigger (no button inside)",
+    "label": "What happens when I pass the included volume?",
+    "variant": "(none)"
+   },
+   {
+    "role": "accordion-trigger (no button inside)",
+    "label": "When does the counter reset?",
+    "variant": "(none)"
+   }
+  ],
+  "emitted": [],
+  "refusal": "component 'tooltip' is a declared casualty (cannot-represent) of the 'shadcn/ui v3 — production A2UI catalog' profile an"
+ },
+ {
+  "example": "ex.customer-context-sheet",
+  "intent": "supplementary-detail",
+  "version": "0.9.1",
+  "source": [
+   {
+    "role": "sheet-trigger",
+    "label": "Customer context",
+    "variant": "outline"
+   },
+   {
+    "role": "button",
+    "label": "Open full profile",
+    "variant": "secondary"
+   }
+  ],
+  "emitted": [
+   {
+    "kind": "Button",
+    "id": "button",
+    "variant": "secondary",
+    "label": "button_label"
+   }
+  ],
+  "refusal": null
+ },
+ {
+  "example": "ex.customer-context-sheet",
+  "intent": "supplementary-detail",
+  "version": "1.0",
+  "source": [
+   {
+    "role": "sheet-trigger",
+    "label": "Customer context",
+    "variant": "outline"
+   },
+   {
+    "role": "button",
+    "label": "Open full profile",
+    "variant": "secondary"
+   }
+  ],
+  "emitted": [
+   {
+    "kind": "Button",
+    "id": "button",
+    "variant": "secondary",
+    "label": "button_label"
+   }
+  ],
+  "refusal": null
+ },
+ {
+  "example": "ex.import-run-status",
+  "intent": "status-feedback",
+  "version": "0.9.1",
+  "source": [
+   {
+    "role": "button",
+    "label": "Download error report",
+    "variant": "outline",
+    "size": "sm"
+   },
+   {
+    "role": "button",
+    "label": "Pause import",
+    "variant": "outline"
+   },
+   {
+    "role": "button",
+    "label": "Retry rejected rows",
+    "variant": "(none: default)"
+   }
+  ],
+  "emitted": [
+   {
+    "kind": "Button",
+    "id": "button",
+    "variant": "outline",
+    "label": "button_label"
+   },
+   {
+    "kind": "Button",
+    "id": "button_2",
+    "label": "button_2_label"
+   }
+  ],
+  "refusal": null
+ },
+ {
+  "example": "ex.import-run-status",
+  "intent": "status-feedback",
+  "version": "1.0",
+  "source": [
+   {
+    "role": "button",
+    "label": "Download error report",
+    "variant": "outline",
+    "size": "sm"
+   },
+   {
+    "role": "button",
+    "label": "Pause import",
+    "variant": "outline"
+   },
+   {
+    "role": "button",
+    "label": "Retry rejected rows",
+    "variant": "(none: default)"
+   }
+  ],
+  "emitted": [
+   {
+    "kind": "Button",
+    "id": "button",
+    "variant": "outline",
+    "label": "button_label"
+   },
+   {
+    "kind": "Button",
+    "id": "button_2",
+    "label": "button_2_label"
+   }
+  ],
+  "refusal": null
+ },
+ {
+  "example": "ex.orders-table-loading",
+  "intent": "loading-state",
+  "version": "0.9.1",
+  "source": [],
+  "emitted": [],
+  "refusal": null
+ },
+ {
+  "example": "ex.orders-table-loading",
+  "intent": "loading-state",
+  "version": "1.0",
+  "source": [],
+  "emitted": [],
+  "refusal": null
+ }
+]

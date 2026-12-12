@@ -1,0 +1,53 @@
+// Joins the painted buttons (probe P1) with the source table (a1) and classifies each painted button against the
+// theme's tokens. usage: node a2-table-join.mjs <probe dir> <source json>
+import { readFileSync, readdirSync } from "node:fs";
+const dir = process.argv[2], src = JSON.parse(readFileSync(process.argv[3], "utf8"));
+const hexOf = ([r, g, b]) => "#" + [r, g, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const near = (a, b, t = 3) => rgb(a).every((v, i) => Math.abs(v - rgb(b)[i]) <= t);
+const mix = (a, b, p) => hexOf(a.map((v, i) => v * p + b[i] * (1 - p)));
+// expected treatment from the source variant
+const want = (s) => {
+  if (s.role === "alert-dialog-cancel") return "outline";
+  if (s.role === "alert-dialog-action") return s.variant.replace("actionVariant=", "").replace("(none: default)", "default");
+  return s.variant.replace("(none: default)", "default");
+};
+let rows = 0, faithful = 0; const bad = [];
+for (const f of readdirSync(dir).filter((f) => /^p1-table-/.test(f)).sort()) {
+  const { version, scheme, theme, rows: examples } = JSON.parse(readFileSync(`${dir}/${f}`, "utf8"));
+  const tok = Object.fromEntries(Object.entries(theme.tokens).map(([k, v]) => [k, hexOf(v)]));
+  const T = (k) => theme.tokens[k].slice(0, 3);
+  const classify = (b) => {
+    const p = b.painted; if (!p) return "(not visible)";
+    const hasBorder = parseFloat(b.border) > 0 && !near(p.edge, p.fill, 2);
+    if (near(p.fill, tok.primary)) return "default";
+    if (near(p.fill, tok.destructive) || near(p.fill, mix(T("destructive"), T("background"), 0.6))) return "destructive";
+    if (near(p.fill, tok.secondary) && !near(tok.secondary, p.surface)) return "secondary";
+    if (hasBorder) return "outline";
+    if (near(p.ink, tok.primary) && !near(tok.primary, tok.foreground)) return "link";
+    return near(p.fill, p.surface) ? "plain (ghost or link)" : "other";
+  };
+  console.log(`\n=== A2UI ${version}, ${scheme} (canvas data-mode: ${theme.mode}); tokens: primary ${tok.primary} secondary ${tok.secondary} destructive ${tok.destructive} background ${tok.background} foreground ${tok.foreground} card ${tok.card} input ${tok.input}`);
+  for (const ex of examples) {
+    const s = src.find((r) => r.example === ex.example && r.version === version);
+    if (ex.refused) { console.log(`${ex.example}: not emitted (${ex.refused.slice(0, 70)})`); continue; }
+    if (!ex.offered) { console.log(`${ex.example}: not offered`); continue; }
+    const drawn = ex.buttons.filter((b) => b.visible);
+    if (!drawn.length && !s.source.length) continue;
+    console.log(`${ex.example}: ${drawn.length} button element(s) drawn; source lists ${s.source.length}`);
+    const used = new Set();
+    for (const b of drawn) {
+      // match by label; a dialog trigger and its confirm can share a label, so prefer role
+      const cands = s.source.map((x, i) => ({ x, i })).filter(({ x, i }) => !used.has(i) && x.label === b.name);
+      const pick = cands.find(({ x }) => (b.hasPopup ? /trigger/.test(x.role) : b.inAlert ? /alert-dialog-(action|cancel)/.test(x.role) : !/trigger|alert-dialog-(action|cancel)/.test(x.role))) ?? cands[0];
+      if (pick) used.add(pick.i);
+      const got = classify(b), exp = pick ? want(pick.x) : null;
+      const ok = exp === null ? null : got === exp || (got === "plain (ghost or link)" && (exp === "ghost"));
+      if (exp !== null) { rows++; if (ok) faithful++; else bad.push(`${version} ${scheme} ${ex.example} "${b.name}": source ${exp}, painted ${got}`); }
+      console.log(`   ${ok === null ? "  " : ok ? "ok" : "NO"} ${JSON.stringify(b.name).padEnd(30)} source: ${String(pick ? pick.x.role + " / " + exp : "(no source button of that name)").padEnd(44)} painted: ${got.padEnd(22)} fill ${b.painted.fill} ink ${b.painted.ink} edge ${b.painted.edge} on ${b.painted.surface}  ${String(b.painted.contrast).padStart(5)}:1  ${b.h}px high${b.wire ? "  [wireframe]" : ""}${b.disabled ? "  [disabled]" : ""}`);
+    }
+    for (const [i, x] of s.source.entries()) if (!used.has(i)) console.log(`      source only: ${x.role} ${JSON.stringify(x.label)} ${x.variant}${x.size ? " size=" + x.size : ""}`);
+  }
+}
+console.log(`\nrows with a source button: ${rows}; painted as the source says: ${faithful}; not: ${bad.length}`);
+for (const b of bad) console.log("   " + b);

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Copies this review's outputs, scripts and a selection of screenshots into the review folder,
+# shortens scratch paths to <scratch>, and writes SHA256SUMS over everything under evidence/ except itself.
+set -euo pipefail
+W=$1; R=$2; E=$R/evidence
+mkdir -p $E/out/probe $E/out/logs $E/scripts $E/screens
+cp $W/out/*.txt $W/out/*.json $E/out/
+cp $W/out/probe/*.json $E/out/probe/
+for f in unit-all.log typecheck.log bb1-failing-first.log bb1-bench.log pipeline.log contract-approval.log historical.log d2.log d3-cand.log d3-main.log p1.log builds.status suites.status; do
+  [ -f $W/logs/$f ] && cp $W/logs/$f $E/out/logs/$f.txt
+done
+for f in $W/logs/suite-*.log $W/logs/p[2-5]*.log $W/logs/perf-*.log; do
+  [ -f $f ] && tr '\r' '\n' < $f | sed -E 's/\x1b\[[0-9;]*[A-Za-z]//g' > $E/out/logs/$(basename $f).txt
+done
+for f in $W/scripts/*; do cp $f $E/scripts/$(basename $f).txt; done
+for f in $W/keep-specs/*; do cp $f $E/scripts/$(basename $f).txt; done
+cp $W/screens-selected/*.png $E/screens/
+grep -rlI "$W" $E | while read f; do sed -i "s#$W#<scratch>#g" "$f"; done
+grep -rlI "/tmp/claude-0" $E | while read f; do sed -i -E "s#/tmp/claude-0/[A-Za-z0-9/_.-]*scratchpad#<scratchpad>#g" "$f"; done
+(cd $E && find . -type f ! -name SHA256SUMS | sort | xargs sha256sum > SHA256SUMS && sha256sum -c --quiet SHA256SUMS && wc -l SHA256SUMS)

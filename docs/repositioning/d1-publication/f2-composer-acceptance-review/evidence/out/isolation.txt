@@ -1,0 +1,20 @@
+== default artifact check
+check-default-artifact: 30 files clean of 98 markers
+exit 0
+== experimental deploy check (configs and artifact)
+check-experimental-deploy: configs and artifact pass
+== local artifact check
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+== evidence screenshots in build outputs?
+apps/composer/out files 30 png 0 kB 3844 files-naming-evidence-paths 0
+apps/composer/out-experimental files 57 png 0 kB 5520 files-naming-evidence-paths 0
+apps/composer/out-local files 57 png 0 kB 5616 files-naming-evidence-paths 0
+apps/web/out files 35 png 2 kB 3708 files-naming-evidence-paths 0
+== docs size added
+ 433 files changed, 19886 insertions(+), 49 deletions(-)
+23M
+== does any build or deploy config reference docs/?
+.github/workflows/deploy-composer.yml:54:      - name: The deploy artifact is never an experimental build (docs/BLOCKS.md)
+.github/workflows/deploy-composer.yml:71:          echo 'rollback: npx wrangler rollback --config wrangler.jsonc  (target = the anchor above; never a version with HOSTED_AI "on", see docs/deployment.m
+apps/composer/next.config.mjs:14: * Interface blocks (experimental; docs/BLOCKS.md). The DEFAULT build is today's
+apps/composer/next.config.mjs:18: * deploys it; docs/deployment.md). Three things enforce that here, and none of

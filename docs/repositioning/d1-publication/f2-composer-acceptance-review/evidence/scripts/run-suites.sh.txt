@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Runs the repository's own browser suites on the candidate copy, one after another, with the container's Chromium.
+W=$1; cd $W/c
+for s in composer-smoke web composer-local composer-agent composer-experimental; do
+  npx playwright test --config zz-full-$s.config.ts --trace off --reporter=list > $W/logs/suite-$s.log 2>&1
+  echo "$s exit $?" >> $W/logs/suites.status
+done
+echo done >> $W/logs/suites.status

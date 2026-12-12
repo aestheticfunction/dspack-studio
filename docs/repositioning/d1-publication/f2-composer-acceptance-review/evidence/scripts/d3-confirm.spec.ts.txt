@@ -1,0 +1,150 @@
+// Review probe D3 (temporary), default build, Preview: confirmations and dialogs as drawn, at 1440 and 390 px, on a
+// light and a dark canvas: what each button paints, where it sits against every clipping ancestor, what a press
+// dispatches by pointer and by keyboard. Runs on the candidate and on main (R25_MAIN=1) for attribution.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import { project } from "./fixture";
+import { paintedPx } from "./px";
+
+const OUT = process.env.R25_OUT!;
+const TAG = process.env.R25_MAIN ? "main" : "cand";
+const CANVAS = '[data-project-canvas="composer"]';
+const SURFACES = ["ex.delete-account-confirmation", "ex.delete-project-confirmation", "ex.r25-undeclared", "ex.r25-declared", "ex.r25-link-confirm", "ex.r25-long", "ex.invite-teammates-dialog", "ex.r25-dialog", "ex.r25-card"];
+
+async function open(page: Page, size: { width: number; height: number }) {
+  await page.setViewportSize(size);
+  await page.goto("/");
+  await page.getByTestId("nav-projects").click();
+  await page.getByTestId("import-project-input").setInputFiles({ name: "r25.composerproject.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(project()), "utf8") });
+  await expect(page.getByTestId("project-context")).toContainText("R25 buttons");
+  await page.getByTestId("nav-preview").click();
+  await page.getByTestId("registry-shadcn").click();
+}
+async function mode(page: Page, m: "light" | "dark") {
+  const t = page.getByRole("button", { name: /^canvas: (light|dark)$/ });
+  if ((await t.textContent())?.trim() !== `canvas: ${m}`) await t.click();
+  await expect(t).toHaveText(`canvas: ${m}`);
+}
+/** Every button in the canvas: its box, how much of it every clipping ancestor and the window leave visible, and whether it can be scrolled to. */
+const geometry = (canvas: Locator) => canvas.evaluate((root) => {
+  const r = (e: Element) => { const b = e.getBoundingClientRect(); return { x: Math.round(b.left * 10) / 10, y: Math.round(b.top * 10) / 10, w: Math.round(b.width * 10) / 10, h: Math.round(b.height * 10) / 10, right: Math.round(b.right * 10) / 10 }; };
+  const clipOf = (e: Element) => {
+    let left = 0, right = window.innerWidth, top = -Infinity, bottom = Infinity; const scrollers: string[] = []; const hidden: string[] = [];
+    for (let p = e.parentElement; p; p = p.parentElement) {
+      const cs = getComputedStyle(p);
+      if (cs.overflowX !== "visible") {
+        const b = p.getBoundingClientRect();
+        left = Math.max(left, b.left); right = Math.min(right, b.right);
+        const name = `${p.tagName.toLowerCase()}${p.getAttribute("data-testid") ? `[${p.getAttribute("data-testid")}]` : ""}${p.getAttribute("role") ? `[role=${p.getAttribute("role")}]` : ""}.${(p.getAttribute("class") ?? "").split(" ").slice(0, 2).join(".")}`;
+        if (p.scrollWidth > p.clientWidth + 1) (cs.overflowX === "hidden" || cs.overflowX === "clip" ? hidden : scrollers).push(`${name} ${cs.overflowX} ${p.clientWidth}/${p.scrollWidth}`);
+      }
+    }
+    return { left: Math.round(left), right: Math.round(right), scrollers, hidden };
+  };
+  const buttons = [...root.querySelectorAll("button")].filter((b) => (b as HTMLElement).offsetParent !== null).map((b) => {
+    const box = r(b); const c = clipOf(b);
+    const cs = getComputedStyle(b);
+    return { name: (b.getAttribute("aria-label") ?? b.textContent ?? "").trim().slice(0, 60), ...box, clipLeft: c.left, clipRight: c.right, cutRight: Math.max(0, Math.round((box.right - c.right) * 10) / 10), cutLeft: Math.max(0, Math.round((c.left - box.x) * 10) / 10), scrollers: c.scrollers, hidden: c.hidden, whiteSpace: cs.whiteSpace, textOverflowing: b.scrollWidth > b.clientWidth + 1, tab: (b as HTMLElement).tabIndex, disabled: (b as HTMLButtonElement).disabled, inDialog: !!b.closest('[role="alertdialog"],[role="dialog"]') };
+  });
+  const dialogs = [...root.querySelectorAll('[role="alertdialog"],[role="dialog"]')].filter((d) => (d as HTMLElement).offsetParent !== null).map((d) => { const c = clipOf(d); const box = r(d); return { role: d.getAttribute("role"), ...box, clipRight: c.right, cutRight: Math.max(0, Math.round((box.right - c.right) * 10) / 10), scrollers: c.scrollers, hidden: c.hidden, text: (d.textContent ?? "").trim().slice(0, 90) }; });
+  const b = root.getBoundingClientRect();
+  const chain: string[] = [];
+  for (let p: Element | null = root; p; p = p.parentElement) { const cs = getComputedStyle(p); if (cs.overflowX !== "visible" || p === root) chain.push(`${p.tagName.toLowerCase()}${p.getAttribute("data-testid") ? `[${p.getAttribute("data-testid")}]` : ""} overflow-x:${cs.overflowX} client ${p.clientWidth} scroll ${p.scrollWidth} tabindex ${p.getAttribute("tabindex") ?? "-"} role ${p.getAttribute("role") ?? "-"} name ${p.getAttribute("aria-label") ?? "-"}`); }
+  return { canvas: { x: Math.round(b.left), w: Math.round(b.width), right: Math.round(b.right), client: root.clientWidth, scroll: root.scrollWidth }, window: window.innerWidth, doc: { client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }, chain, dialogs, buttons };
+});
+
+for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+  for (const m of ["light", "dark"] as const) {
+    test(`${TAG} confirmations ${size.width} ${m}`, async ({ page }) => {
+      test.setTimeout(300_000);
+      mkdirSync(`${OUT}/../shots`, { recursive: true });
+      await open(page, size);
+      await mode(page, m);
+      const out: any = { build: TAG, size, mode: m, surfaces: {} };
+      for (const id of SURFACES) {
+        const row: any = {};
+        out.surfaces[id] = row;
+        const pick = page.getByTestId(`surface-${id}`);
+        if (!(await pick.count())) { row.missing = true; continue; }
+        await pick.scrollIntoViewIfNeeded();
+        await pick.click();
+        const canvas = page.locator(CANVAS);
+        await expect(canvas).toBeVisible();
+        await page.waitForTimeout(400);
+        row.refused = (await canvas.locator("button").count()) === 0 ? (await canvas.innerText()).slice(0, 200) : undefined;
+        if (row.refused !== undefined) continue;
+        row.closed = await geometry(canvas);
+        const trigger = canvas.locator('button[aria-haspopup="dialog"]');
+        row.hasTrigger = await trigger.count();
+        if (row.hasTrigger) {
+          const expanded = await trigger.first().getAttribute("aria-expanded");
+          row.triggerExpandedBefore = expanded;
+          const openNow = await canvas.locator('[role="alertdialog"],[role="dialog"]').filter({ visible: true }).count();
+          if (!openNow) { await trigger.first().scrollIntoViewIfNeeded(); await trigger.first().click(); await page.waitForTimeout(300); }
+        }
+        await page.mouse.move(2, 2);
+        await page.waitForTimeout(150);
+        row.open = await geometry(canvas);
+        row.painted = {};
+        for (const b of await canvas.locator("button").filter({ visible: true }).all()) {
+          const name = ((await b.getAttribute("aria-label")) ?? (await b.textContent()) ?? "").trim().slice(0, 60);
+          try { await b.scrollIntoViewIfNeeded({ timeout: 2000 }); row.painted[name] = await paintedPx(page, b); } catch (e) { row.painted[name] = { error: String(e).slice(0, 120) }; }
+        }
+        await page.mouse.move(2, 2);
+        await canvas.scrollIntoViewIfNeeded();
+        await page.screenshot({ path: `${OUT}/../shots/d3-${TAG}-${size.width}-${m}-${id}.png` });
+      }
+      writeFileSync(`${OUT}/d3-confirm-${TAG}-${size.width}-${m}.json`, JSON.stringify(out, null, 1));
+    });
+  }
+}
+
+if (!process.env.R25_MAIN) {
+  test("cand semantics: what a press dispatches, by pointer and by keyboard", async ({ page }) => {
+    test.setTimeout(240_000);
+    await open(page, { width: 1440, height: 900 });
+    const log = async () => ((await page.getByTestId("action-log").count()) ? (await page.getByTestId("action-log").innerText()).trim() : "(no log)");
+    const out: any = {};
+    for (const id of ["ex.delete-account-confirmation", "ex.delete-project-confirmation", "ex.r25-undeclared", "ex.r25-link-confirm", "ex.invite-teammates-dialog"]) {
+      const steps: string[] = [];
+      out[id] = steps;
+      await page.getByTestId(`surface-${id}`).click();
+      const canvas = page.locator(CANVAS);
+      await page.waitForTimeout(400);
+      const trigger = canvas.locator('button[aria-haspopup="dialog"]').first();
+      const dialog = canvas.locator('[role="alertdialog"],[role="dialog"]');
+      const state = async (what: string) => steps.push(`${what}: dialog visible=${await dialog.filter({ visible: true }).count()} trigger expanded=${await trigger.getAttribute("aria-expanded")} log=${await log()} focus=${await page.evaluate(() => { const a = document.activeElement; return a ? `${a.tagName.toLowerCase()} "${(a.textContent ?? "").trim().slice(0, 40)}"` : "none"; })}`);
+      await state("shown");
+      // keyboard: open with Enter on the trigger
+      if ((await dialog.filter({ visible: true }).count()) > 0) { await trigger.click(); await state("pointer on trigger (closing)"); }
+      await trigger.focus();
+      await page.keyboard.press("Enter");
+      await state("Enter on trigger");
+      const names: string[] = [];
+      for (let i = 0; i < 8; i++) { await page.keyboard.press("Tab"); names.push(await page.evaluate(() => { const a = document.activeElement as HTMLElement | null; return a ? `${a.tagName.toLowerCase()}:${(a.getAttribute("aria-label") ?? a.textContent ?? "").trim().slice(0, 30)}:${a.closest('[role="alertdialog"],[role="dialog"]') ? "in dialog" : "outside"}` : "none"; })); }
+      steps.push(`tab order after opening: ${names.join(" | ")}`);
+      const buttons = await dialog.locator("button").filter({ visible: true }).all();
+      const labels: string[] = []; for (const b of buttons) labels.push(((await b.textContent()) ?? "").trim());
+      steps.push(`dialog buttons: ${labels.join(" | ")}`);
+      // Cancel/close by pointer
+      const cancel = dialog.locator("button").filter({ visible: true }).filter({ hasText: /^(Cancel|Keep project)$/ }).first();
+      if (await cancel.count()) { await cancel.click(); await state("pointer on cancel"); }
+      if ((await dialog.filter({ visible: true }).count()) === 0) { await trigger.click(); await state("pointer on trigger"); }
+      // confirm by keyboard (Space), then by pointer
+      const confirm = dialog.locator("button").filter({ visible: true }).last();
+      steps.push(`confirm taken as: "${((await confirm.textContent()) ?? "").trim()}"`);
+      await confirm.focus();
+      await page.keyboard.press("Space");
+      await state("Space on confirm");
+      if ((await dialog.filter({ visible: true }).count()) === 0) await trigger.click();
+      await dialog.locator("button").filter({ visible: true }).last().click();
+      await state("pointer on confirm");
+      // Escape
+      if ((await dialog.filter({ visible: true }).count()) === 0) await trigger.click();
+      await dialog.locator("button").filter({ visible: true }).first().focus();
+      await page.keyboard.press("Escape");
+      await state("Escape in dialog");
+    }
+    writeFileSync(`${OUT}/d3-semantics.json`, JSON.stringify(out, null, 1));
+  });
+}

@@ -1,0 +1,7 @@
+
+Running 1 test using 1 worker
+
+V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":531},"overview":{"mounted":12,"stageElements":831}},"20":{"strip":{"mounted":6,"stageElements":598},"overview":{"mounted":20,"stageElements":1368}}},"medians":{"12":{"strip":63.200000000186265,"overview":364.75},"20":{"strip":69.89999999990687,"overview":592.8999999999069}},"ratio":{"strip":1.106012658223115,"overview":1.6254969156954266}}
+  ✓  1 [composer-experimental] › e2e/composer-v5-drawing.spec.ts:212:3 › V5-5: the budget for long journeys › 11: on the strip and Overview, a twelve-step Astryx journey and a twenty-step one stay within the budget (1.2m)
+
+  1 passed (1.3m)

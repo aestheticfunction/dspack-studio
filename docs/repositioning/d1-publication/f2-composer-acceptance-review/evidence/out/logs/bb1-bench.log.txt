@@ -1,0 +1,6 @@
+
+> @dspack-studio/block-bench@0.1.0 bench <scratch>/c/packages/block-bench
+> tsx src/write.ts
+
+block-bench: wrote results.json and RESULTS.md
+exit 0

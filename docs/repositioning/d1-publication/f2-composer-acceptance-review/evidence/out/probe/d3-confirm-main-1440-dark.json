@@ -1,0 +1,3138 @@
+{
+ "build": "main",
+ "size": {
+  "width": 1440,
+  "height": 900
+ },
+ "mode": "dark",
+ "surfaces": {
+  "ex.delete-account-confirmation": {
+   "closed": {
+    "canvas": {
+     "x": 194,
+     "w": 1052,
+     "right": 1246,
+     "client": 1050,
+     "scroll": 1050
+    },
+    "window": 1440,
+    "doc": {
+     "client": 1440,
+     "scroll": 1440
+    },
+    "chain": [
+     "div overflow-x:visible client 1050 scroll 1050 tabindex - role - name -"
+    ],
+    "dialogs": [
+     {
+      "role": "alertdialog",
+      "x": 240,
+      "y": 776,
+      "w": 512,
+      "h": 178,
+      "right": 752,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "scrollers": [],
+      "hidden": [],
+      "text": "Delete your account?This will permanently delete your account and all associated data. Thi"
+     }
+    ],
+    "buttons": [
+     {
+      "name": "Delete account",
+      "x": 240,
+      "y": 728,
+      "w": 134.8,
+      "h": 36,
+      "right": 374.8,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Cancel",
+      "x": 505.7,
+      "y": 893,
+      "w": 80.5,
+      "h": 36,
+      "right": 586.2,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     },
+     {
+      "name": "Delete account",
+      "x": 594.2,
+      "y": 893,
+      "w": 132.8,
+      "h": 36,
+      "right": 727,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     }
+    ]
+   },
+   "hasTrigger": 1,
+   "triggerExpandedBefore": null,
+   "open": {
+    "canvas": {
+     "x": 194,
+     "w": 1052,
+     "right": 1246,
+     "client": 1050,
+     "scroll": 1050
+    },
+    "window": 1440,
+    "doc": {
+     "client": 1440,
+     "scroll": 1440
+    },
+    "chain": [
+     "div overflow-x:visible client 1050 scroll 1050 tabindex - role - name -"
+    ],
+    "dialogs": [
+     {
+      "role": "alertdialog",
+      "x": 240,
+      "y": 776,
+      "w": 512,
+      "h": 178,
+      "right": 752,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "scrollers": [],
+      "hidden": [],
+      "text": "Delete your account?This will permanently delete your account and all associated data. Thi"
+     }
+    ],
+    "buttons": [
+     {
+      "name": "Delete account",
+      "x": 240,
+      "y": 728,
+      "w": 134.8,
+      "h": 36,
+      "right": 374.8,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Cancel",
+      "x": 505.7,
+      "y": 893,
+      "w": 80.5,
+      "h": 36,
+      "right": 586.2,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     },
+     {
+      "name": "Delete account",
+      "x": 594.2,
+      "y": 893,
+      "w": 132.8,
+      "h": 36,
+      "right": 727,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     }
+    ]
+   },
+   "painted": {
+    "Delete account": {
+     "fill": "#e4e4e7",
+     "ink": "#18181b",
+     "edge": "#e4e4e7",
+     "surface": "#070709",
+     "contrast": 13.96,
+     "width": 132.84,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       228,
+       228,
+       231
+      ],
+      "text": [
+       24,
+       24,
+       27
+      ],
+      "edge": [
+       228,
+       228,
+       231
+      ],
+      "surface": [
+       7,
+       7,
+       9
+      ]
+     }
+    },
+    "Cancel": {
+     "fill": "#09090b",
+     "ink": "#fafafa",
+     "edge": "#070709",
+     "surface": "#09090b",
+     "contrast": 19.06,
+     "width": 80.48,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       9,
+       9,
+       11
+      ],
+      "text": [
+       250,
+       250,
+       250
+      ],
+      "edge": [
+       7,
+       7,
+       9
+      ],
+      "surface": [
+       9,
+       9,
+       11
+      ]
+     }
+    }
+   }
+  },
+  "ex.delete-project-confirmation": {
+   "closed": {
+    "canvas": {
+     "x": 194,
+     "w": 1052,
+     "right": 1246,
+     "client": 1050,
+     "scroll": 1050
+    },
+    "window": 1440,
+    "doc": {
+     "client": 1440,
+     "scroll": 1440
+    },
+    "chain": [
+     "div overflow-x:visible client 1050 scroll 1050 tabindex - role - name -"
+    ],
+    "dialogs": [
+     {
+      "role": "alertdialog",
+      "x": 240,
+      "y": 1092.8,
+      "w": 512,
+      "h": 178,
+      "right": 752,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "scrollers": [],
+      "hidden": [],
+      "text": "Delete Northwind Checkout?The project, its three environments, and every deploy log are de"
+     }
+    ],
+    "buttons": [
+     {
+      "name": "Cancel",
+      "x": 240,
+      "y": 984.8,
+      "w": 960,
+      "h": 36,
+      "right": 1200,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Delete project",
+      "x": 240,
+      "y": 1032.8,
+      "w": 960,
+      "h": 36,
+      "right": 1200,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Keep project",
+      "x": 394.1,
+      "y": 1209.8,
+      "w": 118.8,
+      "h": 36,
+      "right": 512.9,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     },
+     {
+      "name": "Delete project and all data",
+      "x": 520.9,
+      "y": 1209.8,
+      "w": 206.1,
+      "h": 36,
+      "right": 727,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     }
+    ]
+   },
+   "hasTrigger": 1,
+   "triggerExpandedBefore": null,
+   "open": {
+    "canvas": {
+     "x": 194,
+     "w": 1052,
+     "right": 1246,
+     "client": 1050,
+     "scroll": 1050
+    },
+    "window": 1440,
+    "doc": {
+     "client": 1440,
+     "scroll": 1440
+    },
+    "chain": [
+     "div overflow-x:visible client 1050 scroll 1050 tabindex - role - name -"
+    ],
+    "dialogs": [
+     {
+      "role": "alertdialog",
+      "x": 240,
+      "y": 1092.8,
+      "w": 512,
+      "h": 178,
+      "right": 752,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "scrollers": [],
+      "hidden": [],
+      "text": "Delete Northwind Checkout?The project, its three environments, and every deploy log are de"
+     }
+    ],
+    "buttons": [
+     {
+      "name": "Cancel",
+      "x": 240,
+      "y": 984.8,
+      "w": 960,
+      "h": 36,
+      "right": 1200,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Delete project",
+      "x": 240,
+      "y": 1032.8,
+      "w": 960,
+      "h": 36,
+      "right": 1200,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Keep project",
+      "x": 394.1,
+      "y": 1209.8,
+      "w": 118.8,
+      "h": 36,
+      "right": 512.9,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     },
+     {
+      "name": "Delete project and all data",
+      "x": 520.9,
+      "y": 1209.8,
+      "w": 206.1,
+      "h": 36,
+      "right": 727,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     }
+    ]
+   },
+   "painted": {
+    "Cancel": {
+     "fill": "#09090b",
+     "ink": "#fafafa",
+     "edge": "#2e2e30",
+     "surface": "#18181b",
+     "contrast": 19.06,
+     "width": 960,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       9,
+       9,
+       11
+      ],
+      "text": [
+       250,
+       250,
+       250
+      ],
+      "edge": [
+       46,
+       46,
+       48
+      ],
+      "surface": [
+       24,
+       24,
+       27
+      ]
+     }
+    },
+    "Delete project": {
+     "fill": "#09090b",
+     "ink": "#fafafa",
+     "edge": "#2e2e30",
+     "surface": "#18181b",
+     "contrast": 19.06,
+     "width": 960,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       9,
+       9,
+       11
+      ],
+      "text": [
+       250,
+       250,
+       250
+      ],
+      "edge": [
+       46,
+       46,
+       48
+      ],
+      "surface": [
+       24,
+       24,
+       27
+      ]
+     }
+    },
+    "Keep project": {
+     "fill": "#09090b",
+     "ink": "#fafafa",
+     "edge": "#2e2e30",
+     "surface": "#09090b",
+     "contrast": 19.06,
+     "width": 118.77,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       9,
+       9,
+       11
+      ],
+      "text": [
+       250,
+       250,
+       250
+      ],
+      "edge": [
+       46,
+       46,
+       48
+      ],
+      "surface": [
+       9,
+       9,
+       11
+      ]
+     }
+    },
+    "Delete project and all data": {
+     "fill": "#e4e4e7",
+     "ink": "#18181b",
+     "edge": "#e4e4e7",
+     "surface": "#070709",
+     "contrast": 13.96,
+     "width": 206.14,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       228,
+       228,
+       231
+      ],
+      "text": [
+       24,
+       24,
+       27
+      ],
+      "edge": [
+       228,
+       228,
+       231
+      ],
+      "surface": [
+       7,
+       7,
+       9
+      ]
+     }
+    }
+   }
+  },
+  "ex.r25-undeclared": {
+   "closed": {
+    "canvas": {
+     "x": 194,
+     "w": 1052,
+     "right": 1246,
+     "client": 1050,
+     "scroll": 1050
+    },
+    "window": 1440,
+    "doc": {
+     "client": 1440,
+     "scroll": 1440
+    },
+    "chain": [
+     "div overflow-x:visible client 1050 scroll 1050 tabindex - role - name -"
+    ],
+    "dialogs": [
+     {
+      "role": "alertdialog",
+      "x": 240,
+      "y": 776,
+      "w": 512,
+      "h": 178,
+      "right": 752,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "scrollers": [],
+      "hidden": [],
+      "text": "Delete your account?This will permanently delete your account and all associated data. Thi"
+     }
+    ],
+    "buttons": [
+     {
+      "name": "Delete account",
+      "x": 240,
+      "y": 728,
+      "w": 134.8,
+      "h": 36,
+      "right": 374.8,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Cancel",
+      "x": 488.2,
+      "y": 893,
+      "w": 80.5,
+      "h": 36,
+      "right": 568.6,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     },
+     {
+      "name": "Delete everything",
+      "x": 576.6,
+      "y": 893,
+      "w": 150.4,
+      "h": 36,
+      "right": 727,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     }
+    ]
+   },
+   "hasTrigger": 1,
+   "triggerExpandedBefore": null,
+   "open": {
+    "canvas": {
+     "x": 194,
+     "w": 1052,
+     "right": 1246,
+     "client": 1050,
+     "scroll": 1050
+    },
+    "window": 1440,
+    "doc": {
+     "client": 1440,
+     "scroll": 1440
+    },
+    "chain": [
+     "div overflow-x:visible client 1050 scroll 1050 tabindex - role - name -"
+    ],
+    "dialogs": [
+     {
+      "role": "alertdialog",
+      "x": 240,
+      "y": 776,
+      "w": 512,
+      "h": 178,
+      "right": 752,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "scrollers": [],
+      "hidden": [],
+      "text": "Delete your account?This will permanently delete your account and all associated data. Thi"
+     }
+    ],
+    "buttons": [
+     {
+      "name": "Delete account",
+      "x": 240,
+      "y": 728,
+      "w": 134.8,
+      "h": 36,
+      "right": 374.8,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Cancel",
+      "x": 488.2,
+      "y": 893,
+      "w": 80.5,
+      "h": 36,
+      "right": 568.6,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     },
+     {
+      "name": "Delete everything",
+      "x": 576.6,
+      "y": 893,
+      "w": 150.4,
+      "h": 36,
+      "right": 727,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     }
+    ]
+   },
+   "painted": {
+    "Delete account": {
+     "fill": "#09090b",
+     "ink": "#fafafa",
+     "edge": "#2e2e30",
+     "surface": "#18181b",
+     "contrast": 19.06,
+     "width": 134.84,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       9,
+       9,
+       11
+      ],
+      "text": [
+       250,
+       250,
+       250
+      ],
+      "edge": [
+       46,
+       46,
+       48
+      ],
+      "surface": [
+       24,
+       24,
+       27
+      ]
+     }
+    },
+    "Cancel": {
+     "fill": "#09090b",
+     "ink": "#fafafa",
+     "edge": "#2e2e30",
+     "surface": "#09090b",
+     "contrast": 19.06,
+     "width": 80.48,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       9,
+       9,
+       11
+      ],
+      "text": [
+       250,
+       250,
+       250
+      ],
+      "edge": [
+       46,
+       46,
+       48
+      ],
+      "surface": [
+       9,
+       9,
+       11
+      ]
+     }
+    },
+    "Delete everything": {
+     "fill": "#e4e4e7",
+     "ink": "#18181b",
+     "edge": "#070709",
+     "surface": "#070709",
+     "contrast": 13.96,
+     "width": 150.36,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       228,
+       228,
+       231
+      ],
+      "text": [
+       24,
+       24,
+       27
+      ],
+      "edge": [
+       7,
+       7,
+       9
+      ],
+      "surface": [
+       7,
+       7,
+       9
+      ]
+     }
+    }
+   }
+  },
+  "ex.r25-declared": {
+   "closed": {
+    "canvas": {
+     "x": 194,
+     "w": 1052,
+     "right": 1246,
+     "client": 1050,
+     "scroll": 1050
+    },
+    "window": 1440,
+    "doc": {
+     "client": 1440,
+     "scroll": 1440
+    },
+    "chain": [
+     "div overflow-x:visible client 1050 scroll 1050 tabindex - role - name -"
+    ],
+    "dialogs": [
+     {
+      "role": "alertdialog",
+      "x": 240,
+      "y": 776,
+      "w": 512,
+      "h": 178,
+      "right": 752,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "scrollers": [],
+      "hidden": [],
+      "text": "Delete your account?This will permanently delete your account and all associated data. Thi"
+     }
+    ],
+    "buttons": [
+     {
+      "name": "Delete account",
+      "x": 240,
+      "y": 728,
+      "w": 134.8,
+      "h": 36,
+      "right": 374.8,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Cancel",
+      "x": 546,
+      "y": 893,
+      "w": 80.5,
+      "h": 36,
+      "right": 626.5,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     },
+     {
+      "name": "Continue",
+      "x": 634.5,
+      "y": 893,
+      "w": 92.5,
+      "h": 36,
+      "right": 727,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     }
+    ]
+   },
+   "hasTrigger": 1,
+   "triggerExpandedBefore": null,
+   "open": {
+    "canvas": {
+     "x": 194,
+     "w": 1052,
+     "right": 1246,
+     "client": 1050,
+     "scroll": 1050
+    },
+    "window": 1440,
+    "doc": {
+     "client": 1440,
+     "scroll": 1440
+    },
+    "chain": [
+     "div overflow-x:visible client 1050 scroll 1050 tabindex - role - name -"
+    ],
+    "dialogs": [
+     {
+      "role": "alertdialog",
+      "x": 240,
+      "y": 776,
+      "w": 512,
+      "h": 178,
+      "right": 752,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "scrollers": [],
+      "hidden": [],
+      "text": "Delete your account?This will permanently delete your account and all associated data. Thi"
+     }
+    ],
+    "buttons": [
+     {
+      "name": "Delete account",
+      "x": 240,
+      "y": 728,
+      "w": 134.8,
+      "h": 36,
+      "right": 374.8,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Cancel",
+      "x": 546,
+      "y": 893,
+      "w": 80.5,
+      "h": 36,
+      "right": 626.5,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     },
+     {
+      "name": "Continue",
+      "x": 634.5,
+      "y": 893,
+      "w": 92.5,
+      "h": 36,
+      "right": 727,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     }
+    ]
+   },
+   "painted": {
+    "Delete account": {
+     "fill": "#09090b",
+     "ink": "#fafafa",
+     "edge": "#2e2e30",
+     "surface": "#18181b",
+     "contrast": 19.06,
+     "width": 134.84,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       9,
+       9,
+       11
+      ],
+      "text": [
+       250,
+       250,
+       250
+      ],
+      "edge": [
+       46,
+       46,
+       48
+      ],
+      "surface": [
+       24,
+       24,
+       27
+      ]
+     }
+    },
+    "Cancel": {
+     "fill": "#09090b",
+     "ink": "#fafafa",
+     "edge": "#2e2e30",
+     "surface": "#09090b",
+     "contrast": 19.06,
+     "width": 80.48,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       9,
+       9,
+       11
+      ],
+      "text": [
+       250,
+       250,
+       250
+      ],
+      "edge": [
+       46,
+       46,
+       48
+      ],
+      "surface": [
+       9,
+       9,
+       11
+      ]
+     }
+    },
+    "Continue": {
+     "fill": "#e4e4e7",
+     "ink": "#18181b",
+     "edge": "#e4e4e7",
+     "surface": "#08080a",
+     "contrast": 13.96,
+     "width": 92.52,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       228,
+       228,
+       231
+      ],
+      "text": [
+       24,
+       24,
+       27
+      ],
+      "edge": [
+       228,
+       228,
+       231
+      ],
+      "surface": [
+       8,
+       8,
+       10
+      ]
+     }
+    }
+   }
+  },
+  "ex.r25-link-confirm": {
+   "closed": {
+    "canvas": {
+     "x": 194,
+     "w": 1052,
+     "right": 1246,
+     "client": 1050,
+     "scroll": 1050
+    },
+    "window": 1440,
+    "doc": {
+     "client": 1440,
+     "scroll": 1440
+    },
+    "chain": [
+     "div overflow-x:visible client 1050 scroll 1050 tabindex - role - name -"
+    ],
+    "dialogs": [
+     {
+      "role": "alertdialog",
+      "x": 240,
+      "y": 776,
+      "w": 512,
+      "h": 178,
+      "right": 752,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "scrollers": [],
+      "hidden": [],
+      "text": "Delete your account?This will permanently delete your account and all associated data. Thi"
+     }
+    ],
+    "buttons": [
+     {
+      "name": "Delete account",
+      "x": 240,
+      "y": 728,
+      "w": 134.8,
+      "h": 36,
+      "right": 374.8,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Cancel",
+      "x": 505.7,
+      "y": 893,
+      "w": 80.5,
+      "h": 36,
+      "right": 586.2,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     },
+     {
+      "name": "Delete account",
+      "x": 594.2,
+      "y": 893,
+      "w": 132.8,
+      "h": 36,
+      "right": 727,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     }
+    ]
+   },
+   "hasTrigger": 1,
+   "triggerExpandedBefore": null,
+   "open": {
+    "canvas": {
+     "x": 194,
+     "w": 1052,
+     "right": 1246,
+     "client": 1050,
+     "scroll": 1050
+    },
+    "window": 1440,
+    "doc": {
+     "client": 1440,
+     "scroll": 1440
+    },
+    "chain": [
+     "div overflow-x:visible client 1050 scroll 1050 tabindex - role - name -"
+    ],
+    "dialogs": [
+     {
+      "role": "alertdialog",
+      "x": 240,
+      "y": 776,
+      "w": 512,
+      "h": 178,
+      "right": 752,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "scrollers": [],
+      "hidden": [],
+      "text": "Delete your account?This will permanently delete your account and all associated data. Thi"
+     }
+    ],
+    "buttons": [
+     {
+      "name": "Delete account",
+      "x": 240,
+      "y": 728,
+      "w": 134.8,
+      "h": 36,
+      "right": 374.8,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Cancel",
+      "x": 505.7,
+      "y": 893,
+      "w": 80.5,
+      "h": 36,
+      "right": 586.2,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     },
+     {
+      "name": "Delete account",
+      "x": 594.2,
+      "y": 893,
+      "w": 132.8,
+      "h": 36,
+      "right": 727,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     }
+    ]
+   },
+   "painted": {
+    "Delete account": {
+     "fill": "#e4e4e7",
+     "ink": "#18181b",
+     "edge": "#e4e4e7",
+     "surface": "#070709",
+     "contrast": 13.96,
+     "width": 132.84,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       228,
+       228,
+       231
+      ],
+      "text": [
+       24,
+       24,
+       27
+      ],
+      "edge": [
+       228,
+       228,
+       231
+      ],
+      "surface": [
+       7,
+       7,
+       9
+      ]
+     }
+    },
+    "Cancel": {
+     "fill": "#09090b",
+     "ink": "#fafafa",
+     "edge": "#070709",
+     "surface": "#09090b",
+     "contrast": 19.06,
+     "width": 80.48,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       9,
+       9,
+       11
+      ],
+      "text": [
+       250,
+       250,
+       250
+      ],
+      "edge": [
+       7,
+       7,
+       9
+      ],
+      "surface": [
+       9,
+       9,
+       11
+      ]
+     }
+    }
+   }
+  },
+  "ex.r25-long": {
+   "closed": {
+    "canvas": {
+     "x": 194,
+     "w": 1052,
+     "right": 1246,
+     "client": 1050,
+     "scroll": 1050
+    },
+    "window": 1440,
+    "doc": {
+     "client": 1440,
+     "scroll": 1440
+    },
+    "chain": [
+     "div overflow-x:visible client 1050 scroll 1050 tabindex - role - name -"
+    ],
+    "dialogs": [
+     {
+      "role": "alertdialog",
+      "x": 240,
+      "y": 1092.8,
+      "w": 512,
+      "h": 178,
+      "right": 752,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "scrollers": [],
+      "hidden": [],
+      "text": "Delete Northwind Checkout?The project, its three environments, and every deploy log are de"
+     }
+    ],
+    "buttons": [
+     {
+      "name": "Cancel",
+      "x": 240,
+      "y": 984.8,
+      "w": 960,
+      "h": 36,
+      "right": 1200,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Delete project",
+      "x": 240,
+      "y": 1032.8,
+      "w": 960,
+      "h": 36,
+      "right": 1200,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Keep the workspace and everything in it exactly as it is tod",
+      "x": 41.9,
+      "y": 1209.8,
+      "w": 107.9,
+      "h": 36,
+      "right": 149.8,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     },
+     {
+      "name": "Permanently delete this workspace, every project in it and a",
+      "x": 157.8,
+      "y": 1209.8,
+      "w": 569.2,
+      "h": 36,
+      "right": 727,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     }
+    ]
+   },
+   "hasTrigger": 1,
+   "triggerExpandedBefore": null,
+   "open": {
+    "canvas": {
+     "x": 194,
+     "w": 1052,
+     "right": 1246,
+     "client": 1050,
+     "scroll": 1050
+    },
+    "window": 1440,
+    "doc": {
+     "client": 1440,
+     "scroll": 1440
+    },
+    "chain": [
+     "div overflow-x:visible client 1050 scroll 1050 tabindex - role - name -"
+    ],
+    "dialogs": [
+     {
+      "role": "alertdialog",
+      "x": 240,
+      "y": 1092.8,
+      "w": 512,
+      "h": 178,
+      "right": 752,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "scrollers": [],
+      "hidden": [],
+      "text": "Delete Northwind Checkout?The project, its three environments, and every deploy log are de"
+     }
+    ],
+    "buttons": [
+     {
+      "name": "Cancel",
+      "x": 240,
+      "y": 984.8,
+      "w": 960,
+      "h": 36,
+      "right": 1200,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Delete project",
+      "x": 240,
+      "y": 1032.8,
+      "w": 960,
+      "h": 36,
+      "right": 1200,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Keep the workspace and everything in it exactly as it is tod",
+      "x": 41.9,
+      "y": 1209.8,
+      "w": 107.9,
+      "h": 36,
+      "right": 149.8,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     },
+     {
+      "name": "Permanently delete this workspace, every project in it and a",
+      "x": 157.8,
+      "y": 1209.8,
+      "w": 569.2,
+      "h": 36,
+      "right": 727,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     }
+    ]
+   },
+   "painted": {
+    "Cancel": {
+     "fill": "#09090b",
+     "ink": "#fafafa",
+     "edge": "#2e2e30",
+     "surface": "#18181b",
+     "contrast": 19.06,
+     "width": 960,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       9,
+       9,
+       11
+      ],
+      "text": [
+       250,
+       250,
+       250
+      ],
+      "edge": [
+       46,
+       46,
+       48
+      ],
+      "surface": [
+       24,
+       24,
+       27
+      ]
+     }
+    },
+    "Delete project": {
+     "fill": "#09090b",
+     "ink": "#fafafa",
+     "edge": "#2e2e30",
+     "surface": "#18181b",
+     "contrast": 19.06,
+     "width": 960,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       9,
+       9,
+       11
+      ],
+      "text": [
+       250,
+       250,
+       250
+      ],
+      "edge": [
+       46,
+       46,
+       48
+      ],
+      "surface": [
+       24,
+       24,
+       27
+      ]
+     }
+    },
+    "Keep the workspace and everything in it exactly as it is tod": {
+     "fill": "#09090b",
+     "ink": "#fafafa",
+     "edge": "#2e2e30",
+     "surface": "#131310",
+     "contrast": 19.06,
+     "width": 107.88,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       9,
+       9,
+       11
+      ],
+      "text": [
+       250,
+       250,
+       250
+      ],
+      "edge": [
+       46,
+       46,
+       48
+      ],
+      "surface": [
+       19,
+       19,
+       16
+      ]
+     }
+    },
+    "Permanently delete this workspace, every project in it and a": {
+     "fill": "#e4e4e7",
+     "ink": "#18181b",
+     "edge": "#e4e4e7",
+     "surface": "#11110e",
+     "contrast": 13.96,
+     "width": 569.23,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       228,
+       228,
+       231
+      ],
+      "text": [
+       24,
+       24,
+       27
+      ],
+      "edge": [
+       228,
+       228,
+       231
+      ],
+      "surface": [
+       17,
+       17,
+       14
+      ]
+     }
+    }
+   }
+  },
+  "ex.invite-teammates-dialog": {
+   "closed": {
+    "canvas": {
+     "x": 194,
+     "w": 1052,
+     "right": 1246,
+     "client": 1050,
+     "scroll": 1050
+    },
+    "window": 1440,
+    "doc": {
+     "client": 1440,
+     "scroll": 1440
+    },
+    "chain": [
+     "div overflow-x:visible client 1050 scroll 1050 tabindex - role - name -"
+    ],
+    "dialogs": [
+     {
+      "role": "dialog",
+      "x": 215,
+      "y": 751,
+      "w": 512,
+      "h": 410.6,
+      "right": 727,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "scrollers": [],
+      "hidden": [],
+      "text": "Invite people to NorthwindEach person receives an email invitation that expires in seven d"
+     }
+    ],
+    "buttons": [
+     {
+      "name": "Invite people",
+      "x": 215,
+      "y": 703,
+      "w": 119.9,
+      "h": 36,
+      "right": 334.9,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Cancel",
+      "x": 474.6,
+      "y": 1100.6,
+      "w": 80.5,
+      "h": 36,
+      "right": 555.1,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     },
+     {
+      "name": "Send invitations",
+      "x": 563.1,
+      "y": 1100.6,
+      "w": 138.9,
+      "h": 36,
+      "right": 702,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     }
+    ]
+   },
+   "hasTrigger": 1,
+   "triggerExpandedBefore": "true",
+   "open": {
+    "canvas": {
+     "x": 194,
+     "w": 1052,
+     "right": 1246,
+     "client": 1050,
+     "scroll": 1050
+    },
+    "window": 1440,
+    "doc": {
+     "client": 1440,
+     "scroll": 1440
+    },
+    "chain": [
+     "div overflow-x:visible client 1050 scroll 1050 tabindex - role - name -"
+    ],
+    "dialogs": [
+     {
+      "role": "dialog",
+      "x": 215,
+      "y": 751,
+      "w": 512,
+      "h": 410.6,
+      "right": 727,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "scrollers": [],
+      "hidden": [],
+      "text": "Invite people to NorthwindEach person receives an email invitation that expires in seven d"
+     }
+    ],
+    "buttons": [
+     {
+      "name": "Invite people",
+      "x": 215,
+      "y": 703,
+      "w": 119.9,
+      "h": 36,
+      "right": 334.9,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Cancel",
+      "x": 474.6,
+      "y": 1100.6,
+      "w": 80.5,
+      "h": 36,
+      "right": 555.1,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     },
+     {
+      "name": "Send invitations",
+      "x": 563.1,
+      "y": 1100.6,
+      "w": 138.9,
+      "h": 36,
+      "right": 702,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     }
+    ]
+   },
+   "painted": {
+    "Invite people": {
+     "fill": "#09090b",
+     "ink": "#fafafa",
+     "edge": "#2e2e30",
+     "surface": "#0c0a09",
+     "contrast": 19.06,
+     "width": 119.92,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       9,
+       9,
+       11
+      ],
+      "text": [
+       250,
+       250,
+       250
+      ],
+      "edge": [
+       46,
+       46,
+       48
+      ],
+      "surface": [
+       12,
+       10,
+       9
+      ]
+     }
+    },
+    "Cancel": {
+     "fill": "#09090b",
+     "ink": "#fafafa",
+     "edge": "#070709",
+     "surface": "#09090b",
+     "contrast": 19.06,
+     "width": 80.48,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       9,
+       9,
+       11
+      ],
+      "text": [
+       250,
+       250,
+       250
+      ],
+      "edge": [
+       7,
+       7,
+       9
+      ],
+      "surface": [
+       9,
+       9,
+       11
+      ]
+     }
+    },
+    "Send invitations": {
+     "fill": "#e4e4e7",
+     "ink": "#18181b",
+     "edge": "#e4e4e7",
+     "surface": "#070709",
+     "contrast": 13.96,
+     "width": 138.88,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       228,
+       228,
+       231
+      ],
+      "text": [
+       24,
+       24,
+       27
+      ],
+      "edge": [
+       228,
+       228,
+       231
+      ],
+      "surface": [
+       7,
+       7,
+       9
+      ]
+     }
+    }
+   }
+  },
+  "ex.r25-dialog": {
+   "closed": {
+    "canvas": {
+     "x": 194,
+     "w": 1052,
+     "right": 1246,
+     "client": 1050,
+     "scroll": 1050
+    },
+    "window": 1440,
+    "doc": {
+     "client": 1440,
+     "scroll": 1440
+    },
+    "chain": [
+     "div overflow-x:visible client 1050 scroll 1050 tabindex - role - name -"
+    ],
+    "dialogs": [
+     {
+      "role": "dialog",
+      "x": 215,
+      "y": 751,
+      "w": 512,
+      "h": 650.6,
+      "right": 727,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "scrollers": [],
+      "hidden": [],
+      "text": "Invite people to NorthwindEach person receives an email invitation that expires in seven d"
+     }
+    ],
+    "buttons": [
+     {
+      "name": "Invite people",
+      "x": 215,
+      "y": 703,
+      "w": 119.9,
+      "h": 36,
+      "right": 334.9,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Cancel",
+      "x": 456,
+      "y": 1100.6,
+      "w": 80.5,
+      "h": 36,
+      "right": 536.5,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     },
+     {
+      "name": "Default button",
+      "x": 544.5,
+      "y": 1100.6,
+      "w": 157.5,
+      "h": 36,
+      "right": 702,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     },
+     {
+      "name": "Secondary button",
+      "x": 544.5,
+      "y": 1148.6,
+      "w": 157.5,
+      "h": 36,
+      "right": 702,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     },
+     {
+      "name": "Outline button",
+      "x": 544.5,
+      "y": 1196.6,
+      "w": 157.5,
+      "h": 36,
+      "right": 702,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     },
+     {
+      "name": "Destructive button",
+      "x": 544.5,
+      "y": 1244.6,
+      "w": 157.5,
+      "h": 36,
+      "right": 702,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     },
+     {
+      "name": "Ghost button",
+      "x": 544.5,
+      "y": 1292.6,
+      "w": 157.5,
+      "h": 36,
+      "right": 702,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     },
+     {
+      "name": "Link button",
+      "x": 544.5,
+      "y": 1340.6,
+      "w": 157.5,
+      "h": 36,
+      "right": 702,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     }
+    ]
+   },
+   "hasTrigger": 1,
+   "triggerExpandedBefore": "true",
+   "open": {
+    "canvas": {
+     "x": 194,
+     "w": 1052,
+     "right": 1246,
+     "client": 1050,
+     "scroll": 1050
+    },
+    "window": 1440,
+    "doc": {
+     "client": 1440,
+     "scroll": 1440
+    },
+    "chain": [
+     "div overflow-x:visible client 1050 scroll 1050 tabindex - role - name -"
+    ],
+    "dialogs": [
+     {
+      "role": "dialog",
+      "x": 215,
+      "y": 751,
+      "w": 512,
+      "h": 650.6,
+      "right": 727,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "scrollers": [],
+      "hidden": [],
+      "text": "Invite people to NorthwindEach person receives an email invitation that expires in seven d"
+     }
+    ],
+    "buttons": [
+     {
+      "name": "Invite people",
+      "x": 215,
+      "y": 703,
+      "w": 119.9,
+      "h": 36,
+      "right": 334.9,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Cancel",
+      "x": 456,
+      "y": 1100.6,
+      "w": 80.5,
+      "h": 36,
+      "right": 536.5,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "normal",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     },
+     {
+      "name": "Default button",
+      "x": 544.5,
+      "y": 1100.6,
+      "w": 157.5,
+      "h": 36,
+      "right": 702,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     },
+     {
+      "name": "Secondary button",
+      "x": 544.5,
+      "y": 1148.6,
+      "w": 157.5,
+      "h": 36,
+      "right": 702,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     },
+     {
+      "name": "Outline button",
+      "x": 544.5,
+      "y": 1196.6,
+      "w": 157.5,
+      "h": 36,
+      "right": 702,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     },
+     {
+      "name": "Destructive button",
+      "x": 544.5,
+      "y": 1244.6,
+      "w": 157.5,
+      "h": 36,
+      "right": 702,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     },
+     {
+      "name": "Ghost button",
+      "x": 544.5,
+      "y": 1292.6,
+      "w": 157.5,
+      "h": 36,
+      "right": 702,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     },
+     {
+      "name": "Link button",
+      "x": 544.5,
+      "y": 1340.6,
+      "w": 157.5,
+      "h": 36,
+      "right": 702,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": true
+     }
+    ]
+   },
+   "painted": {
+    "Invite people": {
+     "fill": "#09090b",
+     "ink": "#fafafa",
+     "edge": "#2e2e30",
+     "surface": "#0c0a09",
+     "contrast": 19.06,
+     "width": 119.92,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       9,
+       9,
+       11
+      ],
+      "text": [
+       250,
+       250,
+       250
+      ],
+      "edge": [
+       46,
+       46,
+       48
+      ],
+      "surface": [
+       12,
+       10,
+       9
+      ]
+     }
+    },
+    "Cancel": {
+     "fill": "#09090b",
+     "ink": "#fafafa",
+     "edge": "#2e2e30",
+     "surface": "#09090b",
+     "contrast": 19.06,
+     "width": 80.48,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       9,
+       9,
+       11
+      ],
+      "text": [
+       250,
+       250,
+       250
+      ],
+      "edge": [
+       46,
+       46,
+       48
+      ],
+      "surface": [
+       9,
+       9,
+       11
+      ]
+     }
+    },
+    "Default button": {
+     "fill": "#e4e4e7",
+     "ink": "#18181b",
+     "edge": "#e4e4e7",
+     "surface": "#08080a",
+     "contrast": 13.96,
+     "width": 157.55,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       228,
+       228,
+       231
+      ],
+      "text": [
+       24,
+       24,
+       27
+      ],
+      "edge": [
+       228,
+       228,
+       231
+      ],
+      "surface": [
+       8,
+       8,
+       10
+      ]
+     }
+    },
+    "Secondary button": {
+     "fill": "#09090b",
+     "ink": "#fafafa",
+     "edge": "#2e2e30",
+     "surface": "#09090b",
+     "contrast": 19.06,
+     "width": 157.55,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       9,
+       9,
+       11
+      ],
+      "text": [
+       250,
+       250,
+       250
+      ],
+      "edge": [
+       46,
+       46,
+       48
+      ],
+      "surface": [
+       9,
+       9,
+       11
+      ]
+     }
+    },
+    "Outline button": {
+     "fill": "#09090b",
+     "ink": "#fafafa",
+     "edge": "#2e2e30",
+     "surface": "#09090b",
+     "contrast": 19.06,
+     "width": 157.55,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       9,
+       9,
+       11
+      ],
+      "text": [
+       250,
+       250,
+       250
+      ],
+      "edge": [
+       46,
+       46,
+       48
+      ],
+      "surface": [
+       9,
+       9,
+       11
+      ]
+     }
+    },
+    "Destructive button": {
+     "fill": "#09090b",
+     "ink": "#fafafa",
+     "edge": "#2e2e30",
+     "surface": "#09090b",
+     "contrast": 19.06,
+     "width": 157.55,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       9,
+       9,
+       11
+      ],
+      "text": [
+       250,
+       250,
+       250
+      ],
+      "edge": [
+       46,
+       46,
+       48
+      ],
+      "surface": [
+       9,
+       9,
+       11
+      ]
+     }
+    },
+    "Ghost button": {
+     "fill": "#09090b",
+     "ink": "#fafafa",
+     "edge": "#09090b",
+     "surface": "#09090b",
+     "contrast": 19.06,
+     "width": 157.55,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       9,
+       9,
+       11
+      ],
+      "text": [
+       250,
+       250,
+       250
+      ],
+      "edge": [
+       9,
+       9,
+       11
+      ],
+      "surface": [
+       9,
+       9,
+       11
+      ]
+     }
+    },
+    "Link button": {
+     "fill": "#09090b",
+     "ink": "#fafafa",
+     "edge": "#09090b",
+     "surface": "#09090b",
+     "contrast": 19.06,
+     "width": 157.55,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       9,
+       9,
+       11
+      ],
+      "text": [
+       250,
+       250,
+       250
+      ],
+      "edge": [
+       9,
+       9,
+       11
+      ],
+      "surface": [
+       9,
+       9,
+       11
+      ]
+     }
+    }
+   }
+  },
+  "ex.r25-card": {
+   "closed": {
+    "canvas": {
+     "x": 194,
+     "w": 1052,
+     "right": 1246,
+     "client": 1050,
+     "scroll": 1050
+    },
+    "window": 1440,
+    "doc": {
+     "client": 1440,
+     "scroll": 1440
+    },
+    "chain": [
+     "div overflow-x:visible client 1050 scroll 1050 tabindex - role - name -"
+    ],
+    "dialogs": [],
+    "buttons": [
+     {
+      "name": "Default button",
+      "x": 240,
+      "y": 1195.7,
+      "w": 960,
+      "h": 36,
+      "right": 1200,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Secondary button",
+      "x": 240,
+      "y": 1243.7,
+      "w": 960,
+      "h": 36,
+      "right": 1200,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Outline button",
+      "x": 240,
+      "y": 1291.7,
+      "w": 960,
+      "h": 36,
+      "right": 1200,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Destructive button",
+      "x": 240,
+      "y": 1339.7,
+      "w": 960,
+      "h": 36,
+      "right": 1200,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Ghost button",
+      "x": 240,
+      "y": 1387.7,
+      "w": 960,
+      "h": 36,
+      "right": 1200,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Link button",
+      "x": 240,
+      "y": 1435.7,
+      "w": 960,
+      "h": 36,
+      "right": 1200,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     }
+    ]
+   },
+   "hasTrigger": 0,
+   "open": {
+    "canvas": {
+     "x": 194,
+     "w": 1052,
+     "right": 1246,
+     "client": 1050,
+     "scroll": 1050
+    },
+    "window": 1440,
+    "doc": {
+     "client": 1440,
+     "scroll": 1440
+    },
+    "chain": [
+     "div overflow-x:visible client 1050 scroll 1050 tabindex - role - name -"
+    ],
+    "dialogs": [],
+    "buttons": [
+     {
+      "name": "Default button",
+      "x": 240,
+      "y": 1195.7,
+      "w": 960,
+      "h": 36,
+      "right": 1200,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Secondary button",
+      "x": 240,
+      "y": 1243.7,
+      "w": 960,
+      "h": 36,
+      "right": 1200,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Outline button",
+      "x": 240,
+      "y": 1291.7,
+      "w": 960,
+      "h": 36,
+      "right": 1200,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Destructive button",
+      "x": 240,
+      "y": 1339.7,
+      "w": 960,
+      "h": 36,
+      "right": 1200,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Ghost button",
+      "x": 240,
+      "y": 1387.7,
+      "w": 960,
+      "h": 36,
+      "right": 1200,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     },
+     {
+      "name": "Link button",
+      "x": 240,
+      "y": 1435.7,
+      "w": 960,
+      "h": 36,
+      "right": 1200,
+      "clipLeft": 0,
+      "clipRight": 1440,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "whiteSpace": "nowrap",
+      "textOverflowing": false,
+      "tab": 0,
+      "disabled": false,
+      "inDialog": false
+     }
+    ]
+   },
+   "painted": {
+    "Default button": {
+     "fill": "#e4e4e7",
+     "ink": "#18181b",
+     "edge": "#e4e4e7",
+     "surface": "#18181b",
+     "contrast": 13.96,
+     "width": 960,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       228,
+       228,
+       231
+      ],
+      "text": [
+       24,
+       24,
+       27
+      ],
+      "edge": [
+       228,
+       228,
+       231
+      ],
+      "surface": [
+       24,
+       24,
+       27
+      ]
+     }
+    },
+    "Secondary button": {
+     "fill": "#09090b",
+     "ink": "#fafafa",
+     "edge": "#2e2e30",
+     "surface": "#18181b",
+     "contrast": 19.06,
+     "width": 960,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       9,
+       9,
+       11
+      ],
+      "text": [
+       250,
+       250,
+       250
+      ],
+      "edge": [
+       46,
+       46,
+       48
+      ],
+      "surface": [
+       24,
+       24,
+       27
+      ]
+     }
+    },
+    "Outline button": {
+     "fill": "#09090b",
+     "ink": "#fafafa",
+     "edge": "#2e2e30",
+     "surface": "#18181b",
+     "contrast": 19.06,
+     "width": 960,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       9,
+       9,
+       11
+      ],
+      "text": [
+       250,
+       250,
+       250
+      ],
+      "edge": [
+       46,
+       46,
+       48
+      ],
+      "surface": [
+       24,
+       24,
+       27
+      ]
+     }
+    },
+    "Destructive button": {
+     "fill": "#09090b",
+     "ink": "#fafafa",
+     "edge": "#2e2e30",
+     "surface": "#18181b",
+     "contrast": 19.06,
+     "width": 960,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       9,
+       9,
+       11
+      ],
+      "text": [
+       250,
+       250,
+       250
+      ],
+      "edge": [
+       46,
+       46,
+       48
+      ],
+      "surface": [
+       24,
+       24,
+       27
+      ]
+     }
+    },
+    "Ghost button": {
+     "fill": "#18181b",
+     "ink": "#fafafa",
+     "edge": "#18181b",
+     "surface": "#18181b",
+     "contrast": 16.97,
+     "width": 960,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       24,
+       24,
+       27
+      ],
+      "text": [
+       250,
+       250,
+       250
+      ],
+      "edge": [
+       24,
+       24,
+       27
+      ],
+      "surface": [
+       24,
+       24,
+       27
+      ]
+     }
+    },
+    "Link button": {
+     "fill": "#18181b",
+     "ink": "#fafafa",
+     "edge": "#18181b",
+     "surface": "#18181b",
+     "contrast": 16.97,
+     "width": 960,
+     "height": 36,
+     "_rgb": {
+      "fill": [
+       24,
+       24,
+       27
+      ],
+      "text": [
+       250,
+       250,
+       250
+      ],
+      "edge": [
+       24,
+       24,
+       27
+      ],
+      "surface": [
+       24,
+       24,
+       27
+      ]
+     }
+    }
+   }
+  }
+ }
+}

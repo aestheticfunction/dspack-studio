@@ -1,0 +1,87 @@
+// Review probe D2 (temporary), default build, Preview: the six treatments on a page, a card and in a dialog, in the
+// canvas's light and dark modes. Painted pixels at rest, under the pointer, pressed, with keyboard focus, and with
+// forced colours. Writes JSON and screenshots; asserts only that things load.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import { SIX, nameOf, project } from "./fixture";
+import { paintedPx, profile, tokens } from "./px";
+
+const OUT = process.env.R25_OUT!;
+const CANVAS = '[data-project-canvas="composer"]';
+
+async function open(page: Page, size = { width: 1440, height: 900 }) {
+  await page.setViewportSize(size);
+  await page.goto("/");
+  await page.getByTestId("nav-projects").click();
+  await page.getByTestId("import-project-input").setInputFiles({ name: "r25.composerproject.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(project()), "utf8") });
+  await expect(page.getByTestId("project-context")).toContainText("R25 buttons");
+  await page.getByTestId("nav-preview").click();
+  await page.getByTestId("registry-shadcn").click();
+}
+async function mode(page: Page, m: "light" | "dark") {
+  const t = page.getByRole("button", { name: /^canvas: (light|dark)$/ });
+  if ((await t.textContent())?.trim() !== `canvas: ${m}`) await t.click();
+  await expect(t).toHaveText(`canvas: ${m}`);
+}
+const focusState = (el: Locator) => el.evaluate((b) => { const cs = getComputedStyle(b); return { active: document.activeElement === b, focusVisible: b.matches(":focus-visible"), outline: `${cs.outlineStyle} ${cs.outlineWidth} ${cs.outlineColor} offset ${cs.outlineOffset}`, shadow: cs.boxShadow }; });
+async function keyboardFocus(page: Page, el: Locator) {
+  await el.focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+}
+
+for (const m of ["light", "dark"] as const) {
+  test(`six treatments, canvas ${m}`, async ({ page }) => {
+    test.setTimeout(300_000);
+    await open(page);
+    await mode(page, m);
+    const out: any = { mode: m, surfaces: {} };
+    for (const [id, where] of [["ex.r25-page", "page"], ["ex.r25-card", "card"], ["ex.r25-dialog", "dialog"]] as const) {
+      await page.getByTestId(`surface-${id}`).click();
+      const canvas = page.locator(CANVAS);
+      await expect(canvas.getByRole("button", { name: nameOf("default"), exact: true })).toBeVisible();
+      out.theme ??= await tokens(canvas.getByRole("button", { name: nameOf("default"), exact: true }));
+      await page.mouse.move(2, 2);
+      await canvas.screenshot({ path: `${OUT}/../shots/six-${where}-${m}.png` });
+      const rows: any = {};
+      for (const v of SIX) {
+        const el = canvas.getByRole("button", { name: nameOf(v), exact: true });
+        await el.scrollIntoViewIfNeeded();
+        await page.mouse.move(2, 2);
+        const row: any = { cls: await el.getAttribute("class") };
+        row.rest = await paintedPx(page, el);
+        row.restStyle = await el.evaluate((b) => { const cs = getComputedStyle(b); return { deco: cs.textDecorationLine, cursor: cs.cursor, h: b.getBoundingClientRect().height, w: b.getBoundingClientRect().width, pad: `${cs.paddingTop} ${cs.paddingLeft}`, border: `${cs.borderTopWidth} ${cs.borderTopStyle}`, font: `${cs.fontSize}/${cs.fontWeight}`, bg: cs.backgroundColor, color: cs.color }; });
+        await el.hover();
+        await page.waitForTimeout(250);
+        row.hover = await paintedPx(page, el);
+        row.hoverStyle = await el.evaluate((b) => ({ deco: getComputedStyle(b).textDecorationLine, bg: getComputedStyle(b).backgroundColor }));
+        await page.mouse.down();
+        await page.waitForTimeout(150);
+        row.pressed = await paintedPx(page, el);
+        await page.mouse.move(2, 2);
+        await page.mouse.up();
+        await keyboardFocus(page, el);
+        await page.waitForTimeout(250);
+        row.focus = await focusState(el);
+        row.focusProfile = (await profile(page, el, v === "default" || v === "destructive" || v === "link" ? `${OUT}/../shots/focus-${where}-${m}-${v}.png` : undefined)).map((r) => ({ from: r.from, to: r.to, colour: r.colour }));
+        row.focusPainted = await paintedPx(page, el);
+        // forced colours, still focused
+        await page.emulateMedia({ forcedColors: "active" });
+        await page.waitForTimeout(150);
+        row.forced = await focusState(el);
+        row.forcedProfile = (await profile(page, el, v === "default" ? `${OUT}/../shots/forced-${where}-${m}-${v}.png` : undefined)).map((r) => ({ from: r.from, to: r.to, colour: r.colour }));
+        await page.emulateMedia({ forcedColors: "none" });
+        await el.blur();
+        // disabled at the DOM (the catalog carries no disabled property; this only looks at the renderer's own styling)
+        await el.evaluate((b) => ((b as HTMLButtonElement).disabled = true));
+        await page.waitForTimeout(100);
+        row.disabledDom = { painted: await paintedPx(page, el), style: await el.evaluate((b) => ({ opacity: getComputedStyle(b).opacity, pointer: getComputedStyle(b).pointerEvents })) };
+        await el.evaluate((b) => ((b as HTMLButtonElement).disabled = false));
+        rows[v] = row;
+      }
+      out.surfaces[where] = rows;
+    }
+    mkdirSync(OUT, { recursive: true });
+    writeFileSync(`${OUT}/d2-treatments-${m}.json`, JSON.stringify(out, null, 1));
+  });
+}
