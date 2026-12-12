@@ -1,0 +1,8 @@
+0.9.0, A2UI 0.9.1, the surface states checked { path }: emitted {"path":"/a"}; the catalog gate passes it
+0.9.0, A2UI 0.9.1, the surface states checked { @path }: emitted {"@path":"/a"}; the catalog gate refuses it
+0.9.0, A2UI 1.0, the surface states checked { path }: emitted {"path":"/a"}; the catalog gate refuses it
+0.9.0, A2UI 1.0, the surface states checked { @path }: emitted {"@path":"/a"}; the catalog gate passes it
+0.10.0, A2UI 0.9.1, the surface states checked { path }: emitted {"path":"/a"}; the catalog gate passes it
+0.10.0, A2UI 0.9.1, the surface states checked { @path }: emitted {"@path":"/a"}; the catalog gate refuses it
+0.10.0, A2UI 1.0, the surface states checked { path }: emitted {"path":"/a"}; the catalog gate refuses it
+0.10.0, A2UI 1.0, the surface states checked { @path }: emitted {"@path":"/a"}; the catalog gate passes it

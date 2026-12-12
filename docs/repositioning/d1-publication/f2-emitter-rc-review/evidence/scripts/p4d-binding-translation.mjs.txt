@@ -1,0 +1,15 @@
+/** P4d: does any path in the emitter translate a source binding into A2UI 1.0's "@path" form? Today's production
+ * pair (Switch.checked through its propMap entry) and a text binding, under 0.10.0, at both versions. For the C5c note.
+ *   node p4d-binding-translation.mjs <dir of package> <contracts dir> */
+import { readFileSync } from "node:fs"; import { join } from "node:path"; import { pathToFileURL } from "node:url";
+const [dir, contracts] = process.argv.slice(2); const api = await import(pathToFileURL(join(dir, "dist/index.js")).href);
+const read = (p) => JSON.parse(readFileSync(join(contracts, p), "utf8")); const doc = read("shadcn-v3.dspack.json"); const profile = api.loadProfile(read("shadcn-v3.profile.json"));
+const sw = JSON.stringify(read("shadcn-v3.profile.json").components.find((c) => c.dspackId === "switch").propMap.checked);
+console.log(`today's profile, Switch.propMap.checked: ${sw}`);
+for (const v of ["0.9.1", "1.0"]) for (const [what, value] of [["{ path: '/a' }", { path: "/a" }], ["{ '@path': '/a' }", { "@path": "/a" }], ["true", true]]) {
+  try {
+    const r = api.emitSurface({ dspackSurface: "0.1", system: doc.name, intent: "preference-settings", root: { component: "card", children: [{ component: "switch", id: "s1", props: { checked: value } }] } }, doc, { profile, a2uiVersion: v });
+    const t = api.transform(doc, v, { messages: r.messages }, profile);
+    console.log(`A2UI ${v}, source checked ${what}: emitted ${JSON.stringify(r.messages.flatMap((m) => m.updateComponents?.components ?? []).find((c) => c.component === "Switch").checked)}; gate ${t.report.json.validation.pass ? "passes" : "refuses"}; warnings ${r.warnings.map((w) => w.code).join(",") || "none"}`);
+  } catch (e) { console.log(`A2UI ${v}, source checked ${what}: refused at emission: ${String(e.message).split("\n")[0].slice(0, 200)}`); }
+}

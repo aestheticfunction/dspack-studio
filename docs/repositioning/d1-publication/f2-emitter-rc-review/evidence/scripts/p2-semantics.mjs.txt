@@ -1,0 +1,187 @@
+/**
+ * P2: the semantic requirements of the confirm's emphasis under L1, probed independently on the packed 0.10.0
+ * candidate. The F2 pair is built in memory on Composer's own production shadcn/ui v3 contract and profile (from
+ * dspack-studio main), not on the emitter repository's fixtures. Every emission runs at A2UI 0.9.1 and 1.0.
+ *
+ *   node p2-semantics.mjs <dir of 0.10.0 package> <contracts dir>
+ */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const [dir, contracts] = process.argv.slice(2);
+const api = await import(pathToFileURL(join(dir, "dist/index.js")).href);
+console.log(`emitter ${JSON.parse(readFileSync(join(dir, "package.json"), "utf8")).version}`);
+const read = (p) => JSON.parse(readFileSync(join(contracts, p), "utf8"));
+const SIX = ["primary", "secondary", "outline", "destructive", "ghost", "link"];
+const VMAP = { default: "primary", secondary: "secondary", outline: "outline", destructive: "destructive", ghost: "ghost", link: "link" };
+const slot = (d) => ({ schema: { type: "string", enum: SIX }, description: d, synthNote: "F2: the design's emphasis, not data" });
+const plan = (p, id) => p.components.find((c) => c.dspackId === id);
+const walk = (n, f) => { f(n); for (const c of n.children ?? []) walk(c, f); };
+const VERSIONS = ["0.9.1", "1.0"];
+
+function f2Doc() {
+  const doc = read("shadcn-v3.dspack.json");
+  doc.components["alert-dialog"].props.actionVariant = { ...structuredClone(doc.components.button.props.variant), description: "Emphasis of the confirm action, stated by the designer.", "x-drift": "shadcn/ui applies it with className={buttonVariants({ variant })} on AlertDialogAction." };
+  for (const id of ["ex.delete-project-confirmation", "ex.delete-account-confirmation"]) walk(doc.examples.find((e) => e.id === id).surface.root, (n) => { if (n.component === "alert-dialog") n.props = { ...(n.props ?? {}), actionVariant: "destructive" }; });
+  return doc;
+}
+function f2ProfileJson(mutate) {
+  const p = read("shadcn-v3.profile.json");
+  Object.assign(plan(p, "button").propMap.variant, { targetEnum: SIX, valueMap: VMAP, default: "primary" });
+  for (const [id, trigger] of [["alert-dialog", "alert-dialog-trigger"], ["dialog", "dialog-trigger"]]) {
+    plan(p, id).structural.triggerVariant = slot("Emphasis of the trigger.");
+    plan(p, id).surface.routes.push({ from: [`sub(${trigger}).label.props.variant`], to: "prop:triggerVariant", valueMap: VMAP, default: "primary" });
+  }
+  plan(p, "alert-dialog").structural.confirmVariant = slot("Emphasis of the confirm action.");
+  plan(p, "alert-dialog").surface.routes.push({ from: ["self.props.actionVariant"], to: "prop:confirmVariant", valueMap: VMAP, default: "primary", requires: "sub(alert-dialog-action)" });
+  mutate?.(p);
+  return p;
+}
+const DOC = f2Doc();
+const PROFILE = api.loadProfile(f2ProfileJson());
+const PROD = { doc: read("shadcn-v3.dspack.json"), profile: api.loadProfile(read("shadcn-v3.profile.json")) };
+
+const dialog = (o = {}) => {
+  const node = { component: "alert-dialog", children: [] };
+  if ("variant" in o) node.props = { actionVariant: o.variant };
+  if (o.trigger !== null) node.children.push({ component: "alert-dialog-trigger", children: [o.trigger ?? { component: "button", ...(o.triggerVariant !== undefined ? { props: { variant: o.triggerVariant } } : {}), text: o.triggerLabel ?? "Open" }] });
+  const footer = [{ component: "alert-dialog-cancel", text: "Cancel" }];
+  if (o.action !== null) footer.push(o.action ?? { component: "alert-dialog-action", ...(o.confirm !== undefined ? { text: o.confirm } : { text: "Confirm" }) });
+  node.children.push({ component: "alert-dialog-content", children: [{ component: "alert-dialog-title", text: o.title ?? "Are you sure?" }, { component: "alert-dialog-description", text: "This cannot be undone." }, ...(o.inside ?? []), { component: "alert-dialog-footer", children: footer }] });
+  return node;
+};
+const surface = (root, intent = "destructive-action") => ({ dspackSurface: "0.1", system: DOC.name, intent, root });
+const comps = (r) => r.messages.flatMap((m) => m.updateComponents?.components ?? []);
+function emit(root, v, profile = PROFILE, doc = DOC) {
+  try { const r = api.emitSurface(surface(root), doc, { profile, a2uiVersion: v }); return { ok: true, r, dialogs: comps(r).filter((c) => c.component === "AlertDialog" || c.component === "Dialog") }; }
+  catch (e) { return { ok: false, error: `${e.constructor.name}: ${e.message.split("\n")[0]}` }; }
+}
+let failures = 0;
+const check = (name, pass, detail = "") => { if (!pass) failures++; console.log(`   ${pass ? "ok  " : "FAIL"} ${name}${detail ? ` — ${detail}` : ""}`); };
+const both = (name, fn) => { for (const v of VERSIONS) { const { pass, detail } = fn(v); check(`[${v}] ${name}`, pass, detail); } };
+const inCard = (...children) => ({ component: "card", children });
+
+console.log("\n== 1. Declared, never inferred from words");
+for (const label of ["Delete", "Delete forever", "Remove account", "DESTROY", "Yes, delete everything", "Danger", "destructive"]) {
+  both(`a confirm labelled “${label}”, nothing declared → primary`, (v) => { const e = emit(inCard(dialog({ confirm: label, title: `${label}?`, triggerLabel: label })), v); const d = e.dialogs?.[0]; return { pass: e.ok && d.confirmVariant === "primary" && d.triggerVariant === "primary" && d.confirmLabel === label, detail: e.ok ? `confirmVariant ${d.confirmVariant}, triggerVariant ${d.triggerVariant}` : e.error }; });
+}
+for (const label of ["Continue", "OK", "Save", "Keep my account"]) {
+  both(`a confirm labelled “${label}”, declared destructive → destructive`, (v) => { const e = emit(inCard(dialog({ confirm: label, variant: "destructive" })), v); const d = e.dialogs?.[0]; return { pass: e.ok && d.confirmVariant === "destructive" && d.confirmLabel === label, detail: e.ok ? `confirmVariant ${d.confirmVariant}` : e.error }; });
+}
+both("the surface's intent does not decide either: destructive-action intent, nothing declared → primary", (v) => { const e = emit(inCard(dialog({ confirm: "Delete" })), v); return { pass: e.ok && e.dialogs[0].confirmVariant === "primary", detail: e.ok ? e.dialogs[0].confirmVariant : e.error }; });
+
+console.log("\n== 2. The six source values, and the unstated case");
+for (const [src, want] of Object.entries(VMAP)) both(`actionVariant “${src}” → “${want}”`, (v) => { const e = emit(inCard(dialog({ variant: src })), v); return { pass: e.ok && e.dialogs[0].confirmVariant === want, detail: e.ok ? e.dialogs[0].confirmVariant : e.error }; });
+both("unstated → primary, written explicitly", (v) => { const e = emit(inCard(dialog({})), v); return { pass: e.ok && e.dialogs[0].confirmVariant === "primary" && Object.hasOwn(e.dialogs[0], "confirmVariant"), detail: e.ok ? JSON.stringify(e.dialogs[0].confirmVariant) : e.error }; });
+
+console.log("\n== 3. The catalog: a plain closed enumeration, not bindable");
+for (const v of VERSIONS) {
+  const t = api.transform(DOC, v, { messages: [] }, PROFILE);
+  const props = JSON.stringify(t.catalog).includes('"confirmVariant"');
+  const find = (o, key, out = []) => { if (o && typeof o === "object") { for (const [k, x] of Object.entries(o)) { if (k === key) out.push(x); find(x, key, out); } } return out; };
+  const cv = find(t.catalog, "confirmVariant"), tv = find(t.catalog, "triggerVariant");
+  const plain = (s) => JSON.stringify(Object.keys(s).filter((k) => k !== "description").sort()) === '["enum","type"]' && s.type === "string" && JSON.stringify(s.enum) === JSON.stringify(SIX);
+  check(`[${v}] confirmVariant is { type: string, enum: the six } and nothing else`, props && cv.length === 1 && plain(cv[0]), JSON.stringify(cv).slice(0, 200));
+  check(`[${v}] triggerVariant, on AlertDialog and on Dialog, the same`, tv.length === 2 && tv.every(plain), `${tv.length} declarations`);
+  check(`[${v}] the catalog passes its own gates`, t.report.json.validation.pass === true);
+  // Gate A3 on hand-written instances: a binding, an off-list word, and a good value.
+  const good = emit(inCard(dialog({ variant: "destructive" })), v).r.messages;
+  const mutate = (value) => { const m = structuredClone(good); for (const msg of m) for (const c of msg.updateComponents?.components ?? []) if (c.component === "AlertDialog") c.confirmVariant = value; return m; };
+  const gate = (messages) => api.transform(DOC, v, { messages }, PROFILE).report.json.validation.pass;
+  check(`[${v}] gate A3 accepts an emitted confirmVariant “destructive”`, gate(good) === true);
+  check(`[${v}] gate A3 refuses a hand-written binding { path } on confirmVariant`, gate(mutate({ path: "/emphasis" })) === false);
+  check(`[${v}] gate A3 refuses a hand-written function call on confirmVariant`, gate(mutate({ call: "formatString", args: { value: "destructive" } })) === false);
+  check(`[${v}] gate A3 refuses “default” (the retired word) on confirmVariant`, gate(mutate("default")) === false);
+  check(`[${v}] gate A3 refuses “fancy” on confirmVariant`, gate(mutate("fancy")) === false);
+}
+
+console.log("\n== 4. Invalid values and bindings on the source's actionVariant fail closed");
+const BAD = [["fancy", "fancy"], ["Destructive (wrong case)", "Destructive"], ["leading space", " destructive"], ["empty string", ""], ["number", 1], ["boolean", true], ["null", null], ["array", ["destructive"]], ["empty object", {}], ["binding { path }", { path: "/emphasis" }], ["function call", { call: "pick", args: {} }], ["“constructor”", "constructor"], ["“__proto__”", "__proto__"], ["“toString”", "toString"], ["“hasOwnProperty”", "hasOwnProperty"], ["“borderless” (retired)", "borderless"]];
+for (const [name, value] of BAD) both(`${name} is refused`, (v) => { const e = emit(inCard(dialog({ variant: value })), v); return { pass: !e.ok && /confirmVariant/.test(e.error) && /routes\/\d+/.test(e.error), detail: e.ok ? `EMITTED ${JSON.stringify(e.dialogs[0].confirmVariant)}` : e.error.slice(0, 150) }; });
+for (const [name, value] of BAD.slice(0, 4).concat([BAD[9]])) both(`${name} is refused even with no confirm action`, (v) => { const e = emit(inCard(dialog({ variant: value, action: null })), v); return { pass: !e.ok, detail: e.ok ? "EMITTED" : "" }; });
+console.log("   The destination's own word, which the contract does not declare for the source:");
+both("actionVariant “primary” (the catalog's word, not shadcn/ui's)", (v) => { const e = emit(inCard(dialog({ variant: "primary" })), v); return { pass: true, detail: e.ok ? `ACCEPTED by the emitter, emitted ${JSON.stringify(e.dialogs[0].confirmVariant)}` : `refused: ${e.error.slice(0, 120)}` }; });
+both("Button variant “primary” on a plain Button, for comparison", (v) => { const e = emit(inCard({ component: "button", props: { variant: "primary" }, text: "Go" }), v); const b = e.ok ? comps(e.r).find((c) => c.component === "Button") : null; return { pass: true, detail: e.ok ? `ACCEPTED by the emitter, emitted ${JSON.stringify(b.variant)}` : `refused: ${e.error.slice(0, 120)}` }; });
+both("trigger Button variant “primary”, for comparison", (v) => { const e = emit(inCard(dialog({ triggerVariant: "primary" })), v); return { pass: true, detail: e.ok ? `ACCEPTED by the emitter, emitted ${JSON.stringify(e.dialogs[0].triggerVariant)}` : `refused: ${e.error.slice(0, 120)}` }; });
+
+console.log("\n== 5. No confirm action: no confirm emphasis, nothing synthesized");
+both("declared destructive, no alert-dialog-action", (v) => {
+  const e = emit(inCard(dialog({ variant: "destructive", action: null })), v); const u = emit(inCard(dialog({ action: null })), v);
+  if (!e.ok || !u.ok) return { pass: false, detail: e.error ?? u.error };
+  const d = e.dialogs[0]; const w = e.r.warnings.filter((x) => x.code === "surface-prop-dropped"); const f = e.r.fidelity.filter((x) => x.kind === "dropped" && /actionVariant/.test(x.source));
+  return { pass: !("confirmVariant" in d) && !("confirmLabel" in d) && JSON.stringify(e.r.messages) === JSON.stringify(u.r.messages) && w.length === 1 && /alert-dialog-action/.test(w[0].message) && f.length === 1 && u.r.warnings.filter((x) => x.code === "surface-prop-dropped").length === 0, detail: `messages equal the unstated case; ${w.length} dropped-prop warning; unstated case warns ${u.r.warnings.filter((x) => x.code === "surface-prop-dropped").length}; keys ${Object.keys(d).join(",")}` };
+});
+both("an alert-dialog-action with no text: what is written", (v) => { const e = emit(inCard(dialog({ variant: "destructive", action: { component: "alert-dialog-action" } })), v); return { pass: true, detail: e.ok ? `confirmVariant ${JSON.stringify(e.dialogs[0].confirmVariant)}, confirmLabel ${JSON.stringify(e.dialogs[0].confirmLabel)}` : `refused: ${e.error.slice(0, 140)}` }; });
+both("an alert-dialog-action with empty text: what is written", (v) => { const e = emit(inCard(dialog({ variant: "destructive", confirm: "" })), v); return { pass: true, detail: e.ok ? `confirmVariant ${JSON.stringify(e.dialogs[0].confirmVariant)}, confirmLabel ${JSON.stringify(e.dialogs[0].confirmLabel)}` : `refused: ${e.error.slice(0, 140)}` }; });
+both("an alert-dialog-action outside the footer, directly in the content, still counts", (v) => { const d0 = dialog({ variant: "outline", action: null }); d0.children[1].children.push({ component: "alert-dialog-action", text: "Proceed" }); const e = emit(inCard(d0), v); return { pass: e.ok && e.dialogs[0].confirmVariant === "outline" && e.dialogs[0].confirmLabel === "Proceed", detail: e.ok ? `${e.dialogs[0].confirmVariant}, ${e.dialogs[0].confirmLabel}` : e.error }; });
+
+console.log("\n== 6. Several dialogs on one screen");
+both("four siblings: destructive, unstated, outline, ghost, with misleading labels", (v) => {
+  const e = emit({ component: "card", children: [dialog({ variant: "destructive", confirm: "Continue", title: "A" }), dialog({ confirm: "Delete", title: "B" }), dialog({ variant: "outline", confirm: "Delete all", title: "C" }), dialog({ variant: "ghost", action: null, title: "D" })] }, v);
+  if (!e.ok) return { pass: false, detail: e.error };
+  const got = e.dialogs.map((d) => `${d.title}:${d.confirmVariant ?? "(none)"}`).join(" ");
+  return { pass: got === "A:destructive B:primary C:outline D:(none)", detail: got };
+});
+both("the order of siblings does not matter (reversed)", (v) => {
+  const e = emit({ component: "card", children: [dialog({ variant: "ghost", action: null, title: "D" }), dialog({ variant: "outline", title: "C" }), dialog({ title: "B" }), dialog({ variant: "destructive", title: "A" })] }, v);
+  const got = e.ok ? e.dialogs.map((d) => `${d.title}:${d.confirmVariant ?? "(none)"}`).join(" ") : e.error;
+  return { pass: got === "D:(none) C:outline B:primary A:destructive", detail: got };
+});
+both("an alert dialog beside a Dialog: the Dialog gets no confirmVariant", (v) => {
+  const dlg = structuredClone(DOC.examples.find((x) => x.id === "ex.invite-teammates-dialog").surface.root);
+  const e = emit({ component: "card", children: [dialog({ variant: "destructive", title: "A" }), dlg] }, v, PROFILE, DOC);
+  if (!e.ok) return { pass: true, detail: `refused (the Dialog example is not valid inside a card?): ${e.error.slice(0, 120)}` };
+  const a = e.dialogs.find((d) => d.component === "AlertDialog"), d = e.dialogs.find((x) => x.component === "Dialog");
+  return { pass: a.confirmVariant === "destructive" && !("confirmVariant" in d) && d.triggerVariant === "primary", detail: `AlertDialog ${a.confirmVariant}; Dialog confirmVariant ${JSON.stringify(d.confirmVariant)}, triggerVariant ${d.triggerVariant}` };
+});
+
+console.log("\n== 7. Nested dialogs (what the emitter does; a nested dialog is flattened into the outer one, as in 0.9.0)");
+const nestedCases = [
+  ["outer unstated with its own action; inner destructive with an action", () => dialog({ title: "Outer", confirm: "Outer confirm", inside: [dialog({ variant: "destructive", title: "Inner", confirm: "Inner confirm" })] })],
+  ["outer destructive with its own action; inner unstated with an action", () => dialog({ variant: "destructive", title: "Outer", confirm: "Outer confirm", inside: [dialog({ title: "Inner", confirm: "Inner confirm" })] })],
+  ["outer unstated WITHOUT its own action; inner destructive with an action", () => dialog({ title: "Outer", action: null, inside: [dialog({ variant: "destructive", title: "Inner", confirm: "Inner confirm" })] })],
+  ["outer destructive WITHOUT its own action; inner unstated with an action", () => dialog({ variant: "destructive", title: "Outer", action: null, inside: [dialog({ title: "Inner", confirm: "Inner confirm" })] })],
+  ["outer destructive with its own action; inner states an invalid value", () => dialog({ variant: "destructive", title: "Outer", inside: [dialog({ variant: "fancy", title: "Inner" })] })],
+];
+for (const [name, make] of nestedCases) both(name, (v) => {
+  const e = emit(inCard(make()), v); const prod = (() => { const root = inCard(make()); walk(root, (n) => { if (n.props && "actionVariant" in n.props) delete n.props.actionVariant; }); try { const r = api.emitSurface(surface(root), PROD.doc, { profile: PROD.profile, a2uiVersion: v }); return comps(r).filter((c) => c.component === "AlertDialog"); } catch (err) { return `refused: ${err.message.split("\n")[0].slice(0, 80)}`; } })();
+  const got = e.ok ? `${e.dialogs.length} AlertDialog: ` + e.dialogs.map((d) => `title “${d.title}” confirmLabel ${JSON.stringify(d.confirmLabel)} confirmVariant ${JSON.stringify(d.confirmVariant)}`).join(" | ") : `refused: ${e.error.slice(0, 150)}`;
+  const today = Array.isArray(prod) ? `${prod.length} AlertDialog, confirmLabel ${prod.map((d) => JSON.stringify(d.confirmLabel)).join(",")}` : prod;
+  return { pass: true, detail: `${got}   [today's pair: ${today}]` };
+});
+
+console.log("\n== 8. Triggers (E2 to E4)");
+for (const [src, want] of Object.entries(VMAP)) both(`trigger Button “${src}” → triggerVariant “${want}”`, (v) => { const e = emit(inCard(dialog({ triggerVariant: src })), v); return { pass: e.ok && e.dialogs[0].triggerVariant === want, detail: e.ok ? e.dialogs[0].triggerVariant : e.error }; });
+both("trigger Button with no variant → primary", (v) => { const e = emit(inCard(dialog({})), v); return { pass: e.ok && e.dialogs[0].triggerVariant === "primary" }; });
+both("no trigger at all → no triggerVariant", (v) => { const e = emit(inCard(dialog({ trigger: null })), v); return { pass: true, detail: e.ok ? `triggerVariant ${JSON.stringify(e.dialogs[0].triggerVariant)}, triggerLabel ${JSON.stringify(e.dialogs[0].triggerLabel)}` : `refused: ${e.error.slice(0, 140)}` }; });
+both("trigger Button “fancy” is refused", (v) => { const e = emit(inCard(dialog({ triggerVariant: "fancy" })), v); return { pass: !e.ok && /triggerVariant/.test(e.error), detail: e.ok ? "EMITTED" : e.error.slice(0, 140) }; });
+both("trigger Button variant as a binding is refused", (v) => { const e = emit(inCard(dialog({ triggerVariant: { path: "/x" } })), v); return { pass: !e.ok, detail: e.ok ? "EMITTED" : e.error.slice(0, 140) }; });
+both("the trigger's emphasis and the confirm's are independent (trigger ghost, confirm destructive; trigger destructive, confirm unstated)", (v) => { const a = emit(inCard(dialog({ triggerVariant: "ghost", variant: "destructive" })), v), b = emit(inCard(dialog({ triggerVariant: "destructive" })), v); return { pass: a.ok && b.ok && a.dialogs[0].triggerVariant === "ghost" && a.dialogs[0].confirmVariant === "destructive" && b.dialogs[0].triggerVariant === "destructive" && b.dialogs[0].confirmVariant === "primary", detail: a.ok && b.ok ? `${a.dialogs[0].triggerVariant}/${a.dialogs[0].confirmVariant}; ${b.dialogs[0].triggerVariant}/${b.dialogs[0].confirmVariant}` : a.error ?? b.error }; });
+
+console.log("\n== 9. Determinism, and everything but emphasis unchanged against today's pair");
+both("the same surface twice gives the same bytes", (v) => { const a = emit(inCard(dialog({ variant: "destructive" })), v), b = emit(inCard(dialog({ variant: "destructive" })), v); return { pass: JSON.stringify(a.r) === JSON.stringify(b.r) }; });
+const EMPHASIS = new Set(["variant", "triggerVariant", "confirmVariant"]);
+for (const v of VERSIONS) {
+  let unexpected = 0, changed = [], same = 0, refusedSame = 0;
+  for (const ex of PROD.doc.examples) {
+    const run = (doc, profile) => { try { return api.emitSurface(doc.examples.find((e) => e.id === ex.id).surface, doc, { profile, a2uiVersion: v }); } catch (e) { return { refused: e.message.split("\n")[0] }; } };
+    const a = run(PROD.doc, PROD.profile), b = run(DOC, PROFILE);
+    if (a.refused || b.refused) { if (a.refused === b.refused) refusedSame++; else { unexpected++; console.log(`      ${ex.id}: refusals differ: ${a.refused} | ${b.refused}`); } continue; }
+    const ca = comps(a), cb = comps(b); if (ca.length !== cb.length) { unexpected++; continue; }
+    const strip = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => !EMPHASIS.has(k)));
+    let any = false;
+    ca.forEach((x, i) => { if (JSON.stringify(strip(x)) !== JSON.stringify(strip(cb[i]))) unexpected++; for (const k of EMPHASIS) if (JSON.stringify(x[k]) !== JSON.stringify(cb[i][k])) { any = true; changed.push(`${ex.id.replace("ex.", "")} ${x.component}.${k} ${JSON.stringify(x[k])}→${JSON.stringify(cb[i][k])}`); } });
+    const rest = (r) => JSON.stringify(r.messages.map((m) => (m.updateComponents ? { ...m, updateComponents: { ...m.updateComponents, components: null } } : m)));
+    if (rest(a) !== rest(b)) unexpected++;
+    if (!any) same++;
+  }
+  check(`[${v}] 14 packaged examples, today's pair against F2's pair: no difference outside the emphasis properties`, unexpected === 0, `${changed.length} emphasis changes; ${same} unchanged; ${refusedSame} refused the same way`);
+  for (const c of changed) console.log(`      ${c}`);
+  for (const id of ["ex.delete-account-confirmation", "ex.delete-project-confirmation"]) {
+    const act = (doc, profile) => comps(api.emitSurface(doc.examples.find((e) => e.id === id).surface, doc, { profile, a2uiVersion: v })).find((c) => c.component === "AlertDialog").action;
+    check(`[${v}] ${id}: the confirm's action is byte-identical`, JSON.stringify(act(PROD.doc, PROD.profile)) === JSON.stringify(act(DOC, PROFILE)), JSON.stringify(act(DOC, PROFILE)));
+  }
+}
+
+console.log(`\nchecks failed: ${failures}`);

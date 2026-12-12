@@ -1,0 +1,12 @@
+ok   no actionVariant (today's example), F2 contract: pass=true
+ok   actionVariant destructive: pass=true
+ok   actionVariant default: pass=true
+ok   actionVariant outline: pass=true
+ok   actionVariant fancy: pass=false; gates S2: $.root.children[0]: prop 'actionVariant' on 'alert-dialog' has value "fancy"; allowed: "default", "destructive", "outline", "secondary", "ghost", "link"
+ok   actionVariant primary (the catalog's word): pass=false; gates S2: $.root.children[0]: prop 'actionVariant' on 'alert-dialog' has value "primary"; allowed: "default", "destructive", "outline", "secondary", "ghost", "link"
+ok   actionVariant a binding: pass=false; gates S2: $.root.children[0]: prop 'actionVariant' on 'alert-dialog' has value {"path":"/emphasis"}; allowed: "default", "destructive", "outline", "secondary", "ghost", "link"
+ok   actionVariant 7: pass=false; gates S2: $.root.children[0]: prop 'actionVariant' on 'alert-dialog' has value 7; allowed: "default", "destructive", "outline", "secondary", "ghost", "link"
+ok   variant on alert-dialog-action (the sub-component, as the first candidate assumed): pass=false; gates S2: $.root.children[0].children[1].children[2].children[1]: sub-component 'alert-dialog-action' does not declare props in this contract
+ok   actionVariant destructive, but today's contract (no declaration): pass=false; gates S2: $.root.children[0]: prop 'actionVariant' is not declared on component 'alert-dialog'
+
+10 cases; 0 not as expected

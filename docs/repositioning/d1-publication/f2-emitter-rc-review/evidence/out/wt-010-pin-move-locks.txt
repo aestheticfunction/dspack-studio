@@ -1,0 +1,24 @@
+## apps/authority: TOOLCHAIN.emit moved to 0.10.0, lock not rebuilt
+prepare-gates: the artifact built from these inputs (038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6) is not the one the lock names (038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6).
+Regenerate the lock deliberately with --update-lock: it changes the server's toolchain pin, so every server approval needs a person again.
+exit 1
+## apps/authority: --update-lock
+prepare-gates: lock written, artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6
+exit 0
+## apps/authority: lock diff
+--- a/apps/authority/prepared-gates.lock.json
++++ b/apps/authority/prepared-gates.lock.json
+-   "emit": "0.9.0",
++   "emit": "0.10.0",
+## packages/worker-runtime: TOOLCHAIN.emit moved to 0.10.0, lock not rebuilt
+prepare-gates: the artifact built from these inputs (038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6) is not the one the lock names (038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6).
+Regenerate the lock deliberately with --update-lock: it changes the server's toolchain pin, so every server approval needs a person again.
+exit 1
+## packages/worker-runtime: --update-lock
+prepare-gates: lock written, artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6
+exit 0
+## packages/worker-runtime: lock diff
+--- a/packages/worker-runtime/prepared-gates.lock.json
++++ b/packages/worker-runtime/prepared-gates.lock.json
+-   "emit": "0.9.0",
++   "emit": "0.10.0",

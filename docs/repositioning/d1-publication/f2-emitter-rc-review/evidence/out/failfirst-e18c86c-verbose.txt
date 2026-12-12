@@ -1,0 +1,560 @@
+
+ RUN  v2.1.9 /tmp/claude-0/s/849537705084/scratchpad/r23/wt-e18c86c
+
+ × src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > the spelling loads: a self.props read with a value map, a default and requires (0.10.0's first candidate refused it)
+   → expected [Function] to not throw an error but 'ProfileLoadError: profile does not co…' was thrown
+ × src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > A2UI 0.9.1: a declared destructive confirm is emitted destructive, and the confirmation is otherwise exactly today's
+   → profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ × src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > A2UI 1.0: a declared destructive confirm is emitted destructive, and the confirmation is otherwise exactly today's
+   → profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ × src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > an undeclared emphasis is primary, written explicitly
+   → profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ × src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > maps shadcn/ui's 'default' to 'primary'
+   → profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ × src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > is the designer's declaration, never inferred from the words
+   → profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ × src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > A2UI 0.9.1: a value outside the vocabulary is refused at emission, naming the route, the selector and the value
+   → expected ProfileLoadError: profile does not confor… { issues: [ { …(2) } ] } to be an instance of EmitSurfaceError
+ × src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > A2UI 1.0: a value outside the vocabulary is refused at emission, naming the route, the selector and the value
+   → expected ProfileLoadError: profile does not confor… { issues: [ { …(2) } ] } to be an instance of EmitSurfaceError
+ × src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > a binding is refused: the emphasis is the design's structural choice, not data an agent supplies
+   → expected ProfileLoadError: profile does not confor… { issues: [ { …(2) } ] } to be an instance of EmitSurfaceError
+ × src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > A2UI 0.9.1: with no confirm action the stated emphasis writes nothing, and nothing is synthesized for it
+   → profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ × src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > A2UI 1.0: with no confirm action the stated emphasis writes nothing, and nothing is synthesized for it
+   → profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ × src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > an invalid value is refused even where it would not land: no confirm action does not excuse it
+   → expected ProfileLoadError: profile does not confor… { issues: [ { …(2) } ] } to be an instance of EmitSurfaceError
+ × src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > each dialog carries its own emphasis
+   → profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ × src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > a nested alert-dialog never lends its emphasis to the one around it
+   → profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ × src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > reading the compound's property consumes nothing, and requires claims nothing
+   → profile v2 surface syntax is invalid (1 issue): /components/0/surface/routes/0: valueMap and default apply only to a route that reads a sub-component's property (sub(<id>).props.<prop> or sub(<id>).label.props.<prop>)
+ × src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > requires naming a sub-component the compound does not declare is refused against the contract
+   → expected ProfileLoadError: profile does not confor… { issues: [ { …(2) } ] } to be an instance of ProfileContractError
+ × src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > a property the compound does not declare is refused against the contract
+   → expected ProfileLoadError: profile does not confor… { issues: [ { …(2) } ] } to be an instance of ProfileContractError
+ × src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > every value the contract allows must land inside the vocabulary: a map missing one is refused against the contract
+   → expected ProfileLoadError: profile does not confor… { issues: [ { …(2) } ] } to be an instance of ProfileContractError
+ × src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > requires belongs to a self.props read alone: refused on any other route at load
+   → expected [Function] to throw error matching /requires applies only to a self\.prop…/ but got 'profile does not conform to profile.v…'
+ ✓ src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > requires must name sub-components
+ × src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > a self.props read with a value map takes exactly one selector
+   → expected [Function] to throw error matching /exactly one selector/ but got 'profile does not conform to profile.v…'
+ × src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > a self.props read with a value map needs a destination with a closed vocabulary
+   → expected [Function] to throw error matching /closed vocabulary/ but got 'profile does not conform to profile.v…'
+ × src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > the withdrawn E1 spelling, a sub-component's own property, is refused at load
+   → expected function to throw an error, but it didn't
+ × src/f2-button-emphasis.test.ts > E2: a property of the label-bearing component inside a sub-component > A2UI 0.9.1: each trigger carries its own Button's emphasis
+   → profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ × src/f2-button-emphasis.test.ts > E2: a property of the label-bearing component inside a sub-component > A2UI 1.0: each trigger carries its own Button's emphasis
+   → profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ × src/f2-button-emphasis.test.ts > E2: a property of the label-bearing component inside a sub-component > reads the component sub(<id>).label reads, never an incidental descendant that happens to carry the property
+   → profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ × src/f2-button-emphasis.test.ts > E3: a route's value map and default > maps the source vocabulary onto the destination's: a trigger Button stating 'default' is 'primary'
+   → profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ × src/f2-button-emphasis.test.ts > E3: a route's value map and default > the default applies when the component exists and lacks the property
+   → profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ × src/f2-button-emphasis.test.ts > E3: a route's value map and default > with no such component the destination stays absent: a dialog without a trigger has no triggerVariant
+   → profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ × src/f2-button-emphasis.test.ts > E3: a route's value map and default > a value map or default on a route that reads no property is refused at load
+   → expected [Function] to throw error matching /apply only to a property read/ but got 'profile does not conform to profile.v…'
+ × src/f2-button-emphasis.test.ts > E3: a route's value map and default > a value map or default outside the destination's enum is refused at load
+   → expected [Function] to throw error matching /'underline'.*confirmVariant/ but got 'profile does not conform to profile.v…'
+ × src/f2-button-emphasis.test.ts > E4: the vocabulary is closed at emission > A2UI 0.9.1: a value a label-bearer states outside the destination's enum is refused, naming the route and the value
+   → expected ProfileLoadError: profile does not confor… { issues: [ { …(2) } ] } to be an instance of EmitSurfaceError
+ × src/f2-button-emphasis.test.ts > E4: the vocabulary is closed at emission > A2UI 1.0: a value a label-bearer states outside the destination's enum is refused, naming the route and the value
+   → expected ProfileLoadError: profile does not confor… { issues: [ { …(2) } ] } to be an instance of EmitSurfaceError
+ × src/f2-button-emphasis.test.ts > E4: the vocabulary is closed at emission > never passes an off-vocabulary value through unmapped: without a map entry it is refused, not defaulted
+   → expected [Function] to throw error matching /"link"/ but got 'profile does not conform to profile.v…'
+ ✓ src/f2-button-emphasis.test.ts > E5: the report counts a v2 route's read of a declared property as mapped > A2UI 0.9.1: mapped, with a class other than cannot-represent, and no dropped-prop warning
+ × src/f2-button-emphasis.test.ts > E5: the report counts a v2 route's read of a declared property as mapped > A2UI 0.9.1: L1's mapped read is carried with its value map and default named, not reported dropped
+   → profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ ✓ src/f2-button-emphasis.test.ts > E5: the report counts a v2 route's read of a declared property as mapped > A2UI 1.0: mapped, with a class other than cannot-represent, and no dropped-prop warning
+ × src/f2-button-emphasis.test.ts > E5: the report counts a v2 route's read of a declared property as mapped > A2UI 1.0: L1's mapped read is carried with its value map and default named, not reported dropped
+   → profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ × src/f2-button-emphasis.test.ts > E6: the profile version stays 2 > F2's profile is a version 2 profile
+   → profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ ✓ src/f2-button-emphasis.test.ts > E6: the profile version stays 2 > a misspelled property selector is still refused at load, never reinterpreted
+ ✓ src/f2-button-emphasis.test.ts > E7: profiles that use none of L1 and E2 to E5 emit what 0.9.0 emitted > A2UI 0.9.1
+ ✓ src/f2-button-emphasis.test.ts > E7: profiles that use none of L1 and E2 to E5 emit what 0.9.0 emitted > A2UI 1.0
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 36 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > the spelling loads: a self.props read with a value map, a default and requires (0.10.0's first candidate refused it)
+AssertionError: expected [Function] to not throw an error but 'ProfileLoadError: profile does not co…' was thrown
+
+- Expected: 
+undefined
+
++ Received: 
+"ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties"
+
+ ❯ src/f2-button-emphasis.test.ts:162:52
+    160| describe("L1: the confirm's emphasis is the alert-dialog compound's ow…
+    161|   it("the spelling loads: a self.props read with a value map, a defaul…
+    162|     expect(() => loadProfile(f2ProfileJson())).not.toThrow();
+       |                                                    ^
+    163|   });
+    164| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > A2UI 0.9.1: a declared destructive confirm is emitted destructive, and the confirmation is otherwise exactly today's
+ FAIL  src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > A2UI 1.0: a declared destructive confirm is emitted destructive, and the confirmation is otherwise exactly today's
+ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ ❯ Module.loadProfile src/transform/profile-load.ts:101:11
+     99|   const validate = validator(version);
+    100|   if (!validate(json)) {
+    101|     throw new ProfileLoadError(ajvIssues(validate), `profile.v${versio…
+       |           ^
+    102|   }
+    103| 
+ ❯ src/f2-button-emphasis.test.ts:169:80
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { path: '/components/1/surface/routes/7', message: 'must NOT have additional properties' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > an undeclared emphasis is primary, written explicitly
+ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ ❯ Module.loadProfile src/transform/profile-load.ts:101:11
+     99|   const validate = validator(version);
+    100|   if (!validate(json)) {
+    101|     throw new ProfileLoadError(ajvIssues(validate), `profile.v${versio…
+       |           ^
+    102|   }
+    103| 
+ ❯ emitRoot src/f2-button-emphasis.test.ts:123:53
+ ❯ src/f2-button-emphasis.test.ts:188:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { path: '/components/1/surface/routes/7', message: 'must NOT have additional properties' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > maps shadcn/ui's 'default' to 'primary'
+ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ ❯ Module.loadProfile src/transform/profile-load.ts:101:11
+     99|   const validate = validator(version);
+    100|   if (!validate(json)) {
+    101|     throw new ProfileLoadError(ajvIssues(validate), `profile.v${versio…
+       |           ^
+    102|   }
+    103| 
+ ❯ emitRoot src/f2-button-emphasis.test.ts:123:53
+ ❯ src/f2-button-emphasis.test.ts:194:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { path: '/components/1/surface/routes/7', message: 'must NOT have additional properties' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > is the designer's declaration, never inferred from the words
+ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ ❯ Module.loadProfile src/transform/profile-load.ts:101:11
+     99|   const validate = validator(version);
+    100|   if (!validate(json)) {
+    101|     throw new ProfileLoadError(ajvIssues(validate), `profile.v${versio…
+       |           ^
+    102|   }
+    103| 
+ ❯ emitRoot src/f2-button-emphasis.test.ts:123:53
+ ❯ src/f2-button-emphasis.test.ts:200:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { path: '/components/1/surface/routes/7', message: 'must NOT have additional properties' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > A2UI 0.9.1: a value outside the vocabulary is refused at emission, naming the route, the selector and the value
+ FAIL  src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > A2UI 1.0: a value outside the vocabulary is refused at emission, naming the route, the selector and the value
+AssertionError: expected ProfileLoadError: profile does not confor… { issues: [ { …(2) } ] } to be an instance of EmitSurfaceError
+ ❯ src/f2-button-emphasis.test.ts:213:21
+    211|       const root = deleteAccount(doc, (d) => (d.props.actionVariant = …
+    212|       const error = refusal(() => emitRoot(doc, root, f2ProfileJson(),…
+    213|       expect(error).toBeInstanceOf(EmitSurfaceError);
+       |                     ^
+    214|       expect(error.message).toContain("self.props.actionVariant");
+    215|       expect(error.message).toContain("confirmVariant");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > a binding is refused: the emphasis is the design's structural choice, not data an agent supplies
+AssertionError: expected ProfileLoadError: profile does not confor… { issues: [ { …(2) } ] } to be an instance of EmitSurfaceError
+ ❯ src/f2-button-emphasis.test.ts:224:48
+    222|     const doc = f2Contract();
+    223|     const root = deleteAccount(doc, (d) => (d.props.actionVariant = { …
+    224|     expect(refusal(() => emitRoot(doc, root))).toBeInstanceOf(EmitSurf…
+       |                                                ^
+    225|     for (const v of VERSIONS) {
+    226|       const out = transform(f2Contract(), v, { messages: [] }, loadPro…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > A2UI 0.9.1: with no confirm action the stated emphasis writes nothing, and nothing is synthesized for it
+ FAIL  src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > A2UI 1.0: with no confirm action the stated emphasis writes nothing, and nothing is synthesized for it
+ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ ❯ Module.loadProfile src/transform/profile-load.ts:101:11
+     99|   const validate = validator(version);
+    100|   if (!validate(json)) {
+    101|     throw new ProfileLoadError(ajvIssues(validate), `profile.v${versio…
+       |           ^
+    102|   }
+    103| 
+ ❯ emitRoot src/f2-button-emphasis.test.ts:123:53
+ ❯ src/f2-button-emphasis.test.ts:238:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { path: '/components/1/surface/routes/7', message: 'must NOT have additional properties' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > an invalid value is refused even where it would not land: no confirm action does not excuse it
+AssertionError: expected ProfileLoadError: profile does not confor… { issues: [ { …(2) } ] } to be an instance of EmitSurfaceError
+ ❯ src/f2-button-emphasis.test.ts:268:19
+    266|     });
+    267|     const error = refusal(() => emitRoot(doc, root));
+    268|     expect(error).toBeInstanceOf(EmitSurfaceError);
+       |                   ^
+    269|     expect(error.message).toContain('"fancy"');
+    270|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > each dialog carries its own emphasis
+ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ ❯ Module.loadProfile src/transform/profile-load.ts:101:11
+     99|   const validate = validator(version);
+    100|   if (!validate(json)) {
+    101|     throw new ProfileLoadError(ajvIssues(validate), `profile.v${versio…
+       |           ^
+    102|   }
+    103| 
+ ❯ emitRoot src/f2-button-emphasis.test.ts:123:53
+ ❯ src/f2-button-emphasis.test.ts:284:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { path: '/components/1/surface/routes/7', message: 'must NOT have additional properties' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > a nested alert-dialog never lends its emphasis to the one around it
+ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ ❯ Module.loadProfile src/transform/profile-load.ts:101:11
+     99|   const validate = validator(version);
+    100|   if (!validate(json)) {
+    101|     throw new ProfileLoadError(ajvIssues(validate), `profile.v${versio…
+       |           ^
+    102|   }
+    103| 
+ ❯ emitRoot src/f2-button-emphasis.test.ts:123:53
+ ❯ emitted src/f2-button-emphasis.test.ts:302:46
+ ❯ src/f2-button-emphasis.test.ts:304:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { path: '/components/1/surface/routes/7', message: 'must NOT have additional properties' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > reading the compound's property consumes nothing, and requires claims nothing
+ProfileParseError: profile v2 surface syntax is invalid (1 issue): /components/0/surface/routes/0: valueMap and default apply only to a route that reads a sub-component's property (sub(<id>).props.<prop> or sub(<id>).label.props.<prop>)
+ ❯ Module.parseSurfaceV2 src/transform/parse-v2.ts:691:32
+    689|   }
+    690| 
+    691|   if (issues.length > 0) throw new ProfileParseError(issues);
+       |                                ^
+    692|   return model;
+    693| }
+ ❯ src/f2-button-emphasis.test.ts:310:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { path: '/components/0/surface/routes/0', message: 'valueMap and default apply only to a route that reads a sub-component\'s property (sub(<id>).props.<prop> or sub(<id>).label.props.<prop>)' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > requires naming a sub-component the compound does not declare is refused against the contract
+AssertionError: expected ProfileLoadError: profile does not confor… { issues: [ { …(2) } ] } to be an instance of ProfileContractError
+ ❯ src/f2-button-emphasis.test.ts:326:19
+    324|     const json = f2ProfileJson((p) => (confirmRoute(p).requires = "sub…
+    325|     const error = refusal(() => transform(f2Contract(), "0.9.1", { mes…
+    326|     expect(error).toBeInstanceOf(ProfileContractError);
+       |                   ^
+    327|     expect(error.message).toContain("dialog-close");
+    328|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > a property the compound does not declare is refused against the contract
+AssertionError: expected ProfileLoadError: profile does not confor… { issues: [ { …(2) } ] } to be an instance of ProfileContractError
+ ❯ src/f2-button-emphasis.test.ts:333:19
+    331|     const json = f2ProfileJson((p) => (confirmRoute(p).from = ["self.p…
+    332|     const error = refusal(() => transform(f2Contract(), "0.9.1", { mes…
+    333|     expect(error).toBeInstanceOf(ProfileContractError);
+       |                   ^
+    334|     expect(error.message).toContain("self.props.emphasis");
+    335|     expect(error.message).toContain("'alert-dialog' does not declare");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > every value the contract allows must land inside the vocabulary: a map missing one is refused against the contract
+AssertionError: expected ProfileLoadError: profile does not confor… { issues: [ { …(2) } ] } to be an instance of ProfileContractError
+ ❯ src/f2-button-emphasis.test.ts:344:19
+    342|     });
+    343|     const error = refusal(() => transform(f2Contract(), "0.9.1", { mes…
+    344|     expect(error).toBeInstanceOf(ProfileContractError);
+       |                   ^
+    345|     expect(error.message).toMatch(/actionVariant.*'default'.*confirmVa…
+    346|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > requires belongs to a self.props read alone: refused on any other route at load
+AssertionError: expected [Function] to throw error matching /requires applies only to a self\.prop…/ but got 'profile does not conform to profile.v…'
+
+- Expected: 
+/requires applies only to a self\.props read/
+
++ Received: 
+"profile does not conform to profile.v2.schema.json (2 issues): /components/1/surface/routes/0: must NOT have additional properties; /components/1/surface/routes/7: must NOT have additional properties"
+
+ ❯ src/f2-button-emphasis.test.ts:353:56
+    351|       (p: any) => (triggerRoute(p).requires = "sub(alert-dialog-trigge…
+    352|     ]) {
+    353|       expect(() => loadProfile(f2ProfileJson(mutate))).toThrow(/requir…
+       |                                                        ^
+    354|     }
+    355|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > a self.props read with a value map takes exactly one selector
+AssertionError: expected [Function] to throw error matching /exactly one selector/ but got 'profile does not conform to profile.v…'
+
+- Expected: 
+/exactly one selector/
+
++ Received: 
+"profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties"
+
+ ❯ src/f2-button-emphasis.test.ts:364:37
+    362|   it("a self.props read with a value map takes exactly one selector", …
+    363|     const json = f2ProfileJson((p) => (confirmRoute(p).from = ["self.p…
+    364|     expect(() => loadProfile(json)).toThrow(/exactly one selector/);
+       |                                     ^
+    365|   });
+    366| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > a self.props read with a value map needs a destination with a closed vocabulary
+AssertionError: expected [Function] to throw error matching /closed vocabulary/ but got 'profile does not conform to profile.v…'
+
+- Expected: 
+/closed vocabulary/
+
++ Received: 
+"profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties"
+
+ ❯ src/f2-button-emphasis.test.ts:369:37
+    367|   it("a self.props read with a value map needs a destination with a cl…
+    368|     const json = f2ProfileJson((p) => (plan(p, "alert-dialog").structu…
+    369|     expect(() => loadProfile(json)).toThrow(/closed vocabulary/);
+       |                                     ^
+    370|   });
+    371| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > L1: the confirm's emphasis is the alert-dialog compound's own declared property > the withdrawn E1 spelling, a sub-component's own property, is refused at load
+AssertionError: expected function to throw an error, but it didn't
+ ❯ src/f2-button-emphasis.test.ts:378:37
+    376|       delete route.requires;
+    377|     });
+    378|     expect(() => loadProfile(json)).toThrow(ProfileLoadError);
+       |                                     ^
+    379|   });
+    380| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > E2: a property of the label-bearing component inside a sub-component > A2UI 0.9.1: each trigger carries its own Button's emphasis
+ FAIL  src/f2-button-emphasis.test.ts > E2: a property of the label-bearing component inside a sub-component > A2UI 1.0: each trigger carries its own Button's emphasis
+ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ ❯ Module.loadProfile src/transform/profile-load.ts:101:11
+     99|   const validate = validator(version);
+    100|   if (!validate(json)) {
+    101|     throw new ProfileLoadError(ajvIssues(validate), `profile.v${versio…
+       |           ^
+    102|   }
+    103| 
+ ❯ src/f2-button-emphasis.test.ts:386:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { path: '/components/1/surface/routes/7', message: 'must NOT have additional properties' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > E2: a property of the label-bearing component inside a sub-component > reads the component sub(<id>).label reads, never an incidental descendant that happens to carry the property
+ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ ❯ Module.loadProfile src/transform/profile-load.ts:101:11
+     99|   const validate = validator(version);
+    100|   if (!validate(json)) {
+    101|     throw new ProfileLoadError(ajvIssues(validate), `profile.v${versio…
+       |           ^
+    102|   }
+    103| 
+ ❯ emitRoot src/f2-button-emphasis.test.ts:123:53
+ ❯ src/f2-button-emphasis.test.ts:405:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { path: '/components/1/surface/routes/7', message: 'must NOT have additional properties' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > E3: a route's value map and default > maps the source vocabulary onto the destination's: a trigger Button stating 'default' is 'primary'
+ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ ❯ Module.loadProfile src/transform/profile-load.ts:101:11
+     99|   const validate = validator(version);
+    100|   if (!validate(json)) {
+    101|     throw new ProfileLoadError(ajvIssues(validate), `profile.v${versio…
+       |           ^
+    102|   }
+    103| 
+ ❯ emitRoot src/f2-button-emphasis.test.ts:123:53
+ ❯ src/f2-button-emphasis.test.ts:415:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { path: '/components/1/surface/routes/7', message: 'must NOT have additional properties' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > E3: a route's value map and default > the default applies when the component exists and lacks the property
+ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ ❯ Module.loadProfile src/transform/profile-load.ts:101:11
+     99|   const validate = validator(version);
+    100|   if (!validate(json)) {
+    101|     throw new ProfileLoadError(ajvIssues(validate), `profile.v${versio…
+       |           ^
+    102|   }
+    103| 
+ ❯ emitRoot src/f2-button-emphasis.test.ts:123:53
+ ❯ src/f2-button-emphasis.test.ts:421:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { path: '/components/1/surface/routes/7', message: 'must NOT have additional properties' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > E3: a route's value map and default > with no such component the destination stays absent: a dialog without a trigger has no triggerVariant
+ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ ❯ Module.loadProfile src/transform/profile-load.ts:101:11
+     99|   const validate = validator(version);
+    100|   if (!validate(json)) {
+    101|     throw new ProfileLoadError(ajvIssues(validate), `profile.v${versio…
+       |           ^
+    102|   }
+    103| 
+ ❯ emitRoot src/f2-button-emphasis.test.ts:123:53
+ ❯ src/f2-button-emphasis.test.ts:428:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { path: '/components/1/surface/routes/7', message: 'must NOT have additional properties' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > E3: a route's value map and default > a value map or default on a route that reads no property is refused at load
+AssertionError: expected [Function] to throw error matching /apply only to a property read/ but got 'profile does not conform to profile.v…'
+
+- Expected: 
+/apply only to a property read/
+
++ Received: 
+"profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties"
+
+ ❯ src/f2-button-emphasis.test.ts:437:37
+    435|       plan(p, "alert-dialog").surface.routes.find((r: any) => r.to ===…
+    436|     });
+    437|     expect(() => loadProfile(json)).toThrow(/apply only to a property …
+       |                                     ^
+    438|   });
+    439| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > E3: a route's value map and default > a value map or default outside the destination's enum is refused at load
+AssertionError: expected [Function] to throw error matching /'underline'.*confirmVariant/ but got 'profile does not conform to profile.v…'
+
+- Expected: 
+/'underline'.*confirmVariant/
+
++ Received: 
+"profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties"
+
+ ❯ src/f2-button-emphasis.test.ts:442:39
+    440|   it("a value map or default outside the destination's enum is refused…
+    441|     const badMap = f2ProfileJson((p) => (confirmRoute(p).valueMap = { …
+    442|     expect(() => loadProfile(badMap)).toThrow(/'underline'.*confirmVar…
+       |                                       ^
+    443|     const badDefault = f2ProfileJson((p) => (confirmRoute(p).default =…
+    444|     expect(() => loadProfile(badDefault)).toThrow(/'default'.*confirmV…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > E4: the vocabulary is closed at emission > A2UI 0.9.1: a value a label-bearer states outside the destination's enum is refused, naming the route and the value
+ FAIL  src/f2-button-emphasis.test.ts > E4: the vocabulary is closed at emission > A2UI 1.0: a value a label-bearer states outside the destination's enum is refused, naming the route and the value
+AssertionError: expected ProfileLoadError: profile does not confor… { issues: [ { …(2) } ] } to be an instance of EmitSurfaceError
+ ❯ src/f2-button-emphasis.test.ts:454:21
+    452|       const root = deleteAccount(doc, (d) => (nodeOf(d, "button").prop…
+    453|       const error = refusal(() => emitRoot(doc, root, f2ProfileJson(),…
+    454|       expect(error).toBeInstanceOf(EmitSurfaceError);
+       |                     ^
+    455|       expect(error.message).toContain("sub(alert-dialog-trigger).label…
+    456|       expect(error.message).toContain("triggerVariant");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > E4: the vocabulary is closed at emission > never passes an off-vocabulary value through unmapped: without a map entry it is refused, not defaulted
+AssertionError: expected [Function] to throw error matching /"link"/ but got 'profile does not conform to profile.v…'
+
+- Expected: 
+/"link"/
+
++ Received: 
+"profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties"
+
+ ❯ src/f2-button-emphasis.test.ts:470:45
+    468|       plan(p, "alert-dialog").structural.triggerVariant.schema.enum = …
+    469|     });
+    470|     expect(() => emitRoot(doc, root, json)).toThrow(/"link"/);
+       |                                             ^
+    471|   });
+    472| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > E5: the report counts a v2 route's read of a declared property as mapped > A2UI 0.9.1: L1's mapped read is carried with its value map and default named, not reported dropped
+ FAIL  src/f2-button-emphasis.test.ts > E5: the report counts a v2 route's read of a declared property as mapped > A2UI 1.0: L1's mapped read is carried with its value map and default named, not reported dropped
+ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ ❯ Module.loadProfile src/transform/profile-load.ts:101:11
+     99|   const validate = validator(version);
+    100|   if (!validate(json)) {
+    101|     throw new ProfileLoadError(ajvIssues(validate), `profile.v${versio…
+       |           ^
+    102|   }
+    103| 
+ ❯ src/f2-button-emphasis.test.ts:502:64
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { path: '/components/1/surface/routes/7', message: 'must NOT have additional properties' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/36]⎯
+
+ FAIL  src/f2-button-emphasis.test.ts > E6: the profile version stays 2 > F2's profile is a version 2 profile
+ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+ ❯ Module.loadProfile src/transform/profile-load.ts:101:11
+     99|   const validate = validator(version);
+    100|   if (!validate(json)) {
+    101|     throw new ProfileLoadError(ajvIssues(validate), `profile.v${versio…
+       |           ^
+    102|   }
+    103| 
+ ❯ src/f2-button-emphasis.test.ts:517:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { path: '/components/1/surface/routes/7', message: 'must NOT have additional properties' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/36]⎯
+
+ Test Files  1 failed (1)
+      Tests  36 failed | 6 passed (42)
+   Start at  10:55:05
+   Duration  896ms (transform 229ms, setup 0ms, collect 304ms, tests 414ms, environment 0ms, prepare 36ms)
+
