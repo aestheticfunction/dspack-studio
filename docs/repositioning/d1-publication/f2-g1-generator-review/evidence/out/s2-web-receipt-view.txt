@@ -1,0 +1,28 @@
+S2 = Studio c1723ae + packed generator 0.7.1 candidate; apps/web static build served with apps/agent (scripted adapter; no model call)
+config: playwright.config.ts 'studio' project restricted to zz-r24-receipt (my probe), receipts, live, take-home, break; executablePath /opt/pw-browsers/chromium
+  ✓   1 [studio] › e2e/break.spec.ts:22:1 › break conditions are scoped to the active scenario
+  ✓   2 [studio] › e2e/break.spec.ts:37:1 › break view defaults to the active scenario's own condition
+  ✓   3 [studio] › e2e/break.spec.ts:44:1 › no-alertdialog: S3 catches, repair lands, run passes
+  ✓   4 [studio] › e2e/break.spec.ts:56:1 › malformed generation: repair budget exhausts, complete audit, exit 2
+  ✓   5 [studio] › e2e/break.spec.ts:64:1 › unsupported component: lint-clean surface, emitter refusal with the verbatim reason
+  ✓   6 [studio] › e2e/break.spec.ts:74:1 › ungroundable action: resolution rejects client-side, recorded as unresolved
+  ✓   7 [studio] › e2e/break.spec.ts:85:1 › invalid shared state: agent rejects recoverably and the session continues
+  ✓   8 [studio] › e2e/break.spec.ts:96:1 › malformed import: the validator refuses with a clear error
+  ✓   9 [studio] › e2e/live.spec.ts:19:1 › live run: stream, render, outcome — then scrub the completed run
+  ✓  10 [studio] › e2e/live.spec.ts:33:1 › live run: immediately start another run
+  ✓  11 [studio] › e2e/live.spec.ts:41:1 › live run: reset clears the timeline and download offers the session fixture
+  ✓  12 [studio] › e2e/receipts.spec.ts:18:1 › receipt renders evidence and its download matches an independent recomputation
+  ✓  13 [studio] › e2e/take-home.spec.ts:37:1 › the view states its scope and the MCP config pins ds-mcp 0.3.1+
+  ✓  14 [studio] › e2e/take-home.spec.ts:50:1 › honesty: the downloadable contract byte-matches the byte-synced repo copy
+  ✓  15 [studio] › e2e/take-home.spec.ts:58:1 › honesty: the in-page validator reproduces fixture-001's recorded findings
+  ✓  16 [studio] › e2e/take-home.spec.ts:75:1 › a clean surface passes and a malformed paste is rejected verbatim, nothing evaluated
+  ✓  17 [studio] › e2e/take-home.spec.ts:89:1 › the local-agent path is copy-paste commands and honest offline status
+  ✓  18 [studio] › e2e/take-home.spec.ts:98:1 › take-home view has no axe violations
+RECORDED gates:    A2UI gates 0.9.1: A1✓ A2✓ A3✓1.0: A1✓ A2✓ A3✓
+RECORDED attempts: attempts #0: S1✓ S2✓ S3✗#1: S1✓ S2✓ S3✗#2: S1✓ S2✓ S3✓
+LIVE gates:        A2UI gates 0.9.1: A1✓ A2✓ A3✓1.0: A1✓ A2✓
+LIVE attempts:     attempts #0: S1✓ S2✓ S3✓
+LIVE summary:      audit receipt: passed (exit 0) 🧾
+  ✓  19 [studio] › e2e/zz-r24-receipt.spec.ts:5:1 › receipt view: a live run's gates, and a recorded run's
+  19 passed
+exit 0

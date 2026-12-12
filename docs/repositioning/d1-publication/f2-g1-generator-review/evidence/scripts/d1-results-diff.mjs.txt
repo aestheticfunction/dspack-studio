@@ -1,0 +1,35 @@
+/**
+ * D1: compare two block-bench results.json files leaf by leaf, per reference and section, and total the recorded
+ * generation requests' bytes and estimated tokens.
+ *
+ *   node d1-results-diff.mjs <a.json> <b.json>
+ */
+import { readFileSync } from "node:fs";
+const [A, B] = process.argv.slice(2).map((p) => JSON.parse(readFileSync(p, "utf8")));
+const leaves = (v, path, out) => { if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) leaves(x, `${path}.${k}`, out); else out.set(path, v); return out; };
+const top = { ...A, references: undefined }, topB = { ...B, references: undefined };
+console.log(`top-level fields other than references: ${JSON.stringify(top) === JSON.stringify(topB) ? "identical" : "DIFFER"} (${JSON.stringify(top)})`);
+for (const ra of A.references) {
+  const rb = B.references.find((r) => r.reference === ra.reference);
+  console.log(`\n== ${ra.reference}`);
+  for (const [section, pick] of [["requests.generation", (r) => r.requests.generation], ["requests.planning", (r) => r.requests.planning], ["outputs", (r) => r.outputs], ["drafts", (r) => r.drafts], ["parity", (r) => [r.parity]], ["contract", (r) => [r.contract]]]) {
+    const xa = pick(ra), xb = pick(rb);
+    let values = 0, changed = 0, records = 0; const detail = [];
+    xa.forEach((item, i) => {
+      const la = leaves(item, "", new Map()), lb = leaves(xb[i], "", new Map());
+      const keys = new Set([...la.keys(), ...lb.keys()]); let c = 0;
+      for (const k of keys) { values++; if (la.get(k) !== lb.get(k)) { c++; if (section !== "requests.generation") detail.push(`      ${item.example ?? item.block ?? i}${k}: ${JSON.stringify(la.get(k))} -> ${JSON.stringify(lb.get(k))}`); } }
+      changed += c; if (c) records++;
+    });
+    console.log(`   ${section}: ${xa.length} records (B has ${xb.length}); ${changed} of ${values} values differ, in ${records} records`);
+    if (detail.length && detail.length <= 40) console.log(detail.join("\n"));
+  }
+  const sum = (r, f) => r.requests.generation.reduce((n, g) => n + f(g), 0);
+  const bytesA = sum(ra, (g) => g.bodyBytes), bytesB = sum(rb, (g) => g.bodyBytes), tokA = sum(ra, (g) => g.modelInput.totalTokens), tokB = sum(rb, (g) => g.modelInput.totalTokens);
+  console.log(`   generation request bodies: ${bytesA} -> ${bytesB} bytes (${bytesB - bytesA >= 0 ? "+" : ""}${bytesB - bytesA}, ${(((bytesB - bytesA) / bytesA) * 100).toFixed(2)}%); estimated tokens ${tokA} -> ${tokB} (${tokB - tokA >= 0 ? "+" : ""}${tokB - tokA}, ${(((tokB - tokA) / tokA) * 100).toFixed(2)}%)`);
+  const deltas = new Map();
+  ra.requests.generation.forEach((g, i) => { const d = rb.requests.generation[i].bodyBytes - g.bodyBytes; const k = `${g.intent === "destructive-action" ? "destructive-action" : "other intents"} ${g.mode}: ${d >= 0 ? "+" : ""}${d}`; deltas.set(k, (deltas.get(k) ?? 0) + 1); });
+  for (const [k, c] of [...deltas].sort()) console.log(`      ${c}x  ${k} bytes`);
+  const hashes = ra.requests.generation.filter((g, i) => g.bodySha256 !== rb.requests.generation[i].bodySha256).length;
+  console.log(`   generation request hashes changed: ${hashes} of ${ra.requests.generation.length}`);
+}

@@ -1,0 +1,24 @@
+// Compares two static exports: file sets, sizes, and identical content after
+// replacing each build's own identifiers (build id, hashed chunk names).
+// usage: node g1-artifact-compare.mjs <dir A> <dir B>
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+import { createHash } from "node:crypto";
+const walk = (d, r = d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(join(d, e.name), r) : [relative(r, join(d, e.name))]);
+const sha = (b) => createHash("sha256").update(b).digest("hex").slice(0, 16);
+const norm = (p) => p.replace(/[-.][0-9a-f]{16}(?=\.)/g, "-HASH").replace(/_next\/static\/[A-Za-z0-9_-]{21}\//, "_next/static/BUILD/");
+const load = (dir) => { const m = new Map(); for (const f of walk(dir)) { const k = norm(f); const b = readFileSync(join(dir, f)); (m.get(k) ?? m.set(k, []).get(k)).push({ f, size: b.length, sha: sha(b) }); } return m; };
+const [A, B] = [load(process.argv[2]), load(process.argv[3])];
+const total = (m) => [...m.values()].flat().reduce((s, x) => s + x.size, 0);
+console.log(`A ${process.argv[2]}: ${[...A.values()].flat().length} files, ${total(A)} bytes`);
+console.log(`B ${process.argv[3]}: ${[...B.values()].flat().length} files, ${total(B)} bytes   (B - A = ${total(B) - total(A)})`);
+let same = 0; const rows = [];
+for (const k of [...new Set([...A.keys(), ...B.keys()])].sort()) {
+  const a = A.get(k) ?? [], b = B.get(k) ?? [];
+  const as = a.map((x) => x.sha).sort().join(), bs = b.map((x) => x.sha).sort().join();
+  if (as === bs) { same += a.length; continue; }
+  const sa = a.reduce((s, x) => s + x.size, 0), sb = b.reduce((s, x) => s + x.size, 0);
+  rows.push(`${String(sb - sa).padStart(8)}  ${k}   (${a.length} file(s) ${sa} B -> ${b.length} file(s) ${sb} B)`);
+}
+console.log(`byte-identical files: ${same}; differing name groups: ${rows.length}`);
+for (const r of rows) console.log(r);

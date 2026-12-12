@@ -1,0 +1,61 @@
+== packages/contracts
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+== packages/shadcn-renderers
+ Test Files  7 passed (7)
+      Tests  105 passed (105)
+== packages/shadcn-form-renderers
+ Test Files  5 passed (5)
+      Tests  37 passed (37)
+== packages/composer-core
+ Test Files  52 passed (52)
+      Tests  1025 passed (1025)
+== packages/agui-bridge
+ Test Files  3 passed (3)
+      Tests  10 passed (10)
+== packages/a2ui-ingest
+ Test Files  4 passed (4)
+      Tests  24 passed (24)
+== packages/replay
+ Test Files  6 passed (6)
+      Tests  25 passed (25)
+== packages/astryx-renderers: no test script
+== packages/worker-runtime
+prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+== apps/authority
+prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+ Test Files  40 passed (40)
+      Tests  418 passed | 3 skipped (421)
+== apps/agent
+ Test Files  4 passed (4)
+      Tests  66 passed (66)
+== apps/web
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+== apps/composer
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  app/hosted-build.test.ts > the real call sites send the Phase 0 request bytes > shadcn-v3: streamHostedBuild posts exactly the generation goldens, fresh and refine
+ FAIL  app/hosted-build.test.ts > the flag alone changes nothing: with the flag on and no eligible blocks, the real call sites still send the Phase 0 bytes > shadcn-v3: streamHostedBuild with no block run posts the fresh generatio
+ Test Files  1 failed | 85 passed (86)
+      Tests  2 failed | 1330 passed (1332)
+ ELIFECYCLE  Test failed. See above for more details.
+== packages/block-bench
+ FAIL  live/applicability.test.ts [ live/applicability.test.ts ]
+ FAIL  live/dry-run.test.ts [ live/dry-run.test.ts ]
+ FAIL  live/dry-run.test.ts [ live/dry-run.test.ts ]
+ FAIL  live/per-call-model.test.ts > the positional auth-form cell that stopped the c154548 smoke
+ FAIL  src/bench.test.ts [ src/bench.test.ts ]
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  live/baseline.test.ts > pnpm --filter @dspack-studio/block-bench baseline > writes the record where the owner asked, with only zero-cost requests and no model call
+ FAIL  live/baseline.test.ts > pnpm --filter @dspack-studio/block-bench baseline > writes nothing against a Worker that does not name each call's model, and says why, at no model cost
+ FAIL  live/baseline.test.ts > pnpm --filter @dspack-studio/block-bench baseline > writes nothing when the deployment cannot be read whole, and says why
+ FAIL  live/corpus.test.ts > the frozen 1B corpus > is valid for every packaged reference: at least 20 prompts per loaded block and 20 null prompts, every intent real, every block serving its expected intent, every parity componen
+ FAIL  live/corpus.test.ts > corpus v1 is preserved and v2 is a separate, separately pinned version (ADR-B3 amendment 2) > is valid for every packaged reference, as v1 is
+ FAIL  live/per-call-model.test.ts > the deployed Worker says whether it names each call's model, at no model cost > a hosted run refuses to start against a Worker that does not name each call's model, before any generation reques
+ FAIL  live/run.test.ts > the CLI refuses what would run nothing, or run something other than what was asked > plans the cells before any network call, and exits non-zero on a selection that plans none, creating nothing
+ FAIL  live/run.test.ts > an Ollama run pins the weights it measures > refuses to start when Ollama reports no digest for the model, after asking only for the model list
+ Test Files  7 failed | 12 passed (19)
+      Tests  8 failed | 253 passed | 31 skipped (292)
+ ELIFECYCLE  Test failed. See above for more details.

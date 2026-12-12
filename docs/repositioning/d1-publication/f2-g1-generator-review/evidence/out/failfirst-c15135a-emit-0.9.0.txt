@@ -1,0 +1,238 @@
+
+ RUN  v2.1.9 <scratch>/gen-c15135a
+
+ × src/run/emit-0.10-f2.test.ts > the emitter this package resolves > is 0.10.0 or later, inside the declared range
+   → expected '^0.9.0' to be '^0.10.0' // Object.is equality
+ × src/run/emit-0.10-f2.test.ts > the F2 profile through the complete pipeline (dspack-emit 0.10) > ex.delete-account-confirmation passes with its declared emphasis, gated at the version its messages declare
+   → profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed forms: self.text, self.props.<prop>, sub(<id>|…).<text|label|firstText|subtreeText>, children, synthesized.action); /surface/routes/6/from: route has no valid selectors
+ × src/run/emit-0.10-f2.test.ts > the F2 profile through the complete pipeline (dspack-emit 0.10) > ex.delete-project-confirmation passes with its declared emphasis, gated at the version its messages declare
+   → profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed forms: self.text, self.props.<prop>, sub(<id>|…).<text|label|firstText|subtreeText>, children, synthesized.action); /surface/routes/6/from: route has no valid selectors
+ × src/run/emit-0.10-f2.test.ts > the F2 profile through the complete pipeline (dspack-emit 0.10) > carries each of the six confirm emphases, and a confirm that states none is primary
+   → profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed forms: self.text, self.props.<prop>, sub(<id>|…).<text|label|firstText|subtreeText>, children, synthesized.action); /surface/routes/6/from: route has no valid selectors
+ × src/run/emit-0.10-f2.test.ts > the F2 profile through the complete pipeline (dspack-emit 0.10) > carries each of the six Button variants
+   → profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed forms: self.text, self.props.<prop>, sub(<id>|…).<text|label|firstText|subtreeText>, children, synthesized.action); /surface/routes/6/from: route has no valid selectors
+ ✓ src/run/emit-0.10-f2.test.ts > the F2 profile through the complete pipeline (dspack-emit 0.10) > refuses an emphasis outside the contract's vocabulary, and a binding, at the surface gates; nothing is emitted
+ ✓ src/run/emit-0.10-f2.test.ts > the F2 profile through the complete pipeline (dspack-emit 0.10) > refuses an emphasis stated on the action sub-component
+ × src/run/emit-0.10-f2.test.ts > the F2 profile through the complete pipeline (dspack-emit 0.10) > repairs: a refused answer, then the good one, passes on the second attempt
+   → profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed forms: self.text, self.props.<prop>, sub(<id>|…).<text|label|firstText|subtreeText>, children, synthesized.action); /surface/routes/6/from: route has no valid selectors
+ ✓ src/run/emit-0.10-f2.test.ts > the F2 profile through the complete pipeline (dspack-emit 0.10) > ex.workspace-members-directory is still refused as a declared casualty
+ ✓ src/run/emit-0.10-f2.test.ts > the F2 profile through the complete pipeline (dspack-emit 0.10) > ex.docs-article-trail is still refused as a declared casualty
+ ✓ src/run/emit-0.10-f2.test.ts > the F2 profile through the complete pipeline (dspack-emit 0.10) > ex.usage-help-affordances is still refused as a declared casualty
+ × src/run/emit-0.10-f2.test.ts > the F2 profile through the complete pipeline (dspack-emit 0.10) > every other packaged example passes
+   → profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed forms: self.text, self.props.<prop>, sub(<id>|…).<text|label|firstText|subtreeText>, children, synthesized.action); /surface/routes/6/from: route has no valid selectors
+ × src/run/emit-0.10-f2.test.ts > Spinner at A2UI 1.0 (the F2 pair) > the default run passes: 0.9 messages are instances of the 0.9.1 catalog only
+   → profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed forms: self.text, self.props.<prop>, sub(<id>|…).<text|label|firstText|subtreeText>, children, synthesized.action); /surface/routes/6/from: route has no valid selectors
+ × src/run/emit-0.10-f2.test.ts > Spinner at A2UI 1.0 (the F2 pair) > messages emitted at 1.0 pass as instances of the 1.0 catalog, in the 1.0 form
+   → profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed forms: self.text, self.props.<prop>, sub(<id>|…).<text|label|firstText|subtreeText>, children, synthesized.action); /surface/routes/6/from: route has no valid selectors
+ × src/run/emit-0.10-f2.test.ts > Spinner at A2UI 1.0 (the F2 pair) > a delete confirmation emitted at 1.0 carries its emphasis too
+   → profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed forms: self.text, self.props.<prop>, sub(<id>|…).<text|label|firstText|subtreeText>, children, synthesized.action); /surface/routes/6/from: route has no valid selectors
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/run/emit-0.10-f2.test.ts > the emitter this package resolves > is 0.10.0 or later, inside the declared range
+AssertionError: expected '^0.9.0' to be '^0.10.0' // Object.is equality
+
+Expected: "^0.10.0"
+Received: "^0.9.0"
+
+ ❯ src/run/emit-0.10-f2.test.ts:73:22
+     71|     const declared = (JSON.parse(readFileSync("package.json", "utf8"))…
+     72|       .dependencies["@aestheticfunction/dspack-emit"];
+     73|     expect(declared).toBe("^0.10.0");
+       |                      ^
+     74|     const [major, minor] = installed.split(".").map(Number);
+     75|     expect([major, minor], installed).toEqual([0, 10]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  src/run/emit-0.10-f2.test.ts > the F2 profile through the complete pipeline (dspack-emit 0.10) > ex.delete-account-confirmation passes with its declared emphasis, gated at the version its messages declare
+ProfileParseError: profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed forms: self.text, self.props.<prop>, sub(<id>|…).<text|label|firstText|subtreeText>, children, synthesized.action); /surface/routes/6/from: route has no valid selectors
+ ❯ parseSurfaceV2 node_modules/@aestheticfunction/dspack-emit/dist/transform/parse-v2.js:477:15
+ ❯ surfaceModelOf node_modules/@aestheticfunction/dspack-emit/dist/transform/desugar.js:15:34
+ ❯ node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:1091:42
+ ❯ SurfaceEmitter.emitChildren node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:1089:41
+ ❯ SurfaceEmitter.emitNode node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:283:18
+ ❯ Module.emitSurface node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:52:19
+ ❯ Module.runPipeline src/run/orchestrator.ts:299:20
+    297|       let emission: EmitSurfaceResult;
+    298|       try {
+    299|         emission = emitSurface(surface, doc, {
+       |                    ^
+    300|           ...(options.emitProfile ? { profile: options.emitProfile } :…
+    301|           ...(options.a2uiMessageVersion ? { a2uiVersion: options.a2ui…
+ ❯ src/run/emit-0.10-f2.test.ts:82:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { path: '/surface/routes/6/from/0', message: '\'sub(alert-dialog-trigger).label.props.variant\' is not a selector (closed forms: self.text, self.props.<prop>, sub(<id>|…).<text|label|firstText|subtreeText>, children, synthesized.action)' }, { path: '/surface/routes/6/from', message: 'route has no valid selectors' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  src/run/emit-0.10-f2.test.ts > the F2 profile through the complete pipeline (dspack-emit 0.10) > ex.delete-project-confirmation passes with its declared emphasis, gated at the version its messages declare
+ProfileParseError: profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed forms: self.text, self.props.<prop>, sub(<id>|…).<text|label|firstText|subtreeText>, children, synthesized.action); /surface/routes/6/from: route has no valid selectors
+ ❯ parseSurfaceV2 node_modules/@aestheticfunction/dspack-emit/dist/transform/parse-v2.js:477:15
+ ❯ surfaceModelOf node_modules/@aestheticfunction/dspack-emit/dist/transform/desugar.js:15:34
+ ❯ visit node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:1220:44
+ ❯ dissolve node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:1318:17
+ ❯ visit node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:1242:17
+ ❯ SurfaceEmitter.rewriteChildren node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:1345:13
+ ❯ SurfaceEmitter.emitChildren node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:1094:20
+ ❯ SurfaceEmitter.emitNode node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:283:18
+ ❯ Module.emitSurface node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:52:19
+ ❯ Module.runPipeline src/run/orchestrator.ts:299:20
+    297|       let emission: EmitSurfaceResult;
+    298|       try {
+    299|         emission = emitSurface(surface, doc, {
+       |                    ^
+    300|           ...(options.emitProfile ? { profile: options.emitProfile } :…
+    301|           ...(options.a2uiMessageVersion ? { a2uiVersion: options.a2ui…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { path: '/surface/routes/6/from/0', message: '\'sub(alert-dialog-trigger).label.props.variant\' is not a selector (closed forms: self.text, self.props.<prop>, sub(<id>|…).<text|label|firstText|subtreeText>, children, synthesized.action)' }, { path: '/surface/routes/6/from', message: 'route has no valid selectors' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  src/run/emit-0.10-f2.test.ts > the F2 profile through the complete pipeline (dspack-emit 0.10) > carries each of the six confirm emphases, and a confirm that states none is primary
+ProfileParseError: profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed forms: self.text, self.props.<prop>, sub(<id>|…).<text|label|firstText|subtreeText>, children, synthesized.action); /surface/routes/6/from: route has no valid selectors
+ ❯ parseSurfaceV2 node_modules/@aestheticfunction/dspack-emit/dist/transform/parse-v2.js:477:15
+ ❯ surfaceModelOf node_modules/@aestheticfunction/dspack-emit/dist/transform/desugar.js:15:34
+ ❯ node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:1091:42
+ ❯ SurfaceEmitter.emitChildren node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:1089:41
+ ❯ SurfaceEmitter.emitNode node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:283:18
+ ❯ Module.emitSurface node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:52:19
+ ❯ Module.runPipeline src/run/orchestrator.ts:299:20
+    297|       let emission: EmitSurfaceResult;
+    298|       try {
+    299|         emission = emitSurface(surface, doc, {
+       |                    ^
+    300|           ...(options.emitProfile ? { profile: options.emitProfile } :…
+    301|           ...(options.a2uiMessageVersion ? { a2uiVersion: options.a2ui…
+ ❯ src/run/emit-0.10-f2.test.ts:99:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { path: '/surface/routes/6/from/0', message: '\'sub(alert-dialog-trigger).label.props.variant\' is not a selector (closed forms: self.text, self.props.<prop>, sub(<id>|…).<text|label|firstText|subtreeText>, children, synthesized.action)' }, { path: '/surface/routes/6/from', message: 'route has no valid selectors' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  src/run/emit-0.10-f2.test.ts > the F2 profile through the complete pipeline (dspack-emit 0.10) > carries each of the six Button variants
+ProfileParseError: profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed forms: self.text, self.props.<prop>, sub(<id>|…).<text|label|firstText|subtreeText>, children, synthesized.action); /surface/routes/6/from: route has no valid selectors
+ ❯ parseSurfaceV2 node_modules/@aestheticfunction/dspack-emit/dist/transform/parse-v2.js:477:15
+ ❯ surfaceModelOf node_modules/@aestheticfunction/dspack-emit/dist/transform/desugar.js:15:34
+ ❯ SurfaceEmitter.refuseCatalogInvalid node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:638:18
+ ❯ Module.emitSurface node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:57:13
+ ❯ Module.runPipeline src/run/orchestrator.ts:299:20
+    297|       let emission: EmitSurfaceResult;
+    298|       try {
+    299|         emission = emitSurface(surface, doc, {
+       |                    ^
+    300|           ...(options.emitProfile ? { profile: options.emitProfile } :…
+    301|           ...(options.a2uiMessageVersion ? { a2uiVersion: options.a2ui…
+ ❯ src/run/emit-0.10-f2.test.ts:114:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { path: '/surface/routes/6/from/0', message: '\'sub(alert-dialog-trigger).label.props.variant\' is not a selector (closed forms: self.text, self.props.<prop>, sub(<id>|…).<text|label|firstText|subtreeText>, children, synthesized.action)' }, { path: '/surface/routes/6/from', message: 'route has no valid selectors' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  src/run/emit-0.10-f2.test.ts > the F2 profile through the complete pipeline (dspack-emit 0.10) > repairs: a refused answer, then the good one, passes on the second attempt
+ProfileParseError: profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed forms: self.text, self.props.<prop>, sub(<id>|…).<text|label|firstText|subtreeText>, children, synthesized.action); /surface/routes/6/from: route has no valid selectors
+ ❯ parseSurfaceV2 node_modules/@aestheticfunction/dspack-emit/dist/transform/parse-v2.js:477:15
+ ❯ surfaceModelOf node_modules/@aestheticfunction/dspack-emit/dist/transform/desugar.js:15:34
+ ❯ node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:1091:42
+ ❯ SurfaceEmitter.emitChildren node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:1089:41
+ ❯ SurfaceEmitter.emitNode node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:283:18
+ ❯ Module.emitSurface node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:52:19
+ ❯ Module.runPipeline src/run/orchestrator.ts:299:20
+    297|       let emission: EmitSurfaceResult;
+    298|       try {
+    299|         emission = emitSurface(surface, doc, {
+       |                    ^
+    300|           ...(options.emitProfile ? { profile: options.emitProfile } :…
+    301|           ...(options.a2uiMessageVersion ? { a2uiVersion: options.a2ui…
+ ❯ src/run/emit-0.10-f2.test.ts:148:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { path: '/surface/routes/6/from/0', message: '\'sub(alert-dialog-trigger).label.props.variant\' is not a selector (closed forms: self.text, self.props.<prop>, sub(<id>|…).<text|label|firstText|subtreeText>, children, synthesized.action)' }, { path: '/surface/routes/6/from', message: 'route has no valid selectors' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  src/run/emit-0.10-f2.test.ts > the F2 profile through the complete pipeline (dspack-emit 0.10) > every other packaged example passes
+ProfileParseError: profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed forms: self.text, self.props.<prop>, sub(<id>|…).<text|label|firstText|subtreeText>, children, synthesized.action); /surface/routes/6/from: route has no valid selectors
+ ❯ parseSurfaceV2 node_modules/@aestheticfunction/dspack-emit/dist/transform/parse-v2.js:477:15
+ ❯ surfaceModelOf node_modules/@aestheticfunction/dspack-emit/dist/transform/desugar.js:15:34
+ ❯ node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:1091:42
+ ❯ SurfaceEmitter.emitChildren node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:1089:41
+ ❯ SurfaceEmitter.emitNode node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:283:18
+ ❯ Module.emitSurface node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:52:19
+ ❯ Module.runPipeline src/run/orchestrator.ts:299:20
+    297|       let emission: EmitSurfaceResult;
+    298|       try {
+    299|         emission = emitSurface(surface, doc, {
+       |                    ^
+    300|           ...(options.emitProfile ? { profile: options.emitProfile } :…
+    301|           ...(options.a2uiMessageVersion ? { a2uiVersion: options.a2ui…
+ ❯ src/run/emit-0.10-f2.test.ts:165:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { path: '/surface/routes/6/from/0', message: '\'sub(alert-dialog-trigger).label.props.variant\' is not a selector (closed forms: self.text, self.props.<prop>, sub(<id>|…).<text|label|firstText|subtreeText>, children, synthesized.action)' }, { path: '/surface/routes/6/from', message: 'route has no valid selectors' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  src/run/emit-0.10-f2.test.ts > Spinner at A2UI 1.0 (the F2 pair) > the default run passes: 0.9 messages are instances of the 0.9.1 catalog only
+ProfileParseError: profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed forms: self.text, self.props.<prop>, sub(<id>|…).<text|label|firstText|subtreeText>, children, synthesized.action); /surface/routes/6/from: route has no valid selectors
+ ❯ parseSurfaceV2 node_modules/@aestheticfunction/dspack-emit/dist/transform/parse-v2.js:477:15
+ ❯ surfaceModelOf node_modules/@aestheticfunction/dspack-emit/dist/transform/desugar.js:15:34
+ ❯ SurfaceEmitter.refuseCatalogInvalid node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:638:18
+ ❯ Module.emitSurface node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:57:13
+ ❯ Module.runPipeline src/run/orchestrator.ts:299:20
+    297|       let emission: EmitSurfaceResult;
+    298|       try {
+    299|         emission = emitSurface(surface, doc, {
+       |                    ^
+    300|           ...(options.emitProfile ? { profile: options.emitProfile } :…
+    301|           ...(options.a2uiMessageVersion ? { a2uiVersion: options.a2ui…
+ ❯ src/run/emit-0.10-f2.test.ts:176:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { path: '/surface/routes/6/from/0', message: '\'sub(alert-dialog-trigger).label.props.variant\' is not a selector (closed forms: self.text, self.props.<prop>, sub(<id>|…).<text|label|firstText|subtreeText>, children, synthesized.action)' }, { path: '/surface/routes/6/from', message: 'route has no valid selectors' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  src/run/emit-0.10-f2.test.ts > Spinner at A2UI 1.0 (the F2 pair) > messages emitted at 1.0 pass as instances of the 1.0 catalog, in the 1.0 form
+ProfileParseError: profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed forms: self.text, self.props.<prop>, sub(<id>|…).<text|label|firstText|subtreeText>, children, synthesized.action); /surface/routes/6/from: route has no valid selectors
+ ❯ parseSurfaceV2 node_modules/@aestheticfunction/dspack-emit/dist/transform/parse-v2.js:477:15
+ ❯ surfaceModelOf node_modules/@aestheticfunction/dspack-emit/dist/transform/desugar.js:15:34
+ ❯ SurfaceEmitter.refuseCatalogInvalid node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:638:18
+ ❯ Module.emitSurface node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:57:13
+ ❯ Module.runPipeline src/run/orchestrator.ts:299:20
+    297|       let emission: EmitSurfaceResult;
+    298|       try {
+    299|         emission = emitSurface(surface, doc, {
+       |                    ^
+    300|           ...(options.emitProfile ? { profile: options.emitProfile } :…
+    301|           ...(options.a2uiMessageVersion ? { a2uiVersion: options.a2ui…
+ ❯ src/run/emit-0.10-f2.test.ts:188:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { path: '/surface/routes/6/from/0', message: '\'sub(alert-dialog-trigger).label.props.variant\' is not a selector (closed forms: self.text, self.props.<prop>, sub(<id>|…).<text|label|firstText|subtreeText>, children, synthesized.action)' }, { path: '/surface/routes/6/from', message: 'route has no valid selectors' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  src/run/emit-0.10-f2.test.ts > Spinner at A2UI 1.0 (the F2 pair) > a delete confirmation emitted at 1.0 carries its emphasis too
+ProfileParseError: profile v2 surface syntax is invalid (2 issues): /surface/routes/6/from/0: 'sub(alert-dialog-trigger).label.props.variant' is not a selector (closed forms: self.text, self.props.<prop>, sub(<id>|…).<text|label|firstText|subtreeText>, children, synthesized.action); /surface/routes/6/from: route has no valid selectors
+ ❯ parseSurfaceV2 node_modules/@aestheticfunction/dspack-emit/dist/transform/parse-v2.js:477:15
+ ❯ surfaceModelOf node_modules/@aestheticfunction/dspack-emit/dist/transform/desugar.js:15:34
+ ❯ node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:1091:42
+ ❯ SurfaceEmitter.emitChildren node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:1089:41
+ ❯ SurfaceEmitter.emitNode node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:283:18
+ ❯ Module.emitSurface node_modules/@aestheticfunction/dspack-emit/dist/targets/a2ui/surface.js:52:19
+ ❯ Module.runPipeline src/run/orchestrator.ts:299:20
+    297|       let emission: EmitSurfaceResult;
+    298|       try {
+    299|         emission = emitSurface(surface, doc, {
+       |                    ^
+    300|           ...(options.emitProfile ? { profile: options.emitProfile } :…
+    301|           ...(options.a2uiMessageVersion ? { a2uiVersion: options.a2ui…
+ ❯ src/run/emit-0.10-f2.test.ts:202:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { path: '/surface/routes/6/from/0', message: '\'sub(alert-dialog-trigger).label.props.variant\' is not a selector (closed forms: self.text, self.props.<prop>, sub(<id>|…).<text|label|firstText|subtreeText>, children, synthesized.action)' }, { path: '/surface/routes/6/from', message: 'route has no valid selectors' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 5 passed (15)
+   Start at  15:45:45
+   Duration  471ms (transform 128ms, setup 0ms, collect 218ms, tests 97ms, environment 0ms, prepare 33ms)
+
+exit 1

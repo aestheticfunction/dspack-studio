@@ -1,0 +1,27 @@
+# default artifact: S2 (c1723ae + packed generator 0.7.1) against S3 (c1723ae as committed, generator 0.5.0); specs composer-f2-buttons, composer-layer-order
+identical failure detail (13 lines): [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a card, canvas dark: a 2px ring, 2px off the button, 3:1 against the gap and the surface
+identical failure detail (13 lines): [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a card, canvas light: a 2px ring, 2px off the button, 3:1 against the gap and the surface
+identical failure detail (13 lines): [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a dialog, canvas dark: a 2px ring, 2px off the button, 3:1 against the gap and the surface
+identical failure detail (13 lines): [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a dialog, canvas light: a 2px ring, 2px off the button, 3:1 against the gap and the surface
+identical failure detail (13 lines): [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a page, canvas dark: a 2px ring, 2px off the button, 3:1 against the gap and the surface
+identical failure detail (13 lines): [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a page, canvas light: a 2px ring, 2px off the button, 3:1 against the gap and the surface
+identical failure detail (13 lines): [composer-product] › e2e/composer-f2-buttons.spec.ts:267:3 › hover, canvas light: each of the six answers the pointer, and its label still reads
+identical failure detail (12 lines): [composer-product] › e2e/composer-f2-buttons.spec.ts:282:3 › shipped confirmations, canvas dark: the delete triggers and confirms are destructive, Cancel is outlined, and all read
+identical failure detail (12 lines): [composer-product] › e2e/composer-f2-buttons.spec.ts:310:3 › shipped triggers and buttons, canvas dark: Invite people is the primary; Download invoice is outlined and Start a return secondary
+identical failure detail (15 lines): [composer-product] › e2e/composer-layer-order.spec.ts:40:1 › shadcn/ui's utilities draw a text field, a button, a card and its heading as shadcn/ui specifies
+
+10 failing tests in either log; 10 with identical failure detail, 0 not
+
+# experimental artifact: composer-v6c (and the F2 experimental button spec)
+identical failure detail (67 lines): [composer-experimental] › e2e/composer-v6c.spec.ts:518:5 › V6c: older pages and the frame › axe passes on every view in dark (criterion 26)
+identical failure detail (67 lines): [composer-experimental] › e2e/composer-v6c.spec.ts:518:5 › V6c: older pages and the frame › axe passes on every view in light (criterion 26)
+
+2 failing tests in either log; 2 with identical failure detail, 0 not
+
+# S3 summaries
+s3-pw-smoke.log:  10 failed
+s3-pw-smoke.log:  24 passed (40.3s)
+s3-pw-smoke.log:exit 1
+s3-pw-exp.log:  2 failed
+s3-pw-exp.log:  34 passed (1.2m)
+s3-pw-exp.log:exit 1

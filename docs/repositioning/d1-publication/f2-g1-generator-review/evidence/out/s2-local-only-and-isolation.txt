@@ -1,0 +1,18 @@
+S2 = Studio c1723ae + packed generator 0.7.1 candidate
+--- node apps/composer/scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 98 markers
+exit 0
+--- node apps/composer/scripts/check-experimental-deploy.mjs --local-artifact
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+exit 0
+--- artifacts
+out: 30 files, 3815494 bytes
+out-experimental: 57 files, 5475244 bytes
+out-local: 57 files, 5573596 bytes
+--- local-only suite (zz-local.config.ts = playwright.composer-local.config.ts + executablePath)
+  59 passed (3.7m)
+exit 0
+     12 e2e/composer-local-agents.spec.ts
+      1 e2e/composer-local-d13a.spec.ts
+      3 e2e/composer-local-v6d.spec.ts
+     43 e2e/composer-local.spec.ts

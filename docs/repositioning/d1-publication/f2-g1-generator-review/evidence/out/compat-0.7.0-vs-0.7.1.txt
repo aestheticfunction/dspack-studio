@@ -1,0 +1,32 @@
+A: generator 0.7.0 over emitter 0.9.0
+B: generator 0.7.1 over emitter 0.10.0
+
+== astryx (main) (profile: A loads; B loads)
+   compiled context (system, schema, few-shot) per intent: 0 of 6 differ
+   lint reports (examples and perturbations): 0 of 36 differ
+   scenario runs: 66
+   model requests differ: 0; event type sequences differ: 0; event contents differ: 0; repair messages differ: 0
+   exit codes differ: 0; outcome or thrown error differs: 0; emitted messages differ: 0; audit reports differ: 0
+
+== shadcn-v3 (main) (profile: A loads; B loads)
+   compiled context (system, schema, few-shot) per intent: 0 of 11 differ
+   lint reports (examples and perturbations): 0 of 84 differ
+   scenario runs: 154
+   model requests differ: 0; event type sequences differ: 0; event contents differ: 0; repair messages differ: 0
+   exit codes differ: 0; outcome or thrown error differs: 0; emitted messages differ: 0; audit reports differ: 0
+
+== shadcn-v3 (F2) (profile: A refused at load: ProfileLoadError; B loads)
+   compiled context (system, schema, few-shot) per intent: 0 of 11 differ
+   lint reports (examples and perturbations): 0 of 84 differ
+   scenario runs: 154
+   model requests differ: 0; event type sequences differ: 66; event contents differ: 66; repair messages differ: 0
+   exit codes differ: 66; outcome or thrown error differs: 66; emitted messages differ: 66; audit reports differ: 66
+      outcome  11x  fresh, A2UI 0.9.1 catalog only: thrown ProfileParseError -> passed
+      outcome  11x  fresh, A2UI 1.0 catalog only: thrown ProfileParseError -> passed
+      outcome  11x  fresh, messages at 1.0: thrown ProfileParseError -> passed
+      outcome  11x  fresh: thrown ProfileParseError -> passed
+      outcome  11x  refinement: thrown ProfileParseError -> passed
+      outcome  11x  repaired on the second attempt: thrown ProfileParseError -> passed
+      report   66x  report
+      messages differ for: ex.delete-account-confirmation, ex.delete-project-confirmation, ex.support-ticket-queue, ex.expense-report-form, ex.notification-preferences, ex.order-detail-summary, ex.invite-teammates-dialog, ex.project-workspace-panels, ex.customer-context-sheet, ex.import-run-status, ex.orders-table-loading
+

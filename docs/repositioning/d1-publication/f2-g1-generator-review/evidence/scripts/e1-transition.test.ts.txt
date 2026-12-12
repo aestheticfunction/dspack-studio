@@ -1,0 +1,72 @@
+/**
+ * R24 (scratch, never committed): what moving the lint pin and the emitter to the candidate's toolchain does to
+ * approvals and prepared gates, through composer-core's own governance code, from BOTH earlier toolchains.
+ */
+import { describe, expect, it } from "vitest";
+import { createGovernor, prepareGates } from "./governance";
+import { createHost, recheck } from "./host";
+import { approvalRecord, approvalStatus } from "./versions";
+import { compositions, contract, datasets, lint, profileJson, TOOLCHAIN } from "./spike/fixtures";
+
+const TC = {
+  main: { lint: "0.5.0", emit: "0.9.0" },
+  emitterOnly: { lint: "0.5.0", emit: "0.10.0" },
+  candidate: { lint: "0.7.1", emit: "0.10.0" },
+} as const;
+const governor = (toolchain: { lint: string; emit: string }, extra: object = {}) =>
+  createGovernor({ contract: contract(), profileJson: profileJson(), lintSurface: lint, toolchain, ...extra } as never);
+
+describe("R24: main and the emitter-only checkpoint, to the candidate's toolchain", () => {
+  it("the installed toolchain here is the candidate's", () => expect(TOOLCHAIN).toEqual(TC.candidate));
+
+  for (const from of ["main", "emitterOnly"] as const) {
+    it(`an approval made under ${from} needs a re-check under the candidate, is not shown until then, and nothing else changed`, async () => {
+      const [g0, g1] = [await governor(TC[from]), await governor(TC.candidate)];
+      expect(g1.contractSha256).toBe(g0.contractSha256);
+      expect(g1.profileSha256).toBe(g0.profileSha256);
+      expect(g1.toolchainSha256).not.toBe(g0.toolchainSha256);
+      const cs = await compositions();
+      const ds = datasets();
+      const host = await createHost({ governor: g0, compositions: Object.values(cs) });
+      const records = [];
+      for (const c of Object.values(cs)) {
+        const approval = (await recheck(g0, c)).approval!;
+        host.approve(c.id, approval);
+        records.push([c, approvalRecord(approval)] as const);
+      }
+      expect((await host.show("hotel-results", { data: ds.three })).ok).toBe(true);
+      host.setGovernor(g1);
+      expect(await host.show("hotel-results", { data: ds.three })).toMatchObject({ ok: false, refusal: { stage: "needs-recheck" } });
+      for (const [c, record] of records) {
+        expect(await approvalStatus(record, g0, c)).toEqual({ status: "current" });
+        expect(await approvalStatus(record, g1, c)).toEqual({ status: "needs-recheck", changed: ["toolchain"] });
+        const again = await recheck(g1, c);
+        expect(again.ok).toBe(true);
+        expect(again.approval!.pins.toolchainSha256).toBe(g1.toolchainSha256);
+        // The old approval object itself is not accepted by the host under the new governor.
+      }
+      console.log(JSON.stringify({ from, before: g0.toolchainSha256, after: g1.toolchainSha256, compositions: records.map(([c]) => c.id) }));
+    });
+
+    it(`an approval object made under ${from} is refused by a host on the candidate's governor`, async () => {
+      const [g0, g1] = [await governor(TC[from]), await governor(TC.candidate)];
+      const cs = await compositions();
+      const c = cs["hotel-results"] ?? Object.values(cs)[0]!;
+      const old = (await recheck(g0, c)).approval!;
+      const host = await createHost({ governor: g1, compositions: Object.values(cs) });
+      let accepted = true;
+      try { const r = host.approve(c.id, old) as unknown; if (r && typeof r === "object" && "ok" in (r as object) && !(r as { ok: boolean }).ok) accepted = false; } catch { accepted = false; }
+      const shown = await host.show(c.id, { data: datasets().three });
+      console.log(JSON.stringify({ from, approveAccepted: accepted, shown: shown.ok, refusal: (shown as { refusal?: { stage?: string } }).refusal?.stage ?? null }));
+      expect(shown.ok).toBe(false);
+    });
+
+    it(`gates prepared under ${from} are refused by a governor on the candidate's toolchain, and the reverse`, async () => {
+      const old = await prepareGates({ contract: contract(), profileJson: profileJson(), toolchain: TC[from] });
+      const fresh = await prepareGates({ contract: contract(), profileJson: profileJson(), toolchain: TC.candidate });
+      await expect(governor(TC.candidate, { gates: old })).rejects.toThrow(/another toolchain/);
+      await expect(governor(TC[from], { gates: fresh })).rejects.toThrow(/another toolchain/);
+      await expect(governor(TC.candidate, { gates: fresh })).resolves.toBeDefined();
+    });
+  }
+});

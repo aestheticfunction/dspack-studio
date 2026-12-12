@@ -1,0 +1,82 @@
+# Fixtures: generator fixtures/f2 against Studio c1723ae copies
+00a471319bdc1eaeaa9408249372f2154c3c2c75298f9f215de85d1121f66ed6  dspack-gen/fixtures/f2/shadcn-v3.dspack.json
+cded4ea5e782428bcb6ea47ddbf126d0b0234c14ba3c701caf854d42ea53aec4  dspack-gen/fixtures/f2/shadcn-v3.profile.json
+00a471319bdc1eaeaa9408249372f2154c3c2c75298f9f215de85d1121f66ed6  packages/contracts/shadcn-v3.dspack.json
+cded4ea5e782428bcb6ea47ddbf126d0b0234c14ba3c701caf854d42ea53aec4  packages/contracts/shadcn-v3.profile.json
+other copies of the contract/profile in Studio (name, sha256):
+   00675f3bbe788964…  apps/composer/shadcn-v3-project/project.json
+   00a471319bdc1eae…  apps/composer/shadcn-v3-project/shadcn-ui.dspack.json
+   cded4ea5e782428b…  apps/composer/shadcn-v3-project/shadcn-v3.profile.json
+   00a471319bdc1eae…  packages/contracts/shadcn-v3.dspack.json
+   cded4ea5e782428b…  packages/contracts/shadcn-v3.profile.json
+
+# Patch-version precedent in the generator's changelog (headings)
+1:## 0.7.1 — unreleased
+19:## 0.7.0 — 2026-11-29
+34:## 0.6.0 — unreleased
+48:## 0.5.0 — 2026-08-11
+58:## 0.4.0
+78:## 0.3.2
+85:## 0.3.1
+89:## 0.3.0
+95:## 0.2.2
+99:## 0.2.1
+103:## 0.2.0
+124:## 0.1.3 — export seams for stream consumers and adapter hosts
+143:## 0.1.2 — contract-declared required props reach the grammar
+157:## 0.1.1 — generation-schema grammar alignment
+
+85:## 0.3.1
+86-
+87-- dspack-emit peer range admits `^0.6.0`.
+88-
+89-## 0.3.0
+90-
+91-- **S2 sub-component containment** (spec v0.4 §5.1): a sub-declared id may
+
+# block-bench: tracked files changed by the scratch move and regeneration (S2), and (S1)
+ M packages/block-bench/RESULTS.md
+ M packages/block-bench/package.json
+ M packages/block-bench/results.json
+--
+ M packages/block-bench/package.json
+ M packages/block-bench/results.json
+
+# block-bench: tracked files by top-level folder at c1723ae (live-run evidence is under live/)
+         1 RESULTS.md
+         6 goldens
+        51 live
+         1 package.json
+         1 results.json
+         4 src
+         1 tsconfig.json
+   live/      1 .gitignore
+   live/      1 README.md
+   live/      1 applicability.test.ts
+   live/      1 applicability.ts
+   live/      1 arms.test.ts
+   live/      1 arms.ts
+   live/      1 baseline.test.ts
+   live/      1 baseline.ts
+   live/      4 corpora
+   live/      1 corpus.test.ts
+   live/      1 corpus.ts
+   live/      1 cost.test.ts
+   live/      1 cost.ts
+   live/      1 dry-run.test.ts
+   live/      1 evaluate.ts
+   live/      1 hosted.test.ts
+   live/      1 identity.ts
+   live/      1 integrity.test.ts
+   live/      1 integrity.ts
+   live/      1 ledger.test.ts
+   live/      1 methodology.test.ts
+   live/      1 metrics.test.ts
+   live/      1 metrics.ts
+   live/      1 ollama.test.ts
+   live/      1 operation.test.ts
+   live/      1 operation.ts
+   live/      1 pacing.test.ts
+   live/      1 pacing.ts
+   live/      1 parity.test.ts
+   live/      1 parity.ts
