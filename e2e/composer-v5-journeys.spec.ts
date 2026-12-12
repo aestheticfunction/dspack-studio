@@ -565,11 +565,11 @@ const WALK: SeedFlow = {
 };
 
 /** The fixture's screens and a journey to walk (WALK unless given), opened on its first step in Edit. */
-async function walkProject(page: Page, name: string, size = { width: 1440, height: 900 }, walk: SeedFlow = WALK) {
+async function walkProject(page: Page, name: string, size = { width: 1440, height: 900 }, walk: SeedFlow = WALK, screens = SCREENS()) {
   await page.setViewportSize(size);
   await start(page);
   const id = await newProject(page, name);
-  await seed(page, id, { screens: SCREENS(), flows: [walk] });
+  await seed(page, id, { screens, flows: [walk] });
   if (size.width >= 900 && (await page.getByTestId("bw-toggle-list").getAttribute("aria-expanded")) !== "true") await page.getByTestId("bw-toggle-list").click();
   if (size.width < 900) await page.getByTestId("bw-toggle-list").click();
   await page.getByTestId(`bw-journey-${walk.id}`).click();
@@ -1026,7 +1026,29 @@ const INVITE: SeedFlow = {
     { id: "notify", title: "Notification settings", surfaceId: "ex.kept-notify" },
   ],
 };
-const invitation = (page: Page) => {
+/**
+ * Since S1 (the F2 review) a dialog's actions take a line each when the dialog cannot hold them side by side, so the
+ * shipped invitation dialog fits its frame even at 300 px. A copy whose send action has a longer label (222 px) is still
+ * wider than its frame there, by 26 px, while the button itself fits the frame: shadcn/ui's Button keeps its label on
+ * one line.
+ */
+const LONG_SEND = "Send invitations to everyone";
+const INVITE_WIDE: SeedFlow = {
+  ...INVITE,
+  id: "flow.invite-wide",
+  steps: [{ ...INVITE.steps[0]!, surfaceId: "ex.kept-invite-wide", advanceOn: ["send_invitations_to_everyone"] }, INVITE.steps[1]!],
+};
+function wideInvite() {
+  const s = screen("ex.invite-teammates-dialog", "ex.kept-invite-wide", "Invite a teammate") as any;
+  const swap = (n: any): void => {
+    if (n.component === "button" && n.text === "Send invitations") n.text = LONG_SEND;
+    for (const c of n.children ?? []) swap(c);
+  };
+  swap(s.surface.root);
+  return s;
+}
+
+const invitation = (page: Page, send = "Send invitations") => {
   const board = walkBoard(page);
   const dialog = board.getByRole("dialog", { name: "Invite people to Northwind" });
   return {
@@ -1036,7 +1058,7 @@ const invitation = (page: Page) => {
     dialog,
     role: dialog.getByRole("combobox", { name: "Role" }),
     cancel: dialog.getByRole("button", { name: "Cancel", exact: true }),
-    send: dialog.getByRole("button", { name: "Send invitations", exact: true }),
+    send: dialog.getByRole("button", { name: send, exact: true }),
   };
 };
 
@@ -1171,12 +1193,13 @@ test.describe("The V5 review's integration checks: the invitation dialog (#178) 
     await page.getByTestId("bw-mode-walk").click();
     const d = invitation(page);
     await expect(d.dialog).toBeVisible();
-    // The dialog's actions make it wider than the frame's content box: it runs into the frame's padding (on this
-    // machine, a pixel past it, so the frame scrolls). Either way the frame contains it and says so consistently.
+    // Before S1 the dialog's two actions side by side made it wider than the frame's content box, into the frame's
+    // padding and a pixel past it. Its actions now take a line each, so it fits the content box. Either way the frame
+    // contains it and says so consistently.
     expect(await d.frame.evaluate((f) => {
       const panel = f.querySelector('[role="dialog"]')!.getBoundingClientRect().width;
       const s = getComputedStyle(f);
-      return panel > f.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+      return panel <= f.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) + 0.5;
     })).toBe(true);
     await frameAgrees(d.frame);
     expect(await noSideways(page)).toBe(true);
@@ -1195,9 +1218,9 @@ test.describe("The V5 review's integration checks: the invitation dialog (#178) 
   });
 
   test("300 px: the dialog is clearly wider than its frame, which scrolls as a named region; Cancel ends the overflow, the opener brings it back", async ({ page }) => {
-    await walkProject(page, "Dialog 300", { width: 300, height: 720 }, INVITE);
+    await walkProject(page, "Dialog 300", { width: 300, height: 720 }, INVITE_WIDE, [...SCREENS(), wideInvite()]);
     await page.getByTestId("bw-mode-walk").click();
-    const d = invitation(page);
+    const d = invitation(page, LONG_SEND);
     await expect(d.dialog).toBeVisible();
     await frameAgrees(d.frame, true);
     await expect(d.frame).toHaveAccessibleName("Invite a teammate canvas");

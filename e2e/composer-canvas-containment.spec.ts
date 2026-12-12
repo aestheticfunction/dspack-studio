@@ -8,6 +8,7 @@
  * The default build's two canvases: Preview's (`data-project-canvas="composer"`) and Build's result
  * (`data-project-canvas="build"`). See docs/repositioning/d1-publication/f1/F1.md.
  */
+import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { newProject, scriptedBuild } from "./support/composer-browser";
 
@@ -15,8 +16,12 @@ import { newProject, scriptedBuild } from "./support/composer-browser";
 test.describe.configure({ timeout: 120_000 });
 
 const PREVIEW = '[data-project-canvas="composer"]';
-/** The three shadcn/ui reference surfaces wider than the canvas at 390 px (F1's measurements). */
-const WIDE = ["ex.delete-project-confirmation", "ex.expense-report-form", "ex.order-detail-summary"] as const;
+/**
+ * The shadcn/ui reference surfaces wider than the canvas at 390 px. F1 measured three; since S1 (the F2 review) the
+ * project-deletion confirmation's actions take a line each when its dialog cannot hold them side by side, so it fits,
+ * and the guard below now checks it as a surface that fits.
+ */
+const WIDE = ["ex.expense-report-form", "ex.order-detail-summary"] as const;
 
 async function preview(page: Page, source: "shadcn" | "astryx", width: number) {
   await page.setViewportSize({ width, height: 844 });
@@ -33,6 +38,29 @@ async function show(page: Page, surface: string) {
   // The surface is drawn once the frame holds more than its own wrapper.
   await expect.poll(() => frame.evaluate((f) => f.querySelectorAll("*").length)).toBeGreaterThan(5);
   return frame;
+}
+
+/** A project holding a copy of the project-deletion example whose dialog actions have longer labels, at 390 px. */
+async function importRelabelled(page: Page) {
+  const dir = new URL("../apps/composer/shadcn-v3-project/", import.meta.url);
+  const contract = JSON.parse(readFileSync(new URL("shadcn-ui.dspack.json", dir), "utf8")) as Record<string, any>;
+  const profile = JSON.parse(readFileSync(new URL("shadcn-v3.profile.json", dir), "utf8")) as Record<string, unknown>;
+  const copy = JSON.parse(JSON.stringify(contract.examples.find((e: any) => e.id === "ex.delete-project-confirmation")));
+  copy.id = "ex.long-labels";
+  copy.name = "Longer labels";
+  const swap = (n: any): void => {
+    if (n.component === "alert-dialog-cancel") n.text = "Keep this project for now";
+    if (n.component === "alert-dialog-action") n.text = "Delete the project and every deploy";
+    for (const c of n.children ?? []) swap(c);
+  };
+  swap(copy.surface.root);
+  contract.examples = [...contract.examples, copy];
+  const project = { composerProjectExport: "0.1", exportedAt: new Date(0).toISOString(), name: "Longer labels", description: "Containment", previewRegistry: "shadcn", contract, profile };
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByTestId("nav-projects").click();
+  await page.getByTestId("import-project-input").setInputFiles({ name: "long.composerproject.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(project), "utf8") });
+  await expect(page.getByTestId("project-context")).toContainText("Longer labels");
 }
 
 /** How far the page and the frame each overflow sideways, how far the frame overflows downwards (a frame that scrolls
@@ -74,11 +102,19 @@ test("all of a wide surface stays reachable: scrolled to its end, the canvas sho
 });
 
 test("tabbing to a control that reaches past the canvas's edge shows all of it, by scrolling the canvas alone", async ({ page }) => {
-  await preview(page, "shadcn", 390);
-  const frame = await show(page, "ex.delete-project-confirmation");
-  await frame.getByRole("button", { name: "Keep project" }).focus();
-  // At rest the confirming button reaches past the frame's edge: part of it shows, the rest is clipped.
-  const confirm = frame.getByRole("button", { name: "Delete project and all data" });
+  // No shipped surface has this any more: since S1 the project-deletion confirmation fits at 390 px, and the expense
+  // form's buttons are each wider than the canvas, so no scroll can show one whole. A copy of the project-deletion
+  // example with longer action labels does: its dialog is as wide as its longest label, and the card's two buttons
+  // above it, stacked at that width, reach past the canvas's edge while each is narrower than the canvas.
+  await importRelabelled(page);
+  await page.getByTestId("nav-preview").click();
+  await page.getByTestId("registry-shadcn").click();
+  const frame = await show(page, "ex.long-labels");
+  await frame.getByRole("button", { name: "Cancel", exact: true }).focus();
+  // Cancel reaches past the edge too, so focusing it scrolled the frame: put the frame back at rest.
+  await frame.evaluate((f) => (f.scrollLeft = 0));
+  // At rest the next button reaches past the frame's edge: part of it shows, the rest is clipped.
+  const confirm = frame.getByRole("button", { name: "Delete project", exact: true });
   const before = await confirm.boundingBox();
   const f = await frame.boundingBox();
   expect(before!.x + before!.width, "the button already fits; this test would prove nothing").toBeGreaterThan(f!.x + f!.width);
@@ -115,7 +151,7 @@ test("Build's result canvas contains a wide result the same way", async ({ page 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await newProject(page, "shadcn", "Canvas build");
-  await scriptedBuild(page, "destructive-action", "let people delete their project");
+  await scriptedBuild(page, "structured-input", "let people file an expense report");
   const o = await overflow(page, '[data-testid="build-canvas-1"]');
   expect(o.page, "the page scrolls sideways").toBe(0);
   expect(o.frame).toBeGreaterThan(0);
@@ -127,7 +163,7 @@ test("Build's result canvas contains a wide result the same way", async ({ page 
  * The guard: where nothing overflows, nothing changes. The frame of every reference surface that fits, in both design
  * systems, is not a scroll box at all (a scroll box paints its content snapped to whole pixels, which would move
  * hairlines by a pixel on surfaces that need no correction), offers no tab stop and is no landmark. At 1440 px every
- * surface fits; at 390 px all but the three wide ones do. The record compares these frames pixel by pixel with the
+ * surface fits; at 390 px all but the wide ones do. The record compares these frames pixel by pixel with the
  * unfixed build's.
  */
 for (const [source, width] of [["shadcn", 1440], ["astryx", 1440], ["shadcn", 390], ["astryx", 390]] as const)
@@ -152,7 +188,7 @@ for (const [source, width] of [["shadcn", 1440], ["astryx", 1440], ["shadcn", 39
 
 test("the frame follows the window: contained at a phone's width, as it was at a desktop's, and back", async ({ page }) => {
   await preview(page, "shadcn", 1440);
-  const frame = await show(page, "ex.delete-project-confirmation");
+  const frame = await show(page, "ex.expense-report-form");
   const state = () => frame.evaluate((f) => ({ overflowX: getComputedStyle(f).overflowX, tabindex: f.getAttribute("tabindex"), page: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
   expect(await state()).toEqual({ overflowX: "visible", tabindex: null, page: 0 });
   await page.setViewportSize({ width: 390, height: 844 });

@@ -18,6 +18,7 @@ import { fileURLToPath } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { newProject } from "./support/composer-browser";
+import { whatIsCut } from "./support/fit";
 
 const CANVAS = '[data-project-canvas="composer"]';
 const REFERENCE = fileURLToPath(new URL("../apps/composer/shadcn-v3-project/", import.meta.url));
@@ -451,4 +452,134 @@ test("where colours are forced the ring is not drawn, so each button shows an ou
     expect(await indicator(button), `${variant}: an outline where colours are forced`).toEqual({ style: "solid", width: 2, offset: 2 });
     await page.emulateMedia({ forcedColors: "none" });
   }
+});
+
+/**
+ * S1 (the F2 review, docs/repositioning/d1-publication/f2-composer-acceptance-review/REVIEW.md, sections 6 and 15).
+ * F2 gives a dialog's actions shadcn/ui's Button, which does not wrap its label, and the dialog's footer was a row that
+ * does not wrap either: at phone width the project-deletion example grew 38 px wider than its canvas and cut its own
+ * text and confirm at first sight. The footer now lets its actions take a line each when the dialog's own width
+ * cannot hold them side by side; where it can, nothing moves. Measured from the drawing's own width, not the window's.
+ */
+const CONFIRMATIONS = [
+  ["ex.delete-project-confirmation", "Keep project", "Delete project and all data"],
+  ["ex.delete-account-confirmation", "Cancel", "Delete account"],
+] as const;
+
+/** The two actions' boxes in the alert dialog: cancel first in the DOM, then the confirm. */
+const actions = (canvas: Locator, cancel: string, confirm: string) =>
+  Promise.all([cancel, confirm].map(async (name) => (await canvas.getByRole("alertdialog").getByRole("button", { name, exact: true }).boundingBox())!));
+
+for (const width of [360, 390, 768]) {
+  test(`S1, ${width}px: each shipped confirmation and the invitation dialog fit Preview's canvas, with every word, both actions and their rings in view`, async ({ page }) => {
+    await shipped(page);
+    await page.setViewportSize({ width, height: 844 });
+    for (const [surface, cancel, confirm] of [...CONFIRMATIONS, ["ex.invite-teammates-dialog", "Invite people", "Invite people"] as const]) {
+      const canvas = await show(page, surface, cancel);
+      await canvas.evaluate((el) => el.scrollTo(0, 0));
+      const fit = await whatIsCut(canvas);
+      expect(fit.cut, `${surface} at ${width}px: nothing cut`).toEqual([]);
+      expect(fit.ringCut, `${surface} at ${width}px: no ring cut`).toEqual([]);
+      // At 360px the project-deletion dialog's longest label (206px; shadcn/ui's Button does not wrap its label) and
+      // three nested paddings (canvas, card, dialog) are 8px wider than the canvas: the card's own 24px padding and
+      // border reach past the edge, while every word, action and ring stays in view (above). `main` was 79px wider.
+      expect(fit.overflow, `${surface} at ${width}px: nothing but padding beyond the canvas`).toBeLessThanOrEqual(width < 390 ? 23 : 1);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      if (surface === "ex.invite-teammates-dialog") {
+        if (!(await canvas.getByRole("dialog").isVisible())) await canvas.getByRole("button", { name: "Invite people", exact: true }).click();
+        await expect(canvas.getByRole("dialog")).toBeVisible();
+        const open = await whatIsCut(canvas);
+        expect(open.cut, `the open invitation dialog at ${width}px`).toEqual([]);
+        expect(open.ringCut).toEqual([]);
+        continue;
+      }
+      // Read in the order the keyboard takes: the cancel before the confirm, above it or to its left.
+      const [k, c] = await actions(canvas, cancel, confirm);
+      expect(k!.y < c!.y - 1 || (Math.abs(k!.y - c!.y) <= 1 && k!.x < c!.x), `${surface}: cancel reads before the confirm`).toBe(true);
+      const keep = canvas.getByRole("alertdialog").getByRole("button", { name: cancel, exact: true });
+      await tabTo(page, keep);
+      await page.keyboard.press("Tab");
+      await expect(canvas.getByRole("alertdialog").getByRole("button", { name: confirm, exact: true })).toBeFocused();
+    }
+  });
+}
+
+test("S1, 1440px: the desktop dialog is unchanged, its two actions side by side at the right of one row", async ({ page }) => {
+  await shipped(page);
+  for (const [surface, cancel, confirm] of CONFIRMATIONS) {
+    const canvas = await show(page, surface, cancel);
+    const [k, c] = await actions(canvas, cancel, confirm);
+    expect(Math.abs(k!.y - c!.y), `${surface}: one row`).toBeLessThanOrEqual(1);
+    expect(c!.x - (k!.x + k!.width), `${surface}: 8px between them`).toBeCloseTo(8, 0);
+    expect(k!.height).toBe(36);
+    expect(c!.height).toBe(36);
+    // Right-aligned: the confirm ends where the dialog's content does (its 24px padding and 1px border).
+    const panel = (await canvas.getByRole("alertdialog").boundingBox())!;
+    expect(panel.x + panel.width - (c!.x + c!.width)).toBeCloseTo(25, 0);
+    expect(await whatIsCut(canvas)).toEqual({ overflow: 0, cut: [], ringCut: [] });
+  }
+});
+
+test("S1: in a wide window, a narrow drawing still fits: the footer follows the dialog's own width, not the window's", async ({ page }) => {
+  await shipped(page);
+  const canvas = await show(page, "ex.delete-project-confirmation", "Keep project");
+  // A phone-width drawing inside a desktop window, as Build and the exhibits site can draw one.
+  await canvas.evaluate((el) => {
+    el.style.width = "340px";
+    el.style.maxWidth = "340px";
+    el.style.flex = "none";
+  });
+  expect(await page.evaluate(() => window.innerWidth)).toBe(1440);
+  const fit = await whatIsCut(canvas);
+  expect(fit.cut).toEqual([]);
+  expect(fit.ringCut).toEqual([]);
+  expect(fit.overflow).toBeLessThanOrEqual(1);
+});
+
+/** A copy of the project-deletion example with other action labels, drawn in Preview at 390px. */
+async function relabelled(page: Page, cancelText: string, confirmText: string): Promise<Locator> {
+  const contract = JSON.parse(readFileSync(`${REFERENCE}shadcn-ui.dspack.json`, "utf8")) as Record<string, any>;
+  const profile = JSON.parse(readFileSync(`${REFERENCE}shadcn-v3.profile.json`, "utf8")) as Record<string, unknown>;
+  const copy = JSON.parse(JSON.stringify(contract.examples.find((e: any) => e.id === "ex.delete-project-confirmation")));
+  copy.id = "ex.s1-long";
+  copy.name = "Longer labels";
+  const swap = (n: any): void => {
+    if (n.component === "alert-dialog-cancel") n.text = cancelText;
+    if (n.component === "alert-dialog-action") n.text = confirmText;
+    for (const c of n.children ?? []) swap(c);
+  };
+  swap(copy.surface.root);
+  contract.examples = [...contract.examples, copy];
+  const project = { composerProjectExport: "0.1", exportedAt: new Date(0).toISOString(), name: "Longer labels", description: "S1", previewRegistry: "shadcn", contract, profile };
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.getByTestId("nav-projects").click();
+  await page.getByTestId("import-project-input").setInputFiles({ name: "long.composerproject.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(project), "utf8") });
+  await expect(page.getByTestId("project-context")).toContainText("Longer labels");
+  await openPreview(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  return show(page, "ex.s1-long", cancelText);
+}
+
+test("S1: longer action labels at 390px take a line each rather than widening the dialog", async ({ page }) => {
+  // Each label fits the phone-width dialog on its own; side by side they would not.
+  const cancel = "Keep this project for now";
+  const confirm = "Delete project and all data";
+  const canvas = await relabelled(page, cancel, confirm);
+  const [k, c] = await actions(canvas, cancel, confirm);
+  expect(k!.y + k!.height <= c!.y, "the confirm takes the next line").toBe(true);
+  expect(await whatIsCut(canvas)).toEqual({ overflow: 0, cut: [], ringCut: [] });
+});
+
+test("S1: a label longer than the phone-width dialog can hold widens it to that label only, never to the row", async ({ page }) => {
+  // Inherited limit (the review's I2): shadcn/ui's Button keeps its label on one line, so a single label wider than
+  // the dialog's room is wider than the canvas. With the footer wrapping, the dialog is as wide as its longest label,
+  // not as wide as both labels side by side.
+  const cancel = "Keep this project for now";
+  const confirm = "Delete the project and every deploy";
+  const canvas = await relabelled(page, cancel, confirm);
+  const [k, c] = await actions(canvas, cancel, confirm);
+  expect(k!.y + k!.height <= c!.y, "a line each").toBe(true);
+  const panel = (await canvas.getByRole("alertdialog").boundingBox())!;
+  expect(panel.width, "the dialog is its longest label plus its padding and border").toBeCloseTo(Math.max(k!.width, c!.width) + 50, 0);
 });

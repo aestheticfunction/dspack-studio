@@ -9,7 +9,8 @@
  */
 import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { start } from "./v5";
+import { whatIsCut } from "./support/fit";
+import { newProject, screen, seed, start, type SeedFlow } from "./v5";
 import { openCorpus, openSample } from "./workspace";
 
 /** A button's emphasis as painted: `filled` with which of the theme's fills, `outline`, or `plain`. */
@@ -91,5 +92,69 @@ test.describe("F2 at the selected A2UI version", () => {
     // At 1.0 the corpus shows the action message the renderer wrote; at 0.9.1 it says the action by name. Neither is sent.
     if (version === "1.0") await expect(page.getByTestId("corpus-action")).toContainText("delete_account");
     else await expect(page.locator('[aria-live]', { hasText: "delete_account: not sent." })).toHaveCount(1);
+  });
+});
+
+/**
+ * S1 (the F2 review, sections 6 and 15): at phone width the project-deletion example was wider than its artboard, and in
+ * Build's Edit, where the artboard is inert and cannot be panned, its words and its confirm were cut where nothing could
+ * bring them into view. The dialog's footer now gives each action its own line when the dialog cannot hold them side by
+ * side. Measured at first sight, against what clips each word and button.
+ */
+test.describe("S1: the project-deletion confirmation at phone width", () => {
+  const FLOW: SeedFlow = { id: "flow.s1", name: "Deletion", steps: [{ id: "delete", title: "Delete project", surfaceId: "ex.s1-delete-project", advanceOn: ["delete_project_and_all_data"] }, { id: "account", title: "Delete account", surfaceId: "ex.s1-delete-account" }] };
+
+  async function journey(page: Page) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    const id = await newProject(page, "S1 deletion");
+    await seed(page, id, { screens: [screen("ex.delete-project-confirmation", "ex.s1-delete-project", "Delete project"), screen("ex.delete-account-confirmation", "ex.s1-delete-account", "Delete account")], flows: [FLOW] });
+    if ((await page.getByTestId("bw-toggle-list").getAttribute("aria-expanded")) !== "true") await page.getByTestId("bw-toggle-list").click();
+    await page.getByTestId(`bw-journey-${FLOW.id}`).click();
+    await expect(page.getByTestId("bw-stage").getByRole("button").first()).toBeVisible({ timeout: 30_000 });
+  }
+
+  for (const width of [360, 390]) {
+    test(`Build at ${width}px: in Edit every word and both actions are in view; in Walk through Tab brings each action into view with its ring`, async ({ page }, info) => {
+      test.skip((info.project.metadata as { a2uiVersion?: string }).a2uiVersion === "1.0", "Build draws A2UI 0.9.1; 1.0 is the reference corpus's, below");
+      test.setTimeout(120_000);
+      await journey(page);
+      await page.setViewportSize({ width, height: 844 });
+      await page.mouse.move(0, 0);
+      const frame = page.getByTestId("bw-stage").locator("[data-project-canvas]").first();
+      await expect(frame.getByRole("alertdialog")).toBeVisible();
+      const edit = await whatIsCut(frame);
+      expect(edit.cut, `Edit at ${width}px`).toEqual([]);
+      expect(edit.ringCut, `Edit at ${width}px`).toEqual([]);
+      expect(edit.overflow, `Edit at ${width}px: nothing to pan`).toBeLessThanOrEqual(1);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+      await page.getByTestId("bw-mode-walk").click();
+      await expect(page.getByTestId("bw-mode-walk")).toHaveAttribute("aria-pressed", "true");
+      const live = page.getByTestId("bw-walk").locator("[data-project-canvas]").first();
+      await expect(live.getByRole("alertdialog")).toBeVisible();
+      const walk = await whatIsCut(live);
+      expect(walk.cut, `Walk through at ${width}px`).toEqual([]);
+      expect(walk.overflow).toBeLessThanOrEqual(1);
+      for (const name of ["Keep project", "Delete project and all data"]) {
+        const action = live.getByRole("alertdialog").getByRole("button", { name, exact: true });
+        for (let i = 0; i < 30 && !(await action.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press("Tab");
+        await expect(action).toBeFocused();
+        expect((await whatIsCut(live)).ringCut, `${name} focused at ${width}px`).toEqual([]);
+      }
+    });
+  }
+
+  test("the reference corpus at 390px, at this A2UI version: the project-deletion confirmation fits", async ({ page }, info) => {
+    test.setTimeout(120_000);
+    const version = (info.project.metadata as { a2uiVersion?: string }).a2uiVersion ?? "0.9.1";
+    const board = await corpus(page, version);
+    await example(page, "ex.delete-project-confirmation", "Keep project");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.mouse.move(0, 0);
+    await board.evaluate((el) => el.scrollTo(0, 0));
+    const fit = await whatIsCut(board);
+    expect(fit.cut).toEqual([]);
+    expect(fit.ringCut).toEqual([]);
   });
 });
