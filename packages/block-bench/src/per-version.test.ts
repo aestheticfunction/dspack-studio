@@ -65,7 +65,7 @@ describe("F2-BB1: the bench gates each version's own messages", () => {
         }
       }
     }
-  });
+  }, 60_000); // every worked example of both references, emitted and gated at both versions: seconds, and more on a loaded runner
 
   it("keeps the recorded message size and action names those of the 0.9.1 messages, as before", () => {
     const own = emitSurface(spinner.surface as never, shadcn.contract as never, { profile: shadcn.profile, a2uiVersion: "0.9.1" } as never).messages;

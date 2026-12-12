@@ -92,13 +92,13 @@ it("every shadcn/ui button on the reference surfaces is drawn as shadcn/ui draws
       for (const n of rows) {
         const label = textOf(n).trim();
         const exp = expected(n);
-        if (!emitted) { lines.push(`${ex.id} | ${n.component} in ${n.parent} | ${n.props?.variant ?? "-"} | ${exp} | (example not emitted under the profile) | - | n/a`); continue; }
+        if (!emitted) { lines.push(`${ex.id} | ${n.component} in ${n.parent ?? "-"} | ${n.props?.variant ?? "-"} | ${exp} | (example not emitted under the profile) | - | n/a`); continue; }
         const k = seen.get(label) ?? 0;
         seen.set(label, k + 1);
         const hit = drawn.filter((d) => d.text === label)[k];
         let emittedAs: string;
         const dlg = comps.find((c) => ["Dialog", "AlertDialog", "Sheet"].includes(c.component) && Object.values(c).includes(label));
-        if (n.parent.endsWith("-trigger") && dlg && dlg.triggerLabel === label) emittedAs = `${dlg.component}.triggerLabel` + (dlg.triggerVariant ? `, triggerVariant ${dlg.triggerVariant}` : ", no emphasis");
+        if ((n.parent ?? "").endsWith("-trigger") && dlg && dlg.triggerLabel === label) emittedAs = `${dlg.component}.triggerLabel` + (dlg.triggerVariant ? `, triggerVariant ${dlg.triggerVariant}` : ", no emphasis");
         else if (n.component === "alert-dialog-action" && dlg) emittedAs = "AlertDialog.confirmLabel" + (dlg.confirmVariant ? `, confirmVariant ${dlg.confirmVariant}` : ", no emphasis");
         else if (n.component === "alert-dialog-cancel" && dlg) emittedAs = "AlertDialog.cancelLabel";
         else if (n.component === "dialog-close" && dlg) emittedAs = "Dialog.closeLabel";
