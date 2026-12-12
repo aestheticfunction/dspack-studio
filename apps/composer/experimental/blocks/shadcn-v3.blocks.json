@@ -6,7 +6,7 @@
     "dspack": "0.4",
     "version": "3.2.0"
   },
-  "baseSha256": "992b51b8215792bb71cad38af691bc07a01cacd7a4049e256cd20f11fea01e63",
+  "baseSha256": "17f6d6d6d74255afab1943a43c93601d2656bcd65688ccaf4d3a1a3c96ff96e7",
   "blocks": [
     {
       "id": "records-table",
