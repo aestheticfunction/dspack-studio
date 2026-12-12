@@ -3,8 +3,9 @@
 **The authoritative roadmap.** Written at the V6 closure (`main` at `e3160cf`) and **adopted by the owner at the
 functional planning checkpoint (`cbe32c7`)**, with decisions FR-1 to FR-6 approved (section 7.1). Each step still
 begins only with its own authorization. **A1 is accepted, merged (`7c57bcd`) and closed** (section 7.6). **A2-0, the
-Badge correction, is accepted, merged (`07b6cdf`) and closed** (section 7.7). **F2 is authorized and stopped** at one of
-its own stop conditions, waiting on the owner's decision F2-L (section 7.7).
+Badge correction, is accepted, merged (`07b6cdf`) and closed** (section 7.7). **F2 is authorized**; its stop condition was
+resolved by the owner's decision F2-L, **L1** (section 7.8), and **the revised emitter release candidate is ready for
+targeted independent acceptance**. Nothing is published.
 
 This page **replaces** the two earlier versions of the roadmap:
 
@@ -39,7 +40,7 @@ The owner's direction for this page:
 |---|---|---|
 | **The visual programme, V1 to V6** | **Closed.** V6 merged at `e3160cf` and verified in production | [../v6/V6-CLOSURE.md](../v6/V6-CLOSURE.md) |
 | Rendering fidelity so far | The layer order (#173), F1's containment (#177) and the dialog drawing (#178) are in production. V6 closed with today's shadcn/ui buttons, because F2 was not run beside it | [../f2/F2.md](../f2/F2.md), section 9 |
-| **F2**, button emphasis | **Authorized** at A2-0's integration, with F2-T2 (the emitter's release work) and F2-T3 (the authority's pin). **Stopped** before the release candidate's review: lint refuses a property on a sub-component, so the confirm's emphasis cannot be declared where planned (decision F2-L). Nothing published. Changes production | [../f2/F2.md](../f2/F2.md), [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), section 10 |
+| **F2**, button emphasis | **Authorized** at A2-0's integration, with F2-T2 (the emitter's release work) and F2-T3 (the authority's pin). Its stop condition (lint refuses a property on a sub-component) is resolved by **F2-L = L1**: the confirm's emphasis is declared on the `alert-dialog` compound as `actionVariant`. **The revised release candidate (0.10.0, emitter `9e23116`) is ready for targeted independent acceptance.** Nothing published. Changes production | [../f2/F2.md](../f2/F2.md), [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), sections 10 and 11 |
 | **The Badge correction**, A2-0 | **Closed.** Accepted and merged at `07b6cdf` (aestheticfunction/dspack-studio#187), verified on `main` and in production | [../badge-rendering/BADGE.md](../badge-rendering/BADGE.md), section 9 |
 | **Structured provenance** (`x-source`), A1 | **Closed.** Accepted in full and merged at `7c57bcd` (aestheticfunction/dspack-studio#186), verified on `main` and in production | [A1.md](A1.md), section 16 |
 | **The conversion** | **Accepted as rules**, with the V5 review's seven amendments. Not built | [../v5/CONVERSION.md](../v5/CONVERSION.md) |
@@ -78,7 +79,7 @@ Three things the earlier roadmap did not account for. Each was read in the code 
 | # | Step | What it delivers | Depends on | Production | Planned in |
 |---|---|---|---|---|---|
 | **A1** | **Structured provenance** · **closed** (`7c57bcd`) | `x-source` on example entries: copies and kept replays told apart, the source kept through every writer, unchanged copies not sent twice as model context | Nothing new | **Yes, small**: shared `composer-core` and the agent change what a kept replay stores; nothing visible changes in the default build (decision SP-1), apart from problem 5's correction | [STRUCTURED-PROVENANCE.md](STRUCTURED-PROVENANCE.md); as built, [A1.md](A1.md) |
-| **A2** | **F2, button emphasis**, and the renderer fidelity it carries · **authorized; stopped at decision F2-L** | Six variants, declared destructive confirms, triggers' own emphasis, visible focus; one emitter release and its toolchain transition | The owner's approval of the design and the emitter release; **the authority's toolchain pin named in its authorization** (F2-T3) | **Yes.** The default build's shadcn/ui buttons change | [../f2/F2.md](../f2/F2.md); implementation plan, [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), with the Badge correction as A2-0, its own production PR before F2 (decision F2-B, decided) |
+| **A2** | **F2, button emphasis**, and the renderer fidelity it carries · **authorized; F2-L decided (L1); release candidate under review** | Six variants, declared destructive confirms, triggers' own emphasis, visible focus; one emitter release and its toolchain transition | The owner's approval of the design and the emitter release; **the authority's toolchain pin named in its authorization** (F2-T3) | **Yes.** The default build's shadcn/ui buttons change | [../f2/F2.md](../f2/F2.md); implementation plan, [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), with the Badge correction as A2-0, its own production PR before F2 (decision F2-B, decided) |
 | **A3** | **The screen-to-composition conversion**, first cut | "Make a composition from this screen…" in a screen's Reuse section, with its honest report and device provenance record | A1 (a copied example's source is read through it); A2 (the rendering it converts, and the release difference it is tested against) | No. Experimental | [../v5/CONVERSION.md](../v5/CONVERSION.md) |
 | **A4** | **Data fields in compositions** (new) | Declare a typed data field on a draft, bind text to it, give the example data a value; so a converted composition can be filled by an agent | A3 (its main source of drafts with no data). Useful without it for blank compositions | No. Experimental | Section 2.3 |
 | **A5** | **An own project's Agents view** (new; N-9) | The smallest credible version: what an agent could use now and why not, and "Try it as an agent would" on one composition, simulated on this device | A3 and A4 for its value; the existing discovery, eligibility and governed host | No. Experimental | [PROJECT-AGENTS.md](PROJECT-AGENTS.md), option P1 |
@@ -161,6 +162,13 @@ Unchanged in content; dependencies updated for A1 to A6. Each step is experiment
 | C4 | **DSPack portability**: the format beyond Pilot A's copy, its import report and compatibility policy | C1; **A6**, which it extends; **A1**, whose `x-source` shape it either adopts or versions | Experimental first | [../d13a/PORTABILITY.md](../d13a/PORTABILITY.md) |
 | C5 | **shadcn/ui group B**, then **Astryx tranche 2**, then **shadcn/ui group C**; native Tabs where its renderer is scheduled | C2 and C3 | Experimental first, each | CATALOG; [../v6/V6c-COVERAGE.md](../v6/V6c-COVERAGE.md) is the baseline |
 | C6 | **Importing a design-system repository** | C4; V6's Design system (its home); a renderer strategy for a system Composer has no renderers for | No | [../PLAN.md](../PLAN.md) |
+
+**An architectural consideration for C5 and C6, recorded at F2-L (section 7.8).** DSPack's grammar gives a compound's
+sub-components no design properties of their own, so a design system whose sub-components carry variants (shadcn/ui's
+`AlertDialogAction` takes its look from `buttonVariants`) is represented by a property on the compound. That works for
+one emphasis per sub-component kind; it cannot say two actions in one compound differ. Catalog expansion and repository
+import meet it first. Whether to extend the grammar is a later decision for those steps; **no dspack-gen change is
+authorized**.
 
 The coverage carry-forwards the owner set at V6c's integration stay here: valid reference specimens for Astryx
 Dialog's Standard and Fullscreen treatments, Badge's variants drawn correctly (with A2), native rendering and
@@ -347,6 +355,21 @@ correction.
 | F2's stop condition | **Reached** before the release candidate's review: dspack-gen's lint (0.5.0, and every later version) refuses any property on a sub-component, and its generation grammar gives sub-components none, so a confirm's emphasis cannot be declared on `alert-dialog-action` ([../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), section 10). **Decision F2-L is the owner's**: the recommendation is a property on the `alert-dialog` compound, described as how shadcn/ui applies it, with no dspack-gen change |
 | A3, A4, A5, P4 | **Kept connected**; the own-project agent demonstration stays a product requirement evaluated with the conversion and data binding. P4 stays a candidate, not authorized |
 | Not authorized | C5c, catalog expansion, renderer consolidation, native Tabs, A3 or other functional work; an authority deployment, experimental activation, paid inference, delegated agents |
+
+### 7.8 The owner's decisions on F2-L
+
+The owner accepted A2-0's integration and closure, and the decision to stop F2 at the lint condition rather than work
+around it.
+
+| | Decision |
+|---|---|
+| F2-L | **Decided: L1.** The confirm's emphasis is declared on the `alert-dialog` compound (`actionVariant`, Button's six source values, default `default`). It is a compound-level DSPack design declaration, not a claim that shadcn/ui's `AlertDialogAction` has a `variant` prop: shadcn/ui applies the look through `className={buttonVariants({ variant })}`, and the contract records the difference ([../f2/F2.md](../f2/F2.md), section 3.1). **L2 and L3 are not pursued** |
+| The sub-component-property limitation | **Recorded** as a future architectural consideration for catalog expansion (C5) and repository import (C6), section 3. **No dspack-gen change authorized** |
+| The release candidate | **Revised**: E1's new sub-component selector removed (unpublished, so never a supported API); E3 and E4 extended to the compound's own `self.props` read, with an explicit value map, a default and closed-vocabulary validation; E2, E5, E6 and E7 kept, with the frozen v1 behaviour and E5's report correction for C5c. Still 0.10.0 |
+| The semantics | Declared by the designer, never inferred from labels; accepted by the existing lint and grammar; `confirmVariant` structural, not bindable; undeclared means `primary`; declared `destructive` maps to `destructive` whatever the label; invalid values and bindings fail closed; no confirm synthesized for an emphasis; renderer precedence, old catalogs, confirm messages and execution unchanged |
+| The checkpoint | **Done** ([../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), section 11; evidence in `../f2/evidence/rc-l1/`): the emitter's suites at both versions; lint acceptance; the packed candidate in a scratch copy of Composer; 36 of 36 outputs byte-identical for Astryx, the older shadcn contract and today's production pair; the prepared gates' artifact digest unchanged while the toolchain identity changes, so existing approvals need a re-check; older emitters refuse the new route features at load; E5 sufficient for C5c |
+| Next | The emitter's draft PR and its exact-head CI, then **targeted independent acceptance**. No merge, tag or publish before it. F2-T2 and F2-T3 stay in effect within the revised scope |
+| Not authorized | A lint release or grammar expansion, a protocol change, an authority deployment, experimental activation; A3, C5c, catalog expansion and other functional milestones |
 
 **Needed later**, before the step named:
 

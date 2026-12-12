@@ -1,9 +1,10 @@
 # F2: implementation plan
 
-**A plan only. Nothing here is implemented, released or moved.** Prepared during A1's independent review, as the owner
-asked when approving F2's design (decision FR-4). No emitter change or release, no contract or profile edit, and no
-authority pin moves until the owner separately authorizes F2's implementation, the emitter release (F2-T2) and the
-authority's toolchain pin (F2-T3), after A1's acceptance.
+**The implementation plan, now under way.** Prepared during A1's independent review (decision FR-4). F2's
+implementation, the emitter release work (F2-T2) and the authority's toolchain pin (F2-T3) were authorized at A2-0's
+integration. The emitter work stopped at a stop condition (section 10), the owner decided F2-L as **L1**, and the
+revised release candidate is ready for targeted independent acceptance (section 11). **Nothing is published, tagged
+or merged, and nothing in this repository has changed** but these records.
 
 | | |
 |---|---|
@@ -37,7 +38,8 @@ F2.md was written against `f0d1754`. Four things have happened since, and each i
 2. **The Design system page measures treatments from the drawing.** After F2, shadcn/ui's Button page should show six
    treatments and no collapse note. That is an intended change to one V6c assertion (section 6).
 3. **A1's provenance compares surfaces.** F2 edits the surfaces of two examples, `ex.delete-project-confirmation` and
-   `ex.delete-account-confirmation`: their confirm actions gain `variant: "destructive"`. After that:
+   `ex.delete-account-confirmation`: their `alert-dialog` gains `actionVariant: "destructive"` (L1; first planned as
+   `variant` on the confirm action). After that:
    - a kept replay of either, made before F2, no longer matches its source. A later replay is named after the kept
      screen, not the sample (A1's problem 5 rule: provenance never implies the content is the same);
    - an unchanged copy (Make it my screen) of either no longer equals its source, so model context sends it as new
@@ -113,7 +115,8 @@ Each step starts only on the authorization named.
 **Stop conditions.** Any of these is reported to the owner, not worked around:
 - **E7 fails:** the prepared gates' artifact digest would change, so the authority transition is larger than F2.md
   says;
-- **Lint 0.5.0 refuses `alert-dialog-action`'s new property;**
+- **Lint 0.5.0 refuses `alert-dialog-action`'s new property;** *(reached, section 10; resolved by the owner's
+  decision F2-L, L1: the property is on the compound, and lint 0.5.0 accepts it)*
 - **shadcn/ui 3.2.0's `AlertDialogAction` cannot be described truthfully,** whether it takes the treatment as a
   `variant` property or through `buttonVariants` (F2.md section 3.1);
 - **Any existing assertion would need weakening.**
@@ -123,10 +126,11 @@ Each step starts only on the authorization named.
 1. **Failing-first tests**: F2.md section 7's eleven and section 5's additions, against today's code.
 2. **The toolchain, one commit (F2-T3)**:
    - the six packages move to `^0.10.0`, with the lockfile;
-   - `TOOLCHAIN` in `engine.ts`;
-   - the lock rebuilt with `--update-lock`;
-   - `boundaries.test.ts` stays green.
-3. **The contract and profile** (F2.md 3.1 and 3.2):
+   - `TOOLCHAIN` in `apps/authority/src/engine.ts` **and in `packages/worker-runtime/src/engine.ts`**, which keeps
+     its own copy and its own lock (found at the release-candidate checkpoint, section 11);
+   - both locks rebuilt with `--update-lock`;
+   - `boundaries.test.ts` and `worker-runtime`'s baseline test stay green.
+3. **The contract and profile** (F2.md 3.1 and 3.2; under L1, `actionVariant` on `alert-dialog`):
    - lint run on the result;
    - the blocks sidecar re-bound to the new contract digest, and its ratchet re-run.
 4. **The renderers** (F2.md 3.4):
@@ -206,10 +210,10 @@ is changed.
 |---|---|---|
 | F2-T1, T4, T5, T6 | The design | Approved (FR-4) |
 | — | F2's implementation in this repository | **Authorized** at A2-0's integration; **stopped** at section 10's stop condition |
-| F2-T2 | The emitter release in `aestheticfunction/dspack-emit` | **Authorized**, release candidate first, then targeted independent acceptance before publishing; stopped with F2 |
-| F2-T3 | The authority's toolchain pin moving with `composer-core` | **Authorized**, in F2's PR after the emitter is published |
+| F2-T2 | The emitter release in `aestheticfunction/dspack-emit` | **Authorized** within L1's revised scope. The revised candidate is ready (section 11); its draft PR and exact-head CI come next, then targeted independent acceptance before anything is merged, tagged or published |
+| F2-T3 | The authority's toolchain pin moving with `composer-core` | **Authorized**, in F2's PR after the emitter is published. Rehearsed in scratch only (section 11) |
 | **F2-B** | The Badge correction as its own PR, A2-0, before F2 | **Done**: merged (`07b6cdf`) and closed |
-| **F2-L** | Where a confirm's emphasis is declared, now that lint refuses sub-component properties (section 10) | **Needed now** |
+| **F2-L** | Where a confirm's emphasis is declared, now that lint refuses sub-component properties (section 10) | **Decided: L1**, a property on the `alert-dialog` compound. L2 and L3 not pursued; no dspack-gen change |
 
 ## 9. Not in F2
 
@@ -287,7 +291,8 @@ are redone before the reviewer sees it.
 
 **Not yet done, held for the decision:** the packed candidate installed in a scratch copy of this repository, its
 byte-identity for the Astryx and older shadcn contracts at both versions, and the lock rebuilt with the new emitter
-version. They test the candidate, and the decision changes it.
+version. They test the candidate, and the decision changes it. *(The owner decided **L1**; all three were then done
+on the revised candidate, section 11.)*
 
 **Acceptance criteria F2 adds at the owner's direction**, beside F2.md section 7's tests (whose item 8 already asks
 for 4.5:1 text and a 3:1 focus ring for all six treatments on a light and a dark canvas):
@@ -297,3 +302,97 @@ for 4.5:1 text and a 3:1 focus ring for all six treatments on a light and a dark
 - Six visibly distinct treatments; trigger and confirm emphasis; focus visibility and target size; both A2UI versions;
   stored-message compatibility; A1's provenance and model-context behaviour when the two delete examples change; the
   exact approval and toolchain transition, never carrying approval across a changed identity.
+
+## 11. L1 adopted: the revised release candidate
+
+The owner decided F2-L as **L1** and kept F2-T2 and F2-T3 in effect within the revised scope: E1 removed, E3 and E4
+extended to the compound's own `self.props` read, E2, E5, E6 and E7 kept, the release still 0.10.0. No lint release,
+grammar change, protocol change, authority deployment or activation. F2.md is revised to match (sections 3.1 to 3.3,
+7 and 8), with the invalid `tabs-list` precedent corrected.
+
+**The representational difference, recorded.** shadcn/ui 3.2.0's `AlertDialogAction` takes no `variant`; a destructive
+confirm is written `className={buttonVariants({ variant: "destructive" })}`. DSPack states that variant as the
+compound's `actionVariant`, because the grammar gives a sub-component no properties. The contract says so in the
+property's `x-drift` note. **The sub-component-property limitation** (a design system whose sub-components carry their
+own design properties) is recorded as a future architectural consideration for catalog expansion and repository
+import, ROADMAP section 7.8. No dspack-gen change is authorized.
+
+### 11.1 The candidate
+
+On `aestheticfunction/dspack-emit`, branch `claude/f2-button-emphasis`, after the first candidate (`e18c86c`,
+section 10):
+
+| Commit | What |
+|---|---|
+| `45b295d` | L1's tests, written first. The confirm route becomes a `self.props.actionVariant` read with a value map, a default and `requires: "sub(alert-dialog-action)"`; E1's spelling must now be refused |
+| `1ab3a26` | One more refusal test, and two corrections to the new tests (a 1.0 catalog states its properties directly; the undeclared-property refusal is matched by its two facts, not their order). No existing assertion changed. Against `e18c86c`, 36 of the 42 tests fail |
+| `9ac63d0` | The implementation: E1's selector removed; a `self.props` read opts in to the property read when it carries `valueMap`, `default` or `requires`; `requires` parsed, checked against the compound's declared sub-components and evaluated over the compound's subtree; contract validation checks that every value the contract allows reaches the destination's vocabulary; E5 reports a verbatim read `maps-cleanly` and a mapped one `synthesis-defaults` |
+| `9e23116` | The changelog and the profile guide, rewritten for L1, with E1's withdrawal stated |
+
+Packed: `aestheticfunction-dspack-emit-0.10.0.tgz`, sha256 `8d2fcb20…c43826`, 131 files; packing `9e23116` again gives
+the same bytes. No dependency changed.
+
+### 11.2 The owner's semantic requirements, each tested
+
+All at both A2UI versions where the requirement concerns output, in `src/f2-button-emphasis.test.ts` (42 tests).
+
+| Requirement | How it is shown |
+|---|---|
+| Declared by the designer, never inferred from labels | A "Delete" confirm with no `actionVariant` is `primary`; a "Continue" confirm with `destructive` is `destructive` |
+| Accepted by the existing lint and grammar | dspack-gen 0.5.0 passes both deletes with `actionVariant: "destructive"`; 14 of 14 examples keep their verdicts; the grammar offers the six values on `alert-dialog` ([evidence/lint-compound-action-variant.txt](evidence/lint-compound-action-variant.txt)) |
+| `confirmVariant` is a structural enum, not bindable | Both catalogs declare `{ "type": "string", "enum": [the six] }` with no dynamic type; a binding `{ path }` is refused at emission |
+| Undeclared means `primary` | An alert dialog stating nothing, or `default`, is emitted `confirmVariant: "primary"` |
+| Declared `destructive` maps to `destructive` whatever the label | As above, and the rest of the AlertDialog instance is exactly today's production instance |
+| Invalid values and bindings fail closed | `"fancy"` and a binding are refused, naming the route, the selector and the value; an invalid value is refused even when the dialog has no confirm action |
+| No confirm synthesized for an emphasis | With the action removed, the messages equal the unstated case: no `confirmVariant`, no `confirmLabel`, one `surface-prop-dropped` warning naming `alert-dialog-action`, and a `dropped` fidelity entry |
+| Multiple dialogs, nested structures | Three sibling dialogs each carry their own; a nested dialog is flattened into the outer one, as today, and never lends its emphasis to it |
+| Profile errors fail closed at load | `requires` naming a sub-component the compound does not declare, an undeclared property, a value map that leaves a contract value outside the vocabulary, `requires` on a non-property route, two selectors, an open destination, and E1's spelling are all refused |
+| Renderer precedence and old catalogs | Unchanged in the emitter; the renderer's `confirmVariant`, then `actionVariant`, then primary is F2's renderer work (F2.md 3.4, test 6) |
+| Confirmation messages and execution unchanged | Every property of every instance other than the emphasis is identical, the confirm action included (below, and test 10 in F2.md) |
+
+### 11.3 The checkpoint
+
+Evidence in [evidence/rc-l1/](evidence/rc-l1/README.md).
+
+| Check | Result |
+|---|---|
+| Emitter tests, types, both A2UI versions, json-render, sync, pack | 28 files, 432 tests pass; types check; the CLI transforms at 0.9.1 and 1.0; every json-render gate passes; the contract pins are in sync; every pack smoke passes |
+| Lint and grammar acceptance of the revised examples | As in 11.2 |
+| Packed candidate in a scratch copy of this repository (`07b6cdf`) | Installed for the six `^0.9.0` consumers only; `block-bench` stays on 0.7.0 |
+| Byte-identity | **36 of 36 identical**: catalog, report (JSON and Markdown), mapping and every packaged example's messages for Astryx, the older shadcn contract and today's production shadcn/ui pair, at both versions |
+| Prepared gates | **Artifact digest unchanged**, `038449ff…`, in both locks (the authority's and `worker-runtime`'s). Only `inputs.toolchain.emit` changes, 0.9.0 to 0.10.0, once `TOOLCHAIN` moves and each lock is rebuilt with `--update-lock` |
+| Toolchain identity and approvals | `toolchainSha256` changes (`42eae5b4…` to `47e0106a…`); contract and profile digests do not. An approval made under 0.9.0 reads "needs re-check" with only "toolchain" changed, the host will not show it until re-checked, and gates prepared under one version are refused under the other. **Nothing carries over silently.** Installing the emitter without moving the pin fails the authority's and `worker-runtime`'s own tests |
+| Older emitters | The published 0.9.0 **refuses at load** each new route feature (`valueMap`, `default`, `requires` on a route) and F2's whole revised profile. The candidate loads them, and refuses a route that cannot translate every contract value. The Button's six values alone are profile-only and load under 0.9.0, as F2.md section 2 found |
+| E5 for C5c | Sufficient. C5c's verbatim `Switch.checked` route: 0.9.0 reports `cannot-represent` with a false dropped-property warning; the candidate reports `maps-cleanly`, "carried verbatim", with no warning. The bindable catalog slot is identical under both |
+| What F2's revised pair changes | In the 14 packaged examples, only the emphasis: six Buttons get their source's variant, the two delete dialogs gain `triggerVariant: "destructive"` and Invite's dialog `triggerVariant: "primary"`, both deletes gain `confirmVariant: "destructive"`. Every other property is identical; the three declared casualties are refused the same way |
+| Consumers' unit suites against the candidate | composer-core 1,019, contracts 2, shadcn-renderers 51, shadcn-form-renderers 37, agent 66, Composer 1,319 of 1,320 (below) |
+
+**The unchanged artifact digest and the changed toolchain identity are different things.** The artifact is the gates
+the authority runs, built only from the Astryx contract and profile, and it is byte-identical. The toolchain identity
+is part of every approval's pins, and it changes. That is why each approval needs a person again, even though the
+gates themselves did not change.
+
+### 11.4 Observations, not corrected here
+
+- **A timing-dependent Composer test.** `experimental/workspace/withdrawal.test.ts`, "through the authority, the same
+  interleaving keeps both…", asserts which of two concurrent withdrawals reaches the shared record first. It failed
+  twice in a row with the candidate installed (both withdrawals kept, generation 2, order reversed), then passed 4 of 4;
+  with 0.9.0 installed it passed 3 of 3. A withdrawal does not use the emitter. Recorded for its own small fix; it is
+  outside F2.
+- **A misleading refusal message.** With `TOOLCHAIN` moved but the lock not rebuilt, `prepare-gates` rightly refuses,
+  but says "the artifact built from these inputs (038449ff…) is not the one the lock names (038449ff…)": the same
+  digest twice, because only the recorded toolchain differs. A wording fix for F2's PR or later; the refusal itself is
+  correct.
+- **A second pin.** `packages/worker-runtime` keeps its own `TOOLCHAIN` and lock. F2's toolchain commit moves both
+  (section 4.1).
+
+### 11.5 What happens next
+
+1. The emitter branch is pushed and its **draft PR** opened, with this evidence; its exact-head CI runs.
+2. **Targeted independent acceptance** of the candidate. Nothing is merged, tagged or published before it.
+3. After acceptance and the owner's word: merge, tag and publish 0.10.0 (F2-T2).
+4. Then F2's PR in this repository (section 4.1), with F2-T3's pin move against the published package.
+
+Acceptance criteria F2 adds under L1, beside section 10's: the confirm's emphasis is the alert dialog's declared
+`actionVariant`, read through the published emitter; a dialog without a confirm action carries no confirm emphasis;
+the two delete examples' new surfaces flow through A1's provenance and model-context rules as section 5 describes.
