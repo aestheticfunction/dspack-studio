@@ -1,0 +1,23 @@
+
+######## experimental build 7daa49f; agent of 7daa49f; the record is removed on its way to the agent
+
+== persistence and repeats (1440x900): one save that loses the record, then other things happen
+   1. after a save that lost the record: shown, 69–119, whole sentence true, in the window true; warnings on the page: 1
+   2. after a second save whose record was kept (toast “Kept “Incident summary screen”. It is one of your screens no”): shown, 69–119, whole sentence true, in the window true
+   3. after that toast has gone: shown, 69–119, whole sentence true, in the window true
+   4. at compositions: shown, 69–119, whole sentence true, in the window true
+   4. at design-system: shown, 69–119, whole sentence true, in the window true
+   4. at settings: shown, 69–119, whole sentence true, in the window true
+   4. at build: shown, 69–119, whole sentence true, in the window true
+   5. after Dismiss (pointer): not shown; focus on BODY <body>
+   6. after a third save that lost the record: shown, 69–119, whole sentence true, in the window true; focus inside it: false
+   7. after a fourth, also lost, without dismissing: shown, 69–119, whole sentence true, in the window true; warnings on the page: 1
+   on disk: ex.chat-1 record none; ex.chat-2 record kept; ex.chat-3 record none; ex.chat-4 record none
+   8. at Projects (the project is still open): shown, 69–119, whole sentence true, in the window true
+   9. after reloading the page: not shown
+
+== the answer lost and the agent unreachable; then “Check what was saved” (1440x900)
+   after Keep: saves paused; warning not shown; on disk: ex.chat-1 record none
+   after the check: the toast “Checked: accepting 'ex.chat-1' was saved.”
+   the warning: 69–119 px (50 px tall); wholly inside the window: true; points drawn over by something else: 0 of 5; controls under its box: none; whole sentence: true; saves paused: false; on disk: ex.chat-1 record none
+   8 s later: toast gone; warning still there

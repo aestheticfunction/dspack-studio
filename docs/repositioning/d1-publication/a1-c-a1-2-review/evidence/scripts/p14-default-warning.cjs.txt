@@ -1,0 +1,90 @@
+// P14: the DEFAULT build of 7daa49f connected to a real local agent on 8787: where the provenance warning is after
+// Keep, at four window sizes; a second save; and the later "Check what was saved". Scripted replays only.
+// "drop" removes the record on its way to the agent (for the current agent, which would keep it); "asis" sends it
+// untouched (the real older agent drops it itself; the current agent keeps it).
+// Usage: [BUILD=def|defprev] node p14-default-warning.cjs <asis|drop> <label of the agent on 8787> [sizes|second|check ...]
+const { open, text, W } = require('./lib.cjs'); const fs = require('fs'); const os = require('os'); const path = require('path');
+const how = process.argv[2] || 'asis'; const label = process.argv[3] || '?'; const parts = process.argv.slice(4); const want = (p) => parts.length === 0 || parts.includes(p);
+const BUILD = process.env.BUILD || 'def'; const NAME = BUILD === 'def' ? '7daa49f' : '0256a79';
+const SENTENCE = 'Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves.';
+
+// Measured in the page: the box, whether all of it is inside the window, whether anything else is drawn over it
+// (five points), which controls its box overlaps, and its words.
+const measure = (page, id) => page.evaluate((id) => {
+  const el = document.querySelector(`[data-testid="${id}"]`); if (!el) return null;
+  const r = el.getBoundingClientRect();
+  const pts = [[r.left + 3, r.top + 3], [r.right - 3, r.top + 3], [r.left + 3, r.bottom - 3], [r.right - 3, r.bottom - 3], [(r.left + r.right) / 2, (r.top + r.bottom) / 2]];
+  const coveredAt = pts.filter(([x, y]) => { const t = document.elementFromPoint(x, y); return !(t && (el.contains(t) || t.contains(el))); }).length;
+  const over = [];
+  for (const c of document.querySelectorAll("button, a[href], input, select, textarea, summary, [tabindex]:not([tabindex='-1'])")) { if (el.contains(c) || c.contains(el)) continue; const b = c.getBoundingClientRect(); if (b.width === 0 || b.height === 0) continue; if (b.left < r.right && r.left < b.right && b.top < r.bottom && r.top < b.bottom) over.push((c.textContent || c.getAttribute('aria-label') || c.tagName).trim().slice(0, 30)); }
+  const cs = getComputedStyle(el);
+  return { top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right), whole: r.top >= 0 && r.left >= 0 && r.bottom <= innerHeight && r.right <= innerWidth, coveredAt, over, words: (el.innerText || '').replace(/\s+/g, ' ').trim(), color: cs.color, size: cs.fontSize, clipped: el.scrollWidth > el.clientWidth + 1 };
+}, id);
+const where = (m) => (m ? `${m.top}–${m.bottom} px; wholly inside the window: ${m.whole}; points drawn over by something else: ${m.coveredAt} of 5; controls under its box: ${m.over.length ? m.over.join(' | ') : 'none'}` : 'ABSENT');
+
+async function session(w, h, fn) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'a1-c2-def-')); fs.cpSync(W + '/demo-project', root, { recursive: true });
+  const file = path.join(root, 'acme-ui.dspack.json'); const chat = () => JSON.parse(fs.readFileSync(file, 'utf8')).examples.filter((e) => /^ex\.chat-\d+$/.test(e.id));
+  const s = await open({ build: BUILD, dismiss: false, w, h }); const { page, T } = s; page.setDefaultTimeout(20000);
+  const turn = async (n, words, refine) => { await T('build-prompt').fill(words); await T(refine ? 'build-refine' : 'build-run').click(); await page.waitForFunction((n) => /Follows your design-system rules/.test(document.querySelector(`[data-testid=build-gate-summary-${n}]`)?.textContent ?? ''), n, { timeout: 40000 }); };
+  try {
+    await T('nav-projects').click(); await T('new-source-connect').click(); await T('new-project-connect').click();
+    await T('project-path').fill(root); await T('connect').click(); await T('notice').filter({ hasText: 'Connected to' }).waitFor();
+    await T('nav-build').click(); await T('build-prompt').waitFor();
+    if (how === 'drop') await page.route('**/project/save-example', async (route) => { const body = route.request().postDataJSON(); if (body.example) delete body.example['x-source']; if (s.lose) { await route.fetch({ postData: JSON.stringify(body) }); return route.abort('failed'); } return route.continue({ postData: JSON.stringify(body) }); });
+    else await page.route('**/project/save-example', async (route) => { if (s.lose) { await route.fetch(); return route.abort('failed'); } return route.continue(); });
+    await fn({ s, page, T, turn, chat });
+  } catch (e) { console.log('   ERR', String(e.stack || e).slice(0, 600)); try { await s.shot(`p14-error-${Date.now()}.png`); } catch {} }
+  if (s.log.length) console.log('   LOG', [...new Set(s.log)].slice(0, 3).join(' | '));
+  await s.close(); fs.rmSync(root, { recursive: true, force: true });
+}
+const stored = (chat) => chat().map((e) => `${e.id} record ${e['x-source'] ? 'kept' : 'none'}`).join('; ') || 'no kept entry';
+
+(async () => {
+  console.log(`\n######## default build ${NAME}; agent of ${label}; the record is ${how === 'drop' ? 'removed on its way to the agent' : 'sent untouched'}`);
+  if (want('sizes')) for (const [w, h] of [[1440, 900], [1280, 720], [390, 844], [320, 568]]) {
+    await session(w, h, async ({ s, page, T, turn, chat }) => {
+      await turn(1, 'a deployment status screen', false); await turn(2, 'make the title clearer', true);
+      await T('build-accept-2').click(); await T('build-accepted-2').waitFor(); await page.waitForTimeout(1200);
+      const line = await measure(page, 'build-accepted-2'); const warn = await measure(page, 'build-source-not-retained-2'); const notice = await measure(page, 'notice');
+      const focus = await page.evaluate(() => document.activeElement?.getAttribute('data-testid') || document.activeElement?.tagName);
+      console.log(`\n== ${w}x${h}`);
+      console.log(`   window ${h} px; page scrolled ${await page.evaluate(() => Math.round(scrollY))} px; sideways overflow ${await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)} px; focus on ${focus}`);
+      console.log(`   the turn's line: ${where(line)}`);
+      console.log(`      “${line?.words.slice(0, 330)}”`);
+      console.log(`   the warning on that line: ${where(warn)}`);
+      if (warn) console.log(`      whole sentence: ${warn.words === SENTENCE}; colour ${warn.color}; size ${warn.size}; clipped: ${warn.clipped}`);
+      console.log(`   the notice at the top: ${notice ? `${notice.top}–${notice.bottom} px; inside the window: ${notice.whole}; carries the sentence: ${notice.words.includes(SENTENCE)}` : 'absent'}`);
+      console.log(`   failure wording on the line (not saved, failed, refused): ${/not saved|failed|refused/i.test(line?.words ?? '')}; on disk: ${stored(chat)}`);
+      await s.shot(`p14-default-${NAME}-${w}x${h}-${how}-agent-${label}.png`);
+    });
+  }
+  if (want('second')) await session(1440, 900, async ({ page, T, turn, chat }) => {
+    console.log('\n== a second save in the same thread (1440x900)');
+    await turn(1, 'a deployment status screen', false); await turn(2, 'make the title clearer', true);
+    await T('build-accept-2').click(); await T('build-accepted-2').waitFor();
+    await turn(3, 'another deployment status screen', false); await turn(4, 'make the title clearer', true);
+    await T('build-accept-4').click(); await T('build-accepted-4').waitFor(); await page.waitForTimeout(1000);
+    console.log(`   first line's warning: ${where(await measure(page, 'build-source-not-retained-2'))}`);
+    console.log(`   second line's warning: ${where(await measure(page, 'build-source-not-retained-4'))}`);
+    console.log(`   focus on ${await page.evaluate(() => document.activeElement?.getAttribute('data-testid'))}; on disk: ${stored(chat)}`);
+  });
+  if (want('check')) await session(1440, 900, async ({ s, page, T, turn, chat }) => {
+    console.log('\n== the answer lost and the agent unreachable for the read-back; then “Check what was saved” (1440x900)');
+    await turn(1, 'a deployment status screen', false); await turn(2, 'make the title clearer', true);
+    s.lose = true; let blocked = true;
+    await page.route('**/project/settle', (route) => (blocked ? route.abort('failed') : route.continue()));
+    await T('build-accept-2').click(); await T('decision-unconfirmed').waitFor();
+    console.log(`   after Keep: ${(await text(T('notice'))).slice(0, 160)}`);
+    console.log(`   saves paused: true; the turn is ${(await T('build-accepted-2').count()) ? 'marked as kept' : 'not marked as kept'}; on disk: ${stored(chat)}`);
+    blocked = false; s.lose = false;
+    console.log(`   the “Check what was saved” control: ${where(await measure(page, 'decision-unconfirmed'))}`); await T('decision-unconfirmed').getByRole('button').click(); await page.waitForFunction(() => /^Checked:/.test(document.querySelector('[data-testid=notice]')?.textContent ?? ''), null, { timeout: 20000 }); await page.waitForTimeout(600);
+    const notice = await measure(page, 'notice');
+    console.log(`   after the check, the notice: ${where(notice)}`);
+    console.log(`      “${notice?.words.slice(0, 330)}”`);
+    console.log(`      says saved: ${/Checked: .* was saved\./.test(notice?.words ?? '')}; carries the sentence: ${(notice?.words ?? '').includes(SENTENCE)}; failure wording: ${/not saved|changed while saving|refused/i.test(notice?.words ?? '')}`);
+    const warn = await measure(page, 'build-source-not-retained-2');
+    console.log(`   the turn's line now: ${(await T('build-accepted-2').count()) ? 'marked as kept' : 'not marked'}; its warning: ${warn ? (warn.words === SENTENCE ? 'the whole sentence' : warn.words) : 'none'} at ${where(warn)}; focus on ${await page.evaluate(() => document.activeElement?.getAttribute('data-testid') ?? document.activeElement?.tagName)}; page scrolled ${await page.evaluate(() => Math.round(scrollY))} px; saves paused: ${(await T('decision-unconfirmed').count()) > 0}; on disk: ${stored(chat)}`);
+    await s.shot(`p14-default-${NAME}-check-${how}-agent-${label}.png`);
+  });
+})();

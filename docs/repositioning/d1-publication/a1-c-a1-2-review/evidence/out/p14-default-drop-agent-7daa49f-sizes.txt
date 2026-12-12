@@ -1,0 +1,38 @@
+
+######## default build 7daa49f; agent of 7daa49f; the record is removed on its way to the agent
+
+== 1440x900
+   window 900 px; page scrolled 1301 px; sideways overflow 0 px; focus on build-accepted-2
+   the turn's line: 750–790 px; wholly inside the window: true; points drawn over by something else: 0 of 5; controls under its box: none
+      “Saved as “Basic deployment status (demo replay)” ex.chat-1 — it is one of your project’s surfaces, and context the next build learns from. Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves.”
+   the warning on that line: 772–790 px; wholly inside the window: true; points drawn over by something else: 0 of 5; controls under its box: none
+      whole sentence: true; colour rgb(217, 160, 91); size 12px; clipped: false
+   the notice at the top: -1192–-1135 px; inside the window: false; carries the sentence: true
+   failure wording on the line (not saved, failed, refused): false; on disk: ex.chat-1 record none
+
+== 1280x720
+   window 720 px; page scrolled 1481 px; sideways overflow 0 px; focus on build-accepted-2
+   the turn's line: 570–610 px; wholly inside the window: true; points drawn over by something else: 0 of 5; controls under its box: none
+      “Saved as “Basic deployment status (demo replay)” ex.chat-1 — it is one of your project’s surfaces, and context the next build learns from. Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves.”
+   the warning on that line: 592–610 px; wholly inside the window: true; points drawn over by something else: 0 of 5; controls under its box: none
+      whole sentence: true; colour rgb(217, 160, 91); size 12px; clipped: false
+   the notice at the top: -1372–-1315 px; inside the window: false; carries the sentence: true
+   failure wording on the line (not saved, failed, refused): false; on disk: ex.chat-1 record none
+
+== 390x844
+   window 844 px; page scrolled 2119 px; sideways overflow 0 px; focus on build-accepted-2
+   the turn's line: 622–734 px; wholly inside the window: true; points drawn over by something else: 0 of 5; controls under its box: none
+      “Saved as “Basic deployment status (demo replay)” ex.chat-1 — it is one of your project’s surfaces, and context the next build learns from. Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves.”
+   the warning on that line: 680–734 px; wholly inside the window: true; points drawn over by something else: 0 of 5; controls under its box: none
+      whole sentence: true; colour rgb(217, 160, 91); size 12px; clipped: false
+   the notice at the top: -1851–-1716 px; inside the window: false; carries the sentence: true
+   failure wording on the line (not saved, failed, refused): false; on disk: ex.chat-1 record none
+
+== 320x568
+   window 568 px; page scrolled 2647 px; sideways overflow 0 px; focus on build-accepted-2
+   the turn's line: 346–458 px; wholly inside the window: true; points drawn over by something else: 0 of 5; controls under its box: none
+      “Saved as “Basic deployment status (demo replay)” ex.chat-1 — it is one of your project’s surfaces, and context the next build learns from. Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves.”
+   the warning on that line: 404–458 px; wholly inside the window: true; points drawn over by something else: 0 of 5; controls under its box: none
+      whole sentence: true; colour rgb(217, 160, 91); size 12px; clipped: false
+   the notice at the top: -2380–-2206 px; inside the window: false; carries the sentence: true
+   failure wording on the line (not saved, failed, refused): false; on disk: ex.chat-1 record none

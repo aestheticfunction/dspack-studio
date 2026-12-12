@@ -1,0 +1,130 @@
+// P11: Build's Keep when connected to a real local agent, in the head's DEFAULT build (7daa49f), one case per
+// settlement outcome. Run once with the head's agent and once with the real agent of e3160cf on 8787.
+// Each case is a fresh copy of the demo project and a fresh browser. Scripted mode only; nothing leaves this machine.
+// Interception is limited to what each case names: the request on its way to the agent, or the agent's answer on its
+// way back. Everything else is the real agent.
+// Usage: [BUILD=def|defprev] node p11-connected.cjs <label of the agent on 8787> [case letters, e.g. ABG]
+// BUILD=defprev serves the default build of 0256a79, to see which outcomes the correction changed.
+const { open, text, W } = require('./lib.cjs'); const fs = require('fs'); const os = require('os'); const path = require('path');
+const label = process.argv[2] || '?'; const only = process.argv[3] || ''; const BUILD = process.env.BUILD || 'def'; const BUILDNAME = BUILD === 'def' ? '7daa49f' : '0256a79';
+const WARNING = 'did not retain its source information';
+const brief = (e) => e ? `${e.id} “${e.name}”; record ${e['x-source'] ? JSON.stringify(e['x-source']) : 'none'}; description ${e.description ? JSON.stringify(e.description) : 'none'}; first text ${JSON.stringify(firstText(e.surface))}` : '(absent)';
+const firstText = (n) => { if (!n || typeof n !== 'object') return null; if (typeof n.text === 'string') return n.text; for (const v of Object.values(n)) { if (Array.isArray(v)) { for (const c of v) { const f = firstText(c); if (f !== null) return f; } } else if (v && typeof v === 'object') { const f = firstText(v); if (f !== null) return f; } } return null; };
+const canon = (v) => JSON.stringify(v, (_k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, x[k]])) : x);
+
+async function scenario(letter, title, setup) {
+  if (only && !only.includes(letter)) return;
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'a1-c1-connected-'));
+  fs.cpSync(W + '/demo-project', root, { recursive: true });
+  const file = path.join(root, 'acme-ui.dspack.json');
+  const disk = () => JSON.parse(fs.readFileSync(file, 'utf8'));
+  const chat = () => disk().examples.filter((e) => /^ex\.chat-\d+$/.test(e.id));
+  const before = disk().examples.length; const bytesBefore = fs.readFileSync(file, 'utf8');
+  console.log(`\n#### ${letter}. ${title}   [Composer default build ${BUILDNAME}; agent of ${label}]`);
+  const s = await open({ build: BUILD, dismiss: false }); const { page, T } = s;
+  const seen = { save: [], settle: 0, connect: 0, answers: [] };
+  page.on('request', (r) => { if (r.method() !== 'POST') return; const u = r.url(); if (u.endsWith('/project/save-example')) seen.save.push(r.postDataJSON()); else if (u.endsWith('/project/settle')) seen.settle++; else if (u.endsWith('/project/connect')) seen.connect++; });
+  page.on('response', async (r) => { if (r.url().endsWith('/project/save-example') && r.request().method() === 'POST') { try { seen.answers.push({ status: r.status(), body: await r.json() }); } catch { seen.answers.push({ status: r.status(), body: null }); } } });
+  const settled = async () => { let last = ''; let stable = 0; for (let i = 0; i < 80; i++) { const now = await text(T('notice').last()); if (now === last && !/^Saving/.test(now)) { if (++stable >= 5) return now; } else stable = 0; last = now; await page.waitForTimeout(250); } return last; };
+  const turn = async (n, words, refine) => {
+    await T('build-prompt').fill(words); await T(refine ? 'build-refine' : 'build-run').click();
+    await page.waitForFunction((n) => /Follows your design-system rules/.test(document.querySelector(`[data-testid=build-gate-summary-${n}]`)?.textContent ?? ''), n, { timeout: 40000 });
+  };
+  const report = async (when) => {
+    const notice = await settled();
+    console.log(`   ${when}`);
+    console.log(`      notice: ${notice.slice(0, 420)}`);
+    console.log(`      says saved: ${/^Saved “|Checked: .* was saved/.test(notice)}; carries the warning: ${notice.includes(WARNING)}; failure wording (refused, failed, not saved, changed): ${/refused|failed|not saved|changed/i.test(notice)}`);
+    console.log(`      the turn: ${(await T('build-accepted-2').count()) ? (await text(T('build-accepted-2'))).slice(0, 140) : 'not marked as kept'}; saves paused: ${(await T('decision-unconfirmed').count()) > 0}`);
+    const entries = chat();
+    console.log(`      on disk: ${entries.length} kept entr${entries.length === 1 ? 'y' : 'ies'} (${disk().examples.length - before} more than at the start)${entries.map((e) => '\n         ' + brief(e)).join('')}`);
+    console.log(`      requests so far: save-example ${seen.save.length}, settle ${seen.settle}; agent's answers: ${seen.answers.map((a) => `${a.status}${a.body?.ok ? ' ok' : ''}${a.body?.replayed ? ' replayed' : ''}${a.body?.example ? (a.body.example['x-source'] ? ' with a record' : ' without a record') : ''}${a.body?.error ? ' ' + String(a.body.error).slice(0, 80) : ''}${a.body?.findings?.length ? ' ' + a.body.findings.map((f) => f.code).join(',') : ''}`).join(' | ') || 'none received'}`);
+    const sent = seen.save.at(-1)?.example?.['x-source']; const got = seen.answers.at(-1)?.body?.example?.['x-source']; const held = entries.at(-1)?.['x-source'];
+    console.log(`      record sent ${sent ? 'yes' : 'no'}; answer's record equals it: ${sent && got ? canon(sent) === canon(got) : 'n/a'}; disk's record equals it: ${sent && held ? canon(sent) === canon(held) : held ? 'differs' : 'no record on disk'}`);
+  };
+  try {
+    await T('nav-projects').click(); await T('new-source-connect').click(); await T('new-project-connect').click();
+    await T('project-path').fill(root); await T('connect').click();
+    await T('notice').filter({ hasText: 'Connected to' }).waitFor({ timeout: 20000 });
+    await T('nav-build').click(); await T('build-prompt').waitFor({ timeout: 20000 });
+    await turn(1, 'a deployment status screen', false);
+    await turn(2, 'make the title clearer', true);
+    const ctl = await setup({ page, T, root, file, disk, seen }) || {};
+    await T('build-accept-2').click();
+    await report('after Keep');
+    if (process.env.SHOT) await s.shot(`p11-${BUILDNAME}-${letter}-agent-${label}.png`);
+    if (ctl.after) await ctl.after({ report });
+    // What Composer now holds: the next scripted replay is drawn from the contract it shows.
+    if (!(await T('decision-unconfirmed').count())) {
+      await turn(3, 'the status screen again', false);
+      console.log(`   Composer's own state, read through the next replay: ${(await text(T('build-replay-3'))).slice(0, 200)}`);
+      // A fresh read of the project: does what Composer shows agree with the disk?
+      await page.reload({ waitUntil: 'networkidle' });
+      await T('nav-projects').click().catch(() => {});
+    }
+    console.log(`   the file changed since the start: ${fs.readFileSync(file, 'utf8') !== bytesBefore}; total save-example requests ${seen.save.length}, settle ${seen.settle}`);
+  } catch (e) { console.log('   ERR', String(e.stack || e).slice(0, 700)); try { await s.shot('p11-error-' + letter + '-' + Date.now() + '.png'); } catch {} }
+  if (s.log.length) console.log('   LOG', [...new Set(s.log)].slice(0, 3).join(' | '));
+  await s.close(); fs.rmSync(root, { recursive: true, force: true });
+}
+const SAVE = '**/project/save-example';
+const otherRecord = { kind: 'example-replay', example: { id: 'ex.somewhere-else', name: 'Another example' }, system: { name: 'Acme UI', version: '9.9.9' } };
+
+(async () => {
+  await scenario('A', 'nothing intercepted', async () => {});
+  await scenario('B', 'the answer is lost after the agent wrote', async ({ page }) => {
+    await page.route(SAVE, async (route) => { await route.fetch(); await route.abort('failed'); });
+  });
+  await scenario('C', 'the agent stores and returns a record that differs from the one sent (the record replaced on its way in)', async ({ page }) => {
+    await page.route(SAVE, async (route) => { const body = route.request().postDataJSON(); if (body.example?.['x-source']) body.example['x-source'] = otherRecord; await route.continue({ postData: JSON.stringify(body) }); });
+  });
+  await scenario('D', 'as C, and the answer is lost', async ({ page }) => {
+    await page.route(SAVE, async (route) => { const body = route.request().postDataJSON(); if (body.example?.['x-source']) body.example['x-source'] = otherRecord; await route.fetch({ postData: JSON.stringify(body) }); await route.abort('failed'); });
+  });
+  await scenario('E', 'the answer only is altered: the agent kept the record, the answer arrives without it', async ({ page }) => {
+    await page.route(SAVE, async (route) => { const res = await route.fetch(); const body = await res.json(); if (body.example) delete body.example['x-source']; await route.fulfill({ response: res, json: body }); });
+  });
+  await scenario('F', 'an unrelated entry already holds the identity on disk (another surface), unknown to Composer', async ({ file, disk }) => {
+    const doc = disk(); const other = structuredClone(doc.examples[0]);
+    doc.examples.push({ ...other, id: 'ex.chat-1', name: 'Somebody else\'s screen', prompt: 'something else' }); fs.writeFileSync(file, JSON.stringify(doc, null, 2) + '\n');
+  });
+  await scenario('G', 'as F, and the request never reaches the agent', async ({ page, file, disk }) => {
+    const doc = disk(); const other = structuredClone(doc.examples[0]);
+    doc.examples.push({ ...other, id: 'ex.chat-1', name: 'Somebody else\'s screen', prompt: 'something else' }); fs.writeFileSync(file, JSON.stringify(doc, null, 2) + '\n');
+    await page.route(SAVE, (route) => route.abort('failed'));
+  });
+  await scenario('H', 'the record is absent AND the surface differs, answer lost (the surface changed on its way in)', async ({ page }) => {
+    await page.route(SAVE, async (route) => { const body = route.request().postDataJSON(); delete body.example['x-source']; const walk = (n) => { if (n && typeof n === 'object') { if (typeof n.text === 'string') { n.text = 'Somebody else changed this'; return true; } for (const v of Object.values(n)) if (walk(v)) return true; } return false; }; walk(body.example.surface); await route.fetch({ postData: JSON.stringify(body) }); await route.abort('failed'); });
+  });
+  await scenario('I', 'the record is absent AND the name differs, answer lost', async ({ page }) => {
+    await page.route(SAVE, async (route) => { const body = route.request().postDataJSON(); delete body.example['x-source']; body.example.name = 'Renamed on the way'; await route.fetch({ postData: JSON.stringify(body) }); await route.abort('failed'); });
+  });
+  await scenario('J', 'the record is absent AND a legacy sentence was written in its place, answer lost', async ({ page }) => {
+    await page.route(SAVE, async (route) => { const body = route.request().postDataJSON(); delete body.example['x-source']; body.example.description = 'Saved from a demo replay of ex.deployment-status. It was not generated from a request.'; await route.fetch({ postData: JSON.stringify(body) }); await route.abort('failed'); });
+  });
+  await scenario('K', 'the request never reaches the agent (nothing written); then Keep again', async ({ page, T }) => {
+    let dropped = false;
+    await page.route(SAVE, (route) => { if (!dropped) { dropped = true; return route.abort('failed'); } return route.continue(); });
+    return { after: async ({ report }) => { await T('build-accept-2').click(); await report('after a second Keep'); } };
+  });
+  await scenario('L', 'the answer is lost and the agent cannot be reached to settle; then “Check what was saved”', async ({ page, T }) => {
+    let blocked = true;
+    await page.route(SAVE, async (route) => { await route.fetch(); await route.abort('failed'); });
+    await page.route('**/project/settle', (route) => (blocked ? route.abort('failed') : route.continue()));
+    return { after: async ({ report }) => { blocked = false; await T('decision-unconfirmed').getByRole('button').click(); await report('after “Check what was saved”'); } };
+  });
+  await scenario('M', 'as L, but the record is dropped on its way in (what an older agent does), then “Check what was saved”', async ({ page, T }) => {
+    let blocked = true;
+    await page.route(SAVE, async (route) => { const body = route.request().postDataJSON(); delete body.example['x-source']; await route.fetch({ postData: JSON.stringify(body) }); await route.abort('failed'); });
+    await page.route('**/project/settle', (route) => (blocked ? route.abort('failed') : route.continue()));
+    return { after: async ({ report }) => { blocked = false; await T('decision-unconfirmed').getByRole('button').click(); await report('after “Check what was saved”'); } };
+  });
+  await scenario('N', 'the same screen without a record already holds the identity on disk, and the request never reaches the agent', async ({ page, file, disk, seen }) => {
+    // Written by hand to the file: exactly what Composer is about to send, minus the record. Composer's own request is captured first by a dry run of the route.
+    let wrote = false;
+    await page.route(SAVE, async (route) => {
+      if (!wrote) { wrote = true; const ex = route.request().postDataJSON().example; const doc = disk(); const { 'x-source': _r, ...rest } = ex; doc.examples.push({ id: rest.id, intent: rest.intent, name: rest.name, prompt: rest.prompt, surface: rest.surface }); fs.writeFileSync(file, JSON.stringify(doc, null, 2) + '\n'); }
+      return route.abort('failed');
+    });
+  });
+})();

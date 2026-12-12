@@ -1,0 +1,56 @@
+## The PR's copy of my targeted review (a1-c-a1-1-review) at 7daa49f against my commit 25a7917
+files at 25a7917: 42; at 7daa49f: 43
+differences (name-status):
+A	docs/repositioning/d1-publication/a1-c-a1-1-review/PROVENANCE.md
+(end)
+
+## The added file
+# Provenance of this review
+
+This folder is the targeted independent acceptance review of A1's correction batch (pull request #186 at `0256a79`),
+preserved unedited. Every file here except this one is byte-identical to the review commit.
+
+| | |
+|---|---|
+| Review | [REVIEW.md](REVIEW.md), with its 6 [screens/](screens/) and 35 files of [evidence/](evidence/): 19 raw outputs under `evidence/out/`, 15 scripts as `.txt` under `evidence/scripts/`, and `SHA256SUMS` |
+| Reviewed head | #186 at `0256a79f91d29c214df69d549f8afb7f739d41a2`, on `main` at `e3160cfba05e0be3b3447b697389dc8dcfeed7ca`; CI run [48857924596](https://github.com/aestheticfunction/dspack-studio/actions/runs/48857924596) |
+| Review branch | `claude/af-composer-d1-critique-kt764z` |
+| Review commit | `25a7917d1f1bcc7e28b7bff72a5d55acab96e5b6` (parent `10de1f1`, the review of `14af99f`); it adds only this folder, 42 files, and changes nothing else |
+| Brought onto #186's branch | `git checkout 25a7917 -- docs/repositioning/d1-publication/a1-c-a1-1-review`, then each of the 42 files checked against the review commit's blob (`git hash-object` against `git rev-parse 25a7917:<path>`): all equal. Then this file was added. It travels in the same push as the C-A1-2 correction |
+| Verified | `sha256sum -c evidence/SHA256SUMS`, run in this folder: all 41 listed files match (the manifest lists every file but itself) |
+| Decision | **Accepted** by the product owner. C-A1-1 is closed; structured provenance, replay attribution, exact model-context deduplication and mixed-version save reconciliation are accepted. One condition, C-A1-2 (the warning's visibility), is corrected on #186 before integration (see [../functional/A1.md](../functional/A1.md), section 15) and goes to a targeted acceptance. N-1 is accepted with one test and one line in the record; N-2 to N-5 stay nonblocking observations. #186 is not merged until the owner authorizes it |
+
+## The ignored directory, checked
+
+The repository's `.gitignore` ignores every directory named `out/` (its third line). That rule matches this review's
+`evidence/out/` (`git check-ignore --no-index -v` names `.gitignore:3:out/`). Nothing was lost: the review commit holds
+all 19 files under `evidence/out/`, `git checkout <commit> -- <folder>` writes and stages tracked files whatever the
+ignore rules say, and `git diff --cached --name-only` listed all 42 files before the commit.
+
+## The files here
+
+The blobs, as `git hash-object` reports them here and `git rev-parse 25a7917:<path>` in the review commit:
+
+| File | Blob |
+|---|---|
+| `REVIEW.md` | `98fe9156ee46bfd70557dca2b5bdcdf497a6cfa0` |
+| `evidence/SHA256SUMS` | `a850fcda3ca6f19440d145793853146e42afdb8a` |
+
+## sha256sum -c on the PR's copy, extracted from 7daa49f
+     41 OK
+41
+
+## Earlier preserved reviews: changed between 0256a79 and 7daa49f? (expect none)
+   a1-review: 0 file(s) changed; present at 7daa49f: 43 files
+   v6-c1-review: 0 file(s) changed; present at 7daa49f: 22 files
+   v6-final-review: 0 file(s) changed; present at 7daa49f: 93 files
+
+## All docs paths changed 0256a79..7daa49f, by folder
+      2 docs/repositioning/d1-publication/a1-c-a1-1-review
+      1 docs/repositioning/d1-publication/a1-c-a1-1-review/evidence
+     19 docs/repositioning/d1-publication/a1-c-a1-1-review/evidence/out
+     15 docs/repositioning/d1-publication/a1-c-a1-1-review/evidence/scripts
+      6 docs/repositioning/d1-publication/a1-c-a1-1-review/screens
+      1 docs/repositioning/d1-publication/functional
+      8 docs/repositioning/d1-publication/functional/a1-evidence/c-a1-2
+      1 docs/repositioning/d1-publication/v6

@@ -1,0 +1,11 @@
+
+######## default build 7daa49f; agent of 7daa49f; the record is removed on its way to the agent
+
+== the answer lost and the agent unreachable for the read-back; then “Check what was saved” (1440x900)
+   after Keep: Not confirmed: Composer could not tell whether accepting 'ex.chat-1' was saved (Failed to fetch). Decisions are paused until you check what was saved.
+   saves paused: true; the turn is not marked as kept; on disk: ex.chat-1 record none
+   the “Check what was saved” control: -1276–-1179 px; wholly inside the window: false; points drawn over by something else: 5 of 5; controls under its box: none
+   after the check, the notice: -1192–-1135 px; wholly inside the window: false; points drawn over by something else: 5 of 5; controls under its box: none
+      “Checked: accepting 'ex.chat-1' was saved. Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves.”
+      says saved: true; carries the sentence: true; failure wording: false
+   the turn's line now: marked as kept; its warning: the whole sentence at 772–790 px; wholly inside the window: true; points drawn over by something else: 0 of 5; controls under its box: none; focus on build-accepted-2; page scrolled 1301 px; saves paused: false; on disk: ex.chat-1 record none
