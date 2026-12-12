@@ -242,3 +242,88 @@ describe("the catalog's Button vocabulary keeps each emphasis distinct", () => {
     }
   });
 });
+
+/**
+ * BADGE. The shadcn/ui v3 catalog declares four Badge variants — default,
+ * secondary, outline and destructive — and two shipped examples emit one each
+ * (order-detail-summary's secondary "Delivered", import-run-status's
+ * destructive "Needs attention"). The renderer knew only the neutral catalog's
+ * fourteen names, so every one of the four fell through to `neutral` and drew
+ * the same grey pill. These tests read the four values from the shipped
+ * contract itself, so a catalog that adds a fifth value is drawn or fails here.
+ */
+const badgeValues = (contract as any).components.badge.props.variant.values.map((v: { value: string }) => v.value) as string[];
+const drawBadge = (variant: string | undefined, label = "Status") => {
+  const Visual = (shadcnRegistry.custom as Record<string, any>).Badge;
+  return renderToStaticMarkup(createElement(Visual, { props: { label, variant }, buildChild: () => null, context: { componentModel: { id: "b" } } }));
+};
+/** The badge's own span (the registry wraps every render in a `display:contents` provenance span). */
+const badgeClass = (html: string) => attr(html.match(/<span((?:(?!data-a2ui-id)[^>])*)>[^<]*<\/span>/)![1]!, "class") ?? "";
+
+describe("the catalog's Badge vocabulary keeps each treatment distinct", () => {
+  it("the shadcn/ui v3 contract declares exactly default, secondary, outline and destructive", () => {
+    expect(badgeValues).toEqual(["default", "secondary", "outline", "destructive"]);
+  });
+
+  it("the four declared variants draw four different badges", () => {
+    const drawn = badgeValues.map((v) => drawBadge(v));
+    expect(new Set(drawn).size).toBe(4);
+  });
+
+  it("each declared variant draws shadcn/ui's own treatment", () => {
+    const [def, secondary, outline, destructive] = ["default", "secondary", "outline", "destructive"].map((v) => badgeClass(drawBadge(v)));
+    expect(def).toContain("bg-primary");
+    expect(def).toContain("text-primary-foreground");
+    expect(secondary).toContain("bg-secondary");
+    expect(secondary).toContain("text-secondary-foreground");
+    expect(destructive).toContain("bg-destructive");
+    expect(destructive).toContain("text-destructive-foreground");
+    // Outline is the unfilled one: no background fill, the theme's border and the page's ink.
+    expect(outline).not.toMatch(/(^|\s)bg-(primary|secondary|destructive)(\s|$)/);
+    expect(outline).toContain("border-border");
+    expect(outline).toContain("text-foreground");
+  });
+
+  it("destructive softens its fill in the dark theme, so its white label keeps its contrast", () => {
+    expect(badgeClass(drawBadge("destructive"))).toContain("in-data-[mode=dark]:bg-destructive/60");
+  });
+
+  it("every declared variant sets its own ink, so none takes the colour of what it is drawn in", () => {
+    for (const variant of badgeValues) expect(badgeClass(drawBadge(variant)), variant).toMatch(OWN_INK);
+  });
+
+  it("the neutral catalog's fourteen names keep the treatment they had, and an omitted variant stays neutral", () => {
+    const neutral = ["neutral", "info", "success", "warning", "error", "blue", "cyan", "green", "orange", "pink", "purple", "red", "teal", "yellow"];
+    const drawn = neutral.map((v) => badgeClass(drawBadge(v)));
+    expect(new Set(drawn).size).toBe(14);
+    expect(drawn[0]).toContain("bg-secondary");
+    expect(drawn[1]).toContain("bg-primary");
+    expect(drawn[4]).toContain("bg-destructive");
+    expect(drawBadge(undefined)).toBe(drawBadge("neutral"));
+    // The neutral names never pick up the shadcn-only dark softening or outline border.
+    for (const c of drawn) expect(c).not.toContain("in-data-[mode=dark]");
+  });
+});
+
+describe.each(["0.9.1", "1.0"] as const)("the shipped examples' Badges, A2UI %s", (version) => {
+  const badgeIn = (id: string, label: string) => {
+    const html = renderExample(id, version);
+    const span = [...html.matchAll(/<span([^>]*)>([^<]*)<\/span>/g)].find((m) => m[2] === label);
+    expect(span, `${id}: no Badge reading "${label}"`).toBeDefined();
+    return attr(span![1]!, "class") ?? "";
+  };
+
+  it("ex.import-run-status: 'Needs attention' is drawn destructive", () => {
+    expect(badgeIn("ex.import-run-status", "Needs attention")).toContain("bg-destructive");
+  });
+
+  it("ex.order-detail-summary: 'Delivered' is drawn secondary, not destructive", () => {
+    const c = badgeIn("ex.order-detail-summary", "Delivered");
+    expect(c).toContain("bg-secondary");
+    expect(c).not.toContain("bg-destructive");
+  });
+
+  it("the two shipped Badges are drawn differently", () => {
+    expect(badgeIn("ex.import-run-status", "Needs attention")).not.toBe(badgeIn("ex.order-detail-summary", "Delivered"));
+  });
+});

@@ -1,0 +1,4 @@
+# packages/composer-core: scripted-marker.test.ts at 7daa49f
+ ✓ src/scripted-marker.test.ts (6 tests) 4ms
+ Test Files  1 passed (1)
+      Tests  6 passed (6)

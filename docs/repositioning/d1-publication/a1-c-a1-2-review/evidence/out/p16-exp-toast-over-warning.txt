@@ -1,0 +1,37 @@
+
+######## experimental build 7daa49f; agent of 7daa49f; the record is removed on its way to the agent
+
+== 1440x900
+   toast: x 896–1416, y 102–159; position fixed; pointer-events none
+   warning: x 146–1294, y 69–119; its sentence's ink: x 159–970, y 84–101; Dismiss: x 1218–1285, y 78–110
+   the toast lies over: the warning's box by 398x17 px; the sentence's ink by 74x0 px; Dismiss by 67x8 px of 67x32
+   what a pointer meets at Dismiss's centre: notice-source-warning; 2 px above its lower edge: notice-source-warning
+   a real pointer press 2 px above Dismiss's lower edge, while the toast is up: warning dismissed; toast still up
+
+== 1280x720
+   toast: x 736–1256, y 102–159; position fixed; pointer-events none
+   warning: x 66–1214, y 69–119; its sentence's ink: x 79–890, y 84–101; Dismiss: x 1138–1205, y 78–110
+   the toast lies over: the warning's box by 478x17 px; the sentence's ink by 154x0 px; Dismiss by 67x8 px of 67x32
+   what a pointer meets at Dismiss's centre: notice-source-warning; 2 px above its lower edge: notice-source-warning
+   a real pointer press 2 px above Dismiss's lower edge, while the toast is up: warning dismissed; toast still up
+
+== 1024x768
+   toast: x 480–1000, y 102–159; position fixed; pointer-events none
+   warning: x 16–1008, y 69–119; its sentence's ink: x 29–840, y 84–101; Dismiss: x 932–999, y 78–110
+   the toast lies over: the warning's box by 520x17 px; the sentence's ink by 360x0 px; Dismiss by 67x8 px of 67x32
+   what a pointer meets at Dismiss's centre: notice-source-warning; 2 px above its lower edge: notice-source-warning
+   a real pointer press 2 px above Dismiss's lower edge, while the toast is up: warning dismissed; toast still up
+
+== 768x1024
+   toast: x 124–644, y 951–1008; position fixed; pointer-events none
+   warning: x 16–752, y 108–176; its sentence's ink: x 29–619, y 123–159; Dismiss: x 676–743, y 117–149
+   the toast lies over: the warning's box by 520x0 px; the sentence's ink by 495x0 px; Dismiss by 0x0 px of 67x32
+   what a pointer meets at Dismiss's centre: notice-source-warning; 2 px above its lower edge: notice-source-warning
+   a real pointer press 2 px above Dismiss's lower edge, while the toast is up: warning dismissed; toast still up
+
+== 390x844
+   toast: x 16–374, y 771–828; position fixed; pointer-events none
+   warning: x 16–374, y 108–213; its sentence's ink: x 29–277, y 123–197; Dismiss: x 298–365, y 117–149
+   the toast lies over: the warning's box by 358x0 px; the sentence's ink by 248x0 px; Dismiss by 67x0 px of 67x32
+   what a pointer meets at Dismiss's centre: notice-source-warning; 2 px above its lower edge: notice-source-warning
+   a real pointer press 2 px above Dismiss's lower edge, while the toast is up: warning dismissed; toast still up

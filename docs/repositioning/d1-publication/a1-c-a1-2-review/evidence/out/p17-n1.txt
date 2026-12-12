@@ -1,0 +1,13 @@
+head 7daa49f, shared walk
+   after two refinements: ["Status\nAll systems (refined 2)","Continue"]  -> the test's first assertion holds
+   after three: "Status\nAll systems (refined 3)"  -> the second assertion holds
+14af99f, browser adapter's own walk
+   after two refinements: ["Status\nAll systems (refined) (refined)","Continue"]  -> the test's first assertion FAILS
+   after three: "Status\nAll systems (refined) (refined) (refined)"  -> the second assertion FAILS
+14af99f, agent adapter's own walk
+   after two refinements: ["Status\nAll systems (refined) (refined)","Continue"]  -> the test's first assertion FAILS
+   after three: "Status\nAll systems (refined) (refined) (refined)"  -> the second assertion FAILS
+head: withoutScriptedMarker restores the original: true; the marked surface is left as it was: true
+head: "Line one\r\nLine two" twice -> "Line one\r\nLine two (refined 2)"; removal restores it: true
+head: "Line one (refined)\nLine two" twice -> "Line one (refined)\nLine two (refined 2)"; removal restores it: true
+head: "Line one Line two" twice -> "Line one Line two (refined 2)"; removal restores it: true

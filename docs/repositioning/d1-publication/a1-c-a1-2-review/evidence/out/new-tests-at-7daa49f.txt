@@ -1,0 +1,21 @@
+# The head's own C-A1-2 tests (e2e at 7daa49f) against my build of 7daa49f. Agent on 8787: 7daa49f (apps/agent is unchanged since 0256a79).
+
+Running 15 tests using 1 worker
+
+  ✓   1 [default-7daa49f] › e2e/composer-build.spec.ts:316:3 › C-A1-2: default build, desktop: the warning is on the turn's own Saved line, in view, with focus on that line (2.0s)
+  ✓   2 [default-7daa49f] › e2e/composer-build.spec.ts:316:3 › C-A1-2: default build, phone: the warning is on the turn's own Saved line, in view, with focus on that line (1.8s)
+  ✓   3 [default-7daa49f] › e2e/composer-build.spec.ts:336:1 › C-A1-2: default build: a compatible agent keeps the record, and no warning is shown on the line or in the notice (1.7s)
+  ✓   4 [default-7daa49f] › e2e/composer-build.spec.ts:345:1 › C-A1-2: default build: each save that genuinely loses the record says so on its own line (2.4s)
+  ✓   5 [default-7daa49f] › e2e/composer-build.spec.ts:365:1 › C-A1-2: default build: Check what was saved confirms the save and says the source information was not retained (1.8s)
+  ✓   6 [experimental-7daa49f] › e2e/composer-a1-warning-experimental.spec.ts:93:3 › C-A1-2, desktop: an agent that drops the record: the save is a toast, the whole warning stays in view until dismissed (9.7s)
+  ✓   7 [experimental-7daa49f] › e2e/composer-a1-warning-experimental.spec.ts:93:3 › C-A1-2, phone: an agent that drops the record: the save is a toast, the whole warning stays in view until dismissed (9.7s)
+  ✓   8 [experimental-7daa49f] › e2e/composer-a1-warning-experimental.spec.ts:134:1 › C-A1-2: a compatible agent keeps the record: the ordinary toast, and no warning (2.9s)
+  ✓   9 [experimental-7daa49f] › e2e/composer-a1-warning-experimental.spec.ts:147:1 › C-A1-2: each save that genuinely loses the record is said again, also after the first warning was dismissed (2.8s)
+  ✓  10 [experimental-7daa49f] › e2e/composer-a1-warning-experimental.spec.ts:165:1 › C-A1-2: Check what was saved confirms the save, and the warning stays beside it (2.0s)
+  ✓  11 [local-7daa49f] › e2e/composer-a1-warning-experimental.spec.ts:93:3 › C-A1-2, desktop: an agent that drops the record: the save is a toast, the whole warning stays in view until dismissed (9.6s)
+  ✓  12 [local-7daa49f] › e2e/composer-a1-warning-experimental.spec.ts:93:3 › C-A1-2, phone: an agent that drops the record: the save is a toast, the whole warning stays in view until dismissed (9.6s)
+  ✓  13 [local-7daa49f] › e2e/composer-a1-warning-experimental.spec.ts:134:1 › C-A1-2: a compatible agent keeps the record: the ordinary toast, and no warning (3.0s)
+  ✓  14 [local-7daa49f] › e2e/composer-a1-warning-experimental.spec.ts:147:1 › C-A1-2: each save that genuinely loses the record is said again, also after the first warning was dismissed (2.9s)
+  ✓  15 [local-7daa49f] › e2e/composer-a1-warning-experimental.spec.ts:165:1 › C-A1-2: Check what was saved confirms the save, and the warning stays beside it (2.1s)
+
+  15 passed (1.1m)

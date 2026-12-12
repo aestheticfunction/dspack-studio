@@ -1,0 +1,60 @@
+## Every tracked file that names out-local at 7daa49f, and whether it is new since 0256a79
+   apps/authority/test/boundaries.test.ts: named it at 0256a79 too
+   apps/composer-runner/package.json: named it at 0256a79 too
+   apps/composer-runner/src/main.ts: named it at 0256a79 too
+   apps/composer-runner/test/helpers.ts: named it at 0256a79 too
+   apps/composer/.gitignore: named it at 0256a79 too
+   apps/composer/experimental/workspace/connected/index.ts: named it at 0256a79 too
+   apps/composer/experimental/workspace/storage.test.ts: named it at 0256a79 too
+   apps/composer/lib/experimental-deploy.test.mjs: named it at 0256a79 too
+   apps/composer/lib/next-config.test.mjs: named it at 0256a79 too
+   apps/composer/next.config.mjs: named it at 0256a79 too
+   apps/composer/package.json: named it at 0256a79 too
+   apps/composer/scripts/check-default-artifact.mjs: named it at 0256a79 too
+   apps/composer/scripts/check-experimental-deploy.mjs: named it at 0256a79 too
+   e2e/composer-local.spec.ts: named it at 0256a79 too
+   playwright.composer-agent-experimental.config.ts: NEW at 7daa49f
+   playwright.composer-local.config.ts: named it at 0256a79 too
+
+## wrangler configs and deploy workflows naming out-local (expect none)
+(end)
+
+## The CI job's steps around the new one (order)
+84:        run: pnpm --filter composer build:experimental
+85:      - name: Playwright (composer experimental — interface blocks behind the build flag)
+86:        run: pnpm exec playwright test --config playwright.composer-experimental.config.ts
+90:      - name: Composer local-only export (the local demonstration's artifact, never deployed)
+91:        run: pnpm --filter composer build:local
+92:      - name: Isolation (the local-only artifact carries the connected workspace; the deployable one does not)
+93:        run: node apps/composer/scripts/check-experimental-deploy.mjs --local-artifact
+94:      - name: Playwright (the local demonstration — the connected workspace against the local runner)
+95:        run: pnpm exec playwright test --config playwright.composer-local.config.ts
+98:      - name: Playwright (composer experimental and local-only builds against the real local agent)
+99:        run: pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts
+100:      - name: Upload Playwright report on failure
+123:      - name: Hosted generation stays off while Workers Builds deploys this merge (public API, 10 minutes)
+124:        run: node apps/composer/scripts/verify-hosted-ai-off.mjs --public-only --watch 600
+144:      - name: Frozen-lockfile install
+145:        run: pnpm install --frozen-lockfile
+146:      - name: Pinned upstream A2UI and validators (outside the workspace)
+147:        run: bash docs/repositioning/protocol-check/p0/setup.sh "$RUNNER_TEMP/p0"
+148:      - name: Conformance against the recorded baseline (reports, never fails the build)
+149:        run: bash docs/repositioning/protocol-check/p0/run.sh "$RUNNER_TEMP/p0"
+152:      - name: S3 transcripts through the official validators (fails on a failed result or control)
+154:        run: bash docs/repositioning/s3/interop/validate/run.sh "$RUNNER_TEMP/p0"
+
+## e2e/serve-composer.mjs changed since 0256a79?
+(no output = unchanged)
+15:// COMPOSER_OUT_DIR picks the sibling EXPERIMENTAL artifact (out-experimental,
+20:const outDir = process.env.COMPOSER_OUT_DIR ?? "out";
+22:  console.error(`serve-composer: COMPOSER_OUT_DIR must be a plain directory name, not "${outDir}"`);
+30:const port = Number(process.env.PORT ?? 3312);
+
+## What the new spec intercepts
+60:  await page.route("**/project/save-example", async (route) => {
+64:      await route.fetch({ postData: JSON.stringify(body) });
+65:      await route.abort("failed");
+68:    await route.continue({ postData: JSON.stringify(body) });
+169:  await page.route("**/project/connect", (route) => route.abort("failed"));
+
+## Does the experimental or local artifact's page reach the runner in this step? The spec's own network hosts:

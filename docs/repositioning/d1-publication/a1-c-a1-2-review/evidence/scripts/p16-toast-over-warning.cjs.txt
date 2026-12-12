@@ -1,0 +1,74 @@
+// P16: the EXPERIMENTAL build of 7daa49f: while the save's toast is up, does it lie over the standing warning or its
+// Dismiss control, and can Dismiss still be pressed with a real pointer? Same session helper as P15.
+// Usage: [SIZES=960x700,900x700] BUILD=exp|local node p16-toast-over-warning.cjs <asis|drop> <label of the agent on 8787>
+const { open, text, W } = require('./lib.cjs'); const fs = require('fs'); const os = require('os'); const path = require('path');
+const how = process.argv[2] || 'asis'; const label = process.argv[3] || '?'; const parts = process.argv.slice(4); const want = (p) => parts.length === 0 || parts.includes(p);
+const BUILD = process.env.BUILD || 'exp'; const KIND = BUILD === 'exp' ? 'experimental' : 'local-only';
+const SENTENCE = 'Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves.';
+
+const measure = (page, sel) => page.evaluate((sel) => {
+  const el = document.querySelector(sel); if (!el) return null;
+  const r = el.getBoundingClientRect();
+  const pts = [[r.left + 3, r.top + 3], [r.right - 3, r.top + 3], [r.left + 3, r.bottom - 3], [r.right - 3, r.bottom - 3], [(r.left + r.right) / 2, (r.top + r.bottom) / 2]];
+  const coveredAt = pts.filter(([x, y]) => { const t = document.elementFromPoint(x, y); return !(t && (el.contains(t) || t.contains(el))); }).length;
+  const over = [];
+  for (const c of document.querySelectorAll("button, a[href], input, select, textarea, summary, [tabindex]:not([tabindex='-1'])")) { if (el.contains(c) || c.contains(el)) continue; const b = c.getBoundingClientRect(); if (b.width === 0 || b.height === 0) continue; if (b.left < r.right && r.left < b.right && b.top < r.bottom && r.top < b.bottom) over.push((c.textContent || c.getAttribute('aria-label') || c.tagName).trim().slice(0, 30)); }
+  return { top: Math.round(r.top), bottom: Math.round(r.bottom), height: Math.round(r.height), whole: r.top >= 0 && r.left >= 0 && r.bottom <= innerHeight && r.right <= innerWidth, coveredAt, over, words: (el.innerText || '').replace(/\s+/g, ' ').trim(), role: el.getAttribute('role'), live: el.getAttribute('aria-live') };
+}, sel);
+const WARN = '[data-testid="notice-source-warning"]'; const WTEXT = '[data-testid="notice-source-warning-text"]';
+const where = (m) => (m ? `${m.top}–${m.bottom} px (${m.height} px tall); wholly inside the window: ${m.whole}; points drawn over by something else: ${m.coveredAt} of 5; controls under its box: ${m.over.length ? m.over.join(' | ') : 'none'}` : 'ABSENT');
+const focusOf = (page) => page.evaluate(() => { const a = document.activeElement; return a ? (a.getAttribute('data-testid') || a.closest('[data-testid]')?.getAttribute('data-testid') || a.tagName) + ' <' + a.tagName.toLowerCase() + '>' : 'none'; });
+const box = (page, id) => page.evaluate((id) => { const el = document.querySelector(`[data-testid="${id}"]`); if (!el) return null; const r = el.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), height: Math.round(r.height), inWindow: r.height > 0 && r.top >= 0 && r.bottom <= innerHeight }; }, id);
+
+async function session(w, h, fn) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'a1-c2-exp-')); fs.cpSync(W + '/demo-project', root, { recursive: true });
+  const file = path.join(root, 'acme-ui.dspack.json'); const chat = () => JSON.parse(fs.readFileSync(file, 'utf8')).examples.filter((e) => /^ex\.chat-\d+$/.test(e.id));
+  const s = await open({ build: BUILD, w, h }); const { page, T } = s; page.setDefaultTimeout(20000);
+  s.drop = how === 'drop'; s.lose = false; const phone = w < 700;
+  const draft = async (words) => {
+    if (!(await T('bw-new').isVisible())) await T('bw-toggle-list').click();
+    await T('bw-new').click(); await T('build-kind-screen').click(); await T('build-prompt').fill(words); await T('build-run').click();
+    await page.waitForFunction(() => /Passed/.test(document.querySelector('[data-testid=bw-draft-outcome]')?.textContent ?? ''), null, { timeout: 30000 });
+    const insp = T('bw-toggle-inspector'); if ((await insp.getAttribute('aria-expanded')) !== 'true') await insp.click();
+    await T('bw-change-prompt').fill('make the title clearer'); await T('build-refine').click();
+    await page.waitForFunction(() => /change was not applied/.test(document.querySelector('[data-testid=bw-draft-replay]')?.textContent ?? ''), null, { timeout: 30000 });
+    await page.waitForFunction(() => /Passed/.test(document.querySelector('[data-testid=bw-draft-outcome]')?.textContent ?? ''), null, { timeout: 30000 });
+    if (phone && (await insp.getAttribute('aria-expanded')) === 'true') await insp.click();
+  };
+  const keep = async () => { await page.locator('[data-testid^=build-accept-]').last().click(); };
+  try {
+    await page.evaluate(() => localStorage.setItem('composer.experimental.v1', JSON.stringify({ blocks: true }))); await page.reload({ waitUntil: 'networkidle' });
+    await T('nav-projects').click(); await T('new-project-open').click(); await T('new-source-connect').click(); await T('new-project-connect').click();
+    await T('project-path').fill(root); await T('connect').click(); await T('build-frame').waitFor();
+    await page.route('**/project/save-example', async (route) => { const body = route.request().postDataJSON(); if (s.drop && body.example) delete body.example['x-source']; if (s.lose) { await route.fetch({ postData: JSON.stringify(body) }); return route.abort('failed'); } return route.continue({ postData: JSON.stringify(body) }); });
+    await fn({ s, page, T, draft, keep, chat, phone });
+  } catch (e) { console.log('   ERR', String(e.stack || e).slice(0, 600)); try { await s.shot(`p15-error-${Date.now()}.png`); } catch {} }
+  if (s.log.length) console.log('   LOG', [...new Set(s.log)].slice(0, 3).join(' | '));
+  await s.close(); fs.rmSync(root, { recursive: true, force: true });
+}
+const stored = (chat) => chat().map((e) => `${e.id} record ${e['x-source'] ? 'kept' : 'none'}`).join('; ') || 'no kept entry';
+
+const rect = (page, sel) => page.evaluate((sel) => { const el = document.querySelector(sel); if (!el) return null; const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return { l: Math.round(r.left), r: Math.round(r.right), t: Math.round(r.top), b: Math.round(r.bottom), pe: cs.pointerEvents, pos: cs.position, z: cs.zIndex }; }, sel);
+const overlap = (a, b) => (a && b ? { w: Math.max(0, Math.min(a.r, b.r) - Math.max(a.l, b.l)), h: Math.max(0, Math.min(a.b, b.b) - Math.max(a.t, b.t)) } : { w: 0, h: 0 });
+const f = (r) => (r ? `x ${r.l}–${r.r}, y ${r.t}–${r.b}` : 'ABSENT');
+(async () => {
+  console.log(`\n######## ${KIND} build 7daa49f; agent of ${label}; the record is ${how === 'drop' ? 'removed on its way to the agent' : 'sent untouched'}`);
+  for (const [w, h] of (process.env.SIZES ? process.env.SIZES.split(',').map((x) => x.split('x').map(Number)) : [[1440, 900], [1280, 720], [1024, 768], [768, 1024], [390, 844]])) {
+    await session(w, h, async ({ s, page, T, draft, keep }) => {
+      console.log(`\n== ${w}x${h}`);
+      await draft('a deployment status screen'); await keep(); await page.locator(WARN).waitFor(); await T('toast').waitFor(); await page.waitForTimeout(500);
+      const toast = await rect(page, '[data-testid="toast"]'); const warn = await rect(page, WARN); const text = await rect(page, WTEXT); const btn = await rect(page, WARN + ' button');
+      // The sentence's own ink: the last line box of the text, by a range over the paragraph.
+      const ink = await page.evaluate((sel) => { const p = document.querySelector(sel); const r = document.createRange(); r.selectNodeContents(p); const rs = [...r.getClientRects()]; return { l: Math.round(Math.min(...rs.map((x) => x.left))), r: Math.round(Math.max(...rs.map((x) => x.right))), t: Math.round(Math.min(...rs.map((x) => x.top))), b: Math.round(Math.max(...rs.map((x) => x.bottom))) }; }, WTEXT);
+      const oW = overlap(toast, warn), oT = overlap(toast, ink), oB = overlap(toast, btn);
+      console.log(`   toast: ${f(toast)}; position ${toast?.pos}; pointer-events ${toast?.pe}`);
+      console.log(`   warning: ${f(warn)}; its sentence's ink: ${f(ink)}; Dismiss: ${f(btn)}`);
+      console.log(`   the toast lies over: the warning's box by ${oW.w}x${oW.h} px; the sentence's ink by ${oT.w}x${oT.h} px; Dismiss by ${oB.w}x${oB.h} px of ${btn.r - btn.l}x${btn.b - btn.t}`);
+      const hit = await page.evaluate(({ btn }) => { const at = (x, y) => { const t = document.elementFromPoint(x, y); return t ? (t.closest('[data-testid]')?.getAttribute('data-testid') ?? t.tagName) : 'nothing'; }; return { centre: at((btn.l + btn.r) / 2, (btn.t + btn.b) / 2), lowerEdge: at((btn.l + btn.r) / 2, btn.b - 2) }; }, { btn });
+      console.log(`   what a pointer meets at Dismiss's centre: ${hit.centre}; 2 px above its lower edge: ${hit.lowerEdge}`);
+      await s.shot(`p16-${BUILD}-${w}x${h}-toast-and-warning.png`);
+      await page.mouse.move((btn.l + btn.r) / 2, btn.b - 2); await page.mouse.down(); await page.mouse.up(); await page.waitForTimeout(300);
+      console.log(`   a real pointer press 2 px above Dismiss's lower edge, while the toast is up: warning ${(await page.locator(WARN).count()) ? 'STILL THERE' : 'dismissed'}; toast ${(await T('toast').count()) ? 'still up' : 'gone'}`);
+    });
+  }
+})();

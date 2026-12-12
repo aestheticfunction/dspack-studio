@@ -1,0 +1,74 @@
+// P18: the EXPERIMENTAL build of 7daa49f with the real agent on 8787: while the warning stands, (a) is a second draft's
+// Keep control still in the window and pressable, and (b) when that Keep fails (the request never reaches the agent),
+// do the failure notice and the warning both show, whole, and how much room is left. Same session helper as P15.
+// Usage: BUILD=exp|local node p18-warning-with-keep-bar-and-failure.cjs asis <label of the agent on 8787>
+const { open, text, W } = require('./lib.cjs'); const fs = require('fs'); const os = require('os'); const path = require('path');
+const how = process.argv[2] || 'asis'; const label = process.argv[3] || '?'; const parts = process.argv.slice(4); const want = (p) => parts.length === 0 || parts.includes(p);
+const BUILD = process.env.BUILD || 'exp'; const KIND = BUILD === 'exp' ? 'experimental' : 'local-only';
+const SENTENCE = 'Screen saved, but the connected agent did not retain its source information. Update the local agent to preserve provenance on future saves.';
+
+const measure = (page, sel) => page.evaluate((sel) => {
+  const el = document.querySelector(sel); if (!el) return null;
+  const r = el.getBoundingClientRect();
+  const pts = [[r.left + 3, r.top + 3], [r.right - 3, r.top + 3], [r.left + 3, r.bottom - 3], [r.right - 3, r.bottom - 3], [(r.left + r.right) / 2, (r.top + r.bottom) / 2]];
+  const coveredAt = pts.filter(([x, y]) => { const t = document.elementFromPoint(x, y); return !(t && (el.contains(t) || t.contains(el))); }).length;
+  const over = [];
+  for (const c of document.querySelectorAll("button, a[href], input, select, textarea, summary, [tabindex]:not([tabindex='-1'])")) { if (el.contains(c) || c.contains(el)) continue; const b = c.getBoundingClientRect(); if (b.width === 0 || b.height === 0) continue; if (b.left < r.right && r.left < b.right && b.top < r.bottom && r.top < b.bottom) over.push((c.textContent || c.getAttribute('aria-label') || c.tagName).trim().slice(0, 30)); }
+  return { top: Math.round(r.top), bottom: Math.round(r.bottom), height: Math.round(r.height), whole: r.top >= 0 && r.left >= 0 && r.bottom <= innerHeight && r.right <= innerWidth, coveredAt, over, words: (el.innerText || '').replace(/\s+/g, ' ').trim(), role: el.getAttribute('role'), live: el.getAttribute('aria-live') };
+}, sel);
+const WARN = '[data-testid="notice-source-warning"]'; const WTEXT = '[data-testid="notice-source-warning-text"]';
+const where = (m) => (m ? `${m.top}–${m.bottom} px (${m.height} px tall); wholly inside the window: ${m.whole}; points drawn over by something else: ${m.coveredAt} of 5; controls under its box: ${m.over.length ? m.over.join(' | ') : 'none'}` : 'ABSENT');
+const focusOf = (page) => page.evaluate(() => { const a = document.activeElement; return a ? (a.getAttribute('data-testid') || a.closest('[data-testid]')?.getAttribute('data-testid') || a.tagName) + ' <' + a.tagName.toLowerCase() + '>' : 'none'; });
+const box = (page, id) => page.evaluate((id) => { const el = document.querySelector(`[data-testid="${id}"]`); if (!el) return null; const r = el.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), height: Math.round(r.height), inWindow: r.height > 0 && r.top >= 0 && r.bottom <= innerHeight }; }, id);
+
+async function session(w, h, fn) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'a1-c2-exp-')); fs.cpSync(W + '/demo-project', root, { recursive: true });
+  const file = path.join(root, 'acme-ui.dspack.json'); const chat = () => JSON.parse(fs.readFileSync(file, 'utf8')).examples.filter((e) => /^ex\.chat-\d+$/.test(e.id));
+  const s = await open({ build: BUILD, w, h }); const { page, T } = s; page.setDefaultTimeout(20000);
+  s.drop = how === 'drop'; s.lose = false; const phone = w < 700;
+  const draft = async (words) => {
+    if (!(await T('bw-new').isVisible())) await T('bw-toggle-list').click();
+    await T('bw-new').click(); await T('build-kind-screen').click(); await T('build-prompt').fill(words); await T('build-run').click();
+    await page.waitForFunction(() => /Passed/.test(document.querySelector('[data-testid=bw-draft-outcome]')?.textContent ?? ''), null, { timeout: 30000 });
+    const insp = T('bw-toggle-inspector'); if ((await insp.getAttribute('aria-expanded')) !== 'true') await insp.click();
+    await T('bw-change-prompt').fill('make the title clearer'); await T('build-refine').click();
+    await page.waitForFunction(() => /change was not applied/.test(document.querySelector('[data-testid=bw-draft-replay]')?.textContent ?? ''), null, { timeout: 30000 });
+    await page.waitForFunction(() => /Passed/.test(document.querySelector('[data-testid=bw-draft-outcome]')?.textContent ?? ''), null, { timeout: 30000 });
+    if (phone && (await insp.getAttribute('aria-expanded')) === 'true') await insp.click();
+  };
+  const keep = async () => { await page.locator('[data-testid^=build-accept-]').last().click(); };
+  try {
+    await page.evaluate(() => localStorage.setItem('composer.experimental.v1', JSON.stringify({ blocks: true }))); await page.reload({ waitUntil: 'networkidle' });
+    await T('nav-projects').click(); await T('new-project-open').click(); await T('new-source-connect').click(); await T('new-project-connect').click();
+    await T('project-path').fill(root); await T('connect').click(); await T('build-frame').waitFor();
+    await page.route('**/project/save-example', async (route) => { const body = route.request().postDataJSON(); if (s.drop && body.example) delete body.example['x-source']; if (s.lose) { await route.fetch({ postData: JSON.stringify(body) }); return route.abort('failed'); } return route.continue({ postData: JSON.stringify(body) }); });
+    await fn({ s, page, T, draft, keep, chat, phone });
+  } catch (e) { console.log('   ERR', String(e.stack || e).slice(0, 600)); try { await s.shot(`p15-error-${Date.now()}.png`); } catch {} }
+  if (s.log.length) console.log('   LOG', [...new Set(s.log)].slice(0, 3).join(' | '));
+  await s.close(); fs.rmSync(root, { recursive: true, force: true });
+}
+const stored = (chat) => chat().map((e) => `${e.id} record ${e['x-source'] ? 'kept' : 'none'}`).join('; ') || 'no kept entry';
+
+(async () => {
+  console.log(`\n######## ${KIND} build 7daa49f; agent of ${label}; the record is ${how === 'drop' ? 'removed on its way to the agent' : 'sent untouched'}`);
+  for (const [w, h] of [[1440, 900], [390, 844], [320, 568], [640, 512]]) {
+    await session(w, h, async ({ s, page, T, draft, keep, chat }) => {
+      console.log(`\n== ${w}x${h}`);
+      await draft('a deployment status screen'); await keep(); await page.locator(WARN).waitFor(); await T('toast').waitFor({ state: 'detached', timeout: 15000 }).catch(() => {});
+      await draft('an incident summary screen');
+      const bar = await box(page, 'bw-keep-bar'); const btn = page.locator('[data-testid^=build-accept-]').last(); const bb = await btn.boundingBox();
+      const hit = await page.evaluate(({ x, y }) => { const t = document.elementFromPoint(x, y); return t ? (t.closest('button')?.textContent ?? t.tagName).trim().slice(0, 30) : 'nothing'; }, { x: bb.x + bb.width / 2, y: bb.y + bb.height / 2 });
+      const warn = await measure(page, WARN); const stage = await box(page, 'bw-stage');
+      console.log(`   a second draft open while the warning stands: warning ${warn.top}–${warn.bottom}, whole ${warn.whole}; Keep bar ${bar?.top}–${bar?.bottom}, inside the window: ${bar?.inWindow}; Keep control ${Math.round(bb.y)}–${Math.round(bb.y + bb.height)} (${Math.round(bb.width)}x${Math.round(bb.height)}), a pointer at its centre meets “${hit}”; stage ${stage?.top}–${stage?.bottom}; sideways overflow ${await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)} px`);
+      await s.shot(`p18-${BUILD}-${w}x${h}-second-draft-with-warning.png`);
+      // The second Keep never reaches the agent: a failure notice is expected, beside the warning.
+      await page.unroute('**/project/save-example'); await page.route('**/project/save-example', (route) => route.abort('failed'));
+      await keep(); await page.waitForTimeout(2500);
+      const notices = await page.evaluate(() => [...document.querySelectorAll('.nt-wrap .nt, [data-testid=toast]')].map((n) => { const r = n.getBoundingClientRect(); return { id: n.getAttribute('data-testid'), kind: n.getAttribute('data-kind'), top: Math.round(r.top), bottom: Math.round(r.bottom), whole: r.top >= 0 && r.bottom <= innerHeight, words: (n.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 150) }; }));
+      for (const n of notices) console.log(`   after a Keep that never reached the agent: ${n.id} (${n.kind ?? 'toast'}) ${n.top}–${n.bottom}, wholly inside the window: ${n.whole}: “${n.words}”`);
+      const st2 = await box(page, 'bw-stage'); const tb = await box(page, 'build-toolbar');
+      console.log(`   workspace toolbar ${tb?.top}–${tb?.bottom}; the stage starts at ${st2?.top} of ${h}; focus on ${await focusOf(page)}; on disk: ${stored(chat)}`);
+      await s.shot(`p18-${BUILD}-${w}x${h}-failure-notice-with-warning.png`);
+    });
+  }
+})();

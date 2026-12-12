@@ -668,3 +668,45 @@ A1 is on aestheticfunction/dspack-studio#186, a draft, recorded in [../functiona
 
 A1 stops for targeted acceptance of C-A1-2. It is not merged, nothing is deployed, the experimental workspace is not
 activated, and neither the Badge correction nor F2 has started.
+
+## 17. A1 accepted, integrated and closed; the Badge correction authorized
+
+The owner accepted the final targeted review of C-A1-2 at `edb7d4b`
+([../a1-c-a1-2-review/REVIEW.md](../a1-c-a1-2-review/REVIEW.md)). C-A1-2 is closed and **A1 is accepted in full**.
+
+**Before merging:** the accepted head `7daa49f13fa144d0d30c0926401324055c601793` was still #186's head, its base was
+`main` at `e3160cf`, GitHub reported it mergeable, and its exact-head CI (run 48892419001) had passed every check.
+
+**The merge.** aestheticfunction/dspack-studio#186 merged by merge commit
+`7c57bcd72250fd8b07ab1c213f205fe8e27a0313`, pinned to the accepted head; its tree equals the accepted head's.
+
+**The integration checks**, with their evidence in `../functional/a1-evidence/a1-merge-*.txt`:
+
+| Check | Result |
+|---|---|
+| Main CI (run 48908463408) | `test`, `protocol-p0`, `production-hosted-ai-off` and the Workers Builds check passed. Unit tests: composer-core 1,019, Composer 1,320, agent 66, authority 418 (3 skipped). Browser suites: web 109 (4 skipped), smoke and product 83, agent mode 90, experimental 810 (3 skipped), local-only 59, experimental and local-only against the real agent 10 |
+| Production deployment | Automatic, from the merge's version upload; the new version serves 100% of traffic |
+| Default artifact | A clean build of `7c57bcd`: 30 files clean of all 98 markers. What production serves matches it apart from Next's module ids |
+| Production smoke and corrections | 31 of 32, the one failure the accepted beacon exception; corrections 17 of 17 |
+| Hosted AI | Off: `HOSTED_AI` is `off`, and `/api/models` offers only `scripted` |
+| Authority | Absent: no D1 database, no authority Durable Object namespace, no routes |
+| Local-only artifact | Only it carries the runner (`check-experimental-deploy`) |
+| Experimental workspace | Not activated; its deploy workflow has not run |
+| Performance watch | Row 9 ([V6.0.md](V6.0.md), section 16): strip 1.08, Overview 1.64, counts exact, in range |
+
+**Recorded at the owner's direction:**
+
+1. **The final review is preserved unedited** under [../a1-c-a1-2-review/](../a1-c-a1-2-review/PROVENANCE.md): its 52
+   files identical to `edb7d4b`, its 51 checksums verified, its ignored `evidence/out/` included. It is carried in the
+   next authorized PR, the Badge correction's, not in a documentation-only CI cycle.
+2. **A1 is closed** here and in the roadmap ([../functional/ROADMAP.md](../functional/ROADMAP.md), section 7.6).
+3. **The review's six observations, O-1 to O-6,** are recorded without being implemented
+   ([../functional/A1.md](../functional/A1.md), section 16). The standing provenance warning's announcement is added to
+   the VoiceOver script ([V6-VOICEOVER.md](V6-VOICEOVER.md), steps 4.3 to 4.5). The accepted mobile chrome limitation
+   stays accepted.
+
+**Authorized next: the Badge correction, A2-0,** as its own draft PR, separate from F2
+([../badge-rendering/BADGE.md](../badge-rendering/BADGE.md)). F2's implementation, its emitter release and the
+authority's pin change still need their own authorization. A3, A4, A5 and the P4 candidate stay connected in the
+functional planning. No further V6 work or A1 refinement, paid inference, delegated agents, experimental activation
+or authority deployment.

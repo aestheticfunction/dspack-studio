@@ -59,7 +59,11 @@ four variants between them:
 - `ex.order-detail-summary`;
 - `ex.import-run-status`.
 
-The default build draws all eight of those Badges alike today.
+Between them they author eight Badges. **The default build draws two of them**, and draws those two alike:
+`ex.order-detail-summary`'s "Delivered" (`secondary`) and `ex.import-run-status`'s "Needs attention"
+(`destructive`), in both A2UI versions. `ex.support-ticket-queue`'s three are emitted as table-cell text, and
+`ex.workspace-members-directory` is not emitted under the current profile. *(Corrected when A2-0 was built: this
+paragraph first said all eight were drawn. See [../badge-rendering/BADGE.md](../badge-rendering/BADGE.md).)*
 
 **What correcting it touches:** only `BadgeRender`. It needs four more keys, `default`, `secondary`, `outline` and
 `destructive`, with shadcn/ui's own treatments. None collides with the neutral catalog's fourteen. It needs no emitter,
@@ -82,6 +86,16 @@ treatments from the design system's own visual semantics, with no catalog, emitt
 implemented: confirm its effect on governed confirmation surfaces and any renderer-review requirement, and keep
 before-and-after evidence of the eight Badges in the four packaged examples. Not started; it does not start during
 A1's correction.
+
+**Authorized** at A1's integration and built as A2-0, its own draft PR, separate from F2. The evidence covers the two
+Badges actually drawn and all four variants side by side; the record is
+[../badge-rendering/BADGE.md](../badge-rendering/BADGE.md).
+
+**An input for F2 found while building A2-0.** In the dark appearance, white text on the theme's unmodified
+`--destructive` is 2.77:1, below the 4.5:1 AA threshold. A2-0 draws the destructive Badge the way shadcn/ui does in
+dark (`bg-destructive/60`), which measures above 5.7:1. The shadcn/ui Button's `destructive` variant uses the same
+unmodified pair today, so F2's destructive treatment should be checked for contrast in dark, likely with the same
+softening. Nothing in A2-0 changes the Button.
 
 ## 4. Sequence
 
@@ -191,10 +205,10 @@ is changed.
 | # | Authorization | Status |
 |---|---|---|
 | F2-T1, T4, T5, T6 | The design | Approved (FR-4) |
-| — | F2's implementation in this repository | After A1's acceptance |
+| — | F2's implementation in this repository | After A1's acceptance; A1 accepted and merged (`7c57bcd`), F2 not yet authorized |
 | F2-T2 | The emitter release in `aestheticfunction/dspack-emit` | After A1's acceptance |
 | F2-T3 | The authority's toolchain pin moving with `composer-core` | After A1's acceptance, named explicitly |
-| **F2-B** | The Badge correction as its own PR, A2-0, before F2 | **Decided**; A2-0 not started |
+| **F2-B** | The Badge correction as its own PR, A2-0, before F2 | **Authorized** at A1's integration; A2-0 built on its own draft PR, awaiting acceptance |
 
 ## 9. Not in F2
 

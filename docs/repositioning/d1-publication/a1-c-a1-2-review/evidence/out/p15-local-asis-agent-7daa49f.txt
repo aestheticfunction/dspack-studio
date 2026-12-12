@@ -1,0 +1,34 @@
+
+######## local-only build 7daa49f; agent of 7daa49f; the record is sent untouched
+
+== 1440x900
+   the toast: “Kept “Deployment status screen”. It is one of your screens now, in your repository.”; carries the warning: false
+   the warning: ABSENT
+   focus before Keep: build-turn-2 <article>; after: bw-title <h1>; sideways overflow 0 px; page scrolled 0 px
+   the stage: before Keep 105–900 (795 px), with the warning 105–900 (795 px); the Keep bar before Keep: 743–803, inside the window: true
+   application bar 0–57; workspace toolbar 57–105, inside the window: true; chrome above the stage: 105 px of 900
+   on disk: ex.chat-1 record kept
+
+== 390x844
+   the toast: “Kept “Deployment status screen”. It is one of your screens now, in your repository.”; carries the warning: false
+   the warning: ABSENT
+   focus before Keep: build-turn-2 <article>; after: bw-title <h1>; sideways overflow 0 px; page scrolled 0 px
+   the stage: before Keep 149–844 (695 px), with the warning 149–844 (695 px); the Keep bar before Keep: 734–844, inside the window: true
+   application bar 0–96; workspace toolbar 96–149, inside the window: true; chrome above the stage: 149 px of 844
+   on disk: ex.chat-1 record kept
+
+== 320x568
+   the toast: “Kept “Deployment status screen”. It is one of your screens now, in your repository.”; carries the warning: false
+   the warning: ABSENT
+   focus before Keep: build-turn-2 <article>; after: bw-title <h1>; sideways overflow 0 px; page scrolled 0 px
+   the stage: before Keep 149–982 (833 px), with the warning 149–737 (588 px); the Keep bar before Keep: 820–982, inside the window: false
+   application bar 0–96; workspace toolbar 96–149, inside the window: true; chrome above the stage: 149 px of 568
+   on disk: ex.chat-1 record kept
+
+== 640x512
+   the toast: “Kept “Deployment status screen”. It is one of your screens now, in your repository.”; carries the warning: false
+   the warning: ABSENT
+   focus before Keep: build-turn-2 <article>; after: bw-title <h1>; sideways overflow 0 px; page scrolled 0 px
+   the stage: before Keep 153–835 (682 px), with the warning 153–714 (561 px); the Keep bar before Keep: 775–835, inside the window: false
+   application bar 0–96; workspace toolbar 96–153, inside the window: true; chrome above the stage: 153 px of 512
+   on disk: ex.chat-1 record kept

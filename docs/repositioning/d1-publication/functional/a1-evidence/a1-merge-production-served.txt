@@ -1,0 +1,24 @@
+What production serves after #186's merge, fetched read-only and compared with a default build of the merge
+commit's tree (7c57bcd, built in a separate clean worktree; nothing in it was changed).
+check-default-artifact on that build: 30 files clean of 98 markers.
+
+identical /_next/static/media/26d4368bf94c0ec4.p.woff2
+identical /_next/static/media/295ddeef6cfadcce.p.woff2
+identical /_next/static/media/98e207f02528a563.p.woff2
+identical /_next/static/media/d3ebbfd689654d3a.p.woff2
+identical /_next/static/media/db96af6b531dc71f.p.woff2
+identical /_next/static/media/dd843ebd3ff03195.p.woff2
+identical /_next/static/css/343127325d7dd169.css
+identical /_next/static/css/187a16d83569bf31.css
+identical /_next/static/css/bd69822ffaa2e6c5.css
+identical /_next/static/chunks/webpack-a7c20cc8ab1ab4de.js
+identical /_next/static/chunks/fa638812-86c14648ca955a2a.js
+identical /_next/static/chunks/306-9f4e5b9dbc23e6f8.js
+renamed   /_next/static/chunks/main-app-392e6a9158150230.js <-> /_next/static/chunks/main-app-33efce41e8feb207.js  bytes 530/530  equal-modulo-module-ids=true
+renamed   /_next/static/chunks/app/page-8e5c1dac8287e684.js <-> /_next/static/chunks/app/page-1d19890600faa3ae.js  bytes 3559/3559  equal-modulo-module-ids=false
+identical /_next/static/chunks/polyfills-42372ed130431b0a.js
+prod refs 15 local refs 15
+
+The page chunk differs from the local build only by its entry module id (39060 in production, 68028 locally),
+the build-dependent difference recorded at every earlier merge. Nine lazily loaded chunks fetched from production
+are byte-identical to the clean build. The marker check over the 25 production files fetched: clean of 98 markers.
