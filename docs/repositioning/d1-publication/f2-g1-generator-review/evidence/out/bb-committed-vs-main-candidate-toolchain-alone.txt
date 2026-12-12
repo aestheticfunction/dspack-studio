@@ -1,0 +1,30 @@
+top-level fields other than references: identical ({"benchVersion":1,"tokenizer":"js-tiktoken o200k_base (offline estimate; not Claude's tokenizer)"})
+
+== shadcn-v3
+   requests.generation: 22 records (B has 22); 0 of 275 values differ, in 0 records
+   requests.planning: 4 records (B has 4); 0 of 44 values differ, in 0 records
+   outputs: 14 records (B has 14); 1 of 201 values differ, in 1 records
+      ex.orders-table-loading.a2ui.gates.1.0.A3: true -> false
+   drafts: 3 records (B has 3); 0 of 110 values differ, in 0 records
+   parity: 1 records (B has 1); 0 of 6 values differ, in 0 records
+   contract: 1 records (B has 1); 0 of 2 values differ, in 0 records
+   generation request bodies: 4970683 -> 4970683 bytes (+0, 0.00%); estimated tokens 1179899 -> 1179899 (+0, 0.00%)
+      1x  destructive-action fresh: +0 bytes
+      1x  destructive-action refine: +0 bytes
+      10x  other intents fresh: +0 bytes
+      10x  other intents refine: +0 bytes
+   generation request hashes changed: 0 of 22
+
+== astryx
+   requests.generation: 12 records (B has 12); 0 of 150 values differ, in 0 records
+   requests.planning: 4 records (B has 4); 0 of 44 values differ, in 0 records
+   outputs: 6 records (B has 6); 0 of 103 values differ, in 0 records
+   drafts: 3 records (B has 3); 0 of 109 values differ, in 0 records
+   parity: 1 records (B has 1); 0 of 3 values differ, in 0 records
+   contract: 1 records (B has 1); 0 of 2 values differ, in 0 records
+   generation request bodies: 489423 -> 489423 bytes (+0, 0.00%); estimated tokens 115848 -> 115848 (+0, 0.00%)
+      1x  destructive-action fresh: +0 bytes
+      1x  destructive-action refine: +0 bytes
+      5x  other intents fresh: +0 bytes
+      5x  other intents refine: +0 bytes
+   generation request hashes changed: 0 of 12

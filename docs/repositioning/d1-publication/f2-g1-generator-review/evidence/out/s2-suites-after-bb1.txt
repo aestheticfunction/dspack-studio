@@ -1,0 +1,18 @@
+== packages/block-bench (generator 0.7.1, emitter 0.10.0, regenerated records)
+ Test Files  19 passed (19)
+      Tests  292 passed (292)
+== apps/composer (whole unit suite)
+ Test Files  86 passed (86)
+      Tests  1332 passed (1332)
+== typecheck, every package
+packages/a2ui-versions typecheck: Done
+packages/contracts typecheck: Done
+packages/agui-bridge typecheck: Done
+packages/a2ui-ingest typecheck: Done
+packages/composer-core typecheck: Done
+packages/replay typecheck: Done
+packages/astryx-renderers typecheck: Done
+packages/shadcn-renderers typecheck: Done
+packages/wireframe-renderers typecheck: Done
+packages/block-bench typecheck: Done
+typecheck exit 0

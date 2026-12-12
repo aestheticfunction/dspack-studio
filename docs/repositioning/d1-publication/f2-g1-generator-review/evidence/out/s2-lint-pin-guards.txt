@@ -1,0 +1,31 @@
+# S2 (generator 0.7.1 installed), lint pin put back to "0.5.0" in both engines: the two guards
+      Tests  17 skipped (17)
+   × the baseline > is the installed toolchain, and covers 12 checks at both A2UI versions, every one passing 8ms
+   × validators compiled at startup > the representative authority startup, B1 (flags: none): identical to Node under the server's pins, server eligibility as in Node, no code generated while serving 279ms
+   × validators compiled at startup > the representative authority startup, B1 (flags: nodejs_compat): identical to Node under the server's pins, server eligibility as in Node, no code generated while serving 266ms
+   × validators compiled at startup > B1 against the historical baseline: everything identical but the toolchain pin, which names the artifact, by design 259ms
+   × the build-time preparation's integrity, in the Worker > is reproducible: built again from the same inputs, it is byte-identical to the bundled artifact and to its lock 507ms
+   × compilation at startup, counted in the Worker > one shared preparation compiles once what two independent governors compile twice; B1 compiles none of it; nothing is compiled while serving 652ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/worker-runtime.test.ts > the baseline > is the installed toolchain, and covers 12 checks at both A2UI versions, every one passing
+AssertionError: expected { lint: '0.7.1', emit: '0.10.0' } to deeply equal { lint: '0.5.0', emit: '0.10.0' }
+[32m- Expected[39m
+[31m+ Received[39m
+[32m-   "lint": "0.5.0",[39m
+[31m+   "lint": "0.7.1",[39m
+ FAIL  test/worker-runtime.test.ts > validators compiled at startup > the representative authority startup, B1 (flags: none): identical to Node under the server's pins, server eligibility as in Node, no code generated while serving
+
+# pins restored to "0.7.1": the same two files
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+
+# authority guard again, without a name filter (the first attempt's filter matched no test: 17 skipped), old pin "0.5.0"
+   × the engine > uses the lint and emitter versions installed, and the gate preparation its lock names 7ms
+   × the engine > hashes a definition exactly as Composer does (S0 4.4): the loader's JSON, SHA-256 10ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { lint: '0.7.1', emit: '0.10.0' } to deeply equal { lint: '0.5.0', emit: '0.10.0' }
+-   "lint": "0.5.0",
++   "lint": "0.7.1",
+      Tests  2 failed | 15 passed (17)

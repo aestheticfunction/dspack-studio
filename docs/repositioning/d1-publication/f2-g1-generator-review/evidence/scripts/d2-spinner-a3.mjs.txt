@@ -1,0 +1,39 @@
+/**
+ * D2: what "A3 at A2UI 1.0" means for ex.orders-table-loading (a Spinner), under the old and the new toolchain.
+ * (a) what block-bench does: emit once (0.9 form), validate those messages against each version's catalog;
+ * (b) the version-correct question: emit at 1.0, validate against the 1.0 catalog;
+ * (c) what the generator's pipeline reports by default and with 1.0 messages.
+ *
+ *   node d2-spinner-a3.mjs <install dir> <contract.json> <profile.json>
+ */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+const [install, contractPath, profilePath] = process.argv.slice(2);
+const pkg = (n) => join(install, "node_modules", n);
+const emit = await import(pathToFileURL(join(pkg("@aestheticfunction/dspack-emit"), "dist/index.js")).href);
+const gen = await import(pathToFileURL(join(pkg("@aestheticfunction/dspack-gen"), "dist/index.js")).href);
+const v = (n) => JSON.parse(readFileSync(join(pkg(n), "package.json"), "utf8")).version;
+const contract = JSON.parse(readFileSync(contractPath, "utf8")), profile = emit.loadProfile(JSON.parse(readFileSync(profilePath, "utf8")));
+const example = contract.examples.find((e) => e.id === "ex.orders-table-loading");
+console.log(`generator ${v("@aestheticfunction/dspack-gen")}, emitter ${v("@aestheticfunction/dspack-emit")}; ${contractPath.split("/").slice(-2).join("/")}`);
+const gates = (out) => out.validation.gates.map((g) => `${g.name}: ${g.pass ? "pass" : "FAIL " + JSON.stringify(g.errors).slice(0, 260)}`).join("\n        ");
+const spinnerOf = (messages) => messages.flatMap((m) => m.updateComponents?.components ?? []).find((c) => c.component === "Spinner");
+const m09 = emit.emitSurface(example.surface, contract, { profile }).messages;
+console.log(`(a) emitted once, default form: message version ${JSON.stringify([...new Set(m09.map((m) => m.version))])}; Spinner ${JSON.stringify(spinnerOf(m09))}`);
+for (const version of ["0.9.1", "1.0"]) console.log(`    those messages against the ${version} catalog:\n        ${gates(emit.transformFromJson(contract, { a2uiVersion: version, surface: { messages: m09 }, profile }))}`);
+const c09 = emit.transformFromJson(contract, { a2uiVersion: "0.9.1", profile }), c10 = emit.transformFromJson(contract, { a2uiVersion: "1.0", profile });
+const spin = (c) => JSON.stringify((c.catalog ?? c).components?.Spinner ?? null).slice(0, 400);
+console.log(`    catalogs' Spinner definitions equal across versions: ${spin(c09) === spin(c10)}`);
+let m10;
+try { m10 = emit.emitSurface(example.surface, contract, { profile, a2uiVersion: "1.0" }).messages; } catch (e) { console.log(`(b) emitting at 1.0: ${e.message.split("\n")[0]}`); }
+if (m10) {
+  console.log(`(b) emitted at 1.0: message version ${JSON.stringify([...new Set(m10.map((m) => m.version))])}; Spinner ${JSON.stringify(spinnerOf(m10))}`);
+  console.log(`    those messages against the 1.0 catalog:\n        ${gates(emit.transformFromJson(contract, { a2uiVersion: "1.0", surface: { messages: m10 }, profile }))}`);
+}
+class One { id = "probe"; async generate() { return { json: structuredClone(example.surface), raw: "", model: "probe" }; } }
+for (const [label, options] of [["default", {}], ["a2uiMessageVersion 1.0", { a2uiMessageVersion: "1.0" }], ["a2uiVersions [1.0] only, default messages", { a2uiVersions: ["1.0"] }]]) {
+  const r = await gen.runPipeline({ contract, intent: example.intent, prompt: "probe", adapter: new One(), emitProfile: profile, now: () => new Date(0), ...options });
+  console.log(`(c) pipeline, ${label}: outcome ${r.report.outcome}, exit ${r.exitCode}`);
+  for (const val of r.report.emitted?.validations ?? []) console.log(`        ${val.a2uiVersion}: ${val.gates.map((g) => `${g.gate} ${g.pass ? "pass" : "FAIL"}`).join(", ")}; instancesGated ${JSON.stringify(val.instancesGated)}`);
+}

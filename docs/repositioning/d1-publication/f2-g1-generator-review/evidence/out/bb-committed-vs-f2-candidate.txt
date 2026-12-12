@@ -1,0 +1,51 @@
+top-level fields other than references: identical ({"benchVersion":1,"tokenizer":"js-tiktoken o200k_base (offline estimate; not Claude's tokenizer)"})
+
+== shadcn-v3
+   requests.generation: 22 records (B has 22); 158 of 275 values differ, in 22 records
+   requests.planning: 4 records (B has 4); 0 of 44 values differ, in 0 records
+   outputs: 14 records (B has 14); 17 of 201 values differ, in 6 records
+      ex.delete-account-confirmation.surface.bytes: 711 -> 751
+      ex.delete-account-confirmation.surface.tokens: 152 -> 161
+      ex.delete-account-confirmation.a2ui.bytes: 711 -> 773
+      ex.delete-account-confirmation.a2ui.tokens: 171 -> 183
+      ex.delete-account-confirmation.jsonRender.bytes: 1283 -> 1312
+      ex.delete-account-confirmation.jsonRender.tokens: 280 -> 285
+      ex.delete-project-confirmation.surface.bytes: 1858 -> 1898
+      ex.delete-project-confirmation.surface.tokens: 393 -> 402
+      ex.delete-project-confirmation.a2ui.bytes: 1850 -> 1912
+      ex.delete-project-confirmation.a2ui.tokens: 427 -> 439
+      ex.delete-project-confirmation.jsonRender.bytes: 3179 -> 3208
+      ex.delete-project-confirmation.jsonRender.tokens: 705 -> 710
+      ex.order-detail-summary.a2ui.bytes: 1803 -> 1805
+      ex.invite-teammates-dialog.a2ui.bytes: 1576 -> 1603
+      ex.invite-teammates-dialog.a2ui.tokens: 359 -> 364
+      ex.customer-context-sheet.a2ui.bytes: 1925 -> 1927
+      ex.orders-table-loading.a2ui.gates.1.0.A3: true -> false
+   drafts: 3 records (B has 3); 5 of 110 values differ, in 3 records
+      blk.support-queue.todaySurfaceSchemaTokens: 47091 -> 47211
+      blk.sign-in.todaySurfaceSchemaTokens: 47090 -> 47210
+      blk.sign-in.a2ui.bytes: 1650 -> 1644
+      blk.sign-in.a2ui.tokens: 396 -> 395
+      blk.tomato-pasta.todaySurfaceSchemaTokens: 47090 -> 47210
+   parity: 1 records (B has 1); 0 of 6 values differ, in 0 records
+   contract: 1 records (B has 1); 0 of 2 values differ, in 0 records
+   generation request bodies: 4970683 -> 4984179 bytes (+13496, 0.27%); estimated tokens 1179899 -> 1182958 (+3059, 0.26%)
+      1x  destructive-action fresh: +695 bytes
+      1x  destructive-action refine: +741 bytes
+      10x  other intents fresh: +603 bytes
+      10x  other intents refine: +603 bytes
+   generation request hashes changed: 22 of 22
+
+== astryx
+   requests.generation: 12 records (B has 12); 0 of 150 values differ, in 0 records
+   requests.planning: 4 records (B has 4); 0 of 44 values differ, in 0 records
+   outputs: 6 records (B has 6); 0 of 103 values differ, in 0 records
+   drafts: 3 records (B has 3); 0 of 109 values differ, in 0 records
+   parity: 1 records (B has 1); 0 of 3 values differ, in 0 records
+   contract: 1 records (B has 1); 0 of 2 values differ, in 0 records
+   generation request bodies: 489423 -> 489423 bytes (+0, 0.00%); estimated tokens 115848 -> 115848 (+0, 0.00%)
+      1x  destructive-action fresh: +0 bytes
+      1x  destructive-action refine: +0 bytes
+      5x  other intents fresh: +0 bytes
+      5x  other intents refine: +0 bytes
+   generation request hashes changed: 0 of 12

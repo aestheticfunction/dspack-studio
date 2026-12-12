@@ -1,0 +1,61 @@
+apps/agent
+   dspack-emit: 0.10.0  [@aestheticfunction+dspack-emit@0.10.0]
+   dspack-export: 0.5.0  [@aestheticfunction+dspack-export@0.5.0]
+   dspack-gen: 0.7.1  [@aestheticfunction+dspack-gen@file+..+pack1+aestheticfunction-dspack-gen-0.7.1.tgz_zod@4.4.3]
+      its own emitter: 0.10.0  [@aestheticfunction+dspack-emit@0.10.0]
+   dspack-spec: 0.4.4  [@aestheticfunction+dspack-spec@0.4.4]
+apps/authority
+   dspack-gen: 0.7.1  [@aestheticfunction+dspack-gen@file+..+pack1+aestheticfunction-dspack-gen-0.7.1.tgz_zod@3.25.76]
+      its own emitter: 0.10.0  [@aestheticfunction+dspack-emit@0.10.0]
+apps/composer
+   dspack-emit: 0.10.0  [@aestheticfunction+dspack-emit@0.10.0]
+   dspack-gen: 0.7.1  [@aestheticfunction+dspack-gen@file+..+pack1+aestheticfunction-dspack-gen-0.7.1.tgz_zod@4.4.3]
+      its own emitter: 0.10.0  [@aestheticfunction+dspack-emit@0.10.0]
+   dspack-spec: 0.4.4  [@aestheticfunction+dspack-spec@0.4.4]
+   dspack-gen-theme (alias): 0.6.0  [@aestheticfunction+dspack-gen@0.6.0_zod@4.4.3]
+      its own emitter: 0.7.0  [@aestheticfunction+dspack-emit@0.7.0]
+apps/web
+   dspack-gen: 0.7.1  [@aestheticfunction+dspack-gen@file+..+pack1+aestheticfunction-dspack-gen-0.7.1.tgz_zod@4.4.3]
+      its own emitter: 0.10.0  [@aestheticfunction+dspack-emit@0.10.0]
+packages/block-bench
+   dspack-emit: 0.7.0  [@aestheticfunction+dspack-emit@0.7.0]
+   dspack-gen: 0.5.0  [@aestheticfunction+dspack-gen@0.5.0_zod@4.4.3]
+      its own emitter: 0.7.0  [@aestheticfunction+dspack-emit@0.7.0]
+packages/composer-core
+   dspack-emit: 0.10.0  [@aestheticfunction+dspack-emit@0.10.0]
+   dspack-gen: 0.7.1  [@aestheticfunction+dspack-gen@file+..+pack1+aestheticfunction-dspack-gen-0.7.1.tgz_zod@3.25.76]
+      its own emitter: 0.10.0  [@aestheticfunction+dspack-emit@0.10.0]
+packages/contracts
+   dspack-emit: 0.10.0  [@aestheticfunction+dspack-emit@0.10.0]
+packages/shadcn-form-renderers
+   dspack-emit: 0.10.0  [@aestheticfunction+dspack-emit@0.10.0]
+packages/shadcn-renderers
+   dspack-emit: 0.10.0  [@aestheticfunction+dspack-emit@0.10.0]
+packages/worker-runtime
+   dspack-gen: 0.7.1  [@aestheticfunction+dspack-gen@file+..+pack1+aestheticfunction-dspack-gen-0.7.1.tgz_zod@3.25.76]
+      its own emitter: 0.10.0  [@aestheticfunction+dspack-emit@0.10.0]
+
+# physical emitter copies in use
+0.10.0  [@aestheticfunction+dspack-emit@0.10.0]
+   apps/agent (direct)
+   apps/agent (through the generator 0.7.1)
+   apps/authority (through the generator 0.7.1)
+   apps/composer (direct)
+   apps/composer (through the generator 0.7.1)
+   apps/web (through the generator 0.7.1)
+   packages/composer-core (direct)
+   packages/composer-core (through the generator 0.7.1)
+   packages/contracts (direct)
+   packages/shadcn-form-renderers (direct)
+   packages/shadcn-renderers (direct)
+   packages/worker-runtime (through the generator 0.7.1)
+0.7.0  [@aestheticfunction+dspack-emit@0.7.0]
+   apps/composer (through the generator 0.6.0)
+   packages/block-bench (direct)
+   packages/block-bench (through the generator 0.5.0)
+
+# physical generator copies in use
+0.7.1  [@aestheticfunction+dspack-gen@file+..+pack1+aestheticfunction-dspack-gen-0.7.1.tgz_zod@4.4.3]: apps/agent, apps/composer, apps/web
+0.7.1  [@aestheticfunction+dspack-gen@file+..+pack1+aestheticfunction-dspack-gen-0.7.1.tgz_zod@3.25.76]: apps/authority, packages/composer-core, packages/worker-runtime
+0.6.0  [@aestheticfunction+dspack-gen@0.6.0_zod@4.4.3]: apps/composer
+0.5.0  [@aestheticfunction+dspack-gen@0.5.0_zod@4.4.3]: packages/block-bench

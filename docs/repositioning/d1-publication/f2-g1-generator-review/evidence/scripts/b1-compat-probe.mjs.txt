@@ -1,0 +1,119 @@
+/**
+ * B1: one deterministic probe, run unchanged over each generator install. No model, no network: every answer comes
+ * from a scripted adapter of mine that records the exact request it is handed.
+ *
+ *   node b1-compat-probe.mjs <install dir> <contracts dir> <out.json>
+ *
+ * Per contract and example it records: the compiled context, the lint report of the example and of perturbed
+ * surfaces, and for each scenario the model requests, the pipeline's events, the exit code, the audit report and the
+ * emitted messages. b2-compat-compare.mjs compares two such files.
+ */
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const [install, contractsDir, outPath] = process.argv.slice(2);
+const pkg = (name) => join(install, "node_modules", name);
+const gen = await import(pathToFileURL(join(pkg("@aestheticfunction/dspack-gen"), "dist/index.js")).href);
+const emit = await import(pathToFileURL(join(pkg("@aestheticfunction/dspack-emit"), "dist/index.js")).href);
+const version = (name) => JSON.parse(readFileSync(join(pkg(name), "package.json"), "utf8")).version;
+const read = (p) => JSON.parse(readFileSync(join(contractsDir, p), "utf8"));
+const sha = (v) => createHash("sha256").update(typeof v === "string" ? v : JSON.stringify(v)).digest("hex");
+
+const SETS = [
+  { name: "astryx (main)", contract: read("main/astryx.dspack.json"), profile: read("main/astryx.profile.json") },
+  { name: "shadcn-v3 (main)", contract: read("main/shadcn-v3.dspack.json"), profile: read("main/shadcn-v3.profile.json") },
+  { name: "shadcn-v3 (F2)", contract: read("f2/shadcn-v3.dspack.json"), profile: read("f2/shadcn-v3.profile.json") },
+];
+
+/** Answers in order; records every request; the last answer repeats if the pipeline asks again. */
+class Recording {
+  id = "probe:recording";
+  constructor(answers) { this.answers = answers; this.requests = []; }
+  async generate(request) {
+    this.requests.push(structuredClone(request));
+    const answer = this.answers[Math.min(this.requests.length - 1, this.answers.length - 1)];
+    if (answer instanceof Error) throw answer;
+    return { json: structuredClone(answer), raw: JSON.stringify(answer), model: "probe" };
+  }
+}
+
+const walk = (n, f) => { f(n); for (const c of n.children ?? []) walk(c, f); };
+/** A surface that fails lint: its first component is renamed to one the contract does not have. */
+const broken = (surface) => { const s = structuredClone(surface); s.root.component = "no-such-component"; return s; };
+/** Lint perturbations of an example, each a small, fixed edit. */
+function perturbations(surface) {
+  const out = [["as packaged", surface], ["root renamed", broken(surface)]];
+  const s1 = structuredClone(surface); let done = false;
+  walk(s1.root, (n) => { if (!done && n.props && Object.keys(n.props).length) { n.props[Object.keys(n.props)[0]] = "__not-a-value__"; done = true; } });
+  if (done) out.push(["first prop given an unknown value", s1]);
+  const s2 = structuredClone(surface); s2.root.props = { ...(s2.root.props ?? {}), __undeclared__: true };
+  out.push(["undeclared prop on root", s2]);
+  const s3 = structuredClone(surface); delete s3.intent;
+  out.push(["intent removed", s3]);
+  const s4 = structuredClone(surface); s4.root.children = [];
+  out.push(["children removed", s4]);
+  return out;
+}
+
+async function scenario(set, example, loaded, name, answers, options = {}) {
+  const adapter = new Recording(answers);
+  const events = [];
+  let result, thrown;
+  try {
+    result = await gen.runPipeline({
+      contract: structuredClone(set.contract), intent: example.intent, prompt: example.prompt ?? example.id, adapter,
+      maxRepairs: 2, emitProfile: loaded, now: () => new Date(0), onEvent: (e) => events.push(structuredClone(e)), ...options,
+    });
+  } catch (e) { thrown = `${e.constructor.name}: ${String(e.message).split("\n")[0].slice(0, 300)}`; }
+  return {
+    name,
+    thrown: thrown ?? null,
+    requests: adapter.requests.map((r) => ({ sha: sha(r), bytes: JSON.stringify(r).length, system: sha(r.system), schema: sha(r.jsonSchema), messages: sha(r.messages), params: r.params ?? null })),
+    eventTypes: events.map((e) => e.type),
+    events: sha(events),
+    repairMessages: events.filter((e) => e.type === "repair").map((e) => sha(e.message)),
+    exitCode: result?.exitCode ?? null,
+    outcome: result?.report?.outcome ?? null,
+    report: result?.report ?? null,
+    messages: result?.surfaceMessages ?? null,
+  };
+}
+
+const out = { generator: version("@aestheticfunction/dspack-gen"), emitter: version("@aestheticfunction/dspack-emit"), node: process.version, sets: [] };
+for (const set of SETS) {
+  const record = { name: set.name, profile: null, intents: {}, examples: [] };
+  let loaded;
+  try { loaded = emit.loadProfile(structuredClone(set.profile)); record.profile = "loads"; }
+  catch (e) { record.profile = `refused at load: ${e.constructor.name}`; loaded = structuredClone(set.profile); }
+  for (const intent of [...new Set((set.contract.examples ?? []).map((e) => e.intent))]) {
+    try { const c = gen.compileContext(set.contract, intent); record.intents[intent] = { system: sha(c.system), schema: sha(c.schema), fewshot: sha(c.fewshot), systemBytes: c.system.length, schemaBytes: JSON.stringify(c.schema).length, fewshotBytes: JSON.stringify(c.fewshot).length }; }
+    catch (e) { record.intents[intent] = { thrown: String(e.message).slice(0, 200) }; }
+  }
+  for (const example of set.contract.examples ?? []) {
+    const good = example.surface;
+    const e = { id: example.id, intent: example.intent, lint: [], scenarios: [] };
+    for (const [label, surface] of perturbations(good)) {
+      let report; try { report = gen.lintSurface(surface, set.contract); } catch (err) { report = { thrown: String(err.message).slice(0, 200) }; }
+      e.lint.push({ label, pass: report.pass ?? null, sha: sha(report), findings: (report.findings ?? []).map((f) => `${f.level}:${f.ruleId}`) });
+    }
+    const S = (name, answers, options) => scenario(set, example, loaded, name, answers, options);
+    e.scenarios.push(await S("fresh", [good]));
+    e.scenarios.push(await S("fresh, A2UI 0.9.1 catalog only", [good], { a2uiVersions: ["0.9.1"] }));
+    e.scenarios.push(await S("fresh, A2UI 1.0 catalog only", [good], { a2uiVersions: ["1.0"] }));
+    e.scenarios.push(await S("fresh, messages at 1.0", [good], { a2uiMessageVersion: "1.0" }));
+    e.scenarios.push(await S("refinement", [good], { conversation: [{ role: "user", content: "An earlier request." }, { role: "assistant", content: JSON.stringify(good) }] }));
+    e.scenarios.push(await S("repaired on the second attempt", [broken(good), good]));
+    e.scenarios.push(await S("repair exhausted", [broken(good)]));
+    e.scenarios.push(await S("no repair budget", [broken(good)], { maxRepairs: 0 }));
+    e.scenarios.push(await S("adapter failure", [new Error("probe: the adapter failed")]));
+    e.scenarios.push(await S("not a surface", ["hello"]));
+    e.scenarios.push(await S("no profile passed", [good], { emitProfile: undefined }));
+    record.examples.push(e);
+  }
+  out.sets.push(record);
+}
+writeFileSync(outPath, JSON.stringify(out));
+const count = out.sets.reduce((n, s) => n + s.examples.reduce((m, e) => m + e.scenarios.length, 0), 0);
+console.log(`generator ${out.generator} over emitter ${out.emitter}: ${out.sets.map((s) => `${s.name} ${s.examples.length} examples (profile ${s.profile})`).join("; ")}; ${count} scenario runs`);

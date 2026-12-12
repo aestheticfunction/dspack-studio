@@ -1,0 +1,36 @@
+// Compares the failure blocks of two Playwright list-reporter logs, test by test.
+// usage: node f1-failure-compare.mjs <log with candidate> <log baseline>
+import { readFileSync } from "node:fs";
+const strip = (s) => s.replace(/\x1b\[[0-9;]*m/g, "");
+function blocks(path) {
+  const text = strip(readFileSync(path, "utf8"));
+  const start = text.search(/^  1\) \[/m);
+  const end = text.search(/^  \d+ failed$/m);
+  if (start < 0) return new Map();
+  const body = text.slice(start, end < 0 ? undefined : end);
+  const out = new Map();
+  for (const part of body.split(/^  \d+\) (?=\[)/m).filter(Boolean)) {
+    const lines = part.split("\n");
+    const title = lines[0].trim();
+    const detail = lines.slice(1).join("\n")
+      .replace(/\/tmp\/claude-0\/s\/\d+\/scratchpad\/r24\/s\d\//g, "")
+      .replace(/test-results\/\S+/g, "test-results/…")
+      .replace(/\d+(\.\d+)?m?s\b/g, "Ns")
+      .split("\n").map((l) => l.trimEnd()).filter((l) => l.trim() !== "").join("\n");
+    out.set(title, detail);
+  }
+  return out;
+}
+const [a, b] = [blocks(process.argv[2]), blocks(process.argv[3])];
+const titles = [...new Set([...a.keys(), ...b.keys()])].sort();
+let same = 0, differ = 0;
+for (const t of titles) {
+  const x = a.get(t), y = b.get(t);
+  if (x === undefined || y === undefined) { differ++; console.log(`ONLY IN ${x === undefined ? "baseline" : "candidate"}: ${t}`); continue; }
+  if (x === y) { same++; console.log(`identical failure detail (${x.split("\n").length} lines): ${t}`); continue; }
+  differ++;
+  console.log(`DIFFERENT detail: ${t}`);
+  const xl = x.split("\n"), yl = y.split("\n");
+  for (let i = 0; i < Math.max(xl.length, yl.length); i++) if (xl[i] !== yl[i]) console.log(`   line ${i + 1}\n     candidate: ${xl[i]}\n     baseline:  ${yl[i]}`);
+}
+console.log(`\n${titles.length} failing tests in either log; ${same} with identical failure detail, ${differ} not`);
