@@ -5,8 +5,8 @@ implementation, the emitter release work (F2-T2) and the authority's toolchain p
 integration. The emitter work stopped at a stop condition (section 10), the owner decided F2-L as **L1**, and the
 revised release candidate was accepted (section 11) and **dspack-emit 0.10.0 is published** (section 12). F2-T3
 stopped at the generator's own emitter (section 13); the owner decided F2-G as **G1**, and **the generator's release
-candidate, dspack-gen 0.7.1, was independently accepted** (section 14) **and is merged; its tag waits for the
-owner, so it is not yet published** (section 15). F2's commits are on `claude/vibrant-shannon-v2fuf0`; `main` is unchanged.
+candidate, dspack-gen 0.7.1, was independently accepted** (section 14) **and is published and verified**
+(section 15). F2's commits are on `claude/vibrant-shannon-v2fuf0`; `main` is unchanged.
 
 | | |
 |---|---|
@@ -837,7 +837,8 @@ corrections, so the regenerated records can be checked against 14.7's measuremen
 
 ## 15. Releasing dspack-gen 0.7.1
 
-**Status: merged; not tagged, so not published.** The owner accepted the independent review of the candidate
+**Status: published and verified.** (Written first at "merged; not tagged": 15.8 records the tag, the release and the
+verification.) The owner accepted the independent review of the candidate
 ([../f2-g1-generator-review/REVIEW.md](../f2-g1-generator-review/REVIEW.md), from `d7e36ab`, preserved unedited) and
 authorized the release. Everything up to the tag is done and verified. **This session cannot create the tag**: the git
 transport and the REST API both refused it through this session's proxy, as they did for dspack-emit 0.10.0, so it
@@ -950,7 +951,27 @@ theme-dependency question; it is not part of this release or of F2.
 
 ### 15.7 What is left before F2-T3 resumes
 
-1. The owner pushes `v0.7.1` (15.4); the release workflow publishes.
-2. The published package verified as 15.4 prepares.
+1. ~~The owner pushes `v0.7.1`~~: done (15.8).
+2. ~~The published package verified~~: done (15.8).
 3. Then, with the owner's authorization: Composer's generator and lint pins in their own commit; BB1 with 15.5; the
    twelve browser failures; the rest of 13.8; and F2's draft Composer pull request.
+
+### 15.8 Published and verified
+
+| Check | Result |
+|---|---|
+| Tag | Annotated `v0.7.1` (tag object `0443c60`), pushed by the owner, message "dspack-gen 0.7.1: dspack-emit ^0.10.0 (dependency only)", on `1d427e0318d9b171130e9d01195d3cee52cf63b3`, the verified merge commit |
+| Release workflow | Run 49005966715, started by the tag: tag matches `package.json`, `npm ci`, `npm test`, build and "Publish (public, with provenance)" all succeed |
+| Main CI | Run 49001102299 on `1d427e0`: both jobs succeed |
+| Registry | `@aestheticfunction/dspack-gen@0.7.1`; `latest` now 0.7.1; `gitHead` `1d427e0`; 98 files; declares dspack-emit `^0.10.0`, other dependencies as in 0.7.0 |
+| Integrity | The downloaded tarball's SHA-512 equals the registry's `sha512-oqHoEXgS…03y7Q==` and its SHA-1 the registry's `a63301f9…3bbc` |
+| Provenance | SLSA v1 and npm publish attestations for that SHA-512, built by `.github/workflows/release.yml` at `refs/tags/v0.7.1`, source commit `1d427e0`, invocation run 49005966715 |
+| Tarball | SHA-256 `11c68afdce971c969c9916f552ab5e44272b75e31d59300d58f5a1c223ccce3f`: **the same bytes as the release-ready package packed here**. The Node 24 release environment made no archive-level difference |
+| File by file | All 98 files equal the release-ready hashes. Against the reviewed candidate, only `CHANGELOG.md` differs (the authorized heading). Nothing unexplained |
+| Installed | A clean install resolves dspack-gen 0.7.1 and exactly one dspack-emit, 0.10.0, beneath it; no override |
+| Package-boundary smokes | The pack test's own smokes against the registry install: root, `./core`, `./adapter-types`, `./theme`; types; theme packaging; the emitter step. All OK |
+| F2 through the published pipeline | 13 of 13: both delete confirmations (trigger and confirm destructive, gated per version), six confirm emphases and the omitted one as primary, six Button variants, S2 refusals of out-of-vocabulary, catalog-word and bound emphasis, the sub-component refusal, repair, the three casualties, the other 11 examples, the Spinner at 0.9.1 by default and at A2UI 1.0 with 1.0 messages (A1 to A3 against the 1.0 catalog), and a delete confirmation at 1.0 |
+
+No discrepancy. Evidence: [evidence/release-0.7.1/](evidence/release-0.7.1/) (`published-verify.txt`,
+`published-file-hashes.txt`, `published-vs-release-ready.txt`, `published-vs-reviewed.txt`, `installed-tree.txt`,
+`attestations.json`).
