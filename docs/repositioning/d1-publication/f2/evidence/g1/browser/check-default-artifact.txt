@@ -1,0 +1,2 @@
+check-default-artifact: 30 files clean of 98 markers
+check exit=0

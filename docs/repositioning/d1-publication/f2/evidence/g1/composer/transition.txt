@@ -1,0 +1,22 @@
+
+ RUN  v3.2.7 /home/user/g1s/packages/composer-core
+
+stdout | src/compositions/zz-g1-transition.test.ts > F2-G1: the lint pin moving from 0.5.0 to 0.7.1 after the emitter moved to 0.10.0 > gives three distinct toolchain identities over the same contract and profile
+IDENTITIES {"lint 0.5.0 emit 0.9.0":"42eae5b46789217e75121e7b70235f09673cd0a95f1c01a2b899ae6286517766","lint 0.5.0 emit 0.10.0":"47e0106a02caf23d0f22b8555e2380ad0a2c8efa4021609ff28a80e3dc02f502","lint 0.7.1 emit 0.10.0":"0ae459ed78f7c6dd84b74d5d712490ecf3283fa915cb8f9451c2ae0889263a76","contractSha256":"4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889","profileSha256":"221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9"}
+
+stdout | src/compositions/zz-g1-transition.test.ts > F2-G1: the lint pin moving from 0.5.0 to 0.7.1 after the emitter moved to 0.10.0 > an approval made under main (0.5.0, 0.9.0) needs a re-check under the candidate, is refused until then, and the re-check passes
+RECHECK {"from":"main (0.5.0, 0.9.0)","compositions":["hotel-search","hotel-results"],"before":"current","after":"needs-recheck [toolchain]","recheck":"passes"}
+
+stdout | src/compositions/zz-g1-transition.test.ts > F2-G1: the lint pin moving from 0.5.0 to 0.7.1 after the emitter moved to 0.10.0 > an approval made under the emitter-only checkpoint (0.5.0, 0.10.0) needs a re-check under the candidate, is refused until then, and the re-check passes
+RECHECK {"from":"the emitter-only checkpoint (0.5.0, 0.10.0)","compositions":["hotel-search","hotel-results"],"before":"current","after":"needs-recheck [toolchain]","recheck":"passes"}
+
+ ✓ src/compositions/zz-g1-transition.test.ts (4 tests) 1425ms
+   ✓ F2-G1: the lint pin moving from 0.5.0 to 0.7.1 after the emitter moved to 0.10.0 > gives three distinct toolchain identities over the same contract and profile  531ms
+   ✓ F2-G1: the lint pin moving from 0.5.0 to 0.7.1 after the emitter moved to 0.10.0 > an approval made under main (0.5.0, 0.9.0) needs a re-check under the candidate, is refused until then, and the re-check passes  320ms
+   ✓ F2-G1: the lint pin moving from 0.5.0 to 0.7.1 after the emitter moved to 0.10.0 > refuses gates prepared under either earlier toolchain, and its own gates under either earlier governor  324ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  14:23:55
+   Duration  1.90s (transform 195ms, setup 0ms, collect 315ms, tests 1.42s, environment 0ms, prepare 40ms)
+

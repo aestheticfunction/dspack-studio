@@ -1,0 +1,11 @@
+over-0.7.0-emit-0.10.0.astryx-main.json (gen 0.7.0/emit 0.10.0)  vs  packed-0.7.1.astryx-main.json (gen 0.7.1/emit 0.10.0): 0 differing values
+clean-0.7.0.astryx-main.json (gen 0.7.0/emit 0.9.0)  vs  packed-0.7.1.astryx-main.json (gen 0.7.1/emit 0.10.0): 0 differing values
+over-0.7.0-emit-0.10.0.shadcn-main.json (gen 0.7.0/emit 0.10.0)  vs  packed-0.7.1.shadcn-main.json (gen 0.7.1/emit 0.10.0): 0 differing values
+clean-0.7.0.shadcn-main.json (gen 0.7.0/emit 0.9.0)  vs  packed-0.7.1.shadcn-main.json (gen 0.7.1/emit 0.10.0): 0 differing values
+over-0.7.0-emit-0.10.0.shadcn-revised.json (gen 0.7.0/emit 0.10.0)  vs  packed-0.7.1.shadcn-revised.json (gen 0.7.1/emit 0.10.0): 0 differing values
+clean-0.7.0.shadcn-revised.json (gen 0.7.0/emit 0.9.0)  vs  packed-0.7.1.shadcn-revised.json (gen 0.7.1/emit 0.10.0): 726 differing values
+  emitted validations: 66
+  outcome/exit/events: 330
+  other: 66
+  reportSha: 66
+  emitted messages: 198

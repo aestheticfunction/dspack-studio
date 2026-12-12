@@ -1,0 +1,130 @@
+diff --git a/apps/agent/package.json b/apps/agent/package.json
+index 66be6ff..dc632e1 100644
+--- a/apps/agent/package.json
++++ b/apps/agent/package.json
+@@ -15,7 +15,7 @@
+   "dependencies": {
+     "@aestheticfunction/dspack-emit": "^0.9.0",
+     "@aestheticfunction/dspack-export": "^0.5.0",
+-    "@aestheticfunction/dspack-gen": "^0.5.0",
++    "@aestheticfunction/dspack-gen": "^0.7.0",
+     "@aestheticfunction/dspack-spec": "^0.4.4",
+     "@dspack-studio/agui-bridge": "workspace:*",
+     "@dspack-studio/composer-core": "workspace:*",
+diff --git a/apps/authority/package.json b/apps/authority/package.json
+index 8795ac6..b624c07 100644
+--- a/apps/authority/package.json
++++ b/apps/authority/package.json
+@@ -13,7 +13,7 @@
+     "build-identity": "node scripts/prepare-gates.mjs && node scripts/build-identity.mjs"
+   },
+   "dependencies": {
+-    "@aestheticfunction/dspack-gen": "0.5.0",
++    "@aestheticfunction/dspack-gen": "0.7.0",
+     "@dspack-studio/agui-bridge": "workspace:*",
+     "@dspack-studio/composer-core": "workspace:*",
+     "@dspack-studio/contracts": "workspace:*",
+diff --git a/apps/authority/prepared-gates.lock.json b/apps/authority/prepared-gates.lock.json
+index 024866f..273032b 100644
+--- a/apps/authority/prepared-gates.lock.json
++++ b/apps/authority/prepared-gates.lock.json
+@@ -17,7 +17,7 @@
+   "contractSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
+   "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
+   "toolchain": {
+-   "lint": "0.5.0",
++   "lint": "0.7.0",
+    "emit": "0.9.0",
+    "runtime": "r1a-3"
+   },
+diff --git a/apps/authority/src/engine.ts b/apps/authority/src/engine.ts
+index 5236bf9..f804d6d 100644
+--- a/apps/authority/src/engine.ts
++++ b/apps/authority/src/engine.ts
+@@ -24,7 +24,7 @@ import type { Protocol } from "./schema";
+ type Json = Record<string, any>;
+ 
+ /** The lint and emitter versions the authority resolves; a test checks them against the installed packages. */
+-export const TOOLCHAIN = { lint: "0.5.0", emit: "0.9.0" } as const;
++export const TOOLCHAIN = { lint: "0.7.0", emit: "0.9.0" } as const;
+ export const HASH_ALG = "sha256:loader-json/1";
+ export const SIDECAR_VERSIONS = ["0.2", "0.3"] as const;
+ 
+diff --git a/apps/composer/package.json b/apps/composer/package.json
+index 2db040a..45ec350 100644
+--- a/apps/composer/package.json
++++ b/apps/composer/package.json
+@@ -13,7 +13,7 @@
+     "typecheck": "node scripts/demo-assets.mjs && tsc -p tsconfig.json"
+   },
+   "dependencies": {
+-    "@aestheticfunction/dspack-gen": "^0.5.0",
++    "@aestheticfunction/dspack-gen": "^0.7.0",
+     "@aestheticfunction/dspack-spec": "^0.4.4",
+     "@astryxdesign/core": "0.1.4",
+     "@astryxdesign/theme-neutral": "0.1.4",
+diff --git a/apps/web/package.json b/apps/web/package.json
+index 0c1924e..da4c341 100644
+--- a/apps/web/package.json
++++ b/apps/web/package.json
+@@ -12,7 +12,7 @@
+     "typecheck": "tsc -p tsconfig.json"
+   },
+   "dependencies": {
+-    "@aestheticfunction/dspack-gen": "^0.5.0",
++    "@aestheticfunction/dspack-gen": "^0.7.0",
+     "@astryxdesign/core": "0.1.4",
+     "@astryxdesign/theme-butter": "0.1.4",
+     "@astryxdesign/theme-chocolate": "0.1.4",
+diff --git a/packages/composer-core/package.json b/packages/composer-core/package.json
+index 8a58259..47c24af 100644
+--- a/packages/composer-core/package.json
++++ b/packages/composer-core/package.json
+@@ -31,7 +31,7 @@
+   "devDependencies": {
+     "typescript": "^5.7.2",
+     "vitest": "^3.0.0",
+-    "@aestheticfunction/dspack-gen": "^0.5.0",
++    "@aestheticfunction/dspack-gen": "^0.7.0",
+     "tsx": "^4.19.0"
+   }
+ }
+diff --git a/packages/worker-runtime/package.json b/packages/worker-runtime/package.json
+index 7a4c3f9..feccae2 100644
+--- a/packages/worker-runtime/package.json
++++ b/packages/worker-runtime/package.json
+@@ -15,7 +15,7 @@
+     "@dspack-studio/composer-core": "workspace:*"
+   },
+   "devDependencies": {
+-    "@aestheticfunction/dspack-gen": "0.5.0",
++    "@aestheticfunction/dspack-gen": "0.7.0",
+     "@types/node": "^22.0.0",
+     "esbuild": "0.28.1",
+     "miniflare": "5.20261113.0-beta",
+diff --git a/packages/worker-runtime/prepared-gates.lock.json b/packages/worker-runtime/prepared-gates.lock.json
+index 024866f..273032b 100644
+--- a/packages/worker-runtime/prepared-gates.lock.json
++++ b/packages/worker-runtime/prepared-gates.lock.json
+@@ -17,7 +17,7 @@
+   "contractSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
+   "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
+   "toolchain": {
+-   "lint": "0.5.0",
++   "lint": "0.7.0",
+    "emit": "0.9.0",
+    "runtime": "r1a-3"
+   },
+diff --git a/packages/worker-runtime/src/engine.ts b/packages/worker-runtime/src/engine.ts
+index b3effe1..bb11b5c 100644
+--- a/packages/worker-runtime/src/engine.ts
++++ b/packages/worker-runtime/src/engine.ts
+@@ -16,7 +16,7 @@ import sidecar from "../../../apps/composer/experimental/compositions/astryx.com
+ type Json = Record<string, any>;
+ 
+ /** The lint and emitter versions this package resolves; the test checks them against the installed packages. */
+-export const TOOLCHAIN = { lint: "0.5.0", emit: "0.9.0" } as const;
++export const TOOLCHAIN = { lint: "0.7.0", emit: "0.9.0" } as const;
+ export const VERSIONS = ["0.9.1", "1.0"] as const;
+ export type Version = (typeof VERSIONS)[number];
+ export type Governors = Record<Version, Governor>;

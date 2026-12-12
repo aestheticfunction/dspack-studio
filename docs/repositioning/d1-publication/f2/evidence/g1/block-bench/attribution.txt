@@ -1,0 +1,47 @@
+== A. committed records vs main's contracts on the candidate toolchain (gen 0.7.1, emit 0.10.0): the toolchain's effect alone
+shadcn-v3.reference: 0 of 1 values differ
+shadcn-v3.contract: 0 of 2 values differ
+shadcn-v3.requests: 0 of 320 values differ
+shadcn-v3.outputs: 1 of 201 values differ
+    13.a2ui.gates.1.0.A3: true -> false
+shadcn-v3.drafts: 0 of 110 values differ
+shadcn-v3.parity: 0 of 6 values differ
+astryx.reference: 0 of 1 values differ
+astryx.contract: 0 of 2 values differ
+astryx.requests: 0 of 195 values differ
+astryx.outputs: 0 of 103 values differ
+astryx.drafts: 0 of 109 values differ
+astryx.parity: 0 of 3 values differ
+astryx.leak: 0 of 131 values differ
+
+== B. main's contracts vs the F2 contracts, both on the candidate toolchain: the contract's effect alone
+shadcn-v3.reference: 0 of 1 values differ
+shadcn-v3.contract: 0 of 2 values differ
+shadcn-v3.requests: 158 of 320 values differ
+    generation.0.bodySha256: "15dd49aaa77a1db27d819cc8fc45451031fd28621221aeaaae582a69d5b8d383" -> "0f8a8e569b42b253f23f11c8eed02a8f0b6a72b95327989985d190a70844de00"
+    generation.0.bodyBytes: 229789 -> 230484
+    generation.0.modelInput.system.bytes: 32016 -> 32091
+    generation.0.modelInput.system.tokens: 6718 -> 6735
+    generation.0.modelInput.schemaText.bytes: 194462 -> 194990
+    generation.0.modelInput.schemaText.tokens: 47091 -> 47211
+shadcn-v3.outputs: 16 of 201 values differ
+    0.surface.bytes: 711 -> 751
+    0.surface.tokens: 152 -> 161
+    0.a2ui.bytes: 711 -> 773
+    0.a2ui.tokens: 171 -> 183
+    0.jsonRender.bytes: 1283 -> 1312
+    0.jsonRender.tokens: 280 -> 285
+shadcn-v3.drafts: 5 of 110 values differ
+    0.todaySurfaceSchemaTokens: 47091 -> 47211
+    1.todaySurfaceSchemaTokens: 47090 -> 47210
+    1.a2ui.bytes: 1650 -> 1644
+    1.a2ui.tokens: 396 -> 395
+    2.todaySurfaceSchemaTokens: 47090 -> 47210
+shadcn-v3.parity: 0 of 6 values differ
+astryx.reference: 0 of 1 values differ
+astryx.contract: 0 of 2 values differ
+astryx.requests: 0 of 195 values differ
+astryx.outputs: 0 of 103 values differ
+astryx.drafts: 0 of 109 values differ
+astryx.parity: 0 of 3 values differ
+astryx.leak: 0 of 131 values differ

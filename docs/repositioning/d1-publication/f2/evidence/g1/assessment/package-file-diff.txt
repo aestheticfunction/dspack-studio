@@ -1,0 +1,16 @@
+== whole package 0.5.0 -> 0.6.0
+Files A/CHANGELOG.md and B/CHANGELOG.md differ
+Files A/README.md and B/README.md differ
+Files A/package.json and B/package.json differ
+Only in B/src: theme
+== whole package 0.6.0 -> 0.7.0
+Files A/CHANGELOG.md and B/CHANGELOG.md differ
+Files A/dist/audit/report.d.ts and B/dist/audit/report.d.ts differ
+Only in B/dist/run: emitter-gates.d.ts
+Only in B/dist/run: emitter-gates.js
+Files A/dist/run/orchestrator.d.ts and B/dist/run/orchestrator.d.ts differ
+Files A/dist/run/orchestrator.js and B/dist/run/orchestrator.js differ
+Files A/package.json and B/package.json differ
+Files A/src/audit/report.ts and B/src/audit/report.ts differ
+Only in B/src/run: emitter-gates.ts
+Files A/src/run/orchestrator.ts and B/src/run/orchestrator.ts differ

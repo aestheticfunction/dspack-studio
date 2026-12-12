@@ -1,0 +1,39 @@
+17c17
+< import { buildCatalogModel, emitJsonRenderSpec, EmitJsonRenderError, emitSurface, EmitSurfaceError, transform, validateSpecAgainstModel, } from "@aestheticfunction/dspack-emit";
+---
+> import { buildCatalogModel, emitJsonRenderSpec, EmitJsonRenderError, emitSurface, EmitSurfaceError, validateSpecAgainstModel, } from "@aestheticfunction/dspack-emit";
+19a20
+> import { gateEmission } from "./emitter-gates.js";
+25,30d25
+< /** Map the emitter's ajv gate names onto the architecture-wide A1/A2/A3. */
+< const A_GATE = {
+<     "schema-compile + no-external-ref": "A1",
+<     "catalog-shape": "A2",
+<     instance: "A3",
+< };
+208c203,206
+<                 emission = emitSurface(surface, doc, options.emitProfile ? { profile: options.emitProfile } : {});
+---
+>                 emission = emitSurface(surface, doc, {
+>                     ...(options.emitProfile ? { profile: options.emitProfile } : {}),
+>                     ...(options.a2uiMessageVersion ? { a2uiVersion: options.a2uiMessageVersion } : {}),
+>                 });
+229,242c227,229
+<             const validations = [];
+<             let gatesPass = true;
+<             for (const version of options.a2uiVersions ?? ["0.9.1", "1.0"]) {
+<                 const { validation } = transform(doc, version, { messages }, options.emitProfile);
+<                 const gates = validation.gates.map((gate) => ({
+<                     gate: A_GATE[gate.name] ?? "A1",
+<                     name: gate.name,
+<                     pass: gate.pass,
+<                     errors: gate.errors,
+<                 }));
+<                 if (!validation.pass)
+<                     gatesPass = false;
+<                 validations.push({ a2uiVersion: version, gates });
+<             }
+---
+>             // Every version's catalog is gated; the messages, as instances, against their own protocol version only
+>             // (emitter-gates.ts).
+>             const { validations, pass: gatesPass } = gateEmission(doc, messages, options.a2uiVersions ?? ["0.9.1", "1.0"], options.emitProfile);

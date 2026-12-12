@@ -1,0 +1,6 @@
+# block-bench on the candidate toolchain (gen 0.7.1, emit 0.10.0) with regenerated records: vitest run
+ Test Files  19 passed (19)
+      Tests  292 passed (292)
+exit=0
+tsc -p tsconfig.json: exit 0
+apps/composer app/hosted-build.test.ts with the regenerated records: 47 passed (47)

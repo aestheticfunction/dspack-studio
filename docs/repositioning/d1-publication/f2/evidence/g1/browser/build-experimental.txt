@@ -1,0 +1,12 @@
+Route (app)                                 Size  First Load JS
+┌ ○ /                                    1.32 kB         104 kB
+└ ○ /_not-found                            984 B         104 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/306-ea26ab7bed123e72.js       46.7 kB
+  ├ chunks/fa638812-3ce7b9fa6c9c95c6.js  53.2 kB
+  └ other shared chunks (total)             3 kB
+
+
+○  (Static)  prerendered as static content
+
+build exit=0

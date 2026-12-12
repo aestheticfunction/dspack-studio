@@ -1,0 +1,75 @@
+# lockfile packages
+  '@aestheticfunction/dspack-emit@0.10.0':
+  '@aestheticfunction/dspack-emit@0.7.0':
+  '@aestheticfunction/dspack-gen@0.5.0':
+  '@aestheticfunction/dspack-gen@0.5.0(zod@4.4.3)':
+  '@aestheticfunction/dspack-gen@0.6.0':
+  '@aestheticfunction/dspack-gen@0.6.0(zod@4.4.3)':
+  '@aestheticfunction/dspack-gen@file:../../..<pack>/aestheticfunction-ds
+  '@aestheticfunction/dspack-gen@file:../../..<pack>/aestheticfunction-ds
+  '@aestheticfunction/dspack-gen@file:../../..<pack>/aestheticfunction-ds
+# same physical emitter?
+apps/composer: generator's @aestheticfunction+dspack-emit@0.10.0/node_modules/@aestheticfunction/dspack-emit | direct @aestheticfunction+dspack-emit@0.10.0/node_modules/@aestheticfunction/dspack-emit
+apps/agent: generator's @aestheticfunction+dspack-emit@0.10.0/node_modules/@aestheticfunction/dspack-emit | direct @aestheticfunction+dspack-emit@0.10.0/node_modules/@aestheticfunction/dspack-emit
+packages/composer-core: generator's @aestheticfunction+dspack-emit@0.10.0/node_modules/@aestheticfunction/dspack-emit | direct @aestheticfunction+dspack-emit@0.10.0/node_modules/@aestheticfunction/dspack-emit
+# why each emitter version is present
+agent@0.1.0 /home/user/g1s/apps/agent (PRIVATE)
+dependencies:
+@aestheticfunction/dspack-emit 0.10.0
+@aestheticfunction/dspack-gen 0.7.1
+└── @aestheticfunction/dspack-emit 0.10.0
+@dspack-studio/composer-core link:../../packages/composer-core
+└── @aestheticfunction/dspack-emit 0.10.0
+@dspack-studio/contracts link:../../packages/contracts
+└── @aestheticfunction/dspack-emit 0.10.0
+authority@0.1.0 /home/user/g1s/apps/authority (PRIVATE)
+dependencies:
+@aestheticfunction/dspack-gen 0.7.1
+└── @aestheticfunction/dspack-emit 0.10.0
+@dspack-studio/composer-core link:../../packages/composer-core
+└── @aestheticfunction/dspack-emit 0.10.0
+@dspack-studio/contracts link:../../packages/contracts
+└── @aestheticfunction/dspack-emit 0.10.0
+composer@0.1.0 /home/user/g1s/apps/composer (PRIVATE)
+dependencies:
+@aestheticfunction/dspack-gen 0.7.1
+└── @aestheticfunction/dspack-emit 0.10.0
+dspack-gen-theme npm:@aestheticfunction/dspack-gen@0.6.0
+└── @aestheticfunction/dspack-emit 0.7.0
+@dspack-studio/composer-core link:../../packages/composer-core
+└── @aestheticfunction/dspack-emit 0.10.0
+devDependencies:
+@aestheticfunction/dspack-emit 0.10.0
+composer-runner@0.1.0 /home/user/g1s/apps/composer-runner (PRIVATE)
+devDependencies:
+authority link:../authority
+├─┬ @aestheticfunction/dspack-gen 0.7.1
+│ └── @aestheticfunction/dspack-emit 0.10.0
+│ └── @aestheticfunction/dspack-emit 0.10.0
+  └── @aestheticfunction/dspack-emit 0.10.0
+web@0.1.0 /home/user/g1s/apps/web (PRIVATE)
+dependencies:
+@aestheticfunction/dspack-gen 0.7.1
+└── @aestheticfunction/dspack-emit 0.10.0
+@dspack-studio/contracts link:../../packages/contracts
+└── @aestheticfunction/dspack-emit 0.10.0
+@dspack-studio/block-bench@0.1.0 /home/user/g1s/packages/block-bench (PRIVATE)
+dependencies:
+@aestheticfunction/dspack-emit 0.7.0
+@aestheticfunction/dspack-gen 0.5.0
+└── @aestheticfunction/dspack-emit 0.7.0
+@dspack-studio/composer-core link:../composer-core
+└── @aestheticfunction/dspack-emit 0.10.0
+@dspack-studio/composer-core@0.1.0 /home/user/g1s/packages/composer-core (PRIVATE)
+dependencies:
+@aestheticfunction/dspack-emit 0.10.0
+devDependencies:
+@aestheticfunction/dspack-gen 0.7.1
+└── @aestheticfunction/dspack-emit 0.10.0
+@dspack-studio/contracts@0.1.0 /home/user/g1s/packages/contracts (PRIVATE)
+dependencies:
+@aestheticfunction/dspack-emit 0.10.0
+@dspack-studio/shadcn-form-renderers@0.1.0 /home/user/g1s/packages/shadcn-form-renderers (PRIVATE)
+devDependencies:
+@aestheticfunction/dspack-emit 0.10.0
+@dspack-studio/shadcn-renderers@0.1.0 /home/user/g1s/packages/shadcn-renderers (PRIVATE)

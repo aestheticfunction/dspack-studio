@@ -1,0 +1,35 @@
+outputs[13]: {"example":"ex.orders-table-loading","intent":"loading-state","surface":{"bytes":2313,"tokens":589},"a2ui":{"bytes":925,"tokens":237,"gates":{"0.9.1":{"A1":true,"A2":true,"A3":true},"1.0":{"A1":true,"A2":true,"A3":true}},"actions":[]},"jsonRender":{"bytes":4353,"tokens":1205,"J2J3":true}}
+{
+  generationRecordsChanged: 22,
+  of: 22,
+  planningRecordsChanged: 0,
+  of2: 4,
+  bodyBytesBefore: 4970683,
+  bodyBytesDelta: 13496,
+  pct: '0.272',
+  totalTokensBefore: 1179899,
+  totalTokensDelta: 3059,
+  pctTokens: '0.259'
+}
+destructive-action     fresh   bytes 229789 -> 230484 (+695) tokens 54409 -> 54564 (+155)
+destructive-action     refine  bytes 231989 -> 232730 (+741) tokens 54814 -> 54978 (+164)
+record-collection      fresh   bytes 239209 -> 239812 (+603) tokens 56427 -> 56564 (+137)
+record-collection      refine  bytes 243462 -> 244065 (+603) tokens 57223 -> 57360 (+137)
+structured-input       fresh   bytes 223077 -> 223680 (+603) tokens 53014 -> 53151 (+137)
+structured-input       refine  bytes 226400 -> 227003 (+603) tokens 53637 -> 53774 (+137)
+preference-settings    fresh   bytes 222268 -> 222871 (+603) tokens 52850 -> 52987 (+137)
+preference-settings    refine  bytes 224633 -> 225236 (+603) tokens 53298 -> 53435 (+137)
+record-detail          fresh   bytes 223325 -> 223928 (+603) tokens 53107 -> 53244 (+137)
+record-detail          refine  bytes 225895 -> 226498 (+603) tokens 53614 -> 53751 (+137)
+overlay-task           fresh   bytes 223186 -> 223789 (+603) tokens 53076 -> 53213 (+137)
+overlay-task           refine  bytes 225176 -> 225779 (+603) tokens 53440 -> 53577 (+137)
+panel-navigation       fresh   bytes 222615 -> 223218 (+603) tokens 52965 -> 53102 (+137)
+panel-navigation       refine  bytes 225387 -> 225990 (+603) tokens 53497 -> 53634 (+137)
+wayfinding             fresh   bytes 219807 -> 220410 (+603) tokens 52413 -> 52550 (+137)
+wayfinding             refine  bytes 222010 -> 222613 (+603) tokens 52818 -> 52955 (+137)
+supplementary-detail   fresh   bytes 222305 -> 222908 (+603) tokens 52924 -> 53061 (+137)
+supplementary-detail   refine  bytes 224053 -> 224656 (+603) tokens 53265 -> 53402 (+137)
+status-feedback        fresh   bytes 221995 -> 222598 (+603) tokens 52836 -> 52973 (+137)
+status-feedback        refine  bytes 223672 -> 224275 (+603) tokens 53154 -> 53291 (+137)
+loading-state          fresh   bytes 223839 -> 224442 (+603) tokens 53262 -> 53399 (+137)
+loading-state          refine  bytes 226591 -> 227194 (+603) tokens 53856 -> 53993 (+137)

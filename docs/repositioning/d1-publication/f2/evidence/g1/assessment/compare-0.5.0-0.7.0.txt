@@ -1,0 +1,63 @@
+clean-0.5.0.shadcn-main.json (gen 0.5.0/emit 0.7.0)  vs  clean-0.7.0.shadcn-main.json (gen 0.7.0/emit 0.9.0): 521 differing values
+  emitted validations: 387
+     run<fresh ex.delete-account-confirmation>.emitted[0].validations[0].instancesGated
+        a=undefined
+        b=true
+     run<fresh ex.delete-account-confirmation>.emitted[0].validations[1].gates[2]
+        a={"gate":"A3","name":"instance","pass":true}
+        b=undefined
+     run<fresh ex.delete-account-confirmation>.emitted[0].validations[1].instancesGated
+        a=undefined
+        b=false
+  reportSha: 66
+     run<fresh ex.delete-account-confirmation>.reportSha
+        a="c765e479278f764b1483ee8cea010126c30a03af0123f34af1691f5c14ba4b42"
+        b="1f1a2999d8218c50ed15e4ac44f13f8e73564b4976cf6a5c2986dc93cf5b5ae7"
+     run<v0.9.1-only ex.delete-account-confirmation>.reportSha
+        a="a8742d02a71cd026deeb00cce5640a448435ad0792fdffc8f4d82ae815ec92cf"
+        b="51ba7f09c9247feca4a76be55da803e54fa49f65a7277c31465d81a67820544c"
+     run<v1.0-only ex.delete-account-confirmation>.reportSha
+        a="48b13a27a8e950142967472bad6db2c06ee7b2d877f53cb1f5d23d62109582cb"
+        b="bcb355d643e59f71dc645ca5335517a5b0b69d69880da03a03886f8501408f22"
+  emitted messages: 68
+     run<messages-1.0 ex.delete-account-confirmation>.surfaceMessages.messages[0].createSurface.catalogId
+        a="https://aesthetic-function.com/catalogs/shadcn-v3/v0_9_1/catalog.json"
+        b="https://aesthetic-function.com/catalogs/shadcn-v3/v1_0/catalog.json"
+     run<messages-1.0 ex.delete-account-confirmation>.surfaceMessages.messages[0].createSurface.theme
+        a={"agentDisplayName":"shadcn/ui via dspack","primaryColor":"#0f172a"}
+        b=undefined
+     run<messages-1.0 ex.delete-account-confirmation>.surfaceMessages.messages[0].createSurface.metadata
+        a=undefined
+        b={"extensions":{"dspack_surface":{"agentDisplayName":"shadcn/ui via dspack"}}}
+
+clean-0.5.0.astryx-main.json (gen 0.5.0/emit 0.7.0)  vs  clean-0.7.0.astryx-main.json (gen 0.7.0/emit 0.9.0): 282 differing values
+  emitted validations: 210
+     run<fresh ex.delete-project-confirmation>.emitted[0].validations[0].instancesGated
+        a=undefined
+        b=true
+     run<fresh ex.delete-project-confirmation>.emitted[0].validations[1].gates[2]
+        a={"gate":"A3","name":"instance","pass":true}
+        b=undefined
+     run<fresh ex.delete-project-confirmation>.emitted[0].validations[1].instancesGated
+        a=undefined
+        b=false
+  reportSha: 36
+     run<fresh ex.delete-project-confirmation>.reportSha
+        a="ee693ddeed071703d89751b02741d749cb1932aff59b8e1bbb4870ba4f6f4b95"
+        b="a601ce30a62ce188ccfed52f5f6619c86272ddab7581cc78ba2db5261788dceb"
+     run<v0.9.1-only ex.delete-project-confirmation>.reportSha
+        a="99305106bfcc4609611802168b00490a5cafef02a5130e1705f908f78ee6556b"
+        b="f2fa63912adf67331847fc48f4550da185add873820358e52b24d1b40547c8e3"
+     run<v1.0-only ex.delete-project-confirmation>.reportSha
+        a="74bb76bb9a22d089fe5d52557b2875d1fc1c954c2db952a9acd07475b298e896"
+        b="c6e04d72bf686a931e3808f181968bc825539449995300d01c05206b57907810"
+  emitted messages: 36
+     run<messages-1.0 ex.delete-project-confirmation>.surfaceMessages.messages[0].createSurface.catalogId
+        a="https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v0_9_1/catalog.json"
+        b="https://aestheticfunction.github.io/dspack-studio/catalogs/astryx/v1_0/catalog.json"
+     run<messages-1.0 ex.delete-project-confirmation>.surfaceMessages.messages[0].createSurface.theme
+        a={"agentDisplayName":"Astryx via dspack"}
+        b=undefined
+     run<messages-1.0 ex.delete-project-confirmation>.surfaceMessages.messages[0].createSurface.metadata
+        a=undefined
+        b={"extensions":{"dspack_surface":{"agentDisplayName":"Astryx via dspack"}}}

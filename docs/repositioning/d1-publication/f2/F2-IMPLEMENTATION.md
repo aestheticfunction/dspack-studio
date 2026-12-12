@@ -3,8 +3,10 @@
 **The implementation plan, now under way.** Prepared during A1's independent review (decision FR-4). F2's
 implementation, the emitter release work (F2-T2) and the authority's toolchain pin (F2-T3) were authorized at A2-0's
 integration. The emitter work stopped at a stop condition (section 10), the owner decided F2-L as **L1**, and the
-revised release candidate is ready for targeted independent acceptance (section 11). **Nothing is published, tagged
-or merged, and nothing in this repository has changed** but these records.
+revised release candidate was accepted (section 11) and **dspack-emit 0.10.0 is published** (section 12). F2-T3
+stopped at the generator's own emitter (section 13); the owner decided F2-G as **G1**, and **the generator's release
+candidate, dspack-gen 0.7.1, is ready for targeted independent acceptance** (section 14), not merged, tagged or
+published. F2's commits are on `claude/vibrant-shannon-v2fuf0`; `main` is unchanged.
 
 | | |
 |---|---|
@@ -577,3 +579,238 @@ For the eventual completion report; none is final until the pull request is revi
 Browser verification of the renderer; before-and-after screens; contrast and focus measurements in the record; the
 full regression; artifact checks; the Safari, VoiceOver and iOS script steps; the pull request and its CI. They wait
 for F2-G, because every one of them depends on Build drawing the revised catalog.
+
+## 14. F2-G decided: G1, and the generator release candidate (dspack-gen 0.7.1)
+
+**Status: a review-ready generator candidate; nothing merged, tagged or published.** The owner accepted the F2-T3 stop
+report and decided F2-G as **G1**. The candidate is the draft pull request aestheticfunction/dspack-gen#62 at
+`b0df6bb`, with exact-head CI green (run 48985917752). **Nothing in this repository changed** but these records: the
+generator and lint pins are not moved here until the package is independently accepted, published and verified.
+Evidence: [evidence/g1/](evidence/g1/).
+
+### 14.1 The owner's decisions
+
+| | Decision |
+|---|---|
+| F2-G | **G1.** A supported dspack-gen release compatible with the published dspack-emit 0.10.0, proposed as 0.7.1. This **supersedes** the earlier restriction against a dspack-gen dependency release and a lint-pin transition for F2. It does not authorize grammar expansion, unrelated generator features, or publication before independent acceptance |
+| The F2 work so far | Preserved as it stands: `72e00f4` to `c1723ae` on `claude/vibrant-shannon-v2fuf0`. Not reverted, not merged, no broken pull request |
+| Before the release | A measured 0.5.0 → 0.7.0 compatibility assessment, on clean installs, with scripted adapters only. Stop for a decision if the upgrade needs unrelated behaviour changes, materially raises model-request cost, weakens governance or breaks compatibility. **None of the four occurred** (14.3) |
+| The candidate | Based on 0.7.0; the emitter dependency and lockfile, the version and changelog, targeted regression tests, and explained expected-output updates only (there were none). Failing-first coverage, including a Spinner at A2UI 1.0 |
+| The generator-to-Composer path | The packed candidate through Composer's actual Build pipeline in a scratch copy, not lint alone (14.5) |
+| The lint and toolchain move | Rehearsed in scratch only, kept distinct from the emitter-only checkpoint of 13.2 (14.6) |
+| `block-bench` | The affected deterministic shadcn/ui request records in `results.json` may be regenerated offline when the contract lands, with their content compared, byte counts and token estimates updated, historical evidence preserved, and its emitter dependency kept. **Two request-hash changes were expected; anything more is reported before it is accepted.** There is more: 14.7, decision F2-BB |
+| Still required before Composer's acceptance | Every F2 browser, accessibility, provenance, generated-artifact, governance and performance check. Not started as a substitute for the generator work |
+| Provisionally accepted | The foreground-coloured focus ring (13.7, item 4), subject to measured contrast and fidelity. `fixture-006` left unchanged (item 2). The corrected source-value test must prove refusal through the whole governed pipeline: it does, in the generator's own suite (14.4) and Composer's (`f2-source-vocabulary.test.ts`) |
+| Not authorized | Merging, tagging or publishing the generator; committing the generator and lint transition here; a Composer deployment; hosted AI; C5c; a wider grammar; A3 |
+
+### 14.2 Methods: the external skills used
+
+Read from clones of the three repositories; nothing installed, no script of theirs run, none of their defaults followed
+where they would merge, publish, deploy or call another model. Revisions are newer than the pins in
+[../METHODOLOGY.md](../METHODOLOGY.md), which stay as that record's.
+
+| Collection | Revision read | Used | How |
+|---|---|---|---|
+| gstack (`garrytan/gstack`) | `151bdac2f13520e14cfba15f6d3e56b6116b9863` | `ship`: pre-flight, tests, version and changelog steps. `review`: the scope-drift check and the critical pass | The candidate's diff was checked against "dependency only" file by file; the changelog entry says what does and does not change; the version follows the repository's own precedent (0.3.1) |
+| pstack (`cursor/plugins`, folder `pstack`) | `c6a1d764ee9eb0308ee099e17c04e566c76128b9` | `blast-radius`; the principles attack-the-premise, prove-it-works, explain-the-number, sequence-verifiable-units, fix-root-causes, encode-lessons-in-structure | The premise attacked: "the toolchain Composer names is the toolchain that runs". It had failed twice (the lint rule, then the generator's emitter) and failed a third time here (`block-bench`, 14.7). Every changed number is attributed to one cause (generator, emitter or contract). The lesson is in structure: the generator's pack test and a unit test now state which emitter the package resolves |
+| tstack (`t3dotgg/tstack`) | `1b7c50ecfdd85154180fa0282a75a7f635ea451e` | `file-pr` | The pull request leads with the problem, then the change, then the verification |
+
+Not used: `arena`, `council` and `swarm` (other models); gstack's browser and deploy skills; `ci-audit` and
+`test-audit` (not this task). Two lines of `file-pr` were not followed: naming the model in the pull request (this
+repository's rule forbids it) and opening it ready for review (the owner asked for a draft).
+
+### 14.3 Compatibility: dspack-gen 0.5.0 → 0.6.0 → 0.7.0 → the candidate
+
+Clean `npm` installs of each published version, and the same deterministic probe over each
+([evidence/g1/assessment/](evidence/g1/assessment/)): Composer's Astryx contract (6 examples), the shadcn/ui
+production pair as on `main` (14 examples) and the F2 pair. Per example: a fresh run, each A2UI version alone, 1.0
+messages, a refinement, a repaired run, an exhausted repair, no repair budget; plus an adapter failure and a
+non-surface answer. A recording adapter keeps the exact request a model would receive. No model, no network.
+
+| Compared | Result |
+|---|---|
+| Runtime requirements and dependency tree | Identical across 0.5.0, 0.6.0 and 0.7.0 but for the generator's version and its emitter (0.7.0, 0.7.0, 0.9.0) |
+| Public exports | 0.6.0 adds the `./theme` subpaths; 0.7.0 adds none. Nothing removed. The browser-safe entry is unchanged |
+| Built files | 0.5.0 → 0.6.0: no change under `dist/`. 0.6.0 → 0.7.0: the orchestrator, the new `emitter-gates` module and the report's type. `dist/{core,repair,adapters,audit,eval}` is byte-identical from 0.5.0 to the candidate |
+| Lint rules, findings, severities, verdicts | Identical |
+| Generation schema, compiled context, contract digest | Identical |
+| System prompt, few-shot examples, model request bytes | Identical, fresh and refining |
+| Repair loop and terminal refusals | Identical: the same attempts, repair text, outcomes and exit codes |
+| Pipeline events | The same sequences |
+| Audit report | **Changed in 0.7.0, for runs that emit:** each validation states `instancesGated`; the catalog of the version the messages are not written in is gated at A1 and A2 and no longer at A3. Under 0.5.0 that second A3 was a duplicate, because emitter 0.7.0's "1.0" catalog had the 0.9.1 components |
+| A2UI 0.9.1 and 1.0 | 0.9.1 messages by default, as before. `a2uiMessageVersion: "1.0"` is opt-in and Composer does not pass it |
+| Emitter 0.9.0 → 0.10.0 beneath 0.7.0 | Nothing differs for today's contracts |
+| Published 0.7.0 → the packed candidate | Nothing differs for today's contracts. For the F2 pair, 66 of 66 emitting runs go from thrown to passed |
+| The F2 contract's own effect (same generator and emitter) | Each generation request grows by 603 bytes (the `alert-dialog` line in the system text, +75; the `actionVariant` enum in the schema, +528), and by 695 and 741 for the delete intent, whose few-shot examples now declare it. Over the 22 recorded requests: +13,496 bytes of 4,970,683 (0.27%), +3,059 of 1,179,899 estimated tokens (0.26%). Direct lint is identical; emitted messages change for 8 examples |
+
+**The four stop conditions.** Unrelated behaviour: none; the one difference from 0.5.0 is the report's gate list, and
+no Composer test depended on its old shape. Model-request cost: unchanged by the generator; +0.27% from F2's contract,
+which is F2's intended effect. Governance: not weakened; the removed check was a duplicate, and Composer's own emit
+seam already gates messages only against the catalog of their own version. Compatibility: nothing breaks for today's
+contracts.
+
+**Who reads the changed report shape here.** The receipt view in `apps/web` lists gates per version, so it will show
+A1 and A2 for the 1.0 catalog; `apps/agent`'s fixture recorder and `agui-bridge` pass it through.
+
+### 14.4 The candidate
+
+aestheticfunction/dspack-gen#62, branch `claude/emit-0.10-compat`, two commits on `main` (`3cf66d5`):
+
+| Commit | What |
+|---|---|
+| `c15135a` | Tests first: `src/run/emit-0.10-f2.test.ts` (15 tests) and `fixtures/f2/`, byte copies of this repository's F2 contract and profile at `92eac91` with their hashes. On dspack-emit 0.9.0, 10 of the 15 fail: 9 with the `ProfileParseError` of 13.3 and 1 on the declared range. The 5 that pass are refusals made before the profile is read |
+| `b0df6bb` | Version 0.7.1; `@aestheticfunction/dspack-emit` `^0.10.0`; the lockfile's own version, the declared range and the emitter's entry, nothing else; the changelog; the pack test now requires exactly one dspack-emit in the packed install, at 0.10, and runs the F2 pair through it |
+
+No generator source changed. The tests cover, through the complete pipeline: both delete confirmations with their
+declared emphasis; the six confirm emphases and the omitted one; the six Button variants; refusal at lint gate S2 of
+an out-of-vocabulary value, of a catalog-vocabulary value in the source position and of a data binding, with exit 2
+and nothing emitted; refusal of emphasis on the action sub-component; a repaired run; the three declared casualties;
+and a Spinner surface gated at A2UI 0.9.1 and, with 1.0 messages, at 1.0.
+
+| Check | Result |
+|---|---|
+| `npm test` | 22 files, 198 tests pass; no golden or expected output changed |
+| `npm run test:pack` | Passes, including the new emitter step |
+| Build, lint CLI golden (exit 2), CLI smoke, `check:sync`, eval golden and thresholds | Pass |
+| Packed candidate | `aestheticfunction-dspack-gen-0.7.1.tgz`, SHA-256 `8bc0b160453f4a4229818d74eb8adc4cc15744caa85f347669deb6b27968b2a6`, 98 files; repacking gives the same bytes. Against published 0.7.0 only `package.json` (version, emitter range) and `CHANGELOG.md` differ |
+| Exact-head CI on `b0df6bb` | Run 48985917752: `test` (198 tests, pack test with the emitter step, every other step) and `demo-e2e` (the flagship demo against dspack-emit's `main`, 1 passed) both succeed |
+| Version | A patch, on the repository's precedent: 0.3.1 only admitted dspack-emit `^0.6.0` |
+
+`demo:e2e` was not run locally; CI ran it.
+
+### 14.5 Through Composer, in scratch
+
+Two scratch copies, neither committed. **S1** isolates the generator: `main` (`07b6cdf`) with published 0.7.0 in the six
+generator consumers and both lint pins at 0.7.0. **S2** is the integration: the F2 branch (`c1723ae`) with the packed
+0.7.1 candidate in the same six and both lint pins at 0.7.1.
+
+| | S1: `main` + generator 0.7.0 | S2: the F2 branch + the packed candidate |
+|---|---|---|
+| Resolution | — | Composer, the agent, `apps/web`, the authority, `worker-runtime` and `composer-core` resolve generator 0.7.1, whose emitter is 0.10.0, **the same physical copy** as the direct emitter. No override |
+| Unit suites | Every suite passes with the counts of `main`, and no assertion changed. So the generator alone moves no request record | Every suite passes but two things F2's contract causes (14.7): the two request-record tests in `apps/composer` (1,330 of 1,332 pass) and `block-bench`. The nine blocks-ratchet tests that stopped F2-T3 pass |
+| Type checks | — | Pass, every package |
+| Prepared gates | The committed lock is refused; rebuilt, only `lint` changes; artifact digest unchanged | 14.6 |
+
+**Build in a browser (S2, Chromium, emulation only):**
+
+| Suite | Result |
+|---|---|
+| Default build, and the default-artifact check | Builds; 30 files clean of all 98 markers |
+| The smoke project (the whole in-browser Build loop: propose, S1 to S3, repair, emit, render, refine; replay; flows; export and import; Astryx through the same product) | All pass |
+| F2's button spec on the default build | Pass: six different buttons on a page, a card and a dialog in both appearances, each label at 4.5:1; the shipped confirmations and triggers in light; a press dispatching what it did; the link-styled button; 390 px. **Fail, 9:** the keyboard-ring tests (an outline is still drawn beside the ring), one hover contrast in light, and two dark-appearance fills |
+| The layer-order spec | 1 of 13 fails: it looks for `button.bg-primary`, which F2's renderer no longer draws |
+| Agent mode (the local agent's pipeline in Node) | 90 of 90 pass |
+| Experimental build, eight Build and Design system specs (F2's experimental button spec, V6b, blocks, the reference corpus at 0.9.1 and 1.0 for both design systems, V6c, A1, renderer fidelity, receipts) | 99 of 101 pass. **Fail, 2:** the axe scan of the Button component page, light and dark: its stage now scrolls and holds nothing focusable (`scrollable-region-focusable`). The likely cause is the page drawing six treatments where it drew three; not checked against a build without F2's contract |
+
+The twelve failures are in F2's renderer, its tests and the Design system page that draws its result, all written
+before a browser could draw the revised catalog. None involves the generator: they are CSS, selectors and a page's
+height. They belong to F2's Composer verification (13.8), which the owner asked not to begin here, and are recorded so
+that work starts from them. The browser runs had `block-bench` on the candidate's toolchain in the scratch copy (14.7);
+it takes no part in what a browser draws. Not run: the rest of the experimental suite, the local-only build, any
+browser but Chromium. Summaries: [evidence/g1/browser/](evidence/g1/browser/).
+
+### 14.6 The lint and toolchain transition, rehearsed in scratch
+
+Kept apart from 13.2's emitter-only checkpoint: that one is committed (`72e00f4`); this one is not, and will not be
+until the generator is published.
+
+| | `main` | Emitter only (13.2, committed) | With the candidate (scratch) |
+|---|---|---|---|
+| Generator | 0.5.0 | 0.5.0 | 0.7.1 |
+| Lint pin (authority and `worker-runtime`) | 0.5.0 | 0.5.0 | 0.7.1 |
+| Emitter | 0.9.0 | 0.10.0 | 0.10.0 |
+| The generator's own emitter | 0.7.0 | 0.7.0 | 0.10.0 |
+| Prepared gates' artifact digest | `038449ff…0aea6` | the same | the same |
+| Toolchain identity | `42eae5b4…7766` | `47e0106a…f502` | `0ae459ed…3a76` |
+
+| Check | Result |
+|---|---|
+| The committed locks against the moved pins | Refused in both packages, naming the field: the lock says lint 0.5.0, the inputs give 0.7.1; and that every server approval needs a person again |
+| Locks rebuilt | Pass; the only line that changes is `lint`; the artifact digest matches the committed one |
+| Approvals | An approval made under `main`'s toolchain and one made under the emitter-only checkpoint both read current before, and **needs re-check** (`changed: ["toolchain"]`) under the candidate's. The host refuses to show the composition until it is re-checked; the re-check passes and pins the new identity. Nothing carries over |
+| Stale prepared gates | Gates prepared under either earlier toolchain are rejected by a governor on the candidate's, and the reverse |
+| Generation-time and authority-time lint | Both import the lint from the same package, 0.7.1, whose lint code is byte-identical to 0.5.0's |
+| Generated output | The generator alone: none changes but the report's gate list (14.3). The contract: F2's intended changes. Unexpected: one recorded value in `block-bench` (14.7) |
+
+So a designer's approvals are re-checked twice in name but once in practice: the emitter and the lint pin move in the
+same pull request here, each in its own commit.
+
+### 14.7 `block-bench`: more than two hashes, and it cannot keep its emitter
+
+**The correction.** The stop report said "two shadcn/ui request hashes". It is two *tests*. The schema is part of every
+request, so the F2 contract changes **all 22** recorded shadcn/ui generation requests, and some recorded outputs and
+drafts. The owner authorized two and asked to be told of more before accepting them; nothing is committed.
+
+**The finding.** `block-bench` reads the shipped shadcn/ui contract, profile and blocks from `apps/composer`, and loads
+the profile with **its own** emitter, 0.7.0. That emitter refuses the revised profile. At `c1723ae`, eight of its tests
+fail and four of its suites cannot load. Section 13.3 counted only Composer's own suite and missed this; F2-T5's premise
+(F2.md: "a benchmark harness, not a reader of the catalog") is wrong. So `results.json` cannot be regenerated, and the
+package's tests cannot pass, while it stays on emitter 0.7.0 and reads the live profile.
+
+**Measured, in scratch, with `block-bench` on generator 0.7.1 and emitter 0.10.0** and its own `bench` script
+([evidence/g1/block-bench/](evidence/g1/block-bench/)):
+
+| Cause | What changes in `results.json` |
+|---|---|
+| The toolchain alone (`main`'s contracts) | **One value of about 1,500:** `ex.orders-table-loading` at A2UI 1.0, gate A3, `true` → `false`. Its messages are written in the 0.9.1 form, and a 0.9.1 Spinner is not a valid instance of the real 1.0 catalog; under emitter 0.7.0 the "1.0" catalog was the 0.9.1 one, so the old `true` compared a thing with itself. Requests: 0 of 320 values. Astryx: nothing |
+| F2's contract alone (same toolchain) | shadcn/ui requests: 158 of 320 values, in all 22 generation records (hash, bytes, system, schema and message sizes, token estimates); the 4 planning records are unchanged. Outputs: 16 of 201 values (the two delete examples and others whose buttons now carry a variant). Drafts: 5 of 110. Parity: none. Astryx: nothing |
+
+The request content was compared, not only its hash: the system text changes in one line (the `alert-dialog`
+description); the schema gains the `actionVariant` enum in six places; the few-shot messages change only for the delete
+intent, whose two examples now declare `actionVariant: "destructive"`. Totals over the 22: body bytes 4,970,683 →
+4,984,179 (+0.27%); estimated tokens 1,179,899 → 1,182,958 (+0.26%). These are deterministic regenerations; no model ran,
+and the recorded live runs, which carry their own toolchain identity, are not touched.
+
+With that toolchain and the regenerated records, `block-bench` passes 292 of 292 and Composer's request-record tests
+47 of 47.
+
+**Decision F2-BB, for the owner, before F2's Composer pull request** (it does not hold up the generator candidate):
+
+| | Option | Consequence |
+|---|---|---|
+| **BB1 (recommended)** | Move `block-bench` to the generator and emitter Composer uses (0.7.1, 0.10.0) and regenerate its deterministic records with its own script | One toolchain everywhere. The records change as measured above: F2's 22 requests and their outputs, and the one A3 value, which becomes true to the 1.0 catalog. Reverses "keep block-bench's emitter", and F2-T5 |
+| BB2 | Keep its emitter; give it a frozen copy of the pre-F2 contract and profile; move the request-record oracle for Build's tests somewhere that follows the live contract | The benchmark stops measuring the product's contract. More code than BB1 |
+| BB3 | Edit the hashes by hand and leave its tests failing | Not acceptable: the owner ruled it out, and so do the tests |
+
+### 14.8 Corrections to earlier records
+
+| Record | Was | Is |
+|---|---|---|
+| The F2-T3 stop report, and 13.5 | Two shadcn/ui request hashes change | Two tests; 22 request records, and outputs and drafts (14.7) |
+| 13.3 | Eleven of Composer's 1,332 tests fail at `c1723ae` | Also eight of `block-bench`'s, with four suites unable to load |
+| F2.md, F2-T5 | `block-bench` does not read the catalog, so it can stay on its emitter | It loads the shipped profile with its own emitter (14.7) |
+| 13.4, option G1 | "Under G1 … the first step is measuring what else differs" | Measured: 14.3 |
+
+### 14.9 Risks, decisions taken without the owner, and what comes next
+
+**Risks and limits.**
+
+- The candidate's fixtures are a snapshot of a contract that is not yet on this repository's `main`. If F2's contract
+  changes before it merges, the generator's fixture is stale, not wrong: it still proves the emitter's range.
+- The generator's pack test names emitter 0.10 on purpose, so the next emitter move must change it deliberately.
+- `apps/composer` keeps an alias to generator 0.6.0 for the theme compiler, which brings an unused emitter 0.7.0 into
+  the lockfile. It emits nothing. Moving the alias to 0.7.1 would remove it; not done, not asked.
+- The receipt view in `apps/web` will list A1 and A2, not A3, for the catalog of the version the messages are not in.
+- Twelve browser failures in F2's own renderer work are now known (14.5). None is fixed.
+- Chromium only. No real device, Safari or assistive technology.
+- The independent reviews of the emitter did not cross this boundary; this record is the first evidence that does.
+
+**Decisions taken without explicit guidance.**
+
+1. The candidate carries the F2 contract and profile as fixtures (11,000 lines of JSON) so its tests can run without
+   this repository. The alternative, a small synthetic profile, would not prove the shipped one loads.
+2. The pack test asserts which emitter the package resolves. That is a test change beyond "targeted regression tests"
+   in the narrowest reading; it is the structural form of the lesson that stopped F2-T3.
+3. Scratch S1 was added to separate the generator's effect from the contract's.
+4. `block-bench` was moved to the candidate's toolchain **in scratch only**, to measure 14.7.
+5. The 0.7.1 changelog heading says "unreleased", as the emitter's did before its release commit.
+
+**Next, each needing the owner's word.**
+
+1. Targeted independent acceptance of aestheticfunction/dspack-gen#62 at `b0df6bb`.
+2. Release housekeeping, merge, the tag (which this session cannot create: the owner pushed the emitter's), publication
+   by the release workflow, and verification of the published package against the packed candidate's file hashes
+   ([evidence/g1/candidate/packed-0.7.1-file-hashes.txt](evidence/g1/candidate/packed-0.7.1-file-hashes.txt)).
+3. Decision F2-BB.
+4. Then, here: the generator and lint pins in their own commit, `block-bench` as decided, F2's renderer corrections and
+   the whole of 13.8, and the draft pull request.

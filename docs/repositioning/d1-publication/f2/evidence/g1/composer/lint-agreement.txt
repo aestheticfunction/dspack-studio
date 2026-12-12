@@ -1,0 +1,15 @@
+# Which generator (the lint the pipeline runs) and which emitter each consumer resolves, scratch S2
+apps/composer: generator 0.7.1; its emitter 0.10.0
+apps/agent: generator 0.7.1; its emitter 0.10.0
+apps/web: generator 0.7.1; its emitter 0.10.0
+apps/authority: generator 0.7.1; its emitter 0.10.0
+packages/worker-runtime: generator 0.7.1; its emitter 0.10.0
+packages/composer-core: generator 0.7.1; its emitter 0.10.0
+
+# sha256 (first 16) of dist/core/*.js, the S1-S3 lint, per published generator and the candidate
+0.5.0 e1130dcdc7f1c378
+0.6.0 e1130dcdc7f1c378
+0.7.0 e1130dcdc7f1c378
+0.7.1 (packed candidate) e1130dcdc7f1c378
+
+Generation-time lint (Build, the local agent) and authority-time lint (apps/authority, packages/worker-runtime) import lintSurface from the same package version, 0.7.1, whose lint code is byte-identical to 0.5.0's.

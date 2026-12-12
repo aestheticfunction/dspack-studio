@@ -8,7 +8,10 @@ resolved by the owner's decision F2-L, **L1** (section 7.8), and **the revised e
 (review `00d3e04`). **F2-T2 is complete: dspack-emit 0.10.0 is published** from `2017b47` (tag `v0.10.0`, release
 run 48971698382), byte-identical to the reviewed package (F2-IMPLEMENTATION section 12). **F2-T3 was authorized and is stopped
 before its pull request**: Build's generator, dspack-gen 0.5.0, carries its own emitter (0.7.0), which refuses the
-revised profile. It waits for the owner's decision F2-G (F2-IMPLEMENTATION section 13). `main` is unchanged.
+revised profile. **The owner decided F2-G as G1** (section 7.9): a dspack-gen release compatible with dspack-emit
+0.10.0. Its candidate, 0.7.1, is the draft aestheticfunction/dspack-gen#62 at `b0df6bb`, with exact-head CI green,
+**waiting for targeted independent acceptance; not merged, tagged or published** (F2-IMPLEMENTATION section 14). One
+decision is open, **F2-BB**, on `block-bench`. `main` is unchanged.
 
 This page **replaces** the two earlier versions of the roadmap:
 
@@ -43,7 +46,7 @@ The owner's direction for this page:
 |---|---|---|
 | **The visual programme, V1 to V6** | **Closed.** V6 merged at `e3160cf` and verified in production | [../v6/V6-CLOSURE.md](../v6/V6-CLOSURE.md) |
 | Rendering fidelity so far | The layer order (#173), F1's containment (#177) and the dialog drawing (#178) are in production. V6 closed with today's shadcn/ui buttons, because F2 was not run beside it | [../f2/F2.md](../f2/F2.md), section 9 |
-| **F2**, button emphasis | **Authorized** at A2-0's integration, with F2-T2 (the emitter's release work) and F2-T3 (the authority's pin). Its stop condition (lint refuses a property on a sub-component) is resolved by **F2-L = L1**: the confirm's emphasis is declared on the `alert-dialog` compound as `actionVariant`. **dspack-emit 0.10.0 is published** (F2-T2 complete, byte-identical to the accepted candidate); F2-T3, Composer's adoption and the authority's pin, waits for authorization. Changes production | [../f2/F2.md](../f2/F2.md), [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), sections 10 and 11 |
+| **F2**, button emphasis | **Authorized** at A2-0's integration, with F2-T2 (the emitter's release work) and F2-T3 (the authority's pin). Its stop condition (lint refuses a property on a sub-component) is resolved by **F2-L = L1**: the confirm's emphasis is declared on the `alert-dialog` compound as `actionVariant`. **dspack-emit 0.10.0 is published** (F2-T2 complete, byte-identical to the accepted candidate); F2-T3, Composer's adoption and the authority's pin, is authorized and stopped at the generator's own emitter; **F2-G = G1**: the generator's release candidate 0.7.1 waits for independent acceptance (section 7.9). Changes production | [../f2/F2.md](../f2/F2.md), [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), sections 10 and 11 |
 | **The Badge correction**, A2-0 | **Closed.** Accepted and merged at `07b6cdf` (aestheticfunction/dspack-studio#187), verified on `main` and in production | [../badge-rendering/BADGE.md](../badge-rendering/BADGE.md), section 9 |
 | **Structured provenance** (`x-source`), A1 | **Closed.** Accepted in full and merged at `7c57bcd` (aestheticfunction/dspack-studio#186), verified on `main` and in production | [A1.md](A1.md), section 16 |
 | **The conversion** | **Accepted as rules**, with the V5 review's seven amendments. Not built | [../v5/CONVERSION.md](../v5/CONVERSION.md) |
@@ -82,7 +85,7 @@ Three things the earlier roadmap did not account for. Each was read in the code 
 | # | Step | What it delivers | Depends on | Production | Planned in |
 |---|---|---|---|---|---|
 | **A1** | **Structured provenance** · **closed** (`7c57bcd`) | `x-source` on example entries: copies and kept replays told apart, the source kept through every writer, unchanged copies not sent twice as model context | Nothing new | **Yes, small**: shared `composer-core` and the agent change what a kept replay stores; nothing visible changes in the default build (decision SP-1), apart from problem 5's correction | [STRUCTURED-PROVENANCE.md](STRUCTURED-PROVENANCE.md); as built, [A1.md](A1.md) |
-| **A2** | **F2, button emphasis**, and the renderer fidelity it carries · **authorized; F2-L decided (L1); release candidate under review** | Six variants, declared destructive confirms, triggers' own emphasis, visible focus; one emitter release and its toolchain transition | The owner's approval of the design and the emitter release; **the authority's toolchain pin named in its authorization** (F2-T3) | **Yes.** The default build's shadcn/ui buttons change | [../f2/F2.md](../f2/F2.md); implementation plan, [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), with the Badge correction as A2-0, its own production PR before F2 (decision F2-B, decided) |
+| **A2** | **F2, button emphasis**, and the renderer fidelity it carries · **authorized; emitter 0.10.0 published; F2-G decided (G1); the generator's release candidate under review** | Six variants, declared destructive confirms, triggers' own emphasis, visible focus; one emitter release and its toolchain transition | The owner's approval of the design and the emitter release; **the authority's toolchain pin named in its authorization** (F2-T3) | **Yes.** The default build's shadcn/ui buttons change | [../f2/F2.md](../f2/F2.md); implementation plan, [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), with the Badge correction as A2-0, its own production PR before F2 (decision F2-B, decided) |
 | **A3** | **The screen-to-composition conversion**, first cut | "Make a composition from this screen…" in a screen's Reuse section, with its honest report and device provenance record | A1 (a copied example's source is read through it); A2 (the rendering it converts, and the release difference it is tested against) | No. Experimental | [../v5/CONVERSION.md](../v5/CONVERSION.md) |
 | **A4** | **Data fields in compositions** (new) | Declare a typed data field on a draft, bind text to it, give the example data a value; so a converted composition can be filled by an agent | A3 (its main source of drafts with no data). Useful without it for blank compositions | No. Experimental | Section 2.3 |
 | **A5** | **An own project's Agents view** (new; N-9) | The smallest credible version: what an agent could use now and why not, and "Try it as an agent would" on one composition, simulated on this device | A3 and A4 for its value; the existing discovery, eligibility and governed host | No. Experimental | [PROJECT-AGENTS.md](PROJECT-AGENTS.md), option P1 |
@@ -384,6 +387,33 @@ around it.
 | C5c-D1 to D12 | C5c's architectural decisions (#176) | C1; **not** Pilot A |
 | — | Activation (where the experimental workspace is reachable) and participants | A9 |
 | — | An authority deployment | B1 |
+
+### 7.9 The owner's decisions on F2-G
+
+Made on the F2-T3 stop report (F2-IMPLEMENTATION section 13). The record of the work is section 14 there.
+
+| | Decision |
+|---|---|
+| F2-G | **G1.** A supported dspack-gen release compatible with the published dspack-emit 0.10.0, proposed as 0.7.1, subject to the compatibility findings and the repository's release conventions. **This supersedes the earlier restriction against a dspack-gen dependency release and a lint-pin transition for F2.** No grammar expansion, no unrelated generator feature, no publication before independent acceptance |
+| The F2 work so far | Preserved (`72e00f4` to `c1723ae`). Not reverted, not merged, and no broken pull request opened |
+| Compatibility first | Generator 0.5.0 against 0.7.0, measured on clean installs with scripted adapters. Stop if the upgrade needs unrelated behaviour changes, materially raises model-request cost, weakens governance or breaks compatibility. **Measured; none of the four** |
+| The candidate | Dependency only, with failing-first tests through the complete pipeline, a Spinner at A2UI 1.0, and the packed candidate through Composer's actual Build in a scratch copy |
+| The lint and toolchain move | Rehearsed in scratch only, distinct from the committed emitter-only checkpoint. **Not committed here until the generator is independently accepted, published and verified** |
+| `block-bench` | Regenerating the affected deterministic shadcn/ui request records is approved when the contract lands: offline, with content compared, sizes and token estimates updated, live-run history preserved, its emitter kept, its method unchanged. Two request-hash changes were expected; **more must be reported before they are accepted** |
+| F2's remaining acceptance | Every browser, accessibility, provenance, generated-artifact, governance and performance check still stands, and is not begun in place of the generator work. The foreground-coloured focus ring is provisionally accepted, subject to measurement; `fixture-006` stays as it is |
+| External methods | gstack, pstack and tstack read at their current revisions and applied selectively; supplemental only; nothing installed, no script of theirs run (F2-IMPLEMENTATION 14.2) |
+| Stop | At the review-ready generator candidate. No merge, tag or publish; no Composer deployment; no hosted AI; no C5c; no A3 |
+
+**Reported back, for decision (F2-BB).** `block-bench` loads the shipped shadcn/ui profile with its own emitter, 0.7.0,
+which refuses the revised profile, so it can neither run its suite nor regenerate its records while it keeps that
+emitter. And F2's contract changes all 22 recorded shadcn/ui generation requests, not two. The recommendation is BB1:
+move `block-bench` to the generator and emitter Composer uses and regenerate its deterministic records with its own
+script. This reverses F2-T5's "existing `block-bench` dependency boundary" (FR-4), whose premise was wrong. It does not
+hold up the generator's acceptance.
+
+**For catalog expansion and repository import (Track C), from this stop:** a package that both Composer and its
+generator depend on has to move in both, in order: emitter, then generator, then Composer. Any future emitter release
+that changes what a profile may say needs the generator's range checked before Composer's work begins.
 
 ## 8. Unchanged boundaries
 

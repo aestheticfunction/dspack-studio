@@ -1,0 +1,43 @@
+# pnpm -r typecheck, scratch S2
+packages/a2ui-versions typecheck$ tsc -p tsconfig.json
+packages/a2ui-versions typecheck: Done
+packages/a2ui-ingest typecheck$ tsc -p tsconfig.json
+packages/composer-core typecheck$ tsc -p tsconfig.json
+packages/contracts typecheck$ tsc -p tsconfig.json
+packages/agui-bridge typecheck$ tsc -p tsconfig.json
+packages/contracts typecheck: Done
+packages/agui-bridge typecheck: Done
+packages/a2ui-ingest typecheck: Done
+packages/composer-core typecheck: Done
+apps/authority typecheck$ node scripts/prepare-gates.mjs && tsc -p tsconfig.json
+packages/astryx-renderers typecheck$ tsc -p tsconfig.json
+packages/replay typecheck$ tsc -p tsconfig.json
+packages/block-bench typecheck$ tsc -p tsconfig.json
+apps/authority typecheck: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+packages/replay typecheck: Done
+packages/shadcn-renderers typecheck$ tsc -p tsconfig.json
+packages/astryx-renderers typecheck: Done
+packages/wireframe-renderers typecheck$ tsc -p tsconfig.json
+packages/shadcn-renderers typecheck: Done
+packages/worker-runtime typecheck$ node scripts/prepare-gates.mjs && tsc -p tsconfig.json
+packages/wireframe-renderers typecheck: Done
+packages/worker-runtime typecheck: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+packages/block-bench typecheck: Done
+apps/authority typecheck: Done
+packages/worker-runtime typecheck: Done
+apps/composer-runner typecheck$ node ../authority/scripts/prepare-gates.mjs && tsc -p tsconfig.json
+packages/scenarios typecheck$ tsc -p tsconfig.json
+packages/shadcn-form-renderers typecheck$ tsc -p tsconfig.json
+apps/composer-runner typecheck: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+packages/scenarios typecheck: Done
+packages/shadcn-form-renderers typecheck: Done
+apps/composer-runner typecheck: Done
+apps/agent typecheck$ tsc -p tsconfig.json
+apps/composer typecheck$ node scripts/demo-assets.mjs && tsc -p tsconfig.json
+apps/web typecheck$ tsc -p tsconfig.json
+apps/composer typecheck: [composer reference:shadcn] emit.shadcn.json: 27 components, 14 surfaces, 381 findings
+apps/composer typecheck: [composer reference:astryx] emit.astryx.json: 12 components, 6 surfaces, 49 findings
+apps/agent typecheck: Done
+apps/web typecheck: Done
+apps/composer typecheck: Done
+typecheck exit=0

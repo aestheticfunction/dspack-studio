@@ -1,0 +1,12 @@
+build exit=0
+lint CLI exit=2 (expected 2)
+F1 golden identical
+CLI smoke exit=0
+PINNED   fixtures/shadcn.v0_4.dspack.json  v2.3.0 @ 805732c (sha256 verified)
+         upstream drift: main has moved (v3.2.0, 461381 bytes vs pinned 70040)
+         NOT current shadcn coverage — see docs/CONTRACT-PIN.md (aestheticfunction/dspack-gen#51)
+check:sync exit=0
+eval exit=0
+eval golden identical
+assert 0.5 exit=0 (expected 0)
+assert 0.9 exit=2 (expected 2)
