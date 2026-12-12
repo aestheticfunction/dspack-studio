@@ -1,6 +1,7 @@
 {
-  "benchVersion": 1,
+  "benchVersion": 2,
   "tokenizer": "js-tiktoken o200k_base (offline estimate; not Claude's tokenizer)",
+  "a2uiChecks": "each A2UI version's own messages, emitted in that version's form, are gated against that version's own catalog. Bench version 1 gated the 0.9.1 messages against both catalogs.",
   "references": [
     {
       "reference": "shadcn-v3",
@@ -15,22 +16,22 @@
             "intent": "destructive-action",
             "mode": "fresh",
             "prompt": "a screen to delete my account",
-            "bodySha256": "15dd49aaa77a1db27d819cc8fc45451031fd28621221aeaaae582a69d5b8d383",
-            "bodyBytes": 229789,
+            "bodySha256": "0f8a8e569b42b253f23f11c8eed02a8f0b6a72b95327989985d190a70844de00",
+            "bodyBytes": 230484,
             "modelInput": {
               "system": {
-                "bytes": 32016,
-                "tokens": 6718
+                "bytes": 32091,
+                "tokens": 6735
               },
               "schemaText": {
-                "bytes": 194462,
-                "tokens": 47091
+                "bytes": 194990,
+                "tokens": 47211
               },
               "messages": {
-                "bytes": 2699,
-                "tokens": 572
+                "bytes": 2779,
+                "tokens": 590
               },
-              "totalTokens": 54409
+              "totalTokens": 54564
             }
           },
           {
@@ -38,44 +39,44 @@
             "mode": "refine",
             "prompt": "make the title clearer",
             "priorExample": "ex.delete-project-confirmation",
-            "bodySha256": "b22bc8354a4543c45cd734d7ef7a8fd398db8ce6724d71faebc796342d8e6d86",
-            "bodyBytes": 231989,
+            "bodySha256": "b507cffb5ced58eadb5e60b89bc36c0da818cf32ff396957d5759fea70f28653",
+            "bodyBytes": 232730,
             "modelInput": {
               "system": {
-                "bytes": 32016,
-                "tokens": 6718
+                "bytes": 32091,
+                "tokens": 6735
               },
               "schemaText": {
-                "bytes": 194462,
-                "tokens": 47091
+                "bytes": 194990,
+                "tokens": 47211
               },
               "messages": {
-                "bytes": 4620,
-                "tokens": 977
+                "bytes": 4740,
+                "tokens": 1004
               },
-              "totalTokens": 54814
+              "totalTokens": 54978
             }
           },
           {
             "intent": "record-collection",
             "mode": "fresh",
             "prompt": "a queue of open support tickets with status and priority",
-            "bodySha256": "c0275a2f2ae6f11729d533f8f76ce2e63fac8e70e035a048002a994a1856a664",
-            "bodyBytes": 239209,
+            "bodySha256": "57205efe011f46fa1e30df5ae14bde14a384ab7222264897a289ab52b88dbce9",
+            "bodyBytes": 239812,
             "modelInput": {
               "system": {
-                "bytes": 42739,
-                "tokens": 8965
+                "bytes": 42814,
+                "tokens": 8982
               },
               "schemaText": {
-                "bytes": 194461,
-                "tokens": 47091
+                "bytes": 194989,
+                "tokens": 47211
               },
               "messages": {
                 "bytes": 1501,
                 "tokens": 343
               },
-              "totalTokens": 56427
+              "totalTokens": 56564
             }
           },
           {
@@ -83,44 +84,44 @@
             "mode": "refine",
             "prompt": "make the title clearer",
             "priorExample": "ex.workspace-members-directory",
-            "bodySha256": "0a8f86ed54b36f76807baaab6057b1a6e2997dfb9a800ba09391362c2bc2bae8",
-            "bodyBytes": 243462,
+            "bodySha256": "f8d1187fd49ed5d6aa749bfe9bab1503a6d684bd4d9e099dd341abca6bd64449",
+            "bodyBytes": 244065,
             "modelInput": {
               "system": {
-                "bytes": 42739,
-                "tokens": 8965
+                "bytes": 42814,
+                "tokens": 8982
               },
               "schemaText": {
-                "bytes": 194461,
-                "tokens": 47091
+                "bytes": 194989,
+                "tokens": 47211
               },
               "messages": {
                 "bytes": 5137,
                 "tokens": 1139
               },
-              "totalTokens": 57223
+              "totalTokens": 57360
             }
           },
           {
             "intent": "structured-input",
             "mode": "fresh",
             "prompt": "a form to submit an expense report for approval",
-            "bodySha256": "4bfd3cb16bfa3579488378f3b5c0364b5a9472a7175ed7480cdae26be9d2e8bc",
-            "bodyBytes": 223077,
+            "bodySha256": "cf5c443d78c2a3385dc860e98b65aa0ee043c031eda92f082c776f22ceea75fb",
+            "bodyBytes": 223680,
             "modelInput": {
               "system": {
-                "bytes": 25059,
-                "tokens": 5259
+                "bytes": 25134,
+                "tokens": 5276
               },
               "schemaText": {
-                "bytes": 194460,
-                "tokens": 47090
+                "bytes": 194988,
+                "tokens": 47210
               },
               "messages": {
                 "bytes": 2938,
                 "tokens": 637
               },
-              "totalTokens": 53014
+              "totalTokens": 53151
             }
           },
           {
@@ -128,44 +129,44 @@
             "mode": "refine",
             "prompt": "make the title clearer",
             "priorExample": "ex.expense-report-form",
-            "bodySha256": "a175fde080e954ac5dd39720054a7b3ed154db432022e87795bfac0b62078af2",
-            "bodyBytes": 226400,
+            "bodySha256": "4faaccf4e9df566c0374fc61dd1f477d887ee39fca289107ba001c1af0768a4f",
+            "bodyBytes": 227003,
             "modelInput": {
               "system": {
-                "bytes": 25059,
-                "tokens": 5259
+                "bytes": 25134,
+                "tokens": 5276
               },
               "schemaText": {
-                "bytes": 194460,
-                "tokens": 47090
+                "bytes": 194988,
+                "tokens": 47210
               },
               "messages": {
                 "bytes": 5804,
                 "tokens": 1260
               },
-              "totalTokens": 53637
+              "totalTokens": 53774
             }
           },
           {
             "intent": "preference-settings",
             "mode": "fresh",
             "prompt": "a settings panel for notification preferences",
-            "bodySha256": "203d5c5193b36eca487527d38ffeaf847baa1de80f5a1fbc970ecec49269ffff",
-            "bodyBytes": 222268,
+            "bodySha256": "bf3e7354c7dd3d6a541ad3680eeddac86d0d0750ccde1875109ecdabcfd77d48",
+            "bodyBytes": 222871,
             "modelInput": {
               "system": {
-                "bytes": 25205,
-                "tokens": 5275
+                "bytes": 25280,
+                "tokens": 5292
               },
               "schemaText": {
-                "bytes": 194463,
-                "tokens": 47091
+                "bytes": 194991,
+                "tokens": 47211
               },
               "messages": {
                 "bytes": 2064,
                 "tokens": 456
               },
-              "totalTokens": 52850
+              "totalTokens": 52987
             }
           },
           {
@@ -173,44 +174,44 @@
             "mode": "refine",
             "prompt": "make the title clearer",
             "priorExample": "ex.notification-preferences",
-            "bodySha256": "654dc91b815a0d8d96a8e5f75eca0995cca4587f658b54bd188af4fe59cd9641",
-            "bodyBytes": 224633,
+            "bodySha256": "fc1ce6c3dfd64e9b4378c60e48f6ef0bf44e5e613869fdcb2d136c788b57fd6b",
+            "bodyBytes": 225236,
             "modelInput": {
               "system": {
-                "bytes": 25205,
-                "tokens": 5275
+                "bytes": 25280,
+                "tokens": 5292
               },
               "schemaText": {
-                "bytes": 194463,
-                "tokens": 47091
+                "bytes": 194991,
+                "tokens": 47211
               },
               "messages": {
                 "bytes": 4060,
                 "tokens": 904
               },
-              "totalTokens": 53298
+              "totalTokens": 53435
             }
           },
           {
             "intent": "record-detail",
             "mode": "fresh",
             "prompt": "the detail view for a single customer order",
-            "bodySha256": "6f2039e74e64740891563fef41cc1722067732cd016d427b78d04aeedc4a8665",
-            "bodyBytes": 223325,
+            "bodySha256": "0b21c30f5ab826ef56327a55079edb07c954886afa756d37ace03e699b59325c",
+            "bodyBytes": 223928,
             "modelInput": {
               "system": {
-                "bytes": 26069,
-                "tokens": 5470
+                "bytes": 26144,
+                "tokens": 5487
               },
               "schemaText": {
-                "bytes": 194457,
-                "tokens": 47090
+                "bytes": 194985,
+                "tokens": 47210
               },
               "messages": {
                 "bytes": 2243,
                 "tokens": 519
               },
-              "totalTokens": 53107
+              "totalTokens": 53244
             }
           },
           {
@@ -218,44 +219,44 @@
             "mode": "refine",
             "prompt": "make the title clearer",
             "priorExample": "ex.order-detail-summary",
-            "bodySha256": "b62d686e60dda052eeadb79d3084eefb2830d1005176c2b92b95fff576cce353",
-            "bodyBytes": 225895,
+            "bodySha256": "039186867cd2b94d9726124f06dcc48e79c79a8197ef7e6833e51ac184e993d3",
+            "bodyBytes": 226498,
             "modelInput": {
               "system": {
-                "bytes": 26069,
-                "tokens": 5470
+                "bytes": 26144,
+                "tokens": 5487
               },
               "schemaText": {
-                "bytes": 194457,
-                "tokens": 47090
+                "bytes": 194985,
+                "tokens": 47210
               },
               "messages": {
                 "bytes": 4422,
                 "tokens": 1026
               },
-              "totalTokens": 53614
+              "totalTokens": 53751
             }
           },
           {
             "intent": "overlay-task",
             "mode": "fresh",
             "prompt": "a dialog for inviting teammates to the workspace",
-            "bodySha256": "34dec38f6c756426eeb07000eb3a48b2a43bb3d871380f2719545ffc4008a64e",
-            "bodyBytes": 223186,
+            "bodySha256": "6959bf8fc38a9115bffc6424560ccfc60709c7a75d45fe793221691375d2945b",
+            "bodyBytes": 223789,
             "modelInput": {
               "system": {
-                "bytes": 26495,
-                "tokens": 5582
+                "bytes": 26570,
+                "tokens": 5599
               },
               "schemaText": {
-                "bytes": 194456,
-                "tokens": 47090
+                "bytes": 194984,
+                "tokens": 47210
               },
               "messages": {
                 "bytes": 1775,
                 "tokens": 376
               },
-              "totalTokens": 53076
+              "totalTokens": 53213
             }
           },
           {
@@ -263,44 +264,44 @@
             "mode": "refine",
             "prompt": "make the title clearer",
             "priorExample": "ex.invite-teammates-dialog",
-            "bodySha256": "54d87ccc332d31692f42e79e5a23199f0d0a87b96367a049ddbb3da9e248255b",
-            "bodyBytes": 225176,
+            "bodySha256": "433a233961c2e5ce02cc16f4a5877f30f8ef0625d549e079d93612faa44088db",
+            "bodyBytes": 225779,
             "modelInput": {
               "system": {
-                "bytes": 26495,
-                "tokens": 5582
+                "bytes": 26570,
+                "tokens": 5599
               },
               "schemaText": {
-                "bytes": 194456,
-                "tokens": 47090
+                "bytes": 194984,
+                "tokens": 47210
               },
               "messages": {
                 "bytes": 3476,
                 "tokens": 740
               },
-              "totalTokens": 53440
+              "totalTokens": 53577
             }
           },
           {
             "intent": "panel-navigation",
             "mode": "fresh",
             "prompt": "a project workspace with tabs for overview, activity, and access",
-            "bodySha256": "8ff42cec279c64a78a76e9003b6dc18259d432c427b523073f9eab47b727d851",
-            "bodyBytes": 222615,
+            "bodySha256": "fd1a4b889d86e7a9aec688bae1a1fb11de61775b09cd22227bac3d8a83457541",
+            "bodyBytes": 223218,
             "modelInput": {
               "system": {
-                "bytes": 25116,
-                "tokens": 5295
+                "bytes": 25191,
+                "tokens": 5312
               },
               "schemaText": {
-                "bytes": 194460,
-                "tokens": 47090
+                "bytes": 194988,
+                "tokens": 47210
               },
               "messages": {
                 "bytes": 2493,
                 "tokens": 552
               },
-              "totalTokens": 52965
+              "totalTokens": 53102
             }
           },
           {
@@ -308,44 +309,44 @@
             "mode": "refine",
             "prompt": "make the title clearer",
             "priorExample": "ex.project-workspace-panels",
-            "bodySha256": "19a6f9a52f3b07573bb9c81397b15c9fec4f5d8e28c202f25431c5c0de918a4d",
-            "bodyBytes": 225387,
+            "bodySha256": "85a0874047a1ad90145982f4d4bfc47c4bffa99a37a531c3a8480c7151860cd6",
+            "bodyBytes": 225990,
             "modelInput": {
               "system": {
-                "bytes": 25116,
-                "tokens": 5295
+                "bytes": 25191,
+                "tokens": 5312
               },
               "schemaText": {
-                "bytes": 194460,
-                "tokens": 47090
+                "bytes": 194988,
+                "tokens": 47210
               },
               "messages": {
                 "bytes": 4880,
                 "tokens": 1084
               },
-              "totalTokens": 53497
+              "totalTokens": 53634
             }
           },
           {
             "intent": "wayfinding",
             "mode": "fresh",
             "prompt": "a documentation page header showing where the article sits, with paging to the next pages",
-            "bodySha256": "6b9db124060b7c23a030b208c83200d277863e0325bc327eb757a373eb394fb9",
-            "bodyBytes": 219807,
+            "bodySha256": "647a1f99f807d93b7a76ebdc715498e02caa6b18ba5a3386c7abac160e6ccd6b",
+            "bodyBytes": 220410,
             "modelInput": {
               "system": {
-                "bytes": 25101,
-                "tokens": 5279
+                "bytes": 25176,
+                "tokens": 5296
               },
               "schemaText": {
-                "bytes": 194454,
-                "tokens": 47090
+                "bytes": 194982,
+                "tokens": 47210
               },
               "messages": {
                 "bytes": 89,
                 "tokens": 16
               },
-              "totalTokens": 52413
+              "totalTokens": 52550
             }
           },
           {
@@ -353,44 +354,44 @@
             "mode": "refine",
             "prompt": "make the title clearer",
             "priorExample": "ex.docs-article-trail",
-            "bodySha256": "c6af7c5730ad5f58bf9a469ad0b5120412e118fe1bf41daca1e6bb109eb66318",
-            "bodyBytes": 222010,
+            "bodySha256": "468dcd3d6c4f5d4e1b8ca18854dcca2a2463d61f957a9c7f7b058de53ca70bb2",
+            "bodyBytes": 222613,
             "modelInput": {
               "system": {
-                "bytes": 25101,
-                "tokens": 5279
+                "bytes": 25176,
+                "tokens": 5296
               },
               "schemaText": {
-                "bytes": 194454,
-                "tokens": 47090
+                "bytes": 194982,
+                "tokens": 47210
               },
               "messages": {
                 "bytes": 1983,
                 "tokens": 421
               },
-              "totalTokens": 52818
+              "totalTokens": 52955
             }
           },
           {
             "intent": "supplementary-detail",
             "mode": "fresh",
             "prompt": "a usage panel that explains how the numbers are calculated",
-            "bodySha256": "6fee635e561b312f606598001300f1b842a2331dc95e3d71866b95e2766a0a91",
-            "bodyBytes": 222305,
+            "bodySha256": "1ac01c30110d6dc684a0d50a8dbf32b379853decd375fbc484add24fad291891",
+            "bodyBytes": 222908,
             "modelInput": {
               "system": {
-                "bytes": 25831,
-                "tokens": 5447
+                "bytes": 25906,
+                "tokens": 5464
               },
               "schemaText": {
-                "bytes": 194464,
-                "tokens": 47092
+                "bytes": 194992,
+                "tokens": 47212
               },
               "messages": {
                 "bytes": 1583,
                 "tokens": 357
               },
-              "totalTokens": 52924
+              "totalTokens": 53061
             }
           },
           {
@@ -398,44 +399,44 @@
             "mode": "refine",
             "prompt": "make the title clearer",
             "priorExample": "ex.customer-context-sheet",
-            "bodySha256": "153823e4e6f5e00519b2d5c7baee033f8071465019449b4e32b8abd3202965bb",
-            "bodyBytes": 224053,
+            "bodySha256": "d1e545e73ce48c48c7afe039ce1fd89082d9c42132e1362be7e3a4901e4f824a",
+            "bodyBytes": 224656,
             "modelInput": {
               "system": {
-                "bytes": 25831,
-                "tokens": 5447
+                "bytes": 25906,
+                "tokens": 5464
               },
               "schemaText": {
-                "bytes": 194464,
-                "tokens": 47092
+                "bytes": 194992,
+                "tokens": 47212
               },
               "messages": {
                 "bytes": 3072,
                 "tokens": 698
               },
-              "totalTokens": 53265
+              "totalTokens": 53402
             }
           },
           {
             "intent": "status-feedback",
             "mode": "fresh",
             "prompt": "a panel showing the status of a running customer import",
-            "bodySha256": "c71600ae014f71073828a914cb15c5a184fce69d0c57484ef9dc15a3c6472d2e",
-            "bodyBytes": 221995,
+            "bodySha256": "245686027b2c27f644bd0d445aef451f49cd111586213787f3b8f02d2e73aca3",
+            "bodyBytes": 222598,
             "modelInput": {
               "system": {
-                "bytes": 25607,
-                "tokens": 5384
+                "bytes": 25682,
+                "tokens": 5401
               },
               "schemaText": {
-                "bytes": 194459,
-                "tokens": 47090
+                "bytes": 194987,
+                "tokens": 47210
               },
               "messages": {
                 "bytes": 1510,
                 "tokens": 334
               },
-              "totalTokens": 52836
+              "totalTokens": 52973
             }
           },
           {
@@ -443,44 +444,44 @@
             "mode": "refine",
             "prompt": "make the title clearer",
             "priorExample": "ex.import-run-status",
-            "bodySha256": "7c866940be2366bdc08d928dd92ab2b4473d84f963abf9fe3e22524d485fd3d9",
-            "bodyBytes": 223672,
+            "bodySha256": "73ba321e5059a5f06f3f1991af2a47bc57fb510c5fd519de3f3b41ce3b19177e",
+            "bodyBytes": 224275,
             "modelInput": {
               "system": {
-                "bytes": 25607,
-                "tokens": 5384
+                "bytes": 25682,
+                "tokens": 5401
               },
               "schemaText": {
-                "bytes": 194459,
-                "tokens": 47090
+                "bytes": 194987,
+                "tokens": 47210
               },
               "messages": {
                 "bytes": 2932,
                 "tokens": 652
               },
-              "totalTokens": 53154
+              "totalTokens": 53291
             }
           },
           {
             "intent": "loading-state",
             "mode": "fresh",
             "prompt": "the loading state for a table of recent orders",
-            "bodySha256": "e13f92c6aa9cb73e6b84a27a6921c1729353eb885840c88f23848aa98fc01554",
-            "bodyBytes": 223839,
+            "bodySha256": "73f5e6694d0c2bad517edda5ae216db3ba96db7f3a171c55d6701edbd0a985cc",
+            "bodyBytes": 224442,
             "modelInput": {
               "system": {
-                "bytes": 26395,
-                "tokens": 5536
+                "bytes": 26470,
+                "tokens": 5553
               },
               "schemaText": {
-                "bytes": 194457,
-                "tokens": 47090
+                "bytes": 194985,
+                "tokens": 47210
               },
               "messages": {
                 "bytes": 2407,
                 "tokens": 608
               },
-              "totalTokens": 53262
+              "totalTokens": 53399
             }
           },
           {
@@ -488,22 +489,22 @@
             "mode": "refine",
             "prompt": "make the title clearer",
             "priorExample": "ex.orders-table-loading",
-            "bodySha256": "980fd91ae7a6379c9544047e71d5b98c4f616ea18ac40866c99249565334e3a6",
-            "bodyBytes": 226591,
+            "bodySha256": "d8eb11a0efecddd3d4d78025bb96a1d9cd0e96a131fecf0608d9dc60994c9e82",
+            "bodyBytes": 227194,
             "modelInput": {
               "system": {
-                "bytes": 26395,
-                "tokens": 5536
+                "bytes": 26470,
+                "tokens": 5553
               },
               "schemaText": {
-                "bytes": 194457,
-                "tokens": 47090
+                "bytes": 194985,
+                "tokens": 47210
               },
               "messages": {
                 "bytes": 4744,
                 "tokens": 1202
               },
-              "totalTokens": 53856
+              "totalTokens": 53993
             }
           }
         ],
@@ -599,12 +600,12 @@
           "example": "ex.delete-account-confirmation",
           "intent": "destructive-action",
           "surface": {
-            "bytes": 711,
-            "tokens": 152
+            "bytes": 751,
+            "tokens": 161
           },
           "a2ui": {
-            "bytes": 711,
-            "tokens": 171,
+            "bytes": 773,
+            "tokens": 183,
             "gates": {
               "0.9.1": {
                 "A1": true,
@@ -622,8 +623,8 @@
             ]
           },
           "jsonRender": {
-            "bytes": 1283,
-            "tokens": 280,
+            "bytes": 1312,
+            "tokens": 285,
             "J2J3": true
           }
         },
@@ -631,12 +632,12 @@
           "example": "ex.delete-project-confirmation",
           "intent": "destructive-action",
           "surface": {
-            "bytes": 1858,
-            "tokens": 393
+            "bytes": 1898,
+            "tokens": 402
           },
           "a2ui": {
-            "bytes": 1850,
-            "tokens": 427,
+            "bytes": 1912,
+            "tokens": 439,
             "gates": {
               "0.9.1": {
                 "A1": true,
@@ -655,8 +656,8 @@
             ]
           },
           "jsonRender": {
-            "bytes": 3179,
-            "tokens": 705,
+            "bytes": 3208,
+            "tokens": 710,
             "J2J3": true
           }
         },
@@ -779,7 +780,7 @@
             "tokens": 502
           },
           "a2ui": {
-            "bytes": 1803,
+            "bytes": 1805,
             "tokens": 462,
             "gates": {
               "0.9.1": {
@@ -812,8 +813,8 @@
             "tokens": 359
           },
           "a2ui": {
-            "bytes": 1576,
-            "tokens": 359,
+            "bytes": 1603,
+            "tokens": 364,
             "gates": {
               "0.9.1": {
                 "A1": true,
@@ -906,7 +907,7 @@
             "tokens": 335
           },
           "a2ui": {
-            "bytes": 1925,
+            "bytes": 1927,
             "tokens": 504,
             "gates": {
               "0.9.1": {
@@ -1024,7 +1025,7 @@
               "tokens": 396
             }
           },
-          "todaySurfaceSchemaTokens": 47091,
+          "todaySurfaceSchemaTokens": 47211,
           "lint": {
             "S1": "PASS",
             "S2": "PASS",
@@ -1090,15 +1091,15 @@
               "tokens": 276
             }
           },
-          "todaySurfaceSchemaTokens": 47090,
+          "todaySurfaceSchemaTokens": 47210,
           "lint": {
             "S1": "PASS",
             "S2": "PASS",
             "S3": "PASS"
           },
           "a2ui": {
-            "bytes": 1650,
-            "tokens": 396,
+            "bytes": 1644,
+            "tokens": 395,
             "gates": {
               "0.9.1": {
                 "A1": true,
@@ -1160,7 +1161,7 @@
               "tokens": 386
             }
           },
-          "todaySurfaceSchemaTokens": 47090,
+          "todaySurfaceSchemaTokens": 47210,
           "lint": {
             "S1": "PASS",
             "S2": "PASS",

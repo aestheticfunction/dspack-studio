@@ -9,6 +9,10 @@
  *             proposeBody and formatted by the Worker's own guidedSystem.
  *             Their sha256 values are the flag-off byte-identity oracle.
  *   outputs   Every worked example: surface JSON vs emitted A2UI vs json-render.
+ *             The A2UI structural checks (A1-A3) are per version: each
+ *             version's own messages, emitted in that version's form, against
+ *             that version's own catalog (F2-BB1). Sizes and action names are
+ *             those of the 0.9.1 messages.
  *   leak      Recorded live attempts that fail S3 while the protocol-level
  *             structural checks (A1-A3, J2/J3) pass.
  *   drafts    Draft block calls (named, positional) vs their hand-expanded
@@ -78,6 +82,9 @@ export const FLOW_GOAL = "onboard a new customer: sign up, review the plan, then
 export const REFINE_INSTRUCTION = "make the title clearer";
 
 const A2UI_VERSIONS: A2uiVersion[] = ["0.9.1", "1.0"];
+/** What the A1-A3 columns compare, stated in the record itself (bench version 2, F2-BB1). */
+export const A2UI_CHECKS =
+  "each A2UI version's own messages, emitted in that version's form, are gated against that version's own catalog. Bench version 1 gated the 0.9.1 messages against both catalogs.";
 
 const encoder = getEncoding("o200k_base");
 const tokenCache = new Map<string, number>();
@@ -186,20 +193,53 @@ export function emittedActionNames(messages: unknown): string[] {
   return [...out].sort();
 }
 
-/** Emit one surface to both protocols and run their structural checks. */
+/** The emitter's A1-A3 verdicts for one version's messages against that same version's catalog. */
+export function gateMessages(messages: unknown, version: A2uiVersion, contract: Json, profile: Profile): Json {
+  const out = transformFromJson(contract as never, { a2uiVersion: version, surface: { messages }, profile });
+  return Object.fromEntries(out.validation.gates.map((g: Json) => [gateId(g.name), g.pass]));
+}
+
+/**
+ * Each A2UI version's verdicts, from that version's own messages (F2-BB1). `emit` produces the messages in the
+ * version's own form; a version whose messages cannot be emitted has no verdict at all: it is recorded as
+ * `{ notExecuted: reason }`, which is neither a pass nor a fail.
+ */
+export function gatesByVersion(emit: (version: A2uiVersion) => unknown, contract: Json, profile: Profile): Json {
+  return Object.fromEntries(
+    A2UI_VERSIONS.map((version) => {
+      let messages: unknown;
+      try {
+        messages = emit(version);
+      } catch (error) {
+        return [version, { notExecuted: firstLine(error) }];
+      }
+      return [version, gateMessages(messages, version, contract, profile)];
+    }),
+  );
+}
+
+/** Every A2UI gate ran and passed, at every version. A gate that failed, or that never ran, is not a pass. */
+export function a2uiGatesAllPass(gates: Json | undefined): boolean {
+  return A2UI_VERSIONS.every((version) => {
+    const verdicts = gates?.[version] as Json | undefined;
+    return verdicts !== undefined && (["A1", "A2", "A3"] as const).every((gate) => verdicts[gate] === true);
+  });
+}
+
+/**
+ * Emit one surface to both protocols and run their structural checks. The A2UI checks emit the surface once per
+ * version and gate each version's messages against its own catalog; the recorded size and action names are those of
+ * the 0.9.1 messages, the form the default build draws.
+ */
 export function protocolChecks(surface: Json, contract: Json, profile: Profile) {
   const result: Json = {};
   try {
-    const { messages } = emitSurface(surface as never, contract as never, { profile });
+    const emit = (version: A2uiVersion) => emitSurface(surface as never, contract as never, { profile, a2uiVersion: version }).messages;
+    const messages = emit("0.9.1");
     const text = JSON.stringify(messages);
     result.a2ui = {
       ...size(text),
-      gates: Object.fromEntries(
-        A2UI_VERSIONS.map((version) => {
-          const out = transformFromJson(contract as never, { a2uiVersion: version, surface: { messages }, profile });
-          return [version, Object.fromEntries(out.validation.gates.map((g: Json) => [gateId(g.name), g.pass]))];
-        }),
-      ),
+      gates: gatesByVersion((version) => (version === "0.9.1" ? messages : emit(version)), contract, profile),
       actions: emittedActionNames(messages),
     };
   } catch (error) {
@@ -269,7 +309,7 @@ function leakTable(contract: Json, profile: Profile) {
     }
   }
   const structurallyValid = (row: Json) =>
-    !row.a2ui.refusal && Object.values(row.a2ui.gates as Json).every((v: Json) => Object.values(v).every(Boolean)) && !row.jsonRender.refusal && row.jsonRender.J2J3;
+    !row.a2ui.refusal && a2uiGatesAllPass(row.a2ui.gates as Json) && !row.jsonRender.refusal && row.jsonRender.J2J3;
   const s3Failing = rows.filter((r) => r.recomputed.S3 === "FAIL");
   return {
     scope: "local models, Astryx, recorded July 2026; not hosted evidence",
@@ -369,7 +409,7 @@ export async function computeResults() {
       ...(ref.id === "astryx" ? { leak: leakTable(contract, profile) } : {}),
     });
   }
-  return { benchVersion: 1, tokenizer: "js-tiktoken o200k_base (offline estimate; not Claude's tokenizer)", references };
+  return { benchVersion: 2, tokenizer: "js-tiktoken o200k_base (offline estimate; not Claude's tokenizer)", a2uiChecks: A2UI_CHECKS, references };
 }
 
 export type BenchResults = Awaited<ReturnType<typeof computeResults>>;
