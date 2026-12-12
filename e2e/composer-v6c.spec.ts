@@ -266,17 +266,21 @@ test.describe("V6c: a component's page (criterion 10)", () => {
     expect(q).toMatchObject({ roots: 3, focusable: 0, live: 0, notInert: 0, notHidden: 0 });
   });
 
-  test("shadcn/ui Badge: four source variants the renderer draws alike are one treatment, measured from the drawing", async ({ page }) => {
+  test("shadcn/ui Badge: its four source variants are four treatments, measured from the drawing", async ({ page }) => {
+    // Until the Badge rendering correction the renderer drew all four alike, and this page honestly showed one
+    // treatment with a collapse note. It now draws each variant's own treatment (see badge-rendering/BADGE.md).
     await designSystem(page);
     await openComponent(page, "badge");
     const treatments = page.getByTestId("ds-treatments");
     await expect(treatments).toHaveAttribute("data-compared", "true", { timeout: 20_000 });
-    await expect(treatments.locator("[data-ds-treatment]")).toHaveCount(1);
+    await expect(treatments.locator("[data-ds-treatment]")).toHaveCount(4);
     // In the contract's own order.
-    const order = SHADCN.components.badge.props.variant.values.map((v: Json) => v.value[0].toUpperCase() + v.value.slice(1)).join(", ");
-    expect(order).toBe("Default, Secondary, Outline, Destructive");
-    await expect(page.getByTestId("ds-treatment-0-variants")).toHaveText(order);
-    await expect(page.getByTestId("ds-collapse-note")).toContainText("draws them alike");
+    const order = SHADCN.components.badge.props.variant.values.map((v: Json) => v.value[0].toUpperCase() + v.value.slice(1));
+    expect(order).toEqual(["Default", "Secondary", "Outline", "Destructive"]);
+    for (const [i, name] of order.entries()) await expect(page.getByTestId(`ds-treatment-${i}-variants`)).toHaveText(name);
+    await expect(page.getByTestId("ds-collapse-note")).toHaveCount(0);
+    const q = await quietInside(page, '[data-testid="ds-treatments"] [data-thumbnail]');
+    expect(q).toMatchObject({ roots: 4, focusable: 0, live: 0, notInert: 0, notHidden: 0 });
   });
 
   test("Astryx Button: its four variants are four treatments", async ({ page }) => {
