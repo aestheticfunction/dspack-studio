@@ -1,0 +1,8 @@
+
+Running 2 tests using 1 worker
+
+  ✓  1 [r25-default] › e2e/zz-r25/d2-treatments.spec.ts:34:3 › six treatments, canvas light (35.5s)
+  ✓  2 [r25-default] › e2e/zz-r25/d2-treatments.spec.ts:34:3 › six treatments, canvas dark (35.4s)
+
+  2 passed (1.2m)
+exit 0

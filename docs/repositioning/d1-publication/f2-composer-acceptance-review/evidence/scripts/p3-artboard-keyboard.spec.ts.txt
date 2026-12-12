@@ -1,0 +1,79 @@
+// Review probe P3 (temporary), experimental build, 390 x 844: the project-deletion screen as one step of a journey.
+// Edit: is the frame inert, what a keyboard and a wheel can do about the part cut at the right.
+// Walk through: does Tab reach both dialog actions and is each brought fully into view.
+// Runs on the candidate and on main (R25_MAIN=1).
+import { mkdirSync, writeFileSync } from "node:fs";
+import { expect, test } from "@playwright/test";
+import { newProject, screen, seed, start, type SeedFlow } from "../v5";
+
+const OUT = process.env.R25_OUT!;
+const TAG = process.env.R25_MAIN ? "main" : "cand";
+test.beforeEach(({}, info) => test.skip(info.project.name !== "r25-0.9.1", "one protocol version is enough here"));
+
+const FLOW: SeedFlow = { id: "flow.r25", name: "R25 deletion", steps: [{ id: "delete", title: "Delete project", surfaceId: "ex.r25-delete-project", advanceOn: ["delete_project_and_all_data"] }, { id: "account", title: "Delete account", surfaceId: "ex.r25-delete-account" }] };
+
+test(`${TAG} artboard keyboard 390`, async ({ page }) => {
+  test.setTimeout(240_000);
+  mkdirSync(`${OUT}/../shots`, { recursive: true });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await start(page);
+  await page.getByTestId("nav-settings").click();
+  await page.getByTestId("theme-neutral-light").click();
+  const id = await newProject(page, "R25 P3");
+  await seed(page, id, { screens: [screen("ex.delete-project-confirmation", "ex.r25-delete-project", "Delete project"), screen("ex.delete-account-confirmation", "ex.r25-delete-account", "Delete account")], flows: [FLOW] });
+  if ((await page.getByTestId("bw-toggle-list").getAttribute("aria-expanded")) !== "true") await page.getByTestId("bw-toggle-list").click();
+  await page.getByTestId(`bw-journey-${FLOW.id}`).click();
+  await expect(page.getByTestId("bw-stage").getByRole("button").first()).toBeVisible({ timeout: 30_000 });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(700);
+
+  const frameState = (scope: string) => page.evaluate((scope) => {
+    const root = document.querySelector(scope) ?? document;
+    const f = root.querySelector("[data-project-canvas]") as HTMLElement | null;
+    if (!f) return null;
+    const r = (e: Element) => { const b = e.getBoundingClientRect(); return { x: Math.round(b.left * 10) / 10, right: Math.round(b.right * 10) / 10, w: Math.round(b.width * 10) / 10 }; };
+    const fb = f.getBoundingClientRect();
+    const buttons = [...f.querySelectorAll("button")].filter((b) => (b as HTMLElement).offsetParent !== null).map((b) => { const box = r(b); return { name: (b.textContent ?? "").trim().slice(0, 40), ...box, cutRight: Math.max(0, Math.round((box.right - fb.right) * 10) / 10), cutLeft: Math.max(0, Math.round((fb.left - box.x) * 10) / 10), focused: b === document.activeElement }; });
+    return { inert: f.hasAttribute("inert") || !!f.closest("[inert]"), role: f.getAttribute("role"), name: f.getAttribute("aria-label"), tabindex: f.getAttribute("tabindex"), client: f.clientWidth, scroll: f.scrollWidth, left: Math.round(f.scrollLeft), frameRight: Math.round(fb.right), buttons };
+  }, scope);
+  const out: any = { build: TAG };
+
+  // Edit
+  out.edit = { atRest: await frameState('[data-testid="bw-stage"]') };
+  await page.screenshot({ path: `${OUT}/../shots/p3-${TAG}-edit-390.png` });
+  const stage = page.getByTestId("bw-stage");
+  out.edit.stage = await stage.evaluate((el) => ({ role: el.getAttribute("role"), name: el.getAttribute("aria-label"), tabindex: el.getAttribute("tabindex"), clientW: el.clientWidth, scrollW: el.scrollWidth, clientH: el.clientHeight, scrollH: el.scrollHeight }));
+  await stage.focus();
+  for (let i = 0; i < 6; i++) await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("End");
+  await page.waitForTimeout(300);
+  out.edit.afterKeysOnStage = { frame: await frameState('[data-testid="bw-stage"]'), stageLeft: await stage.evaluate((el) => Math.round(el.scrollLeft)) };
+  // A wheel (or a trackpad, or a finger) over the frame.
+  const box = await page.locator('[data-testid="bw-stage"] [data-project-canvas]').first().boundingBox();
+  await page.mouse.move(box!.x + box!.width / 2, box!.y + Math.min(box!.height / 2, 300));
+  await page.mouse.wheel(200, 0);
+  await page.waitForTimeout(400);
+  out.edit.afterWheel = await frameState('[data-testid="bw-stage"]');
+  await page.screenshot({ path: `${OUT}/../shots/p3-${TAG}-edit-390-after-wheel.png` });
+
+  // Walk through
+  await page.mouse.move(0, 0);
+  await page.getByTestId("bw-mode-walk").click();
+  await expect(page.getByTestId("bw-mode-walk")).toHaveAttribute("aria-pressed", "true");
+  await page.waitForTimeout(600);
+  out.walk = { atRest: await frameState('[data-testid="bw-walk"]') };
+  await page.screenshot({ path: `${OUT}/../shots/p3-${TAG}-walk-390.png` });
+  const stops: any[] = [];
+  for (let i = 0; i < 40; i++) {
+    await page.keyboard.press("Tab");
+    await page.waitForTimeout(150);
+    const s = await frameState('[data-testid="bw-walk"]');
+    const active = await page.evaluate(() => { const a = document.activeElement as HTMLElement | null; return a ? { tag: a.tagName.toLowerCase(), id: a.getAttribute("data-testid"), role: a.getAttribute("role"), name: a.getAttribute("aria-label"), text: (a.textContent ?? "").trim().slice(0, 40), inFrame: !!a.closest("[data-project-canvas]"), isFrame: a.hasAttribute("data-project-canvas") } : null; });
+    if (active && (active.inFrame || active.isFrame)) { stops.push({ active, left: s?.left, focusedButton: s?.buttons.find((b: any) => b.focused) ?? null }); if (active.text.startsWith("Delete project and all")) await page.screenshot({ path: `${OUT}/../shots/p3-${TAG}-walk-390-confirm-focused.png` }); }
+    if (stops.length >= 6) break;
+  }
+  out.walk.stopsInFrame = stops;
+  out.doc = await page.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
+  writeFileSync(`${OUT}/p3-${TAG}-390.json`, JSON.stringify(out, null, 1));
+});

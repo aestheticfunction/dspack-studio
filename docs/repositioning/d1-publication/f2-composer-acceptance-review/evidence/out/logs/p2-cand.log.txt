@@ -1,0 +1,14 @@
+
+Running 8 tests using 2 workers
+
+  -  2 [r25-1.0] › e2e/zz-r25/p2-stage-artboard.spec.ts:35:3 › cand design system Button page 1440
+  -  3 [r25-1.0] › e2e/zz-r25/p2-stage-artboard.spec.ts:75:3 › cand Build artboards 1440
+  -  4 [r25-1.0] › e2e/zz-r25/p2-stage-artboard.spec.ts:35:3 › cand design system Button page 390
+  -  5 [r25-1.0] › e2e/zz-r25/p2-stage-artboard.spec.ts:75:3 › cand Build artboards 390
+  ✓  1 [r25-0.9.1] › e2e/zz-r25/p2-stage-artboard.spec.ts:35:3 › cand design system Button page 1440 (5.7s)
+  ✓  6 [r25-0.9.1] › e2e/zz-r25/p2-stage-artboard.spec.ts:75:3 › cand Build artboards 1440 (9.0s)
+  ✓  7 [r25-0.9.1] › e2e/zz-r25/p2-stage-artboard.spec.ts:35:3 › cand design system Button page 390 (4.9s)
+  ✓  8 [r25-0.9.1] › e2e/zz-r25/p2-stage-artboard.spec.ts:75:3 › cand Build artboards 390 (9.2s)
+
+  4 skipped
+  4 passed (29.9s)

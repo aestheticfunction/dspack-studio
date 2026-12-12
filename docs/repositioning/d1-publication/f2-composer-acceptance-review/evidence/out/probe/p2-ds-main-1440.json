@@ -1,0 +1,41 @@
+{
+ "build": "main",
+ "width": 1440,
+ "galleryStage": {
+  "role": null,
+  "name": null,
+  "labelledby": null,
+  "tabindex": null,
+  "client": 795,
+  "scroll": 2097,
+  "top": 0,
+  "overflowY": "auto"
+ },
+ "buttonStage": {
+  "role": null,
+  "name": null,
+  "labelledby": null,
+  "tabindex": null,
+  "client": 795,
+  "scroll": 795,
+  "top": 0,
+  "overflowY": "auto"
+ },
+ "treatments": 3,
+ "names": [
+  "Default",
+  "Destructive, Outline, Secondary",
+  "Ghost, Link"
+ ],
+ "keyboard": {
+  "reached": false,
+  "tabs": 80,
+  "lastStops": [
+   "button[ds-rule-link-rule.skeleton-hides-no-controls]",
+   "button[ds-rule-link-rule.label-no-interactive-descendants]",
+   "button[ds-rule-link-rule.button-carries-text]",
+   "summary"
+  ]
+ },
+ "axe": []
+}

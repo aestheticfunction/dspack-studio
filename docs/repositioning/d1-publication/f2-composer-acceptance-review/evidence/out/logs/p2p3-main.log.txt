@@ -1,0 +1,16 @@
+
+Running 10 tests using 2 workers
+
+  ✓   2 [r25-0.9.1] › e2e/zz-r25/p2-stage-artboard.spec.ts:35:3 › main design system Button page 1440 (4.7s)
+  ✓   1 [r25-0.9.1] › e2e/zz-r25/p3-artboard-keyboard.spec.ts:15:1 › main artboard keyboard 390 (6.9s)
+  -   4 [r25-1.0] › e2e/zz-r25/p2-stage-artboard.spec.ts:35:3 › main design system Button page 1440
+  -   5 [r25-1.0] › e2e/zz-r25/p2-stage-artboard.spec.ts:75:3 › main Build artboards 1440
+  -   6 [r25-1.0] › e2e/zz-r25/p2-stage-artboard.spec.ts:35:3 › main design system Button page 390
+  -   7 [r25-1.0] › e2e/zz-r25/p2-stage-artboard.spec.ts:75:3 › main Build artboards 390
+  -   8 [r25-1.0] › e2e/zz-r25/p3-artboard-keyboard.spec.ts:15:1 › main artboard keyboard 390
+  ✓   3 [r25-0.9.1] › e2e/zz-r25/p2-stage-artboard.spec.ts:75:3 › main Build artboards 1440 (9.0s)
+  ✓   9 [r25-0.9.1] › e2e/zz-r25/p2-stage-artboard.spec.ts:35:3 › main design system Button page 390 (5.0s)
+  ✓  10 [r25-0.9.1] › e2e/zz-r25/p2-stage-artboard.spec.ts:75:3 › main Build artboards 390 (8.4s)
+
+  5 skipped
+  5 passed (28.4s)

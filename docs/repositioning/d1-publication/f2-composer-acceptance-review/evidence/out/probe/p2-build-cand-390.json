@@ -1,0 +1,234 @@
+{
+ "build": "cand",
+ "width": 390,
+ "screens": {
+  "delete-project": {
+   "atRest": {
+    "canvas": {
+     "x": 16,
+     "w": 358,
+     "client": 356,
+     "scroll": 443
+    },
+    "window": 390,
+    "doc": {
+     "client": 390,
+     "scroll": 390
+    },
+    "buttons": [
+     {
+      "name": "Cancel",
+      "x": 52,
+      "y": 569.6,
+      "w": 382.9,
+      "h": 36,
+      "right": 434.9,
+      "clipRight": 374,
+      "cutRight": 60.9,
+      "cutLeft": 0,
+      "scrollers": [
+       "div role=region tabindex=0 name=Delete project canvas auto 356/443 scrollLeft 0"
+      ],
+      "hidden": [],
+      "inDialog": false
+     },
+     {
+      "name": "Delete project",
+      "x": 52,
+      "y": 617.6,
+      "w": 382.9,
+      "h": 36,
+      "right": 434.9,
+      "clipRight": 374,
+      "cutRight": 60.9,
+      "cutLeft": 0,
+      "scrollers": [
+       "div role=region tabindex=0 name=Delete project canvas auto 356/443 scrollLeft 0"
+      ],
+      "hidden": [],
+      "inDialog": false
+     },
+     {
+      "name": "Keep project",
+      "x": 77,
+      "y": 814.6,
+      "w": 118.8,
+      "h": 36,
+      "right": 195.8,
+      "clipRight": 374,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [
+       "div role=region tabindex=0 name=Delete project canvas auto 356/443 scrollLeft 0"
+      ],
+      "hidden": [],
+      "inDialog": true
+     },
+     {
+      "name": "Delete project and all data",
+      "x": 203.8,
+      "y": 814.6,
+      "w": 206.1,
+      "h": 36,
+      "right": 409.9,
+      "clipRight": 374,
+      "cutRight": 35.9,
+      "cutLeft": 0,
+      "scrollers": [
+       "div role=region tabindex=0 name=Delete project canvas auto 356/443 scrollLeft 0"
+      ],
+      "hidden": [],
+      "inDialog": true
+     }
+    ]
+   },
+   "lastButton": "Delete project and all data",
+   "keyboard": {
+    "reachedLastButton": false,
+    "tabs": 120,
+    "stops": [
+     "div[bw-stage] role=region name=\"Delete project\" (scrolls)",
+     "div[bw-stage] role=region name=\"Delete project\" (scrolls)",
+     "div[bw-stage] role=region name=\"Delete project\" (scrolls)",
+     "div[bw-stage] role=region name=\"Delete project\" (scrolls)",
+     "div[bw-stage] role=region name=\"Delete project\" (scrolls)",
+     "div[bw-stage] role=region name=\"Delete project\" (scrolls)",
+     "div[bw-stage] role=region name=\"Delete project\" (scrolls)",
+     "div[bw-stage] role=region name=\"Delete project\" (scrolls)",
+     "div[bw-stage] role=region name=\"Delete project\" (scrolls)",
+     "div[bw-stage] role=region name=\"Delete project\" (scrolls)"
+    ]
+   }
+  },
+  "delete-account": {
+   "atRest": {
+    "canvas": {
+     "x": 16,
+     "w": 358,
+     "client": 356,
+     "scroll": 356
+    },
+    "window": 390,
+    "doc": {
+     "client": 390,
+     "scroll": 390
+    },
+    "buttons": [
+     {
+      "name": "Delete account",
+      "x": 52,
+      "y": 247.4,
+      "w": 132.8,
+      "h": 36,
+      "right": 184.8,
+      "clipRight": 390,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "inDialog": false
+     },
+     {
+      "name": "Cancel",
+      "x": 91.7,
+      "y": 432.4,
+      "w": 80.5,
+      "h": 36,
+      "right": 172.2,
+      "clipRight": 390,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "inDialog": true
+     },
+     {
+      "name": "Delete account",
+      "x": 180.2,
+      "y": 432.4,
+      "w": 132.8,
+      "h": 36,
+      "right": 313,
+      "clipRight": 390,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "inDialog": true
+     }
+    ]
+   },
+   "lastButton": "Delete account",
+   "keyboard": {
+    "reachedLastButton": false,
+    "tabs": 120,
+    "stops": []
+   }
+  },
+  "invite": {
+   "atRest": {
+    "canvas": {
+     "x": 16,
+     "w": 358,
+     "client": 356,
+     "scroll": 356
+    },
+    "window": 390,
+    "doc": {
+     "client": 390,
+     "scroll": 390
+    },
+    "buttons": [
+     {
+      "name": "Invite people",
+      "x": 27,
+      "y": 222.4,
+      "w": 117.9,
+      "h": 36,
+      "right": 144.9,
+      "clipRight": 390,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "inDialog": false
+     },
+     {
+      "name": "Cancel",
+      "x": 110.6,
+      "y": 661.4,
+      "w": 80.5,
+      "h": 36,
+      "right": 191.1,
+      "clipRight": 390,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "inDialog": true
+     },
+     {
+      "name": "Send invitations",
+      "x": 199.1,
+      "y": 661.4,
+      "w": 138.9,
+      "h": 36,
+      "right": 338,
+      "clipRight": 390,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "inDialog": true
+     }
+    ]
+   },
+   "lastButton": "Send invitations",
+   "keyboard": {
+    "reachedLastButton": false,
+    "tabs": 120,
+    "stops": []
+   }
+  }
+ }
+}

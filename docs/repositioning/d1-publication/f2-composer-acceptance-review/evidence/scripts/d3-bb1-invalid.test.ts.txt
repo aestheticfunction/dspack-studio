@@ -1,0 +1,45 @@
+// R25 (scratch): the bench's own per-version gate, on valid and deliberately broken messages of every emittable
+// worked example of shadcn/ui and Astryx, at both versions. Counts what passes and what fails.
+import { emitSurface } from "@aestheticfunction/dspack-emit";
+import { it, expect } from "vitest";
+import { REFERENCES, a2uiGatesAllPass, gateMessages, gatesByVersion, loadReference } from "./bench";
+
+it("R25 valid and invalid instances", () => {
+  const out: Record<string, unknown> = {};
+  let last: { contract: any; profile: any; messages: any } | undefined;
+  for (const ref of REFERENCES) {
+    const { contract, profile } = loadReference(ref) as { contract: any; profile: any };
+    const tally = { examples: 0, emitted: 0, validPass: 0, unknownComponentFailsA3: 0, wrongTypeFailsA3: 0, crossVersionA3False: 0, crossVersionA3True: 0, mutated: 0 };
+    for (const ex of contract.examples as any[]) {
+      tally.examples++;
+      for (const version of ["0.9.1", "1.0"] as const) {
+        let messages: any;
+        try { messages = emitSurface(ex.surface, contract, { profile, a2uiVersion: version }).messages; } catch { continue; }
+        tally.emitted++;
+        if (version === "0.9.1") last = { contract, profile, messages };
+        const ok = gateMessages(messages, version, contract, profile) as any;
+        if (ok.A1 && ok.A2 && ok.A3) tally.validPass++;
+        // 1. an unknown component
+        const a = structuredClone(messages); const text = JSON.stringify(a);
+        const m = text.match(/"component":"([A-Z][A-Za-z]+)"/);
+        if (m) {
+          const broken = JSON.parse(text.replace(`"component":"${m[1]}"`, `"component":"NoSuchComponentR25"`));
+          tally.mutated++;
+          if ((gateMessages(broken, version, contract, profile) as any).A3 === false) tally.unknownComponentFailsA3++;
+        }
+        // 2. a wrong-typed property: the first component's `component` name kept, a known string property replaced by a number
+        const t2 = text.replace(/"(variant|label|title|text|placeholder)":"[^"]*"/, '"$1":12345');
+        if (t2 !== text && (gateMessages(JSON.parse(t2), version, contract, profile) as any).A3 === false) tally.wrongTypeFailsA3++;
+        // 3. one version's messages against the other version's catalog
+        const other = version === "0.9.1" ? "1.0" : "0.9.1";
+        if ((gateMessages(messages, other, contract, profile) as any).A3 === false) tally.crossVersionA3False++; else tally.crossVersionA3True++;
+      }
+    }
+    out[String((ref as any).id ?? ref)] = tally;
+  }
+  // not executed is not a pass
+  const g = gatesByVersion((v) => { if (v === "1.0") throw new Error("cannot emit"); return last!.messages; }, last!.contract, last!.profile) as any;
+  out.notExecuted = { recorded: g["1.0"], allPass: (() => { try { return a2uiGatesAllPass({ "0.9.1": { A1: true, A2: true, A3: true }, "1.0": g["1.0"] } as never); } catch (e) { return String(e); } })(), failedIsNotPass: a2uiGatesAllPass({ "0.9.1": { A1: true, A2: true, A3: true }, "1.0": { A1: true, A2: true, A3: false } } as never), missingVersionIsNotPass: a2uiGatesAllPass({ "0.9.1": { A1: true, A2: true, A3: true } } as never), allTrue: a2uiGatesAllPass({ "0.9.1": { A1: true, A2: true, A3: true }, "1.0": { A1: true, A2: true, A3: true } } as never) };
+  console.log(`R25 ${JSON.stringify(out)}`);
+  expect(true).toBe(true);
+}, 120_000);

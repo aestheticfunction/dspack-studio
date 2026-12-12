@@ -1,0 +1,57 @@
+// Review probe P1 (temporary): every button drawn on every shadcn/ui reference surface, in the experimental
+// workspace's reference corpus, at the project's A2UI version, in Composer's dark and light appearances.
+// Records what is painted (pixels from screenshots at DPR 2) and the computed style. Writes JSON; asserts nothing
+// beyond the corpus loading.
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { expect, test } from "../a2ui-version";
+import { start } from "../v5";
+import { openCorpus, openSample } from "../workspace";
+import { buttons, paintedPx, tokens } from "./px";
+
+const OUT = process.env.R25_OUT!;
+const contract = JSON.parse(readFileSync(new URL("../../apps/composer/shadcn-v3-project/shadcn-ui.dspack.json", import.meta.url), "utf8"));
+
+for (const scheme of ["dark", "light"] as const) {
+  test(`button table, ${scheme}`, async ({ page }, info) => {
+    test.setTimeout(300_000);
+    const version = (info.project.metadata as { a2uiVersion?: string }).a2uiVersion ?? "0.9.1";
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    if (scheme === "light") {
+      await page.getByTestId("nav-settings").click();
+      await page.getByTestId("theme-neutral-light").click();
+      await expect(page.getByTestId("theme-neutral-light")).toHaveAttribute("aria-pressed", "true");
+    }
+    await openSample(page);
+    await expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
+    await openCorpus(page);
+    await expect(page.getByTestId("corpus")).toHaveAttribute("data-version", version);
+    await page.getByTestId("corpus-reference").selectOption("shadcn");
+    await expect(page.getByTestId("corpus")).toHaveAttribute("data-loaded", "shadcn");
+    const canvas = page.getByTestId("corpus-canvas");
+    const options = await page.getByTestId("corpus-surface").locator("option").evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value));
+    const rows: unknown[] = [];
+    let theme: unknown = null;
+    for (const ex of contract.examples as { id: string }[]) {
+      if (!options.includes(ex.id)) { rows.push({ example: ex.id, offered: false }); continue; }
+      await page.getByTestId("corpus-surface").selectOption(ex.id);
+      const refused = page.getByTestId("corpus-refused");
+      await expect(canvas.or(refused)).toBeVisible();
+      await page.waitForTimeout(300);
+      if (await refused.isVisible()) { rows.push({ example: ex.id, offered: true, refused: (await refused.innerText()).slice(0, 140) }); continue; }
+      theme ??= await tokens(canvas.locator("*").first());
+      const list = await buttons(canvas);
+      const drawn = [];
+      for (const b of list) {
+        if (!b.visible) { drawn.push({ ...b, painted: null }); continue; }
+        const el = canvas.locator("button").nth(b.index);
+        await el.scrollIntoViewIfNeeded();
+        drawn.push({ ...b, painted: await paintedPx(page, el) });
+      }
+      rows.push({ example: ex.id, offered: true, canvasText: (await canvas.innerText()).slice(0, 80), buttons: drawn });
+      if (/delete-account|delete-project|invite|order-detail|customer-context|import-run/.test(ex.id)) await canvas.screenshot({ path: `${OUT}/../shots/corpus-${version}-${scheme}-${ex.id}.png` });
+    }
+    mkdirSync(OUT, { recursive: true });
+    writeFileSync(`${OUT}/p1-table-${version}-${scheme}.json`, JSON.stringify({ version, scheme, theme, rows }, null, 1));
+  });
+}

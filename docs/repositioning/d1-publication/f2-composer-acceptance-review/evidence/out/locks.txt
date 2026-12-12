@@ -1,0 +1,38 @@
+== apps/authority: as committed
+prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+== apps/authority: lock inputs
+{"artifactSha256":"038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6","toolchain":{"lint":"0.7.1","emit":"0.10.0","runtime":"r1a-3"}}
+-   "lint": "0.5.0",
+-   "emit": "0.9.0",
++   "lint": "0.7.1",
++   "emit": "0.10.0",
+== apps/authority: engine pinned to { lint: "0.5.0", emit: "0.10.0" } against the committed lock
+prepare-gates: the lock built from these inputs is not the committed lock.
+  inputs.toolchain.lint: the lock says "0.7.1", these inputs give "0.5.0"
+Regenerate the lock deliberately with --update-lock: it changes the server's toolchain pin, so every server approval needs a person again.
+exit 1
+== apps/authority: engine pinned to { lint: "0.5.0", emit: "0.9.0" } against the committed lock
+prepare-gates: the lock built from these inputs is not the committed lock.
+  inputs.toolchain.lint: the lock says "0.7.1", these inputs give "0.5.0"
+  inputs.toolchain.emit: the lock says "0.10.0", these inputs give "0.9.0"
+Regenerate the lock deliberately with --update-lock: it changes the server's toolchain pin, so every server approval needs a person again.
+exit 1
+== packages/worker-runtime: as committed
+prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+== packages/worker-runtime: lock inputs
+{"artifactSha256":"038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6","toolchain":{"lint":"0.7.1","emit":"0.10.0","runtime":"r1a-3"}}
+-   "lint": "0.5.0",
+-   "emit": "0.9.0",
++   "lint": "0.7.1",
++   "emit": "0.10.0",
+== packages/worker-runtime: engine pinned to { lint: "0.5.0", emit: "0.10.0" } against the committed lock
+prepare-gates: the lock built from these inputs is not the committed lock.
+  inputs.toolchain.lint: the lock says "0.7.1", these inputs give "0.5.0"
+Regenerate the lock deliberately with --update-lock: it changes the server's toolchain pin, so every server approval needs a person again.
+exit 1
+== packages/worker-runtime: engine pinned to { lint: "0.5.0", emit: "0.9.0" } against the committed lock
+prepare-gates: the lock built from these inputs is not the committed lock.
+  inputs.toolchain.lint: the lock says "0.7.1", these inputs give "0.5.0"
+  inputs.toolchain.emit: the lock says "0.10.0", these inputs give "0.9.0"
+Regenerate the lock deliberately with --update-lock: it changes the server's toolchain pin, so every server approval needs a person again.
+exit 1

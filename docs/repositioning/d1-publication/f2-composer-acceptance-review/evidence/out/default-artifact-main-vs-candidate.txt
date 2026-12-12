@@ -1,0 +1,15 @@
+A <scratch>/m/apps/composer/out: 30 files, 3885311 bytes
+B <scratch>/c/apps/composer/out: 30 files, 3816507 bytes   (B - A = -68804)
+byte-identical files: 20; differing name groups: 12
+       0  404.html   (1 file(s) 10065 B -> 1 file(s) 10065 B)
+    1979  _next/static/chunks/414-HASH.js   (1 file(s) 690378 B -> 1 file(s) 692357 B)
+-1883419  _next/static/chunks/624-HASH.js   (1 file(s) 1883419 B -> 0 file(s) 0 B)
+ 1810550  _next/static/chunks/923-HASH.js   (0 file(s) 0 B -> 1 file(s) 1810550 B)
+       0  _next/static/chunks/app/layout-HASH.js   (1 file(s) 1345 B -> 1 file(s) 1345 B)
+       0  _next/static/chunks/app/page-HASH.js   (1 file(s) 3559 B -> 1 file(s) 3559 B)
+       2  _next/static/chunks/main-app-HASH.js   (1 file(s) 528 B -> 1 file(s) 530 B)
+       0  _next/static/chunks/webpack-HASH.js   (1 file(s) 3587 B -> 1 file(s) 3587 B)
+   28379  _next/static/css/a96fa5aac69da18a.css   (0 file(s) 0 B -> 1 file(s) 28379 B)
+  -26295  _next/static/css/f859f995e0561fd6.css   (1 file(s) 26295 B -> 0 file(s) 0 B)
+       0  index.html   (1 file(s) 7891 B -> 1 file(s) 7891 B)
+       0  index.txt   (1 file(s) 4507 B -> 1 file(s) 4507 B)

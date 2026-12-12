@@ -1,0 +1,115 @@
+// Review probe P2 (temporary), experimental build: (A) the Design system's Button page: is the scrolling stage a
+// named tab stop the keys scroll, at 1440 and 390 px, and what axe says; (B) Build's artboard at 390 and 1440 px for
+// the two delete confirmations: what is cut by a clipping ancestor before any scrolling, and whether the keyboard
+// brings the confirm into view. Runs on the candidate and on main (R25_MAIN=1).
+import { mkdirSync, writeFileSync } from "node:fs";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Locator } from "@playwright/test";
+import { newProject, screen, seed, start } from "../v5";
+
+const OUT = process.env.R25_OUT!;
+const TAG = process.env.R25_MAIN ? "main" : "cand";
+const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+test.beforeEach(({}, info) => test.skip(info.project.name !== "r25-0.9.1", "one protocol version is enough here"));
+
+const geometry = (canvas: Locator) => canvas.evaluate((root) => {
+  const r = (e: Element) => { const b = e.getBoundingClientRect(); return { x: Math.round(b.left * 10) / 10, y: Math.round(b.top * 10) / 10, w: Math.round(b.width * 10) / 10, h: Math.round(b.height * 10) / 10, right: Math.round(b.right * 10) / 10 }; };
+  const clipOf = (e: Element) => {
+    let left = 0, right = window.innerWidth; const scrollers: string[] = []; const hidden: string[] = [];
+    for (let p = e.parentElement; p; p = p.parentElement) {
+      const cs = getComputedStyle(p);
+      if (cs.overflowX !== "visible") {
+        const b = p.getBoundingClientRect(); left = Math.max(left, b.left); right = Math.min(right, b.right);
+        const name = `${p.tagName.toLowerCase()}${p.getAttribute("data-testid") ? `[${p.getAttribute("data-testid")}]` : ""} role=${p.getAttribute("role") ?? "-"} tabindex=${p.getAttribute("tabindex") ?? "-"} name=${p.getAttribute("aria-label") ?? "-"}`;
+        if (p.scrollWidth > p.clientWidth + 1) (cs.overflowX === "hidden" || cs.overflowX === "clip" ? hidden : scrollers).push(`${name} ${cs.overflowX} ${p.clientWidth}/${p.scrollWidth} scrollLeft ${Math.round(p.scrollLeft)}`);
+      }
+    }
+    return { left: Math.round(left), right: Math.round(right), scrollers, hidden };
+  };
+  const buttons = [...root.querySelectorAll("button")].filter((b) => (b as HTMLElement).offsetParent !== null).map((b) => { const box = r(b); const c = clipOf(b); return { name: (b.textContent ?? "").trim().slice(0, 50), ...box, clipRight: c.right, cutRight: Math.max(0, Math.round((box.right - c.right) * 10) / 10), cutLeft: Math.max(0, Math.round((c.left - box.x) * 10) / 10), scrollers: c.scrollers, hidden: c.hidden, inDialog: !!b.closest('[role="alertdialog"],[role="dialog"]') }; });
+  const b = root.getBoundingClientRect();
+  return { canvas: { x: Math.round(b.left), w: Math.round(b.width), client: root.clientWidth, scroll: root.scrollWidth }, window: window.innerWidth, doc: { client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }, buttons };
+});
+
+for (const [width, height] of [[1440, 900], [390, 844]] as const) {
+  test(`${TAG} design system Button page ${width}`, async ({ page }) => {
+    test.setTimeout(240_000);
+    mkdirSync(`${OUT}/../shots`, { recursive: true });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    await page.getByTestId("nav-settings").click();
+    await page.getByTestId("theme-neutral-light").click();
+    await newProject(page, `R25 DS ${width}`);
+    await page.getByTestId("nav-design-system").click();
+    await expect(page.getByTestId("ds-gallery")).toBeVisible();
+    const out: any = { build: TAG, width };
+    const stageState = () => page.getByTestId("ds-stage").evaluate((el) => ({ role: el.getAttribute("role"), name: el.getAttribute("aria-label"), labelledby: el.getAttribute("aria-labelledby"), tabindex: el.getAttribute("tabindex"), client: el.clientHeight, scroll: el.scrollHeight, top: Math.round(el.scrollTop), overflowY: getComputedStyle(el).overflowY }));
+    out.galleryStage = await stageState();
+    await page.getByTestId("inventory-button").click();
+    await expect(page.getByTestId("ds-treatments")).toHaveAttribute("data-compared", "true", { timeout: 60_000 });
+    await page.setViewportSize({ width, height });
+    await page.waitForTimeout(600);
+    out.buttonStage = await stageState();
+    out.treatments = await page.locator("[data-ds-treatment]").count();
+    out.names = await page.locator('[data-testid^="ds-treatment-"][data-testid$="-variants"]').allInnerTexts();
+    await page.screenshot({ path: `${OUT}/../shots/p2-${TAG}-ds-button-${width}.png` });
+    // Keyboard: Tab from the page's title until the stage (or give up).
+    const stage = page.getByTestId("ds-stage");
+    await page.getByTestId("ds-title").focus().catch(() => {});
+    let tabs = 0; const order: string[] = [];
+    for (; tabs < 80 && !(await stage.evaluate((el) => el === document.activeElement)); tabs++) { await page.keyboard.press("Tab"); order.push(await page.evaluate(() => { const a = document.activeElement as HTMLElement | null; return a ? `${a.tagName.toLowerCase()}${a.getAttribute("data-testid") ? `[${a.getAttribute("data-testid")}]` : ""}` : "none"; })); }
+    out.keyboard = { reached: await stage.evaluate((el) => el === document.activeElement), tabs, lastStops: order.slice(-4) };
+    if (out.keyboard.reached) {
+      out.keyboard.ring = await stage.evaluate((el) => { const cs = getComputedStyle(el); return { focusVisible: el.matches(":focus-visible"), outline: `${cs.outlineStyle} ${cs.outlineWidth} ${cs.outlineColor} offset ${cs.outlineOffset}` }; });
+      await page.screenshot({ path: `${OUT}/../shots/p2-${TAG}-ds-button-${width}-stage-focused.png` });
+      const pos = () => stage.evaluate((el) => ({ top: Math.round(el.scrollTop), max: el.scrollHeight - el.clientHeight }));
+      const steps: any = { start: await pos() };
+      for (const key of ["ArrowDown", "PageDown", "End", "Home"]) { await page.keyboard.press(key); await page.waitForTimeout(350); steps[key] = await pos(); if (key === "End") { steps.lastTreatmentVisible = await page.locator("[data-ds-treatment]").last().evaluate((el) => { const b = el.getBoundingClientRect(); const s = el.closest('[data-testid="ds-stage"]')!.getBoundingClientRect(); return { bottom: Math.round(b.bottom), stageBottom: Math.round(s.bottom), inside: b.bottom <= s.bottom + 1 }; }); await page.screenshot({ path: `${OUT}/../shots/p2-${TAG}-ds-button-${width}-end.png` }); } }
+      out.keyboard.steps = steps;
+    }
+    const axe = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+    out.axe = axe.violations.map((v) => `${v.id} (${v.nodes.length}): ${v.nodes.map((n) => n.target.join(" ")).join("; ").slice(0, 160)}`);
+    writeFileSync(`${OUT}/p2-ds-${TAG}-${width}.json`, JSON.stringify(out, null, 1));
+  });
+
+  test(`${TAG} Build artboards ${width}`, async ({ page }) => {
+    test.setTimeout(240_000);
+    mkdirSync(`${OUT}/../shots`, { recursive: true });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    await page.getByTestId("nav-settings").click();
+    await page.getByTestId("theme-neutral-light").click();
+    const id = await newProject(page, `R25 Build ${width}`);
+    await seed(page, id, { screens: [screen("ex.delete-project-confirmation", "ex.r25-delete-project", "Delete project"), screen("ex.delete-account-confirmation", "ex.r25-delete-account", "Delete account"), screen("ex.invite-teammates-dialog", "ex.r25-invite", "Invite teammates")] });
+    const out: any = { build: TAG, width, screens: {} };
+    for (const [sid, name] of [["ex.r25-delete-project", "delete-project"], ["ex.r25-delete-account", "delete-account"], ["ex.r25-invite", "invite"]] as const) {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.getByTestId("nav-build").click();
+      await expect(page.getByTestId("build-frame")).toBeVisible();
+      await page.getByTestId(`bw-screen-${sid}`).click();
+      const stage = page.getByTestId("bw-stage");
+      await expect(stage.getByRole("button").first()).toBeVisible({ timeout: 30_000 });
+      await page.setViewportSize({ width, height });
+      await page.mouse.move(0, 0);
+      await page.waitForTimeout(600);
+      const canvas = stage.locator("[data-project-canvas]").first();
+      const row: any = { atRest: await geometry(canvas) };
+      await page.screenshot({ path: `${OUT}/../shots/p2-${TAG}-build-${name}-${width}.png` });
+      // Keyboard: Tab until focus is on the last button inside the canvas (the confirm), or give up.
+      const last = canvas.locator("button").filter({ visible: true }).last();
+      row.lastButton = ((await last.textContent()) ?? "").trim();
+      let tabs = 0; let reached = false; const stops: string[] = [];
+      await page.locator("body").click({ position: { x: 1, y: 1 } }).catch(() => {});
+      for (; tabs < 120; tabs++) {
+        await page.keyboard.press("Tab");
+        const info = await page.evaluate(() => { const a = document.activeElement as HTMLElement | null; return a ? { tag: a.tagName.toLowerCase(), id: a.getAttribute("data-testid"), role: a.getAttribute("role"), name: a.getAttribute("aria-label"), text: (a.textContent ?? "").trim().slice(0, 30), inCanvas: !!a.closest("[data-project-canvas]"), scrolls: a.scrollWidth > a.clientWidth + 1 || a.scrollHeight > a.clientHeight + 1 } : null; });
+        if (info && (info.inCanvas || info.scrolls)) stops.push(`${info.tag}${info.id ? `[${info.id}]` : ""}${info.role ? ` role=${info.role}` : ""}${info.name ? ` name="${info.name}"` : ""}${info.inCanvas ? ` in canvas "${info.text}"` : ""}${info.scrolls ? " (scrolls)" : ""}`);
+        if (await last.evaluate((el) => el === document.activeElement)) { reached = true; break; }
+      }
+      row.keyboard = { reachedLastButton: reached, tabs, stops: stops.slice(0, 14) };
+      if (reached) { await page.waitForTimeout(300); row.afterFocus = (await geometry(canvas)).buttons.filter((b: any) => b.name === row.lastButton); await page.screenshot({ path: `${OUT}/../shots/p2-${TAG}-build-${name}-${width}-confirm-focused.png` }); }
+      out.screens[name] = row;
+    }
+    writeFileSync(`${OUT}/p2-build-${TAG}-${width}.json`, JSON.stringify(out, null, 1));
+  });
+}

@@ -1,0 +1,10 @@
+
+Running 4 tests using 1 worker
+
+  ✓  1 [r25-default] › e2e/zz-r25/d3-confirm.spec.ts:58:5 › main confirmations 1440 light (13.4s)
+  ✓  2 [r25-default] › e2e/zz-r25/d3-confirm.spec.ts:58:5 › main confirmations 1440 dark (13.6s)
+  ✓  3 [r25-default] › e2e/zz-r25/d3-confirm.spec.ts:58:5 › main confirmations 390 light (12.0s)
+  ✓  4 [r25-default] › e2e/zz-r25/d3-confirm.spec.ts:58:5 › main confirmations 390 dark (12.0s)
+
+  4 passed (52.1s)
+exit 0

@@ -1,0 +1,4 @@
+import { defineConfig } from "@playwright/test";
+import base from "./playwright.config";
+// The repository's web suite, with the container's Chromium; the review's own probe folder is kept out of its catch-all.
+export default defineConfig({ ...base, retries: 0, use: { ...base.use, launchOptions: { executablePath: "/opt/pw-browsers/chromium" } }, projects: base.projects!.map((p) => (p.name === "studio" ? { ...p, testIgnore: [...(p.testIgnore as string[]), "**/zz-r25/**"] } : p)) });

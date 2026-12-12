@@ -1,0 +1,1567 @@
+{
+ "version": "1.0",
+ "scheme": "light",
+ "theme": {
+  "mode": "light",
+  "tokens": {
+   "background": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "foreground": [
+    9,
+    9,
+    11,
+    1
+   ],
+   "card": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "primary": [
+    24,
+    24,
+    27,
+    1
+   ],
+   "primary-foreground": [
+    250,
+    250,
+    250,
+    1
+   ],
+   "secondary": [
+    244,
+    244,
+    245,
+    1
+   ],
+   "secondary-foreground": [
+    24,
+    24,
+    27,
+    1
+   ],
+   "destructive": [
+    231,
+    0,
+    11,
+    1
+   ],
+   "destructive-foreground": [
+    250,
+    250,
+    250,
+    1
+   ],
+   "accent": [
+    244,
+    244,
+    245,
+    1
+   ],
+   "accent-foreground": [
+    24,
+    24,
+    27,
+    1
+   ],
+   "input": [
+    228,
+    228,
+    231,
+    1
+   ],
+   "ring": [
+    159,
+    159,
+    169,
+    1
+   ],
+   "border": [
+    228,
+    228,
+    231,
+    1
+   ],
+   "muted-foreground": [
+    113,
+    113,
+    123,
+    1
+   ]
+  }
+ },
+ "rows": [
+  {
+   "example": "ex.delete-account-confirmation",
+   "offered": true,
+   "canvasText": "Delete account\nDelete your account?\n\nThis will permanently delete your account a",
+   "buttons": [
+    {
+     "index": 0,
+     "name": "Delete account",
+     "disabled": false,
+     "hasPopup": "dialog",
+     "role": null,
+     "inAlert": false,
+     "inDialog": false,
+     "wire": false,
+     "cls": "mb-3 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive-deep in-data-[mode=dark]:bg-destructive-soft in-data-[mode=dark]:hover:bg-destructive-softer h-9 px-4 py-2",
+     "bg": "oklch(0.577 0.245 27.325)",
+     "color": "oklch(0.985 0 0)",
+     "border": "0px solid oklch(0.985 0 0)",
+     "deco": "none",
+     "h": 36,
+     "w": 132.84,
+     "pad": "8px 16px 8px 16px",
+     "font": "14px/500",
+     "visible": true,
+     "painted": {
+      "fill": "#e7000b",
+      "ink": "#fafafa",
+      "edge": "#e7000b",
+      "surface": "#ffffff",
+      "contrast": 4.57,
+      "width": 132.84,
+      "height": 36,
+      "_rgb": {
+       "fill": [
+        231,
+        0,
+        11
+       ],
+       "text": [
+        250,
+        250,
+        250
+       ],
+       "edge": [
+        231,
+        0,
+        11
+       ],
+       "surface": [
+        255,
+        255,
+        255
+       ]
+      }
+     }
+    },
+    {
+     "index": 1,
+     "name": "Cancel",
+     "disabled": false,
+     "hasPopup": null,
+     "role": null,
+     "inAlert": true,
+     "inDialog": false,
+     "wire": false,
+     "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 border border-input bg-background text-foreground shadow-sm hover:bg-accent hover:text-accent-foreground in-data-[mode=dark]:bg-transparent h-9 px-4 py-2",
+     "bg": "oklch(1 0 0)",
+     "color": "oklch(0.141 0.005 285.823)",
+     "border": "1px solid oklch(0.92 0.004 286.32)",
+     "deco": "none",
+     "h": 36,
+     "w": 80.48,
+     "pad": "8px 16px 8px 16px",
+     "font": "14px/500",
+     "visible": true,
+     "painted": {
+      "fill": "#ffffff",
+      "ink": "#09090b",
+      "edge": "#f1f1f1",
+      "surface": "#ffffff",
+      "contrast": 19.9,
+      "width": 80.48,
+      "height": 36,
+      "_rgb": {
+       "fill": [
+        255,
+        255,
+        255
+       ],
+       "text": [
+        9,
+        9,
+        11
+       ],
+       "edge": [
+        241,
+        241,
+        241
+       ],
+       "surface": [
+        255,
+        255,
+        255
+       ]
+      }
+     }
+    },
+    {
+     "index": 2,
+     "name": "Delete account",
+     "disabled": false,
+     "hasPopup": null,
+     "role": null,
+     "inAlert": true,
+     "inDialog": false,
+     "wire": false,
+     "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive-deep in-data-[mode=dark]:bg-destructive-soft in-data-[mode=dark]:hover:bg-destructive-softer h-9 px-4 py-2",
+     "bg": "oklch(0.577 0.245 27.325)",
+     "color": "oklch(0.985 0 0)",
+     "border": "0px solid oklch(0.985 0 0)",
+     "deco": "none",
+     "h": 36,
+     "w": 132.84,
+     "pad": "8px 16px 8px 16px",
+     "font": "14px/500",
+     "visible": true,
+     "painted": {
+      "fill": "#e7000b",
+      "ink": "#fafafa",
+      "edge": "#e7000b",
+      "surface": "#f1f1f1",
+      "contrast": 4.57,
+      "width": 132.84,
+      "height": 36,
+      "_rgb": {
+       "fill": [
+        231,
+        0,
+        11
+       ],
+       "text": [
+        250,
+        250,
+        250
+       ],
+       "edge": [
+        231,
+        0,
+        11
+       ],
+       "surface": [
+        241,
+        241,
+        241
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "example": "ex.delete-project-confirmation",
+   "offered": true,
+   "canvasText": "Danger zone\nDeleting a project removes its environments, deploys, and logs for e",
+   "buttons": [
+    {
+     "index": 0,
+     "name": "Cancel",
+     "disabled": false,
+     "hasPopup": null,
+     "role": null,
+     "inAlert": false,
+     "inDialog": false,
+     "wire": false,
+     "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 border border-input bg-background text-foreground shadow-sm hover:bg-accent hover:text-accent-foreground in-data-[mode=dark]:bg-transparent h-9 px-4 py-2",
+     "bg": "oklch(1 0 0)",
+     "color": "oklch(0.141 0.005 285.823)",
+     "border": "1px solid oklch(0.92 0.004 286.32)",
+     "deco": "none",
+     "h": 36,
+     "w": 664,
+     "pad": "8px 16px 8px 16px",
+     "font": "14px/500",
+     "visible": true,
+     "painted": {
+      "fill": "#ffffff",
+      "ink": "#09090b",
+      "edge": "#e4e4e7",
+      "surface": "#ffffff",
+      "contrast": 19.9,
+      "width": 664,
+      "height": 36,
+      "_rgb": {
+       "fill": [
+        255,
+        255,
+        255
+       ],
+       "text": [
+        9,
+        9,
+        11
+       ],
+       "edge": [
+        228,
+        228,
+        231
+       ],
+       "surface": [
+        255,
+        255,
+        255
+       ]
+      }
+     }
+    },
+    {
+     "index": 1,
+     "name": "Delete project",
+     "disabled": false,
+     "hasPopup": "dialog",
+     "role": null,
+     "inAlert": false,
+     "inDialog": false,
+     "wire": false,
+     "cls": "mb-3 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive-deep in-data-[mode=dark]:bg-destructive-soft in-data-[mode=dark]:hover:bg-destructive-softer h-9 px-4 py-2",
+     "bg": "oklch(0.577 0.245 27.325)",
+     "color": "oklch(0.985 0 0)",
+     "border": "0px solid oklch(0.985 0 0)",
+     "deco": "none",
+     "h": 36,
+     "w": 664,
+     "pad": "8px 16px 8px 16px",
+     "font": "14px/500",
+     "visible": true,
+     "painted": {
+      "fill": "#e7000b",
+      "ink": "#fafafa",
+      "edge": "#e7000b",
+      "surface": "#ffffff",
+      "contrast": 4.57,
+      "width": 664,
+      "height": 36,
+      "_rgb": {
+       "fill": [
+        231,
+        0,
+        11
+       ],
+       "text": [
+        250,
+        250,
+        250
+       ],
+       "edge": [
+        231,
+        0,
+        11
+       ],
+       "surface": [
+        255,
+        255,
+        255
+       ]
+      }
+     }
+    },
+    {
+     "index": 2,
+     "name": "Keep project",
+     "disabled": false,
+     "hasPopup": null,
+     "role": null,
+     "inAlert": true,
+     "inDialog": false,
+     "wire": false,
+     "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 border border-input bg-background text-foreground shadow-sm hover:bg-accent hover:text-accent-foreground in-data-[mode=dark]:bg-transparent h-9 px-4 py-2",
+     "bg": "oklch(1 0 0)",
+     "color": "oklch(0.141 0.005 285.823)",
+     "border": "1px solid oklch(0.92 0.004 286.32)",
+     "deco": "none",
+     "h": 36,
+     "w": 118.77,
+     "pad": "8px 16px 8px 16px",
+     "font": "14px/500",
+     "visible": true,
+     "painted": {
+      "fill": "#ffffff",
+      "ink": "#09090b",
+      "edge": "#e4e4e7",
+      "surface": "#ffffff",
+      "contrast": 19.9,
+      "width": 118.77,
+      "height": 36,
+      "_rgb": {
+       "fill": [
+        255,
+        255,
+        255
+       ],
+       "text": [
+        9,
+        9,
+        11
+       ],
+       "edge": [
+        228,
+        228,
+        231
+       ],
+       "surface": [
+        255,
+        255,
+        255
+       ]
+      }
+     }
+    },
+    {
+     "index": 3,
+     "name": "Delete project and all data",
+     "disabled": false,
+     "hasPopup": null,
+     "role": null,
+     "inAlert": true,
+     "inDialog": false,
+     "wire": false,
+     "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive-deep in-data-[mode=dark]:bg-destructive-soft in-data-[mode=dark]:hover:bg-destructive-softer h-9 px-4 py-2",
+     "bg": "oklch(0.577 0.245 27.325)",
+     "color": "oklch(0.985 0 0)",
+     "border": "0px solid oklch(0.985 0 0)",
+     "deco": "none",
+     "h": 36,
+     "w": 206.14,
+     "pad": "8px 16px 8px 16px",
+     "font": "14px/500",
+     "visible": true,
+     "painted": {
+      "fill": "#e7000b",
+      "ink": "#fafafa",
+      "edge": "#e7000b",
+      "surface": "#f1f1f1",
+      "contrast": 4.57,
+      "width": 206.14,
+      "height": 36,
+      "_rgb": {
+       "fill": [
+        231,
+        0,
+        11
+       ],
+       "text": [
+        250,
+        250,
+        250
+       ],
+       "edge": [
+        231,
+        0,
+        11
+       ],
+       "surface": [
+        241,
+        241,
+        241
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "example": "ex.support-ticket-queue",
+   "offered": true,
+   "canvasText": "Ticket\tSubject\tStatus\tPriority\n#4812\tCannot export billing statement\tUrgent\tP1\n#",
+   "buttons": []
+  },
+  {
+   "example": "ex.workspace-members-directory",
+   "offered": true,
+   "refused": "Not emitted: component 'pagination' is a declared casualty (cannot-represent) of the 'shadcn/ui v3 — production A2UI catalog' profile and ca"
+  },
+  {
+   "example": "ex.expense-report-form",
+   "offered": true,
+   "canvasText": "Merchant\nUse the name printed on the receipt, not the parent company.\nAmount in ",
+   "buttons": [
+    {
+     "index": 0,
+     "name": "",
+     "disabled": false,
+     "hasPopup": null,
+     "role": "radio",
+     "inAlert": false,
+     "inDialog": false,
+     "wire": false,
+     "cls": "sf:aspect-square sf:h-4 sf:w-4 sf:shrink-0 sf:cursor-default sf:rounded-full sf:border sf:border-primary sf:text-primary sf:shadow sf:focus:outline-none sf:focus-visible:ring-1 sf:focus-visible:ring-ring sf:disabled:cursor-not-allowed sf:disabled:opacity-50",
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "oklch(0.21 0.006 285.885)",
+     "border": "1px solid oklch(0.21 0.006 285.885)",
+     "deco": "none",
+     "h": 16,
+     "w": 16,
+     "pad": "0px 0px 0px 0px",
+     "font": "14px/400",
+     "visible": true,
+     "painted": {
+      "fill": "#ffffff",
+      "ink": "#5e5e60",
+      "edge": "#18181b",
+      "surface": "#ffffff",
+      "contrast": 6.47,
+      "width": 16,
+      "height": 16,
+      "_rgb": {
+       "fill": [
+        255,
+        255,
+        255
+       ],
+       "text": [
+        94,
+        94,
+        96
+       ],
+       "edge": [
+        24,
+        24,
+        27
+       ],
+       "surface": [
+        255,
+        255,
+        255
+       ]
+      }
+     }
+    },
+    {
+     "index": 1,
+     "name": "",
+     "disabled": false,
+     "hasPopup": null,
+     "role": "radio",
+     "inAlert": false,
+     "inDialog": false,
+     "wire": false,
+     "cls": "sf:aspect-square sf:h-4 sf:w-4 sf:shrink-0 sf:cursor-default sf:rounded-full sf:border sf:border-primary sf:text-primary sf:shadow sf:focus:outline-none sf:focus-visible:ring-1 sf:focus-visible:ring-ring sf:disabled:cursor-not-allowed sf:disabled:opacity-50",
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "oklch(0.21 0.006 285.885)",
+     "border": "1px solid oklch(0.21 0.006 285.885)",
+     "deco": "none",
+     "h": 16,
+     "w": 16,
+     "pad": "0px 0px 0px 0px",
+     "font": "14px/400",
+     "visible": true,
+     "painted": {
+      "fill": "#ffffff",
+      "ink": "#5e5e60",
+      "edge": "#18181b",
+      "surface": "#ffffff",
+      "contrast": 6.47,
+      "width": 16,
+      "height": 16,
+      "_rgb": {
+       "fill": [
+        255,
+        255,
+        255
+       ],
+       "text": [
+        94,
+        94,
+        96
+       ],
+       "edge": [
+        24,
+        24,
+        27
+       ],
+       "surface": [
+        255,
+        255,
+        255
+       ]
+      }
+     }
+    },
+    {
+     "index": 2,
+     "name": "",
+     "disabled": false,
+     "hasPopup": null,
+     "role": "checkbox",
+     "inAlert": false,
+     "inDialog": false,
+     "wire": false,
+     "cls": "sf:peer sf:h-4 sf:w-4 sf:shrink-0 sf:cursor-default sf:rounded-sm sf:border sf:border-primary sf:shadow sf:focus-visible:outline-none sf:focus-visible:ring-1 sf:focus-visible:ring-ring sf:disabled:cursor-not-allowed sf:disabled:opacity-50",
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(17, 17, 17)",
+     "border": "1px solid oklch(0.21 0.006 285.885)",
+     "deco": "none",
+     "h": 16,
+     "w": 16,
+     "pad": "0px 0px 0px 0px",
+     "font": "14px/400",
+     "visible": true,
+     "painted": {
+      "fill": "#ffffff",
+      "ink": "#ffffff",
+      "edge": "#18181b",
+      "surface": "#ffffff",
+      "contrast": 1,
+      "width": 16,
+      "height": 16,
+      "_rgb": {
+       "fill": [
+        255,
+        255,
+        255
+       ],
+       "text": [
+        255,
+        255,
+        255
+       ],
+       "edge": [
+        24,
+        24,
+        27
+       ],
+       "surface": [
+        255,
+        255,
+        255
+       ]
+      }
+     }
+    },
+    {
+     "index": 3,
+     "name": "Save draft",
+     "disabled": false,
+     "hasPopup": null,
+     "role": null,
+     "inAlert": false,
+     "inDialog": false,
+     "wire": false,
+     "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 border border-input bg-background text-foreground shadow-sm hover:bg-accent hover:text-accent-foreground in-data-[mode=dark]:bg-transparent h-9 px-4 py-2",
+     "bg": "oklch(1 0 0)",
+     "color": "oklch(0.141 0.005 285.823)",
+     "border": "1px solid oklch(0.92 0.004 286.32)",
+     "deco": "none",
+     "h": 36,
+     "w": 463.02,
+     "pad": "8px 16px 8px 16px",
+     "font": "14px/500",
+     "visible": true,
+     "painted": {
+      "fill": "#ffffff",
+      "ink": "#09090b",
+      "edge": "#e4e4e7",
+      "surface": "#ffffff",
+      "contrast": 19.9,
+      "width": 463.02,
+      "height": 36,
+      "_rgb": {
+       "fill": [
+        255,
+        255,
+        255
+       ],
+       "text": [
+        9,
+        9,
+        11
+       ],
+       "edge": [
+        228,
+        228,
+        231
+       ],
+       "surface": [
+        255,
+        255,
+        255
+       ]
+      }
+     }
+    },
+    {
+     "index": 4,
+     "name": "Submit for approval",
+     "disabled": false,
+     "hasPopup": null,
+     "role": null,
+     "inAlert": false,
+     "inDialog": false,
+     "wire": false,
+     "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2",
+     "bg": "oklch(0.21 0.006 285.885)",
+     "color": "oklch(0.985 0 0)",
+     "border": "0px solid oklch(0.985 0 0)",
+     "deco": "none",
+     "h": 36,
+     "w": 463.02,
+     "pad": "8px 16px 8px 16px",
+     "font": "14px/500",
+     "visible": true,
+     "painted": {
+      "fill": "#18181b",
+      "ink": "#fafafa",
+      "edge": "#18181b",
+      "surface": "#ffffff",
+      "contrast": 16.97,
+      "width": 463.02,
+      "height": 36,
+      "_rgb": {
+       "fill": [
+        24,
+        24,
+        27
+       ],
+       "text": [
+        250,
+        250,
+        250
+       ],
+       "edge": [
+        24,
+        24,
+        27
+       ],
+       "surface": [
+        255,
+        255,
+        255
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "example": "ex.notification-preferences",
+   "offered": true,
+   "canvasText": "Notifications\nChanges are saved as you make them.\n\nEmail me when\n\nA ticket is as",
+   "buttons": [
+    {
+     "index": 0,
+     "name": "",
+     "disabled": false,
+     "hasPopup": null,
+     "role": "switch",
+     "inAlert": false,
+     "inDialog": false,
+     "wire": false,
+     "cls": "sf:peer sf:inline-flex sf:shrink-0 sf:cursor-default sf:items-center sf:rounded-full sf:border-2 sf:border-transparent sf:shadow-sm sf:transition-colors sf:focus-visible:outline-none sf:focus-visible:ring-2 sf:focus-visible:ring-ring sf:focus-visible:ring-offset-2 sf:focus-visible:ring-offset-background sf:disabled:cursor-not-allowed sf:disabled:opacity-50 sf:bg-primary sf:h-5 sf:w-9",
+     "bg": "oklch(0.21 0.006 285.885)",
+     "color": "oklch(0.141 0.005 285.823)",
+     "border": "2px solid rgba(0, 0, 0, 0)",
+     "deco": "none",
+     "h": 20,
+     "w": 36,
+     "pad": "0px 0px 0px 0px",
+     "font": "14px/400",
+     "visible": true,
+     "painted": {
+      "fill": "#18181b",
+      "ink": "#ffffff",
+      "edge": "#f7f7f7",
+      "surface": "#ffffff",
+      "contrast": 17.72,
+      "width": 36,
+      "height": 20,
+      "_rgb": {
+       "fill": [
+        24,
+        24,
+        27
+       ],
+       "text": [
+        255,
+        255,
+        255
+       ],
+       "edge": [
+        247,
+        247,
+        247
+       ],
+       "surface": [
+        255,
+        255,
+        255
+       ]
+      }
+     }
+    },
+    {
+     "index": 1,
+     "name": "",
+     "disabled": false,
+     "hasPopup": null,
+     "role": "switch",
+     "inAlert": false,
+     "inDialog": false,
+     "wire": false,
+     "cls": "sf:peer sf:inline-flex sf:shrink-0 sf:cursor-default sf:items-center sf:rounded-full sf:border-2 sf:border-transparent sf:shadow-sm sf:transition-colors sf:focus-visible:outline-none sf:focus-visible:ring-2 sf:focus-visible:ring-ring sf:focus-visible:ring-offset-2 sf:focus-visible:ring-offset-background sf:disabled:cursor-not-allowed sf:disabled:opacity-50 sf:bg-primary sf:h-5 sf:w-9",
+     "bg": "oklch(0.21 0.006 285.885)",
+     "color": "oklch(0.141 0.005 285.823)",
+     "border": "2px solid rgba(0, 0, 0, 0)",
+     "deco": "none",
+     "h": 20,
+     "w": 36,
+     "pad": "0px 0px 0px 0px",
+     "font": "14px/400",
+     "visible": true,
+     "painted": {
+      "fill": "#18181b",
+      "ink": "#ffffff",
+      "edge": "#f7f7f7",
+      "surface": "#ffffff",
+      "contrast": 17.72,
+      "width": 36,
+      "height": 20,
+      "_rgb": {
+       "fill": [
+        24,
+        24,
+        27
+       ],
+       "text": [
+        255,
+        255,
+        255
+       ],
+       "edge": [
+        247,
+        247,
+        247
+       ],
+       "surface": [
+        255,
+        255,
+        255
+       ]
+      }
+     }
+    },
+    {
+     "index": 2,
+     "name": "",
+     "disabled": false,
+     "hasPopup": null,
+     "role": "switch",
+     "inAlert": false,
+     "inDialog": false,
+     "wire": false,
+     "cls": "sf:peer sf:inline-flex sf:shrink-0 sf:cursor-default sf:items-center sf:rounded-full sf:border-2 sf:border-transparent sf:shadow-sm sf:transition-colors sf:focus-visible:outline-none sf:focus-visible:ring-2 sf:focus-visible:ring-ring sf:focus-visible:ring-offset-2 sf:focus-visible:ring-offset-background sf:disabled:cursor-not-allowed sf:disabled:opacity-50 sf:bg-input sf:h-5 sf:w-9",
+     "bg": "oklch(0.92 0.004 286.32)",
+     "color": "oklch(0.141 0.005 285.823)",
+     "border": "2px solid rgba(0, 0, 0, 0)",
+     "deco": "none",
+     "h": 20,
+     "w": 36,
+     "pad": "0px 0px 0px 0px",
+     "font": "14px/400",
+     "visible": true,
+     "painted": {
+      "fill": "#e4e4e7",
+      "ink": "#ffffff",
+      "edge": "#e6e6e8",
+      "surface": "#ffffff",
+      "contrast": 1.27,
+      "width": 36,
+      "height": 20,
+      "_rgb": {
+       "fill": [
+        228,
+        228,
+        231
+       ],
+       "text": [
+        255,
+        255,
+        255
+       ],
+       "edge": [
+        230,
+        230,
+        232
+       ],
+       "surface": [
+        255,
+        255,
+        255
+       ]
+      }
+     }
+    },
+    {
+     "index": 3,
+     "name": "",
+     "disabled": false,
+     "hasPopup": null,
+     "role": "radio",
+     "inAlert": false,
+     "inDialog": false,
+     "wire": false,
+     "cls": "sf:aspect-square sf:h-4 sf:w-4 sf:shrink-0 sf:cursor-default sf:rounded-full sf:border sf:border-primary sf:text-primary sf:shadow sf:focus:outline-none sf:focus-visible:ring-1 sf:focus-visible:ring-ring sf:disabled:cursor-not-allowed sf:disabled:opacity-50",
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "oklch(0.21 0.006 285.885)",
+     "border": "1px solid oklch(0.21 0.006 285.885)",
+     "deco": "none",
+     "h": 16,
+     "w": 16,
+     "pad": "0px 0px 0px 0px",
+     "font": "14px/400",
+     "visible": true,
+     "painted": {
+      "fill": "#ffffff",
+      "ink": "#fefefe",
+      "edge": "#eeeeee",
+      "surface": "#ffffff",
+      "contrast": 1.01,
+      "width": 16,
+      "height": 16,
+      "_rgb": {
+       "fill": [
+        255,
+        255,
+        255
+       ],
+       "text": [
+        254,
+        254,
+        254
+       ],
+       "edge": [
+        238,
+        238,
+        238
+       ],
+       "surface": [
+        255,
+        255,
+        255
+       ]
+      }
+     }
+    },
+    {
+     "index": 4,
+     "name": "",
+     "disabled": false,
+     "hasPopup": null,
+     "role": "radio",
+     "inAlert": false,
+     "inDialog": false,
+     "wire": false,
+     "cls": "sf:aspect-square sf:h-4 sf:w-4 sf:shrink-0 sf:cursor-default sf:rounded-full sf:border sf:border-primary sf:text-primary sf:shadow sf:focus:outline-none sf:focus-visible:ring-1 sf:focus-visible:ring-ring sf:disabled:cursor-not-allowed sf:disabled:opacity-50",
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "oklch(0.21 0.006 285.885)",
+     "border": "1px solid oklch(0.21 0.006 285.885)",
+     "deco": "none",
+     "h": 16,
+     "w": 16,
+     "pad": "0px 0px 0px 0px",
+     "font": "14px/400",
+     "visible": true,
+     "painted": {
+      "fill": "#ffffff",
+      "ink": "#fefefe",
+      "edge": "#eeeeee",
+      "surface": "#ffffff",
+      "contrast": 1.01,
+      "width": 16,
+      "height": 16,
+      "_rgb": {
+       "fill": [
+        255,
+        255,
+        255
+       ],
+       "text": [
+        254,
+        254,
+        254
+       ],
+       "edge": [
+        238,
+        238,
+        238
+       ],
+       "surface": [
+        255,
+        255,
+        255
+       ]
+      }
+     }
+    },
+    {
+     "index": 5,
+     "name": "",
+     "disabled": false,
+     "hasPopup": null,
+     "role": "radio",
+     "inAlert": false,
+     "inDialog": false,
+     "wire": false,
+     "cls": "sf:aspect-square sf:h-4 sf:w-4 sf:shrink-0 sf:cursor-default sf:rounded-full sf:border sf:border-primary sf:text-primary sf:shadow sf:focus:outline-none sf:focus-visible:ring-1 sf:focus-visible:ring-ring sf:disabled:cursor-not-allowed sf:disabled:opacity-50",
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "oklch(0.21 0.006 285.885)",
+     "border": "1px solid oklch(0.21 0.006 285.885)",
+     "deco": "none",
+     "h": 16,
+     "w": 16,
+     "pad": "0px 0px 0px 0px",
+     "font": "14px/400",
+     "visible": true,
+     "painted": {
+      "fill": "#ffffff",
+      "ink": "#fefefe",
+      "edge": "#eeeeee",
+      "surface": "#ffffff",
+      "contrast": 1.01,
+      "width": 16,
+      "height": 16,
+      "_rgb": {
+       "fill": [
+        255,
+        255,
+        255
+       ],
+       "text": [
+        254,
+        254,
+        254
+       ],
+       "edge": [
+        238,
+        238,
+        238
+       ],
+       "surface": [
+        255,
+        255,
+        255
+       ]
+      }
+     }
+    },
+    {
+     "index": 6,
+     "name": "Restore defaults",
+     "disabled": false,
+     "hasPopup": null,
+     "role": null,
+     "inAlert": false,
+     "inDialog": false,
+     "wire": false,
+     "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 border border-input bg-background text-foreground shadow-sm hover:bg-accent hover:text-accent-foreground in-data-[mode=dark]:bg-transparent h-9 px-4 py-2",
+     "bg": "oklch(1 0 0)",
+     "color": "oklch(0.141 0.005 285.823)",
+     "border": "1px solid oklch(0.92 0.004 286.32)",
+     "deco": "none",
+     "h": 36,
+     "w": 278.08,
+     "pad": "8px 16px 8px 16px",
+     "font": "14px/500",
+     "visible": true,
+     "painted": {
+      "fill": "#ffffff",
+      "ink": "#09090b",
+      "edge": "#e4e4e7",
+      "surface": "#ffffff",
+      "contrast": 19.9,
+      "width": 278.08,
+      "height": 36,
+      "_rgb": {
+       "fill": [
+        255,
+        255,
+        255
+       ],
+       "text": [
+        9,
+        9,
+        11
+       ],
+       "edge": [
+        228,
+        228,
+        231
+       ],
+       "surface": [
+        255,
+        255,
+        255
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "example": "ex.order-detail-summary",
+   "offered": true,
+   "canvasText": "AVATAR\nAO\nOrder #10482\nAmara Okafor · placed 14 March 2026 · paid by Visa ending",
+   "buttons": [
+    {
+     "index": 0,
+     "name": "Download invoice",
+     "disabled": false,
+     "hasPopup": null,
+     "role": null,
+     "inAlert": false,
+     "inDialog": false,
+     "wire": false,
+     "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 border border-input bg-background text-foreground shadow-sm hover:bg-accent hover:text-accent-foreground in-data-[mode=dark]:bg-transparent h-9 px-4 py-2",
+     "bg": "oklch(1 0 0)",
+     "color": "oklch(0.141 0.005 285.823)",
+     "border": "1px solid oklch(0.92 0.004 286.32)",
+     "deco": "none",
+     "h": 36,
+     "w": 664,
+     "pad": "8px 16px 8px 16px",
+     "font": "14px/500",
+     "visible": true,
+     "painted": {
+      "fill": "#ffffff",
+      "ink": "#09090b",
+      "edge": "#e4e4e7",
+      "surface": "#ffffff",
+      "contrast": 19.9,
+      "width": 664,
+      "height": 36,
+      "_rgb": {
+       "fill": [
+        255,
+        255,
+        255
+       ],
+       "text": [
+        9,
+        9,
+        11
+       ],
+       "edge": [
+        228,
+        228,
+        231
+       ],
+       "surface": [
+        255,
+        255,
+        255
+       ]
+      }
+     }
+    },
+    {
+     "index": 1,
+     "name": "Start a return",
+     "disabled": false,
+     "hasPopup": null,
+     "role": null,
+     "inAlert": false,
+     "inDialog": false,
+     "wire": false,
+     "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80 h-9 px-4 py-2",
+     "bg": "oklch(0.967 0.001 286.375)",
+     "color": "oklch(0.21 0.006 285.885)",
+     "border": "0px solid oklch(0.21 0.006 285.885)",
+     "deco": "none",
+     "h": 36,
+     "w": 664,
+     "pad": "8px 16px 8px 16px",
+     "font": "14px/500",
+     "visible": true,
+     "painted": {
+      "fill": "#f4f4f5",
+      "ink": "#18181b",
+      "edge": "#f4f4f5",
+      "surface": "#ffffff",
+      "contrast": 16.12,
+      "width": 664,
+      "height": 36,
+      "_rgb": {
+       "fill": [
+        244,
+        244,
+        245
+       ],
+       "text": [
+        24,
+        24,
+        27
+       ],
+       "edge": [
+        244,
+        244,
+        245
+       ],
+       "surface": [
+        255,
+        255,
+        255
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "example": "ex.invite-teammates-dialog",
+   "offered": true,
+   "canvasText": "Invite people\nInvite people to Northwind\n\nEach person receives an email invitati",
+   "buttons": [
+    {
+     "index": 0,
+     "name": "Invite people",
+     "disabled": false,
+     "hasPopup": "dialog",
+     "role": null,
+     "inAlert": false,
+     "inDialog": false,
+     "wire": false,
+     "cls": "mb-3 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2",
+     "bg": "oklch(0.21 0.006 285.885)",
+     "color": "oklch(0.985 0 0)",
+     "border": "0px solid oklch(0.985 0 0)",
+     "deco": "none",
+     "h": 36,
+     "w": 117.92,
+     "pad": "8px 16px 8px 16px",
+     "font": "14px/500",
+     "visible": true,
+     "painted": {
+      "fill": "#18181b",
+      "ink": "#fafafa",
+      "edge": "#18181b",
+      "surface": "#ffffff",
+      "contrast": 16.97,
+      "width": 117.92,
+      "height": 36,
+      "_rgb": {
+       "fill": [
+        24,
+        24,
+        27
+       ],
+       "text": [
+        250,
+        250,
+        250
+       ],
+       "edge": [
+        24,
+        24,
+        27
+       ],
+       "surface": [
+        255,
+        255,
+        255
+       ]
+      }
+     }
+    },
+    {
+     "index": 1,
+     "name": "Cancel",
+     "disabled": false,
+     "hasPopup": null,
+     "role": null,
+     "inAlert": false,
+     "inDialog": true,
+     "wire": false,
+     "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 border border-input bg-background text-foreground shadow-sm hover:bg-accent hover:text-accent-foreground in-data-[mode=dark]:bg-transparent h-9 px-4 py-2",
+     "bg": "oklch(1 0 0)",
+     "color": "oklch(0.141 0.005 285.823)",
+     "border": "1px solid oklch(0.92 0.004 286.32)",
+     "deco": "none",
+     "h": 36,
+     "w": 80.48,
+     "pad": "8px 16px 8px 16px",
+     "font": "14px/500",
+     "visible": true,
+     "painted": {
+      "fill": "#ffffff",
+      "ink": "#09090b",
+      "edge": "#e4e4e7",
+      "surface": "#ffffff",
+      "contrast": 19.9,
+      "width": 80.48,
+      "height": 36,
+      "_rgb": {
+       "fill": [
+        255,
+        255,
+        255
+       ],
+       "text": [
+        9,
+        9,
+        11
+       ],
+       "edge": [
+        228,
+        228,
+        231
+       ],
+       "surface": [
+        255,
+        255,
+        255
+       ]
+      }
+     }
+    },
+    {
+     "index": 2,
+     "name": "Send invitations",
+     "disabled": false,
+     "hasPopup": null,
+     "role": null,
+     "inAlert": false,
+     "inDialog": true,
+     "wire": false,
+     "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2",
+     "bg": "oklch(0.21 0.006 285.885)",
+     "color": "oklch(0.985 0 0)",
+     "border": "0px solid oklch(0.985 0 0)",
+     "deco": "none",
+     "h": 36,
+     "w": 138.88,
+     "pad": "8px 16px 8px 16px",
+     "font": "14px/500",
+     "visible": true,
+     "painted": {
+      "fill": "#18181b",
+      "ink": "#fafafa",
+      "edge": "#18181b",
+      "surface": "#f1f1f1",
+      "contrast": 16.97,
+      "width": 138.88,
+      "height": 36,
+      "_rgb": {
+       "fill": [
+        24,
+        24,
+        27
+       ],
+       "text": [
+        250,
+        250,
+        250
+       ],
+       "edge": [
+        24,
+        24,
+        27
+       ],
+       "surface": [
+        241,
+        241,
+        241
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "example": "ex.project-workspace-panels",
+   "offered": true,
+   "canvasText": "TABS\nOverview\nActivity\nAccess",
+   "buttons": []
+  },
+  {
+   "example": "ex.docs-article-trail",
+   "offered": true,
+   "refused": "Not emitted: component 'breadcrumb' is a declared casualty (cannot-represent) of the 'shadcn/ui v3 — production A2UI catalog' profile and ca"
+  },
+  {
+   "example": "ex.usage-help-affordances",
+   "offered": true,
+   "refused": "Not emitted: component 'tooltip' is a declared casualty (cannot-represent) of the 'shadcn/ui v3 — production A2UI catalog' profile and canno"
+  },
+  {
+   "example": "ex.customer-context-sheet",
+   "offered": true,
+   "canvasText": "SHEET\nAmara Okafor\nScale plan · customer since March 2023 · 14 tickets, 2 open\nC",
+   "buttons": [
+    {
+     "index": 0,
+     "name": "Open full profile",
+     "disabled": false,
+     "hasPopup": null,
+     "role": null,
+     "inAlert": false,
+     "inDialog": false,
+     "wire": true,
+     "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80 h-9 px-4 py-2",
+     "bg": "oklch(0.967 0.001 286.375)",
+     "color": "oklch(0.21 0.006 285.885)",
+     "border": "0px solid oklch(0.21 0.006 285.885)",
+     "deco": "none",
+     "h": 36,
+     "w": 174.81,
+     "pad": "8px 16px 8px 16px",
+     "font": "14px/500",
+     "visible": true,
+     "painted": {
+      "fill": "#f4f4f5",
+      "ink": "#18181b",
+      "edge": "#f4f4f5",
+      "surface": "#ffffff",
+      "contrast": 16.12,
+      "width": 174.81,
+      "height": 36,
+      "_rgb": {
+       "fill": [
+        244,
+        244,
+        245
+       ],
+       "text": [
+        24,
+        24,
+        27
+       ],
+       "edge": [
+        244,
+        244,
+        245
+       ],
+       "surface": [
+        255,
+        255,
+        255
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "example": "ex.import-run-status",
+   "offered": true,
+   "canvasText": "Customer import\nBatch 3311 · started 09:42 · source northwind-crm.csv\nNeeds atte",
+   "buttons": [
+    {
+     "index": 0,
+     "name": "Pause import",
+     "disabled": false,
+     "hasPopup": null,
+     "role": null,
+     "inAlert": false,
+     "inDialog": false,
+     "wire": false,
+     "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 border border-input bg-background text-foreground shadow-sm hover:bg-accent hover:text-accent-foreground in-data-[mode=dark]:bg-transparent h-9 px-4 py-2",
+     "bg": "oklch(1 0 0)",
+     "color": "oklch(0.141 0.005 285.823)",
+     "border": "1px solid oklch(0.92 0.004 286.32)",
+     "deco": "none",
+     "h": 36,
+     "w": 664,
+     "pad": "8px 16px 8px 16px",
+     "font": "14px/500",
+     "visible": true,
+     "painted": {
+      "fill": "#ffffff",
+      "ink": "#09090b",
+      "edge": "#e4e4e7",
+      "surface": "#ffffff",
+      "contrast": 19.9,
+      "width": 664,
+      "height": 36,
+      "_rgb": {
+       "fill": [
+        255,
+        255,
+        255
+       ],
+       "text": [
+        9,
+        9,
+        11
+       ],
+       "edge": [
+        228,
+        228,
+        231
+       ],
+       "surface": [
+        255,
+        255,
+        255
+       ]
+      }
+     }
+    },
+    {
+     "index": 1,
+     "name": "Retry rejected rows",
+     "disabled": false,
+     "hasPopup": null,
+     "role": null,
+     "inAlert": false,
+     "inDialog": false,
+     "wire": false,
+     "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2",
+     "bg": "oklch(0.21 0.006 285.885)",
+     "color": "oklch(0.985 0 0)",
+     "border": "0px solid oklch(0.985 0 0)",
+     "deco": "none",
+     "h": 36,
+     "w": 664,
+     "pad": "8px 16px 8px 16px",
+     "font": "14px/500",
+     "visible": true,
+     "painted": {
+      "fill": "#18181b",
+      "ink": "#fafafa",
+      "edge": "#18181b",
+      "surface": "#ffffff",
+      "contrast": 16.97,
+      "width": 664,
+      "height": 36,
+      "_rgb": {
+       "fill": [
+        24,
+        24,
+        27
+       ],
+       "text": [
+        250,
+        250,
+        250
+       ],
+       "edge": [
+        24,
+        24,
+        27
+       ],
+       "surface": [
+        255,
+        255,
+        255
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "example": "ex.orders-table-loading",
+   "offered": true,
+   "canvasText": "Orders\nThe 50 most recent orders\nOrder\tCustomer\tStatus\tTotal\n\t\t\t\n\t\t\t\n\t\t\t",
+   "buttons": []
+  }
+ ]
+}

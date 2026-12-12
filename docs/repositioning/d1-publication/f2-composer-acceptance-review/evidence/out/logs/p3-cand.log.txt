@@ -1,0 +1,8 @@
+
+Running 2 tests using 2 workers
+
+  -  2 [r25-1.0] › e2e/zz-r25/p3-artboard-keyboard.spec.ts:15:1 › cand artboard keyboard 390
+  ✓  1 [r25-0.9.1] › e2e/zz-r25/p3-artboard-keyboard.spec.ts:15:1 › cand artboard keyboard 390 (6.5s)
+
+  1 skipped
+  1 passed (7.4s)

@@ -1,0 +1,10 @@
+
+Running 4 tests using 2 workers
+
+  ✓  2 [r25-0.9.1] › e2e/zz-r25/p1-table.spec.ts:15:3 › button table, dark (10.8s)
+  ✓  1 [r25-1.0] › e2e/zz-r25/p1-table.spec.ts:15:3 › button table, dark (10.8s)
+  ✓  3 [r25-0.9.1] › e2e/zz-r25/p1-table.spec.ts:15:3 › button table, light (11.6s)
+  ✓  4 [r25-1.0] › e2e/zz-r25/p1-table.spec.ts:15:3 › button table, light (11.6s)
+
+  4 passed (27.3s)
+exit 0
