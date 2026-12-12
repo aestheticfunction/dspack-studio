@@ -21,7 +21,7 @@ Each line was checked for this plan, not carried over from F2.md.
 | Installed emitter | `@aestheticfunction/dspack-emit` 0.9.0. Its repository is `aestheticfunction/dspack-emit`, a sibling of this one |
 | Packages on `^0.9.0` | Six: `apps/agent`, `apps/composer`, `composer-core`, `contracts`, `shadcn-form-renderers`, `shadcn-renderers`. `block-bench` is on `^0.7.0` (F2-T5 keeps it there) |
 | The authority's pin | `TOOLCHAIN = { lint: "0.5.0", emit: "0.9.0" }` in `apps/authority/src/engine.ts`. `apps/authority/test/boundaries.test.ts` holds it equal to the installed versions. `prepared-gates.lock.json` records the toolchain `{ lint 0.5.0, emit 0.9.0, runtime r1a-3 }` in its inputs |
-| The shadcn/ui contract | `packages/contracts/shadcn-v3.dspack.json`, "shadcn/ui" 3.2.0, 14 examples. `alert-dialog-action` declares no properties, and its description still says "confirms the destructive action". `tabs-list` declares `variant`, so a sub-component property has precedent |
+| The shadcn/ui contract | `packages/contracts/shadcn-v3.dspack.json`, "shadcn/ui" 3.2.0, 14 examples. `alert-dialog-action` declares no properties, and its description still says "confirms the destructive action". `tabs-list` declares `variant`, so a sub-component property has precedent. *(Corrected at A2-0's integration: the declaration has precedent, but no surface can use it; lint refuses it, section 10)* |
 | The profile | `shadcn-v3.profile.json`, profile version 2. `Button.variant` has `targetEnum ["default", "primary", "borderless"]`; six source values map onto three |
 | The renderers | `ButtonRender` draws `default` as outline and `borderless` as ghost. `AlertDialogRender` draws `actionVariant`, then primary. Its focus is `focus-visible:ring-1`. C5c-0 has not consolidated the renderer packages, so F2 is written against `packages/shadcn-renderers` as it is |
 | What the Design system page says | shadcn/ui Button: "6 variants, 3 treatments" (Default; Destructive, Outline, Secondary; Ghost, Link), asserted by `e2e/composer-v6c.spec.ts`. shadcn/ui Badge: four variants drawn as one |
@@ -205,10 +205,11 @@ is changed.
 | # | Authorization | Status |
 |---|---|---|
 | F2-T1, T4, T5, T6 | The design | Approved (FR-4) |
-| — | F2's implementation in this repository | After A1's acceptance; A1 accepted and merged (`7c57bcd`), F2 not yet authorized |
-| F2-T2 | The emitter release in `aestheticfunction/dspack-emit` | After A1's acceptance |
-| F2-T3 | The authority's toolchain pin moving with `composer-core` | After A1's acceptance, named explicitly |
-| **F2-B** | The Badge correction as its own PR, A2-0, before F2 | **Authorized** at A1's integration; A2-0 built on its own draft PR, awaiting acceptance |
+| — | F2's implementation in this repository | **Authorized** at A2-0's integration; **stopped** at section 10's stop condition |
+| F2-T2 | The emitter release in `aestheticfunction/dspack-emit` | **Authorized**, release candidate first, then targeted independent acceptance before publishing; stopped with F2 |
+| F2-T3 | The authority's toolchain pin moving with `composer-core` | **Authorized**, in F2's PR after the emitter is published |
+| **F2-B** | The Badge correction as its own PR, A2-0, before F2 | **Done**: merged (`07b6cdf`) and closed |
+| **F2-L** | Where a confirm's emphasis is declared, now that lint refuses sub-component properties (section 10) | **Needed now** |
 
 ## 9. Not in F2
 
@@ -217,3 +218,82 @@ is changed.
 - Catalog expansion, including Astryx Dialog's Standard and Fullscreen reference specimens and native Tabs.
 - Any change to Astryx's contract, profile or renderers.
 - Any server approval, publication or authority deployment.
+
+## 10. Stopped: lint refuses a property on a sub-component
+
+F2 was authorized at A2-0's integration (F2-T2 and F2-T3 included). Its emitter work reached the release-candidate
+checkpoint and then **met the second stop condition in section 4: lint refuses `alert-dialog-action`'s new property.**
+Nothing is published, tagged or merged, the emitter's PR is not opened, and nothing in this repository changed
+because of it.
+
+**What was built first.** On `aestheticfunction/dspack-emit`, branch `claude/f2-button-emphasis` (pushed; no PR,
+which is why no CI ran), from main `86b55d5` (0.9.0):
+
+| Commit | What |
+|---|---|
+| `c03c2ca` | E1 to E7's tests, written first: 21 of 24 failed against 0.9.0 (the three that passed are the E6 misspelling control and both E7 locks) |
+| `3ade4f8` | E1 to E5: property reads, value maps, closed vocabularies, report honesty for routed properties |
+| `e18c86c` | 0.10.0 as a release candidate: docs, changelog and version; no dependency change |
+
+On that branch: the emitter's 414 tests pass, types check, both A2UI versions validate, the json-render, sync and pack
+checks pass, and the packaged pair emits byte-identical catalogs, messages and reports with 0.9.0 and the candidate.
+E7's eight digests of Composer's production shadcn/ui profile are locked and unchanged.
+
+**The finding** ([evidence/lint-sub-component-props.txt](evidence/lint-sub-component-props.txt), with its script).
+Under the authority's lint, dspack-gen 0.5.0, gate S2 refuses **any** property on **any** sub-component:
+"sub-component 'alert-dialog-action' does not declare props in this contract", even with F2's contract, which
+declares it. Both delete confirmations pass S2 today and fail it with `variant: "destructive"` on their action.
+
+- **It is not an old-version gap.** dspack-gen 0.6.0 and 0.7.0, the latest published, have the same rule.
+- **It is the toolchain's design, not an oversight.** dspack-gen's generation schema, the grammar models are held to,
+  gives every sub-component no properties at all (`branch(sub.id, null, …)`), and lint matches it. Composer's own
+  Astryx contract records the same rule: "sub-components carry no props under grammar-constrained generation". A
+  model could never state a confirm's variant on `alert-dialog-action`, even if lint allowed it.
+- **Section 1's precedent was wrong.** `tabs-list` does declare `variant`, but no example uses it, and a surface that
+  does fails S2 the same way (the evidence's control). The declaration exists; the toolchain does not let a surface use
+  it. F2.md section 3.1 said lint "must accept the new sub-component property, as it does `tabs-list`'s. Confirm by
+  running it, before the release is cut." Running it is what found this.
+
+**What still holds.**
+- **E2 to E7 are unaffected.** A trigger's emphasis is read from the `button` inside `alert-dialog-trigger` or
+  `dialog-trigger`. `button` is a component, so its `variant` is in the grammar and checked by lint today. All five
+  unfaithful buttons in F2's scope (below) are `button` components, inside a trigger or on their own, so the stop
+  condition blocks none of them; it blocks only a confirm's declared emphasis.
+- **The prepared gates' digest.** It is a hash of the Astryx artifact alone (catalogs, companions, gates and
+  validators). Neither the emitter's nor lint's version enters it; they enter only the lock's `inputs.toolchain`. So
+  any option below keeps the artifact digest, as section 4 planned. Each still changes `toolchainSha256`.
+- **The button table**, re-measured on `07b6cdf` ([evidence/button-table-07b6cdf.txt](evidence/button-table-07b6cdf.txt)):
+  per A2UI version, five buttons unfaithful in F2's scope (both delete triggers, "Start a return", the Invite people
+  trigger, "Open full profile"), two outside it (the Sheet trigger, the Alert's action), the same at both versions.
+  Both confirm actions are faithful **today**: the source gives the action no variant, and shadcn/ui draws that as its
+  default. A destructive confirm is F2-T1's design decision, which the examples must state.
+- **Upstream, AlertDialogAction takes no `variant`.** shadcn/ui 3.2.0's `AlertDialogAction` is
+  `<AlertDialogPrimitive.Action className={cn(buttonVariants(), className)} …>`: its treatment comes through
+  `className={buttonVariants({ variant })}`. Whatever carries the declaration must describe it that way.
+
+**Options for the owner** (decision F2-L):
+
+| | Where the confirm's emphasis is declared | Emitter candidate | Toolchain | Truthful to shadcn/ui |
+|---|---|---|---|---|
+| **L1** (recommended) | A property on the compound, `alert-dialog`, for example `actionVariant`, described as how shadcn/ui applies it (`className={buttonVariants({ variant })}` on `AlertDialogAction`), with an `x-drift` note as Astryx's data-properties already carry | E1 dropped; E3/E4's value map and default extended from property reads to `self.props` reads. E2, E5, E6, E7 unchanged | **No dspack-gen change**: the compound's property is in the grammar and lint checks its six values | Yes, with the drift stated, as the contract already does elsewhere |
+| L2 | On `alert-dialog-action`, as planned | As built | **A dspack-gen release**: lint and the generation grammar admitting declared sub-component properties, for every contract; a second toolchain change (lint) alongside the emitter's | Yes |
+| L3 | Not declared yet: F2 ships six variants and trigger emphasis; confirms stay as the source draws them (primary) | E1 dropped; the rest as built | No change | Yes |
+| L4 | Inside the action, as a nested `button` (`asChild`) | As built (E2 reads it) | No change | **No**: `AlertDialogAction` would merge `buttonVariants()` with the Button's own classes, and the contract says the action takes text |
+
+**Recommendation: L1.** It keeps F2-T1's explicitly declared destructive confirms, lets a model state them (L2 needs
+a grammar change to do that), needs no new dspack-gen release, and is honest about shadcn/ui's API. It changes F2.md
+section 3.1's placement and the release candidate (E1 out, E3/E4 widened), so the candidate's checks and its tests
+are redone before the reviewer sees it.
+
+**Not yet done, held for the decision:** the packed candidate installed in a scratch copy of this repository, its
+byte-identity for the Astryx and older shadcn contracts at both versions, and the lock rebuilt with the new emitter
+version. They test the candidate, and the decision changes it.
+
+**Acceptance criteria F2 adds at the owner's direction**, beside F2.md section 7's tests (whose item 8 already asks
+for 4.5:1 text and a 3:1 focus ring for all six treatments on a light and a dark canvas):
+- **The destructive Button's text contrast** in both appearances and over the supported backgrounds (page, card,
+  dialog). Unsoftened, dark `--destructive` under white text is 2.77:1 (A2-0's measurement); F2's destructive
+  treatment must reach 4.5:1, as A2-0's Badge does with its softened fill.
+- Six visibly distinct treatments; trigger and confirm emphasis; focus visibility and target size; both A2UI versions;
+  stored-message compatibility; A1's provenance and model-context behaviour when the two delete examples change; the
+  exact approval and toolchain transition, never carrying approval across a changed identity.

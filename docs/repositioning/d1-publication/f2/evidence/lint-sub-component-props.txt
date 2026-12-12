@@ -1,0 +1,11 @@
+Output of lint-sub-component-props.mjs, run from apps/authority at main 07b6cdf with the authority's pinned
+dspack-gen 0.5.0. The same rule is in dspack-gen 0.6.0 (installed for another package) and in 0.7.0, the latest
+published (fetched with npm pack, read, not installed): core/lint/vocabulary.js refuses any property on any
+sub-component, and core/generation-schema.js gives every sub-component no props branch (branch(sub.id, null, ...)).
+
+ex.delete-project-confirmation, unchanged, today's contract: S2 PASS
+ex.delete-project-confirmation, action variant "destructive", F2's contract: S2 FAIL ($.root.children[2].children[1].children[1].children[1].children[1]: sub-component 'alert-dialog-action' does not declare props in this contract)
+ex.delete-account-confirmation, unchanged, today's contract: S2 PASS
+ex.delete-account-confirmation, action variant "destructive", F2's contract: S2 FAIL ($.root.children[0].children[1].children[2].children[1]: sub-component 'alert-dialog-action' does not declare props in this contract)
+ex.project-workspace-panels, unchanged: S2 PASS
+ex.project-workspace-panels, tabs-list with its declared variant "default": S2 FAIL ($.root.children[0]: sub-component 'tabs-list' does not declare props in this contract)

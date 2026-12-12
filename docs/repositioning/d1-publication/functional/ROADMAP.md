@@ -2,8 +2,9 @@
 
 **The authoritative roadmap.** Written at the V6 closure (`main` at `e3160cf`) and **adopted by the owner at the
 functional planning checkpoint (`cbe32c7`)**, with decisions FR-1 to FR-6 approved (section 7.1). Each step still
-begins only with its own authorization. **A1 is accepted, merged (`7c57bcd`) and closed** (section 7.6); the Badge
-correction, A2-0, is the step authorized now.
+begins only with its own authorization. **A1 is accepted, merged (`7c57bcd`) and closed** (section 7.6). **A2-0, the
+Badge correction, is accepted, merged (`07b6cdf`) and closed** (section 7.7). **F2 is authorized and stopped** at one of
+its own stop conditions, waiting on the owner's decision F2-L (section 7.7).
 
 This page **replaces** the two earlier versions of the roadmap:
 
@@ -38,8 +39,8 @@ The owner's direction for this page:
 |---|---|---|
 | **The visual programme, V1 to V6** | **Closed.** V6 merged at `e3160cf` and verified in production | [../v6/V6-CLOSURE.md](../v6/V6-CLOSURE.md) |
 | Rendering fidelity so far | The layer order (#173), F1's containment (#177) and the dialog drawing (#178) are in production. V6 closed with today's shadcn/ui buttons, because F2 was not run beside it | [../f2/F2.md](../f2/F2.md), section 9 |
-| **F2**, button emphasis | Design approved (F2-T1, T4, T5, T6); implementation plan accepted in direction. **Implementation, emitter release and the authority's pin need their own authorization.** Changes production | [../f2/F2.md](../f2/F2.md), [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md) |
-| **The Badge correction**, A2-0 | **Authorized** at A1's integration; its own production PR, before F2 and separate from it | [../badge-rendering/BADGE.md](../badge-rendering/BADGE.md) |
+| **F2**, button emphasis | **Authorized** at A2-0's integration, with F2-T2 (the emitter's release work) and F2-T3 (the authority's pin). **Stopped** before the release candidate's review: lint refuses a property on a sub-component, so the confirm's emphasis cannot be declared where planned (decision F2-L). Nothing published. Changes production | [../f2/F2.md](../f2/F2.md), [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), section 10 |
+| **The Badge correction**, A2-0 | **Closed.** Accepted and merged at `07b6cdf` (aestheticfunction/dspack-studio#187), verified on `main` and in production | [../badge-rendering/BADGE.md](../badge-rendering/BADGE.md), section 9 |
 | **Structured provenance** (`x-source`), A1 | **Closed.** Accepted in full and merged at `7c57bcd` (aestheticfunction/dspack-studio#186), verified on `main` and in production | [A1.md](A1.md), section 16 |
 | **The conversion** | **Accepted as rules**, with the V5 review's seven amendments. Not built | [../v5/CONVERSION.md](../v5/CONVERSION.md) |
 | **An own project's Playground and Agents** | **A product requirement** from this checkpoint; assessed now | [PROJECT-AGENTS.md](PROJECT-AGENTS.md) |
@@ -77,7 +78,7 @@ Three things the earlier roadmap did not account for. Each was read in the code 
 | # | Step | What it delivers | Depends on | Production | Planned in |
 |---|---|---|---|---|---|
 | **A1** | **Structured provenance** · **closed** (`7c57bcd`) | `x-source` on example entries: copies and kept replays told apart, the source kept through every writer, unchanged copies not sent twice as model context | Nothing new | **Yes, small**: shared `composer-core` and the agent change what a kept replay stores; nothing visible changes in the default build (decision SP-1), apart from problem 5's correction | [STRUCTURED-PROVENANCE.md](STRUCTURED-PROVENANCE.md); as built, [A1.md](A1.md) |
-| **A2** | **F2, button emphasis**, and the renderer fidelity it carries | Six variants, declared destructive confirms, triggers' own emphasis, visible focus; one emitter release and its toolchain transition | The owner's approval of the design and the emitter release; **the authority's toolchain pin named in its authorization** (F2-T3) | **Yes.** The default build's shadcn/ui buttons change | [../f2/F2.md](../f2/F2.md); implementation plan, [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), with the Badge correction as A2-0, its own production PR before F2 (decision F2-B, decided) |
+| **A2** | **F2, button emphasis**, and the renderer fidelity it carries · **authorized; stopped at decision F2-L** | Six variants, declared destructive confirms, triggers' own emphasis, visible focus; one emitter release and its toolchain transition | The owner's approval of the design and the emitter release; **the authority's toolchain pin named in its authorization** (F2-T3) | **Yes.** The default build's shadcn/ui buttons change | [../f2/F2.md](../f2/F2.md); implementation plan, [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), with the Badge correction as A2-0, its own production PR before F2 (decision F2-B, decided) |
 | **A3** | **The screen-to-composition conversion**, first cut | "Make a composition from this screen…" in a screen's Reuse section, with its honest report and device provenance record | A1 (a copied example's source is read through it); A2 (the rendering it converts, and the release difference it is tested against) | No. Experimental | [../v5/CONVERSION.md](../v5/CONVERSION.md) |
 | **A4** | **Data fields in compositions** (new) | Declare a typed data field on a draft, bind text to it, give the example data a value; so a converted composition can be filled by an agent | A3 (its main source of drafts with no data). Useful without it for blank compositions | No. Experimental | Section 2.3 |
 | **A5** | **An own project's Agents view** (new; N-9) | The smallest credible version: what an agent could use now and why not, and "Try it as an agent would" on one composition, simulated on this device | A3 and A4 for its value; the existing discovery, eligibility and governed host | No. Experimental | [PROJECT-AGENTS.md](PROJECT-AGENTS.md), option P1 |
@@ -211,7 +212,7 @@ flowchart LR
   A6 --> A8
   A7["A7 · Model access decision"] --> A9["A9 · Pilot A"]
   A8 --> A9
-  A1 -.-> A20["A2-0 · Badge"]
+  A1 -.-> A20["A2-0 · Badge · closed"]
   A20 -.-> A2
   A2 --> C1["C1 · C5c"]
   C1 --> C2["C2 · Native controls in production"]
@@ -330,6 +331,22 @@ accepted. C-A1-2 is closed and **A1 is accepted in full**.
 | F2 | Unchanged: implementation, the emitter release and the authority's pin change need their own authorization. Not combined with A2-0 |
 | A3, A4, A5, P4 | **Kept connected**: the designer-to-agent experience is planned as one, and the own-project agent demonstration is a product requirement, not a cosmetic destination. P4 stays a candidate, not authorized |
 | Not authorized | Further V6 work, further A1 refinement, paid inference, delegated agents, experimental activation, an authority deployment |
+
+### 7.7 The owner's decisions at A2-0's integration
+
+A2-0, the Badge renderer correction, was accepted at `ee37c16`, with no further independent review for a bounded
+correction.
+
+| | Decision |
+|---|---|
+| A2-0 | **Merged** at the accepted head by merge commit `07b6cdf`, and verified: main CI, the automatic production deployment, the default artifact's boundaries, hosted AI off, production smoke and corrections, the authority absent, the local-only artifact's isolation ([../v6/ACCEPTANCE.md](../v6/ACCEPTANCE.md), section 18). **Closed** |
+| The omitted-variant limitation | **Kept** for future catalog and renderer work, unchanged ([../badge-rendering/BADGE.md](../badge-rendering/BADGE.md), section 7) |
+| Faint wireframe text | **Recorded** as its own rendering accessibility observation, not corrected: on the default build's light canvases the wireframe renderer's text inherits the page's light `--fg` (Progress about 1.2:1 to 1.3:1; Avatar by the same rule). Not a reopening of V6 and not part of A2-0 (BADGE.md section 9) |
+| The performance watch | Row 10 recorded without recalibration; it completes the ten merges ([../v6/V6.0.md](../v6/V6.0.md), section 16) |
+| F2 | **Authorized** within F2.md and F2-IMPLEMENTATION.md, including **F2-T2** (the emitter's release work, E1 to E7, proposed as 0.10.0) and **F2-T3** (the authority's toolchain pin and the prepared gates' verification). F2-T1, T4, T5 and T6 unchanged. The emitter's release candidate stops for targeted independent acceptance before it is published; no unpublished emitter in `main`. F2's acceptance criteria add **the destructive Button's text contrast in both appearances** (A2-0 measured 2.77:1 unsoftened in dark) |
+| F2's stop condition | **Reached** before the release candidate's review: dspack-gen's lint (0.5.0, and every later version) refuses any property on a sub-component, and its generation grammar gives sub-components none, so a confirm's emphasis cannot be declared on `alert-dialog-action` ([../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), section 10). **Decision F2-L is the owner's**: the recommendation is a property on the `alert-dialog` compound, described as how shadcn/ui applies it, with no dspack-gen change |
+| A3, A4, A5, P4 | **Kept connected**; the own-project agent demonstration stays a product requirement evaluated with the conversion and data binding. P4 stays a candidate, not authorized |
+| Not authorized | C5c, catalog expansion, renderer consolidation, native Tabs, A3 or other functional work; an authority deployment, experimental activation, paid inference, delegated agents |
 
 **Needed later**, before the step named:
 
