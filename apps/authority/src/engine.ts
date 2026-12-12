@@ -24,7 +24,7 @@ import type { Protocol } from "./schema";
 type Json = Record<string, any>;
 
 /** The lint and emitter versions the authority resolves; a test checks them against the installed packages. */
-export const TOOLCHAIN = { lint: "0.5.0", emit: "0.9.0" } as const;
+export const TOOLCHAIN = { lint: "0.5.0", emit: "0.10.0" } as const;
 export const HASH_ALG = "sha256:loader-json/1";
 export const SIDECAR_VERSIONS = ["0.2", "0.3"] as const;
 

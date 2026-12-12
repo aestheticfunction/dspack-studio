@@ -18,7 +18,7 @@
   "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
   "toolchain": {
    "lint": "0.5.0",
-   "emit": "0.9.0",
+   "emit": "0.10.0",
    "runtime": "r1a-3"
   },
   "versions": [

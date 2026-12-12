@@ -16,7 +16,7 @@ import sidecar from "../../../apps/composer/experimental/compositions/astryx.com
 type Json = Record<string, any>;
 
 /** The lint and emitter versions this package resolves; the test checks them against the installed packages. */
-export const TOOLCHAIN = { lint: "0.5.0", emit: "0.9.0" } as const;
+export const TOOLCHAIN = { lint: "0.5.0", emit: "0.10.0" } as const;
 export const VERSIONS = ["0.9.1", "1.0"] as const;
 export type Version = (typeof VERSIONS)[number];
 export type Governors = Record<Version, Governor>;
