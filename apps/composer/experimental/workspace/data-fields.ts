@@ -149,3 +149,8 @@ export function declarationProblem(c: CompositionDefinition, label: string, d: D
   }
   return null;
 }
+
+/** A4 review S2: an example refused because a text needs a value it does not give, in a designer's words; null for any other refusal. */
+export function missingValueSaid(_c: CompositionDefinition, _input: { data: Json; state?: string }, _reason: string): { name: string; why: string; checks: string } | null {
+  return null;
+}

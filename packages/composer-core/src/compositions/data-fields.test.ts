@@ -15,6 +15,8 @@ import {
   introducedUnresolved,
   itemNameFor,
   listStanding,
+  missingValueAt,
+  optionalValueUses,
   removeDataField,
   repeatElement,
   repeatableLists,
@@ -427,9 +429,11 @@ describe("repeating an element for each item of a list", () => {
     refused("form@1", "customer", "is not a list data field");
     refused("form@1", "nothing", "is not a list data field");
     refused("form@9", "lines", "not in this state");
-    // A typed field holds one value; a declared action needs its own repeat declaration. Neither is rewritten.
+    // A typed field holds one value; a declared action is not repeated here yet. Neither is rewritten.
     refused("#note", "lines", "holds the typed field “note”");
-    refused("#save-note", "lines", "has a declared action");
+    // A4 review S1: said as "not supported here yet", with no way through that names a control Composer does not have.
+    refused("#save-note", "lines", "this element is a button (“Save note”) with a declared action. Repeating elements with declared actions is not supported here yet");
+    expect(repeatElement(c, "form", "#save-note", "lines")).not.toMatchObject({ reason: expect.stringMatching(/declaration first|declare the action again|remove that action/) });
     expect(repeatElement(c, "nowhere", "form@1", "lines")).toMatchObject({ ok: false, reason: expect.stringContaining("no “nowhere” state") });
     // Already inside a repeat, or holding one: a repeat does not go inside another.
     const results = draft("hotel-results");
@@ -456,5 +460,193 @@ describe("repeating an element for each item of a list", () => {
     expect(repeatElement(c, "form", "form@1", "lines")).toMatchObject({ ok: true, as: "linesItem" });
     expect(loaderIssues(c)).toEqual([]);
     expect(removeDataField(c, "lines")).toMatchObject({ ok: false, uses: [{ place: { kind: "repeat", state: "form" } }] });
+  });
+});
+
+// ---- A4 review corrections (docs/repositioning/d1-publication/a4-review/REVIEW.md, sections 14 and 15) ---------------
+
+/** Two rows, each a card holding a text, to be repeated for two different lists (the reviewer's probe 2, G.*). */
+const twoRows = (): CompositionDefinition => {
+  const c = plain();
+  c.inputs = [];
+  c.actions = [];
+  c.states[0]!.template = {
+    component: "card",
+    children: [
+      { component: "text", props: { type: "display-2" }, text: "Available slots" },
+      { component: "card", id: "slot-a", children: [{ component: "text", props: { type: "body" }, text: "Monday" }] },
+      { component: "card", id: "slot-b", children: [{ component: "text", props: { type: "body" }, text: "Tuesday" }] },
+    ],
+  } as never;
+  return c;
+};
+const ONE_LABEL = (name: string) => ({ name, kind: "list" as const, items: [{ name: "label", kind: "text" as const }] });
+
+describe("A4 review S1: an element with a declared action is not repeated, and the refusal names no control that is not there", () => {
+  it("an element that holds a button with a declared action, or is one, is refused in words that promise nothing", () => {
+    const c = plain();
+    expect(declareDataField(c, LINES, [{ label: "Walnut desk", amount: 2 }])).toEqual({ ok: true });
+    // The button inside a row card: the row is refused, and the action, its button and the draft are as they were.
+    const row = { component: "card", id: "row", children: [{ component: "text", text: "Walnut desk: 2" }, c.states[0]!.template.children!.pop()] };
+    c.states[0]!.template.children!.push(row as never);
+    const before = JSON.stringify(c);
+    expect(repeatElement(c, "form", "#row", "lines")).toEqual({ ok: false, reason: "this element contains a button (“Save note”) with a declared action. Repeating elements with declared actions is not supported here yet" });
+    expect(repeatElement(c, "form", "#save-note", "lines")).toEqual({ ok: false, reason: "this element is a button (“Save note”) with a declared action. Repeating elements with declared actions is not supported here yet" });
+    expect(JSON.stringify(c)).toBe(before);
+    // An element with nothing declared in it is still repeated.
+    expect(repeatElement(c, "form", "form@1", "lines")).toMatchObject({ ok: true });
+  });
+});
+
+describe("A4 review O1: a new repeat's item name is never one already in use", () => {
+  it("lists named “slot” and “slotItems” get different item names, so a moved reference is not silently re-pointed at the other list", () => {
+    const c = twoRows();
+    expect(declareDataField(c, ONE_LABEL("slot"), [{ label: "from-slot" }])).toEqual({ ok: true });
+    expect(declareDataField(c, ONE_LABEL("slotItems"), [{ label: "from-slotItems" }])).toEqual({ ok: true });
+    expect(repeatElement(c, "form", "#slot-a", "slot")).toMatchObject({ ok: true, as: "slotItem" });
+    expect(repeatElement(c, "form", "#slot-b", "slotItems")).toMatchObject({ ok: true, as: "slotItemsItem" });
+    expect(loaderIssues(c)).toEqual([]);
+    // Monday shows each slot's label; moved into the other list's repeat, its reference would read that list's item.
+    const monday = flattenStructure(structureOf(c.states[0]!)).find((n) => n.text === "Monday")!;
+    (locate(c.states[0]!, monday.key)!.node as any).text = { $prop: "slotItem.label" };
+    const before = structuredClone(c);
+    const tuesday = flattenStructure(structureOf(c.states[0]!)).find((n) => n.text === "Tuesday")!;
+    expect(moveNode(c, "form", monday.key, { key: tuesday.key, position: "after" })).toMatchObject({ ok: true });
+    // The editor's own guard (the workspace refuses an edit that leaves a new reference naming nothing) sees it.
+    expect(introducedUnresolved(before, c).map((r) => r.path)).toEqual(["slotItem.label"]);
+  });
+
+  it("a new repeat beside an existing one never takes the item name that repeat already gives; the existing one is untouched", () => {
+    const c = twoRows();
+    // An inherited repeat whose item name is the singular of a list declared later.
+    c.data.push({ name: "results", type: "array", required: true, maxItems: 20, items: { type: "object", props: [{ name: "label", type: "string", required: true, minLength: 1, maxLength: 80 }] } } as never);
+    const inherited = { $each: "results", as: "room", children: [{ component: "text", text: { $prop: "room.label" } }] };
+    c.states[0]!.template.children!.push(inherited as never);
+    c.scenarios.forEach((s) => (s.data = { results: [] }));
+    expect(declareDataField(c, ONE_LABEL("rooms"), [{ label: "Double" }])).toEqual({ ok: true });
+    expect(itemNameFor(c, "rooms")).toBe("roomsItem");
+    const untouched = JSON.stringify(c.states[0]!.template.children![3]);
+    expect(repeatElement(c, "form", "#slot-a", "rooms")).toMatchObject({ ok: true, as: "roomsItem" });
+    expect(JSON.stringify(c.states[0]!.template.children![3])).toBe(untouched);
+    expect(unresolvedReferences(c)).toEqual([]);
+    expect(loaderIssues(c)).toEqual([]);
+  });
+
+  it("the item name of a repeated action, of a value's own list, of a declared field and of a parameter are all taken", () => {
+    const c = twoRows();
+    // A repeated action's item name (the Sample's "choose" names its items "hotel").
+    const results = draft("hotel-results");
+    expect(results.actions.find((a) => a.repeat)?.repeat?.as).toBe("hotel");
+    const noLoop = structuredClone(results);
+    noLoop.states.forEach((s) => (s.template = { component: "card", children: [] } as never));
+    expect(itemNameFor(noLoop, "hotels")).toBe("hotelsItem");
+    // A value's own list ($map) names its item too.
+    c.states[0]!.template.children!.push({ component: "metadata-list", props: { items: { $map: "results", as: "plan", value: { label: { $prop: "plan.label" } } } } } as never);
+    expect(itemNameFor(c, "plans")).toBe("plansItem");
+    // A declared field and a parameter, as before.
+    expect(declareDataField(c, { name: "notice", kind: "text", required: true }, "x")).toEqual({ ok: true });
+    expect(itemNameFor(c, "notices")).toBe("noticesItem");
+    c.parameters.push({ name: "badge", type: "string" } as never);
+    expect(itemNameFor(c, "badges")).toBe("badgesItem");
+  });
+
+  it("with several names taken, the next free one is chosen, the same every time", () => {
+    const c = twoRows();
+    c.data.push(
+      ...(["slot", "slotsItem", "slotsItem2"].map((name) => ({ name, type: "string", minLength: 1, maxLength: 80 })) as never[]),
+      { name: "results", type: "array", required: true, maxItems: 20, items: { type: "object", props: [{ name: "label", type: "string", required: true, minLength: 1, maxLength: 80 }] } } as never,
+    );
+    c.states[0]!.template.children!.push({ $each: "results", as: "slotsItem3", children: [{ component: "text", text: "x" }] } as never);
+    expect(itemNameFor(c, "slots")).toBe("slotsItem4");
+    expect(itemNameFor(c, "slots")).toBe("slotsItem4");
+    expect(itemNameFor(structuredClone(c), "slots")).toBe("slotsItem4");
+  });
+});
+
+describe("A4 review S2: a value a text needs that a use may leave out", () => {
+  const optional = () => {
+    const c = plain();
+    expect(declareDataField(c, { name: "customer", kind: "text", required: true }, "Ada")).toEqual({ ok: true });
+    expect(declareDataField(c, { name: "subtitle", kind: "text" })).toEqual({ ok: true });
+    expect(declareDataField(c, { name: "seats", kind: "number" })).toEqual({ ok: true });
+    const t = c.states[0]!.template.children! as any[];
+    t[0].text = { $concat: ["For ", { $prop: "customer" }] };
+    t[1].text = { $concat: ["Welcome ", { $prop: "subtitle" }] };
+    t[2].text = { $concat: [{ $prop: "seats" }] };
+    t[3].text = { $prop: "subtitle" };
+    t[5].props.label = { $concat: ["Save ", { $prop: "subtitle", default: "note" }] };
+    return c;
+  };
+
+  it("an optional field joined with other text, or an optional number shown alone, is found with the element, the slot and the field", async () => {
+    const c = optional();
+    expect(loaderIssues(c)).toEqual([]);
+    expect(await loads(c)).toEqual([]);
+    expect(optionalValueUses(c)).toEqual([
+      { state: "form", key: "form@1", component: "text", slot: "text", path: "subtitle", field: "subtitle", use: "joined" },
+      { state: "form", key: "form@2", component: "text", slot: "text", path: "seats", field: "seats", use: "alone" },
+      // Shown alone, it is left out (what the part needs then is the design system's own rule): found, said apart.
+      { state: "form", key: "form@3", component: "text", slot: "text", path: "subtitle", field: "subtitle", use: "bare" },
+    ]);
+    // The runtime refuses exactly the first two without a value, and draws the rest: nothing about it is changed.
+    const ref = { name: String(contract().name) };
+    expect(expandInstance(c, { data: { customer: "Ada", seats: 3 }, reference: ref })).toEqual({ ok: false, stage: "expand", reason: "template.children.1.text.$concat.1: a $concat part evaluated to nothing" });
+    expect(expandInstance(c, { data: { customer: "Ada", subtitle: "back" }, reference: ref })).toEqual({ ok: false, stage: "expand", reason: "template.children.2.text.$concat.0: a $concat part evaluated to nothing" });
+    expect(expandInstance(c, { data: { customer: "Ada", subtitle: "back", seats: 3 }, reference: ref })).toMatchObject({ ok: true });
+  });
+
+  it("a fallback, a field every use gives, a state that requires it, or a condition that tests it: nothing is found", async () => {
+    const c = optional();
+    const t = c.states[0]!.template.children! as any[];
+    t[2].text = { $concat: [{ $prop: "seats", default: 0 }] };
+    t[3].text = "Fixed";
+    t[1].text = { $concat: ["Welcome ", { $prop: "subtitle", default: "back" }] };
+    expect(optionalValueUses(c)).toEqual([]);
+    // A state shown only when the field is there, as the Sample's confirm state is.
+    const first = structuredClone(c.states[0]!);
+    (first.template.children![1] as any).text = { $concat: ["Welcome ", { $prop: "subtitle" }] };
+    (first.template.children![2] as any).text = { $concat: [{ $prop: "seats" }, " seats"] };
+    c.states.unshift({ ...first, id: "with-both", guard: { all: [{ present: "subtitle" }, { present: "seats" }] } });
+    expect(optionalValueUses(c)).toEqual([]);
+    // Inside a condition that tests it (a path, or an equality with a literal), but not in its else.
+    const cond = structuredClone(c.states[1]!);
+    cond.id = "conditional";
+    cond.guard = { always: true };
+    cond.template.children!.push({ $if: "subtitle", children: [{ component: "text", text: { $concat: ["Also ", { $prop: "subtitle" }] } }], else: [{ component: "text", text: { $concat: ["Else ", { $prop: "subtitle" }] } }] } as never);
+    cond.template.children!.push({ $if: { $eq: [{ $prop: "seats" }, 2] }, children: [{ component: "text", text: { $concat: [{ $prop: "seats" }, " left"] } }] } as never);
+    c.states.push(cond);
+    expect(optionalValueUses(c)).toEqual([{ state: "conditional", key: "conditional@6.else.0", component: "text", slot: "text", path: "subtitle", field: "subtitle", use: "joined" }]);
+    expect(loaderIssues(c)).toEqual([]);
+  });
+
+  it("an item's optional field inside a repeat is found with its list and item; the item itself is always there", () => {
+    const c = twoRows();
+    c.data.push({ name: "rooms", type: "array", required: true, maxItems: 5, items: { type: "object", props: [{ name: "label", type: "string", required: true, minLength: 1, maxLength: 80 }, { name: "note", type: "string", maxLength: 80 }] } } as never);
+    c.states[0]!.template.children!.push({ $each: "rooms", as: "room", children: [{ component: "text", text: { $concat: [{ $prop: "room.label" }, " ", { $prop: "room.note" }] } }] } as never);
+    expect(loaderIssues(c)).toEqual([]);
+    expect(optionalValueUses(c)).toEqual([{ state: "form", key: "form@3.0", component: "text", slot: "text", path: "room.note", field: "rooms", item: "note", use: "joined" }]);
+    const failed = expandInstance(c, { data: { rooms: [{ label: "Double", note: "quiet" }, { label: "Single" }] }, reference: { name: String(contract().name) } });
+    expect(failed).toEqual({ ok: false, stage: "expand", reason: "template.children.3.children.0.text.$concat.2: a $concat part evaluated to nothing" });
+    expect(missingValueAt(c, "form", "template.children.3.children.0.text.$concat.2")).toEqual(optionalValueUses(c)[0]);
+  });
+
+  it("the Sample joins optional fields only where its state requires them: nothing is found", () => {
+    for (const c of Object.values(cs)) expect(optionalValueUses(c), c.id).toEqual([]);
+    // hotel-results' optional "selection" is shown, joined, only in the state its guard requires it for.
+    expect(cs["hotel-results"]!.states.find((s) => s.id === "confirm")!.guard).toEqual({ present: "selection" });
+  });
+
+  it("the expander's refusal is traced back to the element, the slot and the field it needed; a path to nothing declared says so", () => {
+    const c = optional();
+    const [joined, alone] = optionalValueUses(c);
+    expect(missingValueAt(c, "form", "template.children.1.text.$concat.1")).toEqual(joined);
+    expect(missingValueAt(c, "form", "template.children.2.text.$concat.0")).toEqual(alone);
+    // A prop's text, and a reference to nothing declared (dangling): traced, with no field.
+    (c.states[0]!.template.children![5] as any).props.label = { $concat: ["Save for ", { $prop: "ghost" }] };
+    expect(missingValueAt(c, "form", "template.children.5.props.label.$concat.1")).toEqual({ state: "form", key: "#save-note", component: "button", id: "save-note", slot: "label", path: "ghost", field: null, use: "joined" });
+    // Anything else is not this refusal.
+    expect(missingValueAt(c, "form", "template.children.1.text")).toBeNull();
+    expect(missingValueAt(c, "form", "template.children.9.text.$concat.0")).toBeNull();
+    expect(missingValueAt(c, "nowhere", "template.children.1.text.$concat.1")).toBeNull();
   });
 });

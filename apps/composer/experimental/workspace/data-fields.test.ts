@@ -13,11 +13,13 @@ import {
   declareDataField,
   flattenStructure,
   instantiate,
+  optionalValueUses,
   pinsFor,
   removeDataField,
   repeatElement,
   structureOf,
   unresolvedReferences,
+  versionKey,
   type CompositionDefinition,
   type Governor,
   type StructureNode,
@@ -29,15 +31,15 @@ import astryxContract from "../../astryx-project/astryx.dspack.json";
 import { installedToolchain } from "../../lib/toolchain.mjs";
 import shadcnContract from "../../shadcn-v3-project/shadcn-ui.dspack.json";
 import { approveVersion, checkIsCurrent, createDraft, discardDraftVersion, editDraft, emptyData, exampleIssues } from "./authoring";
-import { scopedStore, type WorkspaceContext } from "./context";
+import { SAMPLE_CONTEXT, scopedStore, type WorkspaceContext } from "./context";
 import { conversionNeeds, conversionOf, conversionRecord, planConversion, storeConversion, type ConversionPlan, type ConvertibleScreen } from "./conversion";
-import { fieldLabel, fieldNameFrom, kindLabel, removalRefusal, usesInWords } from "./data-fields";
+import { fieldLabel, fieldNameFrom, kindLabel, missingValueSaid, removalRefusal, usesInWords } from "./data-fields";
 import { applyActionChange, newAction } from "./interaction";
 import { blankComposition, createComposition } from "./new-composition";
 import { wireframedNames } from "./registries";
 import { bindingFor, checkVersion, governorFor, hostFor, loadLibrary, type LoadedLibrary } from "./runtime";
 import { readRecord, writeRecord, type KeyValueStore } from "./storage";
-import { applyContent, applyInsert, assignId, contentProblem, fieldsInScope, fromParts, numericPaths, removeNode, renameId, textFields, toParts } from "./template-editing";
+import { applyContent, applyInsert, assignId, contentProblem, fieldsInScope, fromParts, moveNode, numericPaths, optionalNote, removeNode, renameId, textFields, toParts } from "./template-editing";
 import { emptyHistory, plan, record, restoreTracked } from "./undo-history";
 
 type Json = Record<string, any>;
@@ -487,12 +489,15 @@ describe("repeating a row for each item of a list", () => {
     });
   }
 
-  it("a row whose button has a declared action is not repeated behind the designer's back: refused, with the way through", async () => {
+  it("a row whose button has a declared action is not repeated behind the designer's back: refused, and said as not supported yet", async () => {
     const b = await converted("astryx", "ex.signup-basic");
     expect(await edit(b, (d) => declareDataField(d, { name: "plans", kind: "list", items: [{ name: "label", kind: "text" }] }, [{ label: "Basic" }]))).toBeNull();
     const state = draftOf(b).states[0]!.id;
     const before = JSON.stringify(draftOf(b));
-    expect(await edit(b, (d) => repeatElement(d, state, "#submit", "plans"))).toMatch(/has a declared action.*remove that action’s declaration first/);
+    // A4 review S1: no action declaration can be removed apart from its element, so no such step is offered.
+    const refusal = await edit(b, (d) => repeatElement(d, state, "#submit", "plans"));
+    expect(refusal).toBe("this element is a button (“Create account”) with a declared action. Repeating elements with declared actions is not supported here yet");
+    expect(refusal).not.toMatch(/declaration first|declare the action again|remove that action/);
     expect(await edit(b, (d) => repeatElement(d, state, "#name-input", "plans"))).toMatch(/typed field/);
     expect(JSON.stringify(draftOf(b))).toBe(before);
     // The action's identity and declaration are exactly as they were.
@@ -704,5 +709,141 @@ describe("A4 to A5: what an agent's side reads is the existing description and t
     // Data that does not fit the declaration is refused by the host, not drawn.
     expect(await host.show(d.id, { data: { headline: "Hello", seats: 900 } })).toMatchObject({ ok: false, refusal: { stage: "data" } });
     expect(await host.show(d.id, { data: { seats: 3 } })).toMatchObject({ ok: false, refusal: { stage: "data" } });
+  });
+});
+
+// ---- A4 review corrections (docs/repositioning/d1-publication/a4-review/REVIEW.md, sections 14 and 15) ---------------
+
+const LIST_OF_LABELS = (name: string) => ({ name, kind: "list" as const, items: [{ name: "label", kind: "text" as const }] });
+const KEPT = "As kept from Build";
+const IS_OPTIONAL_BUT = /is optional, but/;
+
+describe("A4 review S2: an optional field that a text needs is said where it is chosen, in the list and under checks", () => {
+  for (const s of SUBJECTS)
+    for (const version of VERSIONS) {
+      it(`${s.system}, A2UI ${version}: optional text joined with fixed text, and an optional number shown alone, without and with a value`, async () => {
+        const b = await converted(s.system, s.example, version);
+        const state = draftOf(b).states[0]!.id;
+        const literal = find(draftOf(b), showing(s.literal));
+        expect(await edit(b, (d) => declareDataField(d, { name: "subtitle", kind: "text" }))).toBeNull();
+        const joined = fromParts([{ kind: "text", value: "Welcome " }, { kind: "field", path: "subtitle" }]);
+        // Where it is chosen, before Apply: optional in the declaration, needed by this use.
+        expect(optionalNote(draftOf(b), state, literal.key, s.field, joined)).toBe("“Subtitle” is optional, but this text joins it with other text, so it needs a value to be drawn. An example or a use that gives none cannot be shown.");
+        expect(await setContent(b, literal.key, s.field, joined)).toBeNull();
+        const where = usesInWords(draftOf(b), "subtitle")[0]!;
+        const why = `“Subtitle” is optional, but ${where} joins it with other text, so it needs a value to be drawn`;
+
+        // The example gives none: said under checks and approval with the field and the text, not as a design rule.
+        let n = needs(b);
+        expect(n.approval).toContain(`The example “${KEPT}” gives no value for “Subtitle”, so it cannot be drawn. ${why}. Supply a value in that example, or change how the text uses this field under “What it shows”.`);
+        expect([...n.authoring, ...n.approval].some((l) => /design rule/.test(l))).toBe(false);
+        const check = await checkVersion(b.g, draftOf(b), b.store);
+        expect(check.approval).toBeNull();
+        const row = check.scenarios[0]!;
+        expect(row).toMatchObject({ outcome: "refused", stage: "expand" });
+        expect(missingValueSaid(draftOf(b), { data: draftOf(b).scenarios[0]!.data as Json }, String(row.reason))).toEqual({
+          name: "“Subtitle”",
+          why,
+          checks: `This example gives no value for “Subtitle”, so it cannot be drawn. ${why}. Supply a value in this example, or change how the text uses this field under “What it shows”.`,
+        });
+        // The runtime is as it was: the governed pipeline refuses it at the expand stage.
+        expect(await instantiate(b.g, draftOf(b), { surfaceId: `${draftOf(b).id}-s2-1`, data: draftOf(b).scenarios[0]!.data as Json })).toMatchObject({ ok: false, stage: "expand" });
+
+        // A value in the example: drawn, the checks pass, and the list still says that a use without one is refused.
+        expect(await edit(b, (d) => void (d.scenarios[0]!.data = { ...(d.scenarios[0]!.data as Json), subtitle: "back" }))).toBeNull();
+        expect(await drawn(b)).toContain("Welcome back");
+        n = needs(b);
+        expect(n.approval).toEqual([]);
+        expect(n.authoring).toContain(`${why}. A use that gives none is refused. Change how the text uses this field under “What it shows”, or leave it if every use will give a value.`);
+        expect((await checkVersion(b.g, draftOf(b), b.store)).approval).not.toBeNull();
+
+        // A number shown alone is joined (template-editing.ts fromParts), so it needs its value in the same way.
+        expect(await edit(b, (d) => declareDataField(d, { name: "seats", kind: "number" }))).toBeNull();
+        const alone = fromParts([{ kind: "field", path: "seats" }], numericPaths(fieldsInScope(draftOf(b), find(draftOf(b), (x) => x.key === literal.key))));
+        expect(alone).toEqual({ $concat: [{ $prop: "seats" }] });
+        expect(optionalNote(draftOf(b), state, literal.key, s.field, alone)).toBe("“Seats” is optional, but this text shows it as a number, so it needs a value to be drawn. An example or a use that gives none cannot be shown.");
+        expect(await setContent(b, literal.key, s.field, alone)).toBeNull();
+        const whyNumber = `“Seats” is optional, but ${usesInWords(draftOf(b), "seats")[0]!} shows it as a number, so it needs a value to be drawn`;
+        expect(needs(b).approval).toEqual([`The example “${KEPT}” gives no value for “Seats”, so it cannot be drawn. ${whyNumber}. Supply a value in that example, or change how the text uses this field under “What it shows”.`]);
+        expect(await edit(b, (d) => void (d.scenarios[0]!.data = { ...(d.scenarios[0]!.data as Json), seats: 4 }))).toBeNull();
+        expect(await drawn(b)).toContain('"4"');
+        expect(needs(b).approval).toEqual([]);
+        expect((await checkVersion(b.g, draftOf(b), b.store)).approval).not.toBeNull();
+        // Shown alone, an optional text is left out where it has no value: a softer note, since the part may still draw.
+        const bare = fromParts([{ kind: "field", path: "subtitle" }]);
+        expect(optionalNote(draftOf(b), state, literal.key, s.field, bare)).toBe("“Subtitle” is optional. Where a use gives no value, this shows nothing, and a part that needs its text cannot be drawn then.");
+      });
+    }
+
+  it("a fallback the draft already has, a field every use gives, and a state shown only when the field is there: nothing is said", async () => {
+    const b = await converted("astryx", "ex.signup-basic");
+    const state = draftOf(b).states[0]!.id;
+    expect(await edit(b, (d) => declareDataField(d, { name: "subtitle", kind: "text" }))).toBeNull();
+    expect(await edit(b, (d) => declareDataField(d, { name: "headline", kind: "text", required: true }, "Hello"))).toBeNull();
+    // An existing supported fallback ({ $prop, default }), kept by the parts editor: drawn without a value.
+    const withFallback = { $concat: ["Welcome ", { $prop: "subtitle", default: "back" }] };
+    expect(optionalNote(draftOf(b), state, "#title", "text", withFallback)).toBeNull();
+    expect(await setContent(b, "#title", "text", withFallback)).toBeNull();
+    expect(await drawn(b)).toContain("Welcome back");
+    // A field every use must give.
+    const required = fromParts([{ kind: "field", path: "headline" }, { kind: "text", value: "!" }]);
+    expect(optionalNote(draftOf(b), state, "#intro", "text", required)).toBeNull();
+    let n = needs(b);
+    expect([...n.authoring, ...n.approval].some((l) => IS_OPTIONAL_BUT.test(l))).toBe(false);
+    expect((await checkVersion(b.g, draftOf(b), b.store)).approval).not.toBeNull();
+    // A second state shown only when "subtitle" is there, joining it without a fallback: protected by its guard.
+    expect(
+      await edit(b, (d) => {
+        const first = d.states[0]!;
+        d.states.unshift({ id: "with-subtitle", purpose: first.purpose, guard: { present: "subtitle" }, template: structuredClone(first.template) });
+        (d.states[0]!.template.children!.find((c: any) => c.id === "title") as Json).text = { $concat: ["Welcome ", { $prop: "subtitle" }] };
+      }),
+    ).toBeNull();
+    n = needs(b);
+    expect([...n.authoring, ...n.approval].some((l) => IS_OPTIONAL_BUT.test(l))).toBe(false);
+    expect(optionalValueUses(draftOf(b))).toEqual([]);
+  });
+
+  it("the Sample compositions, packaged and added, give no such warning: their optional fields are joined only where a state requires them", async () => {
+    const loaded = await loadLibrary(scopedStore(memory(), SAMPLE_CONTEXT), { world: "sample", binding: bindingFor(SAMPLE_CONTEXT) });
+    const all = loaded.library.entries.flatMap((e) => e.versions);
+    expect(all.length).toBeGreaterThan(2);
+    expect(all.some((c) => c.data.some((d) => !d.required))).toBe(true);
+    for (const c of all) expect(optionalValueUses(c), versionKey(c.id, c.version)).toEqual([]);
+  });
+});
+
+describe("A4 review O1: a repeat's item name is never one already in use, so a moved reference is not re-pointed", () => {
+  it("lists “slot” and “slotItems”: different item names, and moving a text bound to one into the other's repeat is refused", async () => {
+    const b = await blank("shadcn", "status-feedback");
+    const state = draftOf(b).states[0]!.id;
+    const content = find(draftOf(b), (n) => n.component === "card-content");
+    for (const label of ["Monday", "Tuesday"]) expect(await edit(b, (d) => applyInsert(d, { stateId: state, at: { key: content.key, position: "inside" }, component: "alert", label }, "shadcn"))).toBeNull();
+    expect(await edit(b, (d) => declareDataField(d, LIST_OF_LABELS("slot"), [{ label: "from-slot" }]))).toBeNull();
+    expect(await edit(b, (d) => declareDataField(d, LIST_OF_LABELS("slotItems"), [{ label: "from-slotItems" }]))).toBeNull();
+    const alerts = () => nodes(draftOf(b)).filter((n) => n.component === "alert");
+    expect(await edit(b, (d) => repeatElement(d, state, alerts()[0]!.key, "slot"))).toBeNull();
+    expect(await edit(b, (d) => repeatElement(d, state, alerts()[1]!.key, "slotItems"))).toBeNull();
+    expect(alerts().map((a) => a.within)).toEqual([[{ each: "slot", as: "slotItem" }], [{ each: "slotItems", as: "slotItemsItem" }]]);
+    const titles = () => nodes(draftOf(b)).filter((n) => n.component === "alert-title");
+    expect(await setContent(b, titles()[0]!.key, "text", { $prop: "slotItem.label" })).toBeNull();
+    expect(await drawn(b)).toContain("from-slot");
+    const before = JSON.stringify(draftOf(b));
+    // Structure's move, as the Library runs it: the editor's guard refuses a reference the new place cannot read.
+    const description = nodes(draftOf(b)).filter((n) => n.component === "alert-description")[1]!;
+    const refusal = await edit(b, (d) => moveNode(d, state, titles()[0]!.key, { key: description.key, position: "after" }));
+    expect(refusal).toBe("“slotItem.label” is not a data field of this composition, or an item’s field that can be read from there, so what reads it would show nothing. Add the data field first, or choose another");
+    expect(JSON.stringify(draftOf(b))).toBe(before);
+  });
+});
+
+describe("A4 review O3: stopping a repeat without losing the element, with the controls that exist", () => {
+  it("a list a repeat still reads says how to undo the repeat, and after a reload how to take the element out and remove the empty repeat", async () => {
+    const b = await converted("astryx", "ex.support-ticket-triage");
+    expect(await edit(b, (d) => declareDataField(d, { name: "statuses", kind: "list", items: [{ name: "label", kind: "text" }] }, [{ label: "urgent" }]))).toBeNull();
+    expect(await edit(b, (d) => repeatElement(d, draftOf(b).states[0]!.id, "#badge-urgent", "statuses"))).toBeNull();
+    expect(removalRefusal(draftOf(b), "statuses")).toBe(
+      "“Statuses” is still used, so it was not removed. It is read by: a repeat (what is inside it is drawn once for each item). To stop repeating, use Undo while it is offered. Otherwise, without losing the element: choose fixed text or another field for anything in it that shows the item’s fields, move it out of the repeat with “Move to another container” in Structure (“Move up” puts it back in its place), and remove the empty repeat in Structure. Or remove the repeated element in Structure. Then remove the field.",
+    );
   });
 });

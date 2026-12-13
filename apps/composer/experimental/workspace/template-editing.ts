@@ -552,3 +552,8 @@ export function plainTemplateIssue(message: string, subject = "button"): string 
   for (const [re, say] of rules) if (re.test(m)) return say;
   return plainInteractionIssue(message);
 }
+
+/** A4 review S2: what choosing these parts would ask of a use that leaves an optional field out; null when nothing. */
+export function optionalNote(_c: CompositionDefinition, _stateId: string, _key: string, _field: string, _value: unknown): string | null {
+  return null;
+}

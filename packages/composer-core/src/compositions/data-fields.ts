@@ -477,6 +477,35 @@ export function repeatElement(draft: CompositionDefinition, stateId: string, key
   return { ok: true, key: elementKey(state.id, `${site.path}.0`, site.node), as };
 }
 
+// ---- Values a text needs that a use may leave out (A4 review S2) -----------------------------------------------
+
+/** A text that shows a declared value a use may leave out, where nothing in its state or template ensures it is there. */
+export interface OptionalValueUse {
+  state: string;
+  key: string;
+  component: string;
+  id?: string;
+  /** "text", or the prop that shows it. */
+  slot: string;
+  /** The path as written: "subtitle", "room.note". */
+  path: string;
+  /** The declared field the path reads; for a path through a repeat's item, its list. */
+  field: string;
+  item?: string;
+  use: "joined" | "alone" | "bare";
+}
+
+/** The expander's refusal of a joined part that evaluated to nothing, traced to what needed it. `field`: null where the path names nothing declared. */
+export type MissingValue = Omit<OptionalValueUse, "field" | "use"> & { field: string | null; use: "joined" | "alone" };
+
+export function optionalValueUses(_c: CompositionDefinition): OptionalValueUse[] {
+  return [];
+}
+
+export function missingValueAt(_c: CompositionDefinition, _stateId: string, _at: string): MissingValue | null {
+  return null;
+}
+
 /**
  * Each declared list field with what the draft does with it: whether anything is repeated for it, and which of its
  * items' fields nothing reads yet.

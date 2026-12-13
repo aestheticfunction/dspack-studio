@@ -1,0 +1,51 @@
+ ✓ src/compositions/data-fields.test.ts > declaring a data field > each supported type is written as the schema's own value spec, and the document parser and loader accept it 6ms
+ ✓ src/compositions/data-fields.test.ts > declaring a data field > the example value is written to every example in the same operation, and every example then fits the definition 2ms
+ ✓ src/compositions/data-fields.test.ts > declaring a data field > a field every use must supply goes before the optional ones, as the schema requires; an optional one goes last 7ms
+ ✓ src/compositions/data-fields.test.ts > declaring a data field > an optional field may be declared without a value, and then no example changes 0ms
+ ✓ src/compositions/data-fields.test.ts > declaring a data field > a name the schema refuses is refused, and the draft is unchanged 2ms
+ ✓ src/compositions/data-fields.test.ts > declaring a data field > a second declaration of the same name is refused 1ms
+ ✓ src/compositions/data-fields.test.ts > declaring a data field > an example value that does not fit is refused by the validation every instance runs, and the draft is unchanged 1ms
+ ✓ src/compositions/data-fields.test.ts > declaring a data field > bounds the schema would refuse are refused before anything is written 0ms
+ ✓ src/compositions/data-fields.test.ts > declaring a data field > dataFieldSpec adds nothing to the value language: the Sample's own specs read back as the same kinds 0ms
+ ✓ src/compositions/data-fields.test.ts > what reads a field > finds every reference in every state: text, props, values nested in a prop, repeats, guards and what actions send 3ms
+ ✓ src/compositions/data-fields.test.ts > what reads a field > every reference of the packaged samples names something declared 1ms
+ ✓ src/compositions/data-fields.test.ts > what reads a field > a reference that names nothing declared is found, although the loader does not refuse it 1ms
+ ✓ src/compositions/data-fields.test.ts > what reads a field > an edit that leaves a new reference naming nothing is told apart from what the draft already had 1ms
+ ✓ src/compositions/data-fields.test.ts > removing a data field > a field something still reads is refused with what reads it, in any state or scope, and nothing changes 2ms
+ ✓ src/compositions/data-fields.test.ts > removing a data field > a field read only by an action's payload, only by a guard, or only by a condition is still in use 1ms
+ ✓ src/compositions/data-fields.test.ts > removing a data field > a field nothing reads is removed with its value in every example, and the result loads 8ms
+ ✓ src/compositions/data-fields.test.ts > removing a data field > only a data field is removed here: a parameter and an unknown name are refused 0ms
+ ✓ src/compositions/data-fields.test.ts > repeating an element for each item of a list > wraps the element, as it is, in the existing repeat; its item's fields come into scope; the rest of the design stays 5ms
+ ✓ src/compositions/data-fields.test.ts > repeating an element for each item of a list > the repeated design passes the governed pipeline at both A2UI versions, with different lists 50ms
+ × src/compositions/data-fields.test.ts > repeating an element for each item of a list > is refused, with nothing changed, where a repeat's existing rules could not hold 10ms
+ ✓ src/compositions/data-fields.test.ts > repeating an element for each item of a list > the item's name is never a declared name, and a list in use is not removed 1ms
+ × src/compositions/data-fields.test.ts > A4 review S1: an element with a declared action is not repeated, and the refusal names no control that is not there > an element that holds a button with a declared action, or is one, is refused in words that promise nothing 1ms
+ × src/compositions/data-fields.test.ts > A4 review O1: a new repeat's item name is never one already in use > lists named “slot” and “slotItems” get different item names, so a moved reference is not silently re-pointed at the other list 1ms
+ × src/compositions/data-fields.test.ts > A4 review O1: a new repeat's item name is never one already in use > a new repeat beside an existing one never takes the item name that repeat already gives; the existing one is untouched 1ms
+ × src/compositions/data-fields.test.ts > A4 review O1: a new repeat's item name is never one already in use > the item name of a repeated action, of a value's own list, of a declared field and of a parameter are all taken 1ms
+ × src/compositions/data-fields.test.ts > A4 review O1: a new repeat's item name is never one already in use > with several names taken, the next free one is chosen, the same every time 0ms
+ × src/compositions/data-fields.test.ts > A4 review S2: a value a text needs that a use may leave out > an optional field joined with other text, or an optional number shown alone, is found with the element, the slot and the field 3ms
+ × src/compositions/data-fields.test.ts > A4 review S2: a value a text needs that a use may leave out > a fallback, a field every use gives, a state that requires it, or a condition that tests it: nothing is found 1ms
+ × src/compositions/data-fields.test.ts > A4 review S2: a value a text needs that a use may leave out > an item's optional field inside a repeat is found with its list and item; the item itself is always there 1ms
+ ✓ src/compositions/data-fields.test.ts > A4 review S2: a value a text needs that a use may leave out > the Sample joins optional fields only where its state requires them: nothing is found 0ms
+ × src/compositions/data-fields.test.ts > A4 review S2: a value a text needs that a use may leave out > the expander's refusal is traced back to the element, the slot and the field it needed; a path to nothing declared says so 0ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { ok: false, …(1) } to match object { ok: false, …(1) }
+AssertionError: expected { ok: false, …(1) } to deeply equal { ok: false, …(1) }
+AssertionError: expected { ok: true, key: '#slot-b', …(1) } to match object { ok: true, as: 'slotItemsItem' }
+AssertionError: expected 'room' to be 'roomsItem' // Object.is equality
+Expected: "roomsItem"
+Received: "room"
+AssertionError: expected 'hotel' to be 'hotelsItem' // Object.is equality
+Expected: "hotelsItem"
+Received: "hotel"
+AssertionError: expected 'slotsItem3' to be 'slotsItem4' // Object.is equality
+Expected: "slotsItem4"
+Received: "slotsItem3"
+AssertionError: expected [] to deeply equal [ { state: 'form', …(6) }, …(2) ]
+AssertionError: expected [] to deeply equal [ { state: 'conditional', …(6) } ]
+AssertionError: expected [] to deeply equal [ { state: 'form', …(7) } ]
+AssertionError: expected null to deeply equal undefined
+- Expected: 
++ Received: 
+      Tests  10 failed | 21 passed (31)
