@@ -37,8 +37,15 @@ test.use({ deviceScaleFactor: process.env.A4_SHOTS_DIR ? 2 : 1 });
 async function shot(page: Page, name: string, target?: Locator) {
   const dir = process.env.A4_SHOTS_DIR;
   if (!dir || version() !== "0.9.1") return;
-  if (target) await target.screenshot({ path: `${dir}/${name}.png` });
-  else await page.screenshot({ path: `${dir}/${name}.png` });
+  if (!target) return void (await page.screenshot({ path: `${dir}/${name}.png` }));
+  // The part of the target in the window: a target taller than the window would be captured by resizing the page,
+  // which closes the Inspector on the way and changes what the step goes on with.
+  await target.scrollIntoViewIfNeeded();
+  const box = (await target.boundingBox())!;
+  const { width, height } = page.viewportSize()!;
+  const x = Math.max(0, box.x);
+  const y = Math.max(0, box.y);
+  await page.screenshot({ path: `${dir}/${name}.png`, clip: { x, y, width: Math.min(box.x + box.width, width) - x, height: Math.min(box.y + box.height, height) - y } });
 }
 
 async function records(page: Page, id: string): Promise<Record<string, Json>> {
@@ -803,7 +810,9 @@ test.describe("A4: data fields and bindings", () => {
     const before = await kept();
     await pick(page, /Create account/);
     await page.getByTestId("repeat-apply").click();
-    await expect(page.getByTestId("repeat-error")).toContainText("Not repeated: It holds “submit”, which has a declared action. A repeated action is declared for its list: remove that action’s declaration first, repeat the element, then declare the action again.");
+    // A4 review S1: said as not supported yet; no step that removes an action's declaration is offered.
+    await expect(page.getByTestId("repeat-error")).toContainText("Not repeated: This element is a button (“Create account”) with a declared action. Repeating elements with declared actions is not supported here yet.");
+    await expect(page.getByTestId("repeat-error")).not.toContainText("declaration first");
     await shot(page, "d-02-repeat-refused", page.getByTestId("element-inspector"));
     await pick(page, /Your name/);
     await page.getByTestId("repeat-apply").click();
@@ -963,5 +972,261 @@ test.describe("A4: data fields and bindings", () => {
     expect(element.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
     const whole = await new AxeBuilder({ page }).withTags(TAGS).analyze();
     expect(whole.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+  });
+});
+
+/* ------------------------------------------ The A4 review's corrections ------------------------------------------ */
+// docs/repositioning/d1-publication/a4-review/REVIEW.md, sections 14 and 15; A4.md section 20. Screenshots of the
+// reviewed head's behaviour are the review's own (a4-review/evidence/shots); these are of the corrected head.
+
+/** Astryx: a row card holding a time and a button with an id (A3 declares its action): the review's QA6. */
+const ROW_WITH_ACTION = (): Json => ({
+  id: "ex.kept-row-action",
+  name: "Book a slot",
+  intent: "scheduling",
+  prompt: "a slot to book",
+  surface: {
+    dspackSurface: "0.1",
+    system: "Astryx",
+    intent: "scheduling",
+    root: {
+      component: "card",
+      children: [
+        { component: "text", id: "title", props: { type: "display-3" }, text: "Book a slot" },
+        { component: "card", id: "slot", children: [{ component: "text", text: "Tuesday 10:00" }, { component: "button", id: "book", props: { label: "Book" } }] },
+      ],
+    },
+  },
+});
+const SUBTITLE_WHY = "“Subtitle” is optional, but the text of the text “heading” joins it with other text, so it needs a value to be drawn";
+const STOP_REPEATING = "To stop repeating, use Undo while it is offered. Otherwise, without losing the element: choose fixed text or another field for anything in it that shows the item’s fields, move it out of the repeat with “Move to another container” in Structure (“Move up” puts it back in its place), and remove the empty repeat in Structure.";
+
+test.describe("A4 review corrections", () => {
+  test("S1: a row whose button has a declared action is refused as not supported yet, naming no control that is not there", async ({ page }) => {
+    test.setTimeout(180_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const id = await converted(page, "A4 S1", "astryx", ROW_WITH_ACTION());
+    await addField(page, { name: "Slots", kind: "list", items: [{ name: "Time", example: "Tuesday 10:00" }] }, "slots");
+    const before = JSON.stringify(Object.entries(await records(page, id)).filter(([k]) => k !== "library").sort());
+    await pick(page, "Card", 1);
+    await page.getByTestId("repeat-apply").click();
+    const error = page.getByTestId("repeat-error");
+    await expect(error).toHaveText("Not repeated: This element contains a button (“Book”) with a declared action. Repeating elements with declared actions is not supported here yet.");
+    await expect(error).toHaveAttribute("role", "alert");
+    await shot(page, "s1-01-repeat-refused", page.getByTestId("element-inspector"));
+    // The button's own Inspector: its action form has no removal, and none is promised.
+    await pick(page, /^Button, Book/);
+    await page.getByTestId("repeat-apply").click();
+    await expect(error).toHaveText("Not repeated: This element is a button (“Book”) with a declared action. Repeating elements with declared actions is not supported here yet.");
+    expect(JSON.stringify(Object.entries(await records(page, id)).filter(([k]) => k !== "library").sort())).toBe(before);
+  });
+
+  test("S2: an optional field joined with other text is said where it is chosen, on the canvas, in the list and under checks; a value in the example draws it", async ({ page }) => {
+    test.setTimeout(240_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const id = await converted(page, "A4 S2", "astryx", BOOKING());
+    // Where it is declared: optional, and what that means for text that shows it.
+    await fillField(page, { name: "Subtitle", optional: true });
+    const hint = page.getByTestId("new-field-required-hint");
+    await expect(hint).toHaveText("It may be left out. Text that shows it alone then shows nothing; text that joins it with other text cannot be drawn without it.");
+    expect((await page.getByTestId("new-field-required").getAttribute("aria-describedby")) ?? "").toContain((await hint.getAttribute("id"))!);
+    await shot(page, "s2-01-optional-hint", page.getByTestId("add-data-field-form"));
+    await page.getByTestId("new-field-kind").selectOption("number");
+    await expect(hint).toHaveText("It may be left out. Text that shows a number cannot be drawn without its value.");
+    await page.getByTestId("new-field-kind").selectOption("text");
+    await page.getByTestId("new-field-add").click();
+    await expect(page.getByTestId("data-field-subtitle")).toBeVisible();
+
+    // Where it is chosen, before Apply.
+    await pick(page, /Consultation for Ada Lovelace/);
+    const editor = page.getByTestId("content-text");
+    while ((await editor.getByRole("button", { name: /^Remove part/ }).count()) > 0) await editor.getByRole("button", { name: /^Remove part/ }).first().click();
+    await page.getByTestId("content-text-add-text").click();
+    await page.getByTestId("content-text-text-0").fill("Consultation for ");
+    await expect(page.getByTestId("content-text-optional")).toHaveCount(0);
+    await page.getByTestId("content-text-add-field").click();
+    await page.getByTestId("content-text-field-1").selectOption("subtitle");
+    const note = page.getByTestId("content-text-optional");
+    await expect(note).toHaveText("“Subtitle” is optional, but this text joins it with other text, so it needs a value to be drawn. An example or a use that gives none cannot be shown.");
+    await shot(page, "s2-02-note-before-apply", page.getByTestId("element-inspector"));
+    await page.getByTestId("content-text-apply").click();
+    await expect(page.getByTestId("content-applied")).toBeVisible();
+
+    // On the canvas: not a design rule; the field and the text that needs it.
+    const refusal = page.getByTestId("refusal");
+    await expect(refusal).toHaveAttribute("data-stage", "expand");
+    await expect(refusal).toContainText("Not shown: this text needs a value the example does not give");
+    await expect(page.getByTestId("refusal-missing-value")).toHaveText(`${SUBTITLE_WHY}. This example gives none.`);
+    await expect(refusal).toContainText("What you can do: supply a value in this example, or change how the text uses this field under “What it shows”.");
+    await expect(refusal).not.toContainText("design rule");
+    await shot(page, "s2-03-canvas-refusal");
+
+    // In the list, with the checks; and under Checks.
+    await back(page);
+    await expect(page.getByTestId("conversion-approval")).toContainText(`The example “As kept from Build” gives no value for “Subtitle”, so it cannot be drawn. ${SUBTITLE_WHY}. Supply a value in that example, or change how the text uses this field under “What it shows”.`);
+    await shot(page, "s2-04-list", page.getByTestId("conversion-section"));
+    await runChecks(page, "fail");
+    await tab(page, "checks");
+    await expect(page.getByTestId("check-why-as-kept-from-build")).toHaveText(`This example gives no value for “Subtitle”, so it cannot be drawn. ${SUBTITLE_WHY}. Supply a value in this example, or change how the text uses this field under “What it shows”.`);
+    // The viewport, not the panel: a panel taller than the window is captured by resizing it, which closes the Inspector.
+    await page.getByTestId("check-why-as-kept-from-build").scrollIntoViewIfNeeded();
+    await shot(page, "s2-05-checks");
+
+    // A value in the example: drawn; the checks pass; a use without one is still said to be refused, as authoring.
+    await tab(page, "examples");
+    await page.getByTestId("data-subtitle").fill("Ada Lovelace");
+    await expect(canvas(page)).toContainText("Consultation for Ada Lovelace");
+    expect((await draftOf(page, id)).scenarios[0].data).toEqual({ subtitle: "Ada Lovelace" });
+    await tab(page, "design");
+    await expect(page.getByTestId("conversion-approval")).toHaveCount(0);
+    await expect(authoring(page)).toContainText(`${SUBTITLE_WHY}. A use that gives none is refused. Change how the text uses this field under “What it shows”, or leave it if every use will give a value.`);
+    await runChecks(page, "pass");
+    await shot(page, "s2-06-value-given");
+
+    // A number shown alone: said in its own words, before Apply.
+    await addField(page, { name: "Guests", kind: "number", optional: true, minimum: "1", maximum: "99" }, "guests");
+    await pick(page, /3 people, Tuesday at 10:00\./);
+    const summary = page.getByTestId("content-text");
+    while ((await summary.getByRole("button", { name: /^Remove part/ }).count()) > 0) await summary.getByRole("button", { name: /^Remove part/ }).first().click();
+    await page.getByTestId("content-text-add-field").click();
+    await page.getByTestId("content-text-field-0").selectOption("guests");
+    await expect(page.getByTestId("content-text-optional")).toHaveText("“Guests” is optional, but this text shows it as a number, so it needs a value to be drawn. An example or a use that gives none cannot be shown.");
+  });
+
+  test("O3: after a reload, a repeat is stopped without losing the row, with the steps the Inspector and the removal refusal give", async ({ page }) => {
+    test.setTimeout(300_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const id = await converted(page, "A4 O3", "astryx", SLOTS());
+    await addField(page, { name: "Slots", kind: "list", items: [{ name: "Time", example: "Tuesday 10:00" }, { name: "Left", kind: "number", example: "2" }] }, "slots");
+    const unrepeated = JSON.stringify((await draftOf(page, id)).states[0].template);
+    await pick(page, "Card", 1);
+    await page.getByTestId("repeat-apply").click();
+    await expect(page.getByTestId("element-repeat")).toContainText("Repeated for each slot");
+    await pick(page, /Tuesday 10:00/);
+    await show(page, "text", [{ field: "slot.time" }]);
+
+    await page.reload();
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft", { timeout: 30_000 });
+    await showInspector(page);
+    await expect(page.getByTestId("tt-undo")).toBeDisabled();
+    // The removal refusal and the Inspector say how, with the controls that exist.
+    await page.getByTestId("data-field-slots-remove").click();
+    await expect(page.getByTestId("data-field-slots-refusal")).toContainText(STOP_REPEATING);
+    await shot(page, "o3-01-removal-refusal", page.getByTestId("data-fields"));
+    await pick(page, "Card", 1);
+    await expect(page.getByTestId("element-stop-repeating")).toHaveText("To stop repeating it, use Undo while it is offered. Otherwise, without losing it: choose fixed text or another field for any text in it that shows each slot’s fields, move the repeated element out of the repeat with “Move to another container” in Structure (“Move up” puts it back in its place), then remove the empty repeat in Structure.");
+    await shot(page, "o3-02-inspector-note", page.getByTestId("element-inspector"));
+
+    // 1. Fixed text again (moving it out first is refused: its text would read nothing there).
+    await pick(page, /slot time|Tuesday 10:00/i);
+    await show(page, "text", [{ text: "Tuesday 10:00" }]);
+    // 2. Out of the repeat, to the end of the card that held it.
+    await pick(page, "Card", 1);
+    await page.getByTestId("tt-move").click();
+    await page.getByTestId("tt-move-target").selectOption({ index: 1 });
+    await page.getByTestId("tt-move-confirm").click();
+    await expect(page.getByTestId("tt-error")).toHaveCount(0);
+    const tree = () => page.getByTestId("structure-tree").getByRole("treeitem").allInnerTexts();
+    expect((await tree()).map((t) => t.trim().split("\n")[0])).toEqual(["Card", "Open slots", "Each slot", "Card", "Wednesday 14:00", "5 left", "Card", "Friday 09:30", "1 left", "Card", "Tuesday 10:00", "2 left"]);
+    // 3. Back in its place.
+    for (let i = 0; i < 3; i++) {
+      await page.getByTestId("tt-up").click();
+      await expect(page.getByTestId("tt-error")).toHaveCount(0);
+    }
+    // 4. The empty repeat removed: nothing else depends on it.
+    await page.getByTestId("structure-tree").getByRole("treeitem", { name: /Each slot/ }).click();
+    await page.getByTestId("tt-remove").click();
+    await expect(page.getByTestId("tt-remove-panel")).toContainText("Nothing else depends on it.");
+    await shot(page, "o3-03-remove-empty-repeat");
+    await page.getByTestId("tt-remove-confirm").click();
+    await expect(page.getByTestId("tt-remove-panel")).toHaveCount(0);
+    // The design is byte for byte what it was before the repeat; the list is no longer used and can be removed.
+    expect(JSON.stringify((await draftOf(page, id)).states[0].template)).toBe(unrepeated);
+    await back(page);
+    await page.getByTestId("data-field-slots-remove").click();
+    await expect(page.getByTestId("data-field-slots-refusal")).toHaveCount(0);
+    await expect(page.getByTestId("data-field-slots-confirm")).toBeVisible();
+    await shot(page, "o3-04-recovered");
+  });
+
+  test("O4: approving with a data field typed but not added says it is not included; the approved version is the stored draft, byte for byte", async ({ page }) => {
+    test.setTimeout(240_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const id = await converted(page, "A4 O4", "astryx", BOOKING());
+    // Converting runs the checks: approval is already the next step.
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", "pass", { timeout: 30_000 });
+    const stored = await draftOf(page, id);
+    const approve = page.getByTestId("draft-approve");
+    const dialog = page.getByTestId("approve-confirm");
+    const line = page.getByTestId("approve-unfinished-field");
+    // The form open with nothing in it: nothing unfinished, nothing said.
+    await page.getByTestId("add-data-field").click();
+    await approve.click();
+    await expect(dialog).toBeVisible();
+    await expect(line).toHaveCount(0);
+    await dialog.getByRole("button", { name: "Cancel" }).click();
+    await expect(dialog).toBeHidden();
+    // A name and a value typed, not added: said, and the stored records are untouched by typing.
+    const beforeTyping = await everything(page);
+    await page.getByTestId("new-field-name").fill("Guest name");
+    await page.getByTestId("new-field-example").fill("Grace Hopper");
+    expect(await everything(page)).toBe(beforeTyping);
+    await approve.click();
+    await expect(line).toHaveText("Only applied changes are included in this version. An unfinished data field has not been added and will not be included.");
+    await shot(page, "o4-01-approve-dialog-unfinished", dialog);
+    // Cancel: the form and its values are as they were, and focus returns to Approve.
+    await dialog.getByRole("button", { name: "Cancel" }).click();
+    await expect(dialog).toBeHidden();
+    await expect(page.getByTestId("new-field-name")).toHaveValue("Guest name");
+    await expect(page.getByTestId("new-field-example")).toHaveValue("Grace Hopper");
+    await expect(approve).toBeFocused();
+    expect(await everything(page)).toBe(beforeTyping);
+    // Approve: what is approved is the stored, checked draft, byte for byte but for its status; nothing typed is kept.
+    await approve.click();
+    await expect(line).toBeVisible();
+    await confirmApproval(page);
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "device", { timeout: 30_000 });
+    const after = await records(page, id);
+    const approved = (after.versions!.data.approved as Json[]).find((c) => c.id === stored.id && c.version === stored.version);
+    expect(JSON.stringify(approved)).toBe(JSON.stringify({ ...stored, status: "approved" }));
+    expect(approved!.data).toEqual([]);
+    for (const typed of ["Guest name", "guestName", "Grace Hopper"]) expect(JSON.stringify(after)).not.toContain(typed);
+    expect((after.approvals!.data.records as Json[]).filter((r) => r.composition === stored.id && r.version === stored.version)).toHaveLength(1);
+    await expect(page.getByTestId("add-data-field-form")).toHaveCount(0);
+  });
+
+  test("on a phone and by keyboard: the optional field's words are reached and fit, with no axe finding", async ({ page }) => {
+    test.setTimeout(240_000);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await start(page);
+    const id = await newProject(page, "A4 corrections phone", "astryx");
+    await seed(page, id, { screens: [SIGNUP()] });
+    if (!(await page.getByTestId("bw-screen-ex.kept-signup").isVisible())) await page.getByTestId("bw-toggle-list").click();
+    await page.getByTestId("bw-screen-ex.kept-signup").click();
+    if (!(await page.getByTestId("bw-make-composition").isVisible())) await page.getByTestId("bw-toggle-inspector").click();
+    await convert(page);
+    const add = page.getByTestId("add-data-field");
+    await add.scrollIntoViewIfNeeded();
+    await add.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByTestId("new-field-name")).toBeFocused();
+    await page.keyboard.type("Subtitle");
+    for (const name of ["new-field-kind", "new-field-maxLength", "new-field-required"]) {
+      await page.keyboard.press("Tab");
+      await expect(page.getByTestId(name)).toBeFocused();
+    }
+    await page.keyboard.press("Space");
+    await expect(page.getByTestId("new-field-required")).not.toBeChecked();
+    const hint = page.getByTestId("new-field-required-hint");
+    await expect(hint).toHaveText("It may be left out. Text that shows it alone then shows nothing; text that joins it with other text cannot be drawn without it.");
+    await hint.evaluate((e) => e.scrollIntoView({ block: "center" }));
+    await expect(hint).toBeInViewport({ ratio: 1 });
+    const box = (await hint.boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(390.5);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    const axe = await new AxeBuilder({ page }).withTags(TAGS).include('[data-testid="tabpanel-design"]').analyze();
+    expect(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    await shot(page, "phone-01-optional-hint");
   });
 });
