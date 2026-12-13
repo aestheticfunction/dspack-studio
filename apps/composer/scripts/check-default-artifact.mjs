@@ -157,6 +157,17 @@ const markers = new Set([
   "conversion-made-from",
   "As kept from Build",
   "sha256:loader-json/1",
+  // A4 (docs/repositioning/d1-publication/functional/A4.md): data-field authoring is experimental only. Each marker is
+  // present in the experimental artifact: the data-fields panel and its form, the removal refusal's words, the repeat
+  // control, the edit guard's words, and the remaining-authoring list's coverage note.
+  "add-data-field",
+  "Add a data field",
+  "data-fields-said",
+  "is still used, so it was not removed",
+  "repeat-control",
+  "Repeat for each item",
+  "is not a data field of this composition",
+  "conversion-coverage",
 ]);
 for (const file of readdirSync(sidecars).filter((f) => f.endsWith(".blocks.json"))) {
   const doc = JSON.parse(readFileSync(join(sidecars, file), "utf8"));
