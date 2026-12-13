@@ -757,3 +757,46 @@ condition before that checkpoint: lint refuses a property on a sub-component
 ([../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), section 10). Nothing is published, and the decision is the
 owner's. No C5c, catalog expansion, renderer consolidation, native Tabs, A3 or other functional work; no authority
 deployment, experimental activation, paid inference or delegated agents.
+
+## 19. F2 accepted, integrated and closed
+
+The owner accepted the targeted S1 review (`ce26592`) and, with it, F2: every acceptance condition of the consolidated
+review (`3c72efa`) is met, and no blocking or should-fix finding remains
+([../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), sections 16 to 18).
+
+**Before merging:** #188 was still at the accepted head `f2f25322044a53c726779d3a05da91364228b4c5`, its base was `main`
+at `07b6cdf`, GitHub reported it mergeable and clean, and its exact-head CI (run 49044558093) had passed `test`,
+`protocol-p0` and the Workers Builds check (`production-hosted-ai-off` runs only on `main`). It had no reviews or review
+comments, and nothing in its diff touches the Worker's configuration, the workflows, or the headers and redirects. Both
+reviews' checksums verify. The pull request's description was corrected to attribute the Overview ratio 1.44 to the
+author's local run and 1.67 to CI on `d736c06`.
+
+**The merge.** aestheticfunction/dspack-studio#188 was marked ready and merged by merge commit
+`afe90c16ce7262050c32153957435e099c4978ca`, pinned to the accepted head; its tree (`865d13f`) equals the accepted head's.
+
+**The integration checks**, with their evidence in `../f2/evidence/merge/`:
+
+| Check | Result |
+|---|---|
+| Main CI (run 49059567916) | Run 49059567916 passed `test`, `protocol-p0`, `production-hosted-ai-off` and the Workers Builds check. Unit tests: shadcn-renderers 107, composer-core 1,025, block-bench 305, Composer 1,360, agent 66, authority 418 (3 skipped). Browser suites: web 109 (4 skipped), smoke and product 120, agent mode 90, experimental 819 (5 skipped), local-only 59, against the real agent 10. None failed or flaky. Protocol P0 inspected: "baseline unchanged", every catalog check passes at both versions, the S3 interop validators pass |
+| Production deployment | Automatic: the merge's Workers Build uploaded version `d3579040`, and deployment `b683dca9` serves it at 100% |
+| Default artifact | A clean build of `afe90c1`: 30 files clean of all 98 markers. Production serves 22 of them byte for byte, including the renderer chunk with S1's wrapping footer and the stylesheet; the other 8 are the build-dependent pages, manifests and entry chunks. No experimental or local-runner marker in anything production serves |
+| Production smoke | 31 of 32, the one failure the accepted beacon exception |
+| Production corrections and F2 | 54 of 54 against production: F2's button spec (the six variants, focus, hover, pressed, disabled, forced colours, triggers, both delete confirmations, dispatch, S1 at 360, 390, 768 and 1440 px, a narrow drawing, long labels), canvas containment with its Astryx guards, dialog rendering and Badge rendering |
+| Hosted AI | Off: `production-hosted-ai-off` passed ("Hosted generation is off"), `HOSTED_AI` is `off`, and `/api/models` offers only `scripted` |
+| Authority | Absent: no D1 database, no authority Durable Object namespace, no routes |
+| Local-only artifact and experimental workspace | Only the local-only artifact carries the runner; the experimental workspace is not activated, and its six-treatment Design system page is verified by main CI's experimental suite, not in production |
+| Exhibits site | Unaffected: it deploys only by its manual workflow, last run 2026-08-04 |
+| Performance watch | Strip 0.98, Overview 1.55, inside the 1.40 to 1.70 watch range and the 2.1 limit; mounted-thumbnail and element counts exact and unchanged; nothing recalibrated |
+
+**Recorded at the owner's direction:**
+
+1. **A2, F2, is closed** here, in the roadmap ([../functional/ROADMAP.md](../functional/ROADMAP.md), section 7.14) and in
+   F2-IMPLEMENTATION section 18.
+2. **The S1 review is preserved unedited** under `../f2-s1-review/`, its checksums verified.
+3. **Deferred, unchanged:** Edit-mode artboard panning; a single label wider than a dialog; the inherited order-detail
+   clipping at 360 px; the Overview performance watch; real Safari, iOS and VoiceOver validation (A8); the nested
+   alert-dialog extraction limit; the concurrent withdrawal test; broader component coverage.
+
+**Next: A3,** which receives its own authorization. Nothing in it has started; no experimental activation, hosted AI,
+paid inference, emitter or generator change, catalog expansion or C5c.
