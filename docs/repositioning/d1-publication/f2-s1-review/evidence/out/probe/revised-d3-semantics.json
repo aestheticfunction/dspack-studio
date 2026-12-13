@@ -1,0 +1,63 @@
+{
+ "ex.delete-account-confirmation": [
+  "shown: dialog visible=1 trigger expanded=null log=(no log) focus=button \"Delete account confirmationex.delete-acc\"",
+  "pointer on trigger (closing): dialog visible=1 trigger expanded=null log=(no log) focus=button \"Delete account\"",
+  "Enter on trigger: dialog visible=1 trigger expanded=null log=(no log) focus=button \"Delete account\"",
+  "tab order after opening: button:Cancel:in dialog | button:Delete account:in dialog | summary:2 emit warnings (nothing is si:outside | body:Skip to contentComposerProject:outside | a:Skip to content:outside | button:Aesthetic Function Composer — :outside | button:Projects:outside | button:Build:outside",
+  "dialog buttons: Cancel | Delete account",
+  "pointer on cancel: dialog visible=1 trigger expanded=null log=(no log) focus=button \"Cancel\"",
+  "confirm taken as: \"Delete account\"",
+  "Space on confirm: dialog visible=1 trigger expanded=null log=actions dispatched: delete_account focus=button \"Delete account\"",
+  "pointer on confirm: dialog visible=1 trigger expanded=null log=actions dispatched: delete_account, delete_account focus=button \"Delete account\"",
+  "Escape in dialog: dialog visible=1 trigger expanded=null log=actions dispatched: delete_account, delete_account focus=button \"Cancel\""
+ ],
+ "ex.delete-project-confirmation": [
+  "shown: dialog visible=1 trigger expanded=null log=actions dispatched: delete_account, delete_account focus=button \"Delete project confirmationex.delete-pro\"",
+  "pointer on trigger (closing): dialog visible=1 trigger expanded=null log=actions dispatched: delete_account, delete_account focus=button \"Delete project\"",
+  "Enter on trigger: dialog visible=1 trigger expanded=null log=actions dispatched: delete_account, delete_account focus=button \"Delete project\"",
+  "tab order after opening: button:Keep project:in dialog | button:Delete project and all data:in dialog | summary:14 emit warnings (nothing is s:outside | body:Skip to contentComposerProject:outside | a:Skip to content:outside | button:Aesthetic Function Composer — :outside | button:Projects:outside | button:Build:outside",
+  "dialog buttons: Keep project | Delete project and all data",
+  "pointer on cancel: dialog visible=1 trigger expanded=null log=actions dispatched: delete_account, delete_account focus=button \"Keep project\"",
+  "confirm taken as: \"Delete project and all data\"",
+  "Space on confirm: dialog visible=1 trigger expanded=null log=actions dispatched: delete_account, delete_account, delete_project_and_all_data focus=button \"Delete project and all data\"",
+  "pointer on confirm: dialog visible=1 trigger expanded=null log=actions dispatched: delete_account, delete_account, delete_project_and_all_data, delete_project_and_all_data focus=button \"Delete project and all data\"",
+  "Escape in dialog: dialog visible=1 trigger expanded=null log=actions dispatched: delete_account, delete_account, delete_project_and_all_data, delete_project_and_all_data focus=button \"Keep project\""
+ ],
+ "ex.r25-undeclared": [
+  "shown: dialog visible=1 trigger expanded=null log=actions dispatched: delete_account, delete_account, delete_project_and_all_data, delete_project_and_all_data focus=button \"R25 undeclared confirmex.r25-undeclared\"",
+  "pointer on trigger (closing): dialog visible=1 trigger expanded=null log=actions dispatched: delete_account, delete_account, delete_project_and_all_data, delete_project_and_all_data focus=button \"Delete account\"",
+  "Enter on trigger: dialog visible=1 trigger expanded=null log=actions dispatched: delete_account, delete_account, delete_project_and_all_data, delete_project_and_all_data focus=button \"Delete account\"",
+  "tab order after opening: button:Cancel:in dialog | button:Delete everything:in dialog | summary:2 emit warnings (nothing is si:outside | body:Skip to contentComposerProject:outside | a:Skip to content:outside | button:Aesthetic Function Composer — :outside | button:Projects:outside | button:Build:outside",
+  "dialog buttons: Cancel | Delete everything",
+  "pointer on cancel: dialog visible=1 trigger expanded=null log=actions dispatched: delete_account, delete_account, delete_project_and_all_data, delete_project_and_all_data focus=button \"Cancel\"",
+  "confirm taken as: \"Delete everything\"",
+  "Space on confirm: dialog visible=1 trigger expanded=null log=actions dispatched: delete_account, delete_account, delete_project_and_all_data, delete_project_and_all_data, delete_everything focus=button \"Delete everything\"",
+  "pointer on confirm: dialog visible=1 trigger expanded=null log=actions dispatched: delete_account, delete_account, delete_project_and_all_data, delete_project_and_all_data, delete_everything, delete_everything focus=button \"Delete everything\"",
+  "Escape in dialog: dialog visible=1 trigger expanded=null log=actions dispatched: delete_account, delete_account, delete_project_and_all_data, delete_project_and_all_data, delete_everything, delete_everything focus=button \"Cancel\""
+ ],
+ "ex.r25-link-confirm": [
+  "shown: dialog visible=1 trigger expanded=null log=actions dispatched: delete_account, delete_account, delete_project_and_all_data, delete_project_and_all_data, delete_everything, delete_everything focus=button \"R25 link confirmex.r25-link-confirm\"",
+  "pointer on trigger (closing): dialog visible=1 trigger expanded=null log=actions dispatched: delete_account, delete_account, delete_project_and_all_data, delete_project_and_all_data, delete_everything, delete_everything focus=button \"Delete account\"",
+  "Enter on trigger: dialog visible=1 trigger expanded=null log=actions dispatched: delete_account, delete_account, delete_project_and_all_data, delete_project_and_all_data, delete_everything, delete_everything focus=button \"Delete account\"",
+  "tab order after opening: button:Cancel:in dialog | button:Delete account:in dialog | summary:2 emit warnings (nothing is si:outside | body:Skip to contentComposerProject:outside | a:Skip to content:outside | button:Aesthetic Function Composer — :outside | button:Projects:outside | button:Build:outside",
+  "dialog buttons: Cancel | Delete account",
+  "pointer on cancel: dialog visible=1 trigger expanded=null log=actions dispatched: delete_account, delete_account, delete_project_and_all_data, delete_project_and_all_data, delete_everything, delete_everything focus=button \"Cancel\"",
+  "confirm taken as: \"Delete account\"",
+  "Space on confirm: dialog visible=1 trigger expanded=null log=actions dispatched: delete_account, delete_account, delete_project_and_all_data, delete_project_and_all_data, delete_everything, delete_everything, delete_account focus=button \"Delete account\"",
+  "pointer on confirm: dialog visible=1 trigger expanded=null log=actions dispatched: delete_account, delete_account, delete_project_and_all_data, delete_project_and_all_data, delete_everything, delete_everything, delete_account, delete_account focus=button \"Delete account\"",
+  "Escape in dialog: dialog visible=1 trigger expanded=null log=actions dispatched: delete_account, delete_account, delete_project_and_all_data, delete_project_and_all_data, delete_everything, delete_everything, delete_account, delete_account focus=button \"Cancel\""
+ ],
+ "ex.invite-teammates-dialog": [
+  "shown: dialog visible=1 trigger expanded=true log=actions dispatched: delete_account, delete_account, delete_project_and_all_data, delete_project_and_all_data, delete_everything, delete_everything, delete_account, delete_account focus=button \"Invite teammates dialogex.invite-teammat\"",
+  "pointer on trigger (closing): dialog visible=1 trigger expanded=true log=actions dispatched: delete_account, delete_account, delete_project_and_all_data, delete_project_and_all_data, delete_everything, delete_everything, delete_account, delete_account focus=select \"Member — can read and commentEditor — ca\"",
+  "Enter on trigger: dialog visible=1 trigger expanded=true log=actions dispatched: delete_account, delete_account, delete_project_and_all_data, delete_project_and_all_data, delete_everything, delete_everything, delete_account, delete_account focus=select \"Member — can read and commentEditor — ca\"",
+  "tab order after opening: button:Cancel:in dialog | button:Send invitations:in dialog | summary:13 emit warnings (nothing is s:outside | body:Skip to contentComposerProject:outside | a:Skip to content:outside | button:Aesthetic Function Composer — :outside | button:Projects:outside | button:Build:outside",
+  "dialog buttons: Cancel | Send invitations",
+  "pointer on cancel: dialog visible=0 trigger expanded=false log=actions dispatched: delete_account, delete_account, delete_project_and_all_data, delete_project_and_all_data, delete_everything, delete_everything, delete_account, delete_account focus=button \"Invite people\"",
+  "pointer on trigger: dialog visible=1 trigger expanded=true log=actions dispatched: delete_account, delete_account, delete_project_and_all_data, delete_project_and_all_data, delete_everything, delete_everything, delete_account, delete_account focus=select \"Member — can read and commentEditor — ca\"",
+  "confirm taken as: \"Send invitations\"",
+  "Space on confirm: dialog visible=1 trigger expanded=true log=actions dispatched: delete_account, delete_account, delete_project_and_all_data, delete_project_and_all_data, delete_everything, delete_everything, delete_account, delete_account, send_invitations focus=button \"Send invitations\"",
+  "pointer on confirm: dialog visible=1 trigger expanded=true log=actions dispatched: delete_account, delete_account, delete_project_and_all_data, delete_project_and_all_data, delete_everything, delete_everything, delete_account, delete_account, send_invitations, send_invitations focus=button \"Send invitations\"",
+  "Escape in dialog: dialog visible=0 trigger expanded=false log=actions dispatched: delete_account, delete_account, delete_project_and_all_data, delete_project_and_all_data, delete_everything, delete_everything, delete_account, delete_account, send_invitations, send_invitations focus=button \"Invite people\""
+ ]
+}

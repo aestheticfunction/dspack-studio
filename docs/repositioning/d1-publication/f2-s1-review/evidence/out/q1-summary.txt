@@ -1,0 +1,69 @@
+Build Edit, every shipped shadcn/ui example kept as a screen. accepted d736c06 -> revised f2f2532
+columns: frame overflow px | text lines cut | buttons cut | rings (4 px) cut | dialog width px
+ex.delete-account-confirmation     1440: 0 | 0 | 0 | 0 | 512   ->   0 | 0 | 0 | 0 | 512
+ex.delete-account-confirmation      390: 0 | 0 | 0 | 0 | 286   ->   0 | 0 | 0 | 0 | 286
+ex.delete-account-confirmation      360: 5 | 0 | 0 | 0 | 271.3   ->   0 | 0 | 0 | 0 | 256
+ex.delete-project-confirmation     1440: 0 | 0 | 0 | 0 | 512   ->   0 | 0 | 0 | 0 | 512
+ex.delete-project-confirmation      390: 87 | 7 | 3 | 3 | 382.9   ->   0 | 0 | 0 | 0 | 286
+ex.delete-project-confirmation      360: 117 | 7 | 3 | 3 | 382.9   ->   0 | 0 | 0 | 0 | 256.1
+ex.support-ticket-queue            1440: 0 | 0 | 0 | 0 | -   ->   0 | 0 | 0 | 0 | -
+ex.support-ticket-queue             390: 0 | 0 | 0 | 0 | -   ->   0 | 0 | 0 | 0 | -
+ex.support-ticket-queue             360: 0 | 0 | 0 | 0 | -   ->   0 | 0 | 0 | 0 | -
+ex.workspace-members-directory: no drawing (not emitted, a declared casualty)
+ex.expense-report-form             1440: 0 | 0 | 0 | 0 | -   ->   0 | 0 | 0 | 0 | -
+ex.expense-report-form              390: 0 | 0 | 0 | 0 | -   ->   0 | 0 | 0 | 0 | -
+ex.expense-report-form              360: 0 | 0 | 0 | 0 | -   ->   0 | 0 | 0 | 0 | -
+ex.notification-preferences        1440: 0 | 0 | 0 | 0 | -   ->   0 | 0 | 0 | 0 | -
+ex.notification-preferences         390: 0 | 0 | 0 | 0 | -   ->   0 | 0 | 0 | 0 | -
+ex.notification-preferences         360: 0 | 0 | 0 | 0 | -   ->   0 | 0 | 0 | 0 | -
+ex.order-detail-summary            1440: 0 | 0 | 0 | 0 | -   ->   0 | 0 | 0 | 0 | -
+ex.order-detail-summary             390: 7 | 0 | 0 | 0 | -   ->   7 | 0 | 0 | 0 | -
+ex.order-detail-summary             360: 37 | 1 | 2 | 2 | -   ->   37 | 1 | 2 | 2 | -
+ex.invite-teammates-dialog         1440: 0 | 0 | 0 | 0 | 512   ->   0 | 0 | 0 | 0 | 512
+ex.invite-teammates-dialog          390: 0 | 0 | 0 | 0 | 336   ->   0 | 0 | 0 | 0 | 336
+ex.invite-teammates-dialog          360: 0 | 0 | 0 | 0 | 306   ->   0 | 0 | 0 | 0 | 306
+ex.project-workspace-panels        1440: 0 | 0 | 0 | 0 | -   ->   0 | 0 | 0 | 0 | -
+ex.project-workspace-panels         390: 0 | 0 | 0 | 0 | -   ->   0 | 0 | 0 | 0 | -
+ex.project-workspace-panels         360: 0 | 0 | 0 | 0 | -   ->   0 | 0 | 0 | 0 | -
+ex.docs-article-trail: no drawing (not emitted, a declared casualty)
+ex.usage-help-affordances: no drawing (not emitted, a declared casualty)
+ex.customer-context-sheet          1440: 0 | 0 | 0 | 0 | -   ->   0 | 0 | 0 | 0 | -
+ex.customer-context-sheet           390: 0 | 0 | 0 | 0 | -   ->   0 | 0 | 0 | 0 | -
+ex.customer-context-sheet           360: 0 | 0 | 0 | 0 | -   ->   0 | 0 | 0 | 0 | -
+ex.import-run-status               1440: 0 | 0 | 0 | 0 | -   ->   0 | 0 | 0 | 0 | -
+ex.import-run-status                390: 0 | 0 | 0 | 0 | -   ->   0 | 0 | 0 | 0 | -
+ex.import-run-status                360: 0 | 0 | 0 | 0 | -   ->   0 | 0 | 0 | 0 | -
+ex.orders-table-loading            1440: 0 | 0 | 0 | 0 | -   ->   0 | 0 | 0 | 0 | -
+ex.orders-table-loading             390: 0 | 0 | 0 | 0 | -   ->   0 | 0 | 0 | 0 | -
+ex.orders-table-loading             360: 0 | 0 | 0 | 0 | -   ->   0 | 0 | 0 | 0 | -
+
+Walk through 390 accepted: at rest overflow 87, text lines cut 7, buttons cut 3
+   Tab: div "Danger zoneDeleting a project " focus-visible true cut null ringCut null frame scrollLeft 0
+   Tab: input "" focus-visible true cut null ringCut null frame scrollLeft 31
+   Tab: button "Cancel" focus-visible true cut 29.9 ringCut 33.9 frame scrollLeft 31
+   Tab: button "Delete project" focus-visible true cut 29.9 ringCut 33.9 frame scrollLeft 31
+   Tab: button "Keep project" (dialog) focus-visible true cut 0 ringCut 0 frame scrollLeft 31
+   Tab: button "Delete project and all data" (dialog) focus-visible true cut 0 ringCut 0 frame scrollLeft 41
+   walk bar before: ← Previous Step 1 of 2 Next → Start over | after Enter on Keep project: ← Previous Step 1 of 2 Next → Start over | after Enter on confirm: ← Previous Step 2 of 2 Finish the journey Start over
+Walk through 390 revised: at rest overflow 0, text lines cut 0, buttons cut 0
+   Tab: input "" focus-visible true cut null ringCut null frame scrollLeft 0
+   Tab: button "Cancel" focus-visible true cut 0 ringCut 0 frame scrollLeft 0
+   Tab: button "Delete project" focus-visible true cut 0 ringCut 0 frame scrollLeft 0
+   Tab: button "Keep project" (dialog) focus-visible true cut 0 ringCut 0 frame scrollLeft 0
+   Tab: button "Delete project and all data" (dialog) focus-visible true cut 0 ringCut 0 frame scrollLeft 0
+   walk bar before: ← Previous Step 1 of 2 Next → Start over | after Enter on Keep project: ← Previous Step 1 of 2 Next → Start over | after Enter on confirm: ← Previous Step 2 of 2 Finish the journey Start over
+Walk through 360 accepted: at rest overflow 117, text lines cut 7, buttons cut 3
+   Tab: div "Danger zoneDeleting a project " focus-visible true cut null ringCut null frame scrollLeft 0
+   Tab: input "" focus-visible true cut null ringCut null frame scrollLeft 31
+   Tab: button "Cancel" focus-visible true cut 59.9 ringCut 63.9 frame scrollLeft 31
+   Tab: button "Delete project" focus-visible true cut 59.9 ringCut 63.9 frame scrollLeft 31
+   Tab: button "Keep project" (dialog) focus-visible true cut 0 ringCut 0 frame scrollLeft 31
+   Tab: button "Delete project and all data" (dialog) focus-visible true cut 0 ringCut 0 frame scrollLeft 71
+   walk bar before: ← Previous Step 1 of 2 Next → Start over | after Enter on Keep project: ← Previous Step 1 of 2 Next → Start over | after Enter on confirm: ← Previous Step 2 of 2 Finish the journey Start over
+Walk through 360 revised: at rest overflow 0, text lines cut 0, buttons cut 0
+   Tab: input "" focus-visible true cut null ringCut null frame scrollLeft 0
+   Tab: button "Cancel" focus-visible true cut 0 ringCut 0 frame scrollLeft 0
+   Tab: button "Delete project" focus-visible true cut 0 ringCut 0 frame scrollLeft 0
+   Tab: button "Keep project" (dialog) focus-visible true cut 0 ringCut 0 frame scrollLeft 0
+   Tab: button "Delete project and all data" (dialog) focus-visible true cut 0 ringCut 0 frame scrollLeft 0
+   walk bar before: ← Previous Step 1 of 2 Next → Start over | after Enter on Keep project: ← Previous Step 1 of 2 Next → Start over | after Enter on confirm: ← Previous Step 2 of 2 Finish the journey Start over

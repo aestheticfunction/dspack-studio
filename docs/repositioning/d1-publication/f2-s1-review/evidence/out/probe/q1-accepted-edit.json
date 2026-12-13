@@ -1,0 +1,1397 @@
+{
+ "tag": "accepted",
+ "edit": [
+  {
+   "360": {
+    "inert": true,
+    "frame": {
+     "client": 326,
+     "scroll": 331,
+     "overflow": 5,
+     "left": 0
+    },
+    "dialogWidth": 271.3,
+    "page": 0,
+    "textsCut": [],
+    "buttons": [
+     {
+      "name": "Delete account",
+      "x": 52,
+      "y": 247.4,
+      "w": 132.8,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "Cancel",
+      "x": 77,
+      "y": 432.4,
+      "w": 80.5,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": true
+     },
+     {
+      "name": "Delete account",
+      "x": 165.5,
+      "y": 432.4,
+      "w": 132.8,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": true
+     }
+    ]
+   },
+   "390": {
+    "inert": true,
+    "frame": {
+     "client": 356,
+     "scroll": 356,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": 286,
+    "page": 0,
+    "textsCut": [],
+    "buttons": [
+     {
+      "name": "Delete account",
+      "x": 52,
+      "y": 247.4,
+      "w": 132.8,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "Cancel",
+      "x": 91.7,
+      "y": 432.4,
+      "w": 80.5,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": true
+     },
+     {
+      "name": "Delete account",
+      "x": 180.2,
+      "y": 432.4,
+      "w": 132.8,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": true
+     }
+    ]
+   },
+   "1440": {
+    "inert": true,
+    "frame": {
+     "client": 758,
+     "scroll": 758,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": 512,
+    "page": 0,
+    "textsCut": [],
+    "buttons": [
+     {
+      "name": "Delete account",
+      "x": 358,
+      "y": 215.4,
+      "w": 132.8,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "Cancel",
+      "x": 623.7,
+      "y": 380.4,
+      "w": 80.5,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": true
+     },
+     {
+      "name": "Delete account",
+      "x": 712.2,
+      "y": 380.4,
+      "w": 132.8,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": true
+     }
+    ]
+   },
+   "id": "ex.delete-account-confirmation"
+  },
+  {
+   "360": {
+    "inert": true,
+    "frame": {
+     "client": 326,
+     "scroll": 443,
+     "overflow": 117,
+     "left": 0
+    },
+    "dialogWidth": 382.9,
+    "page": 0,
+    "textsCut": [
+     {
+      "text": "Deleting a project removes its environme",
+      "cutLeft": 0,
+      "cutRight": 90.7
+     },
+     {
+      "text": "3 environments, 412 deploys, and 18 GB o",
+      "cutLeft": 0,
+      "cutRight": 42.5
+     },
+     {
+      "text": "3 environments, 412 deploys, and 18 GB o",
+      "cutLeft": 0,
+      "cutRight": 66.1
+     },
+     {
+      "text": "The name must match exactly, including c",
+      "cutLeft": 0,
+      "cutRight": 69
+     },
+     {
+      "text": "The project, its three environments, and",
+      "cutLeft": 0,
+      "cutRight": 37.2
+     },
+     {
+      "text": "The project, its three environments, and",
+      "cutLeft": 0,
+      "cutRight": 65.1
+     },
+     {
+      "text": "Delete project and all data",
+      "cutLeft": 0,
+      "cutRight": 49.9
+     }
+    ],
+    "buttons": [
+     {
+      "name": "Cancel",
+      "x": 52,
+      "y": 569.6,
+      "w": 382.9,
+      "h": 36,
+      "cut": 90.9,
+      "ringCut": 94.9,
+      "inDialog": false
+     },
+     {
+      "name": "Delete project",
+      "x": 52,
+      "y": 617.6,
+      "w": 382.9,
+      "h": 36,
+      "cut": 90.9,
+      "ringCut": 94.9,
+      "inDialog": false
+     },
+     {
+      "name": "Keep project",
+      "x": 77,
+      "y": 814.6,
+      "w": 118.8,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": true
+     },
+     {
+      "name": "Delete project and all data",
+      "x": 203.8,
+      "y": 814.6,
+      "w": 206.1,
+      "h": 36,
+      "cut": 65.9,
+      "ringCut": 69.9,
+      "inDialog": true
+     }
+    ]
+   },
+   "390": {
+    "inert": true,
+    "frame": {
+     "client": 356,
+     "scroll": 443,
+     "overflow": 87,
+     "left": 0
+    },
+    "dialogWidth": 382.9,
+    "page": 0,
+    "textsCut": [
+     {
+      "text": "Deleting a project removes its environme",
+      "cutLeft": 0,
+      "cutRight": 60.7
+     },
+     {
+      "text": "3 environments, 412 deploys, and 18 GB o",
+      "cutLeft": 0,
+      "cutRight": 12.5
+     },
+     {
+      "text": "3 environments, 412 deploys, and 18 GB o",
+      "cutLeft": 0,
+      "cutRight": 36.1
+     },
+     {
+      "text": "The name must match exactly, including c",
+      "cutLeft": 0,
+      "cutRight": 39
+     },
+     {
+      "text": "The project, its three environments, and",
+      "cutLeft": 0,
+      "cutRight": 7.2
+     },
+     {
+      "text": "The project, its three environments, and",
+      "cutLeft": 0,
+      "cutRight": 35.1
+     },
+     {
+      "text": "Delete project and all data",
+      "cutLeft": 0,
+      "cutRight": 19.9
+     }
+    ],
+    "buttons": [
+     {
+      "name": "Cancel",
+      "x": 52,
+      "y": 569.6,
+      "w": 382.9,
+      "h": 36,
+      "cut": 60.9,
+      "ringCut": 64.9,
+      "inDialog": false
+     },
+     {
+      "name": "Delete project",
+      "x": 52,
+      "y": 617.6,
+      "w": 382.9,
+      "h": 36,
+      "cut": 60.9,
+      "ringCut": 64.9,
+      "inDialog": false
+     },
+     {
+      "name": "Keep project",
+      "x": 77,
+      "y": 814.6,
+      "w": 118.8,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": true
+     },
+     {
+      "name": "Delete project and all data",
+      "x": 203.8,
+      "y": 814.6,
+      "w": 206.1,
+      "h": 36,
+      "cut": 35.9,
+      "ringCut": 39.9,
+      "inDialog": true
+     }
+    ]
+   },
+   "1440": {
+    "inert": true,
+    "frame": {
+     "client": 758,
+     "scroll": 758,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": 512,
+    "page": 0,
+    "textsCut": [],
+    "buttons": [
+     {
+      "name": "Cancel",
+      "x": 358,
+      "y": 494.9,
+      "w": 664,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "Delete project",
+      "x": 358,
+      "y": 542.9,
+      "w": 664,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "Keep project",
+      "x": 512.1,
+      "y": 719.9,
+      "w": 118.8,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": true
+     },
+     {
+      "name": "Delete project and all data",
+      "x": 638.9,
+      "y": 719.9,
+      "w": 206.1,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": true
+     }
+    ]
+   },
+   "id": "ex.delete-project-confirmation"
+  },
+  {
+   "360": {
+    "inert": true,
+    "frame": {
+     "client": 326,
+     "scroll": 326,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": null,
+    "page": 0,
+    "textsCut": [],
+    "buttons": []
+   },
+   "390": {
+    "inert": true,
+    "frame": {
+     "client": 356,
+     "scroll": 356,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": null,
+    "page": 0,
+    "textsCut": [],
+    "buttons": []
+   },
+   "1440": {
+    "inert": true,
+    "frame": {
+     "client": 758,
+     "scroll": 758,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": null,
+    "page": 0,
+    "textsCut": [],
+    "buttons": []
+   },
+   "id": "ex.support-ticket-queue"
+  },
+  {
+   "360": null,
+   "390": null,
+   "1440": null,
+   "id": "ex.workspace-members-directory"
+  },
+  {
+   "360": {
+    "inert": true,
+    "frame": {
+     "client": 326,
+     "scroll": 326,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": null,
+    "page": 0,
+    "textsCut": [],
+    "buttons": [
+     {
+      "name": "",
+      "x": 27,
+      "y": 568.4,
+      "w": 16,
+      "h": 16,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "",
+      "x": 27,
+      "y": 592.4,
+      "w": 16,
+      "h": 16,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "",
+      "x": 27,
+      "y": 834.4,
+      "w": 16,
+      "h": 16,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "Save draft",
+      "x": 27,
+      "y": 914.4,
+      "w": 306,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "Submit for approval",
+      "x": 27,
+      "y": 962.4,
+      "w": 306,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     }
+    ]
+   },
+   "390": {
+    "inert": true,
+    "frame": {
+     "client": 356,
+     "scroll": 356,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": null,
+    "page": 0,
+    "textsCut": [],
+    "buttons": [
+     {
+      "name": "",
+      "x": 27,
+      "y": 568.4,
+      "w": 16,
+      "h": 16,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "",
+      "x": 27,
+      "y": 592.4,
+      "w": 16,
+      "h": 16,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "",
+      "x": 27,
+      "y": 834.4,
+      "w": 16,
+      "h": 16,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "Save draft",
+      "x": 27,
+      "y": 914.4,
+      "w": 336,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "Submit for approval",
+      "x": 27,
+      "y": 962.4,
+      "w": 336,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     }
+    ]
+   },
+   "1440": {
+    "inert": true,
+    "frame": {
+     "client": 758,
+     "scroll": 758,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": null,
+    "page": 0,
+    "textsCut": [],
+    "buttons": [
+     {
+      "name": "",
+      "x": 333,
+      "y": 496.4,
+      "w": 16,
+      "h": 16,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "",
+      "x": 333,
+      "y": 520.4,
+      "w": 16,
+      "h": 16,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "",
+      "x": 333,
+      "y": 742.4,
+      "w": 16,
+      "h": 16,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "Save draft",
+      "x": 333,
+      "y": 802.4,
+      "w": 714,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "Submit for approval",
+      "x": 333,
+      "y": 850.4,
+      "w": 714,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     }
+    ]
+   },
+   "id": "ex.expense-report-form"
+  },
+  {
+   "360": {
+    "inert": true,
+    "frame": {
+     "client": 326,
+     "scroll": 326,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": null,
+    "page": 0,
+    "textsCut": [],
+    "buttons": [
+     {
+      "name": "",
+      "x": 52,
+      "y": 355.4,
+      "w": 36,
+      "h": 20,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "",
+      "x": 52,
+      "y": 391.4,
+      "w": 36,
+      "h": 20,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "",
+      "x": 52,
+      "y": 427.4,
+      "w": 36,
+      "h": 20,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "",
+      "x": 52,
+      "y": 508.4,
+      "w": 16,
+      "h": 16,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "",
+      "x": 52,
+      "y": 532.4,
+      "w": 16,
+      "h": 16,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "",
+      "x": 52,
+      "y": 556.4,
+      "w": 16,
+      "h": 16,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "Restore defaults",
+      "x": 52,
+      "y": 584.4,
+      "w": 256,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     }
+    ]
+   },
+   "390": {
+    "inert": true,
+    "frame": {
+     "client": 356,
+     "scroll": 356,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": null,
+    "page": 0,
+    "textsCut": [],
+    "buttons": [
+     {
+      "name": "",
+      "x": 52,
+      "y": 355.4,
+      "w": 36,
+      "h": 20,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "",
+      "x": 52,
+      "y": 387.4,
+      "w": 36,
+      "h": 20,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "",
+      "x": 52,
+      "y": 419.4,
+      "w": 36,
+      "h": 20,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "",
+      "x": 52,
+      "y": 500.4,
+      "w": 16,
+      "h": 16,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "",
+      "x": 52,
+      "y": 524.4,
+      "w": 16,
+      "h": 16,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "",
+      "x": 52,
+      "y": 548.4,
+      "w": 16,
+      "h": 16,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "Restore defaults",
+      "x": 52,
+      "y": 576.4,
+      "w": 286,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     }
+    ]
+   },
+   "1440": {
+    "inert": true,
+    "frame": {
+     "client": 758,
+     "scroll": 758,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": null,
+    "page": 0,
+    "textsCut": [],
+    "buttons": [
+     {
+      "name": "",
+      "x": 358,
+      "y": 323.4,
+      "w": 36,
+      "h": 20,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "",
+      "x": 358,
+      "y": 355.4,
+      "w": 36,
+      "h": 20,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "",
+      "x": 358,
+      "y": 387.4,
+      "w": 36,
+      "h": 20,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "",
+      "x": 358,
+      "y": 468.4,
+      "w": 16,
+      "h": 16,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "",
+      "x": 358,
+      "y": 492.4,
+      "w": 16,
+      "h": 16,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "",
+      "x": 358,
+      "y": 516.4,
+      "w": 16,
+      "h": 16,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "Restore defaults",
+      "x": 358,
+      "y": 544.4,
+      "w": 664,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     }
+    ]
+   },
+   "id": "ex.notification-preferences"
+  },
+  {
+   "360": {
+    "inert": true,
+    "frame": {
+     "client": 326,
+     "scroll": 363,
+     "overflow": 37,
+     "left": 0
+    },
+    "dialogWidth": null,
+    "page": 0,
+    "textsCut": [
+     {
+      "text": "$279.00",
+      "cutLeft": 0,
+      "cutRight": 1.9
+     }
+    ],
+    "buttons": [
+     {
+      "name": "Download invoice",
+      "x": 52,
+      "y": 841.8,
+      "w": 302.9,
+      "h": 36,
+      "cut": 10.9,
+      "ringCut": 14.9,
+      "inDialog": false
+     },
+     {
+      "name": "Start a return",
+      "x": 52,
+      "y": 889.8,
+      "w": 302.9,
+      "h": 36,
+      "cut": 10.9,
+      "ringCut": 14.9,
+      "inDialog": false
+     }
+    ]
+   },
+   "390": {
+    "inert": true,
+    "frame": {
+     "client": 356,
+     "scroll": 363,
+     "overflow": 7,
+     "left": 0
+    },
+    "dialogWidth": null,
+    "page": 0,
+    "textsCut": [],
+    "buttons": [
+     {
+      "name": "Download invoice",
+      "x": 52,
+      "y": 841.8,
+      "w": 302.9,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "Start a return",
+      "x": 52,
+      "y": 889.8,
+      "w": 302.9,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     }
+    ]
+   },
+   "1440": {
+    "inert": true,
+    "frame": {
+     "client": 758,
+     "scroll": 758,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": null,
+    "page": 0,
+    "textsCut": [],
+    "buttons": [
+     {
+      "name": "Download invoice",
+      "x": 358,
+      "y": 673.2,
+      "w": 664,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "Start a return",
+      "x": 358,
+      "y": 721.2,
+      "w": 664,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     }
+    ]
+   },
+   "id": "ex.order-detail-summary"
+  },
+  {
+   "360": {
+    "inert": true,
+    "frame": {
+     "client": 326,
+     "scroll": 326,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": 306,
+    "page": 0,
+    "textsCut": [],
+    "buttons": [
+     {
+      "name": "Invite people",
+      "x": 27,
+      "y": 222.4,
+      "w": 117.9,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "Cancel",
+      "x": 80.6,
+      "y": 661.4,
+      "w": 80.5,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": true
+     },
+     {
+      "name": "Send invitations",
+      "x": 169.1,
+      "y": 661.4,
+      "w": 138.9,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": true
+     }
+    ]
+   },
+   "390": {
+    "inert": true,
+    "frame": {
+     "client": 356,
+     "scroll": 356,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": 336,
+    "page": 0,
+    "textsCut": [],
+    "buttons": [
+     {
+      "name": "Invite people",
+      "x": 27,
+      "y": 222.4,
+      "w": 117.9,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "Cancel",
+      "x": 110.6,
+      "y": 661.4,
+      "w": 80.5,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": true
+     },
+     {
+      "name": "Send invitations",
+      "x": 199.1,
+      "y": 661.4,
+      "w": 138.9,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": true
+     }
+    ]
+   },
+   "1440": {
+    "inert": true,
+    "frame": {
+     "client": 758,
+     "scroll": 758,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": 512,
+    "page": 0,
+    "textsCut": [],
+    "buttons": [
+     {
+      "name": "Invite people",
+      "x": 333,
+      "y": 190.4,
+      "w": 117.9,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "Cancel",
+      "x": 592.6,
+      "y": 569.4,
+      "w": 80.5,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": true
+     },
+     {
+      "name": "Send invitations",
+      "x": 681.1,
+      "y": 569.4,
+      "w": 138.9,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": true
+     }
+    ]
+   },
+   "id": "ex.invite-teammates-dialog"
+  },
+  {
+   "360": {
+    "inert": true,
+    "frame": {
+     "client": 326,
+     "scroll": 326,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": null,
+    "page": 0,
+    "textsCut": [],
+    "buttons": []
+   },
+   "390": {
+    "inert": true,
+    "frame": {
+     "client": 356,
+     "scroll": 356,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": null,
+    "page": 0,
+    "textsCut": [],
+    "buttons": []
+   },
+   "1440": {
+    "inert": true,
+    "frame": {
+     "client": 758,
+     "scroll": 758,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": null,
+    "page": 0,
+    "textsCut": [],
+    "buttons": []
+   },
+   "id": "ex.project-workspace-panels"
+  },
+  {
+   "360": null,
+   "390": null,
+   "1440": null,
+   "id": "ex.docs-article-trail"
+  },
+  {
+   "360": null,
+   "390": null,
+   "1440": null,
+   "id": "ex.usage-help-affordances"
+  },
+  {
+   "360": {
+    "inert": true,
+    "frame": {
+     "client": 326,
+     "scroll": 326,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": null,
+    "page": 0,
+    "textsCut": [],
+    "buttons": [
+     {
+      "name": "Open full profile",
+      "x": 47,
+      "y": 995.1,
+      "w": 174.8,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     }
+    ]
+   },
+   "390": {
+    "inert": true,
+    "frame": {
+     "client": 356,
+     "scroll": 356,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": null,
+    "page": 0,
+    "textsCut": [],
+    "buttons": [
+     {
+      "name": "Open full profile",
+      "x": 47,
+      "y": 939.1,
+      "w": 174.8,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     }
+    ]
+   },
+   "1440": {
+    "inert": true,
+    "frame": {
+     "client": 758,
+     "scroll": 758,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": null,
+    "page": 0,
+    "textsCut": [],
+    "buttons": [
+     {
+      "name": "Open full profile",
+      "x": 353,
+      "y": 708.3,
+      "w": 174.8,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     }
+    ]
+   },
+   "id": "ex.customer-context-sheet"
+  },
+  {
+   "360": {
+    "inert": true,
+    "frame": {
+     "client": 326,
+     "scroll": 326,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": null,
+    "page": 0,
+    "textsCut": [],
+    "buttons": [
+     {
+      "name": "Pause import",
+      "x": 52,
+      "y": 735.3,
+      "w": 256,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "Retry rejected rows",
+      "x": 52,
+      "y": 783.3,
+      "w": 256,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     }
+    ]
+   },
+   "390": {
+    "inert": true,
+    "frame": {
+     "client": 356,
+     "scroll": 356,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": null,
+    "page": 0,
+    "textsCut": [],
+    "buttons": [
+     {
+      "name": "Pause import",
+      "x": 52,
+      "y": 712.5,
+      "w": 286,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "Retry rejected rows",
+      "x": 52,
+      "y": 760.5,
+      "w": 286,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     }
+    ]
+   },
+   "1440": {
+    "inert": true,
+    "frame": {
+     "client": 758,
+     "scroll": 758,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": null,
+    "page": 0,
+    "textsCut": [],
+    "buttons": [
+     {
+      "name": "Pause import",
+      "x": 358,
+      "y": 577.7,
+      "w": 664,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "Retry rejected rows",
+      "x": 358,
+      "y": 625.7,
+      "w": 664,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     }
+    ]
+   },
+   "id": "ex.import-run-status"
+  },
+  {
+   "360": {
+    "inert": true,
+    "frame": {
+     "client": 326,
+     "scroll": 326,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": null,
+    "page": 0,
+    "textsCut": [],
+    "buttons": []
+   },
+   "390": {
+    "inert": true,
+    "frame": {
+     "client": 356,
+     "scroll": 356,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": null,
+    "page": 0,
+    "textsCut": [],
+    "buttons": []
+   },
+   "1440": {
+    "inert": true,
+    "frame": {
+     "client": 758,
+     "scroll": 758,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": null,
+    "page": 0,
+    "textsCut": [],
+    "buttons": []
+   },
+   "id": "ex.orders-table-loading"
+  }
+ ]
+}

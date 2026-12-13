@@ -1,0 +1,240 @@
+
+Running 7 tests using 1 worker
+
+  ✘  1 [composer-product] › e2e/composer-f2-buttons.spec.ts:474:3 › S1, 360px: each shipped confirmation and the invitation dialog fit Preview's canvas, with every word, both actions and their rings in view (949ms)
+  ✘  2 [composer-product] › e2e/composer-f2-buttons.spec.ts:474:3 › S1, 390px: each shipped confirmation and the invitation dialog fit Preview's canvas, with every word, both actions and their rings in view (913ms)
+  ✓  3 [composer-product] › e2e/composer-f2-buttons.spec.ts:474:3 › S1, 768px: each shipped confirmation and the invitation dialog fit Preview's canvas, with every word, both actions and their rings in view (1.1s)
+  ✓  4 [composer-product] › e2e/composer-f2-buttons.spec.ts:507:1 › S1, 1440px: the desktop dialog is unchanged, its two actions side by side at the right of one row (887ms)
+  ✘  5 [composer-product] › e2e/composer-f2-buttons.spec.ts:523:1 › S1: in a wide window, a narrow drawing still fits: the footer follows the dialog's own width, not the window's (910ms)
+  ✘  6 [composer-product] › e2e/composer-f2-buttons.spec.ts:564:1 › S1: longer action labels at 390px take a line each rather than widening the dialog (858ms)
+  ✘  7 [composer-product] › e2e/composer-f2-buttons.spec.ts:574:1 › S1: a label longer than the phone-width dialog can hold widens it to that label only, never to the row (850ms)
+
+
+  1) [composer-product] › e2e/composer-f2-buttons.spec.ts:474:3 › S1, 360px: each shipped confirmation and the invitation dialog fit Preview's canvas, with every word, both actions and their rings in view 
+
+    Error: ex.delete-project-confirmation at 360px: nothing cut
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 67
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "left": 0,
+    +     "right": 108.7,
+    +     "what": "text \"Deleting a project removes its environme\"",
+    +   },
+    +   Object {
+    +     "left": 0,
+    +     "right": 17.4,
+    +     "what": "text \"Deleting Northwind Checkout is permanent\"",
+    +   },
+    +   Object {
+    +     "left": 0,
+    +     "right": 60.5,
+    +     "what": "text \"3 environments, 412 deploys, and 18 GB o\"",
+    +   },
+    +   Object {
+    +     "left": 0,
+    +     "right": 84.1,
+    +     "what": "text \"3 environments, 412 deploys, and 18 GB o\"",
+    +   },
+    +   Object {
+    +     "left": 0,
+    +     "right": 87,
+    +     "what": "text \"The name must match exactly, including c\"",
+    +   },
+    +   Object {
+    +     "left": 0,
+    +     "right": 0.8,
+    +     "what": "text \"Delete Northwind Checkout?\"",
+    +   },
+    +   Object {
+    +     "left": 0,
+    +     "right": 55.2,
+    +     "what": "text \"The project, its three environments, and\"",
+    +   },
+    +   Object {
+    +     "left": 0,
+    +     "right": 83.1,
+    +     "what": "text \"The project, its three environments, and\"",
+    +   },
+    +   Object {
+    +     "left": 0,
+    +     "right": 4,
+    +     "what": "text \"The project, its three environments, and\"",
+    +   },
+    +   Object {
+    +     "left": 0,
+    +     "right": 67.9,
+    +     "what": "text \"Delete project and all data\"",
+    +   },
+    +   Object {
+    +     "left": 0,
+    +     "right": 108.9,
+    +     "what": "button \"Cancel\"",
+    +   },
+    +   Object {
+    +     "left": 0,
+    +     "right": 108.9,
+    +     "what": "button \"Delete project\"",
+    +   },
+    +   Object {
+    +     "left": 0,
+    +     "right": 83.9,
+    +     "what": "button \"Delete project and all data\"",
+    +   },
+    + ]
+
+      479 |       await canvas.evaluate((el) => el.scrollTo(0, 0));
+      480 |       const fit = await whatIsCut(canvas);
+    > 481 |       expect(fit.cut, `${surface} at ${width}px: nothing cut`).toEqual([]);
+          |                                                                ^
+      482 |       expect(fit.ringCut, `${surface} at ${width}px: no ring cut`).toEqual([]);
+      483 |       // At 360px the project-deletion dialog's longest label (206px; shadcn/ui's Button does not wrap its label) and
+      484 |       // three nested paddings (canvas, card, dialog) are 8px wider than the canvas: the card's own 24px padding and
+        at <scratch>/p/e2e/composer-f2-buttons.spec.ts:481:64
+
+    Error Context: test-results/composer-f2-buttons-S1-360-44693-ons-and-their-rings-in-view-composer-product/error-context.md
+
+  2) [composer-product] › e2e/composer-f2-buttons.spec.ts:474:3 › S1, 390px: each shipped confirmation and the invitation dialog fit Preview's canvas, with every word, both actions and their rings in view 
+
+    Error: ex.delete-project-confirmation at 390px: nothing cut
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 52
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "left": 0,
+    +     "right": 78.7,
+    +     "what": "text \"Deleting a project removes its environme\"",
+    +   },
+    +   Object {
+    +     "left": 0,
+    +     "right": 30.5,
+    +     "what": "text \"3 environments, 412 deploys, and 18 GB o\"",
+    +   },
+    +   Object {
+    +     "left": 0,
+    +     "right": 54.1,
+    +     "what": "text \"3 environments, 412 deploys, and 18 GB o\"",
+    +   },
+    +   Object {
+    +     "left": 0,
+    +     "right": 57,
+    +     "what": "text \"The name must match exactly, including c\"",
+    +   },
+    +   Object {
+    +     "left": 0,
+    +     "right": 25.2,
+    +     "what": "text \"The project, its three environments, and\"",
+    +   },
+    +   Object {
+    +     "left": 0,
+    +     "right": 53.1,
+    +     "what": "text \"The project, its three environments, and\"",
+    +   },
+    +   Object {
+    +     "left": 0,
+    +     "right": 37.9,
+    +     "what": "text \"Delete project and all data\"",
+    +   },
+    +   Object {
+    +     "left": 0,
+    +     "right": 78.9,
+    +     "what": "button \"Cancel\"",
+    +   },
+    +   Object {
+    +     "left": 0,
+    +     "right": 78.9,
+    +     "what": "button \"Delete project\"",
+    +   },
+    +   Object {
+    +     "left": 0,
+    +     "right": 53.9,
+    +     "what": "button \"Delete project and all data\"",
+    +   },
+    + ]
+
+      479 |       await canvas.evaluate((el) => el.scrollTo(0, 0));
+      480 |       const fit = await whatIsCut(canvas);
+    > 481 |       expect(fit.cut, `${surface} at ${width}px: nothing cut`).toEqual([]);
+          |                                                                ^
+      482 |       expect(fit.ringCut, `${surface} at ${width}px: no ring cut`).toEqual([]);
+      483 |       // At 360px the project-deletion dialog's longest label (206px; shadcn/ui's Button does not wrap its label) and
+      484 |       // three nested paddings (canvas, card, dialog) are 8px wider than the canvas: the card's own 24px padding and
+        at <scratch>/p/e2e/composer-f2-buttons.spec.ts:481:64
+
+    Error Context: test-results/composer-f2-buttons-S1-390-12f8e-ons-and-their-rings-in-view-composer-product/error-context.md
+
+  3) [composer-product] › e2e/composer-f2-buttons.spec.ts:523:1 › S1: in a wide window, a narrow drawing still fits: the footer follows the dialog's own width, not the window's 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1
+    Received:    115
+
+      534 |   expect(fit.cut).toEqual([]);
+      535 |   expect(fit.ringCut).toEqual([]);
+    > 536 |   expect(fit.overflow).toBeLessThanOrEqual(1);
+          |                        ^
+      537 | });
+      538 |
+      539 | /** A copy of the project-deletion example with other action labels, drawn in Preview at 390px. */
+        at <scratch>/p/e2e/composer-f2-buttons.spec.ts:536:24
+
+    Error Context: test-results/composer-f2-buttons-S1-in--3de06--own-width-not-the-window-s-composer-product/error-context.md
+
+  4) [composer-product] › e2e/composer-f2-buttons.spec.ts:564:1 › S1: longer action labels at 390px take a line each rather than widening the dialog 
+
+    Error: the confirm takes the next line
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      568 |   const canvas = await relabelled(page, cancel, confirm);
+      569 |   const [k, c] = await actions(canvas, cancel, confirm);
+    > 570 |   expect(k!.y + k!.height <= c!.y, "the confirm takes the next line").toBe(true);
+          |                                                                       ^
+      571 |   expect(await whatIsCut(canvas)).toEqual({ overflow: 0, cut: [], ringCut: [] });
+      572 | });
+      573 |
+        at <scratch>/p/e2e/composer-f2-buttons.spec.ts:570:71
+
+    Error Context: test-results/composer-f2-buttons-S1-lon-20c8d-er-than-widening-the-dialog-composer-product/error-context.md
+
+  5) [composer-product] › e2e/composer-f2-buttons.spec.ts:574:1 › S1: a label longer than the phone-width dialog can hold widens it to that label only, never to the row 
+
+    Error: a line each
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      580 |   const canvas = await relabelled(page, cancel, confirm);
+      581 |   const [k, c] = await actions(canvas, cancel, confirm);
+    > 582 |   expect(k!.y + k!.height <= c!.y, "a line each").toBe(true);
+          |                                                   ^
+      583 |   const panel = (await canvas.getByRole("alertdialog").boundingBox())!;
+      584 |   expect(panel.width, "the dialog is its longest label plus its padding and border").toBeCloseTo(Math.max(k!.width, c!.width) + 50, 0);
+      585 | });
+        at <scratch>/p/e2e/composer-f2-buttons.spec.ts:582:51
+
+    Error Context: test-results/composer-f2-buttons-S1-a-l-af22a-label-only-never-to-the-row-composer-product/error-context.md
+
+  5 failed
+    [composer-product] › e2e/composer-f2-buttons.spec.ts:474:3 › S1, 360px: each shipped confirmation and the invitation dialog fit Preview's canvas, with every word, both actions and their rings in view 
+    [composer-product] › e2e/composer-f2-buttons.spec.ts:474:3 › S1, 390px: each shipped confirmation and the invitation dialog fit Preview's canvas, with every word, both actions and their rings in view 
+    [composer-product] › e2e/composer-f2-buttons.spec.ts:523:1 › S1: in a wide window, a narrow drawing still fits: the footer follows the dialog's own width, not the window's 
+    [composer-product] › e2e/composer-f2-buttons.spec.ts:564:1 › S1: longer action labels at 390px take a line each rather than widening the dialog 
+    [composer-product] › e2e/composer-f2-buttons.spec.ts:574:1 › S1: a label longer than the phone-width dialog can hold widens it to that label only, never to the row 
+  2 passed (9.6s)

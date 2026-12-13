@@ -1,0 +1,8 @@
+
+Running 3 tests using 1 worker
+
+  ✓  1 [r26-0.9.1] › e2e/zz-r26/q1-s1.spec.ts:42:1 › accepted S1 in Build Edit (30.0s)
+  ✓  2 [r26-0.9.1] › e2e/zz-r26/q1-s1.spec.ts:66:33 › accepted S1 in Walk through 390 (6.1s)
+  ✓  3 [r26-0.9.1] › e2e/zz-r26/q1-s1.spec.ts:66:33 › accepted S1 in Walk through 360 (6.1s)
+
+  3 passed (42.8s)
