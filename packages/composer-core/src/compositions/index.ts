@@ -14,3 +14,4 @@ export * from "./states";
 export * from "./transitions";
 export * from "./acceptance";
 export * from "./messages";
+export * from "./conversion";
