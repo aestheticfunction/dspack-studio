@@ -1,0 +1,4 @@
+OBS  W.converted: {"actions":["book_1","book_2"]}
+PASS W.refused: it holds “book-1”, which has a declared action. A repeated action is declared for its list: remove that action’s declaration first, repeat the element, then declare the action again
+PASS W.steps: {"r1":null,"r2":null,"r3":null,"r4":null,"r5":null,"inserted":"#book","button":{"key":"#book","id":"book","within":[{"each":"slots","as":"slot"}]}}
+FAIL W.declared: {"prob":"This element already sends an action.","de":"actions: two actions are named 'book'","action":{"name":"book","node":"book","states":["scheduling"],"repeat":{"list":"slots-list","each":"slots","as":"slot","witness":["slot.label"]}},"checks":"pass","drawnBook":["book","book_2"]}
