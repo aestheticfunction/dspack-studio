@@ -61,6 +61,7 @@ import { ShownNoteText, shownSentence, useShownPress } from "./shown-note";
 import type { ShownPress } from "@dspack-studio/shadcn-form-renderers";
 import { bindingFor, checkVersion, definitionIssues, governorFor, hostFor, loadLibrary, promotableBlocks, promotionBlockers, promotionOf, type LoadedLibrary, type VersionCheck } from "./runtime";
 import { authorityDatabase, contextKey, SAMPLE_CONTEXT, scopedStore, type WorkspaceContext } from "./context";
+import { A2UI_VERSION_KEY } from "./conversion";
 import { skipSentence } from "./sample-world";
 import { approveVersion, createDraft, discardDraftVersion, editDraft, plainDataReason, promoteBlockDraft } from "./authoring";
 import { AcceptedList, BlockList, mapEdit, PromotionDetails, removeEdit } from "./promotion-panel";
@@ -307,7 +308,7 @@ export const switchedText = (from: string, to: string) =>
 
 type A2uiProtocol = "0.9.1" | "1.0";
 
-const PROTOCOL_KEY = "composer.experimental.workspace.a2uiVersion";
+const PROTOCOL_KEY = A2UI_VERSION_KEY;
 
 
 /**
