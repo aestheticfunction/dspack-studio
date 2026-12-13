@@ -18,8 +18,10 @@ complete and verified locally, as a draft pull request from `claude/vibrant-shan
 acceptance** (F2-IMPLEMENTATION section 16). **That review accepted F2 with one condition, S1, corrected and accepted in a
 targeted review (`ce26592`); #188 merged as `afe90c1` and is verified on `main` and in production. A2, F2, is closed**
 (section 7.14; F2-IMPLEMENTATION section 18). **A3 was authorized, stopped at its pre-implementation reconciliation for
-two decisions (section 7.15), which the owner made as A3-I = I1 and A3-D = D1, and is now implemented, verified locally
-and open as a draft pull request for independent acceptance** (section 7.16; [A3.md](A3.md)). Not merged; A4 not begun.
+two decisions (section 7.15), which the owner made as A3-I = I1 and A3-D = D1, and is implemented as a draft pull
+request. The independent review accepted its architecture and governance and asked for targeted revisions; the owner
+had S1 to S4, N1, N2 and N5 corrected before merge, and the corrections await targeted acceptance** (sections 7.16 and
+7.17; [A3.md](A3.md)). Not merged; A4 not begun.
 
 This page **replaces** the two earlier versions of the roadmap:
 
@@ -57,7 +59,7 @@ The owner's direction for this page:
 | **F2**, button emphasis | **Closed.** Accepted (reviews `3c72efa` and, for S1, `ce26592`), merged at `afe90c1` (aestheticfunction/dspack-studio#188), verified on `main` and in production. Emitter 0.10.0 and generator 0.7.1 published; `block-bench` aligned (BB1) | [../f2/F2.md](../f2/F2.md), [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), sections 10 to 18 |
 | **The Badge correction**, A2-0 | **Closed.** Accepted and merged at `07b6cdf` (aestheticfunction/dspack-studio#187), verified on `main` and in production | [../badge-rendering/BADGE.md](../badge-rendering/BADGE.md), section 9 |
 | **Structured provenance** (`x-source`), A1 | **Closed.** Accepted in full and merged at `7c57bcd` (aestheticfunction/dspack-studio#186), verified on `main` and in production | [A1.md](A1.md), section 16 |
-| **The conversion**, A3 | **Accepted as rules**, with the V5 review's seven amendments. **Built as A3**, amended by the owner's decisions A3-I = I1 and A3-D = D1 (sections 7.15 and 7.16); a draft pull request awaits independent acceptance. Experimental only; not merged | [../v5/CONVERSION.md](../v5/CONVERSION.md); [A3.md](A3.md) |
+| **The conversion**, A3 | **Accepted as rules**, with the V5 review's seven amendments. **Built as A3**, amended by the owner's decisions A3-I = I1 and A3-D = D1 (sections 7.15 and 7.16); independently reviewed, and corrected as the owner disposed (section 7.17); the corrections await targeted acceptance. Experimental only; not merged | [../v5/CONVERSION.md](../v5/CONVERSION.md); [A3.md](A3.md) |
 | **An own project's Playground and Agents** | **A product requirement** from this checkpoint; assessed now | [PROJECT-AGENTS.md](PROJECT-AGENTS.md) |
 | **Pilot A's save and restore** | A bounded plan; its four decisions (PA-1 to PA-4) not yet taken | [../pilot-a/SAVE-AND-RESTORE.md](../pilot-a/SAVE-AND-RESTORE.md) |
 | **C5c**, collected values | Design note, revised for P1 to P4; **planning only**, on #176, awaiting architectural acceptance | #176, `c5c/C5C.md` |
@@ -529,6 +531,27 @@ authorization, amended only by these.
 | **An identity model for compound components** (a tab and its panel share an id by design), which also matters for repository import | Not scheduled; not implemented |
 
 **Next:** independent acceptance of A3. A4 receives its own authorization after it.
+
+### 7.17 A3's independent review, and the owner's dispositions
+
+The independent review ([../a3-review/REVIEW.md](../a3-review/REVIEW.md), on `claude/magical-ptolemy-94p4nb` at
+`bb07ca9`, carried into the pull request unedited) accepted A3's architecture, scope, mapping, governance, I1, D1 and
+artifact isolation, with no blocking finding, and asked for targeted revisions. The owner's decision: resolve S1 to S4
+before merge, with N1, N2 and N5, and correct the record's inaccuracies, without reopening the architecture.
+
+| | Disposition |
+|---|---|
+| S1, S2 | The Inspector's list reads the draft's own declared actions and typed fields, matched by the governed attachment; each typed field no action sends is named on its own. Corrected |
+| S3 | The Parameters sentence says only what the definition holds. Corrected |
+| S4 | Refusals say why, offer no step that is not one, and name no internal milestone. Corrected |
+| N1, N2 | The approval dialog says approval does not resolve what is left to author; checks and approval are said apart from what agents may run. Corrected |
+| N5 | A conversion record naming another project is not read or written in this project's store. Corrected |
+| N4, N6 | Corrected in [A3.md](A3.md) |
+| N3, N7 to N9 | Deferred |
+
+No authority, loader, schema, runtime version, manifest, emitter, generator or prepared-gates lock changed
+([A3.md](A3.md), section 19). **Next:** targeted acceptance of the corrections; then the owner's decision on merging.
+A4 receives its own authorization after A3's acceptance.
 
 ## 8. Unchanged boundaries
 
