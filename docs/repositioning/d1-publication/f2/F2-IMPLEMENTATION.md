@@ -1389,5 +1389,9 @@ Chromium only. Not a device, not Safari, not a screen reader.
 - **Edit cannot pan its inert artboard** (the review's I1). S1 removes the case F2 made worse; content wider than
   the artboard is still unreachable in Edit. A designer-experience item, not redesigned here.
 - **A single label wider than the dialog's room** still widens it (I2, 17.7).
-- **At 360 px in Preview** the delete-project card's padding and border reach 8 px past the canvas; nothing it
-  holds is cut.
+- **At 360 px** the delete-project card's padding and border can pass the drawing's edge: 8 px in Preview locally,
+  0 px in Build's Edit locally and 3 px there on CI's fonts. Nothing the card holds is cut, in either place.
+- **First CI run at `762f387`** ([run 49041575432](https://github.com/aestheticfunction/dspack-studio/actions/runs/49041575432)):
+  818 experimental tests passed and one failed, the new S1 Edit test at 360 px. It had allowed 1 px of overflow and
+  CI measured 3 px, with no word, button or ring cut. The test now allows the card's padding at 360 px, below its
+  24 px, as the default build's Preview test already did, and keeps 1 px at 390 px. No accepted assertion changed.
