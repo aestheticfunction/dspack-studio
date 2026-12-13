@@ -205,8 +205,8 @@ describe("a converted Astryx screen passes the governed checks as it stands", ()
     const { definition } = made(convertScreen(example(astryx, "ex.book-consultation"), facts(astryx, { sends: SENDS["ex.book-consultation"] })));
     const r = await instantiate(g, definition, { surfaceId: "a3-book", data: {} });
     if (!r.ok) throw new Error(r.reason);
-    expect(r.inputs.map((i) => [i.name, i.path])).toEqual([["nameInput", "/input/nameInput"]]);
-    expect(r.actions.map((a) => a.name).sort()).toEqual(["cancel", "confirm", "slot_0900", "slot_1030", "slot_1400"]);
+    expect(r.instance.inputs.map((i) => [i.name, i.path])).toEqual([["nameInput", "/input/nameInput"]]);
+    expect(r.instance.actions.map((a) => a.name).sort()).toEqual(["cancel", "confirm", "slot_0900", "slot_1030", "slot_1400"]);
   });
 
   it("refuses, in its checks, a draft whose button has no id: the conversion declares nothing for it", async () => {
@@ -294,7 +294,7 @@ describe("refused: no draft is made (CONVERSION.md section 3, and A3-D = D1)", (
     const root = { component: "card", children: [{ component: "button", id: "save", props: { label: "Save" } }, { component: "button", id: "save", props: { label: "Save and close" } }] };
     const r = refused(convertScreen(screen("astryx", root), facts(astryx, { sends: [button("save"), button("save_2")] })));
     expect(r).toEqual([{ kind: "shared-ids", ids: ["save"], emittedAlike: [] }]);
-    expect(conversionRefusalWords(r[0]!, "Astryx").reason).toBe("Two parts of this screen share the id “save”. A composition needs each id on one part only, so that an action or a typed field is found on exactly one.");
+    expect(conversionRefusalWords(r[0]!, "Astryx").reason).toBe("More than one part of this screen has the id “save”. A composition needs each id on one part only, so that an action or a typed field is found on exactly one.");
   });
 
   it("two ids the emission writes as one", () => {
@@ -375,7 +375,7 @@ describe("made, with authoring needed (CONVERSION.md section 3)", () => {
     const root = { component: "card", children: [{ component: "button", id: "confirm", props: { label: "Confirm" } }, { component: "button", props: { label: "Confirm" } }] };
     const r = made(convertScreen(screen("astryx", root), facts(astryx, { sends: [button("confirm"), button("confirm")] })));
     expect(r.definition.actions.map((a) => a.name)).toEqual(["confirm"]);
-    expect(r.report.sameAction).toEqual([{ action: "confirm", count: 2 }]);
+    expect(r.report.sameAction).toEqual([{ action: "confirm", label: "Confirm", count: 2, buttons: true }]);
     expect(r.report.checksCanPass).toBe(false);
     expect(conversionWords(r.report).authoring).toContain("Two buttons send the same action, “Confirm”. Keep one, or give the other its own id.");
   });
@@ -390,9 +390,10 @@ describe("made, with authoring needed (CONVERSION.md section 3)", () => {
 
   it("rows drawn one by one, in the layout and inside a value", () => {
     const queue = made(convertScreen(example(shadcn, "ex.support-ticket-queue"), facts(shadcn)));
-    expect(queue.report.rows).toEqual([{ component: "table-row", count: 3 }]);
+    expect(queue.report.rows).toEqual([{ component: "table-row", count: 3, where: "layout" }]);
     const triage = made(convertScreen(example(astryx, "ex.support-ticket-triage"), facts(astryx)));
-    expect(triage.report.rows).toEqual([{ component: "table", count: ((example(astryx, "ex.support-ticket-triage").surface as Json).root.children.at(-1).props.data as unknown[]).length }]);
+    expect(triage.report.rows).toEqual([{ component: "table", count: ((example(astryx, "ex.support-ticket-triage").surface as Json).root.children.at(-1).props.data as unknown[]).length, where: "value" }]);
+    expect(conversionWords(triage.report).authoring[1]).toMatch(/^Rows drawn one by one: \d+ rows written into a table\./);
     expect(conversionWords(queue.report).authoring).toContain("Rows drawn one by one: 3 table rows. Repeating them for each item needs a list data field, and a draft cannot be given data fields yet.");
   });
 

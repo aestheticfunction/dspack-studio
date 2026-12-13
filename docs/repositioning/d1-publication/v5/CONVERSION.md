@@ -1,13 +1,13 @@
 # V5-6: making a composition from a Build screen
 
 Status: **accepted as rules** by the product owner, subject to the V5 checkpoint review's seven changes (its section
-4.11), which are made below and listed in section 8. **Not implemented.** It is built after V6 and the
-rendering-fidelity work (#178, merged, and F2), and before Pilot A, of which a first cut is a prerequisite. Its mapping
-is written against C5c's accepted input kinds even if it ships before C5c's renders, so that converted drafts never
-need converting again.
+4.11), which are made below and listed in section 8, and to **two owner decisions made at A3's pre-implementation
+reconciliation, A3-I = I1 and A3-D = D1** (section 9; [../functional/A3.md](../functional/A3.md)). **Being built as
+A3**, in the experimental workspace. Its mapping is written against C5c's accepted input kinds even if it ships before
+C5c's renders, so that converted drafts never need converting again.
 
-Until it is built, a screen's Inspector keeps V4.1's bridge. V6 moves the bridge into the screen's **Reuse** section
-([../v6/V6.0.md](../v6/V6.0.md), section 5), which is the one place the conversion's control will go.
+The screen's **Reuse** section ([../v6/V6.0.md](../v6/V6.0.md), section 5) is the one place the conversion's control
+goes; it replaces V4.1's bridge there.
 
 **What this note holds to,** by the owner's direction:
 
@@ -49,7 +49,7 @@ The result is a **draft, version 1**, in Compositions. Nothing is approved by co
 | `status`, `version` | `draft`, 1 | |
 | `parameters`, `data` | Empty | A screen has no data fields: every word on it is literal |
 | `states` | **One state**: `purpose` is the screen's intent, `guard` is `always`, `template` is the screen's `root` | Node for node: `component`, `id`, `props`, `text` and `children` carried as they are |
-| `inputs` | One per **text field with a literal id**: `name` from its id, `node` its id, `kind` `text` (or `date` for a date field the contract has). `maxLength` is the contract's limit for that field where it has one; otherwise **120, set by the conversion**, and the report says so for each field | A designer adjusts kinds and limits afterwards |
+| `inputs` | One per **text field with a literal id that a composition can bind today**: `name` from its id, `node` its id, `kind` `text` (or `date` for a date field the contract has). `maxLength` is the contract's limit for that field where it has one; otherwise **120, set by the conversion**, and the report says so for each field. **A3-I = I1 (section 9):** the composition loader binds a typed input to a `text-input` node only, which is Astryx's text field. shadcn/ui's text field is the contract's `input`: it is carried as it is, with its id and properties, **no typed input is declared for it**, and it is listed with the controls whose value is not sent | A designer adjusts kinds and limits afterwards |
 | `actions` | One per **button with a literal id**: `name` as the composition's emission derives it from the id, `node` its id, `states` the one state | A journey's `advanceOn` names the screen's actions, not the composition's, so nothing a journey holds is affected |
 | | An **AlertDialog's** confirmation: one action on the dialog's node, `consequential` | As inserting a Confirmation dialog does in Compositions. If the composition's checks then need a confirmation state, that is listed as authoring needed (section 3). The report says that **agents cannot run this action until its confirmation step is reviewed**, as the local demonstration already tells them; converting never adds an entry to the authority's confirmation registry |
 | `scenarios` | **One**, "As kept from Build": empty data, `expect: "ok"` | So the draft can be checked at once |
@@ -57,7 +57,10 @@ The result is a **draft, version 1**, in Compositions. Nothing is approved by co
 
 **Controls whose value is not sent** stay on the screen and stay unsent, as C5 decided and the template editor's
 palette says: a checkbox, a switch, a select and a long text field in shadcn/ui ("Whether it is ticked is not sent").
-The report lists each.
+The report lists each. By A3-I = I1 a shadcn/ui **text field** is one of them until its typed input has its own
+decision: the report says what is typed in it is not sent, and that a text field from this design system cannot take
+typed input in a composition yet. Nothing says or implies that its value is checked, sent, or required before another
+action (the delete-project screen's "type the project name to confirm" is drawn, and nothing more).
 
 ## 3. Refused, and needing authoring
 
@@ -71,14 +74,15 @@ Two outcomes are kept apart, as block promotion keeps them (`promotionIssues`):
 | An **action-bearing part of the screen is not drawn** by the renderer (for example a dialog footer, before #178 drew shadcn/ui's) | The conversion would declare actions on controls nobody can see. Refused until the renderer draws them: "This screen's ‹part› is not drawn yet, so its actions cannot be declared." With #178 merged, shadcn/ui's dialogs convert; the rule stays for any renderer that lacks a part |
 | The screen **does not pass the design system's rules now** (a declared casualty, a failing gate) | "Open this screen" |
 | The screen was **built from a block** | "From a block", which keeps its data fields |
+| **Two parts of the screen share a literal id** (A3-D = D1, section 9), or two ids would be one id once emitted | A composition needs each id on one part only, so that an action or a typed field is found on exactly one. The refusal names the ids and offers "Open this screen". **Nothing is renamed, dropped or namespaced.** shadcn/ui's Tabs example is the packaged case: each trigger and its panel share an id, which the design system's rules allow and a composition does not |
 
 **Made, with authoring needed.** The draft is created and opens in Compositions with the list in its Inspector, as a
 promoted draft does. It cannot be approved until its checks pass.
 
 | What the report says | Why |
 |---|---|
-| "Every text is fixed. To let an agent fill it, bind it to data in the template." | The point of a composition is different data each time. Converting gives the starting layout; binding is the designer's choice, made in the template editor |
-| "Rows drawn one by one. To repeat them for each item, replace them with a list bound to data." | Literal rows are not inferred into `$each` |
+| "Every text is fixed. To let an agent fill it, bind it to data in the template." | The point of a composition is different data each time. Converting gives the starting layout; binding is the designer's choice, made in the template editor. **Until A4 (data fields) is built, a draft cannot be given a data field, so A3's report says exactly that** and does not send the designer to bind anything (section 9) |
+| "Rows drawn one by one. To repeat them for each item, replace them with a list bound to data." | Literal rows are not inferred into `$each`. Until A4, the report says a list data field is needed and cannot be added yet |
 | "Two buttons send the same action." | A composition maps each button node to its own action; the designer chooses which to keep |
 | "The confirmation needs its own state." | When the composition's rules for a consequential action ask for one |
 | "Buttons without an id, or text fields without one." | They cannot be declared; each is named |
@@ -128,11 +132,15 @@ not stay in step. "Make the draft" creates it and opens it in Compositions; Canc
 - Unit: each mapping row from a fixture screen; each refusal; each authoring line; ids unique; a definition made by
   conversion has the same shape and hash rules as one made by hand.
 - Unit: the provenance record round-trips, rejects unknown fields, and is ignored when malformed.
-- Browser: convert a shadcn/ui screen with a text field, a switch and two buttons; the draft opens with one input, two
-  actions, the switch listed as not sent, and "Every text is fixed"; approval is refused until checks pass; the screen
-  and its journeys are unchanged.
+- Browser: convert a shadcn/ui screen with a text field, a switch and two buttons; the draft opens with **no typed
+  input, the text field and the switch both listed as not sent** (A3-I = I1), two actions, and "Every text is fixed";
+  approval is refused until checks pass; the screen and its journeys are unchanged. A genuine typed input is shown with
+  an Astryx screen.
 - Browser: a screen with a radio group is refused with its reason, which names C5c; a screen from a block offers
-  "From a block"; a screen with an undrawn action-bearing part is refused and names it.
+  "From a block"; a screen with an undrawn action-bearing part is refused and names it; **a screen whose parts share an
+  id is refused and names the ids** (A3-D = D1).
+- Unit: the packaged Tabs example and a fixture with two action-bearing parts under one id are refused; nothing is
+  renamed.
 - Unit: the report lists every wireframe-drawn part, each field limited by the conversion, and each consequential
   action with "agents cannot run it until its confirmation step is reviewed"; the digest names
   `sha256:loader-json/1`.
@@ -153,3 +161,38 @@ not stay in step. "Make the draft" creates it and opens it in Compositions; Canc
 
 The owner's direction added the principles at the top, the place in V6's Reuse section (section 6), and the timing:
 after V6 and the rendering-fidelity work, before Pilot A.
+
+## 9. The owner's decisions at A3's reconciliation
+
+A3's pre-implementation reconciliation ([../functional/A3.md](../functional/A3.md), sections 2 and 3) ran this note's
+mapping through the real loader and checks and found two rows that do not fit a current composition invariant. The
+owner decided both. They amend this note only where stated; everything else stands.
+
+| Decision | What it changes here | What it does not change |
+|---|---|---|
+| **A3-I = I1** | Section 2: a typed input is declared for a text field a composition can bind today (`text-input`). A shadcn/ui text field (`input`) is carried as it is and listed as not sent, in its own words. Section 7's shadcn/ui browser test expects no typed input, the text field and the switch listed as not sent, and both button actions | The composition loader's accepted input nodes, the authority, the password safeguards, the runtime version, the toolchain pins and the prepared-gates locks. Astryx's mapping, with the contract's limit and the 120-character fallback |
+| **A3-D = D1** | Section 3: a fifth refusal, for a literal id on more than one part. No draft, no provenance record; the ids are named; "Open this screen" | The source screen: nothing is renamed, removed or namespaced. A screen that passes Build's rules is not thereby convertible |
+
+**Recorded with I1: a discrepancy in earlier records.** [../v4/C5.md](../v4/C5.md) (section 3's table) and D1.3a's
+record describe a shadcn/ui text field's value as bindable in a composition. The merged loader does not admit it: a
+typed input binds a `text-input` node, and shadcn/ui's is `input`. That is true of a blank shadcn/ui composition as
+well as a converted one. Those records are not edited here; this note and A3's record say what the code does.
+
+**A separate, later decision: native typed input for shadcn/ui.** Not implemented by A3, and not assumed to come with
+A4. It needs its own authorization, because it changes what an instance is accepted as. What it has to settle:
+
+| | |
+|---|---|
+| The loader's acceptance rule | Which nodes a typed input may bind, per design system, in `composer-core`, which the authority runs too |
+| Password safeguards | `authority/safety.ts` reads `text-input` only; an `input` drawn as a password would have to be covered before any is bound |
+| Input values across rendering | The canvas does not keep a shadcn/ui control's typed value across a re-render (D1.3a's O5) |
+| Runtime version and toolchain | `COMPOSITIONS_RUNTIME_VERSION` moves with any change to what an instance is accepted as, and with it the toolchain identity |
+| Prepared-gates locks and approvals | The locks are re-prepared, and every existing approval's standing goes through the transition |
+
+**When:** to be revisited before Pilot A, preferably after A4 and before A5's evaluation scenarios are final, when it is
+known whether the designer-to-agent demonstration needs a shadcn/ui form that collects text.
+
+**Recorded with D1: identity for compound components.** A design system may give two parts of one compound component
+the same id by design (a tab and its panel). Compositions identify a part by one literal id. A longer-term identity
+model (a part addressed through its compound parent, or ids scoped to it) would let such screens convert, and matters
+again for repository import, where ids come from someone else's code. Not designed here and not implemented.
