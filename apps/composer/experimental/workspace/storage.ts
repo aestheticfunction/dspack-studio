@@ -408,6 +408,18 @@ const VALIDATE: { [K in RecordKind]: (data: unknown) => { ok: true; value: Shape
 
 const schemaName = (kind: RecordKind) => `composer.experimental.workspace/${kind}`;
 
+/**
+ * A3 (the review's N5): a conversion record names its project, and a project's store (context.ts scopedStore) says
+ * which project it holds. A record there naming another project is not this project's: it is read as malformed (not
+ * shown, never a screen's or a composition's source), kept once by the next write as every malformed record is, and
+ * never written. The record's shape, its digest and the export are unchanged; carrying a record between projects is A6's.
+ */
+function foreign<K extends RecordKind>(kind: K, value: Shapes[K], store: KeyValueStore): string | null {
+  const project = (store as { project?: unknown }).project;
+  if (kind !== "conversions" || typeof project !== "string") return null;
+  return (value as StoredConversions).converted.some((c) => c.project !== project) ? "conversions: a conversion names another project" : null;
+}
+
 /** Read and validate one record. Never writes. */
 export function readRecord<K extends RecordKind>(kind: K, store: KeyValueStore | null = browserStore()): ReadResult<Shapes[K]> {
   const fallback = structuredClone(DEFAULTS[kind]) as Shapes[K];
@@ -430,7 +442,9 @@ export function readRecord<K extends RecordKind>(kind: K, store: KeyValueStore |
   }
   if (envelope.version !== VERSIONS[kind]) return { status: "incompatible", value: fallback, found: envelope.version };
   const checked = VALIDATE[kind](envelope.data);
-  return checked.ok ? { status: "ok", value: checked.value as Shapes[K] } : { status: "malformed", value: fallback, reason: checked.reason };
+  if (!checked.ok) return { status: "malformed", value: fallback, reason: checked.reason };
+  const elsewhere = foreign(kind, checked.value as Shapes[K], store);
+  return elsewhere === null ? { status: "ok", value: checked.value as Shapes[K] } : { status: "malformed", value: fallback, reason: elsewhere };
 }
 
 /**
@@ -441,6 +455,8 @@ export function writeRecord<K extends RecordKind>(kind: K, value: Shapes[K], sto
   const checked = VALIDATE[kind](value);
   if (!checked.ok) return { ok: false, reason: `refused before writing: ${checked.reason}` };
   if (!store) return { ok: false, reason: "storage is unavailable; kept for this session only" };
+  const elsewhere = foreign(kind, checked.value as Shapes[K], store);
+  if (elsewhere !== null) return { ok: false, reason: `refused before writing: ${elsewhere}` };
   const current = readRecord(kind, store);
   if (current.status === "incompatible") return { ok: false, reason: `a record written by another version (${String(current.found)}) is kept; this build does not overwrite it` };
   try {
