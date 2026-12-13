@@ -799,7 +799,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
         },
     3: {
       title: "Where your work goes next",
-      text: "Screens you keep are in the list, beside your journeys: put them in order in a journey and walk through it. When a screen is worth reusing, the Reuse section of its Inspector starts a composition from it.",
+      text: "Screens you keep are in the list, beside your journeys: put them in order in a journey and walk through it. When a screen is worth reusing, the Reuse section of its Inspector makes a composition from it.",
     },
   };
   const tourCard = (step: TourStep) => (

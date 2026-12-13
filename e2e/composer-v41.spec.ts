@@ -240,7 +240,8 @@ test.describe("K3: with no model connected, Build leads with what works", () => 
 test.describe("K4: Build and Compositions are connected", () => {
   test("a kept screen's Reuse section says where reusable work goes, and its button takes the designer there", async ({ page }) => {
     // V6b (V6.0 §3.6, criterion 7): the bridge paragraph under Build's results is gone; a kept screen's Inspector has a
-    // Reuse section that starts a composition from it. The empty gallery still leads back to Build.
+    // Reuse section. Since A3 it makes a composition from the screen, in a dialog that reads before anything is made
+    // (composer-a3-conversion.spec.ts). The empty gallery still leads back to Build.
     await page.setViewportSize({ width: 1440, height: 900 });
     await start(page);
     await newProject(page, "Bridge");
@@ -252,9 +253,12 @@ test.describe("K4: Build and Compositions are connected", () => {
     await expect(reuse).toContainText("composition");
     await expect(page.getByTestId("build-bridge")).toHaveCount(0);
     expect(await axe(page)).toEqual([]);
-    await reuse.getByTestId("bw-start-composition").click();
-    await expect(page.getByTestId("new-composition-form")).toBeVisible();
+    await reuse.getByTestId("bw-make-composition").click();
+    await expect(page.getByTestId("bw-convert")).toBeVisible();
+    await expect(page.getByTestId("bw-convert-report")).not.toHaveAttribute("data-outcome", "reading", { timeout: 30_000 });
     await page.keyboard.press("Escape");
+    await expect(page.getByTestId("bw-convert")).toHaveCount(0);
+    await page.getByTestId("nav-compositions").click();
     await expect(page.getByTestId("composition-gallery")).toBeVisible();
     // The empty gallery says how exploring relates to it, and leads back to Build.
     const empty = page.getByTestId("project-empty");
@@ -265,7 +269,7 @@ test.describe("K4: Build and Compositions are connected", () => {
   });
 
   test("the walkthrough ends by saying where kept screens go and how one becomes reusable", async ({ page }) => {
-    // V6b: the walkthrough's last step names the Reuse section that starts a composition (V6.0 §3.6), instead of a
+    // V6b: the walkthrough's last step names the Reuse section that makes a composition (V6.0 §3.6; A3), instead of a
     // button to Compositions; Done gives focus back to New….
     await page.setViewportSize({ width: 1440, height: 900 });
     await start(page);
@@ -279,7 +283,7 @@ test.describe("K4: Build and Compositions are connected", () => {
     await expect(tour).not.toContainText(/accept/i);
     await page.getByTestId("build-tour-next").click();
     await expect(tour).toHaveAttribute("data-step", "3");
-    await expect(tour).toContainText("starts a composition");
+    await expect(tour).toContainText("makes a composition");
     await expect(page.getByTestId("build-bridge")).toHaveCount(0);
     expect(await axe(page)).toEqual([]);
     await page.getByTestId("build-tour-done").click();

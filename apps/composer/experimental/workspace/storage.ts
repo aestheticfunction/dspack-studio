@@ -24,11 +24,13 @@
  * guide was put away, whether the Library was the view on screen, versions approved on this device and
  * packaged drafts discarded here, the workspace appearance (a closed-enum proposal, never token values), approval records
  * (pins and scenario outcomes, which are evidence, never authorizations: see versions.ts), drafts, and the journey
- * Build showed last in a project, by its id and its selected step's id (V6e, O5). None
+ * Build showed last in a project, by its id and its selected step's id (V6e, O5), and where a composition made from
+ * a kept screen came from (A3: ids, names as they were, a date and a digest; provenance, never evidence). None
  * of them has room for a typed input value, an action event, a session or surface id, a commitment or
  * renderer state (Part B decisions; checked by storage.test.ts).
  */
-import { parseCompositionsSidecar, type ApprovalRecord, type CompositionDefinition } from "@dspack-studio/composer-core/compositions";
+import { exampleSourceProblems, type ExampleSource } from "@dspack-studio/composer-core";
+import { CONVERSION_DIGEST_FORM, parseCompositionsSidecar, type ApprovalRecord, type CompositionDefinition } from "@dspack-studio/composer-core/compositions";
 import { BASES, CUSTOM_ENUMS, WORKSPACE_ENUMS, type AppearanceRecord } from "./appearance-enums";
 
 export const NAMESPACE = "composer.experimental.workspace.";
@@ -45,11 +47,12 @@ export const KEYS = {
   promotions: `${NAMESPACE}promotions`,
   context: `${NAMESPACE}context`,
   journeyPlace: `${NAMESPACE}journeyPlace`,
+  conversions: `${NAMESPACE}conversions`,
 } as const;
 export type RecordKind = keyof typeof KEYS;
 
 /** The schema version this build reads and writes, per record. */
-export const VERSIONS: Record<RecordKind, number> = { library: 1, approvals: 1, drafts: 1, onboarding: 1, buildIntro: 1, view: 1, versions: 1, appearance: 1, authorization: 1, promotions: 1, context: 1, journeyPlace: 1 };
+export const VERSIONS: Record<RecordKind, number> = { library: 1, approvals: 1, drafts: 1, onboarding: 1, buildIntro: 1, view: 1, versions: 1, appearance: 1, authorization: 1, promotions: 1, context: 1, journeyPlace: 1, conversions: 1 };
 
 export interface LibraryPrefs {
   composition: string | null;
@@ -127,6 +130,29 @@ export interface StoredPromotions {
   promoted: Promotion[];
 }
 
+/**
+ * A3: compositions made from a screen kept in Build on this device, and where each came from (CONVERSION.md section 4).
+ * Per project. Provenance only: it is shown in the composition's Inspector and on the screen, and nothing that checks,
+ * approves or authorizes a composition reads it. The definition itself carries none of this.
+ *
+ * `screen` is the screen's own identity in the project, as it was converted. `source` is a different thing: where that
+ * screen itself had come from, when A1's record says (a copy of an example, or a kept replay), copied as it was.
+ * `surface` is the digest of the screen's stored surface at conversion, in a definition hash's form, so that a later
+ * change to the screen can be told. A date and ids: no layout, no text of the screen, nothing typed.
+ */
+export interface Conversion {
+  composition: string;
+  screen: { id: string; name: string };
+  project: string;
+  /** When it was converted, as an ISO 8601 instant. */
+  at: string;
+  surface: { form: typeof CONVERSION_DIGEST_FORM; sha256: string };
+  source?: ExampleSource;
+}
+export interface StoredConversions {
+  converted: Conversion[];
+}
+
 /** Whether the Library was the view on screen, so a reload returns to it (D0.1). */
 export interface ViewRecord {
   library: boolean;
@@ -156,6 +182,7 @@ interface Shapes {
   promotions: StoredPromotions;
   context: ContextRecord;
   journeyPlace: JourneyPlace;
+  conversions: StoredConversions;
 }
 
 const DEFAULTS: { [K in RecordKind]: Shapes[K] } = {
@@ -170,6 +197,7 @@ const DEFAULTS: { [K in RecordKind]: Shapes[K] } = {
   promotions: { promoted: [] },
   context: { kind: "sample" },
   journeyPlace: { place: null },
+  conversions: { converted: [] },
   // Never used as such: a missing appearance record starts from the default build's preference (appearance.ts).
   appearance: {
     base: "default",
@@ -328,6 +356,37 @@ const VALIDATE: { [K in RecordKind]: (data: unknown) => { ok: true; value: Shape
       return { ok: false, reason: "journeyPlace: a journey's id, a step's id and a position, and nothing else" };
     return { ok: true, value: { place: { journey: p.journey, step: p.step, at: p.at as number } } };
   },
+  conversions(data) {
+    if (!isObject(data) || !onlyKeys(data, ["converted"]) || !Array.isArray(data.converted)) return { ok: false, reason: "conversions: not the conversions shape" };
+    // Names are the project's own strings: bounded, printable, and nothing else beside them.
+    const aName = (v: unknown): v is string => typeof v === "string" && v.trim().length >= 1 && v.length <= 200 && !/[\u0000-\u001f\u007f]/.test(v);
+    const seen = new Set<string>();
+    const converted: Conversion[] = [];
+    for (const c of data.converted) {
+      if (!isObject(c) || !onlyKeys(c, ["composition", "screen", "project", "at", "surface", "source"])) return { ok: false, reason: "conversions: a conversion has unknown fields" };
+      if (typeof c.composition !== "string" || !ID.test(c.composition)) return { ok: false, reason: "conversions: a conversion does not name a composition" };
+      const screen = c.screen;
+      if (!isObject(screen) || !onlyKeys(screen, ["id", "name"]) || typeof screen.id !== "string" || !/^[A-Za-z0-9._-]{1,128}$/.test(screen.id) || !aName(screen.name)) return { ok: false, reason: "conversions: a conversion names its screen by id and name" };
+      if (typeof c.project !== "string" || !/^[A-Za-z0-9_-]{1,64}$/.test(c.project)) return { ok: false, reason: "conversions: a conversion does not name its project" };
+      if (typeof c.at !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(c.at) || Number.isNaN(Date.parse(c.at))) return { ok: false, reason: "conversions: a conversion's date is an ISO 8601 instant" };
+      const surface = c.surface;
+      if (!isObject(surface) || !onlyKeys(surface, ["form", "sha256"]) || surface.form !== CONVERSION_DIGEST_FORM || typeof surface.sha256 !== "string" || !HEX64.test(surface.sha256))
+        return { ok: false, reason: `conversions: a conversion's surface digest is ${CONVERSION_DIGEST_FORM}` };
+      if (c.source !== undefined && exampleSourceProblems(c.source).length > 0) return { ok: false, reason: "conversions: a conversion's source is not a source record" };
+      if (seen.has(c.composition)) return { ok: false, reason: `conversions: ${c.composition} is listed twice` };
+      seen.add(c.composition);
+      const source = c.source as ExampleSource | undefined;
+      converted.push({
+        composition: c.composition,
+        screen: { id: screen.id, name: screen.name },
+        project: c.project,
+        at: c.at,
+        surface: { form: CONVERSION_DIGEST_FORM, sha256: surface.sha256 },
+        ...(source ? { source: { kind: source.kind, example: { id: source.example.id, name: source.example.name }, system: { name: source.system.name, ...(source.system.version !== undefined ? { version: source.system.version } : {}) } } } : {}),
+      });
+    }
+    return { ok: true, value: { converted } };
+  },
   onboarding(data) {
     if (!isObject(data) || !onlyKeys(data, ["dismissed"]) || typeof data.dismissed !== "boolean") return { ok: false, reason: "onboarding: not the onboarding shape" };
     return { ok: true, value: { dismissed: data.dismissed } };
@@ -348,6 +407,18 @@ const VALIDATE: { [K in RecordKind]: (data: unknown) => { ok: true; value: Shape
 };
 
 const schemaName = (kind: RecordKind) => `composer.experimental.workspace/${kind}`;
+
+/**
+ * A3 (the review's N5): a conversion record names its project, and a project's store (context.ts scopedStore) says
+ * which project it holds. A record there naming another project is not this project's: it is read as malformed (not
+ * shown, never a screen's or a composition's source), kept once by the next write as every malformed record is, and
+ * never written. The record's shape, its digest and the export are unchanged; carrying a record between projects is A6's.
+ */
+function foreign<K extends RecordKind>(kind: K, value: Shapes[K], store: KeyValueStore): string | null {
+  const project = (store as { project?: unknown }).project;
+  if (kind !== "conversions" || typeof project !== "string") return null;
+  return (value as StoredConversions).converted.some((c) => c.project !== project) ? "conversions: a conversion names another project" : null;
+}
 
 /** Read and validate one record. Never writes. */
 export function readRecord<K extends RecordKind>(kind: K, store: KeyValueStore | null = browserStore()): ReadResult<Shapes[K]> {
@@ -371,7 +442,9 @@ export function readRecord<K extends RecordKind>(kind: K, store: KeyValueStore |
   }
   if (envelope.version !== VERSIONS[kind]) return { status: "incompatible", value: fallback, found: envelope.version };
   const checked = VALIDATE[kind](envelope.data);
-  return checked.ok ? { status: "ok", value: checked.value as Shapes[K] } : { status: "malformed", value: fallback, reason: checked.reason };
+  if (!checked.ok) return { status: "malformed", value: fallback, reason: checked.reason };
+  const elsewhere = foreign(kind, checked.value as Shapes[K], store);
+  return elsewhere === null ? { status: "ok", value: checked.value as Shapes[K] } : { status: "malformed", value: fallback, reason: elsewhere };
 }
 
 /**
@@ -382,6 +455,8 @@ export function writeRecord<K extends RecordKind>(kind: K, value: Shapes[K], sto
   const checked = VALIDATE[kind](value);
   if (!checked.ok) return { ok: false, reason: `refused before writing: ${checked.reason}` };
   if (!store) return { ok: false, reason: "storage is unavailable; kept for this session only" };
+  const elsewhere = foreign(kind, checked.value as Shapes[K], store);
+  if (elsewhere !== null) return { ok: false, reason: `refused before writing: ${elsewhere}` };
   const current = readRecord(kind, store);
   if (current.status === "incompatible") return { ok: false, reason: `a record written by another version (${String(current.found)}) is kept; this build does not overwrite it` };
   try {

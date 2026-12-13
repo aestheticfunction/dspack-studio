@@ -1,0 +1,14 @@
+import { defineConfig } from "@playwright/test";
+const PORT = 3391;
+export default defineConfig({
+  testDir: "e2e",
+  timeout: 60_000,
+  retries: 0,
+  workers: 2,
+  reporter: [["list"]],
+  use: { baseURL: `http://localhost:${PORT}`, contextOptions: { reducedMotion: "reduce" }, deviceScaleFactor: 2, trace: "off", actionTimeout: 8000, launchOptions: { executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox"] } },
+  projects: [
+    { name: "review", testMatch: ["zz-review-qa.spec.ts", "zz-review-qa2.spec.ts"] },
+  ],
+  webServer: [{ command: "node e2e/serve-composer.mjs", port: PORT, reuseExistingServer: true, env: { PORT: String(PORT), COMPOSER_OUT_DIR: "out-experimental" } }],
+});

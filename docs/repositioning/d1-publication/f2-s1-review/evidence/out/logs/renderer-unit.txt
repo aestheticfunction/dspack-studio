@@ -1,0 +1,45 @@
+
+> @dspack-studio/shadcn-renderers@0.1.0 test <scratch>/c/packages/shadcn-renderers
+> vitest run
+
+
+ RUN  v3.2.7 <scratch>/c/packages/shadcn-renderers
+
+stderr | src/emitted-prop-parity.test.tsx
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+stderr | src/shadcn-v3-surface.test.tsx
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+stderr | src/f2-button-emphasis.test.tsx
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ src/shadcn-v3-surface.test.tsx (23 tests) 70ms
+ ✓ src/emitted-prop-parity.test.tsx (13 tests) 184ms
+stderr | src/button-fidelity.test.tsx
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+stderr | src/button-fidelity.measure.test.tsx
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ src/button-fidelity.test.tsx (1 test) 53ms
+ ✓ src/button-fidelity.measure.test.tsx (1 test) 64ms
+stderr | src/registry-parity.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+stderr | src/spinner-skeleton.test.tsx
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ src/f2-button-emphasis.test.tsx (54 tests) 852ms
+ ✓ src/registry-parity.test.ts (4 tests) 6ms
+ ✓ src/spinner-skeleton.test.tsx (7 tests) 19ms
+stderr | src/dialog-render.test.tsx
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ src/dialog-render.test.tsx (4 tests) 9ms
+
+ Test Files  8 passed (8)
+      Tests  107 passed (107)
+   Start at  02:50:56
+   Duration  1.98s (transform 398ms, setup 0ms, collect 2.91s, tests 1.26s, environment 1ms, prepare 489ms)
+

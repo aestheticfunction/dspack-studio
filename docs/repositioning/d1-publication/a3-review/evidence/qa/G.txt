@@ -1,0 +1,5 @@
+G crumbs: ["BUTTON:Sign up:element-back","BUTTON:Button:null","BUTTON:Remove:null","BUTTON:Add text:content-label-add-text"]
+G list, ONE of two typed fields now sent: From a screen ⏎ Made from the screen Sign up on 13 Dec 2026, on this device. ⏎ The two are separate. Changing this composition never changes the screen, and nothing that happens to the screen comes here. This is a note of where it came from, not part of its approval. ⏎ Left for you to author ⏎ Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet. ⏎ Text fields limited to 120 characters by the conversion: “Your name” and “Email address”. Change the limit in Compositions.
+G status: Draft · not checked | approve offered: 0
+G after checks: status: Draft · checks pass | approve offered: 1
+G dialog at A2UI 1.0: checks line: Its checks pass as it stands, for A2UI 1.0. Approving it is still a step you take in Compositions. | already: A composition was already made from this screen: “Sign up”, on 13 Dec 2026. Making another gives a separate draft with its own name.

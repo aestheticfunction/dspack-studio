@@ -115,7 +115,16 @@ export async function discardDraftVersion(loaded: LoadedLibrary, id: string, ver
     promotions = promotions.filter((p) => p.composition !== id);
     writeRecord("promotions", { promoted: promotions.map((p) => ({ ...p })) }, store);
   }
-  return { ok: true, loaded: withLibrary(loaded, r.library, { drafts, retired, promotions }, origin), version, ...(written.ok ? {} : { warning: `Discarded for this session; ${written.reason}.` }) };
+  // A3: the same for a composition made from a screen. The record is read as stored now, since Build writes it too.
+  let conversions = loaded.stored.conversions;
+  if (!r.library.entry(id)) {
+    const recorded = readRecord("conversions", store);
+    if (recorded.status === "ok" && recorded.value.converted.some((c) => c.composition === id)) {
+      conversions = recorded.value.converted.filter((c) => c.composition !== id);
+      writeRecord("conversions", { converted: conversions }, store);
+    } else if (conversions?.some((c) => c.composition === id)) conversions = conversions.filter((c) => c.composition !== id);
+  }
+  return { ok: true, loaded: withLibrary(loaded, r.library, { drafts, retired, promotions, conversions }, origin), version, ...(written.ok ? {} : { warning: `Discarded for this session; ${written.reason}.` }) };
 }
 
 /**

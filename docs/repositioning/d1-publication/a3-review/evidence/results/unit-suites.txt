@@ -1,0 +1,22 @@
+== core
+ Test Files  53 passed (53)
+      Tests  1066 passed (1066)
+== composer
+ Test Files  88 passed (88)
+      Tests  1397 passed (1397)
+== authority
+prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+ Test Files  41 passed (41)
+      Tests  421 passed | 3 skipped (424)
+== typecheck
+apps/composer-runner typecheck: Done
+apps/agent typecheck: Done
+apps/web typecheck: Done
+apps/composer typecheck: Done
+== contracts
+contracts exit 0
+core exit 0
+composer exit 0
+authority exit 0
+typecheck exit 0
+done

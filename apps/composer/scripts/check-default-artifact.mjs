@@ -148,6 +148,15 @@ const markers = new Set([
   "Shown as designed",
   "corpus-shown",
   ".sf\\:translate-x-4{",
+  // A3 (docs/repositioning/d1-publication/functional/A3.md): the screen-to-composition conversion is experimental
+  // only. Each marker is present in the experimental artifact: the Reuse entry and its words, the report dialog, the
+  // composition Inspector's provenance line, the conversion's example title and the record's digest form.
+  "bw-make-composition",
+  "Make a composition from this screen",
+  "bw-convert",
+  "conversion-made-from",
+  "As kept from Build",
+  "sha256:loader-json/1",
 ]);
 for (const file of readdirSync(sidecars).filter((f) => f.endsWith(".blocks.json"))) {
   const doc = JSON.parse(readFileSync(join(sidecars, file), "utf8"));

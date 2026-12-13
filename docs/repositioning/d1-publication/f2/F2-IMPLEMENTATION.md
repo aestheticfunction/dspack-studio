@@ -1395,3 +1395,81 @@ Chromium only. Not a device, not Safari, not a screen reader.
   818 experimental tests passed and one failed, the new S1 Edit test at 360 px. It had allowed 1 px of overflow and
   CI measured 3 px, with no word, button or ring cut. The test now allows the card's padding at 360 px, below its
   24 px, as the default build's Preview test already did, and keeps 1 px at 390 px. No accepted assertion changed.
+
+## 18. F2 accepted, integrated and closed
+
+### 18.1 Acceptance
+
+- **The consolidated F2 Composer review** (`3c72efa`) accepted F2 with one condition, S1 (section 17).
+- **The targeted S1 review** (`ce26592`, on `claude/af-composer-d1-critique-kt764z`) accepted
+  `f2f25322044a53c726779d3a05da91364228b4c5` with no blocking and no should-fix finding. It is preserved unedited under
+  `d1-publication/f2-s1-review/`: all 40 files byte-identical to `ce26592`, including `evidence/out/`, which
+  `.gitignore` would otherwise exclude; its 38 `SHA256SUMS` entries verify.
+- **The owner** accepted that review and authorized the merge, production verification and F2's closure.
+
+### 18.2 Before merging
+
+| Check | Result |
+|---|---|
+| The pull request | aestheticfunction/dspack-studio#188 at `f2f2532`, the accepted head; base `main` at `07b6cdf`, the expected baseline; GitHub reported it mergeable and clean |
+| Exact-head CI | Run 49044558093: `test`, `protocol-p0` and the Workers Builds check passed; `production-hosted-ai-off` skipped, as on every pull request |
+| Reviews and findings | No unresolved review or review comment on the pull request; no blocking or should-fix finding in either independent review |
+| Deployment configuration | The pull request changes no Wrangler configuration, workflow, header or redirect file |
+| Description | Corrected before merging: the Overview ratio of 1.44 on `d736c06` was my local figure; CI on `d736c06` measured 1.67 (run 49018040007), and on `762f387` 1.55 |
+
+### 18.3 The merge
+
+#188 was marked ready and merged by merge commit `afe90c16ce7262050c32153957435e099c4978ca`, pinned to the accepted
+head. Its parents are `07b6cdf` and `f2f2532`, and its tree (`865d13f`) is the accepted head's tree. No code changed
+in the merge.
+
+### 18.4 Main CI
+
+Run 49059567916 on the merge passed all four checks: `test` (03:03:55Z to 03:41:33Z), `protocol-p0`,
+`production-hosted-ai-off` and the Workers Builds check. Each was read from its log, not its colour
+(`evidence/merge/main-ci.txt`).
+
+| Check | Result |
+|---|---|
+| Contracts | Catalogs built; sync and drift checks passed |
+| Unit tests | composer-core 1,025; shadcn-renderers 107; block-bench 305; Composer 1,360; agent 66; authority 418 (3 skipped); the rest as on earlier merges. The S3 interop test passed 4 of 4 |
+| Types | `pnpm -r typecheck` passed |
+| Browser suites | web 109 (4 skipped); default artifact 30 files clean of 98 markers; smoke and product 120; agent mode 90; experimental 819 (5 skipped), including the Design system page's six treatments; local-only isolation (only `out-local` carries the 4 runner markers); local-only 59; against the real agent 10. None failed or flaky |
+| Protocol P0 | "baseline unchanged"; every catalog check passes at A2UI 0.9.1 and 1.0; S3 interop validators pass (MCP 146, A2UI 166, AG-UI 128, controls ok). The rows changed against the older historical baselines are the usual report |
+| Hosted AI off | "Hosted generation is off." |
+| Performance watch | Strip 0.98, Overview 1.55 (medians 331 and 514 ms at 12 and 20 steps); mounted counts exactly 6, 12, 6 and 20; stage elements unchanged (531, 831, 598, 1,368). Inside the 1.40 to 1.70 watch range and the 2.1 limit; nothing recalibrated. S1's merge leaves the CI figure 1.74 on `f2f2532` looking like runner variation, as the targeted review found |
+
+### 18.5 Production
+
+| Check | Result |
+|---|---|
+| Deployment | The Workers Builds check on `afe90c1` (build `aa0bb8f7`) names version `d3579040-6ead-4dd8-ae61-2069199b1b02`. It is the newest deployment's only version, at 100% of traffic, uploaded automatically (`version_upload`) |
+| The served artifact | A default build of the merged tree: `check-default-artifact` 30 files clean of 98 markers. Of its 30 files, 22 are byte-identical on production by their own names, including the renderer chunk that carries S1's footer (`414.0aa0a706907b97ff.js`, with `flex flex-wrap justify-end gap-2`) and the stylesheet (`31d4f04958e0faa5.css`, with `.flex-wrap`). The other eight are the build-dependent pages, manifests and build-named entry chunks, as at every earlier merge |
+| Production smoke | 31 of 32; the one failure is the accepted exception: this session's proxy refuses the Cloudflare analytics beacon |
+| F2 and the earlier corrections, against production | 54 of 54: `composer-f2-buttons` (six variants on page, card and dialog in light and dark, each label 4.5:1; keyboard ring 2 px, 2 px off, 3:1; hover; disabled; pressed; forced colours; the shipped confirmations' destructive triggers and confirms with Cancel outlined; Invite people primary, Download invoice outlined, Start a return secondary; a press dispatches what it did; S1 at 360, 390, 768 and 1440 px, a narrow drawing in a wide window, and longer labels), canvas containment, dialog rendering and Badge rendering |
+| Hosted AI | Off: `HOSTED_AI` is `off` on the active version, and `/api/models` offers only `scripted` |
+| Authority | Absent: no D1 database, no authority Durable Object namespace, no Worker routes |
+| Experimental and local-only | Production's chunks carry no experimental or local-runner marker; the experimental workspace's deploy workflow has not run. The Design system destination, where shadcn/ui Button's page shows six treatments, exists only in the experimental build: main CI's experimental suite checks it (`composer-v6c.spec.ts`), and production exposes no such destination |
+| Historical messages | Covered by the renderer's unit tests on main CI (`f2-button-emphasis.test.tsx`: a message without the new emphasis draws as before) and, against production, by the dialog-rendering spec's emphasis and unchanged-confirmation tests |
+| Astryx | Unaffected: the containment guard's Astryx frames at 1440 and 390 px pass against production |
+| The exhibits site | Not part of this deployment. `studio.aesthetic-function.com` deploys only through its own `deploy-exhibit` workflow (docs/deployment.md); its newest deployment is from 2026-08-04, so it still serves its earlier build, and nothing was deployed to it. Its shared-renderer behaviour with F2 and S1 was checked locally before merging, at both heads, in the S1 verification |
+
+Evidence: `f2/evidence/merge/` (`main-ci.txt`, `production-cloudflare.txt`, `production-served.txt`,
+`production-smoke.txt`, `production-corrections.txt`).
+
+### 18.6 F2 is closed
+
+A2, F2, is complete: six source-faithful shadcn/ui Button variants, declared destructive confirmations, triggers'
+own emphasis, visible focus, emitter 0.10.0, generator 0.7.1, `block-bench` aligned with version-correct validation
+(BB1), and S1, all on `main` and in production.
+
+### 18.7 Deferred, unchanged
+
+- Edit-mode artboard panning (I1).
+- A single label wider than the dialog's room (I2).
+- The inherited order-detail clipping at 360 px (one line and two buttons, identical before and after S1).
+- The Overview performance watch (section 18.4).
+- Real Safari, iOS and VoiceOver validation, under A8.
+- The nested alert-dialog action-extraction limitation.
+- The concurrent withdrawal test's timing (maintenance).
+- Broader component coverage (Track C).

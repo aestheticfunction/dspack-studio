@@ -38,7 +38,7 @@ import shadcnBlocksSidecar from "../blocks/shadcn-v3.blocks.json";
 import sidecar from "../compositions/astryx.compositions.json";
 import type { ReferenceId, WorkspaceContext } from "./context";
 import { placeSample, sampleAdditions, SAMPLE_EXCLUDED, type SampleSkip } from "./sample-world";
-import { approvalRecordFor, readRecord, withApproval, writeRecord, type KeyValueStore, type Promotion, type ReadResult } from "./storage";
+import { approvalRecordFor, readRecord, withApproval, writeRecord, type Conversion, type KeyValueStore, type Promotion, type ReadResult } from "./storage";
 
 type Json = Record<string, any>;
 
@@ -114,7 +114,7 @@ export interface LoadedLibrary {
    */
   sample?: { added: string[]; skipped: SampleSkip[]; excluded: readonly { key: string; reason: string }[] };
   /** What the two authoring records held when read, and how they read. */
-  stored: { drafts: CompositionDefinition[]; approved: CompositionDefinition[]; retired: string[]; promotions?: Promotion[]; status: { drafts: ReadResult<unknown>["status"]; versions: ReadResult<unknown>["status"] } };
+  stored: { drafts: CompositionDefinition[]; approved: CompositionDefinition[]; retired: string[]; promotions?: Promotion[]; conversions?: Conversion[]; status: { drafts: ReadResult<unknown>["status"]; versions: ReadResult<unknown>["status"] } };
 }
 
 /**
@@ -191,6 +191,8 @@ export async function loadLibrary(store: KeyValueStore | null = null, options: {
   const drafts = readRecord("drafts", store);
   const versions = readRecord("versions", store);
   const promotions = readRecord("promotions", store);
+  // A3: where a composition made from a kept screen came from. A malformed or unreadable record reads as none.
+  const conversions = readRecord("conversions", store);
   const issues = [...loaded.issues, ...loaded.disabled.map((d) => `${d.composition}: ${d.issues.join("; ")}`)];
   const valid = async (list: CompositionDefinition[], what: string) => {
     const kept: CompositionDefinition[] = [];
@@ -228,7 +230,7 @@ export async function loadLibrary(store: KeyValueStore | null = null, options: {
     origin,
     packaged: [...loaded.usable, ...added],
     ...(sample ? { sample } : {}),
-    stored: { drafts: storedDrafts, approved, retired: versions.value.retired, promotions: promotions.value.promoted, status: { drafts: drafts.status, versions: versions.status } },
+    stored: { drafts: storedDrafts, approved, retired: versions.value.retired, promotions: promotions.value.promoted, conversions: conversions.value.converted, status: { drafts: drafts.status, versions: versions.status } },
   };
 }
 

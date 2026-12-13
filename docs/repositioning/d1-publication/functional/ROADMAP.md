@@ -15,7 +15,13 @@ release run 49005966715 and verified byte-identical to the release-ready package
 15). One decision followed, **F2-BB = BB1** (section 7.10): `block-bench` moves to Composer's generator and emitter in
 F2's integration. **The owner then authorized F2-T3's resumption (section 7.12), and Composer's F2 implementation is
 complete and verified locally, as a draft pull request from `claude/vibrant-shannon-v2fuf0` for independent
-acceptance** (F2-IMPLEMENTATION section 16). Not merged, not deployed; `main` is unchanged.
+acceptance** (F2-IMPLEMENTATION section 16). **That review accepted F2 with one condition, S1, corrected and accepted in a
+targeted review (`ce26592`); #188 merged as `afe90c1` and is verified on `main` and in production. A2, F2, is closed**
+(section 7.14; F2-IMPLEMENTATION section 18). **A3 was authorized, stopped at its pre-implementation reconciliation for
+two decisions (section 7.15), which the owner made as A3-I = I1 and A3-D = D1, and is implemented as a draft pull
+request. The independent review accepted its architecture and governance and asked for targeted revisions; the owner
+had S1 to S4, N1, N2 and N5 corrected before merge, and the corrections await targeted acceptance** (sections 7.16 and
+7.17; [A3.md](A3.md)). Not merged; A4 not begun.
 
 This page **replaces** the two earlier versions of the roadmap:
 
@@ -50,10 +56,10 @@ The owner's direction for this page:
 |---|---|---|
 | **The visual programme, V1 to V6** | **Closed.** V6 merged at `e3160cf` and verified in production | [../v6/V6-CLOSURE.md](../v6/V6-CLOSURE.md) |
 | Rendering fidelity so far | The layer order (#173), F1's containment (#177) and the dialog drawing (#178) are in production. V6 closed with today's shadcn/ui buttons, because F2 was not run beside it | [../f2/F2.md](../f2/F2.md), section 9 |
-| **F2**, button emphasis | **Authorized** at A2-0's integration, with F2-T2 (the emitter's release work) and F2-T3 (the authority's pin). Its stop condition (lint refuses a property on a sub-component) is resolved by **F2-L = L1**: the confirm's emphasis is declared on the `alert-dialog` compound as `actionVariant`. **dspack-emit 0.10.0 is published** (F2-T2 complete, byte-identical to the accepted candidate); F2-T3, Composer's adoption and the authority's pin, is authorized and stopped at the generator's own emitter; **F2-G = G1**: dspack-gen 0.7.1 is accepted, published and verified (sections 7.9 and 7.11). **F2-T3 resumed (section 7.12): Composer's implementation is a draft pull request, waiting for independent acceptance; not merged.** Changes production | [../f2/F2.md](../f2/F2.md), [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), sections 10 to 16 |
+| **F2**, button emphasis | **Closed.** Accepted (reviews `3c72efa` and, for S1, `ce26592`), merged at `afe90c1` (aestheticfunction/dspack-studio#188), verified on `main` and in production. Emitter 0.10.0 and generator 0.7.1 published; `block-bench` aligned (BB1) | [../f2/F2.md](../f2/F2.md), [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), sections 10 to 18 |
 | **The Badge correction**, A2-0 | **Closed.** Accepted and merged at `07b6cdf` (aestheticfunction/dspack-studio#187), verified on `main` and in production | [../badge-rendering/BADGE.md](../badge-rendering/BADGE.md), section 9 |
 | **Structured provenance** (`x-source`), A1 | **Closed.** Accepted in full and merged at `7c57bcd` (aestheticfunction/dspack-studio#186), verified on `main` and in production | [A1.md](A1.md), section 16 |
-| **The conversion** | **Accepted as rules**, with the V5 review's seven amendments. Not built | [../v5/CONVERSION.md](../v5/CONVERSION.md) |
+| **The conversion**, A3 | **Accepted as rules**, with the V5 review's seven amendments. **Built as A3**, amended by the owner's decisions A3-I = I1 and A3-D = D1 (sections 7.15 and 7.16); independently reviewed, and corrected as the owner disposed (section 7.17); the corrections await targeted acceptance. Experimental only; not merged | [../v5/CONVERSION.md](../v5/CONVERSION.md); [A3.md](A3.md) |
 | **An own project's Playground and Agents** | **A product requirement** from this checkpoint; assessed now | [PROJECT-AGENTS.md](PROJECT-AGENTS.md) |
 | **Pilot A's save and restore** | A bounded plan; its four decisions (PA-1 to PA-4) not yet taken | [../pilot-a/SAVE-AND-RESTORE.md](../pilot-a/SAVE-AND-RESTORE.md) |
 | **C5c**, collected values | Design note, revised for P1 to P4; **planning only**, on #176, awaiting architectural acceptance | #176, `c5c/C5C.md` |
@@ -89,7 +95,7 @@ Three things the earlier roadmap did not account for. Each was read in the code 
 | # | Step | What it delivers | Depends on | Production | Planned in |
 |---|---|---|---|---|---|
 | **A1** | **Structured provenance** · **closed** (`7c57bcd`) | `x-source` on example entries: copies and kept replays told apart, the source kept through every writer, unchanged copies not sent twice as model context | Nothing new | **Yes, small**: shared `composer-core` and the agent change what a kept replay stores; nothing visible changes in the default build (decision SP-1), apart from problem 5's correction | [STRUCTURED-PROVENANCE.md](STRUCTURED-PROVENANCE.md); as built, [A1.md](A1.md) |
-| **A2** | **F2, button emphasis**, and the renderer fidelity it carries · **authorized; emitter 0.10.0 and generator 0.7.1 published; Composer's implementation a draft pull request, waiting for independent acceptance** | Six variants, declared destructive confirms, triggers' own emphasis, visible focus; one emitter release and its toolchain transition | The owner's approval of the design and the emitter release; **the authority's toolchain pin named in its authorization** (F2-T3) | **Yes.** The default build's shadcn/ui buttons change | [../f2/F2.md](../f2/F2.md); implementation plan, [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), with the Badge correction as A2-0, its own production PR before F2 (decision F2-B, decided) |
+| **A2** | **F2, button emphasis**, and the renderer fidelity it carries · **closed: merged at `afe90c1` and verified in production (section 7.14)** | Six variants, declared destructive confirms, triggers' own emphasis, visible focus; one emitter release and its toolchain transition | The owner's approval of the design and the emitter release; **the authority's toolchain pin named in its authorization** (F2-T3) | **Yes.** The default build's shadcn/ui buttons change | [../f2/F2.md](../f2/F2.md); implementation plan, [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), with the Badge correction as A2-0, its own production PR before F2 (decision F2-B, decided) |
 | **A3** | **The screen-to-composition conversion**, first cut | "Make a composition from this screen…" in a screen's Reuse section, with its honest report and device provenance record | A1 (a copied example's source is read through it); A2 (the rendering it converts, and the release difference it is tested against) | No. Experimental | [../v5/CONVERSION.md](../v5/CONVERSION.md) |
 | **A4** | **Data fields in compositions** (new) | Declare a typed data field on a draft, bind text to it, give the example data a value; so a converted composition can be filled by an agent | A3 (its main source of drafts with no data). Useful without it for blank compositions | No. Experimental | Section 2.3 |
 | **A5** | **An own project's Agents view** (new; N-9) | The smallest credible version: what an agent could use now and why not, and "Try it as an agent would" on one composition, simulated on this device | A3 and A4 for its value; the existing discovery, eligibility and governed host | No. Experimental | [PROJECT-AGENTS.md](PROJECT-AGENTS.md), option P1 |
@@ -471,6 +477,81 @@ for independent acceptance. Record: F2-IMPLEMENTATION section 16.
 
 **Where it stands:** corrected on #188 for targeted independent verification of S1. Record: F2-IMPLEMENTATION
 section 17.
+
+### 7.14 F2 accepted, integrated and closed
+
+| | Decision or result |
+|---|---|
+| The S1 review | Accepted (`ce26592`), with no blocking or should-fix finding; preserved unedited under `d1-publication/f2-s1-review/` |
+| The merge | #188 merged by merge commit `afe90c1`, pinned to the accepted head `f2f2532`; its tree is the accepted head's |
+| Main CI | Run 49059567916 passed `test`, `protocol-p0`, `production-hosted-ai-off` and the Workers Builds check. Unit tests: shadcn-renderers 107, composer-core 1,025, block-bench 305, Composer 1,360, agent 66, authority 418 (3 skipped). Browser suites: web 109 (4 skipped), smoke and product 120, agent mode 90, experimental 819 (5 skipped), local-only 59, against the real agent 10. None failed or flaky. Protocol P0 inspected: "baseline unchanged", every catalog check passes at both versions, the S3 interop validators pass; Overview 1.55, in range |
+| Production | Version `d3579040`, the one the merge's Workers Build uploaded, serves 100%. 22 of the merged tree's 30 default-build files are byte-identical on production, including the renderer chunk with S1's footer and the stylesheet; the rest are the usual build-dependent files. Smoke 31 of 32 (the accepted beacon exception); F2's spec and the earlier corrections 54 of 54 against production. Hosted AI off, authority absent, no experimental or local-runner marker |
+| A2, F2 | **Closed** |
+| Deferred, unchanged | Edit-mode artboard panning; a single label wider than a dialog; the inherited order-detail clipping at 360 px; the Overview performance watch; real Safari, iOS and VoiceOver validation (A8); the nested alert-dialog extraction limit; the concurrent withdrawal test; broader component coverage (Track C) |
+| Next | A3 receives its own authorization; nothing in it has started |
+
+Record: F2-IMPLEMENTATION section 18; [../v6/ACCEPTANCE.md](../v6/ACCEPTANCE.md), section 19.
+
+### 7.15 A3 authorized, and stopped at its reconciliation
+
+The owner authorized A3 after F2's closure: implementation through a review-ready draft pull request, within this
+roadmap and [../v5/CONVERSION.md](../v5/CONVERSION.md), experimental only, with architectural stop conditions.
+
+| | |
+|---|---|
+| Baseline | `main` at `afe90c1`; a clean branch from it, with the F2 closure records carried forward as documentation only |
+| Reconciliation | The specification read against the merged code, and its mapping run through the real loader and checks on every packaged example of both design systems, at A2UI 0.9.1 and 1.0 ([A3.md](A3.md), section 2). Astryx fits as written |
+| **The stop** | Two rows do not fit a current composition invariant. **A3-I:** a shadcn/ui text field cannot be a typed input, because the loader admits one only on a `text-input` node and shadcn/ui's is `input`. **A3-D:** a screen whose parts share a literal id (shadcn/ui Tabs) cannot be a template, because the loader needs each id once |
+| Recommended | **I1:** convert within today's invariant; a shadcn/ui text field is carried and listed as not sent; the gap gets its own decision. **D1:** a fifth refusal, naming the ids. Neither changes the loader, the authority, the runtime version or a pin |
+| Not done | Any implementation; a pull request; any change to `composer-core`'s acceptance, the authority, a lock or a pin; A4 |
+
+**Decided:** A3-I = I1 and A3-D = D1 (section 7.16).
+
+### 7.16 The owner's decisions on A3-I and A3-D, and A3 as built
+
+The owner accepted the reconciliation and decided both questions as recommended. A3 resumed under its original
+authorization, amended only by these.
+
+| | Decision or result |
+|---|---|
+| **A3-I = I1** | A shadcn/ui text field is carried as it is, with its id and properties; no typed input is declared for it; it is listed with the controls whose value is not sent, saying typed input for this component is not available in compositions yet. Astryx's mapping stands. Nothing says a typed value is checked, sent or required before another action |
+| **A3-D = D1** | A fifth refusal: a literal id on more than one part. No draft, no record; the ids are named; the screen is offered; nothing is renamed, removed or namespaced |
+| Readings accepted | Undrawn parts by the workspace's own drawing rule; limits and date kinds tested with fixture contracts; an AlertDialog without an id reported as needing authoring; a journey step converts through its screen's Inspector; until A4 the report says data fields cannot be added yet |
+| Built | `convertScreen` in `composer-core`, pure and deterministic; the workspace's facts from the real emitter, loader and re-check; a versioned device record written with the draft or not at all; the Reuse entry, the report dialog, and provenance in both Inspectors ([A3.md](A3.md), section 4) |
+| Outcomes, identical at A2UI 0.9.1 and 1.0 | Astryx (6): 5 made with checks passing at once, 1 made needing authoring. shadcn/ui (14): 2 made with checks passing, 6 made needing authoring, 2 refused for a radio group, 3 refused by the rules, 1 refused for shared ids ([A3.md](A3.md), section 6). Not complete shadcn/ui form support |
+| Governance | A converted composition is a draft; approval asks for its own passing check; no confirmation-registry entry, approval, approved definition, authority file, runtime version, pin or lock changes ([A3.md](A3.md), section 10) |
+| Not done | A4 or any later milestone; I2; any loader, authority, emitter, generator or schema change; a merge, deployment or activation |
+
+**Recorded for later decisions** (CONVERSION.md section 9; [A3.md](A3.md), section 16):
+
+| | When |
+|---|---|
+| **Native typed input for shadcn/ui**: the loader's acceptance rule, password safeguards, input values across rendering, the runtime version and toolchain, the prepared-gates locks and approval transitions. Its own authorization; not assumed to come with A4 | To be revisited before Pilot A, preferably after A4 and before A5's evaluation scenarios are final |
+| The discrepancy between C5 and D1.3a's record of shadcn/ui input support and the merged loader | Recorded; settled with the decision above |
+| **An identity model for compound components** (a tab and its panel share an id by design), which also matters for repository import | Not scheduled; not implemented |
+
+**Next:** independent acceptance of A3. A4 receives its own authorization after it.
+
+### 7.17 A3's independent review, and the owner's dispositions
+
+The independent review ([../a3-review/REVIEW.md](../a3-review/REVIEW.md), on `claude/magical-ptolemy-94p4nb` at
+`bb07ca9`, carried into the pull request unedited) accepted A3's architecture, scope, mapping, governance, I1, D1 and
+artifact isolation, with no blocking finding, and asked for targeted revisions. The owner's decision: resolve S1 to S4
+before merge, with N1, N2 and N5, and correct the record's inaccuracies, without reopening the architecture.
+
+| | Disposition |
+|---|---|
+| S1, S2 | The Inspector's list reads the draft's own declared actions and typed fields, matched by the governed attachment; each typed field no action sends is named on its own. Corrected |
+| S3 | The Parameters sentence says only what the definition holds. Corrected |
+| S4 | Refusals say why, offer no step that is not one, and name no internal milestone. Corrected |
+| N1, N2 | The approval dialog says approval does not resolve what is left to author; checks and approval are said apart from what agents may run. Corrected |
+| N5 | A conversion record naming another project is not read or written in this project's store. Corrected |
+| N4, N6 | Corrected in [A3.md](A3.md) |
+| N3, N7 to N9 | Deferred |
+
+No authority, loader, schema, runtime version, manifest, emitter, generator or prepared-gates lock changed
+([A3.md](A3.md), section 19). **Next:** targeted acceptance of the corrections; then the owner's decision on merging.
+A4 receives its own authorization after A3's acceptance.
 
 ## 8. Unchanged boundaries
 

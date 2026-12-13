@@ -105,7 +105,7 @@ test.describe("V5-1: what is in the list, and what each thing is", () => {
     await expect(inspector(page)).toContainText("from shadcn/ui");
   });
 
-  test("14: a screen's Inspector says it is a screen, names every step that uses it, and keeps the bridge to Compositions", async ({ page }) => {
+  test("14: a screen's Inspector says it is a screen, names every step that uses it, and its Reuse section makes a composition from it (A3)", async ({ page }) => {
     await fixtureProject(page, "Screen");
     await expect(page.getByTestId("bw-empty")).toHaveCount(0);
     await page.getByTestId("bw-screen-ex.kept-notify").click();
@@ -117,19 +117,23 @@ test.describe("V5-1: what is in the list, and what each thing is", () => {
     await expect(used).toContainText("Step 2 of “Bring a new customer on board”");
     // In Edit the artboard is readable and not operable.
     await expect(page.getByTestId("bw-artboard").locator("[data-project-canvas]")).toHaveJSProperty("inert", true);
-    // V4.1's bridge, as V6b's Reuse (criterion 7), and no conversion. V6 close B6: it starts a new composition, and says
-    // only the screen's name and purpose go with it.
-    await expect(page.getByTestId("bw-reuse")).toContainText("not its layout or actions");
-    await expect(page.getByTestId("bw-start-composition")).toHaveText("Start a new composition…");
-    await expect(page.getByText(/Make this a composition/i)).toHaveCount(0);
+    // V4.1's bridge became V6b's Reuse (criterion 7); since A3 it makes a composition from the screen itself, and says
+    // the screen stays as it is (composer-a3-conversion.spec.ts).
+    await expect(page.getByTestId("bw-reuse")).toContainText("Making one from this screen gives a separate draft; the screen stays as it is.");
+    await expect(page.getByTestId("bw-make-composition")).toHaveText("Make a composition from this screen…");
+    await expect(page.getByTestId("bw-start-composition")).toHaveCount(0);
     expect(await new AxeBuilder({ page }).withTags(TAGS).analyze().then((r) => r.violations.map((v) => v.id))).toEqual([]);
     // A use goes to that step.
     await used.getByRole("button", { name: /Step 2 of “Bring a new customer on board”/ }).click();
     await expect(page.getByTestId("bw-journey-flow.onboard")).toHaveAttribute("aria-current", "true");
     await expect(inspector(page)).toContainText("Step 2");
     await page.getByTestId("bw-screen-ex.kept-notify").click();
-    await page.getByTestId("bw-start-composition").click();
-    await expect(page.getByTestId("nav-compositions")).toHaveAttribute("aria-current", "page");
+    // This screen holds a radio group: the dialog says why no composition is made from it, and Build stays open.
+    await page.getByTestId("bw-make-composition").click();
+    await expect(page.getByTestId("bw-convert-report")).toHaveAttribute("data-outcome", "refused", { timeout: 30_000 });
+    await expect(page.getByTestId("bw-convert-refused")).toContainText("wait until compositions can hold a choice between options");
+    await page.getByTestId("bw-convert-cancel").click();
+    await expect(page.getByTestId("nav-build")).toHaveAttribute("aria-current", "page");
   });
 
   test("D5: removing a screen asks once, in place, naming what uses it; its steps keep their words and are left waiting for another", async ({ page }) => {

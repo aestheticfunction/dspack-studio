@@ -1,0 +1,61 @@
+Default artifact, built independently at candidate 7699d70 and at main afe90c1 (pnpm --filter composer build)
+
+candidate: check-default-artifact: 30 files clean of 104 markers
+main:      check-default-artifact: 30 files clean of 98 markers
+
+files: candidate 30, main 30, candidate experimental 59
+
+sha256 of every file, candidate | main (build id and chunk hash in names shown as found):
+identical path and bytes: 22 files
+candidate only (path or bytes):
+  ./404.html
+  ./_next/static/SN0Iiqje2jyYCQLjTvNrn/_buildManifest.js
+  ./_next/static/SN0Iiqje2jyYCQLjTvNrn/_ssgManifest.js
+  ./_next/static/chunks/app/layout-b8059a518dff7269.js
+  ./_next/static/chunks/app/page-9ad307994238a12a.js
+  ./_next/static/chunks/main-app-205aeecfb4da8015.js
+  ./index.html
+  ./index.txt
+main only (path or bytes):
+  ./404.html
+  ./_next/static/chunks/app/layout-eed28328284515c6.js
+  ./_next/static/chunks/app/page-7a5cff89aa6aebad.js
+  ./_next/static/chunks/main-app-7ef770f66c60a6a9.js
+  ./_next/static/d5PL0d1SohYBNVveDQRGD/_buildManifest.js
+  ./_next/static/d5PL0d1SohYBNVveDQRGD/_ssgManifest.js
+  ./index.html
+  ./index.txt
+
+The three renamed chunks (app/layout, app/page, main-app) have equal size in both builds (1345, 3559, 530 bytes) and differ only in
+webpack's numeric ids for the entry modules (for example 27383 vs 79704). They hold no application code. The two builds were made in two
+different directories, which is the likely cause (the entry loader's request names absolute paths); the cause was not isolated further. index.html, 404.html and index.txt differ by the build id and those chunk names.
+Every application chunk (306, 414, 923, 690246ab, c76334c5, fa638812, framework, main, polyfills, webpack), every stylesheet and every
+media file is byte-identical between the candidate and main.
+
+A3 strings, files containing them: default | experimental
+  0 | 1  :: loader-json
+  0 | 1  :: composition from this screen
+  0 | 1  :: bw-make-composition
+  0 | 1  :: bw-convert
+  0 | 1  :: conversion-made-from
+  0 | 1  :: As kept from Build
+  0 | 1  :: From a screen
+  0 | 3  :: is not sent
+  0 | 2  :: Left for you to author
+  0 | 1  :: Make the draft
+  0 | 4  :: conversions
+  0 | 1  :: made from a screen kept in Build
+  0 | 2  :: Before it can be approved
+  0 | 1  :: No draft was made
+  0 | 4  :: experimental.workspace
+  0 | 1  :: composition-library
+
+Dependency path: git diff afe90c1..7699d70 touches nothing under apps/composer/app, apps/composer/src or next.config; every A3 module is under
+apps/composer/experimental, reached only through dynamic imports in app/composer.tsx behind the literal NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1".
+packages/composer-core/src/compositions/conversion.ts is imported only by files under apps/composer/experimental (and its own test):
+  apps/authority/test/a3-conversion.test.ts
+  apps/composer/experimental/workspace/conversion.test.ts
+  apps/composer/experimental/workspace/conversion.ts
+  apps/composer/experimental/workspace/convert-run.ts
+  packages/composer-core/src/compositions/conversion.test.ts
+  packages/composer-core/src/compositions/conversion.ts

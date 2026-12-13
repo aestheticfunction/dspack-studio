@@ -1,0 +1,9 @@
+Performance watch (e2e/composer-v5-drawing.spec.ts; Astryx journey; limits unchanged: strip 1.35, Overview 2.1; watch range 1.40-1.70)
+CI run              head      production code      strip  Overview  12-step Overview median (ms)
+48918516011         07b6cdf   main                 1.04   1.70      240.8
+49018040007         d736c06   F2, before S1        1.08   1.67      379.7
+49041575432         762f387   F2 + S1 (a9669bc)    1.02   1.55      305.2
+49044558093         f2f2532   same as 762f387      1.04   1.74      410.4
+762f387 and f2f2532 differ only in one test file, yet their Overview ratios are 1.55 and 1.74: runner variance.
+The measured journey is Astryx; S1 changes two shadcn/ui dialog footers it never draws. Mounted counts exact in every run.
+The PR body's "On d736c06 it was 1.44" is the author's local figure; CI on d736c06 gave 1.67.

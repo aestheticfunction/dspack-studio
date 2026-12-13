@@ -168,6 +168,8 @@ test.describe("A2: edit a draft", () => {
     await openLibrary(page);
     await openDraft(page);
     await expect(page.getByTestId("no-parameters")).toBeVisible();
+    // A3 (the review's S3): a composition with declared data and no parameters says only that it declares no parameters.
+    await expect(page.getByTestId("no-parameters")).toHaveText("This composition declares no parameters.");
     await choose(page, "hotel-search");
     await page.getByTestId("create-draft").click();
     await page.getByTestId("param-title-description").fill("The form's heading.");

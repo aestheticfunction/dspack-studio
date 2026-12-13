@@ -1,0 +1,11 @@
+# Targeted suites on the revised head f2f2532 (container Chromium)
+== default build: composer-f2-buttons, composer-canvas-containment, composer-layer-order
+  56 passed (48.0s)
+== experimental build: composer-f2-buttons-experimental, composer-v6a, composer-v5-journeys
+  2 skipped
+  63 passed (1.3m)
+== shadcn-renderers unit
+ Test Files  8 passed (8)
+      Tests  107 passed (107)
+== default artifact check (from the build)
+check-default-artifact: 30 files clean of 98 markers

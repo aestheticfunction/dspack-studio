@@ -56,11 +56,13 @@ import {
   type Scenario,
   type ShowResult,
 } from "@dspack-studio/composer-core/compositions";
-import { canvasScopeFor, registryFor } from "./registries";
+import { canvasScopeFor, registryFor, wireframedNames } from "./registries";
 import { ShownNoteText, shownSentence, useShownPress } from "./shown-note";
 import type { ShownPress } from "@dspack-studio/shadcn-form-renderers";
 import { bindingFor, checkVersion, definitionIssues, governorFor, hostFor, loadLibrary, promotableBlocks, promotionBlockers, promotionOf, type LoadedLibrary, type VersionCheck } from "./runtime";
 import { authorityDatabase, contextKey, SAMPLE_CONTEXT, scopedStore, type WorkspaceContext } from "./context";
+import { A2UI_VERSION_KEY, conversionNeeds, conversionOf } from "./conversion";
+import { CONVERSION_PANEL_CSS, ConversionDetails } from "./conversion-panel";
 import { skipSentence } from "./sample-world";
 import { approveVersion, createDraft, discardDraftVersion, editDraft, plainDataReason, promoteBlockDraft } from "./authoring";
 import { AcceptedList, BlockList, mapEdit, PromotionDetails, removeEdit } from "./promotion-panel";
@@ -307,7 +309,7 @@ export const switchedText = (from: string, to: string) =>
 
 type A2uiProtocol = "0.9.1" | "1.0";
 
-const PROTOCOL_KEY = "composer.experimental.workspace.a2uiVersion";
+const PROTOCOL_KEY = A2UI_VERSION_KEY;
 
 
 /**
@@ -400,6 +402,7 @@ export function LibraryWorkspace({
   // confirmation. Edits run one at a time against the latest library, so fast typing never loses a change.
   const [checking, setChecking] = useState<string | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
+  const arrival = useRef<Notice | null>(null);
   const [confirm, setConfirm] = useState<"discard" | null>(null);
   // V4: the New composition dialog, and the gallery's heading, where focus goes when the gallery opens.
   const [creating, setCreating] = useState(false);
@@ -409,7 +412,7 @@ export function LibraryWorkspace({
   const [startWay, setStartWay] = useState<"blank" | "block" | undefined>(undefined);
   const [startFill, setStartFill] = useState<{ name: string; purpose: string; screen: string } | undefined>(undefined);
   // V6c: a component's In use list in Design system opens one of the project's compositions. Read once, when it opens.
-  const openFrom = useRef<{ id: string; version: number } | null>(null);
+  const openFrom = useRef<{ id: string; version: number; made?: true } | null>(null);
   useEffect(() => {
     startFrom.current = takeCompositionStart();
     openFrom.current = takeCompositionOpen();
@@ -583,8 +586,12 @@ export function LibraryWorkspace({
     document.addEventListener("ab:slots", find);
     return () => document.removeEventListener("ab:slots", find);
   }, []);
-  // A notice is about the composition it was said for (T10).
-  useEffect(() => setNotice(null), [prefs.composition]);
+  // A notice is about the composition it was said for (T10). A3: one said on arriving at a composition (made from a
+  // screen just now) is shown once that composition is the one on screen.
+  useEffect(() => {
+    setNotice(arrival.current);
+    arrival.current = null;
+  }, [prefs.composition]);
   // D1.2: a version opened from the Agents view says which answer it was opened from, once it is in view.
   const [fromAgents, setFromAgents] = useState<string | null>(null);
   useEffect(() => {
@@ -655,7 +662,19 @@ export function LibraryWorkspace({
         // A phone starts on the canvas alone. Wider screens reopen the side panel last used; on a first run, the
         // Compositions panel, where the guide is.
         const narrow = !window.matchMedia("(min-width: 900px)").matches;
-        setOpen(narrow ? { library: false, inspector: false } : !firstRun && start.panel === "inspector" ? { library: false, inspector: true } : { library: true, inspector: false });
+        // A3: a composition made from a screen opens with its Inspector, where what is left to author is listed, as a
+        // promoted draft does; made just now, it says so once.
+        const converted = asked ? conversionOf(loaded, asked.id) : undefined;
+        if (converted) {
+          setTab("design");
+          setTimeout(() => document.getElementById("cl-conversion-section")?.scrollIntoView({ block: "start" }), 120);
+          if (asked!.made) {
+            const name = loaded.library.get(asked!.id, asked!.version)!.name;
+            arrival.current = { tone: "ok", text: `“${name}” is now a draft composition, v1, made from the screen “${converted.screen.name}”. The screen is unchanged. What is left to author is in the inspector.` };
+            setAnnounce(`Made ${name}, a draft composition, from the screen ${converted.screen.name}.`);
+          }
+        }
+        setOpen(converted ? { library: false, inspector: true } : narrow ? { library: false, inspector: false } : !firstRun && start.panel === "inspector" ? { library: false, inspector: true } : { library: true, inspector: false });
         const shas = new Map<string, string>();
         for (const e of loaded.library.entries) for (const v of e.versions) if (v.status === "approved") shas.set(versionKey(v.id, v.version), await shaOf(v));
         if (cancelled) return;
@@ -1826,6 +1845,8 @@ export function LibraryWorkspace({
   const editable = !!definition && definition.status === "draft" && governed;
   // Slice D: a composition promoted from a block, and what is left to resolve before a draft of it is approved.
   const promotion = definition ? promotionOf(ready.loaded, definition.id) : undefined;
+  // A3: a composition made from a screen kept in Build: where it came from, shown and never trusted (conversion-panel.tsx).
+  const conversion = definition ? conversionOf(ready.loaded, definition.id) : undefined;
   const promotionBlock = promotion ? (blocks === null ? undefined : (blocks.find((b) => b.id === promotion.block && b.version === promotion.version) ?? null)) : undefined;
   const unresolved =
     promotion && definition?.status === "draft"
@@ -3072,6 +3093,13 @@ export function LibraryWorkspace({
                 </Section>
               </div>
             )}
+            {conversion && (
+              <div id="cl-conversion-section" data-testid="conversion-section">
+                <Section title="From a screen">
+                  <ConversionDetails record={conversion} definition={definition} governor={governor} reference={binding.referenceId} examples={accepted?.examples} />
+                </Section>
+              </div>
+            )}
             {definition.status === "draft" ? (
               <>
                 <DetailsEditor key={key} definition={definition} edit={applyEdit} />
@@ -3648,6 +3676,8 @@ export function LibraryWorkspace({
           a2uiVersion={a2uiVersion}
           otherApprovals={definition.status === "approved" ? protocolsOf(definition).filter((line) => line !== a2uiVersion) : []}
           consequential={definition.actions.some((a) => a.consequential)}
+          // A3 (the review's N1): a draft made from a screen whose report still lists something to author. Said, never a gate.
+          authoringLeft={approving.kind === "draft" && !!conversion && (conversionNeeds(governor, definition, new Set(wireframedNames(binding.referenceId, governor.catalog(governor.messageVersion))))?.authoring.length ?? 0) > 0}
           busy={approving.busy}
           approve={() => void confirmApprove()}
           cancel={closeApprove}
@@ -3986,7 +4016,7 @@ function DiscardDialog({ version: v, packaged, discard, cancel }: { version: num
   );
 }
 
-function ApproveDialog({ kind, version: v, approvedVersion, a2uiVersion, otherApprovals, consequential, busy, approve, cancel, isSample }: { kind: "draft" | "protocol"; version: number; approvedVersion: number | undefined; a2uiVersion: string; otherApprovals: string[]; consequential: boolean; busy: boolean; approve: () => void; cancel: () => void; isSample: boolean }) {
+function ApproveDialog({ kind, version: v, approvedVersion, a2uiVersion, otherApprovals, consequential, authoringLeft, busy, approve, cancel, isSample }: { kind: "draft" | "protocol"; version: number; approvedVersion: number | undefined; a2uiVersion: string; otherApprovals: string[]; consequential: boolean; authoringLeft: boolean; busy: boolean; approve: () => void; cancel: () => void; isSample: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -4028,6 +4058,9 @@ function ApproveDialog({ kind, version: v, approvedVersion, a2uiVersion, otherAp
         {/* Condition 4: a project has no Playground; its approval is a decision kept in this browser for the project. */}
         {isSample ? <li>It lets the Playground use v{v}. Nothing is published, and no agent outside this page gets anything.</li> : <li>It stays in this browser, for this project. Nothing is published, and no agent gets anything.</li>}
         {consequential && <li>This screen commits something. This approval does not cover a review of its confirmation step.</li>}
+        {authoringLeft && (
+          <li data-testid="approve-authoring-left">Passing checks does not mean every intended interaction is complete. Approval does not resolve the remaining authoring items or establish suitability for an agent task.</li>
+        )}
       </ul>
       <div className="cl-bar__actions">
         <button className="cl-tool cl-tool--primary" onClick={approve} disabled={busy} aria-disabled={busy || undefined} data-testid="approve-confirm-button">
@@ -4148,6 +4181,7 @@ function Frame({ layout, mode, top, open, paired = false, dest, sample, widths, 
       }}
     >
       <style>{CSS}</style>
+      <style>{CONVERSION_PANEL_CSS}</style>
       {CONNECTED_CSS ? <style>{CONNECTED_CSS}</style> : null}
       {AGENTS_CSS ? <style>{AGENTS_CSS}</style> : null}
       <div className="cl-body">{children}</div>
@@ -4767,8 +4801,8 @@ p.cl-ok, p.cl-bad, p.cl-warn { font-size: 14px; line-height: 1.5; margin: 0 0 8p
    stuck inside it, the line scrolling past showed cut in half above them (V3 inspection, decision 16). A section
    reached from elsewhere stops 7 px below them: tabs 33 px tall on a desktop, 45 px on a phone. */
 .cl-panel--inspector .cl-tabs { position: sticky; top: -14px; z-index: 3; background: var(--bg-1); }
-#cl-approval-section, #cl-promotion-section, #cl-states-section { scroll-margin-top: 40px; }
-.cl[data-layout="narrow"] :is(#cl-approval-section, #cl-promotion-section, #cl-states-section) { scroll-margin-top: 52px; }
+#cl-approval-section, #cl-promotion-section, #cl-conversion-section, #cl-states-section { scroll-margin-top: 40px; }
+.cl[data-layout="narrow"] :is(#cl-approval-section, #cl-promotion-section, #cl-conversion-section, #cl-states-section) { scroll-margin-top: 52px; }
 .cl-tab { font: inherit; font-size: 14px; min-height: var(--cl-target); padding: 0 12px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--fg-dim); cursor: pointer; margin-bottom: -1px; }
 .cl-tab--on { color: var(--fg); border-bottom-color: var(--fg); }
 .cl-tab__flag { color: var(--err, #d9826b); }
