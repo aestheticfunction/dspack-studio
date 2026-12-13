@@ -1,0 +1,373 @@
+/**
+ * INDEPENDENT REVIEW QA (not part of the candidate): exploratory browser session against the experimental artifact.
+ * It records what a designer sees (text, focus, storage, screenshots) rather than asserting the candidate's own wording.
+ */
+import type { Page } from "@playwright/test";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { expect, test } from "./a2ui-version";
+import { newProject, screen, seed, start, storedFlows, storedScreens, type SeedFlow } from "./v5";
+
+type Json = Record<string, any>;
+const OUT = process.env.REVIEW_OUT ?? "/tmp/review-out";
+mkdirSync(`${OUT}/shots`, { recursive: true });
+const notes: string[] = [];
+const note = (...a: unknown[]) => notes.push(a.map((x) => (typeof x === "string" ? x : JSON.stringify(x))).join(" "));
+const flush = (name: string) => writeFileSync(`${OUT}/${name}.txt`, notes.splice(0).join("\n") + "\n");
+const shot = (page: Page, name: string, full = false) => page.screenshot({ path: `${OUT}/shots/${name}.png`, fullPage: full });
+const everything = (page: Page) => page.evaluate(() => JSON.stringify(Object.keys(localStorage).sort().map((k) => [k, localStorage.getItem(k)])));
+const records = (page: Page, id: string): Promise<Record<string, Json>> =>
+  page.evaluate(([prefix]) => Object.fromEntries(Object.keys(localStorage).filter((k) => k.startsWith(prefix!)).map((k) => [k.slice(prefix!.length), JSON.parse(localStorage.getItem(k)!)])), [`composer.experimental.workspace.project.${id}.`]);
+const text = async (page: Page, testId: string) => ((await page.getByTestId(testId).count()) ? (await page.getByTestId(testId).first().innerText()).replace(/\n+/g, " ⏎ ") : "(absent)");
+const focused = (page: Page) => page.evaluate(() => { const e = document.activeElement as HTMLElement | null; return e ? `${e.tagName.toLowerCase()}[${e.getAttribute("data-testid") ?? e.textContent?.trim().slice(0, 30)}]` : "none"; });
+function watch(page: Page) {
+  const errs: string[] = [];
+  page.on("console", (m) => { if (m.type() === "error") errs.push(`console: ${m.text().slice(0, 200)}`); });
+  page.on("pageerror", (e) => errs.push(`pageerror: ${e.message.slice(0, 200)}`));
+  return errs;
+}
+async function openScreen(page: Page, id: string) {
+  await page.getByTestId(`bw-screen-${id}`).click();
+  await expect(page.getByTestId(`bw-screen-${id}`)).toHaveAttribute("aria-current", "true");
+}
+async function openDialog(page: Page) {
+  await page.getByTestId("bw-make-composition").click();
+  await expect(page.getByTestId("bw-convert")).toBeVisible();
+  await expect(page.getByTestId("bw-convert-report")).not.toHaveAttribute("data-outcome", "reading", { timeout: 30_000 });
+}
+async function makeDraft(page: Page) {
+  await page.getByTestId("bw-convert-make").click();
+  await expect(page.getByTestId("nav-compositions")).toHaveAttribute("aria-current", "page");
+  await expect(page.getByTestId("version-status")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
+}
+const SIGNUP_FLOW = (): SeedFlow[] => [{ id: "flow.join", name: "Join", steps: [{ id: "sign", title: "Sign up", surfaceId: "ex.kept-signup", advanceOn: ["submit"] }] } as SeedFlow];
+
+test.describe("REVIEW QA", () => {
+  test("A: a designer copies an example, converts it, reads the report, opens the draft, goes back, converts again", async ({ page }) => {
+    test.setTimeout(240_000);
+    const errs = watch(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    const id = await newProject(page, "Review A", "astryx");
+    await page.getByTestId("bw-examples").locator("summary").click();
+    await page.getByTestId("bw-example-ex.signup-basic").click();
+    note("A1 example's Reuse section:", await text(page, "bw-reuse"));
+    note("A1 make-composition buttons on an example:", await page.getByTestId("bw-make-composition").count());
+    await shot(page, "A1-example-reuse");
+    await page.getByTestId("bw-make-mine").click();
+    await page.getByTestId("bw-make-mine-confirm").click();
+    await expect(page.getByTestId("bw-title-meta")).not.toHaveText("Example");
+    const [copy] = await storedScreens(page, id);
+    note("A2 copy stored id:", copy!.id, "x-source:", copy!["x-source"]);
+    note("A2 kept screen's Reuse section:", await text(page, "bw-reuse"));
+    const before = await everything(page);
+    // keyboard: reach the entry by keyboard, Enter, Tab cycle, Escape
+    await page.getByTestId("bw-make-composition").focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByTestId("bw-convert")).toBeVisible();
+    await expect(page.getByTestId("bw-convert-report")).not.toHaveAttribute("data-outcome", "reading", { timeout: 30_000 });
+    note("A3 focus on open:", await focused(page));
+    const dlg = page.getByTestId("bw-convert");
+    note("A3 dialog role/aria:", await dlg.evaluate((e) => { const d = e.closest("[role=dialog],dialog") ?? e; return `${d.tagName} role=${d.getAttribute("role")} aria-modal=${d.getAttribute("aria-modal")} labelledby=${d.getAttribute("aria-labelledby")} describedby=${d.getAttribute("aria-describedby")}`; }));
+    const seq: string[] = [];
+    for (let i = 0; i < 6; i++) { await page.keyboard.press("Tab"); seq.push(await focused(page)); }
+    note("A3 Tab x6:", seq.join(" -> "));
+    const inside = await page.evaluate(() => !!document.activeElement?.closest('[data-testid="bw-convert"]'));
+    note("A3 focus still inside dialog after 6 Tabs:", inside);
+    const back: string[] = [];
+    for (let i = 0; i < 4; i++) { await page.keyboard.press("Shift+Tab"); back.push(await focused(page)); }
+    note("A3 Shift+Tab x4:", back.join(" -> "), "| inside:", await page.evaluate(() => !!document.activeElement?.closest('[data-testid="bw-convert"]')));
+    note("A3 dialog text:", (await dlg.innerText()).replace(/\n+/g, " ⏎ "));
+    await shot(page, "A3-report-signup");
+    await page.keyboard.press("Escape");
+    await expect(dlg).toHaveCount(0);
+    note("A4 after Escape: focus:", await focused(page), "| storage unchanged:", (await everything(page)) === before);
+    // open again, Cancel
+    await openDialog(page);
+    await page.getByTestId("bw-convert-cancel").click();
+    note("A4 after Cancel: focus:", await focused(page), "| storage unchanged:", (await everything(page)) === before);
+    // click outside the dialog (backdrop)
+    await openDialog(page);
+    await page.mouse.click(5, 450);
+    note("A4 backdrop click closes:", (await dlg.count()) === 0, "| storage unchanged:", (await everything(page)) === before);
+    if (await dlg.count()) await page.keyboard.press("Escape");
+    // make, with a double click on the primary action
+    await openDialog(page);
+    await page.getByTestId("bw-convert-make").dblclick();
+    await expect(page.getByTestId("nav-compositions")).toHaveAttribute("aria-current", "page");
+    await expect(page.getByTestId("version-status")).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
+    await page.waitForTimeout(600);
+    const r = await records(page, id);
+    note("A5 after double-click make: drafts:", r.drafts?.data.drafts.map((d: Json) => `${d.id} v${d.version} ${d.status}`), "| conversions:", r.conversions?.data.converted.length, "| record keys:", Object.keys(r));
+    note("A5 record:", r.conversions?.data.converted[0]);
+    note("A5 header: status:", await text(page, "version-status"), "| check pill:", await text(page, "check-pill"), "| approve button:", await text(page, "draft-approve"));
+    note("A5 notice:", await text(page, "notice"), "| any role=status text:", (await page.locator('[role="status"]').allInnerTexts()).filter(Boolean).join(" || ").slice(0, 400));
+    note("A5 conversion section:", await text(page, "conversion-section"));
+    note("A5 parameters copy:", await text(page, "no-parameters"));
+    await shot(page, "A5-draft-in-compositions");
+    // the approve dialog, read and cancelled
+    if (await page.getByTestId("draft-approve").count()) {
+      await page.getByTestId("draft-approve").click();
+      await expect(page.getByTestId("approve-confirm")).toBeVisible();
+      note("A6 approve dialog:", await text(page, "approve-confirm"));
+      await shot(page, "A6-approve-dialog");
+      await page.getByTestId("approve-confirm").getByRole("button", { name: "Cancel" }).click();
+    }
+    const r2 = await records(page, id);
+    note("A6 after reading approve dialog and cancelling: versions:", r2.versions?.data ?? null, "| draft status:", r2.drafts?.data.drafts[0].status);
+    // tabs: Examples and Checks
+    for (const tab of ["tab-examples", "tab-checks"]) {
+      if (await page.getByTestId(tab).count()) { await page.getByTestId(tab).click(); await page.waitForTimeout(300); note(`A7 ${tab}:`, (await page.locator(".cl-panel--inspector").first().innerText()).replace(/\n+/g, " ⏎ ").slice(0, 900)); }
+    }
+    // back to Build: the screen unchanged, the line, the second conversion
+    await page.getByTestId("nav-build").click();
+    await expect(page.getByTestId("build-frame")).toBeVisible();
+    const [after] = await storedScreens(page, id);
+    note("A8 screen byte-identical after conversion:", JSON.stringify(after) === JSON.stringify(copy));
+    await openScreen(page, copy!.id as string);
+    note("A8 Reuse now:", await text(page, "bw-reuse"));
+    await shot(page, "A8-screen-says-made");
+    await openDialog(page);
+    note("A9 dialog again:", await text(page, "bw-convert-already"), "| buttons:", (await page.getByTestId("bw-convert").locator(".sh-dialog__actions button").allInnerTexts()).join(" | "), "| focus:", await focused(page));
+    await shot(page, "A9-again");
+    await page.getByTestId("bw-convert-make").click();
+    await expect(page.getByTestId("nav-compositions")).toHaveAttribute("aria-current", "page");
+    await expect(page.getByTestId("version-status")).toBeVisible({ timeout: 30_000 });
+    await page.waitForTimeout(800);
+    const r3 = await records(page, id);
+    note("A9 after second: drafts:", r3.drafts?.data.drafts.map((d: Json) => `${d.id} “${d.name}”`), "| conversions:", r3.conversions?.data.converted.map((c: Json) => c.composition));
+    note("A console errors:", errs);
+    flush("A");
+  });
+
+  test("B: authoring in Compositions and the Inspector's remaining-needs list", async ({ page }) => {
+    test.setTimeout(300_000);
+    const errs = watch(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    const id = await newProject(page, "Review B", "astryx");
+    await seed(page, id, { screens: [screen("ex.signup-basic", "ex.kept-signup", "Sign up", "astryx")], flows: SIGNUP_FLOW() });
+    const flowsBefore = JSON.stringify(await storedFlows(page, id));
+    const screensBefore = JSON.stringify(await storedScreens(page, id));
+    await openScreen(page, "ex.kept-signup");
+    await openDialog(page);
+    await makeDraft(page);
+    note("B0 flows byte-identical:", JSON.stringify(await storedFlows(page, id)) === flowsBefore, "| screens byte-identical:", JSON.stringify(await storedScreens(page, id)) === screensBefore);
+    const needs = async (label: string) => { await page.getByTestId("tab-design").click().catch(() => {}); await page.waitForTimeout(500); note(`B needs [${label}]:`, await text(page, "conversion-section"), "| status:", await text(page, "version-status"), "| approve offered:", await page.getByTestId("draft-approve").count()); };
+    await needs("as made");
+    // open Structure and list its keys
+    if ((await page.getByTestId("composition-library").getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
+    await page.getByTestId("view-structure").click();
+    await expect(page.getByTestId("structure-tree")).toBeVisible();
+    if ((await page.getByTestId("composition-library").getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
+    const keys = await page.locator('[data-testid^="structure-"]').evaluateAll((els) => els.map((e) => e.getAttribute("data-testid")));
+    note("B structure keys:", keys);
+    // select the submit button; read what it says; connect ONE typed field
+    await page.getByTestId("structure-#submit").click();
+    await page.waitForTimeout(300);
+    note("B button element inspector:", (await page.getByTestId("element-inspector").innerText()).replace(/\n+/g, " ⏎ ").slice(0, 700));
+    const carries = await page.locator('[data-testid^="carries-"]').evaluateAll((els) => els.map((e) => e.getAttribute("data-testid")));
+    note("B carries controls:", carries);
+    if (carries[0]) {
+      await page.getByTestId(carries[0]).check();
+      await page.waitForTimeout(600);
+      note("B after checking", carries[0], ":", await text(page, "element-applied"));
+      await shot(page, "B1-one-of-two-carried");
+    }
+    const d1 = (await records(page, id)).drafts!.data.drafts[0] as Json;
+    note("B stored actions now:", d1.actions, "| inputs:", d1.inputs);
+    // deselect to see the composition's Details
+    await page.getByTestId("view-compositions").click().catch(() => {});
+    await page.waitForTimeout(300);
+    note("B inspector after returning to compositions list (first 500):", (await page.locator(".cl-panel--inspector").first().innerText()).replace(/\n+/g, " ⏎ ").slice(0, 500));
+    await needs("one of two typed fields carried");
+    await shot(page, "B2-needs-after-one-carried");
+    // change the limit on one field
+    await page.getByTestId("view-structure").click();
+    await page.getByTestId("structure-#name-input").click();
+    await page.waitForTimeout(300);
+    note("B input element inspector:", (await page.getByTestId("element-inspector").innerText()).replace(/\n+/g, " ⏎ ").slice(0, 600));
+    const ids = await page.getByTestId("input-form").locator("input,select").evaluateAll((els) => els.map((e) => `${e.getAttribute("data-testid")}=${(e as HTMLInputElement).value}`));
+    note("B input-form controls:", ids);
+    const max = page.getByTestId("input-max");
+    if (await max.count()) { await max.fill("60"); await max.press("Enter"); await page.waitForTimeout(600); note("B after limit 60:", await text(page, "element-applied")); }
+    await page.getByTestId("view-compositions").click().catch(() => {});
+    await needs("one limit changed too");
+    note("B flows byte-identical after edits:", JSON.stringify(await storedFlows(page, id)) === flowsBefore, "| screens byte-identical:", JSON.stringify(await storedScreens(page, id)) === screensBefore);
+    // the composition's Inspector vs the screen: edit the screen? (rename the composition, check the screen)
+    note("B console errors:", errs);
+    flush("B");
+  });
+
+  test("C: shadcn delete-project (I1): the report, the draft, giving a part an id", async ({ page }) => {
+    test.setTimeout(300_000);
+    const errs = watch(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    const id = await newProject(page, "Review C");
+    await seed(page, id, { screens: [screen("ex.delete-project-confirmation", "ex.kept-delete", "Delete project"), screen("ex.order-detail-summary", "ex.kept-order", "Order detail")] });
+    await openScreen(page, "ex.kept-delete");
+    await openDialog(page);
+    note("C1 dialog text:", (await page.getByTestId("bw-convert").innerText()).replace(/\n+/g, " ⏎ "));
+    await shot(page, "C1-report-delete-project");
+    await makeDraft(page);
+    note("C2 header: status:", await text(page, "version-status"), "| pill:", await text(page, "check-pill"), "| approve offered:", await page.getByTestId("draft-approve").count());
+    note("C2 conversion section:", await text(page, "conversion-section"));
+    await shot(page, "C2-draft-delete-project");
+    const d = (await records(page, id)).drafts!.data.drafts[0] as Json;
+    note("C2 stored inputs/actions:", d.inputs, d.actions, "| versions:", (await records(page, id)).versions ?? null);
+    if (await page.getByTestId("tab-checks").count()) { await page.getByTestId("tab-checks").click(); await page.waitForTimeout(400); note("C2 Checks tab:", (await page.locator(".cl-panel--inspector").first().innerText()).replace(/\n+/g, " ⏎ ").slice(0, 900)); await shot(page, "C2-checks-tab"); }
+    // order detail: give the first button an id through the editor, do not declare it
+    await page.getByTestId("nav-build").click();
+    await openScreen(page, "ex.kept-order");
+    await openDialog(page);
+    note("C3 order-detail dialog:", (await page.getByTestId("bw-convert").innerText()).replace(/\n+/g, " ⏎ "));
+    await makeDraft(page);
+    await page.getByTestId("tab-design").click().catch(() => {});
+    note("C3 needs as made:", await text(page, "conversion-section"));
+    if ((await page.getByTestId("composition-library").getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
+    await page.getByTestId("view-structure").click();
+    await expect(page.getByTestId("structure-tree")).toBeVisible();
+    if ((await page.getByTestId("composition-library").getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
+    const rows = await page.locator('[data-testid^="structure-"]').evaluateAll((els) => els.map((e) => `${e.getAttribute("data-testid")} :: ${(e.textContent ?? "").trim().slice(0, 40)}`));
+    note("C3 structure rows:", rows);
+    const btnRows = rows.filter((r) => /button/i.test(r) || /Download invoice|Start a return/.test(r));
+    note("C3 candidate button rows:", btnRows);
+    const give = async (label: RegExp, newId: string) => {
+      const row = page.locator('[data-testid^="structure-"]').filter({ hasText: label }).last();
+      await row.click();
+      await page.waitForTimeout(300);
+      note(`C3 element inspector for ${label}:`, (await page.getByTestId("element-inspector").innerText()).replace(/\n+/g, " ⏎ ").slice(0, 500));
+      await page.getByTestId("identity-input").fill(newId);
+      await page.getByTestId("identity-apply").click();
+      await page.waitForTimeout(700);
+      note(`C3 after giving id ${newId}: element inspector:`, (await page.getByTestId("element-inspector").innerText()).replace(/\n+/g, " ⏎ ").slice(0, 500));
+    };
+    await give(/Download invoice/, "download-invoice");
+    await give(/Start a return/, "start-return");
+    await page.getByTestId("view-compositions").click().catch(() => {});
+    await page.getByTestId("tab-design").click().catch(() => {});
+    await page.waitForTimeout(800);
+    await expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
+    note("C4 BOTH buttons given ids, NEITHER declared: needs list:", await text(page, "conversion-section"));
+    note("C4 status:", await text(page, "version-status"), "| pill:", await text(page, "check-pill"), "| approve offered:", await page.getByTestId("draft-approve").count());
+    const d2 = ((await records(page, id)).drafts!.data.drafts as Json[]).find((x) => /order/.test(x.id))!;
+    note("C4 stored actions:", d2.actions);
+    await shot(page, "C4-ids-given-not-declared");
+    if (await page.getByTestId("tab-checks").count()) { await page.getByTestId("tab-checks").click(); await page.waitForTimeout(1500); note("C4 Checks tab:", (await page.locator(".cl-panel--inspector").first().innerText()).replace(/\n+/g, " ⏎ ").slice(0, 700)); await shot(page, "C4-checks-tab"); }
+    note("C console errors:", errs);
+    flush("C");
+  });
+
+  test("D: refusals, as a designer meets them", async ({ page }) => {
+    test.setTimeout(300_000);
+    const errs = watch(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    const id = await newProject(page, "Review D");
+    await seed(page, id, { screens: [screen("ex.project-workspace-panels", "ex.kept-tabs", "Workspace panels"), screen("ex.expense-report-form", "ex.kept-expense", "Expense report"), screen("ex.docs-article-trail", "ex.kept-trail", "Docs article")] });
+    const before = await everything(page);
+    const list = await page.locator('[data-testid^="bw-screen-"]').evaluateAll((els) => els.map((e) => e.getAttribute("data-testid")));
+    note("D screens listed:", list);
+    for (const [sid, name] of [["ex.kept-tabs", "tabs"], ["ex.kept-expense", "radio"], ["ex.kept-trail", "rules"]] as const) {
+      if (!(await page.getByTestId(`bw-screen-${sid}`).count())) { note(`D ${name}: screen not listed`); continue; }
+      await openScreen(page, sid);
+      note(`D ${name}: Reuse section:`, await text(page, "bw-reuse"));
+      if (!(await page.getByTestId("bw-make-composition").count())) { note(`D ${name}: no entry`); continue; }
+      await openDialog(page);
+      note(`D ${name}: dialog:`, (await page.getByTestId("bw-convert").innerText()).replace(/\n+/g, " ⏎ "));
+      note(`D ${name}: focus:`, await focused(page), "| make button present:", await page.getByTestId("bw-convert-make").count());
+      await shot(page, `D-${name}`);
+      if (await page.getByTestId("bw-convert-open-screen").count()) {
+        await page.getByTestId("bw-convert-open-screen").click();
+        await page.waitForTimeout(300);
+        note(`D ${name}: after “Open this screen”: dialog open:`, await page.getByTestId("bw-convert").count(), "| nav build current:", await page.getByTestId("nav-build").getAttribute("aria-current"), "| focus:", await focused(page), "| selected:", await page.getByTestId(`bw-screen-${sid}`).getAttribute("aria-current"));
+      } else await page.keyboard.press("Escape");
+      note(`D ${name}: storage unchanged:`, (await everything(page)) === before);
+    }
+    note("D console errors:", errs);
+    flush("D");
+  });
+
+  test("E: on a phone", async ({ page }) => {
+    test.setTimeout(240_000);
+    const errs = watch(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    const id = await newProject(page, "Review E");
+    await seed(page, id, { screens: [screen("ex.delete-project-confirmation", "ex.kept-delete", "Delete project")] });
+    for (const width of [390, 360]) {
+      await page.setViewportSize({ width, height: 740 });
+      await page.reload();
+      await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+      const item = page.getByTestId("bw-screen-ex.kept-delete");
+      if (!(await item.isVisible())) { const t = page.getByTestId("bw-toggle-list"); if (await t.count()) await t.click(); }
+      note(`E ${width}: list item visible:`, await item.isVisible());
+      await item.click().catch((e) => note(`E ${width}: could not click list item: ${String(e).slice(0, 120)}`));
+      const entry = page.getByTestId("bw-make-composition");
+      if (!(await entry.isVisible().catch(() => false))) { const t = page.getByTestId("bw-toggle-inspector"); if (await t.count()) await t.click(); }
+      note(`E ${width}: entry visible:`, await entry.isVisible().catch(() => false));
+      await entry.scrollIntoViewIfNeeded().catch(() => {});
+      await entry.click();
+      await expect(page.getByTestId("bw-convert-report")).not.toHaveAttribute("data-outcome", "reading", { timeout: 30_000 });
+      const m = await page.evaluate(() => {
+        const d = document.querySelector('[data-testid="bw-convert"]') as HTMLElement;
+        const box = d.getBoundingClientRect();
+        const make = document.querySelector('[data-testid="bw-convert-make"]') as HTMLElement;
+        const cancel = document.querySelector('[data-testid="bw-convert-cancel"]') as HTMLElement;
+        const mb = make.getBoundingClientRect();
+        const cb = cancel.getBoundingClientRect();
+        const scroller = [d, ...Array.from(d.querySelectorAll("*"))].find((e) => (e as HTMLElement).scrollHeight > (e as HTMLElement).clientHeight + 4 && /auto|scroll/.test(getComputedStyle(e as HTMLElement).overflowY)) as HTMLElement | undefined;
+        return { vw: innerWidth, vh: innerHeight, sideways: document.documentElement.scrollWidth > innerWidth, dialog: [Math.round(box.left), Math.round(box.top), Math.round(box.width), Math.round(box.height)], make: [Math.round(mb.left), Math.round(mb.top), Math.round(mb.width), Math.round(mb.height)], makeInView: mb.top >= 0 && mb.bottom <= innerHeight && mb.left >= 0 && mb.right <= innerWidth, cancel: [Math.round(cb.width), Math.round(cb.height)], scrolls: scroller ? [scroller.scrollHeight, scroller.clientHeight] : null };
+      });
+      note(`E ${width}: metrics:`, m);
+      await shot(page, `E-${width}-top`);
+      // scroll the report to its end; is the primary action still in view, and is the last line readable above it?
+      await page.evaluate(() => { const d = document.querySelector('[data-testid="bw-convert"]') as HTMLElement; const s = [d, ...Array.from(d.querySelectorAll("*")), ...(function p(e: HTMLElement | null, a: HTMLElement[] = []): HTMLElement[] { return e ? p(e.parentElement, [...a, e]) : a; })(d)].find((e) => (e as HTMLElement).scrollHeight > (e as HTMLElement).clientHeight + 4 && /auto|scroll/.test(getComputedStyle(e as HTMLElement).overflowY)) as HTMLElement | undefined; if (s) s.scrollTop = s.scrollHeight; });
+      await page.waitForTimeout(200);
+      const end = await page.evaluate(() => { const make = document.querySelector('[data-testid="bw-convert-make"]')!.getBoundingClientRect(); const last = document.querySelector('[data-testid="bw-convert-separate"]')!.getBoundingClientRect(); const bar = document.querySelector(".bw-convert__actions")!.getBoundingClientRect(); return { makeInView: make.top >= 0 && make.bottom <= innerHeight, lastLineBottom: Math.round(last.bottom), barTop: Math.round(bar.top), lastLineCovered: last.bottom > bar.top + 1 }; });
+      note(`E ${width}: at the end of the report:`, end);
+      await shot(page, `E-${width}-end`);
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("bw-convert")).toHaveCount(0);
+    }
+    note("E console errors:", errs);
+    flush("E");
+  });
+
+  test("F: places that keep no compositions; a journey step; the screen changed and removed", async ({ page }) => {
+    test.setTimeout(300_000);
+    const errs = watch(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    const id = await newProject(page, "Review F", "astryx");
+    await seed(page, id, { screens: [screen("ex.signup-basic", "ex.kept-signup", "Sign up", "astryx")], flows: [{ id: "flow.join", name: "Join", steps: [{ id: "sign", title: "Sign up", surfaceId: "ex.kept-signup", advanceOn: ["submit"] }, { id: "next", title: "Welcome", surfaceId: "", description: "Say hello." }] } as SeedFlow] });
+    // a journey: is conversion offered anywhere on it?
+    await page.getByTestId("bw-journey-flow.join").click();
+    await page.waitForTimeout(400);
+    note("F journey selected: make-composition entries on the page:", await page.getByTestId("bw-make-composition").count(), "| inspector:", (await page.getByTestId("bw-inspector").innerText().catch(() => "")).replace(/\n+/g, " ⏎ ").slice(0, 400));
+    await shot(page, "F1-journey");
+    await openScreen(page, "ex.kept-signup");
+    await openDialog(page);
+    await makeDraft(page);
+    const comp = ((await records(page, id)).drafts!.data.drafts[0] as Json).id as string;
+    const draftBytes = JSON.stringify((await records(page, id)).drafts);
+    // change the screen in storage the way the app stores it (rename a text), reload, look at the composition
+    await page.evaluate(() => { for (const k of Object.keys(localStorage)) { const v = localStorage.getItem(k)!; if (v.includes("ex.kept-signup") && v.includes("Create your account") && !k.includes("workspace.project")) localStorage.setItem(k, v.replace("Create your account", "Open your account")); } });
+    await page.reload();
+    await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+    await page.getByTestId("nav-compositions").click();
+    const card = page.getByTestId(`gallery-open-${comp}`);
+    await expect(card.or(page.getByTestId("version-status")).first()).toBeVisible({ timeout: 30_000 });
+    if (await card.isVisible()) await card.click();
+    await expect(page.getByTestId("version-status")).toBeVisible({ timeout: 30_000 });
+    if ((await page.getByTestId("composition-library").getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
+    await page.waitForTimeout(800);
+    note("F2 after the screen changed: conversion section:", await text(page, "conversion-section"));
+    note("F2 draft bytes unchanged by the screen's change:", JSON.stringify((await records(page, id)).drafts) === draftBytes);
+    await shot(page, "F2-screen-changed");
+    note("F console errors:", errs);
+    flush("F");
+  });
+});

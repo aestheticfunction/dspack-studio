@@ -1,0 +1,9 @@
+E 390: list item visible: true
+E 390: entry visible: true
+E 390: metrics: {"vw":390,"vh":740,"sideways":false,"dialog":[17,16,356,708],"make":[174,661,182,44],"makeInView":true,"cancel":[132,44],"scrolls":[1185,706]}
+E 390: at the end of the report: {"makeInView":true,"lastLineBottom":632,"barTop":648,"lastLineCovered":false}
+E 360: list item visible: true
+E 360: entry visible: true
+E 360: metrics: {"vw":360,"vh":740,"sideways":false,"dialog":[17,16,326,708],"make":[159,661,167,44],"makeInView":true,"cancel":[117,44],"scrolls":[1270,706]}
+E 360: at the end of the report: {"makeInView":true,"lastLineBottom":632,"barTop":648,"lastLineCovered":false}
+E console errors: ["console: Failed to load resource: net::ERR_CONNECTION_REFUSED","console: Failed to load resource: net::ERR_CONNECTION_REFUSED","console: Failed to load resource: net::ERR_CONNECTION_REFUSED","console: Failed to load resource: net::ERR_CONNECTION_REFUSED"]

@@ -1,0 +1,17 @@
+D screens listed: ["bw-screen-ex.kept-tabs","bw-screen-ex.kept-tabs-wire","bw-screen-ex.kept-expense","bw-screen-ex.kept-trail"]
+D tabs: Reuse section: Reuse ⏎ A composition is a screen an agent fills with data, approved before agents use it. Making one from this screen gives a separate draft; the screen stays as it is. ⏎ Make a composition from this screen…
+D tabs: dialog: Make a composition from this screen ⏎ A composition is a screen an agent fills with data, approved before agents use it. Making one from “Workspace panels” gives a new draft; the screen stays as it is. ⏎ A composition can’t be made from this screen as it is. ⏎ Why it can’t be made ⏎ Parts of this screen share the ids “overview”, “activity” and “access”. A composition needs each id on one part only, so that an action or a typed field is found on exactly one. Open this screen. Nothing is renamed for you. ⏎ No draft was made, and the screen and its journeys are as they were. ⏎ Close ⏎ Open this screen
+D tabs: focus: button[bw-convert-cancel] | make button present: 0
+D tabs: after “Open this screen”: dialog open: 0 | nav build current: page | focus: button[bw-make-composition] | selected: true
+D tabs: storage unchanged: true
+D radio: Reuse section: Reuse ⏎ A composition is a screen an agent fills with data, approved before agents use it. Making one from this screen gives a separate draft; the screen stays as it is. ⏎ Make a composition from this screen…
+D radio: dialog: Make a composition from this screen ⏎ A composition is a screen an agent fills with data, approved before agents use it. Making one from “Expense report” gives a new draft; the screen stays as it is. ⏎ A composition can’t be made from this screen as it is. ⏎ Why it can’t be made ⏎ This screen holds a radio group. A composition cannot say yet what choosing in one sends. Replace it in Build, or wait for choice fields (C5c). ⏎ No draft was made, and the screen and its journeys are as they were. ⏎ Close ⏎ Open this screen
+D radio: focus: button[bw-convert-cancel] | make button present: 0
+D radio: after “Open this screen”: dialog open: 0 | nav build current: page | focus: button[bw-make-composition] | selected: true
+D radio: storage unchanged: true
+D rules: Reuse section: Reuse ⏎ A composition is a screen an agent fills with data, approved before agents use it. Making one from this screen gives a separate draft; the screen stays as it is. ⏎ Make a composition from this screen…
+D rules: dialog: Make a composition from this screen ⏎ A composition is a screen an agent fills with data, approved before agents use it. Making one from “Docs article” gives a new draft; the screen stays as it is. ⏎ A composition can’t be made from this screen as it is. ⏎ Why it can’t be made ⏎ It uses breadcrumb, which shadcn/ui can’t draw here, so this screen does not pass shadcn/ui’s rules now. Open this screen. ⏎ No draft was made, and the screen and its journeys are as they were. ⏎ Close ⏎ Open this screen
+D rules: focus: button[bw-convert-cancel] | make button present: 0
+D rules: after “Open this screen”: dialog open: 0 | nav build current: page | focus: button[bw-make-composition] | selected: true
+D rules: storage unchanged: true
+D console errors: ["console: Failed to load resource: net::ERR_CONNECTION_REFUSED","console: Failed to load resource: net::ERR_CONNECTION_REFUSED"]

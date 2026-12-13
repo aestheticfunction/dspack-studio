@@ -1,0 +1,583 @@
+/**
+ * INDEPENDENT REVIEW PROBE (not part of the candidate). Written by the reviewer; prints observations, asserts little.
+ */
+import { createHash } from "node:crypto";
+import { beforeAll, describe, expect, it, vi } from "vitest";
+import { evaluateEligibility } from "@dspack-studio/composer-core/authority";
+import { conversionWords, type CompositionDefinition, type Governor } from "@dspack-studio/composer-core/compositions";
+import { exampleSourceOf } from "@dspack-studio/composer-core";
+import { browserEmit } from "../../app/validation";
+import astryxContract from "../../astryx-project/astryx.dspack.json";
+import { installedToolchain } from "../../lib/toolchain.mjs";
+import shadcnContract from "../../shadcn-v3-project/shadcn-ui.dspack.json";
+import { approveVersion, discardDraftVersion, editDraft } from "./authoring";
+import { scopedStore, type WorkspaceContext } from "./context";
+import { conversionNeeds, conversionOf, conversionRecord, conversionsFrom, planConversion, sourceStanding, storeConversion, type ConversionPlan, type ConvertibleScreen } from "./conversion";
+import { madeFromScreen } from "./conversion-links";
+import { openConversion } from "./convert-run";
+import { applyActionChange, applyInputChange, interactionIssues } from "./interaction";
+import { wireframedNames } from "./registries";
+import { bindingFor, checkVersion, governorFor, loadLibrary } from "./runtime";
+import { readRecord, type KeyValueStore } from "./storage";
+
+type Json = Record<string, any>;
+type Sys = "astryx" | "shadcn";
+type Ver = "0.9.1" | "1.0";
+const OUT: string[] = [];
+const say = (...a: unknown[]) => OUT.push(a.map((x) => (typeof x === "string" ? x : JSON.stringify(x))).join(" "));
+
+beforeAll(() => {
+  vi.stubEnv("NEXT_PUBLIC_COMPOSER_TOOLCHAIN", JSON.stringify(installedToolchain()));
+});
+
+type Memory = KeyValueStore & { data: Map<string, string>; length: number; key(i: number): string | null; removeItem(k: string): void; failOn?: (key: string, n: number) => boolean; writes: number };
+function memory(): Memory {
+  const data = new Map<string, string>();
+  const store: Memory = {
+    data,
+    writes: 0,
+    getItem: (k) => data.get(k) ?? null,
+    setItem: (k, v) => {
+      store.writes += 1;
+      if (store.failOn?.(k, store.writes)) {
+        const e = new Error("quota");
+        e.name = "QuotaExceededError";
+        throw e;
+      }
+      data.set(k, String(v));
+    },
+    removeItem: (k) => void data.delete(k),
+    get length() {
+      return data.size;
+    },
+    key: (i) => [...data.keys()][i] ?? null,
+  };
+  return store;
+}
+const snap = (m: Memory) => JSON.stringify([...m.data.entries()].sort());
+
+const PROJECT = { shadcn: "11111111-0b5e-4b8a-9f2c-1e7d4a5b6c01", astryx: "22222222-0b5e-4b8a-9f2c-1e7d4a5b6c02", other: "33333333-0b5e-4b8a-9f2c-1e7d4a5b6c03" } as const;
+const ctx = (system: Sys, id: string = PROJECT[system]): WorkspaceContext => ({ kind: "project", id, name: "Probe", referenceId: system });
+const CONTRACT = { astryx: astryxContract as unknown as Json, shadcn: shadcnContract as unknown as Json };
+
+function screenOf(system: Sys, entry: Json): ConvertibleScreen {
+  const binding = bindingFor(ctx(system));
+  const result = browserEmit(binding.contract, binding.profile, [{ name: entry.id, surface: entry.surface }]);
+  const s = result.surfaces[0]!;
+  const drawn: ConvertibleScreen["drawn"] =
+    s.messages && s.messages.length ? { ok: true, emitted: { messages: s.messages, catalog: result.catalog } } : { ok: false, reason: String(s.error ?? ""), casualties: [...String(s.error ?? "").matchAll(/component '([\w-]+)' is a declared casualty/g)].map((m) => m[1]!) };
+  return { id: entry.id, name: entry.name ?? entry.id, intent: entry.intent, ...(typeof entry.prompt === "string" ? { prompt: entry.prompt } : {}), ...(typeof entry.description === "string" ? { description: entry.description } : {}), surface: entry.surface, reference: false, source: exampleSourceOf(entry), drawn, wireframed: new Set(drawn.ok ? wireframedNames(system, result.catalog) : []) };
+}
+const packaged = (system: Sys, id: string) => screenOf(system, structuredClone((CONTRACT[system].examples as Json[]).find((e) => e.id === id)!));
+const fixture = (system: Sys, root: Json, over: Json = {}) => {
+  const intent = over.intent ?? (system === "astryx" ? "data-collection" : "structured-input");
+  return screenOf(system, { id: "ex.fixture", name: "Fixture", intent, description: "A fixture screen.", surface: { dspackSurface: "0.1", system: CONTRACT[system].name, intent, root }, ...over });
+};
+const governors = new Map<string, Promise<Governor>>();
+const governor = (system: Sys, version: Ver = "0.9.1") => {
+  const key = `${system}/${version}`;
+  if (!governors.has(key)) governors.set(key, governorFor("none", undefined, version, bindingFor(ctx(system))));
+  return governors.get(key)!;
+};
+const plan = async (system: Sys, screen: ConvertibleScreen, version: Ver = "0.9.1", over: { taken?: string[]; names?: string[]; block?: { id: string; name: string } | null } = {}) =>
+  planConversion({ screen, binding: bindingFor(ctx(system)), governor: await governor(system, version), taken: over.taken ?? [], names: over.names ?? [], block: over.block ?? null });
+
+// The reviewer's own reading of a tree, independent of the candidate's walk.
+function nodes(root: Json): Json[] {
+  const out: Json[] = [];
+  const go = (n: any) => {
+    if (!n || typeof n !== "object") return;
+    if (typeof n.component === "string") out.push(n);
+    if (Array.isArray(n.children)) n.children.forEach(go);
+  };
+  go(root);
+  return out;
+}
+
+describe("PROBE 1: matrix, both systems, both versions, independent invariants", () => {
+  it("runs", async () => {
+    const table: Record<string, Record<string, string>> = {};
+    for (const system of ["astryx", "shadcn"] as const) {
+      for (const version of ["0.9.1", "1.0"] as const) {
+        for (const e of CONTRACT[system].examples as Json[]) {
+          const screen = packaged(system, e.id);
+          const before = JSON.stringify(screen.surface);
+          const p = await plan(system, screen, version);
+          expect(JSON.stringify(screen.surface)).toBe(before);
+          let cell: string;
+          if (p.outcome === "refused") cell = `REFUSED ${p.refusals.map((r) => r.kind).join("+")}`;
+          else if (p.outcome === "unloadable") cell = `UNLOADABLE ${p.reason}`;
+          else {
+            const d = p.definition as unknown as Json;
+            const root = (screen.surface as Json).root;
+            const all = nodes(root);
+            // independent mapping invariants
+            expect(d.version).toBe(1);
+            expect(d.status).toBe("draft");
+            expect(d.parameters).toEqual([]);
+            expect(d.data).toEqual([]);
+            expect(d.constraints === undefined || (Array.isArray(d.constraints) && d.constraints.length === 0)).toBe(true);
+            expect(d.states.length).toBe(1);
+            expect(d.states[0].guard).toEqual({ always: true });
+            expect(d.states[0].purpose).toBe(screen.intent);
+            expect(JSON.stringify(d.states[0].template)).toBe(JSON.stringify(root));
+            expect(d.scenarios).toEqual([{ id: "as-kept-from-build", title: "As kept from Build", data: {}, expect: "ok" }]);
+            const typed = all.filter((n) => n.component === "text-input" && typeof n.id === "string" && n.id);
+            expect(d.inputs.map((i: Json) => i.node)).toEqual(typed.map((n) => n.id));
+            for (const i of d.inputs) {
+              expect(i.kind).toBe("text");
+              expect(i.maxLength).toBe(120);
+            }
+            if (system === "shadcn") expect(d.inputs).toEqual([]);
+            for (const a of d.actions) {
+              const n = all.find((x) => x.id === a.node)!;
+              expect(["button", "alert-dialog"]).toContain(n.component);
+              expect(a.states).toEqual([d.states[0].id]);
+              expect(!!a.consequential).toBe(n.component === "alert-dialog");
+              expect(a.carries === undefined || a.carries.length === 0).toBe(true);
+            }
+            // the governed check, run by the reviewer, on the stored draft, plus approval both ways
+            const base = memory();
+            const store = scopedStore(base, ctx(system))!;
+            const binding = bindingFor(ctx(system));
+            const g = await governor(system, version);
+            const loaded = await loadLibrary(store, { world: "sample", binding });
+            const rec = await conversionRecord(p.definition, screen, PROJECT[system], new Date("2026-12-13T10:00:00.000Z"));
+            const stored = await storeConversion(loaded, p.definition, rec, store);
+            if (!stored.ok) throw new Error(stored.reason);
+            const draft = stored.loaded.library.get(p.definition.id, 1)!;
+            const noCheck = await approveVersion(stored.loaded, g, draft.id, 1, undefined, store);
+            expect(noCheck.ok).toBe(false);
+            const check = await checkVersion(g, draft, store);
+            const withCheck = await approveVersion(stored.loaded, g, draft.id, 1, check, store);
+            expect(!!check.approval).toBe(p.checks.ok);
+            expect(withCheck.ok).toBe(p.checks.ok);
+            const failing = check.scenarios.find((s) => !s.matches);
+            cell = `${p.checks.ok ? "MADE checks-pass" : "MADE needs-authoring"} | in=${d.inputs.length} act=${d.actions.length} conseq=${d.actions.filter((a: Json) => a.consequential).length} notSent=${p.report.notSent.length} undeclared=${p.report.undeclared.length} silent=${p.report.silent.length} wf=[${p.report.wireframed.join(",")}] approveNoCheck=${noCheck.ok} approveWithCheck=${withCheck.ok}${failing ? ` | checkReason=${String(failing.reason).slice(0, 110)}` : ""}`;
+          }
+          (table[`${system} ${e.id}`] ??= {})[version] = cell;
+        }
+      }
+    }
+    for (const [k, v] of Object.entries(table)) {
+      say(k, v["0.9.1"] === v["1.0"] ? "[same both versions]" : "[DIFFERS]", "::", v["0.9.1"]!);
+      if (v["0.9.1"] !== v["1.0"]) say("    1.0 ::", v["1.0"]!);
+    }
+  }, 600000);
+});
+
+describe("PROBE 2: I1 delete-project wording; shadcn report text", () => {
+  it("runs", async () => {
+    for (const id of ["ex.delete-project-confirmation", "ex.delete-account-confirmation"]) {
+      const p = await plan("shadcn", packaged("shadcn", id));
+      if (p.outcome !== "made") throw new Error("not made");
+      const w = conversionWords(p.report);
+      say(`-- shadcn ${id} words`);
+      for (const [g, lines] of Object.entries(w)) for (const l of lines as string[]) say(`   [${g}] ${l}`);
+      say("   definition.inputs", p.definition.inputs, "actions", p.definition.actions);
+      const flat = JSON.stringify(w);
+      say("   implies-validation regex hit:", /match|validat|required|must type|prerequisite|confirm(s|ed) by typing|check(s|ed) against/i.test(flat));
+    }
+    const a = await plan("astryx", packaged("astryx", "ex.delete-project-confirmation"));
+    if (a.outcome === "made") {
+      say("-- astryx delete-project words");
+      for (const [g, lines] of Object.entries(conversionWords(a.report))) for (const l of lines as string[]) say(`   [${g}] ${l}`);
+      say("   inputs", a.definition.inputs, "actions", a.definition.actions);
+    }
+    const s = await plan("astryx", packaged("astryx", "ex.signup-basic"));
+    if (s.outcome === "made") {
+      say("-- astryx signup-basic words");
+      for (const [g, lines] of Object.entries(conversionWords(s.report))) for (const l of lines as string[]) say(`   [${g}] ${l}`);
+    }
+  });
+});
+
+describe("PROBE 3: password sentinel", () => {
+  it("runs", async () => {
+    const SENT = "S3NTINEL-pw-Zx9";
+    // A literal the SOURCE screen itself holds (placeholder) vs. nothing typed: a screen has no typed values.
+    const root = { component: "card", children: [
+      { component: "text", id: "title", props: { type: "display-3" }, text: "Sign in" },
+      { component: "text-input", id: "email", props: { label: "Email", type: "email" } },
+      { component: "text-input", id: "secret", props: { label: "Password", type: "password", placeholder: SENT } },
+      { component: "text-input", props: { label: "Repeat password", type: "password" } },
+      { component: "button", id: "sign-in", props: { label: "Sign in", variant: "primary" } },
+    ] };
+    const screen = fixture("astryx", root);
+    say("-- password fixture drawn", screen.drawn.ok, screen.drawn.ok ? "" : screen.drawn.reason);
+    const p = await plan("astryx", screen);
+    if (p.outcome !== "made") {
+      say("   NOT MADE", p);
+      return;
+    }
+    say("   inputs", p.definition.inputs);
+    say("   checks", p.checks);
+    const w = conversionWords(p.report);
+    say("   approval words", w.approval);
+    say("   authoring words", w.authoring);
+    say("   sentinel in report words:", JSON.stringify(w).includes(SENT), "| in report object:", JSON.stringify(p.report).includes(SENT), "| in definition (template copy):", JSON.stringify(p.definition).includes(SENT), "| in source screen:", JSON.stringify(screen.surface).includes(SENT));
+    say("   interactionIssues as converted:", interactionIssues(p.definition).map((i) => i.text));
+    const stripped = structuredClone(p.definition) as CompositionDefinition;
+    for (const i of stripped.inputs) delete (i as Json).sensitive;
+    say("   interactionIssues if NOT declared sensitive:", interactionIssues(stripped).map((i) => i.text));
+    // Editor parity: what does declaring an input on a password node do in the editor?
+    const viaEditor = structuredClone(p.definition) as CompositionDefinition;
+    viaEditor.inputs = [];
+    applyInputChange(viaEditor, { op: "declare", node: "secret" });
+    say("   editor's own declare on the password node gives:", viaEditor.inputs, "issues:", interactionIssues(viaEditor).map((i) => i.text));
+    // store it, check it, approve it; then look at every stored byte
+    const base = memory();
+    const store = scopedStore(base, ctx("astryx"))!;
+    const binding = bindingFor(ctx("astryx"));
+    const g = await governor("astryx");
+    const loaded = await loadLibrary(store, { world: "sample", binding });
+    const stored = await storeConversion(loaded, p.definition, await conversionRecord(p.definition, screen, PROJECT.astryx, new Date("2026-12-13T10:00:00.000Z")), store);
+    if (!stored.ok) throw new Error(stored.reason);
+    const draft = stored.loaded.library.get(p.definition.id, 1)!;
+    const check = await checkVersion(g, draft, store);
+    say("   check approval:", !!check.approval, check.scenarios.map((s) => [s.matches, s.reason]));
+    for (const [k, v] of base.data) say(`   stored ${k.split(".").slice(-1)[0]}: sentinel=${v.includes(SENT)} bytes=${v.length}`);
+    const convKey = [...base.data.keys()].find((k) => k.endsWith("conversions"))!;
+    say("   conversions record:", base.data.get(convKey)!);
+    // a typed value never exists at conversion; confirm the scenario and record hold no input values
+    say("   scenario data:", p.definition.scenarios.map((s) => s.data), "| action carries:", p.definition.actions.map((a) => (a as Json).carries ?? null));
+    // After a designer connects the password to the action: does anything block approval or keep the flag?
+    const after = await editDraft(stored.loaded, draft.id, 1, (d) => applyActionChange(d, { op: "update", name: "sign_in", patch: { carries: ["email", "secret"] } as never }), store);
+    say("   connect carries edit ok:", after.ok, after.ok ? after.loaded.library.get(draft.id, 1)!.actions : (after as Json).reason);
+    // shadcn password input under I1
+    const sroot = { component: "card", children: [{ component: "card-content", children: [{ component: "label", text: "Password", props: { htmlFor: "pw" } }, { component: "input", id: "pw", props: { type: "password", placeholder: SENT } }] }, { component: "card-footer", children: [{ component: "button", id: "go", text: "Go" }] }] };
+    const ss = fixture("shadcn", sroot);
+    const sp = await plan("shadcn", ss);
+    say("-- shadcn password input (I1):", sp.outcome, sp.outcome === "made" ? { inputs: sp.definition.inputs, actions: sp.definition.actions.map((a) => a.name), checks: sp.checks, notSent: conversionWords(sp.report).notSent, issues: interactionIssues(sp.definition).map((i) => i.text) } : sp);
+  }, 120000);
+});
+
+describe("PROBE 4: storage: failures, rollback, orphans, isolation, mismatches", () => {
+  const AT = new Date("2026-12-13T10:00:00.000Z");
+  const setup = async (prefill = true) => {
+    const base = memory();
+    const store = scopedStore(base, ctx("astryx"))!;
+    const otherStore = scopedStore(base, ctx("astryx", PROJECT.other))!;
+    const binding = bindingFor(ctx("astryx"));
+    if (prefill) {
+      // an unrelated composition with its own record in THIS project, and one in ANOTHER project
+      for (const [st, pid] of [[store, PROJECT.astryx], [otherStore, PROJECT.other]] as const) {
+        const l = await loadLibrary(st, { world: "sample", binding });
+        const sc = packaged("astryx", "ex.signup-basic");
+        const pl = await plan("astryx", sc);
+        if (pl.outcome !== "made") throw new Error("x");
+        const r = await storeConversion(l, pl.definition, await conversionRecord(pl.definition, sc, pid, AT), st);
+        if (!r.ok) throw new Error(r.reason);
+      }
+    }
+    const loaded = await loadLibrary(store, { world: "sample", binding });
+    const screen = packaged("astryx", "ex.book-consultation");
+    const p = await plan("astryx", screen, "0.9.1", { taken: loaded.library.entries.map((e) => e.id), names: loaded.library.entries.flatMap((e) => e.versions).map((v) => v.name) });
+    if (p.outcome !== "made") throw new Error("x");
+    const record = await conversionRecord(p.definition, screen, PROJECT.astryx, AT);
+    return { base, store, otherStore, binding, loaded, screen, p, record };
+  };
+
+  it("failures leave bytes identical?", async () => {
+    for (const prefill of [true, false]) {
+      for (const which of [".drafts", ".conversions"]) {
+        const s = await setup(prefill);
+        const before = snap(s.base);
+        s.base.failOn = (k) => k.endsWith(which);
+        const r = await storeConversion(s.loaded, s.p.definition, s.record, s.store);
+        s.base.failOn = undefined;
+        say(`-- write failure on ${which} (prefilled=${prefill}): ok=${r.ok} reason=${(r as Json).reason ?? ""} | storage byte-identical=${snap(s.base) === before} | keys=${[...s.base.data.keys()].map((k) => k.split(".").slice(-2).join(".").slice(-30)).join(",")}`);
+        const again = await loadLibrary(s.store, { world: "sample", binding: s.binding });
+        say(`   afterwards: draft exists=${!!again.library.entry(s.p.definition.id)} record visible=${!!conversionOf(again, s.p.definition.id)} madeFromScreen=${madeFromScreen(ctx("astryx"), s.screen.id, s.store).length}`);
+      }
+    }
+    // draft write fails AND the rollback write fails too (quota on everything after the first write)
+    const s = await setup(true);
+    const before = snap(s.base);
+    let n = 0;
+    s.base.failOn = () => ++n > 1;
+    const r = await storeConversion(s.loaded, s.p.definition, s.record, s.store);
+    s.base.failOn = undefined;
+    const again = await loadLibrary(s.store, { world: "sample", binding: s.binding });
+    say(`-- draft write AND rollback fail: ok=${r.ok} | bytes identical=${snap(s.base) === before} | orphan record stored=${readRecord("conversions", s.store).value.converted.some((c) => c.composition === s.p.definition.id)} | visible to readers: conversionOf=${!!conversionOf(again, s.p.definition.id)} fromScreen=${conversionsFrom(again, s.screen.id).length} madeFromScreen=${madeFromScreen(ctx("astryx"), s.screen.id, s.store).length} | unrelated record intact=${!!conversionOf(again, "signup-name-and-email") || again.library.entries.map((e) => e.id).join(",")}`);
+    // next successful write drops the orphan
+    const sc2 = packaged("astryx", "ex.recipe-creator");
+    const p2 = await plan("astryx", sc2, "0.9.1", { taken: again.library.entries.map((e) => e.id) });
+    if (p2.outcome !== "made") throw new Error("x");
+    const r2 = await storeConversion(again, p2.definition, await conversionRecord(p2.definition, sc2, PROJECT.astryx, AT), s.store);
+    say(`   next write ok=${r2.ok}; records now=${readRecord("conversions", s.store).value.converted.map((c) => c.composition).join(",")}`);
+    // unavailable storage
+    const s3 = await setup(false);
+    const r3 = await storeConversion(s3.loaded, s3.p.definition, s3.record, null);
+    say(`-- storage unavailable: ok=${r3.ok} reason=${(r3 as Json).reason}`);
+  }, 240000);
+
+  it("isolation, mismatch, malformed, discard, standing, legacy source, repeat", async () => {
+    const s = await setup(true);
+    const otherBefore = [...s.base.data.entries()].filter(([k]) => k.includes(PROJECT.other)).map(([k, v]) => k + v).join("|");
+    const r = await storeConversion(s.loaded, s.p.definition, s.record, s.store);
+    if (!r.ok) throw new Error(r.reason);
+    const otherAfter = [...s.base.data.entries()].filter(([k]) => k.includes(PROJECT.other)).map(([k, v]) => k + v).join("|");
+    say(`-- isolation: other project's bytes identical after a conversion here=${otherBefore === otherAfter}; other project sees this screen's conversions=${madeFromScreen(ctx("astryx", PROJECT.other), s.screen.id, s.otherStore).length}; this project sees=${madeFromScreen(ctx("astryx"), s.screen.id, s.store).length}`);
+    say(`   keys: ${[...s.base.data.keys()].join(" , ")}`);
+    // digest: reviewer's own sha256 of JSON.stringify(surface)
+    const mine = createHash("sha256").update(JSON.stringify(s.screen.surface)).digest("hex");
+    say(`-- digest: record=${s.record.surface.form}:${s.record.surface.sha256.slice(0, 16)}… reviewer-computed match=${mine === s.record.surface.sha256}`);
+    say(`   record: ${JSON.stringify(s.record)}`);
+    // mismatched: a record that names ANOTHER project, written into this project's store
+    const key = [...s.base.data.keys()].find((k) => k.includes(PROJECT.astryx) && k.endsWith("conversions"))!;
+    const good = s.base.data.get(key)!;
+    const env = JSON.parse(good);
+    say(`   envelope keys: ${Object.keys(env).join(",")} version=${env.version ?? env.v}`);
+    const mutate = (f: (e: Json) => void) => {
+      const e = JSON.parse(good);
+      f(e);
+      s.base.data.set(key, JSON.stringify(e));
+    };
+    const data = (e: Json) => e.data ?? e.value ?? e;
+    const cases: Array<[string, (e: Json) => void]> = [
+      ["names another project", (e) => void (data(e).converted[1].project = PROJECT.other)],
+      ["unknown field", (e) => void (data(e).converted[1].approved = true)],
+      ["other digest form", (e) => void (data(e).converted[1].surface.form = "sha256:canonical/2")],
+      ["short digest", (e) => void (data(e).converted[1].surface.sha256 = "abc")],
+      ["bad date", (e) => void (data(e).converted[1].at = "13 Dec 2026")],
+      ["duplicate composition", (e) => void data(e).converted.push(data(e).converted[1])],
+      ["future version", (e) => void (e.version = 99)],
+      ["not json", () => void s.base.data.set(key, "{not json")],
+      ["names a composition of another screen (digest mismatch w/ current)", (e) => void (data(e).converted[1].surface.sha256 = "0".repeat(64))],
+    ];
+    for (const [name, f] of cases) {
+      mutate(f);
+      const rr = readRecord("conversions", s.store);
+      const l = await loadLibrary(s.store, { world: "sample", binding: s.binding });
+      say(`-- record case "${name}": read status=${rr.status} records read=${rr.value.converted.length} | shown for composition=${!!conversionOf(l, s.p.definition.id)} | drafts still load=${l.library.entries.length}`);
+      if (name.startsWith("names a composition")) say(`   standing with zeroed digest: ${JSON.stringify(await sourceStanding(conversionOf(l, s.p.definition.id)!, [{ id: s.screen.id, surface: s.screen.surface }]))}`);
+    }
+    s.base.data.set(key, good);
+    // malformed record then a new conversion: is the malformed one preserved, are drafts unaffected?
+    s.base.data.set(key, "{not json");
+    const lm = await loadLibrary(s.store, { world: "sample", binding: s.binding });
+    const sc2 = packaged("astryx", "ex.recipe-creator");
+    const p2 = await plan("astryx", sc2, "0.9.1", { taken: lm.library.entries.map((e) => e.id) });
+    if (p2.outcome !== "made") throw new Error("x");
+    const r2 = await storeConversion(lm, p2.definition, await conversionRecord(p2.definition, sc2, PROJECT.astryx, AT), s.store);
+    say(`-- convert over a malformed record: ok=${r2.ok} | keys now: ${[...s.base.data.keys()].filter((k) => k.includes(PROJECT.astryx)).map((k) => k.replace(/^.*workspace\./, "")).join(" , ")} | records=${readRecord("conversions", s.store).value.converted.map((c) => c.composition).join(",")}`);
+    s.base.data.set(key, good);
+    // standing: unchanged / changed / removed
+    const l = await loadLibrary(s.store, { world: "sample", binding: s.binding });
+    const rec = conversionOf(l, s.p.definition.id)!;
+    const changed = structuredClone(s.screen.surface) as Json;
+    changed.root.children[0].text = "Changed";
+    const reordered = JSON.parse(JSON.stringify(s.screen.surface, Object.keys(s.screen.surface as Json).sort().reverse())) as Json;
+    say(`-- standing: same=${JSON.stringify(await sourceStanding(rec, [{ id: s.screen.id, surface: s.screen.surface }]))} changed=${JSON.stringify(await sourceStanding(rec, [{ id: s.screen.id, surface: changed }]))} removed=${JSON.stringify(await sourceStanding(rec, []))}`);
+    // editing the composition does not touch the screen object or the record
+    const surfBefore = JSON.stringify(s.screen.surface);
+    const recBefore = s.base.data.get(key)!;
+    const ed = await editDraft(l, s.p.definition.id, 1, (d) => {
+      d.name = "Edited name";
+      (d.states[0]!.template as Json).children[0].text = "Edited in the composition";
+    }, s.store);
+    say(`-- edit composition: ok=${ed.ok} | screen surface unchanged=${JSON.stringify(s.screen.surface) === surfBefore} | record bytes unchanged=${s.base.data.get(key) === recBefore}`);
+    // discard: record removed, other records intact
+    const l2 = await loadLibrary(s.store, { world: "sample", binding: s.binding });
+    const gone = await discardDraftVersion(l2, s.p.definition.id, 1, s.store);
+    say(`-- discard: ok=${gone.ok} | records left=${readRecord("conversions", s.store).value.converted.map((c) => c.composition).join(",")} | other project identical=${[...s.base.data.entries()].filter(([k]) => k.includes(PROJECT.other)).map(([k, v]) => k + v).join("|") === otherBefore}`);
+    // legacy source: an x-source that is not structured
+    const legacyEntry = structuredClone((CONTRACT.astryx.examples as Json[]).find((e) => e.id === "ex.plan-comparison")!);
+    legacyEntry.id = "ex.legacy-copy";
+    legacyEntry["x-source"] = "ex.plan-comparison";
+    const legacy = screenOf("astryx", legacyEntry);
+    const structuredEntry = structuredClone(legacyEntry);
+    structuredEntry["x-source"] = { kind: "copy", example: { id: "ex.plan-comparison", name: "Plan comparison" }, system: { name: "Astryx", version: "0.1.4" } };
+    const structured = screenOf("astryx", structuredEntry);
+    say(`-- legacy source read: ${JSON.stringify(legacy.source)} | structured: ${JSON.stringify(structured.source)}`);
+    const pl = await plan("astryx", legacy);
+    if (pl.outcome === "made") {
+      say(`   legacy record: ${JSON.stringify(await conversionRecord(pl.definition, legacy, PROJECT.astryx, AT))}`);
+      say(`   structured record: ${JSON.stringify(await conversionRecord(pl.definition, structured, PROJECT.astryx, AT))}`);
+    }
+    // repeat conversion through the dialog's runner: names and ids
+    const base = memory();
+    const store = scopedStore(base, ctx("astryx"))!;
+    const sc = packaged("astryx", "ex.signup-basic");
+    const accepted = { provenance: {}, examples: [{ id: sc.id, name: sc.name, surface: sc.surface }] };
+    const ids: string[] = [];
+    for (let i = 0; i < 3; i++) {
+      const session = await openConversion({ context: ctx("astryx"), screen: sc, accepted, store, now: () => new Date(AT.getTime() + i * 1000) });
+      const snapBefore = snap(base);
+      say(`   open #${i + 1}: already=${session.already.map((a) => a.name).join(" | ")} planned name=${session.plan.outcome === "made" ? session.plan.definition.name : "-"} id=${session.plan.outcome === "made" ? session.plan.definition.id : "-"} | open wrote nothing=${snap(base) === snapBefore}`);
+      const m = await session.make();
+      if (!m.ok) throw new Error(m.reason);
+      ids.push(m.id);
+    }
+    say(`-- repeat x3 ids=${ids.join(",")} unique=${new Set(ids).size === 3}`);
+    // two dialogs opened before either makes (two tabs): same planned id
+    const sA = await openConversion({ context: ctx("astryx"), screen: packaged("astryx", "ex.recipe-creator"), accepted, store });
+    const sB = await openConversion({ context: ctx("astryx"), screen: packaged("astryx", "ex.recipe-creator"), accepted, store });
+    const mA = await sA.make();
+    const mB = await sB.make();
+    say(`-- two sessions planned before either made: A=${JSON.stringify(mA)} B=${JSON.stringify(mB)} records=${readRecord("conversions", store).value.converted.length}`);
+    // refused through the runner writes nothing
+    const tabs = packaged("shadcn", "ex.project-workspace-panels");
+    const b2 = memory();
+    const st2 = scopedStore(b2, ctx("shadcn"))!;
+    const before = JSON.stringify(tabs.surface);
+    const sess = await openConversion({ context: ctx("shadcn"), screen: tabs, accepted: { provenance: {}, examples: [] }, store: st2 });
+    const mk = await sess.make();
+    say(`-- D1 tabs via runner: outcome=${sess.plan.outcome} refusals=${JSON.stringify(sess.refusals)} make=${JSON.stringify(mk)} storage keys=${b2.data.size} surface unchanged=${JSON.stringify(tabs.surface) === before}`);
+  }, 240000);
+});
+
+describe("PROBE 5: remaining needs recomputed from the draft; partial authoring", () => {
+  it("runs", async () => {
+    const g = await governor("astryx");
+    const sc = packaged("astryx", "ex.signup-basic");
+    const p = await plan("astryx", sc);
+    if (p.outcome !== "made") throw new Error("x");
+    const show = (label: string, d: CompositionDefinition, gg = g, wire = sc.wireframed) => {
+      const n = conversionNeeds(gg, d, wire);
+      say(`-- needs: ${label}`);
+      if (!n) return void say("   (null: nothing listed)");
+      for (const [k, lines] of Object.entries(n)) for (const l of lines as string[]) say(`   [${k}] ${l}`);
+    };
+    show("signup as made", p.definition);
+    const one = structuredClone(p.definition);
+    one.actions[0]!.carries = [one.inputs[0]!.name];
+    show("signup: ONE of two inputs carried by the action", one);
+    const lim = structuredClone(p.definition);
+    lim.inputs[0]!.maxLength = 80;
+    show("signup: one of two limits changed", lim);
+    const lim120 = structuredClone(p.definition);
+    lim120.inputs[0]!.maxLength = 80;
+    lim120.inputs[0]!.maxLength = 120;
+    show("signup: limit deliberately set back to 120 by the designer", lim120);
+    const removed = structuredClone(p.definition);
+    removed.inputs = removed.inputs.slice(0, 1);
+    show("signup: one input declaration removed (field still drawn, with id)", removed);
+    const noAct = structuredClone(p.definition);
+    noAct.actions = [];
+    show("signup: the action declaration removed (button still has id and sends)", noAct);
+    const rc = await recheckOf(g, noAct);
+    say(`   …and the governed check for that draft: ${rc}`);
+
+    // shadcn: give ONE of the undeclared buttons an id, without declaring; then declare.
+    const gs = await governor("shadcn");
+    const od = packaged("shadcn", "ex.order-detail-summary");
+    const ps = await plan("shadcn", od);
+    if (ps.outcome !== "made") throw new Error("x");
+    show("shadcn order-detail as made", ps.definition, gs, od.wireframed);
+    say(`   check: ${await recheckOf(gs, ps.definition)}`);
+    const withId = structuredClone(ps.definition);
+    const btns = nodes(withId.states[0]!.template as Json).filter((n) => n.component === "button" && !n.id);
+    say(`   buttons without id: ${btns.map((b) => b.text ?? b.props?.label).join(" | ")}`);
+    if (btns[0]) btns[0].id = "first-button";
+    show("shadcn order-detail: first button given an id, NOT declared", withId, gs, od.wireframed);
+    say(`   check: ${await recheckOf(gs, withId)}`);
+    const declared = structuredClone(withId);
+    applyActionChange(declared, { op: "declare", node: "first-button" });
+    show("shadcn order-detail: first button given an id AND declared", declared, gs, od.wireframed);
+    say(`   check: ${await recheckOf(gs, declared)}`);
+    const all = structuredClone(ps.definition);
+    nodes(all.states[0]!.template as Json).filter((n) => n.component === "button" && !n.id).forEach((b, i) => (b.id = `b${i}`));
+    for (const b of nodes(all.states[0]!.template as Json).filter((n) => n.component === "button")) applyActionChange(all, { op: "declare", node: b.id });
+    show("shadcn order-detail: every button given an id and declared", all, gs, od.wireframed);
+    say(`   check: ${await recheckOf(gs, all)}`);
+
+    // data field present (A4 simulation: only to see the line clear)
+    const two = structuredClone(p.definition);
+    two.states.push({ ...structuredClone(two.states[0]!), id: "another" });
+    show("signup with a second state", two);
+  }, 240000);
+});
+
+async function recheckOf(g: Governor, d: CompositionDefinition): Promise<string> {
+  const { recheck } = await import("@dspack-studio/composer-core/compositions");
+  const v = await (await import("./runtime")).validated(d, bindingFor(ctx(String(g.contract.name).toLowerCase().includes("astryx") ? "astryx" : "shadcn")));
+  if (!v.ok) return `LOADER REFUSES: ${v.issues[0]}`;
+  const r = await recheck(g, v.definition);
+  return r.approval ? "PASS" : `FAIL: ${r.scenarios.find((s) => !s.matches)?.reason}`;
+}
+
+describe("PROBE 6: refusals and edge fixtures", () => {
+  it("runs", async () => {
+    const show = async (label: string, system: Sys, root: Json, over: Json = {}, o: Json = {}) => {
+      const sc = fixture(system, root, over);
+      const before = JSON.stringify(sc.surface);
+      const p = await plan(system, sc, "0.9.1", o);
+      say(`-- ${label}: drawn=${sc.drawn.ok}${sc.drawn.ok ? "" : ` (${sc.drawn.reason.slice(0, 90)})`} -> ${p.outcome}${p.outcome === "refused" ? " " + JSON.stringify(p.refusals) : p.outcome === "made" ? ` checks=${JSON.stringify(p.checks)} inputs=${JSON.stringify(p.definition.inputs)} actions=${JSON.stringify(p.definition.actions)} id=${p.definition.id} name=${JSON.stringify(p.definition.name)}` : " " + p.reason} | surface untouched=${JSON.stringify(sc.surface) === before}`);
+      return p;
+    };
+    await show("dup id, both buttons send (astryx)", "astryx", { component: "card", children: [{ component: "button", id: "save", props: { label: "Save", variant: "primary" } }, { component: "button", id: "save", props: { label: "Save and close", variant: "secondary" } }] });
+    await show("dup id on non-action nodes (astryx text+text)", "astryx", { component: "card", children: [{ component: "text", id: "t", text: "A" }, { component: "text", id: "t", text: "B" }, { component: "button", id: "go", props: { label: "Go", variant: "primary" } }] });
+    await show("ids that slug alike: save-it vs save_it", "astryx", { component: "card", children: [{ component: "button", id: "save-it", props: { label: "Save", variant: "primary" } }, { component: "button", id: "save_it", props: { label: "Save 2", variant: "secondary" } }] });
+    await show("undrawn action-bearing (shadcn tabs panel button)", "shadcn", { component: "tabs", props: { defaultValue: "one" }, children: [
+      { component: "tabs-list", children: [{ component: "tabs-trigger", id: "one", text: "One" }] },
+      { component: "tabs-content", id: "one", children: [{ component: "button", id: "deploy", text: "Deploy" }] },
+    ] }, { intent: "panel-navigation" });
+    await show("radio group (shadcn)", "shadcn", { component: "card", children: [{ component: "card-content", children: [{ component: "radio-group", children: [{ component: "radio-group-item", props: { value: "a" } }] }] }] });
+    await show("block-built", "astryx", { component: "card", children: [{ component: "button", id: "go", props: { label: "Go", variant: "primary" } }] }, {}, { block: { id: "auth-form", name: "Auth form" } });
+    await show("two buttons, different ids (astryx)", "astryx", { component: "card", children: [{ component: "text-input", id: "name", props: { label: "Name" } }, { component: "button", id: "ok", props: { label: "OK", variant: "primary" } }, { component: "button", id: "no", props: { label: "No", variant: "secondary" } }] });
+    await show("button without id + text-input without id (astryx)", "astryx", { component: "card", children: [{ component: "text-input", props: { label: "Name" } }, { component: "button", props: { label: "OK", variant: "primary" } }] });
+    await show("alert-dialog with id (astryx)", "astryx", { component: "card", children: [{ component: "button", id: "ask", props: { label: "Delete", variant: "destructive" } }, { component: "alert-dialog", id: "confirm-delete", props: { title: "Delete?", description: "Cannot be undone.", actionLabel: "Delete", cancelLabel: "Cancel", actionVariant: "destructive" } }] }, { intent: "destructive-action" });
+    // names: long, colliding, empty-ish, unicode
+    const long = "A very long screen name ".repeat(6).trim();
+    await show("long name", "astryx", { component: "card", children: [{ component: "button", id: "go", props: { label: "Go", variant: "primary" } }] }, { name: long });
+    await show("name collides twice", "astryx", { component: "card", children: [{ component: "button", id: "go", props: { label: "Go", variant: "primary" } }] }, { name: "Fixture" }, { taken: ["fixture", "fixture-2"], names: ["Fixture", "fixture 2"] });
+    await show("unicode-only name", "astryx", { component: "card", children: [{ component: "button", id: "go", props: { label: "Go", variant: "primary" } }] }, { name: "登録フォーム" });
+    await show("no description, no prompt", "astryx", { component: "card", children: [{ component: "button", id: "go", props: { label: "Go", variant: "primary" } }] }, { description: undefined });
+    // determinism
+    const sc = packaged("astryx", "ex.book-consultation");
+    const a = await plan("astryx", sc);
+    const b = await plan("astryx", sc);
+    say(`-- deterministic: ${JSON.stringify(a) === JSON.stringify(b)}`);
+  }, 240000);
+});
+
+describe("PROBE 7: consequential action end to end in the workspace governance", () => {
+  it("runs", async () => {
+    const root = { component: "card", children: [
+      { component: "text", id: "title", props: { type: "display-3" }, text: "Danger zone" },
+      { component: "button", id: "ask-delete", props: { label: "Delete project", variant: "destructive" } },
+      { component: "alert-dialog", id: "confirm-delete", props: { title: "Delete this project?", description: "This action cannot be undone.", actionLabel: "Delete project", cancelLabel: "Cancel", actionVariant: "destructive" } },
+    ] };
+    const base = memory();
+    const store = scopedStore(base, ctx("astryx"))!;
+    const binding = bindingFor(ctx("astryx"));
+    const g = await governor("astryx");
+    const screen = fixture("astryx", root, { intent: "destructive-action" });
+    const p = await plan("astryx", screen);
+    if (p.outcome !== "made") return void say("consequential fixture not made", p);
+    say(`-- consequential fixture: actions=${JSON.stringify(p.definition.actions)} checks=${JSON.stringify(p.checks)}`);
+    say(`   approval words: ${JSON.stringify(conversionWords(p.report).approval)}`);
+    const loaded = await loadLibrary(store, { world: "sample", binding });
+    const stored = await storeConversion(loaded, p.definition, await conversionRecord(p.definition, screen, PROJECT.astryx, new Date()), store);
+    if (!stored.ok) throw new Error(stored.reason);
+    const draft = stored.loaded.library.get(p.definition.id, 1)!;
+    const record = { generation: 0, withdrawn: [], protocols: [] } as never;
+    const elig = async (d: CompositionDefinition, check: unknown) => evaluateEligibility({ definition: d, host: undefined, check: check as never, governor: g, authority: { available: true }, record, approvalGeneration: undefined, promotionBlockers: [], packagedApproval: null as never });
+    const e0 = await elig(draft, undefined);
+    say(`   eligibility as draft: eligible=${e0.eligible} findings=${e0.findings.map((f) => f.kind).join(",")}`);
+    const check = await checkVersion(g, draft, store);
+    say(`   check passes=${!!check.approval}`);
+    const stale = await approveVersion(stored.loaded, g, draft.id, 1, { ...check, definition: { ...draft, name: "other" } } as never, store);
+    say(`   approve with a check of ANOTHER definition: ok=${stale.ok} ${(stale as Json).reason ?? ""}`);
+    const ok = await approveVersion(stored.loaded, g, draft.id, 1, check, store);
+    say(`   explicit approval with own passing check: ok=${ok.ok} ${(ok as Json).reason ?? ""}`);
+    say(`   storage keys after approval: ${[...base.data.keys()].map((k) => k.replace(/^.*workspace\./, "")).join(" , ")}`);
+    if (ok.ok) {
+      const l = await loadLibrary(store, { world: "sample", binding });
+      const v = l.library.get(draft.id, 1)!;
+      say(`   stored status now=${v.status}; still shows conversion record=${!!conversionOf(l, draft.id)}; needs for approved=${JSON.stringify(conversionNeeds(g, v, screen.wireframed))}`);
+      const e1 = await elig(v, check);
+      say(`   eligibility after approval (workspace evaluator): eligible=${e1.eligible} findings=${JSON.stringify(e1.findings.map((f) => [f.kind, (f as Json).message ?? (f as Json).text ?? ""]))}`);
+      const ed = await editDraft(l, draft.id, 1, (d) => void (d.name = "x"), store);
+      say(`   approved is immutable: edit ok=${ed.ok}`);
+    }
+  }, 240000);
+});
+
+describe("PROBE: print", () => {
+  it("prints", () => {
+    console.log("\n=====PROBE OUTPUT=====\n" + OUT.join("\n") + "\n=====END=====");
+  });
+});
