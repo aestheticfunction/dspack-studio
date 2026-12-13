@@ -257,6 +257,16 @@ describe("S1: an action's line goes only when the draft's own declaration attach
       expect([id, needs(g, definition, wire).approval.includes(CHECKS_FAIL)]).toEqual([id, !c.ok]);
     }
   });
+
+  // Added after the corrections, not failing first: the attachment refusing for a reason other than which parts are
+  // declared (here, a payload that reads a value the draft does not have) is not said as an undeclared part.
+  it("when the attachment refuses for another reason, the list sends the designer to the Checks tab instead", async () => {
+    const { g, definition, wire } = await drafted("astryx", "ex.signup-basic");
+    definition.actions[0]!.payload = { plan: { $prop: "plan" } } as never;
+    const n = needs(g, definition, wire);
+    expect(n.approval).toEqual(["Its checks cannot pass with its actions declared as they are now; its Checks tab says why. It cannot be approved until they pass."]);
+    expect((await checked(g, definition)).ok).toBe(false);
+  });
 });
 
 describe("S2: each typed field is told apart: not declared, not carried, or carried", () => {
