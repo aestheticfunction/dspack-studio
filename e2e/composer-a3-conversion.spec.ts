@@ -138,7 +138,9 @@ test.describe("A3: a composition from a kept screen", () => {
     await expect(carried).toContainText("One example, “As kept from Build”");
     await expect(page.getByTestId("bw-convert-not-sent")).toHaveCount(0);
     const authoring = page.getByTestId("bw-convert-authoring");
-    await expect(authoring).toContainText("Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.");
+    // A4: a draft can be given data fields, so the line says where one is added (functional/A4.md).
+    await expect(authoring).toContainText("Every text is fixed, as it was kept. To let an agent fill some of it, add a data field in Compositions, then choose it for the text it fills. Text that should stay the same needs nothing.");
+    await expect(authoring).not.toContainText("cannot be given data fields yet");
     await expect(authoring).toContainText("Text fields limited to 120 characters by the conversion: “Your name” and “Email address”. Change the limit in Compositions.");
     await expect(authoring).toContainText("No action sends what is typed in “Your name” and “Email address”. Choose what an action sends in Compositions, or leave them if they are not meant to be sent.");
     // Nothing says a field can be declared or a row bound today (A4 is not built).
@@ -169,7 +171,7 @@ test.describe("A3: a composition from a kept screen", () => {
     await expect(page.getByTestId("conversion-made-from")).toHaveText(`Made from the screen Sign up on ${today()}, on this device.`);
     await expect(page.getByTestId("conversion-standing")).toHaveCount(0);
     await expect(page.getByTestId("conversion-details")).toContainText("This is a note of where it came from, not part of its approval.");
-    await expect(page.getByTestId("conversion-authoring")).toContainText("Every text is fixed.");
+    await expect(page.getByTestId("conversion-authoring")).toContainText("Every text is fixed, as it was kept.");
     await expect(page.locator('[data-project-canvas="composer"]').first()).toContainText("Create your account");
 
     const stored = await records(page, id);
@@ -235,7 +237,7 @@ test.describe("A3: a composition from a kept screen", () => {
       "“Work email” (text field): what is typed in it is not sent. A text field from this design system cannot take typed input in a composition yet.",
       "“Send the digest” (switch): whether it is on is not sent.",
     ]);
-    await expect(page.getByTestId("bw-convert-authoring")).toContainText("Every text is fixed.");
+    await expect(page.getByTestId("bw-convert-authoring")).toContainText("Every text is fixed, as it was kept.");
     await expect(page.getByTestId("bw-convert-authoring")).not.toContainText("limited to 120 characters");
     await expect(page.getByTestId("bw-convert-checks")).toHaveAttribute("data-checks", "pass");
     await makeDraft(page);
