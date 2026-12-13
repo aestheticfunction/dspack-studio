@@ -103,6 +103,16 @@ export const WORKSPACE_CSS = `
 .bw-big { font-size: 16px; font-weight: 600; color: var(--fg); margin: 4px 0 2px; overflow-wrap: anywhere; }
 .bw-warn { color: var(--warn); font-size: 14px; line-height: 1.5; margin: 8px 0; }
 .bw-error { color: var(--err); font-size: 13px; margin: 4px 0 0; }
+/* A3: the conversion dialog's report. Plain lists under plain headings; the dialog itself scrolls. */
+.bw-convert__said { margin: 0 0 8px; color: var(--fg-dim); font-size: 13px; }
+.bw-convert__body { display: grid; gap: 14px; }
+.bw-convert__body p { margin: 0; }
+.bw-convert__h { margin: 0 0 4px; font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--fg); text-transform: none; letter-spacing: 0; }
+.bw-convert__list { margin: 0; padding: 0 0 0 18px; display: grid; gap: 4px; overflow-wrap: anywhere; }
+.bw-convert__already { padding: 10px 12px; border: 1px solid var(--line-soft); border-left: 3px solid var(--green-deep); border-radius: 4px; display: grid; gap: 6px; }
+.bw-convert__offer { color: var(--fg); }
+[data-testid="bw-convert-refused"] .bw-convert__h { color: var(--warn); }
+.bw-convert__body .bw-technical { margin-top: 4px; }
 .bw-body p { overflow-wrap: anywhere; }
 
 /* The list. */

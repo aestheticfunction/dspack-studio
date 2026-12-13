@@ -111,7 +111,9 @@ export function placeView(view: string): string {
 
 /**
  * V6b (V6.0 section 5): a screen's Reuse section starts a composition from it. Compositions reads this once when it
- * opens and opens New composition, from the screen's block where it has one: V4.1's bridge, moved into Reuse. B6: the
+ * opens and opens New composition, from the screen's block where it has one: V4.1's bridge, moved into Reuse. Since A3
+ * Reuse makes the composition from the screen itself (journeys/convert.tsx), and this bridge is what its dialog offers
+ * a screen built from a block: "From a block", which keeps the block's data fields and examples. B6: the
  * screen's name and purpose go with it, so a blank start is filled in with them; nothing else of the screen does.
  */
 export interface CompositionStart {
@@ -133,11 +135,12 @@ export function takeCompositionStart(): CompositionStart | null {
  * V6c: a component's In use list opens one of the project's compositions. Compositions reads this once when it loads
  * and opens that composition's version, where it still has it; otherwise it opens as it would have.
  */
-let compositionOpen: { id: string; version: number } | null = null;
-export function openCompositionFrom(id: string, version: number): void {
-  compositionOpen = { id, version };
+let compositionOpen: { id: string; version: number; made?: true } | null = null;
+/** `made`: A3, the composition was made from a screen just now, so Compositions says so once when it opens it. */
+export function openCompositionFrom(id: string, version: number, made?: true): void {
+  compositionOpen = { id, version, ...(made ? { made } : {}) };
 }
-export function takeCompositionOpen(): { id: string; version: number } | null {
+export function takeCompositionOpen(): { id: string; version: number; made?: true } | null {
   const c = compositionOpen;
   compositionOpen = null;
   return c;

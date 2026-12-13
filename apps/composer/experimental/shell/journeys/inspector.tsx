@@ -6,16 +6,20 @@
  * rule names stay under Technical details.
  *
  * A screen's Inspector names every step that uses it, as links that open the journey on that step and tell
- * same-named journeys apart (V6b, criterion 7). A kept screen's Reuse section starts a composition from it in
- * Compositions; there is no conversion and nothing says there will be (V6.0 section 5). A copy of an example names
- * the example it came from. Removing a screen asks once, in place, naming its uses; the steps keep their words.
+ * same-named journeys apart (V6b, criterion 7). A kept screen's Reuse section makes a composition from it (A3,
+ * v5/CONVERSION.md): the one place that offers it, and where the screen says a composition was made from it. One of
+ * the design system's examples says it must be made the project's own screen first. A copy of an example names the
+ * example it came from. Removing a screen asks once, in place, naming its uses; the steps keep their words.
  */
-import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Flow, FlowStep } from "@dspack-studio/composer-core";
 import { useComposer } from "../../../app/state";
 import { LazyThumb, drawnAs, refusalWords } from "./canvas";
 import { journeyNameTaken, movedWords, movesOnRows, patchStep, quoted, removalSentence, stepState, titleShown, useLabel, usedIn, type Use } from "./model";
-import { startCompositionFrom } from "../places";
+import { openCompositionFrom, startCompositionFrom } from "../places";
+import { projectContext } from "../../workspace/context";
+import { madeFromScreen } from "../../workspace/conversion-links";
+import { ConversionDialog } from "./convert";
 import { unmarkSuggested } from "./session";
 import { StepSource } from "./source";
 import { sourceLine } from "./provenance";
@@ -76,9 +80,25 @@ export function Inspector(props: InspectorProps) {
 
 const useCount = (uses: readonly Use[]) => new Set(uses.map((u) => u.flowId)).size;
 
+/** A3: why a kept screen's project keeps no compositions, in Build's words (project-compositions.tsx says the same there). */
+const REUSE_UNAVAILABLE: Record<"example" | "source" | "id", string> = {
+  example: "An Example is not kept, so a composition made here would be lost when it closes. Duplicate it into your projects to make compositions from its screens.",
+  source: "Compositions need a packaged design system, shadcn/ui or Astryx. This project’s vocabulary is imported or comes from a repository, so a composition can’t be made from this screen here.",
+  id: "This project’s identifier cannot hold compositions on this device.",
+};
+
 function ScreenInspector({ screen, screens, titleId, onChoose, onNavigate, onRemoved, close, system }: InspectorProps & { screen: Screen; close: ReactNode }) {
-  const { flows, contract, saveContract } = useComposer();
+  const { flows, contract, saveContract, activeProject, isExample, blockProvenanceFor } = useComposer();
   const uses = usedIn(flows, screen.id);
+  // A3: where this project keeps compositions, or why it keeps none; what was made from this screen; the dialog.
+  const composable = activeProject ? projectContext(activeProject as never, { example: isExample }) : null;
+  const context = composable?.ok ? composable.context : null;
+  const [converting, setConverting] = useState(false);
+  const made = useMemo(() => (context && !screen.reference ? madeFromScreen(context, screen.id) : []), [context?.kind === "project" ? context.id : null, screen.id, screen.reference, converting]);
+  const openComposition = (id: string, version: number, made?: true) => {
+    openCompositionFrom(id, version, made);
+    onNavigate("compositions");
+  };
   const screenName = (id: string) => screens.byId.get(id)?.name ?? null;
   // A1: a kept screen made from an example names its source from the stored record, still after a rename or removal,
   // and says when the two differ now (provenance.ts).
@@ -89,7 +109,10 @@ function ScreenInspector({ screen, screens, titleId, onChoose, onNavigate, onRem
   useEffect(() => {
     if (asking) keepButton.current?.focus();
   }, [asking]);
-  useEffect(() => setAsking(false), [screen.id]);
+  useEffect(() => {
+    setAsking(false);
+    setConverting(false);
+  }, [screen.id]);
   const remove = async () => {
     if (!contract) return;
     const outcome = await saveContract({ ...contract, examples: ((contract.examples ?? []) as Array<{ id: string }>).filter((e) => e.id !== screen.id) }, { label: `Remove “${screen.name}”` });
@@ -136,28 +159,69 @@ function ScreenInspector({ screen, screens, titleId, onChoose, onNavigate, onRem
           </ul>
         )}
       </section>
-      {!screen.reference && screen.drawn.ok && (
-        <section className="bw-field-group" data-testid="bw-reuse" aria-labelledby={`${titleId}-reuse`}>
-          <h3 className="bw-label" id={`${titleId}-reuse`}>
-            Reuse
-          </h3>
-          {/* B6: honest about what goes across. A new composition takes this screen's name and purpose; turning the screen
-              itself into a composition is not offered yet, so nothing says it is. */}
-          <p className="bw-dim">A composition is a screen an agent fills with data, approved before agents use it. A new one takes this screen’s name and purpose, not its layout or actions.</p>
-          <div className="bw-actions">
-            <button
-              type="button"
-              className="sh-btn"
-              onClick={() => {
-                startCompositionFrom({ screenId: screen.id, name: screen.name, purpose: screen.intent });
-                onNavigate("compositions");
-              }}
-              data-testid="bw-start-composition"
-            >
-              Start a new composition…
-            </button>
-          </div>
-        </section>
+      <section className="bw-field-group" data-testid="bw-reuse" aria-labelledby={`${titleId}-reuse`}>
+        <h3 className="bw-label" id={`${titleId}-reuse`}>
+          Reuse
+        </h3>
+        {screen.reference ? (
+          // A3: one of the design system's examples is not the project's screen, so it is not converted.
+          <p className="bw-dim" data-testid="bw-reuse-example">
+            A composition is made from a screen of your own. Make this example your screen first, then make a composition from it.
+          </p>
+        ) : !context ? (
+          <p className="bw-dim" data-testid="bw-reuse-unavailable">
+            {REUSE_UNAVAILABLE[composable && !composable.ok ? composable.reason : "id"]}
+          </p>
+        ) : (
+          <>
+            <p className="bw-dim">A composition is a screen an agent fills with data, approved before agents use it. Making one from this screen gives a separate draft; the screen stays as it is.</p>
+            {made.length === 1 && (
+              <p className="bw-dim" data-testid="bw-made-from">
+                A composition was made from this screen.{" "}
+                <button type="button" className="bw-link" onClick={() => openComposition(made[0]!.id, made[0]!.version)} aria-label={`Open the composition “${made[0]!.name}”`} data-testid="bw-made-open">
+                  Open it
+                </button>
+                .
+              </p>
+            )}
+            {made.length > 1 && (
+              <div data-testid="bw-made-from">
+                <p className="bw-dim">{made.length} compositions were made from this screen.</p>
+                <ul className="bw-uses">
+                  {made.map((c) => (
+                    <li key={c.id}>
+                      <button type="button" className="bw-link" onClick={() => openComposition(c.id, c.version)} data-testid="bw-made-open">
+                        Open “{c.name}”
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <div className="bw-actions">
+              <button type="button" className="sh-btn" onClick={() => setConverting(true)} data-testid="bw-make-composition">
+                Make a composition from this screen…
+              </button>
+            </div>
+          </>
+        )}
+      </section>
+      {converting && context && (
+        <ConversionDialog
+          screen={screen}
+          context={context}
+          accepted={{ provenance: blockProvenanceFor(context.kind === "project" ? context.id : ""), examples: (contract?.examples ?? []) as Array<{ id?: unknown; name?: unknown; surface?: unknown }> }}
+          onClose={() => setConverting(false)}
+          onOpenComposition={openComposition}
+          onUseBlock={() => {
+            startCompositionFrom({ screenId: screen.id, name: screen.name, purpose: screen.intent });
+            onNavigate("compositions");
+          }}
+          onOpenScreen={() => {
+            setConverting(false);
+            onChoose({ kind: "screen", id: screen.id });
+          }}
+        />
       )}
       {!screen.reference &&
         (asking ? (
