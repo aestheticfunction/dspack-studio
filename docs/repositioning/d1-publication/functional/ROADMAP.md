@@ -25,7 +25,9 @@ targeted review (`b1a0bc6`); #189 merged as `3f1bc85` and is verified on `main` 
 artifact is unchanged and the conversion absent. A3 is closed** (section 7.18; [A3.md](A3.md), section 20). **A4 was
 authorized after A3's closure and is implemented, within section 2.3, as a draft pull request for independent
 acceptance; it did not stop, changes no schema, loader rule, authority or lock, and includes repeat authoring**
-(section 7.19; [A4.md](A4.md)). A5 receives its own authorization; it has not begun.
+(section 7.19; [A4.md](A4.md)). **Its independent review (`c353ce7`) was accepted as a basis for targeted revisions;
+the owner authorized S1, S2, O1, O3 and O4's corrections, which are made, with O2, O5, O6 and O7 deferred** (section
+7.20). A4 is not yet accepted for merge. A5 receives its own authorization; it has not begun.
 
 This page **replaces** the two earlier versions of the roadmap:
 
@@ -101,7 +103,7 @@ Three things the earlier roadmap did not account for. Each was read in the code 
 | **A1** | **Structured provenance** · **closed** (`7c57bcd`) | `x-source` on example entries: copies and kept replays told apart, the source kept through every writer, unchanged copies not sent twice as model context | Nothing new | **Yes, small**: shared `composer-core` and the agent change what a kept replay stores; nothing visible changes in the default build (decision SP-1), apart from problem 5's correction | [STRUCTURED-PROVENANCE.md](STRUCTURED-PROVENANCE.md); as built, [A1.md](A1.md) |
 | **A2** | **F2, button emphasis**, and the renderer fidelity it carries · **closed: merged at `afe90c1` and verified in production (section 7.14)** | Six variants, declared destructive confirms, triggers' own emphasis, visible focus; one emitter release and its toolchain transition | The owner's approval of the design and the emitter release; **the authority's toolchain pin named in its authorization** (F2-T3) | **Yes.** The default build's shadcn/ui buttons change | [../f2/F2.md](../f2/F2.md); implementation plan, [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), with the Badge correction as A2-0, its own production PR before F2 (decision F2-B, decided) |
 | **A3** | **The screen-to-composition conversion**, first cut | "Make a composition from this screen…" in a screen's Reuse section, with its honest report and device provenance record | A1 (a copied example's source is read through it); A2 (the rendering it converts, and the release difference it is tested against) | No. Experimental | [../v5/CONVERSION.md](../v5/CONVERSION.md) |
-| **A4** | **Data fields in compositions** (new) · **implemented; a draft pull request awaiting independent acceptance (section 7.19)** | Declare a typed data field on a draft, bind text to it, give the example data a value; so a converted composition can be filled by an agent | A3 (its main source of drafts with no data). Useful without it for blank compositions | No. Experimental | Section 2.3; as built, [A4.md](A4.md) |
+| **A4** | **Data fields in compositions** (new) · **implemented, and corrected after its independent review; a draft pull request awaiting targeted acceptance (sections 7.19, 7.20)** | Declare a typed data field on a draft, bind text to it, give the example data a value; so a converted composition can be filled by an agent | A3 (its main source of drafts with no data). Useful without it for blank compositions | No. Experimental | Section 2.3; as built, [A4.md](A4.md) |
 | **A5** | **An own project's Agents view** (new; N-9) | The smallest credible version: what an agent could use now and why not, and "Try it as an agent would" on one composition, simulated on this device | A3 and A4 for its value; the existing discovery, eligibility and governed host | No. Experimental | [PROJECT-AGENTS.md](PROJECT-AGENTS.md), option P1 |
 | *(candidate)* | **P4, model-driven selection and filling** | A model chooses and fills one eligible composition from a designer's request, simulated on this device: eligible exact versions only, validated declared data, the governed host; nothing published or executed, no tools, no commitments | A5 (P1); A7's model-access decision (FR-7) | No. Experimental | Section 7.3. **Not authorized and not yet a prerequisite**: evaluated after A5 and A7, then decided |
 | **A6** | **Save and restore** a project with its compositions | One additive `compositions` section on format 0.1; restore as a new project; no approval transferred | A1 and A3 (their provenance travels as provenance); A2 (a real release difference to test). **A6a**, the default build's "this file has compositions" notice, ships one release earlier | **A6a: yes, small** | [../pilot-a/SAVE-AND-RESTORE.md](../pilot-a/SAVE-AND-RESTORE.md) |
@@ -588,7 +590,7 @@ review-ready draft pull request and exact-head CI. Experimental only.
 | Baseline | `main` at `3f1bc85`; A3's closure records carried in first, documentation only (`d7228c6`, `eaf1eca`, `2eb5a29`), with both independent reviews and their evidence unedited |
 | Reconciliation | No stop. Every A4 capability is already accepted by the composition schema, the loader and `expand.ts` (text, numbers, lists and repeats are the Sample's own; `boolean` is the schema's); A4 adds authoring operations over them. No schema, loader acceptance, runtime version, authority, registry, toolchain identity or lock changes |
 | Built | "Add a data field…" in a draft's Details (text, number, true or false, a list of items with text and number fields), with its example value in the same validated edit; binding through the existing "What it shows"; removal refused while anything reads the field, in any state or scope; "Repeat for each item" |
-| Repeat authoring | **In A4**, not split out. Refused, with the way through, for an element holding a declared action or a typed field: no action identity is rewritten |
+| Repeat authoring | **In A4**, not split out. Refused for an element holding a declared action or a typed field: no action identity is rewritten. (As built, the declared-action refusal claimed a way through that does not exist; corrected, section 7.20) |
 | Reference integrity | Editor-side: every reference in a definition is read; an edit that would add a reference to nothing declared is refused. The loader is unchanged |
 | A3.md section 20.7 | Carried: data fields tracked one by one; declared is not bound; fixed text allowed; guidance apart from checks and approval; the fixed-text and rows guidance replaced ([../v5/CONVERSION.md](../v5/CONVERSION.md), section 12); coverage said for multi-state drafts. **C1 resolved**, with a test committed failing first |
 | Governance | Drafts only; approved versions byte-identical; a new draft from an approved version has no approval; no approval criterion added; provenance and the source screen untouched; confirmation review as before |
@@ -596,9 +598,33 @@ review-ready draft pull request and exact-head CI. Experimental only.
 | For later decisions | Binding the words of a shadcn/ui table's cells, head and caption; editing a declared field in place; data fields in undo history. **Native shadcn/ui typed input is to be revisited now**, before A5's evaluation scenarios are final (section 7.16) |
 | Not done | A5 or any later milestone; P4; any typed-input, catalog, emitter, generator, schema, authority or approval change; a merge, deployment or activation |
 
-**Next:** independent acceptance of A4. A5 receives its own authorization after it.
-
 Record: [A4.md](A4.md).
+
+### 7.20 A4's independent review and its corrections
+
+The independent review (`c353ce7` on `claude/epic-bell-carr1b`, [../a4-review/REVIEW.md](../a4-review/REVIEW.md))
+accepted A4's architecture, reference integrity and governance, and found two should-fix defects in what a designer is
+told. The owner accepted it as a basis for targeted revisions and authorized only these corrections; A4 is not yet
+accepted for merge.
+
+| Finding | Disposition |
+|---|---|
+| **S1.** The repeat refusal for an element with a declared action sent the designer to a control that does not exist | **Corrected in words.** "This element contains a button (“Book”) with a declared action. Repeating elements with declared actions is not supported here yet." No action-removal operation; the loader's repeated-action requirements unchanged |
+| **S2.** An optional field joined with text, or an optional number shown alone, cannot be drawn without its value, and nobody said so | **Corrected in words.** Said where the field is declared, where it is chosen (before Apply), on the canvas (no longer called a design rule), in the remaining-authoring list and under checks, naming the field and the text. Fallbacks, guards and conditions that protect it give no warning; the Sample gives none. No runtime, schema, `$concat`, loader, check or approval change |
+| **O1.** Two repeats of different lists could share an item name, so a moved reference silently read the other list | **Corrected** (elevated by the owner). A new repeat's item name avoids every loop name in use, deterministically; the move is then refused by the editor's existing guard. Existing definitions untouched |
+| **O3.** Stopping a repeat after a reload works without losing the element, but nothing said how | **Corrected in words**, in the Inspector and the removal refusal; the path is verified in the browser to restore the template byte for byte. No "Stop repeating" control |
+| **O4.** Approval is offered while a data-field form holds an unfinished declaration | **Corrected in words**: the dialog says the unfinished field is not included. Approval is unchanged and approves the stored draft byte for byte |
+| O2, O5, O7 | Deferred, recorded |
+| O6 (focus after "Used by") | Deferred; retained for the later designer-experience and accessibility validation |
+
+Added to A5's considerations: a field may be optional according to the data declaration while a particular template
+expression cannot expand without it; validated input is not proof of successful expansion; A5 must preserve the
+governed host's refusal behaviour and must not treat declared optionality as a guarantee that a surface can be drawn.
+This is a consideration, not an authorization.
+
+**Next:** targeted independent acceptance of the revised head. A5 receives its own authorization after A4's acceptance.
+
+Record: [A4.md](A4.md), section 20.
 
 ## 8. Unchanged boundaries
 
