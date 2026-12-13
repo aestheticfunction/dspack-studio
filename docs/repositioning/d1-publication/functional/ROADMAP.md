@@ -15,7 +15,9 @@ release run 49005966715 and verified byte-identical to the release-ready package
 15). One decision followed, **F2-BB = BB1** (section 7.10): `block-bench` moves to Composer's generator and emitter in
 F2's integration. **The owner then authorized F2-T3's resumption (section 7.12), and Composer's F2 implementation is
 complete and verified locally, as a draft pull request from `claude/vibrant-shannon-v2fuf0` for independent
-acceptance** (F2-IMPLEMENTATION section 16). Not merged, not deployed; `main` is unchanged.
+acceptance** (F2-IMPLEMENTATION section 16). **That review accepted F2 with one condition, S1, corrected and accepted in a
+targeted review (`ce26592`); #188 merged as `afe90c1` and is verified on `main` and in production. A2, F2, is closed**
+(section 7.14; F2-IMPLEMENTATION section 18). A3 waits for its own authorization.
 
 This page **replaces** the two earlier versions of the roadmap:
 
@@ -50,7 +52,7 @@ The owner's direction for this page:
 |---|---|---|
 | **The visual programme, V1 to V6** | **Closed.** V6 merged at `e3160cf` and verified in production | [../v6/V6-CLOSURE.md](../v6/V6-CLOSURE.md) |
 | Rendering fidelity so far | The layer order (#173), F1's containment (#177) and the dialog drawing (#178) are in production. V6 closed with today's shadcn/ui buttons, because F2 was not run beside it | [../f2/F2.md](../f2/F2.md), section 9 |
-| **F2**, button emphasis | **Authorized** at A2-0's integration, with F2-T2 (the emitter's release work) and F2-T3 (the authority's pin). Its stop condition (lint refuses a property on a sub-component) is resolved by **F2-L = L1**: the confirm's emphasis is declared on the `alert-dialog` compound as `actionVariant`. **dspack-emit 0.10.0 is published** (F2-T2 complete, byte-identical to the accepted candidate); F2-T3, Composer's adoption and the authority's pin, is authorized and stopped at the generator's own emitter; **F2-G = G1**: dspack-gen 0.7.1 is accepted, published and verified (sections 7.9 and 7.11). **F2-T3 resumed (section 7.12): Composer's implementation is a draft pull request, waiting for independent acceptance; not merged.** Changes production | [../f2/F2.md](../f2/F2.md), [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), sections 10 to 16 |
+| **F2**, button emphasis | **Closed.** Accepted (reviews `3c72efa` and, for S1, `ce26592`), merged at `afe90c1` (aestheticfunction/dspack-studio#188), verified on `main` and in production. Emitter 0.10.0 and generator 0.7.1 published; `block-bench` aligned (BB1) | [../f2/F2.md](../f2/F2.md), [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), sections 10 to 18 |
 | **The Badge correction**, A2-0 | **Closed.** Accepted and merged at `07b6cdf` (aestheticfunction/dspack-studio#187), verified on `main` and in production | [../badge-rendering/BADGE.md](../badge-rendering/BADGE.md), section 9 |
 | **Structured provenance** (`x-source`), A1 | **Closed.** Accepted in full and merged at `7c57bcd` (aestheticfunction/dspack-studio#186), verified on `main` and in production | [A1.md](A1.md), section 16 |
 | **The conversion** | **Accepted as rules**, with the V5 review's seven amendments. Not built | [../v5/CONVERSION.md](../v5/CONVERSION.md) |
@@ -89,7 +91,7 @@ Three things the earlier roadmap did not account for. Each was read in the code 
 | # | Step | What it delivers | Depends on | Production | Planned in |
 |---|---|---|---|---|---|
 | **A1** | **Structured provenance** · **closed** (`7c57bcd`) | `x-source` on example entries: copies and kept replays told apart, the source kept through every writer, unchanged copies not sent twice as model context | Nothing new | **Yes, small**: shared `composer-core` and the agent change what a kept replay stores; nothing visible changes in the default build (decision SP-1), apart from problem 5's correction | [STRUCTURED-PROVENANCE.md](STRUCTURED-PROVENANCE.md); as built, [A1.md](A1.md) |
-| **A2** | **F2, button emphasis**, and the renderer fidelity it carries · **authorized; emitter 0.10.0 and generator 0.7.1 published; Composer's implementation a draft pull request, waiting for independent acceptance** | Six variants, declared destructive confirms, triggers' own emphasis, visible focus; one emitter release and its toolchain transition | The owner's approval of the design and the emitter release; **the authority's toolchain pin named in its authorization** (F2-T3) | **Yes.** The default build's shadcn/ui buttons change | [../f2/F2.md](../f2/F2.md); implementation plan, [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), with the Badge correction as A2-0, its own production PR before F2 (decision F2-B, decided) |
+| **A2** | **F2, button emphasis**, and the renderer fidelity it carries · **closed: merged at `afe90c1` and verified in production (section 7.14)** | Six variants, declared destructive confirms, triggers' own emphasis, visible focus; one emitter release and its toolchain transition | The owner's approval of the design and the emitter release; **the authority's toolchain pin named in its authorization** (F2-T3) | **Yes.** The default build's shadcn/ui buttons change | [../f2/F2.md](../f2/F2.md); implementation plan, [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), with the Badge correction as A2-0, its own production PR before F2 (decision F2-B, decided) |
 | **A3** | **The screen-to-composition conversion**, first cut | "Make a composition from this screen…" in a screen's Reuse section, with its honest report and device provenance record | A1 (a copied example's source is read through it); A2 (the rendering it converts, and the release difference it is tested against) | No. Experimental | [../v5/CONVERSION.md](../v5/CONVERSION.md) |
 | **A4** | **Data fields in compositions** (new) | Declare a typed data field on a draft, bind text to it, give the example data a value; so a converted composition can be filled by an agent | A3 (its main source of drafts with no data). Useful without it for blank compositions | No. Experimental | Section 2.3 |
 | **A5** | **An own project's Agents view** (new; N-9) | The smallest credible version: what an agent could use now and why not, and "Try it as an agent would" on one composition, simulated on this device | A3 and A4 for its value; the existing discovery, eligibility and governed host | No. Experimental | [PROJECT-AGENTS.md](PROJECT-AGENTS.md), option P1 |
@@ -471,6 +473,20 @@ for independent acceptance. Record: F2-IMPLEMENTATION section 16.
 
 **Where it stands:** corrected on #188 for targeted independent verification of S1. Record: F2-IMPLEMENTATION
 section 17.
+
+### 7.14 F2 accepted, integrated and closed
+
+| | Decision or result |
+|---|---|
+| The S1 review | Accepted (`ce26592`), with no blocking or should-fix finding; preserved unedited under `d1-publication/f2-s1-review/` |
+| The merge | #188 merged by merge commit `afe90c1`, pinned to the accepted head `f2f2532`; its tree is the accepted head's |
+| Main CI | Run 49059567916 passed `test`, `protocol-p0`, `production-hosted-ai-off` and the Workers Builds check. Unit tests: shadcn-renderers 107, composer-core 1,025, block-bench 305, Composer 1,360, agent 66, authority 418 (3 skipped). Browser suites: web 109 (4 skipped), smoke and product 120, agent mode 90, experimental 819 (5 skipped), local-only 59, against the real agent 10. None failed or flaky. Protocol P0 inspected: "baseline unchanged", every catalog check passes at both versions, the S3 interop validators pass; Overview 1.55, in range |
+| Production | Version `d3579040`, the one the merge's Workers Build uploaded, serves 100%. 22 of the merged tree's 30 default-build files are byte-identical on production, including the renderer chunk with S1's footer and the stylesheet; the rest are the usual build-dependent files. Smoke 31 of 32 (the accepted beacon exception); F2's spec and the earlier corrections 54 of 54 against production. Hosted AI off, authority absent, no experimental or local-runner marker |
+| A2, F2 | **Closed** |
+| Deferred, unchanged | Edit-mode artboard panning; a single label wider than a dialog; the inherited order-detail clipping at 360 px; the Overview performance watch; real Safari, iOS and VoiceOver validation (A8); the nested alert-dialog extraction limit; the concurrent withdrawal test; broader component coverage (Track C) |
+| Next | A3 receives its own authorization; nothing in it has started |
+
+Record: F2-IMPLEMENTATION section 18; [../v6/ACCEPTANCE.md](../v6/ACCEPTANCE.md), section 19.
 
 ## 8. Unchanged boundaries
 
