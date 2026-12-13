@@ -29,7 +29,7 @@ called. Scratch worktrees and reviewer probes were used and are preserved under 
 
 CI jobs: `test` success, `protocol-p0` success, `production-hosted-ai-off` **skipped** (it runs only on a push to
 main). `protocol-p0` is `continue-on-error`, so its log was read rather than its colour: it ends "baseline unchanged"
-with every control ok (`evidence/out/ci-extract.txt`).
+with every control ok (`evidence/results/ci-extract.txt`).
 
 ## 2. External skills and methods
 
@@ -77,7 +77,7 @@ The implementer's record cites gstack at `f1f2864…`; the pack's head has since
 | Default build at the candidate and at main | both exit 0; "30 files clean of 104 markers" / "of 98 markers" |
 | Experimental build at the candidate | exit 0 |
 | Reviewer probes (two vitest files through the real emitter, loader, governed check, approval, eligibility and storage) | ran to completion; results in sections 5 to 9 |
-| Browser, the candidate's own specs on the experimental artifact: A3 at A2UI 0.9.1 and 1.0, the four updated journeys (`v41`, `v5-journeys`, `v6b`, `v6-close`), block promotion, A1, F2 at both versions | **183 passed, 2 skipped, 0 failed** of 185 (A3: 12 at each version; the two skips are F2's own phone-width tests, which that spec skips at A2UI 1.0); `evidence/out/browser-regression.txt` |
+| Browser, the candidate's own specs on the experimental artifact: A3 at A2UI 0.9.1 and 1.0, the four updated journeys (`v41`, `v5-journeys`, `v6b`, `v6-close`), block promotion, A1, F2 at both versions | **183 passed, 2 skipped, 0 failed** of 185 (A3: 12 at each version; the two skips are F2's own phone-width tests, which that spec skips at A2UI 1.0); `evidence/results/browser-regression.txt` |
 | Browser, seven exploratory reviewer sessions (A to G), Chromium | completed; notes in `evidence/qa/` |
 | Failing-first | reproduced, below |
 
@@ -85,7 +85,7 @@ All counts match the implementer's record. Broad regression beyond this rests on
 843 passed and 5 skipped on the experimental suite with nothing flaky or retried, 120 on the default smoke, 90 agent,
 59 local, the S3 interop and the V5 budget lines.
 
-**Failing-first** (`evidence/out/failing-first.txt`). The tests at `0c2a5e9` over its stub: 37 of 37 fail. With
+**Failing-first** (`evidence/results/failing-first.txt`). The tests at `0c2a5e9` over its stub: 37 of 37 fail. With
 `4b54755`: 37 pass. The candidate's 41 tests over the stub: 41 fail. When the implementation landed, the tests were
 edited in five places; each edit asserts the same or more (a result shape, one sentence's wording, two richer
 objects, one added assertion). Nothing was loosened or skipped. The later rules (unique name, the draft-later words)
@@ -265,7 +265,7 @@ it the password safeguard for `input`. None of this was implemented or should be
 
 ## 11. Artifact isolation: holds
 
-The default artifact was built independently at the candidate and at main (`evidence/out/artifact-isolation.txt`).
+The default artifact was built independently at the candidate and at main (`evidence/results/artifact-isolation.txt`).
 
 - 30 files each. Every application chunk, stylesheet and media file is byte-identical between the two. Three small
   entry chunks (530 to 3,559 bytes, no application code) differ only in webpack's numeric module ids, and the two
@@ -295,7 +295,7 @@ The default artifact was built independently at the candidate and at main (`evid
   draft and filters the inputs by what the draft declares, but not the actions.
   *Mitigation seen:* the header says a check fails, no approval is offered, and the canvas names the fix ("select the
   button and declare what it sends"). So no wrong approval follows; the list alone is misleading.
-  *Evidence:* `evidence/out/probe-2.txt`, `evidence/shots/C4-ids-given-not-declared.png`.
+  *Evidence:* `evidence/results/probe-2.txt`, `evidence/shots/C4-ids-given-not-declared.png`.
 - **S2. "No action sends what is typed yet" is all-or-nothing.**
   *Observed:* on the signup draft, let "Create account" send the name only. The line disappears; nothing says the
   email is still unsent; the checks pass and approval is offered. The same happens when a field's declaration is
@@ -370,7 +370,7 @@ The default artifact was built independently at the candidate and at main (`evid
 
 ## Evidence
 
-`evidence/probes/` holds the reviewer's probe and browser scripts as text. `evidence/out/` holds their output, the
+`evidence/probes/` holds the reviewer's probe and browser scripts as text. `evidence/results/` holds their output, the
 unit-suite summaries, the failing-first record, the artifact comparison and the CI extract. `evidence/qa/` holds the
 notes of browser sessions A to G; `evidence/shots/` holds twelve screenshots from them. `evidence/SHA256SUMS` lists
 every file.

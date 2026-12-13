@@ -1,0 +1,245 @@
+
+ RUN  v3.2.7 <scratch>/a3/apps/composer
+
+stderr | experimental/workspace/zz-review-probe.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+stdout | experimental/workspace/zz-review-probe.test.ts > PROBE: print > prints
+
+=====PROBE OUTPUT=====
+astryx ex.delete-project-confirmation [same both versions] :: MADE needs-authoring | in=0 act=0 conseq=0 notSent=0 undeclared=2 silent=0 wf=[] approveNoCheck=false approveWithCheck=false | checkReason=component 'button' dispatches 'button', which state 'destructive-action' does not declare
+astryx ex.book-consultation [same both versions] :: MADE checks-pass | in=1 act=5 conseq=0 notSent=0 undeclared=0 silent=0 wf=[] approveNoCheck=false approveWithCheck=true
+astryx ex.recipe-creator [same both versions] :: MADE checks-pass | in=1 act=4 conseq=0 notSent=0 undeclared=0 silent=0 wf=[] approveNoCheck=false approveWithCheck=true
+astryx ex.support-ticket-triage [same both versions] :: MADE checks-pass | in=0 act=0 conseq=0 notSent=0 undeclared=0 silent=0 wf=[] approveNoCheck=false approveWithCheck=true
+astryx ex.signup-basic [same both versions] :: MADE checks-pass | in=2 act=1 conseq=0 notSent=0 undeclared=0 silent=0 wf=[] approveNoCheck=false approveWithCheck=true
+astryx ex.plan-comparison [same both versions] :: MADE checks-pass | in=0 act=1 conseq=0 notSent=2 undeclared=0 silent=0 wf=[] approveNoCheck=false approveWithCheck=true
+shadcn ex.delete-account-confirmation [same both versions] :: MADE needs-authoring | in=0 act=0 conseq=0 notSent=0 undeclared=1 silent=0 wf=[] approveNoCheck=false approveWithCheck=false | checkReason=component 'alertdialog' dispatches 'delete_account', which state 'destructive-action' does not declare
+shadcn ex.delete-project-confirmation [same both versions] :: MADE needs-authoring | in=0 act=0 conseq=0 notSent=1 undeclared=2 silent=0 wf=[] approveNoCheck=false approveWithCheck=false | checkReason=component 'button' dispatches 'cancel', which state 'destructive-action' does not declare
+shadcn ex.support-ticket-queue [same both versions] :: MADE checks-pass | in=0 act=0 conseq=0 notSent=0 undeclared=0 silent=0 wf=[] approveNoCheck=false approveWithCheck=true
+shadcn ex.workspace-members-directory [same both versions] :: REFUSED rules
+shadcn ex.expense-report-form [same both versions] :: REFUSED radio-group
+shadcn ex.notification-preferences [same both versions] :: REFUSED radio-group
+shadcn ex.order-detail-summary [same both versions] :: MADE needs-authoring | in=0 act=0 conseq=0 notSent=0 undeclared=2 silent=0 wf=[Avatar] approveNoCheck=false approveWithCheck=false | checkReason=component 'button' dispatches 'download_invoice', which state 'record-detail' does not declare
+shadcn ex.invite-teammates-dialog [same both versions] :: MADE needs-authoring | in=0 act=0 conseq=0 notSent=2 undeclared=1 silent=0 wf=[] approveNoCheck=false approveWithCheck=false | checkReason=component 'button' dispatches 'send_invitations', which state 'overlay-task' does not declare
+shadcn ex.project-workspace-panels [same both versions] :: REFUSED shared-ids
+shadcn ex.docs-article-trail [same both versions] :: REFUSED rules
+shadcn ex.usage-help-affordances [same both versions] :: REFUSED rules
+shadcn ex.customer-context-sheet [same both versions] :: MADE needs-authoring | in=0 act=0 conseq=0 notSent=0 undeclared=1 silent=0 wf=[Sheet] approveNoCheck=false approveWithCheck=false | checkReason=component 'button' dispatches 'open_full_profile', which state 'supplementary-detail' does not declare
+shadcn ex.import-run-status [same both versions] :: MADE needs-authoring | in=0 act=0 conseq=0 notSent=0 undeclared=2 silent=0 wf=[Progress] approveNoCheck=false approveWithCheck=false | checkReason=component 'button' dispatches 'pause_import', which state 'status-feedback' does not declare
+shadcn ex.orders-table-loading [same both versions] :: MADE checks-pass | in=0 act=0 conseq=0 notSent=0 undeclared=0 silent=0 wf=[] approveNoCheck=false approveWithCheck=true
+-- shadcn ex.delete-project-confirmation words
+   [carried] The screen’s name, its purpose and its layout: 24 parts, with their text, as they are.
+   [carried] One example, “As kept from Build”, so the draft can be checked at once.
+   [carried] The summary was cut to 240 characters, the longest a composition’s summary can be.
+   [notSent] “Type the project name to confirm” (text field): what is typed in it is not sent. A text field from this design system cannot take typed input in a composition yet.
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] A button without an id: “Cancel”. Give it an id in Compositions, then declare its action.
+   [authoring] A confirmation without an id: “Delete project and all data”. Give it an id in Compositions, then declare its action.
+   [approval] It is a draft, version 1. Nothing is approved by making it, and no approval or publication status comes from the screen.
+   [approval] Its checks cannot pass, so it cannot be approved, until every part that sends an action is declared.
+   [approval] Nothing can run the confirmation “Delete project and all data” until it is declared. Once it is, agents cannot run it until its confirmation step is reviewed.
+   definition.inputs [] actions []
+   implies-validation regex hit: false
+-- shadcn ex.delete-account-confirmation words
+   [carried] The screen’s name, its purpose and its layout: 10 parts, with their text, as they are.
+   [carried] One example, “As kept from Build”, so the draft can be checked at once.
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] A confirmation without an id: “Delete account”. Give it an id in Compositions, then declare its action.
+   [approval] It is a draft, version 1. Nothing is approved by making it, and no approval or publication status comes from the screen.
+   [approval] Its checks cannot pass, so it cannot be approved, until every part that sends an action is declared.
+   [approval] Nothing can run the confirmation “Delete account” until it is declared. Once it is, agents cannot run it until its confirmation step is reviewed.
+   definition.inputs [] actions []
+   implies-validation regex hit: false
+-- astryx delete-project words
+   [carried] The screen’s name, its purpose and its layout: 5 parts, with their text, as they are.
+   [carried] One example, “As kept from Build”, so the draft can be checked at once.
+   [carried] The summary was cut to 240 characters, the longest a composition’s summary can be.
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] A button without an id: “Delete project”. Give it an id in Compositions, then declare its action.
+   [authoring] A confirmation without an id: “Delete this project?”. Give it an id in Compositions, then declare its action.
+   [approval] It is a draft, version 1. Nothing is approved by making it, and no approval or publication status comes from the screen.
+   [approval] Its checks cannot pass, so it cannot be approved, until every part that sends an action is declared.
+   [approval] Nothing can run the confirmation “Delete this project?” until it is declared. Once it is, agents cannot run it until its confirmation step is reviewed.
+   inputs [] actions []
+-- astryx signup-basic words
+   [carried] The screen’s name, its purpose and its layout: 6 parts, with their text, as they are.
+   [carried] 2 typed fields: “Your name” and “Email address”.
+   [carried] 1 action: “Create account”.
+   [carried] One example, “As kept from Build”, so the draft can be checked at once.
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] Text fields limited to 120 characters by the conversion: “Your name” and “Email address”. Change the limit in Compositions.
+   [authoring] No action sends what is typed yet. Choose what each action sends in Compositions.
+   [approval] It is a draft, version 1. Nothing is approved by making it, and no approval or publication status comes from the screen.
+-- password fixture drawn true 
+   inputs [{"name":"email","node":"email","kind":"text","maxLength":120},{"name":"secret","node":"secret","kind":"text","maxLength":120,"sensitive":true}]
+   checks {"ok":true}
+   approval words ["It is a draft, version 1. Nothing is approved by making it, and no approval or publication status comes from the screen.","“Password” is drawn as a password, so what is typed in it is private: it is never recorded."]
+   authoring words ["Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.","A text field without an id: “Repeat password”. Give it an id in Compositions before it can take typed input.","Text fields limited to 120 characters by the conversion: “Email” and “Password”. Change the limit in Compositions.","No action sends what is typed yet. Choose what each action sends in Compositions."]
+   sentinel in report words: false | in report object: false | in definition (template copy): true | in source screen: true
+   interactionIssues as converted: []
+   interactionIssues if NOT declared sensitive: ["Secret is drawn as a password but is not private, so what is typed could be recorded. Make it private before this version can be approved."]
+   editor's own declare on the password node gives: [{"name":"secret","node":"secret","kind":"text","maxLength":80}] issues: ["Secret is drawn as a password but is not private, so what is typed could be recorded. Make it private before this version can be approved."]
+   check approval: true [[true,null]]
+   stored conversions: sentinel=false bytes=362
+   stored drafts: sentinel=true bytes=1109
+   stored approvals: sentinel=false bytes=794
+   conversions record: {"schema":"composer.experimental.workspace/conversions","version":1,"data":{"converted":[{"composition":"fixture","screen":{"id":"ex.fixture","name":"Fixture"},"project":"22222222-0b5e-4b8a-9f2c-1e7d4a5b6c02","at":"2026-12-13T10:00:00.000Z","surface":{"form":"sha256:loader-json/1","sha256":"f0521f31695a704ad2d4c540a914f4e3c5a5d0949151bc5901c3445751fd8331"}}]}}
+   scenario data: [{}] | action carries: [null]
+   connect carries edit ok: true [{"name":"sign_in","node":"sign-in","states":["data-collection"],"carries":["email","secret"]}]
+-- shadcn password input (I1): refused {"outcome":"refused","refusals":[{"kind":"rules","reason":"refusing to emit: 1 instance value(s) would not validate against the emitted catalog (gate A3 would refuse this surface downstream):\n  - TextField#pw: required prop 'label' has no value after emission (label is fed by self.text) (at $)","casualties":[]}]}
+-- write failure on .drafts (prefilled=true): ok=false reason=the draft was not made: not saved (QuotaExceededError); kept for this session only | storage byte-identical=true | keys=-9f2c-1e7d4a5b6c02.conversions,-4b8a-9f2c-1e7d4a5b6c02.drafts,-9f2c-1e7d4a5b6c03.conversions,-4b8a-9f2c-1e7d4a5b6c03.drafts
+   afterwards: draft exists=false record visible=false madeFromScreen=0
+-- write failure on .conversions (prefilled=true): ok=false reason=the draft was not made: not saved (QuotaExceededError); kept for this session only | storage byte-identical=true | keys=-9f2c-1e7d4a5b6c02.conversions,-4b8a-9f2c-1e7d4a5b6c02.drafts,-9f2c-1e7d4a5b6c03.conversions,-4b8a-9f2c-1e7d4a5b6c03.drafts
+   afterwards: draft exists=false record visible=false madeFromScreen=0
+-- write failure on .drafts (prefilled=false): ok=false reason=the draft was not made: not saved (QuotaExceededError); kept for this session only | storage byte-identical=false | keys=-9f2c-1e7d4a5b6c02.conversions
+   afterwards: draft exists=false record visible=false madeFromScreen=0
+-- write failure on .conversions (prefilled=false): ok=false reason=the draft was not made: not saved (QuotaExceededError); kept for this session only | storage byte-identical=true | keys=
+   afterwards: draft exists=false record visible=false madeFromScreen=0
+-- draft write AND rollback fail: ok=false | bytes identical=false | orphan record stored=true | visible to readers: conversionOf=false fromScreen=0 madeFromScreen=0 | unrelated record intact=true
+   next write ok=true; records now=signup-name-and-email,recipe-creator
+-- storage unavailable: ok=false reason=this browser’s storage cannot be used, so the draft could not be kept
+-- isolation: other project's bytes identical after a conversion here=true; other project sees this screen's conversions=0; this project sees=1
+   keys: composer.experimental.workspace.project.22222222-0b5e-4b8a-9f2c-1e7d4a5b6c02.conversions , composer.experimental.workspace.project.22222222-0b5e-4b8a-9f2c-1e7d4a5b6c02.drafts , composer.experimental.workspace.project.33333333-0b5e-4b8a-9f2c-1e7d4a5b6c03.conversions , composer.experimental.workspace.project.33333333-0b5e-4b8a-9f2c-1e7d4a5b6c03.drafts
+-- digest: record=sha256:loader-json/1:ea314f7b5e094d17… reviewer-computed match=true
+   record: {"composition":"book-a-consultation","screen":{"id":"ex.book-consultation","name":"Book a consultation"},"project":"22222222-0b5e-4b8a-9f2c-1e7d4a5b6c02","at":"2026-12-13T10:00:00.000Z","surface":{"form":"sha256:loader-json/1","sha256":"ea314f7b5e094d1798ce3b8d185631d21df8b211e88f326ecd188f46c1fed6dc"}}
+   envelope keys: schema,version,data version=1
+-- record case "names another project": read status=ok records read=2 | shown for composition=true | drafts still load=2
+-- record case "unknown field": read status=malformed records read=0 | shown for composition=false | drafts still load=2
+-- record case "other digest form": read status=malformed records read=0 | shown for composition=false | drafts still load=2
+-- record case "short digest": read status=malformed records read=0 | shown for composition=false | drafts still load=2
+-- record case "bad date": read status=malformed records read=0 | shown for composition=false | drafts still load=2
+-- record case "duplicate composition": read status=malformed records read=0 | shown for composition=false | drafts still load=2
+-- record case "future version": read status=incompatible records read=0 | shown for composition=false | drafts still load=2
+-- record case "not json": read status=ok records read=2 | shown for composition=true | drafts still load=2
+-- record case "names a composition of another screen (digest mismatch w/ current)": read status=ok records read=2 | shown for composition=true | drafts still load=2
+   standing with zeroed digest: {"state":"changed"}
+-- convert over a malformed record: ok=true | keys now: project.22222222-0b5e-4b8a-9f2c-1e7d4a5b6c02.conversions , project.22222222-0b5e-4b8a-9f2c-1e7d4a5b6c02.drafts , project.22222222-0b5e-4b8a-9f2c-1e7d4a5b6c02.conversions.preserved | records=recipe-creator
+-- standing: same={"state":"unchanged"} changed={"state":"changed"} removed={"state":"removed"}
+-- edit composition: ok=true | screen surface unchanged=true | record bytes unchanged=true
+-- discard: ok=true | records left=signup-name-and-email | other project identical=true
+-- legacy source read: null | structured: null
+   legacy record: {"composition":"plan-comparison","screen":{"id":"ex.legacy-copy","name":"Plan comparison"},"project":"22222222-0b5e-4b8a-9f2c-1e7d4a5b6c02","at":"2026-12-13T10:00:00.000Z","surface":{"form":"sha256:loader-json/1","sha256":"cd6086d2b11819cd59503031f7dcc0b5c2c5bb2acdae5114917e4875c302b500"}}
+   structured record: {"composition":"plan-comparison","screen":{"id":"ex.legacy-copy","name":"Plan comparison"},"project":"22222222-0b5e-4b8a-9f2c-1e7d4a5b6c02","at":"2026-12-13T10:00:00.000Z","surface":{"form":"sha256:loader-json/1","sha256":"cd6086d2b11819cd59503031f7dcc0b5c2c5bb2acdae5114917e4875c302b500"}}
+   open #1: already= planned name=Signup, name and email id=signup-name-and-email | open wrote nothing=true
+   open #2: already=Signup, name and email planned name=Signup, name and email 2 id=signup-name-and-email-2 | open wrote nothing=true
+   open #3: already=Signup, name and email | Signup, name and email 2 planned name=Signup, name and email 3 id=signup-name-and-email-3 | open wrote nothing=true
+-- repeat x3 ids=signup-name-and-email,signup-name-and-email-2,signup-name-and-email-3 unique=true
+-- two sessions planned before either made: A={"ok":true,"id":"recipe-creator","version":1} B={"ok":false,"reason":"a composition “recipe-creator” already exists here"} records=4
+-- D1 tabs via runner: outcome=refused refusals=[{"reason":"Parts of this screen share the ids “overview”, “activity” and “access”. A composition needs each id on one part only, so that an action or a typed field is found on exactly one.","offer":"Open this screen. Nothing is renamed for you.","way":"screen"}] make={"ok":false,"reason":"this screen is not converted"} storage keys=0 surface unchanged=true
+-- needs: signup as made
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] Text fields limited to 120 characters by the conversion: “Your name” and “Email address”. Change the limit in Compositions.
+   [authoring] No action sends what is typed yet. Choose what each action sends in Compositions.
+-- needs: signup: ONE of two inputs carried by the action
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] Text fields limited to 120 characters by the conversion: “Your name” and “Email address”. Change the limit in Compositions.
+-- needs: signup: one of two limits changed
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] A text field limited to 120 characters by the conversion: “Email address”. Change the limit in Compositions.
+   [authoring] No action sends what is typed yet. Choose what each action sends in Compositions.
+-- needs: signup: limit deliberately set back to 120 by the designer
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] Text fields limited to 120 characters by the conversion: “Your name” and “Email address”. Change the limit in Compositions.
+   [authoring] No action sends what is typed yet. Choose what each action sends in Compositions.
+-- needs: signup: one input declaration removed (field still drawn, with id)
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] A text field limited to 120 characters by the conversion: “Your name”. Change the limit in Compositions.
+   [authoring] No action sends what is typed yet. Choose what each action sends in Compositions.
+-- needs: signup: the action declaration removed (button still has id and sends)
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] Text fields limited to 120 characters by the conversion: “Your name” and “Email address”. Change the limit in Compositions.
+   [authoring] No action sends what is typed yet. Choose what each action sends in Compositions.
+   …and the governed check for that draft: FAIL: component 'submit' dispatches 'submit', which state 'data-collection' does not declare
+-- needs: shadcn order-detail as made
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] Rows drawn one by one: 2 table rows. Repeating them for each item needs a list data field, and a draft cannot be given data fields yet.
+   [authoring] Buttons without an id: “Download invoice” and “Start a return”. Give each an id in Compositions, then declare its action.
+   [wireframe] Drawn as a wireframe: Avatar. It is not yet what an agent’s renderer will show.
+   [approval] Its checks cannot pass, so it cannot be approved, until every part that sends an action is declared.
+   check: FAIL: component 'button' dispatches 'download_invoice', which state 'record-detail' does not declare
+   buttons without id: Download invoice | Start a return
+-- needs: shadcn order-detail: first button given an id, NOT declared
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] Rows drawn one by one: 2 table rows. Repeating them for each item needs a list data field, and a draft cannot be given data fields yet.
+   [authoring] A button without an id: “Start a return”. Give it an id in Compositions, then declare its action.
+   [wireframe] Drawn as a wireframe: Avatar. It is not yet what an agent’s renderer will show.
+   [approval] Its checks cannot pass, so it cannot be approved, until every part that sends an action is declared.
+   check: FAIL: component 'first_button' dispatches 'first_button', which state 'record-detail' does not declare
+-- needs: shadcn order-detail: first button given an id AND declared
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] Rows drawn one by one: 2 table rows. Repeating them for each item needs a list data field, and a draft cannot be given data fields yet.
+   [authoring] A button without an id: “Start a return”. Give it an id in Compositions, then declare its action.
+   [wireframe] Drawn as a wireframe: Avatar. It is not yet what an agent’s renderer will show.
+   [approval] Its checks cannot pass, so it cannot be approved, until every part that sends an action is declared.
+   check: FAIL: component 'button' dispatches 'start_a_return', which state 'record-detail' does not declare
+-- needs: shadcn order-detail: every button given an id and declared
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] Rows drawn one by one: 2 table rows. Repeating them for each item needs a list data field, and a draft cannot be given data fields yet.
+   [wireframe] Drawn as a wireframe: Avatar. It is not yet what an agent’s renderer will show.
+   check: PASS
+-- needs: signup with a second state
+   (null: nothing listed)
+-- dup id, both buttons send (astryx): drawn=true -> refused [{"kind":"rules","reason":"Required component 'text-input' does not appear in the surface. Rationale: \"TextInput collects short-form text like names, emails, or search queries\"; Button \"triggers an action when clicked. Use it for form submissions, confirmations, navigation, or any interaction that needs a clear call to action\". An ask without a field is not a form, and a form that cannot be submitted does not ship: a data-collection surface carries at least one input and an explicit action. No layout, field count, or form shape is mandated. — Astryx TextInput and Button docs, v0.1.4","casualties":[]},{"kind":"shared-ids","ids":["save"],"emittedAlike":[]}] | surface untouched=true
+-- dup id on non-action nodes (astryx text+text): drawn=true -> refused [{"kind":"rules","reason":"Required component 'text-input' does not appear in the surface. Rationale: \"TextInput collects short-form text like names, emails, or search queries\"; Button \"triggers an action when clicked. Use it for form submissions, confirmations, navigation, or any interaction that needs a clear call to action\". An ask without a field is not a form, and a form that cannot be submitted does not ship: a data-collection surface carries at least one input and an explicit action. No layout, field count, or form shape is mandated. — Astryx TextInput and Button docs, v0.1.4","casualties":[]},{"kind":"shared-ids","ids":["t"],"emittedAlike":[]}] | surface untouched=true
+-- ids that slug alike: save-it vs save_it: drawn=true -> refused [{"kind":"rules","reason":"Required component 'text-input' does not appear in the surface. Rationale: \"TextInput collects short-form text like names, emails, or search queries\"; Button \"triggers an action when clicked. Use it for form submissions, confirmations, navigation, or any interaction that needs a clear call to action\". An ask without a field is not a form, and a form that cannot be submitted does not ship: a data-collection surface carries at least one input and an explicit action. No layout, field count, or form shape is mandated. — Astryx TextInput and Button docs, v0.1.4","casualties":[]},{"kind":"shared-ids","ids":[],"emittedAlike":[["save-it","save_it"]]}] | surface untouched=true
+-- undrawn action-bearing (shadcn tabs panel button): drawn=true -> refused [{"kind":"shared-ids","ids":["one"],"emittedAlike":[]},{"kind":"undrawn","parts":["Tabs"]}] | surface untouched=true
+-- radio group (shadcn): drawn=false (join 'v2:collects/0/join': item 'radio-group-item' carries no key (self.id); a keyless ite) -> refused [{"kind":"rules","reason":"join 'v2:collects/0/join': item 'radio-group-item' carries no key (self.id); a keyless item cannot participate in a declared join (at $.root.children[0].children[0])","casualties":[]},{"kind":"radio-group","count":1}] | surface untouched=true
+-- block-built: drawn=true -> refused [{"kind":"block","block":{"id":"auth-form","name":"Auth form"}}] | surface untouched=true
+-- two buttons, different ids (astryx): drawn=true -> made checks={"ok":true} inputs=[{"name":"name","node":"name","kind":"text","maxLength":120}] actions=[{"name":"ok","node":"ok","states":["data-collection"]},{"name":"no","node":"no","states":["data-collection"]}] id=fixture name="Fixture" | surface untouched=true
+-- button without id + text-input without id (astryx): drawn=true -> made checks={"ok":false,"reason":"component 'button' dispatches 'button', which state 'data-collection' does not declare"} inputs=[] actions=[] id=fixture name="Fixture" | surface untouched=true
+-- alert-dialog with id (astryx): drawn=true -> made checks={"ok":true} inputs=[] actions=[{"name":"ask","node":"ask","states":["destructive-action"]},{"name":"confirm_delete","node":"confirm-delete","states":["destructive-action"],"consequential":true}] id=fixture name="Fixture" | surface untouched=true
+-- long name: drawn=true -> refused [{"kind":"rules","reason":"Required component 'text-input' does not appear in the surface. Rationale: \"TextInput collects short-form text like names, emails, or search queries\"; Button \"triggers an action when clicked. Use it for form submissions, confirmations, navigation, or any interaction that needs a clear call to action\". An ask without a field is not a form, and a form that cannot be submitted does not ship: a data-collection surface carries at least one input and an explicit action. No layout, field count, or form shape is mandated. — Astryx TextInput and Button docs, v0.1.4","casualties":[]}] | surface untouched=true
+-- name collides twice: drawn=true -> refused [{"kind":"rules","reason":"Required component 'text-input' does not appear in the surface. Rationale: \"TextInput collects short-form text like names, emails, or search queries\"; Button \"triggers an action when clicked. Use it for form submissions, confirmations, navigation, or any interaction that needs a clear call to action\". An ask without a field is not a form, and a form that cannot be submitted does not ship: a data-collection surface carries at least one input and an explicit action. No layout, field count, or form shape is mandated. — Astryx TextInput and Button docs, v0.1.4","casualties":[]}] | surface untouched=true
+-- unicode-only name: drawn=true -> refused [{"kind":"rules","reason":"Required component 'text-input' does not appear in the surface. Rationale: \"TextInput collects short-form text like names, emails, or search queries\"; Button \"triggers an action when clicked. Use it for form submissions, confirmations, navigation, or any interaction that needs a clear call to action\". An ask without a field is not a form, and a form that cannot be submitted does not ship: a data-collection surface carries at least one input and an explicit action. No layout, field count, or form shape is mandated. — Astryx TextInput and Button docs, v0.1.4","casualties":[]}] | surface untouched=true
+-- no description, no prompt: drawn=true -> refused [{"kind":"rules","reason":"Required component 'text-input' does not appear in the surface. Rationale: \"TextInput collects short-form text like names, emails, or search queries\"; Button \"triggers an action when clicked. Use it for form submissions, confirmations, navigation, or any interaction that needs a clear call to action\". An ask without a field is not a form, and a form that cannot be submitted does not ship: a data-collection surface carries at least one input and an explicit action. No layout, field count, or form shape is mandated. — Astryx TextInput and Button docs, v0.1.4","casualties":[]}] | surface untouched=true
+-- deterministic: true
+-- consequential fixture: actions=[{"name":"ask_delete","node":"ask-delete","states":["destructive-action"]},{"name":"confirm_delete","node":"confirm-delete","states":["destructive-action"],"consequential":true}] checks={"ok":true}
+   approval words: ["It is a draft, version 1. Nothing is approved by making it, and no approval or publication status comes from the screen.","Agents cannot run “Delete this project?” until its confirmation step is reviewed."]
+   eligibility as draft: eligible=false findings=status
+   check passes=true
+   approve with a check of ANOTHER definition: ok=false run the checks on this exact draft first; approval needs a passing check of the current version
+   explicit approval with own passing check: ok=true 
+   storage keys after approval: project.22222222-0b5e-4b8a-9f2c-1e7d4a5b6c02.conversions , project.22222222-0b5e-4b8a-9f2c-1e7d4a5b6c02.drafts , project.22222222-0b5e-4b8a-9f2c-1e7d4a5b6c02.approvals , project.22222222-0b5e-4b8a-9f2c-1e7d4a5b6c02.versions
+   stored status now=approved; still shows conversion record=true; needs for approved=null
+=====END=====
+
+ ❯ experimental/workspace/zz-review-probe.test.ts (9 tests | 1 failed) 12997ms
+   ✓ PROBE 1: matrix, both systems, both versions, independent invariants > runs  6980ms
+   ✓ PROBE 2: I1 delete-project wording; shadcn report text > runs  462ms
+   ✓ PROBE 3: password sentinel > runs 246ms
+   ✓ PROBE 4: storage: failures, rollback, orphans, isolation, mismatches > failures leave bytes identical?  1475ms
+   ✓ PROBE 4: storage: failures, rollback, orphans, isolation, mismatches > isolation, mismatch, malformed, discard, standing, legacy source, repeat  2353ms
+   ✓ PROBE 5: remaining needs recomputed from the draft; partial authoring > runs 256ms
+   ✓ PROBE 6: refusals and edge fixtures > runs  1114ms
+   × PROBE 7: consequential action end to end in the workspace governance > runs 105ms
+     → Cannot read properties of undefined (reading 'filter')
+   ✓ PROBE: print > prints 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/workspace/zz-review-probe.test.ts > PROBE 7: consequential action end to end in the workspace governance > runs
+TypeError: Cannot read properties of undefined (reading 'filter')
+ ❯ lastWithdrawalGeneration ../../packages/composer-core/src/authority/record.ts:128:120
+    126| /** The generation of the latest withdrawal of this definition, curren…
+    127| export function lastWithdrawalGeneration(record: AuthorityRecord, c: {…
+    128|   return Math.max(0, ...record.withdrawn.filter((w) => applies(w, c, s…
+       |                                                                                                                        ^
+    129| }
+    130| 
+ ❯ approvalStanding ../../packages/composer-core/src/authority/record.ts:137:32
+ ❯ evaluateEligibility ../../packages/composer-core/src/authority/eligibility.ts:75:22
+ ❯ experimental/workspace/zz-review-probe.test.ts:571:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  11:30:09
+   Duration  16.82s (transform 1.68s, setup 0ms, collect 3.30s, tests 13.00s, environment 0ms, prepare 137ms)
+
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

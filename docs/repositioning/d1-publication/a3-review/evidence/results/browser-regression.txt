@@ -1,0 +1,20 @@
+The candidate's own browser specs, run on the candidate's experimental artifact with the candidate's experimental config
+(only the browser path and trace: off added). Chromium.
+
+      3 composer-experimental composer-a1-experimental.spec.ts
+     12 composer-experimental composer-a3-conversion.spec.ts
+      5 composer-experimental composer-f2-buttons-experimental.spec.ts
+      5 composer-experimental composer-promotion.spec.ts
+     15 composer-experimental composer-v41.spec.ts
+     36 composer-experimental composer-v5-journeys.spec.ts
+     58 composer-experimental composer-v6-close.spec.ts
+     34 composer-experimental composer-v6b.spec.ts
+     12 composer-experimental-a2ui-1.0 composer-a3-conversion.spec.ts
+      5 composer-experimental-a2ui-1.0 composer-f2-buttons-experimental.spec.ts
+
+  -  177 [composer-experimental-a2ui-1.0] › e2e/composer-f2-buttons-experimental.spec.ts:118:5 › S1: the project-deletion confirmation at phone width › Build at 360px: in Edit every word and both actions are in view; in Walk through Tab brings each actio
+  -  178 [composer-experimental-a2ui-1.0] › e2e/composer-f2-buttons-experimental.spec.ts:118:5 › S1: the project-deletion confirmation at phone width › Build at 390px: in Edit every word and both actions are in view; in Walk through Tab brings each actio
+
+  2 skipped
+  183 passed (4.9m)
+exit 0

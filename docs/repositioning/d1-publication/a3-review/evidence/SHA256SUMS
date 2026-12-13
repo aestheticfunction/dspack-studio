@@ -1,10 +1,3 @@
-3146a1bad36110d7cb1d809ea16b2fa6b4e717826f3bbb153ba2afa30e6e3273  ./out/artifact-isolation.txt
-6042925e4e2ee9c3f75e9eaaa9ed6c8878c84f1b0b575464e2466766c06a136b  ./out/browser-regression.txt
-1f4d71f6d1ad8a5fdbd96405b08c555d3a79d34c806405be212548f0ddf32b1b  ./out/ci-extract.txt
-959ba0fb45cf99cc1007601a4af47b3878cdf5f737c3bbeb7a73007bb3b0f4d4  ./out/failing-first.txt
-af7bd3d933a78a08c320ddf2660007135cb8166857d771fd0998cef2c6384004  ./out/probe-1.txt
-7405cb39bd62b4730a7a9b03cc77a138d9e56966b0d7b2b2e61871b8e832c088  ./out/probe-2.txt
-0e5117c5a36d054d843a5571a44e4879626dfe61c1a6c3016ac8dab4a6457610  ./out/unit-suites.txt
 8aed071153d49bf60d9092265a7ec7cae4aa29ca22ba952f83e5d2d960736bea  ./probes/probe-1.test.ts.txt
 de191bcff6f0f70e55aa5eadd2041422f30d9a79468403f57b3796f3b0cf46b2  ./probes/probe-2.test.ts.txt
 bb4219f9ec2ec47c7fab2f5ed6e34f6fdefcf18bde11e15677b1b021648791ed  ./probes/qa-session-g.spec.ts.txt
@@ -18,6 +11,13 @@ ea341cd2b231c0f315baa9809be52f250537cb86154ed4b7d6d5b274921fa4cd  ./qa/A.txt
 29f65a86b52659f67cdf4945c32c92fa46f0c45e8e5c8b09b604eff494a04ab8  ./qa/E.txt
 543fedf5f4961b65302c520903226527d837fa216e9721e03ddba1ec71e7287c  ./qa/F.txt
 803706bbd89ad58d82938f837024f434e5a3b9db40763ce1b4c00de5df9288ae  ./qa/G.txt
+3146a1bad36110d7cb1d809ea16b2fa6b4e717826f3bbb153ba2afa30e6e3273  ./results/artifact-isolation.txt
+6042925e4e2ee9c3f75e9eaaa9ed6c8878c84f1b0b575464e2466766c06a136b  ./results/browser-regression.txt
+1f4d71f6d1ad8a5fdbd96405b08c555d3a79d34c806405be212548f0ddf32b1b  ./results/ci-extract.txt
+959ba0fb45cf99cc1007601a4af47b3878cdf5f737c3bbeb7a73007bb3b0f4d4  ./results/failing-first.txt
+af7bd3d933a78a08c320ddf2660007135cb8166857d771fd0998cef2c6384004  ./results/probe-1.txt
+7405cb39bd62b4730a7a9b03cc77a138d9e56966b0d7b2b2e61871b8e832c088  ./results/probe-2.txt
+0e5117c5a36d054d843a5571a44e4879626dfe61c1a6c3016ac8dab4a6457610  ./results/unit-suites.txt
 f8ddef94eefea4ec2e02b63fb50968d443209a48d8fe9c6f66e9b8dfc4b13f25  ./shots/A1-example-reuse.png
 fc221317bc6c0043ff33e31667101bb46873b927152a6b6c74c1922faf653c40  ./shots/A3-report-signup.png
 633b1dbe33ea06e970ef4c7e612e67c76e81fd26ddc357591a0ba7e6974a7c18  ./shots/A5-draft-in-compositions.png
