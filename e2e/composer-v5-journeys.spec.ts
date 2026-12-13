@@ -131,7 +131,7 @@ test.describe("V5-1: what is in the list, and what each thing is", () => {
     // This screen holds a radio group: the dialog says why no composition is made from it, and Build stays open.
     await page.getByTestId("bw-make-composition").click();
     await expect(page.getByTestId("bw-convert-report")).toHaveAttribute("data-outcome", "refused", { timeout: 30_000 });
-    await expect(page.getByTestId("bw-convert-refused")).toContainText("wait for choice fields (C5c)");
+    await expect(page.getByTestId("bw-convert-refused")).toContainText("wait until compositions can hold a choice between options");
     await page.getByTestId("bw-convert-cancel").click();
     await expect(page.getByTestId("nav-build")).toHaveAttribute("aria-current", "page");
   });

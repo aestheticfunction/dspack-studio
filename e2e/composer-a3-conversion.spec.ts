@@ -9,8 +9,8 @@
  * - 2   A shadcn/ui screen with a text field, a switch and two buttons (I1): no typed field, both controls listed as
  *       not sent, two actions.
  * - 3   A confirmation: nothing an agent can run comes from converting it; the draft's checks do not pass.
- * - 4   Refusals: shared ids (D1), a radio group, a screen the rules refuse now, and one built from a block, each with
- *       what to do instead, and none makes a draft or a record.
+ * - 4   Refusals: shared ids (D1), a radio group, a screen the rules refuse now, and one built from a block, each saying
+ *       why, offering what can be done instead only where there is something, and none makes a draft or a record.
  * - 5   An example is made the project's own screen first; the record keeps the copy's own source.
  * - 6   A draft kept from a Build, its answers scripted by the test, converts as any kept screen does.
  * - 7   Converting again offers the one already made, and another gets its own name.
@@ -140,7 +140,7 @@ test.describe("A3: a composition from a kept screen", () => {
     const authoring = page.getByTestId("bw-convert-authoring");
     await expect(authoring).toContainText("Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.");
     await expect(authoring).toContainText("Text fields limited to 120 characters by the conversion: “Your name” and “Email address”. Change the limit in Compositions.");
-    await expect(authoring).toContainText("No action sends what is typed yet. Choose what each action sends in Compositions.");
+    await expect(authoring).toContainText("No action sends what is typed in “Your name” and “Email address”. Choose what an action sends in Compositions, or leave them if they are not meant to be sent.");
     // Nothing says a field can be declared or a row bound today (A4 is not built).
     await expect(dialog(page)).not.toContainText(/bind it|bound to data|declare a data field/i);
     const approval = page.getByTestId("bw-convert-approval");
@@ -272,8 +272,13 @@ test.describe("A3: a composition from a kept screen", () => {
     await expect(page.getByTestId("bw-convert-authoring")).toContainText(/A confirmation without an id: “[^”]+”\. Give it an id in Compositions, then declare its action\./);
     await expect(page.getByTestId("bw-convert-authoring")).toContainText("A button without an id: “Cancel”. Give it an id in Compositions, then declare its action.");
     const approval = page.getByTestId("bw-convert-approval");
-    await expect(approval).toContainText("Its checks cannot pass, so it cannot be approved, until every part that sends an action is declared.");
-    await expect(approval).toContainText(/Nothing can run the confirmation “[^”]+” until it is declared\. Once it is, agents cannot run it until its confirmation step is reviewed\./);
+    await expect(approval.getByRole("heading")).toHaveText("Checks and approval");
+    await expect(approval).toContainText("Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.");
+    // What agents may run is said apart from checks and approval (the review's N2).
+    const agents = page.getByTestId("bw-convert-agents");
+    await expect(agents.getByRole("heading")).toHaveText("When agents use it");
+    await expect(agents).toContainText(/Nothing can run the confirmation “[^”]+” until it is declared\. Once it is, agents cannot run it until its confirmation step is reviewed\./);
+    await expect(approval).not.toContainText("Nothing can run");
     await expect(page.getByTestId("bw-convert-checks")).toHaveAttribute("data-checks", "fail");
     // I1: the name typed to confirm is drawn, and said not to be sent; nothing says it is checked or required.
     await expect(page.getByTestId("bw-convert-not-sent")).toContainText("(text field): what is typed in it is not sent.");
@@ -293,7 +298,8 @@ test.describe("A3: a composition from a kept screen", () => {
     await expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
     await expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "pass");
     await expect(page.getByTestId("draft-approve")).toHaveCount(0);
-    await expect(page.getByTestId("conversion-approval")).toContainText("Its checks cannot pass, so it cannot be approved");
+    await expect(page.getByTestId("conversion-approval")).toContainText("Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.");
+    await expect(page.getByTestId("conversion-agents")).toContainText("Nothing can run the confirmation");
   });
 
   /* ------------------------------------------------ 4: refusals ------------------------------------------------ */
@@ -338,27 +344,34 @@ test.describe("A3: a composition from a kept screen", () => {
     const refused = page.getByTestId("bw-convert-refused");
     await expect(refused).toContainText(/Parts of this screen share the ids “[^”]+”/);
     await expect(refused).toContainText("A composition needs each id on one part only, so that an action or a typed field is found on exactly one.");
-    await expect(refused).toContainText("Open this screen. Nothing is renamed for you.");
+    await expect(refused).toContainText("shadcn/ui’s Tabs give each tab and its panel the same id by design, so Composer cannot make a composition from this screen as it stands.");
+    // Nothing offers to rename what no control here can rename, or to open the screen that is already open (the review's S4).
+    await expect(refused).not.toContainText(/rename|Open this screen/i);
     await expect(refused).toContainText("No draft was made, and the screen and its journeys are as they were.");
     await expect(page.getByTestId("bw-convert-make")).toHaveCount(0);
     await expect(page.getByTestId("bw-convert-cancel")).toHaveText("Close");
     expect(await new AxeBuilder({ page }).include('[data-testid="bw-convert"]').withTags(TAGS).analyze().then((r) => r.violations.map((v) => v.id))).toEqual([]);
-    await page.getByTestId("bw-convert-open-screen").click();
+    await expect(page.getByTestId("bw-convert-open-screen")).toHaveCount(0);
+    await expect(dialog(page).getByRole("button")).toHaveText(["Close"]);
+    await page.getByTestId("bw-convert-cancel").click();
     await expect(dialog(page)).toHaveCount(0);
     await expect(page.getByTestId("bw-screen-name")).toHaveText("Project panels");
+    await expect(page.getByTestId("bw-make-composition")).toBeFocused();
 
     // D1: two buttons under one id, both sending an action. The design system's rules pass; a composition's do not.
     await openScreen(page, "ex.kept-two-saves");
     await expect(page.getByTestId("bw-screen-refused")).toHaveCount(0);
     await openDialog(page, "refused");
     await expect(refused).toContainText("More than one part of this screen has the id “save”.");
+    await expect(refused).toContainText("Composer cannot make a composition from this screen as it stands.");
     await page.getByTestId("bw-convert-cancel").click();
 
-    // A radio group: no honest input semantics until choice fields.
+    // A radio group: no honest input semantics until compositions can hold a choice; no internal milestone is named.
     await openScreen(page, "ex.kept-notify");
     await openDialog(page, "refused");
-    await expect(refused).toContainText("This screen holds a radio group. A composition cannot say yet what choosing in one sends.");
-    await expect(refused).toContainText("Replace it in Build, or wait for choice fields (C5c).");
+    await expect(refused).toContainText("This screen holds a radio group. A composition cannot hold a choice between options yet, so it cannot say what choosing one sends.");
+    await expect(refused).toContainText("Replace it in Build, or wait until compositions can hold a choice between options.");
+    await expect(dialog(page)).not.toContainText(/C5c|C5\b/);
     await page.getByTestId("bw-convert-cancel").click();
 
     // A screen the design system refuses now: Reuse still explains it.
