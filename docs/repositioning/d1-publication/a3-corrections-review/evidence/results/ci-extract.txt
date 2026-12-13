@@ -1,0 +1,108 @@
+CI run 49121746858 (pull_request, head b6c665216ebfd2697826f60bd61492f2e624ba0d, attempt 1): success
+job protocol-p0: success
+job test: success
+job production-hosted-ai-off: skipped
+
+protocol-p0 job log (the job is continue-on-error, so its log is the evidence):
+  HEAD is now at 94a2597 Merge b6c665216ebfd2697826f60bd61492f2e624ba0d into afe90c16ce7262050c32153957435e099c4978ca
+  catalog-schema: controls ok; n/a 2, pass 2
+  spec-runner: controls ok; fail 65, pass 80
+  python-a2ui-core: controls ok; fail 17, n/a 8, pass 35
+  web-core: controls ok; pass 59
+  dart-a2ui-lint: controls ok; pass 6
+  mcp-transport: controls ok; pass 48
+    catalog-schema: controls ok; conformance: pass 2, n/a 2
+    spec-runner: controls ok; conformance: pass 66, fail 33; diagnostic: pass 14, fail 32
+    python-a2ui-core: controls ok; conformance: pass 35, fail 17, n/a 8
+    web-core: controls ok; conformance: pass 59
+    dart-a2ui-lint: controls ok; conformance: pass 4; diagnostic: pass 2
+    mcp-transport: controls ok; conformance: pass 48
+  since the historical baseline baseline.json: 99 rows changed
+  since the historical baseline baseline.p1a.json: 64 rows changed
+  since the historical baseline baseline.p1b.json: 34 rows changed
+  baseline unchanged
+  s3-mcp: controls ok; n/a 1, pass 146
+  s3-a2ui: controls ok; pass 166
+  s3-agui: controls ok; pass 128
+  s3-mcp: controls ok (5); n/a 1, pass 146
+  s3-a2ui: controls ok (10); pass 166
+  s3-agui: controls ok (5); pass 128
+
+test job log:
+  HEAD is now at 94a2597 Merge b6c665216ebfd2697826f60bd61492f2e624ba0d into afe90c16ce7262050c32153957435e099c4978ca
+  ##[group]Run pnpm/action-setup@v4
+  ##[group]Run pnpm install --frozen-lockfile
+  ##[group]Run pnpm --filter @dspack-studio/contracts build:catalogs
+  ##[group]Run pnpm --filter @dspack-studio/contracts check:sync
+  ##[group]Run pnpm --filter @dspack-studio/contracts drift-check
+  ##[group]Run pnpm test
+  packages/a2ui-versions test:  Test Files  1 passed (1)
+  packages/a2ui-versions test:       Tests  2 passed (2)
+  packages/contracts test:  Test Files  1 passed (1)
+  packages/contracts test:       Tests  2 passed (2)
+  packages/agui-bridge test:  Test Files  3 passed (3)
+  packages/agui-bridge test:       Tests  10 passed (10)
+  packages/a2ui-ingest test:  Test Files  4 passed (4)
+  packages/a2ui-ingest test:       Tests  24 passed (24)
+  packages/composer-core test:  Test Files  53 passed (53)
+  packages/composer-core test:       Tests  1073 passed (1073)
+  apps/authority test: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+  packages/replay test:  Test Files  6 passed (6)
+  packages/replay test:       Tests  25 passed (25)
+  packages/wireframe-renderers test:  Test Files  1 passed (1)
+  packages/wireframe-renderers test:       Tests  11 passed (11)
+  packages/shadcn-renderers test:  Test Files  8 passed (8)
+  packages/shadcn-renderers test:       Tests  107 passed (107)
+  packages/worker-runtime test: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+  packages/worker-runtime test:  Test Files  1 passed (1)
+  packages/worker-runtime test:       Tests  19 passed (19)
+  packages/block-bench test:  Test Files  20 passed (20)
+  packages/block-bench test:       Tests  305 passed (305)
+  apps/authority test:  Test Files  41 passed (41)
+  apps/authority test:       Tests  421 passed | 3 skipped (424)
+  packages/scenarios test:  Test Files  1 passed (1)
+  packages/scenarios test:       Tests  5 passed (5)
+  apps/composer-runner test: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+  packages/shadcn-form-renderers test:  Test Files  5 passed (5)
+  packages/shadcn-form-renderers test:       Tests  37 passed (37)
+  apps/composer-runner test:  Test Files  4 passed (4)
+  apps/composer-runner test:       Tests  35 passed (35)
+  apps/web test:  Test Files  1 passed (1)
+  apps/web test:       Tests  6 passed (6)
+  apps/agent test:  Test Files  4 passed (4)
+  apps/agent test:       Tests  66 passed (66)
+  apps/composer test:  Test Files  89 passed (89)
+  apps/composer test:       Tests  1422 passed (1422)
+  ##[group]Run pnpm -r typecheck
+  apps/authority typecheck: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+  packages/worker-runtime typecheck: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+  apps/composer-runner typecheck: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+  ##[group]Run pnpm --filter web build
+  ##[group]Run pnpm exec playwright install --with-deps chromium
+  ##[group]Run S3_INTEROP=1 pnpm --filter authority test test/s3-interop.test.ts
+  prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+   Test Files  1 passed (1)
+        Tests  4 passed (4)
+  ##[group]Run pnpm exec playwright test
+    4 skipped
+    109 passed (1.4m)
+  ##[group]Run pnpm --filter composer build
+  check-default-artifact: 30 files clean of 104 markers
+  ##[group]Run pnpm exec playwright test --config playwright.composer-smoke.config.ts
+    120 passed (1.4m)
+  ##[group]Run pnpm exec playwright test --config playwright.composer-agent.config.ts
+    90 passed (2.5m)
+  ##[group]Run pnpm --filter composer build:experimental
+  ##[group]Run pnpm exec playwright test --config playwright.composer-experimental.config.ts
+    5 skipped
+    855 passed (19.8m)
+  ##[group]Run pnpm --filter composer build:local
+  ##[group]Run node apps/composer/scripts/check-experimental-deploy.mjs --local-artifact
+  check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+  ##[group]Run pnpm exec playwright test --config playwright.composer-local.config.ts
+  [WebServer] prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+    59 passed (3.2m)
+  ##[group]Run pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts
+    10 passed (54.0s)
+
+Flaky or retried in the experimental suite: none (the Playwright summary has no "flaky" line; the config sets retries: 0)

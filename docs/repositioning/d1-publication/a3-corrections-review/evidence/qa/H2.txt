@@ -1,0 +1,12 @@
+H2 tabs refusal: Why it can’t be made ⏎ Parts of this screen share the ids “overview”, “activity” and “access”. A composition needs each id on one part only, so that an action or a typed field is found on exactly one. shadcn/ui’s Tabs give each tab and its panel the same id by design, so Composer cannot make a composition from this screen as it stands. ⏎ No draft was made, and the screen and its journeys are as they were.
+H2 tabs buttons: ["Close"] | open-screen button count=0 | C5c present=false
+H2 tabs focus on open: BUTTON:bw-convert-cancel:Close
+H2 tabs Tab x4: ["BODY::Skip to content\n.ab-leave { position: fi","BUTTON:bw-convert-cancel:Close","BODY::Skip to content\n.ab-leave { position: fi","BUTTON:bw-convert-cancel:Close"]
+H2 tabs after Escape focus: BUTTON:bw-make-composition:Make a composition from this screen… | storage unchanged=true
+H2 radio refusal: Why it can’t be made ⏎ This screen holds a radio group. A composition cannot hold a choice between options yet, so it cannot say what choosing one sends. Replace it in Build, or wait until compositions can hold a choice between options. ⏎ No draft was made, and the screen and its journeys are as they were.
+H2 radio buttons: ["Close"] | open-screen button count=0 | C5c present=false
+H2 radio focus on open: BUTTON:bw-convert-cancel:Close
+H2 radio Tab x4: ["BODY::Skip to content\n.ab-leave { position: fi","BUTTON:bw-convert-cancel:Close","BODY::Skip to content\n.ab-leave { position: fi","BUTTON:bw-convert-cancel:Close"]
+H2 radio after Escape focus: BUTTON:bw-make-composition:Make a composition from this screen… | storage unchanged=true
+H2 phone tabs refusal: dialog={"x":17,"y":181.796875,"width":356,"height":480.390625} close={"x":34,"y":599.1875,"width":322,"height":44} sideways scroll=false
+H2 phone Enter on Close: dialog visible=false focus=BUTTON:bw-make-composition:Make a composition from this screen…
