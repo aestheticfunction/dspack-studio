@@ -63,6 +63,8 @@ import { bindingFor, checkVersion, definitionIssues, governorFor, hostFor, loadL
 import { authorityDatabase, contextKey, SAMPLE_CONTEXT, scopedStore, type WorkspaceContext } from "./context";
 import { A2UI_VERSION_KEY, conversionNeeds, conversionOf } from "./conversion";
 import { CONVERSION_PANEL_CSS, ConversionDetails } from "./conversion-panel";
+import { DATA_FIELDS_CSS, DataFieldsEditor, type DataEdit } from "./data-fields-panel";
+import { fieldLabel } from "./data-fields";
 import { skipSentence } from "./sample-world";
 import { approveVersion, createDraft, discardDraftVersion, editDraft, plainDataReason, promoteBlockDraft } from "./authoring";
 import { AcceptedList, BlockList, mapEdit, PromotionDetails, removeEdit } from "./promotion-panel";
@@ -86,7 +88,7 @@ import { applyContent, applyInsert, assignId as assignElementId, contentProblem,
 import { blankComposition, createComposition, drawnBy } from "./new-composition";
 import { FromBlockEmpty, NewCompositionDialog } from "./new-composition-form";
 import { CompositionGallery } from "./gallery-view";
-import { promotionIssues, transitionIssues, uniqueId, type Position } from "@dspack-studio/composer-core/compositions";
+import { promotionIssues, repeatElement, transitionIssues, uniqueId, type Position } from "@dspack-studio/composer-core/compositions";
 import { definitionDifferences, RULE_LEADS, SAMPLE_NAMES, VERSION_CHANGES } from "./presentation";
 import { browserStore, DEFAULT_PREFS, KEYS, readRecord, writeRecord, type LibraryPrefs, type ReadResult } from "./storage";
 import { actionDiagnostic } from "./action-diagnostic";
@@ -1896,6 +1898,18 @@ export function LibraryWorkspace({
     setEditStatus({ text: `${said} The checks need to run again.`, tone: "ok", n: Date.now() });
     return null;
   };
+  /**
+   * A4: one data-field edit (declare, remove): tried on a copy first, so a refusal is said in place and nothing
+   * changes, then applied as one edit through editDraft. Not an undo step: undo covers elements and what they do.
+   */
+  const runData: DataEdit = async (op) => {
+    const current = latestDraft();
+    if (!current || current.status !== "draft") return "Only a draft can be edited.";
+    const dry = op(structuredClone(current));
+    if (!dry.ok) return `${sentence(dry.reason)}.`;
+    const refused = await applyEdit((d) => void op(d));
+    return refused ? plainTemplateIssue(refused) : null;
+  };
   const contract = governor.contract as Json;
   const palette = paletteFor(binding.referenceId);
   /** What the insert list and its messages call a component: the Astryx names as before, the palette's own otherwise. */
@@ -1954,6 +1968,8 @@ export function LibraryWorkspace({
             setEditStatus({ text: `${label} changed. The checks need to run again.`, tone: "ok", n: Date.now() });
             return null;
           },
+          /** A4: draw the selected element once for each item of a declared list (composer-core repeatElement). */
+          repeat: (list: string) => runTemplate((d) => repeatElement(d, editState, selection.key, list), `Repeated for each item in ${fieldLabel(list)}.`),
           assignId: (id: string) => runTemplate((d) => assignElementId(d, editState, selection.key, id), `It now has the id ${id}.`),
           renameId: (to: string) => {
             const from = selection.key.startsWith("#") ? selection.key.slice(1) : null;
@@ -3113,16 +3129,24 @@ export function LibraryWorkspace({
             {definition.status === "draft" && (
               <p className="cl-dim cl-structure-note" data-testid="structure-note">To change, add, move or remove an element, or what a person types into it or what pressing it sends, select it on the canvas (Select) or in Structure.</p>
             )}
-            <Section title="Data it needs">
-              <ul className="cl-plain">
-                {[...definition.parameters, ...definition.data].map((p) => (
-                  <li key={String(p.name)}>
-                    <strong>{sentence(humanize(String(p.name)))}</strong>: {typeLabel(p as Json)}
-                    {(p as Json).required ? "" : ", optional"}
-                  </li>
-                ))}
-              </ul>
-            </Section>
+            {definition.status === "draft" ? (
+              <div id="cl-data-fields-section">
+                <Section title="Data fields">
+                  <DataFieldsEditor key={`${key}-data`} definition={definition} edit={runData} select={(k) => selectElement(k)} />
+                </Section>
+              </div>
+            ) : (
+              <Section title="Data it needs">
+                <ul className="cl-plain">
+                  {[...definition.parameters, ...definition.data].map((p) => (
+                    <li key={String(p.name)}>
+                      <strong>{sentence(humanize(String(p.name)))}</strong>: {typeLabel(p as Json)}
+                      {(p as Json).required ? "" : ", optional"}
+                    </li>
+                  ))}
+                </ul>
+              </Section>
+            )}
             <Section title="States">
               <div id="cl-states-section" />
               <StatesEditor
@@ -4182,6 +4206,7 @@ function Frame({ layout, mode, top, open, paired = false, dest, sample, widths, 
     >
       <style>{CSS}</style>
       <style>{CONVERSION_PANEL_CSS}</style>
+      <style>{DATA_FIELDS_CSS}</style>
       {CONNECTED_CSS ? <style>{CONNECTED_CSS}</style> : null}
       {AGENTS_CSS ? <style>{AGENTS_CSS}</style> : null}
       <div className="cl-body">{children}</div>

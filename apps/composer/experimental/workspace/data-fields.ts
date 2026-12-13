@@ -3,7 +3,7 @@
  * are composer-core's (data-fields.ts); this file names things: what each declared shape is called, the name a field
  * gets from what the designer calls it, where a field is read, and why one that is still read is not removed.
  */
-import { dataFieldKind, dataFieldUses, dataFieldWords, type CompositionDefinition, type DataFieldDeclaration, type DataFieldKind, type DataReference } from "@dspack-studio/composer-core/compositions";
+import { dataFieldKind, dataFieldNameProblem, dataFieldProblem, dataFieldSpec, dataFieldUses, dataFieldWords, dataValueIssues, type CompositionDefinition, type DataFieldDeclaration, type DataFieldKind, type DataReference } from "@dspack-studio/composer-core/compositions";
 
 type Json = Record<string, any>;
 
@@ -92,10 +92,60 @@ export function removalRefusal(c: CompositionDefinition, name: string): string |
   return `“${fieldLabel(name)}” is still used, so it was not removed. It is read by: ${places.join("; ")}. ${ways.join(". ")}. Then remove the field.`;
 }
 
-/** A blank declaration of each kind, with the schema's bounds the form starts from. */
-export const NEW_FIELD: Record<DataFieldKind, Omit<DataFieldDeclaration, "name">> = {
-  text: { kind: "text", required: true, maxLength: 80 },
-  number: { kind: "number", required: true, minimum: 0, maximum: 1000000 },
-  boolean: { kind: "boolean", required: true },
-  list: { kind: "list", maxItems: 20, items: [{ name: "name", kind: "text", maxLength: 80 }] },
-};
+/** What uses a field, each place once, with the element to select where there is one to point at. */
+export function usePlaces(c: CompositionDefinition, name: string): Array<{ words: string; key?: string }> {
+  const out: Array<{ words: string; key?: string }> = [];
+  for (const r of dataFieldUses(c, name)) {
+    const said = placeInWords(c, r);
+    if (out.some((o) => o.words === said)) continue;
+    const p = r.place;
+    // An id names the same element in every state; a place without one is pointed at only where there is one state.
+    const key = p.kind === "content" || p.kind === "repeat" || p.kind === "condition" ? (p.key.startsWith("#") || c.states.length === 1 ? p.key : undefined) : p.kind === "payload" || p.kind === "action-repeat" ? `#${p.node}` : undefined;
+    out.push({ words: said, ...(key ? { key } : {}) });
+  }
+  return out;
+}
+
+/** What a declared field holds, with its limits, as one line a designer reads. */
+export function fieldSummary(spec: unknown): string {
+  const s = spec as Json;
+  const optional = s.required ? "" : ", optional";
+  if (s.type === "string") return `Text, up to ${s.maxLength} characters${optional}`;
+  if (s.type === "integer") return `Number, ${s.minimum} to ${s.maximum}${optional}`;
+  if (s.type === "boolean") return `True or false${optional}`;
+  if (s.type === "array" && s.items?.type === "object") {
+    const fields = ((s.items.props ?? []) as Json[]).map((p) => `${fieldLabel(String(p.name))} (${p.type === "integer" ? "number" : p.type === "string" ? "text" : kindLabel(p).toLowerCase()})`);
+    return `List of items, up to ${s.maxItems}. Each item has: ${fields.join(", ")}`;
+  }
+  return `${kindLabel(s)}${optional}`;
+}
+
+const sentenceOf = (s: string) => `${s.charAt(0).toUpperCase()}${s.slice(1)}${/[.!?]$/.test(s) ? "" : "."}`;
+
+/**
+ * Why a declaration cannot be added, in a designer's words; null when it can. The rules are the schema's and the
+ * validation's own (composer-core data-fields.ts): this says them by the name the designer gave the field.
+ */
+export function declarationProblem(c: CompositionDefinition, label: string, d: DataFieldDeclaration, example: unknown, issue: (raw: string) => string): string | null {
+  if (!label.trim() || !d.name) return "Give the field a name: what you would call it, for example “Customer name”.";
+  if (c.data.some((p) => p.name === d.name)) return `This composition already has a data field called “${fieldLabel(d.name)}”. Give this one another name.`;
+  if (c.parameters.some((p) => p.name === d.name)) return `“${fieldLabel(d.name)}” is already a parameter of this composition. Give the field another name.`;
+  const nameProblem = dataFieldNameProblem(c, d.name);
+  if (nameProblem) return sentenceOf(nameProblem);
+  if (d.kind === "list") {
+    const items = d.items ?? [];
+    if (items.length === 0) return "A list’s items need at least one field, for example “Name”.";
+    if (items.some((i) => !i.name)) return "Give each item field a name, for example “Name”.";
+    const twice = items.find((i, k) => items.findIndex((x) => x.name === i.name) !== k);
+    if (twice) return `The list’s items have two fields called “${fieldLabel(twice.name)}”. Give one another name.`;
+  }
+  const problem = dataFieldProblem(c, d);
+  if (problem) return sentenceOf(problem);
+  const spec = dataFieldSpec(d);
+  if (spec.required && example === undefined && c.scenarios.length > 0) return `Give an example value. This field is always supplied, so ${c.scenarios.length === 1 ? "this composition’s example needs" : `each of this composition’s ${c.scenarios.length} examples needs`} one.`;
+  if (example !== undefined) {
+    const issues = dataValueIssues(c, spec, example);
+    if (issues.length > 0) return `The example value does not fit the field: ${issues.map(issue).join("; ")}.`;
+  }
+  return null;
+}

@@ -14,6 +14,8 @@ type Json = Record<string, any>;
 
 export interface ContentApi {
   set: (field: string, value: unknown, label: string) => Promise<string | null>;
+  /** A4: repeat this element for each item of a declared list. */
+  repeat?: (list: string) => Promise<string | null>;
   assignId: (id: string) => Promise<string | null>;
   renameId: (to: string) => Promise<string | null>;
 }

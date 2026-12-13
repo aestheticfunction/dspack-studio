@@ -71,6 +71,11 @@ export function ConversionDetails({
             </ul>
           </div>
         ))}
+      {(needs?.coverage ?? []).map((line) => (
+        <p key={line} className="cl-dim" data-testid="conversion-coverage">
+          {line}
+        </p>
+      ))}
     </div>
   );
 }
