@@ -89,7 +89,8 @@ export function ParametersEditor({ definition, edit }: { definition: Composition
     <Group title="Parameters">
       {definition.parameters.length === 0 ? (
         <p className="cl-dim" data-testid="no-parameters">
-          This composition declares no parameters: everything it shows comes from its data.
+          This composition declares no parameters.
+          {definition.data.length === 0 && " It declares no data fields either, so the text it shows is fixed in its template."}
         </p>
       ) : (
         <>

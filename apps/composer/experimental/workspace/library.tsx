@@ -56,12 +56,12 @@ import {
   type Scenario,
   type ShowResult,
 } from "@dspack-studio/composer-core/compositions";
-import { canvasScopeFor, registryFor } from "./registries";
+import { canvasScopeFor, registryFor, wireframedNames } from "./registries";
 import { ShownNoteText, shownSentence, useShownPress } from "./shown-note";
 import type { ShownPress } from "@dspack-studio/shadcn-form-renderers";
 import { bindingFor, checkVersion, definitionIssues, governorFor, hostFor, loadLibrary, promotableBlocks, promotionBlockers, promotionOf, type LoadedLibrary, type VersionCheck } from "./runtime";
 import { authorityDatabase, contextKey, SAMPLE_CONTEXT, scopedStore, type WorkspaceContext } from "./context";
-import { A2UI_VERSION_KEY, conversionOf } from "./conversion";
+import { A2UI_VERSION_KEY, conversionNeeds, conversionOf } from "./conversion";
 import { CONVERSION_PANEL_CSS, ConversionDetails } from "./conversion-panel";
 import { skipSentence } from "./sample-world";
 import { approveVersion, createDraft, discardDraftVersion, editDraft, plainDataReason, promoteBlockDraft } from "./authoring";
@@ -3676,6 +3676,8 @@ export function LibraryWorkspace({
           a2uiVersion={a2uiVersion}
           otherApprovals={definition.status === "approved" ? protocolsOf(definition).filter((line) => line !== a2uiVersion) : []}
           consequential={definition.actions.some((a) => a.consequential)}
+          // A3 (the review's N1): a draft made from a screen whose report still lists something to author. Said, never a gate.
+          authoringLeft={approving.kind === "draft" && !!conversion && (conversionNeeds(governor, definition, new Set(wireframedNames(binding.referenceId, governor.catalog(governor.messageVersion))))?.authoring.length ?? 0) > 0}
           busy={approving.busy}
           approve={() => void confirmApprove()}
           cancel={closeApprove}
@@ -4014,7 +4016,7 @@ function DiscardDialog({ version: v, packaged, discard, cancel }: { version: num
   );
 }
 
-function ApproveDialog({ kind, version: v, approvedVersion, a2uiVersion, otherApprovals, consequential, busy, approve, cancel, isSample }: { kind: "draft" | "protocol"; version: number; approvedVersion: number | undefined; a2uiVersion: string; otherApprovals: string[]; consequential: boolean; busy: boolean; approve: () => void; cancel: () => void; isSample: boolean }) {
+function ApproveDialog({ kind, version: v, approvedVersion, a2uiVersion, otherApprovals, consequential, authoringLeft, busy, approve, cancel, isSample }: { kind: "draft" | "protocol"; version: number; approvedVersion: number | undefined; a2uiVersion: string; otherApprovals: string[]; consequential: boolean; authoringLeft: boolean; busy: boolean; approve: () => void; cancel: () => void; isSample: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -4056,6 +4058,9 @@ function ApproveDialog({ kind, version: v, approvedVersion, a2uiVersion, otherAp
         {/* Condition 4: a project has no Playground; its approval is a decision kept in this browser for the project. */}
         {isSample ? <li>It lets the Playground use v{v}. Nothing is published, and no agent outside this page gets anything.</li> : <li>It stays in this browser, for this project. Nothing is published, and no agent gets anything.</li>}
         {consequential && <li>This screen commits something. This approval does not cover a review of its confirmation step.</li>}
+        {authoringLeft && (
+          <li data-testid="approve-authoring-left">Passing checks does not mean every intended interaction is complete. Approval does not resolve the remaining authoring items or establish suitability for an agent task.</li>
+        )}
       </ul>
       <div className="cl-bar__actions">
         <button className="cl-tool cl-tool--primary" onClick={approve} disabled={busy} aria-disabled={busy || undefined} data-testid="approve-confirm-button">
