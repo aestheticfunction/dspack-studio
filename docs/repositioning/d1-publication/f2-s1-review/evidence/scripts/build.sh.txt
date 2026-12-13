@@ -1,0 +1,9 @@
+#!/bin/bash
+# Installs and builds the default and experimental Composer artifacts at the revised head (c) and the accepted head (p).
+for t in c p; do
+  cd <scratch>/$t
+  (pnpm install --frozen-lockfile > <scratch>/logs/$t-install.log 2>&1; echo "$t install $?" >> <scratch>/logs/builds.status)
+  (pnpm --filter composer build > <scratch>/logs/$t-build-default.log 2>&1; echo "$t default $?" >> <scratch>/logs/builds.status)
+  (pnpm --filter composer build:experimental > <scratch>/logs/$t-build-exp.log 2>&1; echo "$t experimental $?" >> <scratch>/logs/builds.status)
+done
+echo done >> <scratch>/logs/builds.status

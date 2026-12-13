@@ -1,0 +1,162 @@
+{
+ "tag": "accepted",
+ "walk": {
+  "390": {
+   "atRest": {
+    "inert": false,
+    "frame": {
+     "client": 356,
+     "scroll": 443,
+     "overflow": 87,
+     "left": 0
+    },
+    "dialogWidth": 382.9,
+    "page": 0,
+    "textsCut": [
+     {
+      "text": "Deleting a project removes its environme",
+      "cutLeft": 0,
+      "cutRight": 60.7
+     },
+     {
+      "text": "3 environments, 412 deploys, and 18 GB o",
+      "cutLeft": 0,
+      "cutRight": 12.5
+     },
+     {
+      "text": "3 environments, 412 deploys, and 18 GB o",
+      "cutLeft": 0,
+      "cutRight": 36.1
+     },
+     {
+      "text": "The name must match exactly, including c",
+      "cutLeft": 0,
+      "cutRight": 39
+     },
+     {
+      "text": "The project, its three environments, and",
+      "cutLeft": 0,
+      "cutRight": 7.2
+     },
+     {
+      "text": "The project, its three environments, and",
+      "cutLeft": 0,
+      "cutRight": 35.1
+     },
+     {
+      "text": "Delete project and all data",
+      "cutLeft": 0,
+      "cutRight": 19.9
+     }
+    ],
+    "buttons": [
+     {
+      "name": "Cancel",
+      "x": 52,
+      "y": 627.3,
+      "w": 382.9,
+      "h": 36,
+      "cut": 60.9,
+      "ringCut": 64.9,
+      "inDialog": false
+     },
+     {
+      "name": "Delete project",
+      "x": 52,
+      "y": 675.3,
+      "w": 382.9,
+      "h": 36,
+      "cut": 60.9,
+      "ringCut": 64.9,
+      "inDialog": false
+     },
+     {
+      "name": "Keep project",
+      "x": 77,
+      "y": 872.3,
+      "w": 118.8,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": true
+     },
+     {
+      "name": "Delete project and all data",
+      "x": 203.8,
+      "y": 872.3,
+      "w": 206.1,
+      "h": 36,
+      "cut": 35.9,
+      "ringCut": 39.9,
+      "inDialog": true
+     }
+    ]
+   },
+   "stops": [
+    {
+     "tag": "div",
+     "text": "Danger zoneDeleting a project ",
+     "inFrame": true,
+     "dialog": false,
+     "ring": true,
+     "cut": null,
+     "ringCut": null,
+     "frameLeft": 0
+    },
+    {
+     "tag": "input",
+     "text": "",
+     "inFrame": true,
+     "dialog": false,
+     "ring": true,
+     "cut": null,
+     "ringCut": null,
+     "frameLeft": 31
+    },
+    {
+     "tag": "button",
+     "text": "Cancel",
+     "inFrame": true,
+     "dialog": false,
+     "ring": true,
+     "cut": 29.9,
+     "ringCut": 33.9,
+     "frameLeft": 31
+    },
+    {
+     "tag": "button",
+     "text": "Delete project",
+     "inFrame": true,
+     "dialog": false,
+     "ring": true,
+     "cut": 29.9,
+     "ringCut": 33.9,
+     "frameLeft": 31
+    },
+    {
+     "tag": "button",
+     "text": "Keep project",
+     "inFrame": true,
+     "dialog": true,
+     "ring": true,
+     "cut": 0,
+     "ringCut": 0,
+     "frameLeft": 31
+    },
+    {
+     "tag": "button",
+     "text": "Delete project and all data",
+     "inFrame": true,
+     "dialog": true,
+     "ring": true,
+     "cut": 0,
+     "ringCut": 0,
+     "frameLeft": 41
+    }
+   ],
+   "before": "← Previous Step 1 of 2 Next → Start over",
+   "afterCancel": "← Previous Step 1 of 2 Next → Start over",
+   "afterConfirm": "← Previous Step 2 of 2 Finish the journey Start over"
+  }
+ }
+}

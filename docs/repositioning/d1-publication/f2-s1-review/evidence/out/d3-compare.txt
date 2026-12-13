@@ -1,0 +1,42 @@
+Default build, Preview (probe D3 from the F2 review, rerun unchanged). accepted d736c06 (review evidence) vs revised f2f2532
+
+1440-light ex.delete-account-confirmation: geometry identical; paint identical; canvas overflow 0 -> 0
+1440-light ex.delete-project-confirmation: geometry identical; paint identical; canvas overflow 0 -> 0
+1440-light ex.r25-undeclared: geometry identical; paint identical; canvas overflow 0 -> 0
+1440-light ex.r25-declared: geometry identical; paint identical; canvas overflow 0 -> 0
+1440-light ex.r25-link-confirm: geometry identical; paint identical; canvas overflow 0 -> 0
+1440-light ex.r25-long: geometry differs; paint differs; canvas overflow 0 -> 0
+   accepted: Cancel 240,984.8 960x36 cut 0/0 | Delete project 240,1032.8 960x36 cut 0/0 | Keep the workspace and everything in it exactly as it is tod* -292.3,1209.8 442.1x36 cut 292.3/0 | Permanently delete this workspace, every project in it and a* 157.8,1209.8 569.2x36 cut 0/0
+   revised:  Cancel 240,984.8 960x36 cut 0/0 | Delete project 240,1032.8 960x36 cut 0/0 | Keep the workspace and everything in it exactly as it is tod* 284.9,1209.8 442.1x36 cut 0/0 | Permanently delete this workspace, every project in it and a* 157.8,1253.8 569.2x36 cut 0/0
+1440-light ex.invite-teammates-dialog: geometry identical; paint identical; canvas overflow 0 -> 0
+1440-light ex.r25-dialog: geometry identical; paint identical; canvas overflow 0 -> 0
+1440-light ex.r25-card: geometry identical; paint identical; canvas overflow 0 -> 0
+1440-dark ex.delete-account-confirmation: geometry identical; paint identical; canvas overflow 0 -> 0
+1440-dark ex.delete-project-confirmation: geometry identical; paint identical; canvas overflow 0 -> 0
+1440-dark ex.r25-undeclared: geometry identical; paint identical; canvas overflow 0 -> 0
+1440-dark ex.r25-declared: geometry identical; paint identical; canvas overflow 0 -> 0
+1440-dark ex.r25-link-confirm: geometry identical; paint identical; canvas overflow 0 -> 0
+1440-dark ex.r25-long: geometry differs; paint differs; canvas overflow 0 -> 0
+   accepted: Cancel 240,984.8 960x36 cut 0/0 | Delete project 240,1032.8 960x36 cut 0/0 | Keep the workspace and everything in it exactly as it is tod* -292.3,1209.8 442.1x36 cut 292.3/0 | Permanently delete this workspace, every project in it and a* 157.8,1209.8 569.2x36 cut 0/0
+   revised:  Cancel 240,984.8 960x36 cut 0/0 | Delete project 240,1032.8 960x36 cut 0/0 | Keep the workspace and everything in it exactly as it is tod* 284.9,1209.8 442.1x36 cut 0/0 | Permanently delete this workspace, every project in it and a* 157.8,1253.8 569.2x36 cut 0/0
+1440-dark ex.invite-teammates-dialog: geometry identical; paint identical; canvas overflow 0 -> 0
+1440-dark ex.r25-dialog: geometry identical; paint identical; canvas overflow 0 -> 0
+1440-dark ex.r25-card: geometry identical; paint identical; canvas overflow 0 -> 0
+390-light ex.delete-account-confirmation: geometry differs; paint differs; canvas overflow 0 -> 0
+390-light ex.delete-project-confirmation: geometry differs; paint differs; canvas overflow 105 -> 0
+390-light ex.r25-undeclared: geometry differs; paint differs; canvas overflow 11 -> 0
+390-light ex.r25-declared: geometry differs; paint identical; canvas overflow 0 -> 0
+390-light ex.r25-link-confirm: geometry differs; paint differs; canvas overflow 0 -> 0
+390-light ex.r25-long: geometry differs; paint differs; canvas overflow 234 -> 234
+390-light ex.invite-teammates-dialog: geometry identical; paint identical; canvas overflow 0 -> 0
+390-light ex.r25-dialog: geometry identical; paint identical; canvas overflow 0 -> 0
+390-light ex.r25-card: geometry identical; paint identical; canvas overflow 25 -> 25
+390-dark ex.delete-account-confirmation: geometry differs; paint differs; canvas overflow 0 -> 0
+390-dark ex.delete-project-confirmation: geometry differs; paint differs; canvas overflow 105 -> 0
+390-dark ex.r25-undeclared: geometry differs; paint differs; canvas overflow 11 -> 0
+390-dark ex.r25-declared: geometry differs; paint identical; canvas overflow 0 -> 0
+390-dark ex.r25-link-confirm: geometry differs; paint differs; canvas overflow 0 -> 0
+390-dark ex.r25-long: geometry differs; paint differs; canvas overflow 234 -> 234
+390-dark ex.invite-teammates-dialog: geometry identical; paint identical; canvas overflow 0 -> 0
+390-dark ex.r25-dialog: geometry identical; paint identical; canvas overflow 0 -> 0
+390-dark ex.r25-card: geometry identical; paint identical; canvas overflow 25 -> 25
