@@ -1,0 +1,3 @@
+import { defineConfig } from "@playwright/test";
+import base from "./playwright.composer-experimental.config";
+export default defineConfig({ ...base, retries: 0, use: { ...base.use, launchOptions: { executablePath: "/opt/pw-browsers/chromium" } } });

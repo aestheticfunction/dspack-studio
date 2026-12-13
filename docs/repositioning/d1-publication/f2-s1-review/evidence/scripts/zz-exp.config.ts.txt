@@ -1,0 +1,11 @@
+import { defineConfig } from "@playwright/test";
+import base from "./playwright.composer-experimental.config";
+export default defineConfig({
+  ...base,
+  retries: 0,
+  workers: 2,
+  use: { ...base.use, deviceScaleFactor: 2, launchOptions: { executablePath: "/opt/pw-browsers/chromium" } },
+  projects: [
+    { name: "r26-0.9.1", testDir: "e2e/zz-r26", testMatch: [process.env.R26_MATCH ?? "q*.spec.ts"] },
+  ],
+});

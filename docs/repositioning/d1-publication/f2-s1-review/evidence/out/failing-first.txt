@@ -1,0 +1,45 @@
+# Failing first: the revised head's S1 tests (fit.ts and both F2 specs copied from f2f2532) against the accepted head d736c06's builds
+== ff-default
+  ✘  1 [composer-product] › e2e/composer-f2-buttons.spec.ts:474:3 › S1, 360px: each shipped confirmation and the invitation dialog fit Preview's canvas, with every word, both actions and their rings in view (949ms)
+  ✘  2 [composer-product] › e2e/composer-f2-buttons.spec.ts:474:3 › S1, 390px: each shipped confirmation and the invitation dialog fit Preview's canvas, with every word, both actions and their rings in view (913ms)
+  ✓  3 [composer-product] › e2e/composer-f2-buttons.spec.ts:474:3 › S1, 768px: each shipped confirmation and the invitation dialog fit Preview's canvas, with every word, both actions and their rings in view (1.1s)
+  ✓  4 [composer-product] › e2e/composer-f2-buttons.spec.ts:507:1 › S1, 1440px: the desktop dialog is unchanged, its two actions side by side at the right of one row (887ms)
+  ✘  5 [composer-product] › e2e/composer-f2-buttons.spec.ts:523:1 › S1: in a wide window, a narrow drawing still fits: the footer follows the dialog's own width, not the window's (910ms)
+  ✘  6 [composer-product] › e2e/composer-f2-buttons.spec.ts:564:1 › S1: longer action labels at 390px take a line each rather than widening the dialog (858ms)
+  ✘  7 [composer-product] › e2e/composer-f2-buttons.spec.ts:574:1 › S1: a label longer than the phone-width dialog can hold widens it to that label only, never to the row (850ms)
+    - Expected  -  1
+    - Array []
+    - Expected  -  1
+    - Array []
+  5 failed
+  2 passed (9.6s)
+== ff-exp
+  ✘  1 [composer-experimental] › e2e/composer-f2-buttons-experimental.spec.ts:118:5 › S1: the project-deletion confirmation at phone width › Build at 360px: in Edit every word and both actions are in view; in Walk through Tab brings each action into view with its ring (2.1s)
+  -  2 [composer-experimental-a2ui-1.0] › e2e/composer-f2-buttons-experimental.spec.ts:118:5 › S1: the project-deletion confirmation at phone width › Build at 360px: in Edit every word and both actions are in view; in Walk through Tab brings each action into view with its ring
+  -  4 [composer-experimental-a2ui-1.0] › e2e/composer-f2-buttons-experimental.spec.ts:118:5 › S1: the project-deletion confirmation at phone width › Build at 390px: in Edit every word and both actions are in view; in Walk through Tab brings each action into view with its ring
+  ✘  3 [composer-experimental] › e2e/composer-f2-buttons-experimental.spec.ts:118:5 › S1: the project-deletion confirmation at phone width › Build at 390px: in Edit every word and both actions are in view; in Walk through Tab brings each action into view with its ring (2.2s)
+  ✘  5 [composer-experimental-a2ui-1.0] › e2e/composer-f2-buttons-experimental.spec.ts:152:3 › S1: the project-deletion confirmation at phone width › the reference corpus at 390px, at this A2UI version: the project-deletion confirmation fits (1.8s)
+  ✘  6 [composer-experimental] › e2e/composer-f2-buttons-experimental.spec.ts:152:3 › S1: the project-deletion confirmation at phone width › the reference corpus at 390px, at this A2UI version: the project-deletion confirmation fits (1.7s)
+    - Expected  -  1
+    - Array []
+    - Expected  -  1
+    - Array []
+    - Expected  -  1
+    - Array []
+    - Expected  -  1
+    - Array []
+  4 failed
+  2 skipped
+== why Build Edit at 360 fails on d736c06 (first cut entries)
+    Error: Edit at 360px
+    +     "what": "text \"Deleting a project removes its environme\"",
+    +     "what": "text \"3 environments, 412 deploys, and 18 GB o\"",
+    +     "what": "text \"3 environments, 412 deploys, and 18 GB o\"",
+    +     "what": "text \"The name must match exactly, including c\"",
+    +     "what": "text \"The project, its three environments, and\"",
+    +     "what": "text \"The project, its three environments, and\"",
+    +     "what": "text \"Delete project and all data\"",
+    +     "what": "button \"Cancel\"",
+    +     "what": "button \"Delete project\"",
+    +     "what": "button \"Delete project and all data\"",
+    Error: Edit at 390px

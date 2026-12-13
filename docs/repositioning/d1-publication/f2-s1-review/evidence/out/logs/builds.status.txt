@@ -1,0 +1,7 @@
+c install 0
+c default 0
+c experimental 0
+p install 0
+p default 0
+p experimental 0
+done

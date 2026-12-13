@@ -1,0 +1,116 @@
+{
+ "tag": "revised",
+ "walk": {
+  "390": {
+   "atRest": {
+    "inert": false,
+    "frame": {
+     "client": 356,
+     "scroll": 356,
+     "overflow": 0,
+     "left": 0
+    },
+    "dialogWidth": 286,
+    "page": 0,
+    "textsCut": [],
+    "buttons": [
+     {
+      "name": "Cancel",
+      "x": 52,
+      "y": 704,
+      "w": 286,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "Delete project",
+      "x": 52,
+      "y": 752,
+      "w": 286,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": false
+     },
+     {
+      "name": "Keep project",
+      "x": 194.2,
+      "y": 997,
+      "w": 118.8,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": true
+     },
+     {
+      "name": "Delete project and all data",
+      "x": 106.9,
+      "y": 1041,
+      "w": 206.1,
+      "h": 36,
+      "cut": 0,
+      "ringCut": 0,
+      "inDialog": true
+     }
+    ]
+   },
+   "stops": [
+    {
+     "tag": "input",
+     "text": "",
+     "inFrame": true,
+     "dialog": false,
+     "ring": true,
+     "cut": null,
+     "ringCut": null,
+     "frameLeft": 0
+    },
+    {
+     "tag": "button",
+     "text": "Cancel",
+     "inFrame": true,
+     "dialog": false,
+     "ring": true,
+     "cut": 0,
+     "ringCut": 0,
+     "frameLeft": 0
+    },
+    {
+     "tag": "button",
+     "text": "Delete project",
+     "inFrame": true,
+     "dialog": false,
+     "ring": true,
+     "cut": 0,
+     "ringCut": 0,
+     "frameLeft": 0
+    },
+    {
+     "tag": "button",
+     "text": "Keep project",
+     "inFrame": true,
+     "dialog": true,
+     "ring": true,
+     "cut": 0,
+     "ringCut": 0,
+     "frameLeft": 0
+    },
+    {
+     "tag": "button",
+     "text": "Delete project and all data",
+     "inFrame": true,
+     "dialog": true,
+     "ring": true,
+     "cut": 0,
+     "ringCut": 0,
+     "frameLeft": 0
+    }
+   ],
+   "before": "← Previous Step 1 of 2 Next → Start over",
+   "afterCancel": "← Previous Step 1 of 2 Next → Start over",
+   "afterConfirm": "← Previous Step 2 of 2 Finish the journey Start over"
+  }
+ }
+}
