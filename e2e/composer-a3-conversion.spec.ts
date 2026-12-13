@@ -533,7 +533,8 @@ test.describe("A3: a composition from a kept screen", () => {
     expect(await storedFlows(page, id)).toEqual(SIGNUP_FLOW());
 
     // The screen changes in Build: the composition is exactly as it was, and says the screen has changed since.
-    const changed = SIGNUP();
+    // A copy: SIGNUP() shares the packaged example's surface, which other tests in this worker read (stubModel).
+    const changed = structuredClone(SIGNUP());
     (changed.surface as Json).root.children[0].text = "Join the waiting list";
     await page.evaluate(([key, value]) => localStorage.setItem(key!, value!), [`composer.project.examples.${id}`, JSON.stringify([changed])]);
     await page.reload();
