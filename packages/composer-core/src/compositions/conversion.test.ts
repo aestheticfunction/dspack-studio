@@ -485,3 +485,83 @@ describe("the same words for a draft as it stands later (its Inspector in Compos
     expect(later.authoring.some((l) => l.startsWith("Every text is fixed"))).toBe(false);
   });
 });
+
+/**
+ * The independent review's corrections (docs/repositioning/d1-publication/a3-review/REVIEW.md, section 12), as the
+ * owner disposed of them: S2 (typed fields named one by one), S4 (refusals that say what is so, with no step that is
+ * not one, and no internal names), N2 (one wording for checks and approval, another for what agents may run).
+ */
+describe("the review's corrections: what the dialog says", () => {
+  const CHECKS_FAIL = "Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.";
+  const everyWord = (w: { reason: string; offer: string | null }) => `${w.reason} ${w.offer ?? ""}`;
+
+  it("S2: each typed field no action sends is named, at conversion as later", () => {
+    const w = conversionWords(made(convertScreen(example(astryx, "ex.signup-basic"), facts(astryx, { sends: SENDS["ex.signup-basic"] }))).report);
+    expect(w.authoring).toContain("No action sends what is typed in “Your name” and “Email address”. Choose what an action sends in Compositions, or leave them if they are not meant to be sent.");
+    expect(w.authoring.some((l) => l.startsWith("No action sends what is typed yet"))).toBe(false);
+  });
+
+  it("S4: a radio group's refusal names no internal milestone and says plainly what a composition cannot hold yet", () => {
+    const r = refused(convertScreen(example(shadcn, "ex.notification-preferences"), facts(shadcn, { sends: [button("restore_defaults")] })));
+    const w = conversionRefusalWords(r[0]!, "shadcn/ui");
+    expect(everyWord(w)).not.toMatch(/C5c|C5/);
+    expect(w.reason).toBe("This screen holds a radio group. A composition cannot hold a choice between options yet, so it cannot say what choosing one sends.");
+    expect(w.offer).toBe("Replace it in Build, or wait until compositions can hold a choice between options.");
+    expect(w.way).toBeNull();
+  });
+
+  it("S4: the Tabs screen says the design system shares the ids by design, and that it cannot be converted as it stands; nothing to rename is offered", () => {
+    const r = refused(convertScreen(example(shadcn, "ex.project-workspace-panels"), facts(shadcn)));
+    expect(r).toEqual([{ kind: "shared-ids", ids: ["overview", "activity", "access"], emittedAlike: [], tabs: true }]);
+    const w = conversionRefusalWords(r[0]!, "shadcn/ui");
+    expect(w.reason).toBe("Parts of this screen share the ids “overview”, “activity” and “access”. A composition needs each id on one part only, so that an action or a typed field is found on exactly one. shadcn/ui’s Tabs give each tab and its panel the same id by design, so Composer cannot make a composition from this screen as it stands.");
+    expect(w.offer).toBeNull();
+    expect(w.way).toBeNull();
+    expect(everyWord(w)).not.toMatch(/Open this screen|renamed for you/);
+  });
+
+  it("S4: shared ids outside Tabs say only that the screen cannot be converted as it stands", () => {
+    const root = { component: "card", children: [{ component: "button", id: "save", props: { label: "Save" } }, { component: "button", id: "save", props: { label: "Save and close" } }] };
+    const r = refused(convertScreen(screen("astryx", root), facts(astryx, { sends: [button("save"), button("save_2")] })));
+    expect(r).toEqual([{ kind: "shared-ids", ids: ["save"], emittedAlike: [] }]);
+    const w = conversionRefusalWords(r[0]!, "Astryx");
+    expect(w.reason).toBe("More than one part of this screen has the id “save”. A composition needs each id on one part only, so that an action or a typed field is found on exactly one. Composer cannot make a composition from this screen as it stands.");
+    expect(w.offer).toBeNull();
+    expect(w.way).toBeNull();
+  });
+
+  it("S4: no refusal offers to open the screen the designer already has open; a block still offers “From a block”", () => {
+    const all = [
+      conversionRefusalWords({ kind: "rules", reason: "x", casualties: ["breadcrumb"] }, "shadcn/ui"),
+      conversionRefusalWords({ kind: "rules", reason: "x", casualties: [] }, "Astryx"),
+      conversionRefusalWords({ kind: "radio-group", count: 2 }, "shadcn/ui"),
+      conversionRefusalWords({ kind: "shared-ids", ids: ["a"], emittedAlike: [["b-c", "b_c"]] }, "Astryx"),
+      conversionRefusalWords({ kind: "undrawn", parts: ["Tabs"] }, "shadcn/ui"),
+    ];
+    for (const w of all) {
+      expect(everyWord(w)).not.toMatch(/Open this screen|C5c/);
+      expect(w.way).toBeNull();
+    }
+    const block = conversionRefusalWords({ kind: "block", block: { id: "auth-form", name: "Auth form" } }, "shadcn/ui");
+    expect(block.way).toBe("block");
+    expect(block.offer).toBe("Use “From a block”, which keeps them.");
+  });
+
+  it("N2: what stands before checks and approval is apart from what stands before agents can run an action", () => {
+    const root = { component: "card", children: [{ component: "button", id: "ask", props: { label: "Delete project" } }, { component: "alert-dialog", id: "confirm-delete", props: { title: "Delete this project?", description: "It cannot be undone.", actionLabel: "Delete project", cancelLabel: "Cancel" } }] };
+    const w = conversionWords(made(convertScreen(screen("astryx", root, { intent: "destructive-action" }), facts(astryx, { sends: [button("ask"), { component: "AlertDialog", action: "confirm_delete" }] }))).report);
+    expect(w.agents).toEqual(["Agents cannot run “Delete this project?” until its confirmation step is reviewed."]);
+    expect(w.approval.some((l) => /^Agents cannot run|^Nothing can run/.test(l))).toBe(false);
+    const undeclared = conversionWords(made(convertScreen(example(shadcn, "ex.delete-account-confirmation"), facts(shadcn, { sends: SENDS["ex.delete-account-confirmation"] }))).report);
+    expect(undeclared.agents).toContain("Nothing can run the confirmation “Delete account” until it is declared. Once it is, agents cannot run it until its confirmation step is reviewed.");
+    expect(undeclared.approval).toContain(CHECKS_FAIL);
+    expect(undeclared.approval.some((l) => /^Nothing can run/.test(l))).toBe(false);
+  });
+
+  it("N2 and N6: a password field's line speaks of what is typed while the composition is used, never of text already in the screen", () => {
+    const root = { component: "card", children: [{ component: "text-input", id: "secret", props: { label: "Password", type: "password" } }, { component: "button", id: "go", props: { label: "Sign in" } }] };
+    const w = conversionWords(made(convertScreen(screen("astryx", root), facts(astryx, { sends: [button("go")] }))).report);
+    expect(w.agents).toContain("“Password” is drawn as a password, so what a person types in it while the composition is in use is private: it is never recorded. Text already written into the screen is carried as it is.");
+    expect([...w.approval, ...w.authoring, ...w.carried].some((l) => /password/i.test(l))).toBe(false);
+  });
+});
