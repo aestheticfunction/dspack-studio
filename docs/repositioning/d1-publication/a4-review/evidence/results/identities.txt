@@ -1,0 +1,30 @@
+Second identity check, immediately before the verdict (2026-12-13, after the browser QA and probes).
+Source: GitHub REST API (gh api) and git fetch from origin. Everything matched the first check.
+
+PR #190 (aestheticfunction/dspack-studio)
+  state            open
+  draft            true
+  merged           false
+  mergeable        true
+  mergeable_state  clean
+  head.ref         claude/confident-babbage-5so4qr
+  head.sha         c9d4073f910fb13a3299f77beac3c3428a368535   (expected c9d4073f910fb13a3299f77beac3c3428a368535: same)
+  base.ref         main
+  base.sha         3f1bc85a5bfbb8a41fb76ad647c36c780fa6ad18   (expected 3f1bc85a5bfbb8a41fb76ad647c36c780fa6ad18: same)
+
+git fetch origin
+  origin/main                               3f1bc85a5bfbb8a41fb76ad647c36c780fa6ad18
+  origin/claude/confident-babbage-5so4qr    c9d4073f910fb13a3299f77beac3c3428a368535
+
+Workflow runs for head_sha c9d4073f...: exactly one
+  run 49161982038  event pull_request  attempt 1  status completed  conclusion success  updated 2026-12-13T21:29:46Z
+  jobs (all head_sha c9d4073f910fb13a3299f77beac3c3428a368535):
+    151232775944  protocol-p0               success
+    151232776189  test                      success
+    151232777539  production-hosted-ai-off  skipped   (push-to-main only; did not run for this candidate)
+
+Reviewer's candidate worktree: HEAD c9d4073f910fb13a3299f77beac3c3428a368535, no tracked changes
+(untracked only: the six reviewer probes, the QA spec and its Playwright config, build outputs).
+
+Emitter / generator: apps/composer/package.json ^0.10.0 / ^0.7.1, installed 0.10.0 / 0.7.1 (checked at the first
+identity check; no package.json or lockfile in the diff).

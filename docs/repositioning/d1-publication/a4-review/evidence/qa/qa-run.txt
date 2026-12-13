@@ -1,0 +1,7 @@
+
+Running 14 tests using 1 worker
+
+[1/14] [composer-experimental] › e2e/a4-review-qa.spec.ts:262:3 › A4 independent review QA › QA1: approval while a declaration form is open, then invalid, then approved
+[2/14] [composer-experimental] › e2e/a4-review-qa.spec.ts:312:3 › A4 independent review QA › QA1b: a declaration after checks pass: is approval still offered?
+[3/14] [composer-experimental] › e2e/a4-review-qa.spec.ts:324:3 › A4 independent review QA › QA2: removal refusal: focus, announcement and navigation
+[4/14] [composer-experimental] › e2e/a4-review-qa.spec.ts:342:3 › A4 independent review QA › QA3: repeat, reload, and stopping the repeat without losing the row

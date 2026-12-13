@@ -1,0 +1,48 @@
+== composer-core data-fields.test.ts @2cc8df3: 21 failed of 21
+- failed | declaring a data field > each supported type is written as the schema's own value spec, and the document parser and loader accept it | ABSENCE (stub throws "A4: not implemented")
+- failed | declaring a data field > the example value is written to every example in the same operation, and every example then fits the definition | ABSENCE (stub throws "A4: not implemented")
+- failed | declaring a data field > a field every use must supply goes before the optional ones, as the schema requires; an optional one goes last | ABSENCE (stub throws "A4: not implemented")
+- failed | declaring a data field > an optional field may be declared without a value, and then no example changes | ABSENCE (stub throws "A4: not implemented")
+- failed | declaring a data field > a name the schema refuses is refused, and the draft is unchanged | ABSENCE (stub throws "A4: not implemented")
+- failed | declaring a data field > a second declaration of the same name is refused | ABSENCE (stub throws "A4: not implemented")
+- failed | declaring a data field > an example value that does not fit is refused by the validation every instance runs, and the draft is unchanged | ABSENCE (stub throws "A4: not implemented")
+- failed | declaring a data field > bounds the schema would refuse are refused before anything is written | ABSENCE (stub throws "A4: not implemented")
+- failed | declaring a data field > dataFieldSpec adds nothing to the value language: the Sample's own specs read back as the same kinds | ABSENCE (stub throws "A4: not implemented")
+- failed | what reads a field > finds every reference in every state: text, props, values nested in a prop, repeats, guards and what actions send | ABSENCE (stub throws "A4: not implemented")
+- failed | what reads a field > every reference of the packaged samples names something declared | ABSENCE (stub throws "A4: not implemented")
+- failed | what reads a field > a reference that names nothing declared is found, although the loader does not refuse it | ABSENCE (stub throws "A4: not implemented")
+- failed | what reads a field > an edit that leaves a new reference naming nothing is told apart from what the draft already had | ABSENCE (stub throws "A4: not implemented")
+- failed | removing a data field > a field something still reads is refused with what reads it, in any state or scope, and nothing changes | ABSENCE (stub throws "A4: not implemented")
+- failed | removing a data field > a field read only by an action's payload, only by a guard, or only by a condition is still in use | ABSENCE (stub throws "A4: not implemented")
+- failed | removing a data field > a field nothing reads is removed with its value in every example, and the result loads | ABSENCE (stub throws "A4: not implemented")
+- failed | removing a data field > only a data field is removed here: a parameter and an unknown name are refused | ABSENCE (stub throws "A4: not implemented")
+- failed | repeating an element for each item of a list > wraps the element, as it is, in the existing repeat; its item's fields come into scope; the rest of the | ABSENCE (stub throws "A4: not implemented")
+- failed | repeating an element for each item of a list > the repeated design passes the governed pipeline at both A2UI versions, with different lists | ABSENCE (stub throws "A4: not implemented")
+- failed | repeating an element for each item of a list > is refused, with nothing changed, where a repeat's existing rules could not hold | ABSENCE (stub throws "A4: not implemented")
+- failed | repeating an element for each item of a list > the item's name is never a declared name, and a list in use is not removed | ABSENCE (stub throws "A4: not implemented")
+== composer workspace data-fields.test.ts @2cc8df3: 25 failed of 25
+- failed | A3 to A4: a kept screen's fixed text bound to a declared data field > astryx, A2UI 0.9.1: declare, bind, and the example's value is what is drawn | BEHAVIOUR: AssertionError: expected 'Every text is fixed. Letting an agent…' to be 'Every text is fixed, as it was kept. …' // Object.is equality
+- failed | A3 to A4: a kept screen's fixed text bound to a declared data field > astryx, A2UI 1.0: declare, bind, and the example's value is what is drawn | BEHAVIOUR: AssertionError: expected 'Every text is fixed. Letting an agent…' to be 'Every text is fixed, as it was kept. …' // Object.is equality
+- failed | A3 to A4: a kept screen's fixed text bound to a declared data field > shadcn, A2UI 0.9.1: declare, bind, and the example's value is what is drawn | BEHAVIOUR: AssertionError: expected 'Every text is fixed. Letting an agent…' to be 'Every text is fixed, as it was kept. …' // Object.is equality
+- failed | A3 to A4: a kept screen's fixed text bound to a declared data field > shadcn, A2UI 1.0: declare, bind, and the example's value is what is drawn | BEHAVIOUR: AssertionError: expected 'Every text is fixed. Letting an agent…' to be 'Every text is fixed, as it was kept. …' // Object.is equality
+- failed | A3 to A4: a kept screen's fixed text bound to a declared data field > two fields are declared and bound independently, and binding one clears nothing  | ABSENCE (stub throws "A4: not implemented")
+- failed | numbers, and true or false > a number shown as text is written with the template language's own joining, and drawn as its digits | ABSENCE (stub throws "A4: not implemented")
+- failed | numbers, and true or false > a true-or-false field is declared and kept in examples, but is not offered as text, and binding it to text is refused | ABSENCE (stub throws "A4: not implemented")
+- failed | the words a designer reads > a field's name is made from what the designer calls it, in the schema's own form | ABSENCE (stub throws "A4: not implemented")
+- failed | the words a designer reads > each declared shape has one plain name, and the value language's other shapes keep theirs | ABSENCE (stub throws "A4: not implemented")
+- failed | removing a data field > a field something shows is refused, naming what shows it and where to change it; the draft and its examples are untouched | ABSENCE (stub throws "A4: not implemented")
+- failed | removing a data field > an edit may not leave a new reference naming nothing: undo cannot bring back a binding to a field since removed | ABSENCE (stub throws "A4: not implemented")
+- failed | removing a data field > a draft that already holds a reference naming nothing is not held to it by other edits, and the list names it | ABSENCE (stub throws "A4: not implemented")
+- failed | repeating a row for each item of a list > astryx, A2UI 0.9.1: a kept screen's badge is repeated for a declared list and bound to each item's fields | ABSENCE (stub throws "A4: not implemented")
+- failed | repeating a row for each item of a list > shadcn/ui, A2UI 0.9.1: an alert is repeated for a declared list and its title and text bound to each item | ABSENCE (stub throws "A4: not implemented")
+- failed | repeating a row for each item of a list > astryx, A2UI 1.0: a kept screen's badge is repeated for a declared list and bound to each item's fields | ABSENCE (stub throws "A4: not implemented")
+- failed | repeating a row for each item of a list > shadcn/ui, A2UI 1.0: an alert is repeated for a declared list and its title and text bound to each item | ABSENCE (stub throws "A4: not implemented")
+- failed | repeating a row for each item of a list > a row whose button has a declared action is not repeated behind the designer's back: refused, with the way t | ABSENCE (stub throws "A4: not implemented")
+- failed | what is left to author, read from the draft (A3.md section 20.7) > rows written one by one are read from the template: said with what can be done, and | BEHAVIOUR: AssertionError: expected [ …(2) ] to include 'Rows drawn one by one: 3 table rows. …'
+- failed | what is left to author, read from the draft (A3.md section 20.7) > an example whose values no longer fit the declared fields is said under checks and  | ABSENCE (stub throws "A4: not implemented")
+- failed | what is left to author, read from the draft (A3.md section 20.7) > a draft with more than one state still has its data fields read, in every state, an | ABSENCE (stub throws "A4: not implemented")
+- failed | what is left to author, read from the draft (A3.md section 20.7) > C1: a typed field carried by an action that two parts send is still named as not se | BEHAVIOUR: AssertionError: expected [ …(3) ] to include 'No action sends what is typed in “You…'
+- failed | governance: drafts only, the same checks, and approval that never carries over > an approved version is never changed; a new draft from it takes the f | ABSENCE (stub throws "A4: not implemented")
+- failed | governance: drafts only, the same checks, and approval that never carries over > where it came from is a note that data authoring does not touch, and  | ABSENCE (stub throws "A4: not implemented")
+- failed | governance: drafts only, the same checks, and approval that never carries over > a confirmation stays consequential and still waits for its review; no | ABSENCE (stub throws "A4: not implemented")
+- failed | A4 to A5: what an agent's side reads is the existing description and the existing host > a declared field is in the existing description, and the same | ABSENCE (stub throws "A4: not implemented")

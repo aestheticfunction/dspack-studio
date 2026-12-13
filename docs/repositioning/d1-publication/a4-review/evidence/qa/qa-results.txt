@@ -1,0 +1,41 @@
+0.9.1 QA1.approve-visible-while-form-open: {"visible":true,"enabled":true,"text":"Approve for A2UI 0.9.1…"}
+0.9.1 QA1.records-unchanged-by-typing: true
+0.9.1 QA1.dialog-text: Approve v1 on this device for A2UI 0.9.1? v1 becomes final: it can’t change. A further change needs a new draft. Recorded on this device only, for A2UI 0.9.1. A2UI 1.0 is approved separately. It stays in this browser, for this project. Nothing is published, and no agent gets anything. Passing checks does not mean every intended interaction is complete. Approval does not resolve the remaining authoring items or establish suitability for an agent task. Approve for A2UI 0.9.1 on this device Cancel
+0.9.1 QA1.dialog-mentions-unapplied: false
+0.9.1 QA1.form-present-under-dialog: 1
+0.9.1 QA1.after-cancel: {"form":1,"name":"Guest name","focus":"button#draft-approve:Approve for A2UI 0.9.1…"}
+0.9.1 QA1.invalid-error: Not added: “block” is a name the runtime keeps for itself; choose another.
+0.9.1 QA1.approve-while-invalid: {"visible":true,"enabled":true}
+0.9.1 QA1.after-approval: {"form":0,"approvedData":"\"data\":[]","containsGuest":false,"draftsBefore":"[[1,[]]]","draftsAfter":"[]","approvals":1}
+0.9.1 QA1b.after-declaration: {"checks":"unchecked","approve":"absent"}
+0.9.1 QA2.refusal: {"text":"“Customer name” is still used, so it was not removed. It is read by: the text of the text “heading”. Select each one and choose other text under “What it shows”. Then remove the field.","role":"alert","focus":"button#data-field-customerName-remove:Remove","inView":true}
+0.9.1 QA2.navigated: {"title":"Text: Consultation for ‹customer name›","focus":"body#:Skip to content\n.ab-leave { position: fixed; z-index: 60; to"}
+0.9.1 QA3.undo-after-reload: {"disabled":true}
+0.9.1 QA3.move-targets: ["Choose a container…","Card","  Each slot (it is here now; moves it to the end)","  Card","  Card"]
+0.9.1 QA3.undo-after-reload: {"disabled":true}
+0.9.1 QA3.move-targets: ["Choose a container…","Card","  Each slot (it is here now; moves it to the end)","  Card","  Card"]
+0.9.1 QA3.move-out-while-bound: Not done: “slot.time” is not a data field of this composition, or an item’s field that can be read from there, so what reads it would show nothing. Add the data field first, or choose another
+0.9.1 QA3.move-out-after-unbind: moved
+0.9.1 QA3.tree-after-move: ["Card","Open slots","Each slot","Card","Wednesday 14:00","5 left","Card","Friday 09:30","1 left","Card","Tuesday 10:00","2 left"]
+0.9.1 QA3.repeat-node: 1
+0.9.1 QA3.remove-repeat-panel: Remove Each slot “from slots” from this state? Nothing else depends on it. Undo brings it back while you work on this draft. Remove it Keep it
+0.9.1 QA3.after: {"hasEach":false,"rowKept":true,"rowNow":"{\"component\":\"card\",\"children\":[{\"component\":\"text\",\"text\":\"Tuesday 10:00\"},{\"component\":\"badge\",\"props\":{\"label\":\"2 left\"}}]}"}
+0.9.1 QA4.360: {"formX":[16,344],"overflow":0,"smallTargets":[],"axe":[]}
+0.9.1 QA4.390: {"formX":[16,374],"overflow":0,"smallTargets":[],"axe":[]}
+0.9.1 QA5.canvas: 
+0.9.1 QA5.section: Made from the screen Sign up on 13 Dec 2026, on this device. The two are separate. Changing this composition never changes the screen, and nothing that happens to the screen comes here. This is a note of where it came from, not part of its approval. This draft cannot be drawn as its first example gives it, so its actions and typed fields are not listed here. Its data fields are. Its Checks tab says why it cannot be drawn.
+0.9.1 QA5.checks: Design rules Checks fail under the Astryx design rules: As kept from Build does not behave as expected. Nothing runs from this version under these rules. Example Expected Result As kept from Build A design rule refuses it: expand Add what the rule asks for in Structure, or change its data so the rule holds, or expect the rule to refuse it. Edit this example Shown ✗ Refused On this device: the earlier checks at A2UI 0.9.1 ran under another interaction, composition; checked again now. Checks are evidence only. This version v1 is a draft on this device. Passing checks does not approve it. Its latest checks fail: the examples above say which, and why. v1 Draft (shown) Approval Approval here is on this device only: a person’s decision for this project. It is not an authority’s approval. A2UI 0.9.1 Not approved: a draft A2UI 1.0 Not approved: a draft Where this approval goes Nowhere. Approving
+0.9.1 QA6.refusal: Not repeated: It holds “book”, which has a declared action. A repeated action is declared for its list: remove that action’s declaration first, repeat the element, then declare the action again.
+0.9.1 QA6.action-form-buttons: []
+0.9.1 QA6.inspector-buttons: ["Book a slot","Text","Remove","Add text","Add a field","Apply","Repeat","Rename"]
+1.0 QA3.undo-after-reload: {"disabled":true}
+1.0 QA3.move-targets: ["Choose a container…","Card","  Each slot (it is here now; moves it to the end)","  Card","  Card"]
+1.0 QA3.move-out-while-bound: Not done: “slot.time” is not a data field of this composition, or an item’s field that can be read from there, so what reads it would show nothing. Add the data field first, or choose another
+1.0 QA3.move-out-after-unbind: moved
+1.0 QA3.tree-after-move: ["Card","Open slots","Each slot","Card","Wednesday 14:00","5 left","Card","Friday 09:30","1 left","Card","Tuesday 10:00","2 left"]
+1.0 QA3.repeat-node: 1
+1.0 QA3.remove-repeat-panel: Remove Each slot “from slots” from this state? Nothing else depends on it. Undo brings it back while you work on this draft. Remove it Keep it
+1.0 QA3.after: {"hasEach":false,"rowKept":true,"rowNow":"{\"component\":\"card\",\"children\":[{\"component\":\"text\",\"text\":\"Tuesday 10:00\"},{\"component\":\"badge\",\"props\":{\"label\":\"2 left\"}}]}"}
+0.9.1 QA6.refusal: Not repeated: It holds “book”, which has a declared action. A repeated action is declared for its list: remove that action’s declaration first, repeat the element, then declare the action again.
+0.9.1 QA6.action-form-buttons: ["Add a value"]
+0.9.1 QA6.inspector-buttons: ["Book a slot","Card","Button","Remove","Add text","Add a field","Apply","Add text","Add a field","Apply","Repeat","Rename","Add a value"]

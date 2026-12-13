@@ -1,0 +1,78 @@
+# Default artifact (apps/composer/out), built by the reviewer with 'pnpm build' (next build + check-default-artifact.mjs)
+# candidate c9d4073 in worktree .../cand; main 3f1bc85 in worktree .../ff; same lockfile, same machine, same node.
+
+candidate: check-default-artifact: 30 files clean of 112 markers
+main:      check-default-artifact: 30 files clean of 104 markers
+
+## files: 30 (main) vs 30 (candidate)
+## diff -rq (raw):
+Files out-main/404.html and out-cand/404.html differ
+Only in out-main/_next: AXhmMMWoVwnpC58sLFZcD
+Only in out-cand/_next: UVW5G5_ASx-1J6v-DGSa0
+Only in out-main/_next/static: AXhmMMWoVwnpC58sLFZcD
+Only in out-cand/_next/static: UVW5G5_ASx-1J6v-DGSa0
+Only in out-cand/_next/static/chunks/app: layout-c44a8ba1f96c42a5.js
+Only in out-main/_next/static/chunks/app: layout-ce056a4dd64865bd.js
+Only in out-cand/_next/static/chunks/app: page-3b2317ac20ddf8e7.js
+Only in out-main/_next/static/chunks/app: page-9c3ffb2bf3fc0226.js
+Only in out-main/_next/static/chunks: main-app-2a5d74008f541dbd.js
+Only in out-cand/_next/static/chunks: main-app-344f6f13364f2d90.js
+Files out-main/index.html and out-cand/index.html differ
+Files out-main/index.txt and out-cand/index.txt differ
+
+## content of the differing chunks, split on ; and , with 16-hex hashes normalised (module ids are path-derived):
+== app/page: 3559 bytes vs 3559 bytes
+9c9
+< 13616:(e
+---
+> 14234:(e
+178c178
+< ()=>t(13616))
+---
+> ()=>t(14234))
+== app/layout: 1345 bytes vs 1345 bytes
+15c15
+< 16481:(e
+---
+> 23615:(e
+72c72
+< ()=>a(16481))
+---
+> ()=>a(23615))
+== main-app: 530 bytes vs 530 bytes
+3c3
+< 25078:(e
+---
+> 28682:(e
+34c34
+< s(25078)))
+---
+> s(28682)))
+
+## A4 markers searched by the reviewer (files containing each) in both artifacts
+add-data-field                       main:0 candidate:0
+Add a data field                     main:0 candidate:0
+Always supplied                      main:0 candidate:0
+data-fields                          main:0 candidate:0
+Data fields                          main:0 candidate:0
+declareDataField                     main:0 candidate:0
+introducedUnresolved                 main:0 candidate:0
+Repeat for each item                 main:0 candidate:0
+repeat-control                       main:0 candidate:0
+is not a data field                  main:0 candidate:0
+Fixed text                           main:0 candidate:0
+Data field                           main:0 candidate:0
+still used, so it was not removed    main:0 candidate:0
+as it was kept                       main:0 candidate:0
+conversion-coverage                  main:0 candidate:0
+not shown anywhere yet               main:0 candidate:0
+Every text is fixed                  main:0 candidate:0
+removalRefusal                       main:0 candidate:0
+itemNameFor                          main:0 candidate:0
+Not repeated                         main:0 candidate:0
+
+## experimental artifact (out-experimental, candidate) contains them:
+add-data-field                       1 files
+Repeat for each item                 2 files
+is not a data field                  1 files
+conversion-coverage                  1 files
