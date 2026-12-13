@@ -909,12 +909,17 @@ test.describe("A4: data fields and bindings", () => {
     await expect(error).toContainText("Give an example value.");
     await fits(page.getByTestId("add-data-field-form"));
     await fits(error);
+    // It is brought into view where the form is taller than the panel, whole and above the bar at the foot of the page.
+    await expect(error).toBeInViewport({ ratio: 1 });
+    const foot = await page.getByRole("button", { name: /^Approve for A2UI/ }).last().boundingBox();
+    const said = (await error.boundingBox())!;
+    if (foot) expect(said.y + said.height).toBeLessThanOrEqual(foot.y);
+    await shot(page, "f-02-phone-form-error");
     // The example's field is described by the error while it stands.
     const describedBy = (await page.getByTestId("new-field-example").getAttribute("aria-describedby")) ?? "";
     expect(describedBy.split(" ")).toContain(await error.getAttribute("id"));
     const withError = await new AxeBuilder({ page }).withTags(TAGS).include('[data-testid="tabpanel-design"]').analyze();
     expect(withError.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
-    await shot(page, "f-02-phone-form-error");
     for (const name of ["new-field-kind", "new-field-maxLength", "new-field-required", "new-field-example"]) {
       await page.keyboard.press("Tab");
       await expect(page.getByTestId(name)).toBeFocused();

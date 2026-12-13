@@ -470,6 +470,8 @@ function AddField({ definition, edit, done }: { definition: CompositionDefinitio
 export const DATA_FIELDS_CSS = `
 .cl-df { display: grid; gap: 10px; min-width: 0; }
 .cl-df > .cl-dim, .cl-df > .cl-text, .cl-df > .cl-ok { margin: 0; }
+/* A refusal scrolls into view clear of the sticky bars, as an edit's result does (.cl-result, F6). */
+.cl-df .cl-field__error { scroll-margin: 24px 0 140px; }
 .cl-df__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .cl-df__item { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; display: grid; gap: 4px; min-width: 0; }
 .cl-df__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; min-width: 0; }
