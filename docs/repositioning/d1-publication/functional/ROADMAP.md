@@ -17,7 +17,8 @@ F2's integration. **The owner then authorized F2-T3's resumption (section 7.12),
 complete and verified locally, as a draft pull request from `claude/vibrant-shannon-v2fuf0` for independent
 acceptance** (F2-IMPLEMENTATION section 16). **That review accepted F2 with one condition, S1, corrected and accepted in a
 targeted review (`ce26592`); #188 merged as `afe90c1` and is verified on `main` and in production. A2, F2, is closed**
-(section 7.14; F2-IMPLEMENTATION section 18). A3 waits for its own authorization.
+(section 7.14; F2-IMPLEMENTATION section 18). **A3 is authorized and is stopped at its pre-implementation reconciliation**
+(section 7.15; [A3.md](A3.md)): two small decisions, A3-I and A3-D, are the owner's. Nothing is implemented.
 
 This page **replaces** the two earlier versions of the roadmap:
 
@@ -55,7 +56,7 @@ The owner's direction for this page:
 | **F2**, button emphasis | **Closed.** Accepted (reviews `3c72efa` and, for S1, `ce26592`), merged at `afe90c1` (aestheticfunction/dspack-studio#188), verified on `main` and in production. Emitter 0.10.0 and generator 0.7.1 published; `block-bench` aligned (BB1) | [../f2/F2.md](../f2/F2.md), [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), sections 10 to 18 |
 | **The Badge correction**, A2-0 | **Closed.** Accepted and merged at `07b6cdf` (aestheticfunction/dspack-studio#187), verified on `main` and in production | [../badge-rendering/BADGE.md](../badge-rendering/BADGE.md), section 9 |
 | **Structured provenance** (`x-source`), A1 | **Closed.** Accepted in full and merged at `7c57bcd` (aestheticfunction/dspack-studio#186), verified on `main` and in production | [A1.md](A1.md), section 16 |
-| **The conversion** | **Accepted as rules**, with the V5 review's seven amendments. Not built | [../v5/CONVERSION.md](../v5/CONVERSION.md) |
+| **The conversion**, A3 | **Accepted as rules**, with the V5 review's seven amendments. **Authorized; stopped before implementation** for decisions A3-I and A3-D (section 7.15). Not built | [../v5/CONVERSION.md](../v5/CONVERSION.md); [A3.md](A3.md) |
 | **An own project's Playground and Agents** | **A product requirement** from this checkpoint; assessed now | [PROJECT-AGENTS.md](PROJECT-AGENTS.md) |
 | **Pilot A's save and restore** | A bounded plan; its four decisions (PA-1 to PA-4) not yet taken | [../pilot-a/SAVE-AND-RESTORE.md](../pilot-a/SAVE-AND-RESTORE.md) |
 | **C5c**, collected values | Design note, revised for P1 to P4; **planning only**, on #176, awaiting architectural acceptance | #176, `c5c/C5C.md` |
@@ -487,6 +488,21 @@ section 17.
 | Next | A3 receives its own authorization; nothing in it has started |
 
 Record: F2-IMPLEMENTATION section 18; [../v6/ACCEPTANCE.md](../v6/ACCEPTANCE.md), section 19.
+
+### 7.15 A3 authorized, and stopped at its reconciliation
+
+The owner authorized A3 after F2's closure: implementation through a review-ready draft pull request, within this
+roadmap and [../v5/CONVERSION.md](../v5/CONVERSION.md), experimental only, with architectural stop conditions.
+
+| | |
+|---|---|
+| Baseline | `main` at `afe90c1`; a clean branch from it, with the F2 closure records carried forward as documentation only |
+| Reconciliation | The specification read against the merged code, and its mapping run through the real loader and checks on every packaged example of both design systems, at A2UI 0.9.1 and 1.0 ([A3.md](A3.md), section 2). Astryx fits as written |
+| **The stop** | Two rows do not fit a current composition invariant. **A3-I:** a shadcn/ui text field cannot be a typed input, because the loader admits one only on a `text-input` node and shadcn/ui's is `input`. **A3-D:** a screen whose parts share a literal id (shadcn/ui Tabs) cannot be a template, because the loader needs each id once |
+| Recommended | **I1:** convert within today's invariant; a shadcn/ui text field is carried and listed as not sent; the gap gets its own decision. **D1:** a fifth refusal, naming the ids. Neither changes the loader, the authority, the runtime version or a pin |
+| Not done | Any implementation; a pull request; any change to `composer-core`'s acceptance, the authority, a lock or a pin; A4 |
+
+**Decisions needed:** A3-I and A3-D ([A3.md](A3.md), section 3). On the recommended options A3 proceeds as authorized.
 
 ## 8. Unchanged boundaries
 
