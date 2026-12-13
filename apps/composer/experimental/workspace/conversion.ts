@@ -27,7 +27,9 @@ import {
   dataFieldStanding,
   dataWords,
   expandInstance,
+  optionalValueUses,
   recheck,
+  selectState,
   templateRows,
   unresolvedReferences,
   validateInstanceInput,
@@ -39,12 +41,13 @@ import {
   type ConversionSender,
   type ConversionWords,
   type Governor,
+  type OptionalValueStanding,
 } from "@dspack-studio/composer-core/compositions";
 import { plainDataIssue } from "./authoring";
-import { placeInWords } from "./data-fields";
+import { missingValueOf, optionalPlace, placeInWords } from "./data-fields";
 import { slotsOf } from "./honest-wireframe";
 import { validated, type Binding, type LoadedLibrary } from "./runtime";
-import { canSetText } from "./template-editing";
+import { canSetText, optionalUse } from "./template-editing";
 import { readRecord, writeRecord, type Conversion, type KeyValueStore } from "./storage";
 
 type Json = Record<string, any>;
@@ -276,7 +279,7 @@ export type ConversionNeeds = Omit<ConversionWords, "carried"> & { coverage: str
  * whether anything reads it, what reads a value the draft does not declare, and each example whose values do not fit
  * the declared fields. An example expected to be refused for its data is meant not to fit, and is not named.
  */
-export function dataStanding(definition: CompositionDefinition): Pick<ConversionDraftStanding, "fields" | "dangling" | "examples"> {
+export function dataStanding(definition: CompositionDefinition): Pick<ConversionDraftStanding, "fields" | "dangling" | "examples" | "optional"> {
   const dangling: Array<{ where: string; path: string }> = [];
   for (const r of unresolvedReferences(definition)) {
     const where = placeInWords(definition, r);
@@ -288,7 +291,43 @@ export function dataStanding(definition: CompositionDefinition): Pick<Conversion
     const problems = validateInstanceInput(definition, {}, (s.data ?? {}) as Json).map(plainDataIssue);
     if (problems.length > 0) examples.push({ title: s.title ?? s.id, problems });
   }
-  return { fields: dataFieldStanding(definition), dangling, examples };
+  return { fields: dataFieldStanding(definition), dangling, examples, optional: optionalStanding(definition) };
+}
+
+const absent = (data: Json, path: string) => {
+  let v: unknown = data;
+  for (const segment of path.split(".")) {
+    if (!v || typeof v !== "object" || Array.isArray(v) || !Object.hasOwn(v, segment)) return true;
+    v = (v as Json)[segment];
+  }
+  return v === undefined;
+};
+
+/**
+ * A4 review S2: each text that needs a value a use may leave out (composer-core `optionalValueUses`), with the examples
+ * that give none. An example gives none where its data has no value for the path in the state it is drawn in, or where
+ * the expander's own refusal for it traces back to that text. Examples meant to be refused, and examples whose data
+ * does not fit (said apart), are not read here. Shown alone, a value left out is the design system's matter: not listed.
+ */
+function optionalStanding(definition: CompositionDefinition): OptionalValueStanding[] {
+  const uses = optionalValueUses(definition).filter((u) => u.use !== "bare");
+  if (uses.length === 0) return [];
+  const id = (u: { state: string; key: string; slot: string; path: string }) => `${u.state} ${u.key} ${u.slot} ${u.path}`;
+  const missing = new Map<string, string[]>();
+  const add = (k: string, title: string) => missing.set(k, [...new Set([...(missing.get(k) ?? []), title])]);
+  for (const s of definition.scenarios) {
+    if (s.expect === "refused") continue;
+    const data = (s.data ?? {}) as Json;
+    if (validateInstanceInput(definition, {}, data).length > 0) continue;
+    const choice = selectState(definition, data, s.state);
+    if (!choice.ok) continue;
+    const title = s.title ?? s.id;
+    for (const u of uses) if (u.state === choice.state.id && !u.item && absent(data, u.path)) add(id(u), title);
+    const x = expandInstance(definition, { data, ...(s.state ? { state: s.state } : {}), reference: { name: "" } });
+    const traced = !x.ok && x.stage === "expand" ? missingValueOf(definition, { data, ...(s.state ? { state: s.state } : {}) }, x.reason) : null;
+    if (traced) add(id(traced), title);
+  }
+  return uses.map((u) => ({ path: u.path, field: u.field, ...(u.item ? { item: u.item } : {}), where: optionalPlace(definition, u), use: optionalUse(definition, u), missingIn: missing.get(id(u)) ?? [] }));
 }
 
 /**

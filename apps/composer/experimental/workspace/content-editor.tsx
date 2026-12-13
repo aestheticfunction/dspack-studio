@@ -16,6 +16,8 @@ export interface ContentApi {
   set: (field: string, value: unknown, label: string) => Promise<string | null>;
   /** A4: repeat this element for each item of a declared list. */
   repeat?: (list: string) => Promise<string | null>;
+  /** A4 review S2: what these parts would need of a use that leaves an optional field out; null when nothing. */
+  optionalNote?: (field: string, value: unknown) => string | null;
   assignId: (id: string) => Promise<string | null>;
   renameId: (to: string) => Promise<string | null>;
 }
@@ -41,7 +43,7 @@ export function ContentEditor({ definition, contract, node, states, api }: { def
       {controls.map((c) => (
         <div key={`${node.key}-${c.name}-${definition.version}`} className="cl-content__control">
           {c.kind === "text" ? (
-            <PartsEditor control={c} value={current(c.name)} fields={fields} apply={(v) => set(c, v)} />
+            <PartsEditor control={c} value={current(c.name)} fields={fields} apply={(v) => set(c, v)} note={api.optionalNote} />
           ) : c.kind === "enum" ? (
             <EnumEditor control={c} value={current(c.name)} apply={(v) => set(c, v)} />
           ) : (
@@ -54,7 +56,7 @@ export function ContentEditor({ definition, contract, node, states, api }: { def
   );
 }
 
-function PartsEditor({ control, value, fields, apply }: { control: PropControl; value: unknown; fields: Field[]; apply: (v: unknown) => void }) {
+function PartsEditor({ control, value, fields, apply, note }: { control: PropControl; value: unknown; fields: Field[]; apply: (v: unknown) => void; note?: ContentApi["optionalNote"] }) {
   const initial = toParts(value);
   const [parts, setParts] = useState<Part[]>(initial ?? []);
   const id = useId();
@@ -114,6 +116,15 @@ function PartsEditor({ control, value, fields, apply }: { control: PropControl; 
         </button>
       </div>
       <p className="cl-dim">Shows: {describeTemplateValue(fromParts(parts, numeric)) || "nothing"}</p>
+      {(() => {
+        // A4 review S2: a field optional in its declaration that this text needs, said where it is chosen.
+        const said = parts.some((p) => p.kind === "field") ? note?.(control.name, fromParts(parts, numeric)) : null;
+        return said ? (
+          <p className="cl-note" data-testid={`content-${control.name}-optional`}>
+            {said}
+          </p>
+        ) : null;
+      })()}
       {!control.fixed && fields.length === 0 && (
         <p className="cl-dim" data-testid={`content-${control.name}-no-fields`}>
           This is fixed text: it is the same every time. To let an agent fill it, add a data field under Details, “Data fields”, then choose it here with “Add a field”.

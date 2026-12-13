@@ -90,10 +90,20 @@ export function dataFieldKind(spec: ValueSpec): DataFieldKind | null {
   return null;
 }
 
-/** Every name a repeat gives its items, in any state's template or a repeated action. */
+/** Every name a repeat gives its items: in any state's template, in a value's own list (`$map`), or in a repeated action. */
 function loopNames(c: CompositionDefinition): Set<string> {
   const out = new Set<string>();
-  for (const s of c.states) for (const site of sitesOf(s)) if (site.kind === "repeat") out.add(String(site.node.as));
+  const inValue = (v: unknown): void => {
+    if (Array.isArray(v)) return v.forEach(inValue);
+    if (!isObject(v)) return;
+    if ("$map" in v && typeof v.as === "string") out.add(v.as);
+    Object.values(v).forEach(inValue);
+  };
+  for (const s of c.states)
+    for (const site of sitesOf(s)) {
+      if (site.kind === "repeat") out.add(String(site.node.as));
+      if (site.kind === "element") inValue([site.node.props, site.node.text, site.node.id]);
+    }
   for (const a of c.actions) if (a.repeat) out.add(a.repeat.as);
   return out;
 }
@@ -236,32 +246,60 @@ interface Site {
   index: number;
   /** The repeats enclosing this node, outermost first. */
   loops: Loop[];
+  /** Paths the conditions around this node prove present where it is drawn (a `$if` it is in the first branch of). */
+  known: string[];
 }
 
 /** Every node of a state's template with the repeats around it, at the paths structure.ts and template.ts use. */
 function sitesOf(state: CompositionState): Site[] {
   const out: Site[] = [];
-  const children = (list: TemplateChild[], base: string, loops: Loop[]) => {
+  const children = (list: TemplateChild[], base: string, loops: Loop[], known: string[]) => {
     list.forEach((child, index) => {
       const node = child as Json;
       const path = base ? `${base}.${index}` : String(index);
       if (isObject(node) && "$each" in node) {
-        out.push({ node, kind: "repeat", path, container: list, index, loops });
-        children((node.children ?? []) as TemplateChild[], path, [...loops, { as: String(node.as), each: String(node.$each) }]);
+        out.push({ node, kind: "repeat", path, container: list, index, loops, known });
+        // Inside, the item's name hides whatever outside it had that name: what was known of that is not known here.
+        const as = String(node.as);
+        children((node.children ?? []) as TemplateChild[], path, [...loops, { as, each: String(node.$each) }], known.filter((k) => headOf(k) !== as));
       } else if (isObject(node) && "$if" in node) {
-        out.push({ node, kind: "condition", path, container: list, index, loops });
-        children((node.children ?? []) as TemplateChild[], `${path}.then`, loops);
-        children((node.else ?? []) as TemplateChild[], `${path}.else`, loops);
+        out.push({ node, kind: "condition", path, container: list, index, loops, known });
+        children((node.children ?? []) as TemplateChild[], `${path}.then`, loops, [...known, ...presentWhen(node.$if)]);
+        children((node.else ?? []) as TemplateChild[], `${path}.else`, loops, known);
       } else {
-        out.push({ node, kind: "element", path, container: list, index, loops });
-        children((node.children ?? []) as TemplateChild[], path, loops);
+        out.push({ node, kind: "element", path, container: list, index, loops, known });
+        children((node.children ?? []) as TemplateChild[], path, loops, known);
       }
     });
   };
   const root = state.template as unknown as Json;
-  out.push({ node: root, kind: "element", path: "", container: null, index: 0, loops: [] });
-  children((root.children ?? []) as TemplateChild[], "", []);
+  out.push({ node: root, kind: "element", path: "", container: null, index: 0, loops: [], known: [] });
+  children((root.children ?? []) as TemplateChild[], "", [], []);
   return out;
+}
+
+const headOf = (path: string) => path.split(".")[0] ?? "";
+
+/**
+ * The paths a `$if` condition proves present where it holds, read as the expander tests it (blocks/expand.ts `test`): a
+ * path is truthy, so present; `{ $eq: [{ $prop: p }, literal] }` holds only when p is there (absent equals only absent).
+ * A `$prop` with a default proves nothing: it is never absent.
+ */
+function presentWhen(test: unknown): string[] {
+  if (typeof test === "string") return [test];
+  if (!isObject(test) || !Array.isArray(test.$eq) || test.$eq.length !== 2) return [];
+  const literal = (v: unknown) => typeof v === "string" || typeof v === "number" || typeof v === "boolean";
+  const bare = (v: unknown) => (isObject(v) && typeof v.$prop === "string" && v.default === undefined ? [v.$prop] : []);
+  const [a, b] = test.$eq as unknown[];
+  return literal(b) ? bare(a) : literal(a) ? bare(b) : [];
+}
+
+/** The paths a state's guard proves present when the state is shown (expand.ts `guardHolds`). */
+function presentByGuard(guard: Guard): string[] {
+  if ("present" in guard) return [guard.present];
+  if ("minItems" in guard) return [guard.minItems.path];
+  if ("all" in guard) return guard.all.flatMap(presentByGuard);
+  return [];
 }
 
 /** The names a place can read: the declared fields, then each enclosing repeat's item, innermost last. */
@@ -421,15 +459,31 @@ function singularOf(list: string): string | null {
   return null;
 }
 
-/** The name a repeat gives each item of a list: "hotels" -> "hotel", "queue" -> "queueItem"; never a declared name. */
+/**
+ * The name a repeat gives each item of a list: "hotels" -> "hotel", "queue" -> "queueItem". Never a declared name, and
+ * never a name a repeat already gives its items (A4 review O1): two repeats of different lists that shared an item name
+ * would let a reference moved from one to the other read the other list's item, with nothing left unresolved for the
+ * editor's guard to refuse. Taken names are passed over in a fixed order (the singular, then "<list>Item", then
+ * "<list>Item2", ...), so the same draft always gives the same name. Item names already in a draft are never changed.
+ */
 export function itemNameFor(c: CompositionDefinition, list: string): string {
-  const declared = new Set([...c.parameters, ...c.data].map((p) => p.name));
+  const taken = new Set([...[...c.parameters, ...c.data].map((p) => p.name), ...loopNames(c)]);
   const singular = singularOf(list) ?? `${list}Item`;
-  if (!declared.has(singular)) return singular;
+  if (!taken.has(singular)) return singular;
   const base = `${list}Item`;
   let name = base;
-  for (let n = 2; declared.has(name); n++) name = `${base}${n}`;
+  for (let n = 2; taken.has(name); n++) name = `${base}${n}`;
   return name;
+}
+
+/** The node with this literal id in a node's subtree. */
+function findById(node: Json, id: string): Json | null {
+  if (node.id === id) return node;
+  for (const c of [...((node.children ?? []) as Json[]), ...((node.else ?? []) as Json[])]) {
+    const found = isObject(c) ? findById(c, id) : null;
+    if (found) return found;
+  }
+  return null;
 }
 
 /** The literal ids in a node's subtree. */
@@ -451,8 +505,10 @@ export type RepeatResult = { ok: true; key: string; as: string } | { ok: false; 
  * already runs, so it is drawn once per item with the item's fields in reach. The element itself is not changed.
  *
  * Refused, with nothing changed, where the existing rules for a repeat cannot hold without declarations this operation
- * does not write: an element that holds a typed field (a typed field holds one value), or a declared action (a repeated
- * action needs its own repeat declaration, which is made where actions are declared). Never rewritten here.
+ * does not write: an element that holds a typed field (a typed field holds one value), or that is or holds an element
+ * with a declared action (a repeated action's declaration names its list and needs a container this operation does not
+ * make; the editor has no step that removes a declaration apart from its element, so none is suggested). Never
+ * rewritten here.
  */
 export function repeatElement(draft: CompositionDefinition, stateId: string, key: string, list: string): RepeatResult {
   const state = draft.states.find((s) => s.id === stateId);
@@ -471,7 +527,15 @@ export function repeatElement(draft: CompositionDefinition, stateId: string, key
   const typed = draft.inputs.find((i) => ids.has(i.node));
   if (typed) return { ok: false, reason: `it holds the typed field ${quoted(typed.name)}; a typed field holds one value, so it cannot be repeated for each item` };
   const action = draft.actions.find((a) => ids.has(a.node));
-  if (action) return { ok: false, reason: `it holds ${quoted(action.node)}, which has a declared action. A repeated action is declared for its list: remove that action’s declaration first, repeat the element, then declare the action again` };
+  if (action) {
+    // A4 review S1: said as not supported, with no way through. An action's declaration goes only with its element,
+    // and a repeated action's own requirements (load.ts) are not something this operation can meet for the designer.
+    const sender = findById(site.node, action.node);
+    const kind = sender && /dialog/i.test(String(sender.component)) ? "a confirmation dialog" : "a button";
+    const label = sender?.props?.label ?? sender?.props?.title;
+    const what = `${kind}${typeof label === "string" && label.trim() ? ` (${quoted(label)})` : ""}`;
+    return { ok: false, reason: `this element ${action.node === site.node.id ? "is" : "contains"} ${what} with a declared action. Repeating elements with declared actions is not supported here yet` };
+  }
   const as = itemNameFor(draft, list);
   site.container[site.index] = { $each: list, as, children: [site.node as TemplateChild] };
   return { ok: true, key: elementKey(state.id, `${site.path}.0`, site.node), as };
@@ -498,12 +562,118 @@ export interface OptionalValueUse {
 /** The expander's refusal of a joined part that evaluated to nothing, traced to what needed it. `field`: null where the path names nothing declared. */
 export type MissingValue = Omit<OptionalValueUse, "field" | "use"> & { field: string | null; use: "joined" | "alone" };
 
-export function optionalValueUses(_c: CompositionDefinition): OptionalValueUse[] {
-  return [];
+/**
+ * Whether a use may leave out the value a path reads, where it is read: some part of the path is declared optional, and
+ * nothing known there (its state's guard, a condition around it) proves that part present. A repeat's item is always
+ * there inside its repeat; a path that names nothing declared is not this question (it is a reference naming nothing).
+ */
+function mayBeAbsent(c: CompositionDefinition, loops: readonly Loop[], path: string, known: readonly string[]): boolean {
+  const { scope } = scopeFor(c, loops);
+  const [head = "", ...rest] = path.split(".");
+  const entry = scope.get(head);
+  if (!entry) return false;
+  const proven = (prefix: string) => known.some((k) => k === prefix || k.startsWith(`${prefix}.`));
+  if (!entry.loop && !(entry.spec as PropSpec).required && !proven(head)) return true;
+  let spec: ValueSpec | undefined = entry.spec;
+  let prefix = head;
+  for (const segment of rest) {
+    prefix = `${prefix}.${segment}`;
+    const field: PropSpec | undefined = spec?.type === "object" ? spec.props?.find((p) => p.name === segment) : undefined;
+    if (!field) return false;
+    if (!field.required && !proven(prefix)) return true;
+    spec = field;
+  }
+  return false;
 }
 
-export function missingValueAt(_c: CompositionDefinition, _stateId: string, _at: string): MissingValue | null {
-  return null;
+const bareProp = (v: unknown): v is { $prop: string } => isObject(v) && typeof v.$prop === "string" && v.default === undefined && Object.keys(v).length === 1;
+
+/** Each `$concat` part a value joins that is a bare `$prop`, with the repeats in scope where it is read (a `$map` binds its own item). */
+function joinedParts(value: unknown, loops: Loop[], out: Array<{ path: string; loops: Loop[]; use: "joined" | "alone" }>): void {
+  if (Array.isArray(value)) return value.forEach((v) => joinedParts(v, loops, out));
+  if (!isObject(value) || "$prop" in value || "$case" in value || "$index" in value) return;
+  if ("$map" in value) return joinedParts(value.value, [...loops, { as: String(value.as), each: String(value.$map) }], out);
+  if ("$concat" in value && Array.isArray(value.$concat)) {
+    const parts = value.$concat as unknown[];
+    for (const part of parts) {
+      if (bareProp(part)) out.push({ path: part.$prop, loops, use: parts.length > 1 ? "joined" : "alone" });
+      else joinedParts(part, loops, out);
+    }
+    return;
+  }
+  for (const v of Object.values(value)) joinedParts(v, loops, out);
+}
+
+/**
+ * Every text that shows a declared value a use may leave out (A4 review S2), where nothing in its state or template
+ * ensures the value is there. The template language and the expander are as they were; this only reads them:
+ * - **joined** with other text, or **alone** in a join (a number shown as text is written so, template-editing.ts): the
+ *   expander refuses a join with a part that evaluates to nothing (blocks/expand.ts), so the surface cannot be drawn.
+ * - **bare**: the whole value is the field, so with no value it is left out. Whether the part can be drawn without it is
+ *   the design system's own rule, not this one's.
+ * Not found: a part with a fallback (`{ $prop, default }`), a field every use must give, a value the state's guard or an
+ * enclosing condition proves present, a repeat's item (always there inside its repeat), and a path naming nothing.
+ */
+export function optionalValueUses(c: CompositionDefinition): OptionalValueUse[] {
+  const out: OptionalValueUse[] = [];
+  for (const state of c.states) {
+    const guarded = presentByGuard(state.guard);
+    for (const site of sitesOf(state)) {
+      if (site.kind !== "element") continue;
+      const known = [...guarded.filter((k) => !site.loops.some((l) => l.as === headOf(k))), ...site.known];
+      const node = site.node;
+      const slots: Array<[string, unknown]> = [...(node.text !== undefined ? [["text", node.text] as [string, unknown]] : []), ...Object.entries(isObject(node.props) ? node.props : {})];
+      for (const [slot, value] of slots) {
+        const found: Array<{ path: string; loops: Loop[]; use: OptionalValueUse["use"] }> = bareProp(value) ? [{ path: value.$prop, loops: site.loops, use: "bare" }] : [];
+        joinedParts(value, site.loops, found as never);
+        for (const f of found) {
+          if (!mayBeAbsent(c, f.loops, f.path, known)) continue;
+          const r = read(c, f.loops, f.path);
+          if (!r.field) continue;
+          out.push({ state: state.id, key: elementKey(state.id, site.path, node), component: String(node.component), ...(typeof node.id === "string" ? { id: node.id } : {}), slot, path: f.path, field: r.field, ...(r.item ? { item: r.item } : {}), use: f.use });
+        }
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * The expander's refusal of a join whose part evaluated to nothing ("template.children.1.text.$concat.1"), traced to
+ * the element, the slot and the path it needed, as `optionalValueUses` names them; null for any other path. The path is
+ * the expander's own (blocks/expand.ts): template keys from the state's template, with a `$if`'s first branch under
+ * "children".
+ */
+export function missingValueAt(c: CompositionDefinition, stateId: string, at: string): MissingValue | null {
+  const state = c.states.find((s) => s.id === stateId);
+  const segments = at.split(".");
+  if (!state || segments[0] !== "template" || segments.at(-2) !== "$concat") return null;
+  const sites = sitesOf(state);
+  let current: unknown = state.template;
+  let element: Site | null = sites.find((x) => x.node === current) ?? null;
+  let slot: string | null = null;
+  let maps: Loop[] = [];
+  let parts: unknown[] | null = null;
+  for (let i = 1; i < segments.length; i++) {
+    const key = segments[i]!;
+    if (Array.isArray(current)) current = current[Number(key)];
+    else if (isObject(current) && Object.hasOwn(current, key)) {
+      if (key === "value" && "$map" in current) maps = [...maps, { as: String(current.as), each: String(current.$map) }];
+      if (key === "$concat") parts = current.$concat as unknown[];
+      current = current[key];
+    } else return null;
+    if (current === undefined) return null;
+    if (slot === null) {
+      const site = sites.find((x) => x.node === current && x.kind === "element");
+      if (site) element = site;
+      else if (element && (key === "text" || segments[i - 1] === "props")) slot = key;
+    }
+  }
+  if (!element || !slot || !parts || !bareProp(current)) return null;
+  const loops = [...element.loops, ...maps];
+  const r = read(c, loops, current.$prop);
+  const node = element.node;
+  return { state: state.id, key: elementKey(state.id, element.path, node), component: String(node.component), ...(typeof node.id === "string" ? { id: node.id } : {}), slot, path: current.$prop, field: r.field, ...(r.item ? { item: r.item } : {}), use: parts.length > 1 ? "joined" : "alone" };
 }
 
 /**

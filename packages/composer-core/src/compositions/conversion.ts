@@ -147,6 +147,8 @@ export interface ConversionDraftStanding {
   dangling?: Array<{ where: string; path: string }>;
   /** Examples whose values do not fit the declared fields, with why, in the caller's words. */
   examples?: Array<{ title: string; problems: string[] }>;
+  /** Texts that need a value a use may leave out (A4 review S2), one per text and field, with the examples that give none. */
+  optional?: OptionalValueStanding[];
   /** Parts with an id that send an action no declaration of the draft's state claims (the governed attachment's rule). */
   undeclared: Array<{ kind: "button" | "confirmation"; label: string }>;
   /** Parts with an action declared on them that nothing sends as the draft is drawn. */
@@ -478,6 +480,37 @@ export const dataFieldWords = (name: string): string => {
   return w.charAt(0).toUpperCase() + w.slice(1);
 };
 
+/**
+ * A text that shows a value a use may leave out, where nothing in its state or template ensures it is there (A4 review
+ * S2; data-fields.ts `optionalValueUses`). The field is optional in its declaration; this use of it is not: the
+ * expander refuses a join with a part that evaluates to nothing, so the surface cannot be drawn without the value.
+ */
+export interface OptionalValueStanding {
+  path: string;
+  field: string;
+  item?: string;
+  /** Where the text is, in the caller's words ("the text of the text “title”"). */
+  where: string;
+  /** "joined": with other text; "number": a number shown as text; "alone": a join of this one part. */
+  use: "joined" | "number" | "alone";
+  /** The examples that give no value for it, so cannot be drawn. */
+  missingIn: string[];
+}
+
+/** "“Subtitle”", "“Selection name”", "“Note” of each item of “Rooms”". */
+export function optionalValueName(o: { path: string; field: string; item?: string }): string {
+  if (o.item) return `${quoted(dataFieldWords(o.item))} of each item of ${quoted(dataFieldWords(o.field))}`;
+  const [head = "", ...rest] = o.path.split(".");
+  return quoted([dataFieldWords(head), ...rest.map((r) => dataFieldWords(r).toLowerCase())].join(" "));
+}
+
+const OPTIONAL_USE: Record<OptionalValueStanding["use"], string> = { joined: "joins it with other text", number: "shows it as a number", alone: "joins it into its text" };
+
+/** Optional in the declaration, needed by this use: "“Subtitle” is optional, but ‹where› joins it with other text, so it needs a value to be drawn". */
+export function optionalValueWhy(o: Pick<OptionalValueStanding, "path" | "field" | "item" | "where" | "use">): string {
+  return `${optionalValueName(o)} is optional, but ${o.where} ${OPTIONAL_USE[o.use]}, so it needs a value to be drawn`;
+}
+
 /** The one line a draft without data fields gets: its text is fixed, and where a data field is added. Guidance only. */
 export const CONVERSION_NO_DATA = "Every text is fixed, as it was kept. To let an agent fill some of it, add a data field in Compositions, then choose it for the text it fills. Text that should stay the same needs nothing.";
 
@@ -485,7 +518,7 @@ export const CONVERSION_NO_DATA = "Every text is fixed, as it was kept. To let a
  * What a draft's data fields leave to author, field by field, and what its examples leave for the checks. Read from the
  * definition alone, so it holds for a draft of any number of states.
  */
-export function dataWords(standing: Pick<ConversionDraftStanding, "fields" | "dangling" | "examples">): { authoring: string[]; approval: string[] } {
+export function dataWords(standing: Pick<ConversionDraftStanding, "fields" | "dangling" | "examples" | "optional">): { authoring: string[]; approval: string[] } {
   const authoring: string[] = [];
   if (standing.fields.length === 0) authoring.push(CONVERSION_NO_DATA);
   for (const f of standing.fields) {
@@ -504,6 +537,20 @@ export function dataWords(standing: Pick<ConversionDraftStanding, "fields" | "da
   }
   for (const d of standing.dangling ?? []) authoring.push(`${d.where.charAt(0).toUpperCase()}${d.where.slice(1)} reads ${quoted(d.path)}, which this draft does not declare, so nothing is shown there. Add the data field, or choose other text for it.`);
   const approval = (standing.examples ?? []).map((e) => `The example ${quoted(e.title)} does not fit the data fields: ${e.problems.join("; ")}. Set its values in Examples; its checks cannot pass until they fit.`);
+  // A4 review S2: optional in the declaration, needed by this text. Where an example gives none, its checks cannot pass
+  // (said with them); where every example gives one, a use without one would still be refused (said as authoring).
+  const said = new Set<string>();
+  for (const o of standing.optional ?? []) {
+    const why = optionalValueWhy(o);
+    const n = o.missingIn.length;
+    const line =
+      n === 0
+        ? `${why}. A use that gives none is refused. Change how the text uses this field under “What it shows”, or leave it if every use will give a value.`
+        : `The ${n === 1 ? "example" : "examples"} ${listed(o.missingIn.map(quoted))} ${n === 1 ? "gives" : "give"} no value for ${optionalValueName(o)}, so ${n === 1 ? "it" : "they"} cannot be drawn. ${why}. Supply a value in ${n === 1 ? "that example" : "those examples"}, or change how the text uses this field under “What it shows”.`;
+    if (said.has(line)) continue;
+    said.add(line);
+    (n === 0 ? authoring : approval).push(line);
+  }
   return { authoring, approval };
 }
 
@@ -537,7 +584,8 @@ function rowWords(rows: ConversionReport["rows"]): string[] {
  * guidance, and text meant to stay the same needs nothing. With fields declared, each is read on its own: a field
  * nothing reads is named until something does, a list until something is repeated for it, and a repeated list's item
  * fields until something reads them. Declaring one field resolves nothing about another. An example whose values do not
- * fit the declared fields is a matter for the checks, and is said with them.
+ * fit the declared fields is a matter for the checks, and is said with them. A text that needs a value its field's
+ * declaration lets a use leave out is said with the examples that give none (checks), or as authoring where all give one.
  */
 export function conversionWords(report: ConversionReport, options: { draft?: ConversionDraftStanding } = {}): ConversionWords {
   const draft = options.draft;

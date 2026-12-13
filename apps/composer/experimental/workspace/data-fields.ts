@@ -3,7 +3,26 @@
  * are composer-core's (data-fields.ts); this file names things: what each declared shape is called, the name a field
  * gets from what the designer calls it, where a field is read, and why one that is still read is not removed.
  */
-import { dataFieldKind, dataFieldNameProblem, dataFieldProblem, dataFieldSpec, dataFieldUses, dataFieldWords, dataValueIssues, type CompositionDefinition, type DataFieldDeclaration, type DataFieldKind, type DataReference } from "@dspack-studio/composer-core/compositions";
+import {
+  dataFieldKind,
+  dataFieldNameProblem,
+  dataFieldProblem,
+  dataFieldSpec,
+  dataFieldUses,
+  dataFieldWords,
+  dataValueIssues,
+  missingValueAt,
+  optionalValueName,
+  optionalValueWhy,
+  selectState,
+  type CompositionDefinition,
+  type DataFieldDeclaration,
+  type DataFieldKind,
+  type DataReference,
+  type MissingValue,
+  type OptionalValueUse,
+} from "@dspack-studio/composer-core/compositions";
+import { optionalUse } from "./template-editing";
 
 type Json = Record<string, any>;
 
@@ -84,13 +103,27 @@ export function removalRefusal(c: CompositionDefinition, name: string): string |
   const kinds = new Set(uses.map((r) => r.place.kind));
   const ways: string[] = [];
   if (kinds.has("content")) ways.push("Select each one and choose other text under “What it shows”");
-  if (kinds.has("repeat")) ways.push("Undo the repeat, or remove the repeated element in Structure");
+  if (kinds.has("repeat")) ways.push(STOP_REPEATING);
   if (kinds.has("condition")) ways.push("Remove the conditional part in Structure");
   if (kinds.has("guard")) ways.push("Change when that state is shown, under States");
   if (kinds.has("payload") || kinds.has("action-repeat")) ways.push("Change what the action sends, under “When pressed”");
   if (kinds.has("constraint")) ways.push("A check carried from a block cannot be changed here");
   return `“${fieldLabel(name)}” is still used, so it was not removed. It is read by: ${places.join("; ")}. ${ways.join(". ")}. Then remove the field.`;
 }
+
+/**
+ * A4 review O3: how a repeat is stopped with the controls that exist. Undo, while this session still offers it; after a
+ * reload, the element is kept by taking it out of the repeat (reproduced in the review's browser run, QA3): what shows
+ * the item's fields first gets other text, since the editor refuses a reference its new place cannot read; Structure's
+ * “Move to another container” puts it at the end of the container chosen, and “Move up” back in its place; the repeat,
+ * left empty, is then removed. No control is added for it.
+ */
+export const STOP_REPEATING =
+  "To stop repeating, use Undo while it is offered. Otherwise, without losing the element: choose fixed text or another field for anything in it that shows the item’s fields, move it out of the repeat with “Move to another container” in Structure (“Move up” puts it back in its place), and remove the empty repeat in Structure. Or remove the repeated element in Structure";
+
+/** The same, said on an element inside a repeat, in the Inspector. `item`: what the repeat calls each item. */
+export const stopRepeatingIn = (item: string) =>
+  `To stop repeating it, use Undo while it is offered. Otherwise, without losing it: choose fixed text or another field for any text in it that shows each ${item}’s fields, move the repeated element out of the repeat with “Move to another container” in Structure (“Move up” puts it back in its place), then remove the empty repeat in Structure.`;
 
 /** What uses a field, each place once, with the element to select where there is one to point at. */
 export function usePlaces(c: CompositionDefinition, name: string): Array<{ words: string; key?: string }> {
@@ -150,7 +183,32 @@ export function declarationProblem(c: CompositionDefinition, label: string, d: D
   return null;
 }
 
-/** A4 review S2: an example refused because a text needs a value it does not give, in a designer's words; null for any other refusal. */
-export function missingValueSaid(_c: CompositionDefinition, _input: { data: Json; state?: string }, _reason: string): { name: string; why: string; checks: string } | null {
-  return null;
+/** A text that needs a value, in the words the used-by list gives its place. */
+export function optionalPlace(c: CompositionDefinition, u: Pick<OptionalValueUse | MissingValue, "state" | "key" | "component" | "id" | "slot" | "path">): string {
+  return placeInWords(c, { path: u.path, field: null, resolved: true, place: { kind: "content", state: u.state, key: u.key, component: u.component, ...(u.id ? { id: u.id } : {}), slot: u.slot } });
+}
+
+const MISSING = /(template(?:\.[^\s:]+)+): a \$concat part evaluated to nothing/;
+
+/** The expander's refusal of a join whose part evaluated to nothing, traced to the field and the text; null for any other refusal. */
+export function missingValueOf(c: CompositionDefinition, input: { data: Json; state?: string }, reason: string): (MissingValue & { field: string }) | null {
+  const at = MISSING.exec(reason)?.[1];
+  if (!at) return null;
+  const choice = selectState(c, input.data, input.state);
+  if (!choice.ok) return null;
+  const found = missingValueAt(c, choice.state.id, at);
+  return found && found.field ? (found as MissingValue & { field: string }) : null;
+}
+
+/**
+ * A4 review S2: an example refused because a text needs a value it does not give, in a designer's words, for the canvas
+ * and the Checks tab; null for any other refusal. The refusal is the expander's own; this only names what it needed.
+ */
+export function missingValueSaid(c: CompositionDefinition, input: { data: Json; state?: string }, reason: string): { name: string; why: string; checks: string } | null {
+  const m = missingValueOf(c, input, reason);
+  if (!m) return null;
+  const o = { path: m.path, field: m.field, ...(m.item ? { item: m.item } : {}), where: optionalPlace(c, m), use: optionalUse(c, m) };
+  const name = optionalValueName(o);
+  const why = optionalValueWhy(o);
+  return { name, why, checks: `This example gives no value for ${name}, so it cannot be drawn. ${why}. Supply a value in this example, or change how the text uses this field under “What it shows”.` };
 }

@@ -19,12 +19,18 @@ import {
   insertNode,
   locate,
   moveNode,
+  optionalValueUses,
+  optionalValueWhy,
+  optionalValueName,
   removeNode,
   renameId,
   structureOf,
   uniqueId,
   type CompositionDefinition,
   type Dependencies,
+  type MissingValue,
+  type OptionalValueStanding,
+  type OptionalValueUse,
   type Position,
   type StructureNode,
 } from "@dspack-studio/composer-core/compositions";
@@ -553,7 +559,27 @@ export function plainTemplateIssue(message: string, subject = "button"): string 
   return plainInteractionIssue(message);
 }
 
-/** A4 review S2: what choosing these parts would ask of a use that leaves an optional field out; null when nothing. */
-export function optionalNote(_c: CompositionDefinition, _stateId: string, _key: string, _field: string, _value: unknown): string | null {
-  return null;
+/**
+ * A4 review S2: how a text uses a value a use may leave out, in the words' terms: joined with other text, a number shown
+ * as text (fromParts joins a lone number), or a join of that one part.
+ */
+export function optionalUse(c: CompositionDefinition, u: Pick<OptionalValueUse | MissingValue, "state" | "key" | "path" | "use">): OptionalValueStanding["use"] {
+  if (u.use === "joined") return "joined";
+  const node = nodesFor(c, u.state, u.key).find((n) => n.state === u.state)?.structure;
+  const type = node ? fieldsInScope(c, node).find((f) => f.path === u.path)?.type : undefined;
+  return type === "integer" || type === "number" ? "number" : "alone";
+}
+
+/**
+ * A4 review S2: what choosing these parts for an element would ask of a use that leaves an optional field out, said
+ * before Apply; null when nothing. Read by applying the change to a copy and asking composer-core what that copy needs
+ * (`optionalValueUses`), so a fallback, a required field, a guard or a condition around the element give no note.
+ */
+export function optionalNote(c: CompositionDefinition, stateId: string, key: string, field: string, value: unknown): string | null {
+  const copy = structuredClone(c);
+  applyContent(copy, { stateId, key, field, value });
+  const u = optionalValueUses(copy).find((x) => x.key === key && x.slot === field);
+  if (!u) return null;
+  if (u.use === "bare") return `${optionalValueName(u)} is optional. Where a use gives no value, this shows nothing, and a part that needs its text cannot be drawn then.`;
+  return `${optionalValueWhy({ ...u, where: "this text", use: optionalUse(copy, u as OptionalValueUse & { use: "joined" | "alone" }) })}. An example or a use that gives none cannot be shown.`;
 }

@@ -27,6 +27,7 @@ import {
 } from "./interaction";
 import { describeTemplateValue, elementName, elementSummary } from "./structure-panel";
 import { ContentEditor, EditResult, IdentityEditor, type ContentApi } from "./content-editor";
+import { stopRepeatingIn } from "./data-fields";
 
 type Json = Record<string, any>;
 
@@ -155,6 +156,12 @@ export function ElementInspector({
           ) : null}
           <strong>Changes here apply to every {words(loop.as).toLowerCase()}.</strong>
           {editable && content ? ` Its text can show each ${words(loop.as).toLowerCase()}’s own fields: choose them under “What it shows”.` : ""}
+        </p>
+      )}
+      {/* A4 review O3: a repeat is stopped with the controls that exist, without losing what is repeated. */}
+      {loop && editable && (
+        <p className="cl-dim" data-testid="element-stop-repeating">
+          {stopRepeatingIn(words(loop.as).toLowerCase())}
         </p>
       )}
       {onCanvas === 0 && node.kind === "element" && (

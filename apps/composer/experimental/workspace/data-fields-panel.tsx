@@ -84,7 +84,7 @@ function read(form: Form): { declaration: DataFieldDeclaration; example: unknown
   return { declaration: { name, kind: "list", maxItems, items }, example: [item] };
 }
 
-export function DataFieldsEditor({ definition, edit, select }: { definition: CompositionDefinition; edit: DataEdit; select: (key: string) => void }) {
+export function DataFieldsEditor({ definition, edit, select, onUnfinished }: { definition: CompositionDefinition; edit: DataEdit; select: (key: string) => void; onUnfinished?: (unfinished: boolean) => void }) {
   const standing = dataFieldStanding(definition);
   const [adding, setAdding] = useState(false);
   const [said, setSaid] = useState<string | null>(null);
@@ -216,6 +216,7 @@ export function DataFieldsEditor({ definition, edit, select }: { definition: Com
         <AddField
           definition={definition}
           edit={edit}
+          onUnfinished={onUnfinished}
           done={(text) => {
             setAdding(false);
             if (text) setSaid(text);
@@ -242,9 +243,15 @@ export function DataFieldsEditor({ definition, edit, select }: { definition: Com
   );
 }
 
-function AddField({ definition, edit, done }: { definition: CompositionDefinition; edit: DataEdit; done: (said: string | null) => void }) {
+function AddField({ definition, edit, done, onUnfinished }: { definition: CompositionDefinition; edit: DataEdit; done: (said: string | null) => void; onUnfinished?: (unfinished: boolean) => void }) {
   const id = useId();
   const [form, setForm] = useState<Form>(blank);
+  // A4 review O4: whether anything has been typed or chosen that is not added yet. Closing the form, by adding the
+  // field or by leaving it, clears it. Nothing is added or kept for the designer.
+  const unfinished = useRef(onUnfinished);
+  unfinished.current = onUnfinished;
+  useEffect(() => unfinished.current?.(JSON.stringify(form) !== JSON.stringify(blank())), [form]);
+  useEffect(() => () => unfinished.current?.(false), []);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const first = useRef<HTMLInputElement>(null);
@@ -414,8 +421,15 @@ function AddField({ definition, edit, done }: { definition: CompositionDefinitio
           <div className="cl-check">
             <input id={`${id}-required`} type="checkbox" checked={form.required} onChange={(e) => set({ required: e.target.checked })} aria-describedby={`${id}-required-hint`} data-testid="new-field-required" />
             <label htmlFor={`${id}-required`}>Always supplied</label>
-            <p className="cl-field__hint" id={`${id}-required-hint`}>
-              {form.required ? "Every use of the composition must give it a value." : "It may be left out; what shows it then shows nothing."}
+            <p className="cl-field__hint" id={`${id}-required-hint`} data-testid="new-field-required-hint">
+              {form.required
+                ? "Every use of the composition must give it a value."
+                : // A4 review S2: optional in the declaration is not optional for every use of it.
+                  form.kind === "number"
+                  ? "It may be left out. Text that shows a number cannot be drawn without its value."
+                  : form.kind === "text"
+                    ? "It may be left out. Text that shows it alone then shows nothing; text that joins it with other text cannot be drawn without it."
+                    : "It may be left out."}
             </p>
           </div>
           {form.kind === "boolean" ? (
