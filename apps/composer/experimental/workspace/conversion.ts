@@ -24,8 +24,13 @@ import {
   conversionWords,
   convertScreen,
   createLibrary,
+  dataFieldStanding,
+  dataWords,
   expandInstance,
   recheck,
+  templateRows,
+  unresolvedReferences,
+  validateInstanceInput,
   versionKey,
   type CompositionDefinition,
   type ConversionDraftStanding,
@@ -35,8 +40,11 @@ import {
   type ConversionWords,
   type Governor,
 } from "@dspack-studio/composer-core/compositions";
+import { plainDataIssue } from "./authoring";
+import { placeInWords } from "./data-fields";
 import { slotsOf } from "./honest-wireframe";
 import { validated, type Binding, type LoadedLibrary } from "./runtime";
+import { canSetText } from "./template-editing";
 import { readRecord, writeRecord, type Conversion, type KeyValueStore } from "./storage";
 
 type Json = Record<string, any>;
@@ -161,7 +169,7 @@ export async function planConversion(input: { screen: ConvertibleScreen; binding
   return {
     outcome: "made",
     definition: v.definition,
-    report: result.report,
+    report: { ...result.report, rows: rowsAsEditable(result.report.rows, binding.contract as Json) },
     checks: checked.approval ? { ok: true } : { ok: false, reason: failed?.reason ?? "its example was not shown" },
     messageVersion: governor.messageVersion,
   };
@@ -245,15 +253,53 @@ export function conversionDay(record: Conversion): string {
   return Number.isNaN(d.getTime()) ? "an unknown date" : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 }
 
-/** What a draft made from a screen still leaves to its designer, in the report's own words. */
-export type ConversionNeeds = Omit<ConversionWords, "carried">;
+/**
+ * Rows as the template editor can work on them (A4): of the components that hold a layout row's words as their own
+ * text, those whose text the editor cannot set are named, so the report never promises a binding it cannot make.
+ */
+export function rowsAsEditable(rows: ConversionReport["rows"], contract: Json): ConversionReport["rows"] {
+  return rows.map((r) => {
+    const fixed = (r.texts ?? []).filter((c) => !canSetText(contract, c));
+    const { fixedText: _was, ...rest } = r;
+    return fixed.length > 0 ? { ...rest, fixedText: fixed } : rest;
+  });
+}
+
+/**
+ * What a draft made from a screen still leaves to its designer, in the report's own words. `coverage`: what this
+ * reading does not cover for this draft, said rather than left for a short list to imply.
+ */
+export type ConversionNeeds = Omit<ConversionWords, "carried"> & { coverage: string[] };
+
+/**
+ * A draft's data fields as they stand (A4), read from the definition alone, so for every state: each declared field and
+ * whether anything reads it, what reads a value the draft does not declare, and each example whose values do not fit
+ * the declared fields. An example expected to be refused for its data is meant not to fit, and is not named.
+ */
+export function dataStanding(definition: CompositionDefinition): Pick<ConversionDraftStanding, "fields" | "dangling" | "examples"> {
+  const dangling: Array<{ where: string; path: string }> = [];
+  for (const r of unresolvedReferences(definition)) {
+    const where = placeInWords(definition, r);
+    if (!dangling.some((d) => d.where === where && d.path === r.path)) dangling.push({ where, path: r.path });
+  }
+  const examples: Array<{ title: string; problems: string[] }> = [];
+  for (const s of definition.scenarios) {
+    if (s.expect === "refused" && s.refusedBy === "data") continue;
+    const problems = validateInstanceInput(definition, {}, (s.data ?? {}) as Json).map(plainDataIssue);
+    if (problems.length > 0) examples.push({ title: s.title ?? s.id, problems });
+  }
+  return { fields: dataFieldStanding(definition), dangling, examples };
+}
 
 /**
  * What is left to author in a draft made from a screen, read from the draft as it stands now, so that what the
  * designer has resolved is no longer listed (as a promoted draft's list does, promotion-panel.tsx), and nothing is
  * listed as resolved that is not.
  *
- * The draft's one state is emitted as its first example shows it. Two readings meet:
+ * **Data fields, rows and examples are read from the definition** (A4): every state's template, every repeat and
+ * condition, every action's payload. They are listed for a draft of any number of states, one field at a time.
+ *
+ * **Actions and typed fields are read from the draft's one state as its first example draws it.** Two readings meet:
  * - **What is drawn**, by the conversion's own rules (`convertScreen` on the draft's template): which parts send an
  *   action, which typed fields are drawn, which controls are not sent. This reading is only of the drawing: what it
  *   would declare is never taken as declared.
@@ -261,15 +307,44 @@ export type ConversionNeeds = Omit<ConversionWords, "carried">;
  *   attachment (composer-core's `attach`, the step every check and instance runs): each action declared for the state
  *   has exactly one part that sends it, and every part that sends an action has an action declared for it.
  *
- * So a part given an id is still listed until its action is declared (S1), a declared action nothing sends is named, and
- * each typed field is named on its own until an action carries it (S2). The checks line is the attachment's verdict, and
- * the report is never more than a reading of it: the Checks tab, approval and agents decide.
+ * So a part given an id is still listed until its action is declared (S1), a declared action nothing sends is named,
+ * and each typed field is named on its own until an action carries it (S2). A typed field counts as carried only by an
+ * action that exactly one part sends (C1): the attachment binds what an action carries to that one part, so an action
+ * two parts send carries nothing. The checks line is the attachment's verdict, and the report is never more than a
+ * reading of it: the Checks tab, approval and agents decide.
  *
- * Null when there is nothing to say this way: an approved version, a draft whose designer has since given it another
- * state, or one whose state cannot be drawn (its Checks tab says why).
+ * When the draft has more than one state, or its state cannot be drawn as its first example gives it, the second
+ * reading is not made, and `coverage` says so: the list is then of data fields and rows only.
+ *
+ * Null for anything but a draft.
  */
 export function conversionNeeds(governor: Governor, definition: CompositionDefinition, wireframed: ReadonlySet<string>): ConversionNeeds | null {
-  if (definition.status !== "draft" || definition.states.length !== 1) return null;
+  if (definition.status !== "draft") return null;
+  let data: ReturnType<typeof dataStanding>;
+  let rows: ConversionReport["rows"];
+  try {
+    data = dataStanding(definition);
+    rows = rowsAsEditable(templateRows(definition), governor.contract as Json);
+  } catch {
+    return null;
+  }
+  const drawn = definition.states.length === 1 ? drawnNeeds(governor, definition, wireframed, data, rows) : null;
+  if (drawn) return { ...drawn, coverage: [] };
+  // Only what the definition itself says: the same words, from a report that lists no drawn part.
+  const words = conversionWords({ ...EMPTY_REPORT, rows }, { draft: { ...data, undeclared: [], unsent: [], undeclaredFields: [], carried: [], attach: { ok: true } } });
+  const authoring = words.authoring;
+  const approval = dataWords(data).approval;
+  const coverage =
+    definition.states.length > 1
+      ? [`This draft has ${definition.states.length} states. Its data fields are read in all of them. Its actions and typed fields are not listed here once a draft has more than one state: see “What actions do” and “What a person can type”, and its Checks tab.`]
+      : ["This draft cannot be drawn as its first example gives it, so its actions and typed fields are not listed here. Its data fields are. Its Checks tab says why it cannot be drawn."];
+  return { notSent: [], authoring, wireframe: [], approval, agents: [], coverage };
+}
+
+const EMPTY_REPORT: ConversionReport = { parts: 0, cut: { name: false, summary: false }, renamed: false, name: "", inputs: [], actions: [], notSent: [], undeclared: [], fieldsWithoutId: [], sameAction: [], silent: [], rows: [], wireframed: [], checksCanPass: true };
+
+/** The reading of a one-state draft as its first example draws it; null when it cannot be drawn that way. */
+function drawnNeeds(governor: Governor, definition: CompositionDefinition, wireframed: ReadonlySet<string>, standingData: ReturnType<typeof dataStanding>, rows: ConversionReport["rows"]): Omit<ConversionWords, "carried"> | null {
   const scenario = definition.scenarios[0];
   const state = definition.states[0]!;
   try {
@@ -308,18 +383,21 @@ export function conversionNeeds(governor: Governor, definition: CompositionDefin
       actions: attached.map((a) => ({ name: a.name, node: a.node, label: labelOf(a.node), consequential: !!a.consequential })),
       // A part with an id that sends nothing and has no declaration; one with a declaration is named below instead.
       silent: R.silent.filter((x) => !declaredNodes.has(x.node)),
+      // Rows as the template holds them (A4): a row a list repeats is drawn many times and written once.
+      rows,
     };
     const verdict = attach(definition, state, emitted.messages as Json[], data);
     const standing: ConversionDraftStanding = {
-      hasData: definition.data.length > 0,
+      ...standingData,
       // Parts with an id that send an action no declaration of this state names.
       undeclared: R.actions.filter((a) => !declaredNames.has(a.name)).map((a) => ({ kind: a.consequential ? "confirmation" : "button", label: a.label })),
       // Declarations of this state that no drawn part sends.
       unsent: forState.filter((a) => (sending.get(a.name) ?? 0) === 0).map((a) => labelOf(a.node)),
       // Typed fields drawn with an id and no typed field declared on them.
       undeclaredFields: R.inputs.filter((i) => !typed.has(i.node)).map((i) => i.label),
-      // What the declared, sent actions carry.
-      carried: [...new Set(attached.flatMap((a) => a.carries ?? []))],
+      // What the declared actions carry, counted only where exactly one drawn part sends the action (C1): the governed
+      // attachment gives an action's carried fields to that one part, so an action two parts send carries nothing.
+      carried: [...new Set(forState.filter((a) => sending.get(a.name) === 1).flatMap((a) => a.carries ?? []))],
       attach: verdict.ok ? { ok: true } : { ok: false, reason: verdict.reason },
     };
     report.checksCanPass = verdict.ok;

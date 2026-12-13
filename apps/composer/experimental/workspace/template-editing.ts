@@ -101,11 +101,18 @@ export function editableContent(contract: Json, node: StructureNode): PropContro
   return out;
 }
 
+/** Whether the template editor can set a component's own text: so whether a data field can be chosen for it there. */
+export function canSetText(contract: Json, component: string): boolean {
+  return editableContent(contract, { kind: "element", component } as StructureNode).some((c) => c.name === "text" && !c.fixed);
+}
+
 export interface Field {
   path: string;
   label: string;
   /** "data", "parameter", or the item of a repeat. */
   source: string;
+  /** The declared type of its value: "string", "integer", "boolean" or "enum". */
+  type: string;
 }
 
 const SCALAR = new Set(["string", "integer", "number", "boolean", "enum"]);
@@ -115,18 +122,27 @@ export function fieldsInScope(c: CompositionDefinition, node: StructureNode): Fi
   const out: Field[] = [];
   const add = (specs: Json[], source: string) => {
     for (const s of specs) {
-      if (SCALAR.has(String(s.type))) out.push({ path: String(s.name), label: words(String(s.name)), source });
-      else if (s.type === "object") for (const p of (s.props ?? []) as Json[]) if (SCALAR.has(String(p.type))) out.push({ path: `${s.name}.${p.name}`, label: `${words(String(s.name))} ${words(String(p.name)).toLowerCase()}`, source });
+      if (SCALAR.has(String(s.type))) out.push({ path: String(s.name), label: words(String(s.name)), source, type: String(s.type) });
+      else if (s.type === "object") for (const p of (s.props ?? []) as Json[]) if (SCALAR.has(String(p.type))) out.push({ path: `${s.name}.${p.name}`, label: `${words(String(s.name))} ${words(String(p.name)).toLowerCase()}`, source, type: String(p.type) });
     }
   };
   add(c.parameters as Json[], "parameter");
   add(c.data as Json[], "data");
   for (const loop of node.within) {
     const list = ([...c.parameters, ...c.data] as Json[]).find((s) => s.name === loop.each);
-    for (const p of (list?.items?.props ?? []) as Json[]) if (SCALAR.has(String(p.type))) out.push({ path: `${loop.as}.${p.name}`, label: `${words(loop.as)} ${words(String(p.name)).toLowerCase()}`, source: `each ${loop.as}` });
+    for (const p of (list?.items?.props ?? []) as Json[]) if (SCALAR.has(String(p.type))) out.push({ path: `${loop.as}.${p.name}`, label: `${words(loop.as)} ${words(String(p.name)).toLowerCase()}`, source: `each ${loop.as}`, type: String(p.type) });
   }
   return out;
 }
+
+/**
+ * The fields text can show (A4): text, a number (written as its digits) and a choice. A true-or-false value is not
+ * text: the template language's joining refuses one, and a text slot takes a string.
+ */
+export const textFields = (fields: Field[]): Field[] => fields.filter((f) => f.type !== "boolean");
+
+/** The paths of the fields that hold a number: shown alone as text, a number is joined so that it is written as text. */
+export const numericPaths = (fields: Field[]): Set<string> => new Set(fields.filter((f) => f.type === "integer" || f.type === "number").map((f) => f.path));
 
 // ---- Text and data, as parts --------------------------------------------------------------------------------
 
@@ -151,12 +167,16 @@ export function toParts(value: unknown): Part[] | null {
   return null;
 }
 
-/** Parts back to the template language: one text, one field, or text and fields joined. */
-export function fromParts(parts: Part[]): unknown {
+/**
+ * Parts back to the template language: one text, one field, or text and fields joined. `numeric` (A4): the paths of
+ * fields that hold a number. A number shown alone is written with the same joining, `{ $concat: [field] }`, which the
+ * expander writes as its digits: a text slot takes a string, and the design system's own rule refuses a bare number.
+ */
+export function fromParts(parts: Part[], numeric?: ReadonlySet<string>): unknown {
   const one = (p: Part) => (p.kind === "text" ? p.value : p.fallback !== undefined ? { $prop: p.path, default: p.fallback } : { $prop: p.path });
   const kept = parts.filter((p) => !(p.kind === "text" && p.value === ""));
   if (kept.length === 0) return "";
-  if (kept.length === 1) return one(kept[0]!);
+  if (kept.length === 1) return kept[0]!.kind === "field" && numeric?.has(kept[0]!.path) ? { $concat: [one(kept[0]!)] } : one(kept[0]!);
   return { $concat: kept.map(one) };
 }
 
@@ -193,7 +213,10 @@ export function contentProblem(c: CompositionDefinition, contract: Json, change:
       if (!parts) return "Only fixed text and declared fields can be shown here.";
       const allowed = fieldsInScope(c, structure);
       for (const p of parts) {
-        if (p.kind === "field" && !allowed.some((f) => f.path === p.path)) return structure.within.length ? `“${p.path}” is not a field this element can show: inside a repeat it can show the item's fields and the composition's.` : `“${p.path}” is not a declared field of this composition.`;
+        if (p.kind !== "field") continue;
+        const field = allowed.find((f) => f.path === p.path);
+        if (!field) return structure.within.length ? `“${p.path}” is not a field this element can show: inside a repeat it can show the item's fields and the composition's.` : `“${p.path}” is not a declared field of this composition.`;
+        if (field.type === "boolean") return `“${field.label}” is true or false, which text cannot show. Choose a text or number field, or fixed text.`;
       }
       if (change.field === "label" && fromParts(parts) === "") return "A label cannot be empty: a person needs to know what this is.";
       if (control.required && fromParts(parts) === "") return `${article(control.label)} cannot be empty: a person needs to know what this is. To show nothing here, remove the element.`;

@@ -31,7 +31,7 @@ import shadcnContract from "../../shadcn-v3-project/shadcn-ui.dspack.json";
 import { approveVersion, checkIsCurrent, createDraft, discardDraftVersion, editDraft, emptyData, exampleIssues } from "./authoring";
 import { scopedStore, type WorkspaceContext } from "./context";
 import { conversionNeeds, conversionOf, conversionRecord, planConversion, storeConversion, type ConversionPlan, type ConvertibleScreen } from "./conversion";
-import { fieldNameFrom, kindLabel, removalRefusal, usesInWords } from "./data-fields";
+import { fieldLabel, fieldNameFrom, kindLabel, removalRefusal, usesInWords } from "./data-fields";
 import { applyActionChange, newAction } from "./interaction";
 import { blankComposition, createComposition } from "./new-composition";
 import { wireframedNames } from "./registries";
@@ -185,7 +185,7 @@ const needs = (b: Bench) => {
 };
 
 const NO_DATA = "Every text is fixed, as it was kept. To let an agent fill some of it, add a data field in Compositions, then choose it for the text it fills. Text that should stay the same needs nothing.";
-const unshown = (name: string) => `The data field “${name}” is not shown anywhere yet. Select the text it should fill and choose it under “What it shows”, or remove the field.`;
+const unshown = (name: string) => `The data field “${fieldLabel(name)}” is not shown anywhere yet. Select the text it should fill and choose it under “What it shows”, or remove the field.`;
 
 // Each design system's own screen, and a fixed text on it the template editor can set.
 const SUBJECTS: Array<{ system: System; example: string; literal: string; field: string }> = [
@@ -315,10 +315,10 @@ describe("numbers, and true or false", () => {
     const before = JSON.stringify(d);
     expect(await setContent(b, "#title", "text", { $prop: "invited" })).toMatch(/true or false/);
     expect(JSON.stringify(draftOf(b))).toBe(before);
-    expect(needs(b).authoring).toContain("The data field “invited” is true or false, and nothing uses it yet. Text cannot show it; an action can send it, under “When pressed”.");
+    expect(needs(b).authoring).toContain("The data field “Invited” is true or false, and nothing uses it yet. Text cannot show it; an action can send it, under “When pressed”.");
     // An action can send it (the existing payload), and it is then in use.
     expect(await edit(b, (x) => void (x.actions[0]!.payload = { invited: { $prop: "invited" } }))).toBeNull();
-    expect(needs(b).authoring.some((l) => l.includes("“invited”"))).toBe(false);
+    expect(needs(b).authoring.some((l) => l.includes("“Invited”"))).toBe(false);
     expect((await checkVersion(b.g, draftOf(b), b.store)).approval).not.toBeNull();
   });
 });
@@ -397,7 +397,7 @@ describe("removing a data field", () => {
     expect(p.ok).toBe(true);
     const before = JSON.stringify(draftOf(b));
     const stored = new Map(b.base.data);
-    const refused = await edit(b, (d) => p.ok && restoreTracked(d, p.target));
+    const refused = await edit(b, (d) => void (p.ok && restoreTracked(d, p.target)));
     expect(refused).toMatch(/“headline”.*not a data field of this composition/);
     expect(JSON.stringify(draftOf(b))).toBe(before);
     expect(new Map(b.base.data)).toEqual(stored);
@@ -425,7 +425,7 @@ describe("repeating a row for each item of a list", () => {
     it(`astryx, A2UI ${version}: a kept screen's badge is repeated for a declared list and bound to each item's fields`, async () => {
       const b = await converted("astryx", "ex.support-ticket-triage", version);
       expect(await edit(b, (d) => declareDataField(d, { name: "statuses", kind: "list", items: [{ name: "label", kind: "text" }, { name: "count", kind: "number" }] }, [{ label: "urgent", count: 2 }]))).toBeNull();
-      expect(needs(b).authoring).toContain("The list “statuses” does not repeat anything yet. Select one row, choose “Repeat for each item”, then choose the item’s fields for the row’s text.");
+      expect(needs(b).authoring).toContain("The list “Statuses” does not repeat anything yet. Select one row, choose “Repeat for each item”, then choose the item’s fields for the row’s text.");
       const before = structuredClone(draftOf(b));
       const state = before.states[0]!.id;
       expect(await edit(b, (d) => repeatElement(d, state, "#badge-urgent", "statuses"))).toBeNull();
@@ -438,10 +438,10 @@ describe("repeating a row for each item of a list", () => {
       const title = find(draftOf(b), (n) => n.id === "title");
       expect(fieldsInScope(draftOf(b), title).map((f) => f.path)).not.toContain("status.label");
       expect(await setContent(b, "#title", "text", { $prop: "status.label" })).toMatch(/not a declared field|not a field this element can show/);
-      expect(needs(b).authoring).toContain("Nothing reads “label” and “count” of each item of “statuses” yet. Choose them for text inside the repeated row, or leave them if they are not meant to be shown.");
+      expect(needs(b).authoring).toContain("Nothing reads “Label” and “Count” of each item of “Statuses” yet. Choose them for text inside the repeated row, or leave them if they are not meant to be shown.");
       const label = fromParts([{ kind: "field", path: "status.count" }, { kind: "text", value: " " }, { kind: "field", path: "status.label" }], numericPaths(fieldsInScope(draftOf(b), badge)));
       expect(await setContent(b, "#badge-urgent", "label", label)).toBeNull();
-      expect(needs(b).authoring.some((l) => l.includes("“statuses”"))).toBe(false);
+      expect(needs(b).authoring.some((l) => l.includes("“Statuses”"))).toBe(false);
       // The rows written one by one that the list now supplies are removed by the existing Remove.
       expect(await edit(b, (d) => removeNode(d, state, "#badge-waiting"))).toBeNull();
       expect(await edit(b, (d) => removeNode(d, state, "#badge-replied"))).toBeNull();
@@ -693,7 +693,13 @@ describe("A4 to A5: what an agent's side reads is the existing description and t
     expect(one.ok).toBe(true);
     const other = await (await hostFor(b.g, check)).show(d.id, { data: { headline: "Hello, Katherine", seats: 3 } });
     // Deterministic: the same definition and data expand and emit to the same bytes.
-    expect(one.ok && other.ok && one.instance.expansionSha256 === other.instance.expansionSha256 && one.instance.emittedSha256 === other.instance.emittedSha256).toBe(true);
+    // Deterministic: the same definition and data expand to the same bytes. A host gives each surface it shows its own
+    // id (the existing host's behaviour), so the messages are compared with each one's own id set aside.
+    if (!one.ok || !other.ok) throw new Error("not shown");
+    expect(one.instance.expansionSha256).toBe(other.instance.expansionSha256);
+    const withoutId = (i: typeof one.instance) => JSON.stringify(i.messages).split(i.surfaceId).join("‹surface›");
+    expect(one.instance.surfaceId).not.toBe(other.instance.surfaceId);
+    expect(withoutId(one.instance)).toBe(withoutId(other.instance));
     expect(JSON.stringify(one.ok ? one.instance.messages : null)).toContain("Hello, Katherine");
     expect(JSON.stringify(one.ok ? one.instance.messages : null)).toContain("3 seats left.");
     // Data that does not fit the declaration is refused by the host, not drawn.
