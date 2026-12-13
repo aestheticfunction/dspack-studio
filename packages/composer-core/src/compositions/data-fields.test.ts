@@ -42,7 +42,7 @@ const loaderIssues = (c: CompositionDefinition) => compositionIssues(c, contract
 /** The whole document path a stored draft takes: the sidecar parser (which reads the data specs) and the loader. */
 async function loads(c: CompositionDefinition): Promise<string[]> {
   const loaded = await loadCompositions({ ...sidecarJson(), compositionsSidecar: "0.3", compositions: [c] }, { baseContract: contract() });
-  return [...loaded.issues.map((i) => `${i.path}: ${i.message}`), ...loaded.disabled.map((d) => JSON.stringify(d))];
+  return [...loaded.issues, ...loaded.disabled.map((d) => JSON.stringify(d))];
 }
 
 /** A plain draft with no data: a card of fixed text, three rows written one by one, a typed field and a button. */
