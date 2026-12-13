@@ -692,7 +692,6 @@ describe("A4 to A5: what an agent's side reads is the existing description and t
     const one = await host.show(d.id, { data: { headline: "Hello, Katherine", seats: 3 } });
     expect(one.ok).toBe(true);
     const other = await (await hostFor(b.g, check)).show(d.id, { data: { headline: "Hello, Katherine", seats: 3 } });
-    // Deterministic: the same definition and data expand and emit to the same bytes.
     // Deterministic: the same definition and data expand to the same bytes. A host gives each surface it shows its own
     // id (the existing host's behaviour), so the messages are compared with each one's own id set aside.
     if (!one.ok || !other.ok) throw new Error("not shown");
