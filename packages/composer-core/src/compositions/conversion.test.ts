@@ -12,6 +12,8 @@ import {
   CONVERSION_DIGEST_FORM,
   CONVERSION_EXAMPLE,
   CONVERSION_INPUT_LIMIT,
+  CONVERSION_NO_DATA,
+  dataWords,
   conversionDigest,
   conversionRefusalWords,
   conversionWords,
@@ -408,17 +410,24 @@ describe("made, with authoring needed (CONVERSION.md section 3)", () => {
 
   it("rows drawn one by one, in the layout and inside a value", () => {
     const queue = made(convertScreen(example(shadcn, "ex.support-ticket-queue"), facts(shadcn)));
-    expect(queue.report.rows).toEqual([{ component: "table-row", count: 3, where: "layout" }]);
+    // A4: a layout row also says which of its components hold their words as text (the workspace says which it can set).
+    expect(queue.report.rows).toEqual([{ component: "table-row", count: 3, where: "layout", texts: ["badge", "table-cell"] }]);
     const triage = made(convertScreen(example(astryx, "ex.support-ticket-triage"), facts(astryx)));
     expect(triage.report.rows).toEqual([{ component: "table", count: ((example(astryx, "ex.support-ticket-triage").surface as Json).root.children.at(-1).props.data as unknown[]).length, where: "value" }]);
-    expect(conversionWords(triage.report).authoring[1]).toMatch(/^Rows drawn one by one: \d+ rows written into a table\./);
-    expect(conversionWords(queue.report).authoring).toContain("Rows drawn one by one: 3 table rows. Repeating them for each item needs a list data field, and a draft cannot be given data fields yet.");
+    // A4 replaces A3's "a draft cannot be given data fields yet": each kind of row is said with what can be done today.
+    expect(conversionWords(triage.report).authoring[1]).toMatch(/^Rows written into a value: \d+ rows in a table\. They are that part’s own value, and cannot be repeated for each item of a list yet\.$/);
+    expect(conversionWords(queue.report).authoring).toContain("Rows drawn one by one: 3 table rows. To draw one for each item of a list instead, add a List data field, select one row and choose “Repeat for each item”, then remove the other rows.");
+    // Where the caller's editor cannot set a row's words, the line says so instead of promising a binding.
+    const limited = { ...queue.report, rows: queue.report.rows.map((r) => ({ ...r, fixedText: ["table-cell"] })) };
+    expect(conversionWords(limited).authoring).toContain("Rows drawn one by one: 3 table rows. A row can be repeated for each item of a List data field, but the words of its table cells cannot be chosen from data in Compositions yet, so every repeated row would show the same words there.");
+    expect(JSON.stringify([conversionWords(triage.report), conversionWords(queue.report), conversionWords(limited)])).not.toMatch(/cannot be given data fields yet/);
   });
 
-  it("says the text is fixed, and never sends the designer to bind what cannot be bound yet (A4 is not built)", () => {
+  it("says the text is fixed, and where a data field is added (A4); it never asks that every text be bound", () => {
     const r = made(convertScreen(example(astryx, "ex.book-consultation"), facts(astryx, { sends: SENDS["ex.book-consultation"] })));
     const w = conversionWords(r.report);
-    expect(w.authoring[0]).toBe("Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.");
+    expect(w.authoring[0]).toBe("Every text is fixed, as it was kept. To let an agent fill some of it, add a data field in Compositions, then choose it for the text it fills. Text that should stay the same needs nothing.");
+    expect(w.authoring[0]).toBe(CONVERSION_NO_DATA);
     expect(JSON.stringify(w)).not.toMatch(/bind it to data in the template|replace them with a list bound to data/);
   });
 
@@ -465,7 +474,7 @@ describe("the source surface's digest (CONVERSION.md section 4)", () => {
 
 describe("the same words for a draft as it stands later (its Inspector in Compositions)", () => {
   const signup = () => made(convertScreen(example(astryx, "ex.signup-basic"), facts(astryx, { sends: SENDS["ex.signup-basic"] }))).report;
-  const standing = (over: Partial<ConversionDraftStanding> = {}): ConversionDraftStanding => ({ hasData: false, undeclared: [], unsent: [], undeclaredFields: [], carried: [], attach: { ok: true }, ...over });
+  const standing = (over: Partial<ConversionDraftStanding> = {}): ConversionDraftStanding => ({ fields: [], undeclared: [], unsent: [], undeclaredFields: [], carried: [], attach: { ok: true }, ...over });
 
   it("says as made what conversionWords says, without the line about making it", () => {
     const made = conversionWords(signup());
@@ -479,12 +488,45 @@ describe("the same words for a draft as it stands later (its Inspector in Compos
   it("drops what the designer has since resolved: typed values an action now sends", () => {
     const later = conversionWords(signup(), { draft: standing({ carried: signup().inputs.map((i) => i.name) }) });
     expect(later.authoring.some((l) => l.startsWith("No action sends what is typed in"))).toBe(false);
-    expect(later.authoring[0]).toMatch(/^Every text is fixed\./);
+    expect(later.authoring[0]).toMatch(/^Every text is fixed, as it was kept\./);
   });
 
-  it("drops the fixed-text line once the draft has a data field (A4; nothing in A3 can add one)", () => {
-    const later = conversionWords(signup(), { draft: standing({ hasData: true }) });
-    expect(later.authoring.some((l) => l.startsWith("Every text is fixed"))).toBe(false);
+  it("drops the fixed-text line once the draft has a data field, and then reads each field on its own (A4)", () => {
+    const shown = conversionWords(signup(), { draft: standing({ fields: [{ name: "headline", kind: "text", used: true }] }) });
+    expect(shown.authoring.some((l) => l.startsWith("Every text is fixed"))).toBe(false);
+    expect(shown.authoring.some((l) => l.startsWith("The data field"))).toBe(false);
+    // Declaring a field is not binding it, and one field shown says nothing about another.
+    const later = conversionWords(signup(), {
+      draft: standing({
+        fields: [
+          { name: "headline", kind: "text", used: true },
+          { name: "invitedBy", kind: "text", used: false },
+          { name: "seats", kind: "number", used: false },
+          { name: "express", kind: "boolean", used: false },
+          { name: "lines", kind: "list", used: false, repeated: false },
+          { name: "tags", kind: "list", used: true, repeated: true, unread: ["label"] },
+          { name: "notes", kind: "list", used: true, repeated: true, unread: [] },
+          { name: "selection", kind: "other", used: false },
+        ],
+        dangling: [{ where: "the text of the text “intro”", path: "tagline" }],
+        examples: [{ title: "First", problems: ["Headline: is required"] }],
+      }),
+    });
+    const lines = later.authoring.filter((l) => /data field|The list|Nothing reads|does not declare/.test(l));
+    expect(lines).toEqual([
+      "The data field “Invited by” is not shown anywhere yet. Select the text it should fill and choose it under “What it shows”, or remove the field.",
+      "The data field “Seats” is not shown anywhere yet. Select the text it should fill and choose it under “What it shows”, or remove the field.",
+      "The data field “Express” is true or false, and nothing uses it yet. Text cannot show it; an action can send it, under “When pressed”.",
+      "The list “Lines” does not repeat anything yet. Select one row, choose “Repeat for each item”, then choose the item’s fields for the row’s text.",
+      "Nothing reads “Label” of each item of “Tags” yet. Choose it for text inside the repeated row, or leave it if it is not meant to be shown.",
+      "The data field “Selection” is not used anywhere yet.",
+      "The text of the text “intro” reads “tagline”, which this draft does not declare, so nothing is shown there. Add the data field, or choose other text for it.",
+    ]);
+    // What A3 lists about typed fields is untouched by any of it.
+    expect(later.authoring.some((l) => l.startsWith("No action sends what is typed in"))).toBe(true);
+    // An example that does not fit its fields is the checks' matter, said with them and not as authoring.
+    expect(later.approval).toEqual(["The example “First” does not fit the data fields: Headline: is required. Set its values in Examples; its checks cannot pass until they fit."]);
+    expect(dataWords({ fields: [] }).authoring).toEqual([CONVERSION_NO_DATA]);
   });
 });
 

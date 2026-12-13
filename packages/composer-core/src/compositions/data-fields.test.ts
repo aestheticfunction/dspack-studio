@@ -448,6 +448,11 @@ describe("repeating an element for each item of a list", () => {
     expect(itemNameFor(c, "lines")).toBe("linesItem");
     expect(itemNameFor(c, "queue")).toBe("queueItem");
     expect(itemNameFor(c, "address")).toBe("addressItem");
+    expect(itemNameFor(c, "statuses")).toBe("status");
+    expect(itemNameFor(c, "addresses")).toBe("address");
+    expect(itemNameFor(c, "categories")).toBe("category");
+    expect(itemNameFor(c, "notices")).toBe("notice");
+    expect(itemNameFor(c, "status")).toBe("statusItem");
     expect(repeatElement(c, "form", "form@1", "lines")).toMatchObject({ ok: true, as: "linesItem" });
     expect(loaderIssues(c)).toEqual([]);
     expect(removeDataField(c, "lines")).toMatchObject({ ok: false, uses: [{ place: { kind: "repeat", state: "form" } }] });

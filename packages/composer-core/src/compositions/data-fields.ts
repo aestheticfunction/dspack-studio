@@ -19,6 +19,7 @@
  * workspace refuses an edit that would leave a new reference naming nothing (`unresolvedReferences`).
  */
 import { RESERVED_PROP_NAMES, specAtPath, type PropSpec, type Scope, type TemplateChild, type ValueSpec } from "../blocks/schema";
+import type { DataFieldStanding } from "./conversion";
 import { validateInstanceInput } from "./expand";
 import type { CompositionDefinition, CompositionState, Guard } from "./schema";
 import { elementKey } from "./structure";
@@ -411,10 +412,19 @@ export function repeatableLists(c: CompositionDefinition): PropSpec[] {
   return (c.data as PropSpec[]).filter((p) => p.type === "array" && p.items?.type === "object");
 }
 
+/** One of a list, where its name is a plain English plural; null where it is not, so no word is guessed at. */
+function singularOf(list: string): string | null {
+  if (/[^aeiou]ies$/.test(list)) return `${list.slice(0, -3)}y`;
+  // "addresses", "boxes", "matches", "wishes" and "statuses" drop "es"; "notices" and "cases" drop only the "s".
+  if (/(ss|x|ch|sh|zz|tus)es$/.test(list)) return list.slice(0, -2);
+  if (list.length > 1 && /[a-z0-9]s$/.test(list) && !/(ss|us|is)$/.test(list)) return list.slice(0, -1);
+  return null;
+}
+
 /** The name a repeat gives each item of a list: "hotels" -> "hotel", "queue" -> "queueItem"; never a declared name. */
 export function itemNameFor(c: CompositionDefinition, list: string): string {
   const declared = new Set([...c.parameters, ...c.data].map((p) => p.name));
-  const singular = list.length > 1 && /[a-z0-9]s$/.test(list) && !/ss$/.test(list) ? list.slice(0, -1) : `${list}Item`;
+  const singular = singularOf(list) ?? `${list}Item`;
   if (!declared.has(singular)) return singular;
   const base = `${list}Item`;
   let name = base;
@@ -478,4 +488,19 @@ export function listStanding(c: CompositionDefinition, name: string): { repeated
   const readItems = new Set(uses.map((r) => r.item).filter((x): x is string => !!x));
   const unread = (spec?.items?.props ?? []).map((p) => p.name).filter((n) => !readItems.has(n));
   return { repeated, unread };
+}
+
+/**
+ * Every declared data field as the draft stands, for the list of what is left to author (conversion.ts `dataWords`):
+ * each on its own, read from the draft's own references in every state.
+ */
+export function dataFieldStanding(c: CompositionDefinition): DataFieldStanding[] {
+  const refs = dataReferences(c);
+  return (c.data as PropSpec[]).map((spec) => {
+    const kind = dataFieldKind(spec) ?? "other";
+    const used = refs.some((r) => r.field === spec.name);
+    if (kind !== "list") return { name: spec.name, kind, used };
+    const { repeated, unread } = listStanding(c, spec.name);
+    return { name: spec.name, kind, used, repeated, ...(repeated ? { unread } : {}) };
+  });
 }
