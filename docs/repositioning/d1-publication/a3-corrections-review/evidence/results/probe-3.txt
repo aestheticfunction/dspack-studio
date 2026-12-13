@@ -1,0 +1,215 @@
+=====PROBE OUTPUT=====
+-- S1.1 order-detail: both buttons given ids, neither declared
+   governed check: FAIL: component 'b0' dispatches 'b0', which state 'record-detail' does not declare
+   list's checks line present: true  agrees=true
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] Rows drawn one by one: 2 table rows. Repeating them for each item needs a list data field, and a draft cannot be given data fields yet.
+   [authoring] “Download invoice” and “Start a return” have ids, but no action is declared for them. Declare what each sends in Compositions.
+   [approval] Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.
+-- S1.2 b0 declared by the editor, b1 not
+   governed check: FAIL: component 'b1' dispatches 'b1', which state 'record-detail' does not declare
+   list's checks line present: true  agrees=true
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] Rows drawn one by one: 2 table rows. Repeating them for each item needs a list data field, and a draft cannot be given data fields yet.
+   [authoring] “Start a return” has an id, but no action is declared for it. Declare what it sends in Compositions.
+   [approval] Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.
+-- S1.3 both declared
+   governed check: PASS
+   list's checks line present: false  agrees=true
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] Rows drawn one by one: 2 table rows. Repeating them for each item needs a list data field, and a draft cannot be given data fields yet.
+-- S1.4 b1's declaration removed again
+   governed check: FAIL: component 'b1' dispatches 'b1', which state 'record-detail' does not declare
+   list's checks line present: true  agrees=true
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] Rows drawn one by one: 2 table rows. Repeating them for each item needs a list data field, and a draft cannot be given data fields yet.
+   [authoring] “Start a return” has an id, but no action is declared for it. Declare what it sends in Compositions.
+   [approval] Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.
+-- S1.5 b1's declaration's node changed to b0 (name still b1)
+   governed check: LOADER REFUSES: actions: two actions are declared on node 'b0'
+   list's checks line present: false  agrees=false
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] Rows drawn one by one: 2 table rows. Repeating them for each item needs a list data field, and a draft cannot be given data fields yet.
+-- S1.6 b1's declaration names another state
+   governed check: LOADER REFUSES: compositions.0.actions.1.states: unknown state 'elsewhere'
+   list's checks line present: true  agrees=true
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] Rows drawn one by one: 2 table rows. Repeating them for each item needs a list data field, and a draft cannot be given data fields yet.
+   [authoring] “Start a return” has an id, but no action is declared for it. Declare what it sends in Compositions.
+   [approval] Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.
+-- S1.7 an extra declaration 'ghost' that nothing sends
+   governed check: LOADER REFUSES: actions: two actions are declared on node 'b0'
+   list's checks line present: true  agrees=true
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] Rows drawn one by one: 2 table rows. Repeating them for each item needs a list data field, and a draft cannot be given data fields yet.
+   [authoring] An action is declared on “Download invoice”, but nothing sends it as it is drawn. Remove the declaration in Compositions.
+   [approval] Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.
+-- S1.8 b1's declaration renamed to 'renamed' (part still sends b1)
+   governed check: LOADER REFUSES: actions.1.name: the action on 'b1' is emitted as 'b1', not 'renamed'
+   list's checks line present: true  agrees=true
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] Rows drawn one by one: 2 table rows. Repeating them for each item needs a list data field, and a draft cannot be given data fields yet.
+   [authoring] “Start a return” has an id, but no action is declared for it. Declare what it sends in Compositions.
+   [authoring] An action is declared on “Start a return”, but nothing sends it as it is drawn. Remove the declaration in Compositions.
+   [approval] Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.
+-- S1.9 delete-project: button and confirmation given ids, neither declared
+   governed check: FAIL: component 'ask' dispatches 'ask', which state 'destructive-action' does not declare
+   list's checks line present: true  agrees=true
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] “Delete project” has an id, but no action is declared for it. Declare what it sends in Compositions.
+   [authoring] The confirmation “Delete this project?” has an id, but no action is declared for it. Declare it in Compositions.
+   [approval] Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.
+   [agents] Nothing can run the confirmation “Delete this project?” until it is declared. Once it is, agents cannot run it until its confirmation step is reviewed.
+-- S1.10 button declared, confirmation not
+   governed check: FAIL: component 'confirm' dispatches 'confirm', which state 'destructive-action' does not declare
+   list's checks line present: true  agrees=true
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] The confirmation “Delete this project?” has an id, but no action is declared for it. Declare it in Compositions.
+   [approval] Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.
+   [agents] Nothing can run the confirmation “Delete this project?” until it is declared. Once it is, agents cannot run it until its confirmation step is reviewed.
+-- S1.11 both declared (editor)
+   governed check: PASS
+   list's checks line present: false  agrees=true
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [agents] Agents cannot run “Delete this project?” until its confirmation step is reviewed.
+   declared: [{"name":"ask","node":"ask","states":["destructive-action"]},{"name":"confirm","node":"confirm","states":["destructive-action"],"consequential":true}]
+-- S1.12 the confirmation's declaration removed
+   governed check: FAIL: component 'confirm' dispatches 'confirm', which state 'destructive-action' does not declare
+   list's checks line present: true  agrees=true
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] The confirmation “Delete this project?” has an id, but no action is declared for it. Declare it in Compositions.
+   [approval] Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.
+   [agents] Nothing can run the confirmation “Delete this project?” until it is declared. Once it is, agents cannot run it until its confirmation step is reviewed.
+-- S1.13 duplicate-dispatcher fixture: made sameAction=[] actions=[{"name":"confirm","node":"confirm","states":["data-collection"]}]
+-- S1.13a as made
+   governed check: FAIL: component 'button' dispatches 'button', which state 'data-collection' does not declare
+   list's checks line present: true  agrees=true
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] A button without an id: “Confirm”. Give it an id in Compositions, then declare its action.
+   [authoring] A text field limited to 120 characters by the conversion: “Name”. Change the limit in Compositions.
+   [authoring] No action sends what is typed in “Name”. Choose what an action sends in Compositions, or leave it if it is not meant to be sent.
+   [approval] Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.
+-- S1.13b the 'confirm' declaration carries the typed field, while two parts send 'confirm'
+   governed check: FAIL: component 'button' dispatches 'button', which state 'data-collection' does not declare
+   list's checks line present: true  agrees=true
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] A button without an id: “Confirm”. Give it an id in Compositions, then declare its action.
+   [authoring] A text field limited to 120 characters by the conversion: “Name”. Change the limit in Compositions.
+   [approval] Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.
+   attach directly: "component 'button' dispatches 'button', which state 'data-collection' does not declare"
+-- S1.14 two buttons without ids: made sameAction=[]
+-- S1.14a as made
+   governed check: FAIL: component 'button' dispatches 'button', which state 'data-collection' does not declare
+   list's checks line present: true  agrees=true
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] Buttons without an id: “Confirm” and “Cancel”. Give each an id in Compositions, then declare its action.
+   [authoring] A text field limited to 120 characters by the conversion: “Name”. Change the limit in Compositions.
+   [authoring] No action sends what is typed in “Name”. Choose what an action sends in Compositions, or leave it if it is not meant to be sent.
+   [approval] Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.
+-- S1.14b the first button given the id 'button' (the other still sends 'button'), undeclared
+   governed check: FAIL: component 'button' dispatches 'button', which state 'data-collection' does not declare
+   list's checks line present: true  agrees=true
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] “Confirm” has an id, but no action is declared for it. Declare what it sends in Compositions.
+   [authoring] Two buttons send the same action, “Confirm”. Keep one, or give the other its own id.
+   [authoring] A text field limited to 120 characters by the conversion: “Name”. Change the limit in Compositions.
+   [authoring] No action sends what is typed in “Name”. Choose what an action sends in Compositions, or leave it if it is not meant to be sent.
+   [approval] Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.
+   declared: [{"name":"button","node":"button","states":["data-collection"]}]
+-- S1.14c 'button' declared by the editor: two parts send it
+   governed check: FAIL: the emitter renamed declared node 'button' because another node already used that id: $.root.children[2]: node id 'button' already used; emitted as 'button_2'.
+   list's checks line present: true  agrees=true
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] Two buttons send the same action, “Confirm”. Keep one, or give the other its own id.
+   [authoring] A text field limited to 120 characters by the conversion: “Name”. Change the limit in Compositions.
+   [authoring] No action sends what is typed in “Name”. Choose what an action sends in Compositions, or leave it if it is not meant to be sent.
+   [approval] Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.
+-- S1.14d ...and the declaration carries the typed field
+   governed check: FAIL: the emitter renamed declared node 'button' because another node already used that id: $.root.children[2]: node id 'button' already used; emitted as 'button_2'.
+   list's checks line present: true  agrees=true
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] Two buttons send the same action, “Confirm”. Keep one, or give the other its own id.
+   [authoring] A text field limited to 120 characters by the conversion: “Name”. Change the limit in Compositions.
+   [approval] Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.
+-- signup draft: inputs=[["nameInput","name-input"],["emailInput","email-input"]] actions=[["submit","submit",[]]]
+-- S2.1 neither connected
+   governed check: PASS
+   list's checks line present: false  agrees=true
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] Text fields limited to 120 characters by the conversion: “Your name” and “Email address”. Change the limit in Compositions.
+   [authoring] No action sends what is typed in “Your name” and “Email address”. Choose what an action sends in Compositions, or leave them if they are not meant to be sent.
+-- S2.2 only Your name connected
+   governed check: PASS
+   list's checks line present: false  agrees=true
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] Text fields limited to 120 characters by the conversion: “Your name” and “Email address”. Change the limit in Compositions.
+   [authoring] No action sends what is typed in “Email address”. Choose what an action sends in Compositions, or leave it if it is not meant to be sent.
+-- S2.3 only Email address connected
+   governed check: PASS
+   list's checks line present: false  agrees=true
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] Text fields limited to 120 characters by the conversion: “Your name” and “Email address”. Change the limit in Compositions.
+   [authoring] No action sends what is typed in “Your name”. Choose what an action sends in Compositions, or leave it if it is not meant to be sent.
+-- S2.4 both connected
+   governed check: PASS
+   list's checks line present: false  agrees=true
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] Text fields limited to 120 characters by the conversion: “Your name” and “Email address”. Change the limit in Compositions.
+-- S2.5 one connection removed again (email)
+   governed check: PASS
+   list's checks line present: false  agrees=true
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] Text fields limited to 120 characters by the conversion: “Your name” and “Email address”. Change the limit in Compositions.
+   [authoring] No action sends what is typed in “Email address”. Choose what an action sends in Compositions, or leave it if it is not meant to be sent.
+-- S2.6 email's typed-field declaration removed, field still drawn
+   governed check: PASS
+   list's checks line present: false  agrees=true
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] A text field limited to 120 characters by the conversion: “Your name”. Change the limit in Compositions.
+   [authoring] “Email address” is drawn as a text field, but no typed field is declared on it, so what is typed in it is not sent. Declare one in Compositions, or leave it if it is not meant to be sent.
+   renamed inputs: [["fullName","name-input"],["emailInput","email-input"]]
+-- S2.7 Your name's typed field renamed to fullName and carried under the new name
+   governed check: PASS
+   list's checks line present: false  agrees=true
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] Text fields limited to 120 characters by the conversion: “Your name” and “Email address”. Change the limit in Compositions.
+   [authoring] No action sends what is typed in “Email address”. Choose what an action sends in Compositions, or leave it if it is not meant to be sent.
+-- S2.8 renamed, but the action still carries the OLD name
+   governed check: LOADER REFUSES: compositions.0.actions.0.carries: unknown input 'nameInput'
+   list's checks line present: true  agrees=true
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] Text fields limited to 120 characters by the conversion: “Your name” and “Email address”. Change the limit in Compositions.
+   [authoring] No action sends what is typed in “Your name” and “Email address”. Choose what an action sends in Compositions, or leave them if they are not meant to be sent.
+   [approval] Its checks cannot pass with its actions declared as they are now; its Checks tab says why. It cannot be approved until they pass.
+-- S2.9 an undispatched declaration 'ghost' carries both fields
+   governed check: LOADER REFUSES: actions: two actions are declared on node 'submit'
+   list's checks line present: true  agrees=true
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] An action is declared on “Create account”, but nothing sends it as it is drawn. Remove the declaration in Compositions.
+   [authoring] Text fields limited to 120 characters by the conversion: “Your name” and “Email address”. Change the limit in Compositions.
+   [authoring] No action sends what is typed in “Your name” and “Email address”. Choose what an action sends in Compositions, or leave them if they are not meant to be sent.
+   [approval] Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.
+-- S2.10 the only action moved to another state, carrying both
+   governed check: LOADER REFUSES: compositions.0.actions.0.states: unknown state 'elsewhere'
+   list's checks line present: true  agrees=true
+   [authoring] Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.
+   [authoring] “Create account” has an id, but no action is declared for it. Declare what it sends in Compositions.
+   [authoring] Text fields limited to 120 characters by the conversion: “Your name” and “Email address”. Change the limit in Compositions.
+   [authoring] No action sends what is typed in “Your name” and “Email address”. Choose what an action sends in Compositions, or leave them if they are not meant to be sent.
+   [approval] Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.
+-- S2.11 approval with Email intentionally unsent: check approval=[object Object] approve="ok"
+-- N5.1 same screen converted in A and B: A ok=true B ok=true
+   A record: [["signup-name-and-email","ex.signup-basic","22222222-0b5e-4b8a-9f2c-1e7d4a5b6c02"]]
+   B record: [["signup-name-and-email","ex.signup-basic","33333333-0b5e-4b8a-9f2c-1e7d4a5b6c03"]]
+   readRecord A: ok; B: ok
+   conversionOf in A: {"composition":"signup-name-and-email","screen":{"id":"ex.signup-basic","name":"Signup, name and email"},"project":"22222222-0b5e-4b8a-9f2c-1e7d4a5b6c02","at":"2026-12-14T10:00:00.000Z","surface":{"form":"sha256:loader-json/1","sha256":"10ef73bc87fa4c08b8ff6e43d9a3ac1b3d23716f99a6c8c3255f6b78841f9942"}}
+   conversionOf in B: {"composition":"signup-name-and-email","screen":{"id":"ex.signup-basic","name":"Signup, name and email"},"project":"33333333-0b5e-4b8a-9f2c-1e7d4a5b6c03","at":"2026-12-14T10:00:00.000Z","surface":{"form":"sha256:loader-json/1","sha256":"10ef73bc87fa4c08b8ff6e43d9a3ac1b3d23716f99a6c8c3255f6b78841f9942"}}
+-- N5.2 writeRecord of a record naming B into A: {"ok":false,"reason":"refused before writing: conversions: a conversion names another project"}
+-- N5.3 A's record: one valid entry + one naming B -> status=malformed reason=conversions: a conversion names another project
+   after reload: drafts in A=["signup-name-and-email"] conversionOf=null conversionsFrom(screen)=[]
+   approval with the malformed record present: ok
+-- N5.4 next valid conversion in A: ok=true; preserved key=project.22222222-0b5e-4b8a-9f2c-1e7d4a5b6c02.conversions.preserved; preserved bytes identical=true
+   A record now: ok [["signup-name-and-email-2","22222222-0b5e-4b8a-9f2c-1e7d4a5b6c02"]]
+   B's keys byte-identical: true
+   preserved value head: {"schema":"composer.experimental.workspace/conversions","version":1,"data":{"converted":[{"composition":"signup-name-and-email","screen":{"id":"ex.signup-basic","name":"Signup, name and email"},"proje
+=====END=====

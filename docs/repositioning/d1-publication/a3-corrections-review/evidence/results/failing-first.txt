@@ -1,0 +1,48 @@
+Failing first: the corrections' tests at a3c5df6 (tests only; code as at 7699d70), then at b6c6652
+== ff2-core
+ Test Files  1 failed (1)
+      Tests  7 failed | 41 passed (48)
+== ff2-ws
+ Test Files  1 failed (1)
+      Tests  18 failed | 6 passed (24)
+== ff2-core-after
+ Test Files  1 passed (1)
+      Tests  48 passed (48)
+== ff2-ws-after
+ Test Files  1 passed (1)
+      Tests  25 passed (25)
+
+Failing at a3c5df6, core:
+  × the review's corrections: what the dialog says > S2: each typed field no action sends is named, at conversion as later
+  × the review's corrections: what the dialog says > S4: a radio group's refusal names no internal milestone and says plainly what a composition cannot hold yet
+  × the review's corrections: what the dialog says > S4: the Tabs screen says the design system shares the ids by design, and that it cannot be converted as it stands; nothing to rename is offered
+  × the review's corrections: what the dialog says > S4: shared ids outside Tabs say only that the screen cannot be converted as it stands
+  × the review's corrections: what the dialog says > S4: no refusal offers to open the screen the designer already has open; a block still offers “From a block”
+  × the review's corrections: what the dialog says > N2: what stands before checks and approval is apart from what stands before agents can run an action
+  × the review's corrections: what the dialog says > N2 and N6: a password field's line speaks of what is typed while the composition is used, never of text already in the screen
+Failing at a3c5df6, workspace:
+  × S1: an action's line goes only when the draft's own declaration attaches > one button given an id and not declared: it is named as undeclared, and the checks line stays, as the check fails
+  × S1: an action's line goes only when the draft's own declaration attaches > every sending button given an id and none declared: both are named, and the checks line stays
+  × S1: an action's line goes only when the draft's own declaration attaches > a confirmation given an id and not declared: still undeclared, and nothing says agents could run it after a review
+  × S1: an action's line goes only when the draft's own declaration attaches > removing a declared action: its button is named again, and the checks line comes back, as the check fails
+  × S1: an action's line goes only when the draft's own declaration attaches > a declaration nothing sends (on a dialog's trigger, which the emitter folds into its dialog) is not resolved
+  × S1: an action's line goes only when the draft's own declaration attaches > a declaration for a state the draft does not have attaches nowhere: the button it names is undeclared in this state
+  × S1: an action's line goes only when the draft's own declaration attaches > two parts sending one declared action: said, and the checks line stays, as the check fails
+  × S1: an action's line goes only when the draft's own declaration attaches > the checks line is there exactly when the governed check refuses the draft's actions
+  × S2: each typed field is told apart: not declared, not carried, or carried > neither field carried: both are named
+  × S2: each typed field is told apart: not declared, not carried, or carried > only the first carried: the email is still named, and the checks still pass
+  × S2: each typed field is told apart: not declared, not carried, or carried > only the second carried: the name is still named
+  × S2: each typed field is told apart: not declared, not carried, or carried > a carried field taken off its action is named again
+  × S2: each typed field is told apart: not declared, not carried, or carried > a typed field's declaration removed while the field is still drawn: named as drawn with no typed field declared
+  × S2: each typed field is told apart: not declared, not carried, or carried > a field left unsent on purpose stays said, and stays allowed: its checks pass and it can be approved
+  × N5: a conversion record is its own project's > a record naming another project, inside this project's storage, is not read, not shown and decides nothing
+  × N5: a conversion record is its own project's > one screen and one composition id in two projects: each project reads only its own record, and a copied record is refused
+  × N5: a conversion record is its own project's > after a reload the mismatched record is still not read; a later conversion here keeps it once and writes a valid record
+  × N5: a conversion record is its own project's > refuses to write a record that names another project
+Passing at a3c5df6, workspace:
+  ✓ S1: an action's line goes only when the draft's own declaration attaches > declaring the right actions clears their lines, and a declared confirmation is then one that waits for its review
+  ✓ S2: each typed field is told apart: not declared, not carried, or carried > both carried: nothing is said about typed values
+  ✓ S2: each typed field is told apart: not declared, not carried, or carried > a typed field renamed in the editor is followed by its new name: carried under it, it is not named
+  ✓ S2: each typed field is told apart: not declared, not carried, or carried > a shadcn/ui text field (A3-I = I1) is drawn and not sent, and is never named as a typed field to connect
+  ✓ N5: a conversion record is its own project's > a record of this project is read and shown 
+  ✓ N5: a conversion record is its own project's > whatever the record says, approval and eligibility are as they were

@@ -1,0 +1,97 @@
+Original probes 1 and 2 rerun unchanged at the revised head b6c6652, against their output at 7699d70.
+Probe 1's PROBE 7 fails at both heads on the probe's own incomplete authority record (see the original review); probe 2 covers that case.
+
+probe 1 test summary at b6c6652:
+  ✓ PROBE 1: matrix, both systems, both versions, independent invariants > runs  4753ms
+  ✓ PROBE 2: I1 delete-project wording; shadcn report text > runs 287ms
+  ✓ PROBE 3: password sentinel > runs 192ms
+  ✓ PROBE 4: storage: failures, rollback, orphans, isolation, mismatches > failures leave bytes identical?  1117ms
+  ✓ PROBE 4: storage: failures, rollback, orphans, isolation, mismatches > isolation, mismatch, malformed, discard, standing, legacy source, repeat  1936ms
+  ✓ PROBE 5: remaining needs recomputed from the draft; partial authoring > runs 224ms
+  ✓ PROBE 6: refusals and edge fixtures > runs  1137ms
+  × PROBE 7: consequential action end to end in the workspace governance > runs 84ms
+  ✓ PROBE: print > prints 3ms
+
+The 20-row matrix block (both systems, both versions):
+  identical at both heads
+  astryx ex.delete-project-confirmation [same both versions] :: MADE needs-authoring | in=0 act=0 conseq=0 notSent=0 undeclared=2 silent=0 wf=
+  astryx ex.book-consultation [same both versions] :: MADE checks-pass | in=1 act=5 conseq=0 notSent=0 undeclared=0 silent=0 wf=[] approveNoCh
+  astryx ex.recipe-creator [same both versions] :: MADE checks-pass | in=1 act=4 conseq=0 notSent=0 undeclared=0 silent=0 wf=[] approveNoCheck
+  astryx ex.support-ticket-triage [same both versions] :: MADE checks-pass | in=0 act=0 conseq=0 notSent=0 undeclared=0 silent=0 wf=[] approve
+  astryx ex.signup-basic [same both versions] :: MADE checks-pass | in=2 act=1 conseq=0 notSent=0 undeclared=0 silent=0 wf=[] approveNoCheck=f
+  astryx ex.plan-comparison [same both versions] :: MADE checks-pass | in=0 act=1 conseq=0 notSent=2 undeclared=0 silent=0 wf=[] approveNoChec
+  shadcn ex.delete-account-confirmation [same both versions] :: MADE needs-authoring | in=0 act=0 conseq=0 notSent=0 undeclared=1 silent=0 wf=
+  shadcn ex.delete-project-confirmation [same both versions] :: MADE needs-authoring | in=0 act=0 conseq=0 notSent=1 undeclared=2 silent=0 wf=
+  shadcn ex.support-ticket-queue [same both versions] :: MADE checks-pass | in=0 act=0 conseq=0 notSent=0 undeclared=0 silent=0 wf=[] approveN
+  shadcn ex.workspace-members-directory [same both versions] :: REFUSED rules
+  shadcn ex.expense-report-form [same both versions] :: REFUSED radio-group
+  shadcn ex.notification-preferences [same both versions] :: REFUSED radio-group
+  shadcn ex.order-detail-summary [same both versions] :: MADE needs-authoring | in=0 act=0 conseq=0 notSent=0 undeclared=2 silent=0 wf=[Avatar
+  shadcn ex.invite-teammates-dialog [same both versions] :: MADE needs-authoring | in=0 act=0 conseq=0 notSent=2 undeclared=1 silent=0 wf=[] a
+  shadcn ex.project-workspace-panels [same both versions] :: REFUSED shared-ids
+  shadcn ex.docs-article-trail [same both versions] :: REFUSED rules
+  shadcn ex.usage-help-affordances [same both versions] :: REFUSED rules
+  shadcn ex.customer-context-sheet [same both versions] :: MADE needs-authoring | in=0 act=0 conseq=0 notSent=0 undeclared=1 silent=0 wf=[Shee
+  shadcn ex.import-run-status [same both versions] :: MADE needs-authoring | in=0 act=0 conseq=0 notSent=0 undeclared=2 silent=0 wf=[Progress]
+  shadcn ex.orders-table-loading [same both versions] :: MADE checks-pass | in=0 act=0 conseq=0 notSent=0 undeclared=0 silent=0 wf=[] approveN
+
+Every line that differs (< reviewed head, > revised head):
+== probe 1
+<    [approval] Its checks cannot pass, so it cannot be approved, until every part that sends an action is declared.
+<    [approval] Nothing can run the confirmation “Delete project and all data” until it is declared. Once it is, agents cannot run it until its confirmation step is reviewed.
+>    [approval] Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.
+>    [agents] Nothing can run the confirmation “Delete project and all data” until it is declared. Once it is, agents cannot run it until its confirmation step is reviewed.
+<    [approval] Its checks cannot pass, so it cannot be approved, until every part that sends an action is declared.
+<    [approval] Nothing can run the confirmation “Delete account” until it is declared. Once it is, agents cannot run it until its confirmation step is reviewed.
+>    [approval] Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.
+>    [agents] Nothing can run the confirmation “Delete account” until it is declared. Once it is, agents cannot run it until its confirmation step is reviewed.
+<    [approval] Its checks cannot pass, so it cannot be approved, until every part that sends an action is declared.
+<    [approval] Nothing can run the confirmation “Delete this project?” until it is declared. Once it is, agents cannot run it until its confirmation step is reviewed.
+>    [approval] Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.
+>    [agents] Nothing can run the confirmation “Delete this project?” until it is declared. Once it is, agents cannot run it until its confirmation step is reviewed.
+<    [authoring] No action sends what is typed yet. Choose what each action sends in Compositions.
+>    [authoring] No action sends what is typed in “Your name” and “Email address”. Choose what an action sends in Compositions, or leave them if they are not meant to be sent.
+<    approval words ["It is a draft, version 1. Nothing is approved by making it, and no approval or publication status comes from the screen.","“Password” is drawn as a password, so what is typed in it is private: it is never recorded."]
+<    authoring words ["Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.","A text field without an id: “Repeat password”. Give it an id in Compositions before it can take typed input.","Text fields limited to 120 characters by the conversion: “Email” and “Password”. Change the limit in Compositions.","No action sends what is typed yet. Choose what each action sends in Compositions."]
+>    approval words ["It is a draft, version 1. Nothing is approved by making it, and no approval or publication status comes from the screen."]
+>    authoring words ["Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet.","A text field without an id: “Repeat password”. Give it an id in Compositions before it can take typed input.","Text fields limited to 120 characters by the conversion: “Email” and “Password”. Change the limit in Compositions.","No action sends what is typed in “Email” and “Password”. Choose what an action sends in Compositions, or leave them if they are not meant to be sent."]
+< -- record case "names another project": read status=ok records read=2 | shown for composition=true | drafts still load=2
+> -- record case "names another project": read status=malformed records read=0 | shown for composition=false | drafts still load=2
+< -- D1 tabs via runner: outcome=refused refusals=[{"reason":"Parts of this screen share the ids “overview”, “activity” and “access”. A composition needs each id on one part only, so that an action or a typed field is found on exactly one.","offer":"Open this screen. Nothing is renamed for you.","way":"screen"}] make={"ok":false,"reason":"this screen is not converted"} storage keys=0 surface unchanged=true
+> -- D1 tabs via runner: outcome=refused refusals=[{"reason":"Parts of this screen share the ids “overview”, “activity” and “access”. A composition needs each id on one part only, so that an action or a typed field is found on exactly one. shadcn/ui’s Tabs give each tab and its panel the same id by design, so Composer cannot make a composition from this screen as it stands.","offer":null,"way":null}] make={"ok":false,"reason":"this screen is not converted"} storage keys=0 surface unchanged=true
+<    [authoring] No action sends what is typed yet. Choose what each action sends in Compositions.
+>    [authoring] No action sends what is typed in “Your name” and “Email address”. Choose what an action sends in Compositions, or leave them if they are not meant to be sent.
+>    [authoring] No action sends what is typed in “Email address”. Choose what an action sends in Compositions, or leave it if it is not meant to be sent.
+<    [authoring] No action sends what is typed yet. Choose what each action sends in Compositions.
+>    [authoring] No action sends what is typed in “Your name” and “Email address”. Choose what an action sends in Compositions, or leave them if they are not meant to be sent.
+<    [authoring] No action sends what is typed yet. Choose what each action sends in Compositions.
+>    [authoring] No action sends what is typed in “Your name” and “Email address”. Choose what an action sends in Compositions, or leave them if they are not meant to be sent.
+<    [authoring] No action sends what is typed yet. Choose what each action sends in Compositions.
+>    [authoring] “Email address” is drawn as a text field, but no typed field is declared on it, so what is typed in it is not sent. Declare one in Compositions, or leave it if it is not meant to be sent.
+>    [authoring] No action sends what is typed in “Your name”. Choose what an action sends in Compositions, or leave it if it is not meant to be sent.
+>    [authoring] “Create account” has an id, but no action is declared for it. Declare what it sends in Compositions.
+<    [authoring] No action sends what is typed yet. Choose what each action sends in Compositions.
+>    [authoring] No action sends what is typed in “Your name” and “Email address”. Choose what an action sends in Compositions, or leave them if they are not meant to be sent.
+>    [approval] Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.
+<    [approval] Its checks cannot pass, so it cannot be approved, until every part that sends an action is declared.
+>    [approval] Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.
+>    [authoring] “Download invoice” has an id, but no action is declared for it. Declare what it sends in Compositions.
+<    [approval] Its checks cannot pass, so it cannot be approved, until every part that sends an action is declared.
+>    [approval] Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.
+<    [approval] Its checks cannot pass, so it cannot be approved, until every part that sends an action is declared.
+>    [approval] Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.
+< -- undrawn action-bearing (shadcn tabs panel button): drawn=true -> refused [{"kind":"shared-ids","ids":["one"],"emittedAlike":[]},{"kind":"undrawn","parts":["Tabs"]}] | surface untouched=true
+> -- undrawn action-bearing (shadcn tabs panel button): drawn=true -> refused [{"kind":"shared-ids","ids":["one"],"emittedAlike":[],"tabs":true},{"kind":"undrawn","parts":["Tabs"]}] | surface untouched=true
+<    approval words: ["It is a draft, version 1. Nothing is approved by making it, and no approval or publication status comes from the screen.","Agents cannot run “Delete this project?” until its confirmation step is reviewed."]
+>    approval words: ["It is a draft, version 1. Nothing is approved by making it, and no approval or publication status comes from the screen."]
+== probe 2
+>    [authoring] “Download invoice” and “Start a return” have ids, but no action is declared for them. Declare what each sends in Compositions.
+>    [approval] Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.
+<    [approval] Agents cannot run “Delete this project?” until its confirmation step is reviewed.
+>    [authoring] “Delete project” has an id, but no action is declared for it. Declare what it sends in Compositions.
+>    [authoring] The confirmation “Delete this project?” has an id, but no action is declared for it. Declare it in Compositions.
+>    [approval] Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.
+>    [agents] Nothing can run the confirmation “Delete this project?” until it is declared. Once it is, agents cannot run it until its confirmation step is reviewed.
+<    [approval] Agents cannot run “Delete this project?” until its confirmation step is reviewed.
+>    [agents] Agents cannot run “Delete this project?” until its confirmation step is reviewed.
+<    [approval] Agents cannot run “Delete this project?” until its confirmation step is reviewed.
