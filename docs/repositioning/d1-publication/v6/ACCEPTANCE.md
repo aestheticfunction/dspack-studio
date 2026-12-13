@@ -800,3 +800,47 @@ author's local run and 1.67 to CI on `d736c06`.
 
 **Next: A3,** which receives its own authorization. Nothing in it has started; no experimental activation, hosted AI,
 paid inference, emitter or generator change, catalog expansion or C5c.
+
+## 20. A3 accepted, integrated and closed
+
+The owner accepted the targeted corrections review (`b1a0bc6`) and, with it, A3: the independent review (`bb07ca9`)
+had accepted the architecture, scope, mapping, governance, I1, D1 and artifact isolation, and the corrections S1 to S4,
+N1, N2 and N5 are resolved with no blocking or should-fix finding ([../functional/A3.md](../functional/A3.md), sections
+19 and 20). C1 is an optional nit, carried to A4 as a regression requirement.
+
+**Before merging:** #189 was still at the accepted head `b6c665216ebfd2697826f60bd61492f2e624ba0d`, its base `main` at
+`afe90c1`, mergeable and clean, with exact-head CI (run 49121746858) passed. No rulesets or review threads; nothing in
+its diff touches the authority's source, the loader, the schema, a runtime version, a manifest, the lockfile, a lock,
+the emitter, the generator, a workflow or the Worker's configuration. Both reviews' checksums verify.
+
+**The merge.** aestheticfunction/dspack-studio#189 was marked ready and merged by merge commit
+`3f1bc85a5bfbb8a41fb76ad647c36c780fa6ad18`, pinned to the accepted head; its tree (`f643bdd`) equals the accepted head's.
+
+**The integration checks**, with their evidence in `../functional/a3-evidence/merge/`:
+
+| Check | Result |
+|---|---|
+| Main CI (run 49129553154) | Passed `test`, `protocol-p0`, `production-hosted-ai-off` and the Workers Builds check. Unit tests: composer-core 1,073, Composer 1,422, authority 421 (3 skipped). Browser suites: web 109 (4 skipped), smoke and product 120, agent mode 90, experimental 855 (5 skipped), local-only 59, against the real agent 10. None failed or flaky. Protocol P0 inspected: "baseline unchanged"; the S3 interop validators pass |
+| Production deployment | Automatic: the merge's Workers Build uploaded version `6a568c80`, and deployment `85d27703` serves it at 100%, with bindings and settings identical to `d3579040`'s |
+| Default artifact | A clean build of `3f1bc85`: 30 files clean of all 104 markers, byte-identical to `main`'s build apart from build-dependent files. Production serves 22 of them byte for byte; the other 8 are the build-dependent pages, manifests and entry chunks, the entry chunks the same as at F2's closure. No conversion, provenance, experimental or local-runner marker in anything production serves |
+| Production smoke | 31 of 32, the one failure environmental: the beacon exception, with Chromium's own favicon request answering 404 |
+| Production rendering | 54 of 54: F2's button spec, canvas containment, dialog rendering and Badge rendering |
+| Hosted AI | Off: `production-hosted-ai-off` passed on `main`, `HOSTED_AI` is `off`, and `/api/models` offers only `scripted` |
+| Authority | Absent: no D1 database, no authority Durable Object namespace, no routes |
+| Experimental workspace | Not activated; A3's behaviour is verified by main CI's experimental suite at A2UI 0.9.1 and 1.0, not in production |
+| Performance watch | Strip 0.99, Overview 1.65, inside the 1.40 to 1.70 watch range and the 2.1 limit; counts exact; nothing recalibrated |
+
+**Recorded at the owner's direction:**
+
+1. **A3 is closed** here, in the roadmap ([../functional/ROADMAP.md](../functional/ROADMAP.md), section 7.18) and in
+   A3.md section 20.
+2. **The corrections review is preserved unedited** under `../a3-corrections-review/`, its checksums verified.
+3. **Carried to A4, within its scope:** individual data-field binding tracking, declared versus bound data, accurate
+   per-field and per-action feedback, C1, no clearing of unrelated requirements, actionable data-field guidance in
+   place of A3's fixed-text lines, agent-supplied data kept apart from collected input, and native shadcn/ui typed input
+   revisited after A4 and before A5's scenarios are final.
+4. **Deferred, unchanged:** the compound-component identity model; real Safari, iOS and VoiceOver (A8); the inherited
+   responsive limits; password safeguards; broader catalog coverage; N3 and N7 to N9; the items deferred at F2's closure.
+
+**Next: A4,** which receives its own authorization. Nothing in it has started; no experimental activation, hosted AI,
+paid inference, emitter or generator change, catalog expansion, C5c or native shadcn/ui typed input.

@@ -1,0 +1,53 @@
+A3 (aestheticfunction/dspack-studio#189), main CI on the merge.
+Merge 3f1bc85a5bfbb8a41fb76ad647c36c780fa6ad18 (parents afe90c1 and b6c6652), tree f643bdd, identical to the accepted head's.
+Run 49129553154 (ci.yml, push to main).
+  test                         check run 151129185319, 15:44:20Z to 16:20:46Z, success
+  protocol-p0                  check run 151129185695, 15:44:19Z to 15:49:44Z, success
+  production-hosted-ai-off     check run 151129185501, 15:44:19Z to 15:54:05Z, success ("Hosted generation is off.")
+  Workers Builds: dspack-studio-composer  check run 151129836526, success (build 2dd3a228, version 6a568c80)
+Counts below are copied from the job logs (timestamps and colour codes removed).
+
+Contracts: build:catalogs, check:sync (in sync; the upstream-drift line is the usual report) and drift-check passed.
+
+Unit tests (pnpm test)
+  a2ui-versions 2; contracts 2; agui-bridge 10; a2ui-ingest 24; composer-core 1073; replay 25;
+  wireframe-renderers 11; shadcn-renderers 107; worker-runtime 19; block-bench 305;
+  authority 421 passed | 3 skipped (424); scenarios 5; shadcn-form-renderers 37; composer-runner 35;
+  web 6; agent 66; composer 1422.
+  S3_INTEROP=1 authority s3-interop: 4 passed.
+Types: pnpm -r typecheck passed.
+
+Browser suites
+  web (playwright test):                         109 passed, 4 skipped
+  default build:                                 check-default-artifact: 30 files clean of 104 markers
+  smoke and product (composer-smoke):            120 passed
+  agent mode (composer-agent):                   90 passed
+  experimental (composer-experimental):          855 passed, 5 skipped, of 860
+    at A2UI 0.9.1 (project composer-experimental): the whole experimental list, including composer-a3-conversion,
+    composer-a3-corrections, composer-a1-experimental, composer-f2-buttons-experimental, composer-promotion (block
+    promotion), composer-v5-journeys, composer-authoring and composer-authority;
+    at A2UI 1.0 (project composer-experimental-a2ui-1.0): its subset, which includes composer-a3-conversion,
+    composer-a3-corrections, composer-f2-buttons-experimental, composer-authority and composer-library
+  local-only isolation:                          check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+  local-only (composer-local):                   59 passed
+  against the real local agent (agent-experimental): 10 passed
+  No test reported flaky; none failed. (The words "failed" in the log are test titles.)
+  The same totals as the exact-head run 49121746858 on b6c6652.
+
+protocol-p0 (inspected, not only its colour; the job is report-only)
+  Validators: catalog-schema pass 2, n/a 2; spec-runner conformance pass 66, fail 33, diagnostic pass 14, fail 32;
+  python-a2ui-core pass 35, fail 17, n/a 8; web-core pass 59; dart-a2ui-lint pass 4, diagnostic pass 2; mcp-transport pass 48;
+  every validator's controls ok. These are the recorded P0 baseline's own rows.
+  run.sh: "baseline unchanged" (the rows changed since the historical baselines baseline.json 99, baseline.p1a.json 64,
+  baseline.p1b.json 34 are the usual report against older records, the same lines as on earlier merges).
+  S3 interop validators: s3-mcp controls ok (5), n/a 1, pass 146; s3-a2ui controls ok (10), pass 166;
+  s3-agui controls ok (5), pass 128.
+
+V5 budget (performance watch, from the experimental suite's log line)
+  counts: 12 steps  strip mounted 6, stage 531; overview mounted 12, stage 831
+          20 steps  strip mounted 6, stage 598; overview mounted 20, stage 1368
+  medians (ms): 12 steps strip 44.50, overview 249.05; 20 steps strip 44.15, overview 411.65
+  ratio: strip 0.99, overview 1.65 (1.6529); inside the 1.40 to 1.70 watch range and the 2.1 limit.
+  Mounted-thumbnail and stage-element counts exact and unchanged from F2's closure; thresholds unchanged; nothing recalibrated.
+  The Overview figure moves between runners (F2's closure 1.55; CI on earlier heads 1.67 and 1.74), as recorded; A3 changes
+  nothing on the journey strip or Overview.

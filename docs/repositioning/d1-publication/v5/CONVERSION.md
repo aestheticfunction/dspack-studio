@@ -3,7 +3,8 @@
 Status: **accepted as rules** by the product owner, subject to the V5 checkpoint review's seven changes (its section
 4.11), which are made below and listed in section 8, and to **two owner decisions made at A3's pre-implementation
 reconciliation, A3-I = I1 and A3-D = D1** (section 9; [../functional/A3.md](../functional/A3.md)). **Built as A3**, in
-the experimental workspace, and open for independent acceptance; section 10 says where the build made a rule more
+the experimental workspace, independently accepted, merged (`3f1bc85`) and closed
+([../functional/A3.md](../functional/A3.md), section 20); not activated in production. Section 10 says where the build made a rule more
 exact, and section 11 the owner's dispositions of the independent review, which change some of section 3's words. Its mapping is written against C5c's accepted input kinds even if it ships before
 C5c's renders, so that converted drafts never need converting again.
 

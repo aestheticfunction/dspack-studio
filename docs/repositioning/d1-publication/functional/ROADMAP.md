@@ -20,8 +20,10 @@ targeted review (`ce26592`); #188 merged as `afe90c1` and is verified on `main` 
 (section 7.14; F2-IMPLEMENTATION section 18). **A3 was authorized, stopped at its pre-implementation reconciliation for
 two decisions (section 7.15), which the owner made as A3-I = I1 and A3-D = D1, and is implemented as a draft pull
 request. The independent review accepted its architecture and governance and asked for targeted revisions; the owner
-had S1 to S4, N1, N2 and N5 corrected before merge, and the corrections await targeted acceptance** (sections 7.16 and
-7.17; [A3.md](A3.md)). Not merged; A4 not begun.
+had S1 to S4, N1, N2 and N5 corrected before merge** (sections 7.16 and 7.17). **The corrections were accepted in a
+targeted review (`b1a0bc6`); #189 merged as `3f1bc85` and is verified on `main` and in production, where the default
+artifact is unchanged and the conversion absent. A3 is closed** (section 7.18; [A3.md](A3.md), section 20). A4 receives
+its own authorization; it has not begun.
 
 This page **replaces** the two earlier versions of the roadmap:
 
@@ -59,7 +61,7 @@ The owner's direction for this page:
 | **F2**, button emphasis | **Closed.** Accepted (reviews `3c72efa` and, for S1, `ce26592`), merged at `afe90c1` (aestheticfunction/dspack-studio#188), verified on `main` and in production. Emitter 0.10.0 and generator 0.7.1 published; `block-bench` aligned (BB1) | [../f2/F2.md](../f2/F2.md), [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), sections 10 to 18 |
 | **The Badge correction**, A2-0 | **Closed.** Accepted and merged at `07b6cdf` (aestheticfunction/dspack-studio#187), verified on `main` and in production | [../badge-rendering/BADGE.md](../badge-rendering/BADGE.md), section 9 |
 | **Structured provenance** (`x-source`), A1 | **Closed.** Accepted in full and merged at `7c57bcd` (aestheticfunction/dspack-studio#186), verified on `main` and in production | [A1.md](A1.md), section 16 |
-| **The conversion**, A3 | **Accepted as rules**, with the V5 review's seven amendments. **Built as A3**, amended by the owner's decisions A3-I = I1 and A3-D = D1 (sections 7.15 and 7.16); independently reviewed, and corrected as the owner disposed (section 7.17); the corrections await targeted acceptance. Experimental only; not merged | [../v5/CONVERSION.md](../v5/CONVERSION.md); [A3.md](A3.md) |
+| **The conversion**, A3 | **Closed.** Built as A3, amended by the owner's decisions A3-I = I1 and A3-D = D1, independently reviewed (`bb07ca9`), corrected and accepted (`b1a0bc6`), merged at `3f1bc85` (aestheticfunction/dspack-studio#189), verified on `main` and in production. Experimental only: not activated in production | [../v5/CONVERSION.md](../v5/CONVERSION.md); [A3.md](A3.md), sections 19 and 20 |
 | **An own project's Playground and Agents** | **A product requirement** from this checkpoint; assessed now | [PROJECT-AGENTS.md](PROJECT-AGENTS.md) |
 | **Pilot A's save and restore** | A bounded plan; its four decisions (PA-1 to PA-4) not yet taken | [../pilot-a/SAVE-AND-RESTORE.md](../pilot-a/SAVE-AND-RESTORE.md) |
 | **C5c**, collected values | Design note, revised for P1 to P4; **planning only**, on #176, awaiting architectural acceptance | #176, `c5c/C5C.md` |
@@ -552,6 +554,22 @@ before merge, with N1, N2 and N5, and correct the record's inaccuracies, without
 No authority, loader, schema, runtime version, manifest, emitter, generator or prepared-gates lock changed
 ([A3.md](A3.md), section 19). **Next:** targeted acceptance of the corrections; then the owner's decision on merging.
 A4 receives its own authorization after A3's acceptance.
+
+### 7.18 A3 accepted, integrated and closed
+
+| | Decision or result |
+|---|---|
+| The corrections review | Accepted `b6c6652` (`b1a0bc6` on `claude/magical-ptolemy-94p4nb`), with no blocking or should-fix finding; preserved unedited under `d1-publication/a3-corrections-review/`, 16 of 16 checksums |
+| C1 | An optional nit: a carried typed field stops reading as unsent while its action has two dispatchers; the duplicate-dispatcher line and the failed governed check remain, so approval is impossible. No commit for it; **a targeted regression requirement for A4** |
+| The merge | #189 merged by merge commit `3f1bc85`, pinned to the accepted head `b6c6652`; its tree is the accepted head's |
+| Main CI | Run 49129553154 passed `test`, `protocol-p0`, `production-hosted-ai-off` and the Workers Builds check. Unit tests: composer-core 1,073, Composer 1,422, authority 421 (3 skipped). Browser suites: web 109 (4 skipped), smoke and product 120, agent mode 90, experimental 855 (5 skipped) with both A3 specs at A2UI 0.9.1 and 1.0, local-only 59, against the real agent 10. None failed or flaky. Protocol P0 inspected: "baseline unchanged"; S3 validators pass. Overview 1.65, strip 0.99, in range; counts exact |
+| Production | Version `6a568c80`, the one the merge's Workers Build uploaded, serves 100%, with bindings and settings identical to `d3579040`'s. The merged default build is byte-identical to `main`'s apart from build-dependent files; production serves the same entry chunks F2's closure recorded. Marker scan clean, conversion absent; smoke 31 of 32 (the beacon exception, with Chromium's favicon request); F2 and earlier rendering 54 of 54. Hosted AI off, authority absent, no experimental or local-runner marker |
+| A3 | **Closed** |
+| Carried to A4, within its scope | Track data-field bindings one by one; declared data is not bound data; accurate per-field and per-action feedback; **C1**; partial authoring never clears an unrelated requirement; replace the fixed-text guidance with A4's own controls; agent-supplied data apart from collected input; revisit native shadcn/ui typed input after A4, before A5's scenarios are final ([A3.md](A3.md), section 20.7) |
+| Deferred, unchanged | The compound-component identity model; real Safari, iOS and VoiceOver (A8); the inherited responsive limits; password safeguards with native typed input; broader catalog coverage (Track C); N3 and N7 to N9; the items deferred at F2's closure |
+| Next | A4 receives its own authorization; nothing in it has started |
+
+Record: [A3.md](A3.md), section 20; [../v6/ACCEPTANCE.md](../v6/ACCEPTANCE.md), section 20.
 
 ## 8. Unchanged boundaries
 
