@@ -1,0 +1,48 @@
+/** INDEPENDENT REVIEW QA 2 (not part of the candidate). */
+import type { Page } from "@playwright/test";
+import { writeFileSync } from "node:fs";
+import { expect, test } from "./a2ui-version";
+import { newProject, screen, seed, start } from "./v5";
+const OUT = process.env.REVIEW_OUT ?? "/tmp/review-out";
+const notes: string[] = [];
+const note = (...a: unknown[]) => notes.push(a.map((x) => (typeof x === "string" ? x : JSON.stringify(x))).join(" "));
+const text = async (page: Page, testId: string) => ((await page.getByTestId(testId).count()) ? (await page.getByTestId(testId).first().innerText()).replace(/\n+/g, " ⏎ ") : "(absent)");
+test("G: the list after partial authoring, with nothing selected", async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await start(page);
+  const id = await newProject(page, "Review G", "astryx");
+  await seed(page, id, { screens: [screen("ex.signup-basic", "ex.kept-signup", "Sign up", "astryx")] });
+  await page.getByTestId("bw-screen-ex.kept-signup").click();
+  await page.getByTestId("bw-make-composition").click();
+  await expect(page.getByTestId("bw-convert-report")).toHaveAttribute("data-outcome", "made", { timeout: 30_000 });
+  await page.getByTestId("bw-convert-make").click();
+  await expect(page.getByTestId("version-status")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
+  if ((await page.getByTestId("composition-library").getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
+  await page.getByTestId("view-structure").click();
+  if ((await page.getByTestId("composition-library").getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
+  await page.getByTestId("structure-#submit").click();
+  await page.getByTestId("carries-nameInput").check();
+  await page.waitForTimeout(500);
+  // deselect: the breadcrumb's first crumb is the composition itself
+  const crumbs = await page.getByTestId("element-inspector").locator("a,button").evaluateAll((els) => els.slice(0, 4).map((e) => `${e.tagName}:${(e.textContent ?? "").trim().slice(0, 30)}:${e.getAttribute("data-testid")}`));
+  note("G crumbs:", crumbs);
+  await page.getByTestId("element-inspector").locator("a,button").first().click();
+  await page.waitForTimeout(600);
+  note("G list, ONE of two typed fields now sent:", await text(page, "conversion-section"));
+  note("G status:", await text(page, "version-status"), "| approve offered:", await page.getByTestId("draft-approve").count());
+  await page.screenshot({ path: `${OUT}/shots/G-one-of-two-carried-list.png` });
+  // run checks and see whether approval is offered with the email still unsent
+  const run = page.getByRole("button", { name: "Run checks" });
+  if (await run.count()) { await run.first().click(); await expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 }); await page.waitForTimeout(800); }
+  note("G after checks: status:", await text(page, "version-status"), "| approve offered:", await page.getByTestId("draft-approve").count());
+  // set A2UI 1.0 in the session and open the dialog again from Build
+  await page.evaluate(() => sessionStorage.setItem("composer.experimental.workspace.a2uiVersion", "1.0"));
+  await page.getByTestId("nav-build").click();
+  await page.getByTestId("bw-screen-ex.kept-signup").click();
+  await page.getByTestId("bw-make-composition").click();
+  await expect(page.getByTestId("bw-convert-report")).toHaveAttribute("data-outcome", "made", { timeout: 30_000 });
+  note("G dialog at A2UI 1.0: checks line:", await text(page, "bw-convert-checks"), "| already:", await text(page, "bw-convert-already"));
+  writeFileSync(`${OUT}/G.txt`, notes.join("\n") + "\n");
+});

@@ -1,0 +1,3 @@
+/** INDEPENDENT REVIEW: the candidate's own experimental config, unchanged, with only the pre-installed browser path. */
+import base from "./playwright.composer-experimental.config";
+export default { ...base, use: { ...base.use, trace: "off" as const, launchOptions: { executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox"] } } };
