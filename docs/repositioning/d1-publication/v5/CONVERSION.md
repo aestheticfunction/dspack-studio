@@ -2,8 +2,9 @@
 
 Status: **accepted as rules** by the product owner, subject to the V5 checkpoint review's seven changes (its section
 4.11), which are made below and listed in section 8, and to **two owner decisions made at A3's pre-implementation
-reconciliation, A3-I = I1 and A3-D = D1** (section 9; [../functional/A3.md](../functional/A3.md)). **Being built as
-A3**, in the experimental workspace. Its mapping is written against C5c's accepted input kinds even if it ships before
+reconciliation, A3-I = I1 and A3-D = D1** (section 9; [../functional/A3.md](../functional/A3.md)). **Built as A3**, in
+the experimental workspace, and open for independent acceptance; section 10 says where the build made a rule more
+exact. Its mapping is written against C5c's accepted input kinds even if it ships before
 C5c's renders, so that converted drafts never need converting again.
 
 The screen's **Reuse** section ([../v6/V6.0.md](../v6/V6.0.md), section 5) is the one place the conversion's control
@@ -196,3 +197,22 @@ known whether the designer-to-agent demonstration needs a shadcn/ui form that co
 the same id by design (a tab and its panel). Compositions identify a part by one literal id. A longer-term identity
 model (a part addressed through its compound parent, or ids scoped to it) would let such screens convert, and matters
 again for repository import, where ids come from someone else's code. Not designed here and not implemented.
+
+## 10. As built (A3)
+
+Where the build had to make a rule above more exact. None changes a rule; the full record is
+[../functional/A3.md](../functional/A3.md).
+
+| Rule | As built |
+|---|---|
+| Section 1, a design-system example | The Reuse section shows for an example too, with no button: "A composition is made from a screen of your own. Make this example your screen first, then make a composition from it." |
+| Section 2, `id` and `name` | When another composition in the project already has the screen's name, the new one is numbered ("‹name› 2") within 80 characters, and its id is minted from that name. Section 5's "the new one gets a unique name" is this |
+| Section 2, `summary` | A screen with neither a description nor a prompt gets a fixed sentence saying it was made from a screen kept in Build |
+| Section 2, `inputs` | A text field drawn as a password is declared `sensitive`, as the editor declares one, and the report says its value is never recorded |
+| Section 2, `actions` | An action is declared for a button with a literal id **that the emission sends an action from**. A button with an id that sends nothing as drawn gets none, and the report names it |
+| Section 3, refusals | Every reason that applies is given at once. A screen built from a block is given only the block's path |
+| Section 3, "The confirmation needs its own state" | Today's checks ask for no such state at conversion, so the line has no occasion and is never said. An AlertDialog without an id is listed as a confirmation without an id; nothing is declared or invented for it |
+| Section 3, the report's groups | Carried over; drawn, but not sent; left for you to author; drawn as a wireframe; before agents can use it |
+| Section 3, the Inspector's list | Read from the draft as it stands each time, not stored: a line goes when the designer has resolved it. The device record holds provenance only |
+| Section 4, the record | `{ composition, screen: { id, name }, project, at, surface: { form, sha256 }, source? }`. The screen's name is kept so a removed screen can still be named. `source` is the screen's own A1 source, where it has a structured one. The record and the draft are written together or not at all, and discarding the draft removes its record |
+| Section 6, opening the draft | Compositions opens it with its Inspector on "From a screen" and a one-time notice that the screen is unchanged |
